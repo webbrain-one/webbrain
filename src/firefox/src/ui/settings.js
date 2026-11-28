@@ -2993,6 +2993,7 @@ function providerSearchTextForEntry(id, config, fieldDefs) {
       : '',
     config.type,
     config.category,
+    ...providerCategories(id, config),
     config.model,
     config.baseUrl,
     fieldText,

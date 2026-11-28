@@ -716,6 +716,8 @@ export default {
   "st.providers.filter.local": "Локальные",
   "st.providers.filter.cloud": "Облачные",
   "st.providers.filter.router": "Роутер",
+  "st.providers.filter.private": "Приватные",
+  "st.providers.filter.uncensored": "Без цензуры",
   "st.providers.filter.empty": "В этой категории нет провайдеров. Переключите фильтр на «Все», чтобы увидеть всё.",
   "st.providers.search.placeholder": "Искать провайдеров",
   "st.providers.search.empty": "Нет провайдеров, соответствующих этому поиску и фильтру.",

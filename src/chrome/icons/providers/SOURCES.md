@@ -43,9 +43,9 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | lyber | [Lyber official icon](https://www.lyber.ai/icon.svg) |
 | lebrel | [Lebrel official icon](https://lebrel.ai/favicon.svg) |
 | uncensoredlabs | [UncensoredLabs icon](https://uncensoredlabs.dev/favicon.svg) (Lucide Braces, ISC) |
-| heabsy | [Heabsy official logo](https://heabsy.com/logo.svg) |
+| heabsy | [Heabsy official logo](https://heabsy.com/logo.svg) (`H` monogram cropped for square icon legibility) |
 | phala | [Phala official mark](https://phala.com/logo.svg) |
-| redpill | [RedPill official pill mark](https://redpill.ai/) |
+| redpill | [RedPill official pill mark](https://redpill.ai/) (on dark rounded backdrop for light-theme legibility) |
 | unrestricted-sh | [unrestricted.sh official mark](https://unrestricted.sh/) |
 | unquant | [Unquant AI official mark](https://unquant-ai.com/) |
 | nodecode | [Nodecode official axolotl mark](https://nodecode.ai/docs) |

@@ -1869,6 +1869,7 @@ export class ProviderManager {
         id,
         ...config,
         category: ProviderManager.categoryFor(id, config),
+        categories: ProviderManager.categoriesFor(id, config),
         sourceProviderId: this._providerDefinitionId(id, config),
         isDuplicate,
         hasDuplicate,

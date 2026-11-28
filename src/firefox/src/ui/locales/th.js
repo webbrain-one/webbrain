@@ -716,6 +716,8 @@ export default {
   "st.providers.filter.local": "ในเครื่อง",
   "st.providers.filter.cloud": "คลาวด์",
   "st.providers.filter.router": "เราเตอร์",
+  "st.providers.filter.private": "ส่วนตัว",
+  "st.providers.filter.uncensored": "ไม่เซ็นเซอร์",
   "st.providers.filter.empty": "ไม่มีผู้ให้บริการในหมวดนี้ เปลี่ยนตัวกรองเป็น \"ทั้งหมด\" เพื่อดูทั้งหมด",
   "st.providers.search.placeholder": "ค้นหาผู้ให้บริการ",
   "st.providers.search.empty": "ไม่มีผู้ให้บริการที่ตรงกับการค้นหาและตัวกรองนี้",

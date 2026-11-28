@@ -110,7 +110,6 @@ export const UNCENSORED_PROVIDER_IDS = new Set([
   'uncensoredlabs',
   'uncensoredllm',
   'unlid',
-  'unquant',
   'unrestrictable',
   'unrestricted-sh',
 ]);
