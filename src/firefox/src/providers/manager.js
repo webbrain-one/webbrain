@@ -7,6 +7,11 @@ import { VertexAnthropicProvider } from './vertex-anthropic.js';
 import { signOutClaude } from './oauth-claude.js';
 import { AwsBedrockProvider } from './aws-bedrock.js';
 import { ADDITIONAL_PROVIDER_DEFAULTS, aigrowDefaultContextWindow } from './provider-catalog.js';
+import {
+  CORE_ROUTER_PROVIDER_IDS,
+  providerCategories,
+  providerCategory,
+} from './provider-categories.js';
 import { COMPANION_BONSAI_MODEL, COMPANION_LEGACY_BONSAI_MODEL } from './companion-config.js';
 import { purgeShareGenerations } from '../trace/webbrain-share-outbox.js';
 import {
@@ -74,7 +79,7 @@ const OPENAI_LEGACY_DEFAULT_MODEL = 'gpt-5.5';
 const OPENCODE_LEGACY_DEFAULT_MODEL = 'ring-2.6-1t-free';
 const SUPPORTED_PROVIDER_TYPES = new Set(['llamacpp', 'openai', 'azure_openai', 'aws_bedrock', 'anthropic', 'anthropic_oauth', 'vertex_anthropic']);
 const SAFE_PROVIDER_ID_RE = /^[A-Za-z0-9_-]+$/;
-const ROUTER_PROVIDER_IDS = ['openrouter', 'cloudflare', 'nvidia', 'groq', 'huggingface', 'fireworks', 'together'];
+const ROUTER_PROVIDER_IDS = CORE_ROUTER_PROVIDER_IDS;
 const PROVIDER_CREDENTIAL_KEYS = ['apiKey', 'accessKeyId', 'secretAccessKey', 'sessionToken'];
 const PROVIDER_COST_KEYS = [
   'inputCostPerMillionUsd',
@@ -1248,11 +1253,16 @@ export class ProviderManager {
    * stored configs classify correctly.
    */
   static categoryFor(id, config) {
-    if (config && config.category) return config.category;
-    if (config?.type === 'llamacpp') return 'local';
-    if (['llamacpp', 'ollama', 'ods', 'lmstudio', 'osaurus', 'jan', 'rapidmlx', 'vllm', 'sglang', 'localai', 'gpt4all', 'webbrain_companion', 'local_openai_proxy', 'unsloth'].includes(id)) return 'local';
-    if (ROUTER_PROVIDER_IDS.includes(id)) return 'router';
-    return 'cloud';
+    return providerCategory(id, config);
+  }
+
+  /**
+   * All categories a provider belongs to, starting with its primary topology
+   * ('local' | 'cloud' | 'router') and followed by any trait categories
+   * ('private' | 'uncensored').
+   */
+  static categoriesFor(id, config) {
+    return providerCategories(id, config);
   }
 
   _createProvider(id, config) {

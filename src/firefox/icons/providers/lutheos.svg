@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lutheos">
+  <style>path { fill: #0F172A; } @media (prefers-color-scheme: dark) { path { fill: #F8FAFC; } }</style>
+  <path d="M14 5h12l-3 5H11zM9 13h14l-3 5H6zM4 21h18l-3 5H4z"/>
+</svg>

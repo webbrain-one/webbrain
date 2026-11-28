@@ -32,6 +32,24 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | abliteration | [Abliteration.ai official icon](https://abliteration.ai/icon.svg) |
 | aigrow | AIGROW "A" mark, white on black (aigrow.gg) |
 | onomeo | onomeo pixel mascot mark (onomeo.com) |
+| openuncensored | [OpenUncensored official icon](https://openuncensored.com/icon.svg) |
+| uncensoredllm | [UncensoredLLM.ai official icon](https://uncensoredllm.ai/icon.svg) |
+| unrestrictable | [Unrestrictable official icon](https://unrestrictable.ai/icon.svg) |
+| unlid | [Unlid official icon](https://unlid.ai/favicon.svg) |
+| martllm | [MartLLM official icon](https://martllm.com/favicon.svg) |
+| uncensoredai | [UncensoredAI official icon](https://uncensoredai.click/icon.svg) |
+| silkcompute | [Silk Compute official icon](https://silkcompute.com/favicon.svg) |
+| experientiallabs | [Experiential Labs official icon](https://www.experientiallabs.ai/icon.svg) |
+| lyber | [Lyber official icon](https://www.lyber.ai/icon.svg) |
+| lebrel | [Lebrel official icon](https://lebrel.ai/favicon.svg) |
+| uncensoredlabs | [UncensoredLabs icon](https://uncensoredlabs.dev/favicon.svg) (Lucide Braces, ISC) |
+| heabsy | [Heabsy official logo](https://heabsy.com/logo.svg) |
+| phala | [Phala official mark](https://phala.com/logo.svg) |
+| redpill | [RedPill official pill mark](https://redpill.ai/) |
+| unrestricted-sh | [unrestricted.sh official mark](https://unrestricted.sh/) |
+| unquant | [Unquant AI official mark](https://unquant-ai.com/) |
+| nodecode | [Nodecode official axolotl mark](https://nodecode.ai/docs) |
+| bitcoin-com-ai, dagon, lutheos, refuseless, routerhub | WebBrain-authored geometric brand marks |
 
 Brand trademarks remain property of their owners; used only for provider identification in the settings UI.
 

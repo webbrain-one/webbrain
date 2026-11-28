@@ -68,6 +68,7 @@ import {
   sniffProviderIdFromBaseUrl,
 } from './provider-icons.js';
 import { ADDITIONAL_PROVIDER_UI, aigrowDefaultContextWindow } from '../providers/provider-catalog.js';
+import { providerCategories } from '../providers/provider-categories.js';
 import { AUTO_VISION_PROVIDER_IDS, visionDetectionMatches } from '../providers/vision-capabilities.js';
 import { canonicalizeOllamaBaseUrl } from '../providers/context-windows.js';
 import { resolvePromptTier } from '../providers/prompt-tier.js';
@@ -639,7 +640,7 @@ function boundedMaxAgentSteps(value) {
 // flat list is unwieldy — filter keeps the visual surface small, and
 // per-card collapse defaults non-active cards to header-only so the page
 // doesn't scroll forever.
-let providerFilter = 'all';     // 'all' | 'active' | 'local' | 'cloud' | 'router'
+let providerFilter = 'all';     // 'all' | 'active' | 'local' | 'cloud' | 'router' | 'private' | 'uncensored'
 let providerSearchQuery = '';
 const expandedProviders = new Set(); // ids the user explicitly expanded this session
 let editingSkillId = null;
@@ -700,7 +701,7 @@ async function init() {
 
   // Load display settings
   const stored = await chrome.storage.local.get([...DECISION_SETTINGS_KEYS, 'verboseMode', 'composerDeliveryMode', 'agentIndicatorStyle', 'selectionShortcutEnabled', 'pdfViewerEnabled', AUTO_GROUP_TABS_KEY, 'helpImproveWebBrain', 'newTabEnabled', 'maxAgentSteps', 'autoScreenshot', 'useSiteAdapters', 'researchEscalationEnabled', 'researchEscalationEngine', 'voiceInputEnabled', 'alwaysAllowApiMutations', 'apiMutationObserverEnabled', 'webMcpEnabled', 'openaiAskStreamingEnabled', 'planBeforeActMode', 'planBeforeAct', 'planReviewMode', 'planReviewConfidenceThreshold', DOWNLOAD_DIRECTORY_STORAGE_KEY, 'notifySound', 'completionConfetti', 'completionFlashTab', 'tracingEnabled', 'feedbackDiagnosticsEnabled', 'strictSecretMode', 'enforceActionGuards', 'strictGuards', 'leanMode', 'visionMode', 'visionQuality', 'agentAllowLocalNetwork', 'scheduledTasksEnabled', 'scheduledRequireConsequentialConfirmation', 'systemOneEnabled', 'systemOneWatchEnabled', 'systemOneCompletionEnabled', 'systemOneFastClassifications', 'systemOneFastBrowser', 'systemOneWatchThreshold', 'systemOneCompletionThreshold', 'typesafeApiKey', 'providerFilter', 'requestTimeoutMs', 'clarifyTimeoutSec', 'clarifyTimeoutSemanticsV2', 'clarifyTimeoutPolicy', 'costAllowanceSessionUsd', 'costAllowanceTotalUsd', 'meteredProviderCostSpentUsd', 'screenshotRedaction', 'imageDetail', 'maxScreenshotsPerTurn', 'maxImageDimension']);
-  if (typeof stored.providerFilter === 'string' && ['all','active','local','cloud','router'].includes(stored.providerFilter)) {
+  if (typeof stored.providerFilter === 'string' && ['all','active','local','cloud','router','private','uncensored'].includes(stored.providerFilter)) {
     providerFilter = stored.providerFilter;
   }
   strictSecretModeOn = stored.strictSecretMode === true;
@@ -4310,9 +4311,9 @@ function renderProviders() {
 
     // Active is a strict status filter. Category filters keep the selected
     // provider visible so users never lose track of the provider in use.
-    const category = config.category || 'cloud';
+    const categories = providerCategories(id, config);
     if (providerFilter === 'active' && !isConfigured) continue;
-    if (providerFilter !== 'all' && providerFilter !== 'active' && category !== providerFilter && !isSelected) continue;
+    if (providerFilter !== 'all' && providerFilter !== 'active' && !categories.includes(providerFilter) && !isSelected) continue;
     if (providerQuery && !providerSearchTextForEntry(id, config, fieldDefs).includes(providerQuery)) continue;
     visibleCount++;
 
@@ -4708,7 +4709,7 @@ function renderProviders() {
 /**
  * Build the filter pill row. Clicking a pill updates `providerFilter`,
  * persists it to storage, and re-renders. Filters: all / active / local /
- * cloud / router.
+ * cloud / router / private / uncensored.
  */
 function renderProviderFilterBar() {
   const bar = document.createElement('div');
@@ -4723,21 +4724,26 @@ function renderProviderFilterBar() {
     local: '<svg class="provider-filter-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>',
     cloud: '<svg class="provider-filter-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
     router: '<svg class="provider-filter-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>',
+    private: '<svg class="provider-filter-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    uncensored: '<svg class="provider-filter-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>',
   };
   const filters = [
-    { key: 'all',    labelKey: 'st.providers.filter.all' },
+    { key: 'all', labelKey: 'st.providers.filter.all' },
     { key: 'active', labelKey: 'st.providers.active' },
-    { key: 'local',  labelKey: 'st.providers.filter.local' },
-    { key: 'cloud',  labelKey: 'st.providers.filter.cloud' },
+    { key: 'local', labelKey: 'st.providers.filter.local' },
+    { key: 'cloud', labelKey: 'st.providers.filter.cloud' },
     { key: 'router', labelKey: 'st.providers.filter.router' },
+    { key: 'private', labelKey: 'st.providers.filter.private' },
+    { key: 'uncensored', labelKey: 'st.providers.filter.uncensored' },
   ];
   const filterCounts = Object.entries(providersData).reduce((counts, [id, config]) => {
     counts.all += 1;
     if (providerIsActive(id, config)) counts.active += 1;
-    const category = config.category || 'cloud';
-    if (Object.hasOwn(counts, category) && category !== 'all') counts[category] += 1;
+    for (const category of providerCategories(id, config)) {
+      if (Object.hasOwn(counts, category) && category !== 'all') counts[category] += 1;
+    }
     return counts;
-  }, { all: 0, active: 0, local: 0, cloud: 0, router: 0 });
+  }, { all: 0, active: 0, local: 0, cloud: 0, router: 0, private: 0, uncensored: 0 });
   for (const f of filters) {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -4810,8 +4816,13 @@ function wrapCollapsibleCard(id, config, isSelected, isConfigured, bodyHtml) {
   const expanded = isSelected || expandedProviders.has(id);
   const card = document.createElement('div');
   card.className = `provider-card ${isSelected ? 'selected' : ''} ${isConfigured ? 'configured' : ''} ${expanded ? 'expanded' : 'collapsed'}`;
+  const categories = providerCategories(id, config);
   card.dataset.providerId = id;
-  card.dataset.providerCategory = config.category || 'cloud';
+  card.dataset.providerCategory = categories[0] || 'cloud';
+  card.dataset.providerCategories = categories.join(' ');
+  const categoryBadgesHtml = categories
+    .map((category) => `<span class="provider-category-badge provider-category-${escapeHtml(category)}">${escapeHtml(category)}</span>`)
+    .join('');
 
   const header = document.createElement('div');
   header.className = 'provider-header provider-header-clickable';
@@ -4828,7 +4839,7 @@ function wrapCollapsibleCard(id, config, isSelected, isConfigured, bodyHtml) {
       ${providerIconHtml(providerDefinitionId(id, config), label)}
       <span class="provider-name">${escapeHtml(label)}</span>
       <span class="provider-type">${escapeHtml(config.type)}</span>
-      ${config.category ? `<span class="provider-category-badge provider-category-${escapeHtml(config.category)}">${escapeHtml(config.category)}</span>` : ''}
+      ${categoryBadgesHtml}
       ${modelStr ? `<span class="provider-model" title="${escapeHtml(modelStr)}">${escapeHtml(modelStr)}</span>` : ''}
     </div>
     <span class="provider-status-badges">
@@ -5282,6 +5293,7 @@ const PROVIDER_REFRESH_MANAGED_KEYS = new Set([
   'id',
   'type',
   'category',
+  'categories',
   'configured',
   'duplicateOf',
   'sourceProviderId',
@@ -5313,7 +5325,7 @@ async function duplicateProvider(id) {
     restoreProviderDrafts(providerDrafts);
     expandedProviders.add(created.providerId);
     providerSearchQuery = '';
-    if (providerFilter !== 'all' && providerFilter !== providersData[created.providerId]?.category) {
+    if (providerFilter !== 'all' && !providerCategories(created.providerId, providersData[created.providerId]).includes(providerFilter)) {
       providerFilter = 'all';
       await chrome.storage.local.set({ providerFilter }).catch(() => {});
     }

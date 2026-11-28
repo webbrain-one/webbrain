@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Lyber L mark</title>
+  <desc>A white Archivo L on black, cut through the middle by a yellow band. Same geometry as components/LyberMark.tsx.</desc>
+  <rect width="64" height="64" fill="#000000"/>
+  <path fill="#ffffff" d="M13.236 12H25.083V28H13.236ZM13.236 35H25.083V42.465H50.765V52H13.236Z"/>
+  <rect x="0" y="29.5" width="64" height="4" fill="#ffd700"/>
+</svg>
