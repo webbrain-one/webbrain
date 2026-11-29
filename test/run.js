@@ -50496,7 +50496,7 @@ test('the Providers page LLM tab has a search box beside provider filters', () =
     assert.match(locale, /'st\.providers\.search\.placeholder': 'Search providers'/, `${label}: provider search placeholder should be localized`);
     assert.match(locale, /'st\.providers\.search\.empty': 'No providers match this search and filter\.'/, `${label}: provider search empty state should be localized`);
     assert.match(settings, /let providerSearchQuery = '';/, `${label}: provider search query should be session state`);
-    assert.match(settings, /\['all','active','local','cloud','router'\]\.includes\(stored\.providerFilter\)/, `${label}: stored provider filters should accept active`);
+    assert.match(settings, /\['all','active','local','cloud','router','private','uncensored'\]\.includes\(stored\.providerFilter\)/, `${label}: stored provider filters should accept active, private, and uncensored`);
     assert.match(settings, /\{ key: 'all',[\s\S]*?\{ key: 'active', labelKey: 'st\.providers\.active' \},[\s\S]*?\{ key: 'local'/, `${label}: Active should appear between All and Local`);
     assert.match(settings, /if \(providerFilter === 'active' && !isConfigured\) continue;[\s\S]*?providerFilter !== 'active'[\s\S]*?!isSelected/, `${label}: Active should be strict while category filters keep the selected provider visible`);
     assert.match(settings, /function providerSearchTextForEntry\(id, config, fieldDefs\) \{[\s\S]*?field\.labelKey \? t\(field\.labelKey\) : field\.label,[\s\S]*?config\.model,[\s\S]*?config\.baseUrl,[\s\S]*?\}/, `${label}: provider search should index labels, models, and URLs`);
@@ -74631,6 +74631,35 @@ test('categoryFor: unknown id with no category defaults to cloud', () => {
   }
 });
 
+test('categoriesFor: private and uncensored multi-category classification', () => {
+  for (const [label, PM] of [
+    ['chrome', ProviderManagerCh],
+    ['firefox', ProviderManagerFx],
+  ]) {
+    const defaults = new PM()._defaultConfigs();
+    assert.deepEqual(PM.categoriesFor('nearai', defaults.nearai), ['router', 'private', 'uncensored'], `${label}: nearai`);
+    assert.deepEqual(PM.categoriesFor('venice', defaults.venice), ['router', 'private', 'uncensored'], `${label}: venice`);
+    assert.deepEqual(PM.categoriesFor('abliteration', defaults.abliteration), ['cloud', 'uncensored'], `${label}: abliteration`);
+    assert.deepEqual(PM.categoriesFor('nano-gpt', defaults['nano-gpt']), ['router', 'uncensored'], `${label}: nano-gpt`);
+    assert.deepEqual(PM.categoriesFor('privatemode-ai', defaults['privatemode-ai']), ['local', 'private'], `${label}: privatemode-ai`);
+    assert.deepEqual(PM.categoriesFor('maple', defaults.maple), ['router', 'private'], `${label}: maple`);
+    assert.deepEqual(PM.categoriesFor('ollama', defaults.ollama), ['local', 'private'], `${label}: ollama`);
+    assert.deepEqual(PM.categoriesFor('webbrain_companion', defaults.webbrain_companion), ['local'], `${label}: companion relay`);
+    assert.deepEqual(PM.categoriesFor('phala', defaults.phala), ['cloud', 'private', 'uncensored'], `${label}: phala`);
+    assert.deepEqual(PM.categoriesFor('redpill', defaults.redpill), ['router', 'private', 'uncensored'], `${label}: redpill`);
+    assert.deepEqual(PM.categoriesFor('openai', defaults.openai), ['cloud'], `${label}: openai`);
+    assert.deepEqual(
+      PM.categoriesFor('nearai__duplicate', { ...defaults.nearai, duplicateOf: 'nearai' }),
+      ['router', 'private', 'uncensored'],
+      `${label}: duplicates keep base private/uncensored traits`,
+    );
+  }
+  assert.deepEqual(
+    ProviderManagerCh.categoriesFor('webgpu', new ProviderManagerCh()._defaultConfigs().webgpu),
+    ['local', 'private'],
+  );
+});
+
 test('llama.cpp provider defaults to mid prompt tier for saved configs without category', () => {
   for (const Provider of [LlamaCppProviderCh, LlamaCppProviderFx]) {
     assert.equal(new Provider({ type: 'llamacpp' }).promptTier, 'mid');
@@ -77561,22 +77590,23 @@ test('_defaultConfigs: every entry carries an explicit category', () => {
 test('extended provider catalog is complete, mirrored, safe, and excluded-provider clean', async () => {
   const expectedIds = `
     api-route 302ai abacus abliteration aigrow aihubmix alibaba-coding-plan alibaba-coding-plan-cn
-    atlascloud azure-cognitive-services bailing baseten berget cerebras cheaperinference chutes clarifai
+    atlascloud azure-cognitive-services bailing baseten berget bitcoin-com-ai cerebras cheaperinference chutes clarifai
     cloudgpu
-    cloudferro-sherlock cohere cortecs deepinfra digitalocean dinference drun
-    evroc fastrouter freebuff2api friendli google-vertex google-vertex-anthropic helicone
+    cloudferro-sherlock cohere cortecs dagon deepinfra digitalocean dinference drun
+    evroc experientiallabs fastrouter freebuff2api friendli google-vertex google-vertex-anthropic heabsy helicone
     iflowcn inception inference io-net jiekou kilo kimi-for-coding
-    kuae-cloud-coding-plan llama lucidquery meganova minimax-cn-coding-plan
-    minimax-coding-plan moark modelscope morph nano-gpt nearai nebius nova novita-ai
-    ollama-cloud onomeo opencode opencode-go openllm opper orcarouter ovhcloud perplexity
-    perplexity-agent poe pollinations privatemode-ai qihang-ai qiniu-ai requesty runcrate scaleway siliconflow
-    siliconflow-cn stackit standardcompute stepfun submodel synthetic teamorouter tencent-coding-plan
+    kuae-cloud-coding-plan lebrel llama lucidquery lutheos lyber maple martllm meganova minimax-cn-coding-plan
+    minimax-coding-plan moark modelscope morph nano-gpt nearai nebius nodecode nova novita-ai
+    ollama-cloud onomeo opencode opencode-go openllm openuncensored opper orcarouter ovhcloud perplexity
+    perplexity-agent phala poe pollinations privatemode-ai qihang-ai qiniu-ai redpill refuseless requesty routerhub runcrate scaleway silkcompute siliconflow
+    siliconflow-cn stackit standardcompute stepfun strata submodel synthetic teamorouter tencent-coding-plan
+    uncensoredai uncensoredlabs uncensoredllm unlid unquant unrestrictable unrestricted-sh
     upstage v0 venice vercel vivgrid vultr wandb xiaomi zai-coding-plan zenmux
     zhipuai zhipuai-coding-plan
   `.trim().split(/\s+/);
   const excluded = ['github-models', 'github-copilot', 'gitlab', 'sap-ai-core'];
 
-  assert.equal(expectedIds.length, 92);
+  assert.equal(expectedIds.length, 116);
   assert.deepEqual(ProviderCatalogCh.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(ProviderCatalogFx.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(
@@ -77591,8 +77621,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 124/123 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 128 : 127;
+    // deliberately omitted from the 151/150 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 152 : 151;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,

@@ -893,6 +893,8 @@ export default {
   'st.providers.filter.local': "Locais",
   'st.providers.filter.cloud': "Nuvem",
   'st.providers.filter.router': "Roteador",
+  'st.providers.filter.private': 'Privado',
+  'st.providers.filter.uncensored': 'Sem censura',
   'st.providers.filter.empty': "Nenhum provedor nesta categoria. Mude o filtro para “Todos” para ver tudo.",
   'st.providers.search.placeholder': "Provedores de pesquisa",
   'st.providers.search.empty': "Nenhum provedor corresponde a esta pesquisa e filtro.",

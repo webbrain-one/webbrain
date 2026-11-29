@@ -716,6 +716,8 @@ export default {
   "st.providers.filter.local": "Локальні",
   "st.providers.filter.cloud": "Хмарні",
   "st.providers.filter.router": "Роутер",
+  "st.providers.filter.private": "Приватні",
+  "st.providers.filter.uncensored": "Без цензури",
   "st.providers.filter.empty": "У цій категорії немає провайдерів. Перемкніть фільтр на «Усі», щоб побачити все.",
   "st.providers.search.placeholder": "Шукати провайдерів",
   "st.providers.search.empty": "Немає провайдерів, що відповідають цьому пошуку та фільтру.",

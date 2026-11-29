@@ -743,6 +743,8 @@ export default {
   "st.providers.filter.local": "Local",
   "st.providers.filter.cloud": "Cloud",
   "st.providers.filter.router": "Routeur",
+  "st.providers.filter.private": "Privé",
+  "st.providers.filter.uncensored": "Non censuré",
   "st.providers.filter.empty": "Aucun fournisseur dans cette catégorie. Passez le filtre sur « Tous » pour tout voir.",
   "st.providers.search.placeholder": "Rechercher des fournisseurs",
   "st.providers.search.empty": "Aucun fournisseur ne correspond à cette recherche et à ce filtre.",

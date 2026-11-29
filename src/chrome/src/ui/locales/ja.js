@@ -743,6 +743,8 @@ export default {
   "st.providers.filter.local": "ローカル",
   "st.providers.filter.cloud": "クラウド",
   "st.providers.filter.router": "ルーター",
+  "st.providers.filter.private": "プライベート",
+  "st.providers.filter.uncensored": "無検閲",
   "st.providers.filter.empty": "このカテゴリにはプロバイダーがありません。フィルターを「すべて」に切り替えると全部表示されます。",
   "st.providers.search.placeholder": "プロバイダーを検索",
   "st.providers.search.empty": "この検索とフィルターに一致するプロバイダーはありません。",

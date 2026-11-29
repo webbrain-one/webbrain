@@ -100,6 +100,39 @@ try {
         const card = id => page.locator(`.provider-card[data-provider-id="${id}"]`);
         const rootCard = card('llamacpp');
         await rootCard.locator('input[data-key="label"]').waitFor();
+        // Multi-category badges, Private / Uncensored filter pills, search
+        // indexing for capability traits, and icon decoding for polished SVGs.
+        assert.deepEqual(
+          await card('nearai').locator('.provider-category-badge').allTextContents(),
+          ['router', 'private', 'uncensored'],
+        );
+        for (const id of ['redpill', 'heabsy', 'phala']) {
+          const icon = card(id).locator(`img.provider-icon[src$="/${id}.svg"]`);
+          await icon.evaluate(img => img.decode());
+        }
+        await page.locator('.provider-filter-pill[data-filter="private"]').click();
+        assert.equal(await card('nearai').count(), 1);
+        assert.equal(await card('phala').count(), 1);
+        assert.equal(await card('llamacpp').count(), 1);
+        assert.equal(await card('openai').count(), 0);
+        assert.equal(await card('openuncensored').count(), 0);
+        await page.locator('.provider-filter-pill[data-filter="uncensored"]').click();
+        assert.equal(await card('nearai').count(), 1);
+        assert.equal(await card('phala').count(), 1);
+        assert.equal(await card('openuncensored').count(), 1);
+        assert.equal(await card('openai').count(), 0);
+        assert.equal(await card('unquant').count(), 0);
+        await page.locator('.provider-filter-pill[data-filter="all"]').click();
+        await page.locator('#input-provider-search').fill('uncensored');
+        assert.equal(await card('nearai').count(), 1);
+        assert.equal(await card('phala').count(), 1);
+        assert.equal(await card('openai').count(), 0);
+        assert.equal(await card('unquant').count(), 0);
+        await page.locator('#input-provider-search').fill('private');
+        assert.equal(await card('nearai').count(), 1);
+        assert.equal(await card('llamacpp').count(), 1);
+        assert.equal(await card('openai').count(), 0);
+        await page.locator('#input-provider-search').fill('');
         for (const id of ['strata', 'maple']) {
           const providerCard = card(id);
           const icon = providerCard.locator(`img.provider-icon[src$="/${id}.svg"]`);

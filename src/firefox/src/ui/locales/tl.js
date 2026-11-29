@@ -716,6 +716,8 @@ export default {
   "st.providers.filter.local": "Lokal",
   "st.providers.filter.cloud": "Cloud",
   "st.providers.filter.router": "Router",
+  "st.providers.filter.private": "Pribado",
+  "st.providers.filter.uncensored": "Walang sensura",
   "st.providers.filter.empty": "Walang provider sa kategoryang ito. Lipat sa filter na \"Lahat\" para makita ang lahat.",
   "st.providers.search.placeholder": "Maghanap ng provider",
   "st.providers.search.empty": "Walang provider na tumutugma sa paghahanap at filter na ito.",

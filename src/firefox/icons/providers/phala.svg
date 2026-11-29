@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 44" role="img" aria-label="Phala Private Inference">
+  <style>path { fill: #0F172A; } @media (prefers-color-scheme: dark) { path { fill: #F8FAFC; } }</style>
+  <path d="M 35.507999 21.9834 L 8.87793 21.9834 L 8.87793 30.777599 L 35.507999 30.777599 L 35.507999 21.9834 Z"/>
+  <path d="M 44.389599 8.793949 L 35.5117 8.793949 L 35.5117 21.983299 L 44.389599 21.983299 L 44.389599 8.793949 Z"/>
+  <path d="M 8.87793 30.7778 L 0 30.7778 L 0 43.967201 L 8.87793 43.967201 L 8.87793 30.7778 Z"/>
+  <path d="M 35.5117 0 L 0 0 L 0 21.983601 L 8.87793 21.983601 L 8.87793 8.794151 L 35.5117 8.794151 L 35.5117 0 Z"/>
+</svg>

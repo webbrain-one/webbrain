@@ -887,6 +887,8 @@ export default {
   'st.providers.filter.local': "Địa phương",
   'st.providers.filter.cloud': "đám mây",
   'st.providers.filter.router': "Bộ định tuyến",
+  'st.providers.filter.private': 'Riêng tư',
+  'st.providers.filter.uncensored': 'Không kiểm duyệt',
   'st.providers.filter.empty': "Không có nhà cung cấp nào trong danh mục này. Chuyển bộ lọc sang \"Tất cả\" để xem mọi thứ.",
   'st.providers.search.placeholder': "Tìm kiếm nhà cung cấp",
   'st.providers.search.empty': "Không có nhà cung cấp nào phù hợp với tìm kiếm và bộ lọc này.",

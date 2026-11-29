@@ -658,6 +658,8 @@ export default {
   'st.providers.filter.local': 'Lokalne',
   'st.providers.filter.cloud': 'Chmura',
   'st.providers.filter.router': 'Router',
+  'st.providers.filter.private': 'Prywatne',
+  'st.providers.filter.uncensored': 'Bez cenzury',
   'st.providers.filter.empty': 'Brak dostawców w tej kategorii. Przełącz filtr na „Wszystkie”, aby zobaczyć wszystko.',
   'st.providers.search.placeholder': 'Szukaj dostawców',
   'st.providers.search.empty': 'Żaden dostawca nie pasuje do tego wyszukiwania i filtra.',

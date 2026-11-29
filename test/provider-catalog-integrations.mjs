@@ -125,6 +125,56 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(freebuff.requiresApiKey, undefined, `${browser}: Freebuff2API API key must remain optional`);
   assert.equal(ADDITIONAL_PROVIDER_UI.freebuff2api.apiKeyPlaceholder, 'Optional proxy API key', `${browser}: Freebuff2API API key hint changed`);
 
+  const { providerCategories } = await import(
+    pathToFileURL(path.join(prefix, 'providers', 'provider-categories.js')).href
+  );
+  assert.deepEqual(providerCategories('nearai', ADDITIONAL_PROVIDER_DEFAULTS.nearai), ['router', 'private', 'uncensored']);
+  assert.deepEqual(providerCategories('venice', ADDITIONAL_PROVIDER_DEFAULTS.venice), ['router', 'private', 'uncensored']);
+  assert.deepEqual(providerCategories('abliteration', ADDITIONAL_PROVIDER_DEFAULTS.abliteration), ['cloud', 'uncensored']);
+  assert.deepEqual(providerCategories('privatemode-ai', ADDITIONAL_PROVIDER_DEFAULTS['privatemode-ai']), ['local', 'private']);
+
+  const uncensoredCatalogExpectations = [
+    ['bitcoin-com-ai', 'https://ai.bitcoin.com/api/v1', 'deepseek/deepseek-v4.1-flash-abliterated', ['router', 'uncensored']],
+    ['dagon', 'https://inference.dagon.so/v1', 'deepseek-v4.1-flash-abliterated', ['router', 'private', 'uncensored']],
+    ['experientiallabs', 'https://api.experientiallabs.ai/v1', 'gpt-6-luna', ['router', 'private', 'uncensored']],
+    ['heabsy', 'https://api.heabsy.com/v1', 'qwen38', ['router', 'private', 'uncensored']],
+    ['lebrel', 'https://attested.lebrel.ai/v1', 'lebrel/deepseek-v4.1-flash-uncensored', ['router', 'private', 'uncensored']],
+    ['lutheos', 'https://lutheos.com/v1', 'deepseek-v4.1-flash-abliterated', ['cloud', 'private', 'uncensored']],
+    ['lyber', 'https://api.lyber.ai/v1', 'deepseek-v4.1-flash-1017-abliterated', ['router', 'private', 'uncensored']],
+    ['martllm', 'https://api.martllm.com/v1', 'deepseek/deepseek-v4-1-flash-1017-uncensored', ['router', 'uncensored']],
+    ['nodecode', 'https://api.nodecode.ai/v1', 'nodecode-cyber-v1', ['cloud', 'uncensored']],
+    ['openuncensored', 'https://api.openuncensored.com/v1', 'deepseek-v4.1-flash-1017-uncensored', ['router', 'uncensored']],
+    ['phala', 'https://inference.phala.com/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['cloud', 'private', 'uncensored']],
+    ['redpill', 'https://api.redpill.ai/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['router', 'private', 'uncensored']],
+    ['refuseless', 'https://api.refuseless.com/v1', 'deepseek-v4.1-flash-abliterated', ['cloud', 'uncensored']],
+    ['routerhub', 'https://api.routerhub.ai/v1', 'deepseek/deepseek-v4.1-flash', ['router', 'uncensored']],
+    ['silkcompute', 'https://api.silkcompute.com/v1', 'deepseek-v4.1-flash-1017-uncensored', ['cloud', 'private', 'uncensored']],
+    ['uncensoredai', 'https://uncensoredai.click/v1', 'DeepSeek_V4.1_Flash_1017_Fast_Uncensored', ['cloud', 'uncensored']],
+    ['uncensoredlabs', 'https://uncensoredlabs.dev/v1', 'deepseek-v4.1-flash-1017-abliterated', ['cloud', 'uncensored']],
+    ['uncensoredllm', 'https://api.uncensoredllm.ai/v1', 'deepseek-v4.1-flash-1017-abliterated', ['router', 'uncensored']],
+    ['unlid', 'https://api.unlid.ai/v1', 'deepseek-v4.1-flash-abliterated-fast', ['router', 'uncensored']],
+    ['unquant', 'https://api.unquant-ai.com/v1', 'deepseek-v4.1-flash-1017', ['cloud']],
+    ['unrestrictable', 'https://api.unrestrictable.ai/v1', 'deepseek-v4.1-flash-1017-abliterated', ['router', 'uncensored']],
+    ['unrestricted-sh', 'https://api.unrestricted.sh/v1', 'deepseek-v4.1-flash-uncensored', ['cloud', 'private', 'uncensored']],
+  ];
+  for (const [id, baseUrl, model, expectedCategories] of uncensoredCatalogExpectations) {
+    const entry = ADDITIONAL_PROVIDER_DEFAULTS[id];
+    assert.ok(entry, `${browser}: missing ${id}`);
+    assert.equal(entry.type, 'openai', `${browser}: ${id} must use OpenAI-compatible adapter`);
+    assert.equal(entry.baseUrl, baseUrl, `${browser}: ${id} baseUrl mismatch`);
+    assert.equal(entry.model, model, `${browser}: ${id} default model mismatch`);
+    assert.equal(entry.enabled, false, `${browser}: ${id} must start disabled`);
+    assert.equal(entry.supportsTools, true, `${browser}: ${id} tools should stay enabled`);
+    assert.equal(entry.supportsAskStreaming, true, `${browser}: ${id} Ask streaming should stay enabled`);
+    assert.deepEqual(providerCategories(id, entry), expectedCategories, `${browser}: ${id} categories mismatch`);
+    assert.ok(providerIconUrl(id).endsWith(`/${id}.svg`), `${browser}: ${id} icon mapping mismatch`);
+  }
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS['bitcoin-com-ai'].supportsVision, false, `${browser}: Bitcoin.com AI vision is unverified`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.dagon.supportsVision, false, `${browser}: Dagon default model is text-only`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.lyber.supportsVision, false, `${browser}: Lyber vision is unverified`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.lyber.maxOutputTokens, 126976, `${browser}: Lyber maxOutputTokens mismatch`);
+  assert.ok(ADDITIONAL_PROVIDER_UI.lyber.suggestions.includes('kimi-k31-pro-abliterated'), `${browser}: Lyber Kimi slug mismatch`);
+
   const manager = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
   assert.match(manager, /LOCAL_MODEL_LIST_PROVIDER_IDS = \[[^\]]*'freebuff2api'/, `${browser}: Freebuff2API model discovery is not enabled`);
 
@@ -153,7 +203,8 @@ for (const browser of ['chrome', 'firefox']) {
     const { ProviderManager } = await import(pathToFileURL(path.join(prefix, 'providers', 'manager.js')).href);
     const providers = new ProviderManager();
     await providers.load();
-    const { maple, strata } = providers.getAll();
+    const allProviders = providers.getAll();
+    const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {
       assert.equal(config.configured, false, `${browser}: ${id} starts unconfigured`);
       assert.equal(config.type, 'openai');
@@ -164,6 +215,13 @@ for (const browser of ['chrome', 'firefox']) {
     }
     assert.equal(maple.category, 'router');
     assert.equal(strata.category, 'local');
+    assert.deepEqual(maple.categories, ['router', 'private']);
+    assert.deepEqual(strata.categories, ['local', 'private']);
+    assert.deepEqual(allProviders.ollama.categories, ['local', 'private']);
+    assert.deepEqual(allProviders.openai.categories, ['cloud']);
+    assert.deepEqual(allProviders.nearai.categories, ['router', 'private', 'uncensored']);
+    assert.deepEqual(allProviders.phala.categories, ['cloud', 'private', 'uncensored']);
+    assert.deepEqual(allProviders.unquant.categories, ['cloud']);
     globalThis.fetch = () => { throw new Error('Model discovery must skip this request'); };
     assert.deepEqual(await providers.listProviderModels('strata', { detectServerIdentity: true }),
       { ok: true, models: [] });

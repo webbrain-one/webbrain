@@ -766,6 +766,8 @@ export default {
   "st.providers.filter.local": "Yerel",
   "st.providers.filter.cloud": "Bulut",
   "st.providers.filter.router": "Yönlendirici",
+  "st.providers.filter.private": "Özel",
+  "st.providers.filter.uncensored": "Sansürsüz",
   "st.providers.filter.empty": "Bu kategoride sağlayıcı yok. Her şeyi görmek için filtreyi \"Tümü\"ne çevir.",
   "st.providers.search.placeholder": "Sağlayıcıları ara",
   "st.providers.search.empty": "Bu arama ve filtreyle eşleşen sağlayıcı yok.",

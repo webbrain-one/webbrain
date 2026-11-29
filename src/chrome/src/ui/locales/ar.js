@@ -743,6 +743,8 @@ export default {
   "st.providers.filter.local": "محلي",
   "st.providers.filter.cloud": "سحابي",
   "st.providers.filter.router": "موجّه",
+  "st.providers.filter.private": "خاص",
+  "st.providers.filter.uncensored": "غير خاضع للرقابة",
   "st.providers.filter.empty": "لا توجد مزوّدات في هذه الفئة. بدّل المُرشّح إلى «الكل» لرؤية كل شيء.",
   "st.providers.search.placeholder": "البحث في المزوّدات",
   "st.providers.search.empty": "لا توجد مزوّدات تطابق هذا البحث والمرشّح.",

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Dagon Inference">
+  <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#101B22" stroke="#C97A4A" stroke-width="1.8"/>
+  <path d="M16 3v13m0 0l12-6m-12 6L4 10" fill="none" stroke="#C97A4A" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>
