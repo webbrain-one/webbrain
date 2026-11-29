@@ -121,16 +121,16 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(countMarks(body), 2);
   });
 
-  test(`${build}: Bedrock adds a system cachePoint only for models listed for explicit caching`, () => {
+  test(`${build}: Bedrock adds cache points only for documented Claude models`, () => {
     const make = (modelId) => new AwsBedrockProvider({ model: modelId, region: 'us-east-1', accessKeyId: 'a', secretAccessKey: 'b' });
     const payload = make('us.anthropic.claude-sonnet-4-6')._toBedrockPayload(history, { tools });
     assert.deepEqual(payload.system.at(-1), { cachePoint: { type: 'default' } });
     assert.deepEqual(payload.messages.at(-1).content.at(-1), { cachePoint: { type: 'default' } });
     assert.equal((JSON.stringify(payload).match(/cachePoint/g) || []).length, 2);
-    for (const id of ['anthropic.claude-opus-4-5-20251101-v1:0', 'anthropic.claude-haiku-4-5-20251001-v1:0', 'anthropic.claude-sonnet-5-5', 'global.anthropic.claude-opus-5', 'anthropic.claude-sonnet-5', 'us.anthropic.claude-sonnet-5-20260101-v1:0', 'anthropic.claude-haiku-5']) {
+    for (const id of ['anthropic.claude-opus-4-5-20251101-v1:0', 'anthropic.claude-haiku-4-5-20251001-v1:0', 'anthropic.claude-sonnet-5-5', 'global.anthropic.claude-opus-5', 'anthropic.claude-sonnet-5', 'us.anthropic.claude-sonnet-5-20260101-v1:0', 'anthropic.claude-haiku-5-5', 'global.anthropic.claude-sonnet-4-5-20250929-v1:0']) {
       assert.ok(JSON.stringify(make(id)._toBedrockPayload(history, { tools })).includes('cachePoint'), id);
     }
-    for (const id of ['anthropic.claude-sonnet-4-20250514-v1:0', 'anthropic.claude-3-7-sonnet-20250219-v1:0', 'anthropic.claude-opus-4-1-20250805-v1:0', 'meta.llama3-70b-instruct-v1:0', 'arn:aws:bedrock:us-east-1:123456789012:application-inference-profile/abc']) {
+    for (const id of ['anthropic.claude-haiku-5', 'us.anthropic.claude-haiku-5-20260101-v1:0', 'anthropic.claude-sonnet-5-9', 'anthropic.claude-sonnet-4-20250514-v1:0', 'anthropic.claude-3-7-sonnet-20250219-v1:0', 'anthropic.claude-opus-4-1-20250805-v1:0', 'meta.llama3-70b-instruct-v1:0', 'arn:aws:bedrock:us-east-1:123456789012:application-inference-profile/abc']) {
       assert.equal(JSON.stringify(make(id)._toBedrockPayload(history, { tools })).includes('cachePoint'), false, id);
     }
   });
