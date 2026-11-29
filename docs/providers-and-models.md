@@ -543,11 +543,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 116 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 117 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **151 built-in providers on Chromium** and **150
+Settings → Models → LLM lists **152 built-in providers on Chromium** and **151
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -570,6 +570,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `teamorouter`                                                                                                                                                                                                                                                                                                                  |
 | `maple`, `strata` |
 | `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
+| `morse` |
 
 Most use the OpenAI-compatible Chat Completions contract and bearer API keys.
 The exceptions are:
@@ -871,11 +872,11 @@ plus **Private** and **Uncensored** capability traits in Settings → Models →
   encrypted proxy, and explicit zero-data-retention / no-logs endpoints
   (`privatemode-ai`, `maple`, `nearai`, `venice`, `phala`, `redpill`, `dagon`,
   `lebrel`, `unrestricted-sh`, `lutheos`, `lyber`, `silkcompute`,
-  `experientiallabs`, `heabsy`).
+  `experientiallabs`, `heabsy`, `morse`).
 - **Uncensored** covers abliterated / low-refusal providers and gateways,
   including existing cards (`abliteration`, `nano-gpt`, `nearai`, `venice`) and
   the dedicated additions below:
-  - **OpenUncensored** (`https://api.openuncensored.com/v1`, `deepseek-v4.1-flash-1017-uncensored`), **UncensoredLLM.ai** (`https://api.uncensoredllm.ai/v1`), **Unrestrictable** (`https://api.unrestrictable.ai/v1`), **Unlid** (`https://api.unlid.ai/v1`), **MartLLM** (`https://api.martllm.com/v1`), **RouterHub** (`https://api.routerhub.ai/v1`), **UncensoredAI** (`https://uncensoredai.click/v1`), **Heabsy** (`https://api.heabsy.com/v1`), **RedPill** (`https://api.redpill.ai/v1`), **Dagon Inference** (`https://inference.dagon.so/v1`), **Refuseless** (`https://api.refuseless.com/v1`), **UncensoredLabs** (`https://uncensoredlabs.dev/v1`), **Phala Private Inference** (`https://inference.phala.com/v1`), **Bitcoin.com AI** (`https://ai.bitcoin.com/api/v1`), **unrestricted.sh** (`https://api.unrestricted.sh/v1`), **Silk Compute** (`https://api.silkcompute.com/v1`), **Lutheos** (`https://lutheos.com/v1`), **Experiential Labs** (`https://api.experientiallabs.ai/v1`), **Lyber** (`https://api.lyber.ai/v1`), **Lebrel** (`https://attested.lebrel.ai/v1`), and **Nodecode** (`https://api.nodecode.ai/v1`, `nodecode-cyber-v1`).
+  - **OpenUncensored** (`https://api.openuncensored.com/v1`, `deepseek-v4.1-flash-1017-uncensored`), **UncensoredLLM.ai** (`https://api.uncensoredllm.ai/v1`), **Unrestrictable** (`https://api.unrestrictable.ai/v1`), **Unlid** (`https://api.unlid.ai/v1`), **MartLLM** (`https://api.martllm.com/v1`), **RouterHub** (`https://api.routerhub.ai/v1`), **UncensoredAI** (`https://uncensoredai.click/v1`), **Heabsy** (`https://api.heabsy.com/v1`), **RedPill** (`https://api.redpill.ai/v1`), **Dagon Inference** (`https://inference.dagon.so/v1`), **Refuseless** (`https://api.refuseless.com/v1`), **UncensoredLabs** (`https://uncensoredlabs.dev/v1`), **Phala Private Inference** (`https://inference.phala.com/v1`), **Bitcoin.com AI** (`https://ai.bitcoin.com/api/v1`), **unrestricted.sh** (`https://api.unrestricted.sh/v1`), **Silk Compute** (`https://api.silkcompute.com/v1`), **Lutheos** (`https://lutheos.com/v1`), **Experiential Labs** (`https://api.experientiallabs.ai/v1`), **Lyber** (`https://api.lyber.ai/v1`), **Lebrel** (`https://attested.lebrel.ai/v1`), **Nodecode** (`https://api.nodecode.ai/v1`, `nodecode-cyber-v1`), and **Morse** (`https://inference.trymorse.ai/v1`, `deepseek-ai/deepseek-v4.1-flash-uncensored`; zero data retention on every model).
   - Multi-model gateways (`experientiallabs`, `heabsy`, `routerhub`, `nano-gpt`, `venice`, `nearai`) may ship with a standard default model; select an uncensored / abliterated model ID in the card's model picker when needed.
 - **Unquant AI** (`https://api.unquant-ai.com/v1`) is also included as an opt-in
   private-access developer `cloud` endpoint (not tagged `uncensored`).
