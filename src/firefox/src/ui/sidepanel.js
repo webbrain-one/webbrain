@@ -8318,6 +8318,7 @@ function setProviderPickerOpen(open) {
   providerPickerMenu.classList.toggle('hidden', !open);
   providerPickerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (open) {
+    void showCompassPickerQuota(webbrainCloudDeviceGuid, { maxAgeMs: 0 });
     const selected = getProviderPickerOptions().find((btn) => btn.getAttribute('aria-selected') === 'true')
       || getProviderPickerOptions()[0];
     setPickerMenuHighlight(providerPickerMenu, selected, { instant: true });
@@ -8703,35 +8704,65 @@ function initializeLanguagePicker() {
 
 // Compass rows show the weekly cloud allowance left, so the service reads as
 // a service: sign up, watch the quota, no setup needed.
-async function showCompassPickerQuota(deviceGuid) {
+let webbrainCloudDeviceGuid = '';
+
+function applyCompassPickerQuota(left) {
+  if (!providerSelect) return;
+  const meta = t('sp.providers.compass_left', { pct: left });
+  for (const id of ['webbrain_cloud', 'webbrain_cloud_max']) {
+    const label = providerPickerLabelById.get(id);
+    const option = Array.from(providerSelect.options).find(o => o.value === id);
+    if (option && label) option.textContent = `${label} — ${meta}`;
+    const metaEl = providerPickerMenu?.querySelector(`.provider-picker-option[data-value="${id}"] .provider-picker-option-meta`);
+    if (metaEl) metaEl.textContent = meta;
+  }
+}
+
+function compassPickerQuotaFromUsage(usage) {
+  const base = Number(usage.weekly_limit_usd) || Number(usage.base_weekly_allowance_usd) || 0;
+  const promoLeft = Math.max(0, Number(usage.promotional_balance_usd) || 0);
+  const promoSpent = Math.max(0, Number(usage.promotional_spent_usd) || 0);
+  const capacity = base + promoLeft + promoSpent;
+  if (!(capacity > 0)) return null;
+  const baseSpent = Math.min(base, Math.max(0, (Number(usage.weekly_used_usd) || 0) - promoSpent));
+  return Math.max(0, Math.min(100, Math.round(((base - baseSpent + promoLeft) / capacity) * 100)));
+}
+
+// maxAgeMs 0 revalidates, so opening the list after a run cannot keep showing
+// allowance that run already spent.
+async function showCompassPickerQuota(deviceGuid, { maxAgeMs = 60000 } = {}) {
   if (!deviceGuid || !providerSelect) return;
+  webbrainCloudDeviceGuid = deviceGuid;
   try {
     const cached = showCompassPickerQuota._cache;
-    let left = cached?.deviceGuid === deviceGuid && Date.now() - cached.fetchedAt < 60000 ? cached.left : null;
-    if (left == null) {
+    const left = cached?.deviceGuid === deviceGuid && Date.now() - cached.fetchedAt < maxAgeMs ? cached.left : null;
+    if (left != null) { applyCompassPickerQuota(left); return; }
+    const pending = showCompassPickerQuota._inflight;
+    if (pending?.deviceGuid === deviceGuid) { await pending.promise; return; }
+    const promise = (async () => {
       const response = await fetch('https://api.webbrain.one/usage', {
         headers: { 'X-WebBrain-Device-Id': deviceGuid, 'X-WebBrain-Client': 'extension' },
         cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000),
       });
       if (!response.ok) return;
-      const usage = await response.json();
-      const base = Number(usage.weekly_limit_usd) || Number(usage.base_weekly_allowance_usd) || 0;
-      const promoLeft = Math.max(0, Number(usage.promotional_balance_usd) || 0);
-      const promoSpent = Math.max(0, Number(usage.promotional_spent_usd) || 0);
-      const capacity = base + promoLeft + promoSpent;
-      if (!(capacity > 0)) return;
-      const baseSpent = Math.min(base, Math.max(0, (Number(usage.weekly_used_usd) || 0) - promoSpent));
-      left = Math.max(0, Math.min(100, Math.round(((base - baseSpent + promoLeft) / capacity) * 100)));
-      showCompassPickerQuota._cache = { deviceGuid, left, fetchedAt: Date.now() };
-    }
-    const meta = t('sp.providers.compass_left', { pct: left });
-    for (const id of ['webbrain_cloud', 'webbrain_cloud_max']) {
-      const option = Array.from(providerSelect.options).find(o => o.value === id);
-      if (option) option.textContent = `${providerPickerLabelById.get(id)} — ${meta}`;
-      const metaEl = providerPickerMenu?.querySelector(`.provider-picker-option[data-value="${id}"] .provider-picker-option-meta`);
-      if (metaEl) metaEl.textContent = meta;
+      const nextLeft = compassPickerQuotaFromUsage(await response.json());
+      if (nextLeft == null) return;
+      showCompassPickerQuota._cache = { deviceGuid, left: nextLeft, fetchedAt: Date.now() };
+      applyCompassPickerQuota(nextLeft);
+    })();
+    showCompassPickerQuota._inflight = { deviceGuid, promise };
+    try { await promise; } finally {
+      if (showCompassPickerQuota._inflight?.promise === promise) showCompassPickerQuota._inflight = null;
     }
   } catch { /* an unavailable report keeps the plain "No setup required" row */ }
+}
+
+// A 402 is authoritative for the free tier, so the list must not keep the
+// percentage it read before the run. The next open revalidates for the reset.
+function noteCompassPickerQuotaExhausted() {
+  applyCompassPickerQuota(0);
+  const cached = showCompassPickerQuota._cache;
+  if (cached) cached.fetchedAt = 0;
 }
 
 async function loadProviders() {
@@ -8763,7 +8794,8 @@ async function loadProviders() {
     cloudGroup.appendChild(cloudMaxOption);
     providerPickerLabelById.set('webbrain_cloud_max', cloudMaxLabel);
     appendProviderPickerOption('webbrain_cloud_max', cloudMaxLabel, t('sp.providers.no_setup'), 'webbrain_cloud');
-    void showCompassPickerQuota(res?.providers?.webbrain_cloud?.deviceGuid);
+    webbrainCloudDeviceGuid = String(res?.providers?.webbrain_cloud?.deviceGuid || '');
+    void showCompassPickerQuota(webbrainCloudDeviceGuid);
 
     const configuredEntries = Object.entries(res.providers)
       .filter(([id, config]) => !['webbrain_cloud', 'webbrain_cloud_max'].includes(id) && config?.configured === true);
@@ -13414,6 +13446,9 @@ function renderSubscribeError(textEl, content, resumeMode = '', quota = null, co
   }
   if (!metadata && parsed?.action === 'subscribe') metadata = { code: 'webbrain_cloud_free_tier_exceeded', subscribe_url: parsed.url, usage: {} };
   if (metadata?.code === 'webbrain_cloud_free_tier_exceeded' && typeof quotaController !== 'undefined') {
+    // Only a live 402 proves the allowance is spent now; a restored card may
+    // predate the weekly reset, so let its own fresh report decide.
+    if (quota) noteCompassPickerQuotaExhausted();
     let storedContext = {};
     try { storedContext = JSON.parse(textEl.dataset.quotaContext || '{}'); } catch {}
     return quotaController.mount(textEl, metadata, {

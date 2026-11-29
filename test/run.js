@@ -52079,6 +52079,57 @@ test('provider picker exposes both managed Compass tiers, configured providers, 
   }
 });
 
+test('Compass provider rows revalidate the weekly allowance instead of keeping a stale snapshot', async () => {
+  for (const [label, panelRel] of [
+    ['chrome', 'src/chrome/src/ui/sidepanel.js'],
+    ['firefox', 'src/firefox/src/ui/sidepanel.js'],
+  ]) {
+    const panel = fs.readFileSync(path.join(ROOT, panelRel), 'utf8');
+    const start = panel.indexOf('// Compass rows show the weekly cloud allowance left');
+    const end = panel.indexOf('\nasync function loadProviders(', start);
+    assert.ok(start >= 0 && end > start, `${label}: Compass picker quota helpers missing`);
+
+    const option = value => ({ value, textContent: '' });
+    const providerSelect = { options: [option('webbrain_cloud'), option('webbrain_cloud_max')] };
+    const metas = { webbrain_cloud: { textContent: '' }, webbrain_cloud_max: { textContent: '' } };
+    const usage = { weekly_limit_usd: 0.5, weekly_used_usd: 0.5, promotional_balance_usd: 0, promotional_spent_usd: 0 };
+    let fetches = 0;
+    const context = vm.createContext({
+      providerSelect,
+      providerPickerMenu: { querySelector: selector => metas[/data-value="([^"]+)"/.exec(selector)?.[1]] || null },
+      providerPickerLabelById: new Map([['webbrain_cloud', 'Compass Light'], ['webbrain_cloud_max', 'Compass']]),
+      t: (_key, params) => `${params.pct}% left this week`,
+      fetch: async () => { fetches += 1; return { ok: true, json: async () => ({ ...usage }) }; },
+      AbortSignal: { timeout: () => null },
+    });
+    vm.runInContext(`${panel.slice(start, end)}\nthis.quotaHelpers = { showCompassPickerQuota, noteCompassPickerQuotaExhausted };`, context);
+    const { showCompassPickerQuota, noteCompassPickerQuotaExhausted } = context.quotaHelpers;
+    const labels = () => providerSelect.options.map(o => o.textContent);
+    const menuMeta = () => [metas.webbrain_cloud.textContent, metas.webbrain_cloud_max.textContent];
+
+    await showCompassPickerQuota('device-1');
+    assert.deepEqual(labels(), ['Compass Light — 0% left this week', 'Compass — 0% left this week'], `${label}: a spent allowance should render 0%`);
+    assert.deepEqual(menuMeta(), ['0% left this week', '0% left this week'], `${label}: the open list should carry the same percentage`);
+
+    usage.weekly_used_usd = 0;
+    await showCompassPickerQuota('device-1');
+    assert.equal(fetches, 1, `${label}: the short-lived cache should avoid repeat reports`);
+    assert.deepEqual(labels(), ['Compass Light — 0% left this week', 'Compass — 0% left this week'], `${label}: cached rows should keep their snapshot until revalidation`);
+
+    await showCompassPickerQuota('device-1', { maxAgeMs: 0 });
+    assert.equal(fetches, 2, `${label}: opening the list should revalidate the allowance`);
+    assert.deepEqual(labels(), ['Compass Light — 100% left this week', 'Compass — 100% left this week'], `${label}: a revalidated row should show the fresh percentage`);
+
+    usage.weekly_used_usd = 0.5;
+    noteCompassPickerQuotaExhausted();
+    assert.deepEqual(labels(), ['Compass Light — 0% left this week', 'Compass — 0% left this week'], `${label}: a 402 should replace the stale percentage at once`);
+    assert.equal(fetches, 2, `${label}: showing the 402 must not wait on the network`);
+    await showCompassPickerQuota('device-1');
+    assert.equal(fetches, 3, `${label}: a 402 should invalidate the cached percentage`);
+    assert.deepEqual(labels(), ['Compass Light — 0% left this week', 'Compass — 0% left this week'], `${label}: the report after a 402 should confirm the exhausted allowance`);
+  }
+});
+
 test('settings provider save and test status updates are DOM-safe', () => {
   for (const [label, settingsRel, backgroundRel] of [
     ['chrome', 'src/chrome/src/ui/settings.js', 'src/chrome/src/background.js'],
