@@ -4,6 +4,10 @@ import { fetchWithTimeout } from './fetch-timeout.js';
 /**
  * AWS Bedrock provider (Converse API) with SigV4 signing.
  */
+// Claude models Bedrock lists for explicit prompt caching (prompt-caching
+// user guide, checked 2026-11-28).
+const BEDROCK_CACHE_MODEL = /claude-(?:opus-4-[5-8]|sonnet-4-6|haiku-4-5|opus-5|(?:opus|sonnet|haiku)-5-5|fable-5|mythos-5)(?![0-9])/i;
+
 export class AwsBedrockProvider extends BaseLLMProvider {
   get name() {
     return this.config.providerName || 'aws-bedrock';
@@ -165,6 +169,21 @@ export class AwsBedrockProvider extends BaseLLMProvider {
       },
       ...(toolConfig ? { toolConfig } : {}),
     };
+    return this._applyPromptCaching(payload);
+  }
+
+  /**
+   * Bedrock caches a Claude prefix only at an explicit cachePoint block, so
+   * without one every agent step pays the full input price for the tools and
+   * system prompt again. One cachePoint after the system text covers both.
+   * Limited to the Claude models Bedrock lists for explicit caching, since a
+   * request must only carry cache controls the model supports.
+   */
+  _applyPromptCaching(payload) {
+    if (!BEDROCK_CACHE_MODEL.test(String(this.modelId || ''))) return payload;
+    if (Array.isArray(payload.system) && payload.system.length) {
+      payload.system = [...payload.system, { cachePoint: { type: 'default' } }];
+    }
     return payload;
   }
 

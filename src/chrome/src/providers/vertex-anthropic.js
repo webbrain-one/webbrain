@@ -52,6 +52,10 @@ export class VertexAnthropicProvider extends AnthropicProvider {
     return `https://${endpointHost}/v1/projects/${encodeURIComponent(project)}/locations/${encodeURIComponent(location)}/publishers/anthropic/models/${encodeURIComponent(this.model)}:${action}`;
   }
 
+  _supportsPromptCaching() {
+    return true;
+  }
+
   _prepareRequestBody(body, options = {}, stream = false) {
     const prepared = super._prepareRequestBody(body, options, stream);
     const { model: _model, stream: _stream, ...payload } = prepared;

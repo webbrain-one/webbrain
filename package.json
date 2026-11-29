@@ -97,7 +97,7 @@
     "test:generative-media:extension": "node test/generative-media-extension.mjs",
     "test:feedback": "node --test test/feedback-traces.mjs",
     "test:browser-batch": "node --test test/browser-batch.mjs test/browser-batch-exposure.mjs test/browser-batch-runtime.mjs test/browser-batch-feedback.mjs && node --test test/llm/lib/score.test.mjs",
-    "test:anthropic": "node --test test/anthropic-native-tool-fallback.mjs",
+    "test:anthropic": "node --test test/anthropic-native-tool-fallback.mjs test/provider-prompt-caching.mjs",
     "test:coverage": "c8 --all --src src/chrome/src --src src/firefox/src --include src/chrome/src/** --include src/firefox/src/** --exclude **/ui/locales/** --reporter text-summary --reporter html --reporter json-summary --reports-dir ci/artifacts/coverage npm test",
     "test:quality:browser": "node test/quality/browser-live.mjs",
     "test:quality:watch": "node test/quality/watch-mv3.mjs",
