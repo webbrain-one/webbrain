@@ -139,13 +139,17 @@ export class AnthropicProvider extends BaseLLMProvider {
     }
   }
 
+  _shouldCacheSystemPrompt() {
+    return true;
+  }
+
   _applyPromptCaching(prepared) {
     if (!this._supportsPromptCaching()) return prepared;
     if (hasCacheMark(prepared)) return prepared;
     const mark = { type: 'ephemeral' };
 
-    if (this.name === 'anthropic-oauth') {
-      // Leave the subscription's system prompt exactly as it was.
+    if (!this._shouldCacheSystemPrompt()) {
+      // Leave the system prompt exactly as it was.
     } else if (typeof prepared.system === 'string' && prepared.system.trim()) {
       prepared.system = [{ type: 'text', text: prepared.system, cache_control: mark }];
     } else if (Array.isArray(prepared.system)) {
@@ -807,8 +811,10 @@ export class AnthropicOAuthProvider extends AnthropicProvider {
     return 'https://api.anthropic.com';
   }
 
-  _supportsPromptCaching() {
-    return true;
+  // The subscription's system prompt carries the preamble its gate checks,
+  // so it stays a plain string; the history breakpoint still caches it.
+  _shouldCacheSystemPrompt() {
+    return false;
   }
 
   _headers() {

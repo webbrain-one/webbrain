@@ -94,6 +94,26 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual(body.messages.at(-1).content.at(-1).cache_control, { type: 'ephemeral' });
   });
 
+  test(`${build}: chat() sends the marks after the configured body is merged, and keeps a configured ttl`, async () => {
+    const originalFetch = globalThis.fetch;
+    const bodies = [];
+    globalThis.fetch = async (_url, init) => {
+      bodies.push(JSON.parse(init.body));
+      return new Response(JSON.stringify({ content: [{ type: 'text', text: 'ok' }], usage: { input_tokens: 1, output_tokens: 1 } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+    try {
+      const provider = new AnthropicProvider({ model: 'claude-sonnet-4-6', apiKey: 'k' });
+      await provider.chat(history, { tools });
+      assert.deepEqual(bodies[0].system[0].cache_control, { type: 'ephemeral' });
+      assert.deepEqual(bodies[0].messages.at(-1).content.at(-1).cache_control, { type: 'ephemeral' });
+      await provider.chat(history, { tools, extraBody: { cache_control: { type: 'ephemeral', ttl: '1h' } } });
+      assert.deepEqual(bodies[1].cache_control, { type: 'ephemeral', ttl: '1h' });
+      assert.equal(countMarks(bodies[1]), 1);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
   test(`${build}: Vertex Claude carries the same marks`, () => {
     const provider = new VertexAnthropicProvider({ model: 'claude-sonnet-4-6', apiKey: 'k', project: 'my-project', location: 'us-east5' });
     const body = anthropicBody(provider);
@@ -105,8 +125,9 @@ for (const build of ['chrome', 'firefox']) {
     const make = (modelId) => new AwsBedrockProvider({ model: modelId, region: 'us-east-1', accessKeyId: 'a', secretAccessKey: 'b' });
     const payload = make('us.anthropic.claude-sonnet-4-6')._toBedrockPayload(history, { tools });
     assert.deepEqual(payload.system.at(-1), { cachePoint: { type: 'default' } });
-    assert.equal(JSON.stringify(payload.messages).includes('cachePoint'), false);
-    for (const id of ['anthropic.claude-opus-4-5-20251101-v1:0', 'anthropic.claude-haiku-4-5-20251001-v1:0', 'anthropic.claude-sonnet-5-5', 'global.anthropic.claude-opus-5']) {
+    assert.deepEqual(payload.messages.at(-1).content.at(-1), { cachePoint: { type: 'default' } });
+    assert.equal((JSON.stringify(payload).match(/cachePoint/g) || []).length, 2);
+    for (const id of ['anthropic.claude-opus-4-5-20251101-v1:0', 'anthropic.claude-haiku-4-5-20251001-v1:0', 'anthropic.claude-sonnet-5-5', 'global.anthropic.claude-opus-5', 'anthropic.claude-sonnet-5', 'us.anthropic.claude-sonnet-5-20260101-v1:0', 'anthropic.claude-haiku-5']) {
       assert.ok(JSON.stringify(make(id)._toBedrockPayload(history, { tools })).includes('cachePoint'), id);
     }
     for (const id of ['anthropic.claude-sonnet-4-20250514-v1:0', 'anthropic.claude-3-7-sonnet-20250219-v1:0', 'anthropic.claude-opus-4-1-20250805-v1:0', 'meta.llama3-70b-instruct-v1:0', 'arn:aws:bedrock:us-east-1:123456789012:application-inference-profile/abc']) {

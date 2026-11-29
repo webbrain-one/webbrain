@@ -7,7 +7,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [Unreleased]
 
 ### Fixed
-- Anthropic, Claude subscription and Vertex Claude requests carry prompt-cache breakpoints (end of the system prompt and end of the history), so an agent run reads its repeated prefix at the cache price instead of the full input price. Bedrock adds a system `cachePoint` for the Claude models it lists for explicit caching. Anthropic-compatible servers on a custom base URL are not changed, and a configured request body that already places `cache_control` is kept as is. Chrome and Firefox.
+- Anthropic, Claude subscription and Vertex Claude requests carry prompt-cache breakpoints (end of the system prompt and end of the history), so an agent run reads its repeated prefix at the cache price instead of the full input price. Bedrock adds `cachePoint` blocks after the system prompt and at the end of the history for the Claude models it lists for explicit caching. Anthropic-compatible servers on a custom base URL are not changed, and a configured request body that already places `cache_control` is kept as is. Chrome and Firefox.
 
 ## [49.3.0] - 2026-11-29
 
