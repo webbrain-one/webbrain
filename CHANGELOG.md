@@ -6,6 +6,33 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [49.3.0] - 2026-11-29
+
+### Added
+- Settings → Models → LLM gains **Private** and **Uncensored** filters alongside Local, Cloud and Router. Private covers on-device runtimes, hardware-attested TEEs and endpoints that promise no data retention; Uncensored covers abliterated and low-refusal models. A provider can sit in more than one group, so `nearai` appears under Router, Private and Uncensored. Chrome and Firefox.
+- 26 new provider cards: **Onomeo** (vision, eight images per request), **TeamoRouter** (1,000,000-token context), **Strata (Local)**, **Maple Proxy**, and 22 opt-in providers from the Private and Uncensored groups: Bitcoin.com AI, Dagon Inference, Experiential Labs, Heabsy, Lebrel, Lutheos, Lyber, MartLLM, Nodecode, OpenUncensored, Phala Private Inference, RedPill, Refuseless, RouterHub, Silk Compute, UncensoredAI, UncensoredLabs, UncensoredLLM.ai, Unlid, Unquant AI, Unrestrictable and unrestricted.sh. Settings → Models → LLM now lists 151 built-in providers on Chromium and 150 on Firefox. Chrome and Firefox.
+- Settings → Integrations → Bridge has client presets for Cloud, MCP, LM Studio, OpenCode, DeepSeek Harness, Claude Code, Cursor and Custom. Each shows the install command, the pairing-key command and the tool to check the connection, with copy buttons; the chosen client stays selected. Chrome and Firefox.
+- A local DeepSeek Harness plugin pairs with the bridge and adds six browser tools: `mcp__webbrain__webbrain_connection`, `mcp__webbrain__webbrain_run`, `mcp__webbrain__webbrain_extract`, `mcp__webbrain__webbrain_status`, `mcp__webbrain__webbrain_respond` and `mcp__webbrain__webbrain_abort`. Installation notes are in both READMEs and the bridge docs.
+- Omarchy gets a native WebBrain panel, an installer and launcher CLI, and MCP pairing, with setup docs on the website.
+- The website chat widget (embed 1.0.4) shows "This site's owner can review saved chats" when the site saves transcripts, and attaches a chat id and turn id to each saved question. Site owners can also hide the floating launcher.
+
+### Changed
+- WebBrain Companion download links point to 0.2.1, which runs Bonsai 2.5 27B. The extension keeps an existing local model choice, upgrades the old `bonsai-2-27b` ID to `bonsai-2.5-27b` when available and stops listing the old ID alongside the new one. Chrome and Firefox.
+- The homepage adds Google Workspace and MCP logos, a Scott DeVaney testimonial and refreshed browser demo panels. The openfal post is now a product introduction, and Research links to openfal with a refreshed SafeSocial visual. The Firefox minimum is listed as version 140+.
+- Docs now spell out where Profile Auto-fill text is stored and which provider receives it, and explain how to install the DeepSeek Harness bundle through Desktop Add.
+- Murshid's header drops the Browser, The way, Companion and Get it links.
+
+### Fixed
+- A permission card waiting for an answer stays on the side panel when provider settings reload during a run, including when the live prompt stops projecting after a provider identity change. Upload approval cards keep their data. Chrome and Firefox.
+- TeamoRouter's context window matches its documented 1,000,000 tokens. Chrome and Firefox.
+- The bundled Transformers and ONNX runtime loads from files inside the extension instead of a CDN, so the local inference runtime works offline. Chrome and Firefox.
+- The bridge's copy buttons keep showing "Copied" when clicked repeatedly. Chrome and Firefox.
+- LM Studio's tool schemas use Zod v3, matching what `tool()` wraps in that runtime. The bridge guidance no longer says Firefox cannot host it.
+- Website previews stop after a repeated page read and answer from the result instead of running every scheduled step and printing "Completed all scheduled inspection steps for this turn."
+
+### Removed
+- The **Toggle Dark Mode** action in Google Docs suggested actions, along with its section in the Google Workspace guide. Chrome and Firefox.
+
 ## [49.2.0] - 2026-11-21
 
 ### Added

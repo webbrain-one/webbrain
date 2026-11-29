@@ -874,6 +874,8 @@ export default {
   "st.providers.filter.local": "מְקוֹמִי",
   "st.providers.filter.cloud": "עָנָן",
   "st.providers.filter.router": "נתב",
+  "st.providers.filter.private": "פרטי",
+  "st.providers.filter.uncensored": "ללא צנזורה",
   "st.providers.filter.empty": "אין ספקים בקטגוריה זו. העבר את המסנן ל\"הכל\" כדי לראות הכל.",
   "st.providers.search.placeholder": "ספקי חיפוש",
   "st.providers.search.empty": "אין ספקים שתואמים לחיפוש ולמסנן אלה.",
