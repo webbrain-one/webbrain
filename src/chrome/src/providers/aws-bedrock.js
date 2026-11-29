@@ -7,9 +7,9 @@ import { fetchWithFallback } from './fetch-with-fallback.js';
  * Implements SigV4 signing in-browser. This is intentionally dependency-free.
  * Credentials are provided by the user via extension settings.
  */
-// Claude models Bedrock lists for explicit prompt caching (prompt-caching
-// user guide, checked 2026-11-28).
-const BEDROCK_CACHE_MODEL = /claude-(?:opus-4-[5-8]|sonnet-4-6|haiku-4-5|(?:opus|sonnet|haiku|fable|mythos)-5)(?![0-9])/i;
+// Explicit prompt caching per AWS's guide and the Sonnet 4.5 model card.
+// Accept model IDs and geographic/global inference IDs, not profile ARNs.
+const BEDROCK_CACHE_MODEL = /^(?:(?:[a-z]{2}|global)\.)?anthropic\.claude-(?:opus-4-[5-8]|sonnet-4-[56]|haiku-4-5|(?:opus|sonnet)-5(?:-5)?|haiku-5-5|(?:fable|mythos)-5(?:-[12])?)(?:-\d{8})?(?:-v\d+:\d+)?$/i;
 
 export class AwsBedrockProvider extends BaseLLMProvider {
   get name() {
