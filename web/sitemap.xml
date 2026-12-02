@@ -574,6 +574,578 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/"/>
   </url>
   <url>
+    <loc>https://webbrain.one/desktop/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/th/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/ms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/tl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/he/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/bn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/fa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/nl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/desktop/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/desktop/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/desktop/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/desktop/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/desktop/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/desktop/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/desktop/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/desktop/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/desktop/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/desktop/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/desktop/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/desktop/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/desktop/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/desktop/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/desktop/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/desktop/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/desktop/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/desktop/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/desktop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/desktop/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/desktop/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/desktop/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/desktop/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/desktop/"/>
+  </url>
+  <url>
     <loc>https://webbrain.one/websites/</loc>
   </url>
   <url>
