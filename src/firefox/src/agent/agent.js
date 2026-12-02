@@ -2405,6 +2405,10 @@ export class Agent extends LoopDetector {
         detectedSubmit.publicationResourceUrls,
         beforeUrl,
       );
+      // Absence proves nothing about a page this baseline never scanned. Which
+      // page it scanned is therefore part of the baseline itself.
+      workflowBinding.preDispatchPublishedResourceBaselineUrl = beforeUrl || '';
+      workflowBinding.preDispatchPublishedResourceBaselineComplete = detectedSubmit?.publicationResourceUrlsComplete === true;
     }
     if (
       workflowBinding?.verificationKind === 'published_resource'
@@ -2462,6 +2466,9 @@ export class Agent extends LoopDetector {
       actionRef: name !== 'iframe_click' && /^ref_\d+$/.test(String(args?.ref_id || '')) ? args.ref_id : '',
       actionSequence: Number(this.completionInvariants.get(tabId)?.lastAction?.sequence || 0),
       submitLike: true,
+      // This receipt's own clock: a saved resource dated before it cannot be
+      // the resource this dispatch created.
+      dispatchedAt: Date.now(),
       // A search or an in-form toggle reaches here too; it commits nothing.
       ...(this._nonCommittingSubmission(detectedSubmit) ? { nonCommitting: true } : {}),
       semanticCommit: semanticCommit ? {
@@ -5095,6 +5102,54 @@ export class Agent extends LoopDetector {
     return false;
   }
 
+  // The account's own profile feed holds posts this run never saw, so "it was
+  // not in the baseline" only means "it is new" when that baseline scanned the
+  // same feed. Otherwise the card has to date itself: the page's relative label
+  // ("now", "12m") is measured against the interval since this dispatch, and an
+  // absolute instant has to fall after it. A small allowance covers the two
+  // clocks; a card the page cannot date gets none.
+  _workflowSocialPublicationProfileFeedFreshness(submit, record, baselineScansFeed = false) {
+    const dispatchedAt = Number(submit?.dispatchedAt || 0);
+    if (!Number.isFinite(dispatchedAt) || dispatchedAt <= 0) return false;
+    const observedAt = Number(record?.publishedAt?.ms || 0);
+    if (Number.isFinite(observedAt) && observedAt > 0) {
+      return observedAt >= dispatchedAt - 120000 && observedAt <= Date.now() + 120000;
+    }
+    const ageMs = this._workflowSocialPublicationRelativeAgeMs(record?.publishedAt?.label);
+    if (ageMs === null) return baselineScansFeed === true;
+    return ageMs <= Math.max(0, Date.now() - dispatchedAt) + 120000;
+  }
+
+  // The card's rendered age as milliseconds. Only a whole relative label counts:
+  // "8:11 PM", "Nov 12" or nothing at all carries no evidence of newness.
+  _workflowSocialPublicationRelativeAgeMs(value) {
+    const text = String(value || '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!text) return null;
+    if (/^(?:now|just now|right now|刚刚|刚才)$/.test(text)) return 0;
+    const relative = /^(?:(\d+(?:\.\d+)?)\s*)?(s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days)\b(?:\s*ago)?$/.exec(text)
+      || /^(\d+(?:\.\d+)?)\s*(秒|秒钟|分钟|分|小时|天)前$/.exec(text);
+    if (!relative) return null;
+    const perUnit = { s: 1000, sec: 1000, secs: 1000, second: 1000, seconds: 1000, m: 60000, min: 60000,
+      mins: 60000, minute: 60000, minutes: 60000, h: 3600000, hr: 3600000, hrs: 3600000, hour: 3600000,
+      hours: 3600000, d: 86400000, day: 86400000, days: 86400000, 秒: 1000, 秒钟: 1000, 分: 60000,
+      分钟: 60000, 小时: 3600000, 天: 86400000 }[relative[2]];
+    const amount = Number(relative[1] ?? 1);
+    return Number.isFinite(amount) && Number.isFinite(perUnit) ? amount * perUnit : null;
+  }
+
+  // A baseline captured on the intended account's own feed is itself dispatch-
+  // bound evidence: that feed showed this card's absence seconds before the
+  // dispatch, on the page the new card is now read from.
+  _workflowSocialPublicationPreDispatchProfileBaseline(siteWorkflow, binding, submit) {
+    if (!Array.isArray(binding?.preDispatchPublishedResourceIdentities)
+        || binding.preDispatchPublishedResourceBaselineComplete !== true) return false;
+    return this._workflowSocialPublicationProfileMatchesUrl(
+      siteWorkflow,
+      binding,
+      binding.preDispatchPublishedResourceBaselineUrl || submit?.originatingUrl || '',
+    );
+  }
+
   // Bluesky names one account either by handle or by DID, so a permalink and a
   // profile link can identify the same account without matching as strings.
   // The card that shows the published post is the only page evidence that ties
@@ -5380,6 +5435,7 @@ export class Agent extends LoopDetector {
         pageState?.workflowPageText,
       ], pageUrl);
       let sameRoutePublicationVerified = false;
+      let profileFeedCannotDateItsPost = false;
       const sameRouteAdapter = siteWorkflow.adapterName === 'linkedin'
         || siteWorkflow.adapterName === 'twitter'
         || siteWorkflow.adapterName === 'bluesky';
@@ -5395,6 +5451,14 @@ export class Agent extends LoopDetector {
       const openedProfileAfterDispatch = !!submitOrigin
         && submit?.postDispatchMutation !== true
         && this._workflowSocialPublicationProfileMatchesUrl(siteWorkflow, binding, pageUrl);
+      const profileBaselineScansThisFeed = this._workflowSocialPublicationPreDispatchProfileBaseline(
+        siteWorkflow,
+        binding,
+        submit,
+      );
+      const recordsByIdentity = new Map((Array.isArray(pageState?.workflowResourceRecords)
+        ? pageState.workflowResourceRecords
+        : []).map(record => [this._workflowPublishedResourceIdentity(siteWorkflow, record?.url), record]));
       const preDispatchIdentities = Array.isArray(binding.preDispatchPublishedResourceIdentities)
         ? binding.preDispatchPublishedResourceIdentities
         : [];
@@ -5421,7 +5485,7 @@ export class Agent extends LoopDetector {
         // unverifiable and invite a duplicate publication. Bind on the payload
         // instead: exactly one new permalink must carry the reviewed body on
         // the intended account. Two matches stay ambiguous and fail closed.
-        const matchingCandidates = newlyObserved.slice(0, 12)
+        const payloadCandidates = newlyObserved.slice(0, 12)
           .map(identity => ({ ...binding, publishedResourceIdentity: identity }))
           .filter(candidate => this._workflowPublishedResourcePayloadMatch(
             candidate,
@@ -5430,6 +5494,18 @@ export class Agent extends LoopDetector {
             pageUrl,
             submit,
           ));
+        // A profile feed is not the composer's document: it still lists posts
+        // this dispatch never created. Only one dated after the dispatch can
+        // bind, unless the pre-dispatch baseline already scanned this feed.
+        const matchingCandidates = openedProfileAfterDispatch
+          ? payloadCandidates.filter(candidate => this._workflowSocialPublicationProfileFeedFreshness(
+            submit,
+            recordsByIdentity.get(candidate.publishedResourceIdentity),
+            profileBaselineScansThisFeed,
+          ))
+          : payloadCandidates;
+        profileFeedCannotDateItsPost = openedProfileAfterDispatch
+          && payloadCandidates.length > 0 && matchingCandidates.length === 0;
         const candidateBinding = matchingCandidates.length === 1 ? matchingCandidates[0] : null;
         const candidatePayloadMatches = !!candidateBinding;
         if (candidatePayloadMatches
@@ -5465,6 +5541,7 @@ export class Agent extends LoopDetector {
         && (submissionEvidence?.verifiedFinalSubmit === true || sameRoutePublicationVerified || persistedSameRouteVerified);
       source = 'dispatch_bound_published_resource';
       if (!verified) {
+        if (profileFeedCannotDateItsPost) return failPublication('profile_feed_resource_not_fresh');
         if (!binding.publishedResourceIdentity) return failPublication('saved_resource_not_bound');
         if (!observedResourceIdentities.includes(binding.publishedResourceIdentity)) return failPublication('saved_resource_mismatch');
         if (binding.metadataRequirementsIncomplete === true
@@ -5512,6 +5589,8 @@ export class Agent extends LoopDetector {
       workflow_changed: 'The current page belongs to a different workflow.',
       task_binding_changed: 'The publication record belongs to a different task.',
       saved_resource_not_bound: 'The dispatch has no bound saved resource identity.',
+      profile_feed_resource_not_fresh: 'The matching card on the account profile feed carries no creation time after this dispatch, '
+        + 'so it cannot be told from an older post on that feed. Open the post at its own permalink and read it there.',
       saved_resource_mismatch: 'The observed resource differs from the resource bound to the dispatch.',
       payload_requirements_unresolved: 'The requested publication fields were not successfully resolved.',
       release_review_unavailable: 'The complete native release fields could not be captured before publication.',
@@ -45874,6 +45953,45 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                     ? authoredNodes.map(node => String(node.innerText ?? node.textContent ?? '')).join('\\n').replace(/\\r\\n?/g, '\\n')
                     : '';
                   const bodyText = rawBodyText.length <= 25000 ? rawBodyText : '';
+                  // When this card says its own post was created: a machine-
+                  // readable instant wins, otherwise the relative label the page
+                  // renders ("now", "12m", "3 hours ago"). The authored body is
+                  // excluded, so post text is never read as the post's timestamp.
+                  const authoredExcluded = node => authoredNodes.some(entry => entry === node || entry.contains?.(node));
+                  const publishedAt = (() => {
+                    const isoAt = value => {
+                      const stamp = String(value || '').trim();
+                      if (!/^\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}/.test(stamp)) return 0;
+                      const parsed = Date.parse(stamp);
+                      return Number.isFinite(parsed) ? parsed : 0;
+                    };
+                    const relativeLabel = /^(?:now|just now|right now|\\d{1,4}\\s*(?:s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days)\\.?\\s*(?:ago)?|\\d{1,4}\\s*(?:秒|秒钟|分钟|小时|天)前|刚刚|刚才)$/i;
+                    const dated = [...(best.matches?.('time[datetime],time[title],time[aria-label],abbr[title]') ? [best] : []),
+                      ...Array.from(best.querySelectorAll?.('time[datetime],time[title],time[aria-label],abbr[title],[data-testid="feed-item-published-at"]') || [])]
+                      .filter(node => !isEmbedded(node) && !authoredExcluded(node) && visible(node));
+                    const stamps = [];
+                    const labels = [];
+                    let ms = 0;
+                    for (const node of dated.slice(0, 10)) {
+                      ms = ms || isoAt(node.getAttribute('datetime')) || isoAt(node.getAttribute('title')) || isoAt(node.getAttribute('aria-label'));
+                      const label = String(node.innerText || node.textContent || node.getAttribute('title') || node.getAttribute('aria-label') || '')
+                        .replace(/\\s+/g, ' ').trim();
+                      if (label && label.length <= 40) stamps.push(label);
+                    }
+                    if (!ms) {
+                      for (const anchor of Array.from(best.querySelectorAll?.('a[href]') || []).filter(node => !isEmbedded(node)).slice(0, 60)) {
+                        const stamp = /\\/time\\/(\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z?)/.exec(String(anchor.getAttribute('href') || anchor.href || ''));
+                        ms = stamp ? isoAt(stamp[1]) : 0;
+                        if (ms) break;
+                      }
+                    }
+                    for (const node of Array.from(best.querySelectorAll?.('time,abbr,span,div,a,p') || []).slice(0, 120)) {
+                      if (isEmbedded(node) || authoredExcluded(node) || node.children?.length || !visible(node)) continue;
+                      const label = String(node.innerText || node.textContent || '').replace(/\\s+/g, ' ').trim();
+                      if (label && label.length <= 40 && relativeLabel.test(label)) labels.push(label);
+                    }
+                    return { ms, label: labels[0] || stamps[0] || '' };
+                  })();
                   const recordLinks = [
                     ...(best.matches?.('a[href]') ? [best] : []),
                     ...Array.from(best.querySelectorAll?.('a[href]') || []),
@@ -45997,6 +46115,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                       contextUrls: Array.from(new Set((record?.excluded || []).filter(node => !node.matches?.('[data-testid="replyToPost"]') && !node.closest?.('[data-testid="replyToPost"]')).flatMap(node => Array.from(node.querySelectorAll?.('a[href]') || []))
                         .map(a => a.href).filter(href => publicationResourceIdentity(href)))),
                       attachments: attachments.length ? attachments : (prior?.attachments || []),
+                      publishedAt: (publishedAt.ms || publishedAt.label)
+                        ? publishedAt : (prior?.publishedAt || publishedAt),
                     });
                   }
                 }

@@ -672,7 +672,7 @@ try {
           agent._recordCompletionToolResult(tab, 'read_page', {}, { success: true, url: page.url(), content: 'Observed profile feed.' });
           const terminal = agent._workflowTerminalEvidenceFromDone(tab, state, page.url(), agent._completionSubmissionEvidence(tab, state, page.url()));
           if (terminal) guard.workflowTerminalEvidence = terminal;
-          return { state, terminal, missing: agent._missingSocialPublishTargets(guard) };
+          return { state, terminal, guard, missing: agent._missingSocialPublishTargets(guard) };
         };
         const profileFeedHtml = `<main><div data-testid="feedItem-by-alice.bsky.social"><div><a href="/profile/alice.bsky.social"><div>Alice</div><div>@alice.bsky.social</div></a> · <a href="/profile/alice.bsky.social/post/3newprofile1">now</a></div><div data-word-wrap="1" dir="auto" style="white-space:pre-wrap" id="detail-body">${bodyHtml}</div></div></main>`;
         result = await verifyProfile(profileUrl, profileFeedHtml);
@@ -687,6 +687,30 @@ try {
         result = await verifyProfile(wrongProfileUrl, profileFeedHtml);
         assert.equal(result.terminal, null, `${build}: wrong profile URL fails closed even with matching feed card`);
         assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        // The profile feed keeps listing posts this dispatch never created. One
+        // that matches the reviewed body but is dated before the dispatch, or
+        // carries no creation time at all, must not certify the publication.
+        const olderHtml = profileFeedHtml.replace('post/3newprofile1">now</a>', 'post/3newprofile1">3d</a>');
+        result = await verifyProfile(profileUrl, olderHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '3d');
+        assert.equal(result.terminal, null, `${build}: an older matching profile post is not this dispatch's post`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        result = await verifyProfile(profileUrl, profileFeedHtml.replace('post/3newprofile1">now</a>', 'post/3newprofile1"></a>'));
+        assert.equal(result.terminal, null, `${build}: an undated profile card fails closed`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        const renderedHtml = profileFeedHtml.replace(
+          '<a href="/profile/alice.bsky.social/post/3newprofile1">now</a>',
+          '<a href="/profile/alice.bsky.social/post/3newprofile1" title="8:11 PM · 12 Nov 2026"><span>2m</span></a>',
+        );
+        result = await verifyProfile(profileUrl, renderedHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '2m');
+        assert(result.terminal, `${build}: the app's own timestamp link still completes verification`);
+        assert.deepEqual(result.missing, []); checked++;
       }
       // Link thumbnails have no dedicated container on Bluesky. Check the
       // same media in the real composer and published-resource probes, then

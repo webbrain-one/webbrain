@@ -1431,6 +1431,12 @@ for (const browser of ['chrome', 'firefox']) {
     postDispatchAction = ['navigate', { url: targetUrl }, { success: true, url: targetUrl }],
     records = [{ url: postUrl, text: 'Hello', bodyText: 'Hello', bodyTextComplete: true, attachmentsComplete: true, attachments: [], contextUrls: [] }],
   } = {}) {
+    // A profile feed card is only new when the page dates it after the dispatch,
+    // so the feed fixtures carry the label a fresh card renders. A fixture that
+    // means an undated card says so with publishedAt: null.
+    const resourceRecords = records.map(record => record.publishedAt === undefined
+      ? { ...record, publishedAt: { ms: Date.now(), label: 'now' } }
+      : record);
     const fixture = setup(request, raw);
     const { agent, tabId, provider, detected } = fixture;
     detected.url = originUrl;
@@ -1451,7 +1457,7 @@ for (const browser of ['chrome', 'firefox']) {
     }
     agent._recordCompletionToolResult(tabId, 'read_page', {}, { success: true, url: targetUrl, content: 'Profile feed.' });
     const submit = agent._completionSubmitStates.get(tabId);
-    const page = { workflowResourceUrls: records.map(r => r.url), workflowResourceRecords: records };
+    const page = { workflowResourceUrls: resourceRecords.map(r => r.url), workflowResourceRecords: resourceRecords };
     const terminal = (state = page, attempt = submit, url = targetUrl) =>
       agent._workflowTerminalEvidenceFromDone(tabId, state, url, { submit: attempt, verifiedFinalSubmit: false, relevantForms: 0 });
     return { ...fixture, targetUrl, postUrl, submit, page, terminal };
@@ -1499,6 +1505,54 @@ for (const browser of ['chrome', 'firefox']) {
     f.guard.workflowTerminalEvidence = evidence;
     assert.deepEqual(f.agent._missingSocialPublishTargets(f.guard), []);
     assert.equal(f.guard.socialPublication.outcomes.p1.status, 'verified');
+  });
+
+  test(`${browser}: a profile feed post older than the dispatch never certifies it`, async () => {
+    for (const publishedAt of [{ label: '2h' }, { label: 'Nov 12' }, { ms: Date.now() - 3 * 3600_000 }]) {
+      const f = await profileVerificationFixture({
+        platform: 'twitter',
+        postUrl: 'https://x.com/alice/status/20',
+        records: [{ url: 'https://x.com/alice/status/20', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+          attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt }],
+      });
+      assert.equal(f.terminal(), null, JSON.stringify(publishedAt));
+      assert.equal(f.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh', JSON.stringify(publishedAt));
+      assert.deepEqual(f.agent._missingSocialPublishTargets(f.guard), ['twitter']);
+    }
+
+    const undated = await profileVerificationFixture({
+      platform: 'bluesky',
+      postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3undated',
+      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3undated', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+        attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt: null }],
+    });
+    assert.equal(undated.terminal(), null, 'a card the feed does not date is not this dispatch post');
+    assert.equal(undated.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+
+    const sameFeedBaseline = await profileVerificationFixture({
+      platform: 'bluesky',
+      originUrl: 'https://bsky.app/profile/alice.bsky.social',
+      targetUrl: 'https://bsky.app/profile/alice.bsky.social',
+      baselineUrls: ['https://bsky.app/profile/alice.bsky.social/post/3older'],
+      postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3undated',
+      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3undated', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+        attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt: null }],
+    });
+    assert.equal(sameFeedBaseline.terminal()?.source, 'dispatch_bound_published_resource',
+      'a baseline that already scanned this feed dates the absence it observed');
+
+    const truncatedBaseline = await profileVerificationFixture({
+      platform: 'bluesky',
+      originUrl: 'https://bsky.app/profile/alice.bsky.social',
+      targetUrl: 'https://bsky.app/profile/alice.bsky.social',
+      baselineUrls: ['https://bsky.app/profile/alice.bsky.social/post/3older'],
+      postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3undated',
+      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3undated', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+        attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt: null }],
+    });
+    truncatedBaseline.detected.publicationResourceUrlsComplete = false;
+    truncatedBaseline.submit.workflowBinding.preDispatchPublishedResourceBaselineComplete = false;
+    assert.equal(truncatedBaseline.terminal(), null, 'a baseline that could not list the whole feed proves nothing undated');
   });
 
   test(`${browser}: profile verification fails closed on wrong account, non-profile routes, post-dispatch mutations, duplicates and bad payloads`, async () => {
@@ -1896,7 +1950,7 @@ test('Chrome and Firefox share the contract runtime and composer extraction', as
   assert.equal(fs.readFileSync('src/chrome/src/agent/social-publish-contract.js','utf8'),fs.readFileSync('src/firefox/src/agent/social-publish-contract.js','utf8'));
   const {Agent:Chrome}=await import('../src/chrome/src/agent/agent.js');
   const {Agent:Firefox}=await import('../src/firefox/src/agent/agent.js');
-  const methods=Object.getOwnPropertyNames(Chrome.prototype).filter(name=>/^_(?:socialPublication|ensureSocialPublication|socialPublishedContract|socialSnapshot|adoptLiveSocial|missingSocial|recordSocialPublish|recordSocialPublication|prepareClickCoordinates|workflowSocialPublicationProfileMatchesUrl)/.test(name));
+  const methods=Object.getOwnPropertyNames(Chrome.prototype).filter(name=>/^_(?:socialPublication|ensureSocialPublication|socialPublishedContract|socialSnapshot|adoptLiveSocial|missingSocial|recordSocialPublish|recordSocialPublication|prepareClickCoordinates|workflowSocialPublication)/.test(name));
   for(const name of methods) assert.equal(Chrome.prototype[name].toString()===Firefox.prototype[name].toString(),true,name);
   const composer=Agent=>{
     const source=Agent._submitActionProbe.toString();
