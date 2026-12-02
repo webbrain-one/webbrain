@@ -242,7 +242,7 @@
   "mcp.prompt": "https://webbrain.one/docs/mcp/ adresini oku ve WebBrain MCP sunucusunu benim için kur.",
   "mcp.copy": "Kopyala",
   "mcp.copied": "Kopyalandı",
-  "mcp.step2_title": "Sonra tarayıcı işini isteyin",
+  "mcp.step2_title": "Sonra herhangi bir tarayıcı işini isteyin",
   "mcp.step2_body": "Ajanınız işi, zaten oturum açtığınız tarayıcıdaki WebBrain’e devreder. WebBrain önemli eylemlerden önce yine sorar.",
   "mcp.example": "WebBrain ile tarayıcımda açık olan CI panosunu özetle.",
   "mcp.requirements": "WebBrain yüklü Chrome, Edge, Brave, Opera veya Vivaldi ve aynı bilgisayarda Node.js 20+ gerekir.",

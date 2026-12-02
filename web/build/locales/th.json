@@ -242,7 +242,7 @@
   "mcp.prompt": "อ่าน https://webbrain.one/docs/mcp/ แล้วตั้งค่าเซิร์ฟเวอร์ WebBrain MCP ให้ฉัน",
   "mcp.copy": "คัดลอก",
   "mcp.copied": "คัดลอกแล้ว",
-  "mcp.step2_title": "จากนั้นสั่งงานในเบราว์เซอร์",
+  "mcp.step2_title": "จากนั้นสั่งงานอะไรก็ได้ในเบราว์เซอร์",
   "mcp.step2_body": "เอเจนต์จะส่งงานให้ WebBrain ในเบราว์เซอร์ที่คุณลงชื่อเข้าใช้อยู่แล้ว WebBrain ยังคงถามก่อนทำสิ่งที่สำคัญ",
   "mcp.example": "ใช้ WebBrain สรุปแดชบอร์ด CI ที่เปิดอยู่ในเบราว์เซอร์ของฉัน",
   "mcp.requirements": "ต้องใช้ Chrome, Edge, Brave, Opera หรือ Vivaldi ที่ติดตั้ง WebBrain และ Node.js 20 ขึ้นไปในเครื่องเดียวกัน",

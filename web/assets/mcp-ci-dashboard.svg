@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="360" viewBox="0 0 580 360" role="img" aria-labelledby="mcd-title mcd-desc">
+  <title id="mcd-title">A CI dashboard with four pipeline runs</title>
+  <desc id="mcd-desc">Build dashboard with summary tiles and a run list: three passing runs and one failing deploy run, with branch names, commit hashes, step bars and durations.</desc>
+  <defs>
+    <style>
+      .s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .h1 { font-size: 16px; font-weight: 600; fill: #0f172a; }
+      .sub { font-size: 11px; fill: #64748b; }
+      .chip { font-size: 10.5px; font-weight: 600; fill: #475569; }
+      .stat-l { font-size: 9.5px; letter-spacing: .07em; fill: #64748b; }
+      .stat-v { font-size: 18px; font-weight: 600; fill: #0f172a; }
+      .name { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+      .meta { font-size: 10.5px; fill: #64748b; }
+      .dur { font-size: 10.5px; fill: #475569; }
+      .pass { fill: #15803d; }
+      .fail { fill: #b91c1c; }
+    </style>
+  </defs>
+
+  <rect width="580" height="360" fill="#f7f8fa" />
+
+  <!-- header -->
+  <text class="s h1" x="24" y="36">Pipelines</text>
+  <text class="s sub" x="24" y="52">main · last 24 hours</text>
+  <rect x="350" y="22" width="56" height="20" rx="10" fill="#e8eaef" />
+  <text class="s chip" x="378" y="36" text-anchor="middle">All 12</text>
+  <rect x="414" y="22" width="64" height="20" rx="10" fill="#dcfce7" />
+  <text class="s chip" x="446" y="36" text-anchor="middle" fill="#15803d">Passing 3</text>
+  <rect x="486" y="22" width="70" height="20" rx="10" fill="#fee2e2" />
+  <text class="s chip" x="521" y="36" text-anchor="middle" fill="#b91c1c">Failed 1</text>
+  <line x1="24" y1="62" x2="556" y2="62" stroke="#e2e8f0" stroke-width="1" />
+
+  <!-- summary tiles -->
+  <rect x="24" y="74" width="169" height="50" rx="9" fill="#ffffff" stroke="#e2e8f0" />
+  <text class="s stat-l" x="38" y="93">PASSING</text>
+  <text class="s stat-v pass" x="38" y="115">3</text>
+  <circle cx="176" cy="98" r="4" fill="#22c55e" />
+
+  <rect x="205" y="74" width="169" height="50" rx="9" fill="#ffffff" stroke="#e2e8f0" />
+  <text class="s stat-l" x="219" y="93">FAILED</text>
+  <text class="s stat-v fail" x="219" y="115">1</text>
+  <circle cx="357" cy="98" r="4" fill="#ef4444" />
+
+  <rect x="387" y="74" width="169" height="50" rx="9" fill="#ffffff" stroke="#e2e8f0" />
+  <text class="s stat-l" x="401" y="93">MEDIAN DURATION</text>
+  <text class="s stat-v" x="401" y="115">1m 19s</text>
+
+  <!-- run list -->
+  <rect x="24" y="134" width="532" height="210" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+
+  <circle cx="42" cy="168" r="4.5" fill="#22c55e" />
+  <text class="s name" x="58" y="165">unit + integration tests</text>
+  <text class="mo meta" x="58" y="181">main · a91f2c4 · 12m ago</text>
+  <rect x="366" y="161" width="26" height="6" rx="3" fill="#bbf7d0" />
+  <rect x="396" y="161" width="26" height="6" rx="3" fill="#bbf7d0" />
+  <rect x="426" y="161" width="26" height="6" rx="3" fill="#bbf7d0" />
+  <rect x="456" y="161" width="26" height="6" rx="3" fill="#bbf7d0" />
+  <text class="mo dur" x="544" y="170" text-anchor="end">2m 14s</text>
+  <line x1="36" y1="191" x2="544" y2="191" stroke="#eef1f5" stroke-width="1" />
+
+  <circle cx="42" cy="214" r="4.5" fill="#22c55e" />
+  <text class="s name" x="58" y="211">lint + typecheck</text>
+  <text class="mo meta" x="58" y="227">main · a91f2c4 · 12m ago</text>
+  <rect x="396" y="207" width="26" height="6" rx="3" fill="#bbf7d0" />
+  <rect x="426" y="207" width="26" height="6" rx="3" fill="#bbf7d0" />
+  <rect x="456" y="207" width="26" height="6" rx="3" fill="#bbf7d0" />
+  <text class="mo dur" x="544" y="216" text-anchor="end">38s</text>
+  <line x1="36" y1="237" x2="544" y2="237" stroke="#eef1f5" stroke-width="1" />
+
+  <rect x="32" y="241" width="516" height="46" rx="8" fill="#fef6f6" />
+  <circle cx="42" cy="264" r="4.5" fill="#ef4444" />
+  <text class="s name" x="58" y="261">deploy · staging</text>
+  <text class="mo meta" x="58" y="277">auth/cache-refresh · 4d0b71e · 4m ago</text>
+  <text class="s meta fail" x="286" y="261">failed on step 3</text>
+  <rect x="366" y="257" width="26" height="6" rx="3" fill="#bbf7d0" />
+  <rect x="396" y="257" width="26" height="6" rx="3" fill="#bbf7d0" />
+  <rect x="426" y="257" width="26" height="6" rx="3" fill="#fca5a5" />
+  <rect x="456" y="257" width="26" height="6" rx="3" fill="#e2e8f0" />
+  <text class="mo dur" x="544" y="266" text-anchor="end">1m 06s</text>
+  <line x1="36" y1="291" x2="544" y2="291" stroke="#eef1f5" stroke-width="1" />
+
+  <circle cx="42" cy="316" r="4.5" fill="#cbd5e1" />
+  <text class="s name" x="58" y="313">e2e · playwright</text>
+  <text class="mo meta" x="58" y="329">main · a91f2c4 · queued</text>
+  <rect x="426" y="309" width="26" height="6" rx="3" fill="#e2e8f0" />
+  <rect x="456" y="309" width="26" height="6" rx="3" fill="#e2e8f0" />
+  <text class="mo dur" x="544" y="318" text-anchor="end">waiting</text>
+</svg>

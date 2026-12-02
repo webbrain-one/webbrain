@@ -242,7 +242,7 @@
   "mcp.prompt": "Basahin ang https://webbrain.one/docs/mcp/ at i-set up ang WebBrain MCP server para sa akin.",
   "mcp.copy": "Kopyahin",
   "mcp.copied": "Nakopya",
-  "mcp.step2_title": "Pagkatapos, magpagawa sa browser",
+  "mcp.step2_title": "Pagkatapos, humiling ng kahit anong trabaho sa browser",
   "mcp.step2_body": "Ipapasa ng iyong agent ang trabaho sa WebBrain sa browser na naka-sign in ka na. Nagtatanong pa rin ang WebBrain bago ang mahahalagang aksyon.",
   "mcp.example": "Gamitin ang WebBrain para ibuod ang CI dashboard na bukas sa browser ko.",
   "mcp.requirements": "Kailangan ng Chrome, Edge, Brave, Opera, o Vivaldi na may WebBrain, at Node.js 20+ sa parehong computer.",

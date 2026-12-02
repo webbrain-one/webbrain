@@ -242,7 +242,7 @@
   "mcp.prompt": "阅读 https://webbrain.one/docs/mcp/，并帮我配置 WebBrain MCP 服务器。",
   "mcp.copy": "复制",
   "mcp.copied": "已复制",
-  "mcp.step2_title": "然后交给它浏览器任务",
+  "mcp.step2_title": "然后交给它任何浏览器任务",
   "mcp.step2_body": "你的智能体会把任务交给你已登录的浏览器中的 WebBrain。执行重要操作前，WebBrain 仍会先征求你的同意。",
   "mcp.example": "用 WebBrain 总结我浏览器里打开的 CI 面板。",
   "mcp.requirements": "需要安装了 WebBrain 的 Chrome、Edge、Brave、Opera 或 Vivaldi，以及同一台电脑上的 Node.js 20+。",

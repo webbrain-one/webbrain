@@ -3193,15 +3193,24 @@
       background: var(--bg-card);
       box-shadow: 0 24px 70px var(--shadow-card);
     }
+    /* Two steps, stacked. Each row puts the ask on one side and what the
+       visitor sees in their own tool on the other. */
     .mcp-steps {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-columns: 1fr;
       list-style: none;
       margin: 0;
       padding: 0;
     }
-    .mcp-step { min-width: 0; padding: 34px 36px; }
-    .mcp-step + .mcp-step { border-inline-start: 1px solid var(--border); }
+    .mcp-step {
+      display: grid;
+      grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+      gap: 14px 34px;
+      align-items: start;
+      min-width: 0;
+      padding: 34px 36px;
+    }
+    .mcp-step + .mcp-step { border-top: 1px solid var(--border); }
     .mcp-step h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }
     .mcp-step-n {
       width: 28px;
@@ -3215,12 +3224,14 @@
       font-size: 14px;
       font-weight: 700;
     }
-    .mcp-step > p { margin: 0; color: var(--text-dim); font-size: 14px; line-height: 1.65; }
+    .mcp-step-copy { min-width: 0; }
+    .mcp-step-copy > p { margin: 0; color: var(--text-dim); font-size: 14px; line-height: 1.65; }
+    .mcp-step-visual { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     .mcp-prompt {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-top: 22px;
+      max-width: 660px;
       padding: 14px 14px 14px 18px;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -3255,17 +3266,130 @@
     .mcp-copy-btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
     .mcp-copy-btn svg { width: 15px; height: 15px; }
     .mcp-copy-btn.is-copied { border-color: var(--success); background: var(--success); }
-    /* What the visitor will type next, drawn as their own chat message. */
-    .mcp-step > .mcp-example {
-      width: fit-content;
-      max-width: 100%;
-      margin: 22px 0 0;
-      padding: 12px 16px;
-      border-radius: 14px 14px 4px 14px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 14px;
-      line-height: 1.5;
+    /* Step 2 drawn as the agent app itself: the ask goes in, and the page
+       WebBrain read comes back to the conversation as an attached image. */
+    .mcp-agent {
+      max-width: 920px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      box-shadow: 0 16px 38px var(--shadow-card);
+    }
+    .mcp-agent-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--tint-soft);
+    }
+    .mcp-agent-dots { display: inline-flex; gap: 5px; flex: 0 0 auto; }
+    .mcp-agent-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--tint-strong); }
+    .mcp-agent-server {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .mcp-agent-server i { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+    .mcp-agent-bar-spacer { flex: 1 1 auto; }
+    .mcp-agent-bar-icon { width: 14px; height: 14px; flex: 0 0 auto; color: var(--text-dim); }
+    .mcp-agent-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+    .mcp-agent-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      padding: 13px 12px;
+      border-inline-end: 1px solid var(--border);
+      background: var(--tint-soft-2);
+    }
+    .mcp-agent-rail-new {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-dim);
+    }
+    .mcp-agent-rail-new svg { width: 12px; height: 12px; }
+    .mcp-agent-rail-search {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text-dim);
+    }
+    .mcp-agent-rail-search svg { width: 12px; height: 12px; flex: 0 0 auto; }
+    .mcp-agent-rail-search i { height: 6px; width: 58%; border-radius: 3px; background: var(--tint-strong); }
+    .mcp-agent-rail-list { display: flex; flex-direction: column; gap: 12px; }
+    .mcp-agent-rail-group { height: 5px; width: 24%; border-radius: 3px; background: var(--tint-medium); }
+    .mcp-agent-rail-label { display: block; height: 6px; border-radius: 3px; background: var(--tint-strong); }
+    .mcp-agent-rail-label + .mcp-agent-rail-label { margin-top: 6px; width: 54%; height: 5px; opacity: 0.7; }
+    .mcp-agent-rail-item { min-width: 0; opacity: 0.5; }
+    .mcp-agent-rail-item.is-active { opacity: 1; }
+    .mcp-agent-rail-item.is-active > .mcp-agent-rail-label { background: var(--accent); }
+    .mcp-agent-rail-foot { margin-top: auto; display: flex; align-items: center; gap: 7px; opacity: 0.5; }
+    .mcp-agent-rail-foot i { width: 14px; height: 14px; flex: 0 0 auto; border-radius: 50%; background: var(--tint-strong); }
+    .mcp-agent-rail-foot b { display: block; height: 6px; width: 48%; border-radius: 3px; background: var(--tint-strong); }
+    .mcp-agent-main { display: flex; flex-direction: column; gap: 11px; min-width: 0; padding: 14px 16px 16px; }
+    .mcp-agent-user { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--text); font-size: 13.5px; line-height: 1.55; }
+    .mcp-agent-user i { width: 15px; height: 15px; flex: 0 0 auto; border-radius: 50%; background: var(--tint-strong); }
+    .mcp-agent-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-self: flex-start;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-card);
+      color: var(--text-dim);
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 11.5px;
+    }
+    .mcp-agent-call svg { width: 13px; height: 13px; flex: 0 0 auto; color: var(--success); }
+    .mcp-agent-call b { color: var(--text); font-weight: 600; }
+    .mcp-agent-shot { margin: 0; min-width: 0; }
+    .mcp-agent-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .mcp-agent-shot figcaption {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      color: var(--text-dim);
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 11px;
+    }
+    .mcp-agent-shot figcaption svg { width: 11px; height: 11px; flex: 0 0 auto; }
+    /* The reply that comes back into the conversation after the page image. */
+    .mcp-agent-answer { display: flex; align-items: flex-start; gap: 9px; margin: 0; color: var(--text); font-size: 13px; line-height: 1.6; }
+    .mcp-agent-answer i { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 2px; border-radius: 50%; background: var(--accent); }
+    .mcp-agent-answer code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--tint-soft);
+      color: var(--text-dim);
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 12px;
     }
     .mcp-foot {
       display: flex;
@@ -4126,6 +4250,11 @@
     .path-browser .scene-dot:hover { background: var(--tint-soft); color: var(--text); }
     .path-browser .scene-dot.is-active { border-color: var(--border); background: var(--bg); color: var(--text); }
 
+    /* Below 1100px the ask sits above its visual so the agent window keeps
+       enough width for its own session rail. */
+    @media (max-width: 1100px) {
+      .mcp-step { grid-template-columns: 1fr; }
+    }
     @media (max-width: 960px) {
       .section-intro { grid-template-columns: 1fr; }
       .section-aside { grid-template-columns: 1fr; }
@@ -4134,7 +4263,7 @@
       .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .oss-banner { grid-template-columns: 1fr; }
       .mcp-steps { grid-template-columns: 1fr; }
-      .mcp-step + .mcp-step { border-inline-start: 0; border-top: 1px solid var(--border); }
+      .mcp-agent-body { grid-template-columns: 186px minmax(0, 1fr); }
       .mcp-step, .mcp-foot { padding-inline: 20px; }
       .mcp-req { margin-inline-start: 0; flex-basis: 100%; }
       .oss-banner .share-row { grid-column: 1; grid-row: auto; margin-top: 24px; }
@@ -4142,6 +4271,15 @@
     @media (max-width: 640px) {
       .features-grid { grid-template-columns: 1fr; }
       .mcp-prompt { flex-direction: column; align-items: stretch; }
+      .mcp-agent-body { grid-template-columns: 64px minmax(0, 1fr); }
+      .mcp-agent-rail { padding: 11px 8px; }
+      .mcp-agent-rail-search, .mcp-agent-rail-foot { display: none; }
+      .mcp-agent-rail-label { width: 100% !important; }
+      .mcp-agent-rail-label + .mcp-agent-rail-label { display: none; }
+      .mcp-agent-main { padding: 12px 12px 14px; }
+      /* Keep the screenshot readable on a phone: crop into the run list
+         instead of shrinking the whole page down to nothing. */
+      .mcp-agent-shot img { height: 300px; object-fit: cover; object-position: 0% 50%; }
     }
   </style>
 
@@ -5258,20 +5396,60 @@
   <div class="mcp-setup">
     <ol class="mcp-steps">
       <li class="mcp-step">
-        <h3><span class="mcp-step-n" aria-hidden="true">1</span>בקשו מהסוכן להגדיר את זה</h3>
-        <p>הדביקו את זה ב-Claude Code, ב-Codex, ב-Cursor או בכל לקוח MCP מקומי. הוא יקרא את המדריך ויוסיף את WebBrain בשבילכם.</p>
-        <div class="mcp-prompt">
-          <code id="mcp-prompt-text">קרא את https://webbrain.one/docs/mcp/ והגדר בשבילי את שרת ה-MCP של WebBrain.</code>
-          <button class="mcp-copy-btn" type="button" id="mcp-copy" data-copied="הועתק" aria-describedby="mcp-prompt-text">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-            <span>העתקה</span>
-          </button>
+        <div class="mcp-step-copy">
+          <h3><span class="mcp-step-n" aria-hidden="true">1</span>בקשו מהסוכן להגדיר את זה</h3>
+          <p>הדביקו את זה ב-Claude Code, ב-Codex, ב-Cursor או בכל לקוח MCP מקומי. הוא יקרא את המדריך ויוסיף את WebBrain בשבילכם.</p>
+        </div>
+        <div class="mcp-step-visual">
+          <div class="mcp-prompt">
+            <code id="mcp-prompt-text">קרא את https://webbrain.one/docs/mcp/ והגדר בשבילי את שרת ה-MCP של WebBrain.</code>
+            <button class="mcp-copy-btn" type="button" id="mcp-copy" data-copied="הועתק" aria-describedby="mcp-prompt-text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span>העתקה</span>
+            </button>
+          </div>
         </div>
       </li>
       <li class="mcp-step">
-        <h3><span class="mcp-step-n" aria-hidden="true">2</span>ואז בקשו עבודה בדפדפן</h3>
-        <p>הסוכן מעביר את המשימה ל-WebBrain בדפדפן שבו אתם כבר מחוברים. WebBrain עדיין שואל לפני פעולות משמעותיות.</p>
-        <p class="mcp-example">השתמש ב-WebBrain כדי לסכם את לוח ה-CI שפתוח בדפדפן שלי.</p>
+        <div class="mcp-step-copy">
+          <h3><span class="mcp-step-n" aria-hidden="true">2</span>ואז בקשו כל עבודה בדפדפן</h3>
+          <p>הסוכן מעביר את המשימה ל-WebBrain בדפדפן שבו אתם כבר מחוברים. WebBrain עדיין שואל לפני פעולות משמעותיות.</p>
+        </div>
+        <div class="mcp-step-visual">
+          <div class="mcp-agent">
+            <div class="mcp-agent-bar" aria-hidden="true">
+              <span class="mcp-agent-dots"><i></i><i></i><i></i></span>
+              <span class="mcp-agent-server"><i></i>The Super AI Agent</span>
+              <span class="mcp-agent-bar-spacer"></span>
+              <svg class="mcp-agent-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <div class="mcp-agent-body">
+              <div class="mcp-agent-rail" aria-hidden="true">
+                <span class="mcp-agent-rail-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                <span class="mcp-agent-rail-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg><i></i></span>
+                <div class="mcp-agent-rail-list">
+                  <span class="mcp-agent-rail-group" aria-hidden="true"></span>
+                  <span class="mcp-agent-rail-item is-active"><span class="mcp-agent-rail-label" style="width:78%"></span><span class="mcp-agent-rail-label"></span></span>
+                  <span class="mcp-agent-rail-item"><span class="mcp-agent-rail-label" style="width:62%"></span><span class="mcp-agent-rail-label"></span></span>
+                  <span class="mcp-agent-rail-item"><span class="mcp-agent-rail-label" style="width:88%"></span><span class="mcp-agent-rail-label"></span></span>
+                  <span class="mcp-agent-rail-group" aria-hidden="true"></span>
+                  <span class="mcp-agent-rail-item"><span class="mcp-agent-rail-label" style="width:54%"></span><span class="mcp-agent-rail-label"></span></span>
+                  <span class="mcp-agent-rail-item"><span class="mcp-agent-rail-label" style="width:71%"></span><span class="mcp-agent-rail-label"></span></span>
+                </div>
+                <span class="mcp-agent-rail-foot"><i></i><b></b></span>
+              </div>
+              <div class="mcp-agent-main">
+                <p class="mcp-agent-user"><i aria-hidden="true"></i>השתמש ב-WebBrain כדי לסכם את לוח ה-CI שפתוח בדפדפן שלי.</p>
+                <span class="mcp-agent-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><b>webbrain_run</b> · Ask mode</span>
+                <figure class="mcp-agent-shot">
+                  <img src="/assets/mcp-ci-dashboard.svg" width="580" height="360" alt="CI dashboard with three passing pipeline runs and one failing deploy run" decoding="async" loading="lazy">
+                  <figcaption><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>ci.example.com/pipelines</figcaption>
+                </figure>
+                <p class="mcp-agent-answer"><i aria-hidden="true"></i><span>3 passing, 1 failing. <code>deploy · staging</code> broke on step 3 — the <code>auth/cache-refresh</code> branch, not <code>main</code>. Nothing rerun or changed.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
       </li>
     </ol>
     <div class="mcp-foot">

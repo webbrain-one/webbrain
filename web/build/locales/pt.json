@@ -242,7 +242,7 @@
   "mcp.prompt": "Leia https://webbrain.one/docs/mcp/ e configure o servidor MCP do WebBrain para mim.",
   "mcp.copy": "Copiar",
   "mcp.copied": "Copiado",
-  "mcp.step2_title": "Depois, peça trabalho no navegador",
+  "mcp.step2_title": "Depois, peça qualquer trabalho no navegador",
   "mcp.step2_body": "Seu agente passa a tarefa para o WebBrain no navegador em que você já está conectado. O WebBrain continua perguntando antes de ações importantes.",
   "mcp.example": "Use o WebBrain para resumir o painel de CI aberto no meu navegador.",
   "mcp.requirements": "Requer Chrome, Edge, Brave, Opera ou Vivaldi com o WebBrain instalado, e Node.js 20+ no mesmo computador.",

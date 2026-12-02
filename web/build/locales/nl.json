@@ -242,7 +242,7 @@
   "mcp.prompt": "Lees https://webbrain.one/docs/mcp/ en stel de WebBrain MCP-server voor me in.",
   "mcp.copy": "Kopiëren",
   "mcp.copied": "Gekopieerd",
-  "mcp.step2_title": "Vraag daarna om browserwerk",
+  "mcp.step2_title": "Vraag daarna om welk browserwerk dan ook",
   "mcp.step2_body": "Je agent geeft de taak aan WebBrain in de browser waarin je al bent ingelogd. WebBrain vraagt nog steeds toestemming voor belangrijke acties.",
   "mcp.example": "Gebruik WebBrain om het CI-dashboard dat in mijn browser openstaat samen te vatten.",
   "mcp.requirements": "Vereist Chrome, Edge, Brave, Opera of Vivaldi met WebBrain geïnstalleerd, en Node.js 20+ op dezelfde computer.",

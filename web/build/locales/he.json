@@ -242,7 +242,7 @@
   "mcp.prompt": "קרא את https://webbrain.one/docs/mcp/ והגדר בשבילי את שרת ה-MCP של WebBrain.",
   "mcp.copy": "העתקה",
   "mcp.copied": "הועתק",
-  "mcp.step2_title": "ואז בקשו עבודה בדפדפן",
+  "mcp.step2_title": "ואז בקשו כל עבודה בדפדפן",
   "mcp.step2_body": "הסוכן מעביר את המשימה ל-WebBrain בדפדפן שבו אתם כבר מחוברים. WebBrain עדיין שואל לפני פעולות משמעותיות.",
   "mcp.example": "השתמש ב-WebBrain כדי לסכם את לוח ה-CI שפתוח בדפדפן שלי.",
   "mcp.requirements": "נדרשים Chrome, Edge, Brave, Opera או Vivaldi עם WebBrain מותקן, ו-Node.js 20 ומעלה באותו מחשב.",

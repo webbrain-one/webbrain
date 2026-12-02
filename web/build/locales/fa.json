@@ -242,7 +242,7 @@
   "mcp.prompt": "https://webbrain.one/docs/mcp/ را بخوان و سرور MCP WebBrain را برایم راه‌اندازی کن.",
   "mcp.copy": "کپی",
   "mcp.copied": "کپی شد",
-  "mcp.step2_title": "سپس کار مرورگر را بخواهید",
+  "mcp.step2_title": "سپس هر کاری را در مرورگر بخواهید",
   "mcp.step2_body": "عامل شما کار را به WebBrain در مرورگری می‌سپارد که از قبل در آن وارد شده‌اید. WebBrain همچنان پیش از اقدام‌های مهم می‌پرسد.",
   "mcp.example": "با WebBrain داشبورد CI باز در مرورگرم را خلاصه کن.",
   "mcp.requirements": "به Chrome، Edge، Brave، Opera یا Vivaldi با WebBrain نصب‌شده، و Node.js 20 به بالا روی همان رایانه نیاز دارد.",

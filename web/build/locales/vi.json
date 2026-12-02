@@ -242,7 +242,7 @@
   "mcp.prompt": "Đọc https://webbrain.one/docs/mcp/ và cài đặt máy chủ WebBrain MCP giúp tôi.",
   "mcp.copy": "Sao chép",
   "mcp.copied": "Đã sao chép",
-  "mcp.step2_title": "Sau đó giao việc trên trình duyệt",
+  "mcp.step2_title": "Sau đó giao bất kỳ việc nào trên trình duyệt",
   "mcp.step2_body": "Agent của bạn giao việc cho WebBrain trong trình duyệt bạn đã đăng nhập sẵn. WebBrain vẫn hỏi trước các thao tác quan trọng.",
   "mcp.example": "Dùng WebBrain để tóm tắt bảng điều khiển CI đang mở trong trình duyệt của tôi.",
   "mcp.requirements": "Cần Chrome, Edge, Brave, Opera hoặc Vivaldi đã cài WebBrain, và Node.js 20+ trên cùng máy tính.",

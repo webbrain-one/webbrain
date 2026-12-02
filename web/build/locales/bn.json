@@ -242,7 +242,7 @@
   "mcp.prompt": "https://webbrain.one/docs/mcp/ পড়ো এবং আমার জন্য WebBrain MCP সার্ভার সেট আপ করো।",
   "mcp.copy": "কপি করুন",
   "mcp.copied": "কপি হয়েছে",
-  "mcp.step2_title": "তারপর ব্রাউজারের কাজ দিন",
+  "mcp.step2_title": "তারপর যেকোনো ব্রাউজার কাজ দিন",
   "mcp.step2_body": "আপনার এজেন্ট কাজটি সেই ব্রাউজারের WebBrain-কে দেয় যেখানে আপনি আগে থেকেই সাইন ইন করা আছেন। গুরুত্বপূর্ণ কাজের আগে WebBrain এখনও জিজ্ঞেস করে।",
   "mcp.example": "WebBrain দিয়ে আমার ব্রাউজারে খোলা CI ড্যাশবোর্ডের সারাংশ দাও।",
   "mcp.requirements": "WebBrain ইনস্টল করা Chrome, Edge, Brave, Opera বা Vivaldi এবং একই কম্পিউটারে Node.js 20+ লাগবে।",

@@ -242,7 +242,7 @@
   "mcp.prompt": "Baca https://webbrain.one/docs/mcp/ lalu siapkan server MCP WebBrain untuk saya.",
   "mcp.copy": "Salin",
   "mcp.copied": "Disalin",
-  "mcp.step2_title": "Lalu minta pekerjaan di browser",
+  "mcp.step2_title": "Lalu minta pekerjaan apa pun di browser",
   "mcp.step2_body": "Agen Anda menyerahkan tugas ke WebBrain di browser tempat Anda sudah masuk. WebBrain tetap bertanya sebelum tindakan penting.",
   "mcp.example": "Gunakan WebBrain untuk merangkum dasbor CI yang terbuka di browser saya.",
   "mcp.requirements": "Memerlukan Chrome, Edge, Brave, Opera, atau Vivaldi dengan WebBrain terpasang, dan Node.js 20+ di komputer yang sama.",

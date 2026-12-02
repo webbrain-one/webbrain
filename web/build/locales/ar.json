@@ -242,7 +242,7 @@
   "mcp.prompt": "اقرأ https://webbrain.one/docs/mcp/ وأعدّ خادم WebBrain MCP من أجلي.",
   "mcp.copy": "نسخ",
   "mcp.copied": "تم النسخ",
-  "mcp.step2_title": "ثم اطلب منه مهام المتصفح",
+  "mcp.step2_title": "ثم اطلب أي مهمة في المتصفح",
   "mcp.step2_body": "يسلّم وكيلك المهمة إلى WebBrain في المتصفح الذي سجّلت الدخول إليه بالفعل. يظل WebBrain يسأل قبل الإجراءات المهمة.",
   "mcp.example": "استخدم WebBrain لتلخيص لوحة CI المفتوحة في متصفحي.",
   "mcp.requirements": "يتطلب Chrome أو Edge أو Brave أو Opera أو Vivaldi مع تثبيت WebBrain، وNode.js 20+ على الجهاز نفسه.",

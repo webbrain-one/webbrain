@@ -242,7 +242,7 @@
   "mcp.prompt": "https://webbrain.one/docs/mcp/ 를 읽고 WebBrain MCP 서버를 설정해 줘.",
   "mcp.copy": "복사",
   "mcp.copied": "복사됨",
-  "mcp.step2_title": "그다음 브라우저 작업을 요청하세요",
+  "mcp.step2_title": "그다음 아무 브라우저 작업이나 요청하세요",
   "mcp.step2_body": "에이전트가 이미 로그인된 브라우저의 WebBrain에 작업을 넘깁니다. 중요한 작업 전에는 WebBrain이 여전히 먼저 묻습니다.",
   "mcp.example": "WebBrain으로 내 브라우저에 열린 CI 대시보드를 요약해 줘.",
   "mcp.requirements": "WebBrain이 설치된 Chrome, Edge, Brave, Opera 또는 Vivaldi와 같은 컴퓨터의 Node.js 20 이상이 필요합니다.",

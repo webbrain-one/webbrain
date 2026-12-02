@@ -242,7 +242,7 @@
   "mcp.prompt": "https://webbrain.one/docs/mcp/ を読んで、WebBrain MCP サーバーを設定して。",
   "mcp.copy": "コピー",
   "mcp.copied": "コピーしました",
-  "mcp.step2_title": "あとはブラウザ作業を頼むだけ",
+  "mcp.step2_title": "あとは任意のブラウザ作業を頼むだけ",
   "mcp.step2_body": "エージェントは、ログイン済みのブラウザにいる WebBrain に作業を任せます。重要な操作の前には、これまで通り WebBrain が確認します。",
   "mcp.example": "WebBrain で、ブラウザで開いている CI ダッシュボードを要約して。",
   "mcp.requirements": "WebBrain をインストールした Chrome、Edge、Brave、Opera、Vivaldi と、同じパソコンの Node.js 20 以上が必要です。",
