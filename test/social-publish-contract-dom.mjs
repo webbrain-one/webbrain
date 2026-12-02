@@ -637,6 +637,56 @@ try {
         const mentioned=(await readPublished()).workflowResourceRecords.find(r=>r.url===permalink);
         assert.equal(mentioned.bodyText,body.replace(changelog,'github.com/webbrain-one...'));
         assert.deepEqual(mentioned.contextUrls,[]);checked++;
+
+        // Bluesky profile-page verification: after dispatching from Home feed
+        // and navigating to the intended handle's profile page, one new feed
+        // card matching text/author completes verification without opening the
+        // permalink. An unresolved replyingTo indicator or wrong profile URL
+        // must fail closed.
+        const profileUrl = 'https://bsky.app/profile/alice.bsky.social';
+        const wrongProfileUrl = 'https://bsky.app/profile/bob.bsky.social';
+        const newPostUrl = 'https://bsky.app/profile/alice.bsky.social/post/3newprofile1';
+        const verifyProfile = async (targetProfileUrl, cardHtml) => {
+          const homeUrl = 'https://bsky.app/';
+          await page.evaluate(url => history.replaceState({}, '', url), homeUrl);
+          await page.setContent(composerHtml);
+          const provider = { chat: async () => ({ content: '{}' }) }, agent = new Agent({ getActive: () => provider }), tab = 913;
+          agent.useSiteAdapters = true; agent._persist = () => {}; agent._currentUrl = async () => page.url();
+          agent.conversations.set(tab, [{ role: 'system', content: 'system' }, { role: 'user', content: `Post exactly ${body} on Bluesky without attachments.` }]);
+          const guard = agent._startPlanExecutionGuard(tab, 'act', { requestKind: 'execute', requiresStateChange: true, requiresSubmission: true });
+          const raw = { version: 1, status: 'ready', actions: [{ id: 'p1', platform, account: null, posts: [{ body: { kind: 'exact', source: { source: 'request', start: body, end: body } }, media: { kind: 'count', type: 'any', format: null, min: 0, max: 0 }, context: { kind: 'post', target: null } }] }], requirements: 'p1', prohibited: [], reason: 'Fixture request.' };
+          agent._chatWithCostAllowance = async (_p, messages, _o, _c, meta) => {
+            const input = JSON.parse(messages[1].content);
+            return { content: JSON.stringify(meta.generationName === 'social_publication_authorization' ? { key: input.key, actionId: input.action.id, authorized: true, reason: 'Fixture audit.' } : raw) };
+          };
+          agent._detectLikelySubmitAction = async () => probe();
+          const detected = await probe();
+          assert.equal(await agent._workflowPreSubmitDispatchBlock(tab, 'click', { selector: '#publish' }, detected, provider), null);
+          agent._beginCompletionInvariant(tab);
+          agent._recordCompletionToolResult(tab, 'click', { selector: '#publish' }, { success: true, dispatched: true });
+          agent._recordCompletionSubmitAttempt(tab, detected, 'click', { selector: '#publish' }, homeUrl, homeUrl, { success: true, dispatched: true });
+          await page.evaluate(url => history.replaceState({}, '', url), targetProfileUrl);
+          await page.setContent(cardHtml);
+          agent._recordCompletionToolResult(tab, 'navigate', { url: targetProfileUrl }, { success: true, url: targetProfileUrl });
+          const state = await readPublished(agent._completionFormsUntouchedByRun(tab));
+          agent._recordCompletionToolResult(tab, 'read_page', {}, { success: true, url: page.url(), content: 'Observed profile feed.' });
+          const terminal = agent._workflowTerminalEvidenceFromDone(tab, state, page.url(), agent._completionSubmissionEvidence(tab, state, page.url()));
+          if (terminal) guard.workflowTerminalEvidence = terminal;
+          return { state, terminal, missing: agent._missingSocialPublishTargets(guard) };
+        };
+        const profileFeedHtml = `<main><div data-testid="feedItem-by-alice.bsky.social"><div><a href="/profile/alice.bsky.social"><div>Alice</div><div>@alice.bsky.social</div></a> · <a href="/profile/alice.bsky.social/post/3newprofile1">now</a></div><div data-word-wrap="1" dir="auto" style="white-space:pre-wrap" id="detail-body">${bodyHtml}</div></div></main>`;
+        result = await verifyProfile(profileUrl, profileFeedHtml);
+        assert(result.terminal, `${build}: Bluesky profile feed completes publication without permalink click`);
+        assert.deepEqual(result.missing, []); checked++;
+
+        result = await verifyProfile(profileUrl, profileFeedHtml.replace('<div data-word-wrap="1"', '<div data-testid="replyingTo">Replying to @bob</div><div data-word-wrap="1"'));
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.contextComplete, false);
+        assert.equal(result.terminal, null, `${build}: unresolved replyingTo marker on profile feed fails closed`);
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        result = await verifyProfile(wrongProfileUrl, profileFeedHtml);
+        assert.equal(result.terminal, null, `${build}: wrong profile URL fails closed even with matching feed card`);
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
       }
       // Link thumbnails have no dedicated container on Bluesky. Check the
       // same media in the real composer and published-resource probes, then

@@ -2646,6 +2646,21 @@ export class Agent extends LoopDetector {
       submitState = { ...submitState, mastodonPublication: null };
       this._completionSubmitStates.set(tabId, submitState);
     }
+    if (submitState?.workflowBinding?.verificationKind === 'published_resource'
+        && submitState.dispatched === true
+        && Number(next.lastAction?.sequence) > Number(submitState.actionSequence)
+        && Number(next.lastAction?.sequence) > Number(state.lastAction?.sequence || 0)) {
+      const benignVerificationAction = Agent.NAV_TOOLS.has(name)
+        || (['click', 'click_ax', 'click_at'].includes(name)
+          && detectedSubmit?.isSubmit !== true
+          && detectedSubmit?.publicationControl !== true
+          && !detectedSubmit?.mutationKind)
+        || (name === 'press_keys' && /^(?:esc|escape|tab)$/i.test(String(args?.key || args?.keys || '').trim()));
+      if (!benignVerificationAction) {
+        submitState = { ...submitState, postDispatchMutation: true };
+        this._completionSubmitStates.set(tabId, submitState);
+      }
+    }
     if (submitState?.mastodonPublication && !this._checkAbort(tabId) && !this._hasUnvalidatedSteering(tabId)) {
       const navigation = mastodonPublicationNavigation(submitState.mastodonPublication, name, args, result, {
         taskKey: this._progressTaskKeyHash(tabId), runToken: next.runToken,
@@ -5510,6 +5525,50 @@ export class Agent extends LoopDetector {
     return `${adapterName}:${text.toLowerCase()}`;
   }
 
+  _workflowSocialPublicationProfileMatchesUrl(siteWorkflow, binding, pageUrl) {
+    let parsed;
+    try {
+      parsed = new URL(String(pageUrl || ''));
+    } catch {
+      return false;
+    }
+    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.port) return false;
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    let path;
+    try {
+      path = decodeURIComponent(parsed.pathname).replace(/\/+$/, '') || '/';
+    } catch {
+      return false;
+    }
+    const adapterName = siteWorkflow?.adapterName;
+    const expectedAccount = this._workflowSocialPublicationAccountIdentity(
+      siteWorkflow,
+      binding?.socialPublication?.snapshot?.account,
+    );
+    if (adapterName === 'bluesky') {
+      if (host !== 'bsky.app' || !/^\/profile\/([^/]+)$/i.test(path)) return false;
+      const routeAccount = this._workflowSocialPublicationAccountIdentity(siteWorkflow, pageUrl);
+      if (!routeAccount || !expectedAccount) return false;
+      return routeAccount === expectedAccount
+        || (/^bluesky:did:/i.test(routeAccount) !== /^bluesky:did:/i.test(expectedAccount));
+    }
+    if (adapterName === 'twitter') {
+      if (host !== 'x.com' && host !== 'twitter.com') return false;
+      const match = /^\/([A-Za-z0-9_]{1,15})$/.exec(path);
+      if (!match) return false;
+      if (/^(?:home|explore|notifications|messages|i|search|compose|settings|login|signup|tos|privacy|intent|share)$/i.test(match[1])) {
+        return false;
+      }
+      const routeAccount = this._workflowSocialPublicationAccountIdentity(siteWorkflow, pageUrl);
+      return !!routeAccount && !!expectedAccount && routeAccount === expectedAccount;
+    }
+    if (adapterName === 'linkedin') {
+      return host === 'linkedin.com'
+        && /^\/(?:in\/[^/]+\/recent-activity(?:\/(?:all|shares))?|company\/[^/]+\/posts)$/i.test(path);
+    }
+    return false;
+  }
+
   // Bluesky names one account either by handle or by DID, so a permalink and a
   // profile link can identify the same account without matching as strings.
   // The card that shows the published post is the only page evidence that ties
@@ -5807,6 +5866,9 @@ export class Agent extends LoopDetector {
       const openedPermalinkAfterDispatch = !!submitOrigin
         && !!this._workflowPublishedResourceIdentity(siteWorkflow, pageUrl)
         && this._normalizeUrl(pageUrl) !== submitOrigin;
+      const openedProfileAfterDispatch = !!submitOrigin
+        && submit?.postDispatchMutation !== true
+        && this._workflowSocialPublicationProfileMatchesUrl(siteWorkflow, binding, pageUrl);
       const preDispatchIdentities = Array.isArray(binding.preDispatchPublishedResourceIdentities)
         ? binding.preDispatchPublishedResourceIdentities
         : [];
@@ -5819,7 +5881,8 @@ export class Agent extends LoopDetector {
           && this._normalizeUrl(pageUrl) === this._normalizeUrl(submit?.currentUrl || '')
           && (Number(this.completionInvariants.get(tabId)?.lastAction?.sequence || 0)
             === Number(submit?.actionSequence || 0)
-            || openedPermalinkAfterDispatch)) {
+            || openedPermalinkAfterDispatch
+            || openedProfileAfterDispatch)) {
         const existing = new Set(preDispatchIdentities);
         const newlyObserved = observedResourceIdentities.filter(identity => !existing.has(identity));
         // Live messages a model read as saying the post succeeded.
@@ -5853,6 +5916,7 @@ export class Agent extends LoopDetector {
           );
           sameRoutePublicationVerified = siteWorkflow.adapterName === 'twitter'
             || siteWorkflow.adapterName === 'bluesky';
+          if (sameRoutePublicationVerified) binding.sameRoutePublicationVerified = true;
         }
       }
       const payloadMatches = !!binding.publishedResourceIdentity
@@ -5863,10 +5927,16 @@ export class Agent extends LoopDetector {
           pageUrl,
           submit,
         );
+      const persistedSameRouteVerified = binding.sameRoutePublicationVerified === true
+        && (siteWorkflow.adapterName === 'twitter' || siteWorkflow.adapterName === 'bluesky')
+        && submit?.dispatched === true
+        && submit?.observedAfterSubmit === true
+        && submit?.formValidationFailed !== true
+        && this._normalizeUrl(pageUrl) === this._normalizeUrl(submit?.currentUrl || '');
       verified = !!binding.publishedResourceIdentity
         && observedResourceIdentities.includes(binding.publishedResourceIdentity)
         && payloadMatches
-        && (submissionEvidence?.verifiedFinalSubmit === true || sameRoutePublicationVerified);
+        && (submissionEvidence?.verifiedFinalSubmit === true || sameRoutePublicationVerified || persistedSameRouteVerified);
       source = 'dispatch_bound_published_resource';
       if (!verified) {
         if (!binding.publishedResourceIdentity) return failPublication('saved_resource_not_bound');
@@ -50984,7 +51054,13 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                   if (!parents.has(identity)) parents.set(identity,
                     publicationParent(best, location.href, publicationResourceIdentity, identity, detailResource));
                   const replyToUrl = parents.get(identity);
+                  const unresolvedReplyMarker = !replyToUrl && (
+                    best.hasAttribute?.('data-in-reply-to-url')
+                    || Array.from(best.querySelectorAll?.('[data-testid="replyingTo"],[data-testid="replyToPost"],a[rel="in-reply-to"]') || [])
+                      .some(node => !isEmbedded(node))
+                  );
                   const contextComplete = record?.contextComplete !== false
+                    && !unresolvedReplyMarker
                     && (best !== detailResource?.link || (identity === detailResource.identity
                       && (!!replyToUrl || detailResource.replyContextComplete === true)));
                   const prior = workflowResourceRecordMap.get(identity);
