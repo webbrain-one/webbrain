@@ -7,6 +7,10 @@ import { fetchWithFallback } from './fetch-with-fallback.js';
  * Implements SigV4 signing in-browser. This is intentionally dependency-free.
  * Credentials are provided by the user via extension settings.
  */
+// Explicit prompt caching per AWS's guide and the Sonnet 4.5 model card.
+// Accept model IDs and geographic/global inference IDs, not profile ARNs.
+const BEDROCK_CACHE_MODEL = /^(?:(?:[a-z]{2}|global)\.)?anthropic\.claude-(?:opus-4-[5-8]|sonnet-4-[56]|haiku-4-5|(?:opus|sonnet)-5(?:-5)?|haiku-5-5|(?:fable|mythos)-5(?:-[12])?)(?:-\d{8})?(?:-v\d+(?::\d+)?)?$/i;
+
 export class AwsBedrockProvider extends BaseLLMProvider {
   get name() {
     return this.config.providerName || 'aws-bedrock';
@@ -170,6 +174,30 @@ export class AwsBedrockProvider extends BaseLLMProvider {
       },
       ...(toolConfig ? { toolConfig } : {}),
     };
+    return this._applyPromptCaching(payload);
+  }
+
+  /**
+   * Bedrock caches a Claude prefix only at an explicit cachePoint block, so
+   * without one every agent step pays the full input price for the tools and
+   * system prompt again. One cachePoint after the system text covers both,
+   * and one at the end of the last message covers the history, which grows
+   * with page reads and tool results during an Act run (Converse allows up
+   * to four). Limited to the Claude models Bedrock lists for explicit
+   * caching, since a request must only carry cache controls the model
+   * supports.
+   */
+  _applyPromptCaching(payload) {
+    if (!BEDROCK_CACHE_MODEL.test(String(this.modelId || ''))) return payload;
+    const point = () => ({ cachePoint: { type: 'default' } });
+    if (Array.isArray(payload.system) && payload.system.length) {
+      payload.system = [...payload.system, point()];
+    }
+    const last = Array.isArray(payload.messages) ? payload.messages.length - 1 : -1;
+    const msg = last >= 0 ? payload.messages[last] : null;
+    if (msg && Array.isArray(msg.content) && msg.content.length) {
+      payload.messages = [...payload.messages.slice(0, last), { ...msg, content: [...msg.content, point()] }];
+    }
     return payload;
   }
 

@@ -128213,7 +128213,7 @@ for (const [label, Provider, VertexProvider, AgentClass] of [
       assert.equal(requestBody.max_tokens, 321);
       assert.equal(requestBody.stream, undefined);
       assert.equal(requestBody.temperature, undefined, 'thinking requests must omit incompatible sampling parameters');
-      assert.deepEqual(requestBody.messages, [{ role: 'user', content: 'Inspect it.' }]);
+      assert.deepEqual(requestBody.messages, [{ role: 'user', content: [{ type: 'text', text: 'Inspect it.', cache_control: { type: 'ephemeral' } }] }]);
       assert.equal(requestBody.tools[0].name, 'read_page');
       assert.deepEqual(requestBody.thinking, { type: 'adaptive', display: 'summarized' });
       assert.deepEqual(requestBody.metadata, { user_id: 'webbrain-test' });
