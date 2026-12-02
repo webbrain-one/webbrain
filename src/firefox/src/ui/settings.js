@@ -2475,6 +2475,7 @@ const SHARE_RESEARCH_FIELD = {
   key: 'shareQueriesForResearch',
   labelKey: 'st.providers.share_research.label',
   hintKey: 'st.providers.share_research.hint',
+  infoKey: 'st.providers.share_research.info',
   type: 'checkbox',
 };
 
@@ -2592,11 +2593,9 @@ async function checkAndAutoSelectCompanionModel(id) {
 
 async function confirmResearchSharing(event) {
   const input = event.currentTarget;
+  // Checking the box is the opt-in; Firefox still asks its own native
+  // data-collection consent before anything can be sent.
   if (!input.checked) return;
-  if (!window.confirm(t('st.providers.share_research.confirm'))) {
-    event.preventDefault();
-    return;
-  }
   // Keep the setting off while Firefox asks for native collection consent.
   // Call request directly in the click handler, before the first await, to
   // preserve the user gesture required by the permissions API.
@@ -3669,11 +3668,16 @@ function renderProviders() {
       } else if (field.type === 'checkbox') {
         const isChecked = !!config[field.key];
         const checked = isChecked ? 'checked' : '';
+        const infoText = field.infoKey ? t(field.infoKey) : '';
+        const infoHTML = infoText
+          ? `<span class="field-info" tabindex="0" role="note" data-tip="${escapeHtml(infoText)}" aria-label="${escapeHtml(infoText)}">i</span>`
+          : '';
         fieldHTML += `
           <div class="field" style="display:flex;align-items:center;gap:8px;flex-direction:row;">
             <input type="checkbox" data-provider="${id}" data-key="${field.key}" data-type="checkbox" ${checked}
                    style="width:auto;cursor:pointer;">
             <label style="margin:0;cursor:pointer;">${escapeHtml(label)}</label>
+            ${infoHTML}
           </div>
         `;
         if (field.hintKey) {

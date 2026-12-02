@@ -9,7 +9,8 @@
 // the provider refresh after a profile sync in another Settings tab, the
 // Permissions & privacy switches while the other sections are still loading,
 // the Bridge client guides and their saved endpoint, and an unsaved Vision
-// endpoint surviving a refocus (Chrome).
+// endpoint surviving a refocus (Chrome), and the per-provider share-for-research
+// toggle opting in on the click itself with an (i) hover tip.
 import { chromium, firefox } from 'playwright';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -120,6 +121,13 @@ function stub({ build, lang, seed }) {
     },
     commands: { getAll: async () => [] },
     tabs: { create: async () => ({}) },
+    // Firefox asks its own consent before research sharing can save.
+    permissions: {
+      async request(permission) {
+        (window.testPermissionRequests ||= []).push(permission);
+        return true;
+      },
+    },
   };
 }
 
@@ -546,6 +554,32 @@ try {
       await providers.locator('[data-tab="decision"]').click();
       assert.ok(await visible(providers, '#decision-mode'), `${build}: decision modes in the Decision section`);
       assert.deepEqual(providerErrors, [], `${build}: model sections page errors`);
+
+      // Checking "Share queries for research" is the opt-in itself: the click
+      // stands on its own, and the (i) beside the label carries the disclosure
+      // as a hover tip instead of a dialog of its own.
+      await providers.locator('[data-tab="llm"]').click();
+      const shareToggle = providers.locator('.provider-card[data-provider-id="llamacpp"] input[data-key="shareQueriesForResearch"]');
+      await shareToggle.waitFor();
+      const shareTip = providers.locator('.provider-card[data-provider-id="llamacpp"] .field-info[data-tip]');
+      assert.equal(await shareTip.count(), 1, `${build}: the share toggle should show an (i) tip`);
+      assert.match(String(await shareTip.getAttribute('data-tip')), /WebBrain/, `${build}: the (i) tip should explain what is shared`);
+      const tipOpacity = () => providers.evaluate(() => getComputedStyle(
+        document.querySelector('.provider-card[data-provider-id="llamacpp"] .field-info'), '::after').opacity);
+      assert.equal(await tipOpacity(), '0', `${build}: the (i) tip stays hidden until asked`);
+      await shareTip.hover();
+      await providers.waitForFunction(() => getComputedStyle(
+        document.querySelector('.provider-card[data-provider-id="llamacpp"] .field-info'), '::after').opacity === '1')
+        .catch(() => assert.fail(`${build}: the (i) tip shows on hover`));
+      const shareDialogs = [];
+      providers.on('dialog', async dialog => { shareDialogs.push(dialog.type()); await dialog.dismiss(); });
+      await shareToggle.click();
+      assert.deepEqual(shareDialogs, [], `${build}: checking the share toggle must not open a confirmation dialog`);
+      assert.equal(await shareToggle.isChecked(), true, `${build}: checking the share toggle keeps the opt-in`);
+      const shareConsent = await providers.evaluate(() => window.testPermissionRequests || []);
+      assert.equal(shareConsent.length, build === 'firefox' ? 1 : 0, `${build}: only Firefox asks its own data-collection consent`);
+      if (build === 'firefox') assert.ok(shareConsent[0].data_collection.includes('websiteContent'), `${build}: research consent names what it collects`);
+      assert.deepEqual(providerErrors, [], `${build}: share toggle errors`);
       await providers.close();
 
       // A profile sync in one Settings tab refreshes the model sections of

@@ -2932,6 +2932,7 @@ const SHARE_RESEARCH_FIELD = {
   key: 'shareQueriesForResearch',
   labelKey: 'st.providers.share_research.label',
   hintKey: 'st.providers.share_research.hint',
+  infoKey: 'st.providers.share_research.info',
   type: 'checkbox',
 };
 
@@ -4353,11 +4354,16 @@ function renderProviders() {
           ? webgpuModelSupportsVision(config.model)
           : !!config[field.key];
         const checked = isChecked ? 'checked' : '';
+        const infoText = field.infoKey ? t(field.infoKey) : '';
+        const infoHTML = infoText
+          ? `<span class="field-info" tabindex="0" role="note" data-tip="${escapeHtml(infoText)}" aria-label="${escapeHtml(infoText)}">i</span>`
+          : '';
         fieldHTML += `
           <div class="field" style="display:flex;align-items:center;gap:8px;flex-direction:row;">
             <input type="checkbox" id="provider-${id}-${field.key}" data-provider="${id}" data-key="${field.key}" data-type="checkbox" ${checked} ${field.disabled ? 'disabled' : ''}
                    style="width:auto;cursor:${field.disabled ? 'default' : 'pointer'};">
             <label for="provider-${id}-${field.key}" style="margin:0;cursor:${field.disabled ? 'default' : 'pointer'};">${escapeHtml(label)}</label>
+            ${infoHTML}
           </div>
         `;
         if (field.hintKey) {
@@ -4572,17 +4578,6 @@ function renderProviders() {
       if (input.dataset.key === 'contextWindow') {
         input.dataset.manuallyEdited = 'true';
         input.dataset.editVersion = String((Number(input.dataset.editVersion) || 0) + 1);
-      }
-    });
-  });
-  document.querySelectorAll('input[data-key="shareQueriesForResearch"]').forEach(input => {
-    input.addEventListener('click', (event) => {
-      // In click handlers, `input.checked` has already updated to the target
-      // state. Only prompt for confirmation when turning the toggle ON.
-      // preventDefault() cancels the click and rolls `checked` back to false.
-      if (!input.checked) return;
-      if (!window.confirm(t('st.providers.share_research.confirm'))) {
-        event.preventDefault();
       }
     });
   });
