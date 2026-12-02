@@ -13591,10 +13591,11 @@ test('Firefox research opt-in requires native consent and stays off while consen
   const start = source.indexOf('async function confirmResearchSharing(event) {');
   const end = source.indexOf('\nfunction providerDefinitionId', start);
   assert.ok(start >= 0 && end > start);
+  assert.doesNotMatch(source.slice(start, end), /confirm\(/, 'checking the toggle must not open a dialog of its own');
   const { RESEARCH_DATA_COLLECTION } = await import(pathToFileURL(path.join(ROOT, 'src/firefox/src/trace/research-consent.js')).href);
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/firefox/manifest.json'), 'utf8'));
   assert.deepEqual(RESEARCH_DATA_COLLECTION, manifest.browser_specific_settings.gecko.data_collection_permissions.optional);
-  for (const outcome of ['grant', 'deny', 'error', 'cancel', 'disable', 'detached']) {
+  for (const outcome of ['grant', 'deny', 'error', 'disable', 'detached']) {
     let settle;
     let reject;
     const pendingPermission = new Promise((resolve, rejectPermission) => { settle = resolve; reject = rejectPermission; });
@@ -13602,17 +13603,18 @@ test('Firefox research opt-in requires native consent and stays off while consen
     const dirty = [];
     let cancelled = false;
     const input = { checked: outcome !== 'disable', disabled: false, isConnected: true, dataset: { provider: 'openai' } };
-    const handler = Function('browser', 'window', 't', 'markProviderDirty', 'RESEARCH_DATA_COLLECTION', `${source.slice(start, end)}\nreturn confirmResearchSharing;`)(
+    const handler = Function('browser', 't', 'markProviderDirty', 'RESEARCH_DATA_COLLECTION', `${source.slice(start, end)}\nreturn confirmResearchSharing;`)(
       { permissions: { request: permission => { requests.push(permission); return pendingPermission; } } },
-      { confirm: () => outcome !== 'cancel' }, key => key, id => dirty.push(id), RESEARCH_DATA_COLLECTION,
+      key => key, id => dirty.push(id), RESEARCH_DATA_COLLECTION,
     );
     const completion = handler({ currentTarget: input, preventDefault() { cancelled = true; input.checked = false; } });
-    if (outcome === 'cancel' || outcome === 'disable') {
+    if (outcome === 'disable') {
       await completion;
-      assert.equal(requests.length, 0, `${outcome}: native consent should not be requested`);
-      assert.equal(cancelled, outcome === 'cancel');
+      assert.equal(requests.length, 0, `${outcome}: unchecking the toggle should not ask for consent`);
+      assert.equal(cancelled, false, `${outcome}: checking the toggle is the opt-in, so the click stands`);
     } else {
       assert.deepEqual(requests, [{ data_collection: RESEARCH_DATA_COLLECTION }], 'request must start synchronously in the click handler');
+      assert.equal(cancelled, false, 'the click must not be cancelled');
       assert.equal(input.checked, false, 'an ungranted opt-in became saveable');
       assert.equal(input.disabled, true);
       if (outcome === 'detached') input.isConnected = false;
@@ -13712,7 +13714,9 @@ test('Share-for-research delivery stays opt-in and mirrored across both builds',
     assert.match(agent, /provider_id: String\(provider\?\.config\?\._providerId/, `${browser}: queued shares must be keyed by provider instance`);
     assert.match(agent, /if \(scheduledResume\) return \{ action: 'return', value: finalResponse, status: 'scheduled_resume' \}/, `${browser}: scheduler-synthesized summaries must not be shared as generations`);
     assert.match(settings, /shareQueriesForResearch/, `${browser}: share toggle field missing from settings`);
-    assert.match(settings, /!input\.checked[\s\S]*?confirm\(/, `${browser}: consent confirmation must guard turning the share toggle on`);
+    assert.doesNotMatch(settings, /window\.confirm\([^)]*share_research/, `${browser}: checking the share toggle must not open a confirmation dialog`);
+    assert.match(settings, /infoKey: 'st\.providers\.share_research\.info'/, `${browser}: share toggle must carry a hover tip`);
+    assert.match(settings, /class="field-info"[\s\S]{0,200}?data-tip=/, `${browser}: share toggle tip must render an (i) icon`);
     assert.match(provider, /\/improvement\/generations/, `${browser}: share endpoint missing from the Compass provider transport`);
     assert.match(provider, /\/improvement\/diagnostic-traces/, `${browser}: diagnostic endpoint missing from the Compass provider transport`);
   }
@@ -50077,16 +50081,17 @@ test('Help Improve WebBrain is default-on in Advanced, persisted, and reloads Co
       assert.ok(providerDisclosure.includes(translatedMessages['st.tab.advanced']), `${label}/${localeFile}: provider disclosure should name the localized Advanced tab`);
       assert.match(providerDisclosure, /<u>[^<]+<\/u>/, `${label}/${localeFile}: provider local/BYO exclusion should also be underlined`);
       // Research-sharing consent must be understandable in the selected locale:
-      // label, hint, and confirmation must be translated (not English).
+      // label, hint, and the (i) tip must be translated (not English).
       const shareLabel = translatedMessages['st.providers.share_research.label'] || '';
       const shareHint = translatedMessages['st.providers.share_research.hint'] || '';
-      const shareConfirm = translatedMessages['st.providers.share_research.confirm'] || '';
-      assert.ok(shareLabel.length > 0 && shareHint.length > 0 && shareConfirm.length > 0, `${label}/${localeFile}: share-for-research consent strings missing`);
+      const shareInfo = translatedMessages['st.providers.share_research.info'] || '';
+      assert.ok(shareLabel.length > 0 && shareHint.length > 0 && shareInfo.length > 0, `${label}/${localeFile}: share-for-research consent strings missing`);
       assert.doesNotMatch(shareHint, /anonymized/i, `${label}/${localeFile}: share hint must not promise anonymization`);
+      assert.doesNotMatch(shareInfo, /\n\n/, `${label}/${localeFile}: the share tip should read as an explanation, not a dialog prompt`);
       if (localeFile !== 'en.js') {
         assert.notEqual(shareLabel, 'Share queries for research', `${label}/${localeFile}: share label not translated`);
         assert.ok(!shareHint.startsWith('Send prompts and responses from this provider'), `${label}/${localeFile}: share hint not translated`);
-        assert.ok(!shareConfirm.startsWith('Share queries from this provider'), `${label}/${localeFile}: share confirmation not translated`);
+        assert.ok(!shareInfo.startsWith('Share queries from this provider') && !shareInfo.startsWith('When on,'), `${label}/${localeFile}: share tip not translated`);
       }
     }
     assert.match(manager, /const HELP_IMPROVE_WEBBRAIN_KEY = 'helpImproveWebBrain';/, `${label}: provider manager setting key missing`);

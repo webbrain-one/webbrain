@@ -1254,7 +1254,7 @@ export default {
   "st.providers.webbrain_data_use.body": "WebBrain Compass には毎日の無料利用枠が含まれます。「WebBrain の改善に協力する」は既定でオンであり、選択された Compass の会話が保持され、評価、改善、微調整、トレーニングに使用される場合があります。今後の Compass 操作をこれらの用途から除外するには、設定 → 詳細設定でオフにしてください。<u>ローカルモデルやご自身のAPIへのリクエストは、このプロバイダーの「研究のためにクエリを共有」オプションをオンにした場合のみWebBrainが収集します。</u>{privacyLink}。追加利用は {subscribeLink} で購読してください。請求は {accountLink} で管理できます。",
   'st.providers.share_research.label': "研究のためにクエリを共有",
   'st.providers.share_research.hint': "このプロバイダーのプロンプトと応答を、使用したプロバイダーとモデル名とともに評価・改善のためWebBrainに送信します。画像やバイナリ添付は共有前に除去され、テキストは切り詰められます。残りのテキストはそのまま送信されます。",
-  'st.providers.share_research.confirm': "このプロバイダーのクエリを研究のためにWebBrainと共有しますか?\n\nオンにすると、このプロバイダーとのプロンプト、応答、ツール操作がプロバイダー名・モデル名とともに評価・改善のためWebBrainに送信されます。テキストは画像除去・長い内容の切り詰め後にそのまま送信されるため、機密の個人情報を共有しないでください。オフにすればいつでも今後の共有を停止できます。",
+  'st.providers.share_research.info': "オンにすると、このプロバイダーとのプロンプト、応答、ツール操作がプロバイダー名・モデル名とともに評価・改善のためWebBrainに送信されます。テキストは画像除去・長い内容の切り詰め後にそのまま送信されるため、機密の個人情報を共有しないでください。オフにすればいつでも今後の共有を停止できます。",
   'st.providers.compat.title': '高度なモデル互換性',
   'st.providers.compat.blurb': 'モデルまたはエンドポイントが別のリクエスト契約を明記していない限り、Auto のままにしてください。',
   'st.providers.compat.preset': '互換性プリセット',

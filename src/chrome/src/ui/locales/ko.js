@@ -1254,7 +1254,7 @@ export default {
   "st.providers.webbrain_data_use.body": "WebBrain Compass에는 일일 무료 사용량이 포함됩니다. ‘WebBrain 개선에 참여’가 기본적으로 켜져 있는 동안 선택된 Compass 대화가 보관되어 평가, 개선, 미세 조정 및 학습에 사용될 수 있습니다. 향후 Compass 상호작용을 이러한 사용에서 제외하려면 설정 → 고급에서 끄세요. <u>로컬 모델 및 자체 API 요청은 이 제공업체의 “연구를 위해 쿼리 공유” 옵션을 켜 경우에만 WebBrain이 수집합니다.</u> {privacyLink}. 더 많은 사용량이 필요하면 {subscribeLink}에서 구독하세요. 청구는 {accountLink}에서 관리하세요.",
   'st.providers.share_research.label': "연구를 위해 쿼리 공유",
   'st.providers.share_research.hint': "이 제공업체의 프롬프트와 응답을 사용된 제공업체 및 모델과 함께 평가 및 개선을 위해 WebBrain에 전송합니다. 이미지와 바이너리 첨부파일은 공유 전에 제거되고 텍스트는 잘립니다. 나머지 텍스트는 그대로 전송됩니다.",
-  'st.providers.share_research.confirm': "이 제공업체의 쿼리를 연구를 위해 WebBrain과 공유하시겠습니까?\n\n켜면 이 제공업체와의 프롬프트, 응답, 도구 상호작용이 제공업체 및 모델 이름과 함께 평가 및 개선을 위해 WebBrain에 전송됩니다. 텍스트는 이미지 제거 및 긴 내용 자르기 후 그대로 전송되므로 민감한 개인정보는 공유하지 마세요. 언제든지 꺼서 이후 공유를 중단할 수 있습니다.",
+  'st.providers.share_research.info': "켜면 이 제공업체와의 프롬프트, 응답, 도구 상호작용이 제공업체 및 모델 이름과 함께 평가 및 개선을 위해 WebBrain에 전송됩니다. 텍스트는 이미지 제거 및 긴 내용 자르기 후 그대로 전송되므로 민감한 개인정보는 공유하지 마세요. 언제든지 꺼서 이후 공유를 중단할 수 있습니다.",
   'st.providers.compat.title': '고급 모델 호환성',
   'st.providers.compat.blurb': '모델이나 엔드포인트가 다른 요청 계약을 문서화하지 않는 한 Auto로 두세요.',
   'st.providers.compat.preset': '호환성 프리셋',
