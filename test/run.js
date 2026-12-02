@@ -44679,8 +44679,13 @@ test('web landing language picker mirrors the extension flag listbox', () => {
   );
   assert.match(
     template,
-    /id="language-picker-flag" src="\/assets\/flags\/\{\{locale_flag_code\}\}\.svg"/,
-    'web: closed picker should render the current locale flag',
+    /id="language-picker-glyph" viewBox="0 0 16 16" fill="currentColor"/,
+    'web: closed picker should render a translate glyph instead of a country flag',
+  );
+  assert.doesNotMatch(
+    template,
+    /<img class="language-picker-flag"/,
+    'web: closed picker should no longer render a country flag in the header',
   );
   assert.match(
     template,
@@ -44719,8 +44724,13 @@ test('web landing language picker mirrors the extension flag listbox', () => {
   );
   assert.match(
     generated,
-    /id="language-picker-flag" src="\/assets\/flags\/us\.svg"/,
-    'web build: English landing page should render its US flag server-side',
+    /id="language-picker-glyph" viewBox="0 0 16 16" fill="currentColor"/,
+    'web build: English landing page should render the translate glyph server-side',
+  );
+  assert.doesNotMatch(
+    generated,
+    /id="language-picker-flag"/,
+    'web build: landing header should not render a trigger flag',
   );
 
   for (const [locale, flagCode] of Object.entries(expectedFlagCodes)) {
