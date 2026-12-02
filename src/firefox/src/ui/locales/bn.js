@@ -887,6 +887,8 @@ export default {
   'st.providers.filter.local': "স্থানীয়",
   'st.providers.filter.cloud': "মেঘ",
   'st.providers.filter.router': "রাউটার",
+  'st.providers.filter.private': 'ব্যক্তিগত',
+  'st.providers.filter.uncensored': 'সেন্সরবিহীন',
   'st.providers.filter.empty': "এই বিভাগে কোন প্রদানকারী. সবকিছু দেখতে ফিল্টারটিকে \"সমস্ত\" এ স্যুইচ করুন।",
   'st.providers.search.placeholder': "অনুসন্ধান প্রদানকারী",
   'st.providers.search.empty': "কোন প্রদানকারী এই অনুসন্ধান এবং ফিল্টার মেলে না.",

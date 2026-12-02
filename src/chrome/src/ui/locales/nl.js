@@ -869,6 +869,8 @@ export default {
   'st.providers.filter.local': 'Lokaal',
   'st.providers.filter.cloud': 'Cloud',
   'st.providers.filter.router': 'Router',
+  'st.providers.filter.private': 'Privé',
+  'st.providers.filter.uncensored': 'Ongecensureerd',
   'st.providers.filter.empty': 'Geen providers in deze categorie...',
   'st.providers.search.placeholder': 'Zoek providers',
   'st.providers.search.empty': 'Geen providers komen overeen met deze zoekopdracht en filter.',

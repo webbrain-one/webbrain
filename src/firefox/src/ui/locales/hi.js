@@ -887,6 +887,8 @@ export default {
   'st.providers.filter.local': "स्थानीय",
   'st.providers.filter.cloud': "बादल",
   'st.providers.filter.router': "राउटर",
+  'st.providers.filter.private': 'निजी',
+  'st.providers.filter.uncensored': 'बिना सेंसर',
   'st.providers.filter.empty': "इस श्रेणी में कोई प्रदाता नहीं है. सब कुछ देखने के लिए फ़िल्टर को \"सभी\" पर स्विच करें।",
   'st.providers.search.placeholder': "प्रदाता खोजें",
   'st.providers.search.empty': "कोई भी प्रदाता इस खोज और फ़िल्टर से मेल नहीं खाता।",

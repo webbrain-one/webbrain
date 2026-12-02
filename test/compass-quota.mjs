@@ -143,18 +143,24 @@ for (const browser of ['chrome', 'firefox']) {
     const panel = fs.readFileSync(new URL('ui/sidepanel.js', base), 'utf8');
     const start = panel.indexOf('function renderSubscribeError(');
     const body = panel.slice(start, panel.indexOf('function renderCostAllowanceError(', start));
-    let mounted;
+    let mounted; let pickerNotes = 0;
     const render = vm.runInNewContext(`${body}; renderSubscribeError`, {
       parseSubscribeError: () => null, quotaController: { mount: (...args) => { mounted = args; return true; } }, agentMode: 'ask',
+      noteCompassPickerQuotaExhausted: () => { pickerNotes += 1; },
     });
     const host = { dataset: {}, closest: () => ({ dataset: {} }) };
     assert.equal(render(host, 'Localized error', 'ask', { code: payload.error.code, usage: payload.usage }, { submittedTurnDurable: false }), true);
     assert.equal(mounted[2].retry, true);
     assert.equal(mounted[2].mode, 'ask');
+    assert.equal(pickerNotes, 1, 'a live 402 should refresh the provider list allowance');
     host.dataset.quota = JSON.stringify(mounted[1]);
     host.dataset.quotaContext = JSON.stringify(mounted[2]);
     render(host, 'Restored localized text');
     assert.equal(mounted[2].retry, true, 'restored durable-turn decision must survive rerendering');
+    assert.equal(pickerNotes, 1, 'a restored card must not claim the allowance is spent again');
+    render(host, 'Replayed localized error', 'ask', { code: payload.error.code, usage: payload.usage }, { submittedTurnDurable: false, restored: true });
+    assert.equal(mounted[2].retry, true, 'a replayed run keeps its own resume context');
+    assert.equal(pickerNotes, 1, 'a 402 replayed from a stored run may predate the weekly reset');
   });
   test(`${browser}: response-only quota emits one recovery signal and preserves the stopped turn`, async () => {
     const agent = new Agent({});

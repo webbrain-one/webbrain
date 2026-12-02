@@ -887,6 +887,8 @@ export default {
   'st.providers.filter.local': "محلی",
   'st.providers.filter.cloud': "ابر",
   'st.providers.filter.router': "روتر",
+  'st.providers.filter.private': 'خصوصی',
+  'st.providers.filter.uncensored': 'بدون سانسور',
   'st.providers.filter.empty': "هیچ ارائه دهنده ای در این دسته وجود ندارد. برای دیدن همه چیز، فیلتر را روی «همه» تغییر دهید.",
   'st.providers.search.placeholder': "جستجوی ارائه دهندگان",
   'st.providers.search.empty': "هیچ ارائه دهنده ای با این جستجو و فیلتر مطابقت ندارد.",

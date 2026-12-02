@@ -142,6 +142,57 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(freebuff.requiresApiKey, undefined, `${browser}: Freebuff2API API key must remain optional`);
   assert.equal(ADDITIONAL_PROVIDER_UI.freebuff2api.apiKeyPlaceholder, 'Optional proxy API key', `${browser}: Freebuff2API API key hint changed`);
 
+  const { providerCategories } = await import(
+    pathToFileURL(path.join(prefix, 'providers', 'provider-categories.js')).href
+  );
+  assert.deepEqual(providerCategories('nearai', ADDITIONAL_PROVIDER_DEFAULTS.nearai), ['router', 'private', 'uncensored']);
+  assert.deepEqual(providerCategories('venice', ADDITIONAL_PROVIDER_DEFAULTS.venice), ['router', 'private', 'uncensored']);
+  assert.deepEqual(providerCategories('abliteration', ADDITIONAL_PROVIDER_DEFAULTS.abliteration), ['cloud', 'uncensored']);
+  assert.deepEqual(providerCategories('privatemode-ai', ADDITIONAL_PROVIDER_DEFAULTS['privatemode-ai']), ['local', 'private']);
+
+  const uncensoredCatalogExpectations = [
+    ['bitcoin-com-ai', 'https://ai.bitcoin.com/api/v1', 'deepseek/deepseek-v4.1-flash-abliterated', ['router', 'uncensored']],
+    ['dagon', 'https://inference.dagon.so/v1', 'deepseek-v4.1-flash-abliterated', ['router', 'private', 'uncensored']],
+    ['experientiallabs', 'https://api.experientiallabs.ai/v1', 'gpt-6-luna', ['router', 'private', 'uncensored']],
+    ['heabsy', 'https://api.heabsy.com/v1', 'qwen38', ['router', 'private', 'uncensored']],
+    ['lebrel', 'https://attested.lebrel.ai/v1', 'lebrel/deepseek-v4.1-flash-uncensored', ['router', 'private', 'uncensored']],
+    ['lutheos', 'https://lutheos.com/v1', 'deepseek-v4.1-flash-abliterated', ['cloud', 'private', 'uncensored']],
+    ['lyber', 'https://api.lyber.ai/v1', 'deepseek-v4.1-flash-1017-abliterated', ['router', 'private', 'uncensored']],
+    ['martllm', 'https://api.martllm.com/v1', 'deepseek/deepseek-v4-1-flash-1017-uncensored', ['router', 'uncensored']],
+    ['morse', 'https://inference.trymorse.ai/v1', 'deepseek-ai/deepseek-v4.1-flash-uncensored', ['router', 'private', 'uncensored']],
+    ['nodecode', 'https://api.nodecode.ai/v1', 'nodecode-cyber-v1', ['cloud', 'uncensored']],
+    ['openuncensored', 'https://api.openuncensored.com/v1', 'deepseek-v4.1-flash-1017-uncensored', ['router', 'uncensored']],
+    ['phala', 'https://inference.phala.com/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['cloud', 'private', 'uncensored']],
+    ['redpill', 'https://api.redpill.ai/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['router', 'private', 'uncensored']],
+    ['refuseless', 'https://api.refuseless.com/v1', 'deepseek-v4.1-flash-abliterated', ['cloud', 'uncensored']],
+    ['routerhub', 'https://api.routerhub.ai/v1', 'deepseek/deepseek-v4.1-flash', ['router', 'uncensored']],
+    ['silkcompute', 'https://api.silkcompute.com/v1', 'deepseek-v4.1-flash-1017-uncensored', ['cloud', 'private', 'uncensored']],
+    ['uncensoredai', 'https://uncensoredai.click/v1', 'DeepSeek_V4.1_Flash_1017_Fast_Uncensored', ['cloud', 'uncensored']],
+    ['uncensoredlabs', 'https://uncensoredlabs.dev/v1', 'deepseek-v4.1-flash-1017-abliterated', ['cloud', 'uncensored']],
+    ['uncensoredllm', 'https://api.uncensoredllm.ai/v1', 'deepseek-v4.1-flash-1017-abliterated', ['router', 'uncensored']],
+    ['unlid', 'https://api.unlid.ai/v1', 'deepseek-v4.1-flash-abliterated-fast', ['router', 'uncensored']],
+    ['unquant', 'https://api.unquant-ai.com/v1', 'deepseek-v4.1-flash-1017', ['cloud']],
+    ['unrestrictable', 'https://api.unrestrictable.ai/v1', 'deepseek-v4.1-flash-1017-abliterated', ['router', 'uncensored']],
+    ['unrestricted-sh', 'https://api.unrestricted.sh/v1', 'deepseek-v4.1-flash-uncensored', ['cloud', 'private', 'uncensored']],
+  ];
+  for (const [id, baseUrl, model, expectedCategories] of uncensoredCatalogExpectations) {
+    const entry = ADDITIONAL_PROVIDER_DEFAULTS[id];
+    assert.ok(entry, `${browser}: missing ${id}`);
+    assert.equal(entry.type, 'openai', `${browser}: ${id} must use OpenAI-compatible adapter`);
+    assert.equal(entry.baseUrl, baseUrl, `${browser}: ${id} baseUrl mismatch`);
+    assert.equal(entry.model, model, `${browser}: ${id} default model mismatch`);
+    assert.equal(entry.enabled, false, `${browser}: ${id} must start disabled`);
+    assert.equal(entry.supportsTools, true, `${browser}: ${id} tools should stay enabled`);
+    assert.equal(entry.supportsAskStreaming, true, `${browser}: ${id} Ask streaming should stay enabled`);
+    assert.deepEqual(providerCategories(id, entry), expectedCategories, `${browser}: ${id} categories mismatch`);
+    assert.ok(providerIconUrl(id).endsWith(`/${id}.svg`), `${browser}: ${id} icon mapping mismatch`);
+  }
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS['bitcoin-com-ai'].supportsVision, false, `${browser}: Bitcoin.com AI vision is unverified`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.dagon.supportsVision, false, `${browser}: Dagon default model is text-only`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.lyber.supportsVision, false, `${browser}: Lyber vision is unverified`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.lyber.maxOutputTokens, 126976, `${browser}: Lyber maxOutputTokens mismatch`);
+  assert.ok(ADDITIONAL_PROVIDER_UI.lyber.suggestions.includes('kimi-k31-pro-abliterated'), `${browser}: Lyber Kimi slug mismatch`);
+
   const manager = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
   assert.match(manager, /LOCAL_MODEL_LIST_PROVIDER_IDS = \[[^\]]*'freebuff2api'/, `${browser}: Freebuff2API model discovery is not enabled`);
 
@@ -160,7 +211,10 @@ for (const browser of ['chrome', 'firefox']) {
   };
   globalThis.chrome = {
     storage: { local: {
-      async get(keys) { return Object.fromEntries(keys.map(key => [key, structuredClone(stored[key])])); },
+      async get(keys) {
+        const requested = Array.isArray(keys) ? keys : [keys];
+        return Object.fromEntries(requested.map(key => [key, structuredClone(stored[key])]));
+      },
       async set(values) { Object.assign(stored, structuredClone(values)); },
       async remove(keys) { for (const key of Array.isArray(keys) ? keys : [keys]) delete stored[key]; },
     } },
@@ -170,7 +224,82 @@ for (const browser of ['chrome', 'firefox']) {
     const { ProviderManager } = await import(pathToFileURL(path.join(prefix, 'providers', 'manager.js')).href);
     const providers = new ProviderManager();
     await providers.load();
-    const { maple, strata } = providers.getAll();
+    const allProviders = providers.getAll();
+    const { Agent } = await import(pathToFileURL(path.join(prefix, 'agent', 'agent.js')).href);
+    const agent = new Agent({});
+    const morse = providers.providers.get('morse');
+    assert.equal(morse.supportsVision, true, `${browser}: Morse's default supports images`);
+    for (const model of ['z-ai/glm-5.3', 'z-ai/glm-5.3-uncensored', 'z-ai/glm-5.3-flash']) {
+      await providers.updateProvider('morse', { apiKey: 'synthetic-morse-key', model });
+      assert.equal(providers.providers.get('morse').supportsVision, model.endsWith('-flash'),
+        `${browser}: resolve Morse vision for ${model}`);
+    }
+    await providers.updateProvider('morse', { model: morse.model });
+    const morseProvider = providers.providers.get('morse');
+    const morseTool = {
+      type: 'function',
+      function: { name: 'get_status', parameters: { type: 'object', properties: {} } },
+    };
+    const morseToolCall = {
+      id: 'call_morse_status',
+      type: 'function',
+      function: { name: 'get_status', arguments: '{}' },
+    };
+    const reasoning = 'Check status before answering.';
+    const morseRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://inference.trymorse.ai/v1/chat/completions');
+      morseRequests.push(JSON.parse(options.body));
+      return Response.json({
+        choices: morseRequests.length === 1
+          ? [{ message: { content: null, tool_calls: [morseToolCall], reasoning_content: reasoning }, finish_reason: 'tool_calls' }]
+          : [{ message: { content: 'Ready' }, finish_reason: 'stop' }],
+      });
+    };
+    const morseMessages = [{ role: 'user', content: 'Check status.' }];
+    const morseOptions = { tools: [morseTool] };
+    const first = await morseProvider.chat(morseMessages, morseOptions);
+    const assistant = { role: 'assistant', content: null, tool_calls: first.toolCalls };
+    const replayable = agent._withResponseItems(assistant, first.responseItems, first.reasoningContent, morseProvider);
+    const toolResult = { role: 'tool', tool_call_id: morseToolCall.id, content: 'ready' };
+    const followUp = await morseProvider.chat([...morseMessages, replayable, toolResult], morseOptions);
+    assert.equal(followUp.content, 'Ready');
+    assert.deepEqual(morseRequests[1].tools, [morseTool]);
+    assert.deepEqual(morseRequests[1].messages, [
+      ...morseMessages, { ...assistant, reasoning_content: reasoning }, toolResult,
+    ], `${browser}: Morse's follow-up must replay reasoning and preserve the tool call ID`);
+    const otherEndpoint = providers._createProvider('morse', {
+      ...morseProvider.config,
+      baseUrl: 'https://example.com/v1',
+    });
+    assert.deepEqual(otherEndpoint._chatMessages([replayable]), [assistant],
+      `${browser}: a custom endpoint must not inherit Morse reasoning replay`);
+    agent._expireCurrentToolReasoning([replayable]);
+    assert.deepEqual(replayable, assistant, `${browser}: expire Morse reasoning on the next user turn`);
+
+    await providers.updateProvider('llmtr', { apiKey: 'synthetic-llmtr-key' });
+    const llmtrProvider = providers.providers.get('llmtr');
+    const llmtrRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://llmtr.com/v1/chat/completions');
+      const body = JSON.parse(options.body);
+      llmtrRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    for (const model of ['qwen/qwen3.8-flash', 'qwen/qwen3.8-max']) {
+      await providers.updateProvider('llmtr', { model });
+      const result = await providers.testProvider('llmtr');
+      assert.equal(result.ok, true, `${browser}: LLMTR connection probe must succeed`);
+      assert.equal(llmtrRequests.at(-1).model, model);
+      assert.equal(llmtrRequests.at(-1).max_tokens, 48);
+    }
+    const llmtrResult = await llmtrProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(llmtrRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(llmtrRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(llmtrResult.toolCalls, [morseToolCall]);
+
+    const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {
       assert.equal(config.configured, false, `${browser}: ${id} starts unconfigured`);
       assert.equal(config.type, 'openai');
@@ -181,6 +310,13 @@ for (const browser of ['chrome', 'firefox']) {
     }
     assert.equal(maple.category, 'router');
     assert.equal(strata.category, 'local');
+    assert.deepEqual(maple.categories, ['router', 'private']);
+    assert.deepEqual(strata.categories, ['local', 'private']);
+    assert.deepEqual(allProviders.ollama.categories, ['local', 'private']);
+    assert.deepEqual(allProviders.openai.categories, ['cloud']);
+    assert.deepEqual(allProviders.nearai.categories, ['router', 'private', 'uncensored']);
+    assert.deepEqual(allProviders.phala.categories, ['cloud', 'private', 'uncensored']);
+    assert.deepEqual(allProviders.unquant.categories, ['cloud']);
     globalThis.fetch = () => { throw new Error('Model discovery must skip this request'); };
     assert.deepEqual(await providers.listProviderModels('strata', { detectServerIdentity: true }),
       { ok: true, models: [] });

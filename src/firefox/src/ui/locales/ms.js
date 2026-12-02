@@ -716,6 +716,8 @@ export default {
   "st.providers.filter.local": "Tempatan",
   "st.providers.filter.cloud": "Awan",
   "st.providers.filter.router": "Penghala",
+  "st.providers.filter.private": "Peribadi",
+  "st.providers.filter.uncensored": "Tanpa tapisan",
   "st.providers.filter.empty": "Tiada pembekal dalam kategori ini. Tukar penapis kepada \"Semua\" untuk melihat semuanya.",
   "st.providers.search.placeholder": "Cari penyedia",
   "st.providers.search.empty": "Tiada penyedia sepadan dengan carian dan penapis ini.",

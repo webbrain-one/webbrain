@@ -912,6 +912,8 @@ export default {
   'st.providers.filter.local': 'Local',
   'st.providers.filter.cloud': 'Cloud',
   'st.providers.filter.router': 'Router',
+  'st.providers.filter.private': 'Private',
+  'st.providers.filter.uncensored': 'Uncensored',
   'st.providers.filter.empty': 'No providers in this category. Switch the filter to "All" to see everything.',
   'st.providers.search.placeholder': 'Search providers',
   'st.providers.search.empty': 'No providers match this search and filter.',

@@ -886,6 +886,8 @@ export default {
   'st.providers.filter.local': 'Lokal',
   'st.providers.filter.cloud': 'Cloud',
   'st.providers.filter.router': 'Router',
+  'st.providers.filter.private': 'Privat',
+  'st.providers.filter.uncensored': 'Unzensiert',
   'st.providers.filter.empty': 'Keine Anbieter in dieser Kategorie. Schalten Sie den Filter auf „Alle" um, um alles anzuzeigen.',
   'st.providers.search.placeholder': 'Anbieter suchen',
   'st.providers.search.empty': 'Kein Anbieter passt zu dieser Suche und diesem Filter.',
