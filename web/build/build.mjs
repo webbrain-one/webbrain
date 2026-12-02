@@ -3,10 +3,12 @@
  * WebBrain marketing-site build.
  *
  * Reads web/build/template.html (the homepage), web/build/websites-template.html,
- * web/build/faq-template.html, and web/build/locales/*.json and writes:
+ * web/build/desktop-template.html, web/build/faq-template.html,
+ * and web/build/locales/*.json and writes:
  *   web/index.html                       the homepage: the browser extension
  *   web/{es,fr,tr,zh,...}/index.html     first, then WebBrain for websites
  *   web/websites/index.html              WebBrain for websites (English)
+ *   web/desktop/{,es/,fr/,tr/,...}index.html   desktop product chooser
  *   web/docs/faq/index.html
  *   web/docs/{es,fr,tr,zh,...}/faq/index.html
  *   web/privacy.html                     (footer only; the page is hand-written)
@@ -22,6 +24,8 @@
  *   {{browser_path}}     the browser extension's page: the localized homepage
  *                        ("/" or "/es/"); /browser/ redirects there
  *   {{companion_path}}   the Companion page: "/companion/" or "/companion/es/"
+ *   {{desktop_path}}     localized desktop page: "/desktop/" or "/desktop/es/"
+ *   {{standalone_browser_url}} localized Murshid landing page, with English fallback
  *   {{websites_path}}    "/websites/"
  *   <!-- if websites -->…<!-- else websites -->…<!-- end websites -->
  *                        kept or dropped by WEBSITES_LAUNCHED (site-footer.mjs)
@@ -67,6 +71,7 @@ const LOCALES_DIR = path.join(BUILD_DIR, 'locales');
 // template.html is the homepage, led by the browser extension.
 const TEMPLATE_PATH = path.join(BUILD_DIR, 'template.html');
 const WEBSITES_TEMPLATE_PATH = path.join(BUILD_DIR, 'websites-template.html');
+const DESKTOP_TEMPLATE_PATH = path.join(BUILD_DIR, 'desktop-template.html');
 const FAQ_TEMPLATE_PATH = path.join(BUILD_DIR, 'faq-template.html');
 // Research: web/build/research.json rendered into research-template.html.
 const RESEARCH_TEMPLATE_PATH = path.join(BUILD_DIR, 'research-template.html');
@@ -86,6 +91,9 @@ const LOGO_IMAGE_URL = `${SITE_ORIGIN}/logo-github.png`;
 // Locale config. The default locale (en) renders to web/index.html;
 // the others render to web/<code>/index.html.
 const LOCALES = JSON.parse(await readFile(new URL('./languages.json', import.meta.url), 'utf8'));
+const DESKTOP_PATH = '/desktop/';
+const STANDALONE_BROWSER_URL = 'https://murshid.one/';
+const STANDALONE_BROWSER_LOCALES = new Set(['ar', 'fa', 'he', 'hi', 'ru', 'tr', 'uk']);
 
 // Keep the website on the same bundled 4:3 flag artwork as the extension
 // language picker. The web build copies only the flags used by web locales.
@@ -315,7 +323,22 @@ function browserPathFor(locale) {
 
 function pageUrlFor(page, locale) {
   if (page === 'websites') return `${SITE_ORIGIN}${WEBSITES_PATH}`;
+  if (page === 'desktop') return desktopUrlFor(locale);
   return homeUrlFor(locale);
+}
+
+function desktopPathFor(locale) {
+  return locale.isDefault ? DESKTOP_PATH : `${DESKTOP_PATH}${locale.code}/`;
+}
+
+function desktopUrlFor(locale) {
+  return `${SITE_ORIGIN}${desktopPathFor(locale)}`;
+}
+
+function standaloneBrowserUrlFor(locale) {
+  return STANDALONE_BROWSER_LOCALES.has(locale.code)
+    ? `${STANDALONE_BROWSER_URL}${locale.code}/`
+    : STANDALONE_BROWSER_URL;
 }
 
 // The desktop Companion app's page exists in every site language.
@@ -354,9 +377,7 @@ function validateFooterLanguageOrder() {
 }
 
 function siteFooterFor(dict, locale, page) {
-  // The homepage exists in every language, so its footer also lists the
-  // other languages for visitors without JS.
-  const languagePathFor = page === 'home' ? homePathFor : null;
+  const languagePathFor = { home: homePathFor, desktop: desktopPathFor }[page];
   const languages = languagePathFor
     ? FOOTER_LANGUAGE_ORDER.map((code) => {
         const target = LOCALES.find((l) => l.code === code);
@@ -367,6 +388,7 @@ function siteFooterFor(dict, locale, page) {
     browserPath: browserPathFor(locale),
     websitesPath: WEBSITES_LAUNCHED ? WEBSITES_PATH : null,
     companionPath: companionPathFor(locale),
+    desktopPath: languagePathFor ? desktopPathFor(locale) : null,
     docsPath: docsPathFor(locale),
     faqPath: faqPathFor(locale),
     languages,
@@ -401,6 +423,7 @@ function homeTitleSize(dict) {
 function hreflangBlockFor(page) {
   // The websites page is English-only, so it has no alternates to announce.
   if (page === 'websites' || page === 'research') return '';
+  if (page === 'desktop') return buildHreflangBlock(desktopUrlFor);
   return buildHreflangBlock(homeUrlFor);
 }
 
@@ -671,6 +694,9 @@ function applyTemplate(template, dict, locale, page = 'home') {
 
   // Build-time placeholders first (they're fixed per locale, not per key).
   let out = applyLaunchBlocks(template)
+    .replace(/\{\{desktop_path\}\}/g, desktopPathFor(locale))
+    .replace(/\{\{standalone_browser_url\}\}/g, standaloneBrowserUrlFor(locale))
+    .replace(/\{\{companion_screenshot_locale\}\}/g, locale.code === 'tr' ? 'tr' : 'en')
     .replace(/\{\{locale_code\}\}/g, locale.code)
     .replace(/\{\{locale_code_upper\}\}/g, locale.code.toUpperCase())
     .replace(/\{\{locale_flag_code\}\}/g, LANGUAGE_FLAG_CODES[locale.code])
@@ -737,6 +763,8 @@ function applyTemplate(template, dict, locale, page = 'home') {
 async function main() {
   const template = await readFile(TEMPLATE_PATH, 'utf8');
   const websitesTemplate = await readFile(WEBSITES_TEMPLATE_PATH, 'utf8');
+  const desktopTemplate = await readFile(DESKTOP_TEMPLATE_PATH, 'utf8');
+  const desktopKeys = ['nav.desktop', ...Array.from(desktopTemplate.matchAll(/\{\{t:([\w.]+)\}\}/g), ([, key]) => key)];
   const faqTemplate = await readFile(FAQ_TEMPLATE_PATH, 'utf8');
   const researchTemplate = await readFile(RESEARCH_TEMPLATE_PATH, 'utf8');
   const researchData = JSON.parse(await readFile(RESEARCH_DATA_PATH, 'utf8'));
@@ -757,6 +785,9 @@ async function main() {
     force: true,
     filter: (source) => !['build.py', 'README.md', 'tools', 'locales', '__pycache__'].includes(path.basename(source)),
   });
+  await mkdir(path.join(ROOT, 'desktop'), { recursive: true });
+  await cp(path.join(ROOT, '..', 'murshid', 'web', 'art', 'screenshot', 'murshid-webbrain-1x.webp'),
+    path.join(ROOT, 'desktop', 'murshid.webp'));
 
   // Load English first so others can fall back for missing keys.
   const en = JSON.parse(await readFile(path.join(LOCALES_DIR, 'en.json'), 'utf8'));
@@ -767,6 +798,10 @@ async function main() {
       ? en
       : JSON.parse(await readFile(path.join(LOCALES_DIR, `${locale.code}.json`), 'utf8'));
     validateFaqLocale(raw, locale.code);
+    const missingDesktopKeys = desktopKeys.filter((key) => typeof raw[key] !== 'string' || !raw[key].trim());
+    if (missingDesktopKeys.length) {
+      throw new Error(`[${locale.code}] missing Desktop translations: ${missingDesktopKeys.join(', ')}`);
+    }
 
     let dict = raw;
     if (!locale.isDefault) {
@@ -792,6 +827,7 @@ async function main() {
     const localeDir = locale.isDefault ? ROOT : path.join(ROOT, locale.code);
     const pages = [
       { page: 'home', source: template, outPath: path.join(localeDir, 'index.html') },
+      { page: 'desktop', source: desktopTemplate, outPath: path.join(ROOT, desktopPathFor(locale), 'index.html') },
     ];
     // WebBrain for websites launches in English only.
     if (locale.isDefault) {
@@ -841,6 +877,7 @@ async function main() {
   // public utility, blog, and user-doc pages.
   const sitemapUrls = [
     ...LOCALES.map((l) => ({ loc: homeUrlFor(l), alternates: 'home' })),
+    ...LOCALES.map((l) => ({ loc: desktopUrlFor(l), alternates: 'desktop' })),
     ...(WEBSITES_LAUNCHED ? [{ loc: `${SITE_ORIGIN}${WEBSITES_PATH}` }] : []),
     ...researchPages.map(({ slug }) => ({ loc: `${SITE_ORIGIN}${researchPathFor(slug)}` })),
     ...LOCALES.map((l) => ({ loc: faqUrlFor(l), alternates: 'faq' })),
@@ -872,9 +909,7 @@ async function main() {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
     '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...sitemapUrls.map((u) => {
-      const alternateUrlFor = u.alternates === 'faq'
-        ? faqUrlFor
-        : homeUrlFor;
+      const alternateUrlFor = { desktop: desktopUrlFor, faq: faqUrlFor, home: homeUrlFor }[u.alternates];
       const alts = u.alternates === 'easy-cli-proxy'
         ? ['en', ...TRANSLATED_DOCS_LANGS]
             .map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE_ORIGIN}/docs/${code === 'en' ? '' : `${code}/`}easy-cli-proxy/"/>`)

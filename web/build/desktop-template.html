@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="{{locale_bcp47}}" dir="{{locale_dir}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{t:desktop.title}}</title>
+  <meta name="description" content="{{t:desktop.intro}}">
+  <link rel="canonical" href="{{page_url}}">
+{{hreflang_links}}
+  <link rel="icon" href="/favicon.png">
+  <script>
+    try {
+      const theme = localStorage.getItem('webbrain-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch (_) {}
+  </script>
+  <style>
+    @font-face {
+      font-family: Bricolage Grotesque;
+      src: url('/companion/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2') format('woff2');
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f7f1e6, #0b0e17);
+      --text: light-dark(#2c1810, #f2effa);
+      --text-dim: light-dark(#6b5b47, #b0aec0);
+      --border: light-dark(#d9ccbc, #303044);
+      --accent: light-dark(#4f46cc, #b7adff);
+      --button-text: light-dark(#fff, #181335);
+      --companion-mat: light-dark(#e7e0f6, #272043);
+      --browser-mat: light-dark(#ebdcc3, #342821);
+      --content-width: min(calc(100% - 64px), 1220px);
+      --wb-footer-width: var(--content-width);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .desktop-header { border-bottom: 1px solid var(--border); }
+    .desktop-nav, .desktop-main { width: var(--content-width); margin-inline: auto; }
+    .desktop-nav {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .desktop-brand {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -.035em;
+      text-decoration: none;
+    }
+    .desktop-brand img { border-radius: 7px; }
+    .desktop-nav > a:last-child { color: var(--text-dim); font-size: 14px; text-underline-offset: 3px; }
+    .desktop-main { padding-block: clamp(38px, 5.5vw, 76px) clamp(48px, 7vw, 94px); }
+    .desktop-title, .desktop-option h2 {
+      font-family: Bricolage Grotesque, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 750;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    .desktop-title { font-size: clamp(40px, 6.6vw, 88px); line-height: 1; letter-spacing: -.04em; }
+    .desktop-intro {
+      margin: 16px 0 clamp(30px, 4vw, 52px);
+      color: var(--text-dim);
+      font-size: clamp(17px, 1.7vw, 21px);
+      max-width: 58ch;
+    }
+    .desktop-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(24px, 4vw, 60px);
+    }
+    .desktop-option {
+      min-width: 0;
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      padding-block-start: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .desktop-option h2 { font-size: clamp(29px, 3vw, 42px); letter-spacing: -.035em; line-height: 1.1; }
+    .desktop-option p { color: var(--text-dim); margin: 10px 0 20px; max-width: 50ch; }
+    .desktop-art {
+      display: grid;
+      position: relative;
+      align-items: end;
+      justify-items: center;
+      overflow: hidden;
+      aspect-ratio: 1.6;
+      margin: 0;
+      border-radius: 14px;
+      isolation: isolate;
+    }
+    .desktop-art img { display: block; height: auto; width: 100%; box-shadow: 0 12px 30px #1119; }
+    .desktop-art-companion { background: var(--companion-mat); }
+    .desktop-art-companion img {
+      position: absolute;
+      width: 44%;
+      inset: 9% auto auto 14%;
+      border-radius: 9px;
+    }
+    .desktop-art-companion img + img { inset: 18% 13% auto auto; }
+    .desktop-art-browser { background: var(--browser-mat); }
+    .desktop-art-browser img { width: 90%; border-radius: 9px 9px 0 0; }
+    .desktop-downloads {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px 16px;
+      margin-top: 20px;
+    }
+    .desktop-download {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--button-text);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .desktop-download:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .desktop-details { font-size: 14px; color: var(--text-dim); text-underline-offset: 3px; }
+    .desktop-option .desktop-platforms { font-size: 14px; margin: 12px 0 0; }
+    .desktop-page .wb-footer-languages { display: flex; direction: inherit; }
+    @media (max-width: 740px) {
+      :root { --content-width: calc(100% - 36px); }
+      .desktop-options { grid-template-columns: 1fr; gap: 38px; }
+      .desktop-option { display: block; grid-row: auto; }
+    }
+  </style>
+  {{site_footer_styles}}
+  {{plausible_analytics}}
+</head>
+<body class="desktop-page">
+  <header class="desktop-header">
+    <nav class="desktop-nav" aria-label="{{t:nav.desktop}}">
+      <a class="desktop-brand" href="{{browser_path}}" dir="ltr"><img src="/logo-github.png" alt="" width="28" height="28">WebBrain.one</a>
+      <a href="{{browser_path}}#download">{{t:nav.browser_extension}}</a>
+    </nav>
+  </header>
+  <main class="desktop-main">
+    <h1 class="desktop-title">{{t:desktop.title}}</h1>
+    <p class="desktop-intro">{{t:desktop.intro}}</p>
+    <div class="desktop-options">
+      <section class="desktop-option" aria-labelledby="desktop-companion-title">
+        <h2 id="desktop-companion-title">{{t:footer.link_companion}}</h2>
+        <p>{{t:desktop.companion.description}}</p>
+        <figure class="desktop-art desktop-art-companion">
+          <img src="/companion/assets/img/panel-{{companion_screenshot_locale}}-dark.webp" width="460" height="760" alt="{{t:desktop.companion.image_alt}}">
+          <img src="/companion/assets/img/add-{{companion_screenshot_locale}}-dark.webp" width="460" height="760" alt="">
+        </figure>
+        <div>
+          <div class="desktop-downloads">
+            <a class="desktop-download" href="{{companion_path}}#download">{{t:desktop.companion.download}}</a>
+            <a class="desktop-details" href="{{companion_path}}">{{t:desktop.companion.about}}</a>
+          </div>
+          <p class="desktop-platforms">{{t:desktop.platforms}}</p>
+        </div>
+      </section>
+      <section class="desktop-option" aria-labelledby="desktop-browser-title">
+        <h2 id="desktop-browser-title">{{t:product.standalone_browser}}</h2>
+        <p>{{t:desktop.browser.description}}</p>
+        <figure class="desktop-art desktop-art-browser">
+          <img src="/desktop/murshid.webp" width="1280" height="800" alt="{{t:desktop.browser.image_alt}}">
+        </figure>
+        <div>
+          <div class="desktop-downloads">
+            <a class="desktop-download" href="{{standalone_browser_url}}#get">{{t:desktop.browser.download}}</a>
+            <a class="desktop-details" href="{{standalone_browser_url}}">{{t:desktop.browser.about}}</a>
+          </div>
+          <p class="desktop-platforms">{{t:desktop.platforms}} · {{t:desktop.browser.preview}}</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  {{site_footer}}
+</body>
+</html>

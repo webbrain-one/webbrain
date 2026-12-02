@@ -104,6 +104,7 @@ export function siteFooter(dict, {
   // null leaves the link out (see WEBSITES_LAUNCHED).
   websitesPath = WEBSITES_LAUNCHED ? '/websites/' : null,
   companionPath = '/companion/',
+  desktopPath = null,
   researchPath = '/research/',
   docsPath = '/docs/',
   faqPath = '/docs/faq/',
@@ -116,6 +117,7 @@ export function siteFooter(dict, {
     return esc(dict[key]);
   };
   if (!('footer.copyright_html' in dict)) throw new Error('Site footer: missing locale key footer.copyright_html');
+  const desktopLabel = desktopPath ? t('nav.desktop') : t('footer.link_companion');
   const languageList = languages.length
     ? `
     <div class="wb-footer-languages">
@@ -134,7 +136,7 @@ ${languages.map((l) => `      <a href="${esc(l.href)}" hreflang="${esc(l.code)}"
       <div class="wb-footer-links">
         <a href="${esc(browserPath)}">${t('nav.browser_extension')}</a>
 ${websitesPath ? `        <a href="${esc(websitesPath)}">${t('nav.for_websites')}</a>
-` : ''}        <a href="${esc(companionPath)}">${t('footer.link_companion')}</a>
+` : ''}        <a href="${esc(desktopPath || companionPath)}">${desktopLabel}</a>
         <a href="${esc(researchPath)}">${t('nav.research')}</a>
         <a href="${esc(docsPath)}">${t('nav.docs')}</a>
         <a href="${esc(faqPath)}">${t('nav.faq')}</a>
