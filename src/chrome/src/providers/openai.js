@@ -152,6 +152,11 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
 
   get supportsVision() {
     const providerName = String(this.config.providerName || '').toLowerCase();
+    // These Morse routes accept text only, even on cards saved with vision enabled.
+    if (providerName === 'morse') {
+      const model = String(this.model || '').trim().toLowerCase();
+      if (model === 'z-ai/glm-5.3' || model === 'z-ai/glm-5.3-uncensored') return false;
+    }
     if (providerName === 'ollama' && this.config.visionMode != null) {
       const mode = ['auto', 'on', 'off'].includes(this.config.visionMode)
         ? this.config.visionMode
@@ -600,7 +605,12 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
   }
 
   _supportsCurrentToolReasoningReplay() {
-    if (String(this.config.providerName || '').trim().toLowerCase() !== 'kimi') return false;
+    const providerName = String(this.config.providerName || '').trim().toLowerCase();
+    if (providerName === 'morse') {
+      // Morse requires the assistant's reasoning when sending back tool results.
+      return /^https:\/\/(?:inference|api)\.trymorse\.ai\/v1\/*$/i.test(this.baseUrl);
+    }
+    if (providerName !== 'kimi') return false;
     // K2.5 lacks cross-turn Preserved Thinking, but Kimi still requires the
     // reasoning attached to a tool call on that loop's immediate follow-up.
     return KIMI_CURRENT_TOOL_REASONING_MODELS.has(

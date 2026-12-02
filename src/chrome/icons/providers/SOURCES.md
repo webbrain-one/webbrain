@@ -50,6 +50,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | unquant | [Unquant AI official mark](https://unquant-ai.com/) |
 | nodecode | [Nodecode official axolotl mark](https://nodecode.ai/docs) |
 | bitcoin-com-ai, dagon, lutheos, refuseless, routerhub | WebBrain-authored geometric brand marks |
+| morse | [Morse official icon](https://trymorse.ai/brand/favicon.svg) |
 
 Brand trademarks remain property of their owners; used only for provider identification in the settings UI.
 

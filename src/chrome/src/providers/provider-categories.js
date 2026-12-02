@@ -82,6 +82,7 @@ export const PRIVATE_PROVIDER_IDS = new Set([
   'silkcompute',
   'experientiallabs',
   'heabsy',
+  'morse',
 ]);
 
 // Providers focusing on uncensored / abliterated models or minimal-refusal
@@ -99,6 +100,7 @@ export const UNCENSORED_PROVIDER_IDS = new Set([
   'lutheos',
   'lyber',
   'martllm',
+  'morse',
   'nodecode',
   'openuncensored',
   'phala',
