@@ -543,11 +543,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 118 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 119 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **153 built-in providers on Chromium** and **152
+Settings → Models → LLM lists **154 built-in providers on Chromium** and **153
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -561,7 +561,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
 | `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`                       |
 | `nano-gpt`, `nearai`, `nebius`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
-| `stepfun`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                                       |
+| `stepfun`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
 | `standardcompute`                                                                                                                                                                                                                                                                                                              |
 | `openllm`                                                                                                                                                                                                                                                                                                                      |
@@ -884,6 +884,29 @@ This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 LLMTR and the upstream model provider. See the
 [privacy policy](https://llmtr.com/privacy).
+
+#### WorldRouter
+
+[WorldRouter](https://router.worldclaw.ai) is an OpenAI-compatible gateway for
+Claude, GPT, Gemini, DeepSeek, GLM, Kimi and other models behind one endpoint,
+`https://inference-api.worldrouter.ai/v1`, with a Bearer key from the
+[console](https://router.worldclaw.ai). Model IDs are plain slugs without a
+vendor prefix (`claude-sonnet-5-5`, `deepseek-v4-flash`, `deepseek-v4-pro`,
+`glm-5.3`, `kimi-k3` and others); `GET
+https://inference-api.worldrouter.ai/v1/models` with a key returns the list, and
+the [models page](https://router.worldclaw.ai/models) shows prices. Usage is
+prepaid and billed per token.
+
+In WebBrain, open **Settings → Models → LLM → WorldRouter**, paste your API key,
+keep the default [`claude-sonnet-5-5`](https://router.worldclaw.ai/models/claude-sonnet-5-5)
+model (1 million tokens of context), then click **Test Connection**. Interactive
+Ask streaming and tool calls work through the existing OpenAI-compatible path.
+The default model accepts images, so the card starts with vision on. If you
+switch to a text-only model such as `deepseek-v4-flash`, turn vision off.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+WorldRouter and the upstream model provider.
 
 #### Private and Uncensored providers
 
