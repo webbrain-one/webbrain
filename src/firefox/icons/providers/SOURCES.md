@@ -28,6 +28,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | runcrate | Runcrate logo mark (runcrate.ai) |
 | openllm | OpenLLM official logo mark (`icon.svg` from the OpenLLM docs site, openllm.sh; black, white in dark mode) |
 | standardcompute | Standard Compute logo mark (standardcompute.com) |
+| worldrouter | WorldRouter logo mark (router.worldclaw.ai/logos/worldclaw-black.svg; black on the light provider chip in both themes) |
 | teamorouter | TeamoRouter logo mark (teamorouter.com/teamo-mark.svg) |
 | llmtr | LLMTR logo mark (llmtr.com/favicon.svg) |
 | abliteration | [Abliteration.ai official icon](https://abliteration.ai/icon.svg) |
