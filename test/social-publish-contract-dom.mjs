@@ -711,6 +711,26 @@ try {
         assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '2m');
         assert(result.terminal, `${build}: the app's own timestamp link still completes verification`);
         assert.deepEqual(result.missing, []); checked++;
+
+        // An author display name is not a creation time. A Bluesky account named
+        // "Now" must not age its own older post to zero.
+        const namedNowHtml = profileFeedHtml
+          .replace('<a href="/profile/alice.bsky.social"><div>Alice</div>',
+            '<a class="postHeaderTitle" href="/profile/alice.bsky.social"><div class="postAuthor">Now</div>')
+          .replace('<a href="/profile/alice.bsky.social/post/3newprofile1">now</a>',
+            '<a class="timestamp-link" href="/profile/alice.bsky.social/post/3newprofile1" title="8:11 PM · 12 Nov 2026"><div class="secondary-text"><span>3d</span></div></a>');
+        result = await verifyProfile(profileUrl, namedNowHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '3d');
+        assert.equal(result.terminal, null, `${build}: a display name of Now cannot date the post`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        const namedNowUndatedHtml = namedNowHtml.replace('<div class="secondary-text"><span>3d</span></div>', '');
+        result = await verifyProfile(profileUrl, namedNowUndatedHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '');
+        assert.equal(result.terminal, null, `${build}: an undated card under a Now-named author fails closed`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
       }
       // Link thumbnails have no dedicated container on Bluesky. Check the
       // same media in the real composer and published-resource probes, then

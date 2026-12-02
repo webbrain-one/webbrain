@@ -45955,8 +45955,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                   const bodyText = rawBodyText.length <= 25000 ? rawBodyText : '';
                   // When this card says its own post was created: a machine-
                   // readable instant wins, otherwise the relative label the page
-                  // renders ("now", "12m", "3 hours ago"). The authored body is
-                  // excluded, so post text is never read as the post's timestamp.
+                  // renders inside the card's timestamp element. Only that
+                  // element ages the post: an author display name ("Now",
+                  // "刚刚") is not a creation time, and neither is the body.
                   const authoredExcluded = node => authoredNodes.some(entry => entry === node || entry.contains?.(node));
                   const publishedAt = (() => {
                     const isoAt = value => {
@@ -45985,8 +45986,31 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                         if (ms) break;
                       }
                     }
+                    const attributeHolds = (node, attribute, needles) => {
+                      const value = String(node.getAttribute?.(attribute) || '').toLowerCase();
+                      return !!value && needles.some(needle => value.indexOf(needle) >= 0);
+                    };
+                    const inside = (node, attribute, needles) => {
+                      for (let current = node, depth = 0; current && depth < 14; depth++, current = current.parentElement) {
+                        if (attributeHolds(current, attribute, needles)) return true;
+                      }
+                      return false;
+                    };
+                    const timestampNode = (node) => {
+                      if (inside(node, 'data-testid', ['user-name', 'author', 'avatar', 'displayName'])
+                          || inside(node, 'class', ['postheader', 'postauthor', 'byline', 'user-name', 'username', 'author', 'avatar', 'display-name'])) return false;
+                      if (node.matches?.('time,abbr') || node.closest?.('time,abbr')) return true;
+                      if (inside(node, 'class', ['timestamp', 'published-at', 'publishedat', 'datetime'])
+                          || inside(node, 'data-testid', ['published-at', 'publishedat'])) return true;
+                      const anchor = node.closest?.('a[href]');
+                      if (!anchor) return false;
+                      const href = String(anchor.getAttribute('href') || anchor.href || '');
+                      if (/\\/time\\//.test(href)) return true;
+                      try { return publicationResourceIdentity(new URL(href, location.href).href) === identity; } catch { return false; }
+                    };
                     for (const node of Array.from(best.querySelectorAll?.('time,abbr,span,div,a,p') || []).slice(0, 120)) {
                       if (isEmbedded(node) || authoredExcluded(node) || node.children?.length || !visible(node)) continue;
+                      if (!timestampNode(node)) continue;
                       const label = String(node.innerText || node.textContent || '').replace(/\\s+/g, ' ').trim();
                       if (label && label.length <= 40 && relativeLabel.test(label)) labels.push(label);
                     }
