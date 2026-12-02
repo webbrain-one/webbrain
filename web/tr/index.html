@@ -2407,7 +2407,9 @@
       text-transform: uppercase; color: var(--text-dim);
       text-align: center;
     }
-    .voices-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* Three visible quotes: the MarkTechPost one is kept in the markup below
+       but display:none'd, so it must not claim a column. */
+    .voices-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .voice {
       display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 14px;
       align-items: center; align-content: center; padding: 12px 16px; text-align: start;
@@ -4790,19 +4792,23 @@
       </figcaption>
     </figure>
     <figure class="voice">
-      <img class="voice-portrait" src="/assets/voices/asif-razzaq.png" alt="Illustrated portrait of Asif Razzaq" width="76" height="76" loading="lazy" decoding="async">
-      <blockquote cite="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/">“Run the agent against a local model, and no page data leaves your machine.”</blockquote>
-      <figcaption>
-        <span class="voice-name">Asif Razzaq</span>
-        <a class="voice-source" href="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/" target="_blank" rel="noopener noreferrer">MarkTechPost</a>
-      </figcaption>
-    </figure>
-    <figure class="voice">
       <img class="voice-portrait" src="/assets/voices/scott-devaney.png" alt="Illustrated portrait of Scott DeVaney" width="76" height="76" loading="lazy" decoding="async">
       <blockquote cite="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/">“WebBrain offers an impressively robust free tier of usage.”</blockquote>
       <figcaption>
         <span class="voice-name">Scott DeVaney</span>
         <a class="voice-source" href="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/" target="_blank" rel="noopener noreferrer">Mozilla</a>
+      </figcaption>
+    </figure>
+    <!-- Held back for now: the MarkTechPost quote and Asif Razzaq's portrait
+         stay in the markup, display:none, so they are one attribute away from
+         coming back. Out of the visible order so no grid column or divider is
+         spent on them. -->
+    <figure class="voice" style="display: none">
+      <img class="voice-portrait" src="/assets/voices/asif-razzaq.png" alt="Illustrated portrait of Asif Razzaq" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/">“Run the agent against a local model, and no page data leaves your machine.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Asif Razzaq</span>
+        <a class="voice-source" href="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/" target="_blank" rel="noopener noreferrer">MarkTechPost</a>
       </figcaption>
     </figure>
   </div>
