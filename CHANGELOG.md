@@ -6,8 +6,16 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [49.4.0] - 2026-12-02
+
+### Added
+- Two new provider cards in Settings → Models → LLM: **LLMTR** (`https://llmtr.com/v1`), a prepaid OpenAI-compatible gateway for Qwen, MiniMax, Mistral, Gemini and other model IDs, which defaults to `qwen/qwen3.8-flash` with 1,000,000 tokens of context and vision on; and **Morse** (`https://inference.trymorse.ai/v1`, `deepseek-ai/deepseek-v4.1-flash-uncensored`, 1,048,576 context, 65,536 output cap), listed under both the Private and Uncensored filters because every Morse model runs with zero data retention. Settings → Models → LLM now lists 153 built-in providers on Chromium and 152 on Firefox. Chrome and Firefox.
+
 ### Fixed
-- Anthropic, Claude subscription and Vertex Claude requests carry prompt-cache breakpoints (end of the system prompt and end of the history), so an agent run reads its repeated prefix at the cache price instead of the full input price. Bedrock adds `cachePoint` blocks after the system prompt and at the end of the history for the Claude models it lists for explicit caching. Anthropic-compatible servers on a custom base URL are not changed, and a configured request body that already places `cache_control` is kept as is. Chrome and Firefox.
+- Anthropic, Claude subscription and Vertex Claude requests carry prompt-cache breakpoints (end of the system prompt and end of the history), so an agent run reads its repeated prefix at the cache price instead of the full input price. Bedrock adds `cachePoint` blocks after the system prompt and at the end of the last message for the Claude models AWS lists for explicit caching, matched on the documented model IDs and their regional and global inference prefixes: Opus 4.5 through 4.8 (including `claude-opus-4-6-v1`) and Opus 5 and 5.5, Sonnet 4.5, 4.6, 5 and 5.5, Haiku 4.5 and 5.5, and Fable and Mythos 5, dated or versioned suffixes included. Anthropic-compatible servers on a custom base URL are not changed, and a configured request body that already places `cache_control` is kept as is. Chrome and Firefox.
+- Opening the model picker re-reads the Compass weekly allowance, so a run that spent the allowance no longer leaves the older percentage on the Compass rows. A live 402 sets both rows to 0 and drops allowance reports that were already in flight; a 402 restored from an earlier run's history is left to its own fresh report, since it may predate the weekly reset. Chrome and Firefox.
+- Morse tool calls carry the assistant's reasoning back to `inference.trymorse.ai` and `api.trymorse.ai`, which those endpoints require when a tool result is returned. The `z-ai/glm-5.3` and `z-ai/glm-5.3-uncensored` routes accept text only, so they no longer take images on a card saved with vision on. Chrome and Firefox.
+- LLMTR's model suggestions drop the retired `mistral/devstral-medium-latest` for `mistral/mistral-large-4`, its Test Connection sends a 48-token probe instead of the default five, and the docs spell out the `qwen/qwen3.8-27b-free` free tier: set **Context window** to 131,042 and **Max output** to 16,384 or less. Chrome and Firefox.
 
 ## [49.3.0] - 2026-11-29
 
