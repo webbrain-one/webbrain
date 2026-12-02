@@ -49314,7 +49314,7 @@ test('sidepanel subscribe error card clears DOM without HTML reinterpretation', 
     assert.notEqual(errorUpdateEnd, -1, `${label}: renderAgentErrorUpdate boundary missing`);
     const errorUpdateBody = panel.slice(errorUpdateStart, errorUpdateEnd);
     assert.match(errorUpdateBody, /subscribeResumeMode: active\.retryPayload\?\.mode,/, `${label}: structured error cards should receive the request-scoped run mode`);
-    assert.match(panel, /renderSubscribeError\(textEl, content, options\.subscribeResumeMode, options\.quota, options\.costAllowanceResume\)/, `${label}: error messages should forward their captured run mode to the subscribe card`);
+    assert.match(panel, /renderSubscribeError\(textEl, content, options\.subscribeResumeMode, options\.quota,\s*\{ \.\.\.options\.costAllowanceResume, restored: options\.quotaRestored === true \}\)/, `${label}: error messages should forward their captured run mode and restore marker to the subscribe card`);
     assert.match(panel, /async function continueAgent\(options = \{\}\) \{[\s\S]*?includes\(options\?\.mode\) \? options\.mode : agentMode;/, `${label}: continuation should accept a preserved mode`);
     const runCompleteStart = panel.indexOf("case 'run_complete':");
     const runCompleteEnd = panel.indexOf("case 'context_compacted':", runCompleteStart);
@@ -52079,6 +52079,108 @@ test('provider picker exposes both managed Compass tiers, configured providers, 
   }
 });
 
+test('Compass provider rows revalidate the weekly allowance instead of keeping a stale snapshot', async () => {
+  for (const [label, panelRel] of [
+    ['chrome', 'src/chrome/src/ui/sidepanel.js'],
+    ['firefox', 'src/firefox/src/ui/sidepanel.js'],
+  ]) {
+    const panel = fs.readFileSync(path.join(ROOT, panelRel), 'utf8');
+    const start = panel.indexOf('// Compass rows show the weekly cloud allowance left');
+    const end = panel.indexOf('\nasync function loadProviders(', start);
+    assert.ok(start >= 0 && end > start, `${label}: Compass picker quota helpers missing`);
+
+    const option = value => ({ value, textContent: '' });
+    const providerSelect = { options: [option('webbrain_cloud'), option('webbrain_cloud_max')] };
+    const metas = { webbrain_cloud: { textContent: '' }, webbrain_cloud_max: { textContent: '' } };
+    const usage = { weekly_limit_usd: 0.5, weekly_used_usd: 0.5, promotional_balance_usd: 0, promotional_spent_usd: 0 };
+    let fetches = 0;
+    const context = vm.createContext({
+      providerSelect,
+      providerPickerMenu: { querySelector: selector => metas[/data-value="([^"]+)"/.exec(selector)?.[1]] || null },
+      providerPickerLabelById: new Map([['webbrain_cloud', 'Compass Light'], ['webbrain_cloud_max', 'Compass']]),
+      t: (_key, params) => `${params.pct}% left this week`,
+      fetch: async () => { fetches += 1; return { ok: true, json: async () => ({ ...usage }) }; },
+      AbortSignal: { timeout: () => null },
+    });
+    vm.runInContext(`${panel.slice(start, end)}\nthis.quotaHelpers = { showCompassPickerQuota, noteCompassPickerQuotaExhausted };`, context);
+    const { showCompassPickerQuota, noteCompassPickerQuotaExhausted } = context.quotaHelpers;
+    const labels = () => providerSelect.options.map(o => o.textContent);
+    const menuMeta = () => [metas.webbrain_cloud.textContent, metas.webbrain_cloud_max.textContent];
+
+    await showCompassPickerQuota('device-1');
+    assert.deepEqual(labels(), ['Compass Light — 0% left this week', 'Compass — 0% left this week'], `${label}: a spent allowance should render 0%`);
+    assert.deepEqual(menuMeta(), ['0% left this week', '0% left this week'], `${label}: the open list should carry the same percentage`);
+
+    usage.weekly_used_usd = 0;
+    await showCompassPickerQuota('device-1');
+    assert.equal(fetches, 1, `${label}: the short-lived cache should avoid repeat reports`);
+    assert.deepEqual(labels(), ['Compass Light — 0% left this week', 'Compass — 0% left this week'], `${label}: cached rows should keep their snapshot until revalidation`);
+
+    await showCompassPickerQuota('device-1', { maxAgeMs: 0 });
+    assert.equal(fetches, 2, `${label}: opening the list should revalidate the allowance`);
+    assert.deepEqual(labels(), ['Compass Light — 100% left this week', 'Compass — 100% left this week'], `${label}: a revalidated row should show the fresh percentage`);
+
+    usage.weekly_used_usd = 0.5;
+    noteCompassPickerQuotaExhausted();
+    assert.deepEqual(labels(), ['Compass Light — 0% left this week', 'Compass — 0% left this week'], `${label}: a 402 should replace the stale percentage at once`);
+    assert.equal(fetches, 2, `${label}: showing the 402 must not wait on the network`);
+    await showCompassPickerQuota('device-1');
+    assert.equal(fetches, 3, `${label}: a 402 should invalidate the cached percentage`);
+    assert.deepEqual(labels(), ['Compass Light — 0% left this week', 'Compass — 0% left this week'], `${label}: the report after a 402 should confirm the exhausted allowance`);
+
+    // A report already on its way when the 402 lands read the old allowance.
+    usage.weekly_used_usd = 0;
+    const gates = [];
+    context.fetch = async () => {
+      const snapshot = { ...usage };
+      fetches += 1;
+      await new Promise(resolve => gates.push(resolve));
+      return { ok: true, json: async () => ({ ...snapshot }) };
+    };
+    const staleRead = showCompassPickerQuota('device-1', { maxAgeMs: 0 });
+    noteCompassPickerQuotaExhausted();
+    assert.equal(fetches, 4, `${label}: the report interrupted by the 402 should already be in flight`);
+    const reopened = showCompassPickerQuota('device-1', { maxAgeMs: 0 });
+    assert.equal(fetches, 5, `${label}: reopening after a 402 must not join the interrupted report`);
+    gates[0]();
+    await staleRead;
+    assert.notEqual(showCompassPickerQuota._cache?.left, 100, `${label}: the interrupted report must not re-cache its pre-402 percentage`);
+    assert.deepEqual(labels(), ['Compass Light — 0% left this week', 'Compass — 0% left this week'], `${label}: a report started before the 402 must not restore the spent allowance`);
+    gates[1]();
+    await reopened;
+    assert.deepEqual(labels(), ['Compass Light — 100% left this week', 'Compass — 100% left this week'], `${label}: the report started after the 402 decides the percentage`);
+  }
+});
+
+test('restored Compass quota replays are not read as live allowance failures', () => {
+  for (const [label, panelRel] of [
+    ['chrome', 'src/chrome/src/ui/sidepanel.js'],
+    ['firefox', 'src/firefox/src/ui/sidepanel.js'],
+  ]) {
+    const panel = fs.readFileSync(path.join(ROOT, panelRel), 'utf8');
+    const restoreStart = panel.indexOf('async function restoreActiveRunState(');
+    const restoreBody = panel.slice(restoreStart, panel.indexOf('\nfunction conversationHasUserMessages()', restoreStart));
+    assert.ok(restoreStart >= 0 && restoreBody.length > 0, `${label}: active-run restore helper missing`);
+    assert.match(restoreBody, /seq: event\.seq,[\s\S]{0,220}?restored: true,[\s\S]{0,60}?type: event\.type,/, `${label}: replayed run events should be marked restored`);
+    assert.match(restoreBody, /type: 'run_complete',\s*restored: true,/, `${label}: a synthesized terminal run_complete should be marked restored`);
+    assert.match(panel, /renderReturnedQuota\(assistantEl, res, \{ restored: true \}\)/, `${label}: quota returned while adopting a restored run should be marked restored`);
+    assert.match(panel, /renderSubscribeError\(textEl, content, options\.subscribeResumeMode, options\.quota,\s*\{ \.\.\.options\.costAllowanceResume, restored: options\.quotaRestored === true \}\)/, `${label}: error cards should carry the restore marker`);
+    assert.match(panel, /if \(quota && continuation\?\.restored !== true\) noteCompassPickerQuotaExhausted\(\);/, `${label}: only a live 402 should zero the provider rows`);
+
+    const quotaCaseStart = panel.indexOf("    case 'quota': {");
+    const quotaCaseEnd = panel.indexOf("    case 'error':", quotaCaseStart);
+    assert.ok(quotaCaseStart >= 0 && quotaCaseEnd > quotaCaseStart, `${label}: quota update renderer missing`);
+    const renders = [];
+    const assistantEl = { querySelector: selector => selector === '.message-text' ? { dataset: {} } : null };
+    const handleQuota = vm.runInNewContext(`(msg, data, eventAssistantEl, currentAssistantEl) => { switch (msg.type) { ${panel.slice(quotaCaseStart, quotaCaseEnd)} } }`, {
+      renderSubscribeError: (_textEl, _content, _mode, _quota, continuation) => renders.push(continuation),
+    });
+    handleQuota({ type: 'quota' }, { quota: { code: 'webbrain_cloud_free_tier_exceeded' } }, null, assistantEl);
+    handleQuota({ type: 'quota', restored: true }, { quota: { code: 'webbrain_cloud_free_tier_exceeded' } }, null, assistantEl);
+    assert.deepEqual(renders.map(continuation => continuation?.restored), [false, true], `${label}: live and replayed quota updates must be told apart`);
+  }
+});
+
 test('settings provider save and test status updates are DOM-safe', () => {
   for (const [label, settingsRel, backgroundRel] of [
     ['chrome', 'src/chrome/src/ui/settings.js', 'src/chrome/src/background.js'],
@@ -54406,7 +54508,7 @@ test('sidepanel keeps retry metadata long enough for returned error updates', ()
     );
     assert.match(
       source,
-      /case 'error':[\s\S]*?renderAgentErrorUpdate\(data, currentTabId, msg\.requestId\);[\s\S]*?break;/,
+      /case 'error':[\s\S]*?renderAgentErrorUpdate\(data, currentTabId, msg\.requestId(?:, \{ restored: msg\.restored === true \})?\);[\s\S]*?break;/,
       `${label}: broadcast agent errors should share the retry-aware renderer`,
     );
     assert.match(
@@ -77595,8 +77697,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     cloudferro-sherlock cohere cortecs dagon deepinfra digitalocean dinference drun
     evroc experientiallabs fastrouter freebuff2api friendli google-vertex google-vertex-anthropic heabsy helicone
     iflowcn inception inference io-net jiekou kilo kimi-for-coding
-    kuae-cloud-coding-plan lebrel llama lucidquery lutheos lyber maple martllm meganova minimax-cn-coding-plan
-    minimax-coding-plan moark modelscope morph nano-gpt nearai nebius nodecode nova novita-ai
+    kuae-cloud-coding-plan lebrel llama llmtr lucidquery lutheos lyber maple martllm meganova minimax-cn-coding-plan
+    minimax-coding-plan moark modelscope morph morse nano-gpt nearai nebius nodecode nova novita-ai
     ollama-cloud onomeo opencode opencode-go openllm openuncensored opper orcarouter ovhcloud perplexity
     perplexity-agent phala poe pollinations privatemode-ai qihang-ai qiniu-ai redpill refuseless requesty routerhub runcrate scaleway silkcompute siliconflow
     siliconflow-cn stackit standardcompute stepfun strata submodel synthetic teamorouter tencent-coding-plan
@@ -77606,7 +77708,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   `.trim().split(/\s+/);
   const excluded = ['github-models', 'github-copilot', 'gitlab', 'sap-ai-core'];
 
-  assert.equal(expectedIds.length, 116);
+  assert.equal(expectedIds.length, 118);
   assert.deepEqual(ProviderCatalogCh.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(ProviderCatalogFx.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(
@@ -77621,8 +77723,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 151/150 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 152 : 151;
+    // deliberately omitted from the 153/152 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 154 : 153;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,
@@ -126214,7 +126316,7 @@ test('sidepanel routes every run-error path through request-scoped deduplication
     assert.match(panel, /createActiveChatPayloadState\(retryPayload, requestId\)/, `${label}: active error state should retain request identity`);
     assert.match(panel, /renderAgentErrorUpdate\(returnedErrorUpdate\.data, tabId, requestId(?:, \{[\s\S]*?submittedTurnDurable: res\.submittedTurnDurable,[\s\S]*?\})?\)/, `${label}: returned errors should use request-scoped rendering`);
     assert.match(panel, /renderAgentErrorUpdate\(\{ message: e\.message, quota: e\.quota \}, tabId, requestId\)/, `${label}: caught errors should preserve quota metadata and use request-scoped rendering`);
-    assert.match(panel, /renderAgentErrorUpdate\(data, currentTabId, msg\.requestId\)/, `${label}: streamed errors should use message request identity`);
+    assert.match(panel, /renderAgentErrorUpdate\(data, currentTabId, msg\.requestId(?:, \{ restored: msg\.restored === true \})?\)/, `${label}: streamed errors should use message request identity`);
     assert.match(panel, /msgEl\.dataset\.tabId = active\.tabId;[\s\S]*?msgEl\.dataset\.runRequestId = active\.requestId;[\s\S]*?msgEl\.dataset\.errorMessageKey = active\.key;/, `${label}: persisted error cards should retain their dedupe identity`);
     assert.match(panel, /if \(active\.duplicate\) return;[\s\S]*?retryPayload: isTabAbortRequested\(tabId\) \? null : active\.retryPayload/, `${label}: only the first copy should retain the Retry action`);
   }

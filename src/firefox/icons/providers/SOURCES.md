@@ -29,6 +29,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | openllm | OpenLLM official logo mark (`icon.svg` from the OpenLLM docs site, openllm.sh; black, white in dark mode) |
 | standardcompute | Standard Compute logo mark (standardcompute.com) |
 | teamorouter | TeamoRouter logo mark (teamorouter.com/teamo-mark.svg) |
+| llmtr | LLMTR logo mark (llmtr.com/favicon.svg) |
 | abliteration | [Abliteration.ai official icon](https://abliteration.ai/icon.svg) |
 | aigrow | AIGROW "A" mark, white on black (aigrow.gg) |
 | onomeo | onomeo pixel mascot mark (onomeo.com) |
@@ -50,6 +51,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | unquant | [Unquant AI official mark](https://unquant-ai.com/) |
 | nodecode | [Nodecode official axolotl mark](https://nodecode.ai/docs) |
 | bitcoin-com-ai, dagon, lutheos, refuseless, routerhub | WebBrain-authored geometric brand marks |
+| morse | [Morse official icon](https://trymorse.ai/brand/favicon.svg) |
 
 Brand trademarks remain property of their owners; used only for provider identification in the settings UI.
 

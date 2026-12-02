@@ -290,7 +290,9 @@ export class BaseLLMProvider {
       // against max_output_tokens; 5 → 16 is too low and always returns
       // `incomplete (max_output_tokens)`. Use a real budget for the health
       // check when the provider routes to /responses.
-      const maxTokens = typeof this._usesResponsesApi === 'function' && this._usesResponsesApi() ? 512 : 5;
+      const maxTokens = typeof this._usesResponsesApi === 'function' && this._usesResponsesApi()
+        ? 512
+        : (this.config.testConnectionMaxTokens ?? 5);
       const res = await this.chat([{ role: 'user', content: 'Hi' }], { maxTokens });
       return { ok: true, model: this.config.model };
     } catch (e) {
