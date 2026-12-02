@@ -6127,7 +6127,9 @@ async function adoptRestoredRunState(tabId, state) {
       requireDurableSubmittedTurn: runUi.kind !== 'continue',
     });
     runEndedByStop = ['stopped', 'cancelled'].includes(res?.runStatus);
-    if (sameTabId(currentTabId, tabId)) renderReturnedQuota(assistantEl, res);
+    // Updates returned here can be drained from the journal as easily as they
+    // can be fresh, so none of them may claim the allowance is spent now.
+    if (sameTabId(currentTabId, tabId)) renderReturnedQuota(assistantEl, res, { restored: true });
     const returnedPlannerFailure = plannerRequestFailureUpdate(res?.updates);
     if (returnedPlannerFailure
         && sameTabId(currentTabId, tabId)
@@ -6149,7 +6151,7 @@ async function adoptRestoredRunState(tabId, state) {
         && !clearedConversationRunRequestIds.has(requestId)
         && !conversationClearFollowerCancellationRequestIds.has(requestId)) {
       renderAgentErrorUpdate(returnedErrorUpdate.data, tabId, requestId, {
-        submittedTurnDurable: res.submittedTurnDurable,
+        submittedTurnDurable: res.submittedTurnDurable, restored: true,
       });
     }
   } catch (error) {
@@ -6157,7 +6159,7 @@ async function adoptRestoredRunState(tabId, state) {
         && !isTabAbortRequested(tabId)
         && !clearedConversationRunRequestIds.has(requestId)
         && !conversationClearFollowerCancellationRequestIds.has(requestId)) {
-      renderAgentErrorUpdate({ message: error.message, quota: error.quota }, tabId, requestId);
+      renderAgentErrorUpdate({ message: error.message, quota: error.quota }, tabId, requestId, { restored: true });
     }
   } finally {
     adoptedRunRecoveryRequestIds.delete(requestId);
@@ -6338,7 +6340,9 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
       handleAgentUpdateMessage({
         target: 'sidepanel', action: 'agent_update', tabId: numericTabId,
         requestId: runUi.requestId, runId: runUi.runId, seq: event.seq,
-        type: event.type,
+        // Replayed journal events are history: a stored 402 may predate a
+        // weekly reset, so it must not be treated as a live allowance failure.
+        restored: true, type: event.type,
         data: event.type === 'run_complete'
           ? {
               ...event.data,
@@ -6439,6 +6443,7 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
       handleAgentUpdateMessage({
         tabId: numericTabId, requestId: runUi.requestId, runId: runUi.runId,
         ...(restoredAllowanceCardMissing ? {} : { seq: runUi.seq }), type: 'run_complete',
+        restored: true,
         data: {
           status: runUi.status,
           finalContent: runUi.finalContent,
@@ -7823,12 +7828,15 @@ window.addEventListener('focus', () => { void quotaController.refreshAll(); });
 document.addEventListener('wb-locale-changed', () => quotaController.restore(messagesEl, true));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) void quotaController.refreshAll(); });
 
-function renderReturnedQuota(assistant, response) {
+function renderReturnedQuota(assistant, response, options = {}) {
   const text = assistant?.querySelector('.message-text');
   const quota = response?.quota || [...(response?.updates || [])].reverse().find(update => update?.data?.quota)?.data.quota;
   if (!text || !quota) return false;
   return renderSubscribeError(text, response.content || '', assistant.dataset.runMode, quota,
-    Object.hasOwn(response, 'submittedTurnDurable') ? { submittedTurnDurable: response.submittedTurnDurable } : {});
+    {
+      ...(Object.hasOwn(response, 'submittedTurnDurable') ? { submittedTurnDurable: response.submittedTurnDurable } : {}),
+      restored: options.restored === true,
+    });
 }
 
 function rebindSubscribeButtons() {
@@ -8160,6 +8168,7 @@ function renderAgentErrorUpdate(data, tabId = currentTabId, requestId = '', opti
     retryPayload: isTabAbortRequested(tabId) ? null : active.retryPayload,
     subscribeResumeMode: active.retryPayload?.mode,
     quota: data?.quota,
+    quotaRestored: options.restored === true,
     costAllowanceResume: {
       submittedTurnDurable: options.submittedTurnDurable,
       retryPayload: active.retryPayload,
@@ -8729,7 +8738,10 @@ function compassPickerQuotaFromUsage(usage) {
 }
 
 // maxAgeMs 0 revalidates, so opening the list after a run cannot keep showing
-// allowance that run already spent.
+// allowance that run already spent. The generation is read before the request
+// and checked when it lands, so a read started before a 402 cannot undo it.
+let compassPickerQuotaGeneration = 0;
+
 async function showCompassPickerQuota(deviceGuid, { maxAgeMs = 60000 } = {}) {
   if (!deviceGuid || !providerSelect) return;
   webbrainCloudDeviceGuid = deviceGuid;
@@ -8739,6 +8751,7 @@ async function showCompassPickerQuota(deviceGuid, { maxAgeMs = 60000 } = {}) {
     if (left != null) { applyCompassPickerQuota(left); return; }
     const pending = showCompassPickerQuota._inflight;
     if (pending?.deviceGuid === deviceGuid) { await pending.promise; return; }
+    const generation = compassPickerQuotaGeneration;
     const promise = (async () => {
       const response = await fetch('https://api.webbrain.one/usage', {
         headers: { 'X-WebBrain-Device-Id': deviceGuid, 'X-WebBrain-Client': 'extension' },
@@ -8746,7 +8759,7 @@ async function showCompassPickerQuota(deviceGuid, { maxAgeMs = 60000 } = {}) {
       });
       if (!response.ok) return;
       const nextLeft = compassPickerQuotaFromUsage(await response.json());
-      if (nextLeft == null) return;
+      if (nextLeft == null || generation !== compassPickerQuotaGeneration) return;
       showCompassPickerQuota._cache = { deviceGuid, left: nextLeft, fetchedAt: Date.now() };
       applyCompassPickerQuota(nextLeft);
     })();
@@ -8758,8 +8771,11 @@ async function showCompassPickerQuota(deviceGuid, { maxAgeMs = 60000 } = {}) {
 }
 
 // A 402 is authoritative for the free tier, so the list must not keep the
-// percentage it read before the run. The next open revalidates for the reset.
+// percentage it read before the run. Reports already in flight started before
+// the failure, so they are dropped and the next read revalidates for the reset.
 function noteCompassPickerQuotaExhausted() {
+  compassPickerQuotaGeneration += 1;
+  showCompassPickerQuota._inflight = null;
   applyCompassPickerQuota(0);
   const cached = showCompassPickerQuota._cache;
   if (cached) cached.fetchedAt = 0;
@@ -11221,14 +11237,14 @@ function handleAgentUpdateMessage(msg) {
     case 'quota': {
       const target = eventAssistantEl || currentAssistantEl;
       const text = target?.querySelector('.message-text');
-      if (text) renderSubscribeError(text, '', '', data.quota);
+      if (text) renderSubscribeError(text, '', '', data.quota, { restored: msg.restored === true });
       break;
     }
 
     case 'error':
       hideActivity();
       if (currentAssistantEl) markLastStepFailed();
-      renderAgentErrorUpdate(data, currentTabId, msg.requestId);
+      renderAgentErrorUpdate(data, currentTabId, msg.requestId, { restored: msg.restored === true });
       break;
 
     case 'failure_recovery':
@@ -11301,7 +11317,9 @@ function handleAgentUpdateMessage(msg) {
       if (data?.quota) {
         const target = eventAssistantEl || currentAssistantEl;
         const text = target?.querySelector('.message-text');
-        if (text) renderSubscribeError(text, data.finalContent, '', data.quota, { submittedTurnDurable: data.submittedTurnDurable });
+        if (text) renderSubscribeError(text, data.finalContent, '', data.quota, {
+          submittedTurnDurable: data.submittedTurnDurable, restored: msg.restored === true,
+        });
       }
       showActivity(t('tool.done'));
       setMessageCreatedAt(eventAssistantEl || currentAssistantEl, data?.endedAt, { replace: true });
@@ -13436,6 +13454,8 @@ function openSubscribeUrl(url) {
 // caller can skip its normal markdown rendering. The URL is stashed on the
 // button's dataset so it survives chat-history restore (messagesEl.innerHTML),
 // where the click closure is lost and rebindSubscribeButtons re-attaches it.
+// `continuation.restored` marks `quota` as replayed from a stored run, which
+// proves a 402 happened, not that the allowance is spent now.
 function renderSubscribeError(textEl, content, resumeMode = '', quota = null, continuation = {}) {
   // An automatic send resumes in the mode its run was routed to.
   if (resumeMode === 'auto') resumeMode = '';
@@ -13446,9 +13466,8 @@ function renderSubscribeError(textEl, content, resumeMode = '', quota = null, co
   }
   if (!metadata && parsed?.action === 'subscribe') metadata = { code: 'webbrain_cloud_free_tier_exceeded', subscribe_url: parsed.url, usage: {} };
   if (metadata?.code === 'webbrain_cloud_free_tier_exceeded' && typeof quotaController !== 'undefined') {
-    // Only a live 402 proves the allowance is spent now; a restored card may
-    // predate the weekly reset, so let its own fresh report decide.
-    if (quota) noteCompassPickerQuotaExhausted();
+    // A replayed 402 can predate a weekly reset, so only a live one zeros the rows.
+    if (quota && continuation?.restored !== true) noteCompassPickerQuotaExhausted();
     let storedContext = {};
     try { storedContext = JSON.parse(textEl.dataset.quotaContext || '{}'); } catch {}
     return quotaController.mount(textEl, metadata, {
@@ -14144,7 +14163,8 @@ function addMessage(role, content, options = {}) {
     options.subscribeResumeMode,
     options.costAllowanceResume,
   )
-      && !renderSubscribeError(textEl, content, options.subscribeResumeMode, options.quota, options.costAllowanceResume)) {
+      && !renderSubscribeError(textEl, content, options.subscribeResumeMode, options.quota,
+        { ...options.costAllowanceResume, restored: options.quotaRestored === true })) {
     textEl.innerHTML = content ? formatMarkdown(content, { recoverNestedMarkdown: role === 'assistant' }) : '';
   }
 

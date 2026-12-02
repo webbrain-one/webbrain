@@ -158,6 +158,9 @@ for (const browser of ['chrome', 'firefox']) {
     render(host, 'Restored localized text');
     assert.equal(mounted[2].retry, true, 'restored durable-turn decision must survive rerendering');
     assert.equal(pickerNotes, 1, 'a restored card must not claim the allowance is spent again');
+    render(host, 'Replayed localized error', 'ask', { code: payload.error.code, usage: payload.usage }, { submittedTurnDurable: false, restored: true });
+    assert.equal(mounted[2].retry, true, 'a replayed run keeps its own resume context');
+    assert.equal(pickerNotes, 1, 'a 402 replayed from a stored run may predate the weekly reset');
   });
   test(`${browser}: response-only quota emits one recovery signal and preserves the stopped turn`, async () => {
     const agent = new Agent({});
