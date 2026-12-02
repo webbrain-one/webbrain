@@ -60,6 +60,23 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(teamorouter.apiKeyUrl, 'https://teamorouter.com/dashboard?tab=api-keys');
   assert.ok(providerIconUrl('teamorouter').endsWith('/teamorouter.svg'));
 
+  const llmtr = ADDITIONAL_PROVIDER_DEFAULTS.llmtr;
+  assert.equal(llmtr.type, 'openai', `${browser}: LLMTR must use the OpenAI-compatible adapter`);
+  assert.equal(llmtr.baseUrl, 'https://llmtr.com/v1', `${browser}: LLMTR endpoint changed`);
+  assert.equal(llmtr.model, 'qwen/qwen3.8-flash');
+  assert.equal(llmtr.contextWindow, 1000000);
+  assert.equal(llmtr.enabled, false);
+  assert.equal(llmtr.apiKey, '');
+  assert.equal(llmtr.supportsVision, true);
+  assert.equal(llmtr.supportsTools, true);
+  assert.equal(llmtr.supportsAskStreaming, true);
+  assert.equal(llmtr.apiKeyUrl, 'https://llmtr.com/dashboard/keys');
+  assert.ok(providerIconUrl('llmtr').endsWith('/llmtr.svg'));
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.llmtr.suggestions,
+    ['qwen/qwen3.8-flash', 'qwen/qwen3.8-max', 'mistral/mistral-large-4', 'qwen/qwen3.8-27b-free'],
+  );
+
   const aigrow = ADDITIONAL_PROVIDER_DEFAULTS.aigrow;
   assert.equal(aigrow.type, 'openai', `${browser}: AIGROW must use the OpenAI-compatible adapter`);
   assert.equal(aigrow.baseUrl, 'https://aigrow.gg/v1', `${browser}: AIGROW endpoint changed`);
@@ -259,6 +276,28 @@ for (const browser of ['chrome', 'firefox']) {
       `${browser}: a custom endpoint must not inherit Morse reasoning replay`);
     agent._expireCurrentToolReasoning([replayable]);
     assert.deepEqual(replayable, assistant, `${browser}: expire Morse reasoning on the next user turn`);
+
+    await providers.updateProvider('llmtr', { apiKey: 'synthetic-llmtr-key' });
+    const llmtrProvider = providers.providers.get('llmtr');
+    const llmtrRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://llmtr.com/v1/chat/completions');
+      const body = JSON.parse(options.body);
+      llmtrRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    for (const model of ['qwen/qwen3.8-flash', 'qwen/qwen3.8-max']) {
+      await providers.updateProvider('llmtr', { model });
+      const result = await providers.testProvider('llmtr');
+      assert.equal(result.ok, true, `${browser}: LLMTR connection probe must succeed`);
+      assert.equal(llmtrRequests.at(-1).model, model);
+      assert.equal(llmtrRequests.at(-1).max_tokens, 48);
+    }
+    const llmtrResult = await llmtrProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(llmtrRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(llmtrRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(llmtrResult.toolCalls, [morseToolCall]);
 
     const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {
