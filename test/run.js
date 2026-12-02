@@ -77850,7 +77850,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   );
   assert.deepEqual(
     ProviderCatalogCh.ADDITIONAL_PROVIDER_UI.nearai.suggestions,
-    ['z-ai/glm-5.3-flash', 'Qwen/Qwen3.8-27B'],
+    ['z-ai/glm-5.3-flash', 'deepseek-ai/DeepSeek-V4.1-Flash-1017', 'deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated', 'Qwen/Qwen3.8-27B'],
   );
   assert.deepEqual(
     {
