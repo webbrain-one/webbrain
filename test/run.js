@@ -79876,16 +79876,16 @@ test('_defaultConfigs: migrates untouched shipped provider defaults without pinn
     assert.equal(vercel.model, defaults.vercel.model);
     assert.equal(vercel.supportsVision, true);
 
-    const alreadyVision = {
-      model: 'chatgpt-4o-latest',
-      supportsVision: true,
-      configured: false,
-      apiKey: '',
-    };
-    assert.deepEqual(
-      mgr._migrateStoredProviderConfigs({ helicone: alreadyVision }).helicone,
-      alreadyVision,
-    );
+    const heliconeVision = mgr._migrateStoredProviderConfigs({
+      helicone: {
+        model: 'chatgpt-4o-latest',
+        supportsVision: true,
+        configured: false,
+        apiKey: '',
+      },
+    }).helicone;
+    assert.equal(heliconeVision.model, defaults.helicone.model);
+    assert.equal(heliconeVision.supportsVision, true);
 
     const bedrock = mgr._migrateStoredProviderConfigs({
       aws_bedrock: {
@@ -80012,6 +80012,11 @@ test('ProviderManager load persists untouched default-model migrations', async (
         storageData.providers.cohere.contextWindow,
         defaults.cohere.contextWindow,
         `${label}: migrated Cohere context window must be saved`,
+      );
+      assert.equal(
+        storageData.providers.helicone.model,
+        defaults.helicone.model,
+        `${label}: migrated Helicone model must be saved`,
       );
       assert.equal(
         storageData.providers.helicone.supportsVision,

@@ -279,8 +279,8 @@ const UNTOUCHED_DEFAULT_MIGRATIONS = [
     },
   },
   { id: 'zhipuai-coding-plan', fromModel: 'glm-5.1', fromContextWindow: 200000 },
-  // Model IDs unchanged; only the catalog vision flag flipped in this upgrade.
-  { id: 'helicone', fromModel: 'chatgpt-4o-latest', fromSupportsVision: false },
+  // OpenAI retired chatgpt-4o-latest on 2026-02-17, so untouched Helicone configs move to the new default.
+  { id: 'helicone', fromModel: 'chatgpt-4o-latest' },
   { id: 'vercel', fromModel: 'xai/grok-4.1-fast-reasoning', fromSupportsVision: false },
   { id: 'modelscope', fromModel: 'Qwen/Qwen3.8-27B', fromSupportsVision: false },
   { id: 'siliconflow', fromModel: 'moonshotai/Kimi-K3', fromSupportsVision: false },
