@@ -755,6 +755,75 @@ h2:first-of-type { margin-top: 0; }
   border-color: var(--warning);
 }
 
+/* (i) badge with a hover/focus tip for settings that need more than a hint. */
+.field-info {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid var(--text2);
+  border-radius: 50%;
+  color: var(--text2);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1;
+  cursor: help;
+}
+.field-info:hover, .field-info:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.field-info::before, .field-info::after {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.field-info::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transform: translate(-50%, 4px) rotate(45deg);
+}
+.field-info::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: min(300px, 70vw);
+  padding: 9px 11px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  color: var(--text);
+  font-family: inherit;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: start;
+  white-space: pre-wrap;
+  transform: translate(-50%, 4px);
+  z-index: 40;
+}
+.field-info:hover::before, .field-info:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(45deg);
+}
+.field-info:hover::after, .field-info:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 .provider-warning {
   margin-top: 12px;
   padding: 12px 14px;

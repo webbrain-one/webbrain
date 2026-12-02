@@ -1232,7 +1232,7 @@ export default {
   "st.providers.webbrain_data_use.body": "WebBrain Compass 包含每日免费用量。帮助改进 WebBrain 默认开启时，选定的 Compass 对话可能会被保留，并用于评估、改进、微调和训练。可在“设置 → 高级”中关闭，以排除未来的 Compass 交互。<u>仅当您开启此服务商的“共享查询以用于研究”选项时，WebBrain 才会收集本地模型和自备 API 请求。</u>{privacyLink}。如需更多用量，请在 {subscribeLink} 订阅。在 {accountLink} 管理账单。",
   'st.providers.share_research.label': "共享查询以用于研究",
   'st.providers.share_research.hint': "将此服务商的提示词和回复连同所用的服务商及模型发送给 WebBrain，用于评估与改进。共享前会去除图片和二进制附件并截断文本；其余文本将按原样发送。",
-  'st.providers.share_research.confirm': "要与 WebBrain 共享此服务商的查询以用于研究吗？\n\n开启后，您与此服务商的提示词、回复和工具交互将连同服务商及模型名称发送给 WebBrain，用于评估与改进。文本在去除图片并截断过长内容后按原样发送，因此请避免共享敏感个人信息。您可以随时关闭以停止今后的共享。",
+  'st.providers.share_research.info': "开启后，您与此服务商的提示词、回复和工具交互将连同服务商及模型名称发送给 WebBrain，用于评估与改进。文本在去除图片并截断过长内容后按原样发送，因此请避免共享敏感个人信息。您可以随时关闭以停止今后的共享。",
   'st.providers.compat.title': '高级模型兼容性',
   'st.providers.compat.blurb': '除非模型或接口另有请求约定说明，否则请保持为自动。',
   'st.providers.compat.preset': '兼容性预设',
