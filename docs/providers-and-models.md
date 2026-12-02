@@ -901,8 +901,12 @@ In WebBrain, open **Settings → Models → LLM → WorldRouter**, paste your AP
 keep the default [`claude-sonnet-5-5`](https://router.worldclaw.ai/models/claude-sonnet-5-5)
 model (1 million tokens of context), then click **Test Connection**. Interactive
 Ask streaming and tool calls work through the existing OpenAI-compatible path.
-The default model accepts images, so the card starts with vision on. If you
-switch to a text-only model such as `deepseek-v4-flash`, turn vision off.
+The default model accepts images, so the card starts with vision on, and
+WebBrain keeps images off for the text-only slugs it knows
+(`deepseek-v4-flash`, `deepseek-v4-pro`, `glm-5.3`) even when the card's
+**Vision** switch is on. The card ships without token rates, so cost tracking
+uses WebBrain's conservative defaults until you enter the per-model rates from
+the pricing page.
 
 This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to

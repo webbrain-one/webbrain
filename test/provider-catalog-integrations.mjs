@@ -252,6 +252,14 @@ for (const browser of ['chrome', 'firefox']) {
         `${browser}: resolve Morse vision for ${model}`);
     }
     await providers.updateProvider('morse', { model: morse.model });
+    const worldrouterCard = providers.providers.get('worldrouter');
+    assert.equal(worldrouterCard.supportsVision, true, `${browser}: WorldRouter's default supports images`);
+    for (const model of ['kimi-k3', 'deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3']) {
+      await providers.updateProvider('worldrouter', { apiKey: 'synthetic-worldrouter-key', model });
+      assert.equal(providers.providers.get('worldrouter').supportsVision, model === 'kimi-k3',
+        `${browser}: resolve WorldRouter vision for ${model}`);
+    }
+    await providers.updateProvider('worldrouter', { model: worldrouterCard.model });
     const morseProvider = providers.providers.get('morse');
     const morseTool = {
       type: 'function',

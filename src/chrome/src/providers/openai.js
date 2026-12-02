@@ -43,6 +43,13 @@ const Z_AI_STREAM_TERMINAL_FINISH_REASONS = new Set([
   'network_error',
   'model_context_window_exceeded',
 ]);
+// Router cards that mix image-capable and text-only slugs. These models accept
+// text upstream even when the card's vision switch is on, so image parts must
+// not be attached to them.
+const TEXT_ONLY_ROUTER_MODELS = {
+  morse: new Set(['z-ai/glm-5.3', 'z-ai/glm-5.3-uncensored']),
+  worldrouter: new Set(['deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3']),
+};
 
 function sseDataPayload(line) {
   const normalized = String(line || '').replace(/\r$/, '');
@@ -152,11 +159,8 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
 
   get supportsVision() {
     const providerName = String(this.config.providerName || '').toLowerCase();
-    // These Morse routes accept text only, even on cards saved with vision enabled.
-    if (providerName === 'morse') {
-      const model = String(this.model || '').trim().toLowerCase();
-      if (model === 'z-ai/glm-5.3' || model === 'z-ai/glm-5.3-uncensored') return false;
-    }
+    const textOnlyModels = TEXT_ONLY_ROUTER_MODELS[providerName];
+    if (textOnlyModels?.has(String(this.model || '').trim().toLowerCase())) return false;
     if (providerName === 'ollama' && this.config.visionMode != null) {
       const mode = ['auto', 'on', 'off'].includes(this.config.visionMode)
         ? this.config.visionMode
