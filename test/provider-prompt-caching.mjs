@@ -127,6 +127,12 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual(payload.system.at(-1), { cachePoint: { type: 'default' } });
     assert.deepEqual(payload.messages.at(-1).content.at(-1), { cachePoint: { type: 'default' } });
     assert.equal((JSON.stringify(payload).match(/cachePoint/g) || []).length, 2);
+    for (const prefix of ['', 'us.', 'eu.', 'au.', 'global.']) {
+      const id = prefix + 'anthropic.claude-opus-4-6-v1';
+      const opusPayload = make(id)._toBedrockPayload(history, { tools });
+      assert.deepEqual(opusPayload.system.at(-1), { cachePoint: { type: 'default' } }, id);
+      assert.deepEqual(opusPayload.messages.at(-1).content.at(-1), { cachePoint: { type: 'default' } }, id);
+    }
     for (const id of ['anthropic.claude-opus-4-5-20251101-v1:0', 'anthropic.claude-haiku-4-5-20251001-v1:0', 'anthropic.claude-sonnet-5-5', 'global.anthropic.claude-opus-5', 'anthropic.claude-sonnet-5', 'us.anthropic.claude-sonnet-5-20260101-v1:0', 'anthropic.claude-haiku-5-5', 'global.anthropic.claude-sonnet-4-5-20250929-v1:0']) {
       assert.ok(JSON.stringify(make(id)._toBedrockPayload(history, { tools })).includes('cachePoint'), id);
     }

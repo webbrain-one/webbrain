@@ -6,7 +6,7 @@ import { fetchWithTimeout } from './fetch-timeout.js';
  */
 // Explicit prompt caching per AWS's guide and the Sonnet 4.5 model card.
 // Accept model IDs and geographic/global inference IDs, not profile ARNs.
-const BEDROCK_CACHE_MODEL = /^(?:(?:[a-z]{2}|global)\.)?anthropic\.claude-(?:opus-4-[5-8]|sonnet-4-[56]|haiku-4-5|(?:opus|sonnet)-5(?:-5)?|haiku-5-5|(?:fable|mythos)-5(?:-[12])?)(?:-\d{8})?(?:-v\d+:\d+)?$/i;
+const BEDROCK_CACHE_MODEL = /^(?:(?:[a-z]{2}|global)\.)?anthropic\.claude-(?:opus-4-[5-8]|sonnet-4-[56]|haiku-4-5|(?:opus|sonnet)-5(?:-5)?|haiku-5-5|(?:fable|mythos)-5(?:-[12])?)(?:-\d{8})?(?:-v\d+(?::\d+)?)?$/i;
 
 export class AwsBedrockProvider extends BaseLLMProvider {
   get name() {
