@@ -16363,7 +16363,7 @@ const ADAPTERS = [
   {
     name: 'bluesky',
     category: 'general',
-    revision: 1,
+    revision: 2,
     regions: ['global'],
     jobs: ['publish-post'],
     workflow: {
@@ -16376,7 +16376,7 @@ const ADAPTERS = [
           requiresSubmission: true,
           requiresLedger: false,
           stages: ['access_gate', 'fill', 'review', 'commit', 'verify', 'deliver'],
-          successEvidence: ['The reviewed post appears on the intended account with matching text and a stable post URL.'],
+          successEvidence: ['The reviewed post appears on the intended account profile or post URL with matching text and a new post link.'],
           partialEvidence: ['The verified composer content and exact account, validation, publication, or verification blocker are reported.'],
         },
       },
@@ -16389,8 +16389,8 @@ const ADAPTERS = [
 - For public video downloads, call an enabled \`download_public_media\` skill first with the exact /profile/<handle-or-DID>/post/<id> permalink; on a feed/profile, inspect the visible target and its post link first. FreeSkillz assembles HLS into one MP4 with audio on its server. Use \`download_social_media\` only if the skill is unavailable or actually fails.
 - Bluesky enforces a 300-character graphene limit and shows a live counter; a post over the limit leaves "Post" disabled rather than reporting an error.
 - "Post" (labelled "Publish post") commits. There is no <form> submit: the composer closes and the new post is inserted into the feed via XHR, so a closed composer alone is not proof.
-- Treat a cleared or closed composer as an intermediate signal only. Require one new bsky.app/profile/<account>/post/<id> link whose post card contains the complete reviewed text.
-- Report publication only after the post is reachable at its own /profile/<handle>/post/<id> URL under the intended handle, with the requested text and any attached image visible there.`,
+- Treat a cleared or closed composer as an intermediate signal only, and do not chase the short-lived "View" toast (it disappears within seconds). If the new post is not immediately visible in the current feed, navigate directly to https://bsky.app/profile/<handle> — direct navigate forces a fresh fetch, whereas clicking the sidebar Profile icon can show a stale client-cached feed. If the profile feed still looks stale, re-navigate to that same profile URL once instead of repeating wait.
+- Once a single new post card under the intended handle appears on the profile feed with the complete reviewed text and any attached image, verification is complete — do not click into its /profile/<handle>/post/<id> permalink unless the text is truncated, you are verifying a reply/thread, or the user explicitly asked for the post URL.`,
   },
   {
     name: 'reddit',

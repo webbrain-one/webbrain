@@ -416,6 +416,18 @@ tools keep working on Firefox.
 Source: [`lmstudio-plugin/`](lmstudio-plugin/).
 
 
+## Sponsors
+
+<p align="center">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="Ethically sourced residential proxy infrastructure powering web scraping and AI agents">
+    <img src="assets/sponsors/byteful.png" alt="Byteful" width="224">
+  </a>
+</p>
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code <b>WEBBRAIN10</b>: 10% off residential proxies.
+
+<p align="center"><sub><i>Want your product here? Email <a href="mailto:esokullu@gmail.com">esokullu@gmail.com</a> for more sponsorship opportunities.</i></sub></p>
+
 ## Contributors
 
 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors">

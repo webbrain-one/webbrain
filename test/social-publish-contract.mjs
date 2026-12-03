@@ -1419,6 +1419,199 @@ for (const browser of ['chrome', 'firefox']) {
     }
   });
 
+  async function profileVerificationFixture({
+    platform = 'twitter',
+    request = platform === 'bluesky' ? 'Post Hello on Bluesky' : 'Post Hello on X',
+    raw = rawContract([rawAction('p1', platform)]),
+    originUrl = platform === 'bluesky' ? 'https://bsky.app/' : 'https://x.com/compose/post',
+    targetUrl = platform === 'bluesky' ? 'https://bsky.app/profile/alice.bsky.social' : 'https://x.com/alice',
+    postUrl = platform === 'bluesky' ? 'https://bsky.app/profile/alice.bsky.social/post/3abcnew' : 'https://x.com/alice/status/3333333333333333333',
+    account = platform === 'bluesky' ? 'bluesky:alice.bsky.social' : 'twitter:alice',
+    baselineUrls = [],
+    postDispatchAction = ['navigate', { url: targetUrl }, { success: true, url: targetUrl }],
+    records = [{ url: postUrl, text: 'Hello', bodyText: 'Hello', bodyTextComplete: true, attachmentsComplete: true, attachments: [], contextUrls: [] }],
+  } = {}) {
+    // A profile feed card is only new when the page dates it after the dispatch,
+    // so the feed fixtures carry the label a fresh card renders. A fixture that
+    // means an undated card says so with publishedAt: null.
+    const resourceRecords = records.map(record => record.publishedAt === undefined
+      ? { ...record, publishedAt: { ms: Date.now(), label: 'now' } }
+      : record);
+    const fixture = setup(request, raw);
+    const { agent, tabId, provider, detected } = fixture;
+    detected.url = originUrl;
+    detected.frameUrl = originUrl;
+    detected.frameDocumentIdentity = `${originUrl}|fixture-doc`;
+    detected.publicationResourceUrls = baselineUrls;
+    detected.publicationAccountIdentity = account;
+    detected.publicationSnapshot = snapshot('Hello', account);
+    agent._currentUrl = async () => targetUrl;
+    await agent._adoptLiveSocialPublishWorkflow(tabId, provider, { ...detected, url: originUrl });
+    assert.equal(await agent._workflowPreSubmitDispatchBlock(tabId, 'click_ax', {}, detected, provider), null);
+    agent._beginCompletionInvariant(tabId);
+    agent._recordCompletionToolResult(tabId, 'click_ax', {}, { success: true, dispatched: true });
+    agent._recordCompletionSubmitAttempt(tabId, detected, 'click_ax', {}, originUrl, originUrl, { success: true, dispatched: true });
+    if (postDispatchAction) {
+      const [actionName, actionArgs, actionResult, actionExtra = {}] = postDispatchAction;
+      agent._recordCompletionToolResult(tabId, actionName, actionArgs, actionResult, actionExtra);
+    }
+    agent._recordCompletionToolResult(tabId, 'read_page', {}, { success: true, url: targetUrl, content: 'Profile feed.' });
+    const submit = agent._completionSubmitStates.get(tabId);
+    const page = { workflowResourceUrls: resourceRecords.map(r => r.url), workflowResourceRecords: resourceRecords };
+    const terminal = (state = page, attempt = submit, url = targetUrl) =>
+      agent._workflowTerminalEvidenceFromDone(tabId, state, url, { submit: attempt, verifiedFinalSubmit: false, relevantForms: 0 });
+    return { ...fixture, targetUrl, postUrl, submit, page, terminal };
+  }
+
+  test(`${browser}: Bluesky profile navigation verifies a new post card without opening its permalink and stays idempotent`, async () => {
+    const f = await profileVerificationFixture({ platform: 'bluesky' });
+    const first = f.terminal();
+    const second = f.terminal();
+    assert.equal(first?.source, 'dispatch_bound_published_resource');
+    assert.equal(second?.source, 'dispatch_bound_published_resource');
+    assert.equal(first?.socialActionId, 'p1');
+    assert.equal(second?.socialActionId, 'p1');
+    f.guard.workflowTerminalEvidence = second;
+    assert.deepEqual(f.agent._missingSocialPublishTargets(f.guard), []);
+    assert.equal(f.guard.socialPublication.outcomes.p1.status, 'verified');
+  });
+
+  test(`${browser}: Bluesky same-URL profile reload verifies a brand-new post card and rejects baseline posts`, async () => {
+    const profileUrl = 'https://bsky.app/profile/alice.bsky.social';
+    const existingUrl = `${profileUrl}/post/3older`;
+    const fresh = await profileVerificationFixture({
+      platform: 'bluesky',
+      originUrl: profileUrl,
+      targetUrl: profileUrl,
+      baselineUrls: [existingUrl],
+    });
+    assert.equal(fresh.terminal()?.source, 'dispatch_bound_published_resource');
+
+    const stale = await profileVerificationFixture({
+      platform: 'bluesky',
+      originUrl: profileUrl,
+      targetUrl: profileUrl,
+      baselineUrls: [existingUrl],
+      postUrl: existingUrl,
+    });
+    assert.equal(stale.terminal(), null);
+  });
+
+  test(`${browser}: X profile navigation verifies a new post card without opening the status permalink`, async () => {
+    const f = await profileVerificationFixture({ platform: 'twitter' });
+    const evidence = f.terminal();
+    assert.equal(evidence?.source, 'dispatch_bound_published_resource');
+    assert.equal(evidence?.socialActionId, 'p1');
+    f.guard.workflowTerminalEvidence = evidence;
+    assert.deepEqual(f.agent._missingSocialPublishTargets(f.guard), []);
+    assert.equal(f.guard.socialPublication.outcomes.p1.status, 'verified');
+  });
+
+  test(`${browser}: a profile feed post older than the dispatch never certifies it`, async () => {
+    for (const publishedAt of [{ label: '2h' }, { label: 'Nov 12' }, { ms: Date.now() - 3 * 3600_000 }]) {
+      const f = await profileVerificationFixture({
+        platform: 'twitter',
+        postUrl: 'https://x.com/alice/status/20',
+        records: [{ url: 'https://x.com/alice/status/20', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+          attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt }],
+      });
+      assert.equal(f.terminal(), null, JSON.stringify(publishedAt));
+      assert.equal(f.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh', JSON.stringify(publishedAt));
+      assert.deepEqual(f.agent._missingSocialPublishTargets(f.guard), ['twitter']);
+    }
+
+    const undated = await profileVerificationFixture({
+      platform: 'bluesky',
+      postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3undated',
+      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3undated', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+        attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt: null }],
+    });
+    assert.equal(undated.terminal(), null, 'a card the feed does not date is not this dispatch post');
+    assert.equal(undated.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+
+    // A baseline captured on this same feed still cannot date a card: a feed
+    // that had not finished loading never showed the older post it now lists.
+    for (const publishedAt of [null, { label: 'Nov 12' }, { label: '8:11 PM' }]) {
+      const sameFeedBaseline = await profileVerificationFixture({
+        platform: 'bluesky',
+        originUrl: 'https://bsky.app/profile/alice.bsky.social',
+        targetUrl: 'https://bsky.app/profile/alice.bsky.social',
+        baselineUrls: ['https://bsky.app/profile/alice.bsky.social/post/3older'],
+        postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3undated',
+        records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3undated', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+          attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt }],
+      });
+      assert.equal(sameFeedBaseline.terminal(), null, JSON.stringify(publishedAt));
+      assert.equal(sameFeedBaseline.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh',
+        JSON.stringify(publishedAt));
+    }
+
+    const sameFeedFresh = await profileVerificationFixture({
+      platform: 'bluesky',
+      originUrl: 'https://bsky.app/profile/alice.bsky.social',
+      targetUrl: 'https://bsky.app/profile/alice.bsky.social',
+      baselineUrls: ['https://bsky.app/profile/alice.bsky.social/post/3older'],
+      postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3fresh2',
+      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3fresh2', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+        attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt: { label: '40s' } }],
+    });
+    assert.equal(sameFeedFresh.terminal()?.source, 'dispatch_bound_published_resource');
+  });
+
+  test(`${browser}: profile verification fails closed on wrong account, non-profile routes, post-dispatch mutations, duplicates and bad payloads`, async () => {
+    for (const [platform, badTarget] of [
+      ['bluesky', 'https://bsky.app/profile/bob.bsky.social'],
+      ['bluesky', 'https://bsky.app/'],
+      ['bluesky', 'https://bsky.app/profile/alice.bsky.social/likes'],
+      ['bluesky', 'https://bsky.app/profile/alice.bsky.social/replies'],
+      ['twitter', 'https://x.com/bob'],
+      ['twitter', 'https://x.com/home'],
+      ['twitter', 'https://x.com/explore'],
+    ]) {
+      const f = await profileVerificationFixture({ platform, targetUrl: badTarget });
+      assert.equal(f.terminal(), null, `${platform}: ${badTarget}`);
+    }
+
+    for (const [actionName, actionArgs, actionExtra] of [
+      ['type_text', { text: 'edited' }, {}],
+      ['set_field', { selector: '#x', value: 'y' }, {}],
+      ['execute_js', { code: '1' }, {}],
+      ['click_ax', { ref_id: 'submit' }, { detectedSubmit: { isSubmit: true } }],
+    ]) {
+      const f = await profileVerificationFixture({
+        platform: 'bluesky',
+        postDispatchAction: [actionName, actionArgs, { success: true, dispatched: true }, actionExtra],
+      });
+      assert.equal(f.submit.postDispatchMutation, true, `${actionName} marks postDispatchMutation`);
+      assert.equal(f.terminal(), null, `${actionName} blocks profile binding`);
+    }
+
+    const dup = await profileVerificationFixture({
+      platform: 'bluesky',
+      records: [
+        { url: 'https://bsky.app/profile/alice.bsky.social/post/3new1', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true, attachmentsComplete: true, attachments: [], contextUrls: [] },
+        { url: 'https://bsky.app/profile/alice.bsky.social/post/3new2', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true, attachmentsComplete: true, attachments: [], contextUrls: [] },
+      ],
+    });
+    assert.equal(dup.terminal(), null, 'duplicate matching cards remain ambiguous');
+
+    const badBody = await profileVerificationFixture({
+      platform: 'bluesky',
+      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3new', text: 'Wrong', bodyText: 'Wrong', bodyTextComplete: true, attachmentsComplete: true, attachments: [], contextUrls: [] }],
+    });
+    assert.equal(badBody.terminal(), null, 'wrong body fails closed');
+
+    const extraMedia = await profileVerificationFixture({
+      platform: 'bluesky',
+      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3new', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true, attachmentsComplete: true, attachments: [{ type: 'image', src: 'https://cdn/unrequested.png' }], contextUrls: [] }],
+    });
+    assert.equal(extraMedia.terminal(), null, 'unexpected attachment fails closed');
+
+    const noBaseline = await profileVerificationFixture({ platform: 'bluesky' });
+    delete noBaseline.submit.workflowBinding.preDispatchPublishedResourceIdentities;
+    assert.equal(noBaseline.terminal(), null, 'missing baseline fails closed');
+  });
+
   test(`${browser}: named media and alt text are checked against the same contract before and after dispatch`,async()=>{
     const raw=rawContract();
     raw.actions[0].posts[0].media={kind:'all',items:[count('any',1,1),count('image',1,1),
@@ -1760,7 +1953,7 @@ test('Chrome and Firefox share the contract runtime and composer extraction', as
   assert.equal(fs.readFileSync('src/chrome/src/agent/social-publish-contract.js','utf8'),fs.readFileSync('src/firefox/src/agent/social-publish-contract.js','utf8'));
   const {Agent:Chrome}=await import('../src/chrome/src/agent/agent.js');
   const {Agent:Firefox}=await import('../src/firefox/src/agent/agent.js');
-  const methods=Object.getOwnPropertyNames(Chrome.prototype).filter(name=>/^_(?:socialPublication|ensureSocialPublication|socialPublishedContract|socialSnapshot|adoptLiveSocial|missingSocial|recordSocialPublish|recordSocialPublication|prepareClickCoordinates)/.test(name));
+  const methods=Object.getOwnPropertyNames(Chrome.prototype).filter(name=>/^_(?:socialPublication|ensureSocialPublication|socialPublishedContract|socialSnapshot|adoptLiveSocial|missingSocial|recordSocialPublish|recordSocialPublication|prepareClickCoordinates|workflowSocialPublication)/.test(name));
   for(const name of methods) assert.equal(Chrome.prototype[name].toString()===Firefox.prototype[name].toString(),true,name);
   const composer=Agent=>{
     const source=Agent._submitActionProbe.toString();

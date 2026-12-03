@@ -637,6 +637,155 @@ try {
         const mentioned=(await readPublished()).workflowResourceRecords.find(r=>r.url===permalink);
         assert.equal(mentioned.bodyText,body.replace(changelog,'github.com/webbrain-one...'));
         assert.deepEqual(mentioned.contextUrls,[]);checked++;
+
+        // Bluesky profile-page verification: after dispatching from Home feed
+        // and navigating to the intended handle's profile page, one new feed
+        // card matching text/author completes verification without opening the
+        // permalink. An unresolved replyingTo indicator or wrong profile URL
+        // must fail closed.
+        const profileUrl = 'https://bsky.app/profile/alice.bsky.social';
+        const wrongProfileUrl = 'https://bsky.app/profile/bob.bsky.social';
+        const newPostUrl = 'https://bsky.app/profile/alice.bsky.social/post/3newprofile1';
+        const verifyProfile = async (targetProfileUrl, cardHtml) => {
+          const homeUrl = 'https://bsky.app/';
+          await page.evaluate(url => history.replaceState({}, '', url), homeUrl);
+          await page.setContent(composerHtml);
+          const provider = { chat: async () => ({ content: '{}' }) }, agent = new Agent({ getActive: () => provider }), tab = 913;
+          agent.useSiteAdapters = true; agent._persist = () => {}; agent._currentUrl = async () => page.url();
+          agent.conversations.set(tab, [{ role: 'system', content: 'system' }, { role: 'user', content: `Post exactly ${body} on Bluesky without attachments.` }]);
+          const guard = agent._startPlanExecutionGuard(tab, 'act', { requestKind: 'execute', requiresStateChange: true, requiresSubmission: true });
+          const raw = { version: 1, status: 'ready', actions: [{ id: 'p1', platform, account: null, posts: [{ body: { kind: 'exact', source: { source: 'request', start: body, end: body } }, media: { kind: 'count', type: 'any', format: null, min: 0, max: 0 }, context: { kind: 'post', target: null } }] }], requirements: 'p1', prohibited: [], reason: 'Fixture request.' };
+          agent._chatWithCostAllowance = async (_p, messages, _o, _c, meta) => {
+            const input = JSON.parse(messages[1].content);
+            return { content: JSON.stringify(meta.generationName === 'social_publication_authorization' ? { key: input.key, actionId: input.action.id, authorized: true, reason: 'Fixture audit.' } : raw) };
+          };
+          agent._detectLikelySubmitAction = async () => probe();
+          const detected = await probe();
+          assert.equal(await agent._workflowPreSubmitDispatchBlock(tab, 'click', { selector: '#publish' }, detected, provider), null);
+          agent._beginCompletionInvariant(tab);
+          agent._recordCompletionToolResult(tab, 'click', { selector: '#publish' }, { success: true, dispatched: true });
+          agent._recordCompletionSubmitAttempt(tab, detected, 'click', { selector: '#publish' }, homeUrl, homeUrl, { success: true, dispatched: true });
+          await page.evaluate(url => history.replaceState({}, '', url), targetProfileUrl);
+          await page.setContent(cardHtml);
+          agent._recordCompletionToolResult(tab, 'navigate', { url: targetProfileUrl }, { success: true, url: targetProfileUrl });
+          const state = await readPublished(agent._completionFormsUntouchedByRun(tab));
+          agent._recordCompletionToolResult(tab, 'read_page', {}, { success: true, url: page.url(), content: 'Observed profile feed.' });
+          const terminal = agent._workflowTerminalEvidenceFromDone(tab, state, page.url(), agent._completionSubmissionEvidence(tab, state, page.url()));
+          if (terminal) guard.workflowTerminalEvidence = terminal;
+          return { state, terminal, guard, missing: agent._missingSocialPublishTargets(guard) };
+        };
+        const profileFeedHtml = `<main><div data-testid="feedItem-by-alice.bsky.social"><div><a href="/profile/alice.bsky.social"><div>Alice</div><div>@alice.bsky.social</div></a> · <a href="/profile/alice.bsky.social/post/3newprofile1">now</a></div><div data-word-wrap="1" dir="auto" style="white-space:pre-wrap" id="detail-body">${bodyHtml}</div></div></main>`;
+        result = await verifyProfile(profileUrl, profileFeedHtml);
+        assert(result.terminal, `${build}: Bluesky profile feed completes publication without permalink click`);
+        assert.deepEqual(result.missing, []); checked++;
+
+        result = await verifyProfile(profileUrl, profileFeedHtml.replace('<div data-word-wrap="1"', '<div data-testid="replyingTo">Replying to @bob</div><div data-word-wrap="1"'));
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.contextComplete, false);
+        assert.equal(result.terminal, null, `${build}: unresolved replyingTo marker on profile feed fails closed`);
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        result = await verifyProfile(wrongProfileUrl, profileFeedHtml);
+        assert.equal(result.terminal, null, `${build}: wrong profile URL fails closed even with matching feed card`);
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        // The profile feed keeps listing posts this dispatch never created. One
+        // that matches the reviewed body but is dated before the dispatch, or
+        // carries no creation time at all, must not certify the publication.
+        const olderHtml = profileFeedHtml.replace('post/3newprofile1">now</a>', 'post/3newprofile1">3d</a>');
+        result = await verifyProfile(profileUrl, olderHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '3d');
+        assert.equal(result.terminal, null, `${build}: an older matching profile post is not this dispatch's post`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        result = await verifyProfile(profileUrl, profileFeedHtml.replace('post/3newprofile1">now</a>', 'post/3newprofile1"></a>'));
+        assert.equal(result.terminal, null, `${build}: an undated profile card fails closed`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        const renderedHtml = profileFeedHtml.replace(
+          '<a href="/profile/alice.bsky.social/post/3newprofile1">now</a>',
+          '<a href="/profile/alice.bsky.social/post/3newprofile1" title="8:11 PM · 12 Nov 2026"><span>2m</span></a>',
+        );
+        result = await verifyProfile(profileUrl, renderedHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '2m');
+        assert(result.terminal, `${build}: the app's own timestamp link still completes verification`);
+        assert.deepEqual(result.missing, []); checked++;
+
+        // An author display name is not a creation time. A Bluesky account named
+        // "Now" must not age its own older post to zero.
+        const namedNowHtml = profileFeedHtml
+          .replace('<a href="/profile/alice.bsky.social"><div>Alice</div>',
+            '<a class="postHeaderTitle" href="/profile/alice.bsky.social"><div class="postAuthor">Now</div>')
+          .replace('<a href="/profile/alice.bsky.social/post/3newprofile1">now</a>',
+            '<a class="timestamp-link" href="/profile/alice.bsky.social/post/3newprofile1" title="8:11 PM · 12 Nov 2026"><div class="secondary-text"><span>3d</span></div></a>');
+        result = await verifyProfile(profileUrl, namedNowHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '3d');
+        assert.equal(result.terminal, null, `${build}: a display name of Now cannot date the post`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        const namedNowUndatedHtml = namedNowHtml.replace('<div class="secondary-text"><span>3d</span></div>', '');
+        result = await verifyProfile(profileUrl, namedNowUndatedHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '');
+        assert.equal(result.terminal, null, `${build}: an undated card under a Now-named author fails closed`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        // An absolute instant counts only from the card's own timestamp link. A
+        // /time/<ISO> link the post body happens to contain is content, not the
+        // post's creation time, and must not out-vote the card's own 3d label.
+        const stamp = new Date().toISOString();
+        for (const linked of [`https://example.com/archive/time/${stamp}`, `https://bsky.app/profile/bob.bsky.social/post/9999/time/${stamp}`]) {
+          const bodyLinkedHtml = olderHtml.replace('<div data-word-wrap="1"', `<a href="${linked}">source</a><div data-word-wrap="1"`);
+          result = await verifyProfile(profileUrl, bodyLinkedHtml);
+          const record = result.state.workflowResourceRecords.find(r => r.url === newPostUrl);
+          assert.equal(record?.publishedAt?.ms, 0, `${linked} is not this card's creation time`);
+          assert.equal(record?.publishedAt?.label, '3d');
+          assert.equal(result.terminal, null, `${build}: a body /time/ link cannot certify an older card (${linked})`);
+          assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+          assert.deepEqual(result.missing, ['bluesky']); checked++;
+        }
+
+        const ownTimeHtml = profileFeedHtml.replace('<a href="/profile/alice.bsky.social/post/3newprofile1">now</a>',
+          `<a href="/profile/alice.bsky.social/post/3newprofile1"><span>8:11 PM</span></a>`
+          + `<div class="timestamp"><a class="timestamp-link" href="/profile/alice.bsky.social/post/3newprofile1/time/${stamp}">time</a></div>`);
+        result = await verifyProfile(profileUrl, ownTimeHtml);
+        const ownTimeRecord = result.state.workflowResourceRecords.find(r => r.url === newPostUrl);
+        assert.equal(ownTimeRecord?.publishedAt?.ms, Date.parse(stamp), 'the card links its own post at its own instant');
+        assert(result.terminal, `${build}: the card's own /time/ route completes verification`);
+        assert.deepEqual(result.missing, []); checked++;
+
+        // X renders the age link in the same header block as the author name.
+        // The author cannot cancel that evidence, and cannot replace it either.
+        const freshStamp = new Date().toISOString();
+        const olderStamp = new Date(Date.now() - 3 * 86400000).toISOString();
+        const headerFeedHtml = (cardStamp, age) => profileFeedHtml.replace(
+          '<div><a href="/profile/alice.bsky.social"><div>Alice</div><div>@alice.bsky.social</div></a> · <a href="/profile/alice.bsky.social/post/3newprofile1">now</a></div>',
+          '<div data-testid="User-Name"><a href="/profile/alice.bsky.social"><span>Alice</span></a>'
+          + '<a href="/profile/alice.bsky.social"><span>@alice.bsky.social</span></a><span>·</span>'
+          + `<a href="/profile/alice.bsky.social/post/3newprofile1"><time datetime="${cardStamp}">${age}</time></a></div>`,
+        );
+        result = await verifyProfile(profileUrl, headerFeedHtml(freshStamp, '2m'));
+        const headerRecord = result.state.workflowResourceRecords.find(r => r.url === newPostUrl);
+        assert.equal(headerRecord?.publishedAt?.ms, Date.parse(freshStamp));
+        assert.equal(headerRecord?.publishedAt?.label, '2m');
+        assert(result.terminal, `${build}: an age link inside the author header still counts`);
+        assert.deepEqual(result.missing, []); checked++;
+
+        result = await verifyProfile(profileUrl, headerFeedHtml(olderStamp, '3d'));
+        assert.equal(result.terminal, null, `${build}: the same header link ages an older card, not this dispatch`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        const headerNamedHtml = headerFeedHtml(freshStamp, '2m')
+          .replace('<span>Alice</span>', '<span>Now</span>')
+          .replace(`<time datetime="${freshStamp}">2m</time>`, '');
+        result = await verifyProfile(profileUrl, headerNamedHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '');
+        assert.equal(result.terminal, null, `${build}: a Now-named author beside an empty age link proves nothing`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
       }
       // Link thumbnails have no dedicated container on Bluesky. Check the
       // same media in the real composer and published-resource probes, then

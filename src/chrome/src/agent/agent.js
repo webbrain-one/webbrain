@@ -2646,6 +2646,21 @@ export class Agent extends LoopDetector {
       submitState = { ...submitState, mastodonPublication: null };
       this._completionSubmitStates.set(tabId, submitState);
     }
+    if (submitState?.workflowBinding?.verificationKind === 'published_resource'
+        && submitState.dispatched === true
+        && Number(next.lastAction?.sequence) > Number(submitState.actionSequence)
+        && Number(next.lastAction?.sequence) > Number(state.lastAction?.sequence || 0)) {
+      const benignVerificationAction = Agent.NAV_TOOLS.has(name)
+        || (['click', 'click_ax', 'click_at'].includes(name)
+          && detectedSubmit?.isSubmit !== true
+          && detectedSubmit?.publicationControl !== true
+          && !detectedSubmit?.mutationKind)
+        || (name === 'press_keys' && /^(?:esc|escape|tab)$/i.test(String(args?.key || args?.keys || '').trim()));
+      if (!benignVerificationAction) {
+        submitState = { ...submitState, postDispatchMutation: true };
+        this._completionSubmitStates.set(tabId, submitState);
+      }
+    }
     if (submitState?.mastodonPublication && !this._checkAbort(tabId) && !this._hasUnvalidatedSteering(tabId)) {
       const navigation = mastodonPublicationNavigation(submitState.mastodonPublication, name, args, result, {
         taskKey: this._progressTaskKeyHash(tabId), runToken: next.runToken,
@@ -2911,6 +2926,9 @@ export class Agent extends LoopDetector {
       actionRef: name !== 'iframe_click' && /^ref_\d+$/.test(String(args?.ref_id || '')) ? args.ref_id : '',
       actionSequence: Number(this.completionInvariants.get(tabId)?.lastAction?.sequence || 0),
       submitLike: true,
+      // This receipt's own clock: a saved resource dated before it cannot be
+      // the resource this dispatch created.
+      dispatchedAt: Date.now(),
       // A search or an in-form toggle reaches here too; it commits nothing.
       ...(this._nonCommittingSubmission(detectedSubmit) ? { nonCommitting: true } : {}),
       semanticCommit: semanticCommit ? {
@@ -5510,6 +5528,85 @@ export class Agent extends LoopDetector {
     return `${adapterName}:${text.toLowerCase()}`;
   }
 
+  _workflowSocialPublicationProfileMatchesUrl(siteWorkflow, binding, pageUrl) {
+    let parsed;
+    try {
+      parsed = new URL(String(pageUrl || ''));
+    } catch {
+      return false;
+    }
+    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.port) return false;
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    let path;
+    try {
+      path = decodeURIComponent(parsed.pathname).replace(/\/+$/, '') || '/';
+    } catch {
+      return false;
+    }
+    const adapterName = siteWorkflow?.adapterName;
+    const expectedAccount = this._workflowSocialPublicationAccountIdentity(
+      siteWorkflow,
+      binding?.socialPublication?.snapshot?.account,
+    );
+    if (adapterName === 'bluesky') {
+      if (host !== 'bsky.app' || !/^\/profile\/([^/]+)$/i.test(path)) return false;
+      const routeAccount = this._workflowSocialPublicationAccountIdentity(siteWorkflow, pageUrl);
+      if (!routeAccount || !expectedAccount) return false;
+      return routeAccount === expectedAccount
+        || (/^bluesky:did:/i.test(routeAccount) !== /^bluesky:did:/i.test(expectedAccount));
+    }
+    if (adapterName === 'twitter') {
+      if (host !== 'x.com' && host !== 'twitter.com') return false;
+      const match = /^\/([A-Za-z0-9_]{1,15})$/.exec(path);
+      if (!match) return false;
+      if (/^(?:home|explore|notifications|messages|i|search|compose|settings|login|signup|tos|privacy|intent|share)$/i.test(match[1])) {
+        return false;
+      }
+      const routeAccount = this._workflowSocialPublicationAccountIdentity(siteWorkflow, pageUrl);
+      return !!routeAccount && !!expectedAccount && routeAccount === expectedAccount;
+    }
+    if (adapterName === 'linkedin') {
+      return host === 'linkedin.com'
+        && /^\/(?:in\/[^/]+\/recent-activity(?:\/(?:all|shares))?|company\/[^/]+\/posts)$/i.test(path);
+    }
+    return false;
+  }
+
+  // A profile feed lists only the posts that had loaded there, so its absence
+  // from a pre-dispatch baseline proves nothing: the feed may not have shown it
+  // yet. On this path the card has to date itself. The page's relative label
+  // ("now", "12m") is measured against the interval since this dispatch, and an
+  // absolute instant has to fall after it. A small allowance covers the two
+  // clocks; a card the page cannot date is never new enough to bind.
+  _workflowSocialPublicationProfileFeedFreshness(submit, record) {
+    const dispatchedAt = Number(submit?.dispatchedAt || 0);
+    if (!Number.isFinite(dispatchedAt) || dispatchedAt <= 0) return false;
+    const observedAt = Number(record?.publishedAt?.ms || 0);
+    if (Number.isFinite(observedAt) && observedAt > 0) {
+      return observedAt >= dispatchedAt - 120000 && observedAt <= Date.now() + 120000;
+    }
+    const ageMs = this._workflowSocialPublicationRelativeAgeMs(record?.publishedAt?.label);
+    if (ageMs === null) return false;
+    return ageMs <= Math.max(0, Date.now() - dispatchedAt) + 120000;
+  }
+
+  // The card's rendered age as milliseconds. Only a whole relative label counts:
+  // "8:11 PM", "Nov 12" or nothing at all carries no evidence of newness.
+  _workflowSocialPublicationRelativeAgeMs(value) {
+    const text = String(value || '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!text) return null;
+    if (/^(?:now|just now|right now|刚刚|刚才)$/.test(text)) return 0;
+    const relative = /^(?:(\d+(?:\.\d+)?)\s*)?(s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days)\b(?:\s*ago)?$/.exec(text)
+      || /^(\d+(?:\.\d+)?)\s*(秒|秒钟|分钟|分|小时|天)前$/.exec(text);
+    if (!relative) return null;
+    const perUnit = { s: 1000, sec: 1000, secs: 1000, second: 1000, seconds: 1000, m: 60000, min: 60000,
+      mins: 60000, minute: 60000, minutes: 60000, h: 3600000, hr: 3600000, hrs: 3600000, hour: 3600000,
+      hours: 3600000, d: 86400000, day: 86400000, days: 86400000, 秒: 1000, 秒钟: 1000, 分: 60000,
+      分钟: 60000, 小时: 3600000, 天: 86400000 }[relative[2]];
+    const amount = Number(relative[1] ?? 1);
+    return Number.isFinite(amount) && Number.isFinite(perUnit) ? amount * perUnit : null;
+  }
+
   // Bluesky names one account either by handle or by DID, so a permalink and a
   // profile link can identify the same account without matching as strings.
   // The card that shows the published post is the only page evidence that ties
@@ -5795,6 +5892,7 @@ export class Agent extends LoopDetector {
         pageState?.workflowPageText,
       ], pageUrl);
       let sameRoutePublicationVerified = false;
+      let profileFeedCannotDateItsPost = false;
       const sameRouteAdapter = siteWorkflow.adapterName === 'linkedin'
         || siteWorkflow.adapterName === 'twitter'
         || siteWorkflow.adapterName === 'bluesky';
@@ -5807,6 +5905,12 @@ export class Agent extends LoopDetector {
       const openedPermalinkAfterDispatch = !!submitOrigin
         && !!this._workflowPublishedResourceIdentity(siteWorkflow, pageUrl)
         && this._normalizeUrl(pageUrl) !== submitOrigin;
+      const openedProfileAfterDispatch = !!submitOrigin
+        && submit?.postDispatchMutation !== true
+        && this._workflowSocialPublicationProfileMatchesUrl(siteWorkflow, binding, pageUrl);
+      const recordsByIdentity = new Map((Array.isArray(pageState?.workflowResourceRecords)
+        ? pageState.workflowResourceRecords
+        : []).map(record => [this._workflowPublishedResourceIdentity(siteWorkflow, record?.url), record]));
       const preDispatchIdentities = Array.isArray(binding.preDispatchPublishedResourceIdentities)
         ? binding.preDispatchPublishedResourceIdentities
         : [];
@@ -5819,7 +5923,8 @@ export class Agent extends LoopDetector {
           && this._normalizeUrl(pageUrl) === this._normalizeUrl(submit?.currentUrl || '')
           && (Number(this.completionInvariants.get(tabId)?.lastAction?.sequence || 0)
             === Number(submit?.actionSequence || 0)
-            || openedPermalinkAfterDispatch)) {
+            || openedPermalinkAfterDispatch
+            || openedProfileAfterDispatch)) {
         const existing = new Set(preDispatchIdentities);
         const newlyObserved = observedResourceIdentities.filter(identity => !existing.has(identity));
         // Live messages a model read as saying the post succeeded.
@@ -5832,7 +5937,7 @@ export class Agent extends LoopDetector {
         // unverifiable and invite a duplicate publication. Bind on the payload
         // instead: exactly one new permalink must carry the reviewed body on
         // the intended account. Two matches stay ambiguous and fail closed.
-        const matchingCandidates = newlyObserved.slice(0, 12)
+        const payloadCandidates = newlyObserved.slice(0, 12)
           .map(identity => ({ ...binding, publishedResourceIdentity: identity }))
           .filter(candidate => this._workflowPublishedResourcePayloadMatch(
             candidate,
@@ -5841,6 +5946,17 @@ export class Agent extends LoopDetector {
             pageUrl,
             submit,
           ));
+        // A profile feed is not the composer's document, and it only lists the
+        // posts that had loaded there. A card binds only when it carries a
+        // creation time this dispatch can be measured against.
+        const matchingCandidates = openedProfileAfterDispatch
+          ? payloadCandidates.filter(candidate => this._workflowSocialPublicationProfileFeedFreshness(
+            submit,
+            recordsByIdentity.get(candidate.publishedResourceIdentity),
+          ))
+          : payloadCandidates;
+        profileFeedCannotDateItsPost = openedProfileAfterDispatch
+          && payloadCandidates.length > 0 && matchingCandidates.length === 0;
         const candidateBinding = matchingCandidates.length === 1 ? matchingCandidates[0] : null;
         const candidatePayloadMatches = !!candidateBinding;
         if (candidatePayloadMatches
@@ -5853,6 +5969,7 @@ export class Agent extends LoopDetector {
           );
           sameRoutePublicationVerified = siteWorkflow.adapterName === 'twitter'
             || siteWorkflow.adapterName === 'bluesky';
+          if (sameRoutePublicationVerified) binding.sameRoutePublicationVerified = true;
         }
       }
       const payloadMatches = !!binding.publishedResourceIdentity
@@ -5863,12 +5980,19 @@ export class Agent extends LoopDetector {
           pageUrl,
           submit,
         );
+      const persistedSameRouteVerified = binding.sameRoutePublicationVerified === true
+        && (siteWorkflow.adapterName === 'twitter' || siteWorkflow.adapterName === 'bluesky')
+        && submit?.dispatched === true
+        && submit?.observedAfterSubmit === true
+        && submit?.formValidationFailed !== true
+        && this._normalizeUrl(pageUrl) === this._normalizeUrl(submit?.currentUrl || '');
       verified = !!binding.publishedResourceIdentity
         && observedResourceIdentities.includes(binding.publishedResourceIdentity)
         && payloadMatches
-        && (submissionEvidence?.verifiedFinalSubmit === true || sameRoutePublicationVerified);
+        && (submissionEvidence?.verifiedFinalSubmit === true || sameRoutePublicationVerified || persistedSameRouteVerified);
       source = 'dispatch_bound_published_resource';
       if (!verified) {
+        if (profileFeedCannotDateItsPost) return failPublication('profile_feed_resource_not_fresh');
         if (!binding.publishedResourceIdentity) return failPublication('saved_resource_not_bound');
         if (!observedResourceIdentities.includes(binding.publishedResourceIdentity)) return failPublication('saved_resource_mismatch');
         if (binding.metadataRequirementsIncomplete === true
@@ -5916,6 +6040,8 @@ export class Agent extends LoopDetector {
       workflow_changed: 'The current page belongs to a different workflow.',
       task_binding_changed: 'The publication record belongs to a different task.',
       saved_resource_not_bound: 'The dispatch has no bound saved resource identity.',
+      profile_feed_resource_not_fresh: 'The matching card on the account profile feed carries no creation time after this dispatch, '
+        + 'so it cannot be told from an older post on that feed. Open the post at its own permalink and read it there.',
       saved_resource_mismatch: 'The observed resource differs from the resource bound to the dispatch.',
       payload_requirements_unresolved: 'The requested publication fields were not successfully resolved.',
       release_review_unavailable: 'The complete native release fields could not be captured before publication.',
@@ -50884,6 +51010,100 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                     ? authoredNodes.map(node => String(node.innerText ?? node.textContent ?? '')).join('\\n').replace(/\\r\\n?/g, '\\n')
                     : '';
                   const bodyText = rawBodyText.length <= 25000 ? rawBodyText : '';
+                  // When this card says its own post was created: a machine-
+                  // readable instant wins, otherwise the relative label the page
+                  // renders in the card's timestamp markup. Author and handle
+                  // markup, a link the post body happens to contain, and the body
+                  // itself never age a post.
+                  const authoredExcluded = node => authoredNodes.some(entry => entry === node || entry.contains?.(node));
+                  const publishedAt = (() => {
+                    const isoAt = value => {
+                      let stamp = String(value || '').trim();
+                      try { stamp = decodeURIComponent(stamp); } catch {}
+                      if (!/^\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}/.test(stamp)) return 0;
+                      const parsed = Date.parse(stamp);
+                      return Number.isFinite(parsed) ? parsed : 0;
+                    };
+                    const relativeLabel = /^(?:now|just now|right now|\\d{1,4}\\s*(?:s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days)\\.?\\s*(?:ago)?|\\d{1,4}\\s*(?:秒|秒钟|分钟|小时|天)前|刚刚|刚才)$/i;
+                    const attributeHolds = (node, attribute, needles) => {
+                      const value = String(node.getAttribute?.(attribute) || '').toLowerCase();
+                      return !!value && needles.some(needle => value.indexOf(needle) >= 0);
+                    };
+                    const inside = (node, attribute, needles) => {
+                      for (let current = node, depth = 0; current && depth < 14; depth++, current = current.parentElement) {
+                        if (attributeHolds(current, attribute, needles)) return true;
+                      }
+                      return false;
+                    };
+                    const anchorHref = node => String(node.getAttribute?.('href') || node.href || '');
+                    // A /time/<ISO> route belongs to the post it is attached to,
+                    // so its tail is dropped to compare the link with the resource
+                    // this record is about. Anywhere else, that link is content.
+                    const linkedResource = href => {
+                      try {
+                        const parsed = new URL(String(href || ''), location.href);
+                        parsed.pathname = parsed.pathname.replace(/\\/time\\/[0-9T:.+\\-Z%]{4,40}$/i, '') || '/';
+                        parsed.search = '';
+                        parsed.hash = '';
+                        return publicationResourceIdentity(parsed.href);
+                      } catch { return ''; }
+                    };
+                    // A link to an account page is author markup. It is judged on
+                    // the link itself, so a name sitting beside a post's own age
+                    // link does not hide that link from the scan.
+                    const accountLink = (node) => {
+                      let parsed;
+                      try { parsed = new URL(anchorHref(node), location.href); } catch { return false; }
+                      if (parsed.origin !== location.origin || publicationResourceIdentity(parsed.href)) return false;
+                      const path = parsed.pathname.replace(/\\/+$/, '') || '/';
+                      return /^\\/(?:profile\\/[^\\s/]+|[A-Za-z0-9_.:@-]{1,32})(?:\\/(?:with_replies|media|likes|highlights|lists|following|followers|about))?$/i.test(path);
+                    };
+                    const underAccountLink = (node) => {
+                      for (let current = node, depth = 0; current && depth < 14; depth++, current = current.parentElement) {
+                        if ((current.tagName || '').toLowerCase() === 'a' && accountLink(current)) return true;
+                      }
+                      return false;
+                    };
+                    const inTimeMarkup = node => !!node.matches?.('time,abbr') || !!node.closest?.('time,abbr') || !!node.querySelector?.('time,abbr')
+                      || inside(node, 'class', ['timestamp', 'published-at', 'publishedat', 'datetime'])
+                      || inside(node, 'data-testid', ['published-at', 'publishedat']);
+                    const nameMarked = node => inside(node, 'data-testid', ['displayname', 'accountfullname', 'txnusername', 'avatar', 'handle'])
+                      || inside(node, 'class', ['postheader', 'postauthor', 'byline', 'display-name', 'displayname', 'fullname', 'username', 'handle', 'avatar']);
+                    const timestampNode = (node) => {
+                      if (inTimeMarkup(node)) return true;
+                      if (nameMarked(node) || underAccountLink(node)) return false;
+                      const anchor = node.closest?.('a[href]');
+                      return !!anchor && linkedResource(anchorHref(anchor)) === identity;
+                    };
+                    const dated = [...(best.matches?.('time[datetime],time[title],time[aria-label],abbr[title]') ? [best] : []),
+                      ...Array.from(best.querySelectorAll?.('time[datetime],time[title],time[aria-label],abbr[title],[data-testid="feed-item-published-at"]') || [])]
+                      .filter(node => !isEmbedded(node) && !authoredExcluded(node) && visible(node));
+                    const stamps = [];
+                    const labels = [];
+                    let ms = 0;
+                    for (const node of dated.slice(0, 10)) {
+                      ms = ms || isoAt(node.getAttribute('datetime')) || isoAt(node.getAttribute('title')) || isoAt(node.getAttribute('aria-label'));
+                      const label = String(node.innerText || node.textContent || node.getAttribute('title') || node.getAttribute('aria-label') || '')
+                        .replace(/\\s+/g, ' ').trim();
+                      if (label && label.length <= 40) stamps.push(label);
+                    }
+                    if (!ms) {
+                      for (const anchor of Array.from(best.querySelectorAll?.('a[href]') || []).slice(0, 60)) {
+                        if (isEmbedded(anchor) || authoredExcluded(anchor)) continue;
+                        if (!inTimeMarkup(anchor) && linkedResource(anchorHref(anchor)) !== identity) continue;
+                        const stamp = /\\/time\\/([0-9T:.+\\-Z%]{4,40})(?:[/?#]|$)/i.exec(anchorHref(anchor));
+                        ms = stamp ? isoAt(stamp[1]) : 0;
+                        if (ms) break;
+                      }
+                    }
+                    for (const node of Array.from(best.querySelectorAll?.('time,abbr,span,div,a,p') || []).slice(0, 120)) {
+                      if (isEmbedded(node) || authoredExcluded(node) || node.children?.length || !visible(node)) continue;
+                      if (!timestampNode(node)) continue;
+                      const label = String(node.innerText || node.textContent || '').replace(/\\s+/g, ' ').trim();
+                      if (label && label.length <= 40 && relativeLabel.test(label)) labels.push(label);
+                    }
+                    return { ms, label: labels[0] || stamps[0] || '' };
+                  })();
                   const recordLinks = [
                     ...(best.matches?.('a[href]') ? [best] : []),
                     ...Array.from(best.querySelectorAll?.('a[href]') || []),
@@ -50984,7 +51204,13 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                   if (!parents.has(identity)) parents.set(identity,
                     publicationParent(best, location.href, publicationResourceIdentity, identity, detailResource));
                   const replyToUrl = parents.get(identity);
+                  const unresolvedReplyMarker = !replyToUrl && (
+                    best.hasAttribute?.('data-in-reply-to-url')
+                    || Array.from(best.querySelectorAll?.('[data-testid="replyingTo"],[data-testid="replyToPost"],a[rel="in-reply-to"]') || [])
+                      .some(node => !isEmbedded(node))
+                  );
                   const contextComplete = record?.contextComplete !== false
+                    && !unresolvedReplyMarker
                     && (best !== detailResource?.link || (identity === detailResource.identity
                       && (!!replyToUrl || detailResource.replyContextComplete === true)));
                   const prior = workflowResourceRecordMap.get(identity);
@@ -51001,6 +51227,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                       contextUrls: Array.from(new Set((record?.excluded || []).filter(node => !node.matches?.('[data-testid="replyToPost"]') && !node.closest?.('[data-testid="replyToPost"]')).flatMap(node => Array.from(node.querySelectorAll?.('a[href]') || []))
                         .map(a => a.href).filter(href => publicationResourceIdentity(href)))),
                       attachments: attachments.length ? attachments : (prior?.attachments || []),
+                      publishedAt: (publishedAt.ms || publishedAt.label)
+                        ? publishedAt : (prior?.publishedAt || publishedAt),
                     });
                   }
                 }
