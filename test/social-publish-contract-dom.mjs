@@ -731,6 +731,30 @@ try {
         assert.equal(result.terminal, null, `${build}: an undated card under a Now-named author fails closed`);
         assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
         assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        // An absolute instant counts only from the card's own timestamp link. A
+        // /time/<ISO> link the post body happens to contain is content, not the
+        // post's creation time, and must not out-vote the card's own 3d label.
+        const stamp = new Date().toISOString();
+        for (const linked of [`https://example.com/archive/time/${stamp}`, `https://bsky.app/profile/bob.bsky.social/post/9999/time/${stamp}`]) {
+          const bodyLinkedHtml = olderHtml.replace('<div data-word-wrap="1"', `<a href="${linked}">source</a><div data-word-wrap="1"`);
+          result = await verifyProfile(profileUrl, bodyLinkedHtml);
+          const record = result.state.workflowResourceRecords.find(r => r.url === newPostUrl);
+          assert.equal(record?.publishedAt?.ms, 0, `${linked} is not this card's creation time`);
+          assert.equal(record?.publishedAt?.label, '3d');
+          assert.equal(result.terminal, null, `${build}: a body /time/ link cannot certify an older card (${linked})`);
+          assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+          assert.deepEqual(result.missing, ['bluesky']); checked++;
+        }
+
+        const ownTimeHtml = profileFeedHtml.replace('<a href="/profile/alice.bsky.social/post/3newprofile1">now</a>',
+          `<a href="/profile/alice.bsky.social/post/3newprofile1"><span>8:11 PM</span></a>`
+          + `<div class="timestamp"><a class="timestamp-link" href="/profile/alice.bsky.social/post/3newprofile1/time/${stamp}">time</a></div>`);
+        result = await verifyProfile(profileUrl, ownTimeHtml);
+        const ownTimeRecord = result.state.workflowResourceRecords.find(r => r.url === newPostUrl);
+        assert.equal(ownTimeRecord?.publishedAt?.ms, Date.parse(stamp), 'the card links its own post at its own instant');
+        assert(result.terminal, `${build}: the card's own /time/ route completes verification`);
+        assert.deepEqual(result.missing, []); checked++;
       }
       // Link thumbnails have no dedicated container on Bluesky. Check the
       // same media in the real composer and published-resource probes, then

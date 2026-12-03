@@ -45957,35 +45957,18 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                   // readable instant wins, otherwise the relative label the page
                   // renders inside the card's timestamp element. Only that
                   // element ages the post: an author display name ("Now",
-                  // "刚刚") is not a creation time, and neither is the body.
+                  // "刚刚"), a link the post body happens to contain, and the
+                  // body itself are not creation times.
                   const authoredExcluded = node => authoredNodes.some(entry => entry === node || entry.contains?.(node));
                   const publishedAt = (() => {
                     const isoAt = value => {
-                      const stamp = String(value || '').trim();
+                      let stamp = String(value || '').trim();
+                      try { stamp = decodeURIComponent(stamp); } catch {}
                       if (!/^\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}/.test(stamp)) return 0;
                       const parsed = Date.parse(stamp);
                       return Number.isFinite(parsed) ? parsed : 0;
                     };
                     const relativeLabel = /^(?:now|just now|right now|\\d{1,4}\\s*(?:s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days)\\.?\\s*(?:ago)?|\\d{1,4}\\s*(?:秒|秒钟|分钟|小时|天)前|刚刚|刚才)$/i;
-                    const dated = [...(best.matches?.('time[datetime],time[title],time[aria-label],abbr[title]') ? [best] : []),
-                      ...Array.from(best.querySelectorAll?.('time[datetime],time[title],time[aria-label],abbr[title],[data-testid="feed-item-published-at"]') || [])]
-                      .filter(node => !isEmbedded(node) && !authoredExcluded(node) && visible(node));
-                    const stamps = [];
-                    const labels = [];
-                    let ms = 0;
-                    for (const node of dated.slice(0, 10)) {
-                      ms = ms || isoAt(node.getAttribute('datetime')) || isoAt(node.getAttribute('title')) || isoAt(node.getAttribute('aria-label'));
-                      const label = String(node.innerText || node.textContent || node.getAttribute('title') || node.getAttribute('aria-label') || '')
-                        .replace(/\\s+/g, ' ').trim();
-                      if (label && label.length <= 40) stamps.push(label);
-                    }
-                    if (!ms) {
-                      for (const anchor of Array.from(best.querySelectorAll?.('a[href]') || []).filter(node => !isEmbedded(node)).slice(0, 60)) {
-                        const stamp = /\\/time\\/(\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z?)/.exec(String(anchor.getAttribute('href') || anchor.href || ''));
-                        ms = stamp ? isoAt(stamp[1]) : 0;
-                        if (ms) break;
-                      }
-                    }
                     const attributeHolds = (node, attribute, needles) => {
                       const value = String(node.getAttribute?.(attribute) || '').toLowerCase();
                       return !!value && needles.some(needle => value.indexOf(needle) >= 0);
@@ -45996,18 +45979,51 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                       }
                       return false;
                     };
-                    const timestampNode = (node) => {
-                      if (inside(node, 'data-testid', ['user-name', 'author', 'avatar', 'displayName'])
-                          || inside(node, 'class', ['postheader', 'postauthor', 'byline', 'user-name', 'username', 'author', 'avatar', 'display-name'])) return false;
-                      if (node.matches?.('time,abbr') || node.closest?.('time,abbr')) return true;
-                      if (inside(node, 'class', ['timestamp', 'published-at', 'publishedat', 'datetime'])
-                          || inside(node, 'data-testid', ['published-at', 'publishedat'])) return true;
-                      const anchor = node.closest?.('a[href]');
-                      if (!anchor) return false;
-                      const href = String(anchor.getAttribute('href') || anchor.href || '');
-                      if (/\\/time\\//.test(href)) return true;
-                      try { return publicationResourceIdentity(new URL(href, location.href).href) === identity; } catch { return false; }
+                    const nameMarked = node => inside(node, 'data-testid', ['user-name', 'author', 'avatar', 'displayname'])
+                      || inside(node, 'class', ['postheader', 'postauthor', 'byline', 'user-name', 'username', 'author', 'avatar', 'display-name']);
+                    const timeMarked = node => !!node.matches?.('time,abbr') || !!node.closest?.('time,abbr')
+                      || inside(node, 'class', ['timestamp', 'published-at', 'publishedat', 'datetime'])
+                      || inside(node, 'data-testid', ['published-at', 'publishedat']);
+                    // A /time/<ISO> route belongs to the post it is attached to,
+                    // so its tail is dropped to compare the link with the resource
+                    // this record is about. Anywhere else, that link is content.
+                    const linkedResource = href => {
+                      try {
+                        const parsed = new URL(String(href || ''), location.href);
+                        parsed.pathname = parsed.pathname.replace(/\\/time\\/[0-9T:.+\\-Z%]{4,40}$/i, '') || '/';
+                        parsed.search = '';
+                        parsed.hash = '';
+                        return publicationResourceIdentity(parsed.href);
+                      } catch { return ''; }
                     };
+                    const anchorHref = node => String(node.getAttribute?.('href') || node.href || '');
+                    const timestampNode = (node) => {
+                      if (nameMarked(node)) return false;
+                      if (timeMarked(node)) return true;
+                      const anchor = node.closest?.('a[href]');
+                      return !!anchor && linkedResource(anchorHref(anchor)) === identity;
+                    };
+                    const dated = [...(best.matches?.('time[datetime],time[title],time[aria-label],abbr[title]') ? [best] : []),
+                      ...Array.from(best.querySelectorAll?.('time[datetime],time[title],time[aria-label],abbr[title],[data-testid="feed-item-published-at"]') || [])]
+                      .filter(node => !isEmbedded(node) && !authoredExcluded(node) && !nameMarked(node) && visible(node));
+                    const stamps = [];
+                    const labels = [];
+                    let ms = 0;
+                    for (const node of dated.slice(0, 10)) {
+                      ms = ms || isoAt(node.getAttribute('datetime')) || isoAt(node.getAttribute('title')) || isoAt(node.getAttribute('aria-label'));
+                      const label = String(node.innerText || node.textContent || node.getAttribute('title') || node.getAttribute('aria-label') || '')
+                        .replace(/\\s+/g, ' ').trim();
+                      if (label && label.length <= 40) stamps.push(label);
+                    }
+                    if (!ms) {
+                      for (const anchor of Array.from(best.querySelectorAll?.('a[href]') || []).slice(0, 60)) {
+                        if (isEmbedded(anchor) || authoredExcluded(anchor) || nameMarked(anchor)) continue;
+                        if (!timeMarked(anchor) && linkedResource(anchorHref(anchor)) !== identity) continue;
+                        const stamp = /\\/time\\/([0-9T:.+\\-Z%]{4,40})(?:[/?#]|$)/i.exec(anchorHref(anchor));
+                        ms = stamp ? isoAt(stamp[1]) : 0;
+                        if (ms) break;
+                      }
+                    }
                     for (const node of Array.from(best.querySelectorAll?.('time,abbr,span,div,a,p') || []).slice(0, 120)) {
                       if (isEmbedded(node) || authoredExcluded(node) || node.children?.length || !visible(node)) continue;
                       if (!timestampNode(node)) continue;
