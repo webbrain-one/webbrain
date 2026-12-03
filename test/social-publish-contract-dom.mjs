@@ -755,6 +755,37 @@ try {
         assert.equal(ownTimeRecord?.publishedAt?.ms, Date.parse(stamp), 'the card links its own post at its own instant');
         assert(result.terminal, `${build}: the card's own /time/ route completes verification`);
         assert.deepEqual(result.missing, []); checked++;
+
+        // X renders the age link in the same header block as the author name.
+        // The author cannot cancel that evidence, and cannot replace it either.
+        const freshStamp = new Date().toISOString();
+        const olderStamp = new Date(Date.now() - 3 * 86400000).toISOString();
+        const headerFeedHtml = (cardStamp, age) => profileFeedHtml.replace(
+          '<div><a href="/profile/alice.bsky.social"><div>Alice</div><div>@alice.bsky.social</div></a> · <a href="/profile/alice.bsky.social/post/3newprofile1">now</a></div>',
+          '<div data-testid="User-Name"><a href="/profile/alice.bsky.social"><span>Alice</span></a>'
+          + '<a href="/profile/alice.bsky.social"><span>@alice.bsky.social</span></a><span>·</span>'
+          + `<a href="/profile/alice.bsky.social/post/3newprofile1"><time datetime="${cardStamp}">${age}</time></a></div>`,
+        );
+        result = await verifyProfile(profileUrl, headerFeedHtml(freshStamp, '2m'));
+        const headerRecord = result.state.workflowResourceRecords.find(r => r.url === newPostUrl);
+        assert.equal(headerRecord?.publishedAt?.ms, Date.parse(freshStamp));
+        assert.equal(headerRecord?.publishedAt?.label, '2m');
+        assert(result.terminal, `${build}: an age link inside the author header still counts`);
+        assert.deepEqual(result.missing, []); checked++;
+
+        result = await verifyProfile(profileUrl, headerFeedHtml(olderStamp, '3d'));
+        assert.equal(result.terminal, null, `${build}: the same header link ages an older card, not this dispatch`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
+
+        const headerNamedHtml = headerFeedHtml(freshStamp, '2m')
+          .replace('<span>Alice</span>', '<span>Now</span>')
+          .replace(`<time datetime="${freshStamp}">2m</time>`, '');
+        result = await verifyProfile(profileUrl, headerNamedHtml);
+        assert.equal(result.state.workflowResourceRecords.find(r => r.url === newPostUrl)?.publishedAt?.label, '');
+        assert.equal(result.terminal, null, `${build}: a Now-named author beside an empty age link proves nothing`);
+        assert.equal(result.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
+        assert.deepEqual(result.missing, ['bluesky']); checked++;
       }
       // Link thumbnails have no dedicated container on Bluesky. Check the
       // same media in the real composer and published-resource probes, then

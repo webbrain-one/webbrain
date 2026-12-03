@@ -45955,10 +45955,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                   const bodyText = rawBodyText.length <= 25000 ? rawBodyText : '';
                   // When this card says its own post was created: a machine-
                   // readable instant wins, otherwise the relative label the page
-                  // renders inside the card's timestamp element. Only that
-                  // element ages the post: an author display name ("Now",
-                  // "刚刚"), a link the post body happens to contain, and the
-                  // body itself are not creation times.
+                  // renders in the card's timestamp markup. Author and handle
+                  // markup, a link the post body happens to contain, and the body
+                  // itself never age a post.
                   const authoredExcluded = node => authoredNodes.some(entry => entry === node || entry.contains?.(node));
                   const publishedAt = (() => {
                     const isoAt = value => {
@@ -45979,11 +45978,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                       }
                       return false;
                     };
-                    const nameMarked = node => inside(node, 'data-testid', ['user-name', 'author', 'avatar', 'displayname'])
-                      || inside(node, 'class', ['postheader', 'postauthor', 'byline', 'user-name', 'username', 'author', 'avatar', 'display-name']);
-                    const timeMarked = node => !!node.matches?.('time,abbr') || !!node.closest?.('time,abbr')
-                      || inside(node, 'class', ['timestamp', 'published-at', 'publishedat', 'datetime'])
-                      || inside(node, 'data-testid', ['published-at', 'publishedat']);
+                    const anchorHref = node => String(node.getAttribute?.('href') || node.href || '');
                     // A /time/<ISO> route belongs to the post it is attached to,
                     // so its tail is dropped to compare the link with the resource
                     // this record is about. Anywhere else, that link is content.
@@ -45996,16 +45991,36 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                         return publicationResourceIdentity(parsed.href);
                       } catch { return ''; }
                     };
-                    const anchorHref = node => String(node.getAttribute?.('href') || node.href || '');
+                    // A link to an account page is author markup. It is judged on
+                    // the link itself, so a name sitting beside a post's own age
+                    // link does not hide that link from the scan.
+                    const accountLink = (node) => {
+                      let parsed;
+                      try { parsed = new URL(anchorHref(node), location.href); } catch { return false; }
+                      if (parsed.origin !== location.origin || publicationResourceIdentity(parsed.href)) return false;
+                      const path = parsed.pathname.replace(/\\/+$/, '') || '/';
+                      return /^\\/(?:profile\\/[^\\s/]+|[A-Za-z0-9_.:@-]{1,32})(?:\\/(?:with_replies|media|likes|highlights|lists|following|followers|about))?$/i.test(path);
+                    };
+                    const underAccountLink = (node) => {
+                      for (let current = node, depth = 0; current && depth < 14; depth++, current = current.parentElement) {
+                        if ((current.tagName || '').toLowerCase() === 'a' && accountLink(current)) return true;
+                      }
+                      return false;
+                    };
+                    const inTimeMarkup = node => !!node.matches?.('time,abbr') || !!node.closest?.('time,abbr') || !!node.querySelector?.('time,abbr')
+                      || inside(node, 'class', ['timestamp', 'published-at', 'publishedat', 'datetime'])
+                      || inside(node, 'data-testid', ['published-at', 'publishedat']);
+                    const nameMarked = node => inside(node, 'data-testid', ['displayname', 'accountfullname', 'txnusername', 'avatar', 'handle'])
+                      || inside(node, 'class', ['postheader', 'postauthor', 'byline', 'display-name', 'displayname', 'fullname', 'username', 'handle', 'avatar']);
                     const timestampNode = (node) => {
-                      if (nameMarked(node)) return false;
-                      if (timeMarked(node)) return true;
+                      if (inTimeMarkup(node)) return true;
+                      if (nameMarked(node) || underAccountLink(node)) return false;
                       const anchor = node.closest?.('a[href]');
                       return !!anchor && linkedResource(anchorHref(anchor)) === identity;
                     };
                     const dated = [...(best.matches?.('time[datetime],time[title],time[aria-label],abbr[title]') ? [best] : []),
                       ...Array.from(best.querySelectorAll?.('time[datetime],time[title],time[aria-label],abbr[title],[data-testid="feed-item-published-at"]') || [])]
-                      .filter(node => !isEmbedded(node) && !authoredExcluded(node) && !nameMarked(node) && visible(node));
+                      .filter(node => !isEmbedded(node) && !authoredExcluded(node) && visible(node));
                     const stamps = [];
                     const labels = [];
                     let ms = 0;
@@ -46017,8 +46032,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
                     }
                     if (!ms) {
                       for (const anchor of Array.from(best.querySelectorAll?.('a[href]') || []).slice(0, 60)) {
-                        if (isEmbedded(anchor) || authoredExcluded(anchor) || nameMarked(anchor)) continue;
-                        if (!timeMarked(anchor) && linkedResource(anchorHref(anchor)) !== identity) continue;
+                        if (isEmbedded(anchor) || authoredExcluded(anchor)) continue;
+                        if (!inTimeMarkup(anchor) && linkedResource(anchorHref(anchor)) !== identity) continue;
                         const stamp = /\\/time\\/([0-9T:.+\\-Z%]{4,40})(?:[/?#]|$)/i.exec(anchorHref(anchor));
                         ms = stamp ? isoAt(stamp[1]) : 0;
                         if (ms) break;
