@@ -2869,10 +2869,6 @@ export class Agent extends LoopDetector {
         detectedSubmit.publicationResourceUrls,
         beforeUrl,
       );
-      // Absence proves nothing about a page this baseline never scanned. Which
-      // page it scanned is therefore part of the baseline itself.
-      workflowBinding.preDispatchPublishedResourceBaselineUrl = beforeUrl || '';
-      workflowBinding.preDispatchPublishedResourceBaselineComplete = detectedSubmit?.publicationResourceUrlsComplete === true;
     }
     if (
       workflowBinding?.verificationKind === 'published_resource'
@@ -5576,13 +5572,13 @@ export class Agent extends LoopDetector {
     return false;
   }
 
-  // The account's own profile feed holds posts this run never saw, so "it was
-  // not in the baseline" only means "it is new" when that baseline scanned the
-  // same feed. Otherwise the card has to date itself: the page's relative label
+  // A profile feed lists only the posts that had loaded there, so its absence
+  // from a pre-dispatch baseline proves nothing: the feed may not have shown it
+  // yet. On this path the card has to date itself. The page's relative label
   // ("now", "12m") is measured against the interval since this dispatch, and an
   // absolute instant has to fall after it. A small allowance covers the two
-  // clocks; a card the page cannot date gets none.
-  _workflowSocialPublicationProfileFeedFreshness(submit, record, baselineScansFeed = false) {
+  // clocks; a card the page cannot date is never new enough to bind.
+  _workflowSocialPublicationProfileFeedFreshness(submit, record) {
     const dispatchedAt = Number(submit?.dispatchedAt || 0);
     if (!Number.isFinite(dispatchedAt) || dispatchedAt <= 0) return false;
     const observedAt = Number(record?.publishedAt?.ms || 0);
@@ -5590,7 +5586,7 @@ export class Agent extends LoopDetector {
       return observedAt >= dispatchedAt - 120000 && observedAt <= Date.now() + 120000;
     }
     const ageMs = this._workflowSocialPublicationRelativeAgeMs(record?.publishedAt?.label);
-    if (ageMs === null) return baselineScansFeed === true;
+    if (ageMs === null) return false;
     return ageMs <= Math.max(0, Date.now() - dispatchedAt) + 120000;
   }
 
@@ -5609,19 +5605,6 @@ export class Agent extends LoopDetector {
       分钟: 60000, 小时: 3600000, 天: 86400000 }[relative[2]];
     const amount = Number(relative[1] ?? 1);
     return Number.isFinite(amount) && Number.isFinite(perUnit) ? amount * perUnit : null;
-  }
-
-  // A baseline captured on the intended account's own feed is itself dispatch-
-  // bound evidence: that feed showed this card's absence seconds before the
-  // dispatch, on the page the new card is now read from.
-  _workflowSocialPublicationPreDispatchProfileBaseline(siteWorkflow, binding, submit) {
-    if (!Array.isArray(binding?.preDispatchPublishedResourceIdentities)
-        || binding.preDispatchPublishedResourceBaselineComplete !== true) return false;
-    return this._workflowSocialPublicationProfileMatchesUrl(
-      siteWorkflow,
-      binding,
-      binding.preDispatchPublishedResourceBaselineUrl || submit?.originatingUrl || '',
-    );
   }
 
   // Bluesky names one account either by handle or by DID, so a permalink and a
@@ -5925,11 +5908,6 @@ export class Agent extends LoopDetector {
       const openedProfileAfterDispatch = !!submitOrigin
         && submit?.postDispatchMutation !== true
         && this._workflowSocialPublicationProfileMatchesUrl(siteWorkflow, binding, pageUrl);
-      const profileBaselineScansThisFeed = this._workflowSocialPublicationPreDispatchProfileBaseline(
-        siteWorkflow,
-        binding,
-        submit,
-      );
       const recordsByIdentity = new Map((Array.isArray(pageState?.workflowResourceRecords)
         ? pageState.workflowResourceRecords
         : []).map(record => [this._workflowPublishedResourceIdentity(siteWorkflow, record?.url), record]));
@@ -5968,14 +5946,13 @@ export class Agent extends LoopDetector {
             pageUrl,
             submit,
           ));
-        // A profile feed is not the composer's document: it still lists posts
-        // this dispatch never created. Only one dated after the dispatch can
-        // bind, unless the pre-dispatch baseline already scanned this feed.
+        // A profile feed is not the composer's document, and it only lists the
+        // posts that had loaded there. A card binds only when it carries a
+        // creation time this dispatch can be measured against.
         const matchingCandidates = openedProfileAfterDispatch
           ? payloadCandidates.filter(candidate => this._workflowSocialPublicationProfileFeedFreshness(
             submit,
             recordsByIdentity.get(candidate.publishedResourceIdentity),
-            profileBaselineScansThisFeed,
           ))
           : payloadCandidates;
         profileFeedCannotDateItsPost = openedProfileAfterDispatch

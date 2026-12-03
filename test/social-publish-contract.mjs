@@ -1529,30 +1529,33 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(undated.terminal(), null, 'a card the feed does not date is not this dispatch post');
     assert.equal(undated.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh');
 
-    const sameFeedBaseline = await profileVerificationFixture({
-      platform: 'bluesky',
-      originUrl: 'https://bsky.app/profile/alice.bsky.social',
-      targetUrl: 'https://bsky.app/profile/alice.bsky.social',
-      baselineUrls: ['https://bsky.app/profile/alice.bsky.social/post/3older'],
-      postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3undated',
-      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3undated', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
-        attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt: null }],
-    });
-    assert.equal(sameFeedBaseline.terminal()?.source, 'dispatch_bound_published_resource',
-      'a baseline that already scanned this feed dates the absence it observed');
+    // A baseline captured on this same feed still cannot date a card: a feed
+    // that had not finished loading never showed the older post it now lists.
+    for (const publishedAt of [null, { label: 'Nov 12' }, { label: '8:11 PM' }]) {
+      const sameFeedBaseline = await profileVerificationFixture({
+        platform: 'bluesky',
+        originUrl: 'https://bsky.app/profile/alice.bsky.social',
+        targetUrl: 'https://bsky.app/profile/alice.bsky.social',
+        baselineUrls: ['https://bsky.app/profile/alice.bsky.social/post/3older'],
+        postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3undated',
+        records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3undated', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+          attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt }],
+      });
+      assert.equal(sameFeedBaseline.terminal(), null, JSON.stringify(publishedAt));
+      assert.equal(sameFeedBaseline.guard.workflowTerminalEvidenceFailure.reason, 'profile_feed_resource_not_fresh',
+        JSON.stringify(publishedAt));
+    }
 
-    const truncatedBaseline = await profileVerificationFixture({
+    const sameFeedFresh = await profileVerificationFixture({
       platform: 'bluesky',
       originUrl: 'https://bsky.app/profile/alice.bsky.social',
       targetUrl: 'https://bsky.app/profile/alice.bsky.social',
       baselineUrls: ['https://bsky.app/profile/alice.bsky.social/post/3older'],
-      postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3undated',
-      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3undated', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
-        attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt: null }],
+      postUrl: 'https://bsky.app/profile/alice.bsky.social/post/3fresh2',
+      records: [{ url: 'https://bsky.app/profile/alice.bsky.social/post/3fresh2', text: 'Hello', bodyText: 'Hello', bodyTextComplete: true,
+        attachmentsComplete: true, attachments: [], contextUrls: [], publishedAt: { label: '40s' } }],
     });
-    truncatedBaseline.detected.publicationResourceUrlsComplete = false;
-    truncatedBaseline.submit.workflowBinding.preDispatchPublishedResourceBaselineComplete = false;
-    assert.equal(truncatedBaseline.terminal(), null, 'a baseline that could not list the whole feed proves nothing undated');
+    assert.equal(sameFeedFresh.terminal()?.source, 'dispatch_bound_published_resource');
   });
 
   test(`${browser}: profile verification fails closed on wrong account, non-profile routes, post-dispatch mutations, duplicates and bad payloads`, async () => {
