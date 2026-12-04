@@ -63,7 +63,7 @@ for (const browser of ['chrome', 'firefox']) {
   const worldrouter = ADDITIONAL_PROVIDER_DEFAULTS.worldrouter;
   assert.equal(worldrouter.type, 'openai', `${browser}: WorldRouter must use the OpenAI-compatible adapter`);
   assert.equal(worldrouter.baseUrl, 'https://inference-api.worldrouter.ai/v1', `${browser}: WorldRouter endpoint changed`);
-  assert.equal(worldrouter.model, 'claude-sonnet-5-5');
+  assert.equal(worldrouter.model, 'claude-opus-5-5:value-lite');
   assert.equal(worldrouter.contextWindow, 1000000);
   assert.equal(worldrouter.enabled, false);
   assert.equal(worldrouter.apiKey, '');
@@ -73,7 +73,7 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(worldrouter.apiKeyUrl, 'https://router.worldclaw.ai');
   assert.deepEqual(
     ADDITIONAL_PROVIDER_UI.worldrouter.suggestions,
-    ['claude-sonnet-5-5', 'deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3', 'kimi-k3'],
+    ['claude-opus-5-5:value-lite', 'claude-sonnet-4-6:value-lite', 'deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3', 'kimi-k3'],
   );
   assert.ok(providerIconUrl('worldrouter').endsWith('/worldrouter.svg'));
 
