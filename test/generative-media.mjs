@@ -394,6 +394,30 @@ for (const build of ['chrome', 'firefox']) {
       ? json({ data: { id: 'job-2', status: 'created' } }) : json({ data: { id: 'job-2', status: 'failed', error: 'rejected prompt' } })) }), /generation failed: rejected prompt/);
   });
 
+  test(`${build}: Atlas Cloud keeps polling on unknown, reports timeout, and tolerates a completed task whose outputs are not ready`, async () => {
+    const atlas = { provider: 'atlascloud', apiKey: 'k', model: 'black-forest-labs/flux-3/text-to-image' };
+    const run = statuses => { let n = 0; return media.runMediaGeneration({ prompt: 'x', config: atlas, pollIntervalMs: 1, fetchImpl: async url => (url.endsWith('generateImage')
+      ? json({ data: { id: 'job-3', status: 'created' } }) : json({ data: statuses[Math.min(n++, statuses.length - 1)] })) }); };
+    assert.equal((await run([{ status: 'unknown' }, { status: 'unknown' }, { status: 'completed', outputs: ['https://cdn.example/a.png'] }])).url, 'https://cdn.example/a.png');
+    assert.equal((await run([{ status: 'completed', outputs: [] }, { status: 'completed' }, { status: 'completed', outputs: ['https://cdn.example/b.png'] }])).url, 'https://cdn.example/b.png');
+    await assert.rejects(run([{ status: 'timeout', error: 'took too long' }]), /generation timed out: took too long/);
+    await assert.rejects(run([{ status: 'completed', outputs: [] }]), /no supported media URL/);
+    await assert.rejects(run([{ status: 'weird' }]), /unknown prediction status/);
+  });
+
+  test(`${build}: Atlas Cloud video still submits when the model schema cannot be read`, async () => {
+    const calls = [];
+    const result = await media.runMediaGeneration({ prompt: 'an apple', media: 'video', video: { duration: 5 }, config: { provider: 'atlascloud', apiKey: 'k' }, pollIntervalMs: 1, fetchImpl: async (url, init) => {
+      calls.push(url);
+      if (url.startsWith('https://static.atlascloud.ai/model/schema/')) return new Response('missing', { status: 404 });
+      if (url.endsWith('generateVideo')) return json({ data: { id: 'vid-1', status: 'created' } });
+      return json({ data: { id: 'vid-1', status: 'completed', outputs: ['https://cdn.example/v.mp4'] } });
+    } });
+    assert.equal(result.url, 'https://cdn.example/v.mp4');
+    assert.ok(calls.some(u => u.startsWith('https://static.atlascloud.ai/model/schema/')), 'the schema read was attempted');
+    assert.ok(calls.includes('https://api.atlascloud.ai/api/v1/model/generateVideo'));
+  });
+
   test(`${build}: Comfy Router native assets return the final video without cancelling a completed job`, async () => {
     const calls = [];
     const result = await media.runMediaGeneration({ prompt: 'red apple', config: { provider: 'comfyrouter', apiKey: 'k', model: 'luma/ray-2', parameters: { aspect_ratio: '16:9', duration: '5s', resolution: '720p' } }, pollIntervalMs: 1, fetchImpl: async (url, init) => {

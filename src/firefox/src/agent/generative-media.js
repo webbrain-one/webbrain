@@ -856,6 +856,8 @@ async function atlasCloudJob({ kind, model, apiKey, input, fetchImpl, signal, ti
     // Build the authenticated URL ourselves; never send the key to returned URLs.
     const resultUrl = `${base}/prediction/${id}`;
     let waitMs = pollMs;
+    // Atlas Cloud documents that a completed task may briefly report no outputs yet.
+    let emptyCompletions = 0;
     while (true) {
       await delay(waitMs, operation.signal);
       const res = await request(resultUrl, { headers });
@@ -863,11 +865,13 @@ async function atlasCloudJob({ kind, model, apiKey, input, fetchImpl, signal, ti
       waitMs = pollDelay(res, pollMs);
       if (data?.status === 'completed' || data?.status === 'succeeded') {
         const url = safeMediaUrl(data.outputs?.[0]);
-        if (!url) throw new Error('Atlas Cloud generation returned no supported media URL.');
-        return url;
+        if (url) return url;
+        if (data.outputs?.length || ++emptyCompletions > 3) throw new Error('Atlas Cloud generation returned no supported media URL.');
+        continue;
       }
-      if (data?.status === 'failed') throw new Error(`Atlas Cloud generation failed${data.error ? `: ${String(data.error).slice(0, 300)}` : '.'}`);
-      if (!['created', 'processing', 'starting', 'queued'].includes(data?.status)) throw new Error('Atlas Cloud returned an unknown prediction status.');
+      if (data?.status === 'failed' || data?.status === 'timeout') throw new Error(`Atlas Cloud generation ${data.status === 'timeout' ? 'timed out' : 'failed'}${data.error ? `: ${String(data.error).slice(0, 300)}` : '.'}`);
+      // `unknown` is documented as "cannot yet be determined": keep polling.
+      if (!['created', 'processing', 'starting', 'queued', 'unknown'].includes(data?.status)) throw new Error('Atlas Cloud returned an unknown prediction status.');
     }
   } catch (error) {
     throw operation.signal.aborted ? operation.signal.reason : error;
