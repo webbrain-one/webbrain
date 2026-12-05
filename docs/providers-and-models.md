@@ -281,6 +281,7 @@ Configure **Settings → Models → Generative** for the
 | fal.ai | API key; image and video model IDs (optional) | `fal-ai/flux/schnell` / `xai/grok-imagine-video/v1.5/lite/text-to-video` | fal.ai queue API; existing saved fal.ai settings remain compatible |
 | OpenRouter | API key; image and video model IDs (optional) | `google/gemini-2.5-flash-image` / `x-ai/grok-imagine-video-1.5-lite` | [Dedicated Image API](https://openrouter.ai/docs/guides/overview/multimodal/image-generation) and video API; inline media appears in chat with a save link |
 | Comfy Router | Comfy API key; image and video `provider/model` IDs (optional), each with optional input JSON | `bfl/flux-2-pro` / `xai/grok-imagine-video-1.5-lite` | [Queued requests](https://docs.comfy.org/development/comfy-router/queued-delivery); hosted or inline media |
+| Atlas Cloud | API key; image and video model IDs (optional) | `black-forest-labs/flux-3/text-to-image` / `xai/grok-imagine-video-v1.5-lite/text-to-video` | Async `generateImage` / `generateVideo` tasks polled at `/api/v1/model/prediction/{id}`; hosted media; video inputs read from the model's public schema |
 | ComfyUI (localhost) | Local server URL (default `http://127.0.0.1:8188`); image workflow JSON in API format, optional video workflow | — | Local `/prompt`, `/history/{prompt_id}`, and `/view` endpoints; no API key |
 
 Each provider has an image model and a video model. `generate_image` uses the
@@ -300,7 +301,7 @@ not list the chosen one, is asked for none and makes the video at its own
 default. WebBrain reads the model's schema to find out, which adds one free
 metadata read to a fal.ai video request that sets no video option (one that
 sets any already reads it). A failed read never stops a plain clip. OpenRouter
-and Comfy Router videos use the model's own default unless the call sets a
+Comfy Router and Atlas Cloud videos use the model's own default unless the call sets a
 resolution.
 
 For Comfy Router models with native inputs other than `prompt`, paste their input
@@ -334,7 +335,7 @@ can charge for a partner generation already in flight. Inline media is limited t
 as media assets, so their previews and save links survive panel reopening without
 putting base64 bytes in the run journal or model context.
 
-With a fal.ai, OpenRouter or Comfy Router video model, a video can be longer
+With a fal.ai, OpenRouter, Comfy Router or Atlas Cloud video model, a video can be longer
 than one clip. The model estimates how long the requested video should run
 (`estimated_duration`). A single clip can set `duration`, `aspect_ratio` and
 `resolution`, which are checked against what the video model accepts before
