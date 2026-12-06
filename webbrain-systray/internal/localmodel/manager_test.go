@@ -332,6 +332,32 @@ func TestLingLoopCheckpointsPinned(t *testing.T) {
 	}
 }
 
+func TestLingLoopPatchMarkerResetOnReextract(t *testing.T) {
+	t.Setenv("WBC_HOME", t.TempDir())
+	plan := Plan{Engine: EngineLingLoop, Format: "gguf", Backend: "cuda", Quant: QuantQ4}
+	dir := lingLoopRuntimeDir(plan)
+	if err := os.MkdirAll(filepath.Join(dir, "source"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	// A cancelled or failed run leaves the patch marker but no built server.
+	if err := os.WriteFile(lingLoopPatchMarker(dir), []byte(lingLoopBuildID(plan)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if lingLoopServerInstalled(plan) {
+		t.Fatal("a stale patch marker alone must not count as an installed server")
+	}
+	if err := clearLingLoopPatchMarker(dir); err != nil {
+		t.Fatalf("reset marker: %v", err)
+	}
+	if _, err := os.Stat(lingLoopPatchMarker(dir)); !os.IsNotExist(err) {
+		t.Fatal("patch marker survived re-extraction; a retry would build unpatched source")
+	}
+	// Removing an absent marker is not an error.
+	if err := clearLingLoopPatchMarker(dir); err != nil {
+		t.Fatalf("resetting an absent marker: %v", err)
+	}
+}
+
 func TestEngineDefaultsToBonsai(t *testing.T) {
 	t.Setenv("WBC_HOME", t.TempDir())
 	store, err := settings.Open()

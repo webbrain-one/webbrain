@@ -40,6 +40,18 @@ func lingLoopServerPath(p Plan) string {
 
 func lingLoopBuildID(p Plan) string { return lingLoopSourceRev + " " + p.Backend }
 
+// lingLoopPatchMarker records that the extracted source tree has had the
+// LingLoop patches applied. It lives beside the source and is reset whenever
+// the source is re-extracted, so a retry never builds unpatched code.
+func lingLoopPatchMarker(dir string) string { return filepath.Join(dir, ".patched") }
+
+func clearLingLoopPatchMarker(dir string) error {
+	if err := os.Remove(lingLoopPatchMarker(dir)); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("reset LingLoop patch marker: %w", err)
+	}
+	return nil
+}
+
 // lingLoopCheckpointPath is the verified GGUF for the plan's quantization.
 func lingLoopCheckpointPath(p Plan) string {
 	_, ckpt, _ := lingLoopCheckpoint(p.Quant)
@@ -145,6 +157,12 @@ func (m *Manager) buildLingLoopServer(ctx context.Context, plan Plan) error {
 		if err := os.RemoveAll(sourceDir); err != nil {
 			return fmt.Errorf("replace LingLoop source: %w", err)
 		}
+		// The patch marker describes the source tree we are about to replace;
+		// a cancelled or failed run can leave it behind, and a fresh extraction
+		// must be re-patched rather than built unpatched.
+		if err := clearLingLoopPatchMarker(dir); err != nil {
+			return err
+		}
 		if err := os.MkdirAll(sourceDir, 0o755); err != nil {
 			return err
 		}
@@ -163,7 +181,7 @@ func (m *Manager) buildLingLoopServer(ctx context.Context, plan Plan) error {
 		patches = append(patches, p)
 	}
 	env := append(os.Environ(), "GIT_CEILING_DIRECTORIES="+dir)
-	if _, err := os.Stat(filepath.Join(dir, ".patched")); err != nil {
+	if _, err := os.Stat(lingLoopPatchMarker(dir)); err != nil {
 		m.setPhase(PhaseInstalling, "Patching the LingLoop source", nil)
 		for _, p := range patches {
 			data, err := os.ReadFile(p)
@@ -183,7 +201,7 @@ func (m *Manager) buildLingLoopServer(ctx context.Context, plan Plan) error {
 				return fmt.Errorf("apply LingLoop patch %s: %w (see log)", filepath.Base(p), err)
 			}
 		}
-		if err := os.WriteFile(filepath.Join(dir, ".patched"), []byte(lingLoopBuildID(plan)), 0o644); err != nil {
+		if err := os.WriteFile(lingLoopPatchMarker(dir), []byte(lingLoopBuildID(plan)), 0o644); err != nil {
 			return err
 		}
 	}
