@@ -468,7 +468,12 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
       if (status === 402 && (this.config.providerName || '').toLowerCase() === 'webbrain-cloud') {
         error.quota = { code: providerCode, usage: parsed.usage || {},
           subscribe_url: parsed.subscribe_url || this._webbrainSubscribeUrl(),
-          upgrade_url: parsed.upgrade_url, manage_billing_url: parsed.manage_billing_url };
+          upgrade_url: parsed.upgrade_url, manage_billing_url: parsed.manage_billing_url,
+          // A free-tier 402 can also mean this browser's device id lost its
+          // subscription link (new PC, reinstalled extension, changed profile).
+          // The account page routes both cases: attach the existing subscription
+          // or start a checkout, without silently offering a duplicate payment link.
+          account_url: this._webbrainAccountUrl() };
       }
       if (typeof providerCode === 'string' && providerCode) error.code = providerCode;
     } catch { /* keep the formatted HTTP error without provider metadata */ }

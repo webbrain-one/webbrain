@@ -78128,6 +78128,12 @@ test('WebBrain Compass 402 formatting and localized billing actions distinguish 
     }));
     assert.match(subscribe, /Subscribe for more usage: https:\/\/buy\.stripe\.com\/base/, `${label}: free quota should offer subscription checkout`);
 
+    const freeError = provider._httpError(402, JSON.stringify({
+      error: { message: 'Free allowance used.', code: 'webbrain_cloud_free_tier_exceeded' },
+      subscribe_url: 'https://buy.stripe.com/base?client_reference_id=device-guid',
+    }), 'webbrain-cloud error 402');
+    assert.equal(freeError.quota.account_url, 'https://api.webbrain.one/account?client_reference_id=device-guid', `${label}: free quota errors must carry the attach/recovery page for already-subscribed browsers`);
+
     const upgrade = provider._formatHttpError(402, JSON.stringify({
       error: { message: 'Paid allowance used.', code: 'webbrain_cloud_paid_tier_exceeded' },
       upgrade_url: 'https://api.webbrain.one/upgrade?client_reference_id=device-guid',
@@ -78157,6 +78163,20 @@ test('WebBrain Compass 402 formatting and localized billing actions distinguish 
       assert.ok(chromeLocale[key]?.trim(), `${locale}: ${key} should not be empty`);
       if (locale !== 'en') {
         assert.notEqual(chromeLocale[key], english[key], `${locale}: ${key} should not fall back to English`);
+      }
+    }
+  }
+
+  const quotaCopyKeys = ['quota.attach', 'quota.deviceId', 'quota.deviceIdCopy', 'quota.deviceIdCopied'];
+  for (const browser of ['chrome', 'firefox']) {
+    const { quotaTranslations } = await import(pathToFileURL(path.join(ROOT, `src/${browser}/src/ui/locales/compass-quota-copy.mjs`)).href);
+    for (const locale of localeCodes) {
+      for (const key of quotaCopyKeys) {
+        assert.equal(typeof quotaTranslations[locale]?.[key], 'string', `${browser}/${locale} missing ${key}`);
+        assert.ok(quotaTranslations[locale][key].trim(), `${browser}/${locale} left ${key} empty`);
+        if (locale !== 'en') {
+          assert.notEqual(quotaTranslations[locale][key], quotaTranslations.en[key], `${browser}/${locale}: ${key} left in English`);
+        }
       }
     }
   }
