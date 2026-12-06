@@ -892,14 +892,15 @@ LLMTR and the upstream model provider. See the
 Claude, GPT, Gemini, DeepSeek, GLM, Kimi and other models behind one endpoint,
 `https://inference-api.worldrouter.ai/v1`, with a Bearer key from the
 [console](https://router.worldclaw.ai). Model IDs are plain slugs without a
-vendor prefix (`claude-sonnet-5-5`, `deepseek-v4-flash`, `deepseek-v4-pro`,
-`glm-5.3`, `kimi-k3` and others); `GET
+vendor prefix (`deepseek-v4-flash`, `deepseek-v4-pro`, `glm-5.3`, `kimi-k3` and
+others), and a suffix such as `:value-lite` selects one of WorldRouter's pricing
+routes for the same model (`claude-opus-5-5:value-lite`); `GET
 https://inference-api.worldrouter.ai/v1/models` with a key returns the list, and
 the [models page](https://router.worldclaw.ai/models) shows prices. Usage is
 prepaid and billed per token.
 
 In WebBrain, open **Settings → Models → LLM → WorldRouter**, paste your API key,
-keep the default [`claude-sonnet-5-5`](https://router.worldclaw.ai/models/claude-sonnet-5-5)
+keep the default [`claude-opus-5-5:value-lite`](https://router.worldclaw.ai/models/claude-opus-5-5)
 model (1 million tokens of context), then click **Test Connection**. Interactive
 Ask streaming and tool calls work through the existing OpenAI-compatible path.
 The default model accepts images, so the card starts with vision on, and
