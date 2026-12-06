@@ -1,5 +1,5 @@
 {
-  "statsAsOf": "November 17, 2026",
+  "statsAsOf": "December 6, 2026",
   "index": {
     "metaTitle": "WebBrain Research — small, open models for browser agents",
     "metaDescription": "WebBrain’s open research: tiny models that see, decide and act in the browser, open-source ternary compression with OpenBonsai, and frozen public benchmarks.",
@@ -381,6 +381,174 @@
         {
           "label": "v6 collection",
           "url": "https://huggingface.co/collections/webbrain-one/webbrain-compass-vld-v6-2b-6ae5de0980732cb99b006957"
+        }
+      ]
+    },
+    {
+      "slug": "lingloop",
+      "name": "WebBrain-LingLoop-8B-A1.3B",
+      "kind": "Looped-depth MoE",
+      "summary": "Inkling-inspired looped depth on a frozen 8B MoE: its 16 core layers run twice through a 12.63M-parameter adapter. **The ~5.3 GB Q4_K_M build fits a single 8 GB GPU and out-scores the 5.99 GB ternary Bonsai 2.5 27B at tool calling.**",
+      "tile": {
+        "size": "full",
+        "visual": "loop",
+        "stats": [
+          {
+            "value": "61.25%",
+            "label": "sampled BFCL tool-calling average, +10.63 over its base"
+          },
+          {
+            "value": "5.3 GB",
+            "label": "Q4_K_M build, full offload on one 8 GB GPU"
+          },
+          {
+            "value": "8B / 1.3B",
+            "label": "total / active parameters per token"
+          }
+        ]
+      },
+      "page": {
+        "lede": "LingLoop takes inclusionAI’s Ling-3.0-tiny — a 24-layer, ~8B hybrid MoE with 1.3B active per token — and runs its 16 core layers twice, the way Thinking Machines loops Inkling 2 Mini’s middle layers. The base weights stay frozen; only a **12.63M-parameter cross-pass adapter** is trained. WebBrain-RingLoop-16B-A1.4B is the same recipe on a bigger base.",
+        "why": "Small models fall apart on multi-turn tool use, not one-shot calls. Looped depth buys a second pass over the core layers — compute, not capacity — so an 8B model gets a second chance to hold the thread of a multi-step tool conversation inside an 8 GB GPU.",
+        "stats": [
+          {
+            "value": "61.25%",
+            "label": "sampled BFCL two-suite mean, +10.63 points over the base"
+          },
+          {
+            "value": "59.38% vs 57.50%",
+            "label": "LingLoop Q4_K_M (5.62 GB) beats ternary Bonsai 2.5 27B (5.99 GB) in a matched run"
+          },
+          {
+            "value": "2/20 → 6/20",
+            "label": "multi-turn tool use vs the base: the loop triples it"
+          },
+          {
+            "value": "12.63M",
+            "label": "trainable parameters, with the 8B base frozen"
+          }
+        ],
+        "sections": [
+          {
+            "heading": "How the loop works",
+            "paragraphs": [
+              "Ling-3.0-tiny’s 24 layers are six blocks of `[3 KDA + 1 MLA]`. LingLoop runs layers **0..3 once, 4..19 twice, 20..23 once**. Pass 0 uses the physical slots `4..19`; pass 1 runs the same 16 logical layers again through isolated virtual slots `24..39`, so the first pass stays bit-for-bit the original model.",
+              "Between passes, state is exchanged through the trained adapter — depth-attention readers and rank-64 zero-init gates, 12.63M parameters in all: `h' = h - tanh(W_f · r(h, m)) * h + tanh(W_g · r(h, m)) * m`. Zero-init keeps the frozen base’s behavior intact while the loop learns to do something useful with the second traversal. The GGUF arch is `bailingmoe3_loop`."
+            ]
+          },
+          {
+            "heading": "Tool calling: +10.63 points over the base",
+            "paragraphs": [
+              "On WebBrain’s sampled BFCL evaluation — 80 single-turn Python AST cases and 20 multi-turn simulator cases — LingLoop scores **61.25%**, up from 50.63% for the base and past Qwen3.6-35B-A3B (53.13%) and Inkling-2-Mini (40.63%), within 6.25 points of the dense Qwen3.8-27B.",
+              "The split is the argument for looped depth in agent settings: single-turn barely moves (73/80 → 74/80) while multi-turn triples (2/20 → 6/20). One-shot tool calls are a solved problem at this size; keeping the thread of a multi-step conversation is what the second pass buys."
+            ]
+          },
+          {
+            "heading": "Matched 8 GB run: Q4_K_M vs ternary Bonsai 2.5 27B",
+            "paragraphs": [
+              "Against the best ternary-quantized option at this weight size, the **5.62 GB** LingLoop `Q4_K_M` scores **59.38%** on the sampled average against **57.50%** for the **5.99 GB** `Ternary-Bonsai-2.5-27B PTQ1_0`: it takes single-turn (75/80 vs 72/80) and IFEval strict (77/120 vs 73/120) and splits multi-turn.",
+              "The `Q6_K` build is ~6.9 GB and BF16 ~15.9 GB; PPL on a 58-token parity prompt stays close across builds (4.326 Python, 4.424 GGUF BF16, 4.300 Q6_K, 4.290 Q4_K_M)."
+            ]
+          },
+          {
+            "heading": "RingLoop: the 16B sibling",
+            "paragraphs": [
+              "The same idea ran first on a bigger base: **WebBrain-RingLoop-16B-A1.4B** loops layers `5..14` of Ring-mini-2.0 (16.4B total, 1.4B active) with 10.5M added parameters, averaging **32.9% vs 25.1%** for its base across eight matched suites — the largest gains on GSM8K (18% → 74%) and MATH-500 (3% → 18%).",
+              "RingLoop has INT3 and GGUF builds that also fit 8 GB GPUs (`Q3_K_S` at 406 tok/s on an RTX 5090). LingLoop is the smaller sibling, and the one that is currently the strongest tool-calling model we can point a small-GPU WebBrain install at."
+            ]
+          }
+        ],
+        "results": {
+          "title": "Sampled BFCL tool calling: two-suite mean",
+          "columns": [
+            "Model",
+            "BFCL mean"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Qwen3.8-27B",
+                "67.50%"
+              ]
+            },
+            {
+              "cells": [
+                "**WebBrain-LingLoop-8B-A1.3B**",
+                "61.25%"
+              ],
+              "highlight": true
+            },
+            {
+              "cells": [
+                "Qwen3.6-35B-A3B",
+                "53.13%"
+              ]
+            },
+            {
+              "cells": [
+                "Ling-3.0-tiny (base)",
+                "50.63%"
+              ]
+            },
+            {
+              "cells": [
+                "Inkling-2-Mini",
+                "40.63%"
+              ]
+            },
+            {
+              "cells": [
+                "SenseNova-Loop-9B",
+                "11.88%"
+              ]
+            }
+          ],
+          "note": "80 single-turn Python AST + 20 multi-turn simulator cases, both suites weighted equally. LingLoop evaluated from its safetensors checkpoint, Inkling-2-Mini as IQ4_NL GGUF, the other baselines as Q4_K_M GGUF."
+        },
+        "caveats": [
+          "Text-only: LingLoop has no vision. For on-device page seeing, see Compass VLD and WebBrain VL.",
+          "Needs a llama.cpp build with `bailingmoe3_loop` support; looped-MoE archs are not in stock llama.cpp yet.",
+          "Multi-turn stays at 25% in the matched 8 GB run — tripled over the base, still weak in absolute terms — and every figure comes from a sampled subset, not the full BFCL suite."
+        ]
+      },
+      "models": [
+        {
+          "id": "webbrain-one/WebBrain-LingLoop-8B-A1.3B",
+          "downloads": 1694,
+          "likes": 13,
+          "note": "LingLoop 8B-A1.3B: BF16 safetensors plus Q6_K and Q4_K_M GGUF"
+        },
+        {
+          "id": "webbrain-one/WebBrain-RingLoop-16B-A1.4B",
+          "downloads": 1581,
+          "likes": 21,
+          "note": "RingLoop 16B-A1.4B, the same loop on Ring-mini-2.0"
+        }
+      ],
+      "posts": [
+        {
+          "slug": "lingloop-inkling-8b-moe-8gb-gpus",
+          "title": "LingLoop: an Inkling-inspired 8B MoE that beats a 27B ternary model on tool calling",
+          "date": "2026-12-03"
+        },
+        {
+          "slug": "thinking-machines-inkling-openrouter-planner-benchmark",
+          "title": "Inkling makes the American open-weight comeback genuinely multimodal",
+          "date": "2026-07-23"
+        }
+      ],
+      "links": [
+        {
+          "label": "LingLoop on Hugging Face",
+          "url": "https://huggingface.co/webbrain-one/WebBrain-LingLoop-8B-A1.3B"
+        },
+        {
+          "label": "RingLoop on Hugging Face",
+          "url": "https://huggingface.co/webbrain-one/WebBrain-RingLoop-16B-A1.4B"
+        },
+        {
+          "label": "r/LocalLLaMA thread",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ybm0lc/lingloop_an_inklinginspired_8b_moe_for_8_gb_gpus/"
         }
       ]
     },

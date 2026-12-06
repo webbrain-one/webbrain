@@ -561,6 +561,20 @@
       .tile-full:has(.viz-openfal) { align-items: stretch; }
     }
 
+    .viz-loop { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .vl-track { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .vl-seg { display: flex; gap: 3px; padding: 7px 8px; border: 1px dashed var(--border-strong); border-radius: 9px; }
+    .vl-seg i { display: block; width: 9px; height: 26px; border-radius: 3px; background: var(--tint-medium); }
+    .vl-seg.is-core { border: 1px solid var(--accent); background: var(--accent-glow); }
+    .vl-seg.is-core i { background: var(--accent); }
+    .vl-passes { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .vl-pass { color: var(--text-dim); font: 600 12.5px/1.3 var(--mono); }
+    .vl-pass b { color: var(--accent-text); font-weight: 750; }
+
+    @media (max-width: 1080px) {
+      .tile-full:has(.viz-loop) { align-items: stretch; }
+    }
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -664,7 +678,7 @@
     <div class="research-lede">
       <p>A browser agent shouldn’t need a datacenter. We build small, specialized models that run where the page is, shrink strong ones until they fit, and test every model we can find on the same frozen browser tasks.</p>
       <p>Everything here is open: the weights and datasets on Hugging Face, the OpenBonsai pipeline, and the benchmark results, failures included.</p>
-      <p class="research-totals"><span><b>34</b> open models and datasets</span><span><b>7.8k</b> downloads</span><span><b>152</b> likes</span><span class="research-asof">on <a href="https://huggingface.co/webbrain-one" target="_blank" rel="noopener">Hugging Face</a>, November 17, 2026</span></p>
+      <p class="research-totals"><span><b>36</b> open models and datasets</span><span><b>11k</b> downloads</span><span><b>186</b> likes</span><span class="research-asof">on <a href="https://huggingface.co/webbrain-one" target="_blank" rel="noopener">Hugging Face</a>, December 6, 2026</span></p>
     </div>
   </section>
 
@@ -690,6 +704,26 @@
     </div>
       <span class="tile-stats"><span class="tile-stat"><b>66/100</b><span>strict browser-vision passes, best of the small models tested</span></span><span class="tile-stat"><b>122/126</b><span>page-state decisions, zero false completions</span></span></span>
       <span class="tile-more">Read the introduction</span>
+    </a>
+    <a class="tile tile-full" href="/research/lingloop/">
+      <div class="tile-lead">
+        <span class="tile-kind">Looped-depth MoE</span>
+      <h2>WebBrain-LingLoop-8B-A1.3B</h2>
+      <p>Inkling-inspired looped depth on a frozen 8B MoE: its 16 core layers run twice through a 12.63M-parameter adapter. <strong>The ~5.3 GB Q4_K_M build fits a single 8 GB GPU and out-scores the 5.99 GB ternary Bonsai 2.5 27B at tool calling.</strong></p>
+        <span class="tile-stats"><span class="tile-stat"><b>61.25%</b><span>sampled BFCL tool-calling average, +10.63 over its base</span></span><span class="tile-stat"><b>5.3 GB</b><span>Q4_K_M build, full offload on one 8 GB GPU</span></span><span class="tile-stat"><b>8B / 1.3B</b><span>total / active parameters per token</span></span></span>
+      <span class="tile-more">Read the introduction</span>
+      </div>
+      <div class="viz viz-loop" aria-hidden="true">
+      <div class="vl-track">
+        <span class="vl-seg"><i></i><i></i><i></i><i></i></span>
+        <span class="vl-seg is-core"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="vl-seg"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="vl-passes">
+        <span class="vl-pass"><b>pass 0</b> physical layers 4..19</span>
+        <span class="vl-pass"><b>pass 1 ↻</b> virtual slots 24..39, state through a 12.63M adapter</span>
+      </div>
+    </div>
     </a>
     <a class="tile tile-full" href="/research/perplexing-pegasus-heretic/">
       <div class="tile-lead">
