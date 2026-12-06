@@ -27,6 +27,8 @@ Go module licenses for the full dependency graph are listed by
 |---|---|---|
 | [Ternary Bonsai 2.5 27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) GGUF / [MLX](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit) (PrismML) | Apache-2.0 | Pinned revisions, SHA-256 verified |
 | [PrismML llama.cpp fork](https://github.com/PrismML-Eng/llama.cpp) release `prism-b10787-73bfe6c` | MIT | Needed for PTQ1_0; stock llama.cpp rejects it |
+| [WebBrain LingLoop 8B](https://huggingface.co/webbrain-one/WebBrain-LingLoop-8B-A1.3B-GGUF) GGUF (Q4_K_M / IQ3_M) | Apache-2.0 | Pinned revision, SHA-256 verified; LingLoop local model |
+| [LingLoop engine](https://github.com/esokullu/lingloop-engine) + its [llama.cpp fork](https://github.com/esokullu/llama.cpp) source and patches | MIT | Built from the pinned source on install (needs cmake, git, C++ toolchain) |
 | MLX, mlx-vlm, mlx-lm, transformers (PyPI, via [uv](https://github.com/astral-sh/uv)) | MIT / Apache-2.0 | Apple Silicon MLX path only |
 | [webbrain-compass-vld-v6-2b-onnx](https://huggingface.co/webbrain-one/webbrain-compass-vld-v6-2b-onnx) | LFM Open License v1.0 (`lfm1.0`) | Fine-tune of LiquidAI LFM3-VL-2B; same terms as d1, including the US$10M revenue threshold for commercial use |
 | [d1-browser-decision-fp32](https://huggingface.co/webbrain-one/d1-browser-decision-fp32) | LFM Open License v1.0 | Derived from LiquidAI d1-omni; commercial-use terms include a US$10M revenue threshold |

@@ -90,6 +90,41 @@ func TestPlanRuntimeAssets(t *testing.T) {
 	}
 }
 
+func TestPlanLingLoop(t *testing.T) {
+	cases := []struct {
+		name  string
+		info  sysinfo.Info
+		quant string
+	}{
+		{"Mac 16 GB", sysinfo.Info{OS: "darwin", Arch: "arm64", AppleSilicon: true, MemoryBytes: 16 * g, AvailableBytes: 10 * g}, QuantQ4},
+		{"Mac 8 GB", sysinfo.Info{OS: "darwin", Arch: "arm64", AppleSilicon: true, MemoryBytes: 8 * g, AvailableBytes: 5 * g}, QuantIQ3},
+		{"RTX 3060 12 GB", sysinfo.Info{OS: "windows", Arch: "amd64", MemoryBytes: 32 * g, AvailableBytes: 20 * g, GPU: nvidia("RTX 3060", 12, 11, "13.0")}, QuantQ4},
+		{"T400 4 GB", sysinfo.Info{OS: "windows", Arch: "amd64", MemoryBytes: 16 * g, AvailableBytes: 9 * g, GPU: nvidia("RTX T400", 4, 3, "12.4")}, QuantIQ3},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			p := MakePlan(c.info, settings.Local{Engine: EngineLingLoop}, "gguf")
+			if p.Engine != EngineLingLoop || p.Format != "gguf" {
+				t.Fatalf("engine=%s format=%s", p.Engine, p.Format)
+			}
+			if p.Vision != "off" {
+				t.Errorf("LingLoop is text-only, vision=%s", p.Vision)
+			}
+			if p.Quant != c.quant {
+				t.Errorf("auto quant=%s, want %s", p.Quant, c.quant)
+			}
+			if p.Context <= 0 || p.Context > lingLoopContext {
+				t.Errorf("context %d out of range", p.Context)
+			}
+		})
+	}
+	// An explicit quantization overrides the automatic choice.
+	p := MakePlan(sysinfo.Info{OS: "darwin", Arch: "arm64", AppleSilicon: true, MemoryBytes: 8 * g}, settings.Local{Engine: EngineLingLoop, Quant: QuantQ4}, "gguf")
+	if p.Quant != QuantQ4 {
+		t.Errorf("explicit quant ignored: %s", p.Quant)
+	}
+}
+
 func TestPlanMLX(t *testing.T) {
 	mac := MakePlan(sysinfo.Info{OS: "darwin", Arch: "arm64", AppleSilicon: true, MemoryBytes: 16 * g}, settings.Local{}, "mlx")
 	if mac.Vision != "builtin" || !mac.Fits {

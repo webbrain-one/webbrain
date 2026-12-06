@@ -2,8 +2,9 @@
 
 A small tray app for Windows, macOS and Linux that serves your AI subscriptions
 to [WebBrain](https://webbrain.one) on `127.0.0.1`, shows how much of each one
-you have left, can run PrismML's Bonsai 2.5 27B on your own machine, and hosts
-WebBrain's decision model (Compass VLD v6 2B, or d1) natively.
+you have left, can run PrismML's Bonsai 2.5 27B or WebBrain's LingLoop 8B on
+your own machine, and hosts WebBrain's decision model (Compass VLD v6 2B, or d1)
+natively.
 
 - **Subscriptions on localhost.** Sign in with Claude, ChatGPT (Codex), Google
   (Antigravity), Grok, Kimi, Meta Muse or Devin. They become one OpenAI-,
@@ -28,6 +29,11 @@ WebBrain's decision model (Compass VLD v6 2B, or d1) natively.
   vision projector through PrismML's llama.cpp fork, or the MLX 2-bit pack on
   Apple Silicon. The companion sizes it to your machine and decides whether the
   vision projector runs on the GPU, on the CPU, or not at all.
+- **LingLoop 8B locally.** [WebBrain LingLoop 8B](https://github.com/esokullu/lingloop-engine),
+  a looped hybrid MoE, is the other local model. The companion downloads a pinned
+  GGUF checkpoint (Q4_K_M or IQ3_M) and builds the LingLoop engine's patched
+  llama.cpp server from its pinned source on install, so it needs `cmake`, `git`
+  and a C++ toolchain. It registers as `lingloop`. Pick the model in the panel.
 - **Decision model.** Compass VLD v6 2B
   (`webbrain-one/webbrain-compass-vld-v6-2b-onnx`, the model the extension
   prefers for decisions) on ONNX Runtime, or the older d1
@@ -131,8 +137,9 @@ Your system may ask to allow incoming connections. Keep it off on public
 Wi-Fi.
 
 `GET /v1/models` lists every model your subscriptions (and the local model)
-provide. The local model's ID is `bonsai-2.5-27b`. Existing clients can keep
-using `bonsai-2-27b` as a compatibility alias once 2.5 is running.
+provide. The local model's ID is `bonsai-2.5-27b` for Bonsai or `lingloop` for
+LingLoop, whichever is selected in the panel. Existing clients can keep using
+`bonsai-2-27b` as a compatibility alias once 2.5 is running.
 
 ## Local model: Bonsai 2.5 27B
 
@@ -158,6 +165,19 @@ accepts images.
 
 Downloads are pinned to exact Hugging Face revisions and checked against
 SHA-256; interrupted downloads resume.
+
+## Local model: LingLoop 8B
+
+Choose **LingLoop 8B** under *Model* in the panel to run
+[WebBrain LingLoop 8B](https://github.com/esokullu/lingloop-engine) instead of
+Bonsai. It is a looped hybrid MoE served by the LingLoop engine's own patched
+llama.cpp, so unlike Bonsai (which downloads a prebuilt PrismML binary) the
+companion **builds the server from the pinned source on install** — it needs
+`cmake`, `git` and a working C++ toolchain (CUDA, Metal or Vulkan). The GGUF
+checkpoint is downloaded from Hugging Face and SHA-256 verified; pick *Auto*,
+*Q4_K_M* or *IQ3_M* (Auto prefers the smaller IQ3 on cards with at most 8 GB and
+Apple Silicon Macs with at most 12 GB). It registers as `lingloop`. LingLoop is
+text-only, so it has no image option.
 
 ## Decision model
 

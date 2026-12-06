@@ -316,6 +316,93 @@ func TestRemoveWaitsForInstallAndRejectsRetry(t *testing.T) {
 	}
 }
 
+func TestLingLoopCheckpointsPinned(t *testing.T) {
+	for _, quant := range []string{QuantQ4, QuantIQ3} {
+		got, f, ok := lingLoopCheckpoint(quant)
+		if !ok || got != quant || f.Size <= 0 || len(f.SHA256) != 64 {
+			t.Errorf("LingLoop %s checkpoint not pinned: %+v ok=%v", quant, f, ok)
+		}
+	}
+	// "auto" resolves to a real checkpoint.
+	if _, _, ok := lingLoopCheckpoint(QuantAuto); !ok {
+		t.Error("auto quant did not resolve to a checkpoint")
+	}
+	if len(lingLoopPatches) == 0 || lingLoopSourceSHA == "" || len(lingLoopSourceRev) != 40 {
+		t.Error("LingLoop source build pins are incomplete")
+	}
+}
+
+func TestLingLoopPatchMarkerResetOnReextract(t *testing.T) {
+	t.Setenv("WBC_HOME", t.TempDir())
+	plan := Plan{Engine: EngineLingLoop, Format: "gguf", Backend: "cuda", Quant: QuantQ4}
+	dir := lingLoopRuntimeDir(plan)
+	if err := os.MkdirAll(filepath.Join(dir, "source"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	// A cancelled or failed run leaves the patch marker but no built server.
+	if err := os.WriteFile(lingLoopPatchMarker(dir), []byte(lingLoopBuildID(plan)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if lingLoopServerInstalled(plan) {
+		t.Fatal("a stale patch marker alone must not count as an installed server")
+	}
+	if err := clearLingLoopPatchMarker(dir); err != nil {
+		t.Fatalf("reset marker: %v", err)
+	}
+	if _, err := os.Stat(lingLoopPatchMarker(dir)); !os.IsNotExist(err) {
+		t.Fatal("patch marker survived re-extraction; a retry would build unpatched source")
+	}
+	// Removing an absent marker is not an error.
+	if err := clearLingLoopPatchMarker(dir); err != nil {
+		t.Fatalf("resetting an absent marker: %v", err)
+	}
+}
+
+func TestEngineDefaultsToBonsai(t *testing.T) {
+	t.Setenv("WBC_HOME", t.TempDir())
+	store, err := settings.Open()
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := NewManager(store, func([]core.LocalUpstream) error { return nil }, nil)
+	if m.engine() != EngineBonsai {
+		t.Fatalf("default engine %q, want %q", m.engine(), EngineBonsai)
+	}
+	if _, err := store.Update(func(s *settings.Settings) { s.Local.Engine = EngineLingLoop }); err != nil {
+		t.Fatal(err)
+	}
+	if m.engine() != EngineLingLoop {
+		t.Fatalf("engine after selection is %q, want %q", m.engine(), EngineLingLoop)
+	}
+}
+
+func TestStatusQuantReportsConfiguredCheckpoint(t *testing.T) {
+	t.Setenv("WBC_HOME", t.TempDir())
+	store, err := settings.Open()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.Update(func(s *settings.Settings) { s.Local.Engine = EngineLingLoop }); err != nil {
+		t.Fatal(err)
+	}
+	m := NewManager(store, func([]core.LocalUpstream) error { return nil }, nil)
+	st := m.Status()
+	// Auto (the empty default) must report as auto so the picker highlights it,
+	// while the concrete checkpoint the plan resolved to stays in Plan.Quant.
+	if st.Quant != QuantAuto {
+		t.Fatalf("status quant for Auto is %q, want %q", st.Quant, QuantAuto)
+	}
+	if st.Plan.Quant == QuantAuto || st.Plan.Quant == "" {
+		t.Fatalf("resolved plan quant is %q, want a concrete checkpoint", st.Plan.Quant)
+	}
+	if _, err := store.Update(func(s *settings.Settings) { s.Local.Quant = QuantIQ3 }); err != nil {
+		t.Fatal(err)
+	}
+	if got := m.Status().Quant; got != QuantIQ3 {
+		t.Fatalf("status quant for an explicit choice is %q, want %q", got, QuantIQ3)
+	}
+}
+
 func TestRuntimeArchivesHavePinnedChecksums(t *testing.T) {
 	for asset, size := range llamaAssetSizes {
 		if size <= 0 || len(llamaAssetSHA[asset]) != 64 {

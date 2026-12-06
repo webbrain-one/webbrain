@@ -40,6 +40,10 @@ const (
 
 // Status is the local model's state, as the panel shows it.
 type Status struct {
+	Engine        string             `json:"engine"`
+	Engines       []string           `json:"engines"`
+	Quant         string             `json:"quant,omitempty"`
+	Quants        []string           `json:"quants,omitempty"`
 	ModelID       string             `json:"model_id"`
 	ModelName     string             `json:"model_name"`
 	Vendor        string             `json:"vendor"`
@@ -97,6 +101,22 @@ func (m *Manager) changed() {
 	if m.onChange != nil {
 		go m.onChange()
 	}
+}
+
+// Engines the companion can offer. Both run on any supported platform; the
+// LingLoop GGUF backend builds from source (it needs cmake, git and a C++
+// toolchain), which the panel surfaces as an install error when they are gone.
+func Engines() []string { return []string{EngineBonsai, EngineLingLoop} }
+
+// Quants are the LingLoop GGUF checkpoints a user can pick.
+func Quants() []string { return []string{QuantAuto, QuantQ4, QuantIQ3} }
+
+// engine returns the selected local model engine, defaulting to Bonsai.
+func (m *Manager) engine() string {
+	if m.store.Get().Local.Engine == EngineLingLoop {
+		return EngineLingLoop
+	}
+	return EngineBonsai
 }
 
 // Formats available on this machine.
@@ -458,30 +478,53 @@ func (m *Manager) Status() Status {
 	format := m.format(info)
 	plan := MakePlan(info, s.Local, format)
 	st := Status{
-		ModelID: ModelID, ModelName: ModelName, Vendor: ModelVendor, PageURL: ModelPageURL,
+		Engine: m.engine(), Engines: Engines(),
 		Format: format, Formats: Formats(info), Plan: plan,
-		Installed:  map[string]bool{"gguf": m.ggufInstalled(MakePlan(info, s.Local, "gguf"))},
 		AutoStart:  s.Local.AutoStart,
 		VisionMode: s.Local.Vision,
 		System:     info, SystemSummary: info.Summary(),
 	}
-	if info.AppleSilicon {
-		st.Installed["mlx"] = m.mlxInstalled()
-	}
-	if format == "gguf" {
-		st.DownloadBytes = m.remaining(filepath.Join(ggufDir(), gguf.Model.Name), gguf.Model.Size, gguf.Model.SHA256) +
-			m.remaining(filepath.Join(ggufDir(), gguf.Proj.Name), gguf.Proj.Size, gguf.Proj.SHA256)
-		if !runtimeInstalled(plan) {
-			for _, a := range plan.Assets {
-				st.DownloadBytes += llamaAssetSizes[a]
-			}
+	if m.engine() == EngineLingLoop {
+		st.ModelID, st.ModelName = LingLoopModelID, LingLoopModelName
+		st.Vendor, st.PageURL = LingLoopModelVendor, LingLoopModelPage
+		st.Format, st.Formats = "gguf", []string{"gguf"}
+		st.Quants = Quants()
+		// Report the configured checkpoint (empty means Auto) so the picker
+		// highlights the user's actual choice; the resolved checkpoint lives in
+		// Plan.Quant below.
+		st.Quant = s.Local.Quant
+		if st.Quant == "" {
+			st.Quant = QuantAuto
 		}
-		st.DiskBytes = dirSize(ggufDir())
+		st.Installed = map[string]bool{"gguf": m.lingloopInstalled(plan)}
+		_, ckpt, _ := lingLoopCheckpoint(plan.Quant)
+		st.DownloadBytes = m.remaining(filepath.Join(lingLoopModelDir(), ckpt.Name), ckpt.Size, ckpt.SHA256)
+		if !lingLoopServerInstalled(plan) {
+			st.DownloadBytes += lingLoopSourceSize + int64(len(lingLoopPatches))*2000000
+		}
+		st.DiskBytes = dirSize(lingLoopModelDir()) + dirSize(lingLoopRuntimeDir(plan))
 	} else {
-		for _, f := range mlxPack.Files {
-			st.DownloadBytes += m.remaining(filepath.Join(mlxDir(), filepath.FromSlash(f.Name)), f.Size, f.SHA256)
+		st.ModelID, st.ModelName = ModelID, ModelName
+		st.Vendor, st.PageURL = ModelVendor, ModelPageURL
+		st.Installed = map[string]bool{"gguf": m.ggufInstalled(MakePlan(info, s.Local, "gguf"))}
+		if info.AppleSilicon {
+			st.Installed["mlx"] = m.mlxInstalled()
 		}
-		st.DiskBytes = dirSize(mlxDir())
+		if format == "gguf" {
+			st.DownloadBytes = m.remaining(filepath.Join(ggufDir(), gguf.Model.Name), gguf.Model.Size, gguf.Model.SHA256) +
+				m.remaining(filepath.Join(ggufDir(), gguf.Proj.Name), gguf.Proj.Size, gguf.Proj.SHA256)
+			if !runtimeInstalled(plan) {
+				for _, a := range plan.Assets {
+					st.DownloadBytes += llamaAssetSizes[a]
+				}
+			}
+			st.DiskBytes = dirSize(ggufDir())
+		} else {
+			for _, f := range mlxPack.Files {
+				st.DownloadBytes += m.remaining(filepath.Join(mlxDir(), filepath.FromSlash(f.Name)), f.Size, f.SHA256)
+			}
+			st.DiskBytes = dirSize(mlxDir())
+		}
 	}
 	m.mu.Lock()
 	st.Phase, st.Step, st.Error, st.Port, st.StartedAt = m.phase, m.step, m.err, m.port, m.startedAt
@@ -532,7 +575,9 @@ func (m *Manager) Install(format string) error {
 	m.restartMu.Lock()
 	defer m.restartMu.Unlock()
 	info := sysinfo.Get()
-	if format == "" {
+	if m.engine() == EngineLingLoop {
+		format = "gguf" // the LingLoop engine serves GGUF on every platform
+	} else if format == "" {
 		format = m.format(info)
 	}
 	if format == "mlx" && !info.AppleSilicon {
@@ -568,9 +613,12 @@ func (m *Manager) Install(format string) error {
 		defer cancel()
 		defer close(done)
 		var err error
-		if format == "mlx" {
+		switch {
+		case m.engine() == EngineLingLoop:
+			err = m.installLingLoop(ctx, info)
+		case format == "mlx":
 			err = m.installMLX(ctx, info)
-		} else {
+		default:
 			err = m.installGGUF(ctx, info)
 		}
 		if err != nil {
@@ -918,8 +966,13 @@ func (m *Manager) Start() (startErr error) {
 		upstream string
 		health   string
 	)
-	switch format {
-	case "mlx":
+	if m.engine() == EngineLingLoop {
+		c, up, hp, err := m.lingLoopServerCmd(plan, port)
+		if err != nil {
+			return err
+		}
+		cmd, upstream, health = c, up, hp
+	} else if format == "mlx" {
 		if !m.mlxInstalled() {
 			return errors.New("the MLX pack is not installed")
 		}
@@ -936,7 +989,7 @@ func (m *Manager) Start() (startErr error) {
 			"--port", fmt.Sprint(port), "--enable-thinking")
 		cmd.Env = append(os.Environ(), "HF_HOME="+filepath.Join(paths.Runtimes(), "hf-home"), "HF_HUB_OFFLINE=1")
 		health = fmt.Sprintf("http://127.0.0.1:%d/v1/models", port)
-	default:
+	} else {
 		if !m.ggufInstalled(plan) {
 			return errors.New("the GGUF model or its runtime is not installed")
 		}
@@ -971,8 +1024,12 @@ func (m *Manager) Start() (startErr error) {
 		cmd.Env = env
 		health = fmt.Sprintf("http://127.0.0.1:%d/health", port)
 	}
-	cmd.Stdout = logx.Writer("[bonsai]")
-	cmd.Stderr = logx.Writer("[bonsai]")
+	logTag := "[bonsai]"
+	if m.engine() == EngineLingLoop {
+		logTag = "[lingloop]"
+	}
+	cmd.Stdout = logx.Writer(logTag)
+	cmd.Stderr = logx.Writer(logTag)
 	logx.Printf("starting local model: %s %s", cmd.Path, strings.Join(cmd.Args[1:], " "))
 	if err := cmd.Start(); err != nil {
 		return fmt.Errorf("start local server: %w", err)
@@ -986,6 +1043,11 @@ func (m *Manager) Start() (startErr error) {
 
 	go m.waitForExit(cmd, exited)
 
+	// What the running server is registered as in the proxy.
+	regName, regAlias, regDisplay := "local-bonsai", ModelID, ModelName+" (local)"
+	if m.engine() == EngineLingLoop {
+		regName, regAlias, regDisplay = "local-lingloop", LingLoopModelID, LingLoopModelName+" (local)"
+	}
 	go func() {
 		client := &http.Client{Timeout: 3 * time.Second}
 		deadline := time.Now().Add(10 * time.Minute)
@@ -1003,15 +1065,22 @@ func (m *Manager) Start() (startErr error) {
 			if resp.StatusCode != http.StatusOK {
 				continue
 			}
-			model := core.LocalModel{Upstream: upstream, Alias: ModelID, DisplayName: ModelName + " (local)",
+			model := core.LocalModel{Upstream: upstream, Alias: regAlias, DisplayName: regDisplay,
 				Vision: plan.Vision != "off", ContextLength: plan.Context}
 			// Existing clients can keep calling their saved API model ID.
-			legacy := model
-			legacy.Alias = legacyModelID
+			var legacy core.LocalModel
+			if m.engine() != EngineLingLoop {
+				legacy = model
+				legacy.Alias = legacyModelID
+			}
+			up := []core.LocalModel{model}
+			if legacy.Alias != "" {
+				up = append(up, legacy)
+			}
 			if err := m.register([]core.LocalUpstream{{
-				Name:    "local-bonsai",
+				Name:    regName,
 				BaseURL: fmt.Sprintf("http://127.0.0.1:%d/v1", port),
-				Models:  []core.LocalModel{model, legacy},
+				Models:  up,
 			}}); err != nil {
 				m.registrationFailed(err)
 				return
@@ -1184,8 +1253,21 @@ func (m *Manager) Remove(format string) error {
 			removeErrs = append(removeErrs, fmt.Errorf("remove %s: %w", path, err))
 		}
 	}
-	switch format {
-	case "mlx":
+	switch {
+	case m.engine() == EngineLingLoop:
+		remove(lingLoopModelDir())
+		entries, err := os.ReadDir(paths.Runtimes())
+		if err != nil {
+			if _, statErr := os.Stat(paths.Runtimes()); !os.IsNotExist(statErr) {
+				removeErrs = append(removeErrs, fmt.Errorf("list runtimes: %w", err))
+			}
+		}
+		for _, e := range entries {
+			if strings.HasPrefix(e.Name(), "lingloop-") {
+				remove(filepath.Join(paths.Runtimes(), e.Name()))
+			}
+		}
+	case format == "mlx":
 		remove(mlxDir())
 		remove(mlxVenv())
 	default:

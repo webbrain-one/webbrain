@@ -27,6 +27,12 @@ const legacyDefaultPort = 8317
 const settingsVersion = 2
 
 type Local struct {
+	// Engine selects the local model: "bonsai" (PrismML's Ternary Bonsai 2.5
+	// 27B, the default) or "lingloop" (WebBrain LingLoop 8B, served by the
+	// LingLoop engine's own llama.cpp fork).
+	Engine string `json:"engine,omitempty"`
+	// Quant picks the LingLoop GGUF checkpoint: "auto", "q4" or "iq3".
+	Quant string `json:"quant,omitempty"`
 	// Format is "gguf" (llama.cpp, every platform) or "mlx" (Apple Silicon).
 	Format string `json:"format,omitempty"`
 	// AutoStart starts the local model server whenever the companion starts.
@@ -148,6 +154,10 @@ func Open() (*Store, error) {
 	}
 	if st.s.Local.Vision == "" {
 		st.s.Local.Vision = "auto"
+		changed = true
+	}
+	if st.s.Local.Engine == "" {
+		st.s.Local.Engine = "bonsai"
 		changed = true
 	}
 	if changed {
