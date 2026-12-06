@@ -376,6 +376,33 @@ func TestEngineDefaultsToBonsai(t *testing.T) {
 	}
 }
 
+func TestStatusQuantReportsConfiguredCheckpoint(t *testing.T) {
+	t.Setenv("WBC_HOME", t.TempDir())
+	store, err := settings.Open()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.Update(func(s *settings.Settings) { s.Local.Engine = EngineLingLoop }); err != nil {
+		t.Fatal(err)
+	}
+	m := NewManager(store, func([]core.LocalUpstream) error { return nil }, nil)
+	st := m.Status()
+	// Auto (the empty default) must report as auto so the picker highlights it,
+	// while the concrete checkpoint the plan resolved to stays in Plan.Quant.
+	if st.Quant != QuantAuto {
+		t.Fatalf("status quant for Auto is %q, want %q", st.Quant, QuantAuto)
+	}
+	if st.Plan.Quant == QuantAuto || st.Plan.Quant == "" {
+		t.Fatalf("resolved plan quant is %q, want a concrete checkpoint", st.Plan.Quant)
+	}
+	if _, err := store.Update(func(s *settings.Settings) { s.Local.Quant = QuantIQ3 }); err != nil {
+		t.Fatal(err)
+	}
+	if got := m.Status().Quant; got != QuantIQ3 {
+		t.Fatalf("status quant for an explicit choice is %q, want %q", got, QuantIQ3)
+	}
+}
+
 func TestRuntimeArchivesHavePinnedChecksums(t *testing.T) {
 	for asset, size := range llamaAssetSizes {
 		if size <= 0 || len(llamaAssetSHA[asset]) != 64 {

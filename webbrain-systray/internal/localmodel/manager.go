@@ -489,7 +489,13 @@ func (m *Manager) Status() Status {
 		st.Vendor, st.PageURL = LingLoopModelVendor, LingLoopModelPage
 		st.Format, st.Formats = "gguf", []string{"gguf"}
 		st.Quants = Quants()
-		st.Quant = plan.Quant
+		// Report the configured checkpoint (empty means Auto) so the picker
+		// highlights the user's actual choice; the resolved checkpoint lives in
+		// Plan.Quant below.
+		st.Quant = s.Local.Quant
+		if st.Quant == "" {
+			st.Quant = QuantAuto
+		}
 		st.Installed = map[string]bool{"gguf": m.lingloopInstalled(plan)}
 		_, ckpt, _ := lingLoopCheckpoint(plan.Quant)
 		st.DownloadBytes = m.remaining(filepath.Join(lingLoopModelDir(), ckpt.Name), ckpt.Size, ckpt.SHA256)
