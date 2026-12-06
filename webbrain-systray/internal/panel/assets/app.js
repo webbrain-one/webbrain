@@ -118,10 +118,17 @@
       warnPartial: "Only {n} of 64 layers fit in GPU memory; the rest run on the CPU and will be slower.",
       warnCpu: "No supported GPU was found, so it runs on the CPU. Expect a few tokens per second.",
       warnMlx: "MLX needs a Mac with Apple Silicon.",
-      formatGGUF: "GGUF", formatMLX: "MLX",
-      ggufNote: "llama.cpp (PrismML build), PTQ1_0 with Q8_0 vision projector",
-      mlxNote: "MLX 2-bit pack with mlx-vlm",
-      options: "Options",
+       formatGGUF: "GGUF", formatMLX: "MLX",
+       ggufNote: "llama.cpp (PrismML build), PTQ1_0 with Q8_0 vision projector",
+       mlxNote: "MLX 2-bit pack with mlx-vlm",
+       engine: "Model",
+       engineBonsai: "Bonsai 2.5 27B", engineLingLoop: "LingLoop 8B",
+       quant: "Checkpoint",
+       quantAuto: "Auto", quantQ4: "Q4_K_M", quantIQ3: "IQ3_M",
+       bonsaiNote: "PrismML's Ternary Bonsai 2.5 27B: 27B parameters in 5.99 GB, with image input.",
+       lingloopNote: "WebBrain LingLoop 8B: a looped hybrid MoE whose llama.cpp server is built from source on install.",
+       warnBuild: "Building the LingLoop server needs cmake, git and a C++ toolchain on this machine.",
+       options: "Options",
       auto: "Auto", gpu: "GPU", cpu: "CPU", off: "Off",
       startWith: "Start with the companion",
       removeFiles: "Delete downloaded files",
@@ -302,10 +309,17 @@
       warnPartial: "64 katmanın yalnızca {n} tanesi GPU belleğine sığıyor; kalanı CPU'da çalışır ve daha yavaş olur.",
       warnCpu: "Desteklenen bir GPU bulunamadı, CPU'da çalışacak. Saniyede birkaç token bekle.",
       warnMlx: "MLX için Apple Silicon bir Mac gerekir.",
-      formatGGUF: "GGUF", formatMLX: "MLX",
-      ggufNote: "llama.cpp (PrismML sürümü), PTQ1_0 ve Q8_0 görsel projektör",
-      mlxNote: "mlx-vlm ile MLX 2-bit paket",
-      options: "Seçenekler",
+       formatGGUF: "GGUF", formatMLX: "MLX",
+       ggufNote: "llama.cpp (PrismML sürümü), PTQ1_0 ve Q8_0 görsel projektör",
+       mlxNote: "mlx-vlm ile MLX 2-bit paket",
+       engine: "Model",
+       engineBonsai: "Bonsai 2.5 27B", engineLingLoop: "LingLoop 8B",
+       quant: "Yığın (checkpoint)",
+       quantAuto: "Otomatik", quantQ4: "Q4_K_M", quantIQ3: "IQ3_M",
+       bonsaiNote: "PrismML'in Ternary Bonsai 2.5 27B modeli: 27B parametre, 5,99 GB, görsel girdiyle.",
+       lingloopNote: "WebBrain LingLoop 8B: döngülü hibrit MoE; llama.cpp sunucusu kurulumda kaynaktan derlenir.",
+       warnBuild: "LingLoop sunucusunu derlemek bu makinede cmake, git ve bir C++ araç zinciri ister.",
+       options: "Seçenekler",
       auto: "Otomatik", gpu: "GPU", cpu: "CPU", off: "Kapalı",
       startWith: "Companion ile birlikte başlat",
       removeFiles: "İndirilen dosyaları sil",
@@ -402,6 +416,13 @@
     [/^Creating Python (\S+) environment$/, (m) => `Python ${m[1]} ortamı hazırlanıyor`],
     [/^Installing MLX and mlx-vlm$/, () => "MLX ve mlx-vlm kuruluyor"],
     [/^Checking the native Bonsai loader$/, () => "Bonsai yükleyicisi denetleniyor"],
+    [/^(WebBrain LingLoop .+) weights \((.+)\)$/, (m) => `${m[1]} ağırlıkları (${m[2]})`],
+    [/^LingLoop engine source$/, () => "LingLoop motoru kaynağı"],
+    [/^LingLoop patch (.+)$/, (m) => `LingLoop yaması ${m[1]}`],
+    [/^Unpacking the LingLoop source$/, () => "LingLoop kaynağı açılıyor"],
+    [/^Patching the LingLoop source$/, () => "LingLoop kaynağına yama uygulanıyor"],
+    [/^Configuring the LingLoop server$/, () => "LingLoop sunucusu yapılandırılıyor"],
+    [/^Building the LingLoop server$/, () => "LingLoop sunucusu derleniyor"],
     [/^d1 decision model$/, () => "d1 karar modeli"],
     [/^Compass VLD v6 2B$/, () => "Compass VLD v6 2B"],
     [/^Unpacking ONNX Runtime$/, () => "ONNX Runtime açılıyor"],
@@ -790,7 +811,7 @@
     return `<section aria-labelledby="h-models">
       <div class="sec-head"><h2 id="h-models">${t("models")}</h2></div>
       <ul class="rows">
-        ${modelRow("row-local", "local-open", "B", "--h:150;--s:42%;--l:34%", state.local.model_name, localInfo(state.local))}
+        ${modelRow("row-local", "local-open", state.local.engine === "lingloop" ? "L" : "B", state.local.engine === "lingloop" ? "--h:205;--s:45%;--l:36%" : "--h:150;--s:42%;--l:34%", state.local.model_name, localInfo(state.local))}
         ${modelRow("row-d1", "d1-open", state.decision.id === "d1" ? "d1" : "C", "--h:336;--s:58%;--l:46%", decisionName(state.decision), d1Info(state.decision))}
       </ul>
     </section>`;
@@ -805,7 +826,7 @@
     if (!el || el === document.body) return "";
     if (el.id) return "#" + CSS.escape(el.id);
     const d = el.dataset || {};
-    const attrs = ["act", "change", "name", "id", "text", "format"].filter((k) => d[k] !== undefined)
+    const attrs = ["act", "change", "name", "id", "text", "format", "engine", "quant"].filter((k) => d[k] !== undefined)
       .map((k) => `[data-${k}="${CSS.escape(d[k])}"]`).join("");
     return attrs;
   }
@@ -958,30 +979,42 @@
     const L = state.local;
     const installed = localInstalled(L);
     const busy = ["downloading", "installing", "starting", "stopping"].includes(L.phase);
+    const isLL = L.engine === "lingloop";
+    const engines = L.engines || ["bonsai"];
     const formats = L.formats || ["gguf"];
+    const quants = L.quants || [];
     const warn = planWarning(L);
     const info = localInfo(L);
     if (L.phase === "downloading" && L.step) info.text = `${goText(L.step)}: ${info.text}`;
+    const seg = (label, items, act, data, isOn, labelFor) =>
+      `<span class="seg" role="group" aria-label="${t(label)}">${items.map((v) => `<button data-act="${act}" data-${data}="${v}" aria-pressed="${isOn(v)}" ${busy || L.phase === "running" ? "disabled" : ""}>${labelFor(v)}</button>`).join("")}</span>`;
+    const engineCtl = engines.length > 1
+      ? seg("engine", engines, "local-engine", "engine", (e) => e === L.engine, (e) => t(e === "lingloop" ? "engineLingLoop" : "engineBonsai"))
+      : t("engineBonsai");
+    const quantCtl = seg("quant", quants, "local-quant", "quant", (q) => q === (L.quant || "auto"), (q) => t(q === "q4" ? "quantQ4" : q === "iq3" ? "quantIQ3" : "quantAuto"));
     const fmt = formats.length > 1
-      ? `<span class="seg" role="group" aria-label="${t("format")}">${formats.map((f) => `<button data-act="local-format" data-format="${f}" aria-pressed="${f === L.format}" ${busy || L.phase === "running" ? "disabled" : ""}>${t(f === "mlx" ? "formatMLX" : "formatGGUF")}</button>`).join("")}</span>`
+      ? seg("format", formats, "local-format", "format", (f) => f === L.format, (f) => t(f === "mlx" ? "formatMLX" : "formatGGUF"))
       : t("formatGGUF");
+    const ctxOptions = isLL ? [0, 2048, 4096, 8192, 16384, 32768] : [0, 8192, 16384, 32768, 65536, 131072, 262144];
     return sheetHead(esc(L.model_name), th("localLede", { id: `<span class="nowrap">${esc(L.model_id)}</span>` }))
       + statusBlock(info)
       + (warn && L.phase !== "running" ? `<p class="sheet-note warn">${esc(warn)}</p>` : "")
       + `<dl class="facts">
         <dt>${t("thisMachine")}</dt><dd>${esc(goText(L.system_summary))}</dd>
-        <dt>${t("format")}</dt><dd>${fmt}<span class="why">${t(L.format === "mlx" ? "mlxNote" : "ggufNote")}</span></dd>
-        <dt>${t("runtime")}</dt><dd>${esc(goText(L.plan.backend_label))}${L.plan.gpu_layers > 0 && L.plan.gpu_layers < 64 ? `<span class="why">${t("layers", { n: L.plan.gpu_layers })}</span>` : ""}</dd>
-        <dt>${t("vision")}</dt><dd>${visionText(L)}</dd>
+        <dt>${t("engine")}</dt><dd>${engineCtl}<span class="why">${t(isLL ? "lingloopNote" : "bonsaiNote")}</span></dd>
+        ${isLL ? `<dt>${t("quant")}</dt><dd>${quantCtl}</dd>` : `<dt>${t("format")}</dt><dd>${fmt}<span class="why">${t(L.format === "mlx" ? "mlxNote" : "ggufNote")}</span></dd>`}
+        <dt>${t("runtime")}</dt><dd>${esc(goText(L.plan.backend_label))}${!isLL && L.plan.gpu_layers > 0 && L.plan.gpu_layers < 64 ? `<span class="why">${t("layers", { n: L.plan.gpu_layers })}</span>` : ""}</dd>
+        ${isLL ? "" : `<dt>${t("vision")}</dt><dd>${visionText(L)}</dd>`}
         <dt>${t("context")}</dt><dd>${esc(t("tokens", { n: num(L.plan.context) }))}</dd>
         ${installed ? `<dt>${t("onDisk")}</dt><dd>${gb(L.disk_bytes)}</dd>` : `<dt>${t("download")}</dt><dd>${gb(L.download_bytes)}</dd>`}
       </dl>
+      ${isLL && !installed && L.phase === "idle" ? `<p class="sheet-note">${esc(t("warnBuild"))}</p>` : ""}
       <h4>${t("options")}</h4>
       <div class="opts">
-        ${L.format === "gguf" ? `<label class="setting"><span>${t("vision")}</span>
+        ${!isLL && L.format === "gguf" ? `<label class="setting"><span>${t("vision")}</span>
           <select data-change="local-vision">${["auto", "gpu", "cpu", "off"].map((v) => `<option value="${v}" ${L.vision_mode === v ? "selected" : ""}>${t(v)}</option>`).join("")}</select></label>` : ""}
         <label class="setting"><span>${t("context")}</span>
-          <select data-change="local-context">${[0, 8192, 16384, 32768, 65536, 131072, 262144].map((c) => `<option value="${c}" ${state.local_context_setting === c ? "selected" : ""}>${c === 0 ? t("auto") : num(c)}</option>`).join("")}</select></label>
+          <select data-change="local-context">${ctxOptions.map((c) => `<option value="${c}" ${state.local_context_setting === c ? "selected" : ""}>${c === 0 ? t("auto") : num(c)}</option>`).join("")}</select></label>
         <label class="toggle"><input type="checkbox" data-change="local-autostart" ${L.auto_start ? "checked" : ""}>${t("startWith")}</label>
       </div>
       ${installed || L.disk_bytes > 0 ? (confirming("local-remove")
@@ -1291,6 +1324,8 @@
       case "local-start": run(api("POST", "/local/start")); break;
       case "local-stop": run(api("POST", "/local/stop")); break;
       case "local-format": run(api("PATCH", "/local", { format: el.dataset.format })); break;
+      case "local-engine": run(api("PATCH", "/local", { engine: el.dataset.engine })); break;
+      case "local-quant": run(api("PATCH", "/local", { quant: el.dataset.quant })); break;
       case "ask-local-remove": ui.confirm = { type: "local-remove" }; reRender(); break;
       case "local-remove": ui.confirm = null; run(api("POST", "/local/remove", { format: state.local.format })); reRender(); break;
       case "d1-install": run(api("POST", "/decision/install")); break;

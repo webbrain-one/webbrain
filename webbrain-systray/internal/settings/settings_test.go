@@ -34,6 +34,24 @@ func TestPortMigration(t *testing.T) {
 	}
 }
 
+func TestLocalEngineDefaultsToBonsai(t *testing.T) {
+	t.Setenv("WBC_HOME", t.TempDir())
+	st, err := Open()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := st.Get().Local.Engine; got != "bonsai" {
+		t.Fatalf("default local engine %q, want bonsai", got)
+	}
+	if _, err := st.Update(func(s *Settings) { s.Local.Engine = "lingloop"; s.Local.Quant = "iq3" }); err != nil {
+		t.Fatal(err)
+	}
+	got := st.Get().Local
+	if got.Engine != "lingloop" || got.Quant != "iq3" {
+		t.Fatalf("engine/quant not persisted: %+v", got)
+	}
+}
+
 func TestFailedUpdateKeepsPublishedSettings(t *testing.T) {
 	t.Setenv("WBC_HOME", t.TempDir())
 	st, err := Open()

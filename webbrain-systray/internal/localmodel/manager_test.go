@@ -316,6 +316,40 @@ func TestRemoveWaitsForInstallAndRejectsRetry(t *testing.T) {
 	}
 }
 
+func TestLingLoopCheckpointsPinned(t *testing.T) {
+	for _, quant := range []string{QuantQ4, QuantIQ3} {
+		got, f, ok := lingLoopCheckpoint(quant)
+		if !ok || got != quant || f.Size <= 0 || len(f.SHA256) != 64 {
+			t.Errorf("LingLoop %s checkpoint not pinned: %+v ok=%v", quant, f, ok)
+		}
+	}
+	// "auto" resolves to a real checkpoint.
+	if _, _, ok := lingLoopCheckpoint(QuantAuto); !ok {
+		t.Error("auto quant did not resolve to a checkpoint")
+	}
+	if len(lingLoopPatches) == 0 || lingLoopSourceSHA == "" || len(lingLoopSourceRev) != 40 {
+		t.Error("LingLoop source build pins are incomplete")
+	}
+}
+
+func TestEngineDefaultsToBonsai(t *testing.T) {
+	t.Setenv("WBC_HOME", t.TempDir())
+	store, err := settings.Open()
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := NewManager(store, func([]core.LocalUpstream) error { return nil }, nil)
+	if m.engine() != EngineBonsai {
+		t.Fatalf("default engine %q, want %q", m.engine(), EngineBonsai)
+	}
+	if _, err := store.Update(func(s *settings.Settings) { s.Local.Engine = EngineLingLoop }); err != nil {
+		t.Fatal(err)
+	}
+	if m.engine() != EngineLingLoop {
+		t.Fatalf("engine after selection is %q, want %q", m.engine(), EngineLingLoop)
+	}
+}
+
 func TestRuntimeArchivesHavePinnedChecksums(t *testing.T) {
 	for asset, size := range llamaAssetSizes {
 		if size <= 0 || len(llamaAssetSHA[asset]) != 64 {
