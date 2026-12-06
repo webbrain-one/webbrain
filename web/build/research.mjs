@@ -145,6 +145,17 @@ const VISUALS = {
         <span>BF16</span>
       </div>
     </div>`,
+  loop: () => `<div class="viz viz-loop" aria-hidden="true">
+      <div class="vl-track">
+        <span class="vl-seg"><i></i><i></i><i></i><i></i></span>
+        <span class="vl-seg is-core">${'<i></i>'.repeat(16)}</span>
+        <span class="vl-seg"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="vl-passes">
+        <span class="vl-pass"><b>pass 0</b> physical layers 4..19</span>
+        <span class="vl-pass"><b>pass 1 ↻</b> virtual slots 24..39, state through a 12.63M adapter</span>
+      </div>
+    </div>`,
 };
 
 function renderTile(project) {
