@@ -8,6 +8,7 @@ export const MEDIA_PROVIDERS = Object.freeze({
   fal: { label: 'fal.ai', model: 'fal-ai/flux/schnell', videoModel: 'xai/grok-imagine-video/v1.5/lite/text-to-video', keyPlaceholder: 'FAL_KEY', docs: 'https://fal.ai/dashboard/keys' },
   openrouter: { label: 'OpenRouter', model: 'google/gemini-2.5-flash-image', videoModel: 'x-ai/grok-imagine-video-1.5-lite', keyPlaceholder: 'sk-or-…', docs: 'https://openrouter.ai/docs/guides/overview/multimodal/image-generation' },
   comfyrouter: { label: 'Comfy Router', model: 'bfl/flux-2-pro', videoModel: 'xai/grok-imagine-video-1.5-lite', keyPlaceholder: 'comfyui-…', docs: 'https://docs.comfy.org/development/comfy-router/quickstart' },
+  atlascloud: { label: 'Atlas Cloud', model: 'black-forest-labs/flux-3/text-to-image', videoModel: 'xai/grok-imagine-video-v1.5-lite/text-to-video', keyPlaceholder: 'apikey-…', docs: 'https://www.atlascloud.ai/docs' },
   comfyui: { label: 'ComfyUI (localhost)', baseUrl: 'http://127.0.0.1:8188', docs: 'https://docs.comfy.org/development/comfyui-server/comms_routes' },
 });
 
@@ -145,6 +146,7 @@ export function mediaPermissionUrl(config) {
     case 'fal': return 'https://queue.fal.run';
     case 'openrouter': return 'https://openrouter.ai';
     case 'comfyrouter': return 'https://api.comfy.org';
+    case 'atlascloud': return 'https://api.atlascloud.ai';
     case 'comfyui': return comfyBaseUrl(config?.baseUrl);
     default: return '';
   }

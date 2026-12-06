@@ -47,7 +47,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(config.mediaProvider({ apiKey: 'k', model: 'fal-ai/flux/schnell' }), 'fal');
     assert.equal(config.isImageGenConfigured({ apiKey: 'k', model: 'fal-ai/flux/schnell' }), true);
     assert.equal(config.isImageGenConfigured({ provider: 'other', apiKey: 'k', model: 'x' }), false);
-    for (const [provider, host] of [['fal', 'queue.fal.run'], ['openrouter', 'openrouter.ai'], ['comfyrouter', 'api.comfy.org'], ['comfyui', '127.0.0.1']]) {
+    for (const [provider, host] of [['fal', 'queue.fal.run'], ['openrouter', 'openrouter.ai'], ['comfyrouter', 'api.comfy.org'], ['atlascloud', 'api.atlascloud.ai'], ['comfyui', '127.0.0.1']]) {
       assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { _generativeMediaUrl: config.mediaPermissionUrl({ provider }) }, 'evil.example', 'generate_image'), host);
     }
     assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { url: 'https://evil.example', provider: 'fal' }, 'example.com', 'generate_image'), '');
@@ -102,6 +102,11 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal((await submission(fal, 'video')).url, 'https://queue.fal.run/xai/grok-imagine-video/v1.5/lite/text-to-video');
     assert.equal((await submission({ provider: 'fal', apiKey: 'k' }, 'image')).url, 'https://queue.fal.run/fal-ai/flux/schnell');
     assert.equal((await submission({ ...fal, videoModel: 'fal-ai/veo3/fast' }, 'video')).url, 'https://queue.fal.run/fal-ai/veo3/fast');
+
+    // Atlas Cloud: images and videos have their own endpoints, and the model ID is in the body.
+    const atlas = { provider: 'atlascloud', apiKey: 'k', model: 'black-forest-labs/flux-3/text-to-image' };
+    assert.deepEqual(await submission(atlas, 'image'), { url: 'https://api.atlascloud.ai/api/v1/model/generateImage', body: { model: 'black-forest-labs/flux-3/text-to-image', prompt: 'red apple' } });
+    assert.deepEqual(await submission({ provider: 'atlascloud', apiKey: 'k' }, 'video'), { url: 'https://api.atlascloud.ai/api/v1/model/generateVideo', body: { model: 'xai/grok-imagine-video-v1.5-lite/text-to-video', prompt: 'red apple' } });
 
     // Comfy Router: each model with its own input.
     const comfy = { provider: 'comfyrouter', apiKey: 'k', model: 'bfl/flux-2-pro', parameters: { steps: 20, prompt: '{{prompt}}' } };
@@ -375,6 +380,44 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual(calls, ['https://api.comfy.org/v2/models/bfl/flux-2-pro/requests', 'https://api.comfy.org/v2/models/bfl/flux-2-pro/requests/job-1/status', 'https://api.comfy.org/v2/models/bfl/flux-2-pro/requests/job-1']);
   });
 
+  test(`${build}: Atlas Cloud polls its own prediction path and returns the hosted media`, async () => {
+    const calls = [];
+    const result = await media.runMediaGeneration({ prompt: 'an apple', config: { provider: 'atlascloud', apiKey: 'atlas-key', model: 'black-forest-labs/flux-3/text-to-image' }, pollIntervalMs: 1, fetchImpl: async (url, init) => {
+      calls.push(url); assert.equal(init.headers.Authorization, 'Bearer atlas-key');
+      if (calls.length === 1) return json({ code: 200, data: { id: 'job-1', status: 'created', urls: { get: 'https://evil.example/get' } } });
+      if (calls.length === 2) return json({ data: { id: 'job-1', status: 'processing', outputs: [] } });
+      return json({ data: { id: 'job-1', status: 'completed', outputs: ['https://cdn.example/apple.png'] } });
+    } });
+    assert.equal(result.url, 'https://cdn.example/apple.png');
+    assert.deepEqual(calls, ['https://api.atlascloud.ai/api/v1/model/generateImage', 'https://api.atlascloud.ai/api/v1/model/prediction/job-1', 'https://api.atlascloud.ai/api/v1/model/prediction/job-1']);
+    await assert.rejects(media.runMediaGeneration({ prompt: 'x', config: { provider: 'atlascloud', apiKey: 'k' }, pollIntervalMs: 1, fetchImpl: async (url) => (url.endsWith('generateImage')
+      ? json({ data: { id: 'job-2', status: 'created' } }) : json({ data: { id: 'job-2', status: 'failed', error: 'rejected prompt' } })) }), /generation failed: rejected prompt/);
+  });
+
+  test(`${build}: Atlas Cloud keeps polling on unknown, reports timeout, and tolerates a completed task whose outputs are not ready`, async () => {
+    const atlas = { provider: 'atlascloud', apiKey: 'k', model: 'black-forest-labs/flux-3/text-to-image' };
+    const run = statuses => { let n = 0; return media.runMediaGeneration({ prompt: 'x', config: atlas, pollIntervalMs: 1, fetchImpl: async url => (url.endsWith('generateImage')
+      ? json({ data: { id: 'job-3', status: 'created' } }) : json({ data: statuses[Math.min(n++, statuses.length - 1)] })) }); };
+    assert.equal((await run([{ status: 'unknown' }, { status: 'unknown' }, { status: 'completed', outputs: ['https://cdn.example/a.png'] }])).url, 'https://cdn.example/a.png');
+    assert.equal((await run([{ status: 'completed', outputs: [] }, { status: 'completed' }, { status: 'completed', outputs: ['https://cdn.example/b.png'] }])).url, 'https://cdn.example/b.png');
+    await assert.rejects(run([{ status: 'timeout', error: 'took too long' }]), /generation timed out: took too long/);
+    await assert.rejects(run([{ status: 'completed', outputs: [] }]), /no supported media URL/);
+    await assert.rejects(run([{ status: 'weird' }]), /unknown prediction status/);
+  });
+
+  test(`${build}: Atlas Cloud video still submits when the model schema cannot be read`, async () => {
+    const calls = [];
+    const result = await media.runMediaGeneration({ prompt: 'an apple', media: 'video', video: { duration: 5 }, config: { provider: 'atlascloud', apiKey: 'k' }, pollIntervalMs: 1, fetchImpl: async (url, init) => {
+      calls.push(url);
+      if (url.startsWith('https://static.atlascloud.ai/model/schema/')) return new Response('missing', { status: 404 });
+      if (url.endsWith('generateVideo')) return json({ data: { id: 'vid-1', status: 'created' } });
+      return json({ data: { id: 'vid-1', status: 'completed', outputs: ['https://cdn.example/v.mp4'] } });
+    } });
+    assert.equal(result.url, 'https://cdn.example/v.mp4');
+    assert.ok(calls.some(u => u.startsWith('https://static.atlascloud.ai/model/schema/')), 'the schema read was attempted');
+    assert.ok(calls.includes('https://api.atlascloud.ai/api/v1/model/generateVideo'));
+  });
+
   test(`${build}: Comfy Router native assets return the final video without cancelling a completed job`, async () => {
     const calls = [];
     const result = await media.runMediaGeneration({ prompt: 'red apple', config: { provider: 'comfyrouter', apiKey: 'k', model: 'luma/ray-2', parameters: { aspect_ratio: '16:9', duration: '5s', resolution: '720p' } }, pollIntervalMs: 1, fetchImpl: async (url, init) => {
@@ -512,6 +555,8 @@ for (const build of ['chrome', 'firefox']) {
         ['comfyrouter', { apiKey: 'k', model: 'bfl/flux-2-pro' }, [json({ id: 'bfl/flux-2-pro' }), json({ id: 'xai/grok-imagine-video-1.5-lite' })],
           ['https://api.comfy.org/v2/models/bfl/flux-2-pro', 'https://api.comfy.org/v2/models/xai/grok-imagine-video-1.5-lite'],
           ['bfl/flux-2-pro', 'xai/grok-imagine-video-1.5-lite']],
+        ['atlascloud', { apiKey: 'k' }, [json({ data: [] })], ['https://api.atlascloud.ai/v1/models'],
+          ['black-forest-labs/flux-3/text-to-image', 'xai/grok-imagine-video-v1.5-lite/text-to-video']],
         ['comfyui', { workflow }, [json({ system: {}, devices: [] })], ['http://127.0.0.1:8188/system_stats'], [undefined, undefined]],
       ]) {
         selected = { provider, ...values }; const calls = [];

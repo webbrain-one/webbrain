@@ -829,6 +829,58 @@ async function comfyRouterJob({ model, apiKey, body, fetchImpl, signal, timeoutM
   } finally { operation.dispose(); }
 }
 
+// What an Atlas Cloud video model accepts. Atlas Cloud publishes each model's
+// OpenAPI document on its public static host, named after the model ID with
+// "/" written as "-". With no published schema the capabilities fall back to
+// {}: clips still generate, but multi-scene fitting has no per-model duration
+// bounds and relies on the defaults.
+async function atlasVideoEntry(model, fetchImpl, signal, timeoutMs) {
+  const openapi = await optionalModelSchema(`https://static.atlascloud.ai/model/schema/${model.replace(/\//g, '-')}.json`, {}, 'Atlas Cloud model schema', fetchImpl, signal, timeoutMs);
+  return videoInputCapabilities(openapi) || {};
+}
+
+// Submits one Atlas Cloud request (generateImage or generateVideo), polls its
+// prediction and returns its media URL. Atlas Cloud has no cancel endpoint.
+async function atlasCloudJob({ kind, model, apiKey, input, fetchImpl, signal, timeoutMs, pollMs }) {
+  const operation = operationSignal(signal, timeoutMs);
+  const request = (url, init = {}) => {
+    operation.signal.throwIfAborted();
+    return fetchImpl(url, { ...init, signal: operation.signal, redirect: 'error', credentials: 'omit' });
+  };
+  const base = 'https://api.atlascloud.ai/api/v1/model';
+  const headers = { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' };
+  try {
+    const queued = await jsonResponse(await request(`${base}/${kind === 'video' ? 'generateVideo' : 'generateImage'}`, {
+      method: 'POST', headers, body: JSON.stringify({ model, ...input }),
+    }), 'Atlas Cloud submit');
+    const id = queued.data?.id;
+    if (!/^[A-Za-z0-9_-]+$/.test(id || '')) throw new Error('Atlas Cloud returned an invalid prediction ID.');
+    // Build the authenticated URL ourselves; never send the key to returned URLs.
+    const resultUrl = `${base}/prediction/${id}`;
+    let waitMs = pollMs;
+    // Atlas Cloud documents that a completed task may briefly report no outputs yet.
+    let emptyCompletions = 0;
+    while (true) {
+      await delay(waitMs, operation.signal);
+      const res = await request(resultUrl, { headers });
+      const { data } = await jsonResponse(res, 'Atlas Cloud status');
+      waitMs = pollDelay(res, pollMs);
+      if (data?.status === 'completed' || data?.status === 'succeeded') {
+        const url = safeMediaUrl(data.outputs?.[0]);
+        if (url) return url;
+        if (data.outputs?.length || ++emptyCompletions > 3) throw new Error('Atlas Cloud generation returned no supported media URL.');
+        continue;
+      }
+      if (data?.status === 'failed' || data?.status === 'timeout') throw new Error(`Atlas Cloud generation ${data.status === 'timeout' ? 'timed out' : 'failed'}${data.error ? `: ${String(data.error).slice(0, 300)}` : '.'}`);
+      // `unknown` is documented as "cannot yet be determined", so keep polling;
+      // operationSignal still bounds the loop by timeoutMs.
+      if (!['created', 'processing', 'starting', 'queued', 'unknown'].includes(data?.status)) throw new Error('Atlas Cloud returned an unknown prediction status.');
+    }
+  } catch (error) {
+    throw operation.signal.aborted ? operation.signal.reason : error;
+  } finally { operation.dispose(); }
+}
+
 /**
  * Generates one image or video. `media` is 'image' or 'video', choosing the
  * provider's image or video model; video options imply 'video'. Without
@@ -880,6 +932,17 @@ export async function runMediaGeneration({ prompt, config, media = null, video =
       single: async (clip, shape) => ({ url: await job(clip.prompt, { ...clipLength(entry, clip), ...shape }, signal) }),
       clip: async (clip, shape, groupSignal) => downloadClip(await job(clip.prompt, { ...clipLength(entry, clip), ...shape }, groupSignal),
         { fetchImpl, signal: groupSignal, timeoutMs, label: 'Comfy Router', retryMs: pollMs }),
+    });
+  }
+  if (provider === 'atlascloud') {
+    const job = (input, jobSignal) => atlasCloudJob({ kind: kind || 'image', model, apiKey: config.apiKey, input, fetchImpl, signal: jobSignal, timeoutMs, pollMs });
+    if (kind !== 'video') return { url: await job({ prompt: text }, signal), model };
+    const entry = video ? await atlasVideoEntry(model, fetchImpl, signal, timeoutMs) : {};
+    return runVideo({
+      ...videoRun, entry,
+      single: async (clip, shape) => ({ url: await job({ prompt: clip.prompt, ...clipLength(entry, clip), ...shape }, signal) }),
+      clip: async (clip, shape, groupSignal) => downloadClip(await job({ prompt: clip.prompt, ...clipLength(entry, clip), ...shape }, groupSignal),
+        { fetchImpl, signal: groupSignal, timeoutMs, label: 'Atlas Cloud', retryMs: pollMs }),
     });
   }
   const operation = operationSignal(signal, timeoutMs);
@@ -1080,6 +1143,10 @@ export async function testImageGenProvider(fetchImpl = fetch) {
       const catalog = openRouterCatalogs(headers, request);
       imageModel = (await openRouterTarget(config, 'image', catalog)).model;
       videoModel = (await openRouterTarget(config, 'video', catalog)).model;
+    } else if (provider === 'atlascloud') {
+      // Test Connection uses the authenticated /v1/models list; the public
+      // model catalog is served at /api/v1/models.
+      await probe('https://api.atlascloud.ai/v1/models', { Authorization: `Bearer ${config.apiKey}` });
     } else {
       for (const model of [imageModel, videoModel]) {
         const detail = await jsonResponse(await probe(`https://api.comfy.org/v2/models/${model}`, { 'X-API-Key': config.apiKey }), 'Comfy Router model');
