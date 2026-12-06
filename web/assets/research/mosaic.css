@@ -65,3 +65,17 @@
     @media (max-width: 1080px) {
       .tile-full:has(.viz-openfal) { align-items: stretch; }
     }
+
+    .viz-loop { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .vl-track { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .vl-seg { display: flex; gap: 3px; padding: 7px 8px; border: 1px dashed var(--border-strong); border-radius: 9px; }
+    .vl-seg i { display: block; width: 9px; height: 26px; border-radius: 3px; background: var(--tint-medium); }
+    .vl-seg.is-core { border: 1px solid var(--accent); background: var(--accent-glow); }
+    .vl-seg.is-core i { background: var(--accent); }
+    .vl-passes { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .vl-pass { color: var(--text-dim); font: 600 12.5px/1.3 var(--mono); }
+    .vl-pass b { color: var(--accent-text); font-weight: 750; }
+
+    @media (max-width: 1080px) {
+      .tile-full:has(.viz-loop) { align-items: stretch; }
+    }
