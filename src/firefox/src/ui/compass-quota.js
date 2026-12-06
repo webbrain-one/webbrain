@@ -59,7 +59,13 @@ export function createQuotaController({ t, locale, request, openUrl, continueTas
       } catch (error) { status.textContent = error.message; }
     }, 'quota-share');
     const subscribe = button(t('quota.subscribe'), () => { event('checkout_open'); openUrl(quota.subscribe_url); }, 'subscribe-btn');
-    actions.append(...[share, subscribe].filter(Boolean));
+    // A free-tier 402 on a browser whose id lost the subscription link reads as
+    // "used up the free allowance" forever; the account page lets the billing
+    // email attach this browser instead of paying twice.
+    const attach = quota.account_url
+      ? button(t('quota.attach'), () => openUrl(quota.account_url), 'quota-attach')
+      : null;
+    actions.append(...[share, subscribe, attach].filter(Boolean));
     const resume = button(t(context.retry ? 'sp.retry' : 'sp.continue_btn'), () => {
       // Reward telemetry: a paused offer has no reward to continue after.
       if (socialPromotion && social && !social.eligible) event('continuation_after_reward');

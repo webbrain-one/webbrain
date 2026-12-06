@@ -4481,10 +4481,20 @@ function renderProviders() {
               style="${linkStyle}">webbrain.one/subscribe</a>`;
       const accountLink = `<a href="${escapeHtml(accountHref)}" target="_blank" rel="noopener noreferrer"
               style="${linkStyle}">api.webbrain.one/account</a>`;
+      // The account dashboard names attached browsers by this id ("Attached to
+      // 528bd573...0189"); showing the full id here lets users tell a spent
+      // allowance apart from a subscription attached to another browser.
+      const deviceIdLine = config.deviceGuid
+        ? `<div class="compass-device-id" style="margin-top:8px;display:flex;align-items:center;gap:8px;">
+             <span>${escapeHtml(t('quota.deviceId', { guid: config.deviceGuid }))}</span>
+             <button type="button" class="btn-secondary compass-device-id-copy" data-guid="${escapeHtml(config.deviceGuid)}">${escapeHtml(t('quota.deviceIdCopy'))}</button>
+           </div>`
+        : '';
       providerNote = `<div style="margin-top:10px;padding:10px 12px;border-radius:6px;
                   background:rgba(74,144,217,0.08);border:1px solid rgba(74,144,217,0.22);
                   font-size:12px;color:var(--text2);line-height:1.5;">
            ${t('st.providers.webbrain_data_use.body', { privacyLink, subscribeLink, accountLink })}
+           ${deviceIdLine}
          </div>`;
     }
     const extensionOrigin = chrome.runtime.getURL('').replace(/\/$/, '');
@@ -4592,6 +4602,15 @@ function renderProviders() {
       const href = btn.dataset.href || '';
       if (!href) return;
       window.open(href, '_blank', 'noopener,noreferrer');
+    });
+  });
+  document.querySelectorAll('.compass-device-id-copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.guid || '');
+        btn.textContent = t('quota.deviceIdCopied');
+        setTimeout(() => { btn.textContent = t('quota.deviceIdCopy'); }, 1500);
+      } catch { /* clipboard unavailable; the id stays visible to select */ }
     });
   });
   document.querySelectorAll('.model-select').forEach(sel => {

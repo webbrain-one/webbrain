@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- WebBrain Compass 402 recovery for moved or reinstalled browsers: the quota card now offers **Attach this browser** (the account page scoped to the current device id) beside Subscribe, and Settings > Providers shows this browser's full Compass ID with a copy button. A subscription attached to another browser profile no longer reads as a spent free allowance with no way out. Chrome and Firefox.
+
 ## [49.4.0] - 2026-12-02
 
 ### Added
