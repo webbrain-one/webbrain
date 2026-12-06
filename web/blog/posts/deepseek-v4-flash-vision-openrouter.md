@@ -165,6 +165,6 @@ test/llm/results/2026-08-27-openrouter-full_chrome_deepseek_deepseek-v4-flash-vi
 test/vision/results/2026-08-27-openrouter-full_deepseek_deepseek-v4-flash-vision-exp_production
 ```
 
-The benchmark harness, screenshots, rubrics, and complete result files live in [`test/llm`](https://github.com/esokullu/webbrain/tree/main/test/llm) and [`test/vision`](https://github.com/esokullu/webbrain/tree/main/test/vision). The directly comparable Qwen3.8 Flash and GLM-5.3 Flash analysis is in [our previous post](/blog/qwen38-flash-vs-glm53-flash).
+The benchmark harness, screenshots, rubrics, and complete result files live in [`test/llm`](https://github.com/webbrain-one/webbrain/tree/main/test/llm) and [`test/vision`](https://github.com/webbrain-one/webbrain/tree/main/test/vision). The directly comparable Qwen3.8 Flash and GLM-5.3 Flash analysis is in [our previous post](/blog/qwen38-flash-vs-glm53-flash).
 
 Tags: #DeepSeekV4 #DeepSeekFlash #OpenRouter #MultimodalAI #MixtureOfExperts #VisionLanguageModel #ToolCalling #BrowserAgent #WebBrain

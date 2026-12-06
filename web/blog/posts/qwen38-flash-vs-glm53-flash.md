@@ -173,6 +173,6 @@ test/vision/results/2026-08-27-openrouter-full_qwen_qwen3.8-flash_production
 test/vision/results/2026-08-27-openrouter-full_z-ai_glm-5.3-flash_production
 ```
 
-The benchmark harness, screenshots, rubrics, and result files live in [`test/llm`](https://github.com/esokullu/webbrain/tree/main/test/llm) and [`test/vision`](https://github.com/esokullu/webbrain/tree/main/test/vision).
+The benchmark harness, screenshots, rubrics, and result files live in [`test/llm`](https://github.com/webbrain-one/webbrain/tree/main/test/llm) and [`test/vision`](https://github.com/webbrain-one/webbrain/tree/main/test/vision).
 
 Tags: #Qwen38Flash #GLM53Flash #OpenRouter #MultimodalAI #MixtureOfExperts #VisionLanguageModel #ToolCalling #BrowserAgent #LocalAI #WebBrain

@@ -6,7 +6,7 @@
   const os = /Mac|iPhone|iPad/.test(ua) ? 'mac' : /Linux|Android|CrOS/.test(ua) ? 'linux' : 'win';
 
   // Murshid is included on the repository's default branch.
-  const REPO = 'https://github.com/esokullu/webbrain.git';
+  const REPO = 'https://github.com/webbrain-one/webbrain.git';
   // "Exclude binaries": only the latest commit, and only the folders Murshid
   // runs from (murshid/ and the WebBrain extension in src/chrome), so the
   // history, release zips, videos and test fixtures are never downloaded.

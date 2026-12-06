@@ -20,7 +20,7 @@ class ErrorBoundary extends PureComponent {
             <p>Reload the tab. If it keeps happening, reset the new tab settings or report it.</p>
             <div className="criticalError-actions">
               <button onClick={() => window.location.reload()}>Reload</button>
-              <a href="https://github.com/esokullu/webbrain/issues/new" target="_blank" rel="noreferrer">
+              <a href="https://github.com/webbrain-one/webbrain/issues/new" target="_blank" rel="noreferrer">
                 Report issue
               </a>
             </div>

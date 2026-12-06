@@ -57,7 +57,7 @@ The goal was not to teach a 450M model all of computer vision. It was to make it
 
 We froze a 100-case suite before selecting the final checkpoint. It spans authentication screens, search results, checkout, validation, modals, toast messages, loading states, consent banners, dashboards, charts, tables, email, kanban, calendars, maps, photos, multilingual OCR, occlusion, security challenges, and uncertainty calibration.
 
-The [suite is public on GitHub](https://github.com/esokullu/webbrain/tree/main/test/vision). Training and validation images were checked for exact and perceptual overlap with those 100 cases. The benchmark was run only after checkpoint selection; it was not used as a training loss or early-stopping oracle.
+The [suite is public on GitHub](https://github.com/webbrain-one/webbrain/tree/main/test/vision). Training and validation images were checked for exact and perceptual overlap with those 100 cases. The benchmark was run only after checkpoint selection; it was not used as a training loss or early-stopping oracle.
 
 That separation matters. Without it, “44/100” could simply mean that the model memorized our release test.
 
