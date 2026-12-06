@@ -831,7 +831,9 @@ async function comfyRouterJob({ model, apiKey, body, fetchImpl, signal, timeoutM
 
 // What an Atlas Cloud video model accepts. Atlas Cloud publishes each model's
 // OpenAPI document on its public static host, named after the model ID with
-// "/" written as "-" ({} when none is published).
+// "/" written as "-". With no published schema the capabilities fall back to
+// {}: clips still generate, but multi-scene fitting has no per-model duration
+// bounds and relies on the defaults.
 async function atlasVideoEntry(model, fetchImpl, signal, timeoutMs) {
   const openapi = await optionalModelSchema(`https://static.atlascloud.ai/model/schema/${model.replace(/\//g, '-')}.json`, {}, 'Atlas Cloud model schema', fetchImpl, signal, timeoutMs);
   return videoInputCapabilities(openapi) || {};
@@ -870,7 +872,8 @@ async function atlasCloudJob({ kind, model, apiKey, input, fetchImpl, signal, ti
         continue;
       }
       if (data?.status === 'failed' || data?.status === 'timeout') throw new Error(`Atlas Cloud generation ${data.status === 'timeout' ? 'timed out' : 'failed'}${data.error ? `: ${String(data.error).slice(0, 300)}` : '.'}`);
-      // `unknown` is documented as "cannot yet be determined": keep polling.
+      // `unknown` is documented as "cannot yet be determined", so keep polling;
+      // operationSignal still bounds the loop by timeoutMs.
       if (!['created', 'processing', 'starting', 'queued', 'unknown'].includes(data?.status)) throw new Error('Atlas Cloud returned an unknown prediction status.');
     }
   } catch (error) {
@@ -1141,6 +1144,8 @@ export async function testImageGenProvider(fetchImpl = fetch) {
       imageModel = (await openRouterTarget(config, 'image', catalog)).model;
       videoModel = (await openRouterTarget(config, 'video', catalog)).model;
     } else if (provider === 'atlascloud') {
+      // Test Connection uses the authenticated /v1/models list; the public
+      // model catalog is served at /api/v1/models.
       await probe('https://api.atlascloud.ai/v1/models', { Authorization: `Bearer ${config.apiKey}` });
     } else {
       for (const model of [imageModel, videoModel]) {
