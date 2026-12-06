@@ -78,14 +78,27 @@
     }
     .desktop-brand {
       display: inline-flex;
-      gap: 9px;
+      gap: 10px;
       align-items: center;
-      font-size: 18px;
-      font-weight: 750;
-      letter-spacing: -.035em;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.02em;
       text-decoration: none;
     }
-    .desktop-brand img { border-radius: 7px; }
+    .desktop-brand img { width: 28px; height: 28px; border-radius: 7px; flex: 0 0 auto; }
+    /* Match the homepage brand lockup: a gradient wordmark and a dim ".one". */
+    .desktop-brand .brand-word {
+      background: linear-gradient(135deg, light-dark(#5b52e8, #6c63ff), light-dark(#7c6ce6, #a78bfa));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .desktop-brand .brand-domain {
+      margin-inline-start: 3px;
+      color: var(--text-dim);
+      font-weight: 400;
+      -webkit-text-fill-color: currentColor;
+    }
     .desktop-nav > a:last-child { color: var(--text-dim); font-size: 14px; text-underline-offset: 3px; }
     .desktop-main { padding-block: clamp(38px, 5.5vw, 76px) clamp(48px, 7vw, 94px); }
     .desktop-title, .desktop-option h2 {
@@ -224,7 +237,7 @@
 <body class="desktop-page">
   <header class="desktop-header">
     <nav class="desktop-nav" aria-label="데스크톱">
-      <a class="desktop-brand" href="/ko/" dir="ltr"><img src="/logo-github.png" alt="" width="28" height="28">WebBrain.one</a>
+      <a class="desktop-brand" href="/ko/" dir="ltr"><img src="/logo-github.png" alt="" aria-hidden="true"><span class="brand-word">WebBrain<span class="brand-domain">.one</span></span></a>
       <a href="/ko/#download">브라우저 확장 프로그램</a>
     </nav>
   </header>
