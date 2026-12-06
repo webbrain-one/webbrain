@@ -705,6 +705,26 @@
       <span class="tile-stats"><span class="tile-stat"><b>66/100</b><span>strict browser-vision passes, best of the small models tested</span></span><span class="tile-stat"><b>122/126</b><span>page-state decisions, zero false completions</span></span></span>
       <span class="tile-more">Read the introduction</span>
     </a>
+    <a class="tile tile-full" href="/research/lingloop/">
+      <div class="tile-lead">
+        <span class="tile-kind">Looped-depth MoE</span>
+      <h2>WebBrain-LingLoop-8B-A1.3B</h2>
+      <p>Inkling-inspired looped depth on a frozen 8B MoE: its 16 core layers run twice through a 12.63M-parameter adapter. <strong>The ~5.3 GB Q4_K_M build fits a single 8 GB GPU and out-scores the 5.99 GB ternary Bonsai 2.5 27B at tool calling.</strong></p>
+        <span class="tile-stats"><span class="tile-stat"><b>61.25%</b><span>sampled BFCL tool-calling average, +10.63 over its base</span></span><span class="tile-stat"><b>5.3 GB</b><span>Q4_K_M build, full offload on one 8 GB GPU</span></span><span class="tile-stat"><b>8B / 1.3B</b><span>total / active parameters per token</span></span></span>
+      <span class="tile-more">Read the introduction</span>
+      </div>
+      <div class="viz viz-loop" aria-hidden="true">
+      <div class="vl-track">
+        <span class="vl-seg"><i></i><i></i><i></i><i></i></span>
+        <span class="vl-seg is-core"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="vl-seg"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="vl-passes">
+        <span class="vl-pass"><b>pass 0</b> physical layers 4..19</span>
+        <span class="vl-pass"><b>pass 1 ↻</b> virtual slots 24..39, state through a 12.63M adapter</span>
+      </div>
+    </div>
+    </a>
     <a class="tile tile-full" href="/research/perplexing-pegasus-heretic/">
       <div class="tile-lead">
         <span class="tile-kind">Unified local model</span>
@@ -736,26 +756,6 @@
         <span>AutoRound INT4 (Arc B70)</span>
         <span>NVFP4 + FP8 (Blackwell)</span>
         <span>BF16</span>
-      </div>
-    </div>
-    </a>
-    <a class="tile tile-full" href="/research/lingloop/">
-      <div class="tile-lead">
-        <span class="tile-kind">Looped-depth MoE</span>
-      <h2>WebBrain-LingLoop-8B-A1.3B</h2>
-      <p>Inkling-inspired looped depth on a frozen 8B MoE: its 16 core layers run twice through a 12.63M-parameter adapter. <strong>The ~5.3 GB Q4_K_M build fits a single 8 GB GPU and out-scores the 5.99 GB ternary Bonsai 2.5 27B at tool calling.</strong></p>
-        <span class="tile-stats"><span class="tile-stat"><b>61.25%</b><span>sampled BFCL tool-calling average, +10.63 over its base</span></span><span class="tile-stat"><b>5.3 GB</b><span>Q4_K_M build, full offload on one 8 GB GPU</span></span><span class="tile-stat"><b>8B / 1.3B</b><span>total / active parameters per token</span></span></span>
-      <span class="tile-more">Read the introduction</span>
-      </div>
-      <div class="viz viz-loop" aria-hidden="true">
-      <div class="vl-track">
-        <span class="vl-seg"><i></i><i></i><i></i><i></i></span>
-        <span class="vl-seg is-core"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="vl-seg"><i></i><i></i><i></i><i></i></span>
-      </div>
-      <div class="vl-passes">
-        <span class="vl-pass"><b>pass 0</b> physical layers 4..19</span>
-        <span class="vl-pass"><b>pass 1 ↻</b> virtual slots 24..39, state through a 12.63M adapter</span>
       </div>
     </div>
     </a>
