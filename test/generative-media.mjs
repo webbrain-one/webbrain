@@ -74,11 +74,21 @@ for (const build of ['chrome', 'firefox']) {
     const base = 'http://127.0.0.1:8008/queue';
     const imageModel = 'qwen/image-2.1/text-to-image';
     const videoModel = 'wan/v2.2/text-to-video';
-    const openapi = { openapi: '3.0.4', paths: { '/queue/wan': { post: { requestBody: { content: {
-      'application/json': { schema: { $ref: '#/components/schemas/Input' } } } } } } },
-      components: { schemas: { Input: { type: 'object', properties: {
-        prompt: { type: 'string' }, duration: { type: 'integer', enum: [5, 10] }, resolution: { type: 'string', enum: ['480P', '768P'] },
-      } } } } };
+    // One document, every route: the image endpoint is listed first, so the
+    // video request must read its own operation and not this one.
+    const openapi = { openapi: '3.0.4',
+      paths: {
+        '/queue/qwen/image-2.1/text-to-image': { post: { requestBody: { content: {
+          'application/json': { schema: { $ref: '#/components/schemas/ImageInput' } } } } } },
+        '/queue/wan/v2.2/text-to-video': { post: { requestBody: { content: {
+          'application/json': { schema: { $ref: '#/components/schemas/VideoInput' } } } } } },
+      },
+      components: { schemas: {
+        ImageInput: { type: 'object', properties: { prompt: { type: 'string' }, resolution: { type: 'string', enum: ['768P'] } } },
+        VideoInput: { type: 'object', properties: {
+          prompt: { type: 'string' }, duration: { type: 'integer', enum: [5, 10] }, resolution: { type: 'string', enum: ['480P', '768P'] },
+        } },
+      } } };
     assert.equal(config.validateMediaConfig({ provider: 'fal', baseUrl: base, model: imageModel }), 'fal', 'a server of your own needs no key');
     assert.throws(() => config.validateMediaConfig({ provider: 'fal', model: imageModel }), /API Key is required/, 'fal.ai still does');
     const calls = []; const bodies = [];
@@ -104,6 +114,9 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual(bodies[1], { prompt: 'a red apple', duration: 5, resolution: '480P' });
     assert.ok(calls.some(([, url]) => url === 'http://127.0.0.1:8008/openapi.json'), 'the server publishes its own schema');
     assert.ok(!calls.some(([, url]) => url.includes('fal.ai')), 'no fal.ai catalog for a server of your own');
+    // A route the server does not publish constrains nothing.
+    await run({ videoModel: 'unlisted/v1/text-to-video' }, { media: 'video', video: { duration: 7 } });
+    assert.deepEqual(bodies[2], { prompt: 'a red apple', duration: 7 });
     // A server with no default model says which setting to fill.
     await assert.rejects(media.runMediaGeneration({ prompt: 'x', config: { provider: 'fal', baseUrl: base }, pollIntervalMs: 1, fetchImpl: async () => json({}) }), /no default model/);
     // A queued response may only point back at the configured server.

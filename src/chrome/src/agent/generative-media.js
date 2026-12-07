@@ -761,12 +761,26 @@ async function optionalModelSchema(url, headers, label, fetchImpl, signal, timeo
   }
 }
 
+// A fal-style server publishes every route it serves in one OpenAPI document.
+// Only the operation the request targets may supply constraints: another
+// model's endpoint, listed first, would otherwise answer for this one.
+function falServerModelDocument(openapi, model) {
+  const paths = openapi?.paths && typeof openapi.paths === 'object' ? openapi.paths : null;
+  if (!paths) return null;
+  const route = `/${normalizeMediaModel(model)}`;
+  const matched = Object.fromEntries(Object.entries(paths).filter(([path]) => {
+    const pathname = String(path).split('?')[0].replace(/\/+$/, '');
+    return pathname === route || pathname.endsWith(route);
+  }));
+  return Object.keys(matched).length ? { ...openapi, paths: matched } : null;
+}
+
 // What a model on a fal-style server you run accepts. The server publishes its
 // own OpenAPI document (an openfal server serves it at /openapi.json), read
 // without a key so a metadata failure is never an authorization failure.
-async function selfHostedFalVideoEntry(baseUrl, fetchImpl, signal, timeoutMs) {
+async function selfHostedFalVideoEntry(baseUrl, model, fetchImpl, signal, timeoutMs) {
   const openapi = await optionalModelSchema(`${new URL(baseUrl).origin}/openapi.json`, {}, 'fal server model schema', fetchImpl, signal, timeoutMs);
-  return videoInputCapabilities(openapi) || {};
+  return videoInputCapabilities(falServerModelDocument(openapi, model)) || {};
 }
 
 // The catalog can return an expansion_failed object instead of an OpenAPI
@@ -933,7 +947,7 @@ export async function runMediaGeneration({ prompt, config, media = null, video =
     // asks for, and whether it takes the saved default resolution. A plain
     // clip needs the schema only for that default, which must not stop it.
     const lookup = () => hosted ? falVideoEntry(model, config.apiKey, fetchImpl, signal, timeoutMs)
-      : selfHostedFalVideoEntry(base, fetchImpl, signal, timeoutMs);
+      : selfHostedFalVideoEntry(base, model, fetchImpl, signal, timeoutMs);
     const entry = video ? await lookup() : await lookup().catch(() => { signal?.throwIfAborted?.(); return {}; });
     return runVideo({
       ...videoRun, entry, shapeDefaults: defaultVideoShape(entry, falVideoResolution(config)),
