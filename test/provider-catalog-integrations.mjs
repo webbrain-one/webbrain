@@ -77,6 +77,24 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('worldrouter').endsWith('/worldrouter.svg'));
 
+  const impactRelay = ADDITIONAL_PROVIDER_DEFAULTS['impact-relay'];
+  assert.equal(impactRelay.type, 'openai', `${browser}: Impact Relay must use the OpenAI-compatible adapter`);
+  assert.equal(impactRelay.baseUrl, 'https://api.impact-relay.com/v1', `${browser}: Impact Relay endpoint changed`);
+  assert.equal(impactRelay.model, 'qwen3.8-27b-free');
+  assert.equal(impactRelay.contextWindow, 131072);
+  assert.equal(impactRelay.maxOutputTokens, 16384);
+  assert.equal(impactRelay.enabled, false);
+  assert.equal(impactRelay.apiKey, '');
+  assert.equal(impactRelay.supportsVision, true);
+  assert.equal(impactRelay.supportsTools, true);
+  assert.equal(impactRelay.supportsAskStreaming, true);
+  assert.equal(impactRelay.apiKeyUrl, 'https://impact-relay.com/api-keys');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI['impact-relay'].suggestions,
+    ['qwen3.8-27b-free', 'gemma-4-26b-free', 'claude-sonnet-5-5', 'gpt-6.2-sol', 'gemini-3.8-flash'],
+  );
+  assert.ok(providerIconUrl('impact-relay').endsWith('/impact-relay.svg'));
+
   const llmtr = ADDITIONAL_PROVIDER_DEFAULTS.llmtr;
   assert.equal(llmtr.type, 'openai', `${browser}: LLMTR must use the OpenAI-compatible adapter`);
   assert.equal(llmtr.baseUrl, 'https://llmtr.com/v1', `${browser}: LLMTR endpoint changed`);
@@ -260,6 +278,21 @@ for (const browser of ['chrome', 'firefox']) {
         `${browser}: resolve WorldRouter vision for ${model}`);
     }
     await providers.updateProvider('worldrouter', { model: worldrouterCard.model });
+    const impactRelayTextOnly = new Set([
+      'glm-5.4-uncensored',
+      'abliterated-model-large-v2',
+      'kimi-k3.1-pro-abliterated',
+      'deepseek-v4-pro-uncensored',
+      'beam-1-free',
+    ]);
+    const impactRelayCard = providers.providers.get('impact-relay');
+    assert.equal(impactRelayCard.supportsVision, true, `${browser}: Impact Relay's default supports images`);
+    for (const model of [impactRelayCard.model, 'nemotron-3.5-super-vl-free', ...impactRelayTextOnly]) {
+      await providers.updateProvider('impact-relay', { apiKey: 'synthetic-impact-relay-key', model });
+      assert.equal(providers.providers.get('impact-relay').supportsVision, !impactRelayTextOnly.has(model),
+        `${browser}: resolve Impact Relay vision for ${model}`);
+    }
+    await providers.updateProvider('impact-relay', { model: impactRelayCard.model });
     const morseProvider = providers.providers.get('morse');
     const morseTool = {
       type: 'function',
@@ -323,6 +356,26 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(llmtrRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(llmtrRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(llmtrResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('impact-relay', { apiKey: 'synthetic-impact-relay-key' });
+    const impactRelayProvider = providers.providers.get('impact-relay');
+    const impactRelayRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.impact-relay.com/v1/chat/completions');
+      assert.equal(options.headers.Authorization, 'Bearer synthetic-impact-relay-key');
+      const body = JSON.parse(options.body);
+      impactRelayRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const impactRelayProbe = await providers.testProvider('impact-relay');
+    assert.equal(impactRelayProbe.ok, true, `${browser}: Impact Relay connection probe must succeed`);
+    assert.equal(impactRelayRequests.at(-1).model, 'qwen3.8-27b-free');
+    assert.equal(impactRelayRequests.at(-1).max_tokens, 48);
+    const impactRelayResult = await impactRelayProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(impactRelayRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(impactRelayRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(impactRelayResult.toolCalls, [morseToolCall]);
 
     const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {

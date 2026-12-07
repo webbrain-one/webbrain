@@ -544,11 +544,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 119 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 120 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **154 built-in providers on Chromium** and **153
+Settings → Models → LLM lists **155 built-in providers on Chromium** and **154
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -560,7 +560,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | IDs                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
-| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`                       |
+| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
@@ -913,6 +913,41 @@ the pricing page.
 This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 WorldRouter and the upstream model provider.
+
+#### Impact Relay
+
+[Impact Relay](https://impact-relay.com) is a prepaid OpenAI-compatible gateway
+for Claude, GPT, Gemini, Grok and open-weight models behind one endpoint,
+`https://api.impact-relay.com/v1`, with a Bearer key from the
+[API keys page](https://impact-relay.com/api-keys). Model IDs are plain slugs
+without a vendor prefix (`qwen3.8-27b-free`, `gemma-4-26b-free`,
+`claude-sonnet-5-5`, `gpt-6.2-sol`, `gemini-3.8-flash` and others); `GET
+https://api.impact-relay.com/v1/models` returns the live list with context
+windows and prices, and the [models page](https://impact-relay.com/models)
+shows the same. Usage is billed per token from a prepaid balance; models whose
+ID ends in `-free` cost nothing but can answer `503` when their capacity is
+used up.
+
+In WebBrain, open **Settings → Models → LLM → Impact Relay**, paste your API
+key, keep the default `qwen3.8-27b-free` model (131072 tokens of context, up to
+16384 output tokens), then click **Test Connection**. Interactive Ask streaming
+and tool calls work through the existing OpenAI-compatible path. The default
+model accepts images, so the card starts with vision on. The card keeps the
+default model's limits for every model: if you switch to a larger one, raise
+**Context window** and **Max output** to the values `/v1/models` reports for it
+(for example `1000000` and `128000` for `claude-sonnet-5-5`). Slugs that
+`/v1/models` lists without `vision` (`glm-5.4-uncensored`,
+`abliterated-model-large-v2`, `kimi-k3.1-pro-abliterated`,
+`deepseek-v4-pro-uncensored`, `beam-1-free`) never receive screenshots, even
+with the card's vision switch on. Turn **Vision** off yourself for a text-only
+slug added later. The card ships without token rates, so cost tracking uses
+WebBrain's conservative defaults until you enter the per-model rates from the
+models page.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+Impact Relay and the upstream model provider. See the
+[privacy policy](https://impact-relay.com/privacy).
 
 #### Private and Uncensored providers
 
