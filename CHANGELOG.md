@@ -7,6 +7,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [Unreleased]
 
 ### Added
+- Generative media can run on a server of your own. The **Fal** provider in Settings → Models → Generative now has an **API base URL**, prefilled with `https://queue.fal.run` and editable to any fal-style queue — an [openfal](https://openfal.org/) server on this machine, for example at `http://127.0.0.1:8008/queue`, where the API key is optional unless the server was started with one, and each model is yours to name because such a server has no default model. A server's own OpenAPI document supplies the clip lengths and resolution spellings checked before a video request. fal.ai is unchanged: its queue host remains the default, its key is still required there, and its catalog and public schema remain the sources of model constraints. Chrome and Firefox.
 - WebBrain Compass 402 recovery for moved or reinstalled browsers: the quota card now offers **Attach this browser** (the account page scoped to the current device id) beside Subscribe, and Settings > Providers shows this browser's full Compass ID with a copy button. A subscription attached to another browser profile no longer reads as a spent free allowance with no way out. Chrome and Firefox.
 
 ## [49.4.0] - 2026-12-02

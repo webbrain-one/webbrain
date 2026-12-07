@@ -4,8 +4,12 @@ export const GENERATIVE_MEDIA_SETUP_NOTE = 'Built-in media generation requires s
 export const GENERATIVE_MEDIA_TIER_NOTE = 'Built-in media generation requires Full-tier Act mode.';
 // `model` and `videoModel` are each provider's default image and video models,
 // used when the settings leave that model empty.
+// fal's queue host is the provider's default `baseUrl`: the same queue protocol
+// also runs on your own machine (an openfal server), so the settings can name
+// that server instead.
+export const FAL_QUEUE_BASE_URL = 'https://queue.fal.run';
 export const MEDIA_PROVIDERS = Object.freeze({
-  fal: { label: 'fal.ai', model: 'fal-ai/flux/schnell', videoModel: 'xai/grok-imagine-video/v1.5/lite/text-to-video', keyPlaceholder: 'FAL_KEY', docs: 'https://fal.ai/dashboard/keys' },
+  fal: { label: 'fal.ai', baseUrl: FAL_QUEUE_BASE_URL, model: 'fal-ai/flux/schnell', videoModel: 'xai/grok-imagine-video/v1.5/lite/text-to-video', keyPlaceholder: 'FAL_KEY', docs: 'https://fal.ai/dashboard/keys' },
   openrouter: { label: 'OpenRouter', model: 'google/gemini-2.5-flash-image', videoModel: 'x-ai/grok-imagine-video-1.5-lite', keyPlaceholder: 'sk-or-…', docs: 'https://openrouter.ai/docs/guides/overview/multimodal/image-generation' },
   comfyrouter: { label: 'Comfy Router', model: 'bfl/flux-2-pro', videoModel: 'xai/grok-imagine-video-1.5-lite', keyPlaceholder: 'comfyui-…', docs: 'https://docs.comfy.org/development/comfy-router/quickstart' },
   atlascloud: { label: 'Atlas Cloud', model: 'black-forest-labs/flux-3/text-to-image', videoModel: 'xai/grok-imagine-video-v1.5-lite/text-to-video', keyPlaceholder: 'apikey-…', docs: 'https://www.atlascloud.ai/docs' },
@@ -48,14 +52,41 @@ export function normalizeMediaModel(value) {
   return /^[A-Za-z0-9][A-Za-z0-9._\-/]*$/.test(model) && !model.includes('..') ? model : '';
 }
 
-export function comfyBaseUrl(value) {
-  const url = new URL(String(value || MEDIA_PROVIDERS.comfyui.baseUrl).trim());
-  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash
-    || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname.toLowerCase())) {
-    throw new Error('ComfyUI URL must use localhost, 127.0.0.1, or [::1], without credentials, query, or fragment.');
-  }
+const LOOPBACK_HOSTS = Object.freeze(['localhost', '127.0.0.1', '[::1]']);
+
+// A base URL is user-authored, and every later request stays inside it: http is
+// for a server on this machine, and `localOnly` providers never leave it.
+function checkedBaseUrl(value, fallback, { localOnly = false, label }) {
+  const url = new URL(String(value || fallback).trim());
+  const loopback = LOOPBACK_HOSTS.includes(url.hostname.toLowerCase());
+  if (!['http:', 'https:'].includes(url.protocol)) throw new Error(`${label} must use http or https.`);
+  if (!loopback && (localOnly || url.protocol === 'http:')) throw new Error(`${label} must use https, or one of localhost, 127.0.0.1 or [::1] over http.`);
+  if (url.username || url.password || url.search || url.hash) throw new Error(`${label} must not carry credentials, a query, or a fragment.`);
   return url.href.replace(/\/+$/, '');
 }
+
+export function comfyBaseUrl(value) {
+  return checkedBaseUrl(value, MEDIA_PROVIDERS.comfyui.baseUrl, { localOnly: true, label: 'ComfyUI URL' });
+}
+
+// Where fal-style requests go: fal.ai's queue host unless the settings name
+// another server that speaks the same queue protocol.
+export function falBaseUrl(config) {
+  return checkedBaseUrl(config?.baseUrl, FAL_QUEUE_BASE_URL, { label: 'fal server URL' });
+}
+
+// Whether the fal provider is fal.ai itself, whose model catalog and key are
+// fal.ai's, rather than a server the user runs.
+export function isHostedFal(config) {
+  return falBaseUrl(config) === FAL_QUEUE_BASE_URL;
+}
+
+// A fal-style server has no default model, so nothing is prefilled for one:
+// these are the openfal server's own address and models, shown as the example a
+// Settings placeholder gives when the base URL names a server of your own.
+export const FAL_SELF_HOST_EXAMPLE = Object.freeze({
+  baseUrl: 'http://127.0.0.1:8008/queue', model: 'qwen/image-2.1/text-to-image', videoModel: 'wan/v2.2/text-to-video',
+});
 
 export function parseMediaJson(value, label) {
   let parsed = value;
@@ -89,7 +120,10 @@ export function validateMediaConfig(config) {
       validateWorkflow(config?.[field], field === 'workflow' ? 'ComfyUI workflow' : 'ComfyUI video workflow');
     }
   } else {
-    if (!String(config?.apiKey || '').trim()) throw new Error('API Key is required.');
+    // A server of your own may authenticate or not: `isHostedFal` also checks
+    // its URL. fal.ai always needs its key.
+    const selfHostedFal = provider === 'fal' && !isHostedFal(config);
+    if (!selfHostedFal && !String(config?.apiKey || '').trim()) throw new Error('API Key is required.');
     // Either model may be left empty for the provider's default.
     for (const [field, label] of [['model', 'image model'], ['videoModel', 'video model']]) {
       if (!filled(config?.[field])) continue;
@@ -124,8 +158,11 @@ export function mediaSlot(config, kind) {
       workflow: own ? config[fields.workflow] : config?.[SLOT_FIELDS[video ? 'image' : 'video'].workflow],
     };
   }
+  // A server of your own has no published default model, so an empty model
+  // setting stays empty and the request says which one to fill in.
+  const defaults = provider === 'fal' && !isHostedFal(config) ? {} : MEDIA_PROVIDERS[provider] || {};
   return {
-    model: normalizeMediaModel(config?.[fields.model]) || MEDIA_PROVIDERS[provider]?.[video ? 'videoModel' : 'model'] || '',
+    model: normalizeMediaModel(config?.[fields.model]) || defaults[video ? 'videoModel' : 'model'] || '',
     parameters: config?.[fields.parameters],
   };
 }
@@ -143,7 +180,7 @@ export function imageGenAvailability({ configured = false, tier = 'full', mode =
 
 export function mediaPermissionUrl(config) {
   switch (mediaProvider(config)) {
-    case 'fal': return 'https://queue.fal.run';
+    case 'fal': return falBaseUrl(config);
     case 'openrouter': return 'https://openrouter.ai';
     case 'comfyrouter': return 'https://api.comfy.org';
     case 'atlascloud': return 'https://api.atlascloud.ai';
