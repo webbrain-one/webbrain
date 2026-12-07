@@ -17,7 +17,7 @@ REPO = HERE.parent.parent
 LANGUAGES = json.loads((REPO / "web/build/languages.json").read_text(encoding="utf-8"))
 
 SITE = "https://webbrain.one/companion"  # where the pages are published
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 RELEASES = "https://github.com/webbrain-one/webbrain/releases"
 SOURCE = "https://github.com/webbrain-one/webbrain/tree/main/webbrain-systray"
 DL = f"{RELEASES}/download/systray-v{VERSION}/WebBrain-Companion-{VERSION}-"
@@ -107,7 +107,7 @@ T = {
         "shot3_alt": "The Bonsai 2.5 27B details over the panel: running on the Apple GPU with image input on, 65,536 tokens of context, and its options.",
         "bonsai25_guide": "Bonsai 2.5 downloads and setup",
         "local_h": "Bonsai 2.5 27B, sized to your machine",
-        "local_p1": "Open Bonsai 2.5 27B in Companion and click <b>Install</b>. The 5.99 GB GGUF weights run in PrismML's build of llama.cpp with a Q8_0 vision projector. On Apple Silicon you can also choose the MLX pack. WebBrain lists the running model as <code>bonsai-2.5-27b</code>.",
+        "local_p1": "Open the local model in Companion, pick a model under <b>Model</b> and click <b>Install</b>. Bonsai 2.5 27B runs its 5.99 GB GGUF weights in PrismML's build of llama.cpp with a Q8_0 vision projector (or the MLX pack on Apple Silicon) and is listed as <code>bonsai-2.5-27b</code>. The other choice, WebBrain LingLoop 8B, downloads a Q4 or IQ3 GGUF and builds the LingLoop engine's llama.cpp server from source on install; it is listed as <code>lingloop</code>.",
         "local_p2": "Before anything downloads, it works out where the model runs and whether image input fits. The vision projector goes on the GPU when about 1 GB of GPU memory is left after the model and its context, on the CPU when only system RAM has room, and stays off otherwise. You can override the choice in the panel.",
         "table_caption": "What the companion picks on typical machines",
         "th_machine": "Machine",

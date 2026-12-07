@@ -1,6 +1,8 @@
-// Package localmodel installs and runs PrismML's Ternary Bonsai 2.5 27B on the
-// user's machine (GGUF through PrismML's llama.cpp fork, or MLX on Apple
-// Silicon) and registers it with the proxy as an OpenAI-compatible model.
+// Package localmodel installs and runs a local model on the user's machine and
+// registers it with the proxy as an OpenAI-compatible model. Two engines are
+// offered: PrismML's Ternary Bonsai 2.5 27B (GGUF through PrismML's llama.cpp
+// fork, or MLX on Apple Silicon) and WebBrain LingLoop 8B (GGUF served by the
+// LingLoop engine's own llama.cpp fork, built from its pinned source).
 package localmodel
 
 import (
@@ -18,6 +20,12 @@ type File struct {
 func hfURL(repo, rev, name string) string {
 	return fmt.Sprintf("https://huggingface.co/%s/resolve/%s/%s", repo, rev, name)
 }
+
+// Engines the companion can run locally. The default is Bonsai.
+const (
+	EngineBonsai   = "bonsai"
+	EngineLingLoop = "lingloop"
+)
 
 const (
 	ModelID       = "bonsai-2.5-27b"
@@ -168,4 +176,69 @@ func init() {
 	gguf.Rev = "683f7be2629342a50987627b40881e54761a2430"
 	gguf.Model = File{"Ternary-Bonsai-2-2B-PTQ1_0.gguf", 429183456, "36061ad406df8a4903a6db005be350c50fabfaf717f9ef0acf4b76adcd9929fa"}
 	gguf.Proj = File{"Ternary-Bonsai-2-2B-mmproj-Q8_0.gguf", 364664352, "ac9934e8d7966d0d62442c202ec8fdad99a045dea79366c1a4a246a46f5c0533"}
+}
+
+// --- LingLoop engine ---------------------------------------------------------------
+//
+// WebBrain-LingLoop-8B-A1.3B is a looped hybrid MoE served by the LingLoop
+// engine (github.com/esokullu/lingloop-engine). Its GGUF backend is a patched
+// llama.cpp that must be built from the pinned source; the published checkpoints
+// are downloaded and SHA-256 verified the same way Bonsai's are.
+
+const (
+	LingLoopModelID     = "lingloop"
+	LingLoopModelName   = "WebBrain LingLoop 8B"
+	LingLoopModelVendor = "WebBrain"
+	LingLoopModelPage   = "https://huggingface.co/webbrain-one/WebBrain-LingLoop-8B-A1.3B-GGUF"
+
+	// Quantizations the companion can download and serve.
+	QuantAuto = "auto"
+	QuantQ4   = "q4"
+	QuantIQ3  = "iq3"
+)
+
+// The published GGUF checkpoints, pinned by Hugging Face revision.
+var lingLoopGGUF = struct {
+	Repo, Rev string
+	Files     map[string]File
+}{
+	Repo: "webbrain-one/WebBrain-LingLoop-8B-A1.3B-GGUF",
+	Rev:  "d56d5d57ec98373a7db75a6a72f490e24c38e688",
+	Files: map[string]File{
+		QuantQ4:  {"WebBrain-LingLoop-8B-A1.3B-Q4_K_M-BF16Out.gguf", 5133093984, "d3a42b485764e2631a20e3ba780a453877da44cb3c412849d33ca200b740ecee"},
+		QuantIQ3: {"WebBrain-LingLoop-8B-A1.3B-IQ3_M-Mixed-BF16Out.gguf", 4344302912, "85871ec04c03be0769949d66de9b24dbc3f3b880042893c832567782d4b2c16f"},
+	},
+}
+
+// lingLoopCheckpoint resolves a quantization ("auto" prefers q4) to its pinned
+// file and the quant actually chosen.
+func lingLoopCheckpoint(quant string) (string, File, bool) {
+	if quant == "" || quant == QuantAuto {
+		quant = QuantQ4
+	}
+	f, ok := lingLoopGGUF.Files[quant]
+	return quant, f, ok
+}
+
+// The LingLoop engine source: the pinned llama.cpp fork revision, its verified
+// source archive, and the three patches the engine applies on top.
+const (
+	lingLoopEngineRev  = "c7112e86ca6d23eacfbada49de7d56129f4e7e93" // esokullu/lingloop-engine main
+	lingLoopSourceRev  = "a9cbbc9507f222b763994cb8f61ae482772b89c4" // esokullu/llama.cpp
+	lingLoopSourceSHA  = "5fe80899f1139815f88c080620799c6c26fdb4604f50a812ef68caf78052259f"
+	lingLoopSourceRepo = "esokullu/llama.cpp"
+)
+
+var lingLoopPatches = []string{"01-lingloop.patch", "02-stream-experts.patch", "03-memory.patch"}
+
+// lingLoopSourceSize is the approximate size of the pinned llama.cpp source
+// archive, used only to report download progress before headers arrive.
+const lingLoopSourceSize = 90 << 20
+
+func lingLoopSourceURL() string {
+	return "https://codeload.github.com/" + lingLoopSourceRepo + "/tar.gz/" + lingLoopSourceRev
+}
+
+func lingLoopPatchURL(name string) string {
+	return "https://raw.githubusercontent.com/esokullu/lingloop-engine/" + lingLoopEngineRev + "/patches/" + name
 }

@@ -33,7 +33,7 @@ keywords:
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
-  **You don't need an expensive API to give a browser agent eyes.** We pushed all six of Qwen's current sub-dollar vision-capable models on OpenRouter through our [100-case browser-vision benchmark](https://github.com/esokullu/webbrain/tree/main/test/vision) — same screenshots, same production six-section prompt, same strict rubric we use to evaluate WebBrain's own vision subsystem. All 600 requests completed without a single error, and the entire sweep cost **$0.53**. The dense Qwen3-VL-32B Instruct won on quality. Its MoE sibling matched it at twice the speed. And the two "thinking" variants billed four to five times the output tokens for a gain you can count on one hand.
+  **You don't need an expensive API to give a browser agent eyes.** We pushed all six of Qwen's current sub-dollar vision-capable models on OpenRouter through our [100-case browser-vision benchmark](https://github.com/webbrain-one/webbrain/tree/main/test/vision) — same screenshots, same production six-section prompt, same strict rubric we use to evaluate WebBrain's own vision subsystem. All 600 requests completed without a single error, and the entire sweep cost **$0.53**. The dense Qwen3-VL-32B Instruct won on quality. Its MoE sibling matched it at twice the speed. And the two "thinking" variants billed four to five times the output tokens for a gain you can count on one hand.
 ---
 
 ## The lineup
@@ -123,4 +123,4 @@ One for the road: on case 001 — an ordinary login screen — the *only* model 
 - **Stuck under 10B:** take the thinking variant without guilt — it's the only small model here that doesn't collapse on hard pages.
 - **Skip for vision workloads:** Qwen3.5-35B-A3B (good model, wrong tool) and both thinking variants at 30B-plus (paying more to score less).
 
-The complete harness — screenshots, expected facts, scoring code, and all six committed result directories — lives in [`test/vision`](https://github.com/esokullu/webbrain/tree/main/test/vision) on GitHub.
+The complete harness — screenshots, expected facts, scoring code, and all six committed result directories — lives in [`test/vision`](https://github.com/webbrain-one/webbrain/tree/main/test/vision) on GitHub.

@@ -569,7 +569,7 @@
 <p>The goal was not to teach a 450M model all of computer vision. It was to make it much better at this one production call.</p>
 <h2 id="the-unchanged-evaluation-gate">The unchanged evaluation gate</h2>
 <p>We froze a 100-case suite before selecting the final checkpoint. It spans authentication screens, search results, checkout, validation, modals, toast messages, loading states, consent banners, dashboards, charts, tables, email, kanban, calendars, maps, photos, multilingual OCR, occlusion, security challenges, and uncertainty calibration.</p>
-<p>The <a href="https://github.com/esokullu/webbrain/tree/main/test/vision" target="_blank" rel="noopener">suite is public on GitHub</a>. Training and validation images were checked for exact and perceptual overlap with those 100 cases. The benchmark was run only after checkpoint selection; it was not used as a training loss or early-stopping oracle.</p>
+<p>The <a href="https://github.com/webbrain-one/webbrain/tree/main/test/vision" target="_blank" rel="noopener">suite is public on GitHub</a>. Training and validation images were checked for exact and perceptual overlap with those 100 cases. The benchmark was run only after checkpoint selection; it was not used as a training loss or early-stopping oracle.</p>
 <p>That separation matters. Without it, “44/100” could simply mean that the model memorized our release test.</p>
 <h2 id="round-one-a-20k-target-16-646-accepted-examples">Round one: a 20K target, 16,646 accepted examples</h2>
 <p>The first corpus was planned as an approximately 20K browser-GUI dataset. Licensing checks, deduplication, structural validation, and label review left <strong>16,646 accepted rows</strong>:</p>

@@ -184,4 +184,4 @@ You can pair Liquid with a separate vision model, but that adds another componen
 
 Liquid's largest LFM 2.5 gets close to the established players on broad tool selection. The addition that changes our shortlist most is Bonsai: a heavily quantized version of a strong open-weight model, with the best overall planner result here and a weight footprint suited to further testing on a 16 GB GPU.
 
-Download the [four-model comparison data](/blog/lfm25-24b-vs-gemma4-qwen35-16gb-gpu/comparison.json). The [benchmark evidence directory](https://github.com/esokullu/webbrain/tree/main/test/llm/analysis/2026-11-15-16gb-frozen-comparison-bonsai2) contains the report, request hashes, archived rubric references, and reproduction commands.
+Download the [four-model comparison data](/blog/lfm25-24b-vs-gemma4-qwen35-16gb-gpu/comparison.json). The [benchmark evidence directory](https://github.com/webbrain-one/webbrain/tree/main/test/llm/analysis/2026-11-15-16gb-frozen-comparison-bonsai2) contains the report, request hashes, archived rubric references, and reproduction commands.

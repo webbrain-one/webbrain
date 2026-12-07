@@ -56,7 +56,7 @@ This follow-up adds four rows: **[WebBrain VL 2 450M](https://huggingface.co/web
 | **[LFM2.5-VL-1.6B](https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B)**, MLX | 1.6B | 12/100 | 44.4% | 0 | Partial evidence more often than complete answers |
 | **[LFM2.5-VL-450M](https://huggingface.co/LiquidAI/LFM2.5-VL-450M)**, MLX | 450M | 1/100 | 21.6% | 0 | The off-the-shelf starting point |
 
-The complete [benchmark source, screenshots, expected facts, scoring code, and committed result files are on GitHub](https://github.com/esokullu/webbrain/tree/main/test/vision).
+The complete [benchmark source, screenshots, expected facts, scoring code, and committed result files are on GitHub](https://github.com/webbrain-one/webbrain/tree/main/test/vision).
 
 We intentionally leave LFM2.5-VL-3B out of this comparison. Its run did not follow the numbered six-section output contract reliably, so including it in a compact-model leaderboard would mostly measure formatting failure rather than useful visual understanding. We discuss that result separately in the fine-tuning story.
 

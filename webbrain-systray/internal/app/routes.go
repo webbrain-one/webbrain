@@ -420,6 +420,8 @@ func (a *App) routes(e *gin.Engine) {
 	})
 	api.PATCH("/local", func(c *gin.Context) {
 		var req struct {
+			Engine    *string `json:"engine"`
+			Quant     *string `json:"quant"`
 			Format    *string `json:"format"`
 			Vision    *string `json:"vision"`
 			AutoStart *bool   `json:"auto_start"`
@@ -431,6 +433,17 @@ func (a *App) routes(e *gin.Engine) {
 		}
 		restart := false
 		_, err := a.Store.Update(func(s *settings.Settings) {
+			if req.Engine != nil && (*req.Engine == localmodel.EngineBonsai || *req.Engine == localmodel.EngineLingLoop) && *req.Engine != s.Local.Engine {
+				s.Local.Engine = *req.Engine
+				restart = true
+			}
+			if req.Quant != nil {
+				switch *req.Quant {
+				case localmodel.QuantAuto, localmodel.QuantQ4, localmodel.QuantIQ3:
+					restart = restart || s.Local.Quant != *req.Quant
+					s.Local.Quant = *req.Quant
+				}
+			}
 			if req.Format != nil && (*req.Format == "gguf" || *req.Format == "mlx") && *req.Format != s.Local.Format {
 				s.Local.Format = *req.Format
 			}

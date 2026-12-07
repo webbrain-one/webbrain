@@ -12,8 +12,10 @@ const totalLayers = 64
 
 // Plan is what the companion will run on this machine and why.
 type Plan struct {
+	Engine         string   `json:"engine"`
 	Format         string   `json:"format"`
-	Backend        string   `json:"backend"` // metal | cuda | vulkan | cpu | mlx
+	Quant          string   `json:"quant,omitempty"` // LingLoop GGUF checkpoint
+	Backend        string   `json:"backend"`         // metal | cuda | vulkan | cpu | mlx
 	BackendLabel   string   `json:"backend_label"`
 	Assets         []string `json:"-"`
 	GPULayers      int      `json:"gpu_layers"`
@@ -128,9 +130,12 @@ func vram(g *sysinfo.GPU) int64 {
 // MakePlan decides backend, context and — the user's ask — whether the
 // vision projector (mmproj) is worth loading on this machine.
 func MakePlan(info sysinfo.Info, s settings.Local, format string) Plan {
+	if s.Engine == EngineLingLoop {
+		return lingLoopPlan(info, s)
+	}
 	ram := int64(info.MemoryBytes)
 	if format == "mlx" {
-		p := Plan{Format: "mlx", Backend: "mlx", BackendLabel: "MLX on the Apple GPU", GPULayers: 99, Vision: "builtin"}
+		p := Plan{Engine: EngineBonsai, Format: "mlx", Backend: "mlx", BackendLabel: "MLX on the Apple GPU", GPULayers: 99, Vision: "builtin"}
 		p.VisionReason = "The MLX pack ships its vision tower; image input is always on."
 		p.Context = s.Context
 		if p.Context == 0 {
@@ -152,7 +157,7 @@ func MakePlan(info sysinfo.Info, s settings.Local, format string) Plan {
 	}
 
 	backend, label, assets, ngl, budget := backendFor(info)
-	p := Plan{Format: "gguf", Backend: backend, BackendLabel: label, Assets: assets, GPULayers: ngl, BudgetBytes: budget}
+	p := Plan{Engine: EngineBonsai, Format: "gguf", Backend: backend, BackendLabel: label, Assets: assets, GPULayers: ngl, BudgetBytes: budget}
 	weights := gguf.Model.Size
 	ctx := s.Context
 	auto := ctx == 0
@@ -235,6 +240,74 @@ func MakePlan(info sysinfo.Info, s settings.Local, format string) Plan {
 	}
 	if p.Vision != "off" && backend != "cuda" {
 		p.ImageMaxTokens = 1024 // Bonsai-demo caps images off CUDA for latency
+	}
+	return p
+}
+
+// lingLoopContext is the published LingLoop default; the companion never asks
+// for more than the checkpoints were trained for.
+const lingLoopContext = 32768
+
+// kvBytesPerTokenLingLoop is a loose estimate of the looped-hybrid state plus
+// the small full-attention KV the 8B model keeps per token.
+const kvBytesPerTokenLingLoop = 16 << 10
+
+// lingLoopPlan chooses the checkpoint, backend and context for the LingLoop
+// engine. IQ3 is preferred when only a small amount of memory is free; the
+// engine streams routed experts from the SSD when a card cannot hold them.
+func lingLoopPlan(info sysinfo.Info, s settings.Local) Plan {
+	backend, label, _, ngl, budget := backendFor(info)
+	ram := int64(info.MemoryBytes)
+
+	quant := s.Quant
+	if quant == "" || quant == QuantAuto {
+		quant = QuantQ4
+		small := (backend == "metal" && info.MemoryGiB() <= 12) ||
+			(ngl > 0 && info.GPU != nil && info.GPU.MemoryBytes <= 8*uint64(gib))
+		if small {
+			quant = QuantIQ3
+		}
+	}
+	_, ckpt, ok := lingLoopCheckpoint(quant)
+	if !ok {
+		quant, ckpt, _ = lingLoopCheckpoint(QuantQ4)
+	}
+
+	ctx := s.Context
+	if ctx <= 0 || ctx > lingLoopContext {
+		ctx = lingLoopContext
+	}
+	need := func(c int) int64 { return ckpt.Size + int64(c)*kvBytesPerTokenLingLoop + computeBytes + stateBytes }
+	if s.Context <= 0 {
+		for need(ctx) > budget && ctx > 2048 && ngl > 0 {
+			ctx /= 2
+		}
+	}
+
+	p := Plan{
+		Engine: EngineLingLoop, Format: "gguf", Quant: quant,
+		Backend: backend, BackendLabel: label, GPULayers: ngl,
+		Context: ctx, NeedBytes: need(ctx), BudgetBytes: budget,
+		Vision: "off", VisionReason: "LingLoop is a text-only model.",
+	}
+	switch {
+	case !ok:
+		p.Warning = "No published LingLoop checkpoint matches this machine."
+	case backend == "metal":
+		p.Fits = p.NeedBytes <= budget
+		if !p.Fits {
+			p.Warning = fmt.Sprintf("Needs about %s of GPU memory but this Mac offers %s; the engine streams experts from the SSD, which is slower.", gb(p.NeedBytes), gb(budget))
+		}
+	case ngl > 0:
+		p.Fits = p.NeedBytes <= budget
+		if !p.Fits {
+			p.Warning = fmt.Sprintf("Needs about %s of GPU memory; %s is free. The engine streams routed experts from the SSD, which is slower.", gb(p.NeedBytes), gb(budget))
+		}
+	default:
+		p.Fits = ram >= ckpt.Size+2*gib
+		if !p.Fits {
+			p.Warning = fmt.Sprintf("Needs about %s of memory; %s is available.", gb(p.NeedBytes), gb(ram*7/10))
+		}
 	}
 	return p
 }
