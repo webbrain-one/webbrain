@@ -935,10 +935,14 @@ and tool calls work through the existing OpenAI-compatible path. The default
 model accepts images, so the card starts with vision on. The card keeps the
 default model's limits for every model: if you switch to a larger one, raise
 **Context window** and **Max output** to the values `/v1/models` reports for it
-(for example `1000000` and `128000` for `claude-sonnet-5-5`), and turn
-**Vision** off for a model that `/v1/models` lists without `vision`. The card
-ships without token rates, so cost tracking uses WebBrain's conservative
-defaults until you enter the per-model rates from the models page.
+(for example `1000000` and `128000` for `claude-sonnet-5-5`). Slugs that
+`/v1/models` lists without `vision` (`glm-5.4-uncensored`,
+`abliterated-model-large-v2`, `kimi-k3.1-pro-abliterated`,
+`deepseek-v4-pro-uncensored`, `beam-1-free`) never receive screenshots, even
+with the card's vision switch on. Turn **Vision** off yourself for a text-only
+slug added later. The card ships without token rates, so cost tracking uses
+WebBrain's conservative defaults until you enter the per-model rates from the
+models page.
 
 This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to

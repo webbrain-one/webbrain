@@ -211,6 +211,28 @@ export function qwenToolOptions(config = {}, options = {}) {
 export function isOpenRouterLingVisionModel(model) {
   return /(?:^|\/)ling-3[^/]*-vl(?:[:\-].*)?$/i.test(String(model || '').trim());
 }
+// Router cards that mix image-capable and text-only slugs. These models accept
+// text upstream even when the card's vision switch is on, so image parts must
+// not be attached to them.
+const TEXT_ONLY_ROUTER_MODELS = new Map([
+  ['morse', new Set(['z-ai/glm-5.3', 'z-ai/glm-5.3-uncensored'])],
+  ['worldrouter', new Set(['deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3'])],
+  ['impact-relay', new Set([
+    'glm-5.4-uncensored',
+    'abliterated-model-large-v2',
+    'kimi-k3.1-pro-abliterated',
+    'deepseek-v4-pro-uncensored',
+    'beam-1-free',
+  ])],
+]);
+
+// The config is read instead of the resolved model getter: a card that requires
+// a model and has none throws from its `model` getter.
+export function isTextOnlyRouterModel(config = {}) {
+  const models = TEXT_ONLY_ROUTER_MODELS.get(String(config.providerName || '').toLowerCase());
+  const model = String(config.model || '').trim().toLowerCase();
+  return !!models && !!model && models.has(model);
+}
 const STRUCTURED_OUTPUT_PROVIDER_NAMES = new Set([
   'azure-openai',
   'llamacpp',

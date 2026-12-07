@@ -278,6 +278,21 @@ for (const browser of ['chrome', 'firefox']) {
         `${browser}: resolve WorldRouter vision for ${model}`);
     }
     await providers.updateProvider('worldrouter', { model: worldrouterCard.model });
+    const impactRelayTextOnly = new Set([
+      'glm-5.4-uncensored',
+      'abliterated-model-large-v2',
+      'kimi-k3.1-pro-abliterated',
+      'deepseek-v4-pro-uncensored',
+      'beam-1-free',
+    ]);
+    const impactRelayCard = providers.providers.get('impact-relay');
+    assert.equal(impactRelayCard.supportsVision, true, `${browser}: Impact Relay's default supports images`);
+    for (const model of [impactRelayCard.model, 'nemotron-3.5-super-vl-free', ...impactRelayTextOnly]) {
+      await providers.updateProvider('impact-relay', { apiKey: 'synthetic-impact-relay-key', model });
+      assert.equal(providers.providers.get('impact-relay').supportsVision, !impactRelayTextOnly.has(model),
+        `${browser}: resolve Impact Relay vision for ${model}`);
+    }
+    await providers.updateProvider('impact-relay', { model: impactRelayCard.model });
     const morseProvider = providers.providers.get('morse');
     const morseTool = {
       type: 'function',
