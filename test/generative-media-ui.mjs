@@ -77,7 +77,32 @@ try {
         await resolution.selectOption('480p');
         await page.locator('#btn-save-image-gen').click();
         await page.waitForFunction(() => testStore.imageGenModel?.videoResolution === '480p');
-        assert.deepEqual(await provider.locator('option').evaluateAll(options => options.map(option => option.value)), ['fal', 'openrouter', 'comfyrouter', 'comfyui']);
+        assert.deepEqual(await provider.locator('option').evaluateAll(options => options.map(option => option.value)), ['fal', 'openrouter', 'comfyrouter', 'atlascloud', 'comfyui']);
+        // The Fal provider comes prefilled with fal.ai's queue and can be
+        // pointed at a fal-style server of your own, which needs no key.
+        const baseUrl = page.locator('#image-gen-base-url');
+        assert.equal(await baseUrl.isVisible(), true);
+        assert.equal(await baseUrl.inputValue(), 'https://queue.fal.run', 'fal.ai is prefilled');
+        assert.equal(await page.locator('#image-gen-model').getAttribute('placeholder'), 'fal-ai/flux/schnell');
+        await baseUrl.fill('http://127.0.0.1:8008/queue');
+        assert.equal(await page.locator('#image-gen-model').getAttribute('placeholder'), 'qwen/image-2.1/text-to-image', 'placeholders follow your own server');
+        await page.locator('#image-gen-model').fill('qwen/image-2.1/text-to-image');
+        await page.locator('#image-gen-api-key').fill('');
+        await page.locator('#btn-save-image-gen').click();
+        await page.waitForFunction(() => testStore.imageGenModel?.baseUrl === 'http://127.0.0.1:8008/queue');
+        assert.equal(await page.evaluate(() => testStore.imageGenModel.apiKey), '', 'a local server can run without a key');
+        await page.reload();
+        await page.waitForFunction(() => document.querySelector('#image-gen-base-url').value === 'http://127.0.0.1:8008/queue');
+        assert.equal(await page.locator('#image-gen-model').inputValue(), 'qwen/image-2.1/text-to-image');
+        await baseUrl.fill('https://queue.fal.run');
+        await page.locator('#image-gen-model').fill('');
+        await page.locator('#btn-save-image-gen').click();
+        await page.waitForFunction(() => document.querySelector('#test-image-gen').classList.contains('fail'));
+        assert.equal(await page.evaluate(() => testStore.imageGenModel.baseUrl), 'http://127.0.0.1:8008/queue', 'fal.ai without a key is refused');
+        assert.match(await page.locator('#test-image-gen').innerText(), /API Key is required/);
+        await page.locator('#image-gen-api-key').fill('synthetic-fal-key');
+        await page.locator('#btn-save-image-gen').click();
+        await page.waitForFunction(() => testStore.imageGenModel?.baseUrl === 'https://queue.fal.run' && testStore.imageGenModel.apiKey === 'synthetic-fal-key');
         await provider.selectOption('openrouter');
         assert.equal(await page.locator('#image-gen-video-resolution-field').isVisible(), false, 'resolution is a fal.ai setting');
         assert.equal(await page.locator('#image-gen-api-key').inputValue(), '', 'keys do not cross providers');
@@ -124,7 +149,7 @@ try {
         await page.locator('#btn-clear-image-gen').click();
         await page.waitForFunction(() => testStore.imageGenModel == null);
         assert.equal(await page.locator('#image-gen-workflow').inputValue(), '');
-        for (const value of ['fal', 'openrouter', 'comfyrouter', 'comfyui']) {
+        for (const value of ['fal', 'openrouter', 'comfyrouter', 'atlascloud', 'comfyui']) {
           await provider.selectOption(value);
           assert.equal(await page.locator('#image-gen-api-key').inputValue(), '');
           if (value === 'fal') assert.equal(await page.locator('#image-gen-video-resolution').inputValue(), '480p', 'Clear returns to the default');

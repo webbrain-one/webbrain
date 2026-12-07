@@ -53,9 +53,81 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { url: 'https://evil.example', provider: 'fal' }, 'example.com', 'generate_image'), '');
     for (const baseUrl of ['https://evil.example', 'http://localhost.evil.test:8188', 'http://user:pass@localhost:8188', 'http://localhost:8188?x=1', 'file:///tmp/x']) assert.throws(() => config.comfyBaseUrl(baseUrl));
     assert.equal(config.comfyBaseUrl('http://[::1]:8188/'), 'http://[::1]:8188');
+    // The Fal provider's own server: any https host, or a loopback one over http.
+    assert.equal(config.falBaseUrl({}), 'https://queue.fal.run');
+    assert.equal(config.falBaseUrl({ baseUrl: 'http://127.0.0.1:8008/queue/' }), 'http://127.0.0.1:8008/queue');
+    assert.equal(config.falBaseUrl({ baseUrl: 'https://fal.example.test:8443/queue' }), 'https://fal.example.test:8443/queue');
+    assert.equal(config.isHostedFal({}), true);
+    assert.equal(config.isHostedFal({ baseUrl: 'http://127.0.0.1:8008/queue' }), false);
+    for (const baseUrl of ['http://fal.example.test/queue', 'https://user:pass@fal.example.test/queue', 'https://fal.example.test/queue?token=1', 'ftp://fal.example.test']) {
+      assert.throws(() => config.falBaseUrl({ baseUrl }), /fal server URL/, baseUrl);
+      assert.equal(config.isImageGenConfigured({ provider: 'fal', model: 'qwen/image-2.1/text-to-image', baseUrl }), false, baseUrl);
+    }
+    assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { _generativeMediaUrl: config.mediaPermissionUrl({ provider: 'fal', baseUrl: 'http://127.0.0.1:8008/queue' }) }, 'evil.example', 'generate_image'), '127.0.0.1');
+    assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { _generativeMediaUrl: config.mediaPermissionUrl({ provider: 'fal', baseUrl: 'https://fal.example.test/queue' }) }, 'evil.example', 'generate_image'), 'fal.example.test');
     assert.equal(config.isImageGenConfigured({ provider: 'comfyui', workflow }), true);
     assert.throws(() => config.validateMediaConfig({ provider: 'comfyui', workflow: { nodes: [] } }), /API format/);
     assert.throws(() => config.validateMediaConfig({ provider: 'comfyui', workflow: { '6': { class_type: 'CLIPTextEncode', inputs: { text: 'fixed' } } } }), /positive prompt/);
+  });
+
+  test(`${build}: the Fal provider also runs on your own fal-style server`, async () => {
+    const base = 'http://127.0.0.1:8008/queue';
+    const imageModel = 'qwen/image-2.1/text-to-image';
+    const videoModel = 'wan/v2.2/text-to-video';
+    // One document, every route: the image endpoint is listed first, so the
+    // video request must read its own operation and not this one.
+    const openapi = { openapi: '3.0.4',
+      paths: {
+        '/queue/qwen/image-2.1/text-to-image': { post: { requestBody: { content: {
+          'application/json': { schema: { $ref: '#/components/schemas/ImageInput' } } } } } },
+        '/queue/wan/v2.2/text-to-video': { post: { requestBody: { content: {
+          'application/json': { schema: { $ref: '#/components/schemas/VideoInput' } } } } } },
+      },
+      components: { schemas: {
+        ImageInput: { type: 'object', properties: { prompt: { type: 'string' }, resolution: { type: 'string', enum: ['768P'] } } },
+        VideoInput: { type: 'object', properties: {
+          prompt: { type: 'string' }, duration: { type: 'integer', enum: [5, 10] }, resolution: { type: 'string', enum: ['480P', '768P'] },
+        } },
+      } } };
+    assert.equal(config.validateMediaConfig({ provider: 'fal', baseUrl: base, model: imageModel }), 'fal', 'a server of your own needs no key');
+    assert.throws(() => config.validateMediaConfig({ provider: 'fal', model: imageModel }), /API Key is required/, 'fal.ai still does');
+    const calls = []; const bodies = [];
+    const fetchImpl = async (url, init = {}) => {
+      calls.push([init.method || 'GET', url]);
+      assert.equal(init.credentials, 'omit'); assert.equal(init.redirect, 'error');
+      assert.equal(init.headers?.Authorization, undefined, 'a server without a key gets no Authorization header');
+      if (url === 'http://127.0.0.1:8008/openapi.json') return json(openapi);
+      if (init.method === 'POST') {
+        bodies.push(JSON.parse(init.body));
+        const job = `${url}/requests/one`;
+        return json({ request_id: 'one', status_url: `${job}/status`, response_url: job, cancel_url: `${job}/cancel` });
+      }
+      if (url.endsWith('/status')) return json({ status: 'COMPLETED' });
+      return json({ images: [{ url: 'http://127.0.0.1:8008/files/one.png' }] });
+    };
+    const run = (settings, extra = {}) => media.runMediaGeneration({ prompt: 'a red apple', config: { provider: 'fal', baseUrl: base, model: imageModel, videoModel, ...settings }, pollIntervalMs: 1, fetchImpl, ...extra });
+    assert.equal((await run()).url, 'http://127.0.0.1:8008/files/one.png');
+    assert.deepEqual(calls[0], ['POST', `http://127.0.0.1:8008/queue/${imageModel}`], 'the queue base is where requests go');
+    // Its own OpenAPI document supplies the clip lengths and the resolution
+    // spelling; fal.ai's catalog is never read for it.
+    await run({ videoResolution: '480p' }, { media: 'video', video: { estimated_duration: 4 } });
+    assert.deepEqual(bodies[1], { prompt: 'a red apple', duration: 5, resolution: '480P' });
+    assert.ok(calls.some(([, url]) => url === 'http://127.0.0.1:8008/openapi.json'), 'the server publishes its own schema');
+    assert.ok(!calls.some(([, url]) => url.includes('fal.ai')), 'no fal.ai catalog for a server of your own');
+    // A route the server does not publish constrains nothing.
+    await run({ videoModel: 'unlisted/v1/text-to-video' }, { media: 'video', video: { duration: 7 } });
+    assert.deepEqual(bodies[2], { prompt: 'a red apple', duration: 7 });
+    // A server with no default model says which setting to fill.
+    await assert.rejects(media.runMediaGeneration({ prompt: 'x', config: { provider: 'fal', baseUrl: base }, pollIntervalMs: 1, fetchImpl: async () => json({}) }), /no default model/);
+    // A queued response may only point back at the configured server.
+    await assert.rejects(media.runMediaGeneration({ prompt: 'x', config: { provider: 'fal', baseUrl: base, model: imageModel }, pollIntervalMs: 1,
+      fetchImpl: async (url, init) => init.method === 'POST'
+        ? json({ request_id: 'two', status_url: 'https://evil.example/status', response_url: `http://127.0.0.1:8008/queue/${imageModel}/requests/two` })
+        : json({ status: 'COMPLETED' }) }), /missing trusted status_url\/response_url/);
+    await assert.rejects(media.runMediaGeneration({ prompt: 'x', config: { provider: 'fal', baseUrl: base, model: imageModel }, pollIntervalMs: 1,
+      fetchImpl: async (url, init) => init.method === 'POST'
+        ? json({ request_id: 'three', status_url: `http://127.0.0.1:8008/queue/${imageModel}/requests/three/status`, response_url: `http://127.0.0.1:8008/queue/${imageModel}/requests/three` })
+        : url.endsWith('/status') ? json({ status: 'COMPLETED' }) : json({ images: [{ url: 'http://evil.example/one.png' }] }) }), /no media URL/);
   });
 
   test(`${build}: image and video model settings may be left empty, and are checked when filled`, () => {
@@ -544,6 +616,9 @@ for (const build of ['chrome', 'firefox']) {
           ['fal-ai/flux/schnell', 'xai/grok-imagine-video/v1.5/lite/text-to-video']],
         ['fal', { apiKey: 'k', model: '', videoModel: 'fal-ai/veo3/fast' }, [json({})], ['https://api.fal.ai/v1/workflows?limit=1'],
           ['fal-ai/flux/schnell', 'fal-ai/veo3/fast']],
+        // A fal-style server of your own: /health answers, and no key is sent.
+        ['fal', { baseUrl: 'http://127.0.0.1:8008/queue', model: 'qwen/image-2.1/text-to-image' }, [json({ status: 'ok' })],
+          ['http://127.0.0.1:8008/health'], ['qwen/image-2.1/text-to-image', '']],
         // Both OpenRouter models are checked in their catalogs; an empty one is the default.
         ['openrouter', { apiKey: 'k', model: 'image-model' }, [json({ data: {} }), orImages, orVideos()],
           ['https://openrouter.ai/api/v1/key', 'https://openrouter.ai/api/v1/images/models', 'https://openrouter.ai/api/v1/videos/models'],

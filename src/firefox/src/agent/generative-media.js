@@ -1,6 +1,6 @@
 import { runFalGeneration, FAL_AUTH_PROBE_URL } from './fal-media.js';
 import { KEPT_VIDEO_CLIP_MS, MAX_JOINED_VIDEO_BYTES, forgetVideoClips, keepVideoClips, storeGeneratedMedia, storeGeneratedMediaBlob, takeVideoClip } from '../generated-media-store.js';
-import { IMAGE_GEN_MODEL_KEY, MEDIA_PROVIDERS, mediaProvider, mediaSlot, normalizeMediaModel, comfyBaseUrl, parseMediaJson, validateMediaConfig, bindMediaPrompt, falVideoResolution } from './media-config.js';
+import { IMAGE_GEN_MODEL_KEY, MEDIA_PROVIDERS, mediaProvider, mediaSlot, normalizeMediaModel, comfyBaseUrl, falBaseUrl, isHostedFal, parseMediaJson, validateMediaConfig, bindMediaPrompt, falVideoResolution } from './media-config.js';
 import { VideoJoinError, joinMp4Clips, mp4DurationSeconds } from './video-join.js';
 import { videoDurationTolerance } from './video-duration-contract.js';
 
@@ -546,6 +546,13 @@ async function videoBytes(response, label) {
   return decoded.bytes;
 }
 
+// Whether a finished asset comes from the local server the settings name,
+// rather than any other host. The base URL is already checked to be loopback.
+function localMediaOrigin(url, baseUrl) {
+  if (!baseUrl) return false;
+  try { return new URL(url).origin === new URL(baseUrl).origin; } catch { return false; }
+}
+
 // A finished clip as MP4 bytes to join: inline media is decoded, a hosted file
 // downloaded within the deadline. No key is sent with the download, so
 // redirects are allowed. The clip is made and paid for, so a download that
@@ -554,16 +561,16 @@ async function videoBytes(response, label) {
 async function downloadClip(url, { fetchImpl, signal, timeoutMs, label, localBaseUrl, retryMs = 1000 }) {
   let bytes = dataUrlBytes(url)?.bytes;
   if (!bytes) {
-    // Only the configured workflow's /view endpoint may use loopback HTTP.
-    // Refuse redirects so a local output cannot turn verification into a read
-    // from another host. Cloud media keeps its ordinary HTTPS URL policy.
-    const localView = localBaseUrl && url.startsWith(`${comfyBaseUrl(localBaseUrl)}/view?`);
-    if (!localView && !safeMediaUrl(url)) throw lasting(`${label} returned an unsupported media URL.`);
+    // A local server's asset may only come from that server. Refuse redirects
+    // so a local output cannot turn verification into a read from another host.
+    // Cloud media keeps its ordinary HTTPS URL policy.
+    const local = localMediaOrigin(url, localBaseUrl);
+    if (!local && !safeMediaUrl(url)) throw lasting(`${label} returned an unsupported media URL.`);
     const operation = operationSignal(signal, timeoutMs);
     try {
       for (let attempt = 1; !bytes; attempt++) {
         try {
-          const res = await fetchImpl(url, { signal: operation.signal, credentials: 'omit', ...(localView ? { redirect: 'error' } : {}) });
+          const res = await fetchImpl(url, { signal: operation.signal, credentials: 'omit', ...(local ? { redirect: 'error' } : {}) });
           if (!res.ok) throw Object.assign(new Error(`${label} clip download failed (HTTP ${res.status}).`), { status: res.status });
           bytes = new Uint8Array(await res.arrayBuffer());
         } catch (error) {
@@ -754,6 +761,28 @@ async function optionalModelSchema(url, headers, label, fetchImpl, signal, timeo
   }
 }
 
+// A fal-style server publishes every route it serves in one OpenAPI document.
+// Only the operation the request targets may supply constraints: another
+// model's endpoint, listed first, would otherwise answer for this one.
+function falServerModelDocument(openapi, model) {
+  const paths = openapi?.paths && typeof openapi.paths === 'object' ? openapi.paths : null;
+  if (!paths) return null;
+  const route = `/${normalizeMediaModel(model)}`;
+  const matched = Object.fromEntries(Object.entries(paths).filter(([path]) => {
+    const pathname = String(path).split('?')[0].replace(/\/+$/, '');
+    return pathname === route || pathname.endsWith(route);
+  }));
+  return Object.keys(matched).length ? { ...openapi, paths: matched } : null;
+}
+
+// What a model on a fal-style server you run accepts. The server publishes its
+// own OpenAPI document (an openfal server serves it at /openapi.json), read
+// without a key so a metadata failure is never an authorization failure.
+async function selfHostedFalVideoEntry(baseUrl, model, fetchImpl, signal, timeoutMs) {
+  const openapi = await optionalModelSchema(`${new URL(baseUrl).origin}/openapi.json`, {}, 'fal server model schema', fetchImpl, signal, timeoutMs);
+  return videoInputCapabilities(falServerModelDocument(openapi, model)) || {};
+}
+
 // The catalog can return an expansion_failed object instead of an OpenAPI
 // document. The model page's public Schema endpoint is a second source; it
 // never receives the API key. Both reads share the metadata lookup budget.
@@ -907,18 +936,24 @@ export async function runMediaGeneration({ prompt, config, media = null, video =
   const { model } = slot;
   const videoRun = { provider, model, text, video, signal, onProgress, confirmVideoLength, retryDelayMs };
   if (provider === 'fal') {
+    const base = falBaseUrl(config);
+    const hosted = isHostedFal(config);
+    const label = hosted ? 'fal.ai' : `fal server ${new URL(base).host}`;
+    const localBaseUrl = hosted ? undefined : base;
+    if (!model) throw new Error(`${label} has no default model. Set the ${kind === 'video' ? 'video' : 'image'} model in Providers → Generative.`);
     const job = (prompt, input, jobSignal) => runFalGeneration({ prompt, config: { ...config, model }, input, fetchImpl, signal: jobSignal, timeoutMs, pollMs });
     if (kind !== 'video') return job(text, {}, signal);
     // The model's schema says what it accepts: the length and shape a call
     // asks for, and whether it takes the saved default resolution. A plain
     // clip needs the schema only for that default, which must not stop it.
-    const lookup = () => falVideoEntry(model, config.apiKey, fetchImpl, signal, timeoutMs);
+    const lookup = () => hosted ? falVideoEntry(model, config.apiKey, fetchImpl, signal, timeoutMs)
+      : selfHostedFalVideoEntry(base, model, fetchImpl, signal, timeoutMs);
     const entry = video ? await lookup() : await lookup().catch(() => { signal?.throwIfAborted?.(); return {}; });
     return runVideo({
       ...videoRun, entry, shapeDefaults: defaultVideoShape(entry, falVideoResolution(config)),
       single: async (clip, shape) => ({ url: (await job(clip.prompt, { ...clipLength(entry, clip), ...shape }, signal)).url }),
       clip: async (clip, shape, groupSignal) => downloadClip((await job(clip.prompt, { ...clipLength(entry, clip), ...shape }, groupSignal)).url,
-        { fetchImpl, signal: groupSignal, timeoutMs, label: 'fal.ai', retryMs: pollMs }),
+        { fetchImpl, signal: groupSignal, timeoutMs, label, localBaseUrl, retryMs: pollMs }),
     });
   }
   if (provider === 'comfyrouter') {
@@ -1097,7 +1132,8 @@ export async function generateImage(args, options = {}) {
         options.signal?.throwIfAborted?.();
         const bytes = await downloadClip(hosted.url, { fetchImpl, signal: options.signal,
           timeoutMs: 15000, label: 'Generated video duration verification', retryMs: options.pollIntervalMs ?? 1000,
-          ...(provider === 'comfyui' ? { localBaseUrl: comfyBaseUrl(config.baseUrl) } : {}) });
+          ...(provider === 'comfyui' ? { localBaseUrl: comfyBaseUrl(config.baseUrl) }
+            : provider === 'fal' && !isHostedFal(config) ? { localBaseUrl: falBaseUrl(config) } : {}) });
         hosted.durationSeconds = roundSeconds(mp4DurationSeconds(bytes));
         hosted.mimeType = 'video/mp4';
       } catch {
@@ -1114,6 +1150,20 @@ export async function generateImage(args, options = {}) {
   } catch (error) { return { success: false, error: error.message, ...(error?.clipsKept ? { clipsKept: error.clipsKept } : {}) }; }
 }
 
+// A fal-style server on your own machine: /health says it is up, and its
+// OpenAPI document is the schema every video request is checked against. Either
+// one answers the question, and the key is sent only when the settings hold one.
+async function probeFalServer(baseUrl, apiKey, probe) {
+  const origin = new URL(baseUrl).origin;
+  const headers = apiKey ? { Authorization: `Key ${apiKey}` } : undefined;
+  let lastError;
+  for (const path of ['/health', '/openapi.json']) {
+    try { return await probe(`${origin}${path}`, headers); }
+    catch (error) { lastError = error; }
+  }
+  throw lastError;
+}
+
 // Free read-only probes. Model metadata confirms availability; no generation
 // is submitted. The result names the image and video models requests will use.
 export async function testImageGenProvider(fetchImpl = fetch) {
@@ -1122,7 +1172,8 @@ export async function testImageGenProvider(fetchImpl = fetch) {
   try {
     const config = await readMediaConfig();
     const provider = validateMediaConfig(config);
-    const label = MEDIA_PROVIDERS[provider].label;
+    const falBase = provider === 'fal' ? falBaseUrl(config) : '';
+    const label = falBase && !isHostedFal(config) ? `fal server ${new URL(falBase).host}` : MEDIA_PROVIDERS[provider].label;
     const probe = async (url, headers) => {
       const res = await request(url, { headers });
       if (!res.ok) throw new Error(`${label} connection failed (HTTP ${res.status}).`);
@@ -1136,7 +1187,8 @@ export async function testImageGenProvider(fetchImpl = fetch) {
     let imageModel = mediaSlot(config, 'image').model;
     let videoModel = mediaSlot(config, 'video').model;
     if (provider === 'fal') {
-      await probe(FAL_AUTH_PROBE_URL, { Authorization: `Key ${config.apiKey}` });
+      if (!isHostedFal(config)) await probeFalServer(falBase, config.apiKey, probe);
+      else await probe(FAL_AUTH_PROBE_URL, { Authorization: `Key ${config.apiKey}` });
     } else if (provider === 'openrouter') {
       const headers = { Authorization: `Bearer ${config.apiKey}` };
       await jsonResponse(await probe('https://openrouter.ai/api/v1/key', headers), 'OpenRouter key');
