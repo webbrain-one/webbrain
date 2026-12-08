@@ -151,11 +151,12 @@ function withDocsFooter(html, file, dictionaries) {
     return withSiteFooter(html, dictionaries[lang], {
       browserPath: `/${lang}/`,
       companionPath: `/companion/${lang}/`,
+      desktopPath: `/desktop/${lang}/`,
       docsPath: overview,
       faqPath: faq,
     });
   }
-  return withSiteFooter(html, dictionaries.en);
+  return withSiteFooter(html, dictionaries.en, { desktopPath: '/desktop/' });
 }
 
 async function main() {
