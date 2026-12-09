@@ -1690,6 +1690,8 @@ async function openStoreReviewPrompt() {
 }
 
 async function maybePromptStoreReviewAfterSuccess() {
+  // Safari has its own store and review flow.
+  if (globalThis.location?.protocol === 'safari-web-extension:') return;
   if (isProcessing || !storeReviewEl) return;
   await loadStoreReviewState();
   const onboardingStored = await browser.storage.local.get('onboardingComplete');
@@ -5548,13 +5550,15 @@ async function init() {
       await windowScope.handleActivated(info);
     });
 
-    browser.tabs.onDetached.addListener((tabId, detachInfo) => {
-      windowScope.handleDetached(tabId, detachInfo);
-    });
+    if (browser.tabs.onDetached && browser.tabs.onAttached) {
+      browser.tabs.onDetached.addListener((tabId, detachInfo) => {
+        windowScope.handleDetached(tabId, detachInfo);
+      });
 
-    browser.tabs.onAttached.addListener(async (tabId, attachInfo) => {
-      await windowScope.handleAttached(tabId, attachInfo);
-    });
+      browser.tabs.onAttached.addListener(async (tabId, attachInfo) => {
+        await windowScope.handleAttached(tabId, attachInfo);
+      });
+    }
 
     browser.tabs.onUpdated?.addListener?.((tabId, changeInfo) => {
       if (tabId !== currentTabId || isProcessing) return;
@@ -16722,7 +16726,11 @@ historyBtn?.addEventListener('click', async () => {
 });
 
 settingsBtn.addEventListener('click', () => {
-  browser.runtime.openOptionsPage();
+  if (browser.runtime.openOptionsPage) {
+    browser.runtime.openOptionsPage();
+  } else {
+    browser.tabs.create({ url: browser.runtime.getURL('src/ui/settings.html') });
+  }
 });
 
 function standaloneWindowBounds(display = window.screen) {

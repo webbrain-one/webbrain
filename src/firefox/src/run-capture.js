@@ -1,4 +1,5 @@
 import { filenameInConfiguredDownloadDirectory } from './download-directory.js';
+import { captureTabImage } from './agent/tab-screenshot.js';
 import { resolveSavedDownload } from './download-result.js';
 
 export const RUN_CAPTURE_START_ERROR_PREFIX = 'Run capture could not start: ';
@@ -54,9 +55,10 @@ export async function captureAndSaveRunScreenshot(api, tabId, filename) {
   if (!tab) {
     throw new Error('The run tab is no longer available.');
   }
-  // Firefox has supported arbitrary-tab capture since Firefox 59. WebBrain's
-  // declared minimum is 109 and the manifest includes the required <all_urls>.
-  const dataUrl = await api.tabs.captureTab(tabId, { format: 'png' });
+  if (!api.downloads?.download || !api.downloads?.search) {
+    throw new Error('This browser cannot save run screenshots through the Downloads API.');
+  }
+  const dataUrl = await captureTabImage(api.tabs, tabId, { format: 'png' });
   filename = await filenameInConfiguredDownloadDirectory(api, filename);
   const downloadId = await api.downloads.download({
     url: dataUrl,

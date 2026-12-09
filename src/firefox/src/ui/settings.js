@@ -4667,6 +4667,9 @@ async function sendToBackground(action, data = {}) {
 init();
 
 // Firefox-only companion controls; kept off by default for extension-only users.
+if (globalThis.location?.protocol === 'safari-web-extension:') {
+  document.getElementById('firefox-bidi-card')?.remove();
+}
 const bidiEnabled = document.getElementById('firefox-bidi-enabled');
 const bidiPort = document.getElementById('firefox-bidi-port');
 const bidiStatus = document.getElementById('firefox-bidi-status');

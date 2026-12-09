@@ -1,3 +1,4 @@
+import { fetchProviderMetadata } from './ai-endpoint-fetch.js';
 import { LlamaCppProvider } from './llamacpp.js';
 import { OpenAICompatibleProvider } from './openai.js';
 import { DeepSeekProvider } from './deepseek.js';
@@ -1378,6 +1379,7 @@ export class ProviderManager {
     const controller = new AbortController();
     const fetchJson = async (url) => {
       const response = await fetchWithTimeout(url, {
+        consentPrompt: false,
         method: 'GET',
         headers,
         timeoutMs: VISION_METADATA_TIMEOUT_MS,
@@ -1506,6 +1508,7 @@ export class ProviderManager {
     const request = (async () => {
       try {
         const res = await fetchWithTimeout(`${root}/api/show`, {
+          consentPrompt: false,
           method: 'POST',
           headers: { ...this._modelListHeaders(provider), 'Content-Type': 'application/json' },
           body: JSON.stringify({ model: identity.model }),
@@ -2088,7 +2091,7 @@ export class ProviderManager {
     if (definitionId === 'lmstudio') {
       const host = rawBaseUrl.replace(/\/v1\/?$/, '');
       try {
-        const res = await fetch(`${host}/api/v0/models`, { method: 'GET', headers });
+        const res = await fetchProviderMetadata(`${host}/api/v0/models`, { method: 'GET', headers });
         if (res.ok) {
           const payload = await res.json();
           const models = this._extractLmStudioModels(payload);
@@ -2110,7 +2113,7 @@ export class ProviderManager {
     for (const candidate of this._modelListCandidates(definitionId, rawBaseUrl)) {
       const url = definitionId === 'ollama' ? `${candidate.requestBaseUrl}/api/tags` : `${candidate.requestBaseUrl}/models`;
       try {
-        const res = await fetch(url, { method: 'GET', headers });
+        const res = await fetchProviderMetadata(url, { method: 'GET', headers });
         if (!res.ok) {
           let errBody = '';
           try { errBody = await res.text(); } catch {}
@@ -2137,7 +2140,7 @@ export class ProviderManager {
         if (detectServerIdentity && provider.config.configured !== true && definitionId === 'ods') {
           try {
             const root = candidate.configBaseUrl.replace(/\/v1$/i, '');
-            const identity = await fetchWithTimeout(`${root}/props`, { method: 'GET', headers });
+            const identity = await fetchWithTimeout(`${root}/props`, { method: 'GET', headers, consentPrompt: false });
             if (!identity.ok) return { ok: true, models: [] };
           } catch { return { ok: true, models: [] }; }
         }
@@ -2186,7 +2189,7 @@ export class ProviderManager {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 1500);
     try {
-      const response = await fetch(`${root}/`, {
+      const response = await fetchProviderMetadata(`${root}/`, {
         method: 'GET', headers, signal: controller.signal,
       });
       return response.ok && (await response.text()).trim().startsWith('Osaurus Server is running!');
@@ -2435,7 +2438,7 @@ export class ProviderManager {
         if (!data) {
           const host = root || rawBaseUrl.replace(/\/v1\/?$/, '');
           if (!host) return null;
-          const res = await fetch(`${host}/api/v0/models`, { method: 'GET', headers });
+          const res = await fetchProviderMetadata(`${host}/api/v0/models`, { method: 'GET', headers });
           if (!res.ok) return null;
           data = await res.json();
         }
@@ -2448,7 +2451,7 @@ export class ProviderManager {
       }
 
       if (definitionId === 'llamacpp' || definitionId === 'ods') {
-        const res = await fetch(`${root}/props`, { method: 'GET', headers });
+        const res = await fetchProviderMetadata(`${root}/props`, { method: 'GET', headers });
         if (!res.ok) return null;
         const contextWindow = parseLlamaCppPropsContextWindow(await res.json());
         if (contextWindow == null) return null;
@@ -2462,7 +2465,7 @@ export class ProviderManager {
         // Show-only is good enough to refresh the 16k default, but not to
         // shrink a deliberate manual override.
         try {
-          const psRes = await fetch(`${root}/api/ps`, { method: 'GET', headers });
+          const psRes = await fetchProviderMetadata(`${root}/api/ps`, { method: 'GET', headers });
           if (psRes.ok) {
             const live = parseOllamaPsContextWindow(await psRes.json(), model);
             if (live != null) return { contextWindow: live, shrinkOverride: true };
@@ -2470,7 +2473,7 @@ export class ProviderManager {
         } catch { /* fall through to /api/show */ }
 
         if (!model) return null;
-        const res = await fetch(`${root}/api/show`, {
+        const res = await fetchProviderMetadata(`${root}/api/show`, {
           method: 'POST',
           headers: { ...headers, 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: model }),
@@ -2485,7 +2488,7 @@ export class ProviderManager {
         let data = options.modelListData || null;
         if (!data) {
           const openAiBase = /\/v1$/i.test(rawBaseUrl) ? rawBaseUrl : `${root}/v1`;
-          const res = await fetch(`${openAiBase}/models`, { method: 'GET', headers });
+          const res = await fetchProviderMetadata(`${openAiBase}/models`, { method: 'GET', headers });
           if (!res.ok) return null;
           data = await res.json();
         }
@@ -2502,7 +2505,7 @@ export class ProviderManager {
         let data = options.modelListData || null;
         if (!data) {
           try {
-            const res = await fetch(`${openAiBase}/models`, { method: 'GET', headers });
+            const res = await fetchProviderMetadata(`${openAiBase}/models`, { method: 'GET', headers });
             if (res.ok) data = await res.json();
           } catch { /* try the next source */ }
         }
@@ -2511,7 +2514,7 @@ export class ProviderManager {
         // 2. A llama.cpp server behind the proxy reports the loaded model's
         // live n_ctx (`?model=` selects it on a llama-server router).
         try {
-          const res = await fetch(`${root}/props?model=${encodeURIComponent(model)}`, { method: 'GET', headers });
+          const res = await fetchProviderMetadata(`${root}/props?model=${encodeURIComponent(model)}`, { method: 'GET', headers });
           if (res.ok) {
             const live = parseLlamaCppPropsContextWindow(await res.json());
             if (live != null) return { contextWindow: live, shrinkOverride: true, reported: true, model };
@@ -2526,7 +2529,7 @@ export class ProviderManager {
 
       if (definitionId === 'localai') {
         if (!model) return null;
-        const res = await fetch(`${root}/api/models/config-json/${encodeURIComponent(model)}`, {
+        const res = await fetchProviderMetadata(`${root}/api/models/config-json/${encodeURIComponent(model)}`, {
           method: 'GET',
           headers,
         });

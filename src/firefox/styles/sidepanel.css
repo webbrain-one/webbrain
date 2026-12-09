@@ -100,6 +100,17 @@ body {
   overflow: hidden;
 }
 
+/* A toolbar popup is sized from its contents. Give it an intrinsic viewport
+   before the panel's percentage and zoom-aware dimensions are resolved. */
+html[data-toolbar-popup="true"] {
+  width: 440px;
+  height: 580px;
+}
+
+html[data-toolbar-popup="true"] .ob-browser-pin-note {
+  display: none;
+}
+
 html[data-ui-scale-ready="false"] body { visibility: hidden; }
 
 #app {

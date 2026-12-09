@@ -2,6 +2,15 @@
 // blob URL and retain it until the download completes (or fails).
 export async function saveScreenshot(dataUrl, filename, { saveAs = true, api = browser } = {}) {
   if (!/^data:image\/png;base64,/i.test(dataUrl)) throw new Error('Invalid screenshot image');
+  if (!api.downloads?.download) {
+    // Safari has no downloads API. Keep the native download in the Save
+    // button's user gesture, using only the validated screenshot image.
+    const link = document.createElement('a');
+    link.href = dataUrl;
+    link.download = filename;
+    link.click();
+    return null;
+  }
   const url = URL.createObjectURL(await (await fetch(dataUrl)).blob());
   let downloadId, timer;
   const release = () => {

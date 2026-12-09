@@ -2874,6 +2874,73 @@ test('Firefox done verifies inactive scheduled tabs before accepting completion'
   }
 });
 
+test('Safari screenshot capture discards pixels when the run tab or its document changes', async () => {
+  const { captureTabImage } = await import('../src/firefox/src/agent/tab-screenshot.js');
+  const view = { url: 'https://example.test', documentTime: 1, x: 0, y: 0, width: 800, height: 600, zoom: 1 };
+  for (const change of ['none', 'inactive', 'denied', 'switch-back', 'navigate', 'resize', 'other-window']) {
+    let listener;
+    let captures = 0;
+    const tab = { id: 11, active: change !== 'inactive', windowId: 7 };
+    const tabs = {
+      get: async () => ({ ...tab }),
+      onActivated: {
+        addListener(fn) { listener = fn; },
+        removeListener(fn) { assert.equal(listener, fn); listener = null; },
+      },
+      executeScript: async () => {
+        if (change === 'denied') throw new Error('Site access denied');
+        return [{ ...view, ...(captures && change === 'navigate' ? { documentTime: 2 } : {}),
+          ...(captures && change === 'resize' ? { width: 810 } : {}) }];
+      },
+      captureVisibleTab: async (windowId, options) => {
+        captures++;
+        assert.equal(windowId, 7);
+        assert.deepEqual(options, { format: 'png' });
+        if (change === 'switch-back' || change === 'other-window') {
+          listener({ tabId: 12, windowId: change === 'switch-back' ? 7 : 8 });
+          listener({ tabId: 11, windowId: 7 });
+        }
+        return 'data:image/png;base64,cGl4ZWxz';
+      },
+    };
+    const capture = captureTabImage(tabs, 11, { format: 'png' });
+    if (change === 'none' || change === 'other-window') {
+      assert.equal(await capture, 'data:image/png;base64,cGl4ZWxz');
+    } else {
+      await assert.rejects(capture, /selected|changed|denied/i);
+    }
+    assert.equal(captures, ['inactive', 'denied'].includes(change) ? 0 : 1);
+    assert.equal(listener, null);
+  }
+});
+
+test('Safari screenshot zoom maps scrolled Retina pixels to the requested CSS region', async () => {
+  const { captureTabImage } = await import('../src/firefox/src/agent/tab-screenshot.js');
+  const oldDocument = globalThis.document, oldDecode = globalThis.createImageBitmap;
+  let draw, closed = false;
+  const image = { width: 1600, height: 1200, close() { closed = true; } };
+  const canvas = { getContext: () => ({ drawImage: (...args) => { draw = args; } }),
+    toDataURL: mime => 'data:' + mime + ';base64,Y3JvcA==' };
+  const tabs = {
+    get: async () => ({ id: 11, active: true, windowId: 7 }),
+    onActivated: { addListener() {}, removeListener() {} },
+    executeScript: async () => [{ url: 'https://example.test', documentTime: 1,
+      width: 800, height: 600, x: 0, y: 300, zoom: 1 }],
+    captureVisibleTab: async () => 'data:image/png;base64,cGl4ZWxz',
+  };
+  try {
+    globalThis.createImageBitmap = async () => image;
+    globalThis.document = { createElement: name => { assert.equal(name, 'canvas'); return canvas; } };
+    assert.equal(await captureTabImage(tabs, 11, { format: 'jpeg', quality: 90, scale: 1.5,
+      rect: { x: 200, y: 400, width: 150, height: 100 } }), 'data:image/jpeg;base64,Y3JvcA==');
+    assert.deepEqual(draw, [image, 400, 200, 300, 200, 0, 0, 225, 150]);
+    assert.equal(closed, true);
+  } finally {
+    if (oldDocument === undefined) delete globalThis.document; else globalThis.document = oldDocument;
+    if (oldDecode === undefined) delete globalThis.createImageBitmap; else globalThis.createImageBitmap = oldDecode;
+  }
+});
+
 test('firefox auto and media screenshot helpers redact model-facing data URLs', () => {
   const source = fs.readFileSync(path.join(ROOT, 'src/firefox/src/agent/agent.js'), 'utf8');
   // Signature may include optional opts for Chrome call-site parity.
@@ -22442,7 +22509,7 @@ test('local screenshot implementations do not foreground ordinary run tabs', () 
     firefoxAgent.indexOf('async _redactScreenshotDataUrl(', firefoxAgent.indexOf('async _captureAutoScreenshot(')),
   );
   assert.doesNotMatch(firefoxAutoCapture, /captureVisibleTab/);
-  assert.match(firefoxAutoCapture, /browser\.tabs\.captureTab\(tabId,/);
+  assert.match(firefoxAutoCapture, /captureTabImage\(browser\.tabs, tabId,/);
   assert.doesNotMatch(firefoxScheduler, /active:\s*job\.source !== 'watch'/);
   assert.match(firefoxScheduler, /tabs\.create\(\{ url: job\.target\.url, active: false \}\)/);
 });
@@ -67874,7 +67941,7 @@ test('user viewport screenshots retain a capture-bound redacted model copy', asy
       globalThis[apiName] = {
         tabs: {
           get: async () => ({ id: 42, active: true, windowId: 7 }),
-          captureVisibleTab: async () => {
+          [label === 'firefox' ? 'captureTab' : 'captureVisibleTab']: async () => {
             events.push('capture');
             return 'data:image/png;base64,RAW_VIEWPORT';
           },

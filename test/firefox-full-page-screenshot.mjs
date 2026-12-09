@@ -116,6 +116,25 @@ test('disabling the connection during privacy preparation prevents screenshot di
   assert.deepEqual(sent.map(item => item.command), ['connect']);
   assert.equal(client.captures.size, 0);
 });
+test('the Safari screenshot Save button starts a native download during the click', async () => {
+  const originalDocument = globalThis.document;
+  const clicks = [];
+  globalThis.document = { createElement(name) {
+    assert.equal(name, 'a');
+    return { click() { clicks.push([this.href, this.download]); } };
+  } };
+  try {
+    const dataUrl = 'data:image/png;base64,' + pngHeader(10, 10);
+    const saved = saveScreenshot(dataUrl, 'page.png', { api: {} });
+    assert.deepEqual(clicks, [[dataUrl, 'page.png']]);
+    assert.equal(await saved, null);
+    await assert.rejects(saveScreenshot('https://example.test/image', 'page.png', { api: {} }), /Invalid/);
+    assert.equal(clicks.length, 1);
+  } finally {
+    if (originalDocument === undefined) delete globalThis.document;
+    else globalThis.document = originalDocument;
+  }
+});
 test('Firefox saving uses a live blob URL and releases it on completion', async () => {
   let listener, savedUrl;
   const api = { downloads: {

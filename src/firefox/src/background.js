@@ -1613,6 +1613,8 @@ function notifySidePanelOfContextMenuPrompt(payload) {
 function openSidebarForContextMenu(tab) {
   if (browser.sidebarAction?.open) {
     browser.sidebarAction.open().catch(() => {});
+  } else if (browser.browserAction?.openPopup) {
+    browser.browserAction.openPopup().catch(() => {});
   } else {
     browser.sidebarAction?.toggle?.().catch(() => {});
   }
@@ -2004,11 +2006,15 @@ const observeCloudflareManagedChallengeResponse = details => {
 const observeCloudflareChallengePlatformRequest = details => {
   agent.observeCloudflareChallengePlatformRequest(details).catch(() => {});
 };
-browser.webRequest?.onHeadersReceived?.addListener?.(
-  observeCloudflareManagedChallengeResponse,
-  { urls: ['<all_urls>'], types: ['main_frame'] },
-  ['responseHeaders'],
-);
+// Safari supports passive webRequest listeners but not extraInfoSpec. Header
+// observations are optional and the rest of the background must still start.
+try {
+  browser.webRequest?.onHeadersReceived?.addListener?.(
+    observeCloudflareManagedChallengeResponse,
+    { urls: ['<all_urls>'], types: ['main_frame'] },
+    ['responseHeaders'],
+  );
+} catch { /* Header observation unavailable on this browser. */ }
 browser.webRequest?.onBeforeRequest?.addListener?.(
   observeCloudflareChallengePlatformRequest,
   { urls: ['*://*/cdn-cgi/challenge-platform/*'] },
@@ -2185,7 +2191,7 @@ browser.tabs.onRemoved.addListener((tabId) => {
 // Action click: toggle sidebar (existing UX) AND ensure source tab is
 // in the WebBrain group so the colored label appears immediately.
 browser.browserAction.onClicked.addListener((tab) => {
-  browser.sidebarAction.toggle();
+  browser.sidebarAction?.toggle?.();
   // Async — sidebar toggle doesn't need to wait on grouping.
   if (tab?.id) ensureWebBrainGroup(tab).catch(() => {});
 });
@@ -2307,13 +2313,13 @@ const flashedBadgeTabs = new Set();
 const COMPLETION_NOTIFICATION_VISIBLE_MS = 12000;
 const completionNotificationFocusHandlers = new Map();
 
-browser.notifications.onClicked.addListener((notificationId) => {
+browser.notifications?.onClicked?.addListener((notificationId) => {
   const focus = completionNotificationFocusHandlers.get(notificationId);
   if (!focus) return;
   completionNotificationFocusHandlers.delete(notificationId);
   void focus();
 });
-browser.notifications.onClosed.addListener((notificationId) => {
+browser.notifications?.onClosed?.addListener((notificationId) => {
   completionNotificationFocusHandlers.delete(notificationId);
 });
 
@@ -2497,7 +2503,7 @@ async function flashTabAttention(msg) {
       await clearAttentionBadge(tabId, badgeOwner);
       return { ok: true, mode: 'stale' };
     }
-    await browser.browserAction.setBadgeBackgroundColor({
+    await browser.browserAction.setBadgeBackgroundColor?.({
       tabId,
       color: pendingInput ? '#f59e0b' : success ? '#22c55e' : '#ef4444',
     });

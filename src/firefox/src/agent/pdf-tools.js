@@ -41,7 +41,7 @@ function pdfHandlerPage(runtime) {
 }
 
 function unwrapPdfHandlerUrl(url, runtime) {
-  if (url.protocol !== 'chrome-extension:' && url.protocol !== 'moz-extension:') return url;
+  if (!['moz-extension:', 'chrome-extension:', 'safari-web-extension:'].includes(url.protocol)) return url;
   if (typeof runtime?.getURL !== 'function') return url;
   let handler;
   try {
@@ -49,7 +49,8 @@ function unwrapPdfHandlerUrl(url, runtime) {
   } catch {
     return url;
   }
-  if (url.origin !== handler.origin || url.pathname !== handler.pathname) return url;
+  // Some URL implementations return an opaque origin for extension schemes.
+  if (url.protocol !== handler.protocol || url.host !== handler.host || url.pathname !== handler.pathname) return url;
   const inner = url.searchParams.get('url');
   if (!inner) return url;
   try {

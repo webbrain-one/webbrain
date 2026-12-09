@@ -1,3 +1,5 @@
+import { fetchAIEndpoint } from './ai-endpoint-fetch.js';
+
 /**
  * fetch() wrapper with a user-configurable connection-phase timeout.
  *
@@ -67,7 +69,7 @@ export async function getRequestTimeoutMs() {
  */
 export async function fetchWithTimeout(url, options = {}) {
   await _ensureTimeoutInitialized();
-  const { timeoutMs = _cachedTimeoutMs, signal: callerSignal, ...fetchOptions } = options;
+  const { timeoutMs = _cachedTimeoutMs, signal: callerSignal, consentPrompt = true, ...fetchOptions } = options;
   const controller = new AbortController();
   let connectionTimedOut = false;
   const abortFromCaller = () => controller.abort(callerSignal?.reason);
@@ -78,7 +80,7 @@ export async function fetchWithTimeout(url, options = {}) {
     controller.abort();
   }, timeoutMs);
   try {
-    const res = await fetch(url, { ...fetchOptions, signal: controller.signal });
+    const res = await fetchAIEndpoint(url, { ...fetchOptions, signal: controller.signal }, { prompt: consentPrompt });
     clearTimeout(timeoutId);
     // Keep the caller signal linked after headers arrive so a stalled body
     // read remains cancellable by the caller's stricter deadline.
