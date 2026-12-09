@@ -32,6 +32,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | teamorouter | TeamoRouter logo mark (teamorouter.com/teamo-mark.svg) |
 | llmtr | LLMTR logo mark (llmtr.com/favicon.svg) |
 | impact-relay | Impact Relay logo mark (impact-relay.com/icons/favicon.svg; dark fill kept in both themes) |
+| straitly | Straitly logo mark (straitly.ai/straitly-mark.svg) |
 | abliteration | [Abliteration.ai official icon](https://abliteration.ai/icon.svg) |
 | aigrow | AIGROW "A" mark, white on black (aigrow.gg) |
 | onomeo | onomeo pixel mascot mark (onomeo.com) |

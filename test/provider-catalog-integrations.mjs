@@ -95,6 +95,23 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('impact-relay').endsWith('/impact-relay.svg'));
 
+  const straitly = ADDITIONAL_PROVIDER_DEFAULTS.straitly;
+  assert.equal(straitly.type, 'openai', `${browser}: Straitly must use the OpenAI-compatible adapter`);
+  assert.equal(straitly.baseUrl, 'https://api.straitly.ai/v1', `${browser}: Straitly endpoint changed`);
+  assert.equal(straitly.model, 'deepseek/deepseek-v4-1-flash-1017');
+  assert.equal(straitly.contextWindow, 1048576);
+  assert.equal(straitly.enabled, false);
+  assert.equal(straitly.apiKey, '');
+  assert.equal(straitly.supportsVision, true);
+  assert.equal(straitly.supportsTools, true);
+  assert.equal(straitly.supportsAskStreaming, true);
+  assert.equal(straitly.apiKeyUrl, 'https://straitly.ai/app/keys');
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.straitly.suggestions,
+    ['deepseek/deepseek-v4-1-flash-1017', 'claude-sonnet-5-5', 'claude-fable-5.2', 'gpt-6.1-sol', 'gemini-4-argon', 'qwen/qwen3.8-max'],
+  );
+  assert.ok(providerIconUrl('straitly').endsWith('/straitly.svg'));
+
   const llmtr = ADDITIONAL_PROVIDER_DEFAULTS.llmtr;
   assert.equal(llmtr.type, 'openai', `${browser}: LLMTR must use the OpenAI-compatible adapter`);
   assert.equal(llmtr.baseUrl, 'https://llmtr.com/v1', `${browser}: LLMTR endpoint changed`);
@@ -376,6 +393,26 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(impactRelayRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(impactRelayRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(impactRelayResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('straitly', { apiKey: 'synthetic-straitly-key' });
+    const straitlyProvider = providers.providers.get('straitly');
+    const straitlyRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.straitly.ai/v1/chat/completions');
+      assert.equal(options.headers.Authorization, 'Bearer synthetic-straitly-key');
+      const body = JSON.parse(options.body);
+      straitlyRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const straitlyProbe = await providers.testProvider('straitly');
+    assert.equal(straitlyProbe.ok, true, `${browser}: Straitly connection probe must succeed`);
+    assert.equal(straitlyRequests.at(-1).model, 'deepseek/deepseek-v4-1-flash-1017');
+    assert.equal(straitlyRequests.at(-1).max_tokens, 48);
+    const straitlyResult = await straitlyProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(straitlyRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(straitlyRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(straitlyResult.toolCalls, [morseToolCall]);
 
     const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {

@@ -77732,14 +77732,14 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     minimax-coding-plan moark modelscope morph morse nano-gpt nearai nebius nodecode nova novita-ai
     ollama-cloud onomeo opencode opencode-go openllm openuncensored opper orcarouter ovhcloud perplexity
     perplexity-agent phala poe pollinations privatemode-ai qihang-ai qiniu-ai redpill refuseless requesty routerhub runcrate scaleway silkcompute siliconflow
-    siliconflow-cn stackit standardcompute stepfun strata submodel synthetic teamorouter tencent-coding-plan
+    siliconflow-cn stackit standardcompute stepfun straitly strata submodel synthetic teamorouter tencent-coding-plan
     uncensoredai uncensoredlabs uncensoredllm unlid unquant unrestrictable unrestricted-sh
     upstage v0 venice vercel vivgrid vultr wandb worldrouter xiaomi zai-coding-plan zenmux
     zhipuai zhipuai-coding-plan
   `.trim().split(/\s+/);
   const excluded = ['github-models', 'github-copilot', 'gitlab', 'sap-ai-core'];
 
-  assert.equal(expectedIds.length, 120);
+  assert.equal(expectedIds.length, 121);
   assert.deepEqual(ProviderCatalogCh.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(ProviderCatalogFx.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(
@@ -77754,8 +77754,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 155/154 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 156 : 155;
+    // deliberately omitted from the 156/155 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 157 : 156;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,
