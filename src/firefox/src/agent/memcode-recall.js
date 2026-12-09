@@ -84,6 +84,9 @@ export function createMemcodeRecall({ storage, identity, fetcher = fetch, crypto
 
   async function connect() {
     return withLifecycle(async owner => {
+      if (!identity?.getRedirectURL || !identity?.launchWebAuthFlow) {
+        throw new Error('MemCode sign-in needs the browser identity API, which this browser does not provide.');
+      }
       const redirectUri = identity.getRedirectURL('memcode');
       if (!redirectUri?.startsWith('https://')) throw new Error('A secure browser-extension redirect is required.');
       const client = await checkedJson(await fetcher(`${ISSUER}/auth/mcp/oauth/register`, {

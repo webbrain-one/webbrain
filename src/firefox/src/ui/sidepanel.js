@@ -2,6 +2,8 @@ import { historyRecoveryMetadata } from '../chat-history-recovery.js';
 import { renderPageFeedbackNote } from './page-feedback-ui.js';
 import { appendGeneratedMedia, restoreGeneratedMedia } from './generated-media-view.js';
 import { saveScreenshot } from './screenshot-download.js';
+import { hasSafariAIConsent, isSafariWebExtension, safariResearchEnabled } from '../safari-ai-consent.js';
+import { confirmSafariRecipient } from './safari-ai-consent.js';
 /**
  * WebBrain Side Panel — Chat UI logic.
  * Default: compact history in chat plus the live label; click for status-only mode.
@@ -176,7 +178,8 @@ if (globalThis.browser?.storage?.onChanged) {
   let localModelChoices = [];
   let selectedLocalModelIndex = 0;
   let cloudReady = false;
-  let persistedHelpImprove = stored.helpImproveWebBrain !== false;
+  // Safari's research retention is an explicit opt-in, off by default.
+  let persistedHelpImprove = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain !== false;
   let helpImproveSavePromise = Promise.resolve(true);
 
   if (helpImproveCheckbox) {
@@ -10221,6 +10224,11 @@ async function sendMessage(extraChatParams = {}) {
     await releaseOwnedContextMenuClaim();
     return false;
   }
+  // Steering a running task reuses consent granted when the run started.
+  if (!isProcessing && !(await ensureSafariRunConsent())) {
+    await releaseOwnedContextMenuClaim({ reason: 'consent-declined', retryAfterMs: 1_000 });
+    return false;
+  }
   stopListening();
   let text = inputEl.value.trim();
   const submittedText = text;
@@ -14338,9 +14346,30 @@ function automaticContinuationMode() {
   return ['ask', 'act', 'dev'].includes(mode) ? { mode, ...(latest.autoRouted === 'true' ? { autoRouted: true } : {}) } : {};
 }
 
+// Safari gates every AI destination at the network boundary. Approve the
+// active provider's destination before a run so Ask and Act both start
+// without a round trip through Settings; other origins still surface the
+// consent error mid-run and are reviewable under Advanced.
+async function ensureSafariRunConsent() {
+  if (!isSafariWebExtension()) return true;
+  let recipient;
+  try {
+    const res = await sendToBackground('safari_active_recipient', {});
+    if (!res?.ok) return true; // The provider error surfaces with the run itself.
+    recipient = res.recipient;
+  } catch { return true; }
+  if (!recipient || hasSafariAIConsent(recipient.origin)) return true;
+  const allowed = await confirmSafariRecipient(recipient);
+  if (!allowed) {
+    showComposerToast(`Run not started. WebBrain needs your permission to send data to ${recipient.origin}.`, { duration: 8000 });
+  }
+  return allowed;
+}
+
 async function continueAgent(options = {}) {
   if (isStandaloneWindow) options = { ...options, mode: 'ask' };
   if (isProcessing) return false;
+  if (!(await ensureSafariRunConsent())) return false;
   const tabId = currentTabId;
   // A run WebBrain routed to Ask is routed again when continued, so it can
   // still hand itself to Act; any other run keeps its mode.

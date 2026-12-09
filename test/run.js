@@ -2941,6 +2941,34 @@ test('Safari screenshot zoom maps scrolled Retina pixels to the requested CSS re
   }
 });
 
+test('Safari consent UI is wired into the panel, background and settings', () => {
+  const panel = fs.readFileSync(path.join(ROOT, 'src/firefox/src/ui/sidepanel.js'), 'utf8');
+  const background = fs.readFileSync(path.join(ROOT, 'src/firefox/src/background.js'), 'utf8');
+  const settings = fs.readFileSync(path.join(ROOT, 'src/firefox/src/ui/settings.js'), 'utf8');
+  const settingsHtml = fs.readFileSync(path.join(ROOT, 'src/firefox/src/ui/settings.html'), 'utf8');
+  const manager = fs.readFileSync(path.join(ROOT, 'src/firefox/src/providers/manager.js'), 'utf8');
+
+  // Ask and Act runs both pre-flight the active provider's destination.
+  assert.match(panel, /async function ensureSafariRunConsent\(\)/, 'panel must define the Safari consent pre-flight');
+  assert.match(panel, /if \(!\(await ensureSafariRunConsent\(\)\)\) return false;\s*const tabId = currentTabId;/, 'continueAgent must gate on Safari consent');
+  assert.match(panel, /if \(!isProcessing && !\(await ensureSafariRunConsent\(\)\)\)/, 'sendMessage must gate on Safari consent outside steering');
+
+  // The background answers with the active provider's recipient and honors the
+  // Safari-only research opt-in without touching synced storage settings.
+  assert.match(background, /case 'safari_active_recipient':/, 'background must expose the active Safari recipient');
+  assert.match(background, /activeSafariRecipient\(providerManager\.getActive\(\)\)/, 'background must derive the recipient from the active provider');
+  assert.match(background, /if \(isSafariWebExtension\(\)\) \{\s*setSafariResearchEnabled\(msg\.enabled\);/, 'Safari research opt-in must persist through the background');
+
+  // Settings carries the review/revoke list and the Safari research copy.
+  assert.match(settingsHtml, /id="safari-ai-consent-settings"/, 'settings needs the AI data access container');
+  assert.match(settings, /installSafariConsentSettings\(/, 'settings must install the Safari consent section');
+  assert.match(settings, /configureSafariResearchCopy\(document\)/, 'settings must localize the Safari research copy');
+  assert.match(settings, /helpImproveToggle\.checked = isSafariWebExtension\(\) \? safariResearchEnabled\(\)/, 'Safari research opt-in starts off');
+
+  // Compass retention follows the Safari opt-in, never imported provider config.
+  assert.match(manager, /configs\[id\]\.helpImproveWebBrain = isSafariWebExtension\(\)\s*\?\s*safariResearchEnabled\(\)/, 'manager must gate Compass retention on Safari consent');
+});
+
 test('firefox auto and media screenshot helpers redact model-facing data URLs', () => {
   const source = fs.readFileSync(path.join(ROOT, 'src/firefox/src/agent/agent.js'), 'utf8');
   // Signature may include optional opts for Chrome call-site parity.
@@ -46303,7 +46331,7 @@ test('sidepanel onboarding makes Cloud improvement use an explicit persisted cho
 
     assert.match(html, /id="ob-help-improve"[\s\S]*?id="ob-help-improve-checkbox" aria-describedby="ob-help-improve-description" checked[\s\S]*?data-i18n="st\.display\.help_improve\.label"[\s\S]*?id="ob-help-improve-description"[\s\S]*?data-i18n-html="st\.display\.help_improve\.desc_html"/, `${label}: final onboarding step should expose the canonical Help Improve checkbox and disclosure`);
     assert.match(panel, /storage\.local\.get\(\['onboardingComplete', 'helpImproveWebBrain'\]\)/, `${label}: onboarding should hydrate completion and privacy state together`);
-    assert.match(panel, /persistedHelpImprove = stored\.helpImproveWebBrain !== false/, `${label}: onboarding should preserve the existing default-on preference`);
+    assert.match(panel, /persistedHelpImprove = (?:isSafariWebExtension\(\) \? safariResearchEnabled\(\) : )?stored\.helpImproveWebBrain !== false/, `${label}: onboarding should preserve the existing default-on preference`);
     assert.match(panel, /await sendToBackground\('set_help_improve_preference', \{ enabled: requestedValue \}\);\s*persistedHelpImprove = requestedValue;\s*if \(cloudReady && !dismissed\) showCloudReady\(\);/, `${label}: a successful privacy retry should restore the current Cloud status without reviving a dismissed wizard`);
     assert.match(background, new RegExp(`case 'set_help_improve_preference':[\\s\\S]*?typeof msg\\.enabled !== 'boolean'[\\s\\S]*?await ${runtime}\\.storage\\.local\\.get\\('helpImproveWebBrain'\\)[\\s\\S]*?await ${runtime}\\.storage\\.local\\.set\\(\\{ helpImproveWebBrain: msg\\.enabled \\}\\);[\\s\\S]*?await providerManager\\.load\\(\\);[\\s\\S]*?await ${runtime}\\.storage\\.local\\.set\\(\\{ helpImproveWebBrain: previousEnabled \\}\\)\\.catch\\(\\(\\) => \\{\\}\\)[\\s\\S]*?return \\{ ok: true, enabled: msg\\.enabled \\};`), `${label}: a failed provider reload should roll back the stored privacy preference before the write is treated as failed`);
     assert.match(panel, /catch \(error\) \{[\s\S]*?helpImproveCheckbox\.checked = persistedHelpImprove[\s\S]*?return false;/, `${label}: failed privacy persistence should restore the last saved choice`);
@@ -50161,7 +50189,7 @@ test('Help Improve WebBrain is default-on in Advanced, persisted, and reloads Co
 
     assert.match(html, /id="toggle-help-improve" checked/, `${label}: Help Improve should be on by default`);
     assert.ok(settingsPanelHtml(html, 'advanced').includes('id="toggle-help-improve"'), `${label}: Help Improve should live in Settings > Advanced`);
-    assert.match(settings, /helpImproveToggle\.checked = stored\.helpImproveWebBrain !== false/, `${label}: missing default-on storage hydration`);
+    assert.match(settings, /helpImproveToggle\.checked = (?:isSafariWebExtension\(\) \? safariResearchEnabled\(\) : )?stored\.helpImproveWebBrain !== false/, `${label}: missing default-on storage hydration`);
     assert.match(settings, new RegExp(`${runtime}\\.storage\\.local\\.set\\(\\{ helpImproveWebBrain: helpImproveToggle\\.checked \\}\\)`), `${label}: setting should persist`);
     assert.match(locale, /'st\.display\.help_improve\.label': 'Help Improve WebBrain'/, `${label}: setting label missing`);
     assert.match(locale, /On by default[^']*<u>Local-model and bring-your-own API requests are only collected by WebBrain from providers where you turn on “Share queries for research”\.<\/u>/, `${label}: setting disclosure should explain and emphasize its default and scope`);
@@ -50188,7 +50216,7 @@ test('Help Improve WebBrain is default-on in Advanced, persisted, and reloads Co
       }
     }
     assert.match(manager, /const HELP_IMPROVE_WEBBRAIN_KEY = 'helpImproveWebBrain';/, `${label}: provider manager setting key missing`);
-    assert.match(manager, /helpImproveWebBrain = data\[HELP_IMPROVE_WEBBRAIN_KEY\] !== false/, `${label}: Compass provider config should default improvement use on`);
+    assert.match(manager, /helpImproveWebBrain = (?:isSafariWebExtension\(\)\s*\?\s*safariResearchEnabled\(\)\s*:\s*)?data\[HELP_IMPROVE_WEBBRAIN_KEY\] !== false/, `${label}: Compass provider config should default improvement use on`);
     assert.match(background, /changes\.providers \|\| changes\.activeProvider \|\| changes\.helpImproveWebBrain/, `${label}: Compass provider config should reload after opt-out changes`);
   }
 });

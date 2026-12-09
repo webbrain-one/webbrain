@@ -1,4 +1,5 @@
 import { fetchProviderMetadata } from './ai-endpoint-fetch.js';
+import { isSafariWebExtension, safariResearchEnabled } from '../safari-ai-consent.js';
 import { LlamaCppProvider } from './llamacpp.js';
 import { OpenAICompatibleProvider } from './openai.js';
 import { DeepSeekProvider } from './deepseek.js';
@@ -401,7 +402,11 @@ export class ProviderManager {
     for (const id of WEBBRAIN_CLOUD_PROVIDER_IDS) {
       if (!configs[id]) continue;
       configs[id].deviceGuid = deviceGuid;
-      configs[id].helpImproveWebBrain = data[HELP_IMPROVE_WEBBRAIN_KEY] !== false;
+      // Safari keeps research retention as an explicit localStorage opt-in that
+      // synced or imported provider settings can never turn on by themselves.
+      configs[id].helpImproveWebBrain = isSafariWebExtension()
+        ? safariResearchEnabled()
+        : data[HELP_IMPROVE_WEBBRAIN_KEY] !== false;
     }
     this.activeProviderId = legacyActiveProviderId || WEBBRAIN_CLOUD_PROVIDER_ID;
     if (!configs[this.activeProviderId]) this.activeProviderId = WEBBRAIN_CLOUD_PROVIDER_ID;

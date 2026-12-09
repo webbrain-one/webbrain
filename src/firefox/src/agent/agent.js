@@ -20332,6 +20332,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   }
 
   async _saveVisibleMediaCrop(tabId, args = {}) {
+    if (!browser.downloads?.download) {
+      return { success: false, error: 'This browser cannot save the media crop through the Downloads API.' };
+    }
     const screenshot = await this._captureVisibleMediaScreenshot(tabId);
     if (!screenshot) {
       return { success: false, error: 'Could not capture the visible page for media localization.' };
@@ -46674,6 +46677,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           if (!resolved.ok) return { success: false, error: resolved.error };
           ({ base64, filename, mimeType } = resolved);
         } else if (args.downloadId != null) {
+          if (!browser.downloads?.search) {
+            return { success: false, error: 'This browser has no Downloads API, so a downloadId cannot be attached. Use the file picker or an attachmentId.' };
+          }
           const dl = await browser.downloads.search({ id: Number(args.downloadId) });
           if (!dl || !dl.length || !dl[0].url) {
             return { success: false, error: `Could not find download item with id ${args.downloadId}` };

@@ -33,6 +33,7 @@ import { createSafeSocialHost } from './safesocial/host.js';
 import { firefoxBidi } from './bidi/client.js';
 import { ProviderManager } from './providers/manager.js';
 import { Agent } from './agent/agent.js';
+import { activeSafariRecipient, isSafariWebExtension, setSafariResearchEnabled } from './safari-ai-consent.js';
 import { normalizeLeanModeSetting } from './agent/lean-mode.js';
 import { normalizeVisionModeSetting } from './agent/vision-mode.js';
 import { normalizeVisionQuality } from './agent/vision-budget.js';
@@ -4340,6 +4341,18 @@ async function handleMessage(msg, sender) {
 
     case 'set_help_improve_preference': {
       if (typeof msg.enabled !== 'boolean') throw new Error('enabled must be a boolean');
+      // Safari keeps the research opt-in in the extension origin's storage so
+      // imported or synced provider settings can never enable it silently.
+      if (isSafariWebExtension()) {
+        setSafariResearchEnabled(msg.enabled);
+        try {
+          await providerManager.load();
+        } catch (error) {
+          setSafariResearchEnabled(!msg.enabled);
+          throw error;
+        }
+        return { ok: true, enabled: msg.enabled };
+      }
       const stored = await browser.storage.local.get('helpImproveWebBrain');
       const previousEnabled = stored.helpImproveWebBrain !== false;
       await browser.storage.local.set({ helpImproveWebBrain: msg.enabled });
@@ -4397,6 +4410,17 @@ async function handleMessage(msg, sender) {
         providers: providerManager.getAll({ includeSidepanelOnly: msg.includeSidepanelOnly === true }),
         active: providerManager.activeProviderId,
       };
+    }
+
+    case 'safari_active_recipient': {
+      // ok:false (no thrown error) keeps this a quiet pre-flight probe for the
+      // panel and Settings; the run itself surfaces real provider errors.
+      if (!isSafariWebExtension()) return { ok: false };
+      try {
+        return { ok: true, recipient: activeSafariRecipient(providerManager.getActive()) };
+      } catch {
+        return { ok: false };
+      }
     }
 
     case 'get_active_prompt_tier': {

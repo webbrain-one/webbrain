@@ -81,6 +81,8 @@ import {
   selectPreferredCompanionModel,
 } from '../providers/companion-config.js';
 import { AUTO_GROUP_TABS_KEY } from '../tab-group-preference.js';
+import { isSafariWebExtension, safariResearchEnabled } from '../safari-ai-consent.js';
+import { configureSafariResearchCopy, installSafariConsentSettings } from './safari-ai-consent.js';
 
 const VISION_UI_PROVIDER_IDS = new Set(['ollama', ...AUTO_VISION_PROVIDER_IDS]);
 const EASY_CLI_PROXY_GUIDE_URL = 'https://webbrain.one/docs/easy-cli-proxy/';
@@ -643,7 +645,8 @@ async function init() {
   }
   if (selectionShortcutToggle) selectionShortcutToggle.checked = stored.selectionShortcutEnabled !== false;
   if (autoGroupTabsToggle) autoGroupTabsToggle.checked = stored[AUTO_GROUP_TABS_KEY] !== false;
-  if (helpImproveToggle) helpImproveToggle.checked = stored.helpImproveWebBrain !== false; // on by default
+  // Safari's research retention is an explicit opt-in, off by default.
+  if (helpImproveToggle) helpImproveToggle.checked = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain !== false; // on by default
   if (maxStepsRange && stepsValueLabel) {
     if (isUnlimitedMaxAgentSteps(stored.maxAgentSteps)) {
       maxStepsRange.value = MAX_AGENT_STEPS_UNLIMITED_SENTINEL;
@@ -1438,6 +1441,16 @@ autoGroupTabsToggle?.addEventListener('change', async () => {
 });
 
 helpImproveToggle?.addEventListener('change', async () => {
+  // Safari: the background owns the localStorage opt-in and reloads Compass
+  // config in one place; revert the toggle if that round trip fails.
+  if (isSafariWebExtension()) {
+    try {
+      await sendToBackground('set_help_improve_preference', { enabled: helpImproveToggle.checked });
+    } catch {
+      helpImproveToggle.checked = safariResearchEnabled();
+    }
+    return;
+  }
   await browser.storage.local.set({ helpImproveWebBrain: helpImproveToggle.checked }).catch(() => {});
 });
 
@@ -4667,8 +4680,16 @@ async function sendToBackground(action, data = {}) {
 init();
 
 // Firefox-only companion controls; kept off by default for extension-only users.
-if (globalThis.location?.protocol === 'safari-web-extension:') {
+if (isSafariWebExtension()) {
   document.getElementById('firefox-bidi-card')?.remove();
+  const consentContainer = document.getElementById('safari-ai-consent-settings');
+  if (consentContainer) {
+    installSafariConsentSettings(consentContainer, async () => {
+      const res = await sendToBackground('safari_active_recipient', {});
+      return res?.ok ? res.recipient : null;
+    });
+  }
+  configureSafariResearchCopy(document);
 }
 const bidiEnabled = document.getElementById('firefox-bidi-enabled');
 const bidiPort = document.getElementById('firefox-bidi-port');
