@@ -12,6 +12,9 @@ import { zipSync } from '../src/firefox/vendor/fflate/browser.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sourceDir = 'src/firefox';
+// App Store Connect requires the manifest name to match the product name
+// registered for this listing. Chrome and Firefox keep the plain "WebBrain".
+const safariName = 'WebBrain \u2013 AI Browser Agent';
 const safariPermissions = new Set([
   'activeTab', 'menus', 'webNavigation', 'webRequest', 'storage', 'cookies',
   'unlimitedStorage', 'tabs', 'alarms', 'clipboardWrite', 'scripting', '<all_urls>',
@@ -25,6 +28,7 @@ export function createSafariManifest(firefox) {
   const { _execute_sidebar_action, ...commands } = firefox.commands;
   return {
     ...manifest,
+    name: safariName,
     // App Store Connect flags these as unsupported manifest keys. Safari
     // never honored the Firefox/Chrome extras; page-monitor-shadow.js falls
     // back to the main-world <script> loader injected by the agent.
@@ -89,7 +93,9 @@ export function buildSafari({ rootDir = root, outDir = 'build' } = {}) {
     writeFileSync(path.join(stage, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
     if (existsSync(output)) {
       const previous = JSON.parse(readFileSync(path.join(output, 'manifest.json'), 'utf8'));
-      if (previous.name !== firefox.name || !previous.browser_specific_settings?.safari) {
+      // Accept either product name so the App Store rename can replace its own
+      // build directory, while still refusing to clobber unrelated output.
+      if (!/^WebBrain\b/.test(previous.name || '') || !previous.browser_specific_settings?.safari) {
         throw new Error(`Refusing to replace an unrelated directory at ${output}.`);
       }
       rmSync(output, { recursive: true });

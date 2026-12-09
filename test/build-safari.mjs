@@ -37,6 +37,9 @@ test('Safari toolbar, background and content scripts resolve in the packaged ext
   const manifest = JSON.parse(readFileSync(path.join(extensionDir, 'manifest.json'), 'utf8'));
   const { version } = JSON.parse(readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
   assert.equal(manifest.version, version);
+  // App Store Connect rejects a manifest whose name differs from the product name.
+  assert.equal(manifest.name, 'WebBrain \u2013 AI Browser Agent');
+  assert.equal(manifest.browser_action.default_title, 'WebBrain');
   assert.equal(manifest.browser_action.default_popup, 'src/ui/sidepanel.html');
   assert.equal(manifest.sidebar_action, undefined);
   assert.equal(manifest.commands?._execute_sidebar_action, undefined);

@@ -11,6 +11,11 @@ This changelog was generated from the repository Git history and release tags. V
 - WebBrain Compass 402 recovery for moved or reinstalled browsers: the quota card now offers **Attach this browser** (the account page scoped to the current device id) beside Subscribe, and Settings > Providers shows this browser's full Compass ID with a copy button. A subscription attached to another browser profile no longer reads as a spent free allowance with no way out. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **Impact Relay** (`https://api.impact-relay.com/v1`), a prepaid OpenAI-compatible gateway for Claude, GPT, Gemini, Grok and open-weight models. It defaults to `qwen3.8-27b-free` with 131,072 tokens of context, a 16,384 output cap and vision on. Five slugs that `GET /v1/models` lists as text-only (`glm-5.4-uncensored`, `abliterated-model-large-v2`, `kimi-k3.1-pro-abliterated`, `deepseek-v4-pro-uncensored`, `beam-1-free`) skip images even when the card is saved with vision on. Settings → Models → LLM now lists 155 built-in providers on Chromium and 154 on Firefox. Chrome and Firefox.
 
+## [49.4.2] - 2026-12-09
+
+### Changed
+- The Safari Web Extension manifest now ships the name **"WebBrain – AI Browser Agent"** to match the App Store Connect product name; Chrome and Firefox keep plain "WebBrain", and the Safari toolbar item tooltip is unchanged. Safari.
+
 ## [49.4.1] - 2026-12-09
 
 ### Added
