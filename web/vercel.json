@@ -45,6 +45,8 @@
     { "source": "/research/", "destination": "/research/index.html" },
     { "source": "/research/:slug", "destination": "/research/:slug/index.html" },
     { "source": "/research/:slug/", "destination": "/research/:slug/index.html" },
+    { "source": "/ambassadors", "destination": "/ambassadors/index.html" },
+    { "source": "/ambassadors/", "destination": "/ambassadors/index.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/", "destination": "/blog/index.html" },
     { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
