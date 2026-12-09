@@ -25,6 +25,13 @@ export function createSafariManifest(firefox) {
   const { _execute_sidebar_action, ...commands } = firefox.commands;
   return {
     ...manifest,
+    // App Store Connect flags these as unsupported manifest keys. Safari
+    // never honored the Firefox/Chrome extras; page-monitor-shadow.js falls
+    // back to the main-world <script> loader injected by the agent.
+    content_scripts: firefox.content_scripts.map(
+      ({ match_about_blank, match_origin_as_fallback, world, ...script }) => script,
+    ),
+    options_ui: { page: firefox.options_ui.page },
     permissions: firefox.permissions.filter(permission => safariPermissions.has(permission))
       .map(permission => permission === 'menus' ? 'contextMenus' : permission),
     browser_specific_settings: { safari: { strict_min_version: '16.4' } },

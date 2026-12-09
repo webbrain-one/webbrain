@@ -43,6 +43,14 @@ test('Safari toolbar, background and content scripts resolve in the packaged ext
   // WebKit reports a manifest error for more than four default keyboard shortcuts.
   assert.ok(Object.values(manifest.commands ?? {}).filter(command => command.suggested_key).length <= 4);
 
+  // App Store Connect warns about manifest keys Safari does not support.
+  for (const script of manifest.content_scripts) {
+    for (const key of ['match_about_blank', 'match_origin_as_fallback', 'world']) {
+      assert.equal(script[key], undefined, `content_scripts must not carry ${key}`);
+    }
+  }
+  assert.equal(manifest.options_ui.open_in_tab, undefined, 'options_ui must not carry open_in_tab');
+
   const entryPoints = [];
   for (const icon of Object.values(manifest.icons)) {
     assert.ok(statSync(path.join(extensionDir, icon)).isFile(), icon);
