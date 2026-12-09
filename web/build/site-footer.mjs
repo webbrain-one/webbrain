@@ -109,6 +109,7 @@ export function siteFooter(dict, {
   docsPath = '/docs/',
   faqPath = '/docs/faq/',
   blogPath = '/blog/',
+  ambassadorsPath = '/ambassadors/',
   privacyPath = '/privacy',
   languages = [],
 } = {}) {
@@ -141,6 +142,7 @@ ${websitesPath ? `        <a href="${esc(websitesPath)}">${t('nav.for_websites')
         <a href="${esc(docsPath)}">${t('nav.docs')}</a>
         <a href="${esc(faqPath)}">${t('nav.faq')}</a>
         <a href="${esc(blogPath)}">${t('nav.blog')}</a>
+        <a href="${esc(ambassadorsPath)}">${t('nav.ambassadors')}</a>
         <a href="${esc(privacyPath)}">${t('footer.link_privacy')}</a>
         <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">${t('footer.link_report_bug')}</a>
         <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">${t('footer.link_license')}</a>

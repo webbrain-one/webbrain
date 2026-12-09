@@ -5,6 +5,7 @@
  * Reads web/build/template.html (the homepage), web/build/websites-template.html,
  * web/build/desktop-template.html, web/build/faq-template.html,
  * web/build/landing-template.html + landing.json + landing.css,
+ * web/build/ambassadors-template.html,
  * and web/build/locales/*.json and writes:
  *   web/index.html                       the homepage: the browser extension
  *   web/{es,fr,tr,zh,...}/index.html     first, then WebBrain for websites
@@ -15,6 +16,7 @@
  *   web/desktop/{,es/,fr/,tr/,...}index.html   desktop product chooser
  *   web/docs/faq/index.html
  *   web/docs/{es,fr,tr,zh,...}/faq/index.html
+ *   web/ambassadors/index.html            ambassador program (English)
  *   web/privacy.html                     (footer only; the page is hand-written)
  *   web/sitemap.xml
  *   web/robots.txt
@@ -87,6 +89,9 @@ const RESEARCH_STYLES_PATH = path.join(BUILD_DIR, 'research.css');
 const LANDING_TEMPLATE_PATH = path.join(BUILD_DIR, 'landing-template.html');
 const LANDING_DATA_PATH = path.join(BUILD_DIR, 'landing.json');
 const LANDING_STYLES_PATH = path.join(BUILD_DIR, 'landing.css');
+// The ambassador program page is English-only; unlike the landing pages it
+// carries its own copy and markup, and just reuses the shared chrome.
+const AMBASSADORS_TEMPLATE_PATH = path.join(BUILD_DIR, 'ambassadors-template.html');
 const RESEARCH_INDEX_STYLES_PATH = path.join(ROOT, 'assets', 'research', 'mosaic.css');
 const SITE_ORIGIN = 'https://webbrain.one';
 const SOCIAL_IMAGE_URL = `${SITE_ORIGIN}/og-image.png`;
@@ -333,6 +338,7 @@ function browserPathFor(locale) {
 
 function pageUrlFor(page, locale) {
   if (page === 'websites') return `${SITE_ORIGIN}${WEBSITES_PATH}`;
+  if (page === 'ambassadors') return `${SITE_ORIGIN}/ambassadors/`;
   if (page === 'desktop') return desktopUrlFor(locale);
   return homeUrlFor(locale);
 }
@@ -432,8 +438,9 @@ function homeTitleSize(dict) {
 }
 
 function hreflangBlockFor(page) {
-  // The websites page is English-only, so it has no alternates to announce.
-  if (page === 'websites' || page === 'research' || page === 'landing') return '';
+  // The websites, research, landing, and ambassador pages are English-only,
+  // so they have no alternates to announce.
+  if (page === 'websites' || page === 'research' || page === 'landing' || page === 'ambassadors') return '';
   if (page === 'desktop') return buildHreflangBlock(desktopUrlFor);
   return buildHreflangBlock(homeUrlFor);
 }
@@ -792,6 +799,7 @@ async function main() {
   const landingPages = renderLandingPages(landingTemplate, landingData, landingStyles, {
     origin: SITE_ORIGIN,
   });
+  const ambassadorsTemplate = await readFile(AMBASSADORS_TEMPLATE_PATH, 'utf8');
   validateFaqRegistry();
   validateFooterLanguageOrder();
   await syncLanguageFlagAssets();
@@ -865,6 +873,12 @@ async function main() {
           outPath: path.join(ROOT, researchPathFor(research.slug).replace(/^\//, ''), 'index.html'),
         });
       }
+      // The ambassador program page is English-only.
+      pages.push({
+        page: 'ambassadors',
+        source: ambassadorsTemplate,
+        outPath: path.join(ROOT, 'ambassadors', 'index.html'),
+      });
     }
     for (const { page, source, outPath } of pages) {
       const { html, missing } = applyTemplate(source, dict, locale, page);
@@ -910,6 +924,7 @@ async function main() {
     { loc: `${SITE_ORIGIN}/privacy` },
     { loc: `${SITE_ORIGIN}/subscribe/` },
     { loc: `${SITE_ORIGIN}/blog/` },
+    { loc: `${SITE_ORIGIN}/ambassadors/` },
     { loc: `${SITE_ORIGIN}/docs/` },
     { loc: `${SITE_ORIGIN}/docs/settings/` },
     { loc: `${SITE_ORIGIN}/docs/captcha/` },
