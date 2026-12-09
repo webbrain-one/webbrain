@@ -31,6 +31,7 @@ before(async () => {
   await copyFile(new URL('./plausible.mjs', import.meta.url), path.join(sandbox, 'plausible.mjs'));
   await copyFile(new URL('./site-footer.mjs', import.meta.url), path.join(sandbox, 'site-footer.mjs'));
   await copyFile(new URL('./research.mjs', import.meta.url), path.join(sandbox, 'research.mjs'));
+  await copyFile(new URL('./landing.mjs', import.meta.url), path.join(sandbox, 'landing.mjs'));
   await copyFile(new URL('./languages.json', import.meta.url), path.join(sandbox, 'languages.json'));
   const script = 'const module = await import(' +
     JSON.stringify(pathToFileURL(path.join(sandbox, 'build.mjs')).href) +
@@ -41,7 +42,7 @@ before(async () => {
   assert.equal(result.stderr, '');
   isolatedExports = JSON.parse(result.stdout);
   assert.deepEqual(isolatedExports, exportNames);
-  assert.deepEqual((await readdir(sandbox)).sort(), ['build.mjs', 'languages.json', 'plausible.mjs', 'research.mjs', 'site-footer.mjs']);
+  assert.deepEqual((await readdir(sandbox)).sort(), ['build.mjs', 'landing.mjs', 'languages.json', 'plausible.mjs', 'research.mjs', 'site-footer.mjs']);
   builder = await import('./build.mjs');
 });
 
