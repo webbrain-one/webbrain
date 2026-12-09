@@ -219,7 +219,7 @@
       "capabilities": [
         {
           "title": "Private by construction",
-          "body": "With a local provider, page content, prompts, and history never leave the machine. There's a [privacy and data-flow doc](/docs/privacy-and-data-flow/) that maps every byte."
+          "body": "With a local provider, page content, prompts, and history never leave the machine. There's a [privacy and data-flow doc](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md) that maps every byte."
         },
         {
           "title": "Local vision too",
