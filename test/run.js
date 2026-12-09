@@ -45633,8 +45633,9 @@ test('web landing builder preserves template markers and HTML entity escaping', 
 });
 
 test('generated landing pages stay in sync with the web build template', () => {
-  // The homepage and the websites page are build artifacts of
-  // web/build/template.html and web/build/websites-template.html. Hand-editing one silently loses the edit
+  // The homepage, the websites page, and the search-intent landing pages are
+  // build artifacts of web/build/template.html, websites-template.html, and
+  // landing-template.html. Hand-editing one silently loses the edit
   // on the next `npm run build:web`, so every literal chunk of a template (the
   // text between {{...}} placeholders) must still appear, in order, in each page.
   const locales = fs
@@ -45642,10 +45643,13 @@ test('generated landing pages stay in sync with the web build template', () => {
     .filter((name) => name.endsWith('.json'))
     .map((name) => name.replace(/\.json$/, ''));
   const localized = (suffix) => locales.map((code) => (code === 'en' ? `web/${suffix}` : `web/${code}/${suffix}`));
+  const landingPages = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/landing.json'), 'utf8'))
+    .pages.map((page) => `web/${page.slug}/index.html`);
 
   for (const [templateRel, pages, minimumChunks] of [
     ['web/build/template.html', localized('index.html'), 50],
     ['web/build/websites-template.html', ['web/websites/index.html'], 10],
+    ['web/build/landing-template.html', landingPages, 10],
   ]) {
     // Keep the side of each <!-- if websites --> block the build keeps
     // (WEBSITES_LAUNCHED in web/build/site-footer.mjs).
@@ -45925,13 +45929,22 @@ test('new website routes are rewritten on Vercel and listed in the sitemap', () 
   }
   const catchAll = sources.indexOf('/(.*)');
   assert.ok(sources.indexOf('/websites/') < catchAll, 'vercel: new routes precede the catch-all');
+  // Search-intent landing pages: rewritten before the catch-all and in the sitemap.
+  const landingData = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/landing.json'), 'utf8'));
+  for (const { slug } of landingData.pages) {
+    for (const source of [`/${slug}`, `/${slug}/`]) {
+      assert.ok(sources.includes(source), `vercel: ${source} rewrite missing`);
+      assert.ok(sources.indexOf(`/${slug}/`) < catchAll, `vercel: /${slug}/ precedes the catch-all`);
+    }
+    assert.ok(sitemap.includes(`<loc>https://webbrain.one/${slug}/</loc>`), `sitemap: landing page /${slug}/ missing`);
+  }
   // The browser extension page folded back into the homepage.
   const redirects = Object.fromEntries(vercel.redirects.map((rule) => [rule.source, rule.destination]));
   assert.equal(redirects['/browser'], '/');
   assert.equal(redirects['/browser/'], '/');
   const localized = vercel.redirects.find((rule) => /^\/:locale\(.*\btr\b.*\)\/browser\/$/.test(rule.source));
   assert.ok(localized && localized.destination === '/:locale/', 'vercel: localized browser pages redirect to their homepage');
-  assert.ok(!sources.some((source) => source.includes('/browser')), 'vercel: no rewrites to the retired browser page');
+  assert.ok(!sources.some((source) => /^\/browser\/?$/.test(source)), 'vercel: no rewrites to the retired browser page');
   // The page is always served, but is listed only while launched.
   assert.equal(sitemap.includes('<loc>https://webbrain.one/websites/</loc>'), WEBSITES_LAUNCHED, 'sitemap: websites page listed exactly while launched');
   assert.ok(!sitemap.includes('/browser/'), 'sitemap: the retired browser page is not listed');
@@ -45993,11 +46006,14 @@ test('every webbrain.one page shares one footer', () => {
   assert.ok(blogPosts.length > 10 && docsPages.length > 5, 'blog posts and docs pages should be found');
 
   const reference = footerOf('web/index.html');
+  const landingPages = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/landing.json'), 'utf8'))
+    .pages.map((page) => `web/${page.slug}/index.html`);
   for (const rel of [
     'web/websites/index.html',
     'web/docs/faq/index.html',
     'web/privacy.html',
     'web/blog/index.html',
+    ...landingPages,
     ...blogPosts,
     ...docsPages,
   ]) {
@@ -46007,10 +46023,10 @@ test('every webbrain.one page shares one footer', () => {
     assert.equal(footerOf(rel), expectedFooter, `${rel}: footer differs from its homepage footer`);
   }
   assert.match(footerOf('web/tr/index.html'), /<a href="\/tr\/">/, 'localized footers link to their own homepage for the extension');
-  assert.match(reference, /<a href="\/companion\/">Desktop Companion<\/a>/, 'the footer links the desktop Companion');
+  assert.match(reference, /<a href="\/desktop\/">Desktop<\/a>/, 'the footer links the Desktop chooser');
   assert.equal(/href="\/websites\/"/.test(reference), WEBSITES_LAUNCHED, 'the footer links For websites exactly while launched');
-  assert.match(footerOf('web/tr/index.html'), /<a href="\/companion\/tr\/">Masaüstü Companion<\/a>/, 'localized footers link the Companion page in their language');
-  assert.match(footerOf('web/docs/zh/index.html'), /<a href="\/companion\/zh\/">/, 'Chinese docs link the Chinese Companion page');
+  assert.match(footerOf('web/tr/index.html'), /<a href="\/desktop\/tr\/">Masaüstü<\/a>/, 'localized footers link the Desktop page in their language');
+  assert.match(footerOf('web/docs/zh/index.html'), /<a href="\/desktop\/zh\/">/, 'Chinese docs link the Chinese Desktop page');
   assert.match(footerOf('web/docs/zh/index.html'), /href="\/docs\/zh\/faq\/"/, 'Chinese docs link to the Chinese FAQ');
   assert.match(
     fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8'),

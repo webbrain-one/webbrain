@@ -1758,7 +1758,7 @@ ${sharedHead({
 }
 
 function footerHtml() {
-  return siteFooter(ENGLISH_STRINGS);
+  return siteFooter(ENGLISH_STRINGS, { desktopPath: '/desktop/' });
 }
 
 async function writeOutput(filePath, content, dryRun) {

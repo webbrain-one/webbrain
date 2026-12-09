@@ -1,0 +1,1103 @@
+{
+  "relatedTitle": "More ways to use WebBrain",
+  "closing": {
+    "title": "Free, open-source, in your browser in under a minute",
+    "body": "WebBrain is GPL-3.0-or-later licensed, works in Chrome, Edge, and Firefox, and needs no account. Bring any model you like — including a local one.",
+    "cta": "Add to Chrome — free",
+    "github": "Star on GitHub"
+  },
+  "pages": [
+    {
+      "slug": "ai-browser-agent",
+      "intent": "AI browser agent",
+      "title": "An AI browser agent that works where you already work",
+      "metaTitle": "AI Browser Agent — Free, Open-Source for Chrome, Edge & Firefox | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for Chrome, Edge, and Firefox. It reads pages, answers questions, extracts data, and completes tasks with your approval. Works with local models (Ollama, LM Studio, llama.cpp) or any OpenAI-compatible API.",
+      "lede": "WebBrain lives in your browser's side panel. It reads the page you're on, answers questions about it, pulls structured data out of it, and carries out multi-step tasks — clicking, typing, and navigating on your behalf. Free, open-source, and yours to run on local models.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "WebBrain working across Wikipedia, a sign-up form, X, GitHub, YouTube, and Bumble — its side panel visible the whole time."
+      },
+      "steps": [
+        {
+          "title": "Install the extension",
+          "body": "Add WebBrain to Chrome, Edge, or Firefox in one click. No account, no setup wizard. Open the side panel and it's ready on whatever page you're looking at."
+        },
+        {
+          "title": "Ask or act",
+          "body": "Ask Mode reads the current page and answers without changing anything. Act Mode does the job: click, type, scroll, navigate, open tabs. Mode is chosen from what you ask — a page can never talk the agent into acting."
+        },
+        {
+          "title": "Stay in control",
+          "body": "Consequential moves — submitting forms, spending money, publishing, deleting — wait for your approval. Every run shows its steps, and you can stop at any time and see exactly what happened."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Understands any page",
+          "body": "Articles, dashboards, forms, SPAs, and PDFs — WebBrain reads the real accessibility tree, not just the HTML source, so it sees what you see."
+        },
+        {
+          "title": "Multi-step tasks",
+          "body": "One instruction becomes a run: navigate, fill, extract, compare across tabs, and report back with sources."
+        },
+        {
+          "title": "Bring any model",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter, or any OpenAI-compatible endpoint — switch anytime."
+        },
+        {
+          "title": "Open source",
+          "body": "GPL-3.0-or-later. Inspect the code, audit what leaves your machine, fork it, self-host it."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Research and compare",
+          "body": "Open several sites, read them, and get a sourced answer instead of a guess."
+        },
+        {
+          "title": "Forms and back-office chores",
+          "body": "Repeat entries, CMS updates, ticket fields — describe the job once."
+        },
+        {
+          "title": "Data on demand",
+          "body": "Tables, lists, and catalogs out of any page, ready to copy."
+        },
+        {
+          "title": "Reading assistance",
+          "body": "Summaries, translations, and questions answered from the page in front of you."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is an AI browser agent?",
+          "a": "Software that uses a language model to operate a web browser the way a person would: reading pages, clicking, typing, navigating, and reporting results. WebBrain runs as an extension inside your real browser, so it uses your logins, cookies, and bookmarks — no separate headless instance to configure."
+        },
+        {
+          "q": "How is WebBrain different from Claude in Chrome or OpenAI's agent?",
+          "a": "WebBrain is free and open-source, works in Chrome, Edge, and Firefox, and runs on the model you choose — including fully local ones. You are not locked into one vendor's cloud, and there is no subscription to use the agent."
+        },
+        {
+          "q": "Does an AI browser agent need a subscription?",
+          "a": "No. WebBrain itself costs nothing (GPL-3.0). You only pay for the model you bring — and with Ollama, LM Studio, or llama.cpp the model is free too."
+        },
+        {
+          "q": "Is it safe to let an AI control my browser?",
+          "a": "WebBrain defaults to read-only Ask Mode. Act runs are visible step-by-step and interruptible, and hard guards refuse the risky few: wrong chat recipient, deleting data, spending money, touching credentials, and publishing something you didn't ask for. The [security model](/docs/safety/) documents every check."
+        },
+        {
+          "q": "Can it work on sites that need a login?",
+          "a": "Yes — it runs inside your signed-in browser. Gmail, LinkedIn, internal dashboards, and paywalled pages all work with the session you already have."
+        }
+      ],
+      "tutorial": {
+        "title": "Set up WebBrain in minutes",
+        "href": "/docs/settings/",
+        "body": "Install, pick a model, and run your first task — with screenshots."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "intent": "Browser automation",
+      "title": "Automate Chrome with AI — no code, no Selenium",
+      "metaTitle": "Automate Chrome with AI — Free, Open-Source Browser Automation | WebBrain",
+      "metaDescription": "Automate Chrome with AI from a side panel: WebBrain clicks, types, navigates, dismisses cookie banners, and fills forms in your real, logged-in browser. No scripts, no drivers, no maintenance. Free and open-source.",
+      "lede": "Describe the job in plain English. WebBrain drives Chrome (and Edge, Brave, Vivaldi, and Firefox) through the same debugging protocol automation frameworks use — but from a side panel, with your existing logins, and nothing to write or maintain.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "Walking through profile cards and clicking Like — a multi-step Chrome job from one plain instruction."
+      },
+      "steps": [
+        {
+          "title": "Say what needs doing",
+          "body": "\"Fill this vendor form with my profile and submit it.\" One instruction in the side panel — no selectors, no test harness."
+        },
+        {
+          "title": "WebBrain drives the page",
+          "body": "It reads the page's real controls — buttons, inputs, selects, menus, dialogs — and clicks, types, and submits via Chrome's debugging protocol. Cookie banners get dismissed before it reasons about the page."
+        },
+        {
+          "title": "Approve what matters",
+          "body": "Read-only by default; submissions, payments, and publishing wait for your OK. Stop any run mid-flight, and save repeatable jobs as workflows for one-click replays."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Your real browser",
+          "body": "Logged-in sessions, extensions, bookmarks, and history — automation that starts where you left off, not a blank headless profile."
+        },
+        {
+          "title": "Forms, dialogs, uploads",
+          "body": "Native date pickers, dropdowns, confirmation dialogs, and file uploads are handled as first-class actions, not hacks."
+        },
+        {
+          "title": "Repeatable workflows",
+          "body": "Compile a successful run into a parameterized workflow and replay it later from the side panel or the [workflow editor](/workflow-editor/)."
+        },
+        {
+          "title": "Any model",
+          "body": "Run automation on a local Ollama model for free, or a frontier model for the gnarly sites."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Repetitive form entry",
+          "body": "Vendor portals, HR systems, ticket queues — enter it once, replay it forever."
+        },
+        {
+          "title": "CMS and back-office updates",
+          "body": "Site adapters for WordPress, Ghost, Drupal, Shopify and more prefer the official API when it's safe."
+        },
+        {
+          "title": "Cross-site chores",
+          "body": "Compare prices, copy details from an email into a form, fill the same thing on three tabs."
+        },
+        {
+          "title": "Coding agents, driving your browser",
+          "body": "The [MCP server](/docs/mcp/) lets Claude Code, Codex, or Cursor run jobs in your signed-in tabs."
+        }
+      ],
+      "faq": [
+        {
+          "q": "How do I automate Chrome with AI without writing code?",
+          "a": "Install the WebBrain extension and describe the task in the side panel. Unlike Playwright, Selenium, or browser-use scripts, there is nothing to write, run, or maintain: the agent reads the live page and adapts when it changes."
+        },
+        {
+          "q": "Can AI automate Chrome while I'm logged in?",
+          "a": "Yes. WebBrain runs inside your own Chrome profile, so Gmail, LinkedIn, dashboards, and intranets work with the session you already have — no headless logins, no bot-detection cat and mouse."
+        },
+        {
+          "q": "Does it handle cookie banners and popups?",
+          "a": "Consent banners (OneTrust, Cookiebot, Didomi, Quantcast) are dismissed automatically before the agent reasons about the page. Paywalls are detected and reported honestly instead of being hallucinated past."
+        },
+        {
+          "q": "Can I replay an automation later?",
+          "a": "Yes. Successful runs compile into workflows with declared parameters, then replay in Chrome or Firefox — the same definition runs in both."
+        },
+        {
+          "q": "What does it cost?",
+          "a": "WebBrain is free and open-source (GPL-3.0). Bring any model: local Ollama, LM Studio, or llama.cpp cost nothing; cloud models bill you as usual."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain MCP server",
+        "href": "/docs/mcp/",
+        "body": "Drive the same automation from Claude, ChatGPT, or any MCP client."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "intent": "Local AI browser",
+      "title": "Run an AI agent locally — pages never leave your machine",
+      "metaTitle": "Run an AI Browser Agent Locally — Private, Offline, Free | WebBrain",
+      "metaDescription": "Run a browser AI agent fully offline with Ollama, LM Studio, or llama.cpp. WebBrain keeps pages, prompts, and history on your device — no cloud, no API keys, no subscription. Even works without internet in Apocalypse Mode.",
+      "lede": "Point WebBrain at a local model and the whole agent loop — reading, planning, acting — runs on your hardware. No API keys, no per-token costs, no page content leaving the machine. It even keeps working with a downloaded Wikipedia edition when the internet doesn't.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "A local model doing real work: the panel shows \"llama.cpp (Local)\" and every tool call, with page content staying on the machine."
+      },
+      "steps": [
+        {
+          "title": "Install a local runtime",
+          "body": "Ollama, LM Studio, or llama.cpp. One command — `ollama pull gemma3:27b` — or a desktop app. The [providers guide](/docs/providers/) lists tested models and VRAM."
+        },
+        {
+          "title": "Point WebBrain at it",
+          "body": "Pick the provider in Settings and paste your loopback endpoint (`http://localhost:11434`). Nothing else changes: the same agent now runs on your GPU."
+        },
+        {
+          "title": "Work offline-first",
+          "body": "Ask, extract, and automate with everything staying on-device. Token-conscious prompts, compressed screenshots, and trimmed context make small GPUs practical."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Private by construction",
+          "body": "With a local provider, page content, prompts, and history never leave the machine. There's a [privacy and data-flow doc](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md) that maps every byte."
+        },
+        {
+          "title": "Local vision too",
+          "body": "Pair a fast text model for planning with a local vision model for screenshot reading — the dedicated vision setting works with llama.cpp and Ollama multimodal models."
+        },
+        {
+          "title": "No subscriptions",
+          "body": "Your electricity is the API bill. Unlimited runs on your own hardware."
+        },
+        {
+          "title": "Apocalypse Mode",
+          "body": "Offline Wikipedia, an Emergency Box, local chat and vision — WebBrain ready when the internet isn't. [Watch it work](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Sensitive work",
+          "body": "Health, legal, finance: documents and dashboards that must not go to a third-party API."
+        },
+        {
+          "title": "Locked-down machines",
+          "body": "Corporate or air-gapped setups where only loopback endpoints are allowed."
+        },
+        {
+          "title": "Zero marginal cost",
+          "body": "Automate all day without watching a token meter."
+        },
+        {
+          "title": "Model tinkering",
+          "body": "Swap GGUFs and quantizations freely — the agent contract stays the same."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which local models work with a browser agent?",
+          "a": "Tool-calling models that fit your hardware: Gemma 3/4, Qwen 3, Mistral, DeepSeek, and vision-capable LFM2.5-VL or Qwen-VL — anything served by Ollama, LM Studio, or llama.cpp. The [providers guide](/docs/providers/) lists tested picks by VRAM."
+        },
+        {
+          "q": "Do I need a GPU?",
+          "a": "It helps, but isn't mandatory. WebBrain is token-conscious: compact prompts, smaller tool surfaces, iteratively compressed screenshots, and context trimming make 8–12 GB GPUs — and patient CPU-only rigs — usable."
+        },
+        {
+          "q": "Ollama refuses WebBrain's requests — why?",
+          "a": "Ollama restricts browser origins by default. Set `OLLAMA_ORIGINS` to allow the extension; the [Ollama guide](/docs/ollama/) and FAQ give the exact value."
+        },
+        {
+          "q": "Can it really run with no internet?",
+          "a": "Yes. Apocalypse Mode pairs a local model, a local vision model, one offline Wikipedia edition, and the Emergency Box so knowledge and chat keep working offline."
+        },
+        {
+          "q": "What changes when I switch between local and cloud models?",
+          "a": "Only the provider. Your pages, prompts, tools, and traces stay identical, so you can run easy tasks locally and escalate hard ones to a cloud model mid-conversation."
+        }
+      ],
+      "tutorial": {
+        "title": "Providers & models",
+        "href": "/docs/providers/",
+        "body": "Which local and cloud models work, and what each one needs."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "intent": "Ollama browser agent",
+      "title": "WebBrain + Ollama: a browser agent on your local models",
+      "metaTitle": "WebBrain + Ollama — AI Browser Agent on Local Models | WebBrain",
+      "metaDescription": "Run WebBrain, a free open-source AI browser agent, on any Ollama model. Pull a model, point WebBrain at localhost:11434, and automate Chrome or Firefox with private local AI — no API keys, no cloud.",
+      "lede": "Ollama runs the model; WebBrain runs the browser. Pull any tool-calling model and WebBrain reads pages, extracts data, and automates tasks with everything staying on your machine — free, local, and yours.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "Scheduled auto-replies on X, running on llama.cpp (Local) as the panel shows. Ollama works exactly the same way."
+      },
+      "steps": [
+        {
+          "title": "Pull a model",
+          "body": "`ollama pull gemma3:27b` — or whatever fits your GPU. Tool-calling is the requirement; the [Ollama guide](/docs/ollama/) lists picks."
+        },
+        {
+          "title": "Hand it to WebBrain",
+          "body": "Choose Ollama in Settings → Providers and set the endpoint. A launch handoff from the Ollama branch can configure WebBrain for a chosen model with one terminal command — [announced on the blog](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "Browse with a local brain",
+          "body": "Ask, extract, act. Watch the panel think, check token use in `ollama stats`, and keep page content on-device."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Every Ollama model",
+          "body": "Swap models between runs — Gemma, Qwen, Mistral, DeepSeek — the agent contract is identical."
+        },
+        {
+          "title": "Vision models too",
+          "body": "Ollama's multimodal models (LFM2.5-VL, Qwen3-VL) pair with a fast text planner in the dedicated vision setting."
+        },
+        {
+          "title": "Documented origins",
+          "body": "`OLLAMA_ORIGINS` gotchas, Chrome vs Firefox differences, and tested configs — all in the [Ollama guide](/docs/ollama/)."
+        },
+        {
+          "title": "LM Studio and llama.cpp as well",
+          "body": "Same local-first story through OpenAI-compatible endpoints if you prefer another runtime."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Private research",
+          "body": "Read and compare sensitive pages with zero cloud exposure."
+        },
+        {
+          "title": "Free automation",
+          "body": "Form-filling and data runs at any volume — no metered tokens."
+        },
+        {
+          "title": "Experimentation",
+          "body": "Try each new Ollama release as your browser agent's brain in one setting change."
+        },
+        {
+          "title": "Teaching and demos",
+          "body": "A browser agent you can run, stop, and explain on a laptop GPU."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which Ollama models work best as a browser agent?",
+          "a": "Tool-calling models you can comfortably fit in VRAM: Gemma 3/4 at 12B–31B, Qwen 3 at 14B–32B, and vision-capable LFM2.5-VL for screenshot-driven runs. Start with the largest that fits smoothly and go down if it struggles."
+        },
+        {
+          "q": "Ollama rejects WebBrain's requests — how do I fix it?",
+          "a": "Ollama limits browser origins by default. Set `OLLAMA_ORIGINS` to include the extension's origin (the [guide](/docs/ollama/) and FAQ show the exact value), or serve Ollama with CORS configured for localhost."
+        },
+        {
+          "q": "Can WebBrain use vision models through Ollama?",
+          "a": "Yes. Ollama serves multimodal models; set one as the dedicated vision model and keep a fast text-only model for planning — cheaper and faster than one giant model doing both."
+        },
+        {
+          "q": "Does the Ollama agent work in Firefox?",
+          "a": "Yes. WebBrain ships Chrome and Firefox builds with the same provider support, including Ollama and local endpoints."
+        },
+        {
+          "q": "Is there any cost?",
+          "a": "WebBrain and Ollama are both free. Your GPU and electricity are the entire bill."
+        }
+      ],
+      "tutorial": {
+        "title": "Ollama guide",
+        "href": "/docs/ollama/",
+        "body": "Point WebBrain at Ollama on localhost, step by step."
+      }
+    },
+    {
+      "slug": "ai-web-research",
+      "intent": "AI web research",
+      "title": "Research websites with AI — from the sources themselves",
+      "metaTitle": "Research Websites with AI — Sourced Answers in Your Browser | WebBrain",
+      "metaDescription": "Use WebBrain as an AI research agent: open multiple sites, read the actual pages, follow links, and get answers with source URLs — in your logged-in browser, with any model, local or cloud.",
+      "lede": "Tell WebBrain what you want to find out. It opens sources, reads them like a person would, follows links across tabs, and reports what the pages actually say — with the URLs it got them from. Then challenge it, narrow it, or continue in the same conversation.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "Reading a long-form page from the side panel: read first, then a structured, sourced answer."
+      },
+      "steps": [
+        {
+          "title": "Ask a research question",
+          "body": "\"What are the top Hacker News stories claiming today, and what are their sources?\" — one sentence in the side panel."
+        },
+        {
+          "title": "The agent reads real pages",
+          "body": "It navigates, opens tabs, scrolls long articles, dismisses cookie banners, and reads the accessibility tree — not just search snippets."
+        },
+        {
+          "title": "Get sourced answers",
+          "body": "Findings come back with links to the pages they came from. The run's trace shows every step, so you can audit the research, not just the conclusion."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Multi-page, multi-tab",
+          "body": "Research escalation opens sources when the current page isn't enough, and keeps them organized per conversation."
+        },
+        {
+          "title": "Citations, not vibes",
+          "body": "Answers point at the pages they were read from; unverifiable claims are marked as such instead of invented."
+        },
+        {
+          "title": "Paywall and consent aware",
+          "body": "Consent banners dismissed automatically; paywalls detected and reported honestly — it says what it couldn't read."
+        },
+        {
+          "title": "Local or cloud",
+          "body": "Run the whole sweep on a local model for sensitive topics, or a frontier model for hard synthesis."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Due diligence",
+          "body": "Vendors, products, funding news — read the primary sources before you decide."
+        },
+        {
+          "title": "Docs and literature sweeps",
+          "body": "Skim a spec, a set of changelogs, or a stack of papers and get the parts that matter to your question."
+        },
+        {
+          "title": "News digests",
+          "body": "Turn a front page into a sourced brief in one run."
+        },
+        {
+          "title": "Fact-checking",
+          "body": "Trace a claim to the page it came from and see what that page actually said."
+        }
+      ],
+      "faq": [
+        {
+          "q": "How is AI web research different from asking a chatbot?",
+          "a": "A chatbot answers from training data. WebBrain opens the live web, reads the actual pages, and cites them — so answers reflect what's on the sites today, including pages behind your logins."
+        },
+        {
+          "q": "Can it read multiple sites in one task?",
+          "a": "Yes. Act runs navigate across tabs and domains, open linked sources, and keep findings tied to the page they came from."
+        },
+        {
+          "q": "What about paywalls and cookie banners?",
+          "a": "Consent banners are dismissed automatically before reasoning. Paywalls are detected and reported honestly — WebBrain tells you what it could and couldn't read instead of inventing the rest."
+        },
+        {
+          "q": "Does it work with my local model?",
+          "a": "Yes — Ollama, LM Studio, or llama.cpp. The reading and note-taking stay on your hardware; escalate the final synthesis to a bigger model if you want."
+        },
+        {
+          "q": "Can I trust the answer?",
+          "a": "Every claim links to its source page, and the trace shows each step taken. Inspect it, export it, or replay the run — research you can audit."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain for websites",
+        "href": "/docs/websites/",
+        "body": "The same reading engine, embedded in your own site."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "Web data extraction",
+      "title": "Extract data from any website — tables, lists, catalogs",
+      "metaTitle": "Extract Data from Any Website — AI Web Scraping Without Code | WebBrain",
+      "metaDescription": "Pull structured data out of any web page with AI: tables, lists, product catalogs, search results. No selectors, no scraper maintenance — it adapts when pages change, works in your logged-in browser, and runs on local models.",
+      "lede": "Ask for the data, get the data. WebBrain reads pages down to the accessibility tree, finds tables, lists, and repeated items, and returns them structured — ready to copy into a sheet. No selectors to write, no scraper to babysit.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Reading dashboard metrics and creating a product in Stripe — structured data in, verified result out."
+      },
+      "steps": [
+        {
+          "title": "Name the data you want",
+          "body": "\"Extract every product name, price, and stock state from this page.\" Plain language, not CSS selectors or XPath."
+        },
+        {
+          "title": "It reads the real structure",
+          "body": "Tables, cards, definition lists, even JS-heavy SPAs — WebBrain works from the page's accessibility tree, so redesigns don't break your extraction."
+        },
+        {
+          "title": "Take it with you",
+          "body": "Results arrive as clean tables you can copy. Repeat the job on updated pages by saving the run as a parameterized workflow."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "No selectors to maintain",
+          "body": "Describe the data, not its DOM path. When the site changes, the agent adapts the way a person would."
+        },
+        {
+          "title": "Handles dynamic pages",
+          "body": "Scrolls to trigger lazy loading, waits for tables to populate, and paginates when you ask."
+        },
+        {
+          "title": "Structured when you need it",
+          "body": "Driven from scripts via MCP or Cloud, extraction runs validate against a JSON schema — typed results, not prose."
+        },
+        {
+          "title": "Logged-in data",
+          "body": "Dashboards, order histories, and internal tools: it extracts what your session can see."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Product and price catalogs",
+          "body": "Names, prices, availability — out of any store page."
+        },
+        {
+          "title": "Search results and directories",
+          "body": "Turn a list of results into a list of data."
+        },
+        {
+          "title": "Tables in articles and reports",
+          "body": "Grab the numbers without re-typing them."
+        },
+        {
+          "title": "PDFs and documents",
+          "body": "Tables inside PDFs and long documents get read with progress, not guessed."
+        }
+      ],
+      "faq": [
+        {
+          "q": "How is AI data extraction different from a web scraper?",
+          "a": "A scraper breaks when the page changes. WebBrain reads what's actually rendered — the accessibility tree — so it adapts to redesigns, and you describe the data in plain language instead of writing selectors."
+        },
+        {
+          "q": "Can it extract from JavaScript-heavy sites?",
+          "a": "Yes. It runs inside a real browser, so SPAs render fully before reading. It scrolls to trigger lazy-loaded content and waits for tables to populate."
+        },
+        {
+          "q": "Does it respect the site's rules?",
+          "a": "You drive: WebBrain automates your own browsing, not a proxy farm. If a site shows a paywall or a captcha, it tells you instead of pretending to have read it."
+        },
+        {
+          "q": "Can I export the extracted data?",
+          "a": "Copy results straight from the side panel, or run WebBrain from scripts (MCP or Cloud) with an output schema for validated JSON you can pipe anywhere."
+        },
+        {
+          "q": "Does it work with local models?",
+          "a": "Extraction is one of the best fits for small local models: short prompts, token-conscious reads, and no page content leaving your machine."
+        }
+      ],
+      "tutorial": {
+        "title": "Export & workflow formats",
+        "href": "/docs/formats/",
+        "body": "Structured rows you can copy, export, or replay as a saved workflow."
+      }
+    },
+    {
+      "slug": "ai-page-summarizer",
+      "intent": "AI page summarizer",
+      "title": "Summarize any webpage — articles, reports, PDFs",
+      "metaTitle": "Summarize Any Webpage with AI — Free, Open-Source | WebBrain",
+      "metaDescription": "One click in your browser's side panel: summarize any webpage, article, report, or PDF with AI. Read-only Ask Mode, long-document support, multilingual answers, and local-model support. Free and open-source.",
+      "lede": "Open a page and ask \"summarize this.\" WebBrain reads the whole document — scrolling, expanding, following the structure — and answers in your language. Read-only Ask Mode means nothing on the page changes while it reads.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "Summarizing a long Wikipedia article into five to eight bullets — the panel shows every read and step."
+      },
+      "steps": [
+        {
+          "title": "Open the page",
+          "body": "An article, a report, a long read, a PDF, even a dashboard — whatever you don't have time to read."
+        },
+        {
+          "title": "Ask",
+          "body": "\"Summarize this in five bullets.\" Ask Mode is read-only: it answers from the page without clicking, submitting, or changing anything."
+        },
+        {
+          "title": "Go deeper",
+          "body": "Follow up in the same conversation: \"What does it say about pricing?\" \"Compare with the other tab.\" Context carries across turns."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Long documents",
+          "body": "Continuation reads pull the rest of a long page in passes, and history trimming keeps it inside the model's window — even small local models."
+        },
+        {
+          "title": "PDFs too",
+          "body": "Open a PDF in the browser and ask the same question; document reading reports progress as it goes."
+        },
+        {
+          "title": "Multilingual",
+          "body": "The interface ships in 22 languages, and answers come back in yours — including summaries of foreign-language pages."
+        },
+        {
+          "title": "Paywall aware",
+          "body": "If a paywall hides the text, it says so honestly instead of summarizing the teaser."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Long reads and newsletters",
+          "body": "Decide what deserves your attention — and get the gist of what doesn't."
+        },
+        {
+          "title": "Papers and reports",
+          "body": "Methodology, findings, and caveats in bullets, from the actual document."
+        },
+        {
+          "title": "Terms, policies, contracts",
+          "body": "Find what the page commits you to."
+        },
+        {
+          "title": "Threads and comment sections",
+          "body": "Summarize the discussion, not just the post."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can it summarize PDFs?",
+          "a": "Yes — open a PDF in the browser and ask. WebBrain reads the document with visible progress and can answer questions about specific sections."
+        },
+        {
+          "q": "What about very long articles?",
+          "a": "Smart context management reads in passes: continuation reads pull the rest of the page, and token-conscious trimming keeps the conversation inside the model's window."
+        },
+        {
+          "q": "Does it work on paywalled pages?",
+          "a": "If you can see it, WebBrain can read it — it uses your logged-in browser. When a paywall blocks the text, it reports that honestly."
+        },
+        {
+          "q": "Will summarizing change the page?",
+          "a": "No. Ask Mode is read-only by default: it clicks nothing, submits nothing, and modifies nothing. It can dismiss a cookie banner to see the page, and says so."
+        },
+        {
+          "q": "Which model should I use?",
+          "a": "Any. Summarization is light enough for small local models via Ollama or LM Studio; reach for a cloud model when you need synthesis across several pages."
+        }
+      ],
+      "tutorial": {
+        "title": "How page reading works",
+        "href": "/docs/faq/",
+        "body": "Ask Mode, the accessibility tree, and page context, explained."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "intent": "Open-source browser automation",
+      "title": "Open-source browser automation you can actually read",
+      "metaTitle": "Open-Source Browser Automation for Chrome & Firefox | WebBrain",
+      "metaDescription": "WebBrain is GPL-3.0 open-source browser automation: a full AI agent inside a browser extension — planner, tools, guards, and UI — auditable end to end and runnable on local models. No headless farm, no black box.",
+      "lede": "Most \"AI browser automation\" is a closed cloud service driving a headless browser you never see. WebBrain inverts that: the whole agent — planner, tools, guards, interface — ships as one GPL-3.0 extension running in your browser. Read the code, point it at a local model, and nothing leaves your machine unless you say so.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "WebBrain opening a pull request on its own repository — the agent working inside a real browser, in the open."
+      },
+      "steps": [
+        {
+          "title": "Read the whole thing",
+          "body": "One repo, GPL-3.0-or-later: the agent loop, every tool, the guard system, and the UI. No server-side mystery — [the architecture doc](/docs/settings/) walks it end to end."
+        },
+        {
+          "title": "Run it your way",
+          "body": "Install from the Chrome Web Store or load it unpacked from source. Bring any model: OpenAI, Claude, OpenRouter, or fully local via Ollama, LM Studio, or llama.cpp."
+        },
+        {
+          "title": "Audit every action",
+          "body": "Each run leaves a trace: every prompt, tool call, and page read, visible in the browser and exportable. Fork it, patch it, self-host the models — it is yours."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Your browser, not a headless farm",
+          "body": "It automates the real Chrome, Edge, or Firefox you already use — your logins, cookies, and extensions included."
+        },
+        {
+          "title": "Everything is inspectable",
+          "body": "Prompts, tool schemas, and guards live in plain source. Security reviews and compliance questions get a real answer."
+        },
+        {
+          "title": "Local-first option",
+          "body": "Run the model on your own hardware and keep page content on the machine. A common fork reason, supported upstream."
+        },
+        {
+          "title": "Built to extend",
+          "body": "Adding a tool is a documented, testable exercise — one schema, one handler, one locale string."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Compliance-sensitive teams",
+          "body": "Automate the web where the data never has to leave your network."
+        },
+        {
+          "title": "Tinkerers and forkers",
+          "body": "Rebrand it, swap the model, ship a custom build — GPL, no permission needed."
+        },
+        {
+          "title": "Learning how agents work",
+          "body": "The clearest readable reference implementation of a browser agent that exists."
+        },
+        {
+          "title": "Self-hosted stacks",
+          "body": "Pair it with llama.cpp or Ollama on your own GPU for a fully local automation stack."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is WebBrain really open source?",
+          "a": "Yes — GPL-3.0-or-later, developed in the open at [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain). The same code ships to the Chrome Web Store."
+        },
+        {
+          "q": "Can I run it without any cloud API?",
+          "a": "Yes. Ollama, LM Studio, llama.cpp, and even WebGPU in-browser models are first-class citizens."
+        },
+        {
+          "q": "How is it different from Playwright or Selenium?",
+          "a": "Those are code libraries you script and maintain. WebBrain is an agent you instruct — and it runs inside your real browser, with your sessions."
+        },
+        {
+          "q": "Can I contribute?",
+          "a": "The repo takes pull requests, and the community doc lists the usual places. Tool additions and localization are the most welcome."
+        },
+        {
+          "q": "Does open source mean no support?",
+          "a": "The extension is free and community-supported; the same authors run WebBrain Cloud and the Desktop app, which fund development."
+        }
+      ],
+      "tutorial": {
+        "title": "Why WebBrain is GPL",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "The licensing decision in plain terms — and what it means for forks and contributions."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "intent": "AI agent that fills out forms",
+      "title": "An AI agent that fills out forms without breaking them",
+      "metaTitle": "AI Form Filler for Chrome — Free & Open Source | WebBrain",
+      "metaDescription": "WebBrain is an AI form filler for Chrome, Edge, and Firefox: it reads labels, sets fields, handles dropdowns and checkboxes, pauses at captchas, and waits for your approval before submitting. Free, open source, works with your logins.",
+      "lede": "Forms are where browser automation usually dies — hidden required fields, cascading dropdowns, captchas, and one wrong click that wipes the page. WebBrain reads the real form (labels, types, validation state), fills it step by step, and stops for your OK before anything is submitted.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-form-filler.mp4",
+        "poster": "/assets/landing/ai-form-filler-poster.jpg",
+        "caption": "Filling a sign-up form from saved profile information — and pausing to ask before clicking Sign up."
+      },
+      "steps": [
+        {
+          "title": "Describe the data",
+          "body": "\"Use my profile details\", \"random harmless test data\", or spell out each field. WebBrain maps your words onto the actual form controls."
+        },
+        {
+          "title": "It reads the form first",
+          "body": "Not the HTML source — the rendered form: labels, required marks, dropdown options, validation errors, even fields inside iframes and shadow DOM."
+        },
+        {
+          "title": "You approve the submit",
+          "body": "Submitting is a consequential action: the run shows what was filled and waits for your OK. After it goes through, it verifies the confirmation page."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Real form mechanics",
+          "body": "Text fields, selects, radio groups, checkboxes, date pickers, and autocomplete — set through the browser, not by faking keystrokes."
+        },
+        {
+          "title": "Captcha-aware",
+          "body": "Solves the supported challenges automatically and pauses to ask you for the rest instead of flailing."
+        },
+        {
+          "title": "Fills from memory",
+          "body": "Repeated personal fields — name, address, EIN — come from your WebBrain profile instead of retyping."
+        },
+        {
+          "title": "One-shot discipline",
+          "body": "Submits exactly once and checks the visible confirmation before calling the job done."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Back-office repetition",
+          "body": "The same entry every day: expense forms, ticket fields, CMS records, internal tools."
+        },
+        {
+          "title": "Signups and applications",
+          "body": "Long registration flows where every field is the same three answers rephrased."
+        },
+        {
+          "title": "Testing without scripts",
+          "body": "Fill a form with random harmless data to smoke-test a flow, no Selenium needed."
+        },
+        {
+          "title": "Accessibility help",
+          "body": "For people who find dense forms exhausting — describe the answers once."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Will it submit a form without asking?",
+          "a": "No. Submitting is guarded: you see the filled form and approve the submission, or you can stop the run before it gets there."
+        },
+        {
+          "q": "Does it work on Google Forms and Microsoft Forms?",
+          "a": "Yes — the demo above is a Google Form. Any standard web form works, including ones inside iframes."
+        },
+        {
+          "q": "What about captchas?",
+          "a": "WebBrain recognizes and solves the supported ones and hands the rest back to you with the form already filled — see the [captcha docs](/docs/captcha/)."
+        },
+        {
+          "q": "Can it use my saved details?",
+          "a": "Yes — the profile and memory features fill recurring personal fields so you are not retyping your address."
+        },
+        {
+          "q": "Does it work on forms that need a login?",
+          "a": "It runs inside your signed-in browser, so authenticated internal forms work with no extra configuration."
+        }
+      ],
+      "tutorial": {
+        "title": "Captcha handling",
+        "href": "/docs/captcha/",
+        "body": "How WebBrain recognizes, solves, or hands off form challenges."
+      }
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "AI web scraping extension",
+      "title": "An AI web scraping extension that reads pages, not just HTML",
+      "metaTitle": "AI Web Scraping Extension for Chrome — No Selectors | WebBrain",
+      "metaDescription": "WebBrain is an AI web scraping extension for Chrome: name the fields in plain English and it pulls tables, lists, and product data from any page. Reads the accessibility tree, handles SPAs and pagination, exports clean rows. No selectors to maintain.",
+      "lede": "Selector-based scrapers break the week a site redesigns, and SPAs hide the data behind JavaScript your scraper never sees. WebBrain scrapes the way a person reads: it looks at what the page actually displays — including shadow DOM and dynamic content — pulls the fields you name, and hands back clean rows.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Pulling numbers off a live dashboard and filling the form beside it — no selectors, no API."
+      },
+      "steps": [
+        {
+          "title": "Open the page",
+          "body": "Any page you can already see — logged-in dashboards included. No scraper project to configure."
+        },
+        {
+          "title": "Name what you want",
+          "body": "\"Every book with its title, price, and rating.\" WebBrain finds the repeating structure itself and reads every row."
+        },
+        {
+          "title": "Take the data with you",
+          "body": "Copy the result, export it, or save the run as a workflow you replay on any similar page."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "No CSS selectors",
+          "body": "Nothing to maintain when the markup changes — the agent re-reads the page like a human each time."
+        },
+        {
+          "title": "Sees dynamic pages",
+          "body": "JavaScript-rendered content, infinite scroll, and pagination are just part of the page it reads."
+        },
+        {
+          "title": "Structured output",
+          "body": "Ask for rows and get rows: consistent fields you can paste into a spreadsheet or parse downstream."
+        },
+        {
+          "title": "Cross-tab scraping",
+          "body": "Gather from several open tabs and merge — compare prices across stores in one run."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Price and stock watching",
+          "body": "Replay a saved extraction weekly and diff the results."
+        },
+        {
+          "title": "Lead lists from directories",
+          "body": "Pull names, links, and details out of listing pages that never expose an API."
+        },
+        {
+          "title": "Research tables",
+          "body": "Turn article stats, tables, and comment threads into clean data."
+        },
+        {
+          "title": "Personal archiving",
+          "body": "Grab the parts of a page worth keeping, without a scraper extension toolkit."
+        }
+      ],
+      "faq": [
+        {
+          "q": "How is this different from Web Scraper or ParseHub?",
+          "a": "Those need you to build a selector-based project and maintain it. WebBrain takes one sentence in plain English and re-reads the page fresh every run."
+        },
+        {
+          "q": "Can it scrape sites that need a login?",
+          "a": "Yes — it runs inside your real browser, so authenticated pages, dashboards, and paywalled content work with your existing session."
+        },
+        {
+          "q": "Does it handle infinite scroll and pagination?",
+          "a": "It scrolls and pages through like a person would, until the set you asked for is complete."
+        },
+        {
+          "q": "Can I export to CSV or JSON?",
+          "a": "Results are structured rows you can copy or export, and saved runs replay as workflows — see the [export and workflow formats](/docs/formats/)."
+        },
+        {
+          "q": "Is it free?",
+          "a": "The extension is free and open source (GPL-3.0). You only pay for the model you bring — or nothing, with a local model."
+        }
+      ],
+      "tutorial": {
+        "title": "Export & workflow formats",
+        "href": "/docs/formats/",
+        "body": "What WebBrain hands back — and how to replay an extraction as a saved workflow."
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "intent": "Browser agent for your existing tabs",
+      "title": "A browser agent that works with the tabs you already have open",
+      "metaTitle": "AI Agent for Your Existing Browser Tabs | WebBrain",
+      "metaDescription": "WebBrain acts inside your real browser — the tabs you already have open, your logins, cookies, and bookmarks. Ask about the current page, compare across tabs, or move data between them. Chrome, Edge, Firefox. Free, open source.",
+      "lede": "Most AI browsers want you to move into their browser. WebBrain moves into yours: it reads the tab you are looking at, works across the tabs you already have open, and uses the sessions you are already signed into — Gmail, LinkedIn, that internal dashboard.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "Working a logged-in site the user already has open: no extra sign-in, no separate browser."
+      },
+      "steps": [
+        {
+          "title": "Keep browsing normally",
+          "body": "Your tabs, your bookmarks, your logins. WebBrain sits in the side panel of the browser you already run."
+        },
+        {
+          "title": "Ask about this page",
+          "body": "Ask Mode reads the current tab and answers — no navigation, no changes, no risk."
+        },
+        {
+          "title": "Work across tabs",
+          "body": "Compare the open tabs, copy something from one into a form in another, or gather from several sources in one run."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Current-page awareness",
+          "body": "The panel knows what you are looking at — articles, dashboards, PDFs, spreadsheets in the browser."
+        },
+        {
+          "title": "Your sessions, not new ones",
+          "body": "Logged-in sites just work. No re-authentication, no 2FA dance for the agent."
+        },
+        {
+          "title": "Tab-scoped conversations",
+          "body": "Each tab keeps its own chat context, so questions about your bank never mix with questions about news."
+        },
+        {
+          "title": "Move data between tabs",
+          "body": "Read from one tab, write into another — the glue task every manual browser user knows."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Comparison shopping",
+          "body": "Five product tabs open, one question: which is actually cheapest with shipping?"
+        },
+        {
+          "title": "Research across sources",
+          "body": "Keep the sources open and have the agent cite across them."
+        },
+        {
+          "title": "Copy-paste automation",
+          "body": "From the invoice tab into the accounting tab, repeatedly."
+        },
+        {
+          "title": "Your own dashboards",
+          "body": "Ask the analytics tab what changed this week."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I have to switch to a new browser?",
+          "a": "No. WebBrain is an extension for Chrome, Edge, and Firefox — it works inside the browser you already use, on the tabs you already have open."
+        },
+        {
+          "q": "Can it read logged-in pages?",
+          "a": "Yes — it uses your real browser session, so Gmail, LinkedIn, and internal tools are readable without extra sign-ins."
+        },
+        {
+          "q": "Will it close or mess up my tabs?",
+          "a": "It acts where you point it. Runs are visible and interruptible, and consequential actions wait for your approval — see the [security model](/docs/safety/)."
+        },
+        {
+          "q": "How does it pick the right tab?",
+          "a": "The current tab by default; you can also name or point it at another open tab in your request."
+        },
+        {
+          "q": "Does it work in private/incognito windows?",
+          "a": "Yes, once you allow the extension in incognito — like any browser extension."
+        }
+      ],
+      "tutorial": {
+        "title": "The security model",
+        "href": "/docs/safety/",
+        "body": "How page content is treated as untrusted input, and what your approval actually covers."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "intent": "Browser automation without coding",
+      "title": "Browser automation without writing a line of code",
+      "metaTitle": "Browser Automation Without Coding — Describe It, Done | WebBrain",
+      "metaDescription": "Automate your browser by describing the task in plain English. WebBrain clicks, types, navigates, and extracts for you — no scripts, no selectors, no setup. Free Chrome extension, open source, uses your existing logins.",
+      "lede": "Playwright and Selenium are powerful — and they need a developer, a runner, and constant maintenance. WebBrain is the other option: describe the job in a sentence, watch it happen, approve the risky bits. Jobs worth repeating become saved workflows you replay with one click.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "One sentence — \"fill this form with my saved profile information, ask before submitting\" — does the whole job."
+      },
+      "steps": [
+        {
+          "title": "Describe the task",
+          "body": "\"Fill this form with random test data and submit it.\" \"Check this dashboard every Monday and tell me what changed.\" No syntax."
+        },
+        {
+          "title": "Watch and steer",
+          "body": "Every step is visible as it happens. Correct it mid-run in plain language — it picks up your correction."
+        },
+        {
+          "title": "Make it repeatable",
+          "body": "A run that went well saves as a workflow: replay it, parameterize it, or schedule it — still zero code."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Plain-English runs",
+          "body": "The instruction is the script. Pages change; your sentence does not need maintenance."
+        },
+        {
+          "title": "Saved workflows",
+          "body": "Record once, replay forever — the no-code equivalent of a test script, minus the script."
+        },
+        {
+          "title": "Structured answers",
+          "body": "Ask for the data in a fixed shape and get clean rows back, without writing a parser."
+        },
+        {
+          "title": "Guarded by default",
+          "body": "Read-only unless you ask it to act; submits, payments, and deletions wait for your approval."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Weekly reports",
+          "body": "Pull numbers from dashboards into one summary, on a schedule."
+        },
+        {
+          "title": "Repetitive entry",
+          "body": "The form you fill fifteen times a week, filled by a sentence."
+        },
+        {
+          "title": "Change monitoring",
+          "body": "Watch a page for price, stock, or announcement changes."
+        },
+        {
+          "title": "Personal chores",
+          "body": "Sort, unsubscribe, archive — inbox and account maintenance in plain words."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is it really no-code?",
+          "a": "Yes — the task is a sentence, and repeat jobs are saved workflows you replay from the panel. No selectors, no script editor."
+        },
+        {
+          "q": "Can I trust it on my real accounts?",
+          "a": "It defaults to read-only Ask Mode; acting runs are visible, interruptible, and guarded at consequential steps — the [security model](/docs/safety/) lists every check."
+        },
+        {
+          "q": "What can it not automate?",
+          "a": "Only the web. Native desktop apps are out of scope; anything in Chrome, Edge, or Firefox is fair game."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "The extension is free and open source (GPL-3.0). You pay only for model usage — nothing at all if you run a local model."
+        },
+        {
+          "q": "How is this different from Zapier?",
+          "a": "Zapier automates between app APIs. WebBrain automates inside your browser — including the sites and internal tools that have no API."
+        }
+      ],
+      "tutorial": {
+        "title": "Export & workflow formats",
+        "href": "/docs/formats/",
+        "body": "How saved workflows are stored and replayed — the no-code repeat button."
+      }
+    }
+  ]
+}
