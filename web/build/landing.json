@@ -1017,7 +1017,7 @@
       "lede": "Playwright and Selenium are powerful — and they need a developer, a runner, and constant maintenance. WebBrain is the other option: describe the job in a sentence, watch it happen, approve the risky bits. Jobs worth repeating become saved workflows you replay with one click.",
       "media": {
         "type": "video",
-        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
         "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
         "caption": "One sentence — \"fill this form with my saved profile information, ask before submitting\" — does the whole job."
       },
