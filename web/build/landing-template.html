@@ -196,6 +196,20 @@
     :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
     :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
+    @media (max-width: 1080px) {
+      .nav-links .nav-secondary { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-inner { width: 100%; padding: 12px 10px; gap: 8px; }
+      .nav-brand { min-width: 0; font-size: 17px; gap: 6px; }
+      .nav-links { gap: 8px; flex-shrink: 0; }
+      .nav-links a:not(.nav-cta), .nav-links .nav-dev { display: none; }
+      .nav-cta { padding: 8px 14px; font-size: 12px; }
+      /* The theme toggle would overflow the 24px-padded header at phone
+         widths. prefers-color-scheme still auto-picks the right theme
+         on mobile, so visitors aren't stranded — just no manual flip. */
+      .theme-toggle { display: none; }
+    }
 
 {{landing_styles}}
   </style>
