@@ -165,6 +165,7 @@ if (globalThis.browser?.storage?.onChanged) {
   const providerList = document.getElementById('ob-provider-list');
   const helpImproveChoice = document.getElementById('ob-help-improve');
   const helpImproveCheckbox = document.getElementById('ob-help-improve-checkbox');
+  const selectionCheckbox = document.getElementById('ob-selection-checkbox');
   const localModels = document.getElementById('ob-local-models');
   const localModelList = document.getElementById('ob-local-model-list');
   const companionHint = document.getElementById('ob-companion-hint');
@@ -194,7 +195,11 @@ if (globalThis.browser?.storage?.onChanged) {
     dismissed = true;
     scanGeneration += 1;
     browser.storage.onChanged.removeListener(onProviderChange);
-    await browser.storage.local.set({ onboardingComplete: true }).catch(() => {});
+    // The selection shortcut is on by default; unticking here turns it off from the start.
+    await browser.storage.local.set({
+      onboardingComplete: true,
+      ...(selectionCheckbox ? { selectionShortcutEnabled: selectionCheckbox.checked } : {}),
+    }).catch(() => {});
     overlay.classList.add('hidden');
   }
 

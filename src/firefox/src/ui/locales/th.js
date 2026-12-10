@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'กำลังค้นคว้าด้วย ChatGPT',
   'st.display.research_escalation.label': 'การส่งต่อการค้นคว้า',
   'st.display.research_escalation.desc': 'เมื่อเปิดใช้ WebBrain อาจขออนุญาตก่อนส่งพรอมต์ค้นคว้าแบบอ่านอย่างเดียวที่ซับซ้อนเป็นพิเศษไปยัง ChatGPT ปิดไว้ตามค่าเริ่มต้น พรอมต์ที่ตรงกันจะถูกแชร์หลังจากคุณอนุมัติอย่างชัดเจนเท่านั้น',
+  "st.display.newtab_firefox.label": "ใช้ WebBrain เป็นหน้าแท็บใหม่",
+  "st.display.newtab_firefox.desc_html": "แท็บใหม่จะเปิดหน้า WebBrain ที่มีช่องสำหรับถาม สั่งงาน หรือค้นหา Firefox ส่งแท็บกลับหน้าแท็บใหม่ของตัวเองไม่ได้ สวิตช์นี้จึงเปิดค้างไว้ที่นี่: หากต้องการกลับหน้าแท็บใหม่ของ Firefox ให้เลือกใน<a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">การตั้งค่า Firefox → หน้าแรก → หน้าต่างและแท็บใหม่</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -266,6 +268,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: รันโมเดลในเครื่องได้ฟรี เริ่ม LM Studio โหลดโมเดล แล้ว WebBrain จะเชื่อมต่อโดยอัตโนมัติ',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: วาง API key เพื่อใช้ GPT-4o หรือโมเดล OpenAI อื่น',
   'ob.tokens.option_other': 'ผู้ให้บริการอื่น: รองรับ Anthropic, Groq, Gemini, OpenRouter, Ollama และ llama.cpp ด้วย',
+  "ob.newtab_firefox.note": "แท็บใหม่จะเปิดหน้า WebBrain ที่มีช่องสำหรับถาม สั่งงาน หรือค้นหา ไม่มีสวิตช์สำหรับเรื่องนี้ใน WebBrain: หากต้องการกลับหน้าแท็บใหม่ของ Firefox ให้เลือกในการตั้งค่า Firefox → หน้าแรก → หน้าต่างและแท็บใหม่",
   'ob.btn.next': 'ถัดไป',
   'ob.btn.back': 'ย้อนกลับ',
   'ob.btn.settings': 'เปิดการตั้งค่า',
@@ -1353,4 +1356,5 @@ export default {
   "st.display.agent_indicator.scan": "สแกน",
   "st.display.agent_indicator.gears": "เฟือง",
   "st.display.agent_indicator.classic": "แสงเรืองแบบคลาสสิก",
+  "st.display.agent_indicator.off": "ปิด",
 };

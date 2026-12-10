@@ -19,6 +19,8 @@ export default {
   'tool.delegate_research': 'Pesquisando com ChatGPT',
   'st.display.research_escalation.label': 'Escalonamento de pesquisa',
   'st.display.research_escalation.desc': 'Quando ativado, o WebBrain pode pedir permissão antes de enviar ao ChatGPT uma solicitação de pesquisa somente leitura incomumente complexa. Desativado por padrão. A solicitação exata só é compartilhada após sua aprovação explícita.',
+  "st.display.newtab_firefox.label": "Usar o WebBrain como minha página de nova guia",
+  "st.display.newtab_firefox.desc_html": "As novas abas abrem uma página do WebBrain com uma caixa para perguntar, agir ou pesquisar. O Firefox não pode devolver uma aba à sua própria página de nova aba, então este botão fica ligado aqui: para voltar à nova aba nativa do Firefox, escolha-a nas <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Configurações do Firefox → Início → Novas janelas e abas</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -711,6 +713,7 @@ export default {
   'ob.tokens.option_lmstudio': "LM Studio - execute modelos localmente gratuitamente. Inicie o LM Studio, carregue um modelo e o WebBrain se conectará automaticamente.",
   'ob.tokens.option_openai': "API OpenAI / ChatGPT - cole sua chave de API para usar GPT-4o ou outros modelos OpenAI.",
   'ob.tokens.option_other': "Outros provedores - Anthropic, Groq, Gemini, OpenRouter, Ollama e llama.cpp também são suportados.",
+  "ob.newtab_firefox.note": "As novas abas abrem uma página do WebBrain com uma caixa para perguntar, agir ou pesquisar. O WebBrain não tem um botão para isso: para voltar à nova aba nativa do Firefox, escolha-a nas Configurações do Firefox → Início → Novas janelas e abas.",
   'ob.btn.next': "Próximo",
   'ob.btn.back': "Voltar",
   'ob.btn.settings': "Abra Configurações",
@@ -1374,4 +1377,5 @@ export default {
   "st.display.agent_indicator.scan": "Varredura",
   "st.display.agent_indicator.gears": "Engrenagens",
   "st.display.agent_indicator.classic": "Brilho clássico",
+  "st.display.agent_indicator.off": "Desativado",
 };

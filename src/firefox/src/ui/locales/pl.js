@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Badanie z ChatGPT',
   'st.display.research_escalation.label': 'Eskalacja badań',
   'st.display.research_escalation.desc': 'Po włączeniu WebBrain może poprosić o zgodę przed wysłaniem do ChatGPT wyjątkowo złożonego polecenia badawczego tylko do odczytu. Domyślnie wyłączone. Dokładne polecenie jest udostępniane wyłącznie po wyraźnej zgodzie użytkownika.',
+  "st.display.newtab_firefox.label": "Używaj WebBrain jako strony nowej karty",
+  "st.display.newtab_firefox.desc_html": "Nowe karty otwierają stronę WebBrain z polem do zadawania pytań, działania lub wyszukiwania. Firefox nie może przekazać karty z powrotem swojej stronie nowej karty, więc ten przełącznik pozostaje tu włączony: aby przywrócić własną nową kartę Firefox, wybierz ją w <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Ustawieniach Firefox → Strona główna → Nowe okna i karty</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -551,6 +553,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio — uruchamiaj modele lokalnie za darmo. Uruchom LM Studio, załaduj model, a WebBrain połączy się automatycznie.',
   'ob.tokens.option_openai': 'API OpenAI / ChatGPT — wklej swój klucz API, aby używać GPT-4o lub innych modeli OpenAI.',
   'ob.tokens.option_other': 'Inni dostawcy — Anthropic, Groq, Gemini, OpenRouter, Ollama i llama.cpp są również obsługiwani.',
+  "ob.newtab_firefox.note": "Nowe karty otwierają stronę WebBrain z polem do zadawania pytań, działania lub wyszukiwania. WebBrain nie ma tu przełącznika: aby przywrócić własną nową kartę Firefox, wybierz ją w Ustawieniach Firefox → Strona główna → Nowe okna i karty.",
   'ob.btn.next': 'Dalej',
   'ob.btn.back': 'Wstecz',
   'ob.btn.settings': 'Otwórz Ustawienia',
@@ -1314,4 +1317,5 @@ export default {
   "st.display.agent_indicator.scan": "Skanowanie",
   "st.display.agent_indicator.gears": "Zębatki",
   "st.display.agent_indicator.classic": "Klasyczna poświata",
+  "st.display.agent_indicator.off": "Wyłączony",
 };

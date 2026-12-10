@@ -36,17 +36,19 @@ Vivaldi may show a different default page).
 Firefox cannot hand a tab to its own new tab page: on Firefox 141 `tabs.update` rejects both
 `about:home` and `about:newtab` ("Illegal URL"), and navigating there from the page (location,
 meta refresh, a link) is denied. So the opt-in cannot work inside the extension: on Firefox the
-gate never redirects, the new tab page is always shown, and the side panel and Settings have no
-switch for it. Firefox's own settings (Home → New windows and tabs) are where a user switches
-back to Firefox's page.
+gate never redirects and the new tab page is always shown. Settings → General shows the switch
+as always on and disabled — no Firefox UI code reads or writes `newTabEnabled` — and links to
+the control that does work, Firefox's own settings (`about:preferences#home`, Home → New
+windows and tabs). The last onboarding step carries a note (`ob.newtab_firefox.note`) pointing
+there, so the takeover is never a surprise.
 
 ### Settings snapshots
 
 `/export --config` includes `newTabEnabled` (`false` when it was never set), and `/import`
 restores it. A snapshot without the key leaves the switch alone on `/import`; with
-`/import --replace` it turns the switch off. Firefox has no switch and never reads the key, but
-its export and import carry it too, so both builds keep one schema and a Chrome snapshot passes
-through Firefox unchanged.
+`/import --replace` it turns the switch off. Firefox's switch is display-only and never reads
+or writes the key, but its export and import carry it too, so both builds keep one schema and
+a Chrome snapshot passes through Firefox unchanged.
 
 Because an unset switch exports as `false`, a snapshot made in Firefox (which never sets the
 key itself) or in a Chrome profile that never turned the new tab on turns the WebBrain new tab

@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'חוקר עם ChatGPT',
   'st.display.research_escalation.label': 'הסלמת מחקר',
   'st.display.research_escalation.desc': 'כאשר האפשרות מופעלת, WebBrain עשוי לבקש אישור לפני שליחת בקשת מחקר מורכבת לקריאה בלבד אל ChatGPT. כבוי כברירת מחדל. הבקשה המדויקת משותפת רק לאחר אישור מפורש שלך.',
+  "st.display.newtab_firefox.label": "להשתמש ב-WebBrain כדף הכרטיסייה החדשה",
+  "st.display.newtab_firefox.desc_html": "כרטיסיות חדשות פותחות דף WebBrain עם תיבה לשאילה, ביצוע פעולה או חיפוש. Firefox אינו יכול להחזיר כרטיסייה לדף הכרטיסייה החדשה שלו, ולכן המתג כאן נשאר פועל: כדי לחזור לדף הכרטיסייה החדשה של Firefox, בחרו בו ב<a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">הגדרות Firefox → בית → חלונות וכרטיסיות חדשים</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -662,6 +664,7 @@ export default {
   "ob.tokens.option_lmstudio": "LM Studio — הפעל מודלים באופן מקומי בחינם. הפעל את LM Studio, טען מודל ו-WebBrain יתחבר אוטומטית.",
   "ob.tokens.option_openai": "OpenAI / ChatGPT API — הדבק את מפתח ה-API שלך כדי להשתמש ב-GPT-4o או במודלים אחרים של OpenAI.",
   "ob.tokens.option_other": "ספקים אחרים — נתמכים גם Anthropic, Groq, Gemini, OpenRouter, Ollama ו-llama.cpp.",
+  "ob.newtab_firefox.note": "כרטיסיות חדשות פותחות דף WebBrain עם תיבה לשאילה, ביצוע פעולה או חיפוש. אין מתג לכך ב-WebBrain: כדי לחזור לדף הכרטיסייה החדשה של Firefox, בחרו בו בהגדרות Firefox → בית → חלונות וכרטיסיות חדשים.",
   "ob.btn.next": "הבא",
   "ob.btn.back": "חזרה",
   "ob.btn.settings": "פתח את ההגדרות",
@@ -1306,4 +1309,5 @@ export default {
   "st.display.agent_indicator.scan": "סריקה",
   "st.display.agent_indicator.gears": "גלגלי שיניים",
   "st.display.agent_indicator.classic": "הילה קלאסית",
+  "st.display.agent_indicator.off": "כבוי",
 };

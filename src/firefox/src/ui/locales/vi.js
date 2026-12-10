@@ -19,6 +19,8 @@ export default {
   'tool.delegate_research': 'Đang nghiên cứu với ChatGPT',
   'st.display.research_escalation.label': 'Leo thang nghiên cứu',
   'st.display.research_escalation.desc': 'Khi được bật, WebBrain có thể xin phép trước khi gửi một lời nhắc nghiên cứu chỉ đọc phức tạp bất thường đến ChatGPT. Tắt theo mặc định. Lời nhắc chính xác chỉ được chia sẻ sau khi bạn chấp thuận rõ ràng.',
+  "st.display.newtab_firefox.label": "Dùng WebBrain làm trang tab mới",
+  "st.display.newtab_firefox.desc_html": "Tab mới mở một trang WebBrain với ô để hỏi, hành động hoặc tìm kiếm. Firefox không thể trả tab về trang tab mới riêng của mình, nên công tắc này luôn bật ở đây: để trở lại trang tab mới mặc định của Firefox, hãy chọn trong <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Cài đặt Firefox → Trang chủ → Cửa sổ và tab mới</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -711,6 +713,7 @@ export default {
   'ob.tokens.option_lmstudio': "LM Studio - chạy mô hình cục bộ miễn phí. Khởi động LM Studio, tải mô hình và WebBrain tự động kết nối.",
   'ob.tokens.option_openai': "API OpenAI / ChatGPT - dán khóa API của bạn để sử dụng GPT-4o hoặc các mẫu OpenAI khác.",
   'ob.tokens.option_other': "Các nhà cung cấp khác - Anthropic, Groq, Gemini, OpenRouter, Ollama và llama.cpp cũng được hỗ trợ.",
+  "ob.newtab_firefox.note": "Tab mới mở một trang WebBrain với ô để hỏi, hành động hoặc tìm kiếm. WebBrain không có công tắc cho điều này: để trở lại trang tab mới mặc định của Firefox, hãy chọn trong Cài đặt Firefox → Trang chủ → Cửa sổ và tab mới.",
   'ob.btn.next': "Tiếp theo",
   'ob.btn.back': "Quay lại",
   'ob.btn.settings': "Mở Cài đặt",
@@ -1374,4 +1377,5 @@ export default {
   "st.display.agent_indicator.scan": "Quét",
   "st.display.agent_indicator.gears": "Bánh răng",
   "st.display.agent_indicator.classic": "Viền sáng cổ điển",
+  "st.display.agent_indicator.off": "Tắt",
 };

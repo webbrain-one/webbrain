@@ -11,6 +11,8 @@
  *       scan              — corner brackets and a slow scanning beam
  *       gears             — meshing cog trains turn in the corners
  *       classic           — the original pulsing inset glow
+ *       off               — no edge effect at all; the cursor, target ring and
+ *                           Stop button stay, so a run is still interruptible
  *   - a "Stop WebBrain" floating button,
  *   - the agent cursor and a ring on the element being acted on. The cursor
  *     keeps one size: ahead of each action it glides to the target (the agent
@@ -1345,7 +1347,7 @@
   }
 
   function normalizeStyle(value) {
-    return value === 'random' || STYLES.includes(value) ? value : DEFAULT_STYLE;
+    return value === 'random' || value === 'off' || STYLES.includes(value) ? value : DEFAULT_STYLE;
   }
 
   function createEffect(style) {
@@ -1365,7 +1367,8 @@
     const root = document.body || document.documentElement;
     if (!root || !indicatorsActive) return;
     const style = effectStyle === 'random' ? runRandomStyle : effectStyle;
-    if (effect && effect.styleName !== style) { effect.destroy(); effect = null; }
+    if (effect && (style === 'off' || effect.styleName !== style)) { effect.destroy(); effect = null; }
+    if (style === 'off') return;
     if (!effect) effect = createEffect(style);
     effect.show(root);
     if (suspendedForToolUse) effect.suspend();
@@ -1376,11 +1379,15 @@
     const next = normalizeStyle(value);
     if (next === effectStyle) return;
     effectStyle = next;
-    if (!indicatorsActive || !effect) return;
-    const previous = effect;
-    effect = null;
-    previous.hide();
-    setTimeout(() => previous.destroy(), 520);
+    if (!indicatorsActive) return;
+    // Leaving "Off" has no live effect to retire, so the !effect guard the
+    // style-to-style swap needed would strand the page with no indicator.
+    if (effect) {
+      const previous = effect;
+      effect = null;
+      previous.hide();
+      setTimeout(() => previous.destroy(), 520);
+    }
     startEffect();
   }
 

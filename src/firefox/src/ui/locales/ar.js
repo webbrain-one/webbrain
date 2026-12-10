@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'جارٍ البحث باستخدام ChatGPT',
   'st.display.research_escalation.label': 'تصعيد البحث',
   'st.display.research_escalation.desc': 'عند التفعيل، قد يطلب WebBrain موافقتك قبل إرسال مطالبة بحثية معقدة للقراءة فقط إلى ChatGPT. معطّل افتراضيًا. لا تتم مشاركة المطالبة الدقيقة إلا بعد موافقتك الصريحة.',
+  "st.display.newtab_firefox.label": "استخدام WebBrain كصفحة علامة التبويب الجديدة",
+  "st.display.newtab_firefox.desc_html": "تفتح التبويبات الجديدة صفحة WebBrain تحتوي على مربع للسؤال أو التنفيذ أو البحث. لا يستطيع Firefox تسليم التبويب إلى صفحته الخاصة، لذا يبقى هذا المفتاح مفعّلًا هنا: للعودة إلى صفحة التبويبات الجديدة الخاصة بـ Firefox، اخترها في <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">إعدادات Firefox ← الرئيسية ← النوافذ والتبويبات الجديدة</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -266,6 +268,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: شغل النماذج محليا مجانا. ابدأ LM Studio، حمّل نموذجا، وسيتصل WebBrain تلقائيا.',
   'ob.tokens.option_openai': 'واجهة OpenAI / ChatGPT API: الصق مفتاح API لاستخدام GPT-4o أو نماذج OpenAI أخرى.',
   'ob.tokens.option_other': 'مزودون آخرون: يتم دعم Anthropic وGroq وGemini وOpenRouter وOllama وllama.cpp أيضا.',
+  "ob.newtab_firefox.note": "تفتح التبويبات الجديدة صفحة WebBrain تحتوي على مربع للسؤال أو التنفيذ أو البحث. لا يوجد مفتاح لهذا داخل WebBrain: للعودة إلى صفحة التبويبات الجديدة الخاصة بـ Firefox، اخترها في إعدادات Firefox ← الرئيسية ← النوافذ والتبويبات الجديدة.",
   'ob.btn.next': 'التالي',
   'ob.btn.back': 'رجوع',
   'ob.btn.settings': 'فتح الإعدادات',
@@ -1353,4 +1356,5 @@ export default {
   "st.display.agent_indicator.scan": "مسح",
   "st.display.agent_indicator.gears": "تروس",
   "st.display.agent_indicator.classic": "توهج كلاسيكي",
+  "st.display.agent_indicator.off": "إيقاف",
 };

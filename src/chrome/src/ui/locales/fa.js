@@ -1418,4 +1418,5 @@ export default {
   "st.display.agent_indicator.scan": "اسکن",
   "st.display.agent_indicator.gears": "چرخ‌دنده‌ها",
   "st.display.agent_indicator.classic": "درخشش کلاسیک",
+  "st.display.agent_indicator.off": "خاموش",
 };

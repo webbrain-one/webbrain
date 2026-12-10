@@ -1418,4 +1418,5 @@ export default {
   "st.display.agent_indicator.scan": "স্ক্যান",
   "st.display.agent_indicator.gears": "গিয়ার",
   "st.display.agent_indicator.classic": "ক্লাসিক আভা",
+  "st.display.agent_indicator.off": "বন্ধ",
 };

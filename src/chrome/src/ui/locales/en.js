@@ -1440,4 +1440,5 @@ export default {
   "st.display.agent_indicator.scan": "Scan",
   "st.display.agent_indicator.gears": "Gears",
   "st.display.agent_indicator.classic": "Classic glow",
+  "st.display.agent_indicator.off": "Off",
 };

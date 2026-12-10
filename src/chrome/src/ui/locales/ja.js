@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "スキャン",
   "st.display.agent_indicator.gears": "歯車",
   "st.display.agent_indicator.classic": "クラシックな光",
+  "st.display.agent_indicator.off": "オフ",
 };

@@ -1371,4 +1371,5 @@ export default {
   "st.display.agent_indicator.scan": "Scan",
   "st.display.agent_indicator.gears": "Tandwielen",
   "st.display.agent_indicator.classic": "Klassieke gloed",
+  "st.display.agent_indicator.off": "Uit",
 };

@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "สแกน",
   "st.display.agent_indicator.gears": "เฟือง",
   "st.display.agent_indicator.classic": "แสงเรืองแบบคลาสสิก",
+  "st.display.agent_indicator.off": "ปิด",
 };

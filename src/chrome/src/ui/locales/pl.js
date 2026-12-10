@@ -1380,4 +1380,5 @@ export default {
   "st.display.agent_indicator.scan": "Skanowanie",
   "st.display.agent_indicator.gears": "Zębatki",
   "st.display.agent_indicator.classic": "Klasyczna poświata",
+  "st.display.agent_indicator.off": "Wyłączony",
 };

@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Дослідження за допомогою ChatGPT',
   'st.display.research_escalation.label': 'Ескалація досліджень',
   'st.display.research_escalation.desc': 'Якщо функцію ввімкнено, WebBrain може попросити дозвіл перед надсиланням до ChatGPT надзвичайно складного дослідницького запиту лише для читання. За замовчуванням вимкнено. Точний запит передається лише після вашої явної згоди.',
+  "st.display.newtab_firefox.label": "Використовувати WebBrain як сторінку нової вкладки",
+  "st.display.newtab_firefox.desc_html": "Нові вкладки відкривають сторінку WebBrain із полем для запитань, дій чи пошуку. Firefox не може передати вкладку власній сторінці нових вкладок, тому перемикач тут залишається увімкненим: щоб повернути сторінку нових вкладок Firefox, оберіть її в <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">налаштуваннях Firefox → Домашня сторінка → Нові вікна та вкладки</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -266,6 +268,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: запускайте моделі локально безкоштовно. Запустіть LM Studio, завантажте модель, і WebBrain підключиться автоматично.',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: вставте API-ключ, щоб використовувати GPT-4o або інші моделі OpenAI.',
   'ob.tokens.option_other': 'Інші провайдери: також підтримуються Anthropic, Groq, Gemini, OpenRouter, Ollama та llama.cpp.',
+  "ob.newtab_firefox.note": "Нові вкладки відкривають сторінку WebBrain із полем для запитань, дій чи пошуку. У самому WebBrain перемикача немає: щоб повернути власну сторінку нових вкладок Firefox, оберіть її в налаштуваннях Firefox → Домашня сторінка → Нові вікна та вкладки.",
   'ob.btn.next': 'Далі',
   'ob.btn.back': 'Назад',
   'ob.btn.settings': 'Відкрити налаштування',
@@ -1353,4 +1356,5 @@ export default {
   "st.display.agent_indicator.scan": "Сканування",
   "st.display.agent_indicator.gears": "Шестерні",
   "st.display.agent_indicator.classic": "Класичне світіння",
+  "st.display.agent_indicator.off": "Вимк.",
 };
