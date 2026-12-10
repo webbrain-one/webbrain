@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Recherche mit ChatGPT',
   'st.display.research_escalation.label': 'Recherche-Eskalation',
   'st.display.research_escalation.desc': 'Wenn aktiviert, kann WebBrain vor dem Senden einer ungewöhnlich komplexen, schreibgeschützten Rechercheanfrage an ChatGPT um Zustimmung bitten. Standardmäßig deaktiviert. Die genaue Anfrage wird nur nach Ihrer ausdrücklichen Zustimmung geteilt.',
+  "st.display.newtab_firefox.label": "WebBrain als Neuer-Tab-Seite verwenden",
+  "st.display.newtab_firefox.desc_html": "Neue Tabs öffnen eine WebBrain-Seite mit einem Feld für Fragen, Handeln oder Suchen. Firefox kann einen Tab nicht an seine eigene neue Tab-Seite zurückgeben, dieser Schalter bleibt hier an: Um den Firefox-eigenen neuen Tab zurückzuholen, wähle ihn in den <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox-Einstellungen → Startseite → Neue Fenster und Tabs</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

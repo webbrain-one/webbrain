@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Badanie z ChatGPT',
   'st.display.research_escalation.label': 'Eskalacja badań',
   'st.display.research_escalation.desc': 'Po włączeniu WebBrain może poprosić o zgodę przed wysłaniem do ChatGPT wyjątkowo złożonego polecenia badawczego tylko do odczytu. Domyślnie wyłączone. Dokładne polecenie jest udostępniane wyłącznie po wyraźnej zgodzie użytkownika.',
+  "st.display.newtab_firefox.label": "Używaj WebBrain jako strony nowej karty",
+  "st.display.newtab_firefox.desc_html": "Nowe karty otwierają stronę WebBrain z polem do zadawania pytań, działania lub wyszukiwania. Firefox nie może przekazać karty z powrotem swojej stronie nowej karty, więc ten przełącznik pozostaje tu włączony: aby przywrócić własną nową kartę Firefox, wybierz ją w <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Ustawieniach Firefox → Strona główna → Nowe okna i karty</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

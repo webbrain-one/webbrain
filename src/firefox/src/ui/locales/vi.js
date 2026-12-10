@@ -19,6 +19,8 @@ export default {
   'tool.delegate_research': 'Đang nghiên cứu với ChatGPT',
   'st.display.research_escalation.label': 'Leo thang nghiên cứu',
   'st.display.research_escalation.desc': 'Khi được bật, WebBrain có thể xin phép trước khi gửi một lời nhắc nghiên cứu chỉ đọc phức tạp bất thường đến ChatGPT. Tắt theo mặc định. Lời nhắc chính xác chỉ được chia sẻ sau khi bạn chấp thuận rõ ràng.',
+  "st.display.newtab_firefox.label": "Dùng WebBrain làm trang tab mới",
+  "st.display.newtab_firefox.desc_html": "Tab mới mở một trang WebBrain với ô để hỏi, hành động hoặc tìm kiếm. Firefox không thể trả tab về trang tab mới riêng của mình, nên công tắc này luôn bật ở đây: để trở lại trang tab mới mặc định của Firefox, hãy chọn trong <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Cài đặt Firefox → Trang chủ → Cửa sổ và tab mới</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': '正在使用 ChatGPT 进行研究',
   'st.display.research_escalation.label': '研究升级',
   'st.display.research_escalation.desc': '启用后，WebBrain 可能会在向 ChatGPT 发送异常复杂的只读研究提示词前征求许可。默认关闭。只有在您明确批准后，才会共享提示词原文。',
+  "st.display.newtab_firefox.label": "将 WebBrain 用作新标签页",
+  "st.display.newtab_firefox.desc_html": "新标签页会打开带有 Ask、Act 或搜索输入框的 WebBrain 页面。Firefox 无法把标签页交还给其自带的新标签页，因此这里的开关保持开启：要恢复 Firefox 自带的新标签页，请在 <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox 设置 → 主页 → 新建窗口和标签页</a> 中选择。",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

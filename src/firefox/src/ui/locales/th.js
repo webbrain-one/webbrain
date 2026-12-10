@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'กำลังค้นคว้าด้วย ChatGPT',
   'st.display.research_escalation.label': 'การส่งต่อการค้นคว้า',
   'st.display.research_escalation.desc': 'เมื่อเปิดใช้ WebBrain อาจขออนุญาตก่อนส่งพรอมต์ค้นคว้าแบบอ่านอย่างเดียวที่ซับซ้อนเป็นพิเศษไปยัง ChatGPT ปิดไว้ตามค่าเริ่มต้น พรอมต์ที่ตรงกันจะถูกแชร์หลังจากคุณอนุมัติอย่างชัดเจนเท่านั้น',
+  "st.display.newtab_firefox.label": "ใช้ WebBrain เป็นหน้าแท็บใหม่",
+  "st.display.newtab_firefox.desc_html": "แท็บใหม่จะเปิดหน้า WebBrain ที่มีช่องสำหรับถาม สั่งงาน หรือค้นหา Firefox ส่งแท็บกลับหน้าแท็บใหม่ของตัวเองไม่ได้ สวิตช์นี้จึงเปิดค้างไว้ที่นี่: หากต้องการกลับหน้าแท็บใหม่ของ Firefox ให้เลือกใน<a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">การตั้งค่า Firefox → หน้าแรก → หน้าต่างและแท็บใหม่</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

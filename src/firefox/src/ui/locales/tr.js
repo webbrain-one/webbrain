@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'ChatGPT ile araştırılıyor',
   'st.display.research_escalation.label': 'Araştırmayı devretme',
   'st.display.research_escalation.desc': 'Etkinleştirildiğinde WebBrain, olağandışı derecede karmaşık salt okunur bir araştırma istemini ChatGPT’ye göndermeden önce izin isteyebilir. Varsayılan olarak kapalıdır. İstemin tam metni yalnızca açık onayınızdan sonra paylaşılır.',
+  "st.display.newtab_firefox.label": "WebBrain'i yeni sekme sayfam olarak kullan",
+  "st.display.newtab_firefox.desc_html": "Yeni sekmeler, sorma, işlem yapma veya arama kutusu olan bir WebBrain sayfası açar. Firefox bir sekmeyi kendi yeni sekme sayfasına geri veremediği için bu anahtar burada açık kalır: Firefox'un kendi yeni sekme sayfasına dönmek için <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox Ayarları → Ana Sayfa → Yeni pencereler ve sekmeler</a> bölümünden seçin.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

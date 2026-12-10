@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Menyelidik dengan ChatGPT',
   'st.display.research_escalation.label': 'Eskalasi penyelidikan',
   'st.display.research_escalation.desc': 'Apabila diaktifkan, WebBrain mungkin meminta izin sebelum menghantar gesaan penyelidikan baca sahaja yang luar biasa kompleks kepada ChatGPT. Dimatikan secara lalai. Gesaan tepat hanya dikongsi selepas kelulusan jelas anda.',
+  "st.display.newtab_firefox.label": "Gunakan WebBrain sebagai halaman tab baharu",
+  "st.display.newtab_firefox.desc_html": "Tab baharu membuka halaman WebBrain dengan kotak untuk bertanya, bertindak atau mencari. Firefox tidak dapat menyerahkan tab kembali ke halaman tab baharunya sendiri, jadi suis ini kekal hidup di sini: untuk kembali ke halaman tab baharu Firefox, pilih dalam <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Tetapan Firefox → Laman Utama → Tetingkap dan tab baharu</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

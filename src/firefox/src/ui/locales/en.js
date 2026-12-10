@@ -22,6 +22,8 @@ export default {
   'tool.delegate_research': 'Researching with ChatGPT',
   'st.display.research_escalation.label': 'Research escalation',
   'st.display.research_escalation.desc': 'When enabled, WebBrain may ask before sending an unusually complex read-only research prompt to ChatGPT. Off by default. The exact prompt is shared only after your explicit approval.',
+  "st.display.newtab_firefox.label": "Use WebBrain as my new tab page",
+  "st.display.newtab_firefox.desc_html": "New tabs open a WebBrain page with a box to Ask, Act or Search. Firefox cannot hand a tab back to its own new tab page, so this switch stays on here: to go back to Firefox's own new tab page, choose it in <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox Settings → Home → New windows and tabs</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

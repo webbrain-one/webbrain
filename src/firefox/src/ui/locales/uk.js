@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Дослідження за допомогою ChatGPT',
   'st.display.research_escalation.label': 'Ескалація досліджень',
   'st.display.research_escalation.desc': 'Якщо функцію ввімкнено, WebBrain може попросити дозвіл перед надсиланням до ChatGPT надзвичайно складного дослідницького запиту лише для читання. За замовчуванням вимкнено. Точний запит передається лише після вашої явної згоди.',
+  "st.display.newtab_firefox.label": "Використовувати WebBrain як сторінку нової вкладки",
+  "st.display.newtab_firefox.desc_html": "Нові вкладки відкривають сторінку WebBrain із полем для запитань, дій чи пошуку. Firefox не може передати вкладку власній сторінці нових вкладок, тому перемикач тут залишається увімкненим: щоб повернути сторінку нових вкладок Firefox, оберіть її в <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">налаштуваннях Firefox → Домашня сторінка → Нові вікна та вкладки</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

@@ -3236,7 +3236,7 @@ test('opt-in: the new tab hands the tab to the browser unless newTabEnabled is t
   assert.match(readFileSync(nt('boot.jsx'), 'utf8'), /^\/\/[^\n]*\n\/\/[^\n]*\nimport 'lib\/storage-namespace';/);
 });
 
-test('opt-in: onboarding offers the new tab (ticked by default) and Settings can change it; Firefox has no switch', async () => {
+test('opt-in: onboarding offers the new tab (ticked by default) and Settings can change it; Firefox shows it disabled with a link', async () => {
   const expected = 'en zh ar bn nl tl fr de he hi id ja ko ms fa pl pt ru es th tr uk vi'.split(' ');
   const ui = (browser, f) => readFileSync(path.join(root, 'src', browser, 'src/ui', f), 'utf8');
   const browser = 'chrome';
@@ -3264,12 +3264,14 @@ test('opt-in: onboarding offers the new tab (ticked by default) and Settings can
     assert.ok(String(dict['st.display.newtab.label'] || '').trim(), `${code} label`);
     assert.ok(String(dict['st.display.newtab.desc'] || '').trim(), `${code} desc`);
   }
-  // Firefox cannot hand a tab to its own new tab page, so it has no in-extension switch (the new
-  // tab stays on; users change it in Firefox's own settings). Onboarding says so in a note.
-  for (const f of ['sidepanel.html', 'sidepanel.js', 'settings.html', 'settings.js']) {
+  // Firefox cannot hand a tab to its own new tab page, so its Settings shows the switch
+  // disabled with a link to Firefox's own control, and no Firefox UI code reads or writes
+  // newTabEnabled. Onboarding says so in a note.
+  for (const f of ['sidepanel.html', 'sidepanel.js', 'settings.js']) {
     assert.doesNotMatch(ui('firefox', f), /newTabEnabled|newtab-checkbox|toggle-newtab/, `firefox ${f}`);
   }
-  assert.doesNotMatch(readFileSync(path.join(root, 'src/firefox/src/ui/locales/en.js'), 'utf8'), /st\.display\.newtab/);
+  assert.match(ui('firefox', 'settings.html'), /id="toggle-newtab-firefox"[^>]*\schecked\sdisabled>/, 'firefox Settings shows the new tab switch, disabled');
+  assert.doesNotMatch(readFileSync(path.join(root, 'src/firefox/src/ui/locales/en.js'), 'utf8'), /st\.display\.newtab\./);
   const ffHtml = ui('firefox', 'sidepanel.html');
   assert.match(ffHtml, /id="ob-selection-checkbox"[^>]*\schecked>/, 'firefox onboarding offers the selection shortcut too');
   assert.match(ffHtml, /data-i18n="ob\.newtab_firefox\.note"/, 'firefox onboarding notes the always-on new tab');
@@ -3279,6 +3281,8 @@ test('opt-in: onboarding offers the new tab (ticked by default) and Settings can
   for (const code of expected) {
     const dict = (await import(pathToFileURL(path.join(root, 'src', 'firefox', 'src/ui/locales', `${code}.js`)).href)).default;
     assert.ok(String(dict['ob.newtab_firefox.note'] || '').trim(), `firefox ${code} new tab note`);
+    assert.ok(String(dict['st.display.newtab_firefox.label'] || '').trim(), `firefox ${code} new tab label`);
+    assert.ok(/about:preferences#home/.test(String(dict['st.display.newtab_firefox.desc_html'] || '')), `firefox ${code} new tab settings link`);
   }
 });
 

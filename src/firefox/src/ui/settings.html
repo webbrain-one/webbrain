@@ -169,6 +169,19 @@
           <span class="toggle-slider"></span>
         </label>
       </div>
+      <!-- Firefox cannot hand a tab back to its own new tab page, so the takeover is
+           not switchable here; the control is shown disabled and links to the switch
+           in Firefox's own settings (about:preferences is openable from extension pages). -->
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label" data-i18n="st.display.newtab_firefox.label"></div>
+          <div class="setting-desc" data-i18n-html="st.display.newtab_firefox.desc_html"></div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-newtab-firefox" checked disabled>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
     </div>
   </section>
 

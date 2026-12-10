@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'جارٍ البحث باستخدام ChatGPT',
   'st.display.research_escalation.label': 'تصعيد البحث',
   'st.display.research_escalation.desc': 'عند التفعيل، قد يطلب WebBrain موافقتك قبل إرسال مطالبة بحثية معقدة للقراءة فقط إلى ChatGPT. معطّل افتراضيًا. لا تتم مشاركة المطالبة الدقيقة إلا بعد موافقتك الصريحة.',
+  "st.display.newtab_firefox.label": "استخدام WebBrain كصفحة علامة التبويب الجديدة",
+  "st.display.newtab_firefox.desc_html": "تفتح التبويبات الجديدة صفحة WebBrain تحتوي على مربع للسؤال أو التنفيذ أو البحث. لا يستطيع Firefox تسليم التبويب إلى صفحته الخاصة، لذا يبقى هذا المفتاح مفعّلًا هنا: للعودة إلى صفحة التبويبات الجديدة الخاصة بـ Firefox، اخترها في <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">إعدادات Firefox ← الرئيسية ← النوافذ والتبويبات الجديدة</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

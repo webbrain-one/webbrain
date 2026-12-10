@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'חוקר עם ChatGPT',
   'st.display.research_escalation.label': 'הסלמת מחקר',
   'st.display.research_escalation.desc': 'כאשר האפשרות מופעלת, WebBrain עשוי לבקש אישור לפני שליחת בקשת מחקר מורכבת לקריאה בלבד אל ChatGPT. כבוי כברירת מחדל. הבקשה המדויקת משותפת רק לאחר אישור מפורש שלך.',
+  "st.display.newtab_firefox.label": "להשתמש ב-WebBrain כדף הכרטיסייה החדשה",
+  "st.display.newtab_firefox.desc_html": "כרטיסיות חדשות פותחות דף WebBrain עם תיבה לשאילה, ביצוע פעולה או חיפוש. Firefox אינו יכול להחזיר כרטיסייה לדף הכרטיסייה החדשה שלו, ולכן המתג כאן נשאר פועל: כדי לחזור לדף הכרטיסייה החדשה של Firefox, בחרו בו ב<a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">הגדרות Firefox → בית → חלונות וכרטיסיות חדשים</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

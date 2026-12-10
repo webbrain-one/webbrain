@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'ChatGPTで調査中',
   'st.display.research_escalation.label': '調査のエスカレーション',
   'st.display.research_escalation.desc': '有効にすると、WebBrainは非常に複雑な読み取り専用の調査プロンプトをChatGPTへ送信する前に許可を求めることがあります。デフォルトではオフです。正確なプロンプトは、明示的な承認後にのみ共有されます。',
+  "st.display.newtab_firefox.label": "新しいタブページに WebBrain を使う",
+  "st.display.newtab_firefox.desc_html": "新しいタブには Ask、Act、検索のボックスがある WebBrain ページが開きます。Firefox はタブを自身の新規タブページに戻せないため、このスイッチはここでオンのままです。Firefox 独自の新しいタブページに戻すには、<a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox の設定 → ホーム → 新しいウィンドウとタブ</a> で選択してください。",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',

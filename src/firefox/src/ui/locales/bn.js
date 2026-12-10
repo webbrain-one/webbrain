@@ -19,6 +19,8 @@ export default {
   'tool.delegate_research': 'ChatGPT দিয়ে গবেষণা চলছে',
   'st.display.research_escalation.label': 'গবেষণা এসকেলেশন',
   'st.display.research_escalation.desc': 'সক্রিয় থাকলে, WebBrain একটি অস্বাভাবিক জটিল শুধু-পঠন গবেষণা প্রম্পট ChatGPT-তে পাঠানোর আগে অনুমতি চাইতে পারে। ডিফল্টভাবে বন্ধ। আপনার স্পষ্ট অনুমোদনের পরেই সঠিক প্রম্পটটি শেয়ার করা হয়।',
+  "st.display.newtab_firefox.label": "নতুন ট্যাব পেজ হিসেবে WebBrain ব্যবহার করুন",
+  "st.display.newtab_firefox.desc_html": "নতুন ট্যাবে Ask, Act বা Search বাক্সসহ একটি WebBrain পাতা খোলে। Firefox ট্যাবটি তার নিজস্ব নতুন ট্যাব পাতায় ফেরত দিতে পারে না, তাই এখানে সুইচটি চালু থাকে: Firefox-এর নিজস্ব নতুন ট্যাব পাতা ফেরাতে <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox সেটিংস → হোম → নতুন উইন্ডো ও ট্যাব</a> থেকে বেছে নিন।",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
