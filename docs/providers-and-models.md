@@ -967,8 +967,10 @@ context), then click **Test Connection**. Interactive Ask streaming and tool
 calls work through the existing OpenAI-compatible path. The default model
 accepts images, so the card starts with vision on. The default model reasons
 before it answers, so the card probes with 48 output tokens instead of 5. The
-card ships without token rates, so cost tracking uses WebBrain's conservative
-defaults until you enter the per-model rates from the models page.
+initial cost estimates per million tokens are $0.09 input, $0.0018 cached input
+and $0.36 output for the default model; update them from the
+[models page](https://straitly.ai/models) if you switch to a model with
+different prices.
 
 This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to

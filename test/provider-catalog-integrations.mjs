@@ -106,6 +106,9 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(straitly.supportsTools, true);
   assert.equal(straitly.supportsAskStreaming, true);
   assert.equal(straitly.apiKeyUrl, 'https://straitly.ai/app/keys');
+  assert.equal(straitly.inputCostPerMillionUsd, 0.09);
+  assert.equal(straitly.cacheReadCostPerMillionUsd, 0.0018);
+  assert.equal(straitly.outputCostPerMillionUsd, 0.36);
   assert.deepEqual(
     ADDITIONAL_PROVIDER_UI.straitly.suggestions,
     ['deepseek/deepseek-v4-1-flash-1017', 'claude-sonnet-5-5', 'claude-fable-5.2', 'gpt-6.1-sol', 'gemini-4-argon', 'qwen/qwen3.8-max'],
