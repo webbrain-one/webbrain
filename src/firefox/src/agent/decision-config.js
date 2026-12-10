@@ -1,3 +1,4 @@
+import { fetchAIEndpoint } from '../providers/ai-endpoint-fetch.js';
 import { D1_MODEL_ID, D1_CONSENT_KEY, D1_CONSENT_VERSION } from '../providers/d1-config.js';
 export const DEFAULT_DECISION_MODEL = 'cloudflare/clef-flash';
 // Auto (the default) uses a decision model only when one is already on hand,
@@ -180,7 +181,7 @@ export function isPrivateNetworkHost(hostname) {
 // Firefox's background page reaches a decision server on the local network
 // directly; Chrome's service worker needs its offscreen proxy for one.
 export function decisionFetch(url, options) {
-  return globalThis.fetch(url, options);
+  return fetchAIEndpoint(url, options, { prompt: options?.method === 'POST' });
 }
 
 // The provider configuration itself. `on` means the user turned decisions on:

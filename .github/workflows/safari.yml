@@ -1,0 +1,37 @@
+name: Safari Web Extension
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/safari.yml"
+      - "package.json"
+      - "safari/**"
+      - "scripts/build-safari.mjs"
+      - "scripts/build-unpacked.mjs"
+      - "scripts/build-zip.mjs"
+      - "src/firefox/**"
+      - "test/safari/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  webkit:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build:safari
+      - name: Load the toolbar, background and content scripts in WebKit
+        env:
+          WEBBRAIN_SMOKE_SCREENSHOT: ${{ runner.temp }}/webbrain-safari.png
+        run: sh test/safari/webkit-smoke.sh build/safari
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webbrain-safari-screenshot
+          path: ${{ runner.temp }}/webbrain-safari.png
+          if-no-files-found: error

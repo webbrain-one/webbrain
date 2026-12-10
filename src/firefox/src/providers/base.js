@@ -44,7 +44,7 @@ export class BaseLLMProvider {
 
   _rethrowAbortedChat(error, options = {}) {
     if (options.signal?.aborted) throw responseAbortError(options.signal);
-    if (error?.name === 'AbortError' || error?.code === 'response_body_timeout') throw error;
+    if (error?.name === 'AbortError' || error?.code === 'response_body_timeout' || error?.code === 'SAFARI_AI_CONSENT_REQUIRED') throw error;
   }
 
   async _openStreamReader(response, options = {}) {

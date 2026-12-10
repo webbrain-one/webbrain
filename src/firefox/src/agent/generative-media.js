@@ -1,3 +1,4 @@
+import { fetchAIEndpoint, fetchProviderMetadata } from '../providers/ai-endpoint-fetch.js';
 import { runFalGeneration, FAL_AUTH_PROBE_URL } from './fal-media.js';
 import { KEPT_VIDEO_CLIP_MS, MAX_JOINED_VIDEO_BYTES, forgetVideoClips, keepVideoClips, storeGeneratedMedia, storeGeneratedMediaBlob, takeVideoClip } from '../generated-media-store.js';
 import { IMAGE_GEN_MODEL_KEY, MEDIA_PROVIDERS, mediaProvider, mediaSlot, normalizeMediaModel, comfyBaseUrl, falBaseUrl, isHostedFal, parseMediaJson, validateMediaConfig, bindMediaPrompt, falVideoResolution } from './media-config.js';
@@ -916,7 +917,7 @@ async function atlasCloudJob({ kind, model, apiKey, input, fetchImpl, signal, ti
  * either, the image model is used (with OpenRouter, a saved image model that
  * is a video model makes a video).
  */
-export async function runMediaGeneration({ prompt, config, media = null, video = null, fetchImpl = fetch, signal, timeoutMs = GENERATION_TIMEOUT_MS, pollIntervalMs, retryDelayMs, onProgress, confirmVideoLength }) {
+export async function runMediaGeneration({ prompt, config, media = null, video = null, fetchImpl = fetchAIEndpoint, signal, timeoutMs = GENERATION_TIMEOUT_MS, pollIntervalMs, retryDelayMs, onProgress, confirmVideoLength }) {
   const provider = validateMediaConfig(config);
   const text = String(prompt || '').trim();
   if (!text) throw new Error('prompt is required.');
@@ -1099,7 +1100,7 @@ async function storeVideoClips(clips, onProgress) {
  * The additional read is credential-free and limited to 15 seconds.
  */
 export async function generateImage(args, options = {}) {
-  const fetchImpl = typeof options === 'function' ? options : options.fetchImpl || fetch;
+  const fetchImpl = typeof options === 'function' ? options : options.fetchImpl || fetchAIEndpoint;
   try {
     const config = Object.hasOwn(options, 'config') ? options.config : await readMediaConfig();
     if (!config) throw new Error('Configure Generative Media in Providers → Generative.');
@@ -1166,7 +1167,7 @@ async function probeFalServer(baseUrl, apiKey, probe) {
 
 // Free read-only probes. Model metadata confirms availability; no generation
 // is submitted. The result names the image and video models requests will use.
-export async function testImageGenProvider(fetchImpl = fetch) {
+export async function testImageGenProvider(fetchImpl = fetchProviderMetadata) {
   const operation = operationSignal(null, 15000);
   const request = (url, init = {}) => fetchImpl(url, { ...init, signal: operation.signal, redirect: 'error', credentials: 'omit' });
   try {

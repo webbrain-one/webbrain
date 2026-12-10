@@ -33,6 +33,7 @@ import { createSafeSocialHost } from './safesocial/host.js';
 import { firefoxBidi } from './bidi/client.js';
 import { ProviderManager } from './providers/manager.js';
 import { Agent } from './agent/agent.js';
+import { activeSafariRecipient, isSafariWebExtension, setSafariResearchEnabled } from './safari-ai-consent.js';
 import { normalizeLeanModeSetting } from './agent/lean-mode.js';
 import { normalizeVisionModeSetting } from './agent/vision-mode.js';
 import { normalizeVisionQuality } from './agent/vision-budget.js';
@@ -1613,6 +1614,8 @@ function notifySidePanelOfContextMenuPrompt(payload) {
 function openSidebarForContextMenu(tab) {
   if (browser.sidebarAction?.open) {
     browser.sidebarAction.open().catch(() => {});
+  } else if (browser.browserAction?.openPopup) {
+    browser.browserAction.openPopup().catch(() => {});
   } else {
     browser.sidebarAction?.toggle?.().catch(() => {});
   }
@@ -2004,11 +2007,15 @@ const observeCloudflareManagedChallengeResponse = details => {
 const observeCloudflareChallengePlatformRequest = details => {
   agent.observeCloudflareChallengePlatformRequest(details).catch(() => {});
 };
-browser.webRequest?.onHeadersReceived?.addListener?.(
-  observeCloudflareManagedChallengeResponse,
-  { urls: ['<all_urls>'], types: ['main_frame'] },
-  ['responseHeaders'],
-);
+// Safari supports passive webRequest listeners but not extraInfoSpec. Header
+// observations are optional and the rest of the background must still start.
+try {
+  browser.webRequest?.onHeadersReceived?.addListener?.(
+    observeCloudflareManagedChallengeResponse,
+    { urls: ['<all_urls>'], types: ['main_frame'] },
+    ['responseHeaders'],
+  );
+} catch { /* Header observation unavailable on this browser. */ }
 browser.webRequest?.onBeforeRequest?.addListener?.(
   observeCloudflareChallengePlatformRequest,
   { urls: ['*://*/cdn-cgi/challenge-platform/*'] },
@@ -2185,7 +2192,7 @@ browser.tabs.onRemoved.addListener((tabId) => {
 // Action click: toggle sidebar (existing UX) AND ensure source tab is
 // in the WebBrain group so the colored label appears immediately.
 browser.browserAction.onClicked.addListener((tab) => {
-  browser.sidebarAction.toggle();
+  browser.sidebarAction?.toggle?.();
   // Async — sidebar toggle doesn't need to wait on grouping.
   if (tab?.id) ensureWebBrainGroup(tab).catch(() => {});
 });
@@ -2307,13 +2314,13 @@ const flashedBadgeTabs = new Set();
 const COMPLETION_NOTIFICATION_VISIBLE_MS = 12000;
 const completionNotificationFocusHandlers = new Map();
 
-browser.notifications.onClicked.addListener((notificationId) => {
+browser.notifications?.onClicked?.addListener((notificationId) => {
   const focus = completionNotificationFocusHandlers.get(notificationId);
   if (!focus) return;
   completionNotificationFocusHandlers.delete(notificationId);
   void focus();
 });
-browser.notifications.onClosed.addListener((notificationId) => {
+browser.notifications?.onClosed?.addListener((notificationId) => {
   completionNotificationFocusHandlers.delete(notificationId);
 });
 
@@ -2497,7 +2504,7 @@ async function flashTabAttention(msg) {
       await clearAttentionBadge(tabId, badgeOwner);
       return { ok: true, mode: 'stale' };
     }
-    await browser.browserAction.setBadgeBackgroundColor({
+    await browser.browserAction.setBadgeBackgroundColor?.({
       tabId,
       color: pendingInput ? '#f59e0b' : success ? '#22c55e' : '#ef4444',
     });
@@ -4334,6 +4341,18 @@ async function handleMessage(msg, sender) {
 
     case 'set_help_improve_preference': {
       if (typeof msg.enabled !== 'boolean') throw new Error('enabled must be a boolean');
+      // Safari keeps the research opt-in in the extension origin's storage so
+      // imported or synced provider settings can never enable it silently.
+      if (isSafariWebExtension()) {
+        setSafariResearchEnabled(msg.enabled);
+        try {
+          await providerManager.load();
+        } catch (error) {
+          setSafariResearchEnabled(!msg.enabled);
+          throw error;
+        }
+        return { ok: true, enabled: msg.enabled };
+      }
       const stored = await browser.storage.local.get('helpImproveWebBrain');
       const previousEnabled = stored.helpImproveWebBrain !== false;
       await browser.storage.local.set({ helpImproveWebBrain: msg.enabled });
@@ -4391,6 +4410,17 @@ async function handleMessage(msg, sender) {
         providers: providerManager.getAll({ includeSidepanelOnly: msg.includeSidepanelOnly === true }),
         active: providerManager.activeProviderId,
       };
+    }
+
+    case 'safari_active_recipient': {
+      // ok:false (no thrown error) keeps this a quiet pre-flight probe for the
+      // panel and Settings; the run itself surfaces real provider errors.
+      if (!isSafariWebExtension()) return { ok: false };
+      try {
+        return { ok: true, recipient: activeSafariRecipient(providerManager.getActive()) };
+      } catch {
+        return { ok: false };
+      }
     }
 
     case 'get_active_prompt_tier': {

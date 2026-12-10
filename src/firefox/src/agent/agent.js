@@ -7,6 +7,7 @@ import { completionStopError, withCompletionTimeout } from './completion-verifie
 import { incompleteCompletionBlock } from './incomplete-completion.js';
 import { normalizeVideoDurationContract, pinVideoDurationTarget, recordVideoDurationResult, approveVideoDurationTarget, videoDurationRequiredSeconds, videoDurationCompletionBlock } from './video-duration-contract.js';
 import { COMPLETION_DOCUMENT_STAMP_SCRIPT, COMPLETION_DOCUMENT_IDENTITY_SCRIPT } from './completion-document.js';
+import { captureTabImage } from './tab-screenshot.js';
 import { completionFrameSnapshot } from './completion-frame.js';
 import { completionResultSnapshot, completionResultPixelRect } from './completion-result.js';
 import { captureSemanticNavigationDocument, semanticCommitNavigationRequest, recordSemanticCommitNavigation, semanticCommitIsCurrent, canRecordSemanticCommitDispatch } from './semantic-commit-navigation.js';
@@ -9739,7 +9740,7 @@ export class Agent extends LoopDetector {
 
   async _captureCompletionJudgeImage(tabId, resultScope = null) {
     if (!this._canTakeAutoScreenshot(tabId)) return null;
-    let image = await this._withIndicatorsHidden(tabId, () => browser.tabs.captureTab(tabId, { format: 'png' }));
+    let image = await this._withIndicatorsHidden(tabId, () => captureTabImage(browser.tabs, tabId, { format: 'png' }));
     if (image && this.screenshotRedaction) image = await this._redactScreenshotDataUrl(tabId, image, { coordinateSpace: 'viewport' });
     // Redact against the full viewport before cropping; sensitive-field
     // coordinates must never be interpreted relative to the smaller image.
@@ -18239,7 +18240,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         height: Math.max(1, region.height),
       },
     };
-    return this._withIndicatorsHidden(tabId, () => browser.tabs.captureTab(tabId, options), { hold });
+    return this._withIndicatorsHidden(tabId, () => captureTabImage(browser.tabs, tabId, options), { hold });
   }
 
   /**
@@ -19134,6 +19135,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   }
 
   async captureFullPageScreenshotForUser(tabId) {
+    if (globalThis.location?.protocol === 'safari-web-extension:') {
+      return { ok: false, error: 'Use /screenshot to capture the visible part of this tab in Safari.' };
+    }
     if (!tabId) return { ok: false, error: 'No tab ID' };
     try {
       return await this._withIndicatorsHidden(tabId, async () => {
@@ -19177,7 +19181,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         const before = this.screenshotRedaction
           ? await this.captureScreenshotRedactionSnapshotForUser(tabId, { coordinateSpace: 'viewport' })
           : null;
-        const dataUrl = await browser.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+        const dataUrl = await captureTabImage(browser.tabs, tabId, { format: 'png' });
         const current = await browser.tabs.get(tabId);
         if (!current?.active || current.windowId !== tab.windowId) {
           return { ok: false, error: 'The active tab changed during screenshot capture' };
@@ -19823,7 +19827,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         // scale: 1 forces 1 image pixel per CSS pixel (Firefox-specific option,
         // ignored by Chrome but Chrome path uses CDP anyway).
         const rawDataUrl = await this._withIndicatorsHidden(tabId, () =>
-          browser.tabs.captureTab(tabId, {
+          captureTabImage(browser.tabs, tabId, {
             format: 'jpeg',
             quality: 60,
             scale: 1,
@@ -20158,7 +20162,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         }
       } catch (_) {}
       const cropDataUrl = await this._withIndicatorsHidden(tabId, () =>
-        browser.tabs.captureTab(tabId, {
+        captureTabImage(browser.tabs, tabId, {
           format: 'png',
           scale: 1,
         })
@@ -20328,6 +20332,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   }
 
   async _saveVisibleMediaCrop(tabId, args = {}) {
+    if (!browser.downloads?.download) {
+      return { success: false, error: 'This browser cannot save the media crop through the Downloads API.' };
+    }
     const screenshot = await this._captureVisibleMediaScreenshot(tabId);
     if (!screenshot) {
       return { success: false, error: 'Could not capture the visible page for media localization.' };
@@ -45598,7 +45605,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           // hi-DPI displays the image would be DPR× the CSS viewport and any
           // pixel coordinate read off it would miss.
           const rawUrl = await this._withIndicatorsHidden(tabId, () =>
-            browser.tabs.captureTab(tabId, {
+            captureTabImage(browser.tabs, tabId, {
               format: 'png',
               quality: 80,
               scale: 1,
@@ -46213,7 +46220,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
             const plannerCanSeeImages = !!provider?.supportsVision && this._visionRunState(tabId).active !== true;
             let dataUrl = plannerCanSeeImages
               ? await this._withIndicatorsHidden(tabId, () =>
-                  browser.tabs.captureTab(tabId, { format: 'png', quality: 80 })
+                  captureTabImage(browser.tabs, tabId, { format: 'png', quality: 80 })
                 )
               : null;
             if (dataUrl && this.screenshotRedaction) {
@@ -46670,6 +46677,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           if (!resolved.ok) return { success: false, error: resolved.error };
           ({ base64, filename, mimeType } = resolved);
         } else if (args.downloadId != null) {
+          if (!browser.downloads?.search) {
+            return { success: false, error: 'This browser has no Downloads API, so a downloadId cannot be attached. Use the file picker or an attachmentId.' };
+          }
           const dl = await browser.downloads.search({ id: Number(args.downloadId) });
           if (!dl || !dl.length || !dl[0].url) {
             return { success: false, error: `Could not find download item with id ${args.downloadId}` };
@@ -48350,7 +48360,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
             // Left inline as `result.image`, the base64 data URL blows past the
             // tool-result char cap and gets truncated to unreadable garbage.
             let verifyShotUrl = await this._withIndicatorsHidden(tabId, () =>
-              browser.tabs.captureTab(tabId, { format: 'png', quality: 80 })
+              captureTabImage(browser.tabs, tabId, { format: 'png', quality: 80 })
             );
             // Budget-resize for the model (issue #311 maxImageDimension).
             verifyShotUrl = (await this._shrinkImageForBudget(verifyShotUrl, 0, 0, this._budgetForCapture())).dataUrl;

@@ -1,0 +1,377 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C57658A681F1EB958984F65A /* appSource */ = {
+			isa = PBXBuildFile;
+			fileRef = 6B56E9CECF323A09D393FF94 /* WebBrainApp.swift */;
+		};
+		703884B96F345A845E8590CB /* extensionSource */ = {
+			isa = PBXBuildFile;
+			fileRef = E16B0D1F84087DF97C6E8224 /* SafariWebExtensionHandler.swift */;
+		};
+		C8E2D827860A205B4832C9F7 /* iconResource */ = {
+			isa = PBXBuildFile;
+			fileRef = E90B15E332C9F42A343AC0B2 /* app.icns */;
+		};
+		B2C1B395AFDD796D0CF0C086 /* WebBrain Extension.appex in Embed App Extensions */ = {
+			isa = PBXBuildFile;
+			fileRef = EEAD7353E358F8BBBCFA5AAA /* WebBrain Extension.appex */;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6B26B90196A8879E52FBD262 /* proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9508BEE87A0F3B44CABC79BE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FE388652D518A941FF1D4206;
+			remoteInfo = "WebBrain Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		114B969705F56D85B64A811E /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B2C1B395AFDD796D0CF0C086 /* WebBrain Extension.appex in Embed App Extensions */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			name = "Embed App Extensions";
+			dstPath = "";
+			dstSubfolderSpec = 13;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		6B56E9CECF323A09D393FF94 /* WebBrainApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "WebBrainApp.swift";
+			sourceTree = "<group>";
+		};
+		E16B0D1F84087DF97C6E8224 /* SafariWebExtensionHandler.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "SafariWebExtensionHandler.swift";
+			sourceTree = "<group>";
+		};
+		F0BEF3C0BE5199D3EFE85E22 /* HostInfo.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "Info.plist";
+			sourceTree = "<group>";
+		};
+		C9F44665F8528AB5B0232CB8 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "Info.plist";
+			sourceTree = "<group>";
+		};
+		31F65FD9E048A81484B1A0B2 /* Project.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = "Project.xcconfig";
+			sourceTree = "<group>";
+		};
+		4898D527EFE1973E1FDDFEB7 /* embed-extension.sh */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.script.sh;
+			path = "embed-extension.sh";
+			sourceTree = "<group>";
+		};
+		E90B15E332C9F42A343AC0B2 /* app.icns */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.icns;
+			path = "../webbrain-systray/assets/icons/app.icns";
+			sourceTree = "<group>";
+		};
+		0DD5A4BB4E872EA014252756 /* WebBrain.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "WebBrain.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		EEAD7353E358F8BBBCFA5AAA /* WebBrain Extension.appex */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = "WebBrain Extension.appex";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		870BC8F2A441BDC030EA1023 /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				6B56E9CECF323A09D393FF94 /* WebBrainApp.swift */,
+				F0BEF3C0BE5199D3EFE85E22 /* HostInfo.plist */,
+			);
+			sourceTree = "<group>";
+			path = Host;
+		};
+		2BC1E0673324141F63334968 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				E16B0D1F84087DF97C6E8224 /* SafariWebExtensionHandler.swift */,
+				C9F44665F8528AB5B0232CB8 /* Info.plist */,
+			);
+			sourceTree = "<group>";
+			path = Extension;
+		};
+		3056DAE816375DD09A9D9CD7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0DD5A4BB4E872EA014252756 /* WebBrain.app */,
+				EEAD7353E358F8BBBCFA5AAA /* WebBrain Extension.appex */,
+			);
+			sourceTree = "<group>";
+			name = Products;
+		};
+		AA9D9CCB05CC6D9EAA3FC30D /* WebBrain */ = {
+			isa = PBXGroup;
+			children = (
+				31F65FD9E048A81484B1A0B2 /* Project.xcconfig */,
+				870BC8F2A441BDC030EA1023 /* Host */,
+				2BC1E0673324141F63334968 /* Extension */,
+				4898D527EFE1973E1FDDFEB7 /* embed-extension.sh */,
+				E90B15E332C9F42A343AC0B2 /* app.icns */,
+				3056DAE816375DD09A9D9CD7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F63C3278ECFA1C409A5A6980 /* WebBrain */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D346BAE02A882DCAE1BD07D1 /* hostConfigs */;
+			buildPhases = (
+				D253360AD0C8599F1AC2ABDF /* hostSources */,
+				6F6D18FD90DD95B0D1A8D5E9 /* Resources */,
+				114B969705F56D85B64A811E /* Embed App Extensions */,
+			);
+			buildRules = ();
+			dependencies = (
+				6916D68AE7C3D72BB83B1370 /* dependency */,
+			);
+			name = "WebBrain";
+			productName = "WebBrain";
+			productReference = 0DD5A4BB4E872EA014252756 /* WebBrain.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FE388652D518A941FF1D4206 /* WebBrain Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07CD427189B50453D1EE4228 /* extConfigs */;
+			buildPhases = (
+				3BADEBE39B6522CB7CD152CA /* extSources */,
+				65C5A2B1EF2D698E7AD0C595 /* Embed WebExtension */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "WebBrain Extension";
+			productName = "WebBrain Extension";
+			productReference = EEAD7353E358F8BBBCFA5AAA /* WebBrain Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9508BEE87A0F3B44CABC79BE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 9A1ACEED45D325BE006EAF8B /* projectConfigs */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA9D9CCB05CC6D9EAA3FC30D /* WebBrain */;
+			productRefGroup = 3056DAE816375DD09A9D9CD7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F63C3278ECFA1C409A5A6980 /* WebBrain */,
+				FE388652D518A941FF1D4206 /* WebBrain Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6F6D18FD90DD95B0D1A8D5E9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8E2D827860A205B4832C9F7 /* iconResource */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		65C5A2B1EF2D698E7AD0C595 /* Embed WebExtension */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			name = "Embed WebExtension";
+			alwaysOutOfDate = 1;
+			inputPaths = (
+				"$(SRCROOT)/embed-extension.sh",
+				"$(SRCROOT)/../build/safari",
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/manifest.json",
+			);
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/embed-extension.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D253360AD0C8599F1AC2ABDF /* hostSources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C57658A681F1EB958984F65A /* appSource */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3BADEBE39B6522CB7CD152CA /* extSources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				703884B96F345A845E8590CB /* extensionSource */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6916D68AE7C3D72BB83B1370 /* dependency */ = {
+			isa = PBXTargetDependency;
+			target = FE388652D518A941FF1D4206 /* WebBrain Extension */;
+			targetProxy = 6B26B90196A8879E52FBD262 /* proxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C51C1D01AF2C5E9B6230FED2 /* projectDebug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 31F65FD9E048A81484B1A0B2 /* Project.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_COMPILATION_MODE = incremental;
+			};
+			name = Debug;
+		};
+		4C263685479F194B95EC0A35 /* projectRelease */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 31F65FD9E048A81484B1A0B2 /* Project.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		14EF4EE61B32B4F095CF3C17 /* hostDebug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = WebBrain;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WEBBRAIN_BUNDLE_ID)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_FILE = Host/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+			};
+			name = Debug;
+		};
+		7E4F93EC798B7761FF8C52FC /* hostRelease */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = WebBrain;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WEBBRAIN_BUNDLE_ID)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_FILE = Host/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+			};
+			name = Release;
+		};
+		0AB0D52BF229742F833A7439 /* extDebug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "WebBrain Extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WEBBRAIN_BUNDLE_ID).Extension";
+				INFOPLIST_FILE = Extension/Info.plist;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+			};
+			name = Debug;
+		};
+		BE9527CE44CCB4CEE51B83A4 /* extRelease */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "WebBrain Extension";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(WEBBRAIN_BUNDLE_ID).Extension";
+				INFOPLIST_FILE = Extension/Info.plist;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9A1ACEED45D325BE006EAF8B /* projectConfigs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C51C1D01AF2C5E9B6230FED2 /* projectDebug */,
+				4C263685479F194B95EC0A35 /* projectRelease */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D346BAE02A882DCAE1BD07D1 /* hostConfigs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14EF4EE61B32B4F095CF3C17 /* hostDebug */,
+				7E4F93EC798B7761FF8C52FC /* hostRelease */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		07CD427189B50453D1EE4228 /* extConfigs */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0AB0D52BF229742F833A7439 /* extDebug */,
+				BE9527CE44CCB4CEE51B83A4 /* extRelease */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9508BEE87A0F3B44CABC79BE /* Project object */;
+}

@@ -1,3 +1,4 @@
+import { isSafariWebExtension, requireSafariAIConsent } from '../safari-ai-consent.js';
 import { BaseLLMProvider } from './base.js';
 import { fetchWithTimeout } from './fetch-timeout.js';
 import {
@@ -840,6 +841,8 @@ export class AnthropicOAuthProvider extends AnthropicProvider {
   }
 
   async _ensureFreshToken() {
+    // Refreshing subscription credentials is itself a network operation.
+    if (isSafariWebExtension()) await requireSafariAIConsent(this.baseUrl, this.config);
     this._accessToken = await getClaudeAccessToken();
   }
 

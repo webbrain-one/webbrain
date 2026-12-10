@@ -13,6 +13,8 @@
  *     this is a grey area; client may be revoked at any time).
  */
 
+import { fetchAIEndpoint } from './ai-endpoint-fetch.js';
+
 const CLIENT_ID  = '9d1c250a-e61b-44d9-88ed-5944d1962f5e';
 const AUTH_URL   = 'https://claude.com/cai/oauth/authorize';
 const TOKEN_URL  = 'https://platform.claude.com/v1/oauth/token';
@@ -132,7 +134,7 @@ async function exchangeCodeForTokens(code, codeVerifier) {
     code_verifier: codeVerifier,
     state: '',
   };
-  const res = await fetch(TOKEN_URL, {
+  const res = await fetchAIEndpoint(TOKEN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -191,7 +193,7 @@ async function _doRefreshClaudeAccessToken() {
     refresh_token: tokens.refreshToken,
     client_id: CLIENT_ID,
   };
-  const res = await fetch(TOKEN_URL, {
+  const res = await fetchAIEndpoint(TOKEN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
