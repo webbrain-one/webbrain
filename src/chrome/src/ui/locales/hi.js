@@ -1418,4 +1418,5 @@ export default {
   "st.display.agent_indicator.scan": "स्कैन",
   "st.display.agent_indicator.gears": "गियर",
   "st.display.agent_indicator.classic": "क्लासिक चमक",
+  "st.display.agent_indicator.off": "बंद",
 };

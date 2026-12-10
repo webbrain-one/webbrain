@@ -266,6 +266,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: запускайте модели локально бесплатно. Запустите LM Studio, загрузите модель, и WebBrain подключится автоматически.',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: вставьте API-ключ, чтобы использовать GPT-4o или другие модели OpenAI.',
   'ob.tokens.option_other': 'Другие провайдеры: также поддерживаются Anthropic, Groq, Gemini, OpenRouter, Ollama и llama.cpp.',
+  "ob.newtab_firefox.note": "Новые вкладки открывают страницу WebBrain с полем для вопросов, действий или поиска. В самом WebBrain переключателя нет: чтобы вернуть собственную страницу новых вкладок Firefox, выберите её в настройках Firefox → Домашняя страница → Новые окна и вкладки.",
   'ob.btn.next': 'Далее',
   'ob.btn.back': 'Назад',
   'ob.btn.settings': 'Открыть настройки',
@@ -1353,4 +1354,5 @@ export default {
   "st.display.agent_indicator.scan": "Сканирование",
   "st.display.agent_indicator.gears": "Шестерёнки",
   "st.display.agent_indicator.classic": "Классическое свечение",
+  "st.display.agent_indicator.off": "Выкл.",
 };

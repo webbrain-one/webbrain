@@ -266,6 +266,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: شغل النماذج محليا مجانا. ابدأ LM Studio، حمّل نموذجا، وسيتصل WebBrain تلقائيا.',
   'ob.tokens.option_openai': 'واجهة OpenAI / ChatGPT API: الصق مفتاح API لاستخدام GPT-4o أو نماذج OpenAI أخرى.',
   'ob.tokens.option_other': 'مزودون آخرون: يتم دعم Anthropic وGroq وGemini وOpenRouter وOllama وllama.cpp أيضا.',
+  "ob.newtab_firefox.note": "تفتح التبويبات الجديدة صفحة WebBrain تحتوي على مربع للسؤال أو التنفيذ أو البحث. لا يوجد مفتاح لهذا داخل WebBrain: للعودة إلى صفحة التبويبات الجديدة الخاصة بـ Firefox، اخترها في إعدادات Firefox ← الرئيسية ← النوافذ والتبويبات الجديدة.",
   'ob.btn.next': 'التالي',
   'ob.btn.back': 'رجوع',
   'ob.btn.settings': 'فتح الإعدادات',
@@ -1353,4 +1354,5 @@ export default {
   "st.display.agent_indicator.scan": "مسح",
   "st.display.agent_indicator.gears": "تروس",
   "st.display.agent_indicator.classic": "توهج كلاسيكي",
+  "st.display.agent_indicator.off": "إيقاف",
 };

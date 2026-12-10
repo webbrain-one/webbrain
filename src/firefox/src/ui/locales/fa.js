@@ -711,6 +711,7 @@ export default {
   'ob.tokens.option_lmstudio': "LM Studio - مدل ها را به صورت محلی اجرا کنید. LM Studio را راه اندازی کنید، یک مدل را بارگیری کنید و WebBrain به طور خودکار متصل می شود.",
   'ob.tokens.option_openai': "OpenAI / ChatGPT API - کلید API خود را برای استفاده از GPT-4o یا سایر مدل های OpenAI جایگذاری کنید.",
   'ob.tokens.option_other': "سایر ارائه دهندگان - Anthropic، Groq، Gemini، OpenRouter، Ollama، و llama.cpp نیز پشتیبانی می شوند.",
+  "ob.newtab_firefox.note": "تب‌های جدید صفحه‌ای از WebBrain با کادری برای پرسش، اقدام یا جستجو باز می‌کنند. در خود WebBrain کلیدی برای این کار نیست: برای بازگشت به صفحه تب جدید فایرفاکس، آن را در تنظیمات فایرفاکس ← خانه ← پنجره‌ها و تب‌های جدید انتخاب کنید.",
   'ob.btn.next': "بعدی",
   'ob.btn.back': "برگشت",
   'ob.btn.settings': "تنظیمات را باز کنید",
@@ -1374,4 +1375,5 @@ export default {
   "st.display.agent_indicator.scan": "اسکن",
   "st.display.agent_indicator.gears": "چرخ‌دنده‌ها",
   "st.display.agent_indicator.classic": "درخشش کلاسیک",
+  "st.display.agent_indicator.off": "خاموش",
 };

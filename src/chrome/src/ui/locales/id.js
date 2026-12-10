@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "Pindai",
   "st.display.agent_indicator.gears": "Roda gigi",
   "st.display.agent_indicator.classic": "Cahaya klasik",
+  "st.display.agent_indicator.off": "Nonaktif",
 };

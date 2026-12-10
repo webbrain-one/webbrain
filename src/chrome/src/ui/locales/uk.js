@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "Сканування",
   "st.display.agent_indicator.gears": "Шестерні",
   "st.display.agent_indicator.classic": "Класичне світіння",
+  "st.display.agent_indicator.off": "Вимк.",
 };

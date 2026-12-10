@@ -266,6 +266,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: รันโมเดลในเครื่องได้ฟรี เริ่ม LM Studio โหลดโมเดล แล้ว WebBrain จะเชื่อมต่อโดยอัตโนมัติ',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: วาง API key เพื่อใช้ GPT-4o หรือโมเดล OpenAI อื่น',
   'ob.tokens.option_other': 'ผู้ให้บริการอื่น: รองรับ Anthropic, Groq, Gemini, OpenRouter, Ollama และ llama.cpp ด้วย',
+  "ob.newtab_firefox.note": "แท็บใหม่จะเปิดหน้า WebBrain ที่มีช่องสำหรับถาม สั่งงาน หรือค้นหา ไม่มีสวิตช์สำหรับเรื่องนี้ใน WebBrain: หากต้องการกลับหน้าแท็บใหม่ของ Firefox ให้เลือกในการตั้งค่า Firefox → หน้าแรก → หน้าต่างและแท็บใหม่",
   'ob.btn.next': 'ถัดไป',
   'ob.btn.back': 'ย้อนกลับ',
   'ob.btn.settings': 'เปิดการตั้งค่า',
@@ -1353,4 +1354,5 @@ export default {
   "st.display.agent_indicator.scan": "สแกน",
   "st.display.agent_indicator.gears": "เฟือง",
   "st.display.agent_indicator.classic": "แสงเรืองแบบคลาสสิก",
+  "st.display.agent_indicator.off": "ปิด",
 };

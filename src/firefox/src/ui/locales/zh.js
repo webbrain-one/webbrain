@@ -266,6 +266,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio：免费在本地运行模型。启动 LM Studio，加载模型后 WebBrain 会自动连接。',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API：粘贴 API 密钥以使用 GPT-4o 或其他 OpenAI 模型。',
   'ob.tokens.option_other': '其他提供商：也支持 Anthropic、Groq、Gemini、OpenRouter、Ollama 和 llama.cpp。',
+  "ob.newtab_firefox.note": "新标签页会打开带有 Ask、Act 或搜索输入框的 WebBrain 页面。WebBrain 内没有此开关：要恢复 Firefox 自带的新标签页，请在 Firefox 设置 → 主页 → 新建窗口和标签页中选择。",
   'ob.btn.next': '下一步',
   'ob.btn.back': '返回',
   'ob.btn.settings': '打开设置',
@@ -1353,4 +1354,5 @@ export default {
   "st.display.agent_indicator.scan": "扫描",
   "st.display.agent_indicator.gears": "齿轮",
   "st.display.agent_indicator.classic": "经典光晕",
+  "st.display.agent_indicator.off": "关闭",
 };

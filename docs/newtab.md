@@ -38,7 +38,8 @@ Firefox cannot hand a tab to its own new tab page: on Firefox 141 `tabs.update` 
 meta refresh, a link) is denied. So the opt-in cannot work inside the extension: on Firefox the
 gate never redirects, the new tab page is always shown, and the side panel and Settings have no
 switch for it. Firefox's own settings (Home → New windows and tabs) are where a user switches
-back to Firefox's page.
+back to Firefox's page. The last onboarding step carries a note (`ob.newtab_firefox.note`)
+pointing there, so the takeover is never a surprise.
 
 ### Settings snapshots
 

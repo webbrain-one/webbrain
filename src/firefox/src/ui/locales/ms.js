@@ -266,6 +266,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: jalankan model secara tempatan secara percuma. Mulakan LM Studio, muatkan model dan WebBrain akan bersambung secara automatik.',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: tampal kunci API anda untuk menggunakan GPT-4o atau model OpenAI lain.',
   'ob.tokens.option_other': 'Penyedia lain: Anthropic, Groq, Gemini, OpenRouter, Ollama dan llama.cpp juga disokong.',
+  "ob.newtab_firefox.note": "Tab baharu membuka halaman WebBrain dengan kotak untuk bertanya, bertindak atau mencari. Tiada suis untuk ini dalam WebBrain: untuk kembali ke halaman tab baharu Firefox, pilih dalam Tetapan Firefox → Laman Utama → Tetingkap dan tab baharu.",
   'ob.btn.next': 'Seterusnya',
   'ob.btn.back': 'Kembali',
   'ob.btn.settings': 'Buka Tetapan',
@@ -1353,4 +1354,5 @@ export default {
   "st.display.agent_indicator.scan": "Imbas",
   "st.display.agent_indicator.gears": "Gear",
   "st.display.agent_indicator.classic": "Cahaya klasik",
+  "st.display.agent_indicator.off": "Mati",
 };

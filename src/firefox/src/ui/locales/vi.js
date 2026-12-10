@@ -711,6 +711,7 @@ export default {
   'ob.tokens.option_lmstudio': "LM Studio - chạy mô hình cục bộ miễn phí. Khởi động LM Studio, tải mô hình và WebBrain tự động kết nối.",
   'ob.tokens.option_openai': "API OpenAI / ChatGPT - dán khóa API của bạn để sử dụng GPT-4o hoặc các mẫu OpenAI khác.",
   'ob.tokens.option_other': "Các nhà cung cấp khác - Anthropic, Groq, Gemini, OpenRouter, Ollama và llama.cpp cũng được hỗ trợ.",
+  "ob.newtab_firefox.note": "Tab mới mở một trang WebBrain với ô để hỏi, hành động hoặc tìm kiếm. WebBrain không có công tắc cho điều này: để trở lại trang tab mới mặc định của Firefox, hãy chọn trong Cài đặt Firefox → Trang chủ → Cửa sổ và tab mới.",
   'ob.btn.next': "Tiếp theo",
   'ob.btn.back': "Quay lại",
   'ob.btn.settings': "Mở Cài đặt",
@@ -1374,4 +1375,5 @@ export default {
   "st.display.agent_indicator.scan": "Quét",
   "st.display.agent_indicator.gears": "Bánh răng",
   "st.display.agent_indicator.classic": "Viền sáng cổ điển",
+  "st.display.agent_indicator.off": "Tắt",
 };

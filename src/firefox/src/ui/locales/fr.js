@@ -266,6 +266,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio : exécutez des modèles localement gratuitement. Lancez LM Studio, chargez un modèle, et WebBrain se connecte automatiquement.',
   'ob.tokens.option_openai': 'API OpenAI / ChatGPT : collez votre clé API pour utiliser GPT-4o ou autres modèles OpenAI.',
   'ob.tokens.option_other': 'Autres fournisseurs : Anthropic, Groq, Gemini, OpenRouter, Ollama et llama.cpp sont aussi pris en charge.',
+  "ob.newtab_firefox.note": "Les nouveaux onglets ouvrent une page WebBrain avec un champ pour demander, agir ou rechercher. WebBrain n'offre pas de réglage ici : pour retrouver le nouvel onglet de Firefox, choisissez-le dans les paramètres Firefox → Accueil → Nouvelles fenêtres et onglets.",
   'ob.btn.next': 'Suivant',
   'ob.btn.back': 'Retour',
   'ob.btn.settings': 'Ouvrir les paramètres',
@@ -1353,4 +1354,5 @@ export default {
   "st.display.agent_indicator.scan": "Balayage",
   "st.display.agent_indicator.gears": "Engrenages",
   "st.display.agent_indicator.classic": "Halo classique",
+  "st.display.agent_indicator.off": "Désactivé",
 };

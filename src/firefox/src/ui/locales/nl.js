@@ -693,6 +693,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio - voer modellen lokaal gratis uit...',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API - plak uw API-sleutel...',
   'ob.tokens.option_other': 'Andere providers - Anthropic, Groq, Gemini, OpenRouter, Ollama en llama.cpp worden ook ondersteund.',
+  "ob.newtab_firefox.note": "Nieuwe tabbladen openen een WebBrain-pagina met een vak om te vragen, te handelen of te zoeken. WebBrain heeft hier geen schakelaar voor: wil je het eigen nieuwe tabblad van Firefox terug, kies dat in Firefox-instellingen → Startpagina → Nieuwe vensters en tabbladen.",
   'ob.btn.next': 'Volgende',
   'ob.btn.back': 'Terug',
   'ob.btn.settings': 'Instellingen openen',
@@ -1327,4 +1328,5 @@ export default {
   "st.display.agent_indicator.scan": "Scan",
   "st.display.agent_indicator.gears": "Tandwielen",
   "st.display.agent_indicator.classic": "Klassieke gloed",
+  "st.display.agent_indicator.off": "Uit",
 };

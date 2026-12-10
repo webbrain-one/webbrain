@@ -2314,6 +2314,38 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     } finally { await browser.close(); }
   });
 
+  test(`${build}: the Off activity effect draws no edge effect and leaves the run interruptible`, async () => {
+    const { browser, page } = await fixture(engine, build);
+    try {
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.evaluate(() => {
+        window.storageListeners = [];
+        chrome.storage = {
+          local: { get: async defaults => ({ ...defaults, agentIndicatorStyle: 'off' }) },
+          onChanged: { addListener: fn => storageListeners.push(fn) },
+        };
+        window.indicatorMessage = (type, randomStyle) => messageListeners.forEach(fn => fn({ type, randomStyle }, {}, () => {}));
+        window.chooseStyle = newValue => storageListeners.forEach(fn => fn({ agentIndicatorStyle: { newValue } }, 'local'));
+      });
+      await page.addScriptTag({ content: read(build, 'content/agent-visual-indicator.js') });
+      await page.evaluate(() => indicatorMessage('WB_SHOW_AGENT_INDICATORS', 'scan'));
+      await page.waitForTimeout(300);
+      assert.equal(await page.locator('#webbrain-agent-effect').count(), 0, 'Off draws no edge effect, even with a random choice in hand');
+      assert.equal(await page.locator('#webbrain-agent-stop-container').count(), 1, 'the run stays interruptible');
+      await page.evaluate(() => window.__webbrainAgentIndicator.showTarget(document.getElementById('agent'), 'click_ax'));
+      assert.equal(await page.locator('#webbrain-agent-target-cursor').count(), 1, 'the cursor and ring stay');
+      // Switching to a style while a run is on starts the effect at once; back to Off retires it.
+      await page.evaluate(() => chooseStyle('classic'));
+      await page.waitForTimeout(100);
+      assert.equal(await page.locator('#webbrain-agent-glow-border').count(), 1, 'leaving Off starts an effect right away');
+      await page.evaluate(() => chooseStyle('off'));
+      await page.waitForTimeout(650);
+      assert.equal(await page.locator('#webbrain-agent-glow-border').count(), 0, 'entering Off removes the effect');
+      assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+  });
+
   test(`${build}: agent cursor, target ring and every activity effect stay out of page feedback`, async () => {
     const { browser, page } = await fixture(engine, build);
     try {

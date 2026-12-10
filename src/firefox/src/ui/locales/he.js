@@ -662,6 +662,7 @@ export default {
   "ob.tokens.option_lmstudio": "LM Studio — הפעל מודלים באופן מקומי בחינם. הפעל את LM Studio, טען מודל ו-WebBrain יתחבר אוטומטית.",
   "ob.tokens.option_openai": "OpenAI / ChatGPT API — הדבק את מפתח ה-API שלך כדי להשתמש ב-GPT-4o או במודלים אחרים של OpenAI.",
   "ob.tokens.option_other": "ספקים אחרים — נתמכים גם Anthropic, Groq, Gemini, OpenRouter, Ollama ו-llama.cpp.",
+  "ob.newtab_firefox.note": "כרטיסיות חדשות פותחות דף WebBrain עם תיבה לשאילה, ביצוע פעולה או חיפוש. אין מתג לכך ב-WebBrain: כדי לחזור לדף הכרטיסייה החדשה של Firefox, בחרו בו בהגדרות Firefox → בית → חלונות וכרטיסיות חדשים.",
   "ob.btn.next": "הבא",
   "ob.btn.back": "חזרה",
   "ob.btn.settings": "פתח את ההגדרות",
@@ -1306,4 +1307,5 @@ export default {
   "st.display.agent_indicator.scan": "סריקה",
   "st.display.agent_indicator.gears": "גלגלי שיניים",
   "st.display.agent_indicator.classic": "הילה קלאסית",
+  "st.display.agent_indicator.off": "כבוי",
 };

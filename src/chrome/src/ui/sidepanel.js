@@ -285,6 +285,7 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   const helpImproveChoice = document.getElementById('ob-help-improve');
   const helpImproveCheckbox = document.getElementById('ob-help-improve-checkbox');
   const newTabCheckbox = document.getElementById('ob-newtab-checkbox');
+  const selectionCheckbox = document.getElementById('ob-selection-checkbox');
   const localModels = document.getElementById('ob-local-models');
   const localModelList = document.getElementById('ob-local-model-list');
   const companionHint = document.getElementById('ob-companion-hint');
@@ -314,9 +315,11 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
     scanGeneration += 1;
     chrome.storage.onChanged.removeListener(onProviderChange);
     // The new tab is opt-in: it is on only if the box was left ticked on the way out.
+    // The selection shortcut is on by default; unticking here turns it off from the start.
     await chrome.storage.local.set({
       onboardingComplete: true,
       ...(newTabCheckbox ? { newTabEnabled: newTabCheckbox.checked } : {}),
+      ...(selectionCheckbox ? { selectionShortcutEnabled: selectionCheckbox.checked } : {}),
     }).catch(() => {});
     overlay.classList.add('hidden');
   }

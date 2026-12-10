@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "扫描",
   "st.display.agent_indicator.gears": "齿轮",
   "st.display.agent_indicator.classic": "经典光晕",
+  "st.display.agent_indicator.off": "关闭",
 };

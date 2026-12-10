@@ -711,6 +711,7 @@ export default {
   'ob.tokens.option_lmstudio': "LM Studio - execute modelos localmente gratuitamente. Inicie o LM Studio, carregue um modelo e o WebBrain se conectará automaticamente.",
   'ob.tokens.option_openai': "API OpenAI / ChatGPT - cole sua chave de API para usar GPT-4o ou outros modelos OpenAI.",
   'ob.tokens.option_other': "Outros provedores - Anthropic, Groq, Gemini, OpenRouter, Ollama e llama.cpp também são suportados.",
+  "ob.newtab_firefox.note": "As novas abas abrem uma página do WebBrain com uma caixa para perguntar, agir ou pesquisar. O WebBrain não tem um botão para isso: para voltar à nova aba nativa do Firefox, escolha-a nas Configurações do Firefox → Início → Novas janelas e abas.",
   'ob.btn.next': "Próximo",
   'ob.btn.back': "Voltar",
   'ob.btn.settings': "Abra Configurações",
@@ -1374,4 +1375,5 @@ export default {
   "st.display.agent_indicator.scan": "Varredura",
   "st.display.agent_indicator.gears": "Engrenagens",
   "st.display.agent_indicator.classic": "Brilho clássico",
+  "st.display.agent_indicator.off": "Desativado",
 };

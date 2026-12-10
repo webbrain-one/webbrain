@@ -1391,4 +1391,5 @@ export default {
   "st.display.agent_indicator.scan": "Scan",
   "st.display.agent_indicator.gears": "Zahnräder",
   "st.display.agent_indicator.classic": "Klassisches Leuchten",
+  "st.display.agent_indicator.off": "Aus",
 };

@@ -3246,9 +3246,12 @@ test('opt-in: onboarding offers the new tab (ticked by default) and Settings can
   assert.match(lastStep, /id="ob-newtab-checkbox"[^>]*\schecked>/);
   assert.ok(lastStep.indexOf('ob-help-improve-checkbox') < lastStep.indexOf('ob-newtab-checkbox'), 'next to Help Improve');
   assert.match(html, /data-i18n="st\.display\.newtab\.desc"/);
+  // the in-page selection shortcut is offered beside it, also ticked by default
+  assert.match(lastStep, /id="ob-selection-checkbox"[^>]*\schecked>/);
+  assert.match(html, /data-i18n="st\.display\.selection_shortcut\.desc"/);
   // written with onboardingComplete, whichever way onboarding is left
   const js = ui(browser, 'sidepanel.js');
-  assert.match(js, /chrome\.storage\.local\.set\(\{\s*onboardingComplete: true,\s*\.\.\.\(newTabCheckbox \? \{ newTabEnabled: newTabCheckbox\.checked \} : \{\}\),\s*\}\)/);
+  assert.match(js, /chrome\.storage\.local\.set\(\{\s*onboardingComplete: true,\s*\.\.\.\(newTabCheckbox \? \{ newTabEnabled: newTabCheckbox\.checked \} : \{\}\),\s*\.\.\.\(selectionCheckbox \? \{ selectionShortcutEnabled: selectionCheckbox\.checked \} : \{\}\),\s*\}\)/);
   assert.equal((js.match(/onboardingComplete: true/g) || []).length, 1, 'one exit path');
   // Settings: off until chosen, saved on change
   assert.match(ui(browser, 'settings.html'), /id="toggle-newtab"/);
@@ -3262,11 +3265,21 @@ test('opt-in: onboarding offers the new tab (ticked by default) and Settings can
     assert.ok(String(dict['st.display.newtab.desc'] || '').trim(), `${code} desc`);
   }
   // Firefox cannot hand a tab to its own new tab page, so it has no in-extension switch (the new
-  // tab stays on; users change it in Firefox's own settings)
+  // tab stays on; users change it in Firefox's own settings). Onboarding says so in a note.
   for (const f of ['sidepanel.html', 'sidepanel.js', 'settings.html', 'settings.js']) {
     assert.doesNotMatch(ui('firefox', f), /newTabEnabled|newtab-checkbox|toggle-newtab/, `firefox ${f}`);
   }
   assert.doesNotMatch(readFileSync(path.join(root, 'src/firefox/src/ui/locales/en.js'), 'utf8'), /st\.display\.newtab/);
+  const ffHtml = ui('firefox', 'sidepanel.html');
+  assert.match(ffHtml, /id="ob-selection-checkbox"[^>]*\schecked>/, 'firefox onboarding offers the selection shortcut too');
+  assert.match(ffHtml, /data-i18n="ob\.newtab_firefox\.note"/, 'firefox onboarding notes the always-on new tab');
+  const ffJs = ui('firefox', 'sidepanel.js');
+  assert.match(ffJs, /browser\.storage\.local\.set\(\{\s*onboardingComplete: true,\s*\.\.\.\(selectionCheckbox \? \{ selectionShortcutEnabled: selectionCheckbox\.checked \} : \{\}\),\s*\}\)/);
+  assert.equal((ffJs.match(/onboardingComplete: true/g) || []).length, 1, 'firefox: one exit path');
+  for (const code of expected) {
+    const dict = (await import(pathToFileURL(path.join(root, 'src', 'firefox', 'src/ui/locales', `${code}.js`)).href)).default;
+    assert.ok(String(dict['ob.newtab_firefox.note'] || '').trim(), `firefox ${code} new tab note`);
+  }
 });
 
 

@@ -266,6 +266,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: モデルを無料でローカル実行できます。LM Studio を起動し、モデルを読み込むと WebBrain が自動接続します。',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: GPT-4o などの OpenAI モデルを使うには API キーを貼り付けます。',
   'ob.tokens.option_other': 'その他のプロバイダー: Anthropic、Groq、Gemini、OpenRouter、Ollama、llama.cpp もサポートしています。',
+  "ob.newtab_firefox.note": "新しいタブには Ask、Act、検索のボックスがある WebBrain ページが開きます。WebBrain 内にこの切り替えはありません。Firefox 独自の新しいタブページに戻すには、Firefox の設定 → ホーム → 新しいウィンドウとタブ で選択してください。",
   'ob.btn.next': '次へ',
   'ob.btn.back': '戻る',
   'ob.btn.settings': '設定を開く',
@@ -1353,4 +1354,5 @@ export default {
   "st.display.agent_indicator.scan": "スキャン",
   "st.display.agent_indicator.gears": "歯車",
   "st.display.agent_indicator.classic": "クラシックな光",
+  "st.display.agent_indicator.off": "オフ",
 };

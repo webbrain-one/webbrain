@@ -266,6 +266,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: magpatakbo ng models nang lokal nang libre. Simulan ang LM Studio, mag-load ng modelo, at awtomatikong kokonekta ang WebBrain.',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: i-paste ang API key para gamitin ang GPT-4o o ibang OpenAI models.',
   'ob.tokens.option_other': 'Ibang providers: suportado rin ang Anthropic, Groq, Gemini, OpenRouter, Ollama, at llama.cpp.',
+  "ob.newtab_firefox.note": "Ang mga bagong tab ay nagbubukas ng WebBrain page na may kahon para magtanong, kumilos o maghanap. Walang switch para dito sa WebBrain: para bumalik sa sariling new tab page ng Firefox, piliin ito sa Firefox Settings → Home → Mga bagong window at tab.",
   'ob.btn.next': 'Susunod',
   'ob.btn.back': 'Bumalik',
   'ob.btn.settings': 'Buksan ang Settings',
@@ -1353,4 +1354,5 @@ export default {
   "st.display.agent_indicator.scan": "Pag-scan",
   "st.display.agent_indicator.gears": "Mga gear",
   "st.display.agent_indicator.classic": "Klasikong liwanag",
+  "st.display.agent_indicator.off": "Naka-off",
 };

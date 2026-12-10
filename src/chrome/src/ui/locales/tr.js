@@ -1422,4 +1422,5 @@ export default {
   "st.display.agent_indicator.scan": "Tarama",
   "st.display.agent_indicator.gears": "Dişliler",
   "st.display.agent_indicator.classic": "Klasik parıltı",
+  "st.display.agent_indicator.off": "Kapalı",
 };

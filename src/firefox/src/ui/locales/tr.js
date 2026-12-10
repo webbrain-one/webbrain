@@ -305,6 +305,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: modelleri ücretsiz olarak yerelde çalıştırın. LM Studio başlatın, bir model yükleyin ve WebBrain otomatik bağlansın.',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: GPT-4o veya diğer OpenAI modellerini kullanmak için API anahtarınızı yapıştırın.',
   'ob.tokens.option_other': 'Diğer sağlayıcılar: Anthropic, Groq, Gemini, OpenRouter, Ollama ve llama.cpp de desteklenir.',
+  "ob.newtab_firefox.note": "Yeni sekmeler, sorma, işlem yapma veya arama kutusu olan bir WebBrain sayfası açar. WebBrain'de bunun için bir anahtar yok: Firefox'un kendi yeni sekme sayfasına dönmek için Firefox Ayarları → Ana Sayfa → Yeni pencereler ve sekmeler bölümünden seçin.",
   'ob.btn.next': 'İleri',
   'ob.btn.back': 'Geri',
   'ob.btn.settings': 'Ayarları Aç',
@@ -1356,4 +1357,5 @@ export default {
   "st.display.agent_indicator.scan": "Tarama",
   "st.display.agent_indicator.gears": "Dişliler",
   "st.display.agent_indicator.classic": "Klasik parıltı",
+  "st.display.agent_indicator.off": "Kapalı",
 };
