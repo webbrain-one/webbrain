@@ -1,3 +1,4 @@
+import { fetchAIEndpoint } from '../providers/ai-endpoint-fetch.js';
 // fal-style generative media (assistive model).
 //
 // Configured in Providers -> Generative (the Fal provider) and stored in
@@ -180,7 +181,7 @@ export async function runFalGeneration({
   prompt,
   config,
   input = {},
-  fetchImpl = fetch,
+  fetchImpl = fetchAIEndpoint,
   timeoutMs = FAL_STATUS_TIMEOUT_MS,
   pollMs = FAL_STATUS_POLL_INTERVAL_MS,
   signal = null,

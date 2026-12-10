@@ -17,6 +17,8 @@
  * the settings UI surfaces a disclaimer on every such card.
  */
 
+import { fetchAIEndpoint } from './ai-endpoint-fetch.js';
+
 // ─── PKCE + backoff helpers (self-contained; mirror oauth-claude.js) ──
 
 function base64UrlEncode(bytes) {
@@ -67,7 +69,9 @@ function encodeTokenBody(body, format) {
 async function postToken(tokenUrl, body, format) {
   const enc = encodeTokenBody(body, format);
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(tokenUrl, { method: 'POST', headers: enc.headers, body: enc.body });
+    // The issuer is a network destination of its own; gate it at its own
+    // origin's consent, not the provider's chat base URL.
+    const res = await fetchAIEndpoint(tokenUrl, { method: 'POST', headers: enc.headers, body: enc.body });
     const retryable = res.status === 429 || res.status >= 500;
     if (!retryable || attempt >= TOKEN_MAX_RETRIES) return res;
     const retryAfterMs = parseRetryAfterMs(res);

@@ -12,6 +12,10 @@
 (function () {
   try {
     var params = new URLSearchParams(window.location.search);
+    if (window.location.protocol === 'safari-web-extension:' &&
+        window.location.pathname.endsWith('/sidepanel.html') && params.get('standalone') !== 'true') {
+      document.documentElement.setAttribute('data-toolbar-popup', 'true');
+    }
     if (params.get('standalone') === 'true') {
       // Standalone chat has no History; its stylesheet hides History and
       // the pop-out button and keeps New chat in the header.

@@ -93,6 +93,7 @@ def main() -> None:
 
     save_jpeg(full_logo(source, 128), ASSETS / "logo-github-128.jpg")
     save_png(full_logo(source, 512), ASSETS / "logo-github-512.png")
+    save_png(full_logo(source, 1024), ASSETS / "logo-github-1024.png")
     save_jpeg(full_logo(source, 512), ASSETS / "logo-github-512.jpg")
 
     for size in (64, 128):

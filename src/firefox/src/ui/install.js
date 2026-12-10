@@ -19,6 +19,7 @@ const GUIDES = {
   vivaldi: { name: 'Vivaldi', openKey: 'install.open_panel', failureKey: 'install.open_failed_chromium' },
   opera: { name: 'Opera', openKey: 'install.open_panel', failureKey: 'install.open_failed_chromium' },
   firefox: { name: 'Firefox', openKey: 'install.open_sidebar', failureKey: 'install.open_failed_firefox' },
+  safari: { name: 'Safari', openKey: 'ob.btn.start', failureKey: 'install.open.body' },
   chromium: { name: 'Chromium', openKey: 'install.open_panel', failureKey: 'install.open_failed_chromium' },
   unknown: { name: 'Browser', openKey: 'install.open_panel', failureKey: 'install.open_failed_chromium' },
 };
@@ -44,6 +45,7 @@ export async function detectBrowser(navigatorLike = globalThis.navigator) {
   if (/\bVivaldi\//i.test(ua) || brands.includes('vivaldi')) return 'vivaldi';
   if (brands.includes('google chrome')) return 'chrome';
   if (/\b(?:Chrome|Chromium)\//i.test(ua) || brands.includes('chromium')) return 'chromium';
+  if (/Version\/[\d.]+.*Safari\//i.test(ua)) return 'safari';
   return 'unknown';
 }
 
@@ -99,6 +101,10 @@ export function initializeFeatureShowcase({ documentLike = globalThis.document }
  */
 export function openInstalledPanel({ build, tabId, chromeApi = globalThis.chrome, browserApi = globalThis.browser } = {}) {
   if (build === 'firefox') {
+    // Firefox-derived Safari builds open a toolbar popover.
+    if (!browserApi?.sidebarAction?.open && browserApi?.browserAction?.openPopup) {
+      return browserApi.browserAction.openPopup();
+    }
     if (!browserApi?.sidebarAction?.open) {
       throw new Error('Sidebar API unavailable');
     }
@@ -760,6 +766,12 @@ async function hydrateGuide() {
     for (const mirror of mirrorButtons) mirror.disabled = disabled;
   };
   openLabel.textContent = t(guide.openKey);
+  if (browserKey === 'safari') {
+    for (const mirror of mirrorButtons) {
+      const label = mirror.querySelector('[data-i18n]');
+      if (label) label.textContent = t(guide.openKey);
+    }
+  }
 
   openButton.addEventListener('click', () => {
     openButton.classList.add('is-opening');

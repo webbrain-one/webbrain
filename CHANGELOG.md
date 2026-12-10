@@ -15,6 +15,16 @@ This changelog was generated from the repository Git history and release tags. V
 ### Changed
 - The **Nodecode** card in Settings → Models → LLM now also appears under **Private** (memory-only zero data retention), enables vision, requests streaming usage for cost tracking and seeds Cyber v1's list rates ($0.33 input, $0.009 cached input, $1.32 output per 1M tokens) with a 131,072-token output cap. Chrome and Firefox.
 
+## [49.4.2] - 2026-12-09
+
+### Changed
+- The Safari Web Extension manifest now ships the name **"WebBrain – AI Browser Agent"** to match the App Store Connect product name; Chrome and Firefox keep plain "WebBrain", and the Safari toolbar item tooltip is unchanged. Safari.
+
+## [49.4.1] - 2026-12-09
+
+### Added
+- **WebBrain for Safari.** The Firefox MV2 extension now builds to a Safari Web Extension (`npm run build:safari`, `npm run build:safari:zip` produces the App Store Connect upload). Ask and Act are ported whole: the side panel becomes a toolbar popover, and every AI network call — chat, streaming, decision, generative media, OAuth token refresh, and provider model discovery — is gated at the transport boundary behind a per-origin consent the user grants in a dialog before a run or later in Settings → Advanced → AI data access. Safari lacks `tabs.captureTab`, so screenshots fall back to `captureVisibleTab` with a before/after viewport check that discards pixels when the tab, its document, or pinch-zoom changes mid-capture, plus zoom-aware CSS-region cropping. Missing Safari APIs degrade cleanly: the downloads API is replaced by a native anchor download for the screenshot Save button and by explicit tool errors elsewhere, `sidebarAction`/badges/notifications/`openOptionsPage`/`webRequest` header access and tab detach/attach are guarded, and the research-retention opt-in moves to extension-local storage that synced or imported provider settings cannot turn on by itself. Manifest keys Safari rejects (`match_about_blank`, `match_origin_as_fallback`, `world`, `open_in_tab`) are stripped at build time.
+
 ## [49.4.0] - 2026-12-02
 
 ### Added
