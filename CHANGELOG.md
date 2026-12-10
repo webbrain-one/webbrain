@@ -12,6 +12,9 @@ This changelog was generated from the repository Git history and release tags. V
 - New provider card in Settings → Models → LLM: **Impact Relay** (`https://api.impact-relay.com/v1`), a prepaid OpenAI-compatible gateway for Claude, GPT, Gemini, Grok and open-weight models. It defaults to `qwen3.8-27b-free` with 131,072 tokens of context, a 16,384 output cap and vision on. Five slugs that `GET /v1/models` lists as text-only (`glm-5.4-uncensored`, `abliterated-model-large-v2`, `kimi-k3.1-pro-abliterated`, `deepseek-v4-pro-uncensored`, `beam-1-free`) skip images even when the card is saved with vision on. Settings → Models → LLM now lists 155 built-in providers on Chromium and 154 on Firefox. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **Straitly** (`https://api.straitly.ai/v1`), an OpenAI-compatible gateway for Claude, GPT, Gemini, Grok, DeepSeek, Qwen, GLM and Kimi. It defaults to `deepseek/deepseek-v4-1-flash-1017` with 1,048,576 tokens of context, vision on and the default model's token rates for cost tracking. Settings → Models → LLM now lists 156 built-in providers on Chromium and 155 on Firefox. Chrome and Firefox.
 
+### Changed
+- The **Nodecode** card in Settings → Models → LLM now also appears under **Private** (memory-only zero data retention), enables vision, requests streaming usage for cost tracking and seeds Cyber v1's list rates ($0.33 input, $0.009 cached input, $1.32 output per 1M tokens) with a 131,072-token output cap. Chrome and Firefox.
+
 ## [49.4.0] - 2026-12-02
 
 ### Added

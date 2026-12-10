@@ -215,7 +215,7 @@ for (const browser of ['chrome', 'firefox']) {
     ['lyber', 'https://api.lyber.ai/v1', 'deepseek-v4.1-flash-1017-abliterated', ['router', 'private', 'uncensored']],
     ['martllm', 'https://api.martllm.com/v1', 'deepseek/deepseek-v4-1-flash-1017-uncensored', ['router', 'uncensored']],
     ['morse', 'https://inference.trymorse.ai/v1', 'deepseek-ai/deepseek-v4.1-flash-uncensored', ['router', 'private', 'uncensored']],
-    ['nodecode', 'https://api.nodecode.ai/v1', 'nodecode-cyber-v1', ['cloud', 'uncensored']],
+    ['nodecode', 'https://api.nodecode.ai/v1', 'nodecode-cyber-v1', ['cloud', 'private', 'uncensored']],
     ['openuncensored', 'https://api.openuncensored.com/v1', 'deepseek-v4.1-flash-1017-uncensored', ['router', 'uncensored']],
     ['phala', 'https://inference.phala.com/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['cloud', 'private', 'uncensored']],
     ['redpill', 'https://api.redpill.ai/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['router', 'private', 'uncensored']],
@@ -247,6 +247,13 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.lyber.supportsVision, false, `${browser}: Lyber vision is unverified`);
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.lyber.maxOutputTokens, 126976, `${browser}: Lyber maxOutputTokens mismatch`);
   assert.ok(ADDITIONAL_PROVIDER_UI.lyber.suggestions.includes('kimi-k31-pro-abliterated'), `${browser}: Lyber Kimi slug mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.nodecode.supportsVision, true, `${browser}: Nodecode Cyber v1 supports vision`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.nodecode.supportsStreamUsageOptions, true, `${browser}: Nodecode supports streaming usage`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.nodecode.maxOutputTokens, 131072, `${browser}: Nodecode maxOutputTokens mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.nodecode.inputCostPerMillionUsd, 0.33, `${browser}: Nodecode input pricing mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.nodecode.cacheReadCostPerMillionUsd, 0.009, `${browser}: Nodecode cache-read pricing mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.nodecode.outputCostPerMillionUsd, 1.32, `${browser}: Nodecode output pricing mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_UI.nodecode.apiKeyPlaceholder, 'sk-nc-...', `${browser}: Nodecode key placeholder mismatch`);
 
   const manager = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
   assert.match(manager, /LOCAL_MODEL_LIST_PROVIDER_IDS = \[[^\]]*'freebuff2api'/, `${browser}: Freebuff2API model discovery is not enabled`);

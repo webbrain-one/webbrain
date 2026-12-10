@@ -83,6 +83,7 @@ export const PRIVATE_PROVIDER_IDS = new Set([
   'experientiallabs',
   'heabsy',
   'morse',
+  'nodecode',
 ]);
 
 // Providers focusing on uncensored / abliterated models or minimal-refusal
