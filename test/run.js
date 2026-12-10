@@ -79927,6 +79927,28 @@ test('_defaultConfigs: migrates untouched shipped provider defaults without pinn
     assert.equal(vercel.model, defaults.vercel.model);
     assert.equal(vercel.supportsVision, true);
 
+    const nodecode = mgr._migrateStoredProviderConfigs({
+      nodecode: {
+        model: 'nodecode-cyber-v1',
+        supportsVision: false,
+        configured: false,
+        apiKey: '',
+      },
+    }).nodecode;
+    assert.equal(nodecode.model, defaults.nodecode.model);
+    assert.equal(nodecode.supportsVision, true);
+
+    const nodecodeCustom = {
+      model: 'custom/model',
+      supportsVision: false,
+      configured: false,
+      apiKey: '',
+    };
+    assert.deepEqual(
+      mgr._migrateStoredProviderConfigs({ nodecode: nodecodeCustom }).nodecode,
+      nodecodeCustom,
+    );
+
     const heliconeVision = mgr._migrateStoredProviderConfigs({
       helicone: {
         model: 'chatgpt-4o-latest',
