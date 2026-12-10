@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "Imbas",
   "st.display.agent_indicator.gears": "Gear",
   "st.display.agent_indicator.classic": "Cahaya klasik",
+  "st.display.agent_indicator.off": "Mati",
 };

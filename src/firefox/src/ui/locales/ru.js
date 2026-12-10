@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Исследование в ChatGPT',
   'st.display.research_escalation.label': 'Эскалация исследований',
   'st.display.research_escalation.desc': 'Если функция включена, WebBrain может запросить разрешение перед отправкой в ChatGPT необычно сложного исследовательского запроса только для чтения. По умолчанию выключено. Точный запрос передаётся только после вашего явного согласия.',
+  "st.display.newtab_firefox.label": "Использовать WebBrain как страницу новой вкладки",
+  "st.display.newtab_firefox.desc_html": "Новые вкладки открывают страницу WebBrain с полем для вопросов, действий или поиска. Firefox не может вернуть вкладку на собственную страницу новых вкладок, поэтому переключатель здесь остаётся включённым: чтобы вернуть страницу новых вкладок Firefox, выберите её в <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">настройках Firefox → Домашняя страница → Новые окна и вкладки</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -266,6 +268,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: запускайте модели локально бесплатно. Запустите LM Studio, загрузите модель, и WebBrain подключится автоматически.',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: вставьте API-ключ, чтобы использовать GPT-4o или другие модели OpenAI.',
   'ob.tokens.option_other': 'Другие провайдеры: также поддерживаются Anthropic, Groq, Gemini, OpenRouter, Ollama и llama.cpp.',
+  "ob.newtab_firefox.note": "Новые вкладки открывают страницу WebBrain с полем для вопросов, действий или поиска. В самом WebBrain переключателя нет: чтобы вернуть собственную страницу новых вкладок Firefox, выберите её в настройках Firefox → Домашняя страница → Новые окна и вкладки.",
   'ob.btn.next': 'Далее',
   'ob.btn.back': 'Назад',
   'ob.btn.settings': 'Открыть настройки',
@@ -1353,4 +1356,5 @@ export default {
   "st.display.agent_indicator.scan": "Сканирование",
   "st.display.agent_indicator.gears": "Шестерёнки",
   "st.display.agent_indicator.classic": "Классическое свечение",
+  "st.display.agent_indicator.off": "Выкл.",
 };

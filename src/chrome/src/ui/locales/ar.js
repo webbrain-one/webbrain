@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "مسح",
   "st.display.agent_indicator.gears": "تروس",
   "st.display.agent_indicator.classic": "توهج كلاسيكي",
+  "st.display.agent_indicator.off": "إيقاف",
 };

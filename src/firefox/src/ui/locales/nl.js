@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Onderzoeken met ChatGPT',
   'st.display.research_escalation.label': 'Onderzoeksescalatie',
   'st.display.research_escalation.desc': 'Indien ingeschakeld kan WebBrain toestemming vragen voordat een ongewoon complexe alleen-lezen onderzoeksprompt naar ChatGPT wordt gestuurd. Standaard uitgeschakeld. De exacte prompt wordt alleen gedeeld na uw uitdrukkelijke goedkeuring.',
+  "st.display.newtab_firefox.label": "WebBrain gebruiken als mijn nieuwe-tabpagina",
+  "st.display.newtab_firefox.desc_html": "Nieuwe tabbladen openen een WebBrain-pagina met een vak om te vragen, te handelen of te zoeken. Firefox kan een tabblad niet teruggeven aan zijn eigen nieuwe tabbladpagina, dus deze schakelaar blijft hier aan: wil je het eigen nieuwe tabblad van Firefox terug, kies dat in <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox-instellingen → Startpagina → Nieuwe vensters en tabbladen</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -693,6 +695,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio - voer modellen lokaal gratis uit...',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API - plak uw API-sleutel...',
   'ob.tokens.option_other': 'Andere providers - Anthropic, Groq, Gemini, OpenRouter, Ollama en llama.cpp worden ook ondersteund.',
+  "ob.newtab_firefox.note": "Nieuwe tabbladen openen een WebBrain-pagina met een vak om te vragen, te handelen of te zoeken. WebBrain heeft hier geen schakelaar voor: wil je het eigen nieuwe tabblad van Firefox terug, kies dat in Firefox-instellingen → Startpagina → Nieuwe vensters en tabbladen.",
   'ob.btn.next': 'Volgende',
   'ob.btn.back': 'Terug',
   'ob.btn.settings': 'Instellingen openen',
@@ -1327,4 +1330,5 @@ export default {
   "st.display.agent_indicator.scan": "Scan",
   "st.display.agent_indicator.gears": "Tandwielen",
   "st.display.agent_indicator.classic": "Klassieke gloed",
+  "st.display.agent_indicator.off": "Uit",
 };

@@ -1418,4 +1418,5 @@ export default {
   "st.display.agent_indicator.scan": "Varredura",
   "st.display.agent_indicator.gears": "Engrenagens",
   "st.display.agent_indicator.classic": "Brilho clássico",
+  "st.display.agent_indicator.off": "Desativado",
 };

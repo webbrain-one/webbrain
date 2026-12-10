@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "Сканирование",
   "st.display.agent_indicator.gears": "Шестерёнки",
   "st.display.agent_indicator.classic": "Классическое свечение",
+  "st.display.agent_indicator.off": "Выкл.",
 };

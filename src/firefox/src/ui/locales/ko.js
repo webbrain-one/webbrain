@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'ChatGPT로 조사 중',
   'st.display.research_escalation.label': '조사 에스컬레이션',
   'st.display.research_escalation.desc': '활성화하면 WebBrain이 매우 복잡한 읽기 전용 조사 프롬프트를 ChatGPT에 보내기 전에 허가를 요청할 수 있습니다. 기본값은 꺼짐입니다. 정확한 프롬프트는 명시적으로 승인한 후에만 공유됩니다.',
+  "st.display.newtab_firefox.label": "새 탭 페이지로 WebBrain 사용",
+  "st.display.newtab_firefox.desc_html": "새 탭에서 Ask, Act 또는 검색 상자가 있는 WebBrain 페이지가 열립니다. Firefox는 탭을 자체 새 탭 페이지로 되돌릴 수 없으므로 이 스위치는 여기서 켜진 상태로 유지됩니다. Firefox의 기본 새 탭 페이지로 돌아가려면 <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox 설정 → 홈 → 새 창 및 탭</a>에서 선택하세요.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -266,6 +268,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: 모델을 무료로 로컬에서 실행합니다. LM Studio를 시작하고 모델을 불러오면 WebBrain이 자동으로 연결됩니다.',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: GPT-4o 또는 다른 OpenAI 모델을 사용하려면 API 키를 붙여넣으세요.',
   'ob.tokens.option_other': '기타 제공업체: Anthropic, Groq, Gemini, OpenRouter, Ollama, llama.cpp도 지원됩니다.',
+  "ob.newtab_firefox.note": "새 탭에서 Ask, Act 또는 검색 상자가 있는 WebBrain 페이지가 열립니다. WebBrain에는 이 전환 스위치가 없습니다. Firefox의 기본 새 탭 페이지로 돌아가려면 Firefox 설정 → 홈 → 새 창 및 탭에서 선택하세요.",
   'ob.btn.next': '다음',
   'ob.btn.back': '뒤로',
   'ob.btn.settings': '설정 열기',
@@ -1353,4 +1356,5 @@ export default {
   "st.display.agent_indicator.scan": "스캔",
   "st.display.agent_indicator.gears": "톱니바퀴",
   "st.display.agent_indicator.classic": "클래식 글로우",
+  "st.display.agent_indicator.off": "꺼짐",
 };

@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "스캔",
   "st.display.agent_indicator.gears": "톱니바퀴",
   "st.display.agent_indicator.classic": "클래식 글로우",
+  "st.display.agent_indicator.off": "꺼짐",
 };

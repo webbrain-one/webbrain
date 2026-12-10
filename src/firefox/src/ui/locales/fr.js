@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Recherche avec ChatGPT',
   'st.display.research_escalation.label': 'Escalade de recherche',
   'st.display.research_escalation.desc': 'Lorsque cette option est activée, WebBrain peut demander votre accord avant d’envoyer à ChatGPT une requête de recherche en lecture seule particulièrement complexe. Désactivé par défaut. La requête exacte n’est partagée qu’après votre accord explicite.',
+  "st.display.newtab_firefox.label": "Utiliser WebBrain comme page de nouvel onglet",
+  "st.display.newtab_firefox.desc_html": "Les nouveaux onglets ouvrent une page WebBrain avec un champ pour demander, agir ou rechercher. Firefox ne peut pas rendre un onglet à sa propre page de nouvel onglet, ce réglage reste donc activé ici : pour retrouver le nouvel onglet de Firefox, choisissez-le dans <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">les paramètres Firefox → Accueil → Nouvelles fenêtres et onglets</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -266,6 +268,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio : exécutez des modèles localement gratuitement. Lancez LM Studio, chargez un modèle, et WebBrain se connecte automatiquement.',
   'ob.tokens.option_openai': 'API OpenAI / ChatGPT : collez votre clé API pour utiliser GPT-4o ou autres modèles OpenAI.',
   'ob.tokens.option_other': 'Autres fournisseurs : Anthropic, Groq, Gemini, OpenRouter, Ollama et llama.cpp sont aussi pris en charge.',
+  "ob.newtab_firefox.note": "Les nouveaux onglets ouvrent une page WebBrain avec un champ pour demander, agir ou rechercher. WebBrain n'offre pas de réglage ici : pour retrouver le nouvel onglet de Firefox, choisissez-le dans les paramètres Firefox → Accueil → Nouvelles fenêtres et onglets.",
   'ob.btn.next': 'Suivant',
   'ob.btn.back': 'Retour',
   'ob.btn.settings': 'Ouvrir les paramètres',
@@ -1353,4 +1356,5 @@ export default {
   "st.display.agent_indicator.scan": "Balayage",
   "st.display.agent_indicator.gears": "Engrenages",
   "st.display.agent_indicator.classic": "Halo classique",
+  "st.display.agent_indicator.off": "Désactivé",
 };

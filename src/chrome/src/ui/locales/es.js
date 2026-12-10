@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "Escaneo",
   "st.display.agent_indicator.gears": "Engranajes",
   "st.display.agent_indicator.classic": "Brillo clásico",
+  "st.display.agent_indicator.off": "Desactivado",
 };

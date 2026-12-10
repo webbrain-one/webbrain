@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "Pag-scan",
   "st.display.agent_indicator.gears": "Mga gear",
   "st.display.agent_indicator.classic": "Klasikong liwanag",
+  "st.display.agent_indicator.off": "Naka-off",
 };

@@ -1419,4 +1419,5 @@ export default {
   "st.display.agent_indicator.scan": "Balayage",
   "st.display.agent_indicator.gears": "Engrenages",
   "st.display.agent_indicator.classic": "Halo classique",
+  "st.display.agent_indicator.off": "Désactivé",
 };

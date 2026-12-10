@@ -1372,4 +1372,5 @@ export default {
   "st.display.agent_indicator.scan": "סריקה",
   "st.display.agent_indicator.gears": "גלגלי שיניים",
   "st.display.agent_indicator.classic": "הילה קלאסית",
+  "st.display.agent_indicator.off": "כבוי",
 };

@@ -22,6 +22,8 @@ export default {
   'tool.delegate_research': 'Researching with ChatGPT',
   'st.display.research_escalation.label': 'Research escalation',
   'st.display.research_escalation.desc': 'When enabled, WebBrain may ask before sending an unusually complex read-only research prompt to ChatGPT. Off by default. The exact prompt is shared only after your explicit approval.',
+  "st.display.newtab_firefox.label": "Use WebBrain as my new tab page",
+  "st.display.newtab_firefox.desc_html": "New tabs open a WebBrain page with a box to Ask, Act or Search. Firefox cannot hand a tab back to its own new tab page, so this switch stays on here: to go back to Firefox's own new tab page, choose it in <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox Settings → Home → New windows and tabs</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -729,6 +731,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio - run models locally for free. Start LM Studio, load a model, and WebBrain connects automatically.',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API - paste your API key to use GPT-4o or other OpenAI models.',
   'ob.tokens.option_other': 'Other providers - Anthropic, Groq, Gemini, OpenRouter, Ollama, and llama.cpp are also supported.',
+  "ob.newtab_firefox.note": "New tabs open a WebBrain page with a box to Ask, Act or Search. There is no switch for this in WebBrain: to go back to Firefox's own new tab page, choose it in Firefox Settings → Home → New windows and tabs.",
   'ob.btn.next': 'Next',
   'ob.btn.back': 'Back',
   'ob.btn.settings': 'Open Settings',
@@ -1394,4 +1397,5 @@ export default {
   "st.display.agent_indicator.scan": "Scan",
   "st.display.agent_indicator.gears": "Gears",
   "st.display.agent_indicator.classic": "Classic glow",
+  "st.display.agent_indicator.off": "Off",
 };

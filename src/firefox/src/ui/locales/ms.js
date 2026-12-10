@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Menyelidik dengan ChatGPT',
   'st.display.research_escalation.label': 'Eskalasi penyelidikan',
   'st.display.research_escalation.desc': 'Apabila diaktifkan, WebBrain mungkin meminta izin sebelum menghantar gesaan penyelidikan baca sahaja yang luar biasa kompleks kepada ChatGPT. Dimatikan secara lalai. Gesaan tepat hanya dikongsi selepas kelulusan jelas anda.',
+  "st.display.newtab_firefox.label": "Gunakan WebBrain sebagai halaman tab baharu",
+  "st.display.newtab_firefox.desc_html": "Tab baharu membuka halaman WebBrain dengan kotak untuk bertanya, bertindak atau mencari. Firefox tidak dapat menyerahkan tab kembali ke halaman tab baharunya sendiri, jadi suis ini kekal hidup di sini: untuk kembali ke halaman tab baharu Firefox, pilih dalam <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Tetapan Firefox → Laman Utama → Tetingkap dan tab baharu</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -266,6 +268,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: jalankan model secara tempatan secara percuma. Mulakan LM Studio, muatkan model dan WebBrain akan bersambung secara automatik.',
   'ob.tokens.option_openai': 'OpenAI / ChatGPT API: tampal kunci API anda untuk menggunakan GPT-4o atau model OpenAI lain.',
   'ob.tokens.option_other': 'Penyedia lain: Anthropic, Groq, Gemini, OpenRouter, Ollama dan llama.cpp juga disokong.',
+  "ob.newtab_firefox.note": "Tab baharu membuka halaman WebBrain dengan kotak untuk bertanya, bertindak atau mencari. Tiada suis untuk ini dalam WebBrain: untuk kembali ke halaman tab baharu Firefox, pilih dalam Tetapan Firefox → Laman Utama → Tetingkap dan tab baharu.",
   'ob.btn.next': 'Seterusnya',
   'ob.btn.back': 'Kembali',
   'ob.btn.settings': 'Buka Tetapan',
@@ -1353,4 +1356,5 @@ export default {
   "st.display.agent_indicator.scan": "Imbas",
   "st.display.agent_indicator.gears": "Gear",
   "st.display.agent_indicator.classic": "Cahaya klasik",
+  "st.display.agent_indicator.off": "Mati",
 };

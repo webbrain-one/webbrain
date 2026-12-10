@@ -21,6 +21,8 @@ export default {
   'tool.delegate_research': 'Investigando con ChatGPT',
   'st.display.research_escalation.label': 'Escalado de investigación',
   'st.display.research_escalation.desc': 'Cuando está activado, WebBrain puede pedir permiso antes de enviar a ChatGPT una solicitud de investigación de solo lectura inusualmente compleja. Desactivado de forma predeterminada. La solicitud exacta solo se comparte tras tu aprobación explícita.',
+  "st.display.newtab_firefox.label": "Usar WebBrain como mi página de nueva pestaña",
+  "st.display.newtab_firefox.desc_html": "Las pestañas nuevas abren una página de WebBrain con un cuadro para preguntar, actuar o buscar. Firefox no puede devolver una pestaña a su propia página de pestañas nuevas, así que este interruptor permanece activado aquí: para volver a la página de pestañas nuevas de Firefox, elígela en <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Ajustes de Firefox → Inicio → Ventanas y pestañas nuevas</a>.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -266,6 +268,7 @@ export default {
   'ob.tokens.option_lmstudio': 'LM Studio: ejecuta modelos localmente gratis. Inicia LM Studio, carga un modelo y WebBrain se conectará automáticamente.',
   'ob.tokens.option_openai': 'API de OpenAI / ChatGPT: pega tu clave de API para usar GPT-4o u otros modelos de OpenAI.',
   'ob.tokens.option_other': 'Otros proveedores: Anthropic, Groq, Gemini, OpenRouter, Ollama y llama.cpp también son compatibles.',
+  "ob.newtab_firefox.note": "Las pestañas nuevas abren una página de WebBrain con un cuadro para preguntar, actuar o buscar. WebBrain no ofrece un interruptor aquí: para volver a la página de pestañas nuevas de Firefox, elígela en Ajustes de Firefox → Inicio → Ventanas y pestañas nuevas.",
   'ob.btn.next': 'Siguiente',
   'ob.btn.back': 'Atrás',
   'ob.btn.settings': 'Abrir Ajustes',
@@ -1353,4 +1356,5 @@ export default {
   "st.display.agent_indicator.scan": "Escaneo",
   "st.display.agent_indicator.gears": "Engranajes",
   "st.display.agent_indicator.classic": "Brillo clásico",
+  "st.display.agent_indicator.off": "Desactivado",
 };

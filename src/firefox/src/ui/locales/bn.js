@@ -19,6 +19,8 @@ export default {
   'tool.delegate_research': 'ChatGPT দিয়ে গবেষণা চলছে',
   'st.display.research_escalation.label': 'গবেষণা এসকেলেশন',
   'st.display.research_escalation.desc': 'সক্রিয় থাকলে, WebBrain একটি অস্বাভাবিক জটিল শুধু-পঠন গবেষণা প্রম্পট ChatGPT-তে পাঠানোর আগে অনুমতি চাইতে পারে। ডিফল্টভাবে বন্ধ। আপনার স্পষ্ট অনুমোদনের পরেই সঠিক প্রম্পটটি শেয়ার করা হয়।',
+  "st.display.newtab_firefox.label": "নতুন ট্যাব পেজ হিসেবে WebBrain ব্যবহার করুন",
+  "st.display.newtab_firefox.desc_html": "নতুন ট্যাবে Ask, Act বা Search বাক্সসহ একটি WebBrain পাতা খোলে। Firefox ট্যাবটি তার নিজস্ব নতুন ট্যাব পাতায় ফেরত দিতে পারে না, তাই এখানে সুইচটি চালু থাকে: Firefox-এর নিজস্ব নতুন ট্যাব পাতা ফেরাতে <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">Firefox সেটিংস → হোম → নতুন উইন্ডো ও ট্যাব</a> থেকে বেছে নিন।",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -711,6 +713,7 @@ export default {
   'ob.tokens.option_lmstudio': "LM Studio - বিনামূল্যে স্থানীয়ভাবে মডেল চালান। LM Studio শুরু করুন, একটি মডেল লোড করুন এবং WebBrain স্বয়ংক্রিয়ভাবে সংযুক্ত হয়৷",
   'ob.tokens.option_openai': "OpenAI / ChatGPT API - GPT-4o বা অন্যান্য OpenAI মডেল ব্যবহার করতে আপনার API কী পেস্ট করুন।",
   'ob.tokens.option_other': "অন্যান্য প্রদানকারী - Anthropic, Groq, Gemini, OpenRouter, Ollama, এবং llama.cppও সমর্থিত।",
+  "ob.newtab_firefox.note": "নতুন ট্যাবে Ask, Act বা Search বাক্সসহ একটি WebBrain পাতা খোলে। WebBrain-এ এটির কোনো সুইচ নেই: Firefox-এর নিজস্ব নতুন ট্যাব পাতা ফেরাতে Firefox সেটিংস → হোম → নতুন উইন্ডো ও ট্যাব থেকে বেছে নিন।",
   'ob.btn.next': "পরবর্তী",
   'ob.btn.back': "ফিরে",
   'ob.btn.settings': "সেটিংস খুলুন",
@@ -1374,4 +1377,5 @@ export default {
   "st.display.agent_indicator.scan": "স্ক্যান",
   "st.display.agent_indicator.gears": "গিয়ার",
   "st.display.agent_indicator.classic": "ক্লাসিক আভা",
+  "st.display.agent_indicator.off": "বন্ধ",
 };

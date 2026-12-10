@@ -1418,4 +1418,5 @@ export default {
   "st.display.agent_indicator.scan": "Quét",
   "st.display.agent_indicator.gears": "Bánh răng",
   "st.display.agent_indicator.classic": "Viền sáng cổ điển",
+  "st.display.agent_indicator.off": "Tắt",
 };

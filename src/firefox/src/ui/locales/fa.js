@@ -19,6 +19,8 @@ export default {
   'tool.delegate_research': 'در حال پژوهش با ChatGPT',
   'st.display.research_escalation.label': 'ارتقای پژوهش',
   'st.display.research_escalation.desc': 'در صورت فعال بودن، WebBrain ممکن است پیش از ارسال یک درخواست پژوهشی فقط‌خواندنی و بسیار پیچیده به ChatGPT اجازه بخواهد. به‌صورت پیش‌فرض خاموش است. متن دقیق فقط پس از تأیید صریح شما به اشتراک گذاشته می‌شود.',
+  "st.display.newtab_firefox.label": "استفاده از WebBrain به‌عنوان صفحه تب جدید",
+  "st.display.newtab_firefox.desc_html": "تب‌های جدید صفحه‌ای از WebBrain با کادری برای پرسش، اقدام یا جستجو باز می‌کنند. فایرفاکس نمی‌تواند تب را به صفحه تب جدید خودش بازگرداند، بنابراین این کلید اینجا روشن می‌ماند: برای بازگشت به صفحه تب جدید فایرفاکس، آن را در <a href=\"about:preferences#home\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);\">تنظیمات فایرفاکس ← خانه ← پنجره‌ها و تب‌های جدید</a> انتخاب کنید.",
   'sp.message_info.sent': 'sent {time}',
   'sp.message_info.speed': '{rate} tok/sec',
   'sp.message_info.tokens': '{count} tokens',
@@ -711,6 +713,7 @@ export default {
   'ob.tokens.option_lmstudio': "LM Studio - مدل ها را به صورت محلی اجرا کنید. LM Studio را راه اندازی کنید، یک مدل را بارگیری کنید و WebBrain به طور خودکار متصل می شود.",
   'ob.tokens.option_openai': "OpenAI / ChatGPT API - کلید API خود را برای استفاده از GPT-4o یا سایر مدل های OpenAI جایگذاری کنید.",
   'ob.tokens.option_other': "سایر ارائه دهندگان - Anthropic، Groq، Gemini، OpenRouter، Ollama، و llama.cpp نیز پشتیبانی می شوند.",
+  "ob.newtab_firefox.note": "تب‌های جدید صفحه‌ای از WebBrain با کادری برای پرسش، اقدام یا جستجو باز می‌کنند. در خود WebBrain کلیدی برای این کار نیست: برای بازگشت به صفحه تب جدید فایرفاکس، آن را در تنظیمات فایرفاکس ← خانه ← پنجره‌ها و تب‌های جدید انتخاب کنید.",
   'ob.btn.next': "بعدی",
   'ob.btn.back': "برگشت",
   'ob.btn.settings': "تنظیمات را باز کنید",
@@ -1374,4 +1377,5 @@ export default {
   "st.display.agent_indicator.scan": "اسکن",
   "st.display.agent_indicator.gears": "چرخ‌دنده‌ها",
   "st.display.agent_indicator.classic": "درخشش کلاسیک",
+  "st.display.agent_indicator.off": "خاموش",
 };
