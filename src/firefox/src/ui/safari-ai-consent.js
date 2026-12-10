@@ -16,6 +16,9 @@ export async function confirmSafariRecipient(recipient) {
   add('h2', 'Allow this AI destination?').id = 'safari-data-title';
   add('p', recipient.description);
   add('p', recipient.origin);
+  if (recipient.origin.startsWith('http://')) {
+    add('p', 'This destination is not encrypted: anything you send travels in cleartext on the way there.');
+  }
   add('p', 'To answer your requests, it can receive your prompts, relevant text from open pages, tool results, and screenshots or attachments used by the task. These may contain personal information. This permission applies to future tasks using this destination, including scheduled tasks you enable.');
   add('p', 'You can revoke access in WebBrain Settings → Advanced. Compass research and training have a separate opt-in.');
   const actions = add('div', '');

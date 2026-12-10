@@ -83,9 +83,12 @@ export function buildSafari({ rootDir = root, outDir = 'build' } = {}) {
   try {
     for (const file of files) {
       if (file === 'manifest.json' || file.split('/').some(part => part.startsWith('.'))) continue;
+      const sourcePath = path.join(source, file);
+      // git ls-files still lists a file staged-then-deleted in the worktree.
+      if (!existsSync(sourcePath)) continue;
       const destination = path.join(stage, file);
       mkdirSync(path.dirname(destination), { recursive: true });
-      copyFileSync(path.join(source, file), destination);
+      copyFileSync(sourcePath, destination);
     }
     for (const size of [512, 1024]) {
       copyFileSync(path.join(rootDir, 'assets', `logo-github-${size}.png`), path.join(stage, 'icons', `icon${size}.png`));
