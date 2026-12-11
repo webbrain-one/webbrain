@@ -158,6 +158,58 @@ const activeTab = page => page.locator('.tab-btn.active').getAttribute('data-tab
 const store = (page, key) => page.evaluate(k => window.testStore[k], key);
 const visible = (page, selector) => page.locator(selector).isVisible();
 
+async function testCompassPlan(browser, build) {
+  for (const [tier, lang, expectedPlan] of [
+    ['free', 'en', /Cloud model.*free weekly usage.*US\$5\/month/],
+    ['paid', 'tr', /bulut modeli.*Haftalık ücretsiz kullanım.*5 ABD doları/],
+    [null, 'ko', /클라우드 모델.*매주 무료 사용량.*5달러/],
+  ]) {
+    const page = await browser.newPage({ viewport: { width: 520, height: 900 } });
+    try {
+      // The real settings screen, with synthetic allowance and billing data.
+      // Never go to real checkout or send a real browser device ID.
+      await page.addInitScript(stub, {
+        build, lang, seed: { providers: {}, activeProvider: 'webbrain_cloud', webbrainDeviceGuid: '00000000-0000-4000-8000-000000000123' },
+      });
+      await page.route('https://api.webbrain.one/**', route => {
+        const usage = new URL(route.request().url()).pathname === '/usage';
+        return route.fulfill({
+          status: usage && !tier ? 503 : 200,
+          json: usage ? { tier, weekly_limit_usd: 0.375, weekly_used_usd: 0.1875,
+            next_reset_at: '2030-01-07T00:00:00Z' } : { subscription_status: tier === 'paid' ? 'active' : null },
+        });
+      });
+      await page.goto(origin + '/src/' + build + '/src/ui/settings.html#llm');
+      const card = page.locator('.provider-card[data-provider-id="webbrain_cloud"]');
+      const plan = card.locator('.compass-plan');
+      await plan.waitFor();
+      assert.match(await plan.innerText(), expectedPlan);
+      assert.equal(await plan.locator('a').getAttribute('href'), 'https://www.webbrain.one/docs/faq/#cloud-subscription');
+      assert.equal(await page.locator('.compass-plan').count(), 1, 'only the Compass card describes the plan');
+      const usage = card.locator('.compass-usage');
+      if (!tier) {
+        assert.equal(await usage.isVisible(), false, 'offline usage must not fabricate a balance');
+      } else {
+        await usage.waitFor();
+        if (tier === 'free') {
+          assert.match(await usage.innerText(), /Free weekly allowance: \$0\.375 in usage credit/);
+          assert.match(await usage.innerText(), /50% left/);
+          assert.match(await usage.innerText(), /resets .*2030/);
+          const signup = usage.locator('.compass-usage-signup');
+          assert.equal(new URL(await signup.getAttribute('href')).searchParams.get('client_reference_id'), '00000000-0000-4000-8000-000000000123');
+        } else {
+          assert.doesNotMatch(await usage.innerText(), /0[.,]375/);
+          assert.equal(await usage.locator('.compass-usage-signup').count(), 0);
+          assert.equal(await card.locator('.btn-manage-billing').isEnabled(), true);
+        }
+      }
+    } finally {
+      await page.close();
+    }
+  }
+  console.log('PASS ' + build + ': Compass plan, free credit, paid and unavailable usage');
+}
+
 async function testBridgeSetup(browser, build) {
   const mcp = 'ws://127.0.0.1:17374/extension';
   const manual = 'ws://localhost:18374/extension';
@@ -254,6 +306,7 @@ try {
     if (process.env.SETTINGS_PAGES_BROWSER && process.env.SETTINGS_PAGES_BROWSER !== build) continue;
     const browser = await engine.launch();
     try {
+      await testCompassPlan(browser, build);
       await testBridgeSetup(browser, build);
       // --- settings.html: tabs, moved controls, defaults ---
       for (const lang of ['en', 'tr', 'ar']) {
