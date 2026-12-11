@@ -709,7 +709,7 @@ Providers without this capability keep their existing image-history behavior.
 
 #### Atlas Cloud
 
-[Atlas Cloud](https://www.atlascloud.ai) is an OpenAI-compatible LLM gateway at
+[Atlas Cloud](https://www.atlascloud.ai?utm_source=github&utm_medium=link&utm_campaign=webbrain) is an OpenAI-compatible LLM gateway at
 `https://api.atlascloud.ai/v1`. One API key gives access to models from several
 labs; model IDs carry the lab prefix (such as `qwen/qwen3.7-plus`,
 `deepseek-ai/deepseek-v4-flash`, and `moonshotai/kimi-k2.6`). The live list is
