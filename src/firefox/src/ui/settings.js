@@ -16,6 +16,7 @@ import { initD1Settings } from './d1-settings.js';
 
 import { getLocale, t, translationsForKey } from './i18n.js';
 import { escapeHtml } from './utils.js';
+import { formatQuotaUsd } from './compass-quota.js';
 import { MEDIA_PROVIDERS, FAL_SELF_HOST_EXAMPLE, mediaProvider, validateMediaConfig, falVideoResolution } from '../agent/media-config.js';
 import { RESEARCH_DATA_COLLECTION } from '../trace/research-consent.js';
 import { THEME_MODES, applyMode, loadMode, watch } from './theme.js';
@@ -3170,6 +3171,7 @@ function renderCompassUsage(slot, usage, deviceGuid) {
   const capacity = base + promoLeft + promoSpent;
   if (!(capacity > 0)) {
     slot.hidden = true;
+    slot.removeAttribute('style');
     slot.replaceChildren();
     return;
   }
@@ -3181,8 +3183,17 @@ function renderCompassUsage(slot, usage, deviceGuid) {
   const line = document.createElement('p');
   line.textContent = t('st.providers.compass_usage', { pct: left });
   const reset = new Date(usage.next_reset_at || '');
+  const summary = document.createElement('div');
+  if (usage.tier === 'free' && base > 0) {
+    const allowance = document.createElement('p');
+    allowance.textContent = t('st.providers.compass_free_credit', { amount: formatQuotaUsd(base, getLocale()) });
+    summary.append(allowance);
+  }
+  summary.append(line);
   if (!Number.isNaN(reset.getTime())) {
-    line.title = t('st.providers.compass_resets', { time: reset.toLocaleString(getLocale(), { timeZoneName: 'short' }) });
+    const resetLine = document.createElement('p');
+    resetLine.textContent = t('st.providers.compass_resets', { time: reset.toLocaleString(getLocale(), { timeZoneName: 'short' }) });
+    summary.append(resetLine);
   }
   const signup = document.createElement('a');
   signup.className = 'compass-usage-signup';
@@ -3190,9 +3201,9 @@ function renderCompassUsage(slot, usage, deviceGuid) {
   signup.target = '_blank';
   signup.rel = 'noopener noreferrer';
   signup.textContent = t('st.providers.compass_signup');
-  slot.replaceChildren(line, signup);
+  slot.replaceChildren(summary, ...(usage.tier === 'free' ? [signup] : []));
   slot.style.cssText = 'margin-top:10px;padding:12px;border-radius:6px;border:1px solid rgba(74,144,217,0.22);'
-    + 'display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--text2);';
+    + 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;font-size:12px;color:var(--text2);';
   signup.style.cssText = 'color:var(--accent,#4A90D9);text-decoration:none;white-space:nowrap;';
   slot.hidden = false;
 }
@@ -3859,6 +3870,10 @@ function renderProviders() {
     const subscriptionGuide = providerSubscriptionGuideHtml(definitionId);
     const body = `
       ${subscriptionGuide}
+      ${id === 'webbrain_cloud' ? `<aside class="provider-subscription-guide compass-plan" role="note">
+        <span>${escapeHtml(t('st.providers.compass_plan'))}</span>
+        <a href="https://www.webbrain.one/docs/faq/#cloud-subscription" target="_blank" rel="noopener noreferrer">${escapeHtml(t('st.providers.compass_plan_details'))}</a>
+      </aside>` : ''}
       ${id !== 'webbrain_cloud' ? `<div class="field">
         <label for="provider-title-${id}">${escapeHtml(t('st.providers.title'))}</label>
         <input id="provider-title-${id}" type="text" data-provider="${id}" data-key="label"
