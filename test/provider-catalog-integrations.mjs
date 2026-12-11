@@ -115,6 +115,25 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('straitly').endsWith('/straitly.svg'));
 
+  const atlara = ADDITIONAL_PROVIDER_DEFAULTS.atlara;
+  assert.equal(atlara.type, 'openai', `${browser}: Atlara must use the OpenAI-compatible adapter`);
+  assert.equal(atlara.baseUrl, 'https://api.atlara.ai/v1', `${browser}: Atlara endpoint changed`);
+  assert.equal(atlara.model, 'DeepSeek-V4.1-Flash');
+  assert.equal(atlara.contextWindow, 1000000);
+  assert.equal(atlara.enabled, false);
+  assert.equal(atlara.apiKey, '');
+  assert.equal(atlara.supportsVision, true);
+  assert.equal(atlara.supportsTools, true);
+  assert.equal(atlara.supportsAskStreaming, true);
+  assert.equal(atlara.apiKeyUrl, 'https://cloud.atlara.ai');
+  assert.equal(atlara.inputCostPerMillionUsd, 0.1575);
+  assert.equal(atlara.outputCostPerMillionUsd, 0.4725);
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.atlara.suggestions,
+    ['DeepSeek-V4.1-Flash', 'GLM-5.3', 'qwen/qwen3.8-27b', 'claude-haiku-5.5', 'sonnet-5.5', 'gpt-sol-6.2'],
+  );
+  assert.ok(providerIconUrl('atlara').endsWith('/atlara.svg'));
+
   const llmtr = ADDITIONAL_PROVIDER_DEFAULTS.llmtr;
   assert.equal(llmtr.type, 'openai', `${browser}: LLMTR must use the OpenAI-compatible adapter`);
   assert.equal(llmtr.baseUrl, 'https://llmtr.com/v1', `${browser}: LLMTR endpoint changed`);
@@ -423,6 +442,25 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(straitlyRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(straitlyRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(straitlyResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('atlara', { apiKey: 'synthetic-atlara-key' });
+    const atlaraProvider = providers.providers.get('atlara');
+    const atlaraRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.atlara.ai/v1/chat/completions');
+      assert.equal(options.headers.Authorization, 'Bearer synthetic-atlara-key');
+      const body = JSON.parse(options.body);
+      atlaraRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const atlaraProbe = await providers.testProvider('atlara');
+    assert.equal(atlaraProbe.ok, true, `${browser}: Atlara connection probe must succeed`);
+    assert.equal(atlaraRequests.at(-1).model, 'DeepSeek-V4.1-Flash');
+    const atlaraResult = await atlaraProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(atlaraRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(atlaraRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(atlaraResult.toolCalls, [morseToolCall]);
 
     const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {

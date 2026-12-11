@@ -544,11 +544,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 121 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 122 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **156 built-in providers on Chromium** and **155
+Settings → Models → LLM lists **157 built-in providers on Chromium** and **156
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -559,7 +559,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 
 | IDs                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
+| `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
 | `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
@@ -976,6 +976,30 @@ This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 Straitly and the upstream model provider. See the
 [privacy policy](https://straitly.ai/privacy).
+
+#### Atlara
+
+[Atlara](https://atlara.ai) is an OpenAI-compatible API at
+`https://api.atlara.ai/v1`: one key for open models (DeepSeek, GLM, Qwen) and
+for Claude, GPT and Gemini, with a Bearer key from
+[cloud.atlara.ai](https://cloud.atlara.ai). Model IDs are Atlara's catalogue
+names (`DeepSeek-V4.1-Flash`, `GLM-5.3`, `qwen/qwen3.8-27b`,
+`claude-haiku-5.5`, `sonnet-5.5`, `gpt-sol-6.2` and others);
+`GET https://api.atlara.ai/v1/models` with a key returns the list your key can
+use. Usage is billed per token from prepaid credit.
+
+In WebBrain, open **Settings → Models → LLM → Atlara**, paste your API key,
+keep the default `DeepSeek-V4.1-Flash` model (1,000,000 tokens of context),
+then click **Test Connection**. Interactive Ask streaming and tool calls work
+through the existing OpenAI-compatible path. The default model accepts images,
+so the card starts with vision on. The initial cost estimates per million
+tokens are $0.1575 input and $0.4725 output for the default model; update them
+if you switch to a model with different prices.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+Atlara and the upstream model provider. See the
+[privacy policy](https://atlara.ai/privacy).
 
 #### Private and Uncensored providers
 
