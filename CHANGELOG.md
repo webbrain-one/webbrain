@@ -18,6 +18,9 @@ This changelog was generated from the repository Git history and release tags. V
 ### Changed
 - The **Nodecode** card in Settings → Models → LLM now also appears under **Private** (memory-only zero data retention), enables vision, requests streaming usage for cost tracking and seeds Cyber v1's list rates ($0.33 input, $0.009 cached input, $1.32 output per 1M tokens) with a 131,072-token output cap. Chrome and Firefox.
 
+### Fixed
+- In the Chrome side panel, Escape no longer stops a running task when it is only cancelling an IME composition or closing the provider or language picker, and typing `/` with AltGr (Ctrl+Alt) no longer triggers the Ctrl+/ shortcut, which swallowed the `/` so slash commands couldn't be typed on those layouts. Firefox already had these guards. Chrome.
+
 ## [49.4.2] - 2026-12-09
 
 ### Changed
