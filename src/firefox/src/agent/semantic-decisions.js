@@ -14,8 +14,8 @@
 
 import { parsePublicationJson } from './social-publish-contract.js';
 
-// 6: distinguish an action with an implicit target from a request for advice.
-export const SEMANTIC_DECISION_VERSION = 6;
+// 7: a short, single-target action can require a written plan.
+export const SEMANTIC_DECISION_VERSION = 7;
 
 // A choice listed in `authorizing` lets an action go ahead without asking the
 // user, so it needs a surer answer than the others: a higher decision-model
@@ -112,6 +112,8 @@ export const SEMANTIC_QUESTIONS = Object.freeze({
       direct: 'A short, single-purpose job the agent can simply start: one action or a few closely linked steps on the '
         + 'open page or one site, such as opening a page, searching, clicking something, filling in and submitting '
         + 'one form, or sending one message, with nothing risky beyond that.',
+      brief: 'It needs a written plan to check one target, perform one change on the open page and verify the result, '
+        + 'for example "merge this" on a pull request. Choose plan for any of the complex or high-risk cases below.',
       plan: 'It needs a plan first: several separate goals or results, many items handled one by one, work across '
         + 'several sites or pages, a long or conditional workflow, scheduled or repeated work, facts to carry across '
         + 'many steps, or anything risky such as payments, purchases, bookings, deleting, bulk changes, credentials, or '

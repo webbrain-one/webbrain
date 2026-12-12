@@ -752,6 +752,43 @@ export const pageFeedbackMethods = {
     return { accepted: true };
   },
 
+  // A single-use wakeup for a vision wait. Only the last dispatched click
+  // can wake it. Page churn, another frame and manual navigation cannot.
+  // An early wakeup asks for a fresh observation, never certifies success.
+  _watchVisionClickTransition(tabId, timeoutMs, wake) {
+    const run = this._pageFeedbackRuns?.get(tabId);
+    const click = run?.lastVisionClick;
+    if (!click) return;
+    run.lastVisionClick = null;
+    const current = () => this._pageFeedbackRuns?.get(tabId) === run
+      && run.lastUserAt === click.userAt && !this._hasPendingSteering?.(tabId)
+      && Date.now() - click.at < 30000;
+    if (!current()) return;
+    const navigation = () => {
+      if (current() && [run.agentDocument, run.agentRoute].some(marker =>
+        marker?.operationId === click.operationId && marker.url && marker.url === run.url)) {
+        wake('navigation');
+        return true;
+      }
+      return false;
+    };
+    if (navigation()) return;
+    run.onVisionNavigation = navigation;
+    if (click.documentToken && run.frames.get(0)?.token === click.documentToken) {
+      const params = { runToken: run.token, documentToken: click.documentToken,
+        operationId: click.operationId, timeoutMs };
+      void (async () => {
+        try {
+          const reply = await apiFor().tabs.sendMessage(tabId,
+            { target: 'content', action: 'page_monitor_wait_dialog', params }, { frameId: 0 });
+          if (reply?.closed === true && run.onVisionNavigation === navigation && current()
+              && run.frames.get(0)?.token === click.documentToken) wake('dialog_closed');
+        } catch { /* The original timer still owns the deadline. */ }
+      })();
+    }
+    return () => { if (run.onVisionNavigation === navigation) run.onVisionNavigation = null; };
+  },
+
   observePageNavigation(details, type) {
     const run = this._pageFeedbackRuns?.get(details.tabId);
     if (!run || !this.isRunning(details.tabId) || this._checkAbort(details.tabId)) return;
@@ -812,6 +849,7 @@ export const pageFeedbackMethods = {
           && (details.transitionType === 'form_submit' || sameOrigin(navigation.url, details.url))) {
         run.agentDocument = { at: Date.now(), url: run.url, operationId: navigation.operationId || '' };
       }
+      if (frameId === 0) run.onVisionNavigation?.();
       return;
     }
     // A route update after the agent's own click in the same frame, before any
@@ -826,7 +864,10 @@ export const pageFeedbackMethods = {
     if (['history', 'fragment'].includes(type) && !explicit && !qualifiers.includes('forward_back')
         && sameDocument?.frameId === frameId && Date.now() - sameDocument.at < AGENT_SAME_DOCUMENT_NAVIGATION_MS
         && userAt <= sameDocument.userAt) {
-      if (frameId === 0) run.agentRoute = { at: Date.now(), url: run.url, operationId: sameDocument.operationId || '' };
+      if (frameId === 0) {
+        run.agentRoute = { at: Date.now(), url: run.url, operationId: sameDocument.operationId || '' };
+        run.onVisionNavigation?.();
+      }
       return;
     }
     if (frameId === 0) run.agentRoute = null;
@@ -2236,6 +2277,7 @@ export function installPageFeedback(Agent) {
     const owner = dispatchOwners.get(tabId);
     const previousOperation = owner?.operationId, previousCall = run?.dispatchCall;
     const operationId = run && mutation ? token() : '';
+    if (run && !executionContext?.pageFeedbackRead && !(name === 'wait' && args?.untilTransition === true)) run.lastVisionClick = null;
     const terminal = TERMINAL_TOOLS.has(name) && !executionContext.pageFeedbackRead;
     let terminalStreak;
     let noDispatch = false;
@@ -2290,11 +2332,16 @@ export function installPageFeedback(Agent) {
       if (run && modelState && scrolling && !scrollStateCurrent()) { noDispatch = true; return pageFeedbackPendingResult(); }
       if (run && mutation && this._pageFeedbackBlocksCall(tabId, policyName, args, blockOptions)) return pageFeedbackPendingResult();
       const observationDocument = run?.frames.get(0)?.token, observationUrl = run?.url;
+      const userAt = run?.lastUserAt;
       // Completion verification reads the page through this wrapper. Neither
       // those reads nor the terminal receipt are progress for the budget.
       if (run && terminal) terminalStreak = run.passiveSupersessionStreak;
       const result = await execute.call(this, tabId, name, args, onUpdate, executionContext);
       noDispatch = result?.noDispatch === true || result?.dispatched === false;
+      if (operationId && name === 'click' && visionPoint && !noDispatch && result?.success === true
+          && !result.error && !result.outcomeUnknown && !result.denied && !result.cancelled) {
+        run.lastVisionClick = { operationId, documentToken: observationDocument, userAt, at: Date.now() };
+      }
       commitBrowserBatchInput = !!batchId && modelBound && ['set_field', 'type_ax', 'type_text'].includes(name)
         && result?.success === true && result.verified === true && !noDispatch && !result.error
         && !result.outcomeUnknown && !result.mutationMayHaveOccurred && !args?.submit

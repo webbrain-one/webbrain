@@ -227,6 +227,115 @@ for (const build of ['chrome', 'firefox']) {
     for (const opts of options) assert.equal(opts.retryUnansweredAfterMs, 30_000);
   });
 
+  test(`${build}: a submit probe joins its parallel caption read and keeps a new caption independent`, async () => {
+    const agent = newAgent();
+    const calls = [];
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    agent._semanticDecisions = async (_tab, _kind, { items }, opts) => {
+      calls.push({ captions: items.map(i => i.text), main: opts.mainModel });
+      if (!opts.mainModel) await held;
+      return items.map(item => ({ choice: item.text === 'Confirm merge' ? 'commit' : 'view' }));
+    };
+    agent._preReadControlCaptions(1, 'button "Confirm merge" [ref_1]');
+    const pending = agent._readControlEffects(1, ['Confirm   merge', 'Cancel']);
+    await tick();
+    assert.equal(calls.length, 1);
+    release();
+    await pending;
+    assert.deepEqual(calls, [
+      { captions: ['Confirm merge'], main: false },
+      { captions: ['Cancel'], main: true },
+    ]);
+    assert.deepEqual(agent._controlEffectReadingsForProbe(), { 'Confirm merge': 'commit', Cancel: 'view' });
+  });
+
+  test(`${build}: caption attempts evict the oldest entry when a long run reaches its cap`, async () => {
+    const agent = newAgent();
+    const attempts = new Map(Array.from({ length: 512 }, (_, i) => ['ce:Button ' + i, {}]));
+    agent._preReadAttemptedCaptions = new Map([[1, attempts]]);
+    agent._semanticDecisions = async () => [{ choice: 'view' }];
+    agent._preReadControlCaptions(1, 'button "Details" [ref_1]');
+    await tick();
+    assert.equal(attempts.size, 512);
+    assert.equal(attempts.has('ce:Button 0'), false);
+    assert.ok(attempts.has('ce:Details'));
+  });
+
+  test(`${build}: a stalled pre-read cannot hold a click or overwrite its foreground verdict`, { timeout: 5000 }, async () => {
+    const agent = newAgent();
+    let release, signal;
+    const held = new Promise(resolve => { release = resolve; });
+    agent._semanticDecisions = async (_tab, _kind, _items, opts) => {
+      if (opts.mainModel) return [{ choice: 'commit' }];
+      signal = opts.background.signal;
+      await held;
+      return [{ choice: 'view' }];
+    };
+    agent._preReadControlCaptions(1, 'button "Save" [ref_1]');
+    await agent._readControlEffects(1, ['Save']);
+    assert.equal(signal.aborted, true);
+    release();
+    await tick();
+    assert.equal(agent._controlEffectReading('Save'), 'commit');
+  });
+
+  test(`${build}: recent same-run low confidence sends only the requested label to the active fallback`, async () => {
+    for (const scenario of ['same', 'different model', 'new run', 'provider error', 'invalid evidence']) {
+      const provider = { name: 'mock', model: 'webbrain-cloud 1.0', config: { providerName: 'webbrain-cloud' }, chat: async () => {} };
+      const agent = newAgent(provider);
+      const config = { provider: 'compass', model: 'decision' };
+      agent._jevSettings = async () => ({ decisionConfig: config });
+      let decisions = 0;
+      const mains = [];
+      agent.evaluateSystemOne = async () => {
+        decisions++;
+        if (scenario === 'provider error' && decisions === 1) throw new Error('unavailable');
+        const unsure = { type: 'choice', choice: 'view', confidence: 0.52, probabilities: { view: 0.52 } };
+        return { answers: { item_0: unsure, item_1: unsure } };
+      };
+      agent._chatWithCostAllowance = async (_provider, messages, opts) => {
+        mains.push({ body: JSON.stringify(messages.slice(1)), effort: opts.extraBody?.reasoning_effort });
+        const entry = scenario === 'invalid evidence'
+          ? { item: 0, choice: 'view', evidence: 'Wrong button' }
+          : { item: 0, choice: 'commit', evidence: 'Save changes' };
+        return { content: JSON.stringify({ answers: [entry] }) };
+      };
+      agent._preReadControlCaptions(1, 'button "Save changes" [ref_1]\nbutton "Extra caption" [ref_2]');
+      await tick();
+      assert.equal(decisions, 1);
+      assert.equal(mains.length, 0, 'decision-only background read');
+      assert.equal(agent._controlEffectReading('Save changes'), null);
+      if (scenario === 'different model') config.model = 'new-decision';
+      if (scenario === 'new run') agent._preReadAttemptedCaptions.delete(1);
+      await agent._readControlEffects(1, ['Save changes']);
+      assert.equal(decisions, ['same', 'invalid evidence'].includes(scenario) ? 1 : 2, scenario);
+      assert.equal(mains.length, 1, scenario);
+      assert.equal(mains[0].effort, 'low');
+      assert.match(mains[0].body, /Save changes/);
+      assert.doesNotMatch(mains[0].body, /Extra caption/);
+      assert.equal(agent._controlEffectReading('Save changes'), scenario === 'invalid evidence' ? null : 'commit');
+    }
+  });
+
+  test(`${build}: a stopped caption read cannot publish its late result or launch a fallback`, async () => {
+    const agent = newAgent();
+    let release, signal;
+    const held = new Promise(resolve => { release = resolve; });
+    agent._semanticDecisions = async (_tab, _kind, _items, opts) => {
+      signal = opts.background.signal;
+      await held;
+      return [{ choice: 'view' }];
+    };
+    agent._preReadControlCaptions(1, 'button "Stop" [ref_1]');
+    await agent._settleSocialPublicationBackground(1);
+    assert.ok(signal.aborted);
+    release();
+    await tick();
+    assert.equal(agent._controlEffectReading('Stop'), null);
+    assert.equal(agent._socialPublicationBackgroundRuns.has(1), false);
+  });
+
   test(`${build}: semantic questions ask without thinking and fall back when a relay rejects the switch`, async () => {
     const agent = newAgent();
     const seen = [];

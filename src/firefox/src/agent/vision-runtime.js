@@ -1571,8 +1571,26 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
     }
     if (name === 'wait') {
       const seconds = Math.min(VISION_MAX_WAIT_SECONDS, Math.max(0.2, Number(args.seconds) || 1));
-      await sleep(Math.round(seconds * 1000));
-      return { success: true, waitedSeconds: seconds };
+      const timeoutMs = Math.round(seconds * 1000);
+      const started = Date.now();
+      const signals = [this._runAbortSignal?.(tabId), context?._contentActionAbortSignal].filter(Boolean);
+      for (const signal of signals) this._throwIfAborted?.(signal);
+      let timer, stopWatching, wake;
+      const delay = new Promise(resolve => { wake = resolve; });
+      try {
+        timer = setTimeout(wake, timeoutMs);
+        for (const signal of signals) signal.addEventListener('abort', wake, { once: true });
+        if (args.untilTransition === true) stopWatching = this._watchVisionClickTransition?.(tabId, timeoutMs, wake);
+        const transition = await delay;
+        for (const signal of signals) this._throwIfAborted?.(signal);
+        return transition
+          ? { success: true, waitedSeconds: Math.max(0, Date.now() - started) / 1000, transition }
+          : { success: true, waitedSeconds: seconds };
+      } finally {
+        clearTimeout(timer);
+        for (const signal of signals) signal.removeEventListener('abort', wake);
+        stopWatching?.();
+      }
     }
     if (name === 'zoom') {
       if (!session.keyframe) return { success: false, noDispatch: true, error: 'Take a screenshot before zooming.' };

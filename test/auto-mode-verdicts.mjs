@@ -104,7 +104,7 @@ for (const build of BUILDS) {
     const batch = semanticBatchDecisionMessages('control_effect', 'Delete it.', [{ text: 'Sil' }], wrap)[0].content;
     assert.match(batch, /Return exactly \{"answers":\[\{"item":number,"choice":string,"evidence":string\}\]\} and nothing else, whatever language/);
     assert.match(batch, /exact quotation from that item, in its own language and never translated/);
-    assert.equal(semantic.SEMANTIC_DECISION_VERSION, 6, 'answers to the old wording are not reused');
+    assert.equal(semantic.SEMANTIC_DECISION_VERSION, 7, 'answers to the old wording are not reused');
   });
 
   test(`${build}: run_mode traces retain codes but never reply excerpts`, () => {

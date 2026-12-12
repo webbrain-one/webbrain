@@ -260,7 +260,7 @@ export function decideV50VisionStep({
   }
   if (pickAction === 'wait') {
     if (!toolAllowed('wait')) return escalate(STAGE2_ESCALATIONS.LLM_COMPLEX_UI, 'tool_disallowed_wait');
-    return { kind: 'tools', calls: [{ name: 'wait', args: { seconds: 1 } }], meta: { autoZoomed: false } };
+    return { kind: 'tools', calls: [{ name: 'wait', args: { seconds: 1, untilTransition: true } }], meta: { autoZoomed: false } };
   }
 
   if (pickAction === 'click_at' || pickAction === 'zoom') {
@@ -338,6 +338,7 @@ function formatRecentVisionActions(recentActions) {
 export function buildV50VisionSomRequest({
   task,
   frame,
+  canWaitForTransition = false,
   candidates = [],
   candidatesMeta = null,
   capabilities = null,
@@ -385,6 +386,9 @@ export function buildV50VisionSomRequest({
       'Choose the next single step using the numbered Set-of-Mark overlays in screen_img.',
       {
         click_candidate: 'Click or focus one numbered UI candidate [1..N] listed below.',
+        ...(canWaitForTransition ? {
+          wait: 'The last click is visibly processing. Wait briefly for a page transition. Escalate for explicit user timing.',
+        } : {}),
         scroll: 'Scroll the page up or down to reveal more content.',
         press_keys: 'Press a single safe navigation key (Enter, Escape, Tab, arrows, PageUp/PageDown).',
         escalate_llm: 'Escalate to Stage-2 Vision LLM (typing composed text, drag, complex reasoning, or target not numbered).',
@@ -454,6 +458,7 @@ export function buildV50VisionSomRequest({
 export function decideV50VisionSomStep({
   answers,
   frame,
+  canWaitForTransition = false,
   candidates = [],
   candidatesMeta = null,
   allowedTools = null,
@@ -516,6 +521,10 @@ export function decideV50VisionSomStep({
   }
   if (pickAction === 'escalate_llm') {
     return escalate(resolvedEscalation() || STAGE2_ESCALATIONS.LLM_COMPLEX_UI, 'vision_escalate_llm');
+  }
+  if (pickAction === 'wait' && canWaitForTransition && waitCount === 0 && toolAllowed('wait')) {
+    return { kind: 'tools', calls: [{ name: 'wait', args: { seconds: 1, untilTransition: true } }],
+      meta: { ...baseMeta, boundedWait: true } };
   }
   if (pickAction === 'scroll') {
     if (!toolAllowed('scroll_at')) return escalate(STAGE2_ESCALATIONS.LLM_COMPLEX_UI, 'tool_disallowed_scroll_at');

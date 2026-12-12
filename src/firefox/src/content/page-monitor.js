@@ -3161,8 +3161,40 @@
     animationAttribution.delete(el);
     onMutations([{ type: 'animation-settled', target: el, ...(Number.isFinite(agentUserAt) ? { agentUserAt } : {}) }]);
   }
+  // A post-click wait can watch only the dialog that held that exact
+  // vision point. Never turn generic DOM activity into an early wakeup.
+  const dialogSelector = 'dialog,[role="dialog"],[role="alertdialog"],[aria-modal="true"]';
+  let clickDialog = null, dialogWait = null;
+  function waitForClickDialog(params, respond) {
+    const bound = clickDialog;
+    if (!active || runToken !== params.runToken || documentToken !== params.documentToken
+        || !bound || bound.operationId !== params.operationId || bound.userAt !== lastUserAt
+        || !Number.isFinite(params.timeoutMs) || params.timeoutMs <= 0) {
+      respond({ closed: false });
+      return;
+    }
+    clickDialog = null;
+    const finish = closed => {
+      clearTimeout(timer);
+      dialogWait = null;
+      try { respond({ closed }); } catch { /* Tab or run already closed. */ }
+    };
+    const check = () => {
+      if (!active || lastUserAt !== bound.userAt) return finish(false);
+      const dialog = bound.dialog.deref();
+      if (dialog?.isConnected && !dialog.hidden && dialog.getAttribute('aria-hidden') !== 'true'
+          && !(dialog.localName === 'dialog' && !dialog.open)) return;
+      // A replacement modal can appear in the same render.
+      finish(!Array.from(document.querySelectorAll(dialogSelector)).some(visible));
+    };
+    const timer = setTimeout(() => finish(false), Math.min(params.timeoutMs, 10000));
+    dialogWait = { finish, check };
+    check();
+  }
+
   function onMutations(records) {
     if (!active) return;
+    dialogWait?.check();
     // Every captured candidate retains its own tombstone, even before the
     // model selects it. Churn on an unselected control does not expire the
     // run; selecting a target changed during inference does.
@@ -3687,6 +3719,8 @@
     listen(window, 'pagehide', () => stop());
   }
   function stop() {
+    dialogWait?.finish(false);
+    clickDialog = null;
     revokeRelaxedGrant();
     active = false; runToken = ''; activePointers.clear(); pointerHeld = false; composing = false;
     clearTimeout(agentResize?.timer); agentResize = null;
@@ -3736,6 +3770,12 @@
       ? scrollPreparationBinding(params, target) : null;
     const coordinateSensitive = !scrollIntent && Number.isFinite(params.x) && Number.isFinite(params.y);
     const coordinateHit = coordinateSensitive ? document.elementFromPoint(params.x, params.y) : null;
+    if (params.tool === 'click' && params.visionPoint && window === window.top) {
+      dialogWait?.finish(false);
+      const dialog = coordinateHit?.closest(dialogSelector);
+      clickDialog = dialog && visible(dialog)
+        ? { operationId: params.operationId, userAt: lastUserAt, dialog: new WeakRef(dialog) } : null;
+    }
     const coordinateTarget = coordinateSensitive ? target || coordinateHit : null;
     const coordinateTargetAtPoint = !target || !coordinateHit || target === coordinateHit || target.contains?.(coordinateHit);
     const operationTarget = target || focusTarget;
@@ -4181,6 +4221,9 @@
         return true;
       }
       else if (!msg.runToken || msg.runToken === runToken) { requestGeneration++; stop(); respond({ ready: true }); }
+    } else if (msg.action === 'page_monitor_wait_dialog') {
+      waitForClickDialog(msg.params || {}, respond);
+      return true;
     } else if (msg.action === 'page_monitor_capture_model') { respond(captureModel(msg.params || {})); }
     else if (msg.action === 'page_monitor_validate_model') {
       const params = msg.params || {};

@@ -90,9 +90,9 @@ export function autoModeForChoice(choice, { tier = '' } = {}) {
 }
 
 // What a sure `plan_need` answer (asked with `run_mode`) says about an action
-// turn: "direct" needs no planner, "plan" does; null when it was not sure.
+// turn. "brief" still requires the planner and its normal review policy.
 export function autoModePlanForChoice(choice) {
-  return choice === 'direct' || choice === 'plan' ? choice : null;
+  return choice === 'direct' || choice === 'brief' || choice === 'plan' ? choice : null;
 }
 
 // Waits for the route until `graceMs` have passed, then goes on read-only.

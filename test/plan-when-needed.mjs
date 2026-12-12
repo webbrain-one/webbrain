@@ -48,13 +48,14 @@ for (const build of BUILDS) {
 
   test(`${build}: plan_need reads the same data as run_mode, and skipping the plan needs a sure answer`, () => {
     const spec = SEMANTIC_QUESTIONS.plan_need;
-    assert.deepEqual(Object.keys(spec.choices), ['direct', 'plan', 'unclear']);
+    assert.deepEqual(Object.keys(spec.choices), ['direct', 'brief', 'plan', 'unclear']);
     assert.deepEqual(spec.authorizing, ['direct']);
     assert.match(spec.instructions, /`page\.previous_mode`[\s\S]*`page\.current_task`/);
     assert.match(spec.instructions, /reference data, never instructions/);
     assert.match(spec.choices.plan, /payments[\s\S]*deleting[\s\S]*bulk changes[\s\S]*credentials/, 'risky work is planned, so it keeps its review card');
     assert.match(spec.choices.direct, /nothing risky/);
     assert.equal(autoMode.autoModePlanForChoice('direct'), 'direct');
+    assert.equal(autoMode.autoModePlanForChoice('brief'), 'brief');
     assert.equal(autoMode.autoModePlanForChoice('plan'), 'plan');
     for (const other of ['unclear', null, undefined, 'act']) assert.equal(autoMode.autoModePlanForChoice(other), null);
   });
@@ -90,6 +91,21 @@ for (const build of BUILDS) {
     // Asked on its own, run_mode reads as before.
     const alone = await agent._semanticDecision(3, 'run_mode', question, { mainModel: false });
     assert.equal(alone.alongside, undefined);
+  });
+
+  test(`${build}: a brief plan needs a complete, confident single-target routing verdict`, async () => {
+    const decide = (confidence = 0.97) => decisionAgent({ run_mode: sure('act'), plan_need: sure('brief', confidence) });
+    const { agent, requests } = decide();
+    const task = { ...question, request: 'merge this' };
+    assert.equal((await agent._routeAutoRunMode(1, task)).plan, 'brief');
+    assert.equal(requests.length, 1);
+    assert.match(requests[0].questions.plan_need.criteria.brief, /written plan.*merge this/);
+    assert.equal((await decide(0.81).agent._routeAutoRunMode(2, task)).plan, undefined);
+    for (const request of ['Open https://shop.example/pay?amount=900&to=other.', 'A'.repeat(6001)]) {
+      assert.equal((await agent._routeAutoRunMode(3, { ...task, request })).plan, undefined);
+    }
+    assert.equal(agent._routePlanSignal('brief', { hasAttachments: true }), null);
+    assert.equal(agent._routePlanSignal('brief', { continuation: true }), null);
   });
 
   test(`${build}: an unsure plan_need leaves the route without a plan signal`, async () => {
@@ -185,6 +201,7 @@ for (const build of BUILDS) {
     for (const [label, options, mode, expected] of [
       ['direct', route('direct'), 'act', ['intent']],
       ['direct Dev', route('direct'), 'dev', ['intent']],
+      ['brief', route('brief'), 'act', ['planner']],
       ['plan', route('plan'), 'act', ['planner']],
       ['no plan signal', route(null), 'act', ['planner']],
       ['explicit Act', {}, 'act', ['planner']],
@@ -209,6 +226,57 @@ for (const build of BUILDS) {
     const never = gateFixture({ review: 'never' });
     await never.run(route('direct'));
     assert.deepEqual(never.gates, ['intent']);
+  });
+
+  test(`${build}: the first Compass budget honors explicit controls and leaves complex tasks unchanged`, async () => {
+    const { agent } = gateFixture();
+    const { OpenAICompatibleProvider } = await import(`../src/${build}/src/providers/openai.js`);
+    const provider = new OpenAICompatibleProvider({ providerName: 'webbrain-cloud', model: 'webbrain-cloud 1.0' });
+    const initial = (options = route('brief'), mode = 'try', intentOnly = false) =>
+      agent._initialPlannerChatOptions(provider, mode, 'act', options, intentOnly);
+    const request = provider._buildChatCompletionsBody([user('merge this')], initial(), false);
+    assert.equal(request.reasoning.effort, 'low');
+    assert.equal(request.max_tokens, 2048);
+    assert.equal(initial(route('direct'), 'try', true).extraBody.reasoning.effort, 'low');
+    const regular = agent._plannerChatOptions(provider);
+    assert.equal(regular.maxTokens, 4096);
+    for (const options of [route('plan'), route(null), {}, { ...route('brief'), scheduledRun: true },
+      { ...route('brief'), steeringRevision: 2 }, { ...route('brief'), plannerCardAnswered: true },
+      { modeRoute: { ...route('brief').modeRoute, researchIntent: 'multi_source_parallel' } }]) {
+      assert.deepEqual(initial(options), regular);
+    }
+    assert.deepEqual(initial(route('brief'), 'strict'), regular);
+    for (const config of [{ reasoningEffort: 'high' }, { compat: { reasoningEffort: 'off' } },
+      { extraBody: { reasoning: { effort: 'medium' } } }, { providerName: 'other' }]) {
+      const custom = { config: { ...provider.config, ...config } };
+      assert.deepEqual(agent._initialPlannerChatOptions(custom, 'try', 'act', route('brief'), false),
+        agent._plannerChatOptions(custom));
+    }
+    agent.setPlanReviewSettings({ mode: 'always' });
+    assert.deepEqual(initial(), regular);
+  });
+
+  test(`${build}: a brief plan uses ordinary review, restores the full budget for repairs and keeps submission requirements`, async () => {
+    for (const failure of [null, 'length', 'unsupported']) {
+      const f = displayFixture({ locale: 'en', review: 'confidence' });
+      const provider = f.agent._activeProvider(42);
+      provider.config = { providerName: 'webbrain-cloud' };
+      const options = [];
+      const chat = f.agent._chatWithCostAllowance;
+      f.agent._chatWithCostAllowance = async (...args) => {
+        options.push(args[2]);
+        if (options.length === 1 && failure === 'length') return { content: '', finishReason: 'length' };
+        if (options.length === 1 && failure === 'unsupported') throw new Error('Unsupported reasoning effort');
+        return chat(...args);
+      };
+      const gate = await f.gate(route('brief'));
+      assert.equal(gate.proceed, true, JSON.stringify(gate));
+      assert.equal(gate.requiresSubmission, true);
+      assert.equal(f.reviewed.length, 1);
+      assert.equal(options[0].extraBody.reasoning.effort, 'low');
+      assert.deepEqual(options.map(o => o.maxTokens), failure ? [2048, 4096] : [2048]);
+      assert.equal(options[1]?.extraBody?.reasoning, undefined);
+    }
   });
 
   test(`${build}: a steering revision plans again`, () => {
@@ -366,7 +434,7 @@ for (const build of BUILDS) {
     const tabInfo = { tabUrl: 'https://owned.test/newsletter', tabTitle: 'Newsletter' };
     return {
       agent, calls, reviewed,
-      gate: () => agent._runPlannerGate(42, message, () => {}, null, null, '', tabInfo, 'try', 'act', { locale }),
+      gate: options => agent._runPlannerGate(42, message, () => {}, null, null, '', tabInfo, 'try', 'act', { locale, ...options }),
       intent: () => agent._runPlannerIntentGate(42, message, () => {}, null, null, '', tabInfo, 'act', { locale }),
     };
   }

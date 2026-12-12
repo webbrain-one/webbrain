@@ -163,10 +163,13 @@ export function visionToolDefinitions({ coordinates = 'pixel' } = {}) {
       type: 'function',
       function: {
         name: 'wait',
-        description: `Wait for the page to finish loading or animating, then WebBrain shows the updated screen. Seconds 0.2..${VISION_MAX_WAIT_SECONDS}.`,
+        description: `Wait 0.2..${VISION_MAX_WAIT_SECONDS} seconds, then inspect the updated screen. For loading after a click set untilTransition:true to wake on navigation or dialog close. Omit it for user-requested delays.`,
         parameters: {
           type: 'object',
-          properties: { seconds: { type: 'number', minimum: 0.2, maximum: VISION_MAX_WAIT_SECONDS } },
+          properties: {
+            seconds: { type: 'number', minimum: 0.2, maximum: VISION_MAX_WAIT_SECONDS },
+            untilTransition: { type: 'boolean', description: 'Use seconds as a maximum for a page transition after the last click. Always verify the new screen.' },
+          },
           required: ['seconds'],
         },
       },
@@ -347,7 +350,7 @@ ${planGuidance}
 
 TOOLS:
 - click_at({x, y, image?, button?, clicks?}), type_text({text, clear?}), press_keys({key}), scroll_at({direction, amount?, x?, y?}), hover_at({x, y}), drag_at({start_x, start_y, end_x, end_y}).
-- zoom({x, y, width, height}) for detail; take_screenshot() for a fresh full frame; wait({seconds}) for loading.
+- zoom({x, y, width, height}) for detail; take_screenshot() for a fresh full frame; wait({seconds, untilTransition:true}) for loading after a click. Use wait({seconds}) for an explicit delay.
 - navigate({url}), go_back(), go_forward() when available; read_page for exact text; scratchpad_write / progress_update for long or repeated tasks.
 - clarify only when materially blocked or ambiguous. done({summary, outcome}) after verifying: success only when the task is actually complete.`;
 }

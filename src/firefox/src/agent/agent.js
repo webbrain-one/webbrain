@@ -1,6 +1,7 @@
 import '../content/file-upload-policy.js';
 const { validateUploadFile, source: FILE_UPLOAD_POLICY_SOURCE } = globalThis.__wbFileUploadPolicy;
 import { captureCalculationCompletion, captureCalculationEvidence, completionReportingContext, refreshCalculationEvidence, verifyBrowserCompletion } from './completion-runtime.js';
+import { compactCompletionEvidence, compactCompletionMessages, compactCompletionSummary, hasVisionClickWait, recordVisionClick } from './compact-completion.js';
 import { DECISION_SETTINGS_KEYS, decisionFeatureEnabled } from './decision-config.js';
 import { resolveCurrentDecisionConfig } from './decision-availability.js';
 import { completionStopError, withCompletionTimeout } from './completion-verifier.js';
@@ -2118,6 +2119,7 @@ export class Agent extends LoopDetector {
     if (backgroundReads !== state.backgroundReads) next.backgroundReads = backgroundReads;
     if (!state.runTabChanged && changedRunTab(name, completionArgs, result)) next.runTabChanged = true;
     this.completionInvariants.set(tabId, next);
+    if (this._visionSessions?.has(tabId)) recordVisionClick(this._pageFeedbackRuns?.get(tabId), next, name, result);
     // The completion state does not count an app-owned read repair as an
     // action either: the model did not send it. Nor does the dispatch record
     // count any call of the batch the app runs as its own repair.
@@ -6376,6 +6378,7 @@ export class Agent extends LoopDetector {
   _releaseRunEntry(tabId) {
     this._settleUnverifiedStepScope(tabId);
     this._cancelSocialPublicationBackground(tabId);
+    this._preReadAttemptedCaptions?.delete(tabId);
     this._predispatchTimings?.delete(tabId);
     const feedbackRun = this._pageFeedbackRuns?.get(tabId);
     if (feedbackRun?.monitoringRetry && !feedbackRun.monitoringRetry.started) {
@@ -9917,14 +9920,18 @@ export class Agent extends LoopDetector {
     } catch { return null; }
   }
 
+  _canLowerRoutingEffort(provider, options) {
+    const config = provider?.config;
+    const effort = config?.compat?.reasoningEffort ?? config?.reasoningEffort;
+    return this._isWebBrainCloudProvider(provider) && !this._unsupportedRoutingEffort?.has(provider)
+      && (!effort || effort === 'auto') && !options.extraBody && !config.extraBody?.reasoning_effort
+      && !config.extraBody?.reasoning && !config.extraBody?.thinking;
+  }
+
   // Lower the reasoning effort for short routing and tool decisions only.
   // Leave room for tool arguments and the visible answer in the output budget.
   async _withRoutingEffort(provider, options, send) {
-    const config = provider?.config;
-    const effort = config?.compat?.reasoningEffort ?? config?.reasoningEffort;
-    if (!this._isWebBrainCloudProvider(provider) || this._unsupportedRoutingEffort?.has(provider)
-        || (effort && effort !== 'auto') || options.extraBody || config.extraBody?.reasoning_effort
-        || config.extraBody?.reasoning || config.extraBody?.thinking) return send(options);
+    if (!this._canLowerRoutingEffort(provider, options)) return send(options);
     try {
       return await send({ ...options, extraBody: { reasoning_effort: 'low' } });
     } catch (error) {
@@ -9941,7 +9948,8 @@ export class Agent extends LoopDetector {
   async _chatSemanticNoThink(provider, messages, { maxTokens, signal }, costState, meta) {
     const extraBody = this._semanticChatExtraBody(provider);
     const baseOpts = { temperature: 0, maxTokens, signal };
-    if (!extraBody && meta?.generationName === 'semantic_run_mode' && this._isWebBrainCloudProvider(provider)) {
+    if (!extraBody && ['semantic_run_mode', 'semantic_control_effect'].includes(meta?.generationName)
+        && this._isWebBrainCloudProvider(provider)) {
       return this._withRoutingEffort(provider, baseOpts,
         options => this._chatWithCostAllowance(provider, messages, options, costState, meta));
     }
@@ -10123,10 +10131,12 @@ export class Agent extends LoopDetector {
         for (const extra of extraKinds) {
           const extraAnswer = verdict.answers?.[extra];
           const authorizing = semanticQuestion(extra).authorizing.includes(extraAnswer?.choice);
-          // A part of the input cannot authorize skipping anything the rest
-          // of it might need (plan_need: a payment after the cut).
-          if (authorizing && partialInput) continue;
-          const extraChoice = confidentChoice(extraAnswer, authorizing ? 0.85 : 0.7);
+          // A payment after a cut could require a full plan. A smaller budget
+          // also needs a complete, confident judgment, even though "brief"
+          // never authorizes skipping a review.
+          const requireSure = authorizing || (extra === 'plan_need' && extraAnswer?.choice === 'brief');
+          if (requireSure && partialInput) continue;
+          const extraChoice = confidentChoice(extraAnswer, requireSure ? 0.85 : 0.7);
           if (extraChoice) {
             extraAnswers[extra] = extraChoice;
             store(extra, { choice: extraChoice, evidence: '', source: 'decision_model' });
@@ -10234,6 +10244,16 @@ export class Agent extends LoopDetector {
       try {
         settings = await this._jevSettings(tabId, provider);
         decisionKey = this._semanticDecisionKey(settings);
+        // A click can land while its own AX caption is being classified.
+        // Reuse a recent low-confidence *attempt* only to go straight to
+        // the active model. It never supplies a verdict or bypasses a guard.
+        const captions = kind === 'control_effect' && this._preReadAttemptedCaptions?.get(tabId);
+        if (captions && mainModel && provider?.chat && decisionKey) {
+          open = open.filter(index => {
+            const prior = captions.get('ce:' + data[index]?.text);
+            return prior?.decisionKey !== decisionKey || prior.key !== keys[index] || prior.expiresAt <= Date.now();
+          });
+        }
         // Decision servers cap one request's questions (16 KB on the default route), and each item adds its own question, so the chunk size follows the question bytes, not just the item count.
         const questionBudget = settings?.decisionConfig?.capabilities?.maxTextBytes > 16000 ? 56000 : 14000;
         const perItemQuestionBytes = Math.max(1, JSON.stringify(semanticSystemOneBatchQuestions(kind, 1)).length);
@@ -10273,6 +10293,11 @@ export class Agent extends LoopDetector {
                   const answer = verdict.answers?.[`item_${position}`];
                   const choice = confidentChoice(answer, spec.authorizing.includes(answer?.choice) ? 0.85 : 0.7);
                   if (choice) { sure += 1; remember(index, { choice, evidence: '', source: 'decision_model' }); }
+                  else if (captions && lowPriority && !mainModel && answer?.type === 'choice'
+                      && Number.isFinite(answer.confidence) && Object.hasOwn(spec.choices, answer.choice)) {
+                    const entry = captions.get('ce:' + data[index]?.text);
+                    if (entry) Object.assign(entry, { key: keys[index], decisionKey, expiresAt: Date.now() + 10_000 });
+                  }
                 });
                 this.recordSystemOneVerdict(tabId, { decision: sure ? 'semantic' : 'fallback',
                   reason: sure === indexes.length ? kind : `${kind}_low_confidence`, model: verdict.model }, context);
@@ -10349,10 +10374,28 @@ export class Agent extends LoopDetector {
     retryUnansweredAfterMs = 0, background = null, maxDecisionConcurrency = 3, lowPriority = false } = {}) {
     this._pageTextReadings ??= new Map();
     this._unansweredPageTexts ??= new Map();
-    const now = Date.now();
-    const pending = [...new Set((Array.isArray(texts) ? texts : [])
+    const unique = [...new Set((Array.isArray(texts) ? texts : [])
       .map(text => String(text ?? '').replace(/\s+/g, ' ').trim())
-      .filter(text => text && text.length <= maxChars))]
+      .filter(text => text && text.length <= maxChars))];
+    // The AX read runs in parallel with tool selection. Give an in-flight
+    // result for the same caption a short head start, then proceed normally
+    // if the low-priority queue is backed up.
+    if (kind === 'control_effect' && mainModel) {
+      const attempted = this._preReadAttemptedCaptions?.get(tabId);
+      const joining = attempted && [...new Set(unique.map(text => attempted.get('ce:' + text)?.pending).filter(Boolean))];
+      if (joining?.length) {
+        let timer;
+        await Promise.race([Promise.allSettled(joining.map(batch => batch.work)),
+          new Promise(resolve => { timer = setTimeout(resolve, 250); })]);
+        clearTimeout(timer);
+        // A stalled speculative result must never overwrite the fresh probe.
+        for (const batch of joining) if (!batch.settled) batch.controller.abort();
+        if (attempted !== this._preReadAttemptedCaptions.get(tabId) || this._checkAbort(tabId)
+            || (background && (background.signal.aborted || !background.current()))) return;
+      }
+    }
+    const now = Date.now();
+    const pending = unique
       .filter(text => {
         const key = this._pageTextKey(kind, text, context);
         if (this._pageTextReadings.has(key)) {
@@ -10633,6 +10676,58 @@ export class Agent extends LoopDetector {
       || this._pageFeedbackSupersedesHandoff?.(tabId);
   }
 
+  // undefined = ineligible (keep routing), null = inconclusive (full model).
+  // A successful proposal still goes through the normal done tool pipeline.
+  async _compactVisionCompletion(tabId, task, provider, costState, runOptions, current, candidate) {
+    const run = this._pageFeedbackRuns?.get(tabId);
+    if (!run || run.compactCompletionAttempted || this.strictSecretMode || !provider?.supportsVision
+        || !this._canLowerRoutingEffort(provider, {}) || runOptions.scheduledRun || runOptions.scheduledResume
+        || runOptions.trustedContinuation || this._hasPendingPageFeedback(tabId)) return;
+    const state = this.completionInvariants.get(tabId);
+    const guard = this._planExecutionGuards.get(tabId);
+    const model = run.modelState;
+    const evidence = compactCompletionEvidence(run, state, guard, task, runOptions.modeRoute, candidate);
+    if (!evidence) return;
+    const submit = this._currentCompletionSubmitState(tabId);
+    if ((guard.requiresSubmission || submit) && (!submit?.dispatched || !submit.observedAfterSubmit
+        || submit.runToken !== state.runToken || submit.actionSequence !== state.lastAction.sequence
+        || submit.formValidationFailed || submit.nonCommitting || submit.documentChanged || submit.iframeSubmission)) return;
+    const live = () => current() && this._pageFeedbackRuns.get(tabId) === run && run.modelState === model
+      && this._activeProvider(tabId) === provider && this.completionInvariants.get(tabId) === state
+      && this._currentCompletionSubmitState(tabId) === submit
+      && this._planExecutionGuards.get(tabId) === guard && guard.taskKey === this._progressTaskKeyHash(tabId)
+      && !this._hasPendingPageFeedback(tabId) && !this._hasPendingSteering(tabId);
+    const runId = this.currentRunId.get(tabId);
+    const phase = 'compact_completion';
+    try {
+      const frame = await this._visionLatestDecisionFrame(tabId, null, { viewportOnly: true });
+      if (!live() || !frame?.dataUrl || frame.url !== evidence.receipt.url) return;
+      const stamp = await this._completionDocumentStamp(tabId);
+      if (!stamp || !live()) return;
+      run.compactCompletionAttempted = true;
+      const messages = compactCompletionMessages(task, guard, evidence, frame.dataUrl);
+      const maxTokens = Math.min(512, this._providerMaxOutputTokens(provider));
+      if (runId) trace.recordLLMRequest(runId, 0, { phase, model: provider.model, messageCount: 2,
+        toolsCount: 0, imageBlockCount: 1, requestedMaxTokens: maxTokens });
+      const start = Date.now();
+      const reply = await withCompletionTimeout(signal => this._chatWithCostAllowance(provider, messages,
+        { temperature: 0, maxTokens, signal, extraBody: { reasoning: { effort: 'low' } } },
+        costState, { tabId, generationName: phase }), this._runAbortSignal(tabId), 5000);
+      if (runId) trace.recordLLMResponse(runId, 0, { phase, model: provider.model, usage: reply.usage,
+        latencyMs: Date.now() - start, content: '', toolCalls: null });
+      if (reply.costAllowanceMessage) throw this._costAllowanceError(reply.costAllowanceMessage);
+      const summary = compactCompletionSummary(reply, evidence);
+      if (!summary || !live() || stamp !== await this._completionDocumentStamp(tabId) || !live()) return null;
+      return { content: '', compactCompletion: true, toolCalls: [{
+        id: 'compact_' + secureRandomBase36Token(12), type: 'function',
+        function: { name: 'done', arguments: JSON.stringify({ outcome: 'success', summary }) },
+      }] };
+    } catch (error) {
+      if (this._checkAbort(tabId) || this._isCostAllowanceError(error) || completionStopError(error, this._runAbortSignal(tabId))) throw error;
+      return null;
+    }
+  }
+
   async _maybeV50VisionDecisionTurn(tabId, task, messages, mode, allowed, provider, costState, runOptions = {}, recovery = null) {
     // The decision model is the backbone only while the composer's lightning
     // switch is on (runOptions.v50AxRouter true). Off forces the standard path,
@@ -10693,12 +10788,15 @@ export class Agent extends LoopDetector {
         session.fallbackContext = screenKey;
       }
       if (session.disabled || session.fallbackBlocked) return null;
-      if (screenKey && session.lastVisionFallbackScreenKey === screenKey) return null;
-      if (screenKey && session.lastVisionActionScreenKey === screenKey) {
+      const repeatedFallback = screenKey && session.lastVisionFallbackScreenKey === screenKey;
+      const repeatedAction = screenKey && session.lastVisionActionScreenKey === screenKey;
+      if (repeatedAction && !repeatedFallback) {
         session.noProgress += 1;
         session.lastVisionFallbackScreenKey = screenKey;
-        return null;
       }
+      // The dialog may have closed just before the wait began. A fresh
+      // observation can verify the result even if the pixels stayed put.
+      if ((repeatedFallback || repeatedAction) && !hasVisionClickWait(this._pageFeedbackRuns?.get(tabId))) return null;
 
       const protocol = capabilities.imageProtocol || 'image_url';
       const focusSnapshotToken = this._pageFeedbackRuns?.get(tabId)?.modelState?.actionBinding?.snapshotToken;
@@ -10735,9 +10833,6 @@ export class Agent extends LoopDetector {
       if (!current()) return null;
       const candidates = Array.isArray(targets?.candidates) ? targets.candidates : [];
       const candidatesMeta = targets?.meta || null;
-      if (!candidates.length) {
-        return fallback('no_dom_candidates', STAGE2_ESCALATIONS.LLM_COORDINATE_TARGET, { candidateCount: 0, somUsed: false });
-      }
       if (candidatesMeta?.hasPasswordField === true) {
         return fallback('sensitive_screen', STAGE2_ESCALATIONS.LLM_CLARIFY_OR_GUARD, { candidateCount: candidates.length, somUsed: false });
       }
@@ -10745,6 +10840,17 @@ export class Agent extends LoopDetector {
         return fallback('focused_empty_textbox', STAGE2_ESCALATIONS.LLM_COMPOSE_VALUES, { candidateCount: candidates.length, somUsed: false });
       }
 
+      const checkCompletion = candidate => mode === 'act' && allowed.has('done') && candidatesMeta && !candidatesMeta.hasModal
+        ? this._compactVisionCompletion(tabId, task, provider, costState, runOptions, current, candidate)
+        : undefined;
+      // A settled post-click wait already has a fresh frame. Check that once
+      // before spending another vision decision on selecting the next action.
+      const compact = await checkCompletion(false);
+      if (compact !== undefined) return compact;
+      if (!current() || repeatedFallback || repeatedAction) return null;
+      if (!candidates.length) {
+        return fallback('no_dom_candidates', STAGE2_ESCALATIONS.LLM_COORDINATE_TARGET, { candidateCount: 0, somUsed: false });
+      }
       const somFrame = typeof this._visionRenderSomDecisionFrame === 'function'
         ? await this._visionRenderSomDecisionFrame(tabId, frame, candidates, capabilities)
         : frame;
@@ -10754,7 +10860,9 @@ export class Agent extends LoopDetector {
       }
 
       const taskText = String(task).slice(0, 4000);
+      const canWaitForTransition = !session.visionWaitCount && !!this._pageFeedbackRuns?.get(tabId)?.lastVisionClick;
       const req = buildV50VisionSomRequest({
+        canWaitForTransition,
         task: taskText,
         frame: somFrame,
         candidates,
@@ -10778,6 +10886,7 @@ export class Agent extends LoopDetector {
       if (!current()) return null;
 
       const decision = decideV50VisionSomStep({
+        canWaitForTransition,
         answers: verdict?.answers,
         frame: somFrame,
         candidates: req.candidates,
@@ -10787,6 +10896,8 @@ export class Agent extends LoopDetector {
         waitCount: session.visionWaitCount || 0,
       });
       if (decision.kind === 'verify') {
+        const proposal = await checkCompletion(true);
+        if (proposal) return proposal;
         if (screenKey) session.lastVisionFallbackScreenKey = screenKey;
         session.completionCandidate = true;
         session.documentDisabled = true;
@@ -10835,6 +10946,10 @@ export class Agent extends LoopDetector {
       return this._jevResultForCall(tabId, session, decision.calls[0]);
     } catch (error) {
       const costLimit = this._isCostAllowanceError(error);
+      // A stopped run or exhausted Compass allowance must not schedule
+      // another, larger request to the same provider.
+      if (this._checkAbort(tabId) || (this._isWebBrainCloudProvider(provider)
+          && (costLimit || completionStopError(error, this._runAbortSignal(tabId))))) throw error;
       const reason = costLimit ? 'cost_limit' : systemOneFailureReason(error);
       const stage2 = classifyStage2Escalation(reason);
       if (costLimit || isSystemOneResponseContractError(error)) session?.hardStop();
@@ -27313,6 +27428,22 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     return opts;
   }
 
+  // A "brief" route still writes the complete plan. A "direct" route still
+  // writes its intent contract. Only the first attempt gets a lower budget;
+  // format repairs, independent checks and translations use their usual limits.
+  _initialPlannerChatOptions(provider, plannerMode, conversationMode, runOptions, intentOnly) {
+    const options = this._plannerChatOptions(provider, false, intentOnly);
+    const route = runOptions?.modeRoute;
+    if (plannerMode !== 'try' || conversationMode !== 'act' || route?.mode !== 'act'
+        || route.plan !== (intentOnly ? 'direct' : 'brief')
+        || (route.researchIntent && route.researchIntent !== 'none')
+        || runOptions.steeringRevision != null || runOptions.plannerCardAnswered || runOptions.trustedContinuation
+        || runOptions.scheduledRun || runOptions.scheduledResume || runOptions.cloudRun
+        || this._normalizePlanReviewMode(this.planReviewMode) === 'always'
+        || !this._canLowerRoutingEffort(provider, options)) return options;
+    return { ...options, maxTokens: Math.min(options.maxTokens, 2048), extraBody: { reasoning: { effort: 'low' } } };
+  }
+
   _providerMaxOutputTokens(provider, fallback = 4096) {
     const config = provider?.config && typeof provider.config === 'object'
       ? { ...provider.config, model: provider.model || provider.config.model }
@@ -28082,13 +28213,13 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       ...(hasAttachments ? { hasAttachments } : {}) } } };
   }
 
-  // plan_need's answer as the planner gate may use it. "direct" counts only
+  // plan_need's answer as the planner gate may use it. A shortcut counts only
   // when the question held everything the task is about: attached files (a
   // CSV of contacts to import) and a continued run's earlier work are not in
   // it, so those turns keep the planner.
   _routePlanSignal(choice, { hasAttachments = false, continuation = false } = {}) {
     const plan = autoModePlanForChoice(choice);
-    return plan === 'direct' && (hasAttachments || continuation) ? null : plan;
+    return (plan === 'direct' || plan === 'brief') && (hasAttachments || continuation) ? null : plan;
   }
 
   // The user's own words of the task a continuation resumes: its request and
@@ -28681,8 +28812,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     let hasValidPlannerResponse = false;
     try {
       const runtimeMode = this._effectiveRunMode(tabId);
+      const initialOptions = this._initialPlannerChatOptions(provider, this._plannerMode(), conversationMode, runOptions, true);
       await this._tracePlannerAttemptRequest(
-        runId, plannerStep, provider, plannerMessages, 'intent', 1, runtimeMode,
+        runId, plannerStep, provider, plannerMessages, 'intent', 1, runtimeMode, initialOptions,
       );
       const startedAt = Date.now();
       let result;
@@ -28692,12 +28824,12 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         result = await this._chatWithCostAllowance(
           provider,
           plannerMessages,
-          this._plannerChatOptions(provider, false, true),
+          initialOptions,
           costState,
           { tabId, generationName: 'planner_intent' },
         );
         await this._tracePlannerAttemptResponse(
-          runId, plannerStep, provider, result, 'intent', 1, startedAt,
+          runId, plannerStep, provider, result, 'intent', 1, startedAt, initialOptions,
         );
       } catch (firstError) {
         if (this._checkAbort(tabId) || this._isCostAllowanceError(firstError)) throw firstError;
@@ -28983,8 +29115,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     let plannerRequestInFlight = false;
     try {
       const runtimeMode = this._effectiveRunMode(tabId);
+      const initialOptions = this._initialPlannerChatOptions(provider, plannerMode, conversationMode, runOptions, false);
       await this._tracePlannerAttemptRequest(
-        runId, plannerStep, provider, plannerMessages, 'planner', 1, runtimeMode,
+        runId, plannerStep, provider, plannerMessages, 'planner', 1, runtimeMode, initialOptions,
       );
       const startedAt = Date.now();
       let result;
@@ -28997,13 +29130,13 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         result = await this._chatWithCostAllowance(
           provider,
           plannerMessages,
-          this._plannerChatOptions(provider),
+          initialOptions,
           costState,
           { tabId, generationName: 'planner' },
         );
         plannerRequestInFlight = false;
         await this._tracePlannerAttemptResponse(
-          runId, plannerStep, provider, result, 'planner', 1, startedAt,
+          runId, plannerStep, provider, result, 'planner', 1, startedAt, initialOptions,
         );
       } catch (firstError) {
         plannerRequestInFlight = false;
@@ -30406,20 +30539,20 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   // While the active model decides on a page, the decision model alone reads
   // the captions of the buttons, menu items and tabs that page shows (its
   // accessibility tree), so the submit probe usually finds a click's captions
-  // already read. Nothing is read without a decision model, and nothing waits.
+  // already read. This never calls the active model or delays tool selection.
   _preReadControlCaptions(tabId, pageContent, url = '') {
     if (typeof pageContent !== 'string' || !pageContent) return;
     if (Number(this._systemOneRateLimitedUntil) > Date.now()) return;
     this._preReadAttemptedCaptions ??= new Map();
     let attempted = this._preReadAttemptedCaptions.get(tabId);
     if (!attempted) {
-      attempted = new Set();
+      attempted = new Map();
       this._preReadAttemptedCaptions.set(tabId, attempted);
     }
     const trackAttempted = (prefix, list) => {
       for (const item of list) {
-        attempted.add(`${prefix}:${item}`);
-        if (attempted.size > 512) attempted.delete(attempted.values().next().value);
+        attempted.set(`${prefix}:${item}`, {});
+        if (attempted.size > 512) attempted.delete(attempted.keys().next().value);
       }
     };
     const names = [];
@@ -30442,18 +30575,32 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       ? captions.filter(caption => !attempted.has(`mc:${caption}`) && this._pageTextReading('message_control', caption) === null).slice(0, 16)
       : [];
     if (!unread.length && !unreadMessaging.length) return;
-    void (async () => {
+    const signal = this._runAbortSignal(tabId);
+    const binding = { ...this.systemOneContext(tabId), signal,
+      current: () => this._preReadAttemptedCaptions?.get(tabId) === attempted && !signal?.aborted && !this._checkAbort(tabId) };
+    const abort = this._socialPublicationBackgroundAbort(binding, tabId);
+    const background = this._socialPublicationBackgroundCall(tabId, null, binding, abort);
+    const work = (async () => {
       if (unread.length && !(Number(this._systemOneRateLimitedUntil) > Date.now())) {
         trackAttempted('ce', unread);
-        await this._readPageTexts(tabId, 'control_effect', unread, {},
-          { maxChars: 200, mainModel: false, maxDecisionConcurrency: 1, lowPriority: true }).catch(() => {});
+        const read = this._readPageTexts(tabId, 'control_effect', unread, {},
+          { maxChars: 200, mainModel: false, maxDecisionConcurrency: 1, lowPriority: true, background }).catch(() => {});
+        const pending = { work: read, controller: abort.controller, settled: false };
+        for (const caption of unread) attempted.get('ce:' + caption).pending = pending;
+        await read;
+        pending.settled = true;
+        for (const caption of unread) {
+          const entry = attempted.get('ce:' + caption);
+          if (entry?.pending === pending) delete entry.pending;
+        }
       }
-      if (unreadMessaging.length && !(Number(this._systemOneRateLimitedUntil) > Date.now())) {
+      if (unreadMessaging.length && !background.signal.aborted && binding.current() && !(Number(this._systemOneRateLimitedUntil) > Date.now())) {
         trackAttempted('mc', unreadMessaging);
         await this._readPageTexts(tabId, 'message_control', unreadMessaging, {},
-          { maxChars: 400, mainModel: false, maxDecisionConcurrency: 1, lowPriority: true }).catch(() => {});
+          { maxChars: 400, mainModel: false, maxDecisionConcurrency: 1, lowPriority: true, background }).catch(() => {});
       }
     })();
+    this._trackSocialPublicationBackgroundRun(tabId, this._socialPublicationBackgroundSettle(abort, work, null));
   }
 
   // The readings of one page-text question the agent holds, by caption, for a
@@ -53091,7 +53238,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         }
         this._logDebug({ type: 'llm_response', step: steps, content: result.content, toolCalls: result.toolCalls });
         if (runId) trace.recordStepEnd(runId, steps, this._traceStepEndForResult(result));
-        } else if (runId) trace.recordStepEnd(runId, steps, { ok: true, decisionSource: 'jev' });
+        } else if (runId) trace.recordStepEnd(runId, steps, { ok: true, decisionSource: result.compactCompletion ? 'compact_completion' : 'jev' });
       } catch (e) {
         if (this._checkAbort(tabId)) throw e;
         this._logDebug({ type: 'llm_error', step: steps, error: e.message });
