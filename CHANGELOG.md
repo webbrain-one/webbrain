@@ -6,6 +6,8 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [50.2.0] - 2026-12-13
+
 ### Added
 - The last onboarding step now also offers the in-page **selection shortcut** as a checkbox next to the new tab choice, ticked by default; unticking it turns the floating WebBrain button off from the very first page, and Settings → General still changes it later. Chrome and Firefox.
 - **Settings → General → Agent activity effect** gains an **Off** choice: no edge effect at all while WebBrain works on a tab. The agent cursor, target ring and the Stop button stay, so a run is still interruptible at a glance. The choice applies to a running task at once and is included in settings export and import. Chrome and Firefox.
@@ -15,9 +17,31 @@ This changelog was generated from the repository Git history and release tags. V
 - New provider card in Settings → Models → LLM: **Impact Relay** (`https://api.impact-relay.com/v1`), a prepaid OpenAI-compatible gateway for Claude, GPT, Gemini, Grok and open-weight models. It defaults to `qwen3.8-27b-free` with 131,072 tokens of context, a 16,384 output cap and vision on. Five slugs that `GET /v1/models` lists as text-only (`glm-5.4-uncensored`, `abliterated-model-large-v2`, `kimi-k3.1-pro-abliterated`, `deepseek-v4-pro-uncensored`, `beam-1-free`) skip images even when the card is saved with vision on. Settings → Models → LLM now lists 155 built-in providers on Chromium and 154 on Firefox. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **Straitly** (`https://api.straitly.ai/v1`), an OpenAI-compatible gateway for Claude, GPT, Gemini, Grok, DeepSeek, Qwen, GLM and Kimi. It defaults to `deepseek/deepseek-v4-1-flash-1017` with 1,048,576 tokens of context, vision on and the default model's token rates for cost tracking. Settings → Models → LLM now lists 156 built-in providers on Chromium and 155 on Firefox. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **Atlara** (`https://api.atlara.ai/v1`), an OpenAI-compatible API for open models (DeepSeek, GLM, Qwen) and for Claude, GPT and Gemini. It defaults to `DeepSeek-V4.1-Flash` with 1,000,000 tokens of context, vision on and the default model's token rates for cost tracking. Settings → Models → LLM now lists 157 built-in providers on Chromium and 156 on Firefox. Chrome and Firefox.
+- The WebBrain Compass card in Settings → Models → LLM now shows your plan with a link to its details, the free allowance amount and the weekly reset time on the free tier, and keeps the sign-up link only while you are on that tier. Chrome and Firefox.
 
 ### Changed
 - The **Nodecode** card in Settings → Models → LLM now also appears under **Private** (memory-only zero data retention), enables vision, requests streaming usage for cost tracking and seeds Cyber v1's list rates ($0.33 input, $0.009 cached input, $1.32 output per 1M tokens) with a 131,072-token output cap. Chrome and Firefox.
+- The side panel's lightning control now follows the browser-decision feature selected in Settings → Models → Decision, is greyed out unless a managed WebBrain Compass provider is selected, and is drawn as a narrower bolt beside the permission, mic and send icons. Chrome and Firefox.
+- Decision controls, Compass usage and workspace guidance are now translated in every interface language. Chrome and Firefox.
+- The website gains an ambassadors page and twelve search-intent landing pages with panel-visible demo videos, and site footers link the Desktop page throughout. Website.
+
+### Fixed
+- In the Chrome side panel, Escape no longer stops a running task when it is only cancelling an IME composition or closing the provider or language picker, and typing `/` with AltGr (Ctrl+Alt) no longer triggers the Ctrl+/ shortcut, which swallowed the `/` so slash commands couldn't be typed on those layouts. Firefox already had these guards. Chrome.
+- When your message names a value for every text field on a form, the decision model can now approve the whole form in one decision and fill it in one batch, provided each value matches the field you named; ordinary form decisions keep their established prompts, and a partial or uncertain mapping is still confirmed again. Chrome and Firefox.
+- Values verified in controlled text fields now carry into later steps of the same form batch instead of being dropped between steps. Chrome and Firefox.
+- Parallel reads no longer stall behind queued rendered research pages: plain fetches use the free lanes while at most four research tabs run at once, and the model is told to issue independent source reads together even when it discovers their URLs mid-task. Chrome and Firefox.
+- Typing guidance for a focused editor now follows the editor verified for the current step, and changes you make while a timeline keeps updating are delivered without waiting for the page to settle. Chrome and Firefox.
+- In Chrome, a trusted key press aimed at a covered editor is refused even when the page reported no feedback about the cover, so the press cannot land in whatever sits on top of the field. Chrome.
+- An Ask answer that merely quotes a stop message — its own words, or a page quoting one — no longer ends the run as stopped or cancelled, and a read-only Ask run that ends incomplete keeps its partial or failed outcome instead of being reported as completed. Chrome and Firefox.
+- When an Ask answer is retried after a provider interruption, only the text that was actually displayed is retained; text held back for read-scope checks is not carried into the retry. Chrome and Firefox.
+- Ask runs kept from reading the current page are now graded only against alternate reads that returned content: a proposed, denied or empty fetch, a wait, or skill data and email previews no longer count as read receipts. Chrome and Firefox.
+- A reply to the planner's clarifying question is now bound to that question — the run continues only the remaining task, including a submission the original task asked for, and a saved value cannot answer in your place. A page that redirects a requested private read to a sign-in form is now reported as exactly that, instead of as an empty page. Chrome and Firefox.
+- Stop is now delivered before a provider request is dispatched, so stopping a run whose provider never answers still stops it. When a provider reports exhausted billing (HTTP 402), the run ends with the provider's diagnostics and a prompt to check billing or pick another provider, with no retry offered against the same unchanged account. Chrome and Firefox.
+- A scheduled task whose model fails terminally now counts as failed even when it emits no run-status update, so recurring tasks still pause after consecutive provider failures. Chrome and Firefox.
+- In vision mode, a click that lands on the page outside an open menu now says the menu was missed and that no menu item was activated — the menu closing on an outside click is no longer read as a choice — and the next screen is refreshed before the run continues. Chrome and Firefox.
+- Confirmations bind to the item they were shown for: a deletion you approved on Mastodon now covers that item's own native confirm button, and a private Mastodon instance is recognized from its signed-in page so its posts are matched to the right account. Chrome and Firefox.
+- In Firefox, submit probes now read their results through the native promise API, so a submit check no longer comes back empty where Firefox's callback alias stalls. Firefox.
+- In Safari, OAuth token exchanges are consent-checked at the token endpoint's own origin instead of riding on the provider's chat origin, and cleartext consent origins are flagged in Settings → Advanced → AI data access. Safari.
 
 ## [50.1.3] - 2026-12-06
 
@@ -68,8 +92,6 @@ This changelog was generated from the repository Git history and release tags. V
   - **Hybrid Accessibility-Tree Stage-1 Router (`decision-router.js`, `accessibility-tree.js`):** Expands Stage-1 AX snapshots up to 64 interactive controls with visible links, scroll state, open-dialog awareness, text excerpt, auto-pagination (`read_next_page`), cached/literal form filling (`set_field` / `type_ax` / `browser_batch`), and 8 typed `stage2` escalation routes (`llm_compose_values`, `llm_research_plan`, `llm_synthesize_answer`, `llm_dev_or_code`, `llm_complex_ui`, `llm_clarify_or_guard`, `llm_low_confidence`, `llm_coordinate_target`).
   - **Parallel Read-Only Tool Execution & Decision Research Triage (`parallel-tools.js`, `agent.js`):** Executes contiguous read-only tool spans (up to six `fetch_url` GET/HEAD calls and four `research_url` hidden tabs) concurrently while preserving sequential barriers, deduplicated host permission prompts, and exact `tool_call_id` ordering, plus optional single-request research triage with one `choice` verdict per source.
   - **Consolidated Turn-Start Routing & Dynamic Semantic Batching:** Combines `run_mode`, `plan_need`, and `research_intent` into a single parallel turn-start decision request and dynamically chunks `_semanticDecisions` batches to fit within server question byte budgets with bounded concurrency (`3`).
-### Fixed
-- In the Chrome side panel, Escape no longer stops a running task when it is only cancelling an IME composition or closing the provider or language picker, and typing `/` with AltGr (Ctrl+Alt) no longer triggers the Ctrl+/ shortcut, which swallowed the `/` so slash commands couldn't be typed on those layouts. Firefox already had these guards. Chrome.
 
 ## [49.4.2] - 2026-12-09
 
