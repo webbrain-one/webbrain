@@ -19,7 +19,7 @@ export async function confirmSafariRecipient(recipient) {
   if (recipient.origin.startsWith('http://')) {
     add('p', 'This destination is not encrypted: anything you send travels in cleartext on the way there.');
   }
-  add('p', 'To answer your requests, it can receive your prompts, relevant text from open pages, tool results, and screenshots or attachments used by the task. These may contain personal information. This permission applies to future tasks using this destination, including scheduled tasks you enable.');
+  add('p', 'This destination can receive your prompts, relevant page text, tool results, screenshots and attachments. For tasks on messaging sites, this can include contact names and private messages. This permission also applies to future tasks using this destination, including scheduled tasks you enable.');
   add('p', 'You can revoke access in WebBrain Settings → Advanced. Compass research and training have a separate opt-in.');
   const actions = add('div', '');
   actions.className = 'feedback-trace-actions';

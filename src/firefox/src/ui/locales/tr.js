@@ -281,6 +281,7 @@ export default {
   // --- Onboarding --------------------------------------------------------
   'ob.step': '{current} / {total}',
   'ob.welcome.title': 'WebBrain hoş geldiniz',
+  'safari.capabilities': 'Sor ile sayfa hakkında bilgi alabilirsiniz. Uygula ile WebBrain’den tıklamasını, form doldurmasını veya WhatsApp Web ve Telegram Web gibi sitelerde hesabınızdan mesaj göndermesini isteyebilirsiniz. Sohbeti sürdürmesini isterseniz sonraki mesajlara da yanıt verebilir. Dev, sayfa inceleme araçları ekler. Otomatik mod her istek için bir mod seçer.',
   'ob.welcome.body': 'WebBrain, yan panelinizde yaşayan bir yapay zeka tarayıcı aracıdır. Sayfaları okuyabilir, soruları yanıtlayabilir, formları doldurabilir, düğmelere tıklayabilir ve webde çok adımlı görevleri otomatikleştirebilir.',
   'ob.welcome.note': 'Başlamadan önce birkaç şeyi hızlıca gözden geçirelim.',
   'ob.act.title': 'Uygula modundan önce inceleyin',

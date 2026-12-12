@@ -1224,7 +1224,7 @@ const planBeforeActReady = loadPlanBeforeAct();
 const planReviewReady = loadPlanReviewSettings();
 
 function showFirstInstallGuide(details) {
-  if (details?.reason !== 'install') return;
+  if (details?.reason !== 'install' || isSafariWebExtension()) return;
   browser.tabs.create({
     url: browser.runtime.getURL('src/ui/install.html'),
     active: true,
@@ -1534,6 +1534,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
   }).catch(() => {});
 });
 
+// @firefox-only:start
 // Hand-off records from the new tab are removed by the panel that claims them.
 // Handed-off tasks (and handed-back ones) from a previous browser session belong to tabs that
 // no longer exist. Cleared once, at browser start, before any new tab can have submitted one;
@@ -1589,6 +1590,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
     ensureWebBrainGroup(tab).catch(() => {});
   }).catch(() => {});
 });
+// @firefox-only:end
 
 // Tracks the pending 250 ms retry timer per tab so it can be cancelled if the
 // tab navigates before the timer fires.

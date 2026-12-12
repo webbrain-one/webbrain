@@ -703,6 +703,7 @@ export default {
   // --- Onboarding --------------------------------------------------------
   'ob.step': '{current} of {total}',
   'ob.welcome.title': 'Welcome to WebBrain',
+  'safari.capabilities': 'Use Ask to learn about a page. With Act, you can ask WebBrain to click, fill forms or send messages from your accounts on sites like WhatsApp Web and Telegram Web. If you ask it to continue a conversation, it can send follow-up replies. Dev adds page inspection. Auto chooses a mode for each request.',
   'ob.welcome.body': 'WebBrain is an AI browser agent that lives in your sidebar. It can read pages, answer questions, fill forms, click buttons, and automate multi-step tasks across the web.',
   'ob.welcome.note': 'Let\'s walk through a couple of things before you get started.',
   'ob.act.title': 'Review before Act mode',
