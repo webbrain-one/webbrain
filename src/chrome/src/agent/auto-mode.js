@@ -16,9 +16,9 @@
 //      direct task skips the planner in Try mode (agent._routedDirectTask).
 //   3. Without a sure answer the turn starts in Ask, read-only. The main
 //      model can call `request_action_mode`, quoting the user's own words.
-//      Because that model has read the page, the hand-off counts only when
-//      the same `run_mode` question, asked again without any page content,
-//      also answers act or dev. WebBrain then restarts the same turn in Act
+//      Because that model has read the page, the hand-off requires a separate
+//      page-free act/dev verdict or, after inconclusive checks, the user's
+//      explicit choice on a mode card. WebBrain restarts the same turn in Act
 //      or Dev, whose planner gate reads the request again before any action.
 //
 // Uncertainty never selects an action mode, and nothing read from a page
@@ -163,6 +163,7 @@ export function requestActionModeTool() {
 export const AUTO_MODE_ASK_NOTE = `AUTOMATIC MODE:
 - WebBrain chose this read-only turn from the request; the user did not pick a mode. This section replaces every instruction above that tells the user to switch to Act or Dev mode: never ask the user to switch modes.
 - When the latest request needs browser actions, configured media generation or Dev page work that this turn cannot do, call \`request_action_mode\` alone, before answering, quoting the user's words that ask for it. WebBrain restarts the request with the right tools.
+- For an instruction like "merge this", request Act immediately. Do not read more page content to decide the mode. The restarted turn verifies the target. Advice like "should I merge this?" stays here.
 - When reading, explaining, summarizing, analyzing or drafting text answers the request, answer it here.`;
 
 export function autoModeGenerativeMediaNote({ configured = false, tier = 'full' } = {}) {
@@ -234,8 +235,7 @@ function quotedUserWords(evidence, requestText) {
 // 'invalid_arguments', 'invalid_mode', 'missing_evidence',
 // 'evidence_not_found' or 'evidence_too_short' (a quote shorter than six
 // characters, or than the whole request). This only proves the words are the
-// user's: the caller must still confirm the hand-off with
-// `confirmedEscalationMode`.
+// user's: it never suffices to switch modes on its own.
 export function readModeEscalation(args, requestText, { tier = '' } = {}) {
   const parsed = parseArgs(args);
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { refused: 'invalid_arguments' };
@@ -262,16 +262,20 @@ const ESCALATION_REFUSALS = Object.freeze({
   evidence_not_found: '`evidence` must quote the user\'s own words that ask for the action (from their request or a correction they sent), exactly as written: copy one passage word for word, without paraphrasing, translating or joining separate parts.',
   evidence_too_short: '`evidence` is too short: quote at least six characters of the user\'s words that ask for the action, or their whole request when it is shorter.',
   not_action: 'read on its own, the user\'s request does not ask for browser actions.',
+  inconclusive: 'the independent mode check could not decide whether the request needs action.',
+  declined: 'the user chose to stay in read-only mode.',
+  superseded: 'there is no current mode confirmation for this request and page.',
 });
 
 // The tool result for a refused `request_action_mode` call. `reason` is one
-// of `readModeEscalation`'s, or 'not_action' when the page-free `run_mode`
-// answer did not confirm the hand-off; `withdrawn` says the turn no longer
+// of `readModeEscalation`'s or the page-free check's outcome. Only a sure
+// "answer" means 'not_action'. `withdrawn` says the turn no longer
 // offers the tool, so the model answers instead of calling it again.
 export function modeEscalationRefusal(reason, { withdrawn = false } = {}) {
   const detail = ESCALATION_REFUSALS[reason] || ESCALATION_REFUSALS.evidence_not_found;
-  const next = reason === 'not_action' ? 'Answer it read-only.'
+  const next = reason === 'not_action' || reason === 'declined' ? 'Answer it read-only.'
     : withdrawn ? 'The tool is withdrawn for this turn: answer the request read-only if you can.'
+      : reason === 'inconclusive' ? 'If the user asked for action, repeat request_action_mode alone now with the same exact quote. Do not reread the page to decide the mode.'
       : 'Call it again with an exact quote, or answer the request read-only if you can.';
   return `request_action_mode was refused: ${detail} ${next}`;
 }

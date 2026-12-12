@@ -10197,9 +10197,34 @@ export class Agent extends LoopDetector {
     } catch { return null; }
   }
 
+  // Lower the reasoning effort for short routing and tool decisions only.
+  // Leave room for tool arguments and the visible answer in the output budget.
+  async _withRoutingEffort(provider, options, send) {
+    const config = provider?.config;
+    const effort = config?.compat?.reasoningEffort ?? config?.reasoningEffort;
+    if (!this._isWebBrainCloudProvider(provider) || this._unsupportedRoutingEffort?.has(provider)
+        || (effort && effort !== 'auto') || options.extraBody || config.extraBody?.reasoning_effort
+        || config.extraBody?.reasoning || config.extraBody?.thinking) return send(options);
+    try {
+      return await send({ ...options, extraBody: { reasoning_effort: 'low' } });
+    } catch (error) {
+      const detail = formatErrorMessage(error, { fallback: '' });
+      if (options.signal?.aborted || error?.webbrainOutputEmitted || this._isCostAllowanceError(error)
+          || !/reasoning[_ ]effort/i.test(detail)
+          || !/unsupported|not supported|unrecognized|unknown|not allowed|invalid/i.test(detail)) throw error;
+      this._unsupportedRoutingEffort ??= new WeakSet();
+      this._unsupportedRoutingEffort.add(provider);
+      return send(options);
+    }
+  }
+
   async _chatSemanticNoThink(provider, messages, { maxTokens, signal }, costState, meta) {
     const extraBody = this._semanticChatExtraBody(provider);
     const baseOpts = { temperature: 0, maxTokens, signal };
+    if (!extraBody && meta?.generationName === 'semantic_run_mode' && this._isWebBrainCloudProvider(provider)) {
+      return this._withRoutingEffort(provider, baseOpts,
+        options => this._chatWithCostAllowance(provider, messages, options, costState, meta));
+    }
     if (!extraBody) return this._chatWithCostAllowance(provider, messages, baseOpts, costState, meta);
     try {
       return await this._chatWithCostAllowance(provider, messages, { ...baseOpts, extraBody }, costState, meta);
@@ -10331,7 +10356,9 @@ export class Agent extends LoopDetector {
     const extraKinds = [...new Set(Array.isArray(alongside) ? alongside : [])].filter(extra => extra !== kind && semanticQuestion(extra));
     this._semanticDecisionCache ??= new Map();
     let decisionKey = '';
-    const store = (key, result) => {
+    const store = (question, result) => {
+      if (question === 'run_mode' && result.choice === 'unclear') return;
+      const key = question === kind ? cacheKey : keyFor(question);
       this._semanticDecisionCache.set(key, { choice: result.choice, evidence: result.evidence, answeredBy: result.source, decisionKey: result.source === 'decision_model' ? decisionKey : '' });
       while (this._semanticDecisionCache.size > 256) this._semanticDecisionCache.delete(this._semanticDecisionCache.keys().next().value);
     };
@@ -10344,12 +10371,12 @@ export class Agent extends LoopDetector {
     const cached = await this._semanticCacheHit(tabId, provider, this._semanticDecisionCache.get(cacheKey));
     // A cached answer settles the question, whatever is known about the
     // questions asked alongside it.
-    if (cached && !retryChoices.includes(cached.choice)) {
+    if (cached && !(kind === 'run_mode' && cached.choice === 'unclear') && !retryChoices.includes(cached.choice)) {
       diag.answeredBy = cached.answeredBy;
       return settled(withAlongside({ ...cached, source: 'cache' }));
     }
     const remember = result => {
-      store(cacheKey, result);
+      store(kind, result);
       return settled(withAlongside(result));
     };
     const runSignal = signal || this._runAbortSignal(tabId);
@@ -10382,7 +10409,7 @@ export class Agent extends LoopDetector {
           const extraChoice = confidentChoice(extraAnswer, authorizing ? 0.85 : 0.7);
           if (extraChoice) {
             extraAnswers[extra] = extraChoice;
-            store(keyFor(extra), { choice: extraChoice, evidence: '', source: 'decision_model' });
+            store(extra, { choice: extraChoice, evidence: '', source: 'decision_model' });
           }
         }
         const answer = verdict.answers?.[kind];
@@ -18658,6 +18685,33 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       }
       fnArgs = coordinates.args;
 
+      // Only suppress a consecutive visible-tree read when the fresh browser
+      // observation supplied to this decision reproduces the entire last
+      // result. Never infer an unchanged page from the URL or args alone.
+      const treeRun = fnName === 'get_accessibility_tree' && toolCalls.length === 1
+        && !tc._browserBatch && !jevPending && !readState?.required && !argRepairNotice
+        && fnArgs.filter === 'visible' && !fnArgs.ref_id && !fnArgs.tree_revision && !(fnArgs.page > 1)
+        && this._effectiveRunMode(tabId, '') === 'ask' && !this._hasPendingSteering(tabId)
+        && !this._hasPendingPageFeedback(tabId) && !this._visionRunState?.(tabId)?.active
+        ? this._pageFeedbackRuns.get(tabId) : null;
+      const binding = treeRun?.modelState?.actionBinding;
+      const treeKey = binding?.documentToken && binding.snapshotToken ? JSON.stringify(fnArgs) : null;
+      const prior = treeRun?.lastCompleteTree;
+      const observed = treeRun?.modelState?.page;
+      if (treeKey && prior?.step + 1 === step && prior.key === treeKey
+          && prior.axScope === this._lastAxScopes.get(tabId)
+          && prior.documentToken === binding.documentToken && prior.snapshotToken !== binding.snapshotToken
+          && observed?.success === true && !observed.hasMore && !observed.depthTruncated && !observed.pageGate
+          && prior.url === observed.url && prior.revision === observed.treeRevision
+          && prior.content === observed.pageContent && prior.viewport === JSON.stringify(observed.viewport)) {
+        treeRun.lastCompleteTree = null;
+        this._appendSyntheticToolResults(tabId, toolCalls, toolIndex, messages, onUpdate, step, () => ({
+          skipped: true, dispatched: false, noDispatch: true,
+          reason: 'The current browser observation matches the previous visible tree. Use that observation or request a different scope.',
+        }));
+        return { action: 'continue' };
+      }
+
       // Chrome-protected pages must be rejected before any helper can touch
       // the DOM or debugger. In particular, WebMCP preparation attaches CDP,
       // submit/form-validation preflights execute page probes, and the CAPTCHA
@@ -20838,6 +20892,17 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         modelResultChars = Math.min(modelResultChars, BATCH_INTERMEDIATE_RESULT_CHARS);
       }
       await this._recordPageReadCoverage(tabId, fnName, fnArgs, toolResult, modelResultChars);
+      // executeTool strips the private document scope from the public result.
+      const axScope = treeKey && this._lastAxScopes.get(tabId);
+      if (treeKey && toolResult?.success !== false && !toolResult?.error && toolResult?.treeRevision
+          && !toolResult.hasMore && !toolResult.depthTruncated && !toolResult.truncated
+          && !toolResult.pageGate && !toolResult.continuationArgs && !toolResult.conversationRootRefId
+          && axScope?.documentToken && axScope.pageUrl && axScope.pageUrl === observed?.url
+          && toolResult.pageContent && toolResult.pageContent.length < 6000) {
+        treeRun.lastCompleteTree = { key: treeKey, step, documentToken: binding.documentToken,
+          snapshotToken: binding.snapshotToken, axScope, url: axScope.pageUrl, revision: toolResult.treeRevision,
+          content: toolResult.pageContent, viewport: JSON.stringify(toolResult.viewport) };
+      }
       let resultContent = this._wrapUntrusted(
         resultTrustName,
         this._limitToolResult(toolResult, modelResultChars, { args: fnArgs }),
@@ -25371,7 +25436,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // a Cloud API answer) is the user speaking again: a submission declined
     // earlier in the turn may be asked about once more. A timeout's or
     // Instant's answer is WebBrain's, not the user's.
-    if (!entry.plannerQuestion && source !== 'timeout' && source !== 'auto') this.permissions?.clearDeclinedSubmissions?.(tabId);
+    if (!entry.plannerQuestion && !entry.modeConfirmation && source !== 'timeout' && source !== 'auto') this.permissions?.clearDeclinedSubmissions?.(tabId);
     this._settleClarification(entry, { answer, source });
     return true;
   }
@@ -31619,14 +31684,46 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     try { trace.recordNote(runId, step, RUN_MODE_DECISION_NOTE, decision); } catch {}
   }
 
+  // The only affirmative response is a click on the requested mode. This
+  // chooses tools for the restart, never a target or a submission approval.
+  async _confirmAutoMode(tabId, mode, onUpdate) {
+    const before = await this._liveTextMutationScope(tabId, '');
+    const owner = this.conversations.get(tabId);
+    if (!before?.documentToken || !before.pageUrl || !owner || this._checkAbort(tabId)
+        || this._pageFeedbackSupersedesHandoff(tabId)) return 'superseded';
+    const clarifyId = 'mode_' + secureRandomBase36Token(16);
+    const pending = this._pendingClarifications.get(tabId) || new Map();
+    this._pendingClarifications.set(tabId, pending);
+    const response = new Promise(resolve => {
+      pending.set(clarifyId, { resolve, ts: Date.now(), modeConfirmation: true });
+    });
+    try {
+      onUpdate('clarify', {
+        clarifyId, promptKind: 'modeConfirmation', modeConfirmation: mode,
+        question: 'Switch modes for this request?', options: ['ask', mode],
+      });
+      const reply = await response;
+      if (reply?.cancelled || this._checkAbort(tabId)) return 'superseded';
+      if (reply?.source !== 'option') return 'superseded';
+      if (reply.answer !== mode) return reply.answer === 'ask' ? 'declined' : 'superseded';
+      const after = await this._liveTextMutationScope(tabId, '');
+      if (this._checkAbort(tabId) || this.conversations.get(tabId) !== owner
+          || before.documentToken !== after?.documentToken || before.pageUrl !== after?.pageUrl
+          || this._pageFeedbackSupersedesHandoff(tabId)) return 'superseded';
+      return 'confirmed';
+    } finally {
+      pending.delete(clarifyId);
+      if (!pending.size && this._pendingClarifications.get(tabId) === pending) this._pendingClarifications.delete(tabId);
+    }
+  }
+
   // Reads a `request_action_mode` call of a routed Ask turn. Its quote must
   // come from the user's own words: the request or a correction the user sent
   // during the turn. Because the calling model has read the page, the
   // page-free `run_mode` question about the corrected request must also
-  // answer act or dev (a sure decision-model "answer" from routing is reused
-  // from the cache). Returns { accepted: { mode, evidence }, corrections },
-  // { refused: reason } (a readModeEscalation reason, or 'not_action' when
-  // the page-free answer does not confirm it), or { superseded: true } when
+  // answer act or dev for automatic escalation. A sure "answer" refuses
+  // the switch. An inconclusive verdict can only be resolved by a fresh
+  // check or the user's explicit mode choice. Return { superseded: true } when
   // the user corrected the request while the check ran: the call no longer
   // covers the request, and the model asks again (for Act or Dev) once it
   // has read the correction.
@@ -31655,7 +31752,10 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       return { superseded: true, decision: decision('superseded') };
     }
     const mode = confirmedEscalationMode(requested, verdict.choice, { tier });
-    if (!mode) return { refused: 'not_action', decision: decision('not_action') };
+    if (!mode) {
+      if (verdict.choice === 'answer') return { refused: 'not_action', decision: decision('not_action') };
+      return { refused: 'inconclusive', requested, corrections, decision: decision('inconclusive') };
+    }
     const plan = autoModePlanForChoice(verdict.alongside?.plan_need);
     const researchIntent = verdict.alongside?.research_intent || null;
     return {
@@ -61732,7 +61832,16 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         // currentNonStreamRequestMessages). chatMessages is already the
         // source-grounded, pruned model input for this call.
         currentNonStreamRequestMessages = chatMessages;
-        result = await chatMainTurnRaw(chatMessages, chatOptions, requestContext);
+        const route = runOptions.modeRoute;
+        const direct = route?.plan === 'direct' && mode === 'act';
+        const unresolved = mode === 'ask' && this._autoModeEscalationTabs.has(tabId)
+          && route?.choice !== 'answer' && route?.decision?.plan !== 'plan' && autoModeQuestion?.request?.length <= 120;
+        const routine = steps === 1 && chatOptions.tools?.length && !chatOptions.toolChoice
+          && (!route?.researchIntent || route.researchIntent === 'none') && !attachments?.length && !this._hasPendingSteering(tabId)
+          && (direct || unresolved);
+        result = routine && this._isWebBrainCloudProvider(provider)
+          ? await this._withRoutingEffort(provider, chatOptions, options => chatMainTurnRaw(chatMessages, options, requestContext))
+          : await chatMainTurnRaw(chatMessages, chatOptions, requestContext);
       } catch (error) {
         if (error?.webbrainOutputEmitted === true || this._steeringSupersedesInference(tabId, error)) throw error;
         const fallbackMessages = await this._visionFallbackMessages(tabId, chatMessages, costState, error);
@@ -62321,8 +62430,38 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
 
       if (mode === 'ask' && this._autoModeEscalationTabs.has(tabId)
           && result.toolCalls?.some(call => call?.function?.name === REQUEST_ACTION_MODE_TOOL_NAME)) {
-        const handoff = await this._autoModeEscalation(tabId, result.toolCalls, enriched, provider, autoModeQuestion, messages, autoModeTurnStart,
+        const checkMode = () => this._autoModeEscalation(tabId, result.toolCalls, enriched, provider, autoModeQuestion, messages, autoModeTurnStart,
           runOptions?.autoModeRouting?.continuedTask);
+        let handoff = await checkMode();
+        if (handoff.refused === 'inconclusive'
+            && runOptions.interactiveChat === true && !this.scheduledRunPolicies.has(tabId) && !cloudRunContext
+            && !this._checkAbort(tabId) && !this._pageFeedbackSupersedesHandoff(tabId)) {
+          // Retry the page-free check on the same validated quote. Asking the
+          // executor again here used to trigger a detour through more page reads.
+          onUpdate('text', { content: '', replace: true });
+          // Two explicit abstentions on the same request already settle
+          // that we need the user. Missing or late replies are not votes.
+          const abstainedTwice = runOptions.modeRoute?.choice === 'unclear'
+            && handoff.decision.choice === 'unclear' && !handoff.corrections.length;
+          if (!abstainedTwice) {
+            this._traceRunModeDecision(runId, steps, handoff.decision);
+            handoff = await checkMode();
+          }
+          if (handoff.refused === 'inconclusive') {
+            let outcome = await this._confirmAutoMode(tabId, handoff.requested.mode, onUpdate);
+            const latest = this._autoModeTurnCorrections(tabId, messages, autoModeTurnStart);
+            if (latest.length !== handoff.corrections.length || latest.some((item, i) => item.id !== handoff.corrections[i].id)) {
+              outcome = 'superseded';
+              handoff.superseded = true;
+            }
+            handoff.decision.outcome = outcome;
+            if (outcome === 'confirmed') {
+              handoff = { accepted: handoff.requested, corrections: handoff.corrections, decision: handoff.decision };
+            } else handoff.refused = outcome;
+          }
+          // The interactive check consumed the retry here, within this step.
+          if (handoff.refused && !handoff.superseded) autoModeEscalationRefusals = 1;
+        }
         // The page-free run_mode answer behind the outcome below, when one
         // was asked: its choice, the model or path that gave it and why it did
         // not count (live QA case A7 was refused without any of that).

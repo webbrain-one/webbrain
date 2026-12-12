@@ -1386,9 +1386,11 @@ for (const build of BUILDS) {
     agent._recordCostUsage = async () => null;
     const question = { request: 'Please book the 9 am slot.', page: { previous_mode: 'none', current_task: '' } };
     assert.equal((await agent._semanticDecision(31, 'run_mode', question, { provider })).choice, 'unclear');
-    assert.equal((await agent._semanticDecision(31, 'run_mode', question, { provider })).source, 'cache');
+    assert.equal(agent._semanticDecisionCache.size, 0, 'uncertainty never becomes a cached routing verdict');
+    assert.equal((await agent._semanticDecision(31, 'run_mode', question, { provider, mainModel: false })).source, 'unavailable');
     const confirmed = await agent._semanticDecision(31, 'run_mode', question, { provider, retryChoices: ['unclear'] });
     assert.deepEqual([confirmed.choice, confirmed.source, calls], ['act', 'main_model', 2]);
+    assert.equal((await agent._semanticDecision(31, 'run_mode', question, { provider })).source, 'cache');
   });
 }
 

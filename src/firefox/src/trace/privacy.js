@@ -157,7 +157,7 @@ const RUN_MODE_DECISION_ENUMS = {
   mainModel: ['not_asked', 'answered', 'rejected', 'failed'],
   format: ['json', 'prose_wrapped'],
   requested: ['act', 'dev'],
-  outcome: ['accepted', 'not_action', 'superseded'],
+  outcome: ['accepted', 'not_action', 'inconclusive', 'confirmed', 'declined', 'superseded'],
   failure: [...SEMANTIC_REPLY_FAILURES, 'output_limit', 'reasoning_only', 'content_filter', 'provider_empty',
     'truncated_response', 'not_object', 'choice_not_listed', 'evidence_not_quoted', 'timeout', 'request_failed'],
   decisionModelFailure: ['invalid_response_json', 'invalid_usage', 'unexpected_model', 'invalid_answer_map',

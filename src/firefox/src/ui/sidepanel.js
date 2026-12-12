@@ -6841,7 +6841,7 @@ function rebindClarifyCards() {
     // the card. Skip permission/form-submit cards (they never auto-timeout).
     if (card.dataset.permission === '1' || card.dataset.submitConfirmation === '1'
       || card.dataset.recipientConfirmation === '1' || card.dataset.mutationConfirmation === '1'
-      || card.dataset.videoLengthConfirmation === '1' || card.dataset.downloadReadConfirmation === '1') return;
+      || card.dataset.modeConfirmation === '1' || card.dataset.videoLengthConfirmation === '1' || card.dataset.downloadReadConfirmation === '1') return;
     const deadlineTs = Number(card.dataset.deadlineTs);
     if (!Number.isFinite(deadlineTs) || deadlineTs <= 0) return;
     const firstOption = card.dataset.firstOption
@@ -11631,7 +11631,7 @@ function renderClarifyCard(data) {
     ? 'scheduled_clarification'
     : data.workflowHealing || data.pendingReconciliation === true || data.recipientConfirmation
       || data.mutationConfirmation || data.unverifiedStepConfirmation || data.videoLengthConfirmation
-      || data.downloadReadConfirmation
+      || data.downloadReadConfirmation || data.modeConfirmation
       ? ''
       : data.submitConfirmation
         ? 'form_confirmation'
@@ -11676,6 +11676,32 @@ function renderClarifyCard(data) {
   if (data.pendingReconciliation === true) qEl.style.whiteSpace = 'pre-wrap';
   qEl.textContent = String(data.question || '').slice(0, data.pendingReconciliation === true ? 6000 : 600);
   card.appendChild(qEl);
+
+  if (data.modeConfirmation === 'act' || data.modeConfirmation === 'dev') {
+    card.dataset.modeConfirmation = '1';
+    qEl.textContent = t(`sp.mode.${data.modeConfirmation}.confirm`);
+    qEl.style.whiteSpace = 'pre-wrap';
+    const optionsEl = document.createElement('div');
+    optionsEl.className = 'clarify-options';
+    for (const mode of ['ask', data.modeConfirmation]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'clarify-option';
+      button.textContent = t(`sp.mode.${mode}`);
+      button.title = t(`sp.mode.${mode}.title`);
+      button.dataset.value = mode;
+      button.addEventListener('click', () => {
+        card.dataset.answerLabel = button.textContent;
+        submitClarify(card, tabId, clarifyId, mode, 'option');
+      });
+      optionsEl.appendChild(button);
+    }
+    numberClarifyOptions(optionsEl);
+    card.appendChild(optionsEl);
+    content.appendChild(card);
+    scrollToBottom({ force: true });
+    return;
+  }
 
   if (data.workflowHealing) {
     card.dataset.workflowHealing = '1';
@@ -12361,7 +12387,7 @@ function lockClarifyCardFromAuto(data) {
     const unverifiedStep = card.dataset.unverifiedStepConfirmation === '1';
     if (card.dataset.permission === '1' || card.dataset.submitConfirmation === '1'
       || card.dataset.recipientConfirmation === '1' || card.dataset.mutationConfirmation === '1'
-      || card.dataset.videoLengthConfirmation === '1' || card.dataset.downloadReadConfirmation === '1') return;
+      || card.dataset.modeConfirmation === '1' || card.dataset.videoLengthConfirmation === '1' || card.dataset.downloadReadConfirmation === '1') return;
     clearClarifyCountdown(card);
     card.classList.add('clarify-answered');
     for (const el of card.querySelectorAll('button, input')) {
