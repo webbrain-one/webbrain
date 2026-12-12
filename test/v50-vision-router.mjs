@@ -34,6 +34,63 @@ test('Phase 4 vision modules (decision-vision, vision-runtime) are byte-identica
 });
 
 for (const build of ['chrome', 'firefox']) {
+  test(`${build}: vision waits wake once on click-owned navigation and still honor duration, intervention and Stop`, async () => {
+    const { installVisionRuntime } = await import(`../src/${build}/src/agent/vision-runtime.js`);
+    const { installPageFeedback } = await import(`../src/${build}/src/agent/page-feedback.js`);
+    class Stub {
+      static STATE_CHANGE_TOOLS = new Set(['click']);
+      isRunning() { return true; }
+      _checkAbort() { return false; }
+      _throwIfAborted(signal) { signal?.throwIfAborted(); }
+      async executeTool(tab, name, args, _update, context) {
+        if (name === 'wait') return this._executeVisionTool(tab, name, args, context);
+        return { success: true, dispatched: true };
+      }
+    }
+    installVisionRuntime(Stub);
+    installPageFeedback(Stub);
+    const agent = new Stub();
+    agent._visionRunState = () => ({ active: true });
+    agent._visionSessionFor = () => ({});
+    const tab = 440;
+    await agent._beginPageFeedbackRun(tab, 'act');
+    const run = agent._pageFeedbackRuns.get(tab);
+    const click = async () => {
+      await agent.executeTool(tab, 'click', { x: 1, y: 2 }, null,
+        { _vision: { tool: 'click_at', internalName: 'click', cssPoint: { x: 1, y: 2 } } });
+      assert.ok(run.lastVisionClick);
+      run.navigation = { at: Date.now(), url: 'https://example.com/next', kind: 'click', frameId: 0,
+        operationId: run.lastVisionClick.operationId };
+    };
+    const wait = (args, signal) => agent.executeTool(tab, 'wait', args, null, { _contentActionAbortSignal: signal });
+    const navigate = () => agent.observePageNavigation({ tabId: tab, frameId: 0, url: run.navigation.url }, 'history');
+    try {
+      await click();
+      const early = wait({ seconds: 4, untilTransition: true });
+      navigate();
+      const result = await early;
+      assert.equal(result.transition, 'navigation');
+      assert.ok(result.waitedSeconds < 4 && !result.verified);
+      assert.equal(run.onVisionNavigation, null);
+      assert.deepEqual(await wait({ seconds: 0.2, untilTransition: true }), { success: true, waitedSeconds: 0.2 });
+      await click();
+      const fixed = wait({ seconds: 0.2 });
+      navigate();
+      assert.deepEqual(await fixed, { success: true, waitedSeconds: 0.2 });
+      await click();
+      const interrupted = wait({ seconds: 0.2, untilTransition: true });
+      run.lastUserAt++;
+      navigate();
+      assert.deepEqual(await interrupted, { success: true, waitedSeconds: 0.2 });
+      await click();
+      const controller = new AbortController();
+      const stopped = wait({ seconds: 4, untilTransition: true }, controller.signal);
+      controller.abort();
+      await assert.rejects(stopped, { name: 'AbortError' });
+      assert.equal(run.onVisionNavigation, null);
+    } finally { agent._finishPageFeedbackRun(tab); }
+  });
+
   const visionMod = await import(pathToFileURL(path.join(ROOT, `src/${build}/src/agent/decision-vision.js`)).href);
   const fastMod = await import(pathToFileURL(path.join(ROOT, `src/${build}/src/agent/systemone-fast.js`)).href);
   const cfgMod = await import(pathToFileURL(path.join(ROOT, `src/${build}/src/agent/decision-config.js`)).href);
@@ -562,6 +619,14 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(tsReq.questions.screen_state.criteria.loading, undefined);
 
     const allowed = new Set(['click_at', 'scroll_at', 'press_keys', 'wait']);
+    const afterClick = visionMod.buildV50VisionSomRequest({ task: 'Publish post', frame: somFrame, candidates: cands,
+      capabilities: jev14Caps, canWaitForTransition: true });
+    assert.match(afterClick.questions.action.criteria.wait, /transition/);
+    const waitStep = { answers: { action: sure('wait') }, frame: somFrame, candidates: cands, allowedTools: allowed };
+    assert.equal(visionMod.decideV50VisionSomStep(waitStep).kind, 'escalate');
+    assert.deepEqual(visionMod.decideV50VisionSomStep({ ...waitStep, canWaitForTransition: true }).calls,
+      [{ name: 'wait', args: { seconds: 1, untilTransition: true } }]);
+    assert.equal(visionMod.decideV50VisionSomStep({ ...waitStep, canWaitForTransition: true, waitCount: 1 }).kind, 'escalate');
     // Coordinates scale accurately from CSS viewport (640x360) to frame pixels (1280x720) -> 465*2=930, 238*2=476.
     const pick2 = visionMod.decideV50VisionSomStep({
       answers: { screen_state: sure('ready', 0.92), action: sure('click_candidate', 0.91), candidate_id: sure('2', 0.89) },

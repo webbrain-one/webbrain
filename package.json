@@ -1,6 +1,6 @@
 {
   "name": "webbrain",
-  "version": "50.2.1",
+  "version": "50.3.0",
   "description": "Open-source AI browser agent — chat with pages, automate tasks, multi-provider LLM support.",
   "private": true,
   "type": "module",
@@ -85,7 +85,7 @@
     "test:systemone": "node --test test/decision-mode.mjs test/systemone.mjs test/completion-verifier.mjs test/completion-result.mjs test/completion-document.mjs test/d1-decision.mjs test/d1-settings-ui.mjs test/webgpu-decisions.mjs test/compass-vld-runtime.mjs test/compass-vld-v6-runtime.mjs",
     "test:d1": "node --test test/d1-decision.mjs test/d1-settings-ui.mjs",
     "test:systemone:ui": "node test/systemone-ui.mjs",
-    "test:systemone:fast": "node --test test/systemone-fast.mjs test/v50-decision-capabilities.mjs test/v50-ax-router.mjs test/v50-vision-router.mjs test/v50-trace-telemetry.mjs test/v50-parallel-tools.mjs test/v50-backbone-stability.mjs && node test/systemone-fast-dom.mjs && node --test test/jev/fixtures.test.mjs",
+    "test:systemone:fast": "node --test test/systemone-fast.mjs test/v50-decision-capabilities.mjs test/v50-ax-router.mjs test/v50-vision-router.mjs test/v50-compact-completion.mjs test/v50-trace-telemetry.mjs test/v50-parallel-tools.mjs test/v50-backbone-stability.mjs && node test/systemone-fast-dom.mjs && node --test test/jev/fixtures.test.mjs",
     "benchmark:jev": "node test/jev/benchmark.mjs",
     "test:safesocial": "node --test test/safesocial.mjs",
     "test:safesocial:ui": "node test/safesocial-ui.mjs",
