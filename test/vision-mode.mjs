@@ -461,6 +461,8 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(validateToolArguments('drag_at', { start_x: 1, start_y: 2, end_x: 3, end_y: 4 }, schema('drag_at')).ok, true);
     assert.equal(validateToolArguments('zoom', { x: 1, y: 2, width: 30, height: 40 }, schema('zoom')).ok, true);
     assert.equal(validateToolArguments('wait', { seconds: 1 }, schema('wait')).ok, true);
+    assert.equal(validateToolArguments('wait', { seconds: 4, untilTransition: true }, schema('wait')).ok, true);
+    assert.notEqual(validateToolArguments('wait', { seconds: 4, untilTransition: 'maybe' }, schema('wait')).ok, true);
     assert.notEqual(validateToolArguments('wait', { seconds: 60 }, schema('wait')).ok, true);
     // Normalized profiles describe 0..1000 coordinates.
     const normalized = tools.getToolsForMode('act', { tier: 'full', vision: { coordinates: 'normalized' } });

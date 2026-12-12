@@ -277,6 +277,59 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(agent._plannerAuthenticTaskText(messages), 'Instead explain this article.');
   });
 
+  test(`${build}: the planner sees the asked question and Turkish choice as a single update`, async () => {
+    const task = 'Bu deneme bültenine kaydol. Önce hangi e-posta adresini kullanacağını bana sor.';
+    const question = 'Hangi e-posta adresini kullanmalıyım?';
+    const answer = 'Tamam, zaten yazılı olanı kullan.';
+    const url = 'https://owned.test/prefilled';
+    const { agent, messages } = fixture([{ role: 'system', content: 'sys' }, user(task)]);
+    messages.push({ role: 'assistant', content: question, webbrainPlannerClarification: {
+      taskText: task, taskKey: agent._progressTaskKeyForText(task), pageUrl: url, requiresSubmission: true } });
+    installModelStub(agent, { decide: (kind, { request, page, system }) => {
+      assert.equal(kind, 'user_turn_kind');
+      assert.equal(page.last_question, question);
+      assert.match(system, /Read the entire message/);
+      return { choice: request === answer ? 'update' : 'acknowledge', evidence: request };
+    } });
+    const turn = user(answer);
+    await agent._markUserTurnKind(tab, messages, turn, answer, 'act');
+    assert.equal(turn.webbrainTurnKind, 'update');
+    const view = [...messages, turn];
+    const context = agent._plannerAuthenticTaskText(view);
+    const parsed = JSON.parse(context.slice(context.indexOf('{')));
+    assert.equal(parsed.request, task);
+    assert.equal(parsed.latest_request, answer);
+    assert.deepEqual(parsed.updates, [{ kind: 'update', question, text_ref: 'latest_request' }]);
+    const { answersPlannerQuestion, plannerReply, answeredTask } = agent._plannerQuestionAnswerContext(view, view.length - 1);
+    assert.equal(answersPlannerQuestion, true);
+    assert.deepEqual(plannerReply, { question, answer });
+    for (const buildMessages of [buildPlannerMessages, buildPlannerIntentMessages]) {
+      const [system, request] = buildMessages(turn, url, 'Signup', '', {
+        authenticTaskText: context, answersPlannerQuestion, plannerClarification: messages.at(-1).webbrainPlannerClarification,
+      });
+      assert.match(system.content, /earlier question has already been asked/);
+      assert.match(request.content, /a distinct step to submit once/);
+      assert.ok(request.content.endsWith(context));
+    }
+    const [checker, payload] = buildPlannerAlignmentMessages(context, {}, {
+      taskBinding: 'test', answersPlannerQuestion, answeredTask, priorSubmissionRequested: true,
+    });
+    assert.match(checker.content, /Compare the plan to the remaining user task/);
+    assert.deepEqual(JSON.parse(payload.content).current_request, {
+      original_user_request: task, question_already_asked_by_app: question, actual_user_reply: answer,
+    });
+    assert.equal(JSON.parse(payload.content).reference_context, null);
+    const freshTask = buildPlannerAlignmentMessages('Başka bir istek.', {}, {
+      independentTask: true, taskBinding: 'other', answersPlannerQuestion, answeredTask, priorSubmissionRequested: true,
+    });
+    assert.equal(JSON.parse(freshTask[1].content).reference_context, null);
+    assert.doesNotMatch(freshTask[0].content, /already asked the recorded question/);
+    const thanks = user('Teşekkürler!');
+    await agent._markUserTurnKind(tab, messages, thanks, thanks.content, 'act');
+    assert.equal(thanks.webbrainTurnKind, 'acknowledge');
+    assert.equal(agent._turnAnswersPlannerQuestion([...messages, thanks], messages.length), false);
+  });
+
   // An unavailable reading must not turn the answer into a new task. A bare
   // acknowledgment ("thanks") after the planner's own question stays terminal
   // instead of resuming the prior task with "thanks" as its answer; a reply

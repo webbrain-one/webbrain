@@ -32,8 +32,8 @@ export function createFailureRecoveryCard(data, { document = globalThis.document
   card.className = 'failure-recovery-card';
   card.dataset.recoveryId = String(data.recoveryId);
   card.dataset.recoveryStage = String(data.stage || 'inference');
-  card.dataset.retryMode = ['publication_without_audit', 'action_monitoring_relaxed'].includes(data.retryMode)
-    ? data.retryMode : 'resume';
+  card.dataset.retryMode = data.retryMode === null ? 'none'
+    : ['publication_without_audit', 'action_monitoring_relaxed'].includes(data.retryMode) ? data.retryMode : 'resume';
   card.setAttribute('role', 'alert');
 
   const message = document.createElement('div');
@@ -60,6 +60,7 @@ export function createFailureRecoveryCard(data, { document = globalThis.document
     card.appendChild(details);
   }
 
+  if (data.retryMode === null) return card;
   const actions = document.createElement('div');
   actions.className = 'failure-recovery-actions';
   for (const [choice, label] of [['give_up', 'Give up'], ['retry', retryLabel]]) {

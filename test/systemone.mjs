@@ -119,7 +119,7 @@ for (const build of ['chrome', 'firefox']) {
       invalid.evaluate({ apiKey: 'test', state: {}, questions, onUsage: m => { usage = m; } }),
       error => error.code === 'JEV_INVALID_ANSWER_TYPE' && mod.systemOneFailureReason(error) === 'invalid_answer_type',
     );
-    assert.equal(usage.model, 'jev-1.13.0'); assert.equal(usage.estimatedCostUsd, .000042);
+    assert.equal(usage.model, 'jev-1.14.0'); assert.equal(usage.estimatedCostUsd, .000042);
   });
   test(`${build}: evidence excludes summary, history, credentials and pre-action observations`, () => {
     const c = evidence.createSystemOneEvidence();

@@ -146,6 +146,28 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       const { context, page } = await fixture(browser, build, body);
       try { await work(page); } finally { await context.close(); }
     };
+    test('a partly covered labelled input allows a ref-bound fill only while its edge is exposed', () => withFixture(html(), async page => {
+      await page.evaluate(() => {
+        const r = document.querySelector('#title').getBoundingClientRect();
+        const frame = document.createElement('iframe');
+        frame.id = 'cover';
+        Object.assign(frame.style, { position: 'fixed', left: r.left + 24 + 'px', top: r.top + 'px',
+          width: r.width + 'px', height: r.height + 'px', border: '0', zIndex: 10 });
+        document.body.append(frame);
+      });
+      const probe = async (tool, submit = false) => page.evaluate(async ({ tool, submit }) => {
+        const snapshot = await qaMessage('page_monitor_capture_model', { includeTree: true });
+        const ref = window.__wb_ax_ref(document.querySelector('#title'));
+        return qaMessage('page_monitor_validate_model', { tool, ref_id: ref, submit, snapshotToken: snapshot.snapshotToken });
+      }, { tool, submit });
+      assert.equal((await probe('set_field')).ready, true);
+      assert.equal((await probe('click_ax')).ready, false);
+      assert.equal((await probe('set_field', true)).ready, false);
+      await page.evaluate(() => { document.querySelector('#cover').style.left = document.querySelector('#title').getBoundingClientRect().left + 'px'; });
+      const covered = await probe('set_field');
+      assert.equal(covered.ready, false);
+      assert.equal(await page.locator('#title').inputValue(), 'Owned draft');
+    }));
     test('actual native target during passive outside churn', () => withFixture(html(), async page => {
       const observed = await capture(page);
       await writeFile(path.join(evidenceDirectory, `${build}-page-landmark.json`), JSON.stringify(observed, null, 2) + '\n');

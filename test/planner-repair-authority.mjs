@@ -259,7 +259,8 @@ for (const browser of ['chrome', 'firefox']) {
   async function run({ task = newTask, candidates = [plan(true), plan()], verdicts = [false, true],
     history = 'User: ' + oldTask + '\nAssistant: The result is 323.', priorTask = oldTask,
     mode = 'confidence', options = {}, staleBinding = false, messages: transcript = null, enriched = null,
-    alignmentEffect = null, alignmentResponse = null, providerConfig = {} } = {}) {
+    alignmentEffect = null, alignmentResponse = null, providerConfig = {}, plannerCallOptions = null,
+    rejectInitialPlanControls = false } = {}) {
     const provider = { model: 'neutral-task-alignment-fixture', name: 'neutral-task-alignment-fixture', config: providerConfig };
     const agent = new Agent({ getActive: () => provider, getVisionProvider: async () => null });
     agent.setPlanReviewSettings({ mode, confidenceThreshold: 0.8 });
@@ -300,6 +301,8 @@ for (const browser of ['chrome', 'firefox']) {
       }
       requests.push(modelMessages);
       if (++plannerCalls > 3) throw new Error('Unbounded planner retry');
+      plannerCallOptions?.push(chatOptions);
+      if (rejectInitialPlanControls && plannerCalls === 1) throw new Error('HTTP 400: unsupported response_format');
       return { content: JSON.stringify(candidates[Math.min(plannerCalls - 1, candidates.length - 1)]) };
     };
     agent._waitForPlanReview = async () => { reviewCalls++; return { action: 'reject' }; };
@@ -456,6 +459,33 @@ for (const browser of ['chrome', 'firefox']) {
     assert.match(result.gate.message, /align|match|current (?:user )?(?:task|request)/i);
     assert.equal(result.gate.reason, 'task_alignment_rejected');
     assert.match(result.gate.message, /Independent owned fixture verdict/);
+  });
+
+  test(`${browser}: a rejected plan followed by an invalid replacement identifies the failed stage`, async () => {
+    const result = await run({ candidates: [plan(), { request_kind: 'execute' }], verdicts: [false] });
+    assert.equal(result.gate.proceed, false);
+    assert.equal(result.gate.reason, 'task_alignment_unverified');
+    assert.equal(result.plannerCalls, 2);
+    assert.equal(result.alignments.length, 1);
+    assert.match(result.gate.message, /replacement plan failed validation/);
+    assert.doesNotMatch(result.gate.message, /unreadable verdict/);
+    assert.equal(result.pinCalls, 0);
+    assert.equal(result.reviewCalls, 0);
+  });
+
+  test(`${browser}: replacing a rejected goal uses the successful planner response format`, async () => {
+    for (const rejectInitialPlanControls of [false, true]) {
+      const plannerCallOptions = [];
+      const result = await run({ candidates: [plan(), plan()], verdicts: [false, true],
+        providerConfig: { providerName: 'openrouter' }, plannerCallOptions, rejectInitialPlanControls });
+      assert.equal(result.gate.proceed, true);
+      assert.ok(plannerCallOptions[0].extraBody.response_format);
+      const replacement = plannerCallOptions.at(-1);
+      assert.deepEqual(replacement.extraBody?.response_format, rejectInitialPlanControls
+        ? undefined : plannerCallOptions[0].extraBody.response_format);
+      assert.equal(replacement.temperature, 0.1);
+      assert.equal(result.alignments.length, 2, 'Both candidates still require independent checks.');
+    }
   });
 
   test(`${browser}: reasoning-only alignment output retries the frozen candidate with a larger budget`, async () => {
@@ -803,7 +833,11 @@ for (const browser of ['chrome', 'firefox']) {
           assert.equal(turkish.request_kind, 'clarify');
           assert.equal(turkish.localized.missing, true);
         }
-        assert.equal(planner.normalizePlan({ ...raw, read_scope: 'visible_page' }, { requireIntent: true, locale: 'en' }), null);
+        const question = planner.normalizePlan({ ...raw, read_scope: 'visible_page' }, { requireIntent: true, locale: 'en' });
+        assert.equal(question.localized.summary, raw.localized.summary);
+        assert.equal(question.request_kind, 'clarify');
+        assert.equal(question.read_scope, 'none');
+        assert.deepEqual(question.steps, []);
       }
     }
   });

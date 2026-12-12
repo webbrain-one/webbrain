@@ -389,14 +389,17 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           await message(page, 'page_monitor_dispatch', { operationId: 'typing', kind: 'input', selector: '#field', eventTypes });
           await page.keyboard.insertText('hello');
           const atFinish = await page.evaluate(async () => {
-            // The page renders its reaction in a later task, inside the operation
-            // window; the tool finishes before the 150 ms debounce elapses.
-            document.getElementById('status').textContent = 'chars 5';
+            // Returning from insertText does not guarantee the browser has run
+            // the input attribution timer. Render in the next timer task.
             await new Promise(resolve => setTimeout(resolve, 0));
+            document.getElementById('status').textContent = 'chars 5';
+            await Promise.resolve(); // Let the mutation observer queue its debounce.
+            const sentBeforeFinish = feedback.some(event => event.kind === 'dom' && event.source === 'unknown');
             const response = await deliver('page_monitor_finish', { operationId: 'typing' });
             const label = event => `${event.kind}/${event.source}`;
-            return { response, sent: feedback.map(label), delivered: delivered.map(label) };
+            return { response, sentBeforeFinish, sent: feedback.map(label), delivered: delivered.map(label) };
           });
+          assert.equal(atFinish.sentBeforeFinish, false, 'The reaction was still pending when finish began');
           assert.equal(atFinish.response?.ready, true);
           assert.equal(atFinish.sent.some(event => event.endsWith('/user')), false, `The typing is the agent's, not the user's: ${atFinish.sent}`);
           assert.ok(atFinish.delivered.includes('dom/unknown'), `The reaction reached the background before finish replied: ${atFinish.delivered}`);

@@ -157,7 +157,7 @@ const RUN_MODE_DECISION_ENUMS = {
   mainModel: ['not_asked', 'answered', 'rejected', 'failed'],
   format: ['json', 'prose_wrapped'],
   requested: ['act', 'dev'],
-  outcome: ['accepted', 'not_action', 'superseded'],
+  outcome: ['accepted', 'not_action', 'inconclusive', 'confirmed', 'declined', 'superseded'],
   failure: [...SEMANTIC_REPLY_FAILURES, 'output_limit', 'reasoning_only', 'content_filter', 'provider_empty',
     'truncated_response', 'not_object', 'choice_not_listed', 'evidence_not_quoted', 'timeout', 'request_failed'],
   decisionModelFailure: ['invalid_response_json', 'invalid_usage', 'unexpected_model', 'invalid_answer_map',
@@ -345,13 +345,36 @@ export function projectTraceEventData(kind, data, { includeContent = false } = {
   // Auxiliary decisions never retain evidence, even in the opt-in content tier.
   if (kind === 'note' && data?.note === 'system_one') {
     const extra = {};
-    for (const key of ['decision', 'reason', 'model', 'phase', 'engine', 'modality', 'outcome']) {
+    for (const key of ['decision', 'reason', 'model', 'phase', 'engine', 'modality', 'outcome', 'stage2', 'protocol', 'errorCode']) {
       const value = data.extra?.[key];
       if (typeof value === 'string' && /^[a-zA-Z0-9_.-]{1,120}$/.test(value)) extra[key] = value;
     }
-    for (const key of ['latencyMs', 'estimatedCostUsd', 'captureMs', 'evaluateMs', 'elapsedMs', 'timeoutMs']) {
+    for (const key of ['latencyMs', 'estimatedCostUsd', 'captureMs', 'evaluateMs', 'elapsedMs', 'timeoutMs', 'httpStatus', 'candidateCount']) {
       const value = data.extra?.[key];
       if (typeof value === 'number' && Number.isFinite(value) && value >= 0) extra[key] = value;
+    }
+    const actionChoice = data.extra?.actionChoice;
+    if (typeof actionChoice === 'string' && /^[a-z0-9_]{1,40}$/i.test(actionChoice)) {
+      extra.actionChoice = actionChoice;
+    }
+    const screenState = data.extra?.screenState;
+    if (typeof screenState === 'string' && /^[a-z0-9_]{1,32}$/i.test(screenState)) {
+      extra.screenState = screenState;
+    }
+    const candidateId = data.extra?.candidateId;
+    if (typeof candidateId === 'string' && /^[a-z0-9_]{1,16}$/i.test(candidateId)) {
+      extra.candidateId = candidateId;
+    }
+    for (const key of ['boxConfidence', 'actionConfidence', 'candidateConfidence']) {
+      const value = data.extra?.[key];
+      if (typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1) {
+        extra[key] = value;
+      }
+    }
+    for (const key of ['autoZoomed', 'somUsed']) {
+      if (typeof data.extra?.[key] === 'boolean') {
+        extra[key] = data.extra[key];
+      }
     }
     const usage = projectUsage(data.extra?.usage);
     for (const key of Object.keys(usage)) {
@@ -359,6 +382,19 @@ export function projectTraceEventData(kind, data, { includeContent = false } = {
     }
     if (Object.keys(usage).length) extra.usage = usage;
     return { step: Number.isFinite(data.step) ? data.step : 0, note: 'system_one', extra };
+  }
+  if (kind === 'note' && data?.note === 'parallel_batch') {
+    const extra = {};
+    for (const key of ['count', 'concurrency', 'durationMs', 'sequentialEstimateMs']) {
+      const value = data.extra?.[key];
+      if (typeof value === 'number' && Number.isFinite(value) && value >= 0) extra[key] = value;
+    }
+    if (Array.isArray(data.extra?.tools)) {
+      extra.tools = data.extra.tools
+        .slice(0, 16)
+        .filter(name => typeof name === 'string' && /^[a-zA-Z0-9_]{1,64}$/.test(name));
+    }
+    return { step: Number.isFinite(data.step) ? data.step : 0, note: 'parallel_batch', extra };
   }
   if (kind === 'note' && data?.note === 'click_ax_timing') {
     return projectClickAxTiming(data);

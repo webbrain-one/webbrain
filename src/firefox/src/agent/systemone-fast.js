@@ -23,7 +23,7 @@ function hasNonTextBlock(message) {
 // User attachments and explicit screenshot-tool results still require the main
 // model for visual reasoning. Looking only after the latest assistant message
 // lets Jev resume after that model has consumed an explicit visual observation.
-export function jevVisualInputRequiresMainModel(messages) {
+export function jevVisualInputRequiresMainModel(messages, { allowVisionFrames = false } = {}) {
   if (!Array.isArray(messages)) return false;
   let start = 0;
   for (let index = messages.length - 1; index >= 0; index -= 1) {
@@ -35,6 +35,7 @@ export function jevVisualInputRequiresMainModel(messages) {
   for (let index = start; index < messages.length; index += 1) {
     const message = messages[index];
     if (!hasNonTextBlock(message)) continue;
+    if (allowVisionFrames && message?.webbrainAppOwned === true && message?.webbrainAppOwnedKind === 'vision_frame') continue;
     const text = messageText(message);
     if (text.includes('[UNTRUSTED USER ATTACHMENTS')) return true;
     if (/\[UNTRUSTED SCREENSHOT[^\]]*Screenshot from your [^\]]+ call\./i.test(text)) return true;
@@ -152,10 +153,21 @@ export function decideJevBrowser(request, answers, snapshot) {
 
 export class JevFastSession {
   constructor() {
+    this.runDisabled = false;
+    this.hardStopped = false;
+    this.visionSteps = 0;
+    this.lastEscalation = null;
+    this.documentRevision = 0;
+    this.resetDocument();
+  }
+  // A replacement document has new AX refs, values and screen coordinates.
+  // Run-wide stops, diagnostics and usage survive it.
+  resetDocument() {
+    this.documentRevision++;
+    this.documentDisabled = false;
     this.snapshot = null;
     this.queue = [];
     this.noProgress = 0;
-    this.disabled = false;
     this.pending = false;
     this.lastProgress = null;
     this.values = null;
@@ -163,7 +175,19 @@ export class JevFastSession {
     this.fallbackCount = 0;
     this.fallbackContext = null;
     this.completionCandidate = false;
-    this.hardStopped = false;
+    this.recentActions = [];
+    this.paginationCursor = null;
+    this.lastVisionFallbackScreenKey = null;
+    this.lastVisionActionScreenKey = null;
+    this.visionWaitCount = 0;
+  }
+  get disabled() { return this.runDisabled || this.documentDisabled; }
+  // External stops (steering, human input, provider or dispatch failures)
+  // apply to the entire run, including documents visited afterwards.
+  set disabled(value) { this.runDisabled = value; }
+  recordAction(entry) {
+    if (!entry || typeof entry !== 'object') return;
+    this.recentActions = [...this.recentActions.slice(-5), entry];
   }
   get fallbackBlocked() { return this.fallbackCount >= 2; }
   recordFallback() { this.fallbackCount++; this.queue = []; }
@@ -178,15 +202,16 @@ export class JevFastSession {
     if (this.pending && this.lastProgress === snapshot?.progress) this.noProgress++;
     else if (this.pending) this.noProgress = 0;
     this.pending = false;
-    if (this.noProgress >= 2) this.disabled = true;
+    if (this.noProgress >= 2) this.documentDisabled = true;
     if (this.snapshot?.structure !== snapshot?.structure || this.snapshot?.documentToken !== snapshot?.documentToken
         || (this.snapshot?.hasSensitiveControls === true) !== (snapshot?.hasSensitiveControls === true)) this.queue = [];
     this.snapshot = snapshot;
   }
-  dispatched(result) {
+  dispatched(result, documentRevision = this.documentRevision) {
     if (result?.outcomeUnknown || result?.inconclusive || result?.mutationMayHaveOccurred || result?.denied || result?.cancelled) {
       this.disabled = true; this.queue = []; return;
     }
+    if (documentRevision !== this.documentRevision) return;
     this.lastProgress = this.snapshot?.progress;
     this.pending = true;
     if (result?.noDispatch === true || result?.success === false) this.queue = [];

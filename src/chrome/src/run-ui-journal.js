@@ -128,6 +128,7 @@ export function compactRunUiData(type, data) {
   if (type === 'tool_result') {
     return {
       name: data.name,
+      ...(data.parallel === true && data.callId ? { parallel: true, callId: data.callId } : {}),
       result: compactRunUiToolResult(data.result, data.name),
     };
   }
@@ -322,6 +323,7 @@ export class RunUiJournal {
       snapshot.kind = metadata.kind === 'continue' ? 'continue' : 'chat';
     }
     snapshot.status = 'running';
+    delete snapshot.askOutcome;
     snapshot.pendingPlanId = null;
     snapshot.finalContent = '';
     snapshot.quota = null;
@@ -410,13 +412,19 @@ export class RunUiJournal {
         decision: String(data?.decision || ''),
       };
     }
-    if (type === 'tool_call' && data?.outcomeUnknown === true) {
+    if (type === 'tool_call' && data?.outcomeUnknown === true
+        && !(data.parallel === true && snapshot.pendingToolCall?.parallel === true)) {
       snapshot.pendingToolCall = {
         name: String(data?.name || ''),
         seq: event.seq,
+        ...(data.parallel === true ? { parallel: true } : {}),
       };
     }
+    if (type === 'run_status' && ['ask_done', 'ask_unread_content'].includes(data?.reason) && ['partial', 'failed'].includes(data.status)) {
+      snapshot.askOutcome = data.status;
+    }
     if (type === 'steering_applied') {
+      delete snapshot.askOutcome;
       snapshot.successfulDone = false;
       snapshot.runSucceeded = false;
       snapshot.hadError = false;
@@ -464,13 +472,14 @@ export class RunUiJournal {
     snapshot.pendingToolCall = null;
     snapshot.finalContent = String(finalContent || '').slice(0, 30000);
     snapshot.responseRetry = null;
-    if (status === 'completed' && snapshot.finalContent) snapshot.responseIncomplete = false;
+    if ((status === 'completed' || status === snapshot.askOutcome) && snapshot.finalContent) snapshot.responseIncomplete = false;
     snapshot.endedAt = Date.now();
     const event = {
       seq: ++snapshot.seq,
       type: 'run_complete',
       data: {
         status: snapshot.status,
+        ...(snapshot.askOutcome ? { askOutcome: snapshot.askOutcome } : {}),
         successfulDone: snapshot.successfulDone === true,
         runSucceeded: snapshot.runSucceeded === true,
         finalContent: snapshot.finalContent,
@@ -547,7 +556,7 @@ export class RunUiJournal {
       ? { reason: 'stream_interrupted', retainPartial: snapshot.responseRetry.retainPartial === true, seq: restoredRetrySeq }
       : null;
     snapshot.responseIncomplete = snapshot.responseIncomplete === true && !!snapshot.streamedText
-      && !(snapshot.status === 'completed' && snapshot.finalContent);
+      && !((snapshot.status === 'completed' || snapshot.status === snapshot.askOutcome) && snapshot.finalContent);
     if (!snapshot.lastPlanResolution || typeof snapshot.lastPlanResolution !== 'object') {
       snapshot.lastPlanResolution = null;
     }

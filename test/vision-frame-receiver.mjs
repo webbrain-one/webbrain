@@ -313,7 +313,11 @@ test('Chrome: a vision click inside an embedded frame is fenced by that frame, l
         // Held: only the frame's own monitor knows of the change.
         hooks.holdFeedback = true;
         hooks.afterKey = async () => {
-          await inner.evaluate(() => { document.getElementById('status').textContent = 'Address changed'; });
+          await inner.evaluate(async () => {
+            // Give the page's independent update its own turn after the agent's key event.
+            await new Promise(resolve => setTimeout(resolve, 0));
+            document.getElementById('status').textContent = 'Address changed';
+          });
           await page.waitForTimeout(300);
         };
         const typed = await typeLater(agent, 'Ankara');

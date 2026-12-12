@@ -1,7 +1,8 @@
 import { semanticCommitDocumentMatches } from './semantic-commit-navigation.js';
 import { DECISION_SETTINGS_KEYS, decisionFeatureEnabled } from './decision-config.js';
 import { resolveCurrentDecisionConfig } from './decision-availability.js';
-import { createSystemOneJudge } from './systemone-judge.js';
+import { createSystemOneJudge, prepareDecisionImagePayload } from './systemone-judge.js';
+import { decodeImage, createCanvas, encodeCanvasRegion } from './vision-encoder.js';
 import { redactSystemOneText, wrapSystemOneData, boundedSystemOneText as boundedText } from './systemone-evidence.js';
 import { COMPLETION_INSTRUCTIONS, LATER_OUTCOME_FIELD, SUMMARY_KIND_FIELD, READ_METHOD_FIELD, completionQuestions, decisionCompletionVerdict, llmCompletionVerdict, verifyCompletion, withCompletionTimeout, completionStopError } from './completion-verifier.js';
 import { calculationResultInText } from './calculator.js';
@@ -15,6 +16,61 @@ function currentExecutionToolCalls(agent, tabId) {
   return run?.historyToolCallIdsBeforeRun instanceof Set
     ? messages.flatMap(message => message.tool_calls || [])
       .filter(call => call.id && !run.historyToolCallIdsBeforeRun.has(call.id)) : [];
+}
+
+/** Compute target draw/canvas dimensions within [minSide, maxSide] without cropping or upscaling tiny captures. */
+export function fitSidecarImageDimensions(width, height, { minSide = 280, maxSide = 1568 } = {}) {
+  const w = Number(width) || 0;
+  const h = Number(height) || 0;
+  if (w <= 0 || h <= 0) {
+    return { drawWidth: 0, drawHeight: 0, canvasWidth: 0, canvasHeight: 0, needsTransform: false };
+  }
+  if (w >= minSide && w <= maxSide && h >= minSide && h <= maxSide) {
+    return { drawWidth: w, drawHeight: h, canvasWidth: w, canvasHeight: h, needsTransform: false };
+  }
+  const maxDim = Math.max(w, h);
+  let drawWidth;
+  let drawHeight;
+  if (maxDim > maxSide) {
+    const scale = maxSide / maxDim;
+    drawWidth = Math.max(1, Math.round(w * scale));
+    drawHeight = Math.max(1, Math.round(h * scale));
+  } else {
+    drawWidth = Math.round(w);
+    drawHeight = Math.round(h);
+  }
+  const canvasWidth = Math.max(minSide, Math.min(maxSide, drawWidth));
+  const canvasHeight = Math.max(minSide, Math.min(maxSide, drawHeight));
+  return { drawWidth, drawHeight, canvasWidth, canvasHeight, needsTransform: true };
+}
+
+/** Resize/pad a data-URL screenshot into TypeSafe's supported sidecar image bounds. */
+export async function fitSidecarImageDataUrl(dataUrl, { minSide = 280, maxSide = 1568 } = {}) {
+  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) return dataUrl;
+  const hasCanvas = typeof OffscreenCanvas === 'function'
+    || (typeof document !== 'undefined' && typeof document.createElement === 'function');
+  const hasDecode = typeof createImageBitmap === 'function' || typeof Image === 'function';
+  if (!hasCanvas || !hasDecode) return dataUrl;
+  let image = null;
+  try {
+    image = await decodeImage(dataUrl);
+    const w = Math.round(image?.width || image?.naturalWidth || 0);
+    const h = Math.round(image?.height || image?.naturalHeight || 0);
+    const fit = fitSidecarImageDimensions(w, h, { minSide, maxSide });
+    if (!fit.needsTransform) return dataUrl;
+    const canvas = createCanvas(fit.canvasWidth, fit.canvasHeight);
+    const ctx = canvas.getContext('2d', { willReadFrequently: false });
+    if (!ctx) return dataUrl;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, fit.canvasWidth, fit.canvasHeight);
+    ctx.imageSmoothingEnabled = true;
+    if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(image, 0, 0, w, h, 0, 0, fit.drawWidth, fit.drawHeight);
+    const encoded = await encodeCanvasRegion(canvas, null, { mimeType: 'image/jpeg', quality: 0.85 });
+    return encoded?.dataUrl || dataUrl;
+  } finally {
+    try { image?.close?.(); } catch {}
+  }
 }
 
 const TOOL_NAME = /^[a-z][a-z0-9_]{0,63}$/;
@@ -570,10 +626,24 @@ async function evaluateBrowserCompletion(agent, tabId, options = {}) {
   const sidecar = decisionFeatureEnabled(config, 'done') && (config.local || online) ? {
     name: config.provider, model: config.model, supportsVision: config.supportsVision,
     requiresIndependentSuccessConfirmation: config.requiresIndependentSuccessConfirmation === true,
-    evaluate: async evidence => {
+    evaluate: async (evidence, modality) => {
       const headers = compass ? { 'X-WebBrain-Device-Id': compass.deviceGuid || '', 'X-WebBrain-Client': 'extension', 'X-WebBrain-Help-Improve': compass.helpImproveWebBrain === false ? '0' : '1' } : {};
+      let state = evidence.state;
+      let assets;
+      if (modality === 'vision' && config.capabilities?.imageProtocol === 'typesafe_assets') {
+        const imgUrl = Array.isArray(evidence.state) ? evidence.state[1]?.image_url?.url : null;
+        const minSide = Number(config.capabilities?.minImageSide) || 280;
+        const maxSide = Number(config.capabilities?.maxImageSide) || 1568;
+        const fittedUrl = typeof agent._fitDecisionImage === 'function'
+          ? await agent._fitDecisionImage(imgUrl, { minSide, maxSide })
+          : await fitSidecarImageDataUrl(imgUrl, { minSide, maxSide });
+        const prepared = prepareDecisionImagePayload(fittedUrl, 'completion_screen', config.capabilities);
+        if (!prepared?.assets) throw Object.assign(new Error('Unsupported image format for TypeSafe assets.'), { status: 415 });
+        assets = prepared.assets;
+        state = [evidence.state[0], { screenshot: prepared.ref }];
+      }
       const result = await agent.evaluateSystemOne(tabId, createSystemOneJudge({ maxRetries: 0 }), {
-        config, state: evidence.state, questions: completionQuestions({ readMethod }), signal, headers,
+        config, state, ...(assets ? { assets } : {}), questions: completionQuestions({ readMethod }), signal, headers,
         metadata: compass ? { session_id: agent.conversationIds.get(tabId), trace: { generation_name: 'completion_verification' } } : {},
       }, context);
       const verdict = decisionCompletionVerdict(result, config.threshold);

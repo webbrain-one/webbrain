@@ -1,0 +1,203 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { after, before, describe, test } from 'node:test';
+import { chromium, firefox } from 'playwright';
+
+const read = async (build, file) => (await fs.readFile(new URL(`../src/${build}/${file}`, import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
+
+// Runs the production decision-model backbone switch (its whole block in
+// sidepanel.js) against the real panel markup, styles and English strings. Only
+// storage, the provider selection and i18n are fixtures, so the test sees every
+// write, browser-decision availability, and the hover popover.
+for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', firefox, 'browser']]) {
+  describe(`${build}: side panel decision-model backbone switch`, () => {
+    let browser, block, html;
+    before(async () => {
+      browser = await engine.launch({ headless: true });
+      const source = await read(build, 'src/ui/sidepanel.js');
+      const start = source.indexOf('const V50_DECISION_BACKBONE_KEY = ');
+      const end = source.indexOf('\nrenderDecisionBackboneControl();\n', start);
+      assert.ok(start >= 0 && end > start, 'Use the entire production backbone block.');
+      block = source.slice(start, end + '\nrenderDecisionBackboneControl();\n'.length);
+      html = (await read(build, 'src/ui/sidepanel.html'))
+        .split('\n')
+        .filter((line) => !line.trim().startsWith('<script'))
+        .join('\n');
+    });
+    after(async () => { await browser?.close(); });
+
+    async function fixture(run, { provider = 'webbrain_cloud', stored = null, settings = {}, width = 420 } = {}) {
+      const context = await browser.newContext({ viewport: { width, height: 640 } });
+      const errors = [];
+      try {
+        await context.route('**/*', async (route) => {
+          const pathname = new URL(route.request().url()).pathname;
+          if (pathname === '/panel') return route.fulfill({ contentType: 'text/html', body: html });
+          if (!pathname.startsWith(`/src/${build}/`) || pathname.includes('..')) return route.fulfill({ status: 404, body: '' });
+          try {
+            const body = await fs.readFile(new URL(`../src/${build}/${pathname.slice(`/src/${build}/`.length)}`, import.meta.url));
+            return route.fulfill({ contentType: pathname.endsWith('.css') ? 'text/css' : 'text/javascript', body });
+          } catch { return route.fulfill({ status: 404, body: '' }); }
+        });
+        await context.addInitScript(() => localStorage.setItem('wbLocale', 'en'));
+        const page = await context.newPage();
+        page.setDefaultTimeout(2500);
+        page.on('pageerror', (error) => errors.push(error.message));
+        await page.goto('https://owned-panel.invalid/panel');
+        await page.addStyleTag({ content: await read(build, 'styles/sidepanel.css') });
+        await page.addScriptTag({ type: 'module', content: `
+          import { t, applyDOMTranslations } from '/src/${build}/src/ui/i18n.js';
+          import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '/src/${build}/src/agent/decision-config.js';
+          const providerPickerSourceById = new Map();
+          const log = window.__log = { writes: [] };
+          const store = window.__store = ${JSON.stringify({ ...settings, ...(stored == null ? {} : { v50DecisionBackbone: stored }) })};
+          let selectedProviderId = ${JSON.stringify(provider)};
+          const ${api} = {
+            storage: {
+              local: {
+                async get(keys) { return Object.fromEntries(keys.filter(key => key in store).map(key => [key, store[key]])); },
+                async set(values) { Object.assign(store, values); log.writes.push(values); },
+              },
+              onChanged: { addListener(fn) { window.__onChanged = fn; } },
+            },
+          };
+          applyDOMTranslations(document);
+          ${block}
+          Object.assign(window, {
+            setProvider(id) { selectedProviderId = id; return renderDecisionBackboneControl(); },
+            setSetting(key, value) { store[key] = value; window.__onChanged({ [key]: { newValue: value } }, 'local'); },
+          });
+          window.__ready = true;
+        ` });
+        await page.waitForFunction(() => window.__ready === true);
+        const state = () => page.evaluate(() => {
+          const btn = document.getElementById('btn-decision-backbone');
+          const popover = document.getElementById('decision-backbone-popover');
+          const bolt = btn.querySelector('svg polygon');
+          return {
+            title: btn.title,
+            label: btn.getAttribute('aria-label'),
+            pressed: btn.getAttribute('aria-pressed'),
+            active: btn.classList.contains('is-active'),
+            disabled: btn.disabled,
+            boltFill: getComputedStyle(bolt).fill,
+            popoverOpacity: getComputedStyle(popover).opacity,
+            popoverText: popover.textContent,
+            log: structuredClone(window.__log),
+            store: { ...window.__store },
+          };
+        });
+        await run({ page, state });
+        assert.deepEqual(errors, [], 'The production switch must not throw.');
+      } finally { await context.close(); }
+    }
+
+    test('is inactive and outlined by default on a managed provider', async () => {
+      await fixture(async ({ state }) => {
+        const s = await state();
+        assert.equal(s.pressed, 'false');
+        assert.equal(s.active, false);
+        assert.equal(s.disabled, false, 'available on WebBrain, so not disabled');
+        assert.equal(s.title, 'Decision model backbone: off');
+        assert.equal(s.label, 'Decision model backbone: off');
+        assert.equal(s.boltFill, 'none', 'the bolt is outlined while off');
+      }, { provider: 'webbrain_cloud' });
+    });
+
+    test('a click fills the bolt, marks it active and stores the switch', async () => {
+      await fixture(async ({ page, state }) => {
+        await page.click('#btn-decision-backbone');
+        await page.waitForFunction(() => window.__log.writes.length === 1);
+        const s = await state();
+        assert.deepEqual(s.log.writes, [{ v50DecisionBackbone: true }]);
+        assert.equal(s.pressed, 'true');
+        assert.equal(s.active, true);
+        assert.equal(s.title, 'Decision model backbone: on');
+        assert.notEqual(s.boltFill, 'none', 'the bolt is filled while on');
+        // Clicking again turns it back off.
+        await page.click('#btn-decision-backbone');
+        await page.waitForFunction(() => window.__log.writes.length === 2);
+        assert.deepEqual((await state()).log.writes.at(-1), { v50DecisionBackbone: false });
+      }, { provider: 'webbrain_cloud_max' });
+    });
+
+    test('it is disabled on a non-managed provider and a click does nothing', async () => {
+      await fixture(async ({ page, state }) => {
+        let s = await state();
+        assert.equal(s.disabled, true);
+        assert.match(s.title, /browser decisions are unavailable/);
+        // A disabled button takes no click: even a forced one writes nothing.
+        await page.click('#btn-decision-backbone', { force: true });
+        await page.waitForTimeout(80);
+        s = await state();
+        assert.deepEqual(s.log.writes, [], 'no write while unavailable');
+        assert.equal(s.active, false);
+        assert.equal(s.pressed, 'false');
+      }, { provider: 'openrouter' });
+    });
+
+    test('switching to a provider without browser decisions preserves the saved choice', async () => {
+      await fixture(async ({ page, state }) => {
+        await page.click('#btn-decision-backbone');
+        await page.waitForFunction(() => window.__store.v50DecisionBackbone === true);
+        await page.evaluate(() => window.setProvider('openrouter'));
+        const s = await state();
+        assert.equal(s.store.v50DecisionBackbone, true);
+        assert.equal(s.active, false);
+        assert.equal(s.disabled, true);
+        assert.equal(s.pressed, 'false');
+        await page.evaluate(() => window.setProvider('webbrain_cloud'));
+        assert.equal((await state()).pressed, 'true');
+        assert.equal((await state()).log.writes.length, 1);
+      }, { provider: 'webbrain_cloud' });
+    });
+
+    const byok = { decisionMode: 'on', decisionProvider: 'typesafe', typesafeApiKey: 'test-key', systemOneFastBrowser: true };
+
+    test('explicit browser decisions use BYOK Jev with a separate chat provider until switched off', async () => {
+      await fixture(async ({ page, state }) => {
+        assert.equal((await state()).pressed, 'true');
+        await page.click('#btn-decision-backbone');
+        await page.waitForFunction(() => window.__store.v50DecisionBackbone === false);
+        assert.equal((await state()).pressed, 'false');
+        assert.equal((await state()).disabled, false);
+      }, { provider: 'openrouter', settings: byok });
+    });
+
+    test('an explicit composer Off survives a configured Jev and subsequent feature changes', async () => {
+      await fixture(async ({ page, state }) => {
+        assert.equal((await state()).pressed, 'false');
+        assert.equal((await state()).disabled, false);
+        await page.evaluate(() => window.setSetting('decisionMode', 'off'));
+        await page.waitForFunction(() => document.querySelector('#btn-decision-backbone').disabled);
+        await page.evaluate(() => window.setSetting('decisionMode', 'on'));
+        await page.waitForFunction(() => !document.querySelector('#btn-decision-backbone').disabled);
+        assert.equal((await state()).pressed, 'false');
+        assert.equal((await state()).log.writes.length, 0);
+      }, { provider: 'openrouter', settings: byok, stored: false });
+    });
+
+    test('a stored on state is restored for a managed provider', async () => {
+      await fixture(async ({ state }) => {
+        const s = await state();
+        assert.equal(s.active, true);
+        assert.equal(s.pressed, 'true');
+        assert.notEqual(s.boltFill, 'none');
+      }, { provider: 'webbrain_cloud', stored: true });
+    });
+
+    test('the hover popover explains the switch and its gating', async () => {
+      await fixture(async ({ page, state }) => {
+        // Let the load-time transition settle before reading the resting state.
+        await page.waitForFunction(() => getComputedStyle(document.getElementById('decision-backbone-popover')).opacity === '0');
+        assert.equal((await state()).popoverOpacity, '0', 'the popover is hidden until hovered');
+        await page.hover('#decision-backbone-menu');
+        await page.waitForFunction(() => getComputedStyle(document.getElementById('decision-backbone-popover')).opacity === '1');
+        const s = await state();
+        assert.equal(s.popoverOpacity, '1');
+        assert.match(s.popoverText, /Decision model backbone/);
+        assert.match(s.popoverText, /configured browser decision model/);
+      }, { provider: 'webbrain_cloud' });
+    });
+  });
+}

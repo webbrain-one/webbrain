@@ -1539,7 +1539,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
 }
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
-  test(`${build}: only explicitly validated stable targets survive unrelated passive page updates`, { timeout: scaled(60000) }, async t => {
+  test(`${build}: only explicitly validated stable targets survive unrelated passive page updates`, { timeout: suiteTimeout(40) }, async t => {
     const browser = await browsers.lease(engine);
     try {
       for (const boundary of ['message', 'activate', 'native', 'local']) {

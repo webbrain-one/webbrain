@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { chromium, firefox } from 'playwright';
 import { installModelStub } from './semantic-decision-stub.mjs';
@@ -12,6 +13,68 @@ const browsers = sharedBrowsers([chromium, firefox]);
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
   const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
   const { getToolsForMode } = await import(`../src/${build}/src/agent/tools.js`);
+
+  test(`${build}: a denied document or a redirected visible credential form can substantiate an incomplete Ask read`, async () => {
+    const baseForm = '<form><input name="user"><input name="password" type="password"><button>Continue</button></form>';
+    let writes = 0;
+    const site = createServer((req, res) => {
+      if (req.method !== 'GET') writes++;
+      if (req.url === '/private' || req.url === '/redirect-public') {
+        res.writeHead(302, { location: req.url === '/private' ? '/entry' : '/public' });
+        res.end(); return;
+      }
+      res.writeHead(req.url === '/denied' ? 403 : 200, { 'content-type': 'text/html' });
+      res.end(req.url === '/entry' ? '<main>' + baseForm + '</main>' : '<main><h1>Public information</h1><a href="/entry">Sign in</a></main>');
+    });
+    await new Promise(resolve => site.listen(0, '127.0.0.1', resolve));
+    const origin = 'http://127.0.0.1:' + site.address().port;
+    const browser = await browsers.lease(engine), context = await browser.newContext();
+    try {
+      await context.addInitScript(() => {
+        const listeners = [];
+        window.chrome = window.browser = { runtime: { getURL: file => file, sendMessage: async () => ({}),
+          onMessage: { addListener: listener => listeners.push(listener) } } };
+        window.sampleAccess = () => new Promise(resolve => {
+          for (const fn of listeners) if (fn({ target: 'content', action: 'ask_read_barrier' }, {}, resolve) === true) break;
+        });
+      });
+      const script = await fs.readFile(new URL(`../src/${build}/src/content/content.js`, import.meta.url), 'utf8');
+      const page = await context.newPage();
+      const open = async pathname => { await page.goto(origin + pathname); await page.addScriptTag({ content: script }); };
+      const sample = async () => {
+        const value = await page.evaluate(() => window.sampleAccess());
+        assert.ok(value && Object.hasOwn(value, 'kind'), 'content handler returned a typed observation');
+        return value.kind ? value : null;
+      };
+      await open('/redirect-public');
+      assert.equal(await sample(), null, 'benign redirect and a login link');
+      await open('/entry');
+      assert.equal(await sample(), null, 'credential UI alone is not proof that anything was refused');
+      await open('/private');
+      const barrier = await sample();
+      assert.equal(barrier?.kind, 'redirected_credential_form');
+      assert.deepEqual(Object.keys(barrier).sort(), ['documentToken', 'kind']);
+      for (const [attr, value] of [['hidden', ''], ['inert', ''], ['aria-hidden', 'true'], ['style', 'visibility:hidden'],
+        ['style', 'opacity:0'], ['style', 'position:absolute;left:-9999px']]) {
+        await page.locator('main').evaluate((el, [key, v]) => el.setAttribute(key, v), [attr, value]);
+        assert.equal(await sample(), null, attr + '=' + value);
+        await page.locator('main').evaluate((el, key) => el.removeAttribute(key), attr);
+      }
+      await page.evaluate(() => {
+        const cover = document.createElement('div');
+        cover.style.cssText = 'position:fixed;inset:0;background:white;z-index:100';
+        document.body.append(cover);
+      });
+      assert.equal(await sample(), null, 'an occluded credential form cannot stand in for the public foreground page');
+      await open('/denied');
+      const httpStatus = await page.evaluate(() => performance.getEntriesByType('navigation')[0].responseStatus);
+      assert.equal((await sample())?.kind ?? null, httpStatus === 403 ? 'http_403' : null);
+      assert.equal(writes, 0);
+    } finally {
+      await context.close();
+      await new Promise(resolve => { site.close(resolve); site.closeAllConnections(); });
+    }
+  });
 
   // QA case G7 with the real content handlers: an Ask summary written from
   // the first tree page of a long article is sent back once, the read its

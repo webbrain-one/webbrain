@@ -64,6 +64,7 @@ vanilla JS/CSS unless there is a very strong reason to add a framework.
 ## Docs To Read First
 
 - `docs/architecture.md`: system overview and browser-extension boundaries.
+- `docs/v50-decision-first-architecture.md`: V50 decision-first architecture (provider-agnostic, Jev 1.14 first), typed Stage-2 LLM escalations, and parallel tool execution.
 - `docs/adding-a-tool.md`: required checklist for new or changed agent tools.
 - `docs/accessibility-tree-and-refs.md`: AX refs, page reads, and interaction
   targeting.

@@ -328,6 +328,25 @@ export function visionDomProbe(request) {
       const point = points[index] || {};
       const background = dialogBackgroundOf(el, Number(point.x), Number(point.y));
       if (background) info.dialogBackground = background;
+      // A portal menu can disappear on an outside click. Its disappearance
+      // is not evidence that an item in it was activated.
+      if (index === 0 && req.describeControl === true && !background && el.ownerDocument === document) {
+        const menus = document.querySelectorAll('[role="menu"],.dropdown-menu');
+        for (const menu of menus) {
+          if (menu.contains(el) || !menu.querySelector('[role="menuitem"],.dropdown-menu__item')) continue;
+          if (menu.checkVisibility && !menu.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+          const rect = menu.getBoundingClientRect();
+          const left = Math.max(0, rect.left), right = Math.min(innerWidth, rect.right);
+          const top = Math.max(0, rect.top), bottom = Math.min(innerHeight, rect.bottom);
+          if (right <= left || bottom <= top) continue;
+          if (point.x >= left && point.x <= right && point.y >= top && point.y <= bottom) continue;
+          const middle = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+          if (middle && menu.contains(middle)) {
+            info.outsideVisibleMenu = true;
+            break;
+          }
+        }
+      }
     }
     if (typeof el.matches === 'function' && el.matches('input[type="number"]')) {
       const root = el.getRootNode ? el.getRootNode() : el.ownerDocument;
@@ -390,6 +409,237 @@ export function visionDomProbe(request) {
       result.pair = { known: true, clickEquivalent: !!control };
       if (control) result.pair.control = control.kind;
     }
+  }
+  if (req.listCandidates === true) {
+    const CAND_SELECTOR = [
+      'a[href]', 'button', 'select', 'textarea', 'summary',
+      'input:not([type="hidden"])', '[role="button"]', '[role="link"]',
+      '[role="tab"]', '[role="menuitem"]', '[role="checkbox"]', '[role="radio"]',
+      '[role="switch"]', '[role="option"]', '[role="textbox"]',
+      '[role="combobox"]', '[role="searchbox"]', '[onclick]',
+      '[contenteditable=""]', '[contenteditable="true"]', '[contenteditable="plaintext-only"]',
+    ].join(',');
+    const FIELD_CAND_SEL = 'textarea,select,[role="textbox"],[role="combobox"],[role="searchbox"],[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"],input:not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="checkbox"]):not([type="radio"]):not([type="file"])';
+    const vw = window.innerWidth || document.documentElement?.clientWidth || 0;
+    const vh = window.innerHeight || document.documentElement?.clientHeight || 0;
+    const isHiddenEl = el => {
+      for (let n = el, i = 0; n && n.nodeType === 1 && i < 64; n = up(n), i++) {
+        if (n.hasAttribute('hidden') || n.getAttribute('aria-hidden') === 'true' || n.hasAttribute('inert')) return true;
+        if (n.disabled === true || n.getAttribute('aria-disabled') === 'true') return true;
+        const st = n.ownerDocument?.defaultView?.getComputedStyle?.(n);
+        if (st && (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0')) return true;
+      }
+      return false;
+    };
+    const sanitizeLabel = raw => String(raw || '')
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
+      .replace(/(?:\+?\d[\d\s().-]{7,}\d)/g, '[phone]')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 60);
+    const labelOfCand = (el, role) => {
+      const aria = sanitizeLabel(attr(el, 'aria-label'));
+      if (aria) return aria;
+      const placeholder = sanitizeLabel(attr(el, 'placeholder'));
+      if (placeholder) return placeholder;
+      const isField = typeof el.matches === 'function' && (() => { try { return el.matches(FIELD_CAND_SEL); } catch (e) { return false; } })();
+      if (!isField) {
+        nameTooLong = false;
+        const desc = nameOf(el, role);
+        const clean = sanitizeLabel(desc);
+        if (clean) return clean;
+        const txt = sanitizeLabel(textOf(el));
+        if (txt) return txt;
+      } else if (el.id) {
+        try {
+          const lbl = el.ownerDocument.querySelector('label[for="' + el.id.replace(/["\\]/g, '\\$&') + '"]');
+          if (lbl) {
+            const ltxt = sanitizeLabel(textOf(lbl));
+            if (ltxt) return ltxt;
+          }
+        } catch (e) {}
+      }
+      return sanitizeLabel(attr(el, 'title'));
+    };
+    const kindOfCand = (el, role) => {
+      const tag = String(el.tagName || '').toLowerCase();
+      if (tag === 'select') return 'select';
+      if (tag === 'textarea' || el.isContentEditable || role === 'textbox' || role === 'combobox' || role === 'searchbox') return 'textbox';
+      if (tag === 'input') {
+        const t = attr(el, 'type').toLowerCase();
+        if (t === 'checkbox' || t === 'radio') return 'checkbox';
+        if (['submit', 'button', 'reset', 'image'].includes(t)) return 'button';
+        if (t !== 'file' && t !== 'color' && t !== 'range') return 'textbox';
+      }
+      if (role === 'tab') return 'tab';
+      if (role === 'checkbox' || role === 'radio' || role === 'switch') return 'checkbox';
+      if (tag === 'a' || role === 'link') return 'link';
+      if (tag === 'button' || role === 'button' || role === 'menuitem') return 'button';
+      return 'control';
+    };
+    let activeEl = document.activeElement;
+    for (let i = 0; activeEl && i < 16; i++) {
+      const inner = activeEl.shadowRoot && activeEl.shadowRoot.activeElement;
+      if (inner && inner !== activeEl) { activeEl = inner; continue; }
+      break;
+    }
+    const visibleModals = [];
+    const collectModals = root => {
+      try {
+        root.querySelectorAll('dialog[open],[aria-modal="true"],[role="dialog"],[role="alertdialog"]').forEach(el => {
+          if (isHiddenEl(el)) return;
+          const r = el.getBoundingClientRect();
+          if (r.width >= 60 && r.height >= 60 && r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw) {
+            visibleModals.push(el);
+          }
+        });
+        root.querySelectorAll('*').forEach(host => { if (host.shadowRoot) collectModals(host.shadowRoot); });
+      } catch (e) {}
+    };
+    collectModals(document);
+    const topModal = visibleModals.length ? visibleModals[visibleModals.length - 1] : null;
+    const rawCands = [];
+    const seenEls = new Set();
+    const walkCands = root => {
+      try {
+        root.querySelectorAll(CAND_SELECTOR).forEach(el => {
+          if (seenEls.has(el)) return;
+          seenEls.add(el);
+          for (let p = up(el), d = 0; p && d < 16; p = up(p), d++) {
+            if (seenEls.has(p)) {
+              const pr = p.getBoundingClientRect?.();
+              const er = el.getBoundingClientRect?.();
+              if (pr && er && Math.abs(pr.left - er.left) < 4 && Math.abs(pr.top - er.top) < 4) return;
+            }
+          }
+          if (isHiddenEl(el)) return;
+          const st = el.ownerDocument?.defaultView?.getComputedStyle?.(el);
+          if (st && st.pointerEvents === 'none') return;
+          const r = el.getBoundingClientRect();
+          if (r.width < 6 || r.height < 6) return;
+          if (r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) return;
+          const x0 = Math.max(0, r.left), y0 = Math.max(0, r.top);
+          const x1 = Math.min(vw, r.right), y1 = Math.min(vh, r.bottom);
+          if (x1 - x0 < 6 || y1 - y0 < 6) return;
+          const cx = Math.round((x0 + x1) / 2);
+          const cy = Math.round((y0 + y1) / 2);
+          const hitAt = hit(cx, cy);
+          if (!hitAt.el) return;
+          const hEl = hitAt.el;
+          if (hEl !== el && !(el.contains && el.contains(hEl)) && !(hEl.contains && hEl.contains(el))) return;
+          const role = roleOf(el);
+          const label = labelOfCand(el, role);
+          const ac = attr(el, 'autocomplete').toLowerCase();
+          const idName = `${attr(el, 'id')} ${attr(el, 'name')}`;
+          const isPwd = String(el.tagName || '').toLowerCase() === 'input' && attr(el, 'type').toLowerCase() === 'password';
+          const sensitive = isPwd || /^(?:current-password|new-password|one-time-code|cc-)/.test(ac)
+            || /password|passwd|passcode|\botp\b|secret|card.?number|\bcvv\b|\bcvc\b|\bssn\b/i.test(`${label} ${idName}`);
+          const kind = kindOfCand(el, role);
+          let inLandmark = false;
+          for (let n = el, d = 0; n && d < 12; n = up(n), d++) {
+            if (n.nodeType === 1 && typeof n.matches === 'function') {
+              try {
+                if (n.matches('nav,aside,header,[role="navigation"],[role="dialog"],[role="alertdialog"]')) {
+                  inLandmark = true;
+                  break;
+                }
+              } catch (e) {}
+            }
+          }
+          rawCands.push({
+            kind,
+            role: role || '',
+            label,
+            rect: { x: Math.round(x0), y: Math.round(y0), w: Math.round(x1 - x0), h: Math.round(y1 - y0) },
+            cx,
+            cy,
+            focused: el === activeEl,
+            sensitive,
+            isPwd,
+            inLandmark,
+          });
+        });
+        root.querySelectorAll('*').forEach(host => { if (host.shadowRoot) walkCands(host.shadowRoot); });
+      } catch (e) {}
+    };
+    walkCands(topModal || document);
+    const deduped = [];
+    for (const c of rawCands) {
+      if (deduped.some(prev => Math.abs(prev.cx - c.cx) < 8 && Math.abs(prev.cy - c.cy) < 8)) continue;
+      deduped.push(c);
+    }
+    const totalVisible = deduped.length;
+    const freq = new Map();
+    for (const c of deduped) {
+      if (!c.label) continue;
+      const k = `${c.kind}:${c.label.toLowerCase()}`;
+      freq.set(k, (freq.get(k) || 0) + 1);
+    }
+    const scoreCand = c => (c.focused ? 100 : 0)
+      + (c.kind === 'textbox' ? 40 : 0)
+      + (c.label && freq.get(`${c.kind}:${c.label.toLowerCase()}`) === 1 ? 30 : 0)
+      + (c.inLandmark ? 20 : 0)
+      + (c.label ? 15 : 0)
+      + (c.kind === 'button' ? 10 : 0);
+    let capped;
+    if (deduped.length > 24) {
+      const perKeySeen = new Map();
+      const primaryPool = [];
+      const extraPool = [];
+      for (const c of deduped) {
+        if (c.focused || !c.label) {
+          primaryPool.push(c);
+          continue;
+        }
+        const k = `${c.kind}:${c.label.toLowerCase()}`;
+        const n = perKeySeen.get(k) || 0;
+        perKeySeen.set(k, n + 1);
+        if (n < 2) primaryPool.push(c);
+        else extraPool.push(c);
+      }
+      primaryPool.sort((a, b) => scoreCand(b) - scoreCand(a));
+      capped = primaryPool.slice(0, 24);
+      if (capped.length < 24 && extraPool.length) {
+        extraPool.sort((a, b) => scoreCand(b) - scoreCand(a));
+        capped = capped.concat(extraPool.slice(0, 24 - capped.length));
+      }
+    } else {
+      capped = deduped.slice();
+    }
+    capped.sort((a, b) => (Math.abs(a.rect.y - b.rect.y) > 6 ? a.rect.y - b.rect.y : a.rect.x - b.rect.x));
+    const hasPasswordField = deduped.some(c => c.isPwd);
+    let focusedKind = '';
+    let focusedEmpty = false;
+    if (activeEl && activeEl.nodeType === 1 && activeEl !== document.body) {
+      const aKind = kindOfCand(activeEl, roleOf(activeEl));
+      if (aKind === 'textbox') {
+        focusedKind = 'textbox';
+        try {
+          const val = 'value' in activeEl && typeof activeEl.value === 'string' ? activeEl.value : (activeEl.textContent || '');
+          focusedEmpty = !String(val).trim();
+        } catch (e) {}
+      } else {
+        focusedKind = aKind;
+      }
+    }
+    result.candidates = capped.map((c, idx) => ({
+      id: String(idx + 1),
+      kind: c.kind,
+      ...(c.role ? { role: c.role } : {}),
+      label: c.label,
+      rect: c.rect,
+      cx: c.cx,
+      cy: c.cy,
+      ...(c.focused ? { focused: true } : {}),
+      ...(c.sensitive ? { sensitive: true } : {}),
+    }));
+    result.candidatesMeta = {
+      hasModal: !!topModal,
+      focusedKind,
+      focusedEmpty,
+      hasPasswordField,
+      totalVisible,
+    };
   }
   return result;
 }

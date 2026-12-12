@@ -159,7 +159,7 @@ const PROVIDER_ICON_FILES = [
 const PROVIDER_ICON_SOURCE_DIR = path.resolve(ROOT, '../src/chrome/icons/providers');
 const PROVIDER_ICON_OUTPUT_DIR = path.join(ROOT, 'assets', 'providers');
 
-// The five demo scenes share the same extension chrome and keep their own transcript.
+// The demo scenes share the same extension chrome and keep their own transcript.
 const MOCKUP_PANEL_HEADER = `<div class="sp-header" aria-hidden="true">
               <div class="sp-tools">
                 <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-language"/></svg></span>
@@ -173,8 +173,12 @@ const MOCKUP_PANEL_HEADER = `<div class="sp-header" aria-hidden="true">
               </div>
             </div>`;
 
-const MOCKUP_PANEL_COMPOSER = `<div class="sp-input" aria-hidden="true">
-              <div class="sp-input-box">
+function mockupPanelComposer(command) {
+  const typing = command
+    ? `<code class="sp-typing" dir="ltr" style="--chars:${command.length}">${escHtml(command)}</code>`
+    : '';
+  return `<div class="sp-input" aria-hidden="true">
+              <div class="sp-input-box">${typing}
                 <span class="sp-placeholder">{{t:hero.mockup.input_placeholder}}</span>
                 <div class="sp-toolbar">
                   <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-attach"/></svg></span>
@@ -188,6 +192,7 @@ const MOCKUP_PANEL_COMPOSER = `<div class="sp-input" aria-hidden="true">
                 </div>
               </div>
             </div>`;
+}
 
 async function syncLanguageFlagAssets() {
   const missingFlagLocale = LOCALES.find((locale) => !LANGUAGE_FLAG_CODES[locale.code]);
@@ -729,7 +734,7 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{sites_dashboard_url\}\}/g, SITES_DASHBOARD_URL)
     .replace(/\{\{sites_demo_site_id\}\}/g, SITES_DEMO_SITE_ID)
     .replace(/\{\{mockup_panel_header\}\}/g, () => MOCKUP_PANEL_HEADER)
-    .replace(/\{\{mockup_panel_composer\}\}/g, () => MOCKUP_PANEL_COMPOSER)
+    .replace(/\{\{mockup_panel_composer(?::(\/[a-z -]+))?\}\}/g, (_, command) => mockupPanelComposer(command))
     .replace(/\{\{home_title_size\}\}/g, homeTitleSize(dict))
     .replace(/\{\{docs_url\}\}/g, docsUrl)
     .replace(/\{\{docs_language_label\}\}/g, TRANSLATED_DOCS[locale.code]

@@ -202,6 +202,9 @@ export function validateToolArguments(toolName, args, parameters) {
     const detail = [
       missingNames.length ? `Missing required argument(s): ${missingNames.join(', ')}.` : '',
       invalidNames.length ? `Invalid or undeclared argument(s): ${invalidNames.join(', ')}.` : '',
+      toolName === 'clarify' && invalidNames.includes('$.prompt')
+        ? 'Use question for the question shown to the user and remove prompt. To wait for a personal value, set require_explicit_answer:true.'
+        : '',
       enumGuidance,
     ].filter(Boolean).join(' ');
     return validationFailure(toolName, failures, detail);

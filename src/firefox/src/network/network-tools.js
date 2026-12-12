@@ -2433,6 +2433,52 @@ export function backgroundReadNote(reads, { activeTabUnchanged = false } = {}) {
   return lines.join(' ');
 }
 
+export const MAX_CONCURRENT_RESEARCH_TABS = 4;
+let _activeResearchTabs = 0;
+const _researchTabWaiters = [];
+
+function acquireResearchTabSlot(abortSignal) {
+  if (abortSignal?.aborted) {
+    return Promise.reject(Object.assign(new Error('research_url aborted'), { name: 'AbortError' }));
+  }
+  if (_activeResearchTabs < MAX_CONCURRENT_RESEARCH_TABS) {
+    _activeResearchTabs += 1;
+    let released = false;
+    return Promise.resolve(() => {
+      if (released) return;
+      released = true;
+      _activeResearchTabs = Math.max(0, _activeResearchTabs - 1);
+      while (_researchTabWaiters.length > 0 && _activeResearchTabs < MAX_CONCURRENT_RESEARCH_TABS) {
+        const next = _researchTabWaiters.shift();
+        next();
+      }
+    });
+  }
+  return new Promise((resolve, reject) => {
+    const onAbort = () => {
+      const idx = _researchTabWaiters.indexOf(grant);
+      if (idx >= 0) _researchTabWaiters.splice(idx, 1);
+      reject(Object.assign(new Error('research_url aborted'), { name: 'AbortError' }));
+    };
+    const grant = () => {
+      abortSignal?.removeEventListener?.('abort', onAbort);
+      _activeResearchTabs += 1;
+      let released = false;
+      resolve(() => {
+        if (released) return;
+        released = true;
+        _activeResearchTabs = Math.max(0, _activeResearchTabs - 1);
+        while (_researchTabWaiters.length > 0 && _activeResearchTabs < MAX_CONCURRENT_RESEARCH_TABS) {
+          const next = _researchTabWaiters.shift();
+          next();
+        }
+      });
+    };
+    if (abortSignal?.addEventListener) abortSignal.addEventListener('abort', onAbort, { once: true });
+    _researchTabWaiters.push(grant);
+  });
+}
+
 export async function researchUrl(url, opts = {}) {
   if (!url) return { success: false, error: 'url is required' };
   const restricted = firefoxRestrictedDomainFailure(url);
@@ -2447,45 +2493,69 @@ export async function researchUrl(url, opts = {}) {
   const hostFailure = await resolvedHostFailure(url, getAllowLocalNetwork());
   if (hostFailure) return { success: false, error: `URL is blocked: ${hostFailure}` };
   const timeoutMs = Math.min(opts.timeout || 8000, 30000);
+  const signal = opts.abortSignal || opts.signal;
+  let releaseSlot = null;
+  try {
+    releaseSlot = await acquireResearchTabSlot(signal);
+  } catch (e) {
+    return { success: false, cancelled: true, error: e?.message || 'research_url aborted' };
+  }
   // Addresses of the hidden tab's top-level responses, redirect hops
   // included. The tab id exists only after tabs.create() has started the
   // navigation, so record main frames by tab from the start.
   const addresses = watchResponseAddresses({ types: ['main_frame'] }, d => d.tabId, getAllowLocalNetwork());
   let createdTab = null;
+  let onAbort;
+  const stopped = new Promise((_, reject) => { onAbort = () => reject(responseAbortError(signal)); });
+  // tabs.create cannot be cancelled. Keep the slot until its id is known so
+  // a Stop during creation closes exactly the tab this call opened.
+  const untilStopped = promise => signal ? Promise.race([promise, stopped]) : promise;
+  stopped.catch(() => {});
+  signal?.addEventListener('abort', onAbort, { once: true });
   try {
+    if (signal?.aborted) throw responseAbortError(signal);
     const createProps = { url, active: false };
     if (opts.sourceTabId != null) {
       try {
-        const sourceTab = await browser.tabs.get(opts.sourceTabId);
+        const sourceTab = await untilStopped(browser.tabs.get(opts.sourceTabId));
         if (sourceTab?.windowId != null) createProps.windowId = sourceTab.windowId;
         if (typeof sourceTab?.index === 'number') createProps.index = sourceTab.index + 1;
         if (sourceTab?.id != null) createProps.openerTabId = sourceTab.id;
       } catch (_) {}
     }
+    if (signal?.aborted) throw responseAbortError(signal);
     createdTab = await browser.tabs.create(createProps);
+    if (signal?.aborted) throw responseAbortError(signal);
     const tabId = createdTab.id;
 
-    await new Promise((resolve, reject) => {
-      const t = setTimeout(() => {
+    // Wait for the tab to finish loading.
+    if (createdTab.status !== 'complete' || !createdTab.url || createdTab.url === 'about:blank') {
+      let timer;
+      let listener;
+      try {
+        await untilStopped(new Promise((resolve, reject) => {
+          listener = (id, info) => {
+            if (id === tabId && info.status === 'complete') resolve();
+          };
+          timer = setTimeout(() => reject(new Error(`research_url timeout after ${timeoutMs}ms`)), timeoutMs);
+          browser.tabs.onUpdated.addListener(listener);
+          // The page can finish between tabs.create resolving and registration.
+          browser.tabs.get(tabId).then(tab => {
+            if (tab?.status === 'complete' && tab.url && tab.url !== 'about:blank') resolve();
+          }, reject);
+        }));
+      } finally {
+        clearTimeout(timer);
         browser.tabs.onUpdated.removeListener(listener);
-        reject(new Error(`research_url timeout after ${timeoutMs}ms`));
-      }, timeoutMs);
-      const listener = (updatedTabId, info) => {
-        if (updatedTabId === tabId && info.status === 'complete') {
-          clearTimeout(t);
-          browser.tabs.onUpdated.removeListener(listener);
-          resolve();
-        }
-      };
-      browser.tabs.onUpdated.addListener(listener);
-    });
-
-    await new Promise(r => setTimeout(r, 800));
+      }
+    }
+    await sleepAbortable(800, signal);
 
     // browser.tabs.create follows redirects. Re-check the actual loaded URL
     // before reading the document so a permitted public URL cannot redirect
     // the hidden tab to cloud metadata, localhost, or an RFC1918 host.
-    const loadedTab = await browser.tabs.get(tabId);
+    const loadedTab = await untilStopped(browser.tabs.get(tabId));
+    if (signal?.aborted) throw responseAbortError(signal);
     const loadedRestricted = firefoxRestrictedDomainFailure(loadedTab?.url || '');
     if (loadedRestricted) return loadedRestricted;
     const loadedUrlCheck = validateFetchUrl(loadedTab?.url || '', {
@@ -2513,7 +2583,8 @@ export async function researchUrl(url, opts = {}) {
         return { title, url, text, originalLength: text.length, links };
       })()
     `;
-    const results = await browser.tabs.executeScript(tabId, { code });
+    const results = await untilStopped(browser.tabs.executeScript(tabId, { code }));
+    if (signal?.aborted) throw responseAbortError(signal);
     const result = results?.[0];
     if (!result) return { success: false, error: 'extraction returned nothing' };
     const resultRestricted = firefoxRestrictedDomainFailure(result.url || '');
@@ -2542,12 +2613,15 @@ export async function researchUrl(url, opts = {}) {
       links: result.links?.slice(0, 30) || [],
     };
   } catch (e) {
+    if (signal?.aborted) return { success: false, cancelled: true, error: 'research_url aborted' };
     return { success: false, error: `research_url failed: ${e.message}` };
   } finally {
+    signal?.removeEventListener('abort', onAbort);
     addresses?.close();
     if (createdTab?.id != null) {
-      browser.tabs.remove(createdTab.id).catch(() => {});
+      try { await browser.tabs.remove(createdTab.id); } catch {}
     }
+    releaseSlot?.();
   }
 }
 

@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import vm from 'node:vm';
 import { test } from 'node:test';
 import { fixedChoiceQuestion, fixtureFixedChoiceReply, fixturePageTextReading } from './semantic-decision-stub.mjs';
@@ -180,13 +179,40 @@ for (const build of ['chrome', 'firefox']) {
       assert.equal(h.guard.verifiedSubmissionEvidence, true);
     } finally { h.close(); }
   });
-}
 
-test('the agent loop reads a write\'s field labels before it records the write, in both builds', () => {
-  for (const build of ['chrome', 'firefox']) {
-    const source = fs.readFileSync(new URL(`../src/${build}/src/agent/agent.js`, import.meta.url), 'utf8');
-    const read = source.indexOf('await this._readWorkflowAuthoredFieldLabels(tabId, fnName, fnArgs, toolResult);');
-    const recorded = source.indexOf('const completionStateAfterTool = this._recordCompletionToolResult(');
-    assert.ok(read > 0 && recorded > read && recorded - read < 400, `${build}: the labels are not read just before the write is recorded`);
-  }
-});
+  test(`${build}: the batch reads each write's field labels before recording it and starting the next write`, async () => {
+    const provider = { model: 'owned-offline', supportsVision: false, config: { category: 'local' } };
+    const agent = new Agent({ getActive: () => provider });
+    agent._currentUrl = async () => videoUrl;
+    agent._skipPermissionGate = true;
+    agent._ensureGateSetting = async () => true;
+    const events = [];
+    const calls = ['Tytuł', 'Opis'].map((label, i) => ({
+      id: String(i), function: { name: 'set_field', arguments: JSON.stringify({ ref_id: 'ref_' + (i + 1), text: label }) },
+    }));
+    agent.executeTool = async (_tab, name, args) => {
+      assert.equal(name, 'set_field');
+      events.push(['write', args.ref_id]);
+      return { success: true, verified: true, fieldMeta: { labelText: args.text } };
+    };
+    agent._readWorkflowAuthoredFieldLabels = async (_tab, name, args, result) => {
+      assert.equal(name, 'set_field');
+      assert.equal(result.fieldMeta.labelText, args.text);
+      // Recording must wait for the reading to finish as it would for a model response.
+      await new Promise(resolve => setImmediate(resolve));
+      events.push(['read', args.ref_id]);
+    };
+    const record = agent._recordCompletionToolResult.bind(agent);
+    agent._recordCompletionToolResult = (tabId, name, args, ...rest) => {
+      events.push(['record', args.ref_id]);
+      return record(tabId, name, args, ...rest);
+    };
+
+    const messages = [];
+    await agent._executeToolBatch(61, calls, messages, () => {}, provider, '', new Set(['set_field']), 1);
+    assert.deepEqual(events, [
+      ['write', 'ref_1'], ['read', 'ref_1'], ['record', 'ref_1'],
+      ['write', 'ref_2'], ['read', 'ref_2'], ['record', 'ref_2'],
+    ]);
+  });
+}

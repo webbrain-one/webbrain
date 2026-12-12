@@ -1,4 +1,4 @@
-const TERMINAL_RUN_STATUSES = new Set(['completed', 'stopped', 'failed', 'cancelled', 'clarification_required']);
+const TERMINAL_RUN_STATUSES = new Set(['completed', 'partial', 'stopped', 'failed', 'cancelled', 'clarification_required']);
 
 export function isBackgroundConnectionError(error) {
   const message = String(error?.message || error || '');
@@ -31,7 +31,7 @@ function runResponseFromSnapshot(snapshot, {
   // Planner request failures already render an actionable Retry/Providers card.
   // Treat that warning as the terminal presentation so recovery cannot append
   // a second generic error card for the same failed snapshot.
-  if (snapshot?.status === 'failed'
+  if (snapshot?.status === 'failed' && (snapshot.askOutcome !== 'failed' || snapshot.hadError === true)
       && !updates.some(update => update.type === 'error')
       && !hasPlannerRequestFailure(updates)
       && !snapshot?.quota) {
@@ -53,7 +53,8 @@ function runResponseFromSnapshot(snapshot, {
     runStatus: snapshot?.status || null,
     success: snapshot?.status === 'completed',
     successfulDone: snapshot?.successfulDone === true,
-    hadError: snapshot?.hadError === true || snapshot?.status === 'failed',
+    hadError: snapshot?.hadError === true || (snapshot?.status === 'failed' && snapshot.askOutcome !== 'failed'),
+    ...(snapshot?.askOutcome ? { askOutcome: snapshot.askOutcome } : {}),
     submittedTurnDurable,
     reconnected,
     resumed,

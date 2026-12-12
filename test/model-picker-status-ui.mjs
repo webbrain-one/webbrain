@@ -37,7 +37,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         await context.route('**/*', async (route) => {
           const { pathname } = new URL(route.request().url());
           if (pathname === '/panel') return route.fulfill({ contentType: 'text/html', body: html });
-          if (['/src/ui/provider-icons.js', '/src/providers/provider-catalog.js'].includes(pathname)) {
+          if (['/src/ui/provider-icons.js', '/src/providers/provider-catalog.js', '/src/providers/provider-categories.js'].includes(pathname)) {
             return route.fulfill({ contentType: 'text/javascript', body: await read(build, pathname.slice(1)) });
           }
           if (/^\/icons\/providers\/[a-z0-9_-]+\.(svg|png)$/.test(pathname) && !pathname.endsWith(`/${failedLogo}`)) {
@@ -60,6 +60,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           const providerPickerModelById = new Map();
           const providerPickerSourceById = new Map();
           const statusDot = null; // The fixture sets connection states directly.
+          const renderDecisionBackboneControl = () => {}; // This fixture renders the picker alone.
           const t = (key, params) => params?.name ? 'Model: ' + params.name : 'Choose a model';
           ${iconHelper}
           window.selectModel = (model, id = 'openrouter', source = id) => {

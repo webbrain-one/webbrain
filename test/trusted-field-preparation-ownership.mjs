@@ -5,6 +5,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 import { fixturePageTextReading } from './semantic-decision-stub.mjs';
 import { cdpClient } from '../src/chrome/src/cdp/cdp-client.js';
 
@@ -275,6 +276,20 @@ test('Chrome certified native BUTTON initial trusted input and one-shot fences',
     finally { f.agent._recordClickAxTiming = record; }
   };
   const facts = () => page.evaluate(() => ({ commits: qaCommits, clicks: qaClicks }));
+  // The monitor debounces DOM feedback and then delivers it across the browser
+  // boundary. Wait for a new record in the real run, including a coalesced
+  // replacement for the same target, before checking its attribution.
+  async function observeDomMutation(run, mutate) {
+    const previous = new Set(run.events.values());
+    await page.evaluate(mutate);
+    const deadline = Date.now() + 5000;
+    do {
+      const changes = [...run.events.values()].filter(event => event.kind === 'dom' && !previous.has(event));
+      if (changes.length) return changes;
+      await delay(20);
+    } while (Date.now() < deadline);
+    assert.fail('The real monitor did not deliver the new DOM mutation.');
+  }
 
   // Exercise the real isolated-world finish handler, not a transport mock.
   // A rejected stale finish must leave the current dispatched operation open.
@@ -292,11 +307,8 @@ test('Chrome certified native BUTTON initial trusted input and one-shot fences',
         ...(scenario === 'missing operation' ? { operationId: 'missing-finish-operation' } : {}) };
       const finished = await chrome.tabs.sendMessage(17, { target: 'content', action: 'page_monitor_finish', params });
       assert.equal(finished.ready, scenario === 'current');
-      await page.evaluate(() => { const row = document.createElement('div');
+      const changes = await observeDomMutation(f.run, () => { const row = document.createElement('div');
         row.textContent = 'Separate material record mutation'; document.querySelector('main').append(row); });
-      await page.waitForTimeout(180);
-      const changes = [...f.run.events.values()].filter(event => event.kind === 'dom');
-      assert.ok(changes.length > 0, 'The real monitor must deliver the material DOM mutation.');
       assert.equal(changes.some(event => event.source === 'unknown'), scenario !== 'current',
         'Rejected finish cannot close the current operation or convert its unknown mutation to passive.');
       if (scenario === 'current') assert.ok(changes.some(event => event.source === 'page'));
@@ -1287,9 +1299,8 @@ test('Chrome certified native BUTTON initial trusted input and one-shot fences',
       eventTypes: ['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'pointermove', 'mousemove'] } });
     assert.equal(movement.ready, true);
     const before = await page.locator('main input').inputValue();
-    await page.evaluate(() => passiveCounter.textContent = 'Counter outside certified field');
-    await page.waitForTimeout(180);
-    assert.equal([...f.run.events.values()].some(event => event.kind === 'dom' && event.source === 'page'), true);
+    const changes = await observeDomMutation(f.run, () => passiveCounter.textContent = 'Counter outside certified field');
+    assert.equal(changes.some(event => event.source === 'page'), true);
     const current = await chrome.tabs.sendMessage(17, { target: 'content', action: 'page_monitor_validate_model', params });
     assert.equal(current.ready, true, 'Unrelated passive text cannot replace the original field certificate.');
     assert.equal(await page.locator('main input').inputValue(), before);
@@ -1345,10 +1356,7 @@ test('Chrome certified native BUTTON initial trusted input and one-shot fences',
         ...base, kind: 'click', navigationCandidate: false, pointerPreparationOnly: true,
         eventTypes: ['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'pointermove', 'mousemove'] } });
       if (scenario !== 'different event target') assert.equal(movement.ready, true);
-      await page.evaluate(() => passiveCounter.textContent = 'Counter following selector preparation');
-      await page.waitForTimeout(180);
-      const changes = [...f.run.events.values()].filter(event => event.kind === 'dom');
-      assert.ok(changes.length > 0);
+      const changes = await observeDomMutation(f.run, () => passiveCounter.textContent = 'Counter following selector preparation');
       assert.equal(changes.some(event => event.source === 'unknown'), scenario !== 'current selector fence');
       assert.equal(commands.filter(call => call.method.startsWith('Input.')).length, 0);
       assert.deepEqual((await facts()).clicks, []); assert.equal((await facts()).commits, 0);
@@ -1418,10 +1426,7 @@ test('Chrome certified native BUTTON initial trusted input and one-shot fences',
         ...(scenario === 'model preparation flag only' ? { pointerPreparationOnly: undefined } : {}) };
       const started = await chrome.tabs.sendMessage(17, { target: 'content', action: 'page_monitor_dispatch', params });
       assert.equal(started.ready, true);
-      await page.evaluate(() => passiveCounter.textContent = 'Unrelated counter mutation');
-      await page.waitForTimeout(180);
-      const changes = [...f.run.events.values()].filter(event => event.kind === 'dom');
-      assert.ok(changes.length > 0, 'The real monitor must deliver the counter mutation.');
+      const changes = await observeDomMutation(f.run, () => passiveCounter.textContent = 'Unrelated counter mutation');
       assert.equal(changes.some(event => event.source === 'unknown'), true, scenario);
       assert.deepEqual((await facts()).clicks, []); assert.equal((await facts()).commits, 0);
       assert.equal(commands.filter(call => call.method === 'Input.dispatchMouseEvent').length, 0);

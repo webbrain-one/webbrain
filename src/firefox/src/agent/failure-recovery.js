@@ -1,3 +1,5 @@
+import { isBillingQuotaError } from '../providers/model-retry.js';
+
 // Recovery choices come from the extension UI, never from a model tool call.
 export class FailureRecoveryRegistry {
   constructor() { this.offers = new Map(); this.monitoringRetries = new Map(); }
@@ -54,6 +56,12 @@ export function modelFailureRecovery(error, { postAction = false, earlierSubmiss
     ? 'Failed while contacting WebBrain Cloud. The model service could not finish this request.'
     : 'Failed while requesting the model response.';
   const host = String(earlierSubmission?.host || '').slice(0, 253);
+  if (isBillingQuotaError(error) || error?.httpStatus === 402) {
+    const review = postAction ? ' The action may have completed. Review its result before continuing.'
+      : earlierSubmission ? ` Review the earlier submission${host ? ` on ${host}` : ''} before continuing.` : '';
+    return { stage, code, retryMode: null, message: `The model provider requires available credit. Check the account billing or select an available provider.${review}`,
+      diagnostics: String(error?.message || error || '').slice(0,6000) };
+  }
   const message = postAction
     ? 'Failed during final verification. The action may have completed. Review the current result before choosing Retry.'
     : earlierSubmission

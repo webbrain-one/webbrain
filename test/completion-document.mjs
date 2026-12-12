@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { build as bundle } from 'esbuild';
 import { chromium, firefox } from 'playwright';
 
 for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]]) {
   const { COMPLETION_DOCUMENT_STAMP_SCRIPT, COMPLETION_DOCUMENT_IDENTITY_SCRIPT } = await import(`../src/${build}/src/agent/completion-document.js`);
   const treeSource = await readFile(new URL(`../src/${build}/src/content/accessibility-tree.js`, import.meta.url), 'utf8');
   const { verifyBrowserCompletion } = await import(`../src/${build}/src/agent/completion-runtime.js`);
-  const { probeDecisionVision } = await import(`../src/${build}/src/agent/decision-vision-probe.js`);
   test(`${build}: completion stamp detects accessibility-only changes and rejects reverted checkbox success`, async () => {
     const browser = await browserType.launch();
     const previousChrome = globalThis.chrome, previousBrowser = globalThis.browser;
@@ -133,12 +134,29 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
     const browser = await browserType.launch();
     try {
       const page = await browser.newPage();
-      const result = await page.evaluate(async source => {
-        const probe = (0, eval)(`(${source})`);
+      const entry = new URL(`../src/${build}/src/agent/decision-vision-probe.js`, import.meta.url);
+      const bundled = await bundle({ entryPoints: [fileURLToPath(entry)], bundle: true, write: false,
+        format: 'iife', globalName: 'visionProbe', platform: 'browser' });
+      await page.addScriptTag({ content: bundled.outputFiles[0].text });
+      const result = await page.evaluate(async () => {
+        const probe = window.visionProbe.probeDecisionVision;
         const colors = [];
         const consume = async request => {
-          const image = new Image(); image.src = request.state[0].image_url.url;
+          const protocol = { typesafe: 'typesafe_assets', openrouter: 'image_url', webgpu_d1: 'webgpu_images' }[request.config.provider];
+          let url;
+          if (protocol === 'typesafe_assets') {
+            const asset = request.assets?.[request.state[0].screenshot];
+            if (asset?.type !== 'image' || asset.format !== 'png') throw new Error('Expected a named PNG asset');
+            url = 'data:image/png;base64,' + asset.data_base64;
+          } else if (protocol === 'webgpu_images') {
+            url = request.images[0];
+          } else {
+            url = request.state[0].image_url.url;
+          }
+          const image = new Image(); image.src = url;
           await image.decode();
+          const side = protocol === 'typesafe_assets' ? 280 : 64;
+          if (image.width !== side || image.height !== side) throw new Error('Unexpected probe image dimensions');
           const canvas = document.createElement('canvas'); canvas.width = canvas.height = 64;
           const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
           const [r, g, b] = context.getImageData(32, 32, 1, 1).data;
@@ -146,11 +164,14 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           colors.push(choice);
           return { answers: { image_color: { choice, probabilities: { [choice]: .99 } } } };
         };
-        const accepted = await probe({}, consume, { random: () => .999 });
+        const accepted = [];
+        for (const provider of ['typesafe', 'openrouter', 'webgpu_d1']) {
+          accepted.push(await probe({ provider, model: 'jev-1.14.0' }, consume, { random: () => .999 }));
+        }
         const constantRejected = !await probe({}, async () => ({ answers: { image_color: { choice: 'red', probabilities: { red: .99 } } } }), { random: () => 0 });
         return { accepted, colors, constantRejected };
-      }, probeDecisionVision.toString());
-      assert.equal(result.accepted, true);
+      });
+      assert.deepEqual(result.accepted, [true, true, true]);
       assert.equal(new Set(result.colors).size, 2);
       assert.equal(result.constantRejected, true);
     } finally { await browser.close(); }

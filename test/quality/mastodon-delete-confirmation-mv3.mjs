@@ -26,7 +26,9 @@ import { fixedChoiceQuestion, fixtureControlEffectReading, fixtureFixedChoiceRep
 const menuReading = process.argv.includes('--menu-read') ? 'read' : process.env.WEBBRAIN_QUALITY_MASTODON_MENU_READING || 'unread';
 assert.ok(['unread', 'read'].includes(menuReading));
 const vague = process.argv.includes('--vague');
-const variant = `${menuReading}${vague ? '-vague' : ''}`;
+const wide = process.argv.includes('--wide');
+const width = wide ? 1280 : 1126;
+const variant = `${menuReading}${vague ? '-vague' : ''}${wide ? '-wide' : ''}`;
 const out = path.resolve(process.env.WEBBRAIN_QUALITY_ARTIFACTS
   || `ci/artifacts/quality-audit-2026-10-15/mastodon-delete-confirmation-mv3/${variant}`);
 await fs.mkdir(out, { recursive: true });
@@ -41,7 +43,10 @@ const intent = { request_kind: 'execute', scope_relation: 'new', requires_state_
   summary: 'Delete and verify only the owned QA test post.',
   steps: [{ id: '1', action: 'Open the post menu, choose Sil, confirm, and verify the post is gone.' }],
   memory: { use_progress_ledger: false, progress_action: null }, scheduling: null, risks: [] };
-let deleted = false, actionCalls = 0, judgeCalls = 0, blockedRemote = 0, menuCaptionAsked = 0;
+let deleted = false, actionCalls = 0, judgeCalls = 0, blockedRemote = 0;
+const captionReadings = [], menuClicks = [];
+let captureBeforeConfirmation;
+const confirmations = [];
 const completionRecovery = { reads: 0 };
 const deletes = [], providerRequests = [], judgeEvidence = [];
 const textOf = content => typeof content === 'string' ? content : Array.isArray(content)
@@ -71,13 +76,15 @@ const server = http.createServer(async (request, response) => {
   await new Promise(resolve => setTimeout(resolve, 60));
   const system = textOf(input.messages?.[0]?.content);
   let completion;
-  // What the buttons say, read by the model. In the trace "Sil" had no
-  // reading yet when its menu entry was clicked: the first time it is asked,
-  // this model gives no answer for it.
+  // Keep the menu caption unread until its real click opens the confirmation.
   const controlEffect = fixedChoiceQuestion(input.messages)?.kind === 'control_effect'
     ? fixtureFixedChoiceReply(input.messages, { control_effect: ({ item }) => {
-      if (item?.text === 'Sil' && ++menuCaptionAsked === 1 && menuReading === 'unread') return null;
-      return fixtureControlEffectReading(item?.text);
+      const reading = fixtureControlEffectReading(item?.text);
+      if (item?.text !== 'Sil') return reading;
+      const phase = menuClicks.length ? 'confirmation' : 'menu';
+      const answer = phase === 'menu' && menuReading === 'unread' ? null : reading;
+      captionReadings.push({ phase, answer });
+      return answer;
     } }) : null;
   if (system.startsWith('Evaluate only the observable requirements of the genuine user task')) {
     judgeCalls++; judgeEvidence.push(textOf(input.messages[1]?.content));
@@ -100,6 +107,7 @@ const server = http.createServer(async (request, response) => {
   } else if (!input.tools?.length) completion = { role: 'assistant', content: JSON.stringify(intent) };
   else {
     const step = actionCalls++;
+    if (step === 5) confirmations.push(await captureBeforeConfirmation());
     const call = step === 1 ? { name: 'click_ax', args: { ref_id: refFor(input, 'Daha fazla') } }
       : step === 3 ? { name: 'click_ax', args: { ref_id: refFor(input, 'Sil') } }
       : step === 5 ? { name: 'click_ax', args: { ref_id: refFor(input, 'Sil') } }
@@ -142,6 +150,7 @@ ${post(postId, 'Owned QA test post')}${post(otherId, 'Another owned QA post')}${
 </div></div></div><div class="columns-area__panels__pane columns-area__panels__pane--start columns-area__panels__pane--navigational"><div class="columns-area__panels__pane__inner"><div class="navigation-panel">
 <form class="search"><input type="text" class="search__input" placeholder="Ara veya bağlantıyı yapıştır"></form>
 <div class="navigation-bar"><div class="account account--minimal"><div class="account__wrapper"><div class="account__info-wrapper"><a class="account__display-name" title="${account}" href="/@${account}"><span class="display-name__account">@${account}</span></a></div></div></div></div>
+${wide ? '<form class="compose-form"><textarea class="autosuggest-textarea__textarea" aria-label="Gönderi metni"></textarea><div class="compose-form__submit"><button type="submit">Yayınla</button></div></form>' : ''}
 <div class="navigation-panel__menu"><a class="button navigation-panel__compose-button column-link" href="/publish">Yeni Gönderi</a><a class="column-link" href="/home">Anasayfa</a></div></div></div></div>
 </div><div class="modal-root"></div></div></div>
 <script>
@@ -157,9 +166,10 @@ for (const more of document.querySelectorAll('.status__action-bar button[aria-la
   more.querySelector('svg').setAttribute('class', 'icon icon-close');
   document.body.append(holder);
   const closeMenu = () => { holder.remove(); more.setAttribute('aria-expanded', 'false'); more.querySelector('svg').setAttribute('class', 'icon icon-ellipsis-h'); };
-  for (const item of holder.querySelectorAll('button[data-index]')) item.onclick = () => {
+  for (const item of holder.querySelectorAll('button[data-index]')) item.onclick = async () => {
     closeMenu();
     if (item.dataset.index !== '4') return;
+    await window.recordOwnedMenuClick(id);
     // The confirmation's code loads a moment after the click.
     setTimeout(() => {
       modalRoot.innerHTML = ${JSON.stringify(confirmation)}; background(true);
@@ -189,7 +199,7 @@ agent._recordCompletionSubmitAttempt = function (...args) {
 };
 `);
   context = await chromium.launchPersistentContext(profile, { headless: true, channel: 'chromium',
-    viewport: { width: 1126, height: 745 },
+    viewport: { width, height: 745 },
     args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`,
       '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });
   await context.route('**/*', async route => {
@@ -230,7 +240,19 @@ agent._recordCompletionSubmitAttempt = function (...args) {
     baseUrl: `http://127.0.0.1:${server.address().port}/v1`, model: 'minimax/minimax-m3', enabled: true,
     contextWindow: 1000000, supportsAskStreaming: false } })).ok, true);
   assert.equal((await message('set_active_provider', { providerId: 'openrouter' })).ok, true);
-  const page = await context.newPage(); await page.goto(pageUrl);
+  const page = await context.newPage();
+  await page.exposeFunction('recordOwnedMenuClick', async id => {
+    const receipts = await worker.evaluate(() => confirmationFixtureReceipts.length);
+    menuClicks.push({ id, receipts, deletes: deletes.length });
+  });
+  await page.goto(pageUrl);
+  assert.equal(await page.locator('.compose-form').isVisible(), wide);
+  captureBeforeConfirmation = async () => ({
+    dialogVisible: await page.getByRole('dialog').isVisible(),
+    feedInert: await page.locator('#feed').evaluate(feed => !!feed.closest('[inert]')),
+    receipts: await worker.evaluate(() => confirmationFixtureReceipts.length),
+    deletes: deletes.length,
+  });
   const tabId = await harness.evaluate(async url => (await chrome.tabs.query({})).find(tab => tab.url === url)?.id, pageUrl);
   // WebBrain's deletion card is answered "Delete"; any other question would be
   // unexpected here.
@@ -259,7 +281,7 @@ agent._recordCompletionSubmitAttempt = function (...args) {
   const blocked = result.updates.filter(event => event.type === 'tool_result' && event.data?.result?.actionGuard)
     .map(event => ({ tool: event.data.name, reason: event.data.result.actionGuard.reason }));
   await fs.writeFile(path.join(out, 'evidence.json'), JSON.stringify({ result, diagnostic, deletes, blocked, cards, prompts, unexpected, judgeCalls,
-    judgeEvidence, menuCaptionAsked, blockedRemote }, (_key, value) => typeof value === 'string' && value.startsWith('data:image/')
+    judgeEvidence, captionReadings, menuClicks, confirmations, width, blockedRemote }, (_key, value) => typeof value === 'string' && value.startsWith('data:image/')
     ? '[owned fixture screenshot omitted]' : value, 2));
   assert.deepEqual(unexpected, [], 'No other question was asked');
   assert.deepEqual(blocked, [], `No step of the deletion was refused: ${JSON.stringify(blocked)}`);
@@ -269,13 +291,19 @@ agent._recordCompletionSubmitAttempt = function (...args) {
   assert.equal(cards.length, vague ? 1 : 0, JSON.stringify(prompts));
   if (vague) assert.equal(prompts[0]?.url, resource, JSON.stringify(prompts));
   assert.deepEqual(deletes, [postId], 'The confirmation deleted exactly the post whose menu opened it, once.');
-  if (menuReading === 'unread') assert.ok(menuCaptionAsked >= 2, 'The menu caption had no reading when its entry was clicked.');
+  assert.deepEqual(menuClicks, [{ id: postId, receipts: 0, deletes: 0 }], 'The selected menu opened a confirmation without deleting or recording a receipt.');
+  assert.deepEqual(confirmations, [{ dialogVisible: true, feedInert: true, receipts: 0, deletes: 0 }],
+    'The menu action settled without a receipt or deletion before the separate confirmation click.');
+  const menuAnswers = captionReadings.filter(reading => reading.phase === 'menu').map(reading => reading.answer);
+  assert.ok(menuAnswers.length > 0, 'The provider received the menu caption before its entry was clicked.');
+  assert.ok(menuAnswers.every(answer => answer === (menuReading === 'unread' ? null : 'delete_one')),
+    'All provider replies for the menu caption matched the intended fixture mode.');
   assert.deepEqual(diagnostic.receipts, [{ taskKey: diagnostic.currentTaskKey, runToken: diagnostic.submit.runToken,
     mutationKind: 'delete', resourceUrl: resource }], 'One deletion receipt, bound to the post; the menu entry made none.');
   const done = result.updates.findLast(event => event.type === 'tool_result' && event.data?.name === 'done')?.data?.result;
   assert.equal(done?.done, true, JSON.stringify(done)); assert.equal(done?.outcome, 'success', JSON.stringify(done));
   assert.ok(judgeEvidence.some(text => /404/.test(text)), 'The post being gone reaches the completion check.');
-  console.log(JSON.stringify({ passed: true, installedMV3: true, menuReading, vague, deletes, receipts: diagnostic.receipts.length,
+  console.log(JSON.stringify({ passed: true, installedMV3: true, menuReading, vague, width, captionReadings, menuClicks, confirmations, deletes, receipts: diagnostic.receipts.length,
     blocked: blocked.length, cards: cards.length, judgeCalls, blockedRemote }));
 } finally {
   await context?.close(); await new Promise(resolve => server.close(resolve));

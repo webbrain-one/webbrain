@@ -90,6 +90,9 @@ function allowBatchPreparation(agent) {
 for (const build of ['chrome', 'firefox']) {
   const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
   const { beforePageAgentDispatch } = await import(`../src/${build}/src/agent/page-feedback.js`);
+  const { JevFastSession } = await import(`../src/${build}/src/agent/systemone-fast.js`);
+  const { resolveDecisionConfig } = await import(`../src/${build}/src/agent/decision-config.js`);
+  const { VisionSession } = await import(`../src/${build}/src/agent/vision-session.js`);
   const { verifyBrowserCompletion } = await import(`../src/${build}/src/agent/completion-runtime.js`);
 
   for (const outcome of ['succeeded', 'failed']) {
@@ -491,6 +494,126 @@ for (const build of ['chrome', 'firefox']) {
       assert.equal(agent._pageFeedbackRuns.get(tab).lastActivityAt, 0, 'Page layout changes to embedded frame dimensions must not extend the user idle gate');
     } finally { agent._releaseRunEntry(tab); }
   });
+
+  test(`${build}: Jev observes the new document after owned navigation, resize and arrival history`, async () => {
+    const agent = setup(Agent), tab = nextTab++, destination = 'https://destination.example/';
+    await agent._claimRunEntry(tab, 'interactive');
+    try {
+      const run = agent._pageFeedbackRuns.get(tab), source = bind(agent, tab);
+      const vision = new VisionSession({ coordinates: 'pixel' });
+      agent._visionSessions = new Map([[tab, vision]]);
+      agent._visionRunState = () => ({ active: true, mode: 'act' });
+      agent._jevSettings = async () => ({ typesafeApiKey: 'test', decisionConfig: resolveDecisionConfig({
+        systemOneEnabled: true, systemOneFastBrowser: true, decisionProvider: 'typesafe', decisionModel: 'jev-1.14.0', typesafeApiKey: 'test',
+      }) });
+      agent._visionLatestDecisionTargets = async () => ({ candidates: [
+        { id: '1', kind: 'button', label: 'Compose', rect: { x: 20, y: 30, w: 40, h: 40 }, cx: 40, cy: 50 },
+      ] });
+      agent._visionRenderSomDecisionFrame = async (_tab, frame) => frame;
+      agent._visionObserveNow = async () => {
+        const key = vision.registerKeyframe({ imageWidth: 1280, imageHeight: 720, cssWidth: 1280, cssHeight: 720, url: run.url });
+        vision.latestDecisionFrame = vision.latestViewportDecisionFrame = {
+          ...key, kind: 'keyframe', epoch: vision.epoch, dataUrl: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/',
+          width: 1280, height: 720, cssWidth: 1280, cssHeight: 720, coordinates: 'pixel', url: run.url,
+        };
+      };
+      agent._visionScreenUnchanged = async () => false;
+      await agent._visionObserveNow();
+      const judging = deferred(), reply = deferred(), pages = [];
+      const verdicts = [];
+      agent.recordSystemOneVerdict = (_tab, verdict) => verdicts.push(verdict);
+      const sure = choice => ({ type: 'choice', choice, confidence: 0.99, probabilities: { [choice]: 0.99 } });
+      agent.evaluateSystemOne = async (_tab, _judge, request) => {
+        pages.push(JSON.stringify(request.state));
+        if (pages.length === 1) { judging.resolve(); await reply.promise; }
+        return { answers: { screen_state: sure('ready'), action: sure('click_candidate'), candidate_id: sure('1') } };
+      };
+      const decide = () => agent._maybeJevFastTurn(tab, 'Open the compose editor', [], 'act', new Set(['click_at']), {}, null);
+      const oldVerdict = decide();
+      await Promise.race([judging.promise, oldVerdict.then(() => assert.fail('Source decision ended before judging: ' + JSON.stringify(verdicts)))]);
+      const session = agent._jevSessions.get(tab);
+      Object.assign(session, { values: ['old field value'], valueContext: 'old document', pending: true,
+        queue: [{}], snapshot: {}, noProgress: 1, recentActions: [{ name: 'old action' }], visionSteps: 3 });
+      await beforePageAgentDispatch(api, tab, { kind: 'navigate', url: destination });
+      source.send({ kind: 'resize', source: 'unknown', target: 'viewport' });
+      const commit = { tabId: tab, frameId: 0, documentId: 'destination-doc', transitionType: 'link', url: destination };
+      agent.observePageNavigation(commit, 'committed');
+      assert.equal(vision.latestDecisionFrame, null);
+      assert.equal(vision.forceKeyframe, true);
+      const arrival = bind(agent, tab, 0, commit.documentId, 'arrival');
+      assert.equal(source.send({ kind: 'input', source: 'user' }).accepted, false);
+      arrival.send({ kind: 'dom', source: 'page', target: 'body' });
+      agent.observePageNavigation(commit, 'history');
+      assert.equal(run.events.get('0:navigation:').source, 'unknown');
+      assert.equal(await decide(), null, 'The monitor must process the destination events before routing');
+      assert.equal(session.snapshot, null);
+      assert.deepEqual(session.queue, []);
+      assert.equal(session.valueContext, null);
+      assert.equal(session.values, null);
+      assert.deepEqual(session.recentActions, []);
+      assert.equal(session.noProgress, 0);
+      assert.equal(session.pending, false);
+      assert.equal(session.visionSteps, 3);
+      assert.equal(session.disabled, false);
+      await agent._applyPendingPageFeedback(tab, []);
+      reply.resolve();
+      assert.equal(await oldVerdict, null, 'A reply to an old frame must never produce destination coordinates');
+      assert.equal(agent._jevPendingCalls?.size || 0, 0);
+      const fresh = await decide();
+      assert.equal(fresh?.toolCalls[0].function.name, 'click_at');
+      assert.equal(pages.length, 2);
+      assert.ok(pages[1].includes('destination.example'));
+      assert.ok(!pages[1].includes('old action'));
+    } finally { agent._releaseRunEntry(tab); }
+  });
+
+  for (const vision of [true, false]) {
+    test(`${build}: intervention while ${vision ? 'Vision' : 'AX'} settings load stops the first Jev turn`, async () => {
+      const agent = setup(Agent), tab = nextTab++;
+      const ready = deferred(), settings = deferred();
+      await agent._claimRunEntry(tab, 'interactive');
+      try {
+        const binding = bind(agent, tab);
+        agent._visionRunState = () => ({ active: vision, mode: 'act' });
+        agent._jevSettings = async () => { ready.resolve(); return settings.promise; };
+        const turn = agent._maybeJevFastTurn(tab, 'Open the editor', [], 'act', new Set(['get_accessibility_tree', 'click_at']), {}, null);
+        await ready.promise;
+        binding.send({ kind: 'click', source: 'user' });
+        agent._pageFeedbackRuns.get(tab).events.clear();
+        settings.resolve({ decisionConfig: resolveDecisionConfig({ systemOneEnabled: true, systemOneFastBrowser: true,
+          decisionProvider: 'typesafe', decisionModel: 'jev-1.14.0', typesafeApiKey: 'test' }) });
+        assert.equal(await turn, null);
+        assert.equal(agent._jevSessions?.has(tab) || false, false);
+      } finally { agent._releaseRunEntry(tab); }
+    });
+  }
+
+  for (const cause of ['typed', 'foreign_commit', 'user_input', 'different_route', 'late_update', 'different_document', 'back', 'hard_stop']) {
+    test(`${build}: Jev keeps the intervention or stop after ${cause} at an owned destination`, async () => {
+      const agent = setup(Agent), tab = nextTab++, destination = 'https://arrival.example/';
+      await agent._claimRunEntry(tab, 'interactive');
+      try {
+        const source = bind(agent, tab), run = agent._pageFeedbackRuns.get(tab), session = new JevFastSession();
+        agent._jevSessions = new Map([[tab, session]]);
+        agent._visionRunState = () => ({ active: true });
+        await beforePageAgentDispatch(api, tab, { kind: 'navigate', url: destination });
+        if (cause === 'hard_stop') { session.hardStop(); session.lastEscalation = { reason: 'cost_limit' }; }
+        if (cause === 'user_input') source.send({ kind: 'click', source: 'user' });
+        const event = { tabId: tab, frameId: 0, documentId: 'dest', url: cause === 'foreign_commit' ? 'https://other.example/' : destination,
+          transitionType: cause === 'typed' ? 'typed' : 'link' };
+        agent.observePageNavigation(event, 'committed');
+        if (cause === 'late_update') run.agentDocument.at -= 60_000;
+        agent.observePageNavigation({ ...event, ...(cause === 'different_route' ? { url: destination + 'other' } : {}),
+          ...(cause === 'different_document' ? { documentId: 'foreign' } : {}),
+          ...(cause === 'back' ? { transitionQualifiers: ['forward_back'] } : {}) }, 'history');
+        assert.equal(session.disabled, true);
+        if (cause === 'hard_stop') {
+          assert.equal(session.hardStopped, true);
+          assert.equal(session.lastEscalation.reason, 'cost_limit');
+        }
+      } finally { agent._releaseRunEntry(tab); }
+    });
+  }
 
   test(`${build}: agent resize feedback invalidates caches without queueing or idle delay`, async () => {
     const agent = setup(Agent), tab = nextTab++;

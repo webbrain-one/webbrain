@@ -656,6 +656,52 @@ for (const build of ['chrome', 'firefox']) {
     }
   }
 
+  test(`${build}: captured AX bindings repair owned refs without entering the model or the cached page`, async () => {
+    const tab = nextTab++, agent = makeAgent(Agent, () => assert.fail('Model capture needs no inference'));
+    const ref = 'ref_1234567890123';
+    const page = { success: true, url: PAGE_URL, pageContent: `textbox "Date" [${ref}]` };
+    const oldSend = api.tabs.sendMessage;
+    let vision = false, coveredPage;
+    const captureRequests = [];
+    agent._visionRunState = () => ({ active: vision });
+    agent._notePageObservationCoverage = (_tab, _url, value) => { coveredPage = value; };
+    api.tabs.sendMessage = async (_tab, message) => {
+      if (message.action !== 'page_monitor_capture_model') return { ready: true };
+      captureRequests.push(message.params);
+      return { ready: true, runToken: message.params.runToken, documentToken: 'content-1', snapshotToken: 'owned',
+        targetCount: 1, page: { ...page, axBindings: { certifiedAxRefs: [ref], fieldRef: ref } } };
+    };
+    try {
+      await agent._claimRunEntry(tab, 'interactive');
+      agent._beginSteeringRun(tab, () => {}, { detachedRequestId: 'binding-capture' });
+      bind(agent, tab);
+      const messages = [];
+      await agent._capturePageFeedbackModelState(tab, messages);
+      const run = agent._pageFeedbackRuns.get(tab);
+      assert.equal(captureRequests[0].includeAxBindings, true);
+      assert.equal(run.modelState.actionBinding.fieldRef, ref);
+      const proposed = call('date', 'set_field', { ref_id: ref.slice(4), value: '2030-09-17', submit: false }).toolCalls;
+      const [corrected] = agent._withObservedAxRefs(tab, proposed);
+      assert.equal(JSON.parse(corrected.function.arguments).ref_id, ref);
+      assert.deepEqual(run.latestPage, page);
+      assert.deepEqual(run.modelState.page, page);
+      assert.deepEqual(coveredPage, page);
+      assert.match(JSON.stringify(messages), /textbox/);
+      assert.doesNotMatch(JSON.stringify(messages), /axBindings|certifiedAxRefs|fieldRef/);
+
+      vision = true;
+      await agent._capturePageFeedbackModelState(tab, messages);
+      assert.equal(captureRequests[1].includeAxBindings, undefined);
+      assert.equal(run.modelState.actionBinding.fieldRef, null);
+      assert.equal(agent._withObservedAxRefs(tab, proposed), proposed);
+      assert.deepEqual(run.latestPage, page);
+      assert.doesNotMatch(JSON.stringify(messages), /axBindings|certifiedAxRefs|fieldRef|textbox/);
+    } finally {
+      api.tabs.sendMessage = oldSend;
+      agent._finishSteeringRun(tab); agent._releaseRunEntry(tab);
+    }
+  });
+
   test(`${build}: repeated browser refreshes replace obsolete trees and captures while preserving trusted history`, async () => {
     const tab = nextTab++, agent = makeAgent(Agent, async () => assert.fail('Observation compaction does not need inference'));
     await agent._claimRunEntry(tab, 'interactive');
