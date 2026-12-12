@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { before, after, test } from 'node:test';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { copyFile, mkdtemp, readdir, rm } from 'node:fs/promises';
+import { copyFile, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -168,4 +168,28 @@ test('websites launch blocks keep one side of the switch', () => {
   assert.equal(builder.applyLaunchBlocks(source, true), 'aONbXc');
   assert.equal(builder.applyLaunchBlocks(source, false), 'aOFFbc');
   assert.equal(builder.applyTemplate(source, {}, locale).html, WEBSITES_LAUNCHED ? 'aONbXc' : 'aOFFbc');
+});
+
+test('homepage demo tabs match their scenes and type the commands shown in chat', async () => {
+  const template = await readFile(new URL('./template.html', import.meta.url), 'utf8');
+  const start = template.indexOf('id="mockup-stack"');
+  const hero = template.slice(start, template.indexOf('</section>', start));
+  const languages = JSON.parse(await readFile(new URL('./languages.json', import.meta.url), 'utf8'));
+  for (const language of languages) {
+    const file = `./locales/${language.code}.json`;
+    const dict = JSON.parse(await readFile(new URL(file, import.meta.url), 'utf8'));
+    const { html } = builder.applyTemplate(hero, dict, language);
+    const scenes = html.split(/<div class="browser-mockup\b/).slice(1);
+    const tabs = [...html.matchAll(/data-scene="(\d+)" role="tab"[^>]*title="[^"]+">[^<]+<\/button>/g)];
+    const ids = scenes.map(scene => scene.match(/data-scene="(\d+)"/)[1]);
+    assert.deepEqual(tabs.map(tab => tab[1]), ids, file);
+    assert.match(scenes[3], /https:\/\/mytube\.dev\/watch\?/);
+    assert.match(scenes[5], /https:\/\/xoom\.dev\//);
+    for (const [i, command] of [[5, '/record'], [6, '/screenshot --full-page']]) {
+      const typed = scenes[i].match(/<code class="sp-typing"[^>]+--chars:(\d+)">([^<]+)<\/code>/);
+      assert.equal(typed?.[2], command, file);
+      assert.equal(Number(typed[1]), command.length, file);
+      assert.ok(scenes[i].includes(`<code>${command}</code>`), file);
+    }
+  }
 });
