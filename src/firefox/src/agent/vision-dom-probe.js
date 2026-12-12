@@ -535,12 +535,12 @@ export function visionDomProbe(request) {
           const sensitive = isPwd || /^(?:current-password|new-password|one-time-code|cc-)/.test(ac)
             || /password|passwd|passcode|\botp\b|secret|card.?number|\bcvv\b|\bcvc\b|\bssn\b/i.test(`${label} ${idName}`);
           const kind = kindOfCand(el, role);
-          let inLandmark = false;
+          let inNavigation = false;
           for (let n = el, d = 0; n && d < 12; n = up(n), d++) {
             if (n.nodeType === 1 && typeof n.matches === 'function') {
               try {
-                if (n.matches('nav,aside,header,[role="navigation"],[role="dialog"],[role="alertdialog"]')) {
-                  inLandmark = true;
+                if (n.matches('nav,aside,header,footer,[role="navigation"],[role="banner"],[role="complementary"]')) {
+                  inNavigation = true;
                   break;
                 }
               } catch (e) {}
@@ -556,7 +556,7 @@ export function visionDomProbe(request) {
             focused: el === activeEl,
             sensitive,
             isPwd,
-            inLandmark,
+            inNavigation,
           });
         });
         root.querySelectorAll('*').forEach(host => { if (host.shadowRoot) walkCands(host.shadowRoot); });
@@ -578,10 +578,15 @@ export function visionDomProbe(request) {
     const scoreCand = c => (c.focused ? 100 : 0)
       + (c.kind === 'textbox' ? 40 : 0)
       + (c.label && freq.get(`${c.kind}:${c.label.toLowerCase()}`) === 1 ? 30 : 0)
-      + (c.inLandmark ? 20 : 0)
+      // Global navigation can have dozens of unique links. Keep controls
+      // in the work area ahead of otherwise equivalent navigation items.
+      + (c.inNavigation ? 0 : 12)
       + (c.label ? 15 : 0)
       + (c.kind === 'button' ? 10 : 0);
     let capped;
+    // Only the extension ranks by task text. Return a bounded local pool
+    // in priority order, without putting any user instructions in the page.
+    const limit = req.candidatePool === true ? 96 : 24;
     if (deduped.length > 24) {
       const perKeySeen = new Map();
       const primaryPool = [];
@@ -598,15 +603,17 @@ export function visionDomProbe(request) {
         else extraPool.push(c);
       }
       primaryPool.sort((a, b) => scoreCand(b) - scoreCand(a));
-      capped = primaryPool.slice(0, 24);
-      if (capped.length < 24 && extraPool.length) {
+      capped = primaryPool.slice(0, limit);
+      if (capped.length < limit && extraPool.length) {
         extraPool.sort((a, b) => scoreCand(b) - scoreCand(a));
-        capped = capped.concat(extraPool.slice(0, 24 - capped.length));
+        capped = capped.concat(extraPool.slice(0, limit - capped.length));
       }
     } else {
       capped = deduped.slice();
     }
-    capped.sort((a, b) => (Math.abs(a.rect.y - b.rect.y) > 6 ? a.rect.y - b.rect.y : a.rect.x - b.rect.x));
+    if (req.candidatePool !== true) {
+      capped.sort((a, b) => (Math.abs(a.rect.y - b.rect.y) > 6 ? a.rect.y - b.rect.y : a.rect.x - b.rect.x));
+    }
     const hasPasswordField = deduped.some(c => c.isPwd);
     let focusedKind = '';
     let focusedEmpty = false;

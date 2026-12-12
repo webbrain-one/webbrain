@@ -241,6 +241,71 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
     });
   }
 
+  test(`${build}: the vision request copy preserves changed evidence, incomplete windows and untrusted boundaries`, async () => {
+    const { compactVisionRequest } = await import(`../src/${build}/src/agent/vision-request.js`);
+    const { getToolsForMode } = await import(`../src/${build}/src/agent/tools.js`);
+    const tools = getToolsForMode('act', { tier: 'full', vision: { coordinates: 'pixel' } });
+    tools.find(t => t.function.name === 'read_page').function.description += ' Extra policy';
+    const raw = JSON.stringify(Array.from({ length: 40 }, (_, i) => ({ id: i, review: '👍   approved  by  reviewer' })), null, 2);
+    const data = { success: true, status: 200, url: PAGE, json: raw, offset: 0, maxChars: raw.length, originalLength: raw.length,
+      truncated: false, nextOffset: null, hasMore: false };
+    const request = (n, result = data, args = { url: PAGE }, suffix = '') => {
+      const tc = call('fetch_url', args);
+      const tag = 'untrusted_page_content id="abcdef0' + n + '"';
+      return [
+        { role: 'assistant', tool_calls: [tc] },
+        { role: 'tool', tool_call_id: tc.id, content: '<' + tag + '>\n' + JSON.stringify(result) + '\n</' + tag + '>' + suffix },
+      ];
+    };
+    const messages = [
+      ...request(1), ...request(2), ...request(3), ...request(4, { ...data, json: raw.replaceAll('approved', 'rejected') }),
+      ...request(5, data, { url: PAGE, method: 'POST' }), ...request(6, { ...data, hasMore: true, nextOffset: raw.length }),
+      ...request(7, data, undefined, '\n[TRUSTED RUNTIME NOTE]'), ...request(8, { ...data, json: raw + '!' }),
+      ...request(9, { ...data, url: PAGE + '/next' }),
+    ];
+    const history = structuredClone(messages);
+    const out = compactVisionRequest(messages, tools, true);
+    assert.equal(out.reduction.repeatedReads, 2);
+    assert.equal(out.reduction.minifiedJson, 2);
+    assert.ok(out.reduction.schemaCharsSaved > 5000);
+    assert.ok(out.reduction.messageCharsSaved > 2 * raw.length);
+    assert.match(out.tools.find(t => t.function.name === 'read_page').function.description, /Extra policy/);
+    assert.deepEqual(messages, history);
+    for (const i of [1, 3]) {
+      assert.match(out.messages[i].content, /duplicateRead.*abcdef03/);
+      assert.equal(out.messages[i].tool_call_id, messages[i].tool_call_id);
+    }
+    for (const i of [5, 7]) {
+      const body = JSON.parse(out.messages[i].content.split('\n')[1]);
+      assert.deepEqual(JSON.parse(body.json), JSON.parse(i === 5 ? raw : raw.replaceAll('approved', 'rejected')));
+      assert.equal(body.originalLength, raw.length);
+      assert.ok(body.json.length < raw.length);
+    }
+    assert.deepEqual(out.messages.slice(8), history.slice(8));
+    for (const failure of [{ success: false }, { success: true, error: 'stale' }, { success: true, outcomeUnknown: true }]) {
+      const recovery = [...messages, ...request(0, failure)];
+      const next = compactVisionRequest(recovery, tools, true);
+      assert.equal(next.messages, recovery);
+      assert.equal(next.tools, tools);
+    }
+    assert.equal(compactVisionRequest(messages, tools, false).messages, messages);
+    assert.equal(compactVisionRequest(messages.slice(0, -1), tools, true).tools, tools);
+  });
+
+  test(`${build}: request copy and plan reuse trace notes contain only counters and a closed decision`, async () => {
+    const { projectTraceEventData } = await import(`../src/${build}/src/trace/privacy.js`);
+    for (const includeContent of [false, true]) {
+      const project = (note, extra) => projectTraceEventData('note',
+        { step: 2, note, extra: { ...extra, task: 'private', text: 'private' } }, { includeContent }).extra;
+      for (const decision of ['reuse', 'replan']) assert.deepEqual(project('resume_plan', { decision }), { decision });
+      assert.deepEqual(project('resume_plan', { decision: 'private' }), {});
+      const counts = { shorterSchemas: 15, schemaCharsSaved: 7200, messageCharsSaved: 3250, repeatedReads: 1, minifiedJson: 2 };
+      assert.deepEqual(project('vision_request_reduction', counts), counts);
+      assert.deepEqual(project('vision_request_reduction', { shorterSchemas: -1, schemaCharsSaved: NaN, messageCharsSaved: 'private',
+        repeatedReads: 0.5, minifiedJson: Number.MAX_SAFE_INTEGER }), { minifiedJson: 10_000_000 });
+    }
+  });
+
   for (const streaming of [false, true]) {
     const label = `${build}${streaming ? ' (streaming)' : ''}`;
 
@@ -277,6 +342,36 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       assert.ok(ctx.requests[3].tools.includes('upload_file') && !ctx.requests[3].tools.includes('click_at'),
         'The first AX handoff must drop the previous Vision cue even when it cannot capture a replacement tree');
       assert.ok(ctx.requests.every(request => !request.messages.some(message => textOf(message).includes('PRIVATE EDITOR'))));
+    });
+
+    test(`${label}: repeated Compass vision calls shorten descriptions without losing tools, evidence or argument constraints`, async () => {
+      const schemas = [];
+      const ctx = runAgent((step, messages, options) => {
+        schemas.push(options.tools);
+        if (step <= 2) return { toolCalls: [call('read_page', {})] };
+        return { toolCalls: [call('done', { summary: 'Read the status.', outcome: 'success' })] };
+      }, { provider: { ...VISION, config: { ...VISION.config, providerName: 'webbrain-cloud' } } });
+      const base = ctx.agent._executeToolWithLifecycle;
+      const status = 'Verified status of change 73 for this commit. '.repeat(24);
+      ctx.agent._executeToolWithLifecycle = async function (tab, name, ...args) {
+        if (name === 'read_page') return { success: true, url: PAGE, text: status };
+        return base.call(this, tab, name, ...args);
+      };
+      const tab = nextTab++;
+      await runLoop(ctx.agent, tab, streaming, 'Read the status, then check it again.');
+      assert.ok(schemas.length >= 3);
+      const signature = tools => tools.map(t => [t.function.name, t.function.parameters]);
+      assert.deepEqual(signature(schemas[1]), signature(schemas[0]));
+      assert.ok(JSON.stringify(schemas[1]).length < JSON.stringify(schemas[0]).length - 5000);
+      for (const name of ['done', 'clarify', 'schedule_resume', 'fetch_url', 'research_url', 'click_at', 'chat_send']) {
+        const find = tools => tools.find(t => t.function.name === name);
+        assert.ok(find(schemas[1]));
+        assert.deepEqual(find(schemas[1]), find(schemas[0]));
+      }
+      const reads = list => list.filter(m => m.role === 'tool').map(textOf);
+      assert.equal(reads(ctx.requests[2].messages).filter(text => text.includes(status)).length, 1);
+      assert.match(reads(ctx.requests[2].messages)[0], /<untrusted_page_content .*duplicateRead.*<\/untrusted_page_content /s);
+      assert.equal(reads(ctx.agent.conversations.get(tab)).filter(text => text.includes(status)).length, 2);
     });
 
     test(`${label}: a vision run starts from a full frame, offers coordinate tools and the vision prompt`, async () => {
