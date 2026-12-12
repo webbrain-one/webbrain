@@ -2474,7 +2474,7 @@ async function renderDecisionBackboneControl() {
     // Auto's on-device checks do not include browser actions. Explicit On and
     // managed Auto use the same browser capability resolver as the agent.
     const config = resolveDecisionConfig(stored, managed ? {} : null, { feature: 'browser' });
-    available = !stored.strictSecretMode && decisionFeatureEnabled(config, 'browser')
+    available = managed && !stored.strictSecretMode && decisionFeatureEnabled(config, 'browser')
       && (config.local || navigator.onLine !== false);
     active = available && browserDecisionBackboneRequested(stored);
   } catch { /* Missing storage or an invalid endpoint leaves the switch disabled. */ }
