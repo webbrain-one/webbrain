@@ -19,6 +19,10 @@
   if (!api?.runtime || !api?.storage?.local) return;
 
   const STORAGE_KEY = 'selectionShortcutEnabled';
+  // Content scripts see the page's own protocol. Use the extension URL to
+  // distinguish Safari, where the floating bar is an explicit opt-in.
+  const defaultEnabled = !api.runtime.getURL?.('')?.startsWith('safari-web-extension:');
+  const shortcutEnabled = value => typeof value === 'boolean' ? value : defaultEnabled;
   const LOCALE_STORAGE_KEY = 'wbLocale';
   const SUBMIT_MESSAGE = typeof shortcutConfig?.submitMessage === 'string'
     && shortcutConfig.submitMessage.trim()
@@ -73,7 +77,7 @@
   // Language codes the browser's detector reports that differ from ours.
   const DETECTED_LANGUAGE_ALIASES = Object.freeze({ iw: 'he', fil: 'tl', in: 'id' });
 
-  let enabled = true;
+  let enabled = defaultEnabled;
   let suppressed = false;
   let submitting = false;
   let interacting = false;
@@ -1443,18 +1447,18 @@
   api.storage.onChanged?.addListener?.((changes, area) => {
     if (area !== 'local') return;
     if (changes[STORAGE_KEY]) {
-      enabled = changes[STORAGE_KEY].newValue !== false;
+      enabled = shortcutEnabled(changes[STORAGE_KEY].newValue);
       if (!enabled) destroySurface();
     }
     if (changes[LOCALE_STORAGE_KEY]) void refreshLocalization(changes[LOCALE_STORAGE_KEY].newValue);
   });
-  Promise.resolve(api.storage.local.get({ [STORAGE_KEY]: true, [LOCALE_STORAGE_KEY]: '' }))
+  Promise.resolve(api.storage.local.get({ [STORAGE_KEY]: defaultEnabled, [LOCALE_STORAGE_KEY]: '' }))
     .then((stored) => {
-      enabled = stored?.[STORAGE_KEY] !== false;
+      enabled = shortcutEnabled(stored?.[STORAGE_KEY]);
       void refreshLocalization(stored?.[LOCALE_STORAGE_KEY]);
       if (!enabled) destroySurface();
     })
-    .catch(() => { enabled = true; });
+    .catch(() => { enabled = defaultEnabled; });
 
   function rectOf(selector) {
     return shadow?.querySelector(selector)?.getBoundingClientRect().toJSON() || null;

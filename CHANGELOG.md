@@ -20,6 +20,7 @@ This changelog was generated from the repository Git history and release tags. V
 - The WebBrain Compass card in Settings → Models → LLM now shows your plan with a link to its details, the free allowance amount and the weekly reset time on the free tier, and keeps the sign-up link only while you are on that tier. Chrome and Firefox.
 
 ### Changed
+- **Safari** removes the optional Phonr calling integration and unused new tab resources. The toolbar and General settings explain how Act can send messages through signed-in websites. Installing WebBrain no longer opens a tab, the selection shortcut is opt-in, and social sites no longer load the media recorder automatically.
 - The **Nodecode** card in Settings → Models → LLM now also appears under **Private** (memory-only zero data retention), enables vision, requests streaming usage for cost tracking and seeds Cyber v1's list rates ($0.33 input, $0.009 cached input, $1.32 output per 1M tokens) with a 131,072-token output cap. Chrome and Firefox.
 - The side panel's lightning control now follows the browser-decision feature selected in Settings → Models → Decision, is greyed out unless a managed WebBrain Compass provider is selected, and is drawn as a narrower bolt beside the permission, mic and send icons. Chrome and Firefox.
 - Decision controls, Compass usage and workspace guidance are now translated in every interface language. Chrome and Firefox.

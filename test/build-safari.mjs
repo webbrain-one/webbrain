@@ -1,9 +1,10 @@
 import { strict as assert } from 'node:assert';
-import { mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import { build } from 'esbuild';
 import { buildSafari } from '../scripts/build-safari.mjs';
 import { detectBrowser, getBrowserGuide, openInstalledPanel } from '../src/firefox/src/ui/install.js';
@@ -41,6 +42,7 @@ test('Safari toolbar, background and content scripts resolve in the packaged ext
   assert.equal(manifest.name, 'WebBrain \u2013 AI Browser Agent');
   assert.equal(manifest.browser_action.default_title, 'WebBrain');
   assert.equal(manifest.browser_action.default_popup, 'src/ui/sidepanel.html');
+  assert.match(manifest.description, /send messages through websites/);
   assert.equal(manifest.sidebar_action, undefined);
   assert.equal(manifest.commands?._execute_sidebar_action, undefined);
   // WebKit reports a manifest error for more than four default keyboard shortcuts.
@@ -53,6 +55,104 @@ test('Safari toolbar, background and content scripts resolve in the packaged ext
     }
   }
   assert.equal(manifest.options_ui.open_in_tab, undefined, 'options_ui must not carry open_in_tab');
+
+  const read = file => readFileSync(path.join(extensionDir, file), 'utf8');
+  await t.test('Safari has no new-tab takeover, prompt handoff or automatic install tab', () => {
+    assert.equal(manifest.chrome_url_overrides, undefined);
+    for (const file of ['newtab', 'src/ui/newtab-handoff.js', 'src/ui/tab-chat-backdrop.js']) {
+      assert.equal(existsSync(path.join(extensionDir, file)), false, file);
+    }
+    const background = read('src/background.js');
+    const popup = read(manifest.browser_action.default_popup);
+    assert.doesNotMatch(background, /wbNewtabHandoff|WB_NEWTAB_PANEL_OPENED/);
+    assert.doesNotMatch(read('src/ui/sidepanel.js'), /newtabHandoff|newtab-handoff/);
+    assert.doesNotMatch(popup, /newtab_firefox|firefox_pin|tab-chat-backdrop/);
+    assert.doesNotMatch(read(manifest.options_ui.page), /toggle-newtab-firefox|newtab_firefox/);
+    const guide = background.match(/function showFirstInstallGuide\(details\) \{[\s\S]*?\n\}/)[0];
+    let opened = 0;
+    runInNewContext(`${guide}\nshowFirstInstallGuide({ reason: 'install' });`, {
+      isSafariWebExtension: () => true,
+      browser: { tabs: { create: async () => { opened++; } }, runtime: { getURL: file => file } },
+    });
+    assert.equal(opened, 0);
+  });
+
+  await t.test('Safari does not attach a media recorder at page load', () => {
+    assert.equal(existsSync(path.join(extensionDir, 'src/agent/smd-loader.js')), false);
+    assert.ok(!manifest.web_accessible_resources.includes('src/agent/social-media-downloader.js'));
+    assert.ok(!manifest.content_scripts.flatMap(script => script.js || []).some(file => /smd-loader|social-media-downloader/.test(file)));
+    assert.ok(existsSync(path.join(extensionDir, 'src/agent/social-media-downloader.js')));
+  });
+
+  await t.test('Safari excludes Phonr from the package, enable-all and restored built-ins', async t => {
+    const firefox = await import('../src/firefox/src/agent/skills.js');
+    const safari = await import(pathToFileURL(path.join(extensionDir, 'src/agent/skills.js')));
+    const phone = firefox.PACKAGED_SKILL_SOURCES.find(source => source.id === 'phonr-calls');
+    assert.ok(phone);
+    assert.equal(existsSync(path.join(extensionDir, phone.path)), false);
+    assert.doesNotMatch(read('src/agent/skills.js'), /phonr/i);
+    assert.deepEqual(safari.PACKAGED_SKILL_SOURCES, firefox.PACKAGED_SKILL_SOURCES.filter(s => s !== phone));
+    assert.deepEqual(safari.DEFAULT_SKILL_SOURCES, firefox.DEFAULT_SKILL_SOURCES);
+    for (const source of safari.PACKAGED_SKILL_SOURCES) assert.ok(read(source.path).trim(), source.path);
+    const saved = { id: phone.id, sourceType: 'built-in', sourceUrl: phone.path };
+    const custom = { ...saved, sourceType: 'text', content: 'My own instructions' };
+    const imported = { ...saved, sourceType: 'url', sourceUrl: 'https://example.org/skill.md' };
+    assert.deepEqual(firefox.removeRetiredPackagedSkills([saved]), [saved]);
+    const previous = globalThis.location;
+    t.after(() => {
+      if (previous === undefined) delete globalThis.location;
+      else globalThis.location = previous;
+    });
+    globalThis.location = { protocol: 'safari-web-extension:' };
+    assert.deepEqual(safari.removeRetiredPackagedSkills([
+      saved, { ...saved, sourceUrl: '', path: phone.path }, custom, imported,
+    ]), [custom, imported]);
+  });
+
+  await t.test('website messaging is disclosed at first launch and in General settings', async () => {
+    assert.match(read('src/ui/sidepanel.js'), /safari\.capabilities/);
+    assert.match(read(manifest.options_ui.page), /data-i18n="safari\.capabilities"/);
+    assert.match(read('src/ui/safari-ai-consent.js'), /contact names and private messages/);
+    assert.match(read('src/agent/tools.js'), /name: 'chat_send'/);
+    for (const locale of ['en', 'tr']) {
+      const { default: strings } = await import(pathToFileURL(path.join(extensionDir, 'src/ui/locales', locale + '.js')));
+      assert.ok(!Object.keys(strings).some(key => key.includes('newtab_firefox')));
+      assert.match(strings['safari.capabilities'], /WhatsApp Web.*Telegram Web/);
+    }
+  });
+
+  await t.test('selection bar respects opt-in and preference removal on Safari', async () => {
+    for (const scheme of ['safari-web-extension', 'moz-extension', 'chrome-extension']) {
+      const window = { addEventListener() {} };
+      window.top = window;
+      let change;
+      const browser = {
+        runtime: {
+          getURL: name => `${scheme}://test/${name}`,
+          sendMessage: async () => null,
+          onMessage: { addListener() {} },
+        },
+        storage: {
+          local: { get: async defaults => defaults },
+          onChanged: { addListener: listener => { change = listener; } },
+        },
+      };
+      runInNewContext(read('src/content/selection-shortcut.js'), {
+        window, document: { addEventListener() {} }, browser, navigator: { language: 'en' }, clearTimeout,
+      });
+      const enabled = () => window.__webbrainSelectionShortcut.getState().enabled;
+      const expected = scheme !== 'safari-web-extension';
+      assert.equal(enabled(), expected, scheme);
+      await new Promise(resolve => setImmediate(resolve));
+      assert.equal(enabled(), expected, scheme);
+      change({ selectionShortcutEnabled: { newValue: true } }, 'local');
+      assert.equal(enabled(), true);
+      change({ selectionShortcutEnabled: { newValue: false } }, 'local');
+      assert.equal(enabled(), false);
+      change({ selectionShortcutEnabled: {} }, 'local');
+      assert.equal(enabled(), expected, scheme);
+    }
+  });
 
   const entryPoints = [];
   for (const icon of Object.values(manifest.icons)) {

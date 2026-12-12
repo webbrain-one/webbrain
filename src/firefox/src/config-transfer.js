@@ -11,6 +11,7 @@ import {
   USER_MEMORY_STORAGE_KEY,
 } from './agent/user-memory.js';
 import { AUTO_GROUP_TABS_KEY } from './tab-group-preference.js';
+import { isSafariWebExtension } from './safari-ai-consent.js';
 import { normalizeSettings as normalizeSafeSocialSettings, SETTINGS_KEY as SAFE_SOCIAL_SETTINGS_KEY } from './safesocial/config.js';
 import { normalizeUiScale, UI_SCALE_STORAGE_KEY } from './ui/ui-scale.js';
 import { DECISION_FEATURE_KEYS, DECISION_MODES, resolveDecisionConfig, resolveDecisionMode } from './agent/decision-config.js';
@@ -28,7 +29,7 @@ export const DEFAULT_CONFIG_SETTINGS = Object.freeze({
   verboseMode: false,
   composerDeliveryMode: 'queue',
   agentIndicatorStyle: 'random',
-  selectionShortcutEnabled: true,
+  selectionShortcutEnabled: !isSafariWebExtension(),
   [AUTO_GROUP_TABS_KEY]: true,
   helpImproveWebBrain: true,
   screenshotFallback: true,

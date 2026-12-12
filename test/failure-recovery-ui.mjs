@@ -379,6 +379,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
 
   test(`${build}: retry preflight failure clears its busy state without granting or starting recovery`, async () => {
     const context = vm.createContext({
+      ensureSafariRunConsent: async () => true,
       isStandaloneWindow: false, autoModeSelection: false, isProcessing: false, currentTabId: 7, renderedTabId: 7, agentMode: 'act',
       ensureSafariRunConsent: async () => true,
       localRunRequestIds: new Map(), cancelledRunRecoveryRequestIds: new Set(),

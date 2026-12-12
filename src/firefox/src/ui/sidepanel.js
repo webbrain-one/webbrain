@@ -33,7 +33,7 @@ import {
 } from './ui-scale.js';
 import { buildRecommendedActions, shouldShowRecommendedActions } from './recommended-actions.js';
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
-import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js';
+import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js'; // @firefox-only
 import {
   formatSelectionPromptForDisplay,
   normalizeSelectionAction,
@@ -146,12 +146,16 @@ if (globalThis.browser?.storage?.onChanged) {
 
 // ─── Onboarding (first-launch wizard) ───────────────────────────────
 (async function initOnboarding() {
-  const stored = await browser.storage.local.get(['onboardingComplete', 'helpImproveWebBrain']);
+  const stored = await browser.storage.local.get(['onboardingComplete', 'helpImproveWebBrain', 'selectionShortcutEnabled']);
   if (stored.onboardingComplete) return;
 
   const overlay = document.getElementById('onboarding');
   if (!overlay) return;
 
+  if (isSafariWebExtension()) {
+    overlay.querySelector('[data-i18n="ob.welcome.body"]').dataset.i18n = 'safari.capabilities';
+    overlay.querySelector('#ob-selection-checkbox').checked = stored.selectionShortcutEnabled === true;
+  }
   applyDOMTranslations(overlay);
   overlay.classList.remove('hidden');
 
@@ -196,7 +200,7 @@ if (globalThis.browser?.storage?.onChanged) {
     dismissed = true;
     scanGeneration += 1;
     browser.storage.onChanged.removeListener(onProviderChange);
-    // The selection shortcut is on by default; unticking here turns it off from the start.
+    // Safari starts with the shortcut off unless the user has already enabled it.
     await browser.storage.local.set({
       onboardingComplete: true,
       ...(selectionCheckbox ? { selectionShortcutEnabled: selectionCheckbox.checked } : {}),
@@ -1531,6 +1535,7 @@ const {
     if (tabId == null || sameTabId(currentTabId, tabId)) renderQueuedComposerMessages();
   },
 });
+// @firefox-only:start
 // A task typed into the WebBrain new tab arrives through extension storage:
 // Ask and Act both run immediately (Act still goes through Plan before Act when it is on).
 const newtabHandoff = createNewtabHandoff({
@@ -1549,6 +1554,7 @@ const newtabHandoff = createNewtabHandoff({
   sendMessage,
 });
 newtabHandoff.watch();
+// @firefox-only:end
 // Completion notification + success celebration. Default on; togglable via Settings.
 let notifySoundEnabled = true;
 let completionConfettiEnabled = true;
@@ -5683,7 +5689,7 @@ async function init() {
   refreshRecommendedActions();
   await consumePendingContextMenuPrompt();
   drainQueuedContextMenuPrompts();
-  await newtabHandoff.start();
+  await newtabHandoff.start(); // @firefox-only
 
   // Listen for setting changes (from options page)
   if (verboseBtn) verboseBtn.classList.toggle('active', verboseMode);
@@ -5899,7 +5905,7 @@ async function switchToTab(newTabId) {
   consumePendingContextMenuPrompt()
     .then(() => drainQueuedPromptsAfterRunSettles(newTabId))
     .catch(() => {});
-  newtabHandoff.consume().catch(() => {});
+  newtabHandoff.consume().catch(() => {}); // @firefox-only
   if (visibleStateRefreshPending) requestVisibleSidePanelStateRefresh();
 }
 
@@ -5973,7 +5979,7 @@ function requestVisibleSidePanelStateRefresh() {
       }
       drainQueuedContextMenuPrompts();
     }).catch(() => {});
-    newtabHandoff.consume().catch(() => {});
+    newtabHandoff.consume().catch(() => {}); // @firefox-only
   }).catch(() => {});
   return refreshPromise;
 }

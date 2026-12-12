@@ -1,3 +1,5 @@
+import { isSafariWebExtension } from '../safari-ai-consent.js';
+
 export const CUSTOM_SKILLS_STORAGE_KEY = 'customSkills';
 export const DEFAULT_SKILLS_SEEDED_STORAGE_KEY = 'defaultSkillsSeeded';
 export const DEFAULT_SKILLS_REMOVED_STORAGE_KEY = 'defaultSkillsRemoved';
@@ -71,11 +73,13 @@ export const PACKAGED_SKILL_SOURCES = Object.freeze([
     name: 'WordPress REST API',
     path: 'skills/wordpress-rest-api.md',
   }),
+  // @firefox-only:start
   Object.freeze({
     id: 'phonr-calls',
     name: 'Phone calls (Phonr)',
     path: 'skills/phonr-calls.md',
   }),
+  // @firefox-only:end
   Object.freeze({
     id: 'cms-ghost',
     name: 'Ghost content (API-first)',
@@ -158,12 +162,15 @@ function cleanSingleLine(value) {
 
 export function removeRetiredPackagedSkills(value) {
   const skills = Array.isArray(value) ? value : [];
-  // Match the retired packaged provenance exactly so a user-authored skill
-  // that happens to reuse the old id remains intact.
+  // A stored built-in can outlive its package on upgrade or profile sync.
+  // Only drop records with the original packaged provenance. User-authored
+  // skills that reuse an id or have a different source remain intact.
   return skills.filter((skill) => !(
-    skill?.id === 'chrome-web-store-release'
-    && skill?.sourceType === 'built-in'
-    && cleanSingleLine(skill?.sourceUrl || skill?.path) === 'skills/chrome-web-store-release.md'
+    skill?.sourceType === 'built-in'
+    && skill.id
+    && cleanSingleLine(skill.sourceUrl || skill.path) === `skills/${skill.id}.md`
+    && (skill.id === 'chrome-web-store-release'
+      || (isSafariWebExtension() && !PACKAGED_SKILL_SOURCES.some(source => source.id === skill.id)))
   ));
 }
 

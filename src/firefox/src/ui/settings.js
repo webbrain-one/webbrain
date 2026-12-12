@@ -644,7 +644,11 @@ async function init() {
   if (agentIndicatorStyleSelect) {
     agentIndicatorStyleSelect.value = AGENT_INDICATOR_STYLES.includes(stored.agentIndicatorStyle) ? stored.agentIndicatorStyle : 'random';
   }
-  if (selectionShortcutToggle) selectionShortcutToggle.checked = stored.selectionShortcutEnabled !== false;
+  if (selectionShortcutToggle) {
+    selectionShortcutToggle.checked = isSafariWebExtension()
+      ? stored.selectionShortcutEnabled === true
+      : stored.selectionShortcutEnabled !== false;
+  }
   if (autoGroupTabsToggle) autoGroupTabsToggle.checked = stored[AUTO_GROUP_TABS_KEY] !== false;
   // Safari's research retention is an explicit opt-in, off by default.
   if (helpImproveToggle) helpImproveToggle.checked = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain !== false; // on by default
@@ -4697,6 +4701,7 @@ init();
 // Firefox-only companion controls; kept off by default for extension-only users.
 if (isSafariWebExtension()) {
   document.getElementById('firefox-bidi-card')?.remove();
+  document.getElementById('safari-capabilities')?.removeAttribute('hidden');
   const consentContainer = document.getElementById('safari-ai-consent-settings');
   if (consentContainer) {
     installSafariConsentSettings(consentContainer, async () => {

@@ -10,8 +10,10 @@
        explicit unsafe-inline, and modules are deferred so they'd run
        AFTER first paint. -->
   <script src="theme-bootstrap.js"></script>
+  <!-- @firefox-only:start -->
   <!-- Full-page chat only: the new tab's background around the column, before first paint. -->
   <script src="tab-chat-backdrop.js"></script>
+  <!-- @firefox-only:end -->
   <link rel="stylesheet" href="../../styles/sidepanel.css">
   <link rel="stylesheet" href="offline-rag-readiness.css">
   <link rel="stylesheet" href="feedback-consent.css">
@@ -40,7 +42,9 @@
         <h2 data-i18n="ob.welcome.title"></h2>
         <p class="ob-body" data-i18n="ob.welcome.body"></p>
         <p class="ob-note" data-i18n="ob.welcome.note"></p>
+        <!-- @firefox-only:start -->
         <p class="ob-browser-pin-note" data-i18n="install.firefox_pin.body">To keep WebBrain handy, open Firefox Extensions, select the gear beside WebBrain, then choose Pin to Toolbar.</p>
+        <!-- @firefox-only:end -->
       </div>
 
       <!-- Step 2: Act Mode Warning -->
@@ -90,7 +94,9 @@
           </label>
           <div class="ob-help-improve-description" id="ob-selection-description" data-i18n="st.display.selection_shortcut.desc"></div>
         </div>
+        <!-- @firefox-only:start -->
         <p class="ob-note" id="ob-newtab-firefox-note" data-i18n="ob.newtab_firefox.note"></p>
+        <!-- @firefox-only:end -->
         <div class="ob-local-models hidden" id="ob-local-models">
           <label class="ob-local-label" id="ob-local-model-label" data-i18n="ob.tokens.local_models_label"></label>
           <div class="ob-local-model-list" id="ob-local-model-list" role="listbox" aria-labelledby="ob-local-model-label"></div>

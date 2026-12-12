@@ -29,10 +29,11 @@ private struct ExtensionSettingsView: View {
             Text("WebBrain for Safari")
                 .font(.largeTitle.bold())
             if isEnabled == true {
-                Text("WebBrain is enabled. Open a webpage and choose WebBrain in the Safari toolbar to start a chat.")
+                Text("WebBrain is enabled. Open a webpage and choose WebBrain in the Safari toolbar.")
             } else {
                 Text("In Safari Settings, enable WebBrain under Extensions. Choose which websites it can access, then open WebBrain from the Safari toolbar.")
             }
+            Text("Ask answers questions about a page. Act can click, fill forms and send messages on sites where you’re signed in. Auto can select Act for you.")
             Button("Open Safari Extension Settings") {
                 SFSafariApplication.showPreferencesForExtension(withIdentifier: extensionIdentifier) { error in
                     DispatchQueue.main.async {
