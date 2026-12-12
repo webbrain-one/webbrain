@@ -176,6 +176,7 @@
   "features.label": "Можливості",
   "features.show_more": "Показати більше можливостей",
   "features.show_less": "Згорнути",
+  "features.workspace_note_html": "Працюєте в Google Документах, Таблицях, Презентаціях, Формах або на Диску? <a href=\"/docs/google-workspace/\">Дізнайтеся, як WebBrain працює з Google Workspace →</a>",
   "features.title": "Усе, що потрібно від AI у браузері",
   "features.subtitle": "Повноцінний AI-агент, який живе в бічній панелі браузера й розуміє будь-яку веб-сторінку.",
   "apocalypse.label": "Режим апокаліпсису",

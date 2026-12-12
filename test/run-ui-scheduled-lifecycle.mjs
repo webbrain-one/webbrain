@@ -114,6 +114,58 @@ function scheduledUiHarness(item, processMessage, options = {}) {
 }
 
 for (const item of builds) {
+  test(`${item.build}: terminal status distinguishes quoted stop notices from operator cancellation`, () => {
+    const { context } = backgroundHarness(item);
+    const ask = (status, message) => ({ type: 'run_status', data: { status, reason: 'ask_done', message } });
+    for (const summary of [
+      'The export was stopped by user request yesterday.',
+      'The document says:\n[Aborted by user.]',
+      'It failed before executing requested tool calls.',
+    ]) {
+      assert.equal(context.terminalRunUiStatus(summary, []), 'completed');
+      for (const outcome of ['partial', 'failed']) {
+        assert.equal(context.terminalRunUiStatus(summary, [ask(outcome, summary)]), outcome);
+      }
+    }
+    const earlier = [ask('partial', 'The export is incomplete.'), { type: 'error', data: { message: 'Earlier error.' } }];
+    for (const message of ['Stopped by user.', '[Stopped by user]', 'Aborted by user.',
+      'Stopped by user before the run started.', '[Stopped by user before executing requested tool calls.]']) {
+      assert.equal(context.terminalRunUiStatus(message, earlier), 'stopped', message);
+    }
+    assert.equal(context.terminalRunUiStatus('Stopped before executing requested tool calls.', earlier), 'cancelled');
+    assert.equal(context.terminalRunUiStatus('[Stopped by user]', earlier, new Error('Runtime failure')), 'failed');
+  });
+
+  test(`${item.build}: a blocked Ask survives journal acknowledgement, restore and reconnect as an incomplete task`, async () => {
+    for (const [status, reason] of [['partial', 'ask_done'], ['failed', 'ask_done'], ['partial', 'ask_unread_content']]) {
+      const h = backgroundHarness(item), panel = panelCompletionHarness(item);
+      const requestId = 'blocked-read', content = 'The page displays a sign-in screen.';
+      const updates = [{ type: 'run_status', data: { status, reason, message: content } }];
+      h.context.beginRunUiSnapshot(77, requestId, { mode: 'ask' });
+      h.context.recordRunUiEvent(77, requestId, updates[0].type, updates[0].data);
+      assert.equal(h.context.terminalRunUiStatus(content, updates), status);
+      assert.equal(h.context.askCompletionSucceededForBadge(content, updates), false);
+      assert.equal(h.context.runUpdatesSucceeded(updates), false);
+      assert.equal(panel.context.isSuccessfulAskCompletion('ask', { content, updates }), false);
+      const terminal = h.context.finishRunUiSnapshot(77, requestId, status, content);
+      await h.context.sendAgentRunComplete(77, terminal);
+      assert.equal(h.messages.at(-1).data.status, status);
+      h.journal.acknowledge(77, requestId, terminal.seq);
+      const restored = new item.Journal().restore(77, item.compactRunUiSnapshotForPersist(h.journal.get(77)));
+      const response = await item.runDetachedWithReconnect({ payload: { requestId }, probeFirst: true,
+        start: () => assert.fail('terminal Ask must never resume'), probe: async () => ({ runUi: restored }), wait: async () => {} });
+      assert.equal(response.runStatus, status);
+      assert.equal(response.askOutcome, status);
+      assert.equal(response.hadError, false);
+      assert.equal(response.success, false);
+      assert.equal(response.content, content);
+      assert.equal(response.updates.some(event => event.type === 'error'), false, 'semantic blockers are displayed as the model answer');
+      const corrected = [...updates, { type: 'steering_applied', data: {} }];
+      assert.equal(h.context.terminalRunUiStatus(content, corrected), 'completed');
+      assert.equal(h.context.askCompletionSucceededForBadge(content, corrected), true);
+    }
+  });
+
   test(`${item.build}: exact typed table JSON survives terminal delivery, both persistence modes and cold replay`, async () => {
     const rows = Array.from({ length: 85 }, (_, index) => ({ id: index, amount: index % 2 ? -2.5 : 0,
       label: 'Original café ı漢字 "quoted" C:\\owned\\table ' + 'literal '.repeat(12),
@@ -608,10 +660,13 @@ for (const item of builds) {
     assert.equal(h.context.terminalRunUiStatus('Owned task completed.', revised), 'completed');
   });
 
-  test(`${item.build}: context and page-instability recovery are failed terminal runs rather than completed tasks`, () => {
+  test(`${item.build}: alignment, context and instability failures end the current run as failed`, () => {
     const h = backgroundHarness(item);
-    for (const code of ['action_context_unverified', 'page_unstable']) {
-      const failure = { type: 'failure_recovery', data: { stage: 'action_preparation', code,
+    for (const [stage, code] of [
+      ['action_preparation', 'action_context_unverified'], ['action_preparation', 'page_unstable'],
+      ['plan_alignment', 'task_alignment_unverified'], ['plan_alignment', 'task_alignment_rejected'],
+    ]) {
+      const failure = { type: 'failure_recovery', data: { stage, code,
         retryMode: code === 'action_context_unverified' ? 'action_monitoring_relaxed' : 'resume' } };
       assert.equal(h.context.terminalRunUiStatus('The task is incomplete. Choose Retry.', [failure]), 'failed');
       assert.equal(h.context.runUpdatesSucceeded([failure]), false);

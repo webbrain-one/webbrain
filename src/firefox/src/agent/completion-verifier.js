@@ -176,10 +176,17 @@ export async function withCompletionTimeout(fn, parentSignal, timeoutMs) {
   let cancel;
   try {
     if (controller.signal.aborted) throw controller.signal.reason;
-    return await Promise.race([fn(controller.signal), new Promise((_, reject) => {
+    const cancelled = new Promise((_, reject) => {
       cancel = () => reject(controller.signal.reason);
       controller.signal.addEventListener('abort', cancel, { once: true });
-    })]);
+    });
+    // The provider may synchronously stop its parent and never settle. Arm
+    // the race before invoking it, and also honor a stop before that call.
+    const result = Promise.resolve().then(() => {
+      if (controller.signal.aborted) throw controller.signal.reason;
+      return fn(controller.signal);
+    });
+    return await Promise.race([cancelled, result]);
   } finally {
     clearTimeout(timer); parentSignal?.removeEventListener('abort', abort);
     controller.signal.removeEventListener('abort', cancel);

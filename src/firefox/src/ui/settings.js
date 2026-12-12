@@ -97,7 +97,7 @@ const SUBSCRIPTION_GUIDE_PRODUCTS = Object.freeze({
 
 // Version shown in the subtitle. Kept here so it only needs one update per
 // release; the subtitle string itself is translated.
-const EXT_VERSION = '49.4.2';
+const EXT_VERSION = '50.2.0';
 
 const providersContainer = document.getElementById('providers');
 const generalSearchInput = document.getElementById('input-general-search');
@@ -1774,7 +1774,7 @@ decisionProviderInput?.addEventListener('change', () => {
   decisionKeyDrafts.set(previousDecisionProvider, systemOneApiKeyInput.value);
   previousDecisionProvider = decisionProviderInput.value;
   systemOneApiKeyInput.value = decisionKeyDrafts.get(previousDecisionProvider) || '';
-  decisionModelInput.value = previousDecisionProvider === 'webgpu_d1' ? D1_MODEL_ID : previousDecisionProvider === 'typesafe' ? 'jev-1.13.0' : previousDecisionProvider === 'local' ? 'kev-latest' : DEFAULT_DECISION_MODEL;
+  decisionModelInput.value = previousDecisionProvider === 'webgpu_d1' ? D1_MODEL_ID : previousDecisionProvider === 'typesafe' ? 'jev-1.14.0' : previousDecisionProvider === 'local' ? 'kev-latest' : DEFAULT_DECISION_MODEL;
   decisionModels = []; decisionVisionSupported = false;
   document.getElementById('decision-models').replaceChildren();
   document.getElementById('decision-endpoint-field').hidden = previousDecisionProvider !== 'local';

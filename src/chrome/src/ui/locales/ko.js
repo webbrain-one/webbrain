@@ -8,6 +8,17 @@ import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
 
 export default {
+  "sp.guard_supervision.notice": "안전 검사에서 작업을 여러 차례 연속으로 차단하여 WebBrain이 중지되었습니다. 설정의 에이전트 감독 항목에서 검사 횟수를 줄일 수 있습니다. 결과를 검토한 후 다시 시도하세요. 변경 사항은 다음 실행부터 반영되며 사이트 권한은 계속 적용됩니다.",
+  "sp.guard_supervision.settings": "에이전트 감독 설정 열기",
+  "sp.providers.compass_left": "이번 주 잔여량 {pct}%",
+  "sp.decision_backbone.button": "판단 모델 우선 사용 꺼짐",
+  "sp.decision_backbone.button_on": "판단 모델 우선 사용 켜짐",
+  "sp.decision_backbone.unavailable": "현재 설정에서는 브라우저 작업에 판단 모델을 사용할 수 없습니다",
+  "sp.decision_backbone.popover_title": "판단 모델 우선 사용",
+  "sp.decision_backbone.popover_body": "지원되는 브라우저 작업에는 먼저 판단 모델을 사용합니다. 판단이 어려운 작업은 기본 모델이 처리합니다. Compass를 사용하거나 브라우저용 판단 모델을 구성하면 이 기능을 사용할 수 있습니다.",
+  "st.providers.compass_usage": "Compass 주간 사용 한도: {pct}% 남음",
+  "st.providers.compass_resets": "초기화 시각: {time}",
+  "st.providers.compass_signup": "가입하여 사용 한도 늘리기",
   "st.display.action_guards.label": "작업 전 검사 적용",
   "st.display.action_guards.desc": "실행 전에 수신자와 중요한 작업을 확인합니다. 끄면 전송, 재시도, 삭제, 게시 여부를 모델이 결정합니다. 사이트 권한은 계속 적용됩니다. 다음 실행부터 반영됩니다.",
   'st.providers.title': '공급자 이름',
@@ -1254,7 +1265,7 @@ export default {
   'st.providers.compass_plan': 'WebBrain에서 호스팅하는 클라우드 모델입니다. 매주 무료 사용량이 제공되며, 더 많은 사용량은 월 5달러(USD)에 이용할 수 있습니다.',
   'st.providers.compass_plan_details': '요금제 자세히 보기',
   'st.providers.compass_free_credit': '주간 무료 사용 크레딧: {amount}.',
-  "st.providers.webbrain_data_use.body": "‘WebBrain 개선에 참여’가 기본적으로 켜져 있는 동안 선택된 Compass 대화가 보관되어 평가, 개선, 미세 조정 및 학습에 사용될 수 있습니다. 향후 Compass 상호작용을 이러한 사용에서 제외하려면 설정 → 고급에서 끄세요. <u>로컬 모델 및 자체 API 요청은 이 제공업체의 “연구를 위해 쿼리 공유” 옵션을 켜 경우에만 WebBrain이 수집합니다.</u> {privacyLink}. 더 많은 사용량이 필요하면 {subscribeLink}에서 구독하세요. 청구는 {accountLink}에서 관리하세요.",
+  "st.providers.webbrain_data_use.body": "‘WebBrain 개선에 참여’가 기본적으로 켜져 있는 동안 선택된 WebBrain Compass 대화가 보관되어 평가, 개선, 미세 조정 및 학습에 사용될 수 있습니다. 향후 Compass 상호작용을 이러한 사용에서 제외하려면 설정 → 고급에서 끄세요. <u>로컬 모델 및 자체 API 요청은 이 제공업체의 “연구를 위해 쿼리 공유” 옵션을 켜 경우에만 WebBrain이 수집합니다.</u> {privacyLink}. 더 많은 사용량이 필요하면 {subscribeLink}에서 구독하세요. 청구는 {accountLink}에서 관리하세요.",
   'st.providers.share_research.label': "연구를 위해 쿼리 공유",
   'st.providers.share_research.hint': "이 제공업체의 프롬프트와 응답을 사용된 제공업체 및 모델과 함께 평가 및 개선을 위해 WebBrain에 전송합니다. 이미지와 바이너리 첨부파일은 공유 전에 제거되고 텍스트는 잘립니다. 나머지 텍스트는 그대로 전송됩니다.",
   'st.providers.share_research.info': "켜면 이 제공업체와의 프롬프트, 응답, 도구 상호작용이 제공업체 및 모델 이름과 함께 평가 및 개선을 위해 WebBrain에 전송됩니다. 텍스트는 이미지 제거 및 긴 내용 자르기 후 그대로 전송되므로 민감한 개인정보는 공유하지 마세요. 언제든지 꺼서 이후 공유를 중단할 수 있습니다.",

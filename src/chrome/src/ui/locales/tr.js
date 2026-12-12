@@ -8,6 +8,13 @@ import { getApocalypseModeCopy } from './apocalypse-copy.mjs';
 import { getEmergencyBoxCopy } from './emergency-copy.mjs';
 
 export default {
+  "sp.guard_supervision.notice": "Güvenlik denetimleri art arda birkaç işlemi engellediği için WebBrain durdu. Denetim sayısını Ayarlar’daki Ajan gözetimi bölümünden azaltabilirsiniz. Yeniden denemeden önce sonucu inceleyin. Değişiklikler bir sonraki çalıştırmada geçerli olur. Site izinleri geçerliliğini korur.",
+  "sp.guard_supervision.settings": "Ajan gözetimi ayarlarını aç",
+  "sp.decision_backbone.button": "Karar modeline öncelik ver – kapalı",
+  "sp.decision_backbone.button_on": "Karar modeline öncelik ver – açık",
+  "sp.decision_backbone.unavailable": "Geçerli ayarlarla tarayıcı adımları için karar modeli kullanılamıyor",
+  "sp.decision_backbone.popover_title": "Karar modeline öncelik ver",
+  "sp.decision_backbone.popover_body": "Desteklenen tarayıcı adımlarında önce karar modeli kullanılır. Kararın belirsiz olduğu adımları ana model üstlenir. Bu özellik Compass ile veya tarayıcı için bir karar modeli yapılandırıldığında kullanılabilir.",
   "st.display.action_guards.label": "Eylem denetimlerini uygula",
   "st.display.action_guards.desc": "İşlemden önce alıcıyı ve önemli eylemleri denetler. Kapatırsanız gönderme, yeniden deneme, silme ve yayımlama kararını model verir. Site izinleri geçerlidir. Sonraki görevde uygulanır.",
   'st.providers.title': 'Sağlayıcı adı',
@@ -1262,7 +1269,7 @@ export default {
   'st.providers.compass_plan': 'WebBrain’in bulut modeli. Haftalık ücretsiz kullanım sunar; daha fazla kullanım için abonelik aylık 5 ABD dolarıdır.',
   'st.providers.compass_plan_details': 'Plan detayları',
   'st.providers.compass_free_credit': 'Haftalık ücretsiz kullanım kredisi: {amount}.',
-  "st.providers.webbrain_data_use.body": "WebBrain’i İyileştirmeye Yardım Et varsayılan olarak açıkken, seçili Compass konuşmaları değerlendirme, iyileştirme, ince ayar ve eğitim için saklanabilir ve kullanılabilir. Gelecekteki Compass etkileşimlerini bu kullanımların dışında tutmak için Ayarlar → Gelişmiş bölümünden kapatın. <u>WebBrain, yerel model ve kendi API isteklerinizi yalnızca ilgili sağlayıcıda “Araştırma için sorguları paylaş” seçeneğini açtığınızda toplar.</u> {privacyLink}. Daha fazla kullanım için {subscribeLink} adresinden abone olun. Faturalandırmayı {accountLink} adresinden yönetin.",
+  "st.providers.webbrain_data_use.body": "WebBrain’i İyileştirmeye Yardım Et varsayılan olarak açıkken, seçili WebBrain Compass konuşmaları değerlendirme, iyileştirme, ince ayar ve eğitim için saklanabilir ve kullanılabilir. Gelecekteki Compass etkileşimlerini bu kullanımların dışında tutmak için Ayarlar → Gelişmiş bölümünden kapatın. <u>WebBrain, yerel model ve kendi API isteklerinizi yalnızca ilgili sağlayıcıda “Araştırma için sorguları paylaş” seçeneğini açtığınızda toplar.</u> {privacyLink}. Daha fazla kullanım için {subscribeLink} adresinden abone olun. Faturalandırmayı {accountLink} adresinden yönetin.",
   'st.providers.share_research.label': "Araştırma için sorguları paylaş",
   'st.providers.share_research.hint': "Bu sağlayıcının sınırlı istemlerini, yanıtlarını, araç etkileşimlerini ve tanılama izi metaverilerini (adımlar, araç adları, durumlar, hatalar ve süreler) değerlendirme amacıyla WebBrain’e gönderir. Görseller ve ikili ekler kaldırılır; metin kısaltılır.",
   'st.providers.share_research.info': "Açıkken istemleriniz, yanıtlarınız, araç etkileşimleriniz ve başarısız çalıştırmalar dâhil sınırlı tanılama izi metaverileri (araç adları, durumlar, hatalar ve süreler) sağlayıcı ve model adıyla birlikte gönderilir. Ekran görüntüleri ve ikili ekler yüklenmez. Diğer metin kısaltıldıktan sonra olduğu gibi gönderilir; hassas kişisel veri paylaşmamaya dikkat edin. Gelecekteki paylaşımları durdurmak için bunu istediğiniz zaman kapatabilirsiniz.",

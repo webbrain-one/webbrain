@@ -1267,6 +1267,97 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
   background: none;
 }
 
+/* Decision-model backbone switch: a narrow lightning bolt to the left of the
+   "!" permission switch. The bolt is drawn slimmer than the stock Lucide zap
+   (x 5-19, y 2.5-21.5 in its 24px box) so its visual weight matches the neighbouring
+   icons. Outlined when off (the default), filled and accent-colored when on.
+   It only lights up for the managed WebBrain / WebBrain Compass providers, so
+   it is disabled and shows its hover popover otherwise. */
+.decision-backbone-menu { position: relative; }
+
+#btn-decision-backbone {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+#btn-decision-backbone:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+#btn-decision-backbone:active:not(:disabled) { transform: scale(0.95); }
+
+#btn-decision-backbone.is-active {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+#btn-decision-backbone.is-active svg polygon { fill: currentColor; }
+
+#btn-decision-backbone:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+#btn-decision-backbone:focus-visible {
+  outline: 2px solid var(--accent, #6c63ff);
+  outline-offset: 1px;
+}
+
+.decision-backbone-popover {
+  position: absolute;
+  z-index: 40;
+  bottom: calc(100% + 10px);
+  inset-inline-end: 0;
+  display: grid;
+  gap: 6px;
+  width: min(272px, calc(100vw / var(--ui-scale-zoom, 1) - 28px));
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+  pointer-events: none;
+}
+
+.decision-backbone-menu:hover .decision-backbone-popover,
+.decision-backbone-menu:focus-within .decision-backbone-popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.decision-backbone-popover.hidden { display: none; }
+
+.decision-backbone-popover-title {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.decision-backbone-popover-body {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
 .status-dot {
   width: 8px;
   height: 8px;

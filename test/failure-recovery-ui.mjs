@@ -50,6 +50,13 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.equal(await page.locator('.failure-recovery-message').textContent(), 'Failed while checking permission to publish. Your draft is still ready.');
       assert.match(await page.locator('.failure-recovery-note').textContent(), /skips the publication audit once/);
       assert.deepEqual(await page.locator('.failure-recovery-action').allTextContents(), ['Give up', 'Retry']);
+      const billing = await page.evaluate(() => {
+        const card = createFailureRecoveryCard({ recoveryId: 'billing', retryMode: null,
+          message: 'Check your billing.', diagnostics: 'insufficient_quota' });
+        return { actions: card.querySelectorAll('button').length, details: card.querySelector('details')?.textContent };
+      });
+      assert.equal(billing.actions, 0);
+      assert.match(billing.details, /insufficient_quota/);
       assert.equal(await page.locator('.failure-recovery-card img').count(), 0);
       assert.equal(await page.evaluate(() => calls.length), 0);
       await page.locator('[data-recovery-choice="retry"]').click();
@@ -373,6 +380,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
   test(`${build}: retry preflight failure clears its busy state without granting or starting recovery`, async () => {
     const context = vm.createContext({
       isStandaloneWindow: false, autoModeSelection: false, isProcessing: false, currentTabId: 7, renderedTabId: 7, agentMode: 'act',
+      ensureSafariRunConsent: async () => true,
       localRunRequestIds: new Map(), cancelledRunRecoveryRequestIds: new Set(),
       conversationClearFollowerCancellationRequestIds: new Set(), currentAssistantEl: null,
       rejectSelectionScopedMode: () => false, createRunRequestId: () => 'retry-preflight',

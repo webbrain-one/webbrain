@@ -16384,7 +16384,7 @@ const ADAPTERS = [
     matches: (url) => /^https?:\/\/(www\.)?bsky\.app\//.test(url),
     notes: `
 - The composer opens from "Compose new post" (also the "New Post" button on wider layouts) and renders as a dialog over the current feed; the URL does not change while it is open.
-- The post body is a contenteditable rich-text editor, not a textarea. Use set_field / type_ax against the composer textbox ref rather than clicking into it by coordinates. Re-read it after filling and verify the complete text, mentions, link card, media, language, and account before publishing.
+- The post body is a rich-text editor. In Vision mode, use type_text directly when WebBrain reports that the editor in the composer is focused. With a textbox ref, use set_field or type_ax. Re-read it after filling and verify the complete text, mentions, link card, media, language, and account before publishing.
 - Images attach through a hidden <input type=file> behind "Add media to post" / "Add images". Do NOT click that control to open an OS file dialog — call upload_file with the file input's selector and the downloadId or absolute path, which attaches the file without any dialog. Alt text is a separate per-image control; add it only when requested.
 - For public video downloads, call an enabled \`download_public_media\` skill first with the exact /profile/<handle-or-DID>/post/<id> permalink; on a feed/profile, inspect the visible target and its post link first. FreeSkillz assembles HLS into one MP4 with audio on its server. Use \`download_social_media\` only if the skill is unavailable or actually fails.
 - Bluesky enforces a 300-character graphene limit and shows a live counter; a post over the limit leaves "Post" disabled rather than reporting an error.
@@ -17661,6 +17661,8 @@ const ADAPTERS = [
 - @mentions trigger an autocomplete dropdown — type @ + a few letters, pick from the list. Pinging the wrong person is a real social cost; verify the suggestion before submit.
 - Slash commands (/, then command name); per-server bots add their own. The command list popup appears as you type /.
 - Message input is a contenteditable div (rich text). Use set_field or click + type_text. Enter sends by default; Shift+Enter inserts a newline.
+- Forum channels (e.g. showcase/help channels showing a "New Post" button and post cards) open a split-pane post composer with a separate "Post Title" textarea, message body editor, tags, and "Post" button — \`chat_observe\` returns \`chat_root_unverified\` on forum views, so click and type into the title/body fields directly instead of calling \`chat_observe\`.
+- When composing a post or message that references external URLs, read those URLs with \`fetch_url\` or \`research_url\` rather than \`navigate\` on the Discord tab, which discards unsaved drafts.
 - Threads (replies branching from a message) live inside channels; opening one reveals a side pane.
 - Reactions appear on hover for each message; the smiley + button on hover opens the emoji picker. Reveal-on-hover affordances — use \`hover\` if the model can't see the buttons.
 - 2FA, security tokens, payment / Nitro flows should be surfaced to the user — high-stakes.`,

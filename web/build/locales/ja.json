@@ -176,6 +176,7 @@
   "features.label": "機能",
   "features.show_more": "さらに機能を表示",
   "features.show_less": "表示を減らす",
+  "features.workspace_note_html": "Google ドキュメント、スプレッドシート、スライド、フォーム、ドライブをお使いですか？ <a href=\"/docs/google-workspace/\">WebBrain で Google Workspace を操作する方法を見る →</a>",
   "features.title": "ブラウザ AI に必要なものすべて",
   "features.subtitle": "ブラウザのサイドパネルに常駐し、あらゆる Web ページを理解する、フル機能の AI エージェント。",
   "apocalypse.label": "アポカリプスモード",

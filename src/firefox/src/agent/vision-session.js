@@ -71,6 +71,7 @@ export class VisionSession {
     this.patchChainLength = 0;
     this.seenPixels = null;
     this.forceKeyframe = false;
+    this.captureGeneration = {};
     // The last screen update (or a re-check capture) failed: what the model
     // last saw may no longer be the screen, until the next frame, patch or
     // "no visible change" (vision-runtime.js gates points and typing on it).
@@ -89,6 +90,7 @@ export class VisionSession {
     // action repeated on an unchanged screen from the same action after the
     // screen moved on.
     this.screenVersion = 0;
+    this.significantScreenVersion = 0;
     // The same for clicks, without the changes the page makes on its own: a
     // video or animation that went on changing while nothing acted on the
     // page (an update after a batch that only looked, such as
@@ -130,6 +132,7 @@ export class VisionSession {
     this.updateSeq += 1;
     if (!unchanged || !this.keyframe) {
       this.screenVersion += 1;
+      if (!unchanged) this.significantScreenVersion += 1;
       this._noteChange(this._keyframeChange({ imageWidth, imageHeight, cssWidth, cssHeight, meta }, pixels), lookedOnly);
     } else {
       this.lastChange = [];
@@ -175,6 +178,7 @@ export class VisionSession {
    * tools are refused until the next keyframe.
    */
   retireKeyframe() {
+    this.captureGeneration = {};
     for (const [id, image] of this.images) this.retired.set(id, { epoch: image.epoch, replacedBy: null });
     this.images = new Map();
     this.keyframe = null;
@@ -183,18 +187,21 @@ export class VisionSession {
     this.patchChainLength = 0;
     this.pendingZooms = [];
     this.forceKeyframe = true;
+    this.latestDecisionFrame = null;
+    this.latestViewportDecisionFrame = null;
   }
 
   /**
    * Record patches (keyframe px regions) the model is about to receive.
    * `lookedOnly`: the update follows a batch that did not act on the page.
    */
-  registerPatches(regions = [], pixels = null, { lookedOnly = false } = {}) {
+  registerPatches(regions = [], pixels = null, { lookedOnly = false, changedRatio = 1 } = {}) {
     if (!this.keyframe) throw new Error('A keyframe is required before patches.');
     this.updateSeq += 1;
     this.observationFailed = false;
     if (regions.length) {
       this.screenVersion += 1;
+      if (!Number.isFinite(changedRatio) || changedRatio >= 0.03) this.significantScreenVersion += 1;
       this._noteChange(regions.map(region => ({ x: region.x, y: region.y, width: region.width, height: region.height })), lookedOnly);
     }
     const seq = this.updateSeq;

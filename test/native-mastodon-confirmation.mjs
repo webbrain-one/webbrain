@@ -163,6 +163,33 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         } finally { await f.tab.close(); }
       });
 
+      await t.test('a self-hosted home binds the final confirmation only to its own simple native form', async () => {
+        const f = await fixture({ shell: 'form' });
+        const probe = selector => f.probe(selector, fixtureControlEffectReading, { __wbNativeResourceAdapter: '' });
+        try {
+          await f.tab.evaluate(() => {
+            const script = document.querySelector('#initial-state'), state = JSON.parse(script.textContent);
+            state.meta.domain = 'different.example';
+            script.textContent = JSON.stringify(state);
+          });
+          assert.notEqual((await probe('#more-200'))?.actionResource?.nativeAdapter, 'mastodon');
+          await f.tab.evaluate(() => {
+            const script = document.querySelector('#initial-state'), state = JSON.parse(script.textContent);
+            state.meta.domain = location.host;
+            script.textContent = JSON.stringify(state);
+          });
+          const more = await probe('#more-200');
+          assert.equal(more.actionResource?.nativeAdapter, 'mastodon');
+          f.adopt(more); await f.click('#more-200');
+          const item = await probe('#menu-delete');
+          f.adopt(item); await f.click('#menu-delete');
+          assert.equal((await probe('#confirm')).nativeDeletionConfirmation, true);
+          await f.tab.locator('#confirm').evaluate(el => el.form.setAttribute('action', '/other-submit'));
+          assert.notEqual((await probe('#confirm')).nativeDeletionConfirmation, true);
+          assert.deepEqual(await f.deletes(), []);
+        } finally { await f.tab.close(); }
+      });
+
       for (const layout of ['narrow', 'wide']) await t.test(`${layout} window: the page made inert behind the confirmation still holds the post`, async () => {
         const f = await fixture({ layout });
         try {

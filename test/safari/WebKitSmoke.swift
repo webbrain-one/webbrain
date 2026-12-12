@@ -93,6 +93,9 @@ private struct WebKitSmoke {
     @available(macOS 15.4, *)
     @MainActor
     private static func run() async throws {
+        // Standalone WebKit needs Safari's scheme registered before it can load the same UI.
+        let extensionScheme = "safari-web-extension"
+        WKWebExtension.MatchPattern.registerCustomURLScheme(extensionScheme)
         let resources = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         let ext = try await WKWebExtension(resourceBaseURL: resources)
         guard ext.hasBackgroundContent, ext.hasInjectedContent, ext.errors.isEmpty else {
@@ -114,8 +117,7 @@ private struct WebKitSmoke {
         defer { withExtendedLifetime(window) {} }
 
         let context = WKWebExtensionContext(for: ext)
-        // The generic WebKit host defaults to webkit-extension:. Exercise the same UI as Safari.
-        context.baseURL = URL(string: "safari-web-extension://\(UUID().uuidString)/")!
+        context.baseURL = URL(string: "\(extensionScheme)://\(UUID().uuidString)/")!
         context.hasAccessToPrivateData = true
         for permission in ext.requestedPermissions {
             context.setPermissionStatus(.grantedExplicitly, for: permission)

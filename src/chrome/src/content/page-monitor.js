@@ -213,7 +213,7 @@
           || (proof.focusRequired !== false && deepActiveElement() !== op.preparedBinding.target)) continue;
       const before = proof.binding, keyboard = !before.relaxed && keyboardBoundField(op);
       const footprint = before.relaxed
-        ? relaxedTargetBinding(before.target, before.grantToken) : actionFootprint(before.target, before.readonlyPreparation, { keyboard });
+        ? relaxedTargetBinding(before.target, before.grantToken) : actionFootprint(before.target, before.readonlyPreparation, { keyboard, fieldEdge: op.preparedBinding.fieldEdgeOnly });
       // A keyboard-bound proof keeps its original hit (see keyboardBoundField).
       const after = footprint && keyboard ? { ...footprint, hit: before.hit } : footprint;
       if (!after) continue;
@@ -758,7 +758,7 @@
     if (op.preparedBinding?.model !== true || op.preparedBinding.relaxed || op.allowPassiveRebase !== true
         || op.modelBindingInvalid || op.layoutInvalidated || authorityChanged(op)) return;
     const before = preparedBindingFor(op.preparedBinding), keyboard = keyboardBoundField(op);
-    const after = actionFootprint(op.preparedBinding.target, op.preparedBinding.readonlyPreparation, { keyboard });
+    const after = actionFootprint(op.preparedBinding.target, op.preparedBinding.readonlyPreparation, { keyboard, fieldEdge: op.preparedBinding.fieldEdgeOnly });
     if (keyboard ? sameKeyboardBinding(before, after, true) : samePreparationSemantics(before, after) && before.hit === after.hit) {
       rebaseOwnedGeometry(op.preparedBinding, keyboard ? { ...after, hit: before.hit } : after,
         phase.kind === 'selector-scroll' && (phase.scrollX !== window.scrollX || phase.scrollY !== window.scrollY));
@@ -1269,8 +1269,12 @@
       const publishers = [...owner.querySelectorAll('[data-testid="tweetButtonInline"]')];
       if (!editors.length || !publishers.length) continue;
       const editor = editors[0], publisher = publishers[0];
-      if (editors.length !== 1 || publishers.length !== 1 || !editor.isContentEditable
-          || editor.getAttribute('role') !== 'textbox' || editor.getAttribute('data-testid') !== 'tweetTextarea_0'
+      const role = editor.getAttribute('role');
+      const writableTextbox = editor instanceof HTMLTextAreaElement
+        ? !editor.matches(':disabled') && !editor.readOnly && (!role || role === 'textbox')
+        : editor.isContentEditable && role === 'textbox';
+      if (editors.length !== 1 || publishers.length !== 1 || !writableTextbox
+          || editor.getAttribute('data-testid') !== 'tweetTextarea_0'
           || publisher.tagName !== 'BUTTON' || publisher.type !== 'button' || publisher.form
           || !rendered(editor) || !rendered(publisher)) return null;
       const accountLinks = [...owner.querySelectorAll('a[href]')].filter(link => accountKey(link));
@@ -1470,7 +1474,7 @@
   // `keyboard` leaves out which node is on top at the target's centre; only
   // keyboard input to the focused field is checked against such a footprint
   // (see keyboardBoundField).
-  function actionFootprint(target, readonlyPreparation = null, { keyboard = false } = {}) {
+  function actionFootprint(target, readonlyPreparation = null, { keyboard = false, fieldEdge = false } = {}) {
     if (readonlyPreparation && !readonlyPreparationMatches(readonlyPreparation, target)) return null;
     const structuralFile = target instanceof Element && target.tagName === 'INPUT' && target.type === 'file';
     if (!(target instanceof Element) || target.ownerDocument !== document || !target.isConnected
@@ -1787,7 +1791,23 @@
       for (const heading of headings) if (!addNode(heading, { text: true })) return null;
     }
     const rect = structuralFile ? null : target.getBoundingClientRect();
-    const rawHit = structuralFile || keyboard ? null : deepElementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    let rawHit = structuralFile || keyboard ? null : deepElementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    // A floating frame can cover the centre of a labelled field and leave
+    // one end exposed. Only a ref-bound text fill may use that visible end.
+    let fieldEdgeOnly = false;
+    if (fieldEdge && rawHit instanceof HTMLIFrameElement && target instanceof HTMLInputElement && target.type === 'text'
+        && textEntryField(target) && target.labels?.length === 1 && visible(target.labels[0]) && rect.width >= 40 && rect.height >= 16
+        && ![...document.querySelectorAll('dialog[open],[aria-modal="true"],[role="dialog"],[role="alertdialog"]')]
+          .some(dialog => visible(dialog) && !dialog.contains(target))) {
+      const cy = rect.top + rect.height / 2;
+      for (const x of [rect.left + 12, rect.right - 12]) {
+        if ([x - 4, x, x + 4].every(px => deepElementFromPoint(px, cy) === target)) {
+          rawHit = target;
+          fieldEdgeOnly = true;
+          break;
+        }
+      }
+    }
     if (!structuralFile && !keyboard && (!rawHit || !(target === rawHit || target.contains(rawHit) || (action.contains(target) && action.contains(rawHit))))) return null;
     const hit = structuralFile || keyboard ? null : modelHit(target, action, rawHit);
     // Whether the target was an editable host when certified; a later
@@ -1795,6 +1815,7 @@
     const editable = target.isContentEditable === true || /^(INPUT|TEXTAREA)$/.test(target.tagName);
     return { model: true, structuralFile, target, scope: owner || form || action, ancestors, nodes, hit, editable,
       dialogIdentities,
+      ...(fieldEdgeOnly ? { fieldEdgeOnly: true } : {}),
       visualImages,
       ...(fileWidget ? { fileWidget } : {}),
       ...(inlinePostOwner ? { observedAccountLinks: inlinePostOwner.accountLinks } : {}),
@@ -1810,9 +1831,9 @@
   function operationBinding(op, target = op?.preparedBinding?.target) {
     if (op?.preparedBinding?.relaxed) return relaxedTargetBinding(target, op.preparedBinding.grantToken);
     return op?.preparedBinding?.model === true ? actionFootprint(target, op.preparedBinding.readonlyPreparation,
-      { keyboard: target === op.preparedBinding.target && keyboardBoundField(op) }) : preparedBinding(target);
+      { keyboard: target === op.preparedBinding.target && keyboardBoundField(op), fieldEdge: op.preparedBinding.fieldEdgeOnly }) : preparedBinding(target);
   }
-  function inputContinuationValue(item, target) {
+  function inputContinuationValue(item, target, reflectedText = false) {
     if (item.node !== target) return item.value;
     const value = JSON.parse(item.value);
     if (value[11]) {
@@ -1821,13 +1842,14 @@
       // field. Names, default values, disabled/read-only state and recipients
       // remain part of the immutable context.
       for (const index of [1, 3, 4, 8, 9]) state[index] = null;
+      if (reflectedText && state[0] === value[12]) state[0] = null;
       value[11] = JSON.stringify(state);
     }
     value[12] = null;
     if (target.isContentEditable) { value[9] = null; value[13] = null; }
     return JSON.stringify(value);
   }
-  function inputContinuationBindingMatches(op, after) {
+  function inputContinuationBindingMatches(op, after, reflectedText = false) {
     const before = preparedBindingFor(op?.preparedBinding);
     if (before?.relaxed) return op?.dispatched && op.kind === 'input'
       && sameRelaxedBinding(before, after, true);
@@ -1838,7 +1860,7 @@
         const current = after[key][index];
         return item.node === current.node
           && item.clickHandler === current.clickHandler
-          && (key === 'nodes' ? inputContinuationValue(item, before.target) === inputContinuationValue(current, before.target) : item.value === current.value)
+          && (key === 'nodes' ? inputContinuationValue(item, before.target, reflectedText) === inputContinuationValue(current, before.target, reflectedText) : item.value === current.value)
           && (!item.files || (item.files.length === current.files?.length && item.files.every((file, fileIndex) => file === current.files[fileIndex])));
       }));
   }
@@ -1855,8 +1877,7 @@
     if (!op?.batchId || !modelSnapshotLive(snapshot) || snapshot.runToken !== runToken
         || op.batchId !== owner.batchId || op.modelBindingInvalid || op.preparedBinding?.relaxed || authorityChanged(op)
         || typeof params.batchInputText !== 'string') return false;
-    const current = operationBinding(op);
-    if (!inputContinuationBindingMatches(op, current)) return false;
+    if (op.preparedBinding?.model !== true) return false;
     const target = op.preparedBinding.target;
     // A password field is a text field here too: its typed value is checked
     // in this realm and never leaves it, so a login's username, password and
@@ -1864,9 +1885,17 @@
     if (target.tagName !== 'TEXTAREA' && !(target.tagName === 'INPUT'
         && !['file', 'hidden', 'checkbox', 'radio', 'button', 'submit', 'reset', 'image'].includes(target.type))) return false;
     const originalField = preparedBindingFor(op.preparedBinding).nodes.find(item => item.node === target);
-    const originalValue = originalField && JSON.parse(originalField.value)[12];
+    if (!originalField) return false;
+    const fieldState = JSON.parse(originalField.value);
+    const originalValue = fieldState[12];
     const expectedValue = params.batchInputClear === true ? params.batchInputText : originalValue + params.batchInputText;
-    if (typeof originalValue !== 'string' || target.value !== expectedValue
+    if (typeof originalValue !== 'string' || target.value !== expectedValue) return false;
+    // Some controlled text fields mirror the typed value into their value
+    // attribute. Seal that exact reflection only after verified readback.
+    const reflectedText = target.tagName === 'INPUT' && target.type === 'text'
+      && fieldState[11] && JSON.parse(fieldState[11])[0] === originalValue && target.getAttribute('value') === expectedValue;
+    const current = operationBinding(op);
+    if (!inputContinuationBindingMatches(op, current, reflectedText)
         || (op.batchFinalBinding && !samePreparedBinding(op.batchFinalBinding, current))) return false;
     // Carry only this verified input's own value into the original certificates.
     // Names, recipients, form identity, other controls and node identity stay
@@ -1886,6 +1915,7 @@
         const value = JSON.parse(item.value);
         if (!value[11] || !changedState) return item;
         const state = JSON.parse(value[11]);
+        if (reflectedText && state[0] === originalValue && value[12] === originalValue) state[0] = expectedValue;
         for (const index of [1, 3, 4, 8, 9]) state[index] = changedState[index];
         value[11] = JSON.stringify(state);
         value[12] = changedValue[12];
@@ -2113,6 +2143,8 @@
       return { binding: original, relaxed: true, certificationFailure: snapshot.captureFailures.get(target) || undefined };
     }
     if (before?.readonlyPreparation && params.tool !== 'click_ax') return {};
+    if (before?.fieldEdgeOnly && (params.tool !== 'set_field' || !params.ref_id || params.submit === true))
+      return { reason: 'target_uncovered', certificationFailure: 'target_uncovered' };
     if (before?.keyboardOnly) {
       // Only keyboard input to the still focused field may use it.
       if (!keyboardInputTools.has(params.tool)) return { reason: 'target_uncovered', certificationFailure: 'target_uncovered' };
@@ -2123,7 +2155,7 @@
       return { binding: before };
     }
     if (before) {
-      const reason = modelDecisionPredicate(before, actionFootprint(target, before.readonlyPreparation));
+      const reason = modelDecisionPredicate(before, actionFootprint(target, before.readonlyPreparation, { fieldEdge: before.fieldEdgeOnly }));
       return reason ? { reason } : { binding: before };
     }
     const current = modelCandidateIdentity(target);
@@ -2170,6 +2202,9 @@
       ? window.__wb_native_chat_read_target?.(params.nativeChatOwner) : null;
     const priorityTarget = readonlyPreparation?.target || nativeReadTarget?.target || (params.actionTarget && typeof params.actionTarget === 'object'
       ? modelTarget(params.actionTarget) : null);
+    const activeFocusCandidate = deepActiveElement();
+    const activeEditor = activeFocusCandidate instanceof Element && !ignored(activeFocusCandidate) && textEntryField(activeFocusCandidate)
+      ? activeFocusCandidate : null;
     const uploadTargets = new Map();
     for (const selector of Array.isArray(params.uploadTargets) ? params.uploadTargets.slice(0, 8) : []) {
       if (typeof selector !== 'string' || !selector || selector.length > 4096) continue;
@@ -2235,6 +2270,33 @@
             if (!targetTree?.error && typeof targetTree?.pageContent === 'string') {
               const targetPrefix = '\n[CURRENT EXACT ACTION TARGET]\n';
               page.pageContent += targetPrefix + boundedTreeText(targetTree, 1000, page.pageContent.length + targetPrefix.length);
+            }
+          }
+        }
+        // Deep split-pane SPAs (e.g. Discord forum drawers) can exhaust the 6k
+        // prefix on navigation rails before reaching the active text editor.
+        // Observe the focused editor's semantic owner scope so selectorless
+        // type_text/press_keys remain bound and certified across passive churn.
+        const focusInsideActiveDialog = !dialogRoots.length || dialogRoots.some(dialog => dialog.contains(activeEditor));
+        if (activeEditor && activeEditor !== priorityTarget && focusInsideActiveDialog) {
+          const editorRef = window.__wb_ax_ref?.(activeEditor);
+          const editorFootprint = actionFootprint(activeEditor, null) || actionFootprint(activeEditor, null, { keyboard: true });
+          const scope = editorFootprint?.scope || activeEditor.closest(entityOwnerSelector) || activeEditor;
+          const scopeRef = window.__wb_ax_ref?.(scope);
+          const isObserved = ref => !!ref && observedRefs.some(record => record.ref === ref && record.end <= page.pageContent.length);
+          if (editorRef && (!isObserved(editorRef) || (scopeRef && !isObserved(scopeRef)))) {
+            const scopedLimit = scope === activeEditor ? 2000 : 2500;
+            const scoped = scopeRef ? window.__generateAccessibilityTree('visible', 15, scopedLimit, scopeRef) : null;
+            if (scoped && !scoped.error && typeof scoped.pageContent === 'string') {
+              const prefix = '\n\n[CURRENT FOCUSED ACTION CONTEXT]\n';
+              page.pageContent += prefix + boundedTreeText(scoped, scopedLimit, page.pageContent.length + prefix.length);
+              if (scope !== activeEditor && !isObserved(editorRef)) {
+                const targetTree = window.__generateAccessibilityTree('visible', 15, 1000, editorRef);
+                if (!targetTree?.error && typeof targetTree?.pageContent === 'string') {
+                  const targetPrefix = '\n[CURRENT FOCUSED ACTION TARGET]\n';
+                  page.pageContent += targetPrefix + boundedTreeText(targetTree, 1000, page.pageContent.length + targetPrefix.length);
+                }
+              }
             }
           }
         }
@@ -2400,7 +2462,7 @@
         if (binding) relaxedTargets.set(node, binding);
       }
       const limitReached = targets.size >= MODEL_TARGET_LIMIT;
-      let footprint = !limitReached ? actionFootprint(node, node === readonlyPreparation?.target ? readonlyPreparation : null) : null;
+      let footprint = !limitReached ? actionFootprint(node, node === readonlyPreparation?.target ? readonlyPreparation : null, { fieldEdge: true }) : null;
       // The focused text field may be covered at its centre by something that
       // does not take focus, such as the formatting bubble X draws where its
       // editor was clicked. It stays certified for keyboard input only.
@@ -2420,6 +2482,7 @@
     // and seeds its original identity before a large page consumes the budget.
     // The rejected previous model call never receives this fresh certificate.
     if (priorityTarget) captureTarget(priorityTarget);
+    if (activeEditor && activeEditor !== priorityTarget) captureTarget(activeEditor);
     // A successful file inventory belongs to a later decision. Re-resolve its
     // bounded exact selectors in this same current observation, before a deep
     // document can exhaust the general scan; discovery never dispatches files.
@@ -2447,7 +2510,20 @@
       return { ready: false, runToken, documentToken, reason: 'context_changed' };
     }
     const focusTarget = deepActiveElement();
-    const focusedTargetAvailable = targets.has(focusTarget);
+    const focusedBinding = targets.get(focusTarget);
+    const focusedTargetAvailable = !!focusedBinding;
+    let focusedEditor;
+    if (params.includeFocusedEditor === true && focusedTargetAvailable && textEntryField(focusTarget)
+        && (focusTarget.matches('input,textarea') || !focusTarget.parentElement?.isContentEditable)
+        && focusTarget.contains(focusedBinding.hit)) {
+      // Only describe an editor the screenshot can show. A keyboard-only
+      // certificate may still type safely beneath an overlay, but supplies no visual cue.
+      const rect = focusTarget.getBoundingClientRect();
+      const viewport = window.visualViewport;
+      const x = (rect.left + rect.width / 2 - (viewport?.offsetLeft || 0)) / (viewport?.width || innerWidth);
+      const y = (rect.top + rect.height / 2 - (viewport?.offsetTop || 0)) / (viewport?.height || innerHeight);
+      if (x >= 0 && x <= 1 && y >= 0 && y <= 1) focusedEditor = { xPercent: Math.round(100 * x), yPercent: Math.round(100 * y) };
+    }
     // Metadata-only tests/integration use an existing AX lookup without a new
     // tree. Record those refs lazily only when they resolve to an original node.
     modelSnapshots.set(snapshotToken, { runToken, until: Date.now() + MODEL_SNAPSHOT_MS, targets, uncertified, refs,
@@ -2455,7 +2531,19 @@
       hasRefs: !!page || !!window.__wbElementMap, focusTarget, userAt: lastUserAt, interventionRevision });
     for (const [key, snapshot] of modelSnapshots) if (!modelSnapshotLive(snapshot)) modelSnapshots.delete(key);
     while (modelSnapshots.size > 2) modelSnapshots.delete(modelSnapshots.keys().next().value);
+    if (page && params.includeAxBindings === true) {
+      // Only complete formatter-issued refs with original footprints may repair a proposal.
+      // These belong to this AX observation, never to the opaque snapshot certificate.
+      const certifiedAxRefs = [...new Set(observedRefs.filter(({ ref, end }) =>
+        end <= page.pageContent.length && targets.has(refs.get(ref))).map(({ ref }) => ref))];
+      const editableRefs = certifiedAxRefs.filter(ref => textEntryField(refs.get(ref)));
+      const onlyInput = editableRefs.length === 1 && refs.get(editableRefs[0]);
+      const fieldRef = onlyInput?.tagName === 'INPUT' && ['text', 'email', 'tel', 'date'].includes(onlyInput.type)
+        && !onlyInput.autocomplete && !onlyInput.form?.querySelector('input[type="password"]') ? editableRefs[0] : null;
+      page.axBindings = { certifiedAxRefs, fieldRef };
+    }
     return { ready: true, runToken, documentToken, snapshotToken, targetCount: targets.size, focusedTargetAvailable,
+      ...(focusedEditor ? { focusedEditor } : {}),
       monitoringRelaxed: !!relaxedGrantToken && currentRelaxedGrant(relaxedGrantToken),
       ...(priorityTarget && captureFailures.has(priorityTarget) ? { certificationFailure: captureFailures.get(priorityTarget) } : {}),
       ...(params.observationRef ? { observationScopeCaptured } : {}),
@@ -3257,6 +3345,9 @@
     if (source === 'user') interventionRevision++;
     if (source !== 'page' && source !== 'agent') uncertainRevision++;
     revision++; publishRevision();
+    // Once a user change is queued, unrelated page churn must not keep
+    // postponing its delivery to the background and the next observation.
+    if (pendingDOM?.source === 'user' && source !== 'user') return;
     clearTimeout(domTimer);
     // Coalescing keeps the strongest attribution in this window. A later
     // passive batch must not relabel an earlier user or unknown change.
@@ -3883,9 +3974,10 @@
         return !keyboardDecisionPredicate(op.preparedBinding, operationBinding(op, target));
       }
       if (focusPressed) return false;
-      return !modelDecisionPredicate(op.preparedBinding, actionFootprint(target, op.preparedBinding.readonlyPreparation));
+      return !modelDecisionPredicate(op.preparedBinding, operationBinding(op, target));
     });
     prepare({ selector: params.selector, ref_id: params.ref_id, x: params.x, y: params.y,
+      ...(action === 'set_field' && params.submit === true ? { submit: true } : {}),
       ...(action === 'scroll' ? { direction: params.direction, alsoWindow: params.alsoWindow } : {}),
       textMatch: action === 'click' ? params.text : undefined, tool: bindingTool, operationId, runToken,
       ...(params.expectedModelSnapshot !== undefined || approved?.expectedModelSnapshot !== undefined
@@ -4000,7 +4092,7 @@
       flushPendingMutations(op); sampleFormControls(target);
       const keyboard = !before.relaxed && keyboardBoundField(op);
       const after = before.relaxed ? relaxedTargetBinding(target, before.grantToken)
-        : actionFootprint(target, before.readonlyPreparation, { keyboard });
+        : actionFootprint(target, before.readonlyPreparation, { keyboard, fieldEdge: op.preparedBinding.fieldEdgeOnly });
       const changedAuthority = !active || runToken !== preparedRun || lastUserAt !== preparedUserAt
         || (before.relaxed ? !currentRelaxedGrant(before.grantToken) : interventionRevision !== preparedIntervention || interventionUnreported);
       const changedFocus = kind === 'focus' && deepActiveElement() !== target;

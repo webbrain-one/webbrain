@@ -63,6 +63,19 @@ for (const build of ['chrome', 'firefox']) {
     }
   });
 
+  test(`${build}: after a completed Ask task only an acknowledgment can finish a short reply locally`, async () => {
+    const f = fixture(decide);
+    f.agent.conversations.get(f.tab).push({ role: 'assistant', tool_calls: [{ id: 'done1', function: { name: 'done' } }] },
+      { role: 'tool', tool_call_id: 'done1', content: JSON.stringify({ done: true, outcome: 'success' }) });
+    f.agent._semanticDecision = async (_tab, kind, { request }, options) => {
+      assert.equal(kind, 'user_turn_kind');
+      assert.equal(options.mainModel, false);
+      return { choice: request === 'Thanks!' ? 'acknowledge' : 'continue' };
+    };
+    assert.equal((await f.mark('Thanks!', 'ask')).webbrainTurnKind, 'acknowledge');
+    assert.equal((await f.mark('Continue', 'ask')).webbrainTurnKind, 'request');
+  });
+
   test(`${build}: keeping the earlier task needs a sure answer`, async () => {
     // An answer without a quotation from the turn, or outside the choices, is no answer.
     for (const answer of [{ choice: 'continue', evidence: '' }, { choice: 'continue', evidence: 'the user said go' },

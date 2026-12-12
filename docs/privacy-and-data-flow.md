@@ -110,20 +110,9 @@ requests.
 
 ### Decision models and completion verification
 
-Settings → Models → Decision has three decision-model modes. **Auto** (the
-default) sends nothing anywhere new: it uses D1 on the device once D1 is
-downloaded (with its explicit consent, in Settings → Models → Decision or from
-the Chrome install guide), for completion and scheduled checks only, whatever the
-conversation provider. While Compass is the conversation provider, Compass's
-managed Cloud decision route answers semantic decisions as before, and
-completion checks too until D1 is downloaded. With neither, no decision model
-is used. A downloaded chat or vision model never enables decisions.
-**Off** uses none, Compass's included.
-**On** selects OpenRouter, TypeSafe, a local/custom System One endpoint, D1 or
-the in-browser chat model; completion verification, watch checks, scheduled
-completion checks, classifications and browser decisions share that selection,
-each with its own switch (on unless turned off), while semantic decisions
-always use the selected provider.
+Settings → Models → Decision has three modes. **Auto** is the default. With Compass as the conversation provider, its managed endpoint handles browser decisions, classifications, semantic decisions and completion verification. Where a supported downloaded Compass VLD model or consented D1 is ready, the on-device model handles completion verification and scheduled checks. With a different conversation provider, Auto uses those local checks when available.
+
+**Off** disables decision models. **On** selects the configured provider. Completion verification, watch checks, scheduled completion checks, classifications and browser decisions each have a switch. Semantic decisions use the selected provider.
 Existing TypeSafe credentials, opted-in features and scheduler thresholds are
 retained: a profile saved before modes with System One enabled reads as On with
 its previous switches. With Compass active, On still uses Compass's managed
@@ -133,7 +122,7 @@ Each turn the user sends from the side panel also
 asks the configured decision model one `run_mode` question: the text of that
 message, the previous turn's mode and the user's earlier task in the
 conversation. The same request asks `plan_need` (whether an action turn needs
-a written plan) about the same data, so it sends nothing more. No page text,
+a written plan) and `research_intent` (whether it needs one or several sources). No page text,
 title, address or screenshot is included, and the
 question is asked only when a message is sent, never while it is typed. Without
 a decision model the turn starts in Ask; only when the active model asks to
@@ -234,7 +223,7 @@ Reset returns to Auto, deletes keys and resets those scheduler thresholds to 70%
 
 The scheduler sends bounded textual task and allowlisted tool observations to the
 selected endpoint, plus a bounded real previous observation for watches. Legacy
-TypeSafe uses `https://api.typesafe.ai/v1/systemone`, model `jev-1.13.0`. Scheduler
+TypeSafe uses `https://api.typesafe.ai/v1/systemone`, default model `jev-1.14.0` (with `jev-latest` and older `jev-1.13.0` also supported). Scheduler
 sidecar state excludes agent success summaries, full history, screenshots, audio,
 attachments, raw request bodies and credential fields. Text is redacted and wrapped
 as untrusted data. Actions invalidate earlier observations. Missing evidence skips
@@ -914,24 +903,11 @@ data-flow patterns are otherwise the same, except:
 
 ### Experimental browser decisions and classifications
 
-The two additional decision switches are independent opt-ins. Existing enabled keys
-or scheduler settings do not enable them. Fast classification sends bounded
-request context; fast browser decisions send the task, up to 24 structured AX
-controls, observed options and bounded prepared field values. These may include
-ordinary personal text explicitly supplied for a form. Credential-related tasks
-and pages containing credential, payment, OTP or file controls are excluded from
-the fast path as a whole. Redaction remains best effort. Initial and automatic
-browser screenshots do not disable the AX-only path, but their pixels are never
-sent to the fast decision model. A current user attachment, explicit screenshot-tool result or unknown
-non-text input keeps that decision on the active chat provider. That provider also
-prepares free text and gives the final answer; the fast decision path receives neither screenshots nor
-full conversation history for browser decisions. Separate requests use the same
-selected model, cost accounting and untrusted-data boundaries, with a one-second
-deadline and zero retries. Unsupported operations and their target questions are
-omitted rather than sending a one-option placeholder Choice. A malformed model,
-usage or answer response stops further Jev requests for that run; exported traces
-show only its bounded reason code along with Jev decisions and usage, never the
-response or bounded request evidence.
+Fast classifications receive bounded task or source context. When research triage is enabled, the selected decision provider can receive short excerpts from retrieved sources to assess their relevance. The available switches and Auto defaults are described under “Decision models and completion verification” above.
+
+AX browser decisions send the task, observed controls and options, and bounded prepared field values. The rich AX path can include the page title, up to 64 controls, link origins and paths, and a page-text excerpt. Prepared values can contain ordinary personal text supplied for a form. Sensitive task patterns and AX snapshots flagged for sensitive controls take the existing fallback.
+
+In Vision Mode, eligible decisions send the current viewport screenshot with numbered visible controls, candidate descriptions, the task and recent actions to the configured image-capable decision provider. WebGPU processes these requests on-device. A remote provider receives the image. Screenshot redaction is best effort and visible personal information may remain in the image. A current user attachment or explicit screenshot-tool result stays with the active chat model. Fast decisions use bounded evidence, and exported decision traces contain outcome and usage metadata.
 
 ### CAPTCHA provider integration details
 

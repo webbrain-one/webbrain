@@ -15,7 +15,7 @@ for (const build of ['chrome', 'firefox']) {
     for (const [key, value] of Object.entries(stored)) assert.equal(imported[key], value, key);
     const legacy = transfer.parseConfigImport(JSON.stringify({ schema: transfer.CONFIG_SCHEMA, settings: { typesafeApiKey: 'legacy', systemOneEnabled: true, systemOneWatchEnabled: true, systemOneWatchThreshold: .85, systemOneCompletionThreshold: .75 } })).settings;
     const selected = config.resolveDecisionConfig(legacy);
-    assert.equal(selected.provider, 'typesafe'); assert.equal(selected.model, 'jev-1.13.0'); assert.equal(selected.apiKey, 'legacy');
+    assert.equal(selected.provider, 'typesafe'); assert.equal(selected.model, 'jev-1.14.0'); assert.equal(selected.apiKey, 'legacy');
     assert.equal(selected.config.inputCostPerMillionUsd, .042); assert.equal(legacy.systemOneWatchEnabled, true);
     assert.equal(legacy.systemOneWatchThreshold, .85); assert.equal(legacy.systemOneCompletionThreshold, .75); assert.equal(selected.threshold, .9);
   });
@@ -340,7 +340,7 @@ for (const build of ['chrome', 'firefox']) {
     };
     try {
       let verdict = await runtime.verifyBrowserCompletion(agent, 1, { pageUrl: 'https://old.reddit.com/comments/new' });
-      assert.equal(verdict.engine, 'compass'); assert.equal(verdict.modality, 'vision'); assert.equal(lastRequest.config.model, config.DEFAULT_DECISION_MODEL);
+      assert.equal(verdict.engine, 'compass'); assert.equal(verdict.modality, 'vision'); assert.equal(lastRequest.config.model, config.COMPASS_DECISION_MODEL);
       assert.equal(lastRequest.headers['X-WebBrain-Help-Improve'], '0'); assert.equal(lastRequest.metadata.session_id, 'session');
       assert.match(JSON.stringify(lastRequest.state), /Community rules/);
       assert.doesNotMatch(JSON.stringify(lastRequest.state), /entered-value/);
@@ -850,15 +850,19 @@ for (const build of ['chrome', 'firefox']) {
       { role: 'tool', tool_call_id: 'pin', content: JSON.stringify(fieldResult(true)) },
     ];
     const task = `Enter the code ${typedCode} into the verification field and do not continue`;
-    let decisionState, chatMessages;
+    let decisionState, visionAssets, chatMessages;
     const agent = stagedFormAgent({ messages, captures: { count: 0 }, decisionOutcome: 'uncertain', task,
       tree: `textbox "Verification code" [ref_9] type="text" value="${mistyped}"\ntextbox "PIN" [ref_3] type="password"\nbutton "Continue" [ref_10]`,
       guard: { enabled: true, requiresSubmission: false, requiresStateChange: true },
-      onDecision: args => { decisionState = args.state; },
+      onDecision: args => {
+        if (args.state?.[1]?.observation) decisionState = args.state;
+        if (args.assets?.completion_screen) visionAssets = args.assets;
+      },
       onChat: sent => { chatMessages = sent; return { content: '{"outcome":"failed","reason":"The entered code differs from the requested one."}' }; } });
     const summary = `Entered ${mistyped} and ${typedPassword}.`;
     const verdict = await runtime.verifyBrowserCompletion(agent, 1, { pageUrl: 'https://login.example/verify', summary });
     assert.equal(verdict.engine, 'llm'); assert.equal(verdict.outcome, 'failed');
+    assert.equal(visionAssets?.completion_screen?.type, 'image');
     for (const [judge, state] of [['sidecar', decisionState], ['active model', JSON.parse(chatMessages[1].content)]]) {
       assert.equal(state[0].task, task, `${judge}: the requested code`);
       assert.match(state[1].observation, new RegExp(`value="${mistyped}"`), `${judge}: the entered code`);
@@ -867,7 +871,7 @@ for (const build of ['chrome', 'firefox']) {
     }
     // A sure verdict from a sidecar that read the whole request stays final.
     agent._completionVerdicts.clear();
-    agent.evaluateSystemOne = async () => { const result = response('pending'); result.model = 'jev-1.13.0'; return result; };
+    agent.evaluateSystemOne = async () => { const result = response('pending'); result.model = 'jev-1.14.0'; return result; };
     agent._chatWithCostAllowance = async () => assert.fail('the active model is not asked');
     const sure = await runtime.verifyBrowserCompletion(agent, 1, { pageUrl: 'https://login.example/verify', summary });
     assert.equal(sure.engine, 'typesafe'); assert.equal(sure.outcome, 'pending');

@@ -176,6 +176,7 @@
   "features.label": "বৈশিষ্ট্য",
   "features.show_more": "আরও বৈশিষ্ট্য দেখুন",
   "features.show_less": "কম দেখান",
+  "features.workspace_note_html": "Google Docs, Sheets, Slides, Forms বা Drive-এ কাজ করছেন? <a href=\"/docs/google-workspace/\">দেখুন WebBrain কীভাবে Google Workspace-এ কাজ করে →</a>",
   "features.title": "একটি ব্রাউজার AI-তে আপনার যা কিছু প্রয়োজন",
   "features.subtitle": "একটি সম্পূর্ণ বৈশিষ্ট্যযুক্ত AI এজেন্ট যা আপনার ব্রাউজার সাইডবারে থাকে এবং যেকোন ওয়েব পৃষ্ঠা বোঝে।",
   "apocalypse.label": "অপক্যালিপস মোড",

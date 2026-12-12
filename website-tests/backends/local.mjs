@@ -276,18 +276,30 @@ export function createLocalBackend(role, options = {}) {
           profileOwners.add(profileKey);
           await fs.mkdir(config.profile, { recursive: true });
           const args = [];
+          let chromeExtensionPath;
           if (config.extensionPath && (config.name !== 'observer' || config.requireExtension === true)) {
             const extensionPath = path.resolve(config.extensionPath);
             const manifest = JSON.parse(await fs.readFile(path.join(extensionPath, 'manifest.json'), 'utf8'));
             if (manifest.name !== 'WebBrain' || manifest.background?.service_worker !== 'src/background.js') {
               throw new Error('extensionPath must contain the real WebBrain MV3 extension.');
             }
-            args.push(`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`);
+            if (config.channel === 'chrome') {
+              chromeExtensionPath = extensionPath;
+              args.push('--enable-unsafe-extension-debugging');
+            } else {
+              args.push(`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`);
+            }
           }
           context = await chromium.launchPersistentContext(config.profile, { headless: config.headless === true,
-            ...(config.executablePath ? { executablePath: config.executablePath } : { channel: 'chromium' }),
+            ...(config.executablePath ? { executablePath: config.executablePath } : { channel: config.channel === 'chrome' ? 'chrome' : 'chromium' }),
+            ...(chromeExtensionPath ? { ignoreDefaultArgs: ['--disable-extensions'] } : {}),
             viewport: { width: 1280, height: 900 }, args, timeout: timeoutMs });
           browser = context.browser?.();
+          if (chromeExtensionPath) {
+            const session = await browser.newBrowserCDPSession();
+            try { await session.send('Extensions.loadUnpacked', { path: chromeExtensionPath }); }
+            finally { await session.detach(); }
+          }
         }
         transport = options.transportFactory ? await options.transportFactory(context, config, timeoutMs)
           : config.name === 'observer' && config.requireExtension !== true ? createObserverTransport()

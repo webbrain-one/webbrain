@@ -445,6 +445,14 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(agent._truncatePreservingUntrustedWrapper('ordinary text', 5), 'ordin\n[...truncated to fit context]');
   });
 
+  test(`${build}: form batches with auto screenshots off skip the vision provider lookup`, async () => {
+    const h = setup([batch([field(1), field(2)])]);
+    h.agent._shouldAutoScreenshot = () => false;
+    h.agent._resolveVisionRoute = () => assert.fail('a text-only batch needs no screenshot provider');
+    await h.run();
+    assertPaired(h.messages);
+  });
+
   test(`${build}: one auto screenshot after several mutations, paired before supplemental image`, async () => {
     const h = setup([batch([field(1), field(2)])]);
     let shots = 0;

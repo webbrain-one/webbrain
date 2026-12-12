@@ -176,6 +176,7 @@
   "features.label": "Özellikler",
   "features.show_more": "Daha fazla özellik göster",
   "features.show_less": "Daha az göster",
+  "features.workspace_note_html": "Google Dokümanlar, E-Tablolar, Slaytlar, Formlar veya Drive kullanıyor musunuz? <a href=\"/docs/google-workspace/\">WebBrain’in Google Workspace ile nasıl çalıştığını görün →</a>",
   "features.title": "Bir tarayıcı AI'sında ihtiyacın olan her şey",
   "features.subtitle": "Tarayıcının yan panelinde yaşayan ve her web sayfasını anlayan eksiksiz bir AI ajanı.",
   "apocalypse.label": "Kıyamet Modu",

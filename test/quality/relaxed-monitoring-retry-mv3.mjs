@@ -384,6 +384,14 @@ try {
     const insertions = probe.commands.filter(command => command.method === 'Input.insertText');
     assert.equal(insertions.length, specification.managed ? 1 : 0);
     if (specification.managed) assert.equal(insertions[0].params.text, body);
+    if (specification.name === 'bluesky_shaped_draft') {
+      const prepared = probe.transports.find(item => item.action === 'ax_prepare_field_for_trusted_type');
+      assert.equal(prepared?.result.focusedBefore, true);
+      assert.equal(prepared?.result.pressable, true);
+      const beforeText = probe.commands.slice(0, probe.commands.indexOf(insertions[0]));
+      assert.ok(!beforeText.some(command => command.method === 'Input.dispatchMouseEvent' && command.params.type === 'mousePressed'),
+        'The granted retry should type directly into its already-focused editor before clicking any other control.');
+    }
     assert.ok(state.events.some(event => event.type === 'input' && event.trusted));
     if (specification.managed) assert.ok(state.events.every(event => event.trusted));
     assert.equal(state.inputCount, 1, 'The owned editor receives one actual input effect.');

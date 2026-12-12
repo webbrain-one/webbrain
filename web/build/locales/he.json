@@ -176,6 +176,7 @@
   "features.label": "תכונות",
   "features.show_more": "הצג עוד תכונות",
   "features.show_less": "הצג פחות",
+  "features.workspace_note_html": "עובדים עם Google Docs, ‏Sheets, ‏Slides, ‏Forms או Drive? <a href=\"/docs/google-workspace/\">כך WebBrain עובד עם Google Workspace →</a>",
   "features.title": "כל מה שאתה צריך בדפדפן חכם",
   "features.subtitle": "סוכן בינה מלאכותית מלא תכונות שגר בסרגל הצד של הדפדפן ומבין כל דף אינטרנט.",
   "apocalypse.label": "מצב אפוקליפסה",

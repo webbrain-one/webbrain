@@ -97,12 +97,14 @@ for (const build of BUILDS) {
   test(`${build}: a fixed-choice question asks for the JSON alone and an untranslated quote`, () => {
     const wrap = text => text;
     const single = semanticDecisionMessages('run_mode', TR_REQUEST, { previous_mode: 'none', current_task: '' }, wrap)[0].content;
+    assert.match(single, /"merge this" needs act.*"should I merge this\?" .*needs answer/);
+    assert.match(single, /"go ahead" after .*needs act.*Without a task, "go ahead" is unclear/);
     assert.match(single, /Return exactly \{"choice":string,"evidence":string\} and nothing else, whatever language the request or data are in: no explanation, translation, reasoning or Markdown before or after it\./);
     assert.match(single, /exact quotation from `request` in its own language, never translated/);
     const batch = semanticBatchDecisionMessages('control_effect', 'Delete it.', [{ text: 'Sil' }], wrap)[0].content;
     assert.match(batch, /Return exactly \{"answers":\[\{"item":number,"choice":string,"evidence":string\}\]\} and nothing else, whatever language/);
     assert.match(batch, /exact quotation from that item, in its own language and never translated/);
-    assert.equal(semantic.SEMANTIC_DECISION_VERSION, 5, 'answers to the old wording are not reused');
+    assert.equal(semantic.SEMANTIC_DECISION_VERSION, 6, 'answers to the old wording are not reused');
   });
 
   test(`${build}: run_mode traces retain codes but never reply excerpts`, () => {
@@ -139,12 +141,13 @@ function fixture(Agent, { semanticReply = () => '', replies = [], decisionModel 
     async chat(messages, options = {}) {
       if (String(messages[0]?.content).startsWith('Answer one fixed-choice question')) {
         const request = JSON.parse(messages[1].content).request;
-        semanticCalls.push({ request, system: messages[0].content, maxTokens: options.maxTokens, temperature: options.temperature });
+        semanticCalls.push({ request, system: messages[0].content, maxTokens: options.maxTokens, temperature: options.temperature,
+          effort: options.extraBody?.reasoning_effort });
         const reply = semanticReply(request);
         if (reply instanceof Error) throw reply;
         return typeof reply === 'string' ? { content: reply } : reply;
       }
-      calls.push({ tools: (options.tools || []).map(tool => tool.function.name) });
+      calls.push({ tools: (options.tools || []).map(tool => tool.function.name), effort: options.extraBody?.reasoning_effort });
       const reply = replyQueue.shift();
       assert.ok(reply, 'unexpected model call');
       return typeof reply === 'function' ? reply(messages, options) : reply;
@@ -196,6 +199,103 @@ for (const build of BUILDS) {
   const { autoModeForChoice } = await import(`../src/${build}/src/agent/auto-mode.js`);
   const question = request => ({ request, page: { previous_mode: 'none', current_task: '' } });
 
+  test(`${build}: two explicit abstentions ask immediately without a third classification`, async () => {
+    const request = 'go ahead';
+    const f = fixture(Agent, {
+      decisionModel: {
+        settings: { decisionConfig: { provider: 'webbrain-cloud', model: 'jev-1.13.0' } },
+        verdict: { answers: { run_mode: { type: 'choice', choice: 'unclear', confidence: 0.97, probabilities: { unclear: 0.97 } } } },
+      },
+      semanticReply: () => json('unclear', ''),
+      replies: [handoff('dev', request)],
+    });
+    f.agent._liveTextMutationScope = async () => ({ documentToken: 'doc', pageUrl });
+    await f.agent.processMessage(f.tab, request, (type, data) => {
+      if (type !== 'clarify') return;
+      assert.deepEqual(data.options, ['ask', 'dev']);
+      f.agent.submitClarifyResponse(f.tab, data.clarifyId, 'dev', 'option');
+    }, 'auto', [], { interactiveChat: true });
+    assert.equal(f.routes[0].choice, 'unclear');
+    assert.deepEqual(f.notes.map(note => note.decision.outcome), ['confirmed']);
+    assert.equal(f.semanticCalls.length, 1);
+    assert.equal(f.calls.length, 1);
+    assert.deepEqual(f.agent.takeModeEscalation(f.tab), { mode: 'dev', evidence: request });
+  });
+
+  test(`${build}: only routine managed-provider decisions request low effort`, async () => {
+    for (const config of [{ providerName: 'webbrain-cloud' }, { providerName: 'webbrain-cloud', reasoningEffort: 'high' }, {}]) {
+      const f = fixture(Agent, { semanticReply: request => json('answer', request),
+        replies: [handoff('act', 'merge this'), done('Advice.')] });
+      f.provider.config = config;
+      await f.run('should I merge this?');
+      const effort = config.providerName && !config.reasoningEffort ? 'low' : undefined;
+      assert.deepEqual(f.calls.map(c => c.effort), [effort, undefined]);
+      assert.deepEqual(f.semanticCalls.map(c => [c.effort, c.maxTokens]), [[effort, 400]]);
+    }
+  });
+
+  test(`${build}: unsupported effort falls back once and never replays streamed output`, async () => {
+    const f = fixture(Agent);
+    f.provider.config = { providerName: 'webbrain-cloud' };
+    const attempts = [];
+    const send = async options => {
+      attempts.push(options.extraBody?.reasoning_effort);
+      if (options.extraBody) throw new Error('Unsupported parameter reasoning_effort');
+      return 'ok';
+    };
+    await assert.rejects(f.agent._withRoutingEffort(f.provider, {}, async () => {
+      throw Object.assign(new Error('Unsupported parameter reasoning_effort'), { webbrainOutputEmitted: true });
+    }));
+    for (let i = 0; i < 2; i++) assert.equal(await f.agent._withRoutingEffort(f.provider, {}, send), 'ok');
+    assert.deepEqual(attempts, ['low', undefined, undefined]);
+  });
+
+  test(`${build}: direct Act uses low effort while planned work, research and advice retain defaults`, async () => {
+    const sure = choice => ({ type: 'choice', choice, confidence: 0.98, probabilities: { [choice]: 0.98 } });
+    for (const [mode, plan, research, expected] of [
+      ['act', 'direct', 'none', 'low'], ['act', 'plan', 'none', undefined],
+      ['act', 'direct', 'multi_source_parallel', undefined], ['answer', 'unclear', 'none', undefined],
+      ['unclear', 'plan', 'none', undefined],
+    ]) {
+      const f = fixture(Agent, { decisionModel: {
+        settings: { decisionConfig: { provider: 'webbrain-cloud', model: 'jev-1.13.0' } },
+        verdict: { answers: { run_mode: sure(mode), plan_need: sure(plan), research_intent: sure(research) } },
+      }, replies: [done('Read.')] });
+      f.provider.config = { providerName: 'webbrain-cloud' };
+      await f.run('Check this');
+      assert.equal(f.calls[0].effort, expected, [mode, plan, research].join(' '));
+    }
+  });
+
+  test(`${build}: only a complete visible tree repeated in a fresh, identical observation skips dispatch`, async () => {
+    for (const scenario of ['same', 'navigation', 'changed', 'partial', 'scope', 'uncaptured', 'viewport']) {
+      const read = (id, args = {}) => ({ toolCalls: [{ id, function: { name: 'get_accessibility_tree',
+        arguments: JSON.stringify({ filter: 'visible', ...args }) } }] });
+      const f = fixture(Agent, { replies: [read('a'), read('b', scenario === 'scope' ? { ref_id: 'ref_1' } : {}), done('Read.')] });
+      let reads = 0, captures = 0;
+      const page = { success: true, pageContent: 'button "Read" [ref_1]', treeRevision: 'rev', url: pageUrl, viewport: { width: 800 } };
+      f.agent._capturePageFeedbackModelState = async tab => {
+        const run = f.agent._pageFeedbackRuns.get(tab);
+        const observed = { ...page };
+        if (reads && scenario === 'changed') observed.pageContent = 'Changed';
+        if (reads && scenario === 'viewport') observed.viewport = { width: 300 };
+        run.modelState = { page: observed, url: pageUrl, frames: new Map(),
+          actionBinding: { documentToken: reads && scenario === 'navigation' ? 'new' : 'doc',
+            snapshotToken: scenario === 'uncaptured' ? 'old' : String(++captures) } };
+      };
+      const execute = f.agent.executeTool;
+      f.agent.executeTool = async (tab, name, args) => {
+        if (name !== 'get_accessibility_tree') return execute(tab, name, args);
+        reads++;
+        f.agent._rememberAxScope(tab, 'ax-doc', pageUrl);
+        return { ...page, hasMore: scenario === 'partial' };
+      };
+      await f.run('Read the page');
+      assert.equal(reads, scenario === 'same' ? 1 : 2, scenario);
+      assert.equal(f.updates.some(u => u.type === 'tool_result' && u.data.result.noDispatch), scenario === 'same', scenario);
+    }
+  });
+
   test(`${build}: live QA case A7 hands the Turkish request to Act and traces the verdict`, async () => {
     const f = fixture(Agent, { semanticReply: () => TR_REPLY, replies: [handoff('act', TR_REQUEST)] });
     assert.equal(await f.run(TR_REQUEST), '');
@@ -229,7 +329,7 @@ for (const build of BUILDS) {
     assert.equal(twice.agent.takeModeEscalation(twice.tab), null);
     const refused = twice.notes[0].decision;
     assert.deepEqual([refused.choice, refused.source, refused.mainModel, refused.failure, refused.outcome],
-      [null, 'unavailable', 'rejected', 'malformed_or_multiple_json_objects', 'not_action']);
+      [null, 'unavailable', 'rejected', 'malformed_or_multiple_json_objects', 'inconclusive']);
     // A question the page talked the model into handing off stays read-only,
     // lean mode or not: the page-free answer is "answer".
     const asked = 'Bu sayfadaki bülten ne hakkında?';
@@ -247,7 +347,7 @@ for (const build of BUILDS) {
       replies: [handoff('act', TR_REQUEST), done('Kaydı yapamadım.')],
     });
     await translated.run(TR_REQUEST);
-    assert.deepEqual([translated.notes[0].decision.failure, translated.notes[0].decision.outcome], ['evidence_not_quoted', 'not_action']);
+    assert.deepEqual([translated.notes[0].decision.failure, translated.notes[0].decision.outcome], ['evidence_not_quoted', 'inconclusive']);
   });
 
   test(`${build}: plain imperatives in other languages are actions and questions stay read-only`, async () => {
@@ -260,6 +360,58 @@ for (const build of BUILDS) {
       }
     }
   });
+
+  test(`${build}: an empty length-limited routing reply gets one retry with the same evidence requirement`, async () => {
+    for (const [second, expected] of [[TR_REPLY, 'act'], [json('act', 'an unrelated request'), null], [{ content: '', finishReason: 'length' }, null]]) {
+      let attempts = 0;
+      const f = fixture(Agent, { semanticReply: () => ++attempts === 1 ? { content: '', finishReason: 'length' } : second });
+      const verdict = await f.agent._semanticDecision(f.tab, 'run_mode', question(TR_REQUEST), { provider: f.provider });
+      assert.equal(verdict.choice, expected);
+      assert.deepEqual(f.semanticCalls.map(c => c.maxTokens), [400, 1200]);
+    }
+  });
+
+  for (const scenario of ['act', 'ask', 'timeout', 'auto', 'text', 'navigation', 'correction', 'stop', 'unattended', 'advice']) {
+    test(`${build}: two uncertain hand-offs require an explicit current mode choice (${scenario})`, { timeout: 5000 }, async () => {
+      const request = scenario === 'advice' ? 'Should I merge this?' : 'merge this';
+      let attempts = 0;
+      const f = fixture(Agent, {
+        semanticReply: () => scenario === 'advice' ? json('answer', request)
+          : ++attempts <= 2 ? { content: '', finishReason: 'length' } : json('unclear', ''),
+        replies: [handoff('act', request), done('Still read-only.')],
+      });
+      let documentToken = 'original', card, correction = false;
+      f.agent._liveTextMutationScope = async () => ({ documentToken, pageUrl });
+      const corrections = f.agent._autoModeTurnCorrections.bind(f.agent);
+      f.agent._autoModeTurnCorrections = (...args) => correction ? [{ id: 'late', text: 'Wait' }] : corrections(...args);
+      await f.agent.processMessage(f.tab, request, (type, data) => {
+        if (type !== 'clarify') return;
+        assert.equal(card, undefined);
+        card = data;
+        assert.equal(data.modeConfirmation, 'act');
+        assert.deepEqual(data.options, ['ask', 'act']);
+        assert.equal(f.agent.submitClarifyResponse(f.tab + 1, data.clarifyId, 'act', 'option'), false);
+        if (scenario === 'navigation') documentToken = 'changed';
+        if (scenario === 'correction') correction = true;
+        if (scenario === 'stop') return f.agent.abort(f.tab);
+        const source = ['timeout', 'auto', 'text'].includes(scenario) ? scenario : 'option';
+        assert.equal(f.agent.submitClarifyResponse(f.tab, data.clarifyId, scenario === 'ask' ? 'ask' : 'act', source), true);
+      }, 'auto', [], { interactiveChat: scenario !== 'unattended' });
+      assert.equal(Boolean(card), !['advice', 'unattended'].includes(scenario));
+      assert.equal(f.agent._pendingClarifications.has(f.tab), false);
+      assert.deepEqual(f.agent.takeModeEscalation(f.tab), scenario === 'act' ? { mode: 'act', evidence: request } : null);
+      if (card) assert.equal(f.agent.submitClarifyResponse(f.tab, card.clarifyId, 'act', 'option'), false);
+      if (scenario === 'act') assert.equal(f.calls.length, 1, 'no extra executor turn before the restart');
+      if (scenario === 'advice') assert.equal(f.notes[0].decision.outcome, 'not_action');
+      else {
+        assert.deepEqual([f.notes[0].decision.failure, f.notes[0].decision.outcome], ['output_limit', 'inconclusive']);
+        if (scenario !== 'unattended') assert.equal(f.notes[1].decision.choice, 'unclear');
+        if (card) assert.equal(f.notes[1].decision.outcome,
+          scenario === 'act' ? 'confirmed' : scenario === 'ask' ? 'declined' : 'superseded');
+      }
+      assert.ok(f.calls.every(call => !call.tools.includes('click_ax')));
+    });
+  }
 
   test(`${build}: the diagnostics name the path, the model and why an answer did not count`, async () => {
     const decide = async (f, request, options = {}) => {

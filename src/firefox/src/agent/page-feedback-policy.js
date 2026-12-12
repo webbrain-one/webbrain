@@ -277,9 +277,10 @@ export function pageFeedbackCallPolicy(name, args = {}, state = {}, currentPage 
   if (name === 'scroll' && (args.frameId == null || args.frameId === 0)
       && (args.targetFrame == null || args.targetFrame === 0)
       && !args.allFrames && !args.all && !args.urlFilter) return { kind: 'scroll' };
-  // The parent is checked before expansion. Retain only scrolling followed by
-  // ordinary observations; each child still passes the normal batch validator
-  // and its own preparation/dispatch checks. Never retain an arbitrary batch.
+  // The parent is checked before expansion. Retain scrolling followed by
+  // ordinary observations, or batches whose non-observation actions all carry
+  // private bound_target certificates; each child still passes the normal batch
+  // validator and its own preparation/dispatch checks. Never retain an arbitrary batch.
   if (name === 'browser_batch' && Array.isArray(args.actions) && args.actions.length > 0
       && args.actions.length <= MAX_BATCH_ACTIONS.full) {
     let observed = false, scrolled = false;
@@ -294,6 +295,27 @@ export function pageFeedbackCallPolicy(name, args = {}, state = {}, currentPage 
       return true;
     });
     if (scrollBatch && scrolled) return { kind: 'scroll' };
+    let trailingObs = false, boundCount = 0, selectorlessFocusUsed = false;
+    const boundBatch = !!state.actionBinding?.snapshotToken && args.actions.every((action, idx) => {
+      if (!action || typeof action !== 'object' || Array.isArray(action)
+          || Object.keys(action).some(key => !['name', 'input'].includes(key))
+          || !action.input || typeof action.input !== 'object' || Array.isArray(action.input)
+          || action.name === 'browser_batch') return false;
+      if (BATCH_TRAILING_OBSERVATION_TOOLS.has(action.name)) { trailingObs = true; return true; }
+      if (trailingObs) return false;
+      const childPolicy = pageFeedbackCallPolicy(action.name, action.input, state, currentPage, events);
+      if (childPolicy.kind === 'scroll') return true;
+      if (childPolicy.kind !== 'bound_target') return false;
+      const isSelectorlessFocus = ['type_text', 'press_keys'].includes(action.name)
+        && !action.input.ref_id && !action.input.selector;
+      if (isSelectorlessFocus) {
+        if (idx > 0 || selectorlessFocusUsed) return false;
+        selectorlessFocusUsed = true;
+      }
+      boundCount++;
+      return true;
+    });
+    if (boundBatch && boundCount > 0) return { kind: 'bound_target', batch: true };
   }
   if (['fetch_url', 'research_url'].includes(name) && httpUrl(args.url)
       && ['GET', 'HEAD'].includes(String(args.method || 'GET').toUpperCase())

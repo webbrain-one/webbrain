@@ -127,10 +127,14 @@ async function composeHost(page, tab, host) {
   await page.addScriptTag({ content: read('chrome', 'content/accessibility-tree.js') });
   await page.evaluate(() => {
     const original = chrome.runtime.sendMessage;
+    window.acknowledgedUserFeedback = new WeakSet();
     chrome.runtime.sendMessage = async message => {
       if (message.action === 'get_page_monitor_state') return await monitorStateFromHost(message.documentToken);
       const response = await original(message);
-      return message.action === 'page_feedback' ? await feedbackToHost(message.feedback) : response;
+      if (message.action !== 'page_feedback') return response;
+      const reply = await feedbackToHost(message.feedback);
+      if (message.feedback.source === 'user' && reply?.accepted) acknowledgedUserFeedback.add(message.feedback);
+      return reply;
     };
     window._fieldMeta = el => ({ tag: 'div', contentEditable: true, ariaLabel: el.getAttribute('aria-label') });
     window._editableTextValue = el => el.innerText.replace(/\n$/, '');
@@ -311,11 +315,23 @@ for (const timeline of [true, false]) {
   });
 }
 
-const pressEditorCentre = async page => {
-  const rect = await page.evaluate(() => { const r = document.getElementById('editor').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+const clickComposerWithFormatControls = async page => {
+  const rect = await page.evaluate(() => {
+    const editor = document.getElementById('editor');
+    editor.addEventListener('click', () => editor.setAttribute('aria-label', 'Post text, formatting controls open'), { once: true });
+    const r = editor.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
   await page.mouse.click(rect.x, rect.y);
-  await page.waitForFunction(() => window.bubbleShown > 0);
-  await page.waitForTimeout(300);
+};
+const pressEditorCentre = async page => {
+  await clickComposerWithFormatControls(page);
+  // Snapshot the earlier human click only once the page has reacted and the
+  // background has acknowledged its feedback, even on a busy browser.
+  await page.waitForFunction(() => window.bubbleShown > 0
+    && feedback.some(event => event.source === 'user' && event.kind === 'click')
+    && feedback.some(event => event.source === 'user' && event.kind === 'dom')
+    && feedback.every(event => event.source !== 'user' || acknowledgedUserFeedback.has(event)));
 };
 const presses = state => state.commands.filter(item => item.method === 'Input.dispatchMouseEvent' && item.params.type === 'mousePressed');
 
@@ -354,20 +370,50 @@ test('Chrome type_ax writes X\'s composer while the bubble of an earlier click s
   }, { beforeDecision: pressEditorCentre });
 });
 
-test('Chrome an editor covered by the bubble after focus left it is not typed into', async () => {
-  await withComposer(91_005, async ({ host, page, refs, state }) => {
-    const result = await host.executeTool(91_005, 'type_ax', { ref_id: refs.editor, text: POST, clear: true });
+// A quiet page can have no pending feedback to veto a press on the bubble.
+for (const timeline of [true, false]) {
+  test(`Chrome an editor covered by the bubble after focus left it is not typed into (${timeline ? 'live' : 'quiet'} timeline)`, async () => {
+    const tab = timeline ? 91_005 : 91_008;
+    await withComposer(tab, async ({ host, page, refs, state }) => {
+      assert.equal(await bubbleCoversEditor(page), true);
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'reply-scope');
+      const result = await host.executeTool(tab, 'type_ax', { ref_id: refs.editor, text: POST, clear: true });
+      assert.equal(result.success, false, JSON.stringify({ result, preparations: state.preparations }));
+      assert.equal(result.dispatched, false, JSON.stringify(result));
+      if (!timeline) assert.equal(result.recoveryRequired, 'fresh_tree', JSON.stringify(result));
+      assert.equal(insertions(state).length, 0);
+      assert.equal(presses(state).length, 0);
+      assert.equal(await page.evaluate(() => window.bubblePressed || 0), 0);
+      assert.equal(await editorText(page), '');
+      assert.equal(await page.evaluate(() => document.activeElement?.id), 'reply-scope');
+    }, { timeline, beforeDecision: async page => {
+      await pressEditorCentre(page);
+      await page.evaluate(() => document.getElementById('reply-scope').focus());
+    } });
+  });
+}
+
+test('Chrome refuses a press target covered by a focus handler before the first trusted click', async () => {
+  await withComposer(91_009, async ({ host, page, refs, state }) => {
+    assert.equal(await bubbleCoversEditor(page), false);
+    const result = await host.executeTool(91_009, 'type_ax', { ref_id: refs.editor, text: POST, clear: true });
+    assert.equal(await bubbleCoversEditor(page), true);
     assert.equal(result.success, false, JSON.stringify(result));
-    assert.equal(result.dispatched, false, JSON.stringify(result));
-    assert.equal(insertions(state).length, 0);
+    assert.equal(result.dispatched, false);
     assert.equal(presses(state).length, 0);
-    assert.equal(await page.evaluate(() => window.bubblePressed || 0), 0);
+    assert.equal(insertions(state).length, 0);
     assert.equal(await editorText(page), '');
-  }, { beforeDecision: async page => {
-    await pressEditorCentre(page);
-    // Focus leaves the editor; the bubble stays over it.
-    await page.evaluate(() => document.getElementById('reply-scope').focus());
-  } });
+  }, { timeline: false, beforeDecision: page => page.evaluate(() => {
+    const editor = document.getElementById('editor');
+    editor.addEventListener('focus', () => {
+      const rect = editor.getBoundingClientRect();
+      const cover = document.createElement('button');
+      cover.id = 'format-bubble';
+      cover.style.left = (rect.left + rect.width / 2 - 36) + 'px';
+      cover.style.top = (rect.top + rect.height / 2 - 17) + 'px';
+      document.body.append(cover);
+    }, { once: true });
+  }) });
 });
 
 for (const [name, change] of [
@@ -401,6 +447,34 @@ for (const [name, change] of [
 
 // The page monitor is shared code; the same build file runs in both engines.
 for (const [engine, build] of [[chromium, 'chrome'], [firefox, 'firefox']]) {
+  test(`${build}: the live timeline delivers an earlier user DOM change and still invalidates the preceding decision`, async () => {
+    const { browser, page } = await fixture(engine, build);
+    try {
+      await page.addScriptTag({ content: read(build, 'content/accessibility-tree.js') });
+      const oldSnapshot = await page.evaluate(() => {
+        startTimeline();
+        deliver('page_monitor_capture_model', { includeTree: true });
+        return lastMonitorResponse.snapshotToken;
+      });
+      await clickComposerWithFormatControls(page);
+      await page.waitForFunction(() => timelineTicks >= 3 && bubbleShown > 0
+        && feedback.some(event => event.source === 'user' && event.kind === 'dom'));
+      const { stale, fresh } = await page.evaluate(previous => {
+        const validate = snapshotToken => {
+          deliver('page_monitor_validate_model', { tool: 'type_ax', ref_id: __wb_ax_ref(document.getElementById('editor')), snapshotToken });
+          return lastMonitorResponse;
+        };
+        const stale = validate(previous);
+        deliver('page_monitor_capture_model', { includeTree: true });
+        return { stale, fresh: validate(lastMonitorResponse.snapshotToken) };
+      }, oldSnapshot);
+      assert.equal(stale.ready, false);
+      assert.equal(stale.reason, 'intervention_changed');
+      assert.equal(fresh.ready, true, JSON.stringify(fresh));
+      assert.equal(await editorText(page), '');
+    } finally { await browser.close(); }
+  });
+
   test(`${build}: a selector that matches X's composer and its hidden timeline copy is reported as ambiguous`, async () => {
     const { browser, page } = await fixture(engine, build);
     try {

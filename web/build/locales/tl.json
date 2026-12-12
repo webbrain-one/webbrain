@@ -176,6 +176,7 @@
   "features.label": "Mga Tampok",
   "features.show_more": "Magpakita ng higit pang feature",
   "features.show_less": "Magpakita ng mas kaunti",
+  "features.workspace_note_html": "Gumagamit ka ba ng Google Docs, Sheets, Slides, Forms, o Drive? <a href=\"/docs/google-workspace/\">Tingnan kung paano gumagana ang WebBrain sa Google Workspace →</a>",
   "features.title": "Lahat ng kailangan mo sa isang AI sa browser",
   "features.subtitle": "Isang full-featured na AI agent na nakatira sa side panel ng iyong browser at nakakaunawa sa anumang web page.",
   "apocalypse.label": "Modo Apocalypse",

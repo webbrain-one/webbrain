@@ -145,6 +145,45 @@ function harness(Agent, { judge = 'decision', task = REQUEST, reads = {}, tools 
 
 for (const build of ['chrome', 'firefox']) {
   const network = await import(`../src/${build}/src/network/network-tools.js`);
+  test(`${build}: stopping research during creation, loading, hydration or extraction closes its tab`, async () => {
+    const url = 'https://93.184.216.34/article';
+    for (const phase of ['create', 'load', 'initial-blank', 'hydrate', 'extract']) {
+      const controller = new AbortController();
+      const closed = [], listeners = new Set();
+      let extracts = 0;
+      const extract = async () => {
+        extracts++;
+        controller.abort();
+        return new Promise(() => {});
+      };
+      const tabs = {
+        async create() {
+          if (phase === 'create') controller.abort();
+          return { id: 71, url: phase === 'initial-blank' ? 'about:blank' : url, status: phase === 'load' ? 'loading' : 'complete' };
+        },
+        async remove(id) { closed.push(id); },
+        async get() { return { url }; },
+        onUpdated: {
+          addListener(fn) { listeners.add(fn); queueMicrotask(() => controller.abort()); },
+          removeListener(fn) { listeners.delete(fn); },
+        },
+        executeScript: extract,
+      };
+      const nativeTimeout = globalThis.setTimeout;
+      const clock = (fn, ms, ...args) => {
+        if (ms === 800 && phase === 'hydrate') queueMicrotask(() => controller.abort());
+        return nativeTimeout(fn, ms === 800 && phase === 'extract' ? 0 : ms, ...args);
+      };
+      const result = await withGlobals({ setTimeout: clock, [build === 'chrome' ? 'chrome' : 'browser']:
+        { ...api, tabs, scripting: { executeScript: extract } } },
+        () => network.researchUrl(url, { signal: controller.signal, timeout: 1000 }));
+      assert.equal(result.cancelled, true, phase);
+      assert.deepEqual(closed, [71], phase);
+      assert.equal(listeners.size, 0, phase);
+      assert.equal(extracts, phase === 'extract' ? 1 : 0, phase);
+    }
+  });
+
   const verifier = await import(`../src/${build}/src/agent/completion-verifier.js`);
   const invariant = await import(`../src/${build}/src/agent/completion-invariant.js`);
   const { Agent } = await import(`../src/${build}/src/agent/agent.js`);

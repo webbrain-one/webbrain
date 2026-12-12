@@ -79,7 +79,7 @@ for (const build of BUILDS) {
     const { agent, requests } = decisionAgent({ run_mode: sure('act'), plan_need: sure('direct') });
     const routed = await agent._routeAutoRunMode(3, question);
     assert.equal(requests.length, 1, 'one request answers both');
-    assert.deepEqual(Object.keys(requests[0].questions), ['run_mode', 'plan_need']);
+    assert.deepEqual(Object.keys(requests[0].questions), ['run_mode', 'plan_need', 'research_intent']);
     assert.match(requests[0].questions.plan_need.instructions, /needs a written plan before it starts/);
     assert.equal(routed.mode, 'act');
     assert.equal(routed.plan, 'direct');
@@ -252,7 +252,7 @@ for (const build of BUILDS) {
     assert.doesNotMatch(prompt, /Also write localized summary/);
     assert.match(prompt, /memory is null when the task needs neither the scratchpad nor a progress ledger; null turns both off\./);
     assert.match(prompt, /list 2–8 concrete steps, each one short sentence/);
-    assert.match(prompt, /make summary the concise question to ask \(and localized\.summary too when localized is required\)/);
+    assert.match(prompt, /summary and any localized\.summary are the question/);
   });
 
   test(`${build}: the intent check writes no steps for execute work`, () => {

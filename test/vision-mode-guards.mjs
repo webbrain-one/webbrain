@@ -1127,6 +1127,18 @@ for (const build of ['chrome', 'firefox']) {
       assert.match((await click()).note, /an empty area of an open dialog/);
       // A right click there opens a menu; it is not told it missed a control.
       assert.equal((await click('right')).note, undefined);
+      point = { found: true, tag: 'div', clickable: false, opaqueFrame: false, outsideVisibleMenu: true };
+      const missedMenu = await click();
+      assert.equal(missedMenu.success, true);
+      assert.equal(missedMenu.dispatched, true);
+      assert.match(missedMenu.note, /did not activate a menu item/);
+      assert.equal((await click('right')).note, undefined);
+      for (const tag of ['html', 'body', 'main']) {
+        point = { found: true, tag, clickable: false, opaqueFrame: false };
+        const background = await click();
+        assert.equal(background.dispatched, true);
+        assert.match(background.note, /No control activation was verified/);
+      }
       point = { found: true, tag: 'button', clickable: true, control: 'button', opaqueFrame: false };
       const onButton = await click();
       assert.equal(onButton.success, true);

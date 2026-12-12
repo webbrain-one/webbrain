@@ -81,7 +81,7 @@ async function dispatch(page, snapshot, action, args) {
   return page.evaluate(async ({ snapshot, action, args }) => {
     const prepare = await qaMessage('page_monitor_prepare', { tool: action, operationId: 'owned-inline-dispatch',
       expectedModelSnapshot: snapshot.snapshotToken, allowPassiveRebase: true, ...args });
-    const result = prepare.modelBindingValid === true ? await qaMessage(action, {
+    const result = prepare.modelBindingValid === true ? await qaMessage(action === 'type_text' ? 'type' : action, {
       expectedModelSnapshot: snapshot.snapshotToken, allowPassiveRebase: true, ...args,
     }) : null;
     return { prepare, result, posts: qaPosts, text: document.querySelector('#editor').innerText, enabled: !document.querySelector('#post').disabled };
@@ -96,6 +96,40 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) desc
     const { context, page } = await fixture(browser, build, body, url);
     try { await work(page); } finally { await context.close(); }
   };
+  const textareaHome = html.replace(
+    '<div id="editor" contenteditable="true" role="textbox" aria-label="Post text" data-testid="tweetTextarea_0"></div>',
+    '<textarea id="editor" aria-label="What&#39;s happening?" placeholder="What&#39;s happening?" data-testid="tweetTextarea_0"></textarea>',
+  );
+  test('vision click followed by a separate selectorless write keeps the native home textarea bound through passive feed updates', () => withFixture(async page => {
+    await page.locator('#editor').click();
+    const snapshot = await page.evaluate(() => qaMessage('page_monitor_capture_model', { includeTree: true, includeFocusedEditor: true }));
+    assert.equal(snapshot.focusedTargetAvailable, true);
+    assert.ok(snapshot.focusedEditor, 'The visible focused editor must be available to the next vision decision.');
+    await page.locator('#counter').evaluate(node => { node.textContent = '2m'; });
+    await page.waitForTimeout(180);
+    assert.equal((await validate(page, snapshot, { tool: 'type_text' })).ready, true);
+    const { prepare, result, posts } = await dispatch(page, snapshot, 'type_text', { text: 'Owned unsent draft' });
+    assert.equal(prepare.modelBindingValid, true);
+    assert.equal(result?.verified, true, JSON.stringify(result));
+    assert.equal(await page.locator('#editor').inputValue(), 'Owned unsent draft');
+    assert.deepEqual(posts, []);
+  }, textareaHome));
+  for (const [name, mutation] of [
+    ['lost focus', () => document.querySelector('#human').focus()],
+    ['replaced editor', () => { const old = document.querySelector('#editor'); const replacement = old.cloneNode(); old.replaceWith(replacement); replacement.focus(); }],
+    ['different account', () => { document.querySelector('#avatar').href = '/otherqa'; }],
+  ]) test(`native home textarea rejects a selectorless write after ${name}`, () => withFixture(async page => {
+    await page.locator('#editor').click();
+    const snapshot = await capture(page);
+    assert.equal(snapshot.focusedTargetAvailable, true);
+    await page.evaluate(mutation);
+    assert.equal((await validate(page, snapshot, { tool: 'type_text' })).ready, false);
+    const { prepare, result, posts } = await dispatch(page, snapshot, 'type_text', { text: 'Must not be entered' });
+    assert.equal(prepare.modelBindingValid, false);
+    assert.equal(result, null);
+    assert.equal(await page.locator('#editor').inputValue(), '');
+    assert.deepEqual(posts, []);
+  }, textareaHome));
   test('observes account identity and certifies an empty heading-free home editor under live feed churn', () => withFixture(async page => {
     await page.locator('#editor').focus();
     const snapshot = await capture(page);

@@ -6,6 +6,8 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [50.2.0] - 2026-12-13
+
 ### Added
 - The last onboarding step now also offers the in-page **selection shortcut** as a checkbox next to the new tab choice, ticked by default; unticking it turns the floating WebBrain button off from the very first page, and Settings → General still changes it later. Chrome and Firefox.
 - **Settings → General → Agent activity effect** gains an **Off** choice: no edge effect at all while WebBrain works on a tab. The agent cursor, target ring and the Stop button stay, so a run is still interruptible at a glance. The choice applies to a running task at once and is included in settings export and import. Chrome and Firefox.
@@ -15,12 +17,81 @@ This changelog was generated from the repository Git history and release tags. V
 - New provider card in Settings → Models → LLM: **Impact Relay** (`https://api.impact-relay.com/v1`), a prepaid OpenAI-compatible gateway for Claude, GPT, Gemini, Grok and open-weight models. It defaults to `qwen3.8-27b-free` with 131,072 tokens of context, a 16,384 output cap and vision on. Five slugs that `GET /v1/models` lists as text-only (`glm-5.4-uncensored`, `abliterated-model-large-v2`, `kimi-k3.1-pro-abliterated`, `deepseek-v4-pro-uncensored`, `beam-1-free`) skip images even when the card is saved with vision on. Settings → Models → LLM now lists 155 built-in providers on Chromium and 154 on Firefox. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **Straitly** (`https://api.straitly.ai/v1`), an OpenAI-compatible gateway for Claude, GPT, Gemini, Grok, DeepSeek, Qwen, GLM and Kimi. It defaults to `deepseek/deepseek-v4-1-flash-1017` with 1,048,576 tokens of context, vision on and the default model's token rates for cost tracking. Settings → Models → LLM now lists 156 built-in providers on Chromium and 155 on Firefox. Chrome and Firefox.
 - New provider card in Settings → Models → LLM: **Atlara** (`https://api.atlara.ai/v1`), an OpenAI-compatible API for open models (DeepSeek, GLM, Qwen) and for Claude, GPT and Gemini. It defaults to `DeepSeek-V4.1-Flash` with 1,000,000 tokens of context, vision on and the default model's token rates for cost tracking. Settings → Models → LLM now lists 157 built-in providers on Chromium and 156 on Firefox. Chrome and Firefox.
+- The WebBrain Compass card in Settings → Models → LLM now shows your plan with a link to its details, the free allowance amount and the weekly reset time on the free tier, and keeps the sign-up link only while you are on that tier. Chrome and Firefox.
 
 ### Changed
 - The **Nodecode** card in Settings → Models → LLM now also appears under **Private** (memory-only zero data retention), enables vision, requests streaming usage for cost tracking and seeds Cyber v1's list rates ($0.33 input, $0.009 cached input, $1.32 output per 1M tokens) with a 131,072-token output cap. Chrome and Firefox.
+- The side panel's lightning control now follows the browser-decision feature selected in Settings → Models → Decision, is greyed out unless a managed WebBrain Compass provider is selected, and is drawn as a narrower bolt beside the permission, mic and send icons. Chrome and Firefox.
+- Decision controls, Compass usage and workspace guidance are now translated in every interface language. Chrome and Firefox.
+- The website gains an ambassadors page and twelve search-intent landing pages with panel-visible demo videos, and site footers link the Desktop page throughout. Website.
 
 ### Fixed
 - In the Chrome side panel, Escape no longer stops a running task when it is only cancelling an IME composition or closing the provider or language picker, and typing `/` with AltGr (Ctrl+Alt) no longer triggers the Ctrl+/ shortcut, which swallowed the `/` so slash commands couldn't be typed on those layouts. Firefox already had these guards. Chrome.
+- When your message names a value for every text field on a form, the decision model can now approve the whole form in one decision and fill it in one batch, provided each value matches the field you named; ordinary form decisions keep their established prompts, and a partial or uncertain mapping is still confirmed again. Chrome and Firefox.
+- Values verified in controlled text fields now carry into later steps of the same form batch instead of being dropped between steps. Chrome and Firefox.
+- Parallel reads no longer stall behind queued rendered research pages: plain fetches use the free lanes while at most four research tabs run at once, and the model is told to issue independent source reads together even when it discovers their URLs mid-task. Chrome and Firefox.
+- Typing guidance for a focused editor now follows the editor verified for the current step, and changes you make while a timeline keeps updating are delivered without waiting for the page to settle. Chrome and Firefox.
+- In Chrome, a trusted key press aimed at a covered editor is refused even when the page reported no feedback about the cover, so the press cannot land in whatever sits on top of the field. Chrome.
+- An Ask answer that merely quotes a stop message — its own words, or a page quoting one — no longer ends the run as stopped or cancelled, and a read-only Ask run that ends incomplete keeps its partial or failed outcome instead of being reported as completed. Chrome and Firefox.
+- When an Ask answer is retried after a provider interruption, only the text that was actually displayed is retained; text held back for read-scope checks is not carried into the retry. Chrome and Firefox.
+- Ask runs kept from reading the current page are now graded only against alternate reads that returned content: a proposed, denied or empty fetch, a wait, or skill data and email previews no longer count as read receipts. Chrome and Firefox.
+- A reply to the planner's clarifying question is now bound to that question — the run continues only the remaining task, including a submission the original task asked for, and a saved value cannot answer in your place. A page that redirects a requested private read to a sign-in form is now reported as exactly that, instead of as an empty page. Chrome and Firefox.
+- Stop is now delivered before a provider request is dispatched, so stopping a run whose provider never answers still stops it. When a provider reports exhausted billing (HTTP 402), the run ends with the provider's diagnostics and a prompt to check billing or pick another provider, with no retry offered against the same unchanged account. Chrome and Firefox.
+- A scheduled task whose model fails terminally now counts as failed even when it emits no run-status update, so recurring tasks still pause after consecutive provider failures. Chrome and Firefox.
+- In vision mode, a click that lands on the page outside an open menu now says the menu was missed and that no menu item was activated — the menu closing on an outside click is no longer read as a choice — and the next screen is refreshed before the run continues. Chrome and Firefox.
+- Confirmations bind to the item they were shown for: a deletion you approved on Mastodon now covers that item's own native confirm button, and a private Mastodon instance is recognized from its signed-in page so its posts are matched to the right account. Chrome and Firefox.
+- In Firefox, submit probes now read their results through the native promise API, so a submit check no longer comes back empty where Firefox's callback alias stalls. Firefox.
+- In Safari, OAuth token exchanges are consent-checked at the token endpoint's own origin instead of riding on the provider's chat origin, and cleartext consent origins are flagged in Settings → Advanced → AI data access. Safari.
+
+## [50.1.3] - 2026-12-06
+
+### Added
+- The lightning control in the Chrome side panel and Firefox sidebar lets users enable the decision model for browser steps with a managed WebBrain provider.
+
+### Fixed
+- Decision routing resumes after navigation and can type directly into a focused editor on split-pane pages.
+- Foreground actions get priority when remote decision requests queue up. An HTTP 429 response pauses further decision requests for five seconds.
+
+## [50.1.2] - 2026-12-04
+
+### Fixed
+- Parallel research preserves completed reads when a run stops. Guidance for reading multiple sources survives an intervening accessibility-tree read or a retry by the main model.
+- The accessibility-tree router only offers controls included in the decision request and removes query strings and fragments from links in the page excerpt.
+
+## [50.1.1] - 2026-12-02
+
+### Fixed
+
+- In Chrome and Firefox, screenshot patches that change less than 3% of the image no longer trigger another fast vision decision. A focused, empty text field goes directly to the main model for writing, and a loading verdict hands control back without adding a wait.
+- On crowded screens, the vision router gives focused fields and uniquely labeled controls priority among its 24 numbered targets. It can accept a lower-confidence click decision when the model identifies the numbered target with high confidence.
+
+## [50.1.0] - 2026-12-02
+
+### Why 50.0.0's Initial Vision Routing Fell Short — and What Changed
+- Live Bluesky Act traces on `50.0.x` exposed fundamental limitations in regressing raw pixel `(x, y)` / normalized `box` coordinates from unannotated viewport screenshots in Stage-1:
+  - **Low zero-shot `box` confidence (`0.27–0.61`) and provider lock-in:** Asking a small fast decision model to localize exact UI pixel boxes without candidate anchors produced low box confidence even when the right action (`click_at`) was clear, and excluded non-`box` image-capable decision models (on-device WebGPU **Compass VLD** / **D1**, TypeSafe `jev-1.13.0`, OpenRouter vision models, and local VLM servers).
+  - **Unconstrained `wait` loops and Stage-1/Stage-2 amnesia:** When thresholds were lowered, Stage-1 fell into consecutive `wait` loops (7–11 repeated `wait(1)` steps ending in `loop_stopped` or manual cancellation) because passive SPA DOM churn (`passive_dom`) kept firing, Stage-1 did not see tool calls already executed by the Stage-2 LLM, `click_at` bound to an older keyframe ID hit `stale_area` refusals after small screen patches, and Stage-1 re-evaluated identical unchanged `screenVersion` states.
+  - **Unused deterministic browser geometry:** Even in Vision Mode, WebBrain already extracts interactive DOM control rectangles in ~50 ms; bypassing that geometry forced a decision model to guess pixel coordinates instead of selecting from a closed candidate set—what decision models do best (`choice` / `noul` / `score`).
+
+### Added
+- **Model-Agnostic Offscreen Set-of-Mark (SoM) + Visual State Stage-1 Vision Architecture (Chrome and Firefox):** Replaces pixel-`box` coordinate guessing with deterministic DOM grounding + closed-set `choice` routing across **every** image-capable decision provider (`jev-1.14.0` and Compass `typesafe_assets`, on-device WebGPU `Compass VLD` / `D1` via `webgpu_images`, OpenRouter, and local VLMs via `image_url`), with no `box` primitive required:
+  - **Deterministic DOM Candidate Collector ([vision-dom-probe.js](src/chrome/src/agent/vision-dom-probe.js), `listCandidates: true`):** Self-contained isolated-world probe (zero page DOM mutation) that walks `document` and open shadow roots, scopes automatically to the topmost visible blocking modal/dialog when open, filters out hidden, `disabled`, `aria-hidden`, `inert`, `pointer-events: none`, and offscreen controls, runs `elementFromPoint` hit-testing to drop occluded targets, deduplicates nested wrappers, prioritizes and caps up to 24 visible interactive targets (`button`, `textbox`, `link`, `tab`, `checkbox`, `select`, `control`) in visual reading order with exact CSS bounding rects and centers `(cx, cy)`, flags sensitive controls (`password`, `otp`, `cc-*`), masks inline email/phone patterns, never reads field values, and emits boolean-only `hasModal`, `hasPasswordField`, `focusedKind`, and `focusedEmpty` metadata.
+  - **Offscreen Set-of-Mark Overlay Renderer ([vision-encoder.js](src/chrome/src/agent/vision-encoder.js), `renderSetOfMarkOverlay`):** Draws alternating high-contrast outlines and corner number pills (`[1]..[N]`) onto a fresh temporary canvas copy (`OffscreenCanvas` in Chrome MV3, `<canvas>` in Firefox MV2) without mutating the clean Stage-2 frame canvas, clamping output dimensions to `[280, 1568]` px for TypeSafe `assets` while keeping `candidateToVisionPoint` mapped accurately against the `VisionSession` frame geometry.
+  - **Closed-Set SoM Decision & Bounded Loading Gate ([decision-vision.js](src/chrome/src/agent/decision-vision.js), `buildV50VisionSomRequest`, `decideV50VisionSomStep`, and [vision-runtime.js](src/chrome/src/agent/vision-runtime.js)):** Evaluates `screen_state` (`ready` / `loading` / `done` / `escalate`), a tight 4-option `action` (`click_candidate` / `scroll` / `press_keys` / `escalate_llm`, removing unconstrained `wait`), and closed `candidate_id` (`1..N` / `none`), keeping all page-authored labels isolated inside `wrapSystemOneData` within `state` (never inside question criteria). `click_candidate` dispatches `click_at({ x, y })` at the selected DOM center `(cx, cy)` without stale frame `image` IDs so `VisionSession` targets the live composite screen cleanly and passes through all existing preflight, permission, and hard-guard checks.
+  - **Loop-Proof Guards, Shared Stage-2 Action Memory & Churn Resilience:** `loading` allows at most one bounded 1s `wait` per screen progression (never consecutive; exhausts cleanly to Stage-2 `llm_complex_ui`), `screen_state: "done"` triggers completion verification only after prior actions, `hasPasswordField` / `sensitive` candidates escalate unconditionally (`llm_clarify_or_guard`), Stage-2 tool executions record into shared `JevFastSession.recentActions`, `epoch:screenVersion` gating blocks repeated queries and no-progress loops on unchanged screens, and automatic/passive DOM churn (`page-feedback.js`) invalidates stale AX queues without permanently disabling `JevFastSession`.
+  - **Privacy-Safe SoM Trace Telemetry ([trace/privacy.js](src/chrome/src/trace/privacy.js)):** Allowlists bounded/closed-set Vision SoM diagnostics (`somUsed`, `candidateCount`, `candidateId`, `screenState`, `actionChoice`, `actionConfidence`, `httpStatus`, `errorCode`) while continuing to strip URLs, prompts, and raw page content.
+
+### Changed
+- **Restored Conservative Legacy Box Safety Constants ([decision-vision.js](src/chrome/src/agent/decision-vision.js)):** Restored `VISION_BOX_CLICK_CONFIDENCE` (`0.90`), `VISION_BOX_ZOOM_MIN_CONFIDENCE` (`0.65`), `VISION_ACTION_CONFIDENCE` (`0.85`), and `VISION_KEY_CONFIDENCE` (`0.90`), and removed unconstrained `wait` from legacy `buildV50VisionDecisionRequest`.
+
+## [50.0.0] - 2026-12-02
+
+### Added
+- **Decision-First V50 Agent Architecture & WebBrain Compass `jev-1.14.0` Support (Chrome and Firefox):** Restructures routine execution steps from an LLM-every-step loop into a two-stage decision-first pipeline (`docs/v50-decision-first-architecture.md`) paired with parallel read-only tool execution:
+  - **Provider-Agnostic Decision Capabilities & Routing (`decision-config.js`, `systemone-judge.js`, `completion-runtime.js`):** Upgrades WebBrain Compass to managed `jev-1.14.0` (`AUTO_COMPASS_FEATURES` with `done`, `semantic`, `browser`, `classifications`), adds TypeSafe `assets` image transport (`TypeSafe-Danger-Zone-Images: true`, `[280, 1568]` px static PNG/JPEG), 128 KB Long-Context mode (`TypeSafe-Danger-Zone-Long-Context: true`), normalized provider capability flags (`choice`, `noul`, `score`, `box`, `images`, `longContext`, `imageProtocol`, `maxTextBytes`), and normalized Compass `/v1/decisions` URL resolution.
+  - **Hybrid Accessibility-Tree Stage-1 Router (`decision-router.js`, `accessibility-tree.js`):** Expands Stage-1 AX snapshots up to 64 interactive controls with visible links, scroll state, open-dialog awareness, text excerpt, auto-pagination (`read_next_page`), cached/literal form filling (`set_field` / `type_ax` / `browser_batch`), and 8 typed `stage2` escalation routes (`llm_compose_values`, `llm_research_plan`, `llm_synthesize_answer`, `llm_dev_or_code`, `llm_complex_ui`, `llm_clarify_or_guard`, `llm_low_confidence`, `llm_coordinate_target`).
+  - **Parallel Read-Only Tool Execution & Decision Research Triage (`parallel-tools.js`, `agent.js`):** Executes contiguous read-only tool spans (up to six `fetch_url` GET/HEAD calls and four `research_url` hidden tabs) concurrently while preserving sequential barriers, deduplicated host permission prompts, and exact `tool_call_id` ordering, plus optional single-request research triage with one `choice` verdict per source.
+  - **Consolidated Turn-Start Routing & Dynamic Semantic Batching:** Combines `run_mode`, `plan_need`, and `research_intent` into a single parallel turn-start decision request and dynamically chunks `_semanticDecisions` batches to fit within server question byte budgets with bounded concurrency (`3`).
 
 ## [49.4.2] - 2026-12-09
 

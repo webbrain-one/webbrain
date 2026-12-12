@@ -47,6 +47,9 @@ async function rig(t, overrides = {}) {
     browser() { return browser; },
   };
   const browser = { contexts: () => [context], version: () => 'installed-chromium',
+    async newBrowserCDPSession() {
+      return { send: async (method, params) => calls.push([method, params]), detach: async () => calls.push(['session.detach']) };
+    },
     async close() { calls.push(['browser.detach']); } };
   let requestId;
   const transport = { extensionId, downloads: overrides.downloads,
@@ -106,6 +109,18 @@ test('attached browser disconnects and preserves its user-owned context', async 
   assert.ok(calls.some(call => call[0] === 'browser.detach'));
   assert.ok(calls.some(call => call[0] === 'page.close'));
   assert.equal(calls.filter(call => call[0] === 'context.close').length, 0);
+});
+
+test('installed Chrome loads WebBrain through the dedicated profile debugging pipe', async t => {
+  const extensionPath = fileURLToPath(new URL('../src/chrome', import.meta.url));
+  const { backend, calls, profile } = await rig(t, { role: { channel: 'chrome', extensionPath } });
+  await backend.connect();
+  const [, launchedProfile, settings] = calls.find(call => call[0] === 'launch');
+  assert.equal(launchedProfile, profile);
+  assert.equal(settings.channel, 'chrome');
+  assert.deepEqual(settings.args, ['--enable-unsafe-extension-debugging']);
+  assert.deepEqual(calls.find(call => call[0] === 'Extensions.loadUnpacked'), ['Extensions.loadUnpacked', { path: extensionPath }]);
+  assert.ok(calls.some(call => call[0] === 'session.detach'));
 });
 
 test('a failed second profile claim cannot release the original owner', async t => {

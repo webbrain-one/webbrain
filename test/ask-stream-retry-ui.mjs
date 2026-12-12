@@ -19,18 +19,20 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     const end = source.indexOf('\n    const chatMainTurn = async (', start);
     assert.ok(start >= 0 && end > start);
     const turn = source.slice(start, end);
-    for (const [safe, code, emittedText] of [
+    for (const [safe, code, emittedText, protectedPage = false] of [
       [true, 'transport_error', true],
       [true, 'missing_response_completed', true],
       [true, 'transport_error', false],
       [false, 'content_policy', true],
       [false, 'invalid_response', true],
+      [true, 'transport_error', true, true],
+      [false, 'invalid_response', true, true],
     ]) {
       const updates = [], calls = [];
       const error = Object.assign(new Error(code), { code, isAskStreamFallbackSafe: safe });
-      const messages = [{ role: 'system', content: 'Use only this selected text: selected source.' }, { role: 'user', content: 'Explain it.' }];
-      const options = { tools: [], signal: { selectedTextOnly: true } };
-      const requestContext = { tabId: 7, sourceGrounding: { kind: 'selected_text' } };
+      const messages = [{ role: 'system', content: protectedPage ? 'Use this page.' : 'Use only this selected text: selected source.' }, { role: 'user', content: 'Explain it.' }];
+      const options = { tools: [], signal: { selectedTextOnly: !protectedPage } };
+      const requestContext = { tabId: 7, sourceGrounding: { kind: protectedPage ? 'current_page' : 'selected_text' } };
       const agent = {
         _interactiveAskStreamingDecision: () => ({ eligible: true, reason: 'eligible' }),
         _interactiveAskStreamingProtocol: () => 'responses',
@@ -51,6 +53,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       };
       const run = vm.runInNewContext(`(function () { let askStreamingDisabledForRun = false; ${turn}; return chatMainTurnRaw; }).call(agent)`, {
         agent, provider: {}, mode: 'ask', runOptions: { interactiveChat: true }, costState: {},
+        readBarrierAtStart: protectedPage ? Promise.resolve({ kind: 'http_403', documentToken: 'current' }) : null,
         recordAskStreaming() {}, onUpdate: (type, data) => updates.push({ type, data }),
       });
       if (safe) {
@@ -58,21 +61,26 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         assert.equal(updates.some(update => update.type === 'text' && update.data.replace), false);
         const retry = updates.find(update => update.type === 'response_retry');
         assert.equal(retry.data.reason, 'stream_interrupted');
-        assert.equal(retry.data.retainPartial, emittedText);
+        assert.equal(retry.data.retainPartial, emittedText && !protectedPage);
         assert.equal(calls.length, 2);
         for (const call of calls) {
-          assert.equal(call.messages, messages, 'Retry preserves the selected-text source boundary');
+          assert.equal(call.messages, messages, 'Retry preserves the original source boundary');
           assert.equal(call.options, options);
           assert.equal(call.context, requestContext);
         }
       } else {
         await assert.rejects(run(messages, options, requestContext), value => value === error);
         assert.equal(updates.some(update => update.type === 'response_retry'), false);
-        assert.equal(updates.at(-1).type, 'text');
-        assert.equal(updates.at(-1).data.content, '');
-        assert.equal(updates.at(-1).data.replace, true);
+        if (protectedPage) {
+          assert.equal(updates.some(update => update.type === 'text'), false, 'No visible draft to clear');
+        } else {
+          assert.equal(updates.at(-1).type, 'text');
+          assert.equal(updates.at(-1).data.content, '');
+          assert.equal(updates.at(-1).data.replace, true);
+        }
         assert.equal(calls.length, 1);
       }
+      assert.equal(updates.some(update => update.type === 'text_delta'), emittedText && !protectedPage);
     }
   });
 

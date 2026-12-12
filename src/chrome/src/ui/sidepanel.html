@@ -500,6 +500,17 @@
             hidden
           ><span aria-hidden="true">☢</span></button>
           <span class="composer-toolbar-spacer" aria-hidden="true"></span>
+          <div id="decision-backbone-menu" class="decision-backbone-menu">
+            <button type="button" id="btn-decision-backbone" class="decision-backbone-toggle" aria-pressed="false" data-i18n-title="sp.decision_backbone.button" data-i18n-aria-label="sp.decision_backbone.button">
+              <svg data-icon="zap" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2.5 5 14 12 14 11 21.5 19 10 12 10 13 2.5"/>
+              </svg>
+            </button>
+            <div id="decision-backbone-popover" class="decision-backbone-popover" role="tooltip">
+              <span class="decision-backbone-popover-title" data-i18n="sp.decision_backbone.popover_title">Decision model backbone</span>
+              <span class="decision-backbone-popover-body" data-i18n="sp.decision_backbone.popover_body">Use the decision model first for supported browser steps. The main model handles uncertain steps. Available with Compass or a configured browser decision model.</span>
+            </div>
+          </div>
           <div id="permission-gate-menu" class="permission-gate-menu">
             <button type="button" id="btn-permission-gate" aria-haspopup="true" aria-expanded="false" aria-controls="permission-gate-popover" data-i18n-title="sp.permissions.button" data-i18n-aria-label="sp.permissions.button">
               <svg data-icon="triangle-alert" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

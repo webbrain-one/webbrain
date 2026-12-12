@@ -15,6 +15,35 @@ const page = {
 };
 
 for (const build of ['chrome', 'firefox']) {
+  const { pageFeedbackMethods } = await import(`../src/${build}/src/agent/page-feedback.js`);
+  test(`${build}: only complete string suffixes of current certified AX refs are repaired`, () => {
+    const ref = 'ref_001234567891234', suffix = ref.slice(4);
+    const frames = new Map([[0, { token: 'doc-A', id: 'frame-A' }]]);
+    const state = { token: 'owner', url: 'https://example.invalid/form', frames: new Map(frames),
+      steeringRevision: 0, actionBinding: { certifiedAxRefs: new Set([ref]), runToken: 'owner', documentToken: 'doc-A' } };
+    const run = { token: 'owner', url: state.url, frames, modelState: state };
+    const agent = { ...pageFeedbackMethods, _pageFeedbackRuns: new Map([[11, run]]) };
+    const repair = (calls, tab = 11) => agent._withObservedAxRefs(tab, calls);
+    const args = c => JSON.parse(c.function.arguments);
+    const input = { ref_id: suffix, text: 'approved value', clear: true, submit: false };
+    const original = [call('set_field', input)];
+    assert.deepEqual(args(repair(original)[0]), { ...input, ref_id: ref });
+    assert.deepEqual(args(original[0]), input, 'the provider proposal is preserved');
+    const batched = [call('browser_batch', { actions: [{ name: 'set_field', input }] })];
+    assert.deepEqual(args(repair(batched)[0]).actions[0], { name: 'set_field', input: { ...input, ref_id: ref } });
+    for (const untouched of [ref, '1', 'ref_1', suffix.slice(1), suffix + '0', ' ' + suffix, Number(suffix), Number.MAX_SAFE_INTEGER + 1]) {
+      const calls = [call('click_ax', { ref_id: untouched })];
+      assert.equal(repair(calls), calls, 'no repair or copy for ' + untouched);
+    }
+    const indexed = [call('click', { index: 1 })];
+    assert.equal(repair(indexed), indexed);
+    assert.equal(repair(original, 12), original, 'other tab cannot acquire this ref');
+    agent._hasPendingSteering = () => true;
+    assert.equal(repair(original), original, 'unapplied steering invalidates the proposal');
+    delete agent._hasPendingSteering;
+    run.frames.set(0, { token: 'doc-B', id: 'frame-B' });
+    assert.equal(repair(original), original, 'an old frame or document cannot supply a correction');
+  });
   const { acceptCalculationAnswerForm, canRetainPageFeedbackCalls, isLiteralCalculationTask, literalCalculationCandidate,
     literalCalculationOutputRequirements, literalCalculationTaskExpression } = await import(`../src/${build}/src/agent/page-feedback-policy.js`);
   test(`${build}: a request's arithmetic is found by structure in any language, never inside a word or code`, () => {

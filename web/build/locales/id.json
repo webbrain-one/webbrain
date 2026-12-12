@@ -176,6 +176,7 @@
   "features.label": "Fitur",
   "features.show_more": "Tampilkan lebih banyak fitur",
   "features.show_less": "Tampilkan lebih sedikit",
+  "features.workspace_note_html": "Menggunakan Google Dokumen, Spreadsheet, Slide, Formulir, atau Drive? <a href=\"/docs/google-workspace/\">Lihat cara WebBrain bekerja dengan Google Workspace →</a>",
   "features.title": "Semua yang Anda butuhkan dari AI peramban",
   "features.subtitle": "Agen AI berfitur lengkap yang tinggal di panel samping peramban dan memahami halaman web apa pun.",
   "apocalypse.label": "Mode Apocalypse",

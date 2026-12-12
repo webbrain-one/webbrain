@@ -199,3 +199,90 @@ export async function encodeCanvasRegion(canvas, region = null, {
 export function readCanvasPixels(canvas) {
   return context2d(canvas).getImageData(0, 0, canvas.width, canvas.height).data;
 }
+
+const SOM_PALETTE = ['#dc2626', '#2563eb', '#059669', '#7c3aed'];
+
+/**
+ * Draw Set-of-Mark numbered bounding boxes onto a fresh offscreen canvas copy
+ * (never mutating `source`), clamping output dimensions when requested.
+ */
+export async function renderSetOfMarkOverlay(source, candidates = [], {
+  cssWidth = 0,
+  cssHeight = 0,
+  width = 0,
+  height = 0,
+  minDim = 0,
+  maxDim = 0,
+  mimeType = 'image/jpeg',
+  quality = 0.85,
+} = {}) {
+  const isCanvas = !!source && typeof source.getContext === 'function';
+  const image = isCanvas ? source : await decodeImage(source);
+  try {
+    const decoded = sourceSize(image);
+    const baseW = Number(width) || decoded.width || Number(cssWidth) || 1;
+    const baseH = Number(height) || decoded.height || Number(cssHeight) || 1;
+    let outW = Math.max(1, Math.round(baseW));
+    let outH = Math.max(1, Math.round(baseH));
+    if (maxDim > 0 && (outW > maxDim || outH > maxDim)) {
+      const scale = Math.min(maxDim / outW, maxDim / outH);
+      outW = Math.max(1, Math.round(outW * scale));
+      outH = Math.max(1, Math.round(outH * scale));
+    }
+    if (minDim > 0 && (outW < minDim || outH < minDim)) {
+      const upScale = Math.max(minDim / outW, minDim / outH);
+      const maxScale = maxDim > 0 ? Math.min(maxDim / outW, maxDim / outH) : upScale;
+      const scale = Math.min(upScale, maxScale);
+      outW = Math.max(1, Math.round(outW * scale));
+      outH = Math.max(1, Math.round(outH * scale));
+    }
+    const canvas = createCanvas(outW, outH);
+    const ctx = context2d(canvas, { willReadFrequently: false });
+    ctx.imageSmoothingEnabled = true;
+    if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(image, 0, 0, decoded.width || baseW, decoded.height || baseH, 0, 0, outW, outH);
+
+    const sx = outW / (Number(cssWidth) > 0 ? Number(cssWidth) : outW);
+    const sy = outH / (Number(cssHeight) > 0 ? Number(cssHeight) : outH);
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textBaseline = 'middle';
+
+    const list = Array.isArray(candidates) ? candidates : [];
+    for (let i = 0; i < list.length; i++) {
+      const cand = list[i];
+      const r = cand?.rect;
+      if (!cand?.id || !r || !(r.w > 0) || !(r.h > 0)) continue;
+      const color = SOM_PALETTE[i % SOM_PALETTE.length];
+      const rx = Math.max(1, Math.min(outW - 2, Math.round(r.x * sx)));
+      const ry = Math.max(1, Math.min(outH - 2, Math.round(r.y * sy)));
+      const rw = Math.max(4, Math.min(outW - rx, Math.round(r.w * sx)));
+      const rh = Math.max(4, Math.min(outH - ry, Math.round(r.h * sy)));
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = color;
+      ctx.strokeRect(rx, ry, rw, rh);
+
+      const tag = String(cand.id);
+      const pillW = Math.max(18, tag.length * 8 + 8);
+      const pillH = 16;
+      const px = Math.max(0, Math.min(outW - pillW, rx));
+      const py = Math.max(0, Math.min(outH - pillH, ry - pillH >= 0 ? ry - pillH : ry));
+      ctx.fillStyle = color;
+      ctx.fillRect(px, py, pillW, pillH);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(tag, px + 4, py + pillH / 2);
+    }
+
+    const blob = await canvasToBlob(canvas, mimeType, quality);
+    const actualType = blob.type || mimeType;
+    return {
+      dataUrl: `data:${actualType};base64,${arrayBufferToBase64(await blob.arrayBuffer())}`,
+      mimeType: actualType,
+      width: outW,
+      height: outH,
+    };
+  } finally {
+    if (!isCanvas) {
+      try { image?.close?.(); } catch {}
+    }
+  }
+}

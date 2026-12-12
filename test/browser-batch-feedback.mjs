@@ -82,6 +82,16 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           assert.equal((await validate(page, '#note')).ready, true);
         } finally { await context.close(); }
       });
+      await t.test('a controlled field that reflects exactly the verified value can continue its own batch', async () => {
+        const { page, context } = await fixture(html.replace('id="name"', 'id="name" oninput="this.defaultValue=this.value"'));
+        try {
+          const first = await write(page);
+          assert.equal(await page.locator('#name').getAttribute('value'), 'Ada');
+          assert.equal(first.finish.batchInputSealed, true, JSON.stringify(first));
+          assert.equal((await validate(page)).ready, true);
+          assert.equal((await validate(page, '#email', 'another-batch')).ready, false);
+        } finally { await context.close(); }
+      });
       await t.test('unverified writes never advance a batch certificate', async () => {
         const { page, context } = await fixture();
         try { await write(page, { seal: false }); assert.equal((await validate(page)).ready, false); }
@@ -107,6 +117,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         ['form identity', () => { document.querySelector('form').setAttribute('aria-label', 'Another account'); }],
         ['target replacement', () => { const old = document.querySelector('#email'); old.replaceWith(old.cloneNode()); }],
         ['owned value changed after dispatch', () => { document.querySelector('#name').value = 'Unexpected rewrite'; }],
+        ['unrelated default value', () => { document.querySelector('#name').defaultValue = 'Different default'; }],
       ]) await t.test(`${name} cannot borrow an owned-input continuation`, async () => {
         const { page, context } = await fixture();
         try {

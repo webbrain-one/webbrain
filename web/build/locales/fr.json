@@ -176,6 +176,7 @@
   "features.label": "Fonctionnalités",
   "features.show_more": "Voir plus de fonctionnalités",
   "features.show_less": "Voir moins",
+  "features.workspace_note_html": "Vous utilisez Google Docs, Sheets, Slides, Forms ou Drive ? <a href=\"/docs/google-workspace/\">Découvrez comment WebBrain fonctionne avec Google Workspace →</a>",
   "features.title": "Tout ce qu'il faut pour une IA dans le navigateur",
   "features.subtitle": "Un agent IA complet qui vit dans la barre latérale du navigateur et comprend n'importe quelle page web.",
   "apocalypse.label": "Mode Apocalypse",

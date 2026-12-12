@@ -176,6 +176,7 @@
   "features.label": "Recursos",
   "features.show_more": "Ver mais recursos",
   "features.show_less": "Ver menos",
+  "features.workspace_note_html": "Você trabalha com o Documentos, Planilhas, Apresentações, Formulários ou Drive do Google? <a href=\"/docs/google-workspace/\">Veja como o WebBrain funciona no Google Workspace →</a>",
   "features.title": "Tudo que você precisa em um navegador AI",
   "features.subtitle": "Um agente de IA completo que fica na barra lateral do seu navegador e entende qualquer página da web.",
   "apocalypse.label": "Modo Apocalipse",
