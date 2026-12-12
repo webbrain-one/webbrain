@@ -1604,7 +1604,7 @@
     .sp-placeholder { padding-inline: 3px; }
 
     /* ================================================================
-       MOCKUP STACK — 5 demo scenes share the same grid cell and
+       MOCKUP STACK — all demo scenes share the same grid cell and
        cross-fade between them. The container takes the height of the
        tallest scene so the surrounding layout doesn't jump.
        ================================================================ */
@@ -1816,7 +1816,7 @@
       box-shadow: 0 0 0 1px var(--tint-strong);
     }
 
-    /* ----- v3 — landscape video player (YouTube-style watch page) ----- */
+    /* ----- v3 — landscape video player ----- */
     .page-video {
       display: flex;
       flex-direction: column;
@@ -1838,8 +1838,7 @@
         linear-gradient(135deg, #2d1b69, #6c63ff 65%, #ec4899);
       color: #fff;
     }
-    /* Soft frosted play disc — readable as "video" without the loud
-       YouTube-red brand hit that pulls focus from the agent panel. */
+    /* Keep the play control visible over the frame. */
     .pv-frame::before {
       content: '';
       position: absolute;
@@ -2194,6 +2193,170 @@
       font-size: 11px;
       font-weight: 600;
       opacity: 0.55;
+    }
+
+    /* Tab recording and full-page capture share the extension composer. */
+    .scene-record { --send-at: 1.25s; --record-at: 1.6s; }
+    .scene-screenshot { --send-at: 1.85s; }
+    .scene-capture .sp-placeholder, .sp-typing { grid-area: 1 / 1; }
+    .sp-typing {
+      display: none;
+      align-self: center;
+      margin-inline: 3px;
+      font: 13px/1.2 ui-monospace, 'SFMono-Regular', Consolas, monospace;
+      color: var(--text);
+      white-space: pre;
+      overflow: hidden;
+      border-right: 2px solid var(--accent2);
+      box-sizing: content-box;
+    }
+    .scene-capture .sp-msg.user { font-size: 13px; }
+    .scene-capture .sp-msg.assistant { text-align: start; }
+    .scene-record .sp-messages { min-height: 176px; }
+    .scene-capture .browser-page { min-width: 0; }
+    .call-page {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px;
+    }
+    .call-bar, .call-controls, .record-status, .call-rec { display: flex; align-items: center; }
+    .call-bar { gap: 7px; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--text); }
+    .call-bar svg { width: 18px; height: 18px; fill: var(--text-dim); }
+    .call-rec { margin-left: auto; gap: 6px; font-size: 11px; color: var(--text-dim); }
+    .call-rec::before, .record-status::before {
+      content: '';
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e34c55;
+    }
+    .call-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, minmax(80px, 1fr));
+      gap: 10px;
+    }
+    .call-person {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--tint-soft-2);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .call-person b {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--tint-medium);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .call-person.speaking { border-color: var(--accent-glow); background: linear-gradient(135deg, rgba(108,99,255,.11), var(--tint-soft-2)); }
+    .call-person.speaking b { background: var(--accent-glow); }
+    .call-controls { justify-content: center; gap: 10px; }
+    .call-controls svg {
+      width: 32px;
+      height: 32px;
+      padding: 8px;
+      border-radius: 50%;
+      background: var(--tint-soft);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .call-controls .call-end { width: 46px; padding: 6px; border-radius: 16px; fill: currentColor; stroke: none; background: var(--tint-medium); }
+    .record-status { gap: 8px; font-size: 12px; }
+    .record-clock { display: flex; margin-inline-start: auto; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .record-clock > span { height: 1.25em; overflow: hidden; }
+    .record-clock > span > span { display: block; transform: translateY(-80%); }
+    .record-wave { display: block; width: 100%; height: 24px; margin-top: 10px; color: var(--text-dim); }
+
+    .shot-viewport { position: relative; min-height: 236px; overflow: hidden; padding: 0; }
+    .shot-viewport .shot-page {
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      margin-inline: auto;
+      display: block;
+      width: 100%;
+      max-width: 490px;
+      height: auto;
+    }
+    .shot-viewport::after {
+      content: '';
+      position: absolute;
+      inset-inline-end: 4px;
+      top: 1%;
+      width: 5px;
+      height: 30%;
+      background: var(--tint-stronger);
+      border-radius: 3px;
+    }
+    .scene-screenshot .sp-messages { min-height: 240px; }
+    .shot-result { display: flex; align-items: center; gap: 14px; }
+    .shot-result .shot-page {
+      width: 58px;
+      height: auto;
+      flex: none;
+      background: var(--bg-card);
+      border: 1px solid var(--sp-border);
+      border-radius: 3px;
+      box-shadow: 0 2px 9px var(--shadow-card);
+    }
+    .shot-result strong { display: block; }
+    .shot-save, .record-stop {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      background: var(--sp-input-bg);
+      border: 1px solid var(--sp-border);
+      border-radius: 7px;
+      font-size: 11px;
+    }
+    .record-stop::before { content: ''; width: 7px; height: 7px; background: currentColor; border-radius: 1px; }
+    .shot-save { margin-top: 10px; }
+    .shot-save svg { width: 14px; height: 14px; flex: none; }
+
+    @keyframes type-command { from { width: 0; } to { width: calc(var(--chars) * 1ch); } }
+    @keyframes clear-command { to { visibility: hidden; } }
+    @keyframes record-clock { from { transform: translateY(0); } to { transform: translateY(-80%); } }
+    @keyframes record-pulse { 50% { opacity: .45; } }
+    @keyframes record-wave { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    @keyframes shot-scroll { to { top: 100%; transform: translateY(-100%); } }
+    @keyframes shot-thumb { to { transform: translateY(226%); } }
+    @keyframes shot-flash { 45% { opacity: .3; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .scene-capture.is-active .sp-typing {
+        display: block;
+        animation: type-command calc(var(--send-at) - .6s) steps(var(--chars)) .3s both,
+                   clear-command 0s var(--send-at) forwards;
+      }
+      .scene-capture.is-active .sp-placeholder { animation: fadeUp .2s var(--send-at) both; }
+      .scene-capture.is-active .sp-msg.user { animation-delay: var(--send-at); }
+      .scene-record.is-active .call-rec { animation: fadeUp .3s var(--record-at) both; }
+      .scene-record.is-active .sp-msg.assistant { animation-delay: var(--record-at); }
+      .scene-record.is-active .call-rec::before,
+      .scene-record.is-active .record-status::before { animation: record-pulse 1s ease-in-out var(--record-at) 4; }
+      .scene-record.is-active .record-clock > span > span { animation: record-clock 4s steps(4) var(--record-at) both; }
+      .scene-record.is-active .record-wave { animation: record-wave 3.7s linear var(--record-at) both; }
+      .scene-screenshot.is-active .shot-viewport .shot-page {
+        animation: shot-scroll 1.85s ease-in-out 2.05s both, shot-flash .3s ease 3.9s;
+      }
+      .scene-screenshot.is-active .shot-viewport::after { animation: shot-thumb 1.85s ease-in-out 2.05s both; }
+      .scene-screenshot.is-active .sp-msg.assistant { animation-delay: 4.05s; }
     }
 
     /* Reduced motion — keep messages visible and disable cross-fade. */
@@ -4286,28 +4449,29 @@
     .scene-nav-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 22px; min-width: 0; }
     .scene-nav-row .scene-nav { margin-top: 0; min-width: 0; }
     .scene-nav-label { flex: 0 0 auto; color: var(--text-dim); opacity: 0.8; font-size: 13px; font-weight: 500; white-space: nowrap; }
-    .path-browser .scene-nav-row { order: -1; justify-content: flex-start; margin: 0 0 14px; }
+    .path-browser .scene-nav-row { order: -1; align-items: baseline; justify-content: flex-start; margin: 0 0 14px; }
     .path-browser .scene-nav {
       justify-content: flex-start;
-      gap: 4px;
+      flex-wrap: wrap;
+      gap: 4px 2px;
       margin: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
-    .path-browser .scene-nav::-webkit-scrollbar { display: none; }
     .path-browser .scene-dot,
     .path-browser .scene-dot.is-active {
       width: auto;
       height: auto;
       flex: 0 0 auto;
-      padding: 6px 11px;
+      max-width: 100%;
+      padding: 6px 8px;
       border: 1px solid transparent;
       border-radius: 8px;
       background: transparent;
       color: var(--text-dim);
-      font: 600 13px/1.2 inherit;
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 600;
       font-family: inherit;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
       cursor: pointer;
       box-shadow: none;
     }
@@ -4580,7 +4744,7 @@
        work on the right, like webbrain.cloud's hero. -->
   <section class="path path-browser" aria-label="ブラウザで">
 
-  <!-- Browser mockup — 5 demo scenarios that cross-fade. The first scene
+  <!-- Browser mockup — demo scenarios that cross-fade. The first scene
        carries .is-active on load so its messages animate in immediately;
        the rotation script swaps the class on a timer / on click. -->
   <div class="hero-visual">
@@ -4596,6 +4760,32 @@
       <symbol id="sp-icon-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/><path d="M8 22h8"/></symbol>
       <symbol id="sp-icon-send" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
       <symbol id="sp-icon-caret" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+      <!-- One abstract article for both the scrolling tab and the finished capture. -->
+      <defs>
+        <path id="sp-shot-lines" fill="none" stroke="var(--tint-medium)" stroke-width="9" stroke-linecap="round" d="M0 0h294M0 18h244M0 36h280M0 54h201"/>
+        <g id="sp-shot-photo" fill="var(--accent-glow)">
+          <circle cx="-10" cy="-8" r="4"/>
+          <path d="M-22 12-9-2l7 7L9-9l15 21Z"/>
+        </g>
+      </defs>
+      <symbol id="sp-shot-page" viewBox="0 0 360 900">
+        <text x="22" y="39" direction="ltr" fill="var(--text)" font-size="17" font-weight="700">Bodrum</text>
+        <rect x="22" y="53" width="114" height="7" rx="3.5" fill="var(--tint-medium)"/>
+        <g fill="var(--tint-soft-2)" stroke="var(--border)">
+          <rect x="22" y="82" width="316" height="142" rx="9"/>
+          <rect x="22" y="361" width="152" height="100" rx="9"/>
+          <rect x="186" y="361" width="152" height="100" rx="9"/>
+          <rect x="22" y="598" width="316" height="148" rx="9"/>
+        </g>
+        <use href="#sp-shot-photo" x="180" y="153"/>
+        <use href="#sp-shot-photo" transform="translate(98 411) scale(.7)"/>
+        <use href="#sp-shot-photo" transform="translate(262 411) scale(.7)"/>
+        <use href="#sp-shot-photo" x="180" y="672"/>
+        <path stroke="var(--tint-stronger)" stroke-width="12" stroke-linecap="round" d="M28 252h128M28 489h95M28 774h153"/>
+        <use href="#sp-shot-lines" x="27" y="278"/>
+        <use href="#sp-shot-lines" x="27" y="515"/>
+        <use href="#sp-shot-lines" x="27" y="800"/>
+      </symbol>
     </svg>
     <div class="mockup-stage">
       <button class="scene-arrow scene-arrow-prev" type="button" data-scene-step="-1" aria-label="前のデモシナリオ" aria-controls="mockup-stack">
@@ -4823,7 +5013,7 @@
       <div class="browser-mockup" data-scene="3" aria-hidden="true" inert>
         <div class="browser-bar">
           <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url">https://youtube.com/watch?v=n0m4dB0druM</div>
+          <div class="browser-url">https://mytube.dev/watch?v=n0m4dB0druM</div>
         </div>
         <div class="browser-body">
           <div class="browser-page page-video">
@@ -4960,6 +5150,132 @@
         </div>
       </div>
 
+      <!-- Scene 6: Start recording the current call tab. -->
+      <div class="browser-mockup scene-capture scene-record" data-scene="5" aria-hidden="true" inert>
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url" dir="ltr">https://xoom.dev/meet/design-sync</div>
+        </div>
+        <div class="browser-body">
+          <div class="browser-page call-page" dir="ltr">
+            <div class="call-bar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="4"/><path d="m16 10 6-4v12l-6-4Z"/></svg>
+              Xoom
+              <span class="call-rec" aria-hidden="true">REC</span>
+            </div>
+            <div class="call-grid" role="img" aria-label="Xoom のビデオ通話を録画">
+              <div class="call-person speaking"><b>M</b>Maya</div>
+              <div class="call-person"><b>L</b>Leo</div>
+              <div class="call-person"><b>N</b>Nia</div>
+              <div class="call-person"><b>A</b>Alex</div>
+            </div>
+            <div class="call-controls" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><use href="#sp-icon-mic"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4Z"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4m0-8V7m-3 3 3-3 3 3"/></svg>
+              <svg class="call-end" viewBox="0 0 24 24"><path d="M1 13q3-5 11-5t11 5l-2 3-5-2-.2-2.3q-3.8-1.2-7.6 0L8 14l-5 2Z"/></svg>
+            </div>
+          </div>
+          <div class="side-panel">
+            <div class="sp-header" aria-hidden="true">
+              <div class="sp-tools">
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-language"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-scale"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-settings"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-expand"/></svg></span>
+              </div>
+              <div class="sp-conversation-tools">
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-history"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-plus"/></svg></span>
+              </div>
+            </div>
+            <div class="sp-messages">
+              <div class="sp-msg user" dir="ltr"><code>/record</code></div>
+              <div class="sp-msg assistant">
+                <div class="record-status">
+                  <strong>録画中</strong>
+                  <span class="record-clock" dir="ltr" aria-hidden="true">00:0<span><span>0<br>1<br>2<br>3<br>4</span></span></span>
+                  <span class="record-stop">停止</span>
+                </div>
+                <svg class="record-wave" viewBox="0 0 216 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3 16v2m6-6v10m6-14v18m6-15v12m6-9v6m6-11v16m6-20v24m6-26v28m6-24v20m6-16v12m6-9v6m6-6v6m6-10v14m6-18v22m6-16v10m6-8v6m6-4v2m6-5v8m6-14v20m6-25v30m6-26v22m6-19v16m6-12v8m6-7v6m6-8v10m6-13v16m6-19v22m6-17v12m6-10v8m6-6v4m6-3v2m6-7v12m6-16v20m6-23v26m6-19v12m6-8v4"/>
+                </svg>
+              </div>
+            </div>
+            <div class="sp-input" aria-hidden="true">
+              <div class="sp-input-box"><code class="sp-typing" dir="ltr" style="--chars:7">/record</code>
+                <span class="sp-placeholder">このページについて何でも聞いてください...</span>
+                <div class="sp-toolbar">
+                  <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-attach"/></svg></span>
+                  <span class="sp-model">
+                    <span class="sp-model-icon"><img src="/assets/providers/webbrain_cloud.png" alt="" width="18" height="18"></span>
+                    <svg viewBox="0 0 24 24"><use href="#sp-icon-caret"/></svg>
+                  </span>
+                  <span class="sp-tool sp-permissions"><svg viewBox="0 0 24 24"><use href="#sp-icon-permissions"/></svg></span>
+                  <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-mic"/></svg></span>
+                  <span class="sp-tool sp-send"><svg viewBox="0 0 24 24"><use href="#sp-icon-send"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 7: The page and its returned full-length preview share one source. -->
+      <div class="browser-mockup scene-capture scene-screenshot" data-scene="6" aria-hidden="true" inert>
+        <div class="browser-bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url" dir="ltr">https://atlas.example.com/bodrum</div>
+        </div>
+        <div class="browser-body">
+          <div class="browser-page shot-viewport" aria-hidden="true">
+            <svg class="shot-page" viewBox="0 0 360 900" width="360" height="900"><use href="#sp-shot-page"/></svg>
+          </div>
+          <div class="side-panel">
+            <div class="sp-header" aria-hidden="true">
+              <div class="sp-tools">
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-language"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-scale"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-settings"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-expand"/></svg></span>
+              </div>
+              <div class="sp-conversation-tools">
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-history"/></svg></span>
+                <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-plus"/></svg></span>
+              </div>
+            </div>
+            <div class="sp-messages">
+              <div class="sp-msg user" dir="ltr"><code>/screenshot --full-page</code></div>
+              <div class="sp-msg assistant shot-result">
+                <svg class="shot-page" viewBox="0 0 360 900" width="360" height="900" aria-hidden="true"><use href="#sp-shot-page"/></svg>
+                <div>
+                  <strong>ページ全体のスクリーンショット</strong>
+                  <span class="shot-save">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
+                    名前を付けて保存…
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="sp-input" aria-hidden="true">
+              <div class="sp-input-box"><code class="sp-typing" dir="ltr" style="--chars:23">/screenshot --full-page</code>
+                <span class="sp-placeholder">このページについて何でも聞いてください...</span>
+                <div class="sp-toolbar">
+                  <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-attach"/></svg></span>
+                  <span class="sp-model">
+                    <span class="sp-model-icon"><img src="/assets/providers/webbrain_cloud.png" alt="" width="18" height="18"></span>
+                    <svg viewBox="0 0 24 24"><use href="#sp-icon-caret"/></svg>
+                  </span>
+                  <span class="sp-tool sp-permissions"><svg viewBox="0 0 24 24"><use href="#sp-icon-permissions"/></svg></span>
+                  <span class="sp-tool"><svg viewBox="0 0 24 24"><use href="#sp-icon-mic"/></svg></span>
+                  <span class="sp-tool sp-send"><svg viewBox="0 0 24 24"><use href="#sp-icon-send"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       </div>
       <button class="scene-arrow scene-arrow-next" type="button" data-scene-step="1" aria-label="次のデモシナリオ" aria-controls="mockup-stack">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -4974,6 +5290,8 @@
       <button class="scene-dot" type="button" data-scene="2" role="tab" aria-selected="false" title="CSS 余白デモ">Web 開発</button>
       <button class="scene-dot" type="button" data-scene="3" role="tab" aria-selected="false" title="動画ダウンロードデモ">動画を保存</button>
       <button class="scene-dot" type="button" data-scene="4" role="tab" aria-selected="false" title="製品抽出デモ">自動化</button>
+      <button class="scene-dot" type="button" data-scene="5" role="tab" aria-selected="false" title="Xoom のビデオ通話を録画">録画</button>
+      <button class="scene-dot" type="button" data-scene="6" role="tab" aria-selected="false" title="ページ全体を 1 枚の画像に収める">ページ全体のスクリーンショット</button>
     </div>
     </div>
   </div>
@@ -6036,7 +6354,7 @@
   })();
 </script>
 
-<!-- Hero mockup rotation: cross-fade through 5 demo scenes. Click a dot or
+<!-- Hero mockup rotation: cross-fade through the demo scenes. Click a dot or
      arrow to jump (and freeze the auto-rotate so a hand-picked scene stays put).
      Auto-rotate pauses on hover and when the tab is hidden. Skipped
      entirely under prefers-reduced-motion — the first scene just stays. -->
@@ -6061,10 +6379,11 @@
       idx = ((idx % scenes.length) + scenes.length) % scenes.length;
       scenes.forEach((s, i) => {
         const on = i === idx;
+        // Selecting the current tab again replays its animation.
+        s.classList.remove('is-active');
         if (!on) {
           // Hide inactive scenes from screen readers + keyboard tab order.
           // (opacity:0 alone leaves their links/buttons in the a11y tree.)
-          s.classList.remove('is-active');
           s.setAttribute('aria-hidden', 'true');
           s.setAttribute('inert', '');
         }
