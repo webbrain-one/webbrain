@@ -155,22 +155,14 @@ func (a *App) publishUpstreamsLocked() {
 // settings, the plan and the device id. It is the single place that decides
 // whether Compass is served, and it is safe to call often.
 func (a *App) SyncCompassServe() {
-	s := a.Store.Get()
-	a.mu.Lock()
-	tier := a.compass.Tier
-	a.mu.Unlock()
-
-	wantGUID := ""
-	if s.ServeCompass && tier != "" && tier != "free" && !s.Network {
-		wantGUID = s.CompassGuid
-	}
-
-	// restartMu orders publications, compassMu orders the lifecycle. Both are
-	// taken before the state is read, so two callers (a settings change and a
-	// usage refresh) cannot both decide to start a forwarder, and a stale
-	// upstream list cannot be published after a newer one.
+	// restartMu orders publications, compassMu orders the lifecycle. The
+	// desired state is read only after both are held: a caller that snapshotted
+	// the settings before waiting could otherwise apply a stale snapshot after
+	// a newer change finished, turning Compass back on, restoring an old device
+	// id, or ignoring network access that was just switched on.
 	a.restartMu.Lock()
 	a.compassMu.Lock()
+	wantGUID := a.desiredCompassGUID()
 	changed := a.syncCompassLocked(wantGUID)
 	a.compassMu.Unlock()
 	a.restartMu.Unlock()
@@ -179,6 +171,19 @@ func (a *App) SyncCompassServe() {
 	if changed {
 		a.changed()
 	}
+}
+
+// desiredCompassGUID is the device id Compass should be served for, or "" when
+// it should not be served at all. Callers hold restartMu and compassMu.
+func (a *App) desiredCompassGUID() string {
+	s := a.Store.Get()
+	a.mu.Lock()
+	tier := a.compass.Tier
+	a.mu.Unlock()
+	if s.ServeCompass && tier != "" && tier != "free" && !s.Network {
+		return s.CompassGuid
+	}
+	return ""
 }
 
 // syncCompassLocked applies one desired state. The caller holds restartMu and

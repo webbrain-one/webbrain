@@ -8,7 +8,6 @@ import (
 	"io"
 	"net"
 	"net/http"
-	"net/url"
 	"strings"
 	"time"
 
@@ -197,9 +196,17 @@ func rewriteModel(body []byte) ([]byte, error) {
 	return json.Marshal(payload)
 }
 
-// localRequest refuses anything a web page could have produced. The listener
-// is loopback-only, but a page can still target 127.0.0.1, and the device id
+// localRequest refuses anything a browser could have produced. The listener is
+// loopback-only, but a page can still target 127.0.0.1, and the device id
 // behind this server spends a real plan.
+//
+// The proxy calls this listener server-to-server, so a legitimate request has
+// no Origin and no Sec-Fetch-Site. Browsers always send at least one of them,
+// and extensions that rewrite Origin to 127.0.0.1 still send
+// Sec-Fetch-Site: cross-site, so both headers are refused outright rather than
+// checked for loopback: a page on this computer is not a client of this
+// listener either. The Host header is checked too, which defeats DNS
+// rebinding to the port.
 func localRequest(r *http.Request) bool {
 	host, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err == nil {
@@ -207,25 +214,24 @@ func localRequest(r *http.Request) bool {
 			return false
 		}
 	}
-	// A browser sends Origin on cross-origin fetches; native clients do not.
-	if origin := r.Header.Get("Origin"); origin != "" {
-		u, err := url.Parse(origin)
-		if err != nil || !loopbackHost(u) {
-			return false
-		}
+	if !loopbackName(r.Host) {
+		return false
 	}
-	return true
+	return strings.TrimSpace(r.Header.Get("Origin")) == "" &&
+		strings.TrimSpace(r.Header.Get("Sec-Fetch-Site")) == ""
 }
 
-func loopbackHost(u *url.URL) bool {
-	host := strings.Trim(strings.ToLower(u.Hostname()), "[]")
-	if host == "localhost" || strings.HasSuffix(host, ".localhost") {
+func loopbackName(host string) bool {
+	h, _, err := net.SplitHostPort(host)
+	if err != nil {
+		h = host
+	}
+	h = strings.ToLower(strings.TrimSuffix(strings.Trim(h, "[]"), "."))
+	if h == "localhost" || strings.HasSuffix(h, ".localhost") {
 		return true
 	}
-	if ip := net.ParseIP(host); ip != nil {
-		return ip.IsLoopback()
-	}
-	return false
+	ip := net.ParseIP(h)
+	return ip != nil && ip.IsLoopback()
 }
 
 func streamCopy(w http.ResponseWriter, body io.Reader) {

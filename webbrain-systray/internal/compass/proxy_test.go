@@ -207,3 +207,46 @@ func TestStartRequiresDeviceID(t *testing.T) {
 		t.Fatal("expected an error for an empty device id")
 	}
 }
+
+// A page served from this computer reaches the port with a loopback Origin, and
+// an extension that rewrites Origin still sends Sec-Fetch-Site. Neither is a
+// client of the internal listener, so neither may spend the plan.
+func TestProxyRefusesBrowserShapedRequests(t *testing.T) {
+	up := newUpstream(t, http.StatusOK, `{}`)
+	p, err := start("device-123", up.URL+"/v1")
+	if err != nil {
+		t.Fatalf("start: %v", err)
+	}
+	defer p.Close()
+
+	cases := map[string]map[string]string{
+		"loopback origin": {"Origin": "http://127.0.0.1:3000"},
+		"rewritten origin with fetch metadata": {
+			"Origin":         "http://127.0.0.1",
+			"Sec-Fetch-Site": "cross-site",
+		},
+		"fetch metadata only": {"Sec-Fetch-Site": "same-origin"},
+		"rebound host":        {"Host": "evil.example"},
+	}
+	for name, headers := range cases {
+		t.Run(name, func(t *testing.T) {
+			req, _ := http.NewRequest(http.MethodPost, p.BaseURL()+"/chat/completions",
+				strings.NewReader(`{"model":"compass","messages":[]}`))
+			for k, v := range headers {
+				if k == "Host" {
+					req.Host = v
+					continue
+				}
+				req.Header.Set(k, v)
+			}
+			resp, err := http.DefaultClient.Do(req)
+			if err != nil {
+				t.Fatalf("post: %v", err)
+			}
+			defer resp.Body.Close()
+			if resp.StatusCode != http.StatusForbidden {
+				t.Fatalf("status = %d, want 403", resp.StatusCode)
+			}
+		})
+	}
+}
