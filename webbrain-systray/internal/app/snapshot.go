@@ -49,6 +49,9 @@ type Snapshot struct {
 	Compass          compass.State `json:"compass"`
 	CompassSubscribe string        `json:"compass_subscribe_url,omitempty"`
 	CompassAccount   string        `json:"compass_account_url,omitempty"`
+	// ServeCompass is the saved switch; the panel offers it only on a paid plan
+	// with network access off.
+	ServeCompass bool `json:"serve_compass,omitempty"`
 	Providers     []accounts.Provider `json:"providers"`
 	Logins        []login             `json:"logins"`
 	Models        []string            `json:"models"`
@@ -94,6 +97,7 @@ func (a *App) Snapshot() Snapshot {
 		OS:           runtime.GOOS,
 		Welcomed:     s.Welcomed,
 		ShowAllUsage: s.ShowAllUsage,
+		ServeCompass: s.ServeCompass,
 		LocalContext: s.Local.Context,
 		Update:       a.UpdateStatus(),
 	}

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek Harness with WebBrain — WebBrain User Guide</title>
+  <meta name="description" content="Install the open-source DeepSeek Harness agent, connect it to WebBrain over MCP, and split the work so a Compass subscription pays for browser context instead of a second copy of the same prompts.">
+  <link rel="canonical" href="https://webbrain.one/docs/deepseek-harness/"><link rel="alternate" hreflang="en" href="https://webbrain.one/docs/deepseek-harness/"><link rel="alternate" hreflang="x-default" href="https://webbrain.one/docs/deepseek-harness/"><link rel="icon" href="/favicon.png">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261107">
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+</head>
+<body class="doc-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="/"><img src="/logo-github.png" alt=""><span>WebBrain</span><span class="brand-docs">User guide</span></a><nav class="top-nav" aria-label="Primary"><a href="/">Home</a><a href="/docs/" aria-current="page">Docs</a><a href="/blog/">Blog</a><a href="https://github.com/webbrain-one/webbrain">GitHub</a></nav><div class="header-tools"><button class="icon-button" type="button" data-theme-toggle aria-label="Use light theme">☀</button><button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="false" aria-label="Open documentation menu">☰</button></div></div></header>
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation"><div class="sidebar-group"><div class="sidebar-label">Start here</div><nav><a href="/docs/">Overview</a><a href="/docs/faq/">FAQ</a></nav></div><div class="sidebar-group"><div class="sidebar-label">Use WebBrain</div><nav><a href="/docs/settings/">Settings, explained</a><a href="/docs/providers/">Providers &amp; models</a><a href="/companion/">WebBrain Companion</a><a href="/docs/easy-cli-proxy/">Subscription proxy</a><a href="/docs/safety/">Modes, safety &amp; privacy</a><a href="/docs/apocalypse-mode/">Apocalypse Mode</a><a href="/docs/formats/">Exports &amp; workflows</a><a href="/docs/google-workspace/">Google Workspace</a><a href="/docs/mcp/">MCP server</a><a href="/docs/deepseek-harness/" aria-current="page">DeepSeek Harness</a><a href="/docs/omarchy/">Omarchy</a><a href="/docs/lm-studio/">LM Studio plugin</a><a href="/docs/ollama/">Ollama</a></nav></div><div class="sidebar-group"><div class="sidebar-label">On your website</div><nav><a href="/docs/websites/">WebBrain for websites</a></nav></div><div class="sidebar-group"><div class="sidebar-label">For builders</div><nav><a href="https://github.com/webbrain-one/webbrain/blob/main/docs/providers-and-models.md">Provider internals ↗</a></nav></div><div class="sidebar-group"><div class="sidebar-label">Community</div><nav><a href="https://discord.gg/cgC325ssfw">Discord Support</a></nav></div></aside>
+    <main class="doc-main" id="main">
+      <div class="breadcrumb"><a href="/docs/">Docs</a> / <a href="/docs/mcp/">MCP server</a> / DeepSeek Harness</div>
+
+      <section class="doc-hero">
+        <div class="eyebrow">Open-source agent, real browser</div>
+        <h1>Put DeepSeek Harness in front of the browser your Compass subscription already pays for.</h1>
+        <p class="lede">DeepSeek Harness is an open-source agent that plans, writes, and runs commands on your computer. WebBrain is the part that touches the web. Connect the two and the harness delegates page work to the tab you are already signed into, so your Compass allowance buys browser context instead of a second copy of the same prompts.</p>
+        <p class="meta">Last verified 13 December 2026 · DeepSeek Harness 0.2.2-rc.5 · WebBrain Companion 0.3.0</p>
+      </section>
+
+      <section class="trust-ledger" aria-labelledby="ledger-title">
+        <div class="trust-ledger-heading"><span class="trust-signal" aria-hidden="true"></span><div><div class="eyebrow">Who does what</div><h2 id="ledger-title">Two programs, one bill, no overlap.</h2></div></div>
+        <dl>
+          <div><dt>DeepSeek Harness</dt><dd>Plans the job, edits files, runs your tests and commands</dd></div>
+          <div><dt>WebBrain in the browser</dt><dd>Reads live pages, clicks, types, and answers with your Compass plan</dd></div>
+          <div><dt>The bridge between them</dt><dd>MCP tools over a local socket on <code>127.0.0.1:17374</code></dd></div>
+          <div><dt>The connection itself</dt><dd>Never leaves your computer</dd></div>
+        </dl>
+      </section>
+
+      <section class="doc-section" id="split">
+        <div class="eyebrow">The split that saves allowance</div>
+        <h2>Do the thinking once, not once per screenshot.</h2>
+        <p>A Compass subscription is metered by usage, not by tokens you can inspect and trim. Every browser run that reads a page, looks at a screenshot, or checks whether a task finished spends allowance. The harness changes the arithmetic because most of that work does not need to happen in the browser at all.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Part of the job</th><th>Give it to</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Understanding the request, splitting it into steps</td><td>DeepSeek Harness</td><td>The harness model is billed separately, and its context is yours to manage.</td></tr>
+              <tr><td>Reading the page you are signed into</td><td>WebBrain, Ask mode</td><td>Only the extension has your cookies, your tabs, and your layout.</td></tr>
+              <tr><td>Typing, clicking, submitting</td><td>WebBrain, Act mode</td><td>Its permission gate and stop button stay in the loop.</td></tr>
+              <tr><td>Reasoning over extracted JSON</td><td>DeepSeek Harness</td><td>One extraction beats five browser runs over the same table.</td></tr>
+              <tr><td>“Is this task finished?” checks</td><td>Compass VLD on your device</td><td>The decision model answers locally once downloaded.</td></tr>
+              <tr><td>Writing files, running a test suite</td><td>DeepSeek Harness</td><td>No browser involved, no allowance spent.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip"><strong class="callout-title">The rule that pays for itself</strong><p>If the harness can answer without the browser, it should. Reach for <code>webbrain_run</code> when the fact lives on a page; otherwise let the harness work from what it already extracted.</p></div>
+      </section>
+
+      <section class="doc-section" id="compass">
+        <div class="eyebrow">Read this before pointing anything at Compass</div>
+        <h2>Compass powers the browser. It is not a public model endpoint.</h2>
+        <p>The built-in <strong>WebBrain Compass</strong> provider is active by default and includes free usage; more is available for US$5 per month per device profile, with fair-use wording rather than a published request quota. Requests go through <code>api.webbrain.one</code>, and the identity behind them is the extension's device ID — not an API key you can copy into another program.</p>
+        <p>So do not try to make DeepSeek Harness talk to Compass directly. There is no documented API, no key issuance, and no support path for third-party clients; a device ID that leaks out of the browser is exactly the thing the design avoids. The supported shape is the one this guide describes: Compass answers inside the browser, and the harness reaches that browser through MCP. <strong>WebBrain Companion does not change that.</strong> It exposes an OpenAI-, Anthropic- and Gemini-compatible endpoint on <code>127.0.0.1:8327</code>: your subscription accounts, its two local builds, and, from the next Companion release, Compass itself as <code>compass</code> and <code>compass-max</code> on a paid plan. Free plans stay browser-only. Either way the Compass row in its tray menu is a meter that reads <code>api.webbrain.one/usage</code> with the device ID, and the harness still reaches the browser through MCP for page work.</p>
+        <ul>
+          <li><strong>Losing the device ID loses the plan.</strong> Reinstalling the extension, switching browser profiles, or starting fresh on a new computer detaches a paid subscription. The <a href="/docs/faq/">FAQ</a> covers reattaching it; do that before you rebuild anything.</li>
+          <li><strong>A 402 is a signal, not a bug.</strong> When the allowance is used, the extension says so and offers the upgrade or billing route at <a href="https://api.webbrain.one/account">api.webbrain.one/account</a>. Retrying in a loop will not clear it.</li>
+          <li><strong>On-device models are not billed.</strong> Download Compass VLD v6 2B (about 2.4 GB, WebGPU) in Settings → Models and screenshot reading plus completion checks stay on your machine. See <a href="/docs/settings/#multimodal">vision, speech and decision models</a>.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="install">
+        <div class="eyebrow">Setup · about ten minutes</div>
+        <h2>Install the harness, then hand it one bridge.</h2>
+        <ol class="step-list">
+          <li><strong>Install DeepSeek Harness.</strong> Either install the desktop app, or run <code>npx @deepseek-ai/dsh web</code> with Node 24.9 or newer. The CLI serves the Web UI at <code>http://127.0.0.1:3080</code> and opens your browser. Source installs use <code>git clone</code>, <code>pnpm install</code>, <code>pnpm run build</code>, then <code>pnpm dsh web</code>.</li>
+          <li><strong>Add the WebBrain plugin.</strong> In the desktop app, open <strong>Plugins → Installed → Add plugin</strong>, paste <code>@webbrain/dsh-local@0.1.0</code>, click <strong>Install</strong>, then <strong>Enable now</strong>. With the CLI, run <code>dsh plugin --profile web add @webbrain/dsh-local@0.1.0</code>.</li>
+          <li><strong>Pair the extension.</strong> In WebBrain, open <strong>Settings → Bridge → DeepSeek Harness</strong>. Run <code>npx -y @webbrain/mcp-server@0.1.2 pairing-key</code>, paste the key into <strong>Pairing key</strong>, then click <strong>Save &amp; test connection</strong>. The key is also in <code>~/.webbrain/bridge-key</code>.</li>
+          <li><strong>Prove all four hops.</strong> Ask the harness to call <code>mcp__webbrain__webbrain_connection</code>. <code>Connected.</code> means the client, the local server, the socket, and the extension handshake are all present. Nothing else is worth debugging until that string appears.</li>
+          <li><strong>Start in Ask mode.</strong> Try “Use WebBrain in Ask mode to summarize my active tab.” Read-only, cheap, and it proves the plumbing without touching a production form.</li>
+        </ol>
+        <p>The full client matrix, the tool reference, and the pairing troubleshooting live in <a href="/docs/mcp/">the MCP server guide</a>. This page assumes that setup and moves on to spending less allowance on it.</p>
+        <div class="callout warning"><strong class="callout-title">One bridge destination at a time</strong><p>The extension holds a single outbound socket: WebBrain Cloud on <code>17373</code>, this MCP server on <code>17374</code>, or the LM Studio plugin on <code>17375</code>. Pointing it at DeepSeek Harness disconnects the other two until you switch back.</p></div>
+      </section>
+
+      <section class="doc-section" id="model">
+        <div class="eyebrow">Give the harness a brain</div>
+        <h2>Choose the model the harness thinks with — separately from Compass.</h2>
+        <p>DeepSeek Harness needs its own model. The default route is DeepSeek's own API with a key stored in <code>~/.dsh/.credentials.yaml</code>; <strong>Settings → Models</strong> accepts OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and Gemini protocols, so most gateways work. Two options keep the browser side untouched:</p>
+        <ul>
+          <li><strong>A local model through WebBrain Companion.</strong> Install the <a href="/companion/">Companion</a> tray app, add a subscription or install <code>bonsai-2.5-27b</code> / <code>lingloop</code>, and point the harness at <code>http://127.0.0.1:8327/v1</code>. Loopback needs no key. This is the cheapest way to keep the planner off a metered plan, and on a paid Compass plan Companion can serve Compass itself as <code>compass</code> / <code>compass-max</code> on that same base URL, so the harness needs no second provider at all.</li>
+          <li><strong>A gateway you already pay for.</strong> Add it with protocol <strong>OpenAI Chat Completions</strong> and a base URL; credentials are stored by reference, and compatibility switches exist for gateways that reject OpenAI defaults.</li>
+        </ul>
+        <p>The persistent form of the same setting is a profile patch:</p>
+        <pre class="code-block"><code># ~/.dsh/profiles/web/cordis.patch.yml
+- id: llm-pi-ai
+  config:
+    providers:
+      companion:
+        apiKeyEnv: COMPANION_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8327/v1
+        models:
+          - id: bonsai-2.5-27b</code></pre>
+        <div class="callout"><strong class="callout-title">Prefer the settings screen</strong><p>DeepSeek Harness is a developer preview and its patch schema moves between releases. Create the provider in <strong>Settings → Models</strong>, confirm the harness can see the model, then read the patch the harness writes instead of copying this excerpt into a newer version.</p></div>
+        <p>Companion also answers a decision endpoint at <code>/companion/v1/decide</code> that returns choices with probabilities, which is useful if you script checks outside the browser. It is the same model family WebBrain uses for “did this finish?”, run on your hardware.</p>
+      </section>
+
+      <section class="doc-section" id="budget">
+        <div class="eyebrow">Spending discipline</div>
+        <h2>Five habits that stretch a Compass allowance.</h2>
+        <ol class="step-list">
+          <li><strong>Extract once, reason in the harness.</strong> Ask for <code>webbrain_extract</code> with an output schema, then have the harness compare, summarize, and write from that JSON. Re-running a browser pass for each question is the single most expensive habit.</li>
+          <li><strong>Name the tab.</strong> Pass <code>tab_id</code> when you know it, so the run does not search, guess, and re-read the wrong page.</li>
+          <li><strong>Do not block on long jobs.</strong> Start with <code>wait: false</code>, keep working, and poll <code>webbrain_status</code>. A run that is left alive is not a failed run, and re-issuing it doubles the cost.</li>
+          <li><strong>Stop early.</strong> <code>webbrain_abort</code> is cheaper than letting a confused run click through five more pages. It does not undo what already happened.</li>
+          <li><strong>Answer questions yourself.</strong> When a run returns <code>needs_user_input</code>, relay it and reply with <code>webbrain_respond</code>. The cheapest token is the one a human answers directly.</li>
+        </ol>
+        <p>Two more settings are worth five minutes: keep vision on only for a provider that accepts images, and download <strong>Compass VLD v6 2B</strong> so decision and completion checks stop travelling to the cloud.</p>
+      </section>
+
+      <section class="doc-section" id="recipes">
+        <div class="eyebrow">Three jobs worth the setup</div>
+        <h2>Where the pair beats either half.</h2>
+        <div class="card-grid">
+          <div class="card"><span class="tab-key">Research</span><h3>Reading behind a login</h3><p>“Extract the invoice table from my billing page as JSON, then compare it with <code>invoices.csv</code> in this repo and list the missing rows.” One extraction, then filesystem work the browser never sees.</p></div>
+          <div class="card"><span class="tab-key">Operations</span><h3>Forms from a spreadsheet</h3><p>“For each open ticket in <code>tickets.csv</code>, open the admin form and fill the four fields; stop before submit and show me the diff.” Act mode does the typing; the harness owns the loop and the stop condition.</p></div>
+          <div class="card"><span class="tab-key">Maintenance</span><h3>The Monday sweep</h3><p><code>dsh --profile headless "check my three dashboards and write a summary to monday.md"</code> — one task, one session, final text, exit code. Schedule it with your own cron and read the file later.</p></div>
+        </div>
+        <p>Headless runs use <code>dsh --profile headless "task"</code>, accept the task on stdin when you omit it, print the final answer to stdout, and exit <code>0</code> on completion or <code>1</code> on failure — so a scheduler can tell the difference without parsing prose. <code>--json</code> streams NDJSON when you need structure.</p>
+      </section>
+
+      <section class="doc-section" id="guardrails">
+        <div class="eyebrow">Two gates, not one</div>
+        <h2>Approvals stay where the risk is.</h2>
+        <p>The harness has its own sandbox (<code>read-only</code>, <code>workspace-write</code>, <code>danger-full-access</code>) and approval policy (<code>ask</code> by default). WebBrain has its own gate that asks before consequential actions on a site and lets you stop any run. Neither replaces the other: the first governs files and commands, the second governs what happens in your signed-in session.</p>
+        <div class="callout danger"><strong class="callout-title">The harness is a preview, not an audited product</strong><p>Its own safety document says it has not undergone a security audit, and that sandboxing and approvals reduce risk rather than guaranteeing isolation. Keep the default <code>ask</code> policy, avoid <code>danger-full-access</code> unless you mean it, and run the pair on a machine where a mistake is recoverable.</p></div>
+        <p>Upstream also warns that releases break compatibility. Pin the plugin version you installed, read the upgrade guide before moving the harness, and expect to re-check the MCP wiring after a jump — the bridge, not the model, is what usually breaks.</p>
+      </section>
+
+      <section class="doc-section" id="troubleshooting">
+        <h2>Troubleshooting by symptom</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Symptom</th><th>What it usually means</th><th>What to do</th></tr></thead>
+            <tbody>
+              <tr><td>The WebBrain tools never appear</td><td>The plugin is installed but not enabled, or the profile was started before it.</td><td>Enable it in <strong>Plugins → Installed</strong>, restart the harness, and check the profile with <code>dsh --profile web --dump-config</code>.</td></tr>
+              <tr><td><code>webbrain_connection</code> says not connected</td><td>The local server is up but the extension has not paired.</td><td>Re-copy the pairing key, click <strong>Save &amp; test connection</strong>, and confirm nothing else owns port <code>17374</code>.</td></tr>
+              <tr><td>Sudden 402 from the browser</td><td>The Compass allowance is used, or the device ID lost its subscription.</td><td>Check usage at <a href="https://api.webbrain.one/account">your account</a>, reattach the subscription, and stop retrying.</td></tr>
+              <tr><td>WebBrain Cloud or LM Studio went quiet</td><td>The single bridge socket now points at the MCP server.</td><td>Switch the bridge URL back to <code>17373</code> or <code>17375</code>.</td></tr>
+              <tr><td>The harness cannot see the model</td><td>Wrong base URL, wrong protocol, or a model id the server does not list.</td><td>Open the base URL's <code>/v1/models</code> in a browser, then re-create the provider in <strong>Settings → Models</strong>.</td></tr>
+              <tr><td>Every file write asks twice</td><td>Two approval layers, one of them unfamiliar.</td><td>Keep the harness on <code>ask</code> and grant WebBrain site permission once per site; they are separate prompts, not a bug.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="limits">
+        <h2>What this combination deliberately does not do</h2>
+        <ul>
+          <li>It does not turn a Compass subscription into an API key, and it does not tunnel your browser session to a remote model host.</li>
+          <li>It does not make DeepSeek Harness responsible for your Compass billing, or WebBrain responsible for the harness's sandbox.</li>
+          <li>It does not multiplex bridge destinations: one socket, one destination.</li>
+          <li>It does not promise that a consumer plan permits automated access through some other product; the <a href="/companion/#safety">Companion terms note</a> and your provider's terms still apply.</li>
+          <li>It does not survive harness upgrades untouched. Developer preview means breaking changes, and the MCP wiring is the part to re-verify.</li>
+        </ul>
+        <div class="doc-actions"><a class="doc-action primary" href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness source ↗</a><a class="doc-action" href="https://github.com/webbrain-one/webbrain/tree/main/integrations/deepseek-harness">WebBrain plugin guide ↗</a></div>
+      </section>
+
+      <nav class="next-links" aria-label="Next guides"><a href="/docs/mcp/"><span>Back</span>← MCP server setup</a><a href="/companion/"><span>Next</span>WebBrain Companion →</a></nav>
+    </main>
+    <aside class="on-this-page" aria-label="On this page"><h2>On this page</h2><a href="#ledger-title">Who does what</a>
+<a href="#split">The split</a><a href="#compass">Compass boundaries</a><a href="#install">Setup</a><a href="#model">The harness model</a><a href="#budget">Allowance habits</a><a href="#recipes">Recipes</a><a href="#guardrails">Guardrails</a><a href="#troubleshooting">Troubleshooting</a><a href="#limits">Limits</a></aside>
+  </div>
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">On a mission to make the web smarter.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Built by <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> &amp; <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">contributors</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/">Browser extension</a>
+        <a href="/websites/">For websites</a>
+        <a href="/desktop/">Desktop</a>
+        <a href="/research/">Research</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/faq/">FAQ</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Ambassadors</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Report Bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 License</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Press</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass Subscription</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain on Mastodon" title="WebBrain on Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain on Bluesky" title="WebBrain on Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain on Discord" title="WebBrain on Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain on Hugging Face" title="WebBrain on Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end --><script src="/docs/assets/docs.js?v=20261107"></script>
+</body>
+</html>
