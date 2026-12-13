@@ -32,7 +32,7 @@ keywords:
   - WebBrain
 tags:
   - Qwen3-VL
-  - Qwen3.5-35B-A3B
+  - Qwen 3.5-35B-A3B
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

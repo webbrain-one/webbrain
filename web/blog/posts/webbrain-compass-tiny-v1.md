@@ -30,7 +30,7 @@ keywords:
 tags:
   - WebBrain Compass Tiny
   - edge AI
-  - LFM2.5
+  - LFM 2.5
   - Qwen
 author: Emre Sokullu
 authorUrl: https://emresokullu.com

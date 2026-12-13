@@ -38,8 +38,8 @@ keywords:
   - Intel Arc Pro B70
   - NVIDIA Blackwell
 tags:
-  - Qwen3.8-27B-Perplexing-Pegasus-Heretic
-  - Qwen3.8-27B
+  - Qwen 3.8-27B-Perplexing-Pegasus-Heretic
+  - Qwen 3.8 27B
   - Heretic ARA
   - Multi-Token Prediction
 author: Emre Sokullu

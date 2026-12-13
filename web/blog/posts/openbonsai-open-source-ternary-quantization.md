@@ -32,7 +32,7 @@ keywords:
   - local AI
 tags:
   - OpenBonsai
-  - Qwen3.5-9B
+  - Qwen 3.5 9B
   - Prism ML
   - Ternary Bonsai
 author: Emre Sokullu

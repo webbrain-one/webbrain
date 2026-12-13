@@ -614,9 +614,9 @@
     <h1>Four vision models, one screenshot: which one is actually worth running locally for a browser agent?</h1>
     <p class="lede">We fed the same Google sign-in page through four open-weight vision models using the exact system prompt WebBrain's vision sub-call ships with. The spread on OCR accuracy, latency, and token cost is wider than you'd expect — and one model quietly changed our mind about which architecture to reach for.</p>
     <ul class="post-tags post-tags--page" aria-label="Tags">
-      <li><a class="tag-pill" data-shade="5" href="/blog/tag/qwen3-6" aria-label="Posts tagged Qwen3.6"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen3.6</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/qwen-3-6" aria-label="Posts tagged Qwen 3.6"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.6</a></li>
       <li><a class="tag-pill" data-shade="4" href="/blog/tag/gemma-4" aria-label="Posts tagged Gemma 4">Gemma 4</a></li>
-      <li><a class="tag-pill" data-shade="4" href="/blog/tag/qwen3-5-27b" aria-label="Posts tagged Qwen3.5 27B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen3.5 27B</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/qwen-3-5-27b" aria-label="Posts tagged Qwen 3.5 27B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5 27B</a></li>
     </ul>
 <h2 id="why-this-matters-and-what-we-re-actually-measuring">Why this matters (and what we're actually measuring)</h2>
 <p>WebBrain runs entirely inside your browser and supports a <em>split-provider</em> vision setup: your fast planner (GPT-4o-mini, Sonnet, a local Qwen, whatever) handles tool calls, and a separate vision model reads screenshots into terse structured text that gets threaded back into the planner's context. That's cheaper, lower-latency, and — importantly — lets you run vision locally on your own hardware while keeping the planner on a smarter cloud model.</p>
