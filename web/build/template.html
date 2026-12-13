@@ -458,6 +458,8 @@
       justify-content: center;
       cursor: pointer;
       color: var(--text-dim);
+      position: relative;
+      overflow: hidden;
       transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
     }
     .theme-toggle:hover {
@@ -470,13 +472,42 @@
       outline: 2px solid var(--accent2);
       outline-offset: 2px;
     }
-    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle svg {
+      width: 16px; height: 16px; display: block;
+      position: absolute; top: 50%; left: 50%;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
     /* Show the icon for the theme the button will switch TO: in dark mode
-       show the sun (click → light); in light mode show the moon. */
-    .theme-toggle .icon-sun { display: block; }
-    .theme-toggle .icon-moon { display: none; }
-    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
-    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+       the sun (click → light); in light mode the moon. On toggle the
+       outgoing icon sinks down and fades out while the incoming one rises
+       up into its place: the sun sets as the moon rises, and vice versa. */
+    .theme-toggle .icon-sun { transform: translate(-50%, -50%); opacity: 1; }
+    .theme-toggle .icon-moon { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { transform: translate(-50%, -50%); opacity: 1; }
+    /* Real rise and set, always left to right: the incoming icon rises from
+       bottom-left, over the top, into the center while the outgoing one
+       leaves center, over the top, and sets at bottom-right. */
+    .theme-toggle svg.icon-rise-in { animation: icon-rise-in 0.45s ease forwards; }
+    .theme-toggle svg.icon-set-out { animation: icon-set-out 0.45s ease forwards; }
+    @keyframes icon-rise-in {
+      0% { transform: translate(calc(-50% - 11px), calc(-50% + 12px)); opacity: 0; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% - 4px), calc(-50% - 9px)); }
+      100% { transform: translate(-50%, -50%); opacity: 1; }
+    }
+    @keyframes icon-set-out {
+      0% { transform: translate(-50%, -50%); opacity: 1; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% + 4px), calc(-50% - 9px)); }
+      100% { transform: translate(calc(-50% + 11px), calc(-50% + 12px)); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle svg { transition: none; }
+      .theme-toggle svg.icon-rise-in, .theme-toggle svg.icon-set-out { animation: none; }
+      .theme-toggle .icon-moon,
+      :root[data-theme="light"] .theme-toggle .icon-sun { transform: translate(-50%, -50%); }
+    }
 
     /* ================================================================
        HERO
@@ -5959,6 +5990,22 @@
     btn.addEventListener('click', function () {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       setTheme(next, true);
+      // Rise and set along the arc, always left to right: the incoming icon
+      // rises from bottom-left into the center, the outgoing one sets to
+      // bottom-right. Remove then re-add the classes (with a reflow) so a
+      // click mid-animation restarts the arc.
+      const incoming = btn.querySelector(next === 'light' ? '.icon-moon' : '.icon-sun');
+      const outgoing = btn.querySelector(next === 'light' ? '.icon-sun' : '.icon-moon');
+      [incoming, outgoing].forEach(function (el) {
+        el.classList.remove('icon-rise-in', 'icon-set-out');
+        void el.offsetWidth;
+      });
+      incoming.classList.add('icon-rise-in');
+      outgoing.classList.add('icon-set-out');
+    });
+
+    btn.addEventListener('animationend', function (e) {
+      e.target.classList.remove('icon-rise-in', 'icon-set-out');
     });
 
     // Track OS theme changes — but only honor them when the user hasn't
