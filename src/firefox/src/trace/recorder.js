@@ -541,7 +541,7 @@ export function clickMetrics(state, kind, data) {
   }
   if (kind === 'note' && data?.note === 'decision_click') state.decisionClick = true;
   if (kind === 'note' && data?.note === 'vision_hit') state.hit = data.extra;
-  if (kind !== 'tool' || !['click', 'click_at'].includes(data?.name)) return null;
+  if (kind !== 'tool' || !['click', 'click_at', 'click_ax'].includes(data?.name)) return null;
 
   const args = data.args || {};
   const result = data.result || {};

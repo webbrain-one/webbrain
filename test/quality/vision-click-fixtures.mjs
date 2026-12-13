@@ -48,6 +48,7 @@ export function html(fixture) {
       const panel = {sort:'options',more:'actions',add:'collections'}[id];
       if (panel) document.getElementById(panel).hidden = false;
       if (id) setTimeout(() => {
+        document.querySelector('output').dataset.active = id;
         document.querySelector('output').textContent = ({
           collection:'Added to WebBrain', downloads:'Sorted by Most downloaded'
         })[id] || event.target.closest('button').getAttribute('aria-label') || id;
@@ -70,6 +71,6 @@ export function score(expected, hits) {
       attempted = true;
     }
   }
-  return { firstClick: hits.length ? hits[0] === expected[0] : null, firstHits,
+  return { attemptedTargets: progress + Number(attempted), firstClick: hits.length ? hits[0] === expected[0] : null, firstHits,
     targets: expected.length, completed: progress === expected.length, retries, misses };
 }

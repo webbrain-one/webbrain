@@ -14,8 +14,8 @@ Each trial uses an empty Chromium profile and the same synthetic workspace, wind
 ## Scoring
 
 - The oracle scores trusted pointer clicks against an ordered list of fixture control IDs. Wrong targets and background hits are verified misses for these tasks. An invalid or stale mark refused before dispatch is a rejection and does not count as a pointer hit.
-- First-click accuracy includes every task in the denominator. No click is reported separately. Target first-hit rate also covers later actions such as choosing Add to collection beside Generate DOI. Unreached targets earn no credit.
-- Completion requires the full click sequence. A retry is another click while the same target is outstanding. A final miss without another attempt incurs no retry. The oracle does not rely on the agent's completion claim or screenshot change.
+- First-click accuracy uses tasks with a dispatched pointer click as its denominator. No click is reported separately. Target first-hit rate also covers later actions such as choosing Add to collection beside Generate DOI. Only attempted targets enter that denominator.
+- Completion requires the full click sequence, opened panels and the expected settled selection. A retry is another click while the same target is outstanding. A final miss without another attempt incurs no retry. The oracle does not rely on the agent's completion claim or screenshot change.
 - The runner reads trace steps, elapsed time and reported input plus output tokens, including recorded decision usage. Missing totals are null. Partial provider usage can undercount. Inspect status and rejected marks alongside results.
 - The fixture suite covers a dense icon strip, an unlabeled icon, duplicate row menus, a dropdown, a synthetic collection menu, a scrolled Retina page at 125% zoom, and controls reordered after capture. The installed-extension runner is Chromium-only. Shared runtime and privacy tests exercise both builds.
 

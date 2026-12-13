@@ -1,5 +1,7 @@
 # Vision mode (aka "Tesla" mode)
 
+For a comparison of coordinate targeting, AX references, and the click marks proposed in [PR #722](https://github.com/esokullu/webbrain/pull/722), see [How WebBrain chooses a click target](vision-click-targeting.md).
+
 In Vision mode, an Act run starts with a full screenshot of the viewport. After each action WebBrain sends the changed area (a patch), a fresh frame for larger changes, or a short note if nothing visibly changed. The main model can select a visible control by its numbered mark or give a point on a screenshot. It receives no full accessibility tree, selectors or AX refs.
 
 The accessibility-tree path stays available (Settings → Advanced → **Vision mode** → Off) and is used automatically when the model cannot take images.

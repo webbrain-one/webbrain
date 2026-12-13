@@ -100,7 +100,12 @@ async function trial(arm, lightning, repeat) {
     await message('chat', { tabId, text: fixture.task + ' Use only visible pointer clicks. Stop after completing the task.',
       mode: 'act', requestId: 'vision-click-bench', locale: 'en' });
     await page.waitForTimeout(350);
-    const hits = await page.evaluate(() => window.hits);
+    const { hits, active, opened } = await page.evaluate(() => ({
+      hits: window.hits, active: document.querySelector('output').dataset.active,
+      opened: [...document.querySelectorAll('section')].every(panel => !panel.hidden),
+    }));
+    const outcome = score(fixture.expected, hits);
+    outcome.completed = outcome.completed && opened && active === fixture.expected.at(-1);
     const metrics = await harness.evaluate(async () => {
       const { listRuns, getRunEvents } = await import('/src/trace/recorder.js');
       const run = (await listRuns()).find(r => r.mode === 'act');
@@ -122,7 +127,7 @@ async function trial(arm, lightning, repeat) {
     assert(fixture.id !== 'rerender' || swapped, 'No frame-triggered DOM change');
     return { arm, lightning, repeat, scenario: fixture.id, viewport, zoom, model,
       decisionModel: lightning ? process.env.DECISION_MODEL || 'kev-latest' : null,
-      ...metrics, ...score(fixture.expected, hits) };
+      ...metrics, ...outcome };
   } finally {
     await context.close();
   }
@@ -146,9 +151,11 @@ try {
     const group = rows.filter(r => r.arm === arm && r.lightning === lightning);
     const mean = key => group.every(r => r[key] != null)
       ? group.reduce((n, r) => n + Number(r[key]), 0) / group.length : null;
+    const dispatched = group.filter(r => r.firstClick !== null);
+    const attempts = group.reduce((sum, r) => sum + r.attemptedTargets, 0);
     console.log(JSON.stringify({ summary: arm, lightning, n: group.length,
-      firstClickAccuracy: group.filter(r => r.firstClick).length / group.length,
-      targetFirstHitRate: group.reduce((sum, r) => sum + r.firstHits, 0) / group.reduce((sum, r) => sum + r.targets, 0),
+      firstClickAccuracy: dispatched.length ? dispatched.filter(r => r.firstClick).length / dispatched.length : null,
+      targetFirstHitRate: attempts ? group.reduce((sum, r) => sum + r.firstHits, 0) / attempts : null,
       noClick: group.filter(r => r.firstClick == null).length, completion: mean('completed'),
       decisionUsed: mean('decisionUsed'), retries: mean('retries'), steps: mean('steps'),
       tokens: mean('tokens'), latencyMs: mean('latencyMs') }));

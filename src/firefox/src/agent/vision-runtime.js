@@ -1336,7 +1336,7 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
     // Both streaming and non-streaming batches still have their internal
     // decision bindings here. Never infer provenance from model-supplied ids.
     if (this._jevPendingCalls?.size && Array.isArray(toolCalls) && toolCalls.some(call =>
-      ['click', 'click_at'].includes(call?.function?.name) && this._jevPendingCalls.get(call.id)?.tabId === tabId)) {
+      ['click', 'click_at', 'click_ax'].includes(call?.function?.name) && this._jevPendingCalls.get(call.id)?.tabId === tabId)) {
       this._visionTraceNote(tabId, 'decision_click', {});
     }
     if (!state.active || !Array.isArray(toolCalls)) return toolCalls;

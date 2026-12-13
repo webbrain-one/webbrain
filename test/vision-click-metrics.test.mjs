@@ -45,11 +45,11 @@ for (const build of ['chrome', 'firefox']) {
     note('decision_click');
     assert.equal(tool(point, { dispatched: true }).source, 'decision');
     clickMetrics(state, 'step_start', {});
-    const ax = tool({ ref_id: 'ref_1' }, { changed: false, tag: 'button' });
+    const ax = tool({ ref_id: 'ref_1' }, { changed: false, tag: 'button' }, 'click_ax');
     assert.equal(ax.source, 'ax');
     assert.equal(ax.grounding, 'unknown');
     assert.equal(ax.attempt, 1);
-    assert.equal(tool({ ref_id: 'ref_1' }, {}).attempt, 2);
+    assert.equal(tool({ ref_id: 'ref_1' }, {}, 'click_ax').attempt, 2);
     for (const code of ['invalid_mark', 'stale_mark']) {
       const failure = tool({ mark: 'private' }, { visionCoordinateError: code, noDispatch: true }, 'click_at');
       assert.equal(failure.validation, code);
@@ -68,7 +68,7 @@ test('fixture oracle counts adjacent menu misses and requires the whole sequence
   }
   const expected = fixtures.find(f => f.id === 'collection').expected;
   assert.deepEqual(score(expected, ['more','doi','add','collection']), {
-    firstClick: true, firstHits: 2, targets: 3, completed: true, retries: 1, misses: 1,
+    firstClick: true, firstHits: 2, attemptedTargets: 3, targets: 3, completed: true, retries: 1, misses: 1,
   });
 });
 
