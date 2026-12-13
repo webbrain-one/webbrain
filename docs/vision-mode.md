@@ -1,8 +1,6 @@
 # Vision mode (aka "Tesla" mode)
 
-In vision mode (aka "Tesla" mode, configured under Settings → Advanced → **Vision mode**), like a Tesla that drives on cameras alone, the run works only from what it sees. With the setting Off, WebBrain is closer to Waymo, which adds other sensors: an Act run reads the page's accessibility tree, element refs and selectors, with screenshots as one more input. In code, storage and traces the feature keeps the name vision mode (`visionMode`, `vision_mode`).
-
-In vision mode an Act run sees the tab only as screenshots and acts with the mouse and keyboard at coordinates. There is no accessibility tree, no `ref_id` and no CSS selector in the model's view. The run starts from a full frame of the viewport; after every action WebBrain sends only what changed on screen (a patch), a new full frame when most of the screen changed, or a one-line "no visible change".
+In Vision mode, an Act run starts with a full screenshot of the viewport. After each action WebBrain sends the changed area (a patch), a fresh frame for larger changes, or a short note if nothing visibly changed. The main model can select a visible control by its numbered mark or give a point on a screenshot. It receives no full accessibility tree, selectors or AX refs.
 
 The accessibility-tree path stays available (Settings → Advanced → **Vision mode** → Off) and is used automatically when the model cannot take images.
 
@@ -35,6 +33,7 @@ A vision run gets its tier's Act tools with the DOM-targeting ones replaced (`VI
 
 | Tool | What it does |
 |---|---|
+| `click_at({mark: "f1:3"})` | Click the center of a named control from the latest list. Omit x, y and image. |
 | `click_at({x, y, image?, button?, clicks?})` | A real mouse click at the point. `clicks:2` double-clicks, `clicks:3` selects a line, `button:"right"` opens a context menu. |
 | `scroll_at({direction, amount?, x?, y?})` | Mouse-wheel scrolling of whatever is under the point (page, pane, list, map), in steps of ~100 CSS px. |
 | `hover_at({x, y})` | Moves the pointer without clicking (hover menus, tooltips). |
@@ -44,6 +43,12 @@ A vision run gets its tier's Act tools with the DOM-targeting ones replaced (`VI
 | `wait({seconds})` | Waits 0.2–10 s; the screen update follows. |
 
 The vision prompt (`buildVisionActPrompt`, used through `getVisionActPrompt` in `tools.js`) replaces the tier's tree-centred Act prompt and reuses the shared sensitive-data and plan-to-execution sections verbatim. The universal cookie-banner / paywall / PDF guidance is given in vision terms (`visionUniversalPreamble`: `click_at "Reject all"`, look at the updated screen, `read_pdf` instead of paging a PDF with screenshots), and site adapter notes, written for the element tools, arrive with one line saying that `click_ax`, `set_field`, refs, selectors and the tree are not available and their facts about the site apply to `click_at`, `type_text`, `press_keys` and `scroll_at` (`VISION_SITE_NOTES_PREFACE`).
+
+## Click marks
+
+The main model receives a short text key alongside the unmodified image, including when Lightning is off. It uses the same hit-tested DOM candidate selection as the decision model, with up to 24 controls. Each entry gives an ID, role, label and approximate viewport position. The key is attached to the current request only. Labels are untrusted page data. Sensitive controls, duplicate names within a role on the shortlist, and controls without a usable name are omitted. Password screens, Strict Secret mode and screenshot redaction use coordinates alone.
+
+A new frame or patch retires the previous key. Zooming leaves the viewport IDs intact. A mark resolves to the original CSS center and goes through the usual click permission and submit checks. Just before dispatch WebBrain checks the role and accessible name under the pointer again. If that check fails, it requests a new frame. Labels alone cannot prove target identity. Use the screenshot to disambiguate similar controls and use coordinates or zoom for canvas content and unlisted targets.
 
 ## Images and coordinates
 
