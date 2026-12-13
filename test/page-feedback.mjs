@@ -1432,6 +1432,7 @@ async function feedbackDecisionTraceMethod(build, records) {
   const media = await import(`../src/${build}/src/agent/media-download-binding.js`);
   const answerScope = await import(`../src/${build}/src/agent/ask-response-scope.js`);
   const completion = await import(`../src/${build}/src/agent/completion-verifier.js`);
+  const { blockedPullPanel } = await import(`../src/${build}/src/agent/compact-completion.js`);
   const { projectTraceEventData } = await import(`../src/${build}/src/trace/privacy.js`);
   const feedbackPath = new URL(`../src/${build}/src/agent/page-feedback.js`, import.meta.url);
   const source = fs.readFileSync(feedbackPath, 'utf8');
@@ -1443,8 +1444,8 @@ async function feedbackDecisionTraceMethod(build, records) {
     _appendEvent: (runId, kind, data) => records.push(structuredClone({ runId, kind, data, metadata: projectTraceEventData(kind, data) })),
   });
   const imports = source.match(/^import [^\n]+;\r?\n/gm) || [];
-  assert.equal(imports.length, 6);
-  const context = vm.createContext({ ...policy, ...recovery, ...media, ...answerScope, ...completion, trace: { recordNote },
+  assert.equal(imports.length, 7);
+  const context = vm.createContext({ ...policy, ...recovery, ...media, ...answerScope, ...completion, blockedPullPanel, trace: { recordNote },
     chrome: api, browser: api, setTimeout, clearTimeout, crypto: globalThis.crypto });
   return vm.runInContext(source.replace(/^import [^\n]+;\r?\n/gm, '').replace(/^export /gm, '')
     + '\nObject.assign(pageFeedbackMethods._applyPendingPageFeedback, { diagnosticSummary: typeof feedbackEventSummary === \"function\" ? feedbackEventSummary : null });', context);

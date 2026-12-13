@@ -162,6 +162,10 @@ The extension draws up to 24 numbered controls on a current viewport image offsc
 
 After an agent-initiated navigation, Jev can select from fresh candidates on the destination page. The active model handles zoom, visual targets without a matching DOM candidate, and steps that require composing text. A current browser observation can identify an already-focused writable editor so the model can type directly. A completion candidate goes through the usual completion checks.
 
+Vision can start after an initial viewport resize while the provider loads. A page-originated top-frame style edit invalidates the old visual decision. Jev can resume once the screen has a fresh observation. The AX route keeps its veto. User activity, steering and ambiguous navigation still take priority.
+
+In a trace, `system_one` notes with phase `browser_decision_gate` record changes in browser-decision eligibility for vision and AX. The preference identifies the composer choice, the browser decision setting, or the default. The reason distinguishes a disabled route, an interruption, a missing fresh frame, and a repeated observation. Use `vision_fast_turn` to examine the vision decision or fallback.
+
 ### 4.2 AX-Tree Mode
 
 The rich AX router uses a bounded set of up to 64 controls. Its request includes page evidence, observed options and prepared field values, subject to the provider's byte budget. Trimming a control also removes it from target choices and removes its options. Link hints keep origin and path while dropping query strings and fragments.
@@ -203,7 +207,26 @@ A reused plan starts with fresh execution and submission records. WebBrain reads
 
 ### 4.6 Repeated vision requests
 
-On eligible follow-up turns, Compass sends shorter descriptions for standard tools and keeps the original argument schemas. A repeated read can refer to the latest identical result within the same turn. Complete earlier JSON responses can lose formatting whitespace when they round-trip exactly. These changes apply only to the outgoing request. Recovery and incomplete batches retain the full context. The `vision_request_reduction` event records counts and characters saved without recording page text.
+On repeated full-tier Vision Act calls with native tools, WebBrain Cloud, WebBrain Companion and Gemini can send shorter descriptions for standard tools. Both streaming and ordinary requests preserve the argument schemas, tool list and any custom descriptions. A repeated read can refer to the latest identical result within the same turn. Complete earlier JSON responses can lose formatting whitespace when they round-trip exactly. These changes apply only to the outgoing request. Recovery and incomplete batches retain the full context. The `vision_request_reduction` event records counts and characters saved without recording page text.
+
+### 4.7 Short follow-ups and control readings
+
+When the decision model is off, the active full-tier model can answer one
+page-free `run_mode` question while the new turn gathers context. This is
+limited to short requests after a completed Act task. The question includes
+the user's earlier task and corrections. Attachments, selection prompts,
+clarification-dependent answers, Strict Secret mode and interrupted tasks
+take the regular route. The probe has a 2.5 second budget. Its verdict is
+local to that turn, even when another tab repeats the same request. Unclear
+answers leave the turn in Ask. Act still checks the target and permissions afresh.
+
+Foreground caption checks share outstanding reads for matching labels on the
+same observation. After a speculative decision times out, a matching check
+within ten seconds can go directly to the active model. No timeout supplies
+a verdict. In `predispatch_timing`, `submitCaptionDecisionMs` includes the
+decision queue time. `submitCaptionQueueMs` sums potentially overlapping
+slot waits, and `submitCaptionMainMs` covers the fallback calls. All three
+are diagnostic details within the total caption reading time.
 
 ## 5. Parallel Execution Architecture
 

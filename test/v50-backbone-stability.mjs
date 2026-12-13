@@ -80,7 +80,7 @@ for (const build of ['chrome', 'firefox']) {
   });
 
   // ─── P0-2: auto-mode grace and research intent ─────────────────────────────
-  test(`${build}: remote decision providers get the longer auto-mode route grace`, async () => {
+  test(`${build}: remote decision providers get the longer auto-mode route grace`, async t => {
     assert.equal(autoMode.AUTO_MODE_ROUTE_GRACE_MS, 250);
     assert.equal(autoMode.AUTO_MODE_REMOTE_ROUTE_GRACE_MS, 1200);
     const agent = newAgent();
@@ -96,10 +96,15 @@ for (const build of ['chrome', 'firefox']) {
       agent._jevSettings = async () => settings;
       assert.equal(await agent._autoModeRouteGraceMs(1), expected, JSON.stringify(settings));
     }
+    agent._jevSettings = async () => null;
+    assert.equal(await agent._autoModeRouteGraceMs(1, true), 2500);
     agent._jevSettings = () => new Promise(() => {});
-    const started = Date.now();
-    assert.equal(await agent._autoModeRouteGraceMs(1), 250, 'a hung settings read falls back to the short grace');
-    assert.ok(Date.now() - started < 1000);
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    for (const probe of [false, true]) {
+      const grace = agent._autoModeRouteGraceMs(1, probe);
+      t.mock.timers.tick(50);
+      assert.equal(await grace, 250, 'a hung settings read falls back to the short grace');
+    }
     agent._jevSettings = async () => { throw new Error('storage down'); };
     assert.equal(await agent._autoModeRouteGraceMs(1), 250);
   });
@@ -227,6 +232,37 @@ for (const build of ['chrome', 'firefox']) {
     for (const opts of options) assert.equal(opts.retryUnansweredAfterMs, 30_000);
   });
 
+  test(`${build}: overlapping foreground probes share only identical captions in the same observation`, async () => {
+    const agent = newAgent();
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    const reads = [];
+    agent._pageFeedbackRuns = new Map([[1, { modelState: {} }]]);
+    agent._readPageTexts = async (_tab, _kind, texts) => { reads.push(texts); await held; };
+    const one = agent._readControlEffect(1, '  Merge   request');
+    const two = agent._readControlEffects(1, ['Merge request', 'Confirm merge']);
+    const three = agent._readControlEffect(1, 'Confirm merge');
+    await tick();
+    assert.deepEqual(reads, [['Merge request'], ['Confirm merge']]);
+    agent._pageFeedbackRuns.get(1).modelState = {};
+    const four = agent._readControlEffect(1, 'Confirm merge');
+    release();
+    await Promise.all([one, two, three, four]);
+    assert.deepEqual(reads[2], ['Confirm merge']);
+    assert.equal(agent._foregroundCaptionReads.size, 0);
+  });
+
+  test(`${build}: visible submit controls get a slot even after sixteen navigation controls`, async () => {
+    const agent = newAgent();
+    const reads = [];
+    agent._readPageTexts = async (_tab, _kind, texts) => { reads.push(texts); };
+    const tree = Array.from({ length: 32 }, (_, i) => `button "Item ${i}" [ref_${i}]`).join('\n');
+    agent._preReadControlCaptions(1, tree + '\nbutton "Save" [ref_40] type="submit"');
+    await tick();
+    assert.equal(reads[0].length, 16);
+    assert.equal(reads[0][0], 'Save');
+  });
+
   test(`${build}: a submit probe joins its parallel caption read and keeps a new caption independent`, async () => {
     const agent = newAgent();
     const calls = [];
@@ -281,7 +317,7 @@ for (const build of ['chrome', 'firefox']) {
   });
 
   test(`${build}: recent same-run low confidence sends only the requested label to the active fallback`, async () => {
-    for (const scenario of ['same', 'different model', 'new run', 'provider error', 'invalid evidence']) {
+    for (const scenario of ['same', 'different model', 'new run', 'provider error', 'timeout', 'invalid evidence']) {
       const provider = { name: 'mock', model: 'webbrain-cloud 1.0', config: { providerName: 'webbrain-cloud' }, chat: async () => {} };
       const agent = newAgent(provider);
       const config = { provider: 'compass', model: 'decision' };
@@ -290,6 +326,7 @@ for (const build of ['chrome', 'firefox']) {
       const mains = [];
       agent.evaluateSystemOne = async () => {
         decisions++;
+        if (scenario === 'timeout' && decisions === 1) throw new Error('request timed out');
         if (scenario === 'provider error' && decisions === 1) throw new Error('unavailable');
         const unsure = { type: 'choice', choice: 'view', confidence: 0.52, probabilities: { view: 0.52 } };
         return { answers: { item_0: unsure, item_1: unsure } };
@@ -308,8 +345,12 @@ for (const build of ['chrome', 'firefox']) {
       assert.equal(agent._controlEffectReading('Save changes'), null);
       if (scenario === 'different model') config.model = 'new-decision';
       if (scenario === 'new run') agent._preReadAttemptedCaptions.delete(1);
+      const timings = {};
+      agent._predispatchTimings = new Map([[1, timings]]);
       await agent._readControlEffects(1, ['Save changes']);
-      assert.equal(decisions, ['same', 'invalid evidence'].includes(scenario) ? 1 : 2, scenario);
+      assert.ok(timings.submitCaptionMainMs >= 0);
+      assert.equal('submitCaptionDecisionMs' in timings, decisions === 2);
+      assert.equal(decisions, ['same', 'timeout', 'invalid evidence'].includes(scenario) ? 1 : 2, scenario);
       assert.equal(mains.length, 1, scenario);
       assert.equal(mains[0].effort, 'low');
       assert.match(mains[0].body, /Save changes/);
@@ -390,6 +431,116 @@ for (const build of ['chrome', 'firefox']) {
       { role: 'tool', tool_call_id: 'f2', content: JSON.stringify({ success: true, text: 'two' }) },
     ];
     assert.equal(agent._visionHasUnreadExternalSource(multiSameHost, bothRead, here, allowed, multiRoute), false);
+  });
+
+  test(`${build}: initial viewport resize waits for the actual route and preserves interruption fences`, async () => {
+    const tab = 7;
+    const allowed = new Set(['click_at', 'get_accessibility_tree']);
+    for (const scenario of ['vision', 'override', 'ax', 'user', 'unknown_navigation', 'pending', 'steer']) {
+      const agent = newAgent();
+      const run = { kind: 'interactive', events: new Map(), revision: 0 };
+      agent.currentRunId.set(tab, 'test-initial-resize');
+      agent._pageFeedbackRuns = new Map([[tab, run]]);
+      let providerReady = scenario !== 'override';
+      agent._visionRunState = (_tab, mode) => ({ active: providerReady && scenario !== 'ax' && (mode || agent._effectiveRunMode(tab)) === 'act' });
+      const events = [];
+      agent.recordSystemOneVerdict = (_tab, event) => events.push(event);
+      let settingsReads = 0;
+      agent._jevSettings = async () => {
+        settingsReads++;
+        return { decisionConfig: { enabled: true, features: { browser: true }, capabilities: { images: true } } };
+      };
+      agent._visionLatestDecisionFrame = async () => null;
+      // A mode override can land while the provider is still starting up.
+      if (scenario === 'override') agent._runModeOverrides.set(tab, 'act');
+      agent._queuePageFeedback(tab, { kind: 'activity', source: 'page', frameId: 0 });
+      agent._queuePageFeedback(tab, { kind: 'resize', source: 'unknown', frameId: 0 });
+      providerReady = true;
+      if (scenario === 'user') agent._queuePageFeedback(tab, { kind: 'scroll', source: 'user', frameId: 0 });
+      if (scenario === 'unknown_navigation') agent._queuePageFeedback(tab, { kind: 'navigation', source: 'unknown', frameId: 0 });
+      if (scenario === 'steer') agent._steeringRuns.set(tab, { acceptedIds: new Set(['accepted']) });
+      if (scenario !== 'pending') run.events.clear();
+      agent._runModeOverrides.set(tab, 'act');
+      const result = await agent._maybeJevFastTurn(tab, 'Read the current form', [], 'act', allowed, {}, null, { v50AxRouter: true });
+      assert.equal(result, null);
+      assert.equal(settingsReads, ['vision', 'override'].includes(scenario) ? 1 : 0, scenario);
+      assert.equal(events.at(-1)?.reason, {
+        vision: 'no_decision_frame', override: 'no_decision_frame', ax: 'initial_viewport_resize', user: 'page_interruption',
+        unknown_navigation: 'page_interruption', pending: 'pending_intervention', steer: 'steering_accepted',
+      }[scenario], scenario);
+    }
+  });
+
+  test(`${build}: new frames and page style changes never release user or ambiguous interventions`, () => {
+    const tab = 7;
+    for (const event of [
+      { kind: 'activity', source: 'user' },
+      { kind: 'scroll', source: 'user' },
+      { kind: 'resize', source: 'user' },
+      { kind: 'navigation', source: 'unknown' },
+      { kind: 'dom', source: 'unknown', target: 'style#theme' },
+      { kind: 'dom', source: 'page', target: 'base' },
+      { kind: 'dom', source: 'page', target: 'link#next' },
+    ]) {
+      const agent = newAgent();
+      const run = { kind: 'interactive', events: new Map(), revision: 0 };
+      const screen = { keyframe: {}, epoch: 1, updateSeq: 1 };
+      agent._pageFeedbackRuns = new Map([[tab, run]]);
+      agent._visionSessions.set(tab, screen);
+      agent._visionRunState = () => ({ active: true });
+      agent._queuePageFeedback(tab, { frameId: 0, ...event });
+      run.events.clear();
+      agent._queuePageFeedback(tab, { frameId: 0, kind: 'dom', source: 'page', target: 'style#theme' });
+      run.events.clear();
+      screen.epoch++;
+      assert.equal(agent._jevBrowserInterruption(tab, true), 'page_interruption', JSON.stringify(event));
+    }
+  });
+
+  test(`${build}: a disabled backbone reports its origin once without reading settings or sending a decision`, async () => {
+    const agent = newAgent();
+    const tab = 7;
+    const events = [];
+    agent.currentRunId.set(tab, 'test-disabled');
+    agent._pageFeedbackRuns = new Map([[tab, { events: new Map() }]]);
+    agent._visionRunState = () => ({ active: true });
+    agent._jevSettings = async () => assert.fail('disabled backbone read decision settings');
+    agent.recordSystemOneVerdict = (_tab, event) => events.push(event);
+    for (const choice of ['composer_off', 'composer_off', 'default_off']) {
+      assert.equal(await agent._maybeJevFastTurn(tab, 'Finish the form', [], 'act', new Set(), {}, null,
+        { v50AxRouter: false, browserDecisionPreference: choice }), null);
+    }
+    assert.deepEqual(events.map(({ phase, decision, reason, protocol, preference }) => [phase, decision, reason, protocol, preference]), [
+      ['browser_decision_gate', 'skip', 'backbone_off', 'vision', 'composer_off'],
+      ['browser_decision_gate', 'skip', 'backbone_off', 'vision', 'default_off'],
+    ]);
+  });
+
+  test(`${build}: browser decision eligibility reports disabled settings without including their values`, async t => {
+    const { browserDecisionRunOptions } = await import(`../src/${build}/src/agent/decision-config.js`);
+    const agent = newAgent();
+    agent.currentRunId.set(7, 'test-settings');
+    agent._pageFeedbackRuns = new Map([[7, { events: new Map() }]]);
+    agent._visionRunState = () => ({ active: true });
+    const events = [];
+    agent.recordSystemOneVerdict = (_tab, event) => events.push(event);
+    let stored = {};
+    t.mock.method(area, 'get', async () => stored);
+    for (const [settings, preference, reason] of [
+      [null, 'settings_unavailable', 'backbone_off'],
+      [{}, 'default_off', 'backbone_off'],
+      [{ decisionMode: 'off' }, 'settings_off', 'backbone_off'],
+      [{ decisionMode: 'on', systemOneFastBrowser: true, v50DecisionBackbone: false }, 'composer_off', 'backbone_off'],
+      [{ v50DecisionBackbone: true, decisionMode: 'off' }, 'composer_on', 'decision_mode_off'],
+      [{ v50DecisionBackbone: true, decisionMode: 'on', decisionProvider: 'typesafe', typesafeApiKey: 'private-test-key', systemOneFastBrowser: false }, 'composer_on', 'decision_feature_off'],
+      [{ decisionMode: 'on', decisionProvider: 'typesafe', systemOneFastBrowser: true }, 'settings_on', 'decision_provider_unavailable'],
+    ]) {
+      stored = settings;
+      await agent._maybeJevFastTurn(7, 'Open the form', [], 'act', new Set(), {}, null, browserDecisionRunOptions(settings));
+      assert.equal(events.at(-1).reason, reason);
+      assert.equal(events.at(-1).preference, preference);
+      assert.equal(JSON.stringify(events).includes('private-test-key'), false);
+    }
   });
 
   test(`${build}: the vision and AX routers skip during a decision cooldown and for unread external sources`, async () => {

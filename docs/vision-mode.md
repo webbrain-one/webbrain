@@ -136,6 +136,50 @@ The page monitor (`content/page-monitor.js`) and page feedback (`agent/page-feed
 - **A set-aside decision is remade on the current screen** (`_visionObserveNow`: a patch, a new frame or "no visible change"), never on tree text.
 - **An unchanged screen is not sent again before a decision.** When the only news is automatic churn, or a viewport change of no known origin (the debugger infobar appearing when a run starts), one capture is compared with what the model last saw; within a micro change no message and no image are added (`_visionScreenUnchanged`), and such a resize does not hold the decision for the idle wait. A person's input is always reported, with a fresh look.
 
+### Click transitions
+
+`wait({seconds, untilTransition:true})` can wake on navigation owned by the
+last click, closure of its dialog, a changed toggle on the clicked control,
+or a visibility change of the panel it controls. The monitor compares against
+the state at preparation so a change during inference also counts. An early
+wake requests a fresh screen. An explicit delay without this option runs for
+its whole duration.
+
+With site adapters enabled, for GitHub PR form submission, merge confirmation or head branch deletion,
+the click can spend up to 1.8 seconds observing the result before capturing
+the next screen. The resulting click observation describes only a matching
+open PR after navigation, a new merged state of the same PR and branches, or
+a new deletion event naming the head branch with a Restore branch control
+in the event row after Delete branch disappears. When the badge lags, the
+merge confirmation widget must have changed to a success message with the
+same head branch and a Delete branch control. If the short wait expires, a
+subsequent model capture can recheck that same click against its original
+baseline without delaying the next frame or repeating the action.
+
+In vision Act mode the same capture can include a small GitHub PR panel
+summary. It contains the PR number, header state, known check and conflict
+status and a unique merge or deletion control when available. An off-screen
+control gets a scroll suggestion. The monitor reports a visible position
+only after a hit test. Comments and review text supply no panel evidence.
+The summary stays bound to the turn, document and visual observation and
+is withheld when site adapters are off or strict secrets or screenshot
+redaction are enabled. These untrusted page observations carry no permission
+or final task verdict.
+
+After scrolling, GitHub can show a second, fixed header. The monitor
+matches the PR number, state and both branch links to the original header
+on each capture. Conflicting headers suppress the panel.
+
+When the live panel shows an open PR with explicit conflicts and a disabled
+merge control, the active model handles the scope decision. Eligible WebBrain
+Cloud runs can make one small text request (`blocked_pull`) to check whether
+the user asked only for an immediate merge. Its only possible proposal is
+`done` with outcome `partial`. A pending check alone never qualifies.
+The full model handles uncertain scope, investigation, additional work and
+stale observations. The normal completion and interruption checks still
+apply. A successful fetch of a diff excerpt gives evidence about that
+excerpt alone.
+
 ### Latency
 
 With an instant model the MV3 fixture's four steps (click and type, send, scroll, done) took about 15 s before these changes and about 7.5 s after:
@@ -197,6 +241,24 @@ Every hard guard and quality check runs on vision calls; these are the places wh
 | `bidi/client.js` (Firefox) | `visionInput`: a left click and a hover as trusted input through the companion |
 
 ## Tests
+
+- Run `node test/quality/github-pr-observation-bench.mjs 7b7bda7d0 b00d36255`
+  to compare the page monitor with the original main and pre-fix PR builds.
+  Chromium and Firefox each run 20 local pages per revision. The driver uses
+  the suggested wheel distance when available and a five-step scroll otherwise.
+  It checks both matching results and misleading changes such as a closed PR
+  or a widget for another branch. A missing observation means the agent still
+  needs to verify the action.
+- Run `node test/quality/github-pr-mv3.mjs` for an installed Chrome extension
+  test. It uses a temporary profile, an intercepted GitHub page and a scripted
+  loopback provider. The header stays open while the widget changes. The test
+  requires one scroll, one click on each merge button and a matching observation
+  in the next model request. Pass a baseline checkout's `src/chrome` directory
+  as the argument to record its action count without requiring the new hint.
+  Planning is off to isolate browser execution. Wall times here exclude live
+  provider and GitHub latency.
+- `test/vision-inline-result.mjs` exercises inline transitions, stale and
+  mismatched PR observations, and the dispatch wrapper on both builds.
 
 ```sh
 npm run test:vision-mode

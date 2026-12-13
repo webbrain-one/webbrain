@@ -24,6 +24,16 @@ export function browserDecisionBackboneRequested(stored = {}) {
   return resolveDecisionMode(stored) === 'on' && stored.systemOneFastBrowser === true;
 }
 
+export function browserDecisionRunOptions(stored = {}) {
+  if (stored === null) return { v50AxRouter: false, browserDecisionPreference: 'settings_unavailable' };
+  const requested = browserDecisionBackboneRequested(stored);
+  let preference = 'default_off';
+  if (typeof stored.v50DecisionBackbone === 'boolean') preference = requested ? 'composer_on' : 'composer_off';
+  else if (requested) preference = 'settings_on';
+  else if (stored.decisionMode === 'off' || stored.systemOneFastBrowser === false) preference = 'settings_off';
+  return { v50AxRouter: requested, browserDecisionPreference: preference };
+}
+
 export const DECISION_FEATURES = Object.freeze([...Object.keys(DECISION_FEATURE_KEYS), 'semantic']);
 export const DECISION_SETTINGS_KEYS = [
   DECISION_MODE_KEY, 'systemOneEnabled', 'typesafeApiKey', 'decisionProvider', 'decisionModel',

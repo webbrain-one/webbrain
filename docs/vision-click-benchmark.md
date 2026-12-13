@@ -11,6 +11,27 @@ Set `DECISION_URL=http://127.0.0.1:8009` and `DECISION_MODEL=kev-latest` for a s
 
 Each trial uses an empty Chromium profile and the same synthetic workspace, window size, initial scroll, zoom and DPR in both arms. Order alternates by repeat. The loopback proxy fixes LLM temperature at zero and seed at 42. Keep model weights, quantization and server settings fixed, record the checkout and browser versions, and use even trial counts to balance warm-cache effects. Some servers ignore seeds. Keep the JSONL rows to inspect paired differences by task and Lightning setting. Latency includes extension overhead. A lacks the additional trace writes and candidate timing. The runner emits aggregate counts and categories, never screenshots or response bodies.
 
+## Measuring local observation time
+
+Run `node test/quality/vision-observation-bench.mjs 3fa56a961 20` from
+the repository root with the baseline Git object and Playwright Chromium
+and Firefox installed. The two arms alternate order after warm-up. Both
+must bind 24 controls and return 24 candidates on a synthetic PR form above
+a 114-file diff. The report gives the median and p95 for model-state
+capture, the Vision candidate probe, and their combined duration. This
+measures browser observation only. It makes no model calls and runs no
+actions on GitHub.
+
+On a local Windows run against `3fa56a961` with 20 pairs per engine,
+the two arms retained all 24 targets and candidates in every observation.
+Other test processes shared the machine, so use paired results from the
+same run when comparing changes.
+
+| Synthetic form | Baseline median | Updated median | Baseline p95 | Updated p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Chromium | 507.7 ms | 213.5 ms | 573.4 ms | 238.7 ms |
+| Firefox | 346 ms | 124.5 ms | 397 ms | 142 ms |
+
 ## Scoring
 
 - The oracle scores trusted pointer clicks against an ordered list of fixture control IDs. Wrong targets and background hits are verified misses for these tasks. An invalid or stale mark refused before dispatch is a rejection and does not count as a pointer hit.

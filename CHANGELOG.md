@@ -6,8 +6,34 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Changed
+- When the only request is to merge a pull request, WebBrain can report a conflict as soon as GitHub shows both a conflict and a disabled merge button. It keeps requests to wait, investigate or fix conflicts on the full path.
+- A split decision between one direct action and a short plan can use a smaller initial planning budget. Review and repair still apply.
+- The agent now identifies partial page and file reads when summarizing what it verified.
+
+### Fixed
+- GitHub guidance now follows navigation from the pull request list to a conversation. Chrome and Firefox keep reading the merge panel after scrolling when the fixed header matches the original.
+- Jev can use a fresh visual observation after a startup resize during provider loading or a page stylesheet change. User intervention still takes priority.
+
+## [50.6.0] - 2026-12-13
+
 ### Added
 - The side panel's lightning-bolt popover now carries a **Subscribe to WebBrain Compass** link whenever the bolt is grey because no managed Compass provider is selected. It is a real accent-colored, underlined link, so one click opens this browser's device-bound subscribe page in a new tab. The link sits to the side of the bolt, so a plain hover closed the box on the way to it and it was effectively unclickable: the popover is now pinned open while the pointer is over the switch or the popover, and for a short grace period after it leaves. No link appears under Strict Secret mode or offline, which a subscription does not settle. Chrome and Firefox.
+
+### Changed
+- In Try mode, a simple request such as merging one PR can use the shorter intent check. Conditional work keeps a plan. A follow-up to delete the merged branch still checks the target and requires fresh authorization.
+- Chrome and Firefox now read GitHub's merge panel directly, including its check status and the location of off-screen controls. A matching panel can show the result while the PR header is catching up.
+- Chrome and Firefox share repeated reads within a single page observation and can wake after a click changes its own toggle or panel. GitHub PR actions can now report a matching result directly from the page.
+- An interrupted GitHub PR draft can be offered for review after the same empty editor is rechecked. The agent flags file paths that it cannot match to the displayed changes.
+- Short follow-ups to completed actions can skip a full Ask turn when the decision model is off. Concurrent caption checks share work. Companion and Gemini can use shorter descriptions on repeated Vision requests.
+
+### Fixed
+- A viewport resize at startup could disable Jev for a visual task before the browser had chosen a mode. Traces now show why the browser decision model was selected or skipped.
+
+## [50.5.1] - 2026-12-13
+
+### Added
+- Local Vision click metrics and a paired benchmark for comparing named click marks with coordinate targeting.
 
 ## [50.5.0] - 2026-12-13
 

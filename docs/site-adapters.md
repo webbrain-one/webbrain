@@ -46,7 +46,7 @@ injecting Mastodon guidance more broadly.
 ### Injection Timing
 
 - **First turn**: the adapter's `notes` are appended to the first user message in `_enrichUserMessageWithCurrentPage()`.
-- **Mid-conversation navigation**: if the user navigates to a URL matching a different adapter, the agent injects a `[Site context changed → now on <name>]` message. Controlled by `_maybeReinjectAdapter()`.
+- **Mid-conversation navigation** uses `_maybeReinjectAdapter()` to refresh guidance when either the site or its `guidanceVariant` changes. GitHub uses separate guidance for a repository’s PR list and a PR conversation. Query changes within the same view keep the current guidance. Skills retain the site name `github` across both views.
 
 Every matched adapter also emits one content-free `adapter_match` trace note per
 adapter revision in a run. It contains only `adapter`, `revision`, and
