@@ -2522,6 +2522,29 @@ decisionBackboneBtn?.addEventListener('click', async () => {
   await renderDecisionBackboneControl();
 });
 
+// The popover is hover-driven, but its subscribe link sits far to the side of
+// the bolt: a pointer heading for the text leaves the switch's 28px box before
+// it reaches the popover, and a pure-CSS hover closes the box on the way. The
+// menu therefore pins the popover open while the pointer is over either of them
+// and for a short grace period after it leaves, which is also what keeps the
+// link clickable at all.
+const decisionBackboneMenu = document.getElementById('decision-backbone-menu');
+let decisionBackbonePinTimer = 0;
+const pinDecisionBackbonePopover = () => {
+  clearTimeout(decisionBackbonePinTimer);
+  decisionBackboneMenu?.classList.add('is-pinned');
+};
+const releaseDecisionBackbonePopover = () => {
+  clearTimeout(decisionBackbonePinTimer);
+  decisionBackbonePinTimer = setTimeout(() => decisionBackboneMenu?.classList.remove('is-pinned'), 500);
+};
+decisionBackboneMenu?.addEventListener('pointerenter', pinDecisionBackbonePopover);
+decisionBackboneMenu?.addEventListener('pointerleave', releaseDecisionBackbonePopover);
+decisionBackboneSubscribe?.addEventListener('click', () => {
+  clearTimeout(decisionBackbonePinTimer);
+  decisionBackboneMenu?.classList.remove('is-pinned');
+});
+
 browser.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && decisionBackboneKeys.some(key => key in changes)) void renderDecisionBackboneControl();
 });
