@@ -25629,7 +25629,7 @@ test('WebBrain promotion chooses a fresh 50/50 variant per display with motion-s
       /function animateWebbrainPromotionOnce\(\) \{[\s\S]*?webbrainPromotionHasAnimated \|\| recommendedActionsCollapsed[\s\S]*?recommended-action-chip-promotion-enter[\s\S]*?webbrainPromotionHasAnimated = true;[\s\S]*?\}/,
       `${label}: glow should run once and wait until the action list is expanded`,
     );
-    assert.match(panel, /const maxActions = isDocumentTabUrl\(sourceUrl\) \? 5 : 4;/, `${label}: document tabs should get the fifth pill slot`);
+    assert.match(panel, /const maxActions = isDocumentTabUrl\(sourceUrl\) \? 6 : 4;/, `${label}: document tabs should get the extra pill slots`);
     assert.match(panel, /buildRecommendedActions\(pageInfo, \{ max: maxActions, webbrainPromotionVariant \}\)/, `${label}: rendering should use the per-display choice`);
 
     assert.match(css, /\.recommended-action-chip-promotion \{[\s\S]*?--promotion-action-accent[\s\S]*?background:/, `${label}: both variants should use the dedicated restrained contrast treatment`);
@@ -26187,6 +26187,13 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     { url: 'https://ieeexplore.ieee.org/abstract/document/9876543', title: 'IEEE paper' },
     { url: 'https://www.mdpi.com/1424-8220/21/2/432', title: 'MDPI paper' },
     { url: 'https://www.bmj.com/content/381/bmj.e071234', title: 'BMJ paper' },
+    { url: 'https://elifesciences.org/articles/62456', title: 'eLife paper' },
+    { url: 'https://pubs.acs.org/doi/10.1021/jf903660a', title: 'ACS paper' },
+    { url: 'https://www.pnas.org/doi/10.1073/pnas.2025621118', title: 'PNAS paper' },
+    { url: 'https://bmcbiol.biomedcentral.com/articles/10.1186/1741-7007-7-10', title: 'BMC paper' },
+    { url: 'https://www.lens.org/lens/scholar/article/181-440-771-548-406/citations/citing', title: 'Lens paper' },
+    { url: 'https://www.clinicaltrials.gov/ct2/show/NCT03502551', title: 'Clinical trial' },
+    { url: 'https://connectedpapers.com/main/0b4c513b66754d5e7c700508629e2d28b1061609', title: 'Connected Papers graph' },
   ];
   for (const [label, build, isDocumentTabUrl, isPdfDocumentUrl] of [
     ['chrome', buildRecommendedActionsCh, isDocumentTabUrlCh, isPdfDocumentUrlCh],
@@ -26250,12 +26257,23 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     assert.ok(wrapped.some((a) => a.id === 'summarize-pdf'), `${label}: wrapped extensionless PDF lost the document summary`);
     assert.equal(wrapped.some((a) => a.id === 'explain-page'), false, `${label}: wrapped extensionless PDF fell back to page explanation`);
 
-    // The side panel gives document tabs five pill slots, so every paper
+    // The side panel gives document tabs six pill slots, so every paper
     // action is reachable in the real UI, not just in max-8 test builds.
-    const five = build(paperPages[0], { max: 5 });
-    for (const paperId of ['summarize-paper', 'paper-authors', 'cite-paper', 'related-papers', 'paper-code-data']) {
-      assert.ok(five.some((a) => a.id === paperId), `${label}: ${paperId} unreachable at the document-tab budget`);
+    const six = build(paperPages[0], { max: 6 });
+    for (const paperId of ['summarize-paper', 'paper-authors', 'paper-status', 'cite-paper', 'related-papers', 'paper-code-data']) {
+      assert.ok(six.some((a) => a.id === paperId), `${label}: ${paperId} unreachable at the document-tab budget`);
     }
+
+    // Retraction/status is the Scite/ASTA trust affordance, backed by OpenAlex.
+    const status = six.find((a) => a.id === 'paper-status');
+    assert.equal(status.label, 'Check retraction & status', `${label}: wrong status action label`);
+    assert.equal(status.mode, 'ask', `${label}: status check must stay read-only`);
+    assert.match(status.prompt, /api\.openalex\.org\/works\/arXiv:2610\.35328/, `${label}: arXiv status must name the OpenAlex arXiv lookup`);
+    assert.match(status.prompt, /is_retracted/, `${label}: status check must read is_retracted`);
+    assert.match(status.prompt, /retracted|corrected|editorial notice/i, `${label}: status check must cover retraction and notices`);
+    // A publisher (DOI-based) status prompt tells the agent to use the on-page DOI.
+    const pubStatus = build({ url: 'https://www.bmj.com/content/381/bmj.e071234', title: 'BMJ' }, { max: 6 }).find((a) => a.id === 'paper-status');
+    assert.match(pubStatus.prompt, /api\.openalex\.org\/works\/doi:/, `${label}: publisher status must use the OpenAlex DOI lookup`);
 
     // Researcher profile pages and Scholar searches.
     const profile = build({ url: 'https://scholar.google.com/citations?user=ABC123&hl=en', title: 'Author profile' });

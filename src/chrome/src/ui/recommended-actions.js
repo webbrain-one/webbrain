@@ -43,13 +43,13 @@ const REMOTE_MEDIA_LOGIN_NOTE = 'FreeSkillz runs on a separate server: signing i
 // BMJ /content/) need host-specific article-route checks; the remaining
 // keyword-bearing publishers (Wiley, Taylor & Francis, …) fall back to the
 // generic paper-path check.
-const SCIENTIFIC_HOST_RE = /(^|\.)(arxiv\.org|biorxiv\.org|medrxiv\.org|europepmc\.org|ncbi\.nlm\.nih\.gov|semanticscholar\.org|doi\.org|nature\.com|science\.org|sciencedirect\.com|link\.springer\.com|plos\.org|mdpi\.com|frontiersin\.org|dl\.acm\.org|ieeexplore\.ieee\.org|openreview\.net|researchgate\.net|academia\.edu|academic\.oup\.com|oup\.com|hindawi\.com|copernicus\.org|cambridge\.org|sagepub\.com|tandfonline\.com|onlinelibrary\.wiley\.com|cell\.com|thelancet\.com|nejm\.org|bmj\.com)$/i;
+const SCIENTIFIC_HOST_RE = /(^|\.)(arxiv\.org|biorxiv\.org|medrxiv\.org|europepmc\.org|ncbi\.nlm\.nih\.gov|semanticscholar\.org|doi\.org|nature\.com|science\.org|sciencedirect\.com|link\.springer\.com|plos\.org|mdpi\.com|frontiersin\.org|dl\.acm\.org|ieeexplore\.ieee\.org|openreview\.net|researchgate\.net|academia\.edu|academic\.oup\.com|oup\.com|hindawi\.com|copernicus\.org|cambridge\.org|sagepub\.com|tandfonline\.com|onlinelibrary\.wiley\.com|cell\.com|thelancet\.com|nejm\.org|bmj\.com|elifesciences\.org|pubs\.acs\.org|pnas\.org|karger\.com|spiedigitallibrary\.org|biomedcentral\.com|scielo\.org|psycnet\.apa\.org|lens\.org|connectedpapers\.com|clinicaltrials\.gov)$/i;
 const ARXIV_PAPER_PATH_RE = /^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5}(?:v\d+)?|[a-z][a-z0-9-]*(?:\.[A-Z]{2})?\/\d{7}(?:v\d+)?))(?:\.pdf)?(?:[/?#]|$)/i;
 const PUBMED_ARTICLE_PATH_RE = /^\/pubmed\/\d{4,}(?:[/?#]|$)/i;
 const EUROPEPMC_ARTICLE_PATH_RE = /^\/article\/[^/?#]+\/[^/?#]+(?:[/?#]|$)/i;
 const BIORXIV_PAPER_PATH_RE = /^\/(?:content|abstract|doi)\/(?:10\.1101\/|doi\/|[^/?#]+\/\d{4}\/)/i;
 const DOI_PATH_RE = /^\/10\.\d{4,9}\/[^?#]+/i;
-const PUBLISHER_PAPER_PATH_RE = /\/(?:article|articles|abstract|fulltext|full-text|chapter|doi)\/|\/10\.\d{4,9}\//i;
+const PUBLISHER_PAPER_PATH_RE = /\/(?:article|articles|abstract|fulltext|full-text|chapter|doi|content)\/|\/10\.\d{4,9}\//i;
 const PDF_PATH_RE = /\.pdf$/i;
 // WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
 const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
@@ -160,6 +160,13 @@ function paperContextFromUrl(url = '') {
     // BMJ and its titles serve articles under /content/<volume>/… and expose
     // /abstract/ and /full/ reading routes.
     return /^\/content\/|(?:\/abstract|\/full)\/\d/i.test(path) ? { kind: 'publisher' } : null;
+  }
+  if (host === 'clinicaltrials.gov') {
+    // Trial records, not papers, but the same citation/status affordances apply.
+    return /^\/ct2\/(?:show|study)\/NCT\d{6,9}/i.test(path) ? { kind: 'publisher' } : null;
+  }
+  if (host === 'connectedpapers.com') {
+    return /^\/main\/[0-9a-f]{6,}/i.test(path) ? { kind: 'publisher' } : null;
   }
   if (isPdf) return { kind: 'pdf' };
   return PUBLISHER_PAPER_PATH_RE.test(path) ? { kind: 'publisher' } : null;
@@ -708,7 +715,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     addUnique(actions, {
       id: 'summarize-paper',
       label: 'Summarize this paper',
-      prompt: `Summarize this research paper. ${read} Cover the research question, the method, headline results with concrete numbers, and the authors' stated limitations. Do not modify anything.`,
+      prompt: `Summarize this research paper. ${read} Cover the research question, the method, headline results with concrete numbers, and the authors' stated limitations. If the paper has been retracted or carries an editorial notice, say so up front. Do not modify anything.`,
       mode: 'ask',
       runOptions: firstToolRunOptions(
         'summarize-paper',
@@ -730,6 +737,12 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
         'Read the paper page before researching its authors.',
         ['Call read_page with includeChrome:false and extract the author names and affiliations.', 'Get metrics from OpenAlex first and Semantic Scholar second; on a 429 keep OpenAlex and move on, and never repeat a failing endpoint.', 'research_url a search for each author to find and list their Google Scholar, X/Twitter, LinkedIn, homepage and ORCID links.'],
       ),
+    });
+    addUnique(actions, {
+      id: 'paper-status',
+      label: 'Check retraction & status',
+      prompt: `Check whether this paper has been retracted, corrected, or carries an editorial notice. ${read} Resolve it in OpenAlex with fetch_url on ${paper.kind === 'arxiv' ? `https://api.openalex.org/works/arXiv:${paper.bareId}?select=id,title,doi,type,is_retracted,is_paratext,related_works` : 'https://api.openalex.org/works/doi:<doi>?select=id,title,doi,type,is_retracted,is_paratext,related_works using the DOI shown on the page (or the .../works/arXiv:<id> form for a preprint)'}. If is_retracted is true or the title begins with RETRACTED, report it as retracted and link the OpenAlex record and the DOI; also flag corrections or expressions of concern among related_works. If OpenAlex has no matching record, say so instead of guessing. Do not modify anything.`,
+      mode: 'ask',
     });
     addUnique(actions, {
       id: 'cite-paper',
