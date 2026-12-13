@@ -1267,6 +1267,8 @@ export default {
   "st.display.newtab.label": "WebBrain'i yeni sekme sayfam olarak kullan",
   "st.display.newtab.desc": "Yeni sekmeler; sormak, işlem yaptırmak veya arama yapmak için bir kutu içeren bir WebBrain sayfası açar. Tarayıcınızın normal yeni sekme sayfasını korumak için kapatın; istediğiniz zaman Ayarlar → Genel bölümünden değiştirebilirsiniz.",
   "st.display.help_improve.desc_html": "Seçili WebBrain Compass etkileşimlerinin saklanmasına ve değerlendirme, iyileştirme, ince ayar ve eğitim için kullanılmasına izin verin. Varsayılan olarak açıktır. Gelecekteki Compass etkileşimlerinin bu amaçlarla kullanılmasını önlemek için kapatın. <u>WebBrain, yerel model ve kendi API isteklerinizi yalnızca “Araştırma için sorguları paylaş” seçeneğini açtığınız sağlayıcılardan toplar.</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">Gizlilik politikası →</a>",
+  'st.display.visual_training.label': "Eğitim için maskelenmiş ekran görüntülerini paylaş",
+  'st.display.visual_training.desc': "Varsayılan olarak kapalıdır. WebBrain’i iyileştirmeye yardım seçeneği açıksa WebBrain, modelleri eğitmek için belirli Compass tıklamalarının öncesine ve sonrasına ait maskelenmiş ekran görüntülerini, işlemi ve sonucunu saklayabilir. Maskeleme bazı kişisel bilgileri gözden kaçırabilir. Normal gezinme kapsam dışıdır.",
   'st.providers.compass_plan': 'WebBrain’in bulut modeli. Haftalık ücretsiz kullanım sunar; daha fazla kullanım için abonelik aylık 5 ABD dolarıdır.',
   'st.providers.compass_plan_details': 'Plan detayları',
   'st.providers.compass_free_credit': 'Haftalık ücretsiz kullanım kredisi: {amount}.',

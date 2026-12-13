@@ -1244,6 +1244,8 @@ export default {
   "sp.export_traces.truncated": "Cadena de herramientas exportada. Puede faltar turnos antiguos si esta conversación tiene muchas trazas.",
   "st.display.help_improve.label": "Ayuda a mejorar WebBrain",
   "st.display.help_improve.desc_html": "Permite conservar determinadas interacciones de WebBrain Compass y utilizarlas para evaluación, mejora, ajuste fino y entrenamiento. Activado de forma predeterminada. Desactívalo para impedir que futuras interacciones de Compass se utilicen con esos fines. <u>WebBrain solo recopila las solicitudes de modelos locales y de tus propias API de los proveedores donde actives «Compartir consultas para investigación».</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">Política de privacidad →</a>",
+  'st.display.visual_training.label': "Compartir capturas enmascaradas para entrenamiento",
+  'st.display.visual_training.desc': "Desactivado por defecto. Si ayudas a mejorar WebBrain, WebBrain puede guardar capturas enmascaradas antes y después de ciertos clics de Compass, junto con la acción y el resultado, para entrenar modelos. Pueden quedar datos personales visibles. Se excluye la navegación normal.",
   "st.providers.compass_plan": "Modelo en la nube alojado por WebBrain. Incluye una cuota semanal gratuita. Por 5 USD al mes se puede ampliar la cuota.",
   "st.providers.compass_plan_details": "Detalles del plan",
   "st.providers.compass_free_credit": "Crédito de uso semanal gratuito: {amount}.",

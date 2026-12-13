@@ -360,6 +360,53 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
   for (const streaming of [false, true]) {
     const label = `${build}${streaming ? ' (streaming)' : ''}`;
 
+    test(label + ': one opted-in Compass click uses its actual model keyframe and settled observation', async t => {
+      const tab = nextTab++, deviceGuid = '12345678-1234-4123-9123-123456789012', uploads = [];
+      const config = { _providerId: 'webbrain_cloud', providerName: 'webbrain-cloud', category: 'cloud', type: 'openai',
+        baseUrl: 'https://api.webbrain.one/v1', deviceGuid, helpImproveWebBrain: true };
+      const ctx = runAgent(step => ({ toolCalls: [step === 1 ? call('click_at', { x: 210, y: 130 })
+        : call('done', { summary: 'Opened.', outcome: 'success' })] }),
+      { provider: { name: 'Compass', model: 'webbrain-cloud 1.0', config }, maxSteps: 2 });
+      const { agent, scene } = ctx;
+      Object.assign(agent, { visualTrainingEnabled: true, visualTrainingManaged: false, visualHelpEnabled: true });
+      const originalCapture = agent._visionPlatformCapture;
+      agent._visionPlatformCapture = (id, options) => options.withScan(() => originalCapture(id, options));
+      const originalDispatch = agent._executeToolWithLifecycle;
+      agent._executeToolWithLifecycle = async function (id, name, args, update, context) {
+        const result = await originalDispatch.call(this, id, name, args, update, context);
+        if (name !== 'click') return result;
+        return { ...result, method: build === 'chrome' ? 'cdp-vision-pointer' : 'synthetic-vision-pointer',
+          x: args.x, y: args.y, image: context._vision.imageId, control: { role: 'button', name: 'Local only' } };
+      };
+      t.mock.method(api.tabs, 'get', async id => ({ id, url: PAGE, status: 'complete', incognito: false }));
+      t.mock.method(area, 'get', async () => ({ webbrainDeviceGuid: deviceGuid, visualTrainingEnabled: true, helpImproveWebBrain: true }));
+      t.mock.method(api.scripting, 'executeScript', async ({ func }) => [{ result: func?.name === 'scanVisualViewport' ? {
+        width: scene.cssWidth, height: scene.cssHeight, left: 0, top: 0, url: PAGE, documentStart: 1234,
+        masks: [{ x: 110, y: 105, w: 250, h: 40 }], controls: [{ role: 'button', name: 'Local only', x: 100, y: 100, w: 300, h: 60 }],
+      } : null }]);
+      t.mock.method(globalThis, 'fetch', async (url, options) => {
+        if (url.endsWith('/visual-actions')) uploads.push(JSON.parse(options.body));
+        return new Response('{}');
+      });
+      const canvas = globalThis.OffscreenCanvas;
+      t.after(() => { if (canvas) globalThis.OffscreenCanvas = canvas; else delete globalThis.OffscreenCanvas; });
+      globalThis.OffscreenCanvas = class {
+        constructor(width, height) { Object.assign(this, { width, height }); }
+        getContext() { return { drawImage() {}, fillRect() {} }; }
+        async convertToBlob() {
+          return new Blob([Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64')], { type: 'image/webp' });
+        }
+      };
+      await runLoop(agent, tab, streaming, 'Open the menu.');
+      await new Promise(resolve => setImmediate(resolve));
+      assert.equal(uploads.length, 1, JSON.stringify(ctx.dispatched));
+      assert.equal(uploads[0].action.intent, 'open');
+      assert.equal(uploads[0].action.outcome, 'unknown');
+      assert.equal(uploads[0].action.step_id, 1);
+      assert.equal(uploads[0].action.proposed.target_id, uploads[0].action.executed.target_id);
+      assert.ok(!JSON.stringify(uploads).includes('Local only'));
+    });
+
     test(`${label}: only the current certified editor position reaches the model`, async t => {
       const tab = nextTab++;
       const cues = [];

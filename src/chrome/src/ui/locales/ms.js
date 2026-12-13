@@ -1263,6 +1263,8 @@ export default {
   "st.display.newtab.label": "Gunakan WebBrain sebagai halaman tab baharu",
   "st.display.newtab.desc": "Tab baharu membuka halaman WebBrain dengan kotak untuk Tanya, Bertindak atau Cari. Matikan untuk mengekalkan halaman tab baharu biasa pelayar anda; anda boleh menukarnya pada bila-bila masa di Tetapan → Umum.",
   "st.display.help_improve.desc_html": "Benarkan interaksi WebBrain Compass terpilih disimpan dan digunakan untuk penilaian, penambahbaikan, penalaan halus dan latihan. Dihidupkan secara lalai. Matikan untuk menghalang interaksi Compass pada masa hadapan daripada digunakan bagi tujuan tersebut. <u>WebBrain hanya mengumpul permintaan model setempat dan API anda sendiri daripada penyedia yang anda hidupkan “Kongsi pertanyaan untuk penyelidikan”.</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">Dasar privasi →</a>",
+  'st.display.visual_training.label': "Kongsi tangkapan skrin bertopeng untuk latihan",
+  'st.display.visual_training.desc': "Dimatikan secara lalai. Jika bantuan untuk menambah baik WebBrain dihidupkan, WebBrain boleh menyimpan tangkapan skrin bertopeng sebelum dan selepas klik Compass terpilih bersama tindakan dan hasilnya untuk melatih model. Sesetengah butiran peribadi mungkin masih kelihatan. Pelayaran biasa dikecualikan.",
   "st.providers.compass_plan": "Model awan yang dihoskan oleh WebBrain. Kuota percuma disediakan setiap minggu. Langganan AS$5 sebulan menyediakan kuota yang lebih besar.",
   "st.providers.compass_plan_details": "Butiran pelan",
   "st.providers.compass_free_credit": "Kredit penggunaan percuma setiap minggu: {amount}.",

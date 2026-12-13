@@ -2,6 +2,7 @@ import { getChatHistoryRecord } from './ui/chat-history-store.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionBackboneRequested } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
+import { applyVisualPreferences } from './agent/visual-training-delivery.js';
 import { evaluateD1LocalFixture } from './providers/d1-diagnostic.js';
 import { D1_CONSENT_KEY, D1_CONSENT_VERSION, D1_KEEP_LOADED_KEY } from './providers/d1-config.js';
 import { CHAT_AFTER_D1_ALARM, createChatModelAfterD1 } from './providers/install-download-queue.js';
@@ -736,7 +737,12 @@ const researchEscalationReady = loadResearchEscalation().catch(() => {});
 // over DOM-detected PII (form fields + email/phone text) BEFORE leaving the
 // extension for a Vision endpoint. OFF by default.
 async function loadScreenshotRedaction() {
-  const stored = await chrome.storage.local.get('screenshotRedaction');
+  const stored = await chrome.storage.local.get(['screenshotRedaction', 'visualTrainingEnabled', 'webbrainCloudManaged', 'helpImproveWebBrain']);
+  applyVisualPreferences(agent, {
+    visualTrainingEnabled: stored.visualTrainingEnabled,
+    webbrainCloudManaged: stored.webbrainCloudManaged,
+    helpImproveWebBrain: stored.helpImproveWebBrain,
+  });
   if (stored.screenshotRedaction != null) agent.screenshotRedaction = !!stored.screenshotRedaction;
 }
 const screenshotRedactionReady = loadScreenshotRedaction().catch(() => {});
@@ -1470,6 +1476,13 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
       agent.researchEscalationEngine = String(changes.researchEscalationEngine.newValue || 'chatgpt');
     }
     refreshPrompts = true;
+  }
+  if (areaName === 'local' && (changes.visualTrainingEnabled || changes.webbrainCloudManaged || changes.helpImproveWebBrain)) {
+    applyVisualPreferences(agent, {
+      ...(changes.visualTrainingEnabled ? { visualTrainingEnabled: changes.visualTrainingEnabled.newValue } : {}),
+      ...(changes.webbrainCloudManaged ? { webbrainCloudManaged: changes.webbrainCloudManaged.newValue } : {}),
+      ...(changes.helpImproveWebBrain ? { helpImproveWebBrain: changes.helpImproveWebBrain.newValue } : {}),
+    });
   }
   if (changes.screenshotRedaction) {
     agent.screenshotRedaction = !!changes.screenshotRedaction.newValue;

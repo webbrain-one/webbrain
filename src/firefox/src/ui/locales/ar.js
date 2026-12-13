@@ -1244,6 +1244,8 @@ export default {
   "sp.export_traces.truncated": "تم تصدير سلسلة الأدوات. قد تُفقد الجولات الأقدم إذا كان لهذه المحادثة كثير من التتبعات.",
   "st.display.help_improve.label": "المساعدة في تحسين WebBrain",
   "st.display.help_improve.desc_html": "السماح بالاحتفاظ بتفاعلات محددة مع WebBrain Compass واستخدامها للتقييم والتحسين والضبط الدقيق والتدريب. مفعّل افتراضيًا. عطّله لمنع استخدام تفاعلات Compass المستقبلية لهذه الأغراض. <u>لا يجمع WebBrain طلبات النماذج المحلية أو طلبات واجهة API الخاصة بك إلا من المورّدين الذين تفعّل لديهم «مشاركة الاستعلامات لأغراض البحث».</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">سياسة الخصوصية →</a>",
+  'st.display.visual_training.label': "مشاركة لقطات شاشة محجوبة جزئيًا للتدريب",
+  'st.display.visual_training.desc': "معطّل افتراضيًا. عند تفعيل المساعدة في تحسين WebBrain، يمكن أن يحتفظ WebBrain بلقطات شاشة محجوبة جزئيًا قبل نقرات محددة من Compass وبعدها مع الإجراء ونتيجته لتدريب النماذج. قد تظل بعض التفاصيل الشخصية ظاهرة. لا يشمل ذلك التصفح العادي.",
   "st.providers.compass_plan": "نموذج سحابي تستضيفه WebBrain. يشمل حصة استخدام مجانية كل أسبوع، ويتيح الاشتراك مقابل ٥ دولارات أمريكية شهريًا حصة أكبر.",
   "st.providers.compass_plan_details": "تفاصيل الخطة",
   "st.providers.compass_free_credit": "رصيد الاستخدام الأسبوعي المجاني: {amount}.",

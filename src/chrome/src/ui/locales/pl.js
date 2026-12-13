@@ -1255,6 +1255,8 @@ export default {
   "st.display.newtab.label": "Używaj WebBrain jako strony nowej karty",
   "st.display.newtab.desc": "Nowe karty otwierają stronę WebBrain z polem do zadawania pytań, wykonywania zadań lub wyszukiwania. Wyłącz, aby zachować zwykłą stronę nowej karty przeglądarki; możesz to zmienić w dowolnej chwili w Ustawienia → Ogólne.",
   "st.display.help_improve.desc_html": "Zezwól na przechowywanie wybranych interakcji z WebBrain Compass i używanie ich do oceny, ulepszania, dostrajania i trenowania. Domyślnie włączone. Wyłącz, aby przyszłe interakcje Compass nie były używane do tych celów. <u>WebBrain zbiera żądania modeli lokalnych i własnych API wyłącznie od dostawców, u których włączysz „Udostępniaj zapytania do badań”.</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">Polityka prywatności →</a>",
+  'st.display.visual_training.label': "Udostępniaj zamaskowane zrzuty ekranu do trenowania modeli",
+  'st.display.visual_training.desc': "Domyślnie wyłączone. Gdy pomoc w ulepszaniu WebBrain jest włączona, WebBrain może zapisywać zamaskowane zrzuty ekranu przed wybranymi kliknięciami Compass i po nich wraz z działaniem i wynikiem do trenowania modeli. Niektóre dane osobowe mogą pozostać widoczne. Zwykłe przeglądanie jest wykluczone.",
   "st.providers.compass_plan": "Model chmurowy hostowany przez WebBrain. Co tydzień dostępny jest bezpłatny limit. Plan za 5 USD miesięcznie zapewnia wyższy limit.",
   "st.providers.compass_plan_details": "Szczegóły planu",
   "st.providers.compass_free_credit": "Bezpłatne środki na korzystanie z modelu w każdym tygodniu: {amount}.",

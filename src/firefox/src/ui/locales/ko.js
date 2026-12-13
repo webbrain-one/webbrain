@@ -1244,6 +1244,8 @@ export default {
   "sp.export_traces.truncated": "도구 체인을 내보냈습니다. 이 대화에 트레이스가 많으면 이전 턴이 빠질 수 있습니다.",
   "st.display.help_improve.label": "WebBrain 개선에 참여",
   "st.display.help_improve.desc_html": "선택된 WebBrain Compass 상호작용을 보관하고 평가, 개선, 미세 조정 및 학습에 사용하도록 허용합니다. 기본적으로 켜져 있습니다. 향후 Compass 상호작용이 이러한 목적으로 사용되지 않도록 하려면 끄세요. <u>로컬 모델 및 자체 API 요청은 “연구를 위해 쿼리 공유”를 켜 제공업체에 한해 WebBrain이 수집합니다.</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">개인정보 처리방침 →</a>",
+  'st.display.visual_training.label': "학습용으로 가림 처리된 스크린샷 공유",
+  'st.display.visual_training.desc': "기본값은 꺼짐입니다. WebBrain 개선 지원을 켜면 WebBrain이 모델 학습을 위해 일부 Compass 클릭 전후의 가림 처리된 스크린샷과 작업 및 결과를 저장할 수 있습니다. 개인 정보가 일부 보일 수 있습니다. 일반 탐색은 제외됩니다.",
   'st.providers.compass_plan': 'WebBrain에서 호스팅하는 클라우드 모델입니다. 매주 무료 사용량이 제공되며, 더 많은 사용량은 월 5달러(USD)에 이용할 수 있습니다.',
   'st.providers.compass_plan_details': '요금제 자세히 보기',
   'st.providers.compass_free_credit': '주간 무료 사용 크레딧: {amount}.',

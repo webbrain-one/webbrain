@@ -1,0 +1,291 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+
+const tick = () => new Promise(resolve => setImmediate(resolve));
+const guid = '12345678-1234-4123-9123-123456789012';
+const session = 'conv_42_12345_abcdefghijkl';
+const managedId = 'e'.repeat(32);
+const webp = Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64');
+const listeners = new Set();
+let prefs, incognito, reads, inspect, requests, format;
+const api = {
+  storage: {
+    local: { async get() { reads++; return prefs; }, async set(update) { Object.assign(prefs, update); } },
+    onChanged: { addListener(callback) { listeners.add(callback); } },
+  },
+  tabs: { get: async () => ({ status: 'complete', incognito, url: probe.url }) },
+  scripting: { executeScript: async () => [{ result: inspect() }] },
+};
+globalThis.chrome = globalThis.browser = api;
+const probe = { cssWidth: 1000, cssHeight: 500, scrollX: 0, scrollY: 0, url: 'https://catalog.example.test/list' };
+const target = { x: 25, y: 25, w: 100, h: 50, name: 'NAME_MUST_STAY_LOCAL', role: 'link', state: null };
+const viewport = () => ({ width: 1000, height: 500, url: probe.url, documentStart: 1234, left: 0, top: 0,
+  controls: [target], masks: [{ x: 12, y: 6, w: 31, h: 15 }] });
+class Canvas {
+  constructor(width = 500, height = 250) { this.width = width; this.height = height; }
+  getContext() { return { drawImage() {}, fillRect: () => { this.covered = true; } }; }
+  async convertToBlob({ type }) {
+    assert.equal(type, 'image/webp');
+    assert.equal(this.covered, true);
+    return new Blob([webp], { type: format });
+  }
+}
+globalThis.OffscreenCanvas = Canvas;
+
+function fixture(managed = false) {
+  prefs = { webbrainDeviceGuid: guid, visualTrainingEnabled: true, helpImproveWebBrain: true, webbrainCloudManaged: managed };
+  reads = 0;
+  inspect = viewport;
+  requests = [];
+  incognito = false;
+  format = 'image/webp';
+  globalThis.fetch = async (url, options) => {
+    requests.push({ url, options, body: JSON.parse(options.body) });
+    return { ok: true };
+  };
+  const config = { providerName: 'webbrain-cloud', _providerId: 'webbrain_cloud', deviceGuid: guid,
+    helpImproveWebBrain: true, baseUrl: managed ? 'https://webbrain.cloud/v1' : 'https://api.webbrain.one/v1',
+    apiKey: managed ? 'fixture-key' : '' };
+  const provider = { config };
+  const feedback = { lastUserAt: 0 };
+  const agent = {
+    _visionRunSnapshots: new Map([[1, { setting: 'auto' }]]),
+    _visionSessions: new Map(), _pageFeedbackRuns: new Map([[1, feedback]]), conversationIds: new Map([[1, session]]),
+    visualTrainingEnabled: true, visualHelpEnabled: true, visualTrainingManaged: managed, strictSecretMode: managed,
+    _effectiveRunMode: () => 'act', _activeProvider: () => provider, _checkAbort: () => false,
+  };
+  return { agent, provider, feedback, config };
+}
+
+test('visual modules match, local consent starts unchecked and is excluded from configuration import/export', async () => {
+  for (const name of ['visual-training', 'visual-training-scan', 'visual-training-delivery']) {
+    const file = build => fs.readFile('src/' + build + '/src/agent/' + name + '.js', 'utf8');
+    assert.equal(await file('chrome'), await file('firefox'));
+  }
+  for (const build of ['chrome', 'firefox']) {
+    const dir = 'src/' + build + '/src/';
+    const html = await fs.readFile(dir + 'ui/settings.html', 'utf8');
+    assert.doesNotMatch(html.match(/<input[^>]+id="toggle-visual-training"[^>]*>/)[0], /\bchecked\b/);
+    assert.doesNotMatch(await fs.readFile(dir + 'config-transfer.js', 'utf8'), /visualTrainingEnabled/);
+    for (const file of (await fs.readdir(dir + 'ui/locales')).filter(f => f.endsWith('.js'))) {
+      const copy = (await import('../' + dir + 'ui/locales/' + file)).default;
+      assert.ok(copy['st.display.visual_training.label'] && copy['st.display.visual_training.desc']);
+    }
+  }
+});
+
+for (const build of ['chrome', 'firefox']) {
+  const t = await import('../src/' + build + '/src/agent/visual-training.js');
+  const delivery = await import('../src/' + build + '/src/agent/visual-training-delivery.js');
+  const outbox = await import('../src/' + build + '/src/trace/cloud-runtime-outbox.js');
+  const { OpenAICompatibleProvider } = await import('../src/' + build + '/src/providers/openai.js');
+  const { createCloudRunController } = await import('../src/' + build + '/src/cloud-runs.js');
+
+  async function sample({ managed = false, alter, task = 'Visit the page', mode = 'main' } = {}) {
+    const f = fixture(managed);
+    const { agent, feedback } = f;
+    t.beginVisualRun(agent, 1, managed ? { cloudRun: true, visualTrainingRunId: managedId } : {}, task);
+    const first = await t.inspectVisualFrame(agent, 1, probe);
+    assert.ok(first);
+    const frame = { canvas: new Canvas(), kind: 'keyframe', dataUrl: 'RAW_IMAGE', id: 'f3', epoch: 2 };
+    const calls = [{ _vision: { tool: 'click_at', internalName: 'click', clickCount: 1, button: 'left',
+      cssPoint: { x: 70, y: 40 }, imageId: frame.id } }];
+    agent._visionSessions.set(1, { keyframe: frame, epoch: 2, latestDecisionFrame: frame });
+    const result = { method: build === 'chrome' ? 'cdp-vision-pointer' : 'synthetic-vision-pointer',
+      x: 70, y: 40, success: true, dispatched: true, control: { role: target.role, name: target.name }, image: frame.id };
+    const ctx = { ...f, first, calls, result, frame, last: structuredClone(first.scan), redaction: null };
+    alter?.(ctx);
+    t.registerVisualFrame(frame.canvas, first, { ...first, scan: ctx.last }, ctx.redaction);
+    assert.equal(t.modelVisualFrame(agent, 1, []), null);
+    const source = mode === 'main'
+      ? t.modelVisualFrame(agent, 1, [{ webbrainVisionFrame: { ids: ['f3'] }, content: [{ image_url: { url: frame.dataUrl } }] }])
+      : t.visualDecision(t.rememberVisualDecision({}, mode, frame, { role: 'link', cx: 75, cy: 50 }));
+    t.bindVisualClick(agent, 1, source, calls, 9);
+    feedback.lastVisionClick = { operationId: 'op', userAt: 0 };
+    t.noteVisualDispatch(calls, result, ctx.verified);
+    const after = await t.inspectVisualFrame(agent, 1, probe);
+    if (ctx.navigation) {
+      after.scan.url += '/next';
+      feedback.agentRoute = { operationId: ctx.navigation, url: after.scan.url };
+    }
+    const canvas = new Canvas();
+    t.registerVisualFrame(canvas, after, after, ctx.afterError || null);
+    t.finishVisualClick(agent, 1, calls, canvas);
+    t.finishVisualClick(agent, 1, calls, canvas);
+    await tick();
+    return requests;
+  }
+
+  test(build + ' intent only uses an unambiguous allowlisted verb', () => {
+    for (const [task, expected] of [['Close the menu', 'dismiss'], ['Menüyü aç', 'open'], ['Gönder', 'submit'],
+      ['Seçin', 'select'], ['Do not open', 'other'], ['Open and submit', 'other'], ['full raw URL', 'other']]) {
+      assert.equal(t.visualIntent(task), expected);
+    }
+  });
+
+  test(build + ' excludes private, sensitive, non-Compass, stale and unavailable contexts before inspection', async () => {
+    for (const change of [
+      ({ agent }) => { agent.visualTrainingEnabled = false; },
+      ({ agent }) => { agent.visualHelpEnabled = false; },
+      ({ agent }) => { agent.strictSecretMode = true; },
+      ({ config }) => { config.baseUrl = 'https://api.webbrain.one.bad.test/v1'; },
+      ({ config }) => { config._providerId = 'openrouter'; },
+      ({ config }) => { config.helpImproveWebBrain = false; },
+      () => { delete prefs.visualTrainingEnabled; },
+      () => { prefs.visualTrainingEnabled = 'true'; },
+      () => { prefs.helpImproveWebBrain = false; },
+      () => { incognito = true; },
+      () => { incognito = undefined; },
+      ({ options }) => { options.privateFinalResult = true; },
+      ({ options }) => { options.taskMemory = {}; },
+      ({ options }) => { options.cloudRun = true; },
+      ({ agent }) => { agent._effectiveRunMode = () => 'ask'; },
+      ({ agent }) => { agent.conversationIds.clear(); },
+    ]) {
+      const f = fixture();
+      const options = {};
+      change({ ...f, options });
+      t.beginVisualRun(f.agent, 1, options, 'Open the menu');
+      const off = f.agent.visualTrainingEnabled === false;
+      f.agent.visualTrainingEnabled = true; // enabling mid-run does not qualify it
+      assert.equal(await t.inspectVisualFrame(f.agent, 1, probe), null, String(change));
+      if (off) assert.equal(reads, 0);
+    }
+    const { agent } = fixture();
+    t.beginVisualRun(agent, 1, {}, 'Open the menu');
+    for (const url of ['about:blank', 'https://localhost/', 'http://public.site/', 'https://a.site/login', 'https://bank.test/',
+      'https://mail.test/', 'https://a.site/?token=private', 'https://a.site/%70ayment']) {
+      assert.equal(await t.inspectVisualFrame(agent, 1, { ...probe, url }), null);
+    }
+    assert.equal(reads, 0);
+    inspect = () => { throw new Error('renderer missing'); };
+    assert.equal(await t.inspectVisualFrame(agent, 1, probe), null);
+  });
+
+  test(build + ' raw dispatch alone is unknown, only matching navigation confirms a successful click', async () => {
+    const [r] = await sample();
+    assert.equal(requests.length, 1);
+    assert.equal(r.options.headers['X-WebBrain-Visual-Training'], '1');
+    assert.equal(r.options.headers['X-WebBrain-Help-Improve'], '1');
+    assert.equal(r.options.headers.Authorization, undefined);
+    assert.equal(r.options.credentials, 'omit');
+    assert.equal(r.options.redirect, 'error');
+    const a = r.body.action;
+    assert.equal(a.outcome, 'unknown');
+    assert.equal(a.evidence, 'none');
+    assert.deepEqual(a.proposed, { tool: 'click_at', target_id: 'c1' });
+    assert.deepEqual(a.executed, { tool: 'click', target_id: 'c1' });
+    assert.deepEqual(a.candidates, [{ id: 'c1', x: 0.025, y: 0.05, width: 0.1, height: 0.1, role: 'link' }]);
+    assert.match(a.run_id, /^[a-f0-9]{32}$/);
+    assert.match(a.action_id, /^[a-f0-9]{32}$/);
+    assert.doesNotMatch(r.options.body, /NAME_MUST_STAY_LOCAL|RAW_IMAGE|Visit the page|\.example\.test/);
+    assert.equal((await sample({ alter: c => { c.navigation = 'other'; } }))[0].body.action.outcome, 'unknown');
+    const [confirmed] = await sample({ mode: 'compass', alter: c => { c.navigation = 'op'; } });
+    assert.equal(confirmed.body.action.outcome, 'success');
+    assert.equal(confirmed.body.action.evidence, 'navigation');
+    assert.equal((await sample({ alter: c => { c.verified = { formValidationFailed: true }; } }))[0].body.action.evidence, 'rejected');
+    assert.equal((await sample({ alter: c => { c.result.success = false; } }))[0].body.action.outcome, 'failure');
+  });
+
+  test(build + ' no upload on ambiguous, stale, skipped or mismatched clicks, changed scans or WebP fallback', async () => {
+    for (const alter of [
+      c => { c.redaction = 'scan_unavailable'; }, c => { c.afterError = 'pixelate_failed'; },
+      c => { c.last.left++; }, c => { c.last.masks.push({}); }, c => { c.calls.push(c.calls[0]); },
+      c => { c.calls[0]._vision.needsStabilityCheck = true; }, c => { c.calls[0]._vision.imageId = 'z2'; },
+      c => { c.calls[0]._vision.clickCount = 2; }, c => { c.calls[0]._vision.tool = 'type_text'; },
+      c => { c.feedback.lastUserAt++; }, c => { c.result.control.name = 'different'; },
+      c => { c.result.dispatched = false; }, c => { c.result.x++; }, c => { c.result.image = 'f4'; },
+      c => { c.first.scan.controls.push(target); c.last.controls.push(target); },
+      c => { c.first.scan.masks[0].h = c.last.masks[0].h = -1; }, () => { format = 'image/png'; },
+      () => { prefs.visualTrainingEnabled = false; }, () => { prefs.helpImproveWebBrain = false; },
+    ]) assert.equal((await sample({ alter })).length, 0, String(alter));
+    assert.equal((await sample({ mode: 'typesafe' })).length, 0);
+  });
+
+  test(build + ' managed sessions require both consent and a server-issued run ID, private runs get no pilot header', async () => {
+    const [r] = await sample({ managed: true });
+    assert.equal(r.url, 'https://webbrain.cloud/v1/improvement/visual-actions');
+    assert.equal(r.options.headers.Authorization, 'Bearer fixture-key');
+    assert.equal(r.body.action.run_id, managedId);
+    for (const options of [{}, { cloudRun: true }, { cloudRun: true, visualTrainingRunId: 'bad' },
+      { cloudRun: true, visualTrainingRunId: managedId, taskMemory: {} },
+      { cloudRun: true, visualTrainingRunId: managedId, privateFinalResult: true }]) {
+      const f = fixture(true);
+      t.beginVisualRun(f.agent, 1, options, 'Open a menu');
+      assert.equal(await t.inspectVisualFrame(f.agent, 1, probe), null);
+      assert.deepEqual(t.managedVisualRunId(f.agent, 1, f.provider), {});
+    }
+    const f = fixture(true);
+    t.beginVisualRun(f.agent, 1, { cloudRun: true, visualTrainingRunId: managedId }, 'Open a menu');
+    const context = t.managedVisualRunId(f.agent, 1, f.provider);
+    assert.equal(new OpenAICompatibleProvider(f.config)._headers(context)['X-WebBrain-Visual-Run-Id'], managedId);
+    assert.equal(new OpenAICompatibleProvider(fixture(false).config)._headers(context)['X-WebBrain-Visual-Run-Id'], undefined);
+    fixture(true);
+    const batches = [];
+    await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'eligible', event: {} }, context);
+    await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'private', event: {} });
+    await outbox.flushCloudRuntimeOutbox({ config: f.config, sendRuntimeEvents: async (_session, events, options) => {
+      batches.push([events.map(e => e.event_id), options?.visualTrainingRunId]);
+      return { ok: true };
+    } });
+    assert.deepEqual(batches, [[['eligible'], managedId], [['private'], undefined]]);
+  });
+
+  test(build + ' cloud_run forwards an eligible ACT token internally without publishing the token', async () => {
+    for (const mode of ['act', 'ask']) {
+      const seen = [];
+      const agent = { isRunning: () => false, async processMessage(_tab, _task, _update, _mode, _attachments, options) {
+        seen.push(options.visualTrainingRunId); options.onRunFinished('done'); return 'done';
+      } };
+      const chromeApi = { tabs: { get: async () => ({ id: 1, url: probe.url }), update: async () => {} },
+        storage: { session: { get: async () => ({}), set: async () => {} } } };
+      const controller = createCloudRunController({ chromeApi, agent, makeRunId: () => 'run_1', ensureOffscreen: async () => {} });
+      const run = await controller.startRun({ tabId: 1, task: 'Open a menu', mode, visualTrainingRunId: managedId });
+      await tick();
+      assert.deepEqual(seen, [mode === 'act' ? managedId : undefined]);
+      assert.ok(!JSON.stringify(await controller.status({ runId: run.runId })).includes(managedId));
+    }
+  });
+
+  test(build + ' turning Help Improve off elsewhere revokes local opt-in across re-enablement', async () => {
+    const { agent } = fixture();
+    delivery.applyVisualPreferences(agent, { helpImproveWebBrain: false });
+    await tick();
+    delivery.applyVisualPreferences(agent, { helpImproveWebBrain: true });
+    assert.equal(agent.visualTrainingEnabled, false);
+    assert.equal(prefs.visualTrainingEnabled, false);
+  });
+
+  test(build + ' bounded queue drops overflow and rechecks live consent after encoding', async () => {
+    const { config } = fixture();
+    let release;
+    const wait = new Promise(resolve => { release = resolve; });
+    let encodes = 0;
+    const offer = () => delivery.queueVisualAction({ config, managed: false, epoch: delivery.consentVersion(), sessionId: session,
+      encode: async () => { encodes++; await wait; return { schema_version: 1 }; } });
+    for (let i = 0; i < 20; i++) offer();
+    await tick();
+    assert.equal(encodes, 1);
+    release();
+    await tick();
+    assert.equal(encodes, 3);
+    assert.equal(requests.length, 3);
+    requests = [];
+    offer();
+    queueMicrotask(() => { prefs.visualTrainingEnabled = false; });
+    await tick();
+    assert.equal(requests.length, 0);
+    prefs.visualTrainingEnabled = true;
+    let aborted = false;
+    globalThis.fetch = async (_, options) => {
+      if (!JSON.parse(options.body).visual_consent) return { ok: true };
+      return new Promise(resolve => options.signal.addEventListener('abort', () => { aborted = true; resolve(); }));
+    };
+    offer();
+    await tick();
+    for (const listener of listeners) listener({ visualTrainingEnabled: { oldValue: true, newValue: false } }, 'local');
+    await tick();
+    assert.ok(aborted);
+  });
+}

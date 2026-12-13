@@ -1197,6 +1197,8 @@ export default {
   "sp.export_traces.truncated": "שרשרת הכלים יוצאה. תורות ישנות עשויות לחסר אם לשיחה יש הרבה מעקבים.",
   "st.display.help_improve.label": "עזרה בשיפור WebBrain",
   "st.display.help_improve.desc_html": "אפשרו לשמור אינטראקציות נבחרות עם WebBrain Compass ולהשתמש בהן להערכה, שיפור, כוונון עדין ואימון. מופעל כברירת מחדל. כבו כדי למנוע שימוש באינטראקציות Compass עתידיות למטרות אלה. <u>WebBrain אוסף בקשות למודלים מקומיים ול-API שלכם רק מספקים שבהם הפעלתם את «שיתוף שאילתות למחקר».</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">מדיניות פרטיות →</a>",
+  'st.display.visual_training.label': "שיתוף צילומי מסך עם הסתרת פרטים לצורכי אימון",
+  'st.display.visual_training.desc': "כבוי כברירת מחדל. כשהסיוע בשיפור WebBrain מופעל, WebBrain יכול לשמור לאימון מודלים צילומי מסך עם הסתרת פרטים לפני ואחרי לחיצות נבחרות של Compass, יחד עם הפעולה והתוצאה. ייתכן שפרטים אישיים יישארו גלויים. גלישה רגילה אינה נכללת.",
   "st.providers.compass_plan": "מודל ענן באירוח WebBrain. בכל שבוע זמינה מכסת שימוש בחינם. מנוי בעלות של 5 דולר ארה״ב לחודש מעניק מכסה גדולה יותר.",
   "st.providers.compass_plan_details": "פרטי המסלול",
   "st.providers.compass_free_credit": "יתרת הזכות לשימוש חינם בכל שבוע: {amount}.",
