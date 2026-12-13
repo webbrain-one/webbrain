@@ -2439,16 +2439,19 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 40px var(--shadow-card);
     }
-    .feature-icon {
-      width: 44px; height: 44px;
-      background: var(--accent-glow);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      margin-bottom: 16px;
+    /* Cave-wall plates: pigments on limestone. The plate is the same in both
+       themes (it is a picture); the card body keeps the site's own colours. */
+    .feature-card { position: relative; overflow: hidden; }
+    .feature-plate {
+      position: relative;
+      height: 168px;
+      margin: -28px -28px 22px;
+      border-bottom: 1px solid var(--border);
+      background: #d9b783;
+      overflow: hidden;
     }
+    .feature-plate svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .cave-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
     .feature-card h3 {
       font-size: 17px;
       font-weight: 600;
@@ -5514,53 +5517,89 @@
   </header>
 
   <div class="features-grid" id="features-grid">
+    <svg class="cave-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+      <filter id="cv-rock" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="5" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="2.4" diffuseConstant="1.05" lighting-color="#e2bd83"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting></filter>
+      <filter id="cv-pig" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="11" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.8" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
+      <filter id="cv-spray" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -3.6" result="gm"/><feComposite in="b" in2="gm" operator="in"/></filter>
+      <filter id="cv-soft"><feGaussianBlur stdDeviation="9"/></filter>
+      <g id="cv-hs" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-26 -6C-29 12 -25 32 -17 50L-14 72L16 72L19 50C27 34 31 14 28 -8Z" stroke-width="4"/>
+        <g fill="none"><path d="M-19 -6C-22 -26 -25 -44 -27 -62" stroke-width="12"/><path d="M-5 -10C-5 -34 -4 -58 -3 -78" stroke-width="13"/><path d="M10 -10C12 -30 15 -50 18 -68" stroke-width="12"/><path d="M23 -2C28 -16 33 -30 38 -44" stroke-width="10"/><path d="M-26 24C-40 22 -52 10 -58 -12" stroke-width="14"/></g>
+      </g>
+      <mask id="cv-hm" maskUnits="userSpaceOnUse" x="-110" y="-130" width="220" height="260"><rect x="-110" y="-130" width="220" height="260" fill="#fff"/><use href="#cv-hs"/></mask>
+      <path id="cv-bison-body" d="M26 118C24 104 34 90 50 82C60 76 66 60 84 40C100 20 128 6 156 12C176 16 188 34 206 46C226 58 250 62 262 70C272 78 268 94 262 104C256 114 246 118 232 118C208 120 186 120 160 120C136 120 116 128 102 134C88 146 66 146 54 140C42 136 30 130 26 118Z"/>
+      <clipPath id="cv-bc"><use href="#cv-bison-body"/></clipPath>
+      <g id="cv-bison">
+        <path d="M110 124C112 140 112 156 114 168L125 168C124 152 126 138 128 124Z" fill="#4a1c0f"/>
+        <path d="M246 112C250 134 252 152 252 166L263 166C264 150 266 130 266 108Z" fill="#4a1c0f"/>
+        <use href="#cv-bison-body" fill="#8e3118"/>
+        <g clip-path="url(#cv-bc)"><path filter="url(#cv-soft)" d="M10 20H130C160 40 168 90 150 150H10Z" fill="#3a140b" opacity=".8"/><path filter="url(#cv-soft)" d="M160 10C210 40 240 60 290 62V100C240 100 200 90 170 70Z" fill="#b2471f" opacity=".5"/></g>
+        <use href="#cv-bison-body" fill="none" stroke="#1d110c" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M92 126C94 142 92 156 90 168L101 168C104 152 108 140 112 128Z" fill="#6e2412" stroke="#1d110c" stroke-width="2.5"/>
+        <path d="M226 112C226 134 220 152 218 168L230 168C236 152 244 134 250 112Z" fill="#6e2412" stroke="#1d110c" stroke-width="2.5"/>
+        <g fill="none" stroke="#1d110c" stroke-linecap="round"><path d="M52 80C42 66 46 52 60 52" stroke-width="6"/><path d="M268 84C284 92 288 112 280 132" stroke-width="4"/><path d="M280 132l-5 10M280 132l2 11M280 132l8 8" stroke-width="3"/><path d="M70 136C78 146 90 148 98 140M64 130C70 136 78 138 86 134" stroke-width="2.5"/></g>
+        <g fill="none" stroke="#e8cf9c" stroke-width="1.8" stroke-linecap="round" opacity=".7"><path d="M92 52C104 64 104 80 98 94M110 38C124 52 126 74 118 92M132 28C146 44 148 68 140 88"/></g>
+        <circle cx="55" cy="92" r="3.2" fill="#e8cf9c"/>
+      </g>
+      <path id="cv-horse-body" d="M52 84C70 68 110 68 140 72C160 74 178 70 192 56C204 44 214 32 226 26L232 16L237 30C248 36 262 50 274 66C280 72 278 80 270 82C262 84 254 78 248 70C238 80 230 92 224 104C220 114 214 124 206 130C180 142 120 142 92 128C70 124 52 112 48 96C46 90 48 86 52 84Z"/>
+      <g id="cv-horse">
+        <path d="M170 134L158 184L169 187L186 138Z" fill="currentColor"/>
+        <path d="M92 120C84 140 94 154 90 188L101 188C108 152 106 136 112 122Z" fill="currentColor"/>
+        <use href="#cv-horse-body" fill="currentColor"/>
+        <path d="M186 130L181 190L192 190L204 130Z" fill="currentColor"/>
+        <path d="M60 110C54 136 70 150 63 190L75 190C84 150 84 136 92 120Z" fill="currentColor"/>
+        <g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M50 88C32 96 28 122 36 148" stroke-width="6"/><path d="M36 148l-5 9M36 148l3 10M36 148l8 7" stroke-width="3"/><path d="M198 52L192 38M206 44L202 28M214 36L214 20M221 30L224 14" stroke-width="4"/></g>
+        <g fill="none" stroke="#e8cf9c" stroke-width="1.8" stroke-linecap="round" opacity=".6"><path d="M110 82C124 92 128 110 122 128M140 84C154 94 156 112 150 130"/></g>
+        <circle cx="251" cy="48" r="2.8" fill="#e8cf9c"/>
+      </g>
+    </defs></svg>
     <!-- 6 core cards shown first -->
     <div class="feature-card">
-      <div class="feature-icon">📖</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="200" filter="url(#cv-rock)"/><g filter="url(#cv-pig)" stroke-linecap="round"><g fill="#8e3118"><circle cx="58" cy="54" r="4.5"/><circle cx="80" cy="54" r="4.5"/><circle cx="102" cy="54" r="4.5"/><circle cx="124" cy="54" r="4.5"/><circle cx="146" cy="54" r="4.5"/><circle cx="168" cy="54" r="4.5"/><circle cx="58" cy="76" r="4.5"/><circle cx="80" cy="76" r="4.5"/><circle cx="102" cy="76" r="4.5"/><circle cx="124" cy="76" r="4.5"/><circle cx="146" cy="76" r="4.5"/><circle cx="168" cy="76" r="4.5"/><circle cx="58" cy="98" r="4.5"/><circle cx="80" cy="98" r="4.5"/><circle cx="102" cy="98" r="4.5"/><circle cx="124" cy="98" r="4.5"/><circle cx="146" cy="98" r="4.5"/><circle cx="168" cy="98" r="4.5"/></g><g stroke="#8e3118" stroke-width="7"><path d="M258 46V122M276 46V122M294 46V122M312 46V122"/></g><g stroke="#2a1b14" stroke-width="6" fill="none"><path d="M54 160H152M152 148V172M152 148q18 12 0 24"/><path d="M232 142H340V182H232zM268 142V182M304 142V182M232 162H340" stroke-width="4"/></g></g></svg></div>
       <h3>Sayfa anlama</h3>
       <p>Her web sayfasını okur ve anlar — makaleler, belgeler, panolar, formlar. Soru sor, mevcut sayfadan anında yanıt al.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">🤖</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="200" filter="url(#cv-rock)"/><g transform="translate(112 112) rotate(-10) scale(1.0) "><g filter="url(#cv-spray)" mask="url(#cv-hm)"><ellipse cx="-6" cy="-6" rx="80" ry="94" fill="#8e3118"/></g></g><g transform="translate(206 102) rotate(6) scale(1.0) scale(-1 1) "><g filter="url(#cv-spray)" mask="url(#cv-hm)"><ellipse cx="-6" cy="-6" rx="80" ry="94" fill="#2a1b14"/></g></g><g transform="translate(296 122) rotate(16) scale(0.86) "><g filter="url(#cv-spray)" mask="url(#cv-hm)"><ellipse cx="-6" cy="-6" rx="80" ry="94" fill="#c98a2c"/></g></g></svg></div>
       <h3>Tam tarayıcı ajanı</h3>
       <p>Senin yerine tıklar, yazar, kaydırır, gezinir ve sayfalarla etkileşir. Doğal dil talimatlarıyla tekrar eden işleri otomatikleştir.</p>
       <p class="feature-note">Önemli eylemlerden önce sorar; varsayılan olan salt okunur Sor kipidir.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">📊</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="200" filter="url(#cv-rock)"/><g filter="url(#cv-pig)" stroke-linecap="round" stroke-linejoin="round"><g fill="#8e3118"><circle cx="54" cy="52" r="4.5"/><circle cx="80" cy="52" r="4.5"/><circle cx="106" cy="52" r="4.5"/><circle cx="132" cy="52" r="4.5"/><circle cx="158" cy="52" r="4.5"/><circle cx="54" cy="80" r="4.5"/><circle cx="80" cy="80" r="4.5"/><circle cx="106" cy="80" r="4.5"/><circle cx="132" cy="80" r="4.5"/><circle cx="158" cy="80" r="4.5"/><circle cx="54" cy="108" r="4.5"/><circle cx="80" cy="108" r="4.5"/><circle cx="106" cy="108" r="4.5"/><circle cx="132" cy="108" r="4.5"/><circle cx="158" cy="108" r="4.5"/><circle cx="54" cy="136" r="4.5"/><circle cx="80" cy="136" r="4.5"/><circle cx="106" cy="136" r="4.5"/><circle cx="132" cy="136" r="4.5"/><circle cx="158" cy="136" r="4.5"/></g><g stroke="#2a1b14" stroke-width="6" fill="none"><path d="M40 108H318"/><path d="M296 90L322 108L296 126"/></g><g stroke="#8e3118" stroke-width="6" fill="none"><path d="M340 52V84M350 52V84M360 52V84M370 52V84M334 78L376 58"/><path d="M340 120V152M350 120V152M360 120V152M370 120V152M334 146L376 126"/></g></g></svg></div>
       <h3>Veri çıkarma</h3>
       <p>Her sayfadan yapılandırılmış veri çıkar — tablolar, listeler, bağlantılar, formlar. Ürün kataloglarını, arama sonuçlarını ya da herhangi bir sayfa içeriğini dışa aktar. PDF&#39;lerle çalışır.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">💰</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="200" filter="url(#cv-rock)"/><g filter="url(#cv-pig)"><use href="#cv-bison" transform="translate(54 14)"/></g></svg></div>
       <h3>Token bilincine sahip</h3>
       <p>Ekran görüntüleri, makineden çıkmadan önce yeniden boyutlandırılır ve yinelemeli olarak JPEG sıkıştırılır; böylece görüntü tokenleri küçük kalır. Akıllı bağlam kırpma ve araç çıktısı sınırları, bulut faturalarını öngörülebilir tutar — uzun oturumlarda sürpriz harcama yok.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">⚡</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="200" filter="url(#cv-rock)"/><g filter="url(#cv-pig)"><use href="#cv-horse" transform="translate(14 62) scale(.68)" color="#c98a2c" opacity=".92"/><use href="#cv-horse" transform="translate(104 34) scale(.68)" color="#8e3118" opacity=".9"/><use href="#cv-horse" transform="translate(196 58) scale(.68)" color="#2a1b14" opacity=".95"/></g></svg></div>
       <h3>Akıllı bağlam</h3>
       <p>Otomatik bağlam yönetimi token taşmalarını önler. Konuşma geçmişini akıllıca kırpar ve araç çıktılarını sınırlar — pürüzsüz, kesintisiz oturumlar.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">👁️</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="200" filter="url(#cv-rock)"/><g filter="url(#cv-pig)" stroke-linecap="round" transform="translate(0 10)"><g stroke="#8e3118" stroke-width="6"><path d="M200 36L90 22"/><path d="M200 36L130 10"/><path d="M200 36L170 4"/><path d="M200 36L230 4"/><path d="M200 36L270 10"/><path d="M200 36L310 22"/></g><path d="M92 108C140 52 260 52 308 108C260 164 140 164 92 108Z" fill="#8e3118" stroke="#2a1b14" stroke-width="7" stroke-linejoin="round"/><circle cx="200" cy="108" r="32" fill="#2a1b14"/><circle cx="188" cy="98" r="8" fill="#e8cf9c"/><g fill="#2a1b14"><circle cx="60" cy="150" r="4"/><circle cx="80" cy="166" r="4"/><circle cx="104" cy="176" r="4"/><circle cx="296" cy="176" r="4"/><circle cx="320" cy="166" r="4"/><circle cx="340" cy="150" r="4"/></g></g></svg></div>
       <h3>Özel görme modeli</h3>
       <p>Planlama için hızlı bir metin modeli ile ekran görüntülerini okuyan ayrı bir görme modelini birleştir. Her şey için tek bir büyük çok kipli model kullanmaktan daha ucuz ve hızlı.</p>
     </div>
 
     <!-- Extra cards behind "show more" -->
     <div class="feature-card" data-extra>
-      <div class="feature-icon">🍪</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="200" filter="url(#cv-rock)"/><g filter="url(#cv-pig)" stroke-linecap="round"><circle cx="200" cy="100" r="68" fill="#c98a2c" opacity=".85"/><circle cx="200" cy="100" r="68" fill="none" stroke="#2a1b14" stroke-width="6"/><g fill="#2a1b14"><circle cx="170" cy="66" r="5"/><circle cx="218" cy="60" r="5"/><circle cx="240" cy="94" r="5"/><circle cx="156" cy="108" r="5"/><circle cx="194" cy="102" r="5"/><circle cx="224" cy="134" r="5"/><circle cx="174" cy="138" r="5"/><circle cx="252" cy="70" r="5"/></g><path d="M130 160L270 40" stroke="#8e3118" stroke-width="10"/><g fill="#8e3118"><circle cx="70" cy="60" r="4"/><circle cx="84" cy="80" r="4"/><circle cx="330" cy="140" r="4"/><circle cx="318" cy="160" r="4"/></g></g></svg></div>
       <h3>Çerez ve ödeme duvarı farkındalığı</h3>
       <p>Sayfa üzerinde akıl yürütmeden önce onam banner&#39;larını (OneTrust, Cookiebot, Didomi, Quantcast) kapatır. Ödeme duvarlarını algılar ve içerik uydurmak ya da aşmaya çalışmak yerine dürüstçe söyler.</p>
     </div>
     <div class="feature-card" data-extra>
-      <div class="feature-icon">👤</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="200" filter="url(#cv-rock)"/><g filter="url(#cv-pig)"><g transform="translate(130 102) scale(1.15)" stroke="#2a1b14" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="0" cy="-58" r="12" fill="#2a1b14"/><path d="M0 -44V12M0 -34L-26 -14M0 -34L26 -14M0 12L-16 54M0 12L16 54"/></g><g transform="translate(212 112) scale(1.0)" stroke="#8e3118" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="0" cy="-58" r="12" fill="#8e3118"/><path d="M0 -44V12M0 -34L-26 -14M0 -34L26 -14M0 12L-16 54M0 12L16 54"/></g><g transform="translate(284 120) scale(0.82)" stroke="#c98a2c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="0" cy="-58" r="12" fill="#c98a2c"/><path d="M0 -44V12M0 -34L-26 -14M0 -34L26 -14M0 12L-16 54M0 12L16 54"/></g><g stroke="#8e3118" stroke-width="5" stroke-linecap="round"><path d="M58 40H108M58 56H92M300 40H350M300 56H334"/></g></g></svg></div>
       <h3>Profil otomatik doldurma</h3>
       <p>Adın veya iş e-postan gibi isteğe bağlı profil bilgileri form doldurmaya yardımcı olur.</p>
       <p class="feature-note">Varsayılan olarak kapalıdır. Açıldığında profil metni tarayıcıda şifrelenmeden saklanır ve seçtiğin model sağlayıcısına yapılan isteklere bağlam olarak eklenir. WebBrain’in bulut hizmeti Compass da buna dahildir. Gerçek veya tekrar kullanılan parolaları ya da başka gizli bilgileri girme.</p>
     </div>
     <div class="feature-card" data-extra>
-      <div class="feature-icon">🧩</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="400" height="200" filter="url(#cv-rock)"/><g filter="url(#cv-pig)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2a1b14" stroke-width="6"><path d="M40 60C70 30 100 90 130 60S190 30 220 60S280 90 310 60S350 40 366 56"/><path d="M40 100C70 70 100 130 130 100S190 70 220 100S280 130 310 100S350 80 366 96" stroke="#8e3118"/><path d="M40 140C70 110 100 170 130 140S190 110 220 140S280 170 310 140S350 120 366 136"/></g><path d="M300 176c-18-4-24-22-10-30s30 0 28 16-24 20-34 6" stroke="#8e3118" stroke-width="5" opacity="0"/></g></svg></div>
       <h3>Optional CAPTCHA Solver</h3>
       <p>Kendi API anahtarlarınla CAPTCHA sağlayıcılarını ve ağırlıklı yedeklemeyi etkinleştir. hCaptcha için NopeCHA veya NoneCap kullanılır; diğer türlerin desteği sağlayıcıya göre değişir. <a href="/docs/captcha/" style="color:var(--accent);text-decoration:none;">Sağlayıcı kapsamı ve kurulum</a>.</p>
       <p class="feature-note">Varsayılan olarak kapalı. Kendi anahtarını getir: siz etkinleştirmedikçe hiçbir CAPTCHA hizmetiyle iletişime geçilmez.</p>
