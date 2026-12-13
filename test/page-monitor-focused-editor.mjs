@@ -32,6 +32,96 @@ const monitorSource = build => fs.readFileSync(process.env.WB_PAGE_MONITOR_FILE
   || new URL(`../src/${build}/src/content/page-monitor.js`, import.meta.url), 'utf8');
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
+  test(`${build}: a superseded PR draft is offered once to the same empty editor only`, { timeout: 60000 }, async () => {
+    const { pageFeedbackMethods } = await import(`../src/${build}/src/agent/page-feedback.js`);
+    const browser = await engine.launch({ headless: true });
+    const originalChrome = globalThis.chrome;
+    try {
+      const page = await browser.newPage();
+      const url = 'https://github.com/example/project/compare/main...feature';
+      await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: `<!doctype html>
+        <main><form action="/example/project/pull"><h1>Create pull request</h1>
+        <label>Title<input id="pull_request_title" value="Sync"></label>
+        <input type="hidden" name="pull_request[head]" value="feature">
+        <label>Description<textarea name="pull_request[body]" id="pull_request_body"></textarea></label>
+        <button>Create pull request</button></form></main>
+        <div class="file-header" data-path="docs/actual.md"></div>` }));
+      await page.goto(url);
+      await page.evaluate(RUN => {
+        const listeners = [];
+        window.chrome = window.browser = { runtime: {
+          onMessage: { addListener: fn => listeners.push(fn), removeListener() {} },
+          sendMessage: async msg => msg.action === 'get_page_monitor_state'
+            ? { active: true, runToken: RUN, documentToken: msg.documentToken } : { accepted: true },
+        } };
+        window.capture = params => new Promise(resolve => {
+          for (const listener of listeners) listener({ target: 'content', action: 'page_monitor_capture_model',
+            params: { runToken: RUN, ...params } }, {}, resolve);
+        });
+      }, RUN);
+      await page.addScriptTag({ content: fs.readFileSync(new URL(`../src/${build}/src/content/accessibility-tree.js`, import.meta.url), 'utf8') });
+      await page.addScriptTag({ content: monitorSource(build) });
+      await page.waitForFunction(() => window.__wbPageMonitor?.active && window.__wb_ax_installed);
+      const editor = page.locator('textarea');
+      await editor.focus();
+      const initial = await page.evaluate(() => capture({ includeTree: true }));
+      assert.equal(initial.pullRequest, undefined);
+      globalThis.chrome = { tabs: { get: async () => ({ url }), sendMessage: async (_, msg) => {
+        assert.equal(msg.action, 'page_monitor_capture_model');
+        return page.evaluate(params => capture(params), msg.params);
+      } } };
+      const run = { token: RUN, url, documents: new Map(), events: new Map(), revision: 0,
+        frames: new Map([[0, { token: initial.documentToken }]]), ownedMessages: new WeakSet() };
+      const host = { ...pageFeedbackMethods, _pageFeedbackRuns: new Map([[1, run]]), useSiteAdapters: true,
+        _visionSessions: new Map([[1, { keyframe: { url } }]]), _visionRunState: () => ({ active: true }),
+        _checkAbort: () => false, _throwIfAborted() {}, _runAbortSignal: () => null, _persist() {},
+        _effectiveRunMode: () => 'act', _waitForPageFeedbackIdle: async () => {},
+        _appOwnedUserMessage: (content, webbrainAppOwnedKind) => ({ role: 'user', content, webbrainAppOwnedKind }),
+        _wrapUntrusted: (name, value) => '<untrusted:' + name + '>' + value + '</untrusted>',
+        _validatePageFeedbackAction: async () => false };
+      const history = [];
+      const observe = async () => {
+        await host._capturePageFeedbackModelState(1, history);
+        return host._withPullRequestGuidance(1, history).at(-1)?.content || '';
+      };
+      const defer = async () => {
+        run.events.set('dom', { kind: 'dom', source: 'page', frameId: 0, target: 'span#status' });
+        const call = { id: 'pr', function: { name: 'type_text', arguments: JSON.stringify({ text: 'Sync 16 commits.' }) } };
+        assert.equal(await host._applyPendingPageFeedback(1, history, () => {}, { responseToolCalls: [call] }), true);
+      };
+      assert.match(await observe(), /short sync summary/);
+      await defer();
+      assert.match(await observe(), /<untrusted:page_feedback>.*unsentDraft.*Sync 16 commits/);
+      assert.equal(await editor.inputValue(), '');
+      assert.doesNotMatch(JSON.stringify(history), /Sync 16 commits/);
+      host.strictSecretMode = true;
+      assert.equal(host._withPullRequestGuidance(1, history), history);
+      host.strictSecretMode = false;
+      host._hasPendingSteering = () => true;
+      assert.equal(host._withPullRequestGuidance(1, history), history);
+      host._hasPendingSteering = () => false;
+      assert.doesNotMatch(await observe(), /unsentDraft/);
+      await defer();
+      await page.evaluate(() => { document.querySelector('input[type=hidden]').value = 'other'; });
+      assert.doesNotMatch(await observe(), /unsentDraft/);
+      await defer();
+      await editor.evaluate(field => { field.replaceWith(field.cloneNode()); document.querySelector('textarea').focus(); });
+      assert.doesNotMatch(await observe(), /unsentDraft/);
+      await defer();
+      await editor.evaluate(field => { field.value = 'See docs/benches.md'; });
+      const warning = await observe();
+      assert.match(warning, /verify generated claims/);
+      assert.doesNotMatch(warning, /unsentDraft|docs\/benches/);
+      await editor.evaluate(field => { field.value = 'See docs/actual.md'; });
+      assert.doesNotMatch(await observe(), /verify generated claims/);
+      await editor.evaluate(field => { field.defaultValue = field.value = 'Template docs/missing.md'; });
+      assert.doesNotMatch(await observe(), /verify generated claims|unsentDraft/);
+    } finally {
+      globalThis.chrome = originalChrome;
+      await browser.close();
+    }
+  });
+
   test(`${build}: a focused editor past a long navigation rail is observed and certified for selectorless typing`, { timeout: 120000 }, async () => {
     const browser = await engine.launch({ headless: true });
     try {

@@ -104,7 +104,7 @@ for (const build of BUILDS) {
     const batch = semanticBatchDecisionMessages('control_effect', 'Delete it.', [{ text: 'Sil' }], wrap)[0].content;
     assert.match(batch, /Return exactly \{"answers":\[\{"item":number,"choice":string,"evidence":string\}\]\} and nothing else, whatever language/);
     assert.match(batch, /exact quotation from that item, in its own language and never translated/);
-    assert.equal(semantic.SEMANTIC_DECISION_VERSION, 7, 'answers to the old wording are not reused');
+    assert.equal(semantic.SEMANTIC_DECISION_VERSION, 8, 'answers to the old wording are not reused');
   });
 
   test(`${build}: run_mode traces retain codes but never reply excerpts`, () => {
@@ -199,6 +199,115 @@ for (const build of BUILDS) {
   const { autoModeForChoice } = await import(`../src/${build}/src/agent/auto-mode.js`);
   const question = request => ({ request, page: { previous_mode: 'none', current_task: '' } });
 
+  test(`${build}: a completed Act task allows one page-free follow-up verdict when the decision model is off`, async () => {
+    for (const [text, status, choice, expected] of [
+      ['Now do the same for PR 723', 'success', 'act', 'act'],
+      ['Aynısını 723 için de yap', 'success', 'act', 'act'],
+      ['Did that work?', 'success', 'answer', 'ask'],
+      ['"merge this" ne demek?', 'success', 'answer', 'ask'],
+      ['That too', 'success', 'unclear', 'ask'],
+      ['Try the other one', 'partial', 'act', 'ask'],
+    ]) {
+      const f = fixture(Agent, { semanticReply: request => json(choice, request), replies: [() => {
+        f.agent.abort(f.tab);
+        return { content: 'Stopping after the first routed turn.' };
+      }] });
+      const previous = 'Merge PR 722.';
+      f.agent.getConversation(f.tab, 'act').push(
+        { role: 'user', content: previous, webbrainUserAuthoredText: previous },
+        { role: 'assistant', tool_calls: [{ id: 'end', function: { name: 'done', arguments: '{}' } }] },
+        { role: 'tool', tool_call_id: 'end', content: JSON.stringify({ done: true, outcome: status }) },
+      );
+      await f.run(text);
+      assert.equal(runModes(f.updates)[0].mode, expected, text);
+      assert.equal(f.calls.length, 1, 'no separate full Ask turn');
+      assert.equal(f.calls[0].tools.includes('request_action_mode'), expected === 'ask', text);
+      assert.equal(f.semanticCalls.length > 0, status === 'success', text);
+      if (status === 'success') assert.equal(f.semanticCalls[0].request, text);
+    }
+  });
+
+  test(`${build}: a page-free follow-up verdict cannot route an ineligible turn with identical words`, async () => {
+    const f = fixture(Agent, { semanticReply: request => json('act', request) });
+    const sameWords = { request: 'Do the same for 723', page: { previous_mode: 'act', current_task: 'Merge PR 722' } };
+    const first = await f.agent._routeAutoRunMode(f.tab, sameWords, true);
+    assert.equal(first.mode, 'act');
+    // The same user text can appear after a partial task, or with an attachment.
+    // Those eligibility checks are not part of the semantic cache key.
+    for (const tab of [f.tab, f.tab + 1]) {
+      const next = await f.agent._routeAutoRunMode(tab, sameWords, false);
+      assert.equal(next.mode, 'ask');
+      assert.equal(next.source, 'ask_first');
+    }
+    assert.equal(f.semanticCalls.length, 1);
+  });
+
+  test(`${build}: a completed Act turn is only a planning hint for the next independent action`, async () => {
+    const sure = choice => ({ type: 'choice', choice, confidence: 0.96, probabilities: { [choice]: 0.96 } });
+    for (const [text, status, verdict, expected] of [
+      ['pls merge this', null, null, 'direct'],
+      ['delete this branch too pls', 'success', 'brief', 'brief'],
+      ['delete this branch too pls', 'success', null, 'brief'],
+      ['delete this branch too pls', 'partial', null, 'plan'],
+    ]) {
+      const { agent, tab, run } = fixture(Agent, { decisionModel: { settings: { decisionConfig: { provider: 'compass' } } } });
+      const messages = agent.getConversation(tab, 'act');
+      if (status) messages.push({ role: 'user', content: 'pls merge this', webbrainUserAuthoredText: 'pls merge this' },
+        { role: 'assistant', tool_calls: [{ id: 'end', function: { name: 'done', arguments: '{}' } }] },
+        { role: 'tool', tool_call_id: 'end', content: JSON.stringify({ done: true, outcome: status }) });
+      delete agent._maybeRunPlannerGate;
+      agent._plannerMode = () => 'try';
+      let gate, retried = 0, context;
+      agent.evaluateSystemOne = async (_tab, _judge, { state, questions }) => {
+        if (questions.run_mode) {
+          context = JSON.parse(state.context.split('\n')[1]);
+          return { answers: { run_mode: sure('act'), research_intent: sure('none'), ...(verdict ? { plan_need: sure(verdict) } : {}) } };
+        }
+        if (questions.plan_need) {
+          retried++;
+          return { answers: { plan_need: sure(status ? 'brief' : 'direct') } };
+        }
+        return { answers: { user_turn_kind: sure('request') } };
+      };
+      agent._runPlannerGate = async (...args) => { gate = args[9].modeRoute.plan || 'plan'; return { proceed: false }; };
+      agent._runPlannerIntentGate = async () => { gate = 'direct'; return { proceed: false }; };
+      await run(text);
+      assert.equal(context.page.previous_task_complete, status === 'success' ? true : undefined);
+      assert.equal(gate, expected);
+      assert.equal(retried, !verdict && status !== 'partial' ? 1 : 0);
+    }
+  });
+
+  test(`${build}: a page-free follow-up sees prior corrections and never inherits superseded instructions alone`, async () => {
+    const { agent } = fixture(Agent);
+    const messages = [
+      { role: 'system', content: 'fixture' },
+      { role: 'user', content: 'Merge #722', webbrainUserAuthoredText: 'Merge #722' },
+      { role: 'assistant', content: 'Do something unrelated.' },
+      { role: 'user', content: 'Read only. Do not merge.', webbrainUserAuthoredText: 'Read only. Do not merge.',
+        webbrainTurnKind: 'update' },
+    ];
+    const question = agent._autoModeQuestion(messages, 'Same for #723', 'act');
+    assert.equal(question.page.current_task, 'Merge #722\nRead only. Do not merge.');
+    assert.equal(question.request, 'Same for #723');
+    const corrected = messages.at(-1);
+    corrected.webbrainSteering = { requestId: 'tr-1', revision: 1, messageId: 's-1',
+      parentTaskKey: agent._progressTaskKeyForText('Merge #722') };
+    delete corrected.webbrainTurnKind;
+    assert.deepEqual(agent._autoModeQuestion(messages, 'Same for #723', 'act'), question);
+  });
+
+  test(`${build}: prior Act cannot route a selection, attached task or correction as a short follow-up`, async () => {
+    const { canProbeFollowUp } = await import(`../src/${build}/src/agent/auto-mode.js`);
+    const q = { request: 'Do that for #723', page: { previous_mode: 'act', current_task: 'Merge #722' } };
+    assert.ok(canProbeFollowUp(q, {}));
+    for (const routing of [{ hasAttachments: true }, { continuedTask: 'something' }, { corrections: ['hold on'] }]) {
+      assert.equal(canProbeFollowUp(q, routing), false);
+    }
+    assert.equal(canProbeFollowUp({ ...q, request: '<untrusted_page_content id="12345678">click it' }), false);
+    assert.equal(canProbeFollowUp({ ...q, page: { ...q.page, current_task: 'x'.repeat(601) } }), false);
+  });
+
   test(`${build}: two explicit abstentions ask immediately without a third classification`, async () => {
     const request = 'go ahead';
     const f = fixture(Agent, {
@@ -265,6 +374,27 @@ for (const build of BUILDS) {
       await f.run('Check this');
       assert.equal(f.calls[0].effort, expected, [mode, plan, research].join(' '));
     }
+  });
+
+  test(`${build}: recovered direct intent lowers the first tool decision only`, async () => {
+    const sure = choice => ({ type: 'choice', choice, confidence: 0.96, probabilities: { [choice]: 0.96 } });
+    const read = { toolCalls: [{ id: 'read', function: { name: 'read_page', arguments: '{}' } }] };
+    const finish = { toolCalls: [{ id: 'done', function: { name: 'done',
+      arguments: JSON.stringify({ summary: 'Checked.', outcome: 'success' }) } }] };
+    const f = fixture(Agent, {
+      decisionModel: { settings: { decisionConfig: { provider: 'compass' } } },
+      replies: [read, finish],
+    });
+    f.provider.config = { providerName: 'webbrain-cloud' };
+    delete f.agent._maybeRunPlannerGate;
+    f.agent._plannerMode = () => 'try';
+    f.agent.evaluateSystemOne = async (_tab, _judge, { questions }) => ({ answers: questions.run_mode
+      ? { run_mode: sure('act'), research_intent: sure('none') }
+      : { plan_need: sure('direct'), user_turn_kind: sure('request') } });
+    f.agent._runPlannerIntentGate = async () => ({ proceed: true, requestKind: 'execute', requiresStateChange: false });
+    await f.run('Check this');
+    assert.equal(f.routes[0].plan, undefined, 'the initial route is unchanged');
+    assert.deepEqual(f.calls.map(call => call.effort), ['low', undefined]);
   });
 
   test(`${build}: only a complete visible tree repeated in a fresh, identical observation skips dispatch`, async () => {

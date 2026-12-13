@@ -42,6 +42,14 @@ for (const build of BUILDS) {
     buildPlannerSystemPrompt, buildPlannerIntentSystemPrompt, plannerSiteRules,
   } = planner;
 
+  test(`${build}: planning and intent classification preserve conditions without adding new deliverables`, () => {
+    for (const prompt of [buildPlannerSystemPrompt(), buildPlannerIntentSystemPrompt()]) {
+      assert.match(prompt, /Verify the requested outcome and every user condition/);
+      assert.match(prompt, /Do not add separate lookups, identifiers or reports/);
+      assert.equal(count(prompt, 'smallest sufficient evidence'), 1);
+    }
+  });
+
   test(`${build}: planner and intent prompts ask for one-line JSON`, () => {
     assert.match(PLANNER_SYSTEM_PROMPT, /output ONLY a single JSON object, minified on one line \(no indentation, no line breaks/);
     assert.match(PLANNER_INTENT_SYSTEM_PROMPT, /Output ONLY one JSON object, minified on one line with no indentation or line breaks:/);

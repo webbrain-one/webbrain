@@ -679,6 +679,7 @@ export default {
   'sp.upload_picker.read_failed': 'Het geselecteerde bestand kon niet worden gelezen',
   'ob.step': '{current} van {total}',
   'ob.welcome.title': 'Welkom bij WebBrain',
+  'safari.capabilities': 'Met Vragen kom je meer te weten over een pagina. In de modus Handelen kun je WebBrain vragen om te klikken, formulieren in te vullen of berichten te versturen via je accounts op sites zoals WhatsApp Web en Telegram Web. Als je vraagt om een gesprek voort te zetten, kan het ook op volgende berichten reageren. Met Ontwikkelaar kun je de pagina inspecteren. Auto kiest voor elk verzoek een modus.',
   'ob.welcome.body': 'WebBrain is een AI-browseragent die in uw zijbalk woont...',
   'ob.welcome.note': 'Laten we een paar dingen doorlopen voordat u aan de slag gaat.',
   'ob.act.title': 'Beoordeling voor Handelingsmodus',

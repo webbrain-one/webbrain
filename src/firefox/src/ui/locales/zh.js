@@ -254,6 +254,7 @@ export default {
   // --- Onboarding --------------------------------------------------------
   'ob.step': '{current} / {total}',
   'ob.welcome.title': '欢迎使用 WebBrain',
+  'safari.capabilities': '使用“问”了解页面内容。在“执行”模式下，你可以让 WebBrain 点击页面元素、填写表单，或在 WhatsApp Web 和 Telegram Web 等网站上用你的账号发送消息。如果你要求它继续对话，它还可以回复后续消息。“开发”模式可用于检查页面。“自动”会为每个请求选择合适的模式。',
   'ob.welcome.body': 'WebBrain 是一个位于侧边栏中的 AI 浏览器代理。它可以阅读页面、回答问题、填写表单、点击按钮，并在网页上自动执行多步骤任务。',
   'ob.welcome.note': '开始之前，先快速了解几件事。',
   'ob.act.title': '使用执行模式前请先确认',

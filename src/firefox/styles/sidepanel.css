@@ -1273,8 +1273,6 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
    icons. Outlined when off (the default), filled and accent-colored when on.
    It only lights up for the managed WebBrain / WebBrain Compass providers, so
    it is disabled and shows its hover popover otherwise. */
-.decision-backbone-menu { position: relative; }
-
 #btn-decision-backbone {
   position: relative;
   background: transparent;
@@ -1316,6 +1314,12 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
   outline-offset: 1px;
 }
 
+/* Anchored to the composer toolbar (the nearest positioned ancestor), not to
+   the bolt's menu box, like the permission popover: the bolt sits ~127px from
+   the panel's end edge (the permission, mic and send buttons follow it), so a
+   bolt-anchored popover ran off the start edge of a narrow panel and the
+   body's overflow hidden clipped its first words. The toolbar's end edge is
+   only ~21px in, which is what the width cap below leaves room for. */
 .decision-backbone-popover {
   position: absolute;
   z-index: 40;
@@ -1352,13 +1356,15 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
 
 /* The popover carries a subscribe link, so the pointer has to be able to reach
    it: pointer events turn on only while it is shown, and a transparent bridge
-   covers the 10px gap above the bolt so the hover survives the trip up. */
+   covers the 10px gap above the toolbar and the 2px from the toolbar's top
+   edge down to the bolt (centred in the 32px row) so the hover survives the
+   trip up. */
 .decision-backbone-popover::before {
   content: "";
   position: absolute;
   inset-inline: 0;
   top: calc(100% - 2px);
-  height: 12px;
+  height: 16px;
 }
 
 .decision-backbone-popover-title {
@@ -1375,8 +1381,7 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
 }
 
 .decision-backbone-subscribe {
-  /* End-aligned, so the link sits right above the bolt and the pointer only has
-     to cross the gap. The padding is hit area, not ink. */
+  /* End-aligned. The padding is hit area, not ink. */
   justify-self: end;
   padding-block: 4px;
   color: var(--accent);

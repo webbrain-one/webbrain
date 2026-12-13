@@ -254,6 +254,7 @@ export default {
   // --- Onboarding --------------------------------------------------------
   'ob.step': '{current} sur {total}',
   'ob.welcome.title': 'Bienvenue dans WebBrain',
+  'safari.capabilities': 'Utilisez Demander pour en savoir plus sur une page. En mode Agir, vous pouvez demander à WebBrain de cliquer, de remplir des formulaires ou d’envoyer des messages depuis vos comptes sur des sites comme WhatsApp Web et Telegram Web. Si vous lui demandez de poursuivre une conversation, il peut répondre aux messages suivants. Dev permet d’inspecter la page. Auto choisit un mode pour chaque demande.',
   'ob.welcome.body': 'WebBrain est un agent de navigation IA dans votre barre latérale. Il peut lire des pages, répondre aux questions, remplir des formulaires, cliquer sur des boutons et automatiser des tâches web en plusieurs étapes.',
   'ob.welcome.note': 'Parcourons quelques points avant de commencer.',
   'ob.act.title': 'Vérifiez avant le mode Act',

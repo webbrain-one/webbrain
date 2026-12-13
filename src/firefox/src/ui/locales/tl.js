@@ -254,6 +254,7 @@ export default {
   // --- Onboarding --------------------------------------------------------
   'ob.step': '{current} sa {total}',
   'ob.welcome.title': 'Maligayang pagdating sa WebBrain',
+  'safari.capabilities': 'Gamitin ang Tanong para malaman ang higit pa tungkol sa isang pahina. Sa Aksyon, puwede mong hilingin sa WebBrain na mag-click, magsagot ng mga form o magpadala ng mensahe mula sa mga account mo sa mga site tulad ng WhatsApp Web at Telegram Web. Kung hihilingin mong ipagpatuloy ang isang pag-uusap, maaari rin itong tumugon sa mga susunod na mensahe. Sa Dev, masusuri mo ang pahina. Ang Auto ang pumipili ng mode para sa bawat kahilingan.',
   'ob.welcome.body': 'Ang WebBrain ay isang AI browser agent sa iyong sidebar. Kaya nitong basahin ang mga pahina, sumagot ng tanong, mag-fill out ng forms, mag-click ng buttons, at mag-automate ng multi-step na gawain sa web.',
   'ob.welcome.note': 'Tingnan muna natin ang ilang bagay bago ka magsimula.',
   'ob.act.title': 'Suriin bago ang Act mode',

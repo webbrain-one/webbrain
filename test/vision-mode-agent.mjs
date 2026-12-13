@@ -241,8 +241,38 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
     });
   }
 
-  test(`${build}: the vision request copy preserves changed evidence, incomplete windows and untrusted boundaries`, async () => {
+  test(`${build}: real read_page windows allow shorter schemas but never lose text or page boundaries`, async () => {
     const { compactVisionRequest } = await import(`../src/${build}/src/agent/vision-request.js`);
+    const { getToolsForMode } = await import(`../src/${build}/src/agent/tools.js`);
+    const tools = getToolsForMode('act', { tier: 'full', vision: { coordinates: 'pixel' } });
+    const data = { url: PAGE, text: 'Untrusted page data '.repeat(40), textOffset: 6000,
+      textTruncated: true, hasMore: true, auxiliaryContentTruncated: true, nextOffset: 6800,
+      continuationArgs: { offset: 6800, limit: 800 }, accessState: 'no_blocking_page_gate' };
+    const batch = (result, name = 'read_page', wrap = true) => {
+      const tc = call(name, {});
+      const body = JSON.stringify(result);
+      const content = wrap ? '<untrusted_page_content id="abcd1234">\n' + body + '\n</untrusted_page_content id="abcd1234">' : body;
+      return [{ role: 'assistant', tool_calls: [tc] }, { role: 'tool', tool_call_id: tc.id, content }];
+    };
+    const messages = [...batch(data), ...batch(data)];
+    const out = compactVisionRequest(messages, tools, true);
+    assert.ok(out.reduction?.schemaCharsSaved > 0);
+    assert.deepEqual(out.messages, messages);
+    assert.equal(out.reduction.messageCharsSaved, 0);
+    for (const invalid of [batch(data, 'fetch_url'), batch(data, 'read_page', false),
+      ...[{ success: false }, { error: 'blocked' }, { accessState: 'unknown' }, { pageGate: {} },
+        { text: '' }, { noDispatch: true }, { cancelled: true }, { denied: true }].map(change => batch({ ...data, ...change }))]) {
+      assert.equal(compactVisionRequest(invalid, tools, true).tools, tools);
+    }
+  });
+
+  test(`${build}: the vision request copy preserves changed evidence, incomplete windows and untrusted boundaries`, async () => {
+    const { compactVisionRequest, supportsCompactVisionRequest } = await import(`../src/${build}/src/agent/vision-request.js`);
+    const gemini = { config: { providerName: 'gemini' }, supportsTools: true };
+    assert.equal(supportsCompactVisionRequest(gemini), true);
+    assert.equal(supportsCompactVisionRequest({ ...gemini, requiresPromptedTools: true }), false);
+    assert.equal(supportsCompactVisionRequest({ ...gemini, supportsTools: false }), false);
+    assert.equal(supportsCompactVisionRequest({ ...gemini, config: { providerName: 'custom' } }), false);
     const { getToolsForMode } = await import(`../src/${build}/src/agent/tools.js`);
     const tools = getToolsForMode('act', { tier: 'full', vision: { coordinates: 'pixel' } });
     tools.find(t => t.function.name === 'read_page').function.description += ' Extra policy';
@@ -442,34 +472,65 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       assert.ok(ctx.requests.every(request => !request.messages.some(message => textOf(message).includes('PRIVATE EDITOR'))));
     });
 
-    test(`${label}: repeated Compass vision calls shorten descriptions without losing tools, evidence or argument constraints`, async () => {
-      const schemas = [];
-      const ctx = runAgent((step, messages, options) => {
-        schemas.push(options.tools);
-        if (step <= 2) return { toolCalls: [call('read_page', {})] };
-        return { toolCalls: [call('done', { summary: 'Read the status.', outcome: 'success' })] };
-      }, { provider: { ...VISION, config: { ...VISION.config, providerName: 'webbrain-cloud' } } });
-      const base = ctx.agent._executeToolWithLifecycle;
-      const status = 'Verified status of change 73 for this commit. '.repeat(24);
-      ctx.agent._executeToolWithLifecycle = async function (tab, name, ...args) {
-        if (name === 'read_page') return { success: true, url: PAGE, text: status };
-        return base.call(this, tab, name, ...args);
-      };
+    for (const providerName of ['webbrain-cloud', 'webbrain-companion', 'gemini']) {
+      test(`${label}: repeated ${providerName} vision calls shorten descriptions without losing tools, evidence or argument constraints`, async () => {
+        const schemas = [];
+        const ctx = runAgent((step, messages, options) => {
+          schemas.push(options.tools);
+          if (step <= 2) return { toolCalls: [call('read_page', {})] };
+          return { toolCalls: [call('done', { summary: 'Read the status.', outcome: 'success' })] };
+        }, { provider: { ...VISION, config: { ...VISION.config, providerName } } });
+        const base = ctx.agent._executeToolWithLifecycle;
+        const status = 'Verified status of change 73 for this commit. '.repeat(24);
+        ctx.agent._executeToolWithLifecycle = async function (tab, name, ...args) {
+          if (name === 'read_page') return { success: true, url: PAGE, text: status };
+          return base.call(this, tab, name, ...args);
+        };
+        const tab = nextTab++;
+        await runLoop(ctx.agent, tab, streaming, 'Read the status, then check it again.');
+        assert.ok(schemas.length >= 3);
+        const signature = tools => tools.map(t => [t.function.name, t.function.parameters]);
+        assert.deepEqual(signature(schemas[1]), signature(schemas[0]));
+        assert.ok(JSON.stringify(schemas[1]).length < JSON.stringify(schemas[0]).length - 5000);
+        for (const name of ['done', 'clarify', 'schedule_resume', 'fetch_url', 'research_url', 'click_at', 'chat_send']) {
+          const find = tools => tools.find(t => t.function.name === name);
+          assert.ok(find(schemas[1]));
+          assert.deepEqual(find(schemas[1]), find(schemas[0]));
+        }
+        const reads = list => list.filter(m => m.role === 'tool').map(textOf);
+        assert.equal(reads(ctx.requests[2].messages).filter(text => text.includes(status)).length, 1);
+        assert.match(reads(ctx.requests[2].messages)[0], /<untrusted_page_content .*duplicateRead.*<\/untrusted_page_content /s);
+        assert.equal(reads(ctx.agent.conversations.get(tab)).filter(text => text.includes(status)).length, 2);
+      });
+    }
+
+    test(`${label}: a disabled conflicted PR reaches partial done before another visual decision`, async () => {
+      const { agent, requests, dispatched, provider } = runAgent(() => ({
+        toolCalls: [call('done', { summary: 'Fallback', outcome: 'partial' })],
+      }), { provider: { ...VISION, config: { ...VISION.config, providerName: 'webbrain-cloud' } } });
       const tab = nextTab++;
-      await runLoop(ctx.agent, tab, streaming, 'Read the status, then check it again.');
-      assert.ok(schemas.length >= 3);
-      const signature = tools => tools.map(t => [t.function.name, t.function.parameters]);
-      assert.deepEqual(signature(schemas[1]), signature(schemas[0]));
-      assert.ok(JSON.stringify(schemas[1]).length < JSON.stringify(schemas[0]).length - 5000);
-      for (const name of ['done', 'clarify', 'schedule_resume', 'fetch_url', 'research_url', 'click_at', 'chat_send']) {
-        const find = tools => tools.find(t => t.function.name === name);
-        assert.ok(find(schemas[1]));
-        assert.deepEqual(find(schemas[1]), find(schemas[0]));
-      }
-      const reads = list => list.filter(m => m.role === 'tool').map(textOf);
-      assert.equal(reads(ctx.requests[2].messages).filter(text => text.includes(status)).length, 1);
-      assert.match(reads(ctx.requests[2].messages)[0], /<untrusted_page_content .*duplicateRead.*<\/untrusted_page_content /s);
-      assert.equal(reads(ctx.agent.conversations.get(tab)).filter(text => text.includes(status)).length, 2);
+      const panel = { number: 7, state: 'open', mergeability: 'conflicts', disabled: true, control: 'Merge pull request' };
+      const summary = 'PR #7 has conflicts. Merge is disabled.';
+      agent._runPlannerIntentGate = async () => ({ proceed: true, requestKind: 'execute',
+        requiresStateChange: true, requiresSubmission: true });
+      agent._completionDocumentStamp = async () => 'document';
+      agent._currentPullPanel = () => panel;
+      const capture = agent._capturePageFeedbackModelState.bind(agent);
+      agent._capturePageFeedbackModelState = async (...args) => {
+        await capture(...args);
+        agent._pageFeedbackRuns.get(tab).modelState.url = 'https://github.com/team/project/pull/7';
+      };
+      const original = provider.chat;
+      let proposals = 0;
+      provider.chat = async (messages, options) => {
+        if (!messages[0]?.content?.includes('sole request')) return original(messages, options);
+        proposals++;
+        return { content: JSON.stringify({ scope: 'merge_only', outcome: 'partial', number: 7, summary }) };
+      };
+      await runLoop(agent, tab, streaming, 'pls merge this');
+      assert.equal(proposals, 1);
+      assert.equal(requests.length, 0);
+      assert.deepEqual(dispatched.map(({ name, args }) => ({ name, args })), [{ name: 'done', args: { outcome: 'partial', summary } }]);
     });
 
     test(`${label}: a vision run starts from a full frame, offers coordinate tools and the vision prompt`, async () => {

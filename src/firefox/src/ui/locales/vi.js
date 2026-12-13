@@ -697,6 +697,7 @@ export default {
   // --- Onboarding --------------------------------------------------------
   'ob.step': "{current} của {total}",
   'ob.welcome.title': "Chào mừng đến với WebBrain",
+  'safari.capabilities': 'Dùng chế độ Hỏi để tìm hiểu về một trang. Ở chế độ hành động, bạn có thể yêu cầu WebBrain nhấp chuột, điền biểu mẫu hoặc gửi tin nhắn từ tài khoản của bạn trên các trang như WhatsApp Web và Telegram Web. Nếu bạn yêu cầu tiếp tục cuộc trò chuyện, công cụ này có thể trả lời các tin nhắn tiếp theo. Chế độ Nhà phát triển cho phép kiểm tra trang. Chế độ Tự động chọn chế độ phù hợp cho từng yêu cầu.',
   'ob.welcome.body': "WebBrain là tác nhân trình duyệt AI nằm trong thanh bên của bạn. Nó có thể đọc các trang, trả lời câu hỏi, điền biểu mẫu, nhấp vào nút và tự động hóa các tác vụ gồm nhiều bước trên web.",
   'ob.welcome.note': "Chúng ta hãy điểm qua một vài điều trước khi bạn bắt đầu.",
   'ob.act.title': "Xem lại trước chế độ Hành động",

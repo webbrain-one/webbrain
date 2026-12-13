@@ -538,6 +538,7 @@ export default {
   'tool.wait_for_element.selector': 'Oczekiwanie na „{selector}”',
   'ob.step': '{current} z {total}',
   'ob.welcome.title': 'Witamy w WebBrain',
+  'safari.capabilities': 'Użyj trybu Pytaj, aby dowiedzieć się więcej o stronie. W trybie Działaj możesz poprosić WebBrain o klikanie, wypełnianie formularzy lub wysyłanie wiadomości z Twoich kont w serwisach takich jak WhatsApp Web i Telegram Web. Jeśli poprosisz o kontynuowanie rozmowy, może też odpowiadać na kolejne wiadomości. Tryb Dev pozwala sprawdzić strukturę strony. Tryb Auto dobiera tryb do każdego żądania.',
   'ob.welcome.body': 'WebBrain to agent przeglądarkowy AI, który żyje w Twoim panelu bocznym. Może czytać strony, odpowiadać na pytania, wypełniać formularze, klikać przyciski i automatyzować wieloetapowe zadania w sieci.',
   'ob.welcome.note': 'Zanim zaczniesz, omówmy kilka rzeczy.',
   'ob.act.title': 'Sprawdź przed trybem Działaj',

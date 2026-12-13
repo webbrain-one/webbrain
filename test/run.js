@@ -4764,6 +4764,24 @@ test('chrome target blank redirect ignores browser new-tab placeholders', async 
 
 console.log('\nadapters');
 
+test('GitHub PR guidance checks the current target without turning every merge into an audit', () => {
+  for (const lookup of [getActiveAdapter, getActiveAdapterFx]) {
+    const url = 'https://github.com/example/project/pull/724';
+    const pr = lookup(url + '?tab=conversation#issuecomment-9');
+    const general = lookup('https://github.com/example/project');
+    assert.equal(pr.name, general.name);
+    assert.equal(pr.workflow, general.workflow);
+    assert.match(pr.notes, /current head commit/);
+    assert.match(pr.notes, /required checks/i);
+    assert.match(pr.notes, /without extra reads/i);
+    assert.doesNotMatch(pr.notes, /Report any failing or pending|Generate release notes|Copilot/);
+    assert.ok(pr.notes.length < general.notes.length / 2);
+    for (const other of [url + '/files', url + 'x', url.replace('/pull/', '/issues/'), url.replace('https:', 'http:')]) {
+      assert.equal(lookup(other).notes, general.notes);
+    }
+  }
+});
+
 test('matches github.com and documents account and generated-content guidance', () => {
   const adapters = [
     getActiveAdapter('https://github.com/esokullu/webbrain'),
@@ -4782,6 +4800,9 @@ test('matches github.com and documents account and generated-content guidance', 
     assert.match(adapter?.notes || '', /blank description, prefer Copilot > "Summary"/i);
     assert.match(adapter?.notes || '', /Summary ignores existing description text/i);
     assert.match(adapter?.notes || '', /preserve repository templates and user content/i);
+    assert.match(adapter?.notes || '', /only observed changed files.*only from inspected diffs.*tests only from observed results/i);
+    assert.match(adapter?.notes || '', /short sync summary.*verified refs and commit count/i);
+    assert.match(adapter?.notes || '', /distinguish conflicts from CI.*requested prerequisites on the current head commit/i);
     const bulletCount = (adapter?.notes || '').split('\n').filter(line => line.startsWith('- ')).length;
     assert.equal(bulletCount, 8, 'GitHub adapter must stay within its documented eight-bullet prompt budget');
   }
@@ -45972,7 +45993,7 @@ test('homepage MCP section gives a prompt to paste into the coding agent', () =>
   assert.ok(mcp.length > 0, 'web home: MCP section missing');
   assert.match(mcp, /<code id="mcp-prompt-text">Read https:\/\/webbrain\.one\/docs\/mcp\/ and set up the WebBrain MCP server for me\.<\/code>/);
   assert.match(mcp, /<button class="mcp-copy-btn" type="button" id="mcp-copy" data-copied="Copied"/);
-  assert.match(mcp, /<p class="mcp-agent-user">(?:<i aria-hidden="true"><\/i>)?Use WebBrain to summarize the CI dashboard open in my browser\.<\/p>/);
+  assert.match(mcp, /<p class="mcp-example">Use WebBrain to summarize the CI dashboard open in my browser\.<\/p>/);
   assert.match(mcp, /href="\/docs\/mcp\/" class="btn btn-primary">Open the complete MCP guide<\/a>/);
   assert.doesNotMatch(template, /mcp-showcase|mcp-tool|mcp-rail/, 'web home: the architecture diagram and tool chips are gone');
   assert.match(turkish, /<code id="mcp-prompt-text">https:\/\/webbrain\.one\/docs\/mcp\/ adresini oku/, 'web home: the prompt is localized and keeps the guide URL');
@@ -46365,7 +46386,10 @@ test('sidepanel onboarding makes Cloud improvement use an explicit persisted cho
     const background = fs.readFileSync(path.join(ROOT, prefix, 'src/background.js'), 'utf8');
 
     assert.match(html, /id="ob-help-improve"[\s\S]*?id="ob-help-improve-checkbox" aria-describedby="ob-help-improve-description" checked[\s\S]*?data-i18n="st\.display\.help_improve\.label"[\s\S]*?id="ob-help-improve-description"[\s\S]*?data-i18n-html="st\.display\.help_improve\.desc_html"/, `${label}: final onboarding step should expose the canonical Help Improve checkbox and disclosure`);
-    assert.match(panel, /storage\.local\.get\(\['onboardingComplete', 'helpImproveWebBrain'\]\)/, `${label}: onboarding should hydrate completion and privacy state together`);
+    const onboardingKeys = label === 'firefox'
+      ? "['onboardingComplete', 'helpImproveWebBrain', 'selectionShortcutEnabled']"
+      : "['onboardingComplete', 'helpImproveWebBrain']";
+    assert.ok(panel.includes(`storage.local.get(${onboardingKeys})`), `${label}: onboarding should hydrate completion and privacy state together`);
     assert.match(panel, /persistedHelpImprove = (?:isSafariWebExtension\(\) \? safariResearchEnabled\(\) : )?stored\.helpImproveWebBrain !== false/, `${label}: onboarding should preserve the existing default-on preference`);
     assert.match(panel, /await sendToBackground\('set_help_improve_preference', \{ enabled: requestedValue \}\);\s*persistedHelpImprove = requestedValue;\s*if \(cloudReady && !dismissed\) showCloudReady\(\);/, `${label}: a successful privacy retry should restore the current Cloud status without reviving a dismissed wizard`);
     assert.match(background, new RegExp(`case 'set_help_improve_preference':[\\s\\S]*?typeof msg\\.enabled !== 'boolean'[\\s\\S]*?await ${runtime}\\.storage\\.local\\.get\\('helpImproveWebBrain'\\)[\\s\\S]*?await ${runtime}\\.storage\\.local\\.set\\(\\{ helpImproveWebBrain: msg\\.enabled \\}\\);[\\s\\S]*?await providerManager\\.load\\(\\);[\\s\\S]*?await ${runtime}\\.storage\\.local\\.set\\(\\{ helpImproveWebBrain: previousEnabled \\}\\)\\.catch\\(\\(\\) => \\{\\}\\)[\\s\\S]*?return \\{ ok: true, enabled: msg\\.enabled \\};`), `${label}: a failed provider reload should roll back the stored privacy preference before the write is treated as failed`);
@@ -57405,9 +57429,11 @@ test('selection scope lifecycle keeps transcript and model views aligned across 
             if (writes === 1) throw new Error('QUOTA_BYTES quota exceeded');
             Object.assign(session, values);
           },
-          remove: async key => {
-            removed.push(key);
-            delete session[key];
+          remove: async keys => {
+            for (const key of [keys].flat()) {
+              removed.push(key);
+              delete session[key];
+            }
           },
         },
       },
@@ -57507,9 +57533,12 @@ test('selection scope lifecycle keeps transcript and model views aligned across 
       assert.equal(await restarted.restoreSelectionGroundingScope(tabId), true, `${label}: explicit scope restore was not accepted`);
       assert.equal(restarted.selectionGroundingScopes.has(tabId), false, `${label}: explicit restore left the scope active`);
 
+      const resumeKey = 'agentResumePlan:' + tabId;
+      session[resumeKey] = { jobId: 'old-job' };
       restarted.clearConversation(tabId);
       await new Promise(resolve => setTimeout(resolve, 0));
       assert.equal(restarted.conversations.has(tabId), false, `${label}: New conversation left visible messages in memory`);
+      assert.equal(session[resumeKey], undefined, `${label}: New conversation left a reusable action plan behind`);
       assert.equal(restarted.selectionGroundingScopes.has(tabId), false, `${label}: New conversation left the scope in memory`);
       assert.equal(session[storageKey], undefined, `${label}: New conversation left the durable model snapshot behind`);
       assert.equal(removed.includes(storageKey), true, `${label}: New conversation did not remove the durable model snapshot`);
@@ -59527,8 +59556,8 @@ test('sidepanel long replies use reading-first turn navigation', () => {
     );
     assert.equal(
       (clarifySource.match(/scrollToBottom\(\{ force: true \}\);/g) || []).length,
-      9,
-      `${label}: workflow healing, submit, recipient, deletion, video-length, download-read, unverified-step, permission, and clarify prompts should override reading-first scroll suppression`,
+      10,
+      `${label}: mode confirmation, workflow healing, submit, recipient, deletion, video-length, download-read, unverified-step, permission, and clarify prompts should override reading-first scroll suppression`,
     );
     assert.match(
       panel,
@@ -81335,7 +81364,11 @@ test('Ask streaming lifecycle tracing is wired through recorder, agent, and Trac
     assert.match(agentSource, /status: 'attempted'[\s\S]*?status: 'completed'[\s\S]*?status: fallbackSafe \? 'fallback' : 'failed'/, `${browser}: lifecycle outcomes missing`);
     assert.match(agentSource, /if \(shouldOrderInteractiveAskTrace\) queueAskStreamingTraceWrite\(writeRequestTrace\)/, `${browser}: request trace must lead the streaming lifecycle queue`);
     assert.match(agentSource, /if \(shouldOrderInteractiveAskTrace\) await queueAskStreamingTraceWrite\(writeResponseTrace\)/, `${browser}: response trace must flush after streaming lifecycle events`);
-    assert.match(agentSource, /finally \{[\s\S]{0,1200}?await askStreamingTraceWrite;[\s\S]{0,1200}?_endTraceRun/, `${browser}: run finalization must wait for streaming lifecycle traces`);
+    const drain = agentSource.indexOf('await askStreamingTraceWrite;');
+    const finish = agentSource.indexOf('await this._endTraceRun(', drain);
+    assert.ok(drain >= 0 && finish > drain && finish < agentSource.indexOf('\n  }\n', drain),
+      `${browser}: run finalization must wait for streaming lifecycle traces`);
+    assert.match(agentSource.slice(0, drain).trimEnd(), /finally \{$/);
     assert.match(tracesSource, /case 'streaming':[\s\S]*?t\('st\.display\.openai_ask_streaming\.label'\)/, `${browser}: localized Traces UI renderer missing`);
     assert.doesNotMatch(tracesSource, /Ask stream:|text delta|first delta|ms total|tool call/, `${browser}: streaming trace copy should not be hard-coded in English`);
     assert.match(tracesHtml, /\.event\.streaming \{ border-left:/, `${browser}: Traces UI styling missing`);

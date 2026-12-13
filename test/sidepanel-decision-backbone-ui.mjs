@@ -170,25 +170,31 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
 
     const byok = { decisionMode: 'on', decisionProvider: 'typesafe', typesafeApiKey: 'test-key', systemOneFastBrowser: true };
 
-    test('explicit browser decisions use BYOK Jev with a separate chat provider until switched off', async () => {
+    test('explicit BYOK Jev settings do not enable the Compass switch for another chat provider', async () => {
       await fixture(async ({ page, state }) => {
-        assert.equal((await state()).pressed, 'true');
-        await page.click('#btn-decision-backbone');
-        await page.waitForFunction(() => window.__store.v50DecisionBackbone === false);
-        assert.equal((await state()).pressed, 'false');
-        assert.equal((await state()).disabled, false);
+        assert.equal((await state()).disabled, true);
+        await page.click('#btn-decision-backbone', { force: true });
+        const s = await state();
+        assert.equal(s.pressed, 'false');
+        assert.equal(s.store.decisionMode, 'on');
+        assert.equal(s.store.v50DecisionBackbone, undefined);
+        assert.deepEqual(s.log.writes, []);
       }, { provider: 'openrouter', settings: byok });
     });
 
     test('an explicit composer Off survives a configured Jev and subsequent feature changes', async () => {
       await fixture(async ({ page, state }) => {
         assert.equal((await state()).pressed, 'false');
+        assert.equal((await state()).disabled, true);
+        await page.evaluate(() => window.setProvider('webbrain_cloud'));
         assert.equal((await state()).disabled, false);
+        assert.equal((await state()).pressed, 'false');
         await page.evaluate(() => window.setSetting('decisionMode', 'off'));
         await page.waitForFunction(() => document.querySelector('#btn-decision-backbone').disabled);
         await page.evaluate(() => window.setSetting('decisionMode', 'on'));
         await page.waitForFunction(() => !document.querySelector('#btn-decision-backbone').disabled);
         assert.equal((await state()).pressed, 'false');
+        assert.equal((await state()).store.v50DecisionBackbone, false);
         assert.equal((await state()).log.writes.length, 0);
       }, { provider: 'openrouter', settings: byok, stored: false });
     });
@@ -214,6 +220,24 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
         assert.match(s.popoverText, /Decision model backbone/);
         assert.match(s.popoverText, /configured browser decision model/);
       }, { provider: 'webbrain_cloud' });
+    });
+
+    // The bolt sits ~127px from the panel's end edge (the permission, mic and
+    // send buttons follow it), so a popover anchored to the bolt's own box ran
+    // off the start edge of a narrow panel and its first words were clipped.
+    // Anchored to the toolbar it stays inside at every width, including below
+    // its 272px width cap.
+    test('the hover popover stays inside a narrow panel', async () => {
+      for (const width of [360, 300, 260]) {
+        await fixture(async ({ page }) => {
+          await page.hover('#decision-backbone-menu');
+          await page.waitForFunction(() => getComputedStyle(document.getElementById('decision-backbone-popover')).opacity === '1');
+          const box = await page.locator('#decision-backbone-popover').boundingBox();
+          assert.ok(box, 'the shown popover has a box');
+          assert.ok(box.x >= 0, `${width}px panel: popover left edge ${box.x} is off-panel`);
+          assert.ok(box.x + box.width <= width, `${width}px panel: popover right edge ${box.x + box.width} is off-panel`);
+        }, { provider: 'webbrain_cloud', width });
+      }
     });
 
     test('a greyed bolt for want of Compass offers one-click WebBrain Compass subscribe', async () => {
