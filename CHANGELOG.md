@@ -6,6 +6,16 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Changed
+- Chrome and Firefox share repeated reads within a single page observation and can wake after a click changes its own toggle or panel. GitHub PR actions can now report a matching result directly from the page.
+- An interrupted GitHub PR draft can be offered for review after the same empty editor is rechecked. The agent flags file paths that it cannot match to the displayed changes.
+- Short follow-ups to completed actions can skip a full Ask turn when the decision model is off. Concurrent caption checks share work. Companion and Gemini can use shorter descriptions on repeated Vision requests.
+
+## [50.5.1] - 2026-12-13
+
+### Added
+- Local Vision click metrics and a paired benchmark for comparing named click marks with coordinate targeting.
+
 ## [50.5.0] - 2026-12-13
 
 ### Added
