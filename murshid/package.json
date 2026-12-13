@@ -71,13 +71,6 @@
           "!**/*.map",
           "!**/.DS_Store"
         ]
-      },
-      {
-        "from": "vendor/companion/${platform}-${arch}",
-        "to": "companion",
-        "filter": [
-          "**/*"
-        ]
       }
     ],
     "protocols": [
@@ -109,6 +102,15 @@
             "arm64"
           ]
         }
+      ],
+      "extraResources": [
+        {
+          "from": "vendor/companion/win32-${arch}",
+          "to": "companion",
+          "filter": [
+            "**/*"
+          ]
+        }
       ]
     },
     "nsis": {
@@ -136,7 +138,16 @@
           ]
         }
       ],
-      "artifactName": "Murshid-${version}-macos-${arch}.${ext}"
+      "artifactName": "Murshid-${version}-macos-${arch}.${ext}",
+      "extraResources": [
+        {
+          "from": "vendor/companion/darwin-${arch}",
+          "to": "companion",
+          "filter": [
+            "**/*"
+          ]
+        }
+      ]
     },
     "linux": {
       "icon": "assets/icons/murshid-512.png",
@@ -151,6 +162,15 @@
         "text/html",
         "x-scheme-handler/http",
         "x-scheme-handler/https"
+      ],
+      "extraResources": [
+        {
+          "from": "vendor/companion/linux-${arch}",
+          "to": "companion",
+          "filter": [
+            "**/*"
+          ]
+        }
       ]
     }
   }
