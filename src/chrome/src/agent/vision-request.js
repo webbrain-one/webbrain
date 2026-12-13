@@ -2,6 +2,14 @@
 // the dispatcher’s argument schemas and the durable history stay unchanged.
 import { AGENT_TOOLS } from './tools.js';
 
+// Restrict reductions to tested native tool transports. Prompted tools can
+// depend on the original descriptions as part of their output grammar.
+export function supportsCompactVisionRequest(provider) {
+  const name = String(provider?.config?.providerName || '').trim().toLowerCase();
+  return ['webbrain-cloud', 'webbrain-companion', 'gemini'].includes(name)
+    && provider.supportsTools === true && !provider.requiresPromptedTools;
+}
+
 // Only shorten the standard descriptions. A skill or a policy may attach
 // additional restrictions, and the call must retain those verbatim.
 const standard = new Map(AGENT_TOOLS.map(({ function: fn }) => [fn.name, fn.description]));

@@ -4,7 +4,7 @@ import '../content/file-upload-policy.js';
 const { validateUploadFile, source: FILE_UPLOAD_POLICY_SOURCE } = globalThis.__wbFileUploadPolicy;
 import { captureCalculationCompletion, captureCalculationEvidence, completionReportingContext, refreshCalculationEvidence, verifyBrowserCompletion } from './completion-runtime.js';
 import { compactCompletionEvidence, compactCompletionMessages, compactCompletionSummary, hasVisionClickWait, recordVisionClick } from './compact-completion.js';
-import { compactVisionRequest } from './vision-request.js';
+import { compactVisionRequest, supportsCompactVisionRequest } from './vision-request.js';
 import { bindResumePlan, restoreResumePlan, resumePlanKey, saveResumePlan } from './resume-plan.js';
 import { DECISION_SETTINGS_KEYS, decisionFeatureEnabled } from './decision-config.js';
 import { resolveCurrentDecisionConfig } from './decision-availability.js';
@@ -62404,7 +62404,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         const { messages: prunedMessages, tools: requestTools, reduction } = compactVisionRequest(
           await this._visionWithClickMarks(tabId, this._pruneOldImages(modelMessagesForRun(), provider),
             userMessage, visionPromptNow && mode === 'act' && allowedToolNames.has('click_at')), tools,
-          visionPromptNow && mode === 'act' && steps > 1 && tier === 'full' && this._isWebBrainCloudProvider(provider)
+          visionPromptNow && mode === 'act' && steps > 1 && tier === 'full' && supportsCompactVisionRequest(provider)
             && useTools && !this.strictSecretMode && !completionRecoveryPolicy && !calculationToolPolicy && !completionToolChoice);
         const chatOpts = {
           tools: useTools || provider.requiresPromptedTools ? requestTools : undefined,
@@ -64084,7 +64084,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
             this._pruneOldImages(tokenLimitTrial ? this._emergencyTrimModelCopy(modelMessagesForRun()) : modelMessagesForRun(), provider),
             userMessage, !fastResult && !tokenLimitTrial && visionPromptNow && mode === 'act' && allowedToolNames.has('click_at')),
           tools, !fastResult && !pendingVisionFallbackMessages && !tokenLimitTrial
-            && visionPromptNow && mode === 'act' && steps > 1 && tier === 'full' && this._isWebBrainCloudProvider(provider)
+            && visionPromptNow && mode === 'act' && steps > 1 && tier === 'full' && supportsCompactVisionRequest(provider)
             && provider.supportsTools && !this.strictSecretMode && !completionRecoveryPolicy && !calculationToolPolicy && !completionToolChoice);
         const streamOpts = this._cloudGenerationOptions(provider, {
           signal: this._runAbortSignal(tabId),
