@@ -26268,7 +26268,7 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     const status = six.find((a) => a.id === 'paper-status');
     assert.equal(status.label, 'Check retraction & status', `${label}: wrong status action label`);
     assert.equal(status.mode, 'ask', `${label}: status check must stay read-only`);
-    assert.match(status.prompt, /api\.openalex\.org\/works\/arXiv:2610\.35328/, `${label}: arXiv status must name the OpenAlex arXiv lookup`);
+    assert.match(status.prompt, /api\.openalex\.org\/works\/arXiv:2501\.12345/, `${label}: arXiv status must name the OpenAlex arXiv lookup`);
     assert.match(status.prompt, /is_retracted/, `${label}: status check must read is_retracted`);
     assert.match(status.prompt, /retracted|corrected|editorial notice/i, `${label}: status check must cover retraction and notices`);
     // A publisher (DOI-based) status prompt tells the agent to use the on-page DOI.
