@@ -9,7 +9,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [Unreleased]
 
 ### Added
-- WebBrain Companion can serve **WebBrain Compass** to programs on this computer. On a paid Compass plan the panel gains **Serve WebBrain Compass to apps on this computer**; it registers `compass` and `compass-max` on the same local endpoint as the subscriptions, forwards the device ID and a `X-WebBrain-Client: companion` marker, and stays loopback-only with network access off. The service answers free-tier tray traffic with `webbrain_cloud_companion_paid_required`, so the switch is a paid-plan feature rather than a client-side hint. The companion page and the DeepSeek Harness guide document the pairing. Companion.
+- WebBrain Companion can serve **WebBrain Compass** to programs on this computer. On a paid Compass plan the panel gains **Serve WebBrain Compass to apps on this computer**; it registers `compass` and `compass-max` on the same local endpoint as the subscriptions, forwards the device ID and a `X-WebBrain-Client: companion` marker, and stays loopback-only with network access off. The service answers free-tier tray traffic with `webbrain_cloud_companion_paid_required`, so the switch is a paid-plan feature rather than a client-side hint. The companion page, the DeepSeek Harness guide and a new **Coding agents** guide document the pairing and the settings for OpenCode, Goose, Kilo Code, Aider and Pi; Codex and Claude Code speak other protocols and are documented as not yet supported. Companion and website.
 
 ## [50.2.0] - 2026-12-13
 
