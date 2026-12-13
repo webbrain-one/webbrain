@@ -30,6 +30,11 @@ keywords:
   - Qwen 3.7 Plus
   - Agents-A1
   - Tencent Hy3
+tags:
+  - Nemotron 3 Ultra
+  - NVIDIA
+  - Qwen 3.7 Plus
+  - Agents-A1
 lede: >
   NVIDIA's **Nemotron 3 Ultra 550B-A55B** is exactly the kind of model name that makes a browser-agent benchmark irresistible: 550B total parameters, 55B active, a 1M-token context window, and positioning around agent orchestration, coding agents, deep research, and long-running workflows. We ran `nvidia/nemotron-3-ultra-550b-a55b:free` through WebBrain's frozen planner harness on OpenRouter. The run completed cleanly, but the planner result is underwhelming.
 ---

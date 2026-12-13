@@ -29,6 +29,10 @@ keywords:
   - browser vision
   - browser agent
   - open-weight AI
+tags:
+  - DeepSeek V4 Flash
+  - DeepSeek V4 Flash Vision
+  - NVFP4
 lede: >
   **DeepSeek V4 Flash is no longer limited to text.** We have added vision capabilities to the model so it can understand screenshots, interfaces, layouts, and the other visual context a browser agent needs.
 ---

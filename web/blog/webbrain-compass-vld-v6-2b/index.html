@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">October 31, 2026 &middot; 8 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>WebBrain Compass VLD v6 2B: State-of-the-Art Browser Vision and Agent Routing on Consumer Hardware</h1>
     <p class="lede"><strong>A specialized 2B multimodal model can surpass general-purpose 4B architectures when fine-tuned on real browser environments.</strong> In our comprehensive dual-benchmark evaluation, the newly trained <a href="https://huggingface.co/webbrain-one/webbrain-compass-vld-v6-2b" target="_blank" rel="noopener">WebBrain Compass VLD v6 2B</a> established a new state-of-the-art on WebBrain&#39;s frozen 100-case browser viewport vision suite with <strong>66 strict passes out of 100</strong> and a <strong>90.2% mean rubric score</strong> at 1.87-second latency on a single NVIDIA GeForce RTX 5060 Ti GPU. Simultaneously, in the multi-turn compact agent tool routing benchmark, it achieved an all-time high <strong>38/89 (42.7%) loose tool-family match rate with zero anti-pattern regressions</strong>.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/webbrain-compass" aria-label="Posts tagged WebBrain Compass"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebBrain Compass</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/lfm3-vld" aria-label="Posts tagged LFM3-VLD">LFM3-VLD</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/liquid-ai" aria-label="Posts tagged Liquid AI">Liquid AI</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/nvidia-rtx-5060-ti" aria-label="Posts tagged NVIDIA RTX 5060 Ti"><img class="tag-pill-icon" src="/assets/providers/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">NVIDIA RTX 5060 Ti</a></li>
+    </ul>
 <h2 id="why-a-dedicated-browser-visionlanguage-decision-model">Why a dedicated browser vision-language decision model?</h2>
 <p>General-purpose vision-language models frequently falter when placed in autonomous browser automation loops. They either invent freeform formatting that breaks brittle agent contracts, hallucinate obscured form fields, or miss subtle validation states like red input borders and transient toast banners.</p>
 <p><strong>WebBrain Compass VLD v6 2B</strong> is designed specifically to resolve this mismatch. Built upon Liquid AI&#39;s LFM3 architecture and fine-tuned across <strong>70,717 reviewed browser interaction trajectories</strong>, Compass VLD v6 couples multimodal perception with structured decision-making:</p>

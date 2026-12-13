@@ -30,6 +30,11 @@ keywords:
   - browser agent
   - planner benchmark
   - tool calling
+tags:
+  - Qwen 3.7 Plus
+  - MiniMax M3
+  - MiniMax M2.7
+  - Gemma 4 31B
 lede: >
   We ran **qwen/qwen3.7-plus** through WebBrain's frozen 100-case browser-agent first-tool benchmark on OpenRouter. The headline is not that it beats every saved row. It does not. The interesting result is more specific: Qwen 3.7 Plus looks like a better direct OpenRouter competitor to MiniMax M3, while still sitting just below the strongest Gemma 4 31B QAT, Qwen 3.6 27B, and MiniMax M2.7 rows.
 ---

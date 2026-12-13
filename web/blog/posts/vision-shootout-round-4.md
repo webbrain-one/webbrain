@@ -32,6 +32,10 @@ keywords:
   - calibrated uncertainty
   - Intel AutoRound
   - llama.cpp vs vLLM
+tags:
+  - Qwen 3.5 9B
+  - AutoRound int4
+  - affordance classification
 html: true
 lede: >
   Same probe, same screen, same prompt as [round 3](/blog/vision-shootout-round-3). This time: `Intel/Qwen3.5-9B-int4-AutoRound` on vLLM. Older generation than the round 1 winner, four times smaller, and aggressively quantized to int4 — yet it explicitly classifies the email-chip dropdown that MiMo V2.5 at IQ3_S (308B params!) and even Qwen 3.6-35B-A3B both missed. The affordance call doesn't scale with size. Visual cue extraction does.

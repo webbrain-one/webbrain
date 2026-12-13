@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('webbrain-theme')||'dark'}catch(_){}</script>
-  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261106">
+  <link rel="stylesheet" href="/docs/assets/docs.css?v=20261213">
   <!-- Site footer styles: start -->
   <style>
     .wb-footer {
@@ -367,6 +367,41 @@
   </script>
   <style>
     [hidden] { display: none !important; }
+    /* Theme toggle button: sun/moon swap — on toggle the outgoing glyph
+       sinks down and fades out while the incoming one rises into place. */
+    [data-theme-toggle] { position: relative; overflow: hidden; }
+    [data-theme-toggle] .icon-sun,
+    [data-theme-toggle] .icon-moon {
+      position: absolute; top: 50%; left: 50%; line-height: 1;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    [data-theme-toggle] .icon-sun { transform: translate(-50%, -50%); opacity: 1; }
+    [data-theme-toggle] .icon-moon { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] [data-theme-toggle] .icon-sun { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] [data-theme-toggle] .icon-moon { transform: translate(-50%, -50%); opacity: 1; }
+    /* Real rise and set, always left to right: the incoming glyph rises from
+       bottom-left, over the top, into the center while the outgoing one
+       leaves center, over the top, and sets at bottom-right. */
+    [data-theme-toggle] .icon-rise-in { animation: icon-rise-in 0.45s ease forwards; }
+    [data-theme-toggle] .icon-set-out { animation: icon-set-out 0.45s ease forwards; }
+    @keyframes icon-rise-in {
+      0% { transform: translate(calc(-50% - 11px), calc(-50% + 12px)); opacity: 0; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% - 4px), calc(-50% - 9px)); }
+      100% { transform: translate(-50%, -50%); opacity: 1; }
+    }
+    @keyframes icon-set-out {
+      0% { transform: translate(-50%, -50%); opacity: 1; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% + 4px), calc(-50% - 9px)); }
+      100% { transform: translate(calc(-50% + 11px), calc(-50% + 12px)); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-theme-toggle] .icon-sun, [data-theme-toggle] .icon-moon { transition: none; }
+      [data-theme-toggle] .icon-rise-in, [data-theme-toggle] .icon-set-out { animation: none; }
+      [data-theme-toggle] .icon-moon,
+      :root[data-theme="light"] [data-theme-toggle] .icon-sun { transform: translate(-50%, -50%); }
+    }
     .visually-hidden {
       position: absolute !important;
       width: 1px;
@@ -378,7 +413,7 @@
       white-space: nowrap;
       border: 0;
     }
-    .faq-shell { grid-template-columns: 238px minmax(0, 820px); justify-content: center; }
+    .faq-shell { grid-template-columns: 224px minmax(0, 820px); justify-content: center; }
     .faq-language {
       position: relative;
       display: inline-flex;
@@ -413,33 +448,33 @@
       font-family: "SFMono-Regular", Consolas, monospace;
       font-size: 10px;
     }
-    .faq-hero { padding-bottom: 30px; }
+    .faq-hero { padding-bottom: 22px; }
     .faq-search {
       position: relative;
       display: block;
       max-width: 640px;
-      margin-top: 26px;
+      margin-top: 18px;
     }
     .faq-search svg {
       position: absolute;
-      inset-inline-start: 18px;
-      top: 17px;
-      width: 19px;
-      height: 19px;
+      inset-inline-start: 14px;
+      top: 13px;
+      width: 16px;
+      height: 16px;
       color: var(--signal);
       pointer-events: none;
     }
     .faq-search input {
       width: 100%;
-      height: 54px;
-      padding: 0 46px;
+      height: 44px;
+      padding: 0 42px;
       border: 1px solid var(--line-strong);
-      border-radius: 14px;
+      border-radius: 10px;
       background: linear-gradient(145deg, var(--panel), var(--panel-2));
-      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.14);
       color: var(--ink);
       font: inherit;
-      font-size: 15px;
+      font-size: 14px;
       outline: none;
     }
     .faq-search input:focus {
@@ -449,29 +484,29 @@
     .faq-search input::placeholder { color: var(--faint); }
     .faq-search kbd {
       position: absolute;
-      inset-inline-end: 14px;
-      top: 15px;
+      inset-inline-end: 10px;
+      top: 12px;
       color: var(--faint);
       pointer-events: none;
     }
     .faq-empty {
-      margin: 34px 0;
-      padding: 18px 20px;
+      margin: 24px 0;
+      padding: 14px 16px;
       border: 1px dashed var(--line-strong);
       border-radius: var(--radius-sm);
       color: var(--muted);
       text-align: center;
     }
-    .faq-topic { padding: 38px 0 2px; scroll-margin-top: calc(var(--header-h) + 22px); }
+    .faq-topic { padding: 26px 0 2px; scroll-margin-top: calc(var(--header-h) + 16px); }
     .faq-topic + .faq-topic { border-top: 1px solid var(--line); }
     .faq-topic-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 10px;
     }
-    .faq-topic-header h2 { margin: 0; font-size: 25px; }
+    .faq-topic-header h2 { margin: 0; font-size: 21px; }
     .faq-topic-header > span {
       min-width: 30px;
       padding: 3px 9px;
@@ -491,9 +526,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 22px;
-      min-height: 66px;
-      padding: 15px 4px;
+      gap: 16px;
+      min-height: 52px;
+      padding: 11px 4px;
       color: var(--ink);
       font-weight: 720;
       line-height: 1.4;
@@ -525,18 +560,18 @@
     .faq-question[open] .faq-question-mark { border-color: var(--signal); background: var(--signal-soft); }
     .faq-question[open] .faq-question-mark::after { transform: rotate(0); }
     .faq-answer {
-      padding: 0 44px 20px 4px;
+      padding: 0 36px 14px 4px;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14px;
     }
-    [dir="rtl"] .faq-answer { padding: 0 4px 20px 44px; }
-    .faq-answer p { margin: 0 0 14px; color: var(--muted); }
+    [dir="rtl"] .faq-answer { padding: 0 4px 14px 36px; }
+    .faq-answer p { margin: 0 0 10px; color: var(--muted); }
     .faq-answer p:last-child { margin-bottom: 0; }
     .faq-answer strong { color: var(--ink); }
     .faq-answer ul, .faq-answer ol { padding-inline-start: 22px; }
     .faq-answer a { overflow-wrap: anywhere; }
     @media (max-width: 1080px) {
-      .faq-shell { grid-template-columns: 220px minmax(0, 1fr); }
+      .faq-shell { grid-template-columns: 210px minmax(0, 1fr); }
     }
     @media (max-width: 780px) {
       .faq-shell { display: block; }
@@ -549,7 +584,7 @@
       .faq-search kbd { display: none; }
       .faq-search input { padding-inline-end: 18px; }
       .faq-topic-header h2 { font-size: 22px; }
-      .faq-question summary { min-height: 62px; font-size: 15px; }
+      .faq-question summary { min-height: 52px; font-size: 14px; }
     }
   </style>
 </head>
@@ -568,7 +603,7 @@
           <span class="visually-hidden">Выбрать язык</span>
           <select data-faq-language aria-label="Выбрать язык"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru" selected>Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
         </label>
-        <button class="icon-button" type="button" data-theme-toggle aria-label="Переключить светлую / тёмную тему">☀</button>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Переключить светлую / тёмную тему"><span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span></button>
         <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="false" aria-label="Темы">☰</button>
       </div>
     </div>
@@ -816,12 +851,23 @@
 
       function setTheme(theme, persist) {
         root.dataset.theme = theme;
-        themeButton.textContent = theme === 'dark' ? '☀' : '☾';
         if (persist) try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
       }
       setTheme(root.dataset.theme === 'light' ? 'light' : 'dark', false);
       themeButton.addEventListener('click', function () {
-        setTheme(root.dataset.theme === 'light' ? 'dark' : 'light', true);
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+        const incoming = themeButton.querySelector(next === 'light' ? '.icon-moon' : '.icon-sun');
+        const outgoing = themeButton.querySelector(next === 'light' ? '.icon-sun' : '.icon-moon');
+        [incoming, outgoing].forEach(function (el) {
+          el.classList.remove('icon-rise-in', 'icon-set-out');
+          void el.offsetWidth;
+        });
+        incoming.classList.add('icon-rise-in');
+        outgoing.classList.add('icon-set-out');
+      });
+      themeButton.addEventListener('animationend', function (e) {
+        e.target.classList.remove('icon-rise-in', 'icon-set-out');
       });
 
       languageSelect.addEventListener('change', function () {

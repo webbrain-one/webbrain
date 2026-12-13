@@ -503,6 +503,45 @@ test('content-script vision input (Firefox path) marks the element at the point 
 });
 
 for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]]) {
+  test(`${build}: click marks distinguish adjacent rows at DPR 2 and reject a replaced target`, async () => {
+    const browser = await browserType.launch();
+    try {
+      const page = await browser.newPage({ viewport: { width: 967, height: 745 }, deviceScaleFactor: 2 });
+      await page.setContent(`<style>body{margin:0}button,a{display:block;box-sizing:border-box;width:180px;height:32px}
+        #menu{position:absolute;top:293px;left:80px}</style>
+        <button aria-label="Collection actions" style="position:absolute;left:819px;top:89px;width:32px;height:28px">⋮</button>
+        <div id="menu"><a href="#doi">Generate DOI</a><button onclick="this.textContent='Added'">Add to collection</button></div>`);
+      const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
+      const { VisionSession } = await import(`../src/${build}/src/agent/vision-session.js`);
+      const { translateVisionClick } = await import(`../src/${build}/src/agent/vision-tools.js`);
+      const { visionDomProbeExpression } = await import(`../src/${build}/src/agent/vision-dom-probe.js`);
+      const agent = new Agent({});
+      agent._withIndicatorsHidden = (_tab, fn) => fn();
+      agent._visionPlatformDomProbe = (_tab, request) => page.evaluate(visionDomProbeExpression(request));
+      const session = new VisionSession({ coordinates: 'normalized' });
+      session.registerKeyframe({ imageWidth: 773, imageHeight: 596, cssWidth: 967, cssHeight: 745, devicePixelRatio: 2 });
+      agent._visionSessions = new Map([[1, session]]);
+      const frame = agent._visionImageMessage('screen', [{ dataUrl: 'data:image/png;base64,AA==' }], { kind: 'key', ids: ['f1'], epoch: 1 });
+      const [marked] = await agent._visionWithClickMarks(1, [frame], 'Add to collection', true);
+      const text = marked.content.at(-1).text;
+      assert.match(text, /f1:1 button "Collection actions"/);
+      assert.match(text, /f1:2 link "Generate DOI"/);
+      assert.match(text, /f1:3 button "Add to collection"/);
+      assert.deepEqual(translateVisionClick({ mark: 'f1:1' }, session).args, { x: 835, y: 103, coordinate_space: 'css' });
+      const mark = 'f1:3';
+      const click = translateVisionClick({ mark }, session);
+      assert.deepEqual(click.args, { x: 170, y: 341, coordinate_space: 'css' });
+      const check = () => agent._visionClickPreflight(1, { ...click.args, mark });
+      assert.equal((await check()).control.name, 'Add to collection');
+      await page.mouse.click(click.args.x, click.args.y);
+      assert.equal(await page.locator('#menu button').textContent(), 'Added');
+      assert.equal((await check()).refusal.visionCoordinateError, 'stale_mark');
+      assert.equal(session.forceKeyframe, true);
+    } finally {
+      await browser.close();
+    }
+  });
+
   test(`${build}: visible toolbar and page actions stay numbered among many links even without a label match`, async () => {
     const browser = await browserType.launch();
     try {

@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,10 @@
     <div class="meta">September 26, 2026 &middot; 6 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Spark X2.5 vs MiniCPM5: three compact browser-tool models tested</h1>
     <p class="lede">We ran <strong>Spark-X2.5-4B, MiniCPM5-2B, and Spark-X2.5-1.7B</strong> locally on an RTX 5090 using official Q4<em>K</em>M GGUF files. Spark-X2.5-4B leads the three on strict next-action matching with <strong>11/89</strong>. Spark-X2.5-1.7B leads the looser tool-family measure at <strong>37/89 (41.6%)</strong>.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/spark-x2-5" aria-label="Posts tagged Spark-X2.5">Spark-X2.5</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/minicpm5-2b" aria-label="Posts tagged MiniCPM5-2B">MiniCPM5-2B</a></li>
+    </ul>
 <h2 id="comparison-1-the-three-new-runs">Comparison 1: the three new runs</h2>
 <p>The suite has 100 first-turn prompts and 100 seeded scenarios. Eleven Dev scenarios are outside Compact mode, leaving <strong>89 scored scenarios</strong>. Strict means the reference tool name <strong>and arguments</strong> match. Loose adds name-only matches and terminal prose credited as the expected tool family. Structured-call coverage measures output format; none of these columns measures completed browser tasks.</p>
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Parameters</th><th>First-turn structured calls (/100)</th><th>Strict exact action (/89)</th><th>Loose tool-family match (/89)</th><th>Loose rate</th></tr></thead><tbody><tr><td><strong>Spark-X2.5-4B (new Q4)</strong></td><td>4B</td><td>96</td><td>11</td><td>30</td><td>33.7%</td></tr><tr><td><strong>MiniCPM5-2B (new Q4)</strong></td><td>2.52B</td><td>96</td><td>9</td><td>31</td><td>34.8%</td></tr><tr><td><strong>Spark-X2.5-1.7B (new Q4)</strong></td><td>1.7B</td><td>99</td><td>9</td><td>37</td><td>41.6%</td></tr></tbody></table></div>

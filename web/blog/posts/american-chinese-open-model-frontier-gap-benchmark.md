@@ -38,6 +38,11 @@ keywords:
   - Poolside Laguna XS
   - browser agent
   - tool calling
+tags:
+  - DeepSeek V4
+  - Tencent HY3
+  - GLM-5.2
+  - Kimi K3
 lede: >
   **Two gaps are narrowing at once.** American open-weight releases from Thinking Machines and Poolside are finally making the cheap, self-hostable model conversation less one-sided. At the frontier, Chinese labs are putting models such as Kimi K3 and GLM-5.2 much closer to the operational territory occupied by Claude, Gemini, Grok, and GPT. We tested thirteen OpenRouter routes on the same 100-case WebBrain browser-planner payload, then ranked them without treating Sonnet 5—or any other single model—as the judge. The result is encouraging, complicated, and much more useful than a one-number leaderboard: inexpensive Chinese text planners lead first-action consensus, Gemini 3.6 Flash is exceptionally clean, tiny-active Poolside Laguna XS is a real American value result, Kimi K3 nearly matches Sonnet 5's dispatch reliability, and Qwen 3.6 27B is still the model we would put in a single RTX 5090 workstation.
 ---

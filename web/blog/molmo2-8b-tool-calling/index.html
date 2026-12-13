@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,11 @@
     <div class="meta">June 12, 2026 &middot; 8 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Molmo2-8B is truly open. Our current serving path could not give it a fair browser-tool test.</h1>
     <p class="lede">We tried to run <code>molmo2-8b</code> through WebBrain's frozen 100-case first-tool-call benchmark and the 10-case prompt-injection scenario pair. The model deserves real credit for something most "open" model releases still avoid: Molmo2 is open source in the meaningful sense, with open weights, open data, and a published recipe from the Allen Institute for AI (Ai2). But we could not give it the same native-tool serving interface as Qwen and Sonnet through the current LM Studio path: OpenAI structured tools failed before inference with a prompt-template error. The only successful run used a text-call compatibility shim; under that unfair fallback path, Molmo produced <strong>2 parsed tool calls out of 100</strong>, with <strong>0 exact first-action matches</strong>.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/molmo2" aria-label="Posts tagged Molmo2">Molmo2</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/ai2" aria-label="Posts tagged Ai2">Ai2</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/lm-studio" aria-label="Posts tagged LM Studio"><img class="tag-pill-icon" src="/assets/providers/lmstudio.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">LM Studio</a></li>
+    </ul>
 <h2 id="why-molmo2-matters">Why Molmo2 matters</h2>
 <p>Molmo2 is worth taking seriously before we talk about the benchmark. It is Allen Institute for AI's multimodal LLM line, built around vision-language grounding rather than plain text chat.</p>
 <p>Ai2's <a href="https://arxiv.org/abs/2601.10611" target="_blank" rel="noopener">Molmo2 paper</a> frames the release around a gap in current VLMs: many strong "open" models publish weights, but not the data, recipe, or provenance needed for the community to actually improve the system. Molmo2 goes further. The release is built around open weights and data, plus a training recipe for image, multi-image, video, and grounding tasks. The paper also says the new datasets were collected without using closed VLMs.</p>

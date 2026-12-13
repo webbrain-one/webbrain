@@ -31,6 +31,11 @@ keywords:
   - WebBrain
   - Liquid Foundation Model
   - sparse mixture of experts
+tags:
+  - LFM 2.5
+  - LFM2.5-8B-A1B
+  - Liquid AI
+  - on-device LLM
 html: true
 lede: >
   We added Liquid AI’s **LFM 2.5-8B-A1B** — their just-released on-device sparse Mixture-of-Experts model — to our browser-agent tool-calling benchmark. Against Claude Sonnet 4.6 it beats both small Qwens (0.8B and 2B) and lands within reach of Gemma 4-E2B, despite activating only 1.5B parameters per token. The same run also surfaced a methodology bug that retroactively changes how we score every future benchmark: when the WebBrain tool schema drifts between runs, the “vs Sonnet” score becomes unfair. We fixed it by freezing the schema.

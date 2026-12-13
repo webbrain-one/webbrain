@@ -33,6 +33,10 @@ keywords:
   - headless browser
   - local LLM
   - Chrome extension
+tags:
+  - MCP
+  - Claude Code
+  - OpenCode
 html: true
 lede: >
   We built the WebBrain MCP server so that any MCP-capable coding agent — Claude Code, OpenCode, Codex, Cursor — can delegate browser tasks to the user's real, already-authenticated Chromium session. Instead of spinning up a headless browser that starts logged out of everything, the agent hands a goal to WebBrain running in the browser profile the user already uses, and the extension carries it out in the active tab. This post explains how it works, how it differs from other browser MCP approaches, and how to wire it up to your agent of choice.

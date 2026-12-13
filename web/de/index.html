@@ -803,6 +803,8 @@
       justify-content: center;
       cursor: pointer;
       color: var(--text-dim);
+      position: relative;
+      overflow: hidden;
       transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
     }
     .theme-toggle:hover {
@@ -815,13 +817,42 @@
       outline: 2px solid var(--accent2);
       outline-offset: 2px;
     }
-    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle svg {
+      width: 16px; height: 16px; display: block;
+      position: absolute; top: 50%; left: 50%;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
     /* Show the icon for the theme the button will switch TO: in dark mode
-       show the sun (click → light); in light mode show the moon. */
-    .theme-toggle .icon-sun { display: block; }
-    .theme-toggle .icon-moon { display: none; }
-    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
-    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+       the sun (click → light); in light mode the moon. On toggle the
+       outgoing icon sinks down and fades out while the incoming one rises
+       up into its place: the sun sets as the moon rises, and vice versa. */
+    .theme-toggle .icon-sun { transform: translate(-50%, -50%); opacity: 1; }
+    .theme-toggle .icon-moon { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { transform: translate(-50%, -50%); opacity: 1; }
+    /* Real rise and set, always left to right: the incoming icon rises from
+       bottom-left, over the top, into the center while the outgoing one
+       leaves center, over the top, and sets at bottom-right. */
+    .theme-toggle svg.icon-rise-in { animation: icon-rise-in 0.45s ease forwards; }
+    .theme-toggle svg.icon-set-out { animation: icon-set-out 0.45s ease forwards; }
+    @keyframes icon-rise-in {
+      0% { transform: translate(calc(-50% - 11px), calc(-50% + 12px)); opacity: 0; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% - 4px), calc(-50% - 9px)); }
+      100% { transform: translate(-50%, -50%); opacity: 1; }
+    }
+    @keyframes icon-set-out {
+      0% { transform: translate(-50%, -50%); opacity: 1; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% + 4px), calc(-50% - 9px)); }
+      100% { transform: translate(calc(-50% + 11px), calc(-50% + 12px)); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle svg { transition: none; }
+      .theme-toggle svg.icon-rise-in, .theme-toggle svg.icon-set-out { animation: none; }
+      .theme-toggle .icon-moon,
+      :root[data-theme="light"] .theme-toggle .icon-sun { transform: translate(-50%, -50%); }
+    }
 
     /* ================================================================
        HERO
@@ -2439,16 +2470,56 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 40px var(--shadow-card);
     }
-    .feature-icon {
-      width: 44px; height: 44px;
-      background: var(--accent-glow);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      margin-bottom: 16px;
+    /* Cave-wall plates: pigments on limestone in light theme, torchlit dark
+       stone with chalk/bone & glowing ochre pigments in dark theme. */
+    :root {
+      --cv-rock-bg: #1e1916;
+      --cv-red: #d45534;
+      --cv-ink: #e8d5b5;
+      --cv-ochre: #e2a442;
+      --cv-bone: #1f1915;
+      --cv-bison-fill: #c44a2a;
+      --cv-bison-leg-far: #6d2817;
+      --cv-bison-leg-near: #963820;
+      --cv-bison-shade: #4c1a0e;
+      --cv-bison-hi: #df6c37;
+      --cv-bison-outline: #1d110c;
     }
+    :root[data-theme="light"] {
+      --cv-rock-bg: #d9b783;
+      --cv-red: #8e3118;
+      --cv-ink: #2a1b14;
+      --cv-ochre: #c98a2c;
+      --cv-bone: #e8cf9c;
+      --cv-bison-fill: #8e3118;
+      --cv-bison-leg-far: #4a1c0f;
+      --cv-bison-leg-near: #6e2412;
+      --cv-bison-shade: #3a140b;
+      --cv-bison-hi: #b2471f;
+      --cv-bison-outline: #1d110c;
+    }
+    .feature-card { position: relative; overflow: hidden; }
+    .feature-plate {
+      position: relative;
+      height: 168px;
+      margin: -28px -28px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--cv-rock-bg);
+      overflow: hidden;
+    }
+    :root:not([data-theme="light"]) .feature-plate::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(85% 95% at 50% 42%, rgba(255,176,94,0.11), rgba(10,8,6,0.42) 85%);
+    }
+    .feature-plate svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .feature-plate .cv-rock-d { display: block; }
+    .feature-plate .cv-rock-l { display: none; }
+    :root[data-theme="light"] .feature-plate .cv-rock-d { display: none; }
+    :root[data-theme="light"] .feature-plate .cv-rock-l { display: block; }
+    .cave-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
     .feature-card h3 {
       font-size: 17px;
       font-weight: 600;
@@ -4769,7 +4840,7 @@
         </g>
       </defs>
       <symbol id="sp-shot-page" viewBox="0 0 360 900">
-        <text x="22" y="39" direction="ltr" fill="var(--text)" font-size="17" font-weight="700">Bodrum</text>
+        <text x="22" y="39" direction="ltr" fill="var(--text)" font-size="17" font-weight="700">Göbekli Tepe</text>
         <rect x="22" y="53" width="114" height="7" rx="3.5" fill="var(--tint-medium)"/>
         <g fill="var(--tint-soft-2)" stroke="var(--border)">
           <rect x="22" y="82" width="316" height="142" rx="9"/>
@@ -5027,7 +5098,7 @@
               </div>
             </div>
             <div class="pv-meta">
-              <div class="pv-caption">Sonnenuntergang-Timelapse über Bodrum</div>
+              <div class="pv-caption">Sonnenuntergang-Timelapse über Göbekli Tepe</div>
               <div class="pv-username">@nomad</div>
             </div>
           </div>
@@ -5049,7 +5120,7 @@
               <div class="sp-msg assistant">
                 <div class="step"><span class="check">&#10003;</span> Video-Stream wird lokalisiert</div>
                 <div class="step"><span class="check">&#10003;</span> MP4 wird abgerufen</div>
-                <div style="margin-top:6px;">Gespeichert in <strong>Downloads/nomad-bodrum.mp4</strong></div>
+                <div style="margin-top:6px;">Gespeichert in <strong>Downloads/nomad-gobekli-tepe.mp4</strong></div>
                 <div style="margin-top:4px; font-size:11px; color: var(--text-dim);">1080p · 24s · 4,2 MB</div>
               </div>
             </div>
@@ -5063,7 +5134,7 @@
               </span>
               <span class="download-complete-copy">
                 <strong>Download abgeschlossen</strong>
-                <span>nomad-bodrum.mp4 · 4.2 MB</span>
+                <span>nomad-gobekli-tepe.mp4 · 4.2 MB</span>
               </span>
             </div>
             <div class="sp-input" aria-hidden="true">
@@ -5225,7 +5296,7 @@
       <div class="browser-mockup scene-capture scene-screenshot" data-scene="6" aria-hidden="true" inert>
         <div class="browser-bar">
           <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url" dir="ltr">https://atlas.example.com/bodrum</div>
+          <div class="browser-url" dir="ltr">https://atlas.example.com/gobekli-tepe</div>
         </div>
         <div class="browser-body">
           <div class="browser-page shot-viewport" aria-hidden="true">
@@ -5514,53 +5585,90 @@
   </header>
 
   <div class="features-grid" id="features-grid">
+    <svg class="cave-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+      <filter id="cv-rock" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="5" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="2.4" diffuseConstant="1.05" lighting-color="#e2bd83"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting></filter>
+      <filter id="cv-rock-dark" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="5" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="2.8" diffuseConstant="1.15" lighting-color="#403329"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter>
+      <filter id="cv-pig" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="11" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.8" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
+      <filter id="cv-spray" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -3.6" result="gm"/><feComposite in="b" in2="gm" operator="in"/></filter>
+      <filter id="cv-soft"><feGaussianBlur stdDeviation="9"/></filter>
+      <g id="cv-hs" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-26 -6C-29 12 -25 32 -17 50L-14 72L16 72L19 50C27 34 31 14 28 -8Z" stroke-width="4"/>
+        <g fill="none"><path d="M-19 -6C-22 -26 -25 -44 -27 -62" stroke-width="12"/><path d="M-5 -10C-5 -34 -4 -58 -3 -78" stroke-width="13"/><path d="M10 -10C12 -30 15 -50 18 -68" stroke-width="12"/><path d="M23 -2C28 -16 33 -30 38 -44" stroke-width="10"/><path d="M-26 24C-40 22 -52 10 -58 -12" stroke-width="14"/></g>
+      </g>
+      <mask id="cv-hm" maskUnits="userSpaceOnUse" x="-110" y="-130" width="220" height="260"><rect x="-110" y="-130" width="220" height="260" fill="#fff"/><use href="#cv-hs"/></mask>
+      <path id="cv-bison-body" d="M26 118C24 104 34 90 50 82C60 76 66 60 84 40C100 20 128 6 156 12C176 16 188 34 206 46C226 58 250 62 262 70C272 78 268 94 262 104C256 114 246 118 232 118C208 120 186 120 160 120C136 120 116 128 102 134C88 146 66 146 54 140C42 136 30 130 26 118Z"/>
+      <clipPath id="cv-bc"><use href="#cv-bison-body"/></clipPath>
+      <g id="cv-bison">
+        <path d="M110 124C112 140 112 156 114 168L125 168C124 152 126 138 128 124Z" fill="var(--cv-bison-leg-far)"/>
+        <path d="M246 112C250 134 252 152 252 166L263 166C264 150 266 130 266 108Z" fill="var(--cv-bison-leg-far)"/>
+        <use href="#cv-bison-body" fill="var(--cv-bison-fill)"/>
+        <g clip-path="url(#cv-bc)"><path filter="url(#cv-soft)" d="M10 20H130C160 40 168 90 150 150H10Z" fill="var(--cv-bison-shade)" opacity=".8"/><path filter="url(#cv-soft)" d="M160 10C210 40 240 60 290 62V100C240 100 200 90 170 70Z" fill="var(--cv-bison-hi)" opacity=".5"/></g>
+        <use href="#cv-bison-body" fill="none" stroke="#1d110c" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M92 126C94 142 92 156 90 168L101 168C104 152 108 140 112 128Z" fill="#6e2412" stroke="#1d110c" stroke-width="2.5"/>
+        <path d="M226 112C226 134 220 152 218 168L230 168C236 152 244 134 250 112Z" fill="#6e2412" stroke="#1d110c" stroke-width="2.5"/>
+        <g fill="none" stroke="#1d110c" stroke-linecap="round"><path d="M52 80C42 66 46 52 60 52" stroke-width="6"/><path d="M268 84C284 92 288 112 280 132" stroke-width="4"/><path d="M280 132l-5 10M280 132l2 11M280 132l8 8" stroke-width="3"/><path d="M70 136C78 146 90 148 98 140M64 130C70 136 78 138 86 134" stroke-width="2.5"/></g>
+        <g fill="none" stroke="#e8cf9c" stroke-width="1.8" stroke-linecap="round" opacity=".7"><path d="M92 52C104 64 104 80 98 94M110 38C124 52 126 74 118 92M132 28C146 44 148 68 140 88"/></g>
+        <circle cx="55" cy="92" r="3.2" fill="#e8cf9c"/>
+      </g>
+      <path id="cv-horse-body" d="M52 84C70 68 110 68 140 72C160 74 178 70 192 56C204 44 214 32 226 26L232 16L237 30C248 36 262 50 274 66C280 72 278 80 270 82C262 84 254 78 248 70C238 80 230 92 224 104C220 114 214 124 206 130C180 142 120 142 92 128C70 124 52 112 48 96C46 90 48 86 52 84Z"/>
+      <g id="cv-horse">
+        <path d="M170 134L158 184L169 187L186 138Z" fill="currentColor"/>
+        <path d="M92 120C84 140 94 154 90 188L101 188C108 152 106 136 112 122Z" fill="currentColor"/>
+        <use href="#cv-horse-body" fill="currentColor"/>
+        <path d="M186 130L181 190L192 190L204 130Z" fill="currentColor"/>
+        <path d="M60 110C54 136 70 150 63 190L75 190C84 150 84 136 92 120Z" fill="currentColor"/>
+        <g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M50 88C32 96 28 122 36 148" stroke-width="6"/><path d="M36 148l-5 9M36 148l3 10M36 148l8 7" stroke-width="3"/><path d="M198 52L192 38M206 44L202 28M214 36L214 20M221 30L224 14" stroke-width="4"/></g>
+        <g fill="none" stroke="#e8cf9c" stroke-width="1.8" stroke-linecap="round" opacity=".6"><path d="M110 82C124 92 128 110 122 128M140 84C154 94 156 112 150 130"/></g>
+        <circle cx="251" cy="48" r="2.8" fill="#e8cf9c"/>
+      </g>
+    </defs></svg>
     <!-- 6 core cards shown first -->
     <div class="feature-card">
-      <div class="feature-icon">📖</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round"><g fill="var(--cv-red)"><circle cx="58" cy="54" r="4.5"/><circle cx="80" cy="54" r="4.5"/><circle cx="102" cy="54" r="4.5"/><circle cx="124" cy="54" r="4.5"/><circle cx="146" cy="54" r="4.5"/><circle cx="168" cy="54" r="4.5"/><circle cx="58" cy="76" r="4.5"/><circle cx="80" cy="76" r="4.5"/><circle cx="102" cy="76" r="4.5"/><circle cx="124" cy="76" r="4.5"/><circle cx="146" cy="76" r="4.5"/><circle cx="168" cy="76" r="4.5"/><circle cx="58" cy="98" r="4.5"/><circle cx="80" cy="98" r="4.5"/><circle cx="102" cy="98" r="4.5"/><circle cx="124" cy="98" r="4.5"/><circle cx="146" cy="98" r="4.5"/><circle cx="168" cy="98" r="4.5"/></g><g stroke="var(--cv-red)" stroke-width="7"><path d="M258 46V122M276 46V122M294 46V122M312 46V122"/></g><g stroke="var(--cv-ink)" stroke-width="6" fill="none"><path d="M54 160H152M152 148V172M152 148q18 12 0 24"/><path d="M232 142H340V182H232zM268 142V182M304 142V182M232 162H340" stroke-width="4"/></g></g></svg></div>
       <h3>Seitenverständnis</h3>
       <p>Liest und versteht jede Webseite — Artikel, Dokumentation, Dashboards, Formulare. Stellen Sie Fragen und erhalten Sie sofortige Antworten basierend auf dem Inhalt der aktuellen Seite.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">🤖</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g transform="translate(112 112) rotate(-10) scale(1.0) "><g filter="url(#cv-spray)" mask="url(#cv-hm)"><ellipse cx="-6" cy="-6" rx="80" ry="94" fill="var(--cv-red)"/></g></g><g transform="translate(206 102) rotate(6) scale(1.0) scale(-1 1) "><g filter="url(#cv-spray)" mask="url(#cv-hm)"><ellipse cx="-6" cy="-6" rx="80" ry="94" fill="var(--cv-ink)"/></g></g><g transform="translate(296 122) rotate(16) scale(0.86) "><g filter="url(#cv-spray)" mask="url(#cv-hm)"><ellipse cx="-6" cy="-6" rx="80" ry="94" fill="var(--cv-ochre)"/></g></g></svg></div>
       <h3>Vollständiger Browser Agent</h3>
       <p>Klicken, tippen, scrollen, navigieren und mit Seiten interagieren an Ihrer Stelle. Automatisieren Sie wiederkehrende Aufgaben mit natürlichsprachlichen Anweisungen.</p>
       <p class="feature-note">Fragt vor folgenreichen Aktionen nach; standardmäßig ist der schreibgeschützte Fragen-Modus aktiv.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">📊</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round" stroke-linejoin="round"><g fill="var(--cv-red)"><circle cx="54" cy="52" r="4.5"/><circle cx="80" cy="52" r="4.5"/><circle cx="106" cy="52" r="4.5"/><circle cx="132" cy="52" r="4.5"/><circle cx="158" cy="52" r="4.5"/><circle cx="54" cy="80" r="4.5"/><circle cx="80" cy="80" r="4.5"/><circle cx="106" cy="80" r="4.5"/><circle cx="132" cy="80" r="4.5"/><circle cx="158" cy="80" r="4.5"/><circle cx="54" cy="108" r="4.5"/><circle cx="80" cy="108" r="4.5"/><circle cx="106" cy="108" r="4.5"/><circle cx="132" cy="108" r="4.5"/><circle cx="158" cy="108" r="4.5"/><circle cx="54" cy="136" r="4.5"/><circle cx="80" cy="136" r="4.5"/><circle cx="106" cy="136" r="4.5"/><circle cx="132" cy="136" r="4.5"/><circle cx="158" cy="136" r="4.5"/></g><g stroke="var(--cv-ink)" stroke-width="6" fill="none"><path d="M40 108H318"/><path d="M296 90L322 108L296 126"/></g><g stroke="var(--cv-red)" stroke-width="6" fill="none"><path d="M340 52V84M350 52V84M360 52V84M370 52V84M334 78L376 58"/><path d="M340 120V152M350 120V152M360 120V152M370 120V152M334 146L376 126"/></g></g></svg></div>
       <h3>Datenextraktion</h3>
       <p>Extrahieren Sie strukturierte Daten von jeder Seite — Tabellen, Listen, Links, Formulare. Exportieren Sie Produktkataloge, Suchergebnisse oder beliebige Seiteninhalte. Funktioniert mit PDFs.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">💰</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)"><use href="#cv-bison" transform="translate(54 14)"/></g></svg></div>
       <h3>Token-bewusst</h3>
       <p>Screenshots werden vor dem Verlassen Ihres Geräts verkleinert und iterativ JPEG-komprimiert, um Bildtoken klein zu halten. Intelligentes Kontext-Kürzen und Tool-Ausgabelimits machen Cloud-Rechnungen vorhersehbar — keine Überraschungen bei langen Sitzungen.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">⚡</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)"><use href="#cv-horse" transform="translate(14 62) scale(.68)" color="var(--cv-ochre)" opacity=".92"/><use href="#cv-horse" transform="translate(104 34) scale(.68)" color="var(--cv-red)" opacity=".9"/><use href="#cv-horse" transform="translate(196 58) scale(.68)" color="var(--cv-ink)" opacity=".95"/></g></svg></div>
       <h3>Intelligenter Kontext</h3>
       <p>Automatisches Kontextmanagement verhindert Token-Überlauf. Intelligentes Kürzen der Gesprächshistorie und Begrenzung der Tool-Ausgabe für reibungslose, unterbrechungsfreie Sitzungen.</p>
     </div>
     <div class="feature-card">
-      <div class="feature-icon">👁️</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round" transform="translate(200 108) scale(.86) translate(-200 -94)"><g stroke="var(--cv-red)" stroke-width="6"><path d="M200 36L90 22"/><path d="M200 36L130 10"/><path d="M200 36L170 4"/><path d="M200 36L230 4"/><path d="M200 36L270 10"/><path d="M200 36L310 22"/></g><path d="M92 108C140 52 260 52 308 108C260 164 140 164 92 108Z" fill="var(--cv-red)" stroke="var(--cv-ink)" stroke-width="7" stroke-linejoin="round"/><circle cx="200" cy="108" r="32" fill="var(--cv-ink)"/><circle cx="188" cy="98" r="8" fill="var(--cv-bone)"/><g fill="var(--cv-ink)"><circle cx="60" cy="150" r="4"/><circle cx="80" cy="166" r="4"/><circle cx="104" cy="176" r="4"/><circle cx="296" cy="176" r="4"/><circle cx="320" cy="166" r="4"/><circle cx="340" cy="150" r="4"/></g></g></svg></div>
       <h3>Dediziertes Vision-Modell</h3>
       <p>Koppeln Sie ein schnelles reines Textmodell für die Planung mit einem separaten visionfähigen Modell zum Lesen von Screenshots. Günstiger und schneller als ein einziges großes multimodales Modell für alles.</p>
     </div>
 
     <!-- Extra cards behind "show more" -->
     <div class="feature-card" data-extra>
-      <div class="feature-icon">🍪</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round" stroke-linejoin="round"><path d="M132 46C166 42 192 64 190 100C188 134 166 158 132 156C98 154 78 130 78 98C78 68 98 50 132 46Z" fill="var(--cv-ochre)" opacity=".9"/><path d="M132 46C166 42 192 64 190 100C188 134 166 158 132 156C98 154 78 130 78 98C78 68 98 50 132 46Z" fill="none" stroke="var(--cv-ink)" stroke-width="5"/><g fill="var(--cv-ink)"><circle cx="114" cy="78" r="5"/><circle cx="148" cy="72" r="4.5"/><circle cx="162" cy="108" r="5"/><circle cx="122" cy="116" r="5.5"/><circle cx="100" cy="100" r="4"/><circle cx="144" cy="136" r="4.5"/></g><path d="M84 150C118 118 152 84 184 54" stroke="var(--cv-red)" stroke-width="11"/><path d="M242 162V96C242 62 268 46 296 46C324 46 346 64 346 96V162" fill="none" stroke="var(--cv-ink)" stroke-width="7"/><path d="M262 162V100C262 78 278 66 295 66C312 66 326 78 326 100V162" fill="var(--cv-red)" opacity=".28"/><g stroke="var(--cv-red)" stroke-width="6"><path d="M254 96H334"/><path d="M254 122H334"/><path d="M254 148H334"/></g><g fill="var(--cv-red)"><circle cx="54" cy="64" r="3.5"/><circle cx="62" cy="134" r="3.5"/><circle cx="364" cy="74" r="3.5"/><circle cx="368" cy="138" r="3.5"/></g></g></svg></div>
       <h3>Cookie- &amp; Paywall-Bewusst</h3>
       <p>Entfernt Einwilligungsbanner (OneTrust, Cookiebot, Didomi, Quantcast) bevor die Seite analysiert wird. Erkennt Paywalls und sagt Ihnen ehrlich Bescheid, anstatt Artikelinhalte zu erfinden oder sie zu umgehen.</p>
     </div>
     <div class="feature-card" data-extra>
-      <div class="feature-icon">👤</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round" stroke-linejoin="round"><g fill="var(--cv-ochre)" opacity=".92"><circle cx="118" cy="54" r="11"/><path d="M108 68C118 66 130 70 128 84C126 100 120 112 114 124L98 118C104 102 104 86 108 68Z"/><path d="M124 76L154 62M106 78L80 96M118 120L138 164M104 120L82 158" fill="none" stroke="var(--cv-ochre)" stroke-width="8"/></g><g fill="var(--cv-ink)"><circle cx="196" cy="48" r="12"/><path d="M184 62C198 60 212 66 210 84C208 102 200 116 192 128L176 122C182 104 180 82 184 62Z"/><path d="M206 74L236 82M184 74L158 64M196 124L214 168M182 124L162 166" fill="none" stroke="var(--cv-ink)" stroke-width="8.5"/></g><rect x="260" y="54" width="90" height="96" rx="6" fill="none" stroke="var(--cv-red)" stroke-width="6"/><g stroke="var(--cv-red)" stroke-width="6"><path d="M276 78H332"/><path d="M276 102H320"/><path d="M276 126H306"/></g><g fill="var(--cv-ochre)"><circle cx="246" cy="78" r="4"/><circle cx="246" cy="102" r="4"/><circle cx="246" cy="126" r="4"/></g></g></svg></div>
       <h3>Profil-Autoausfüllung</h3>
       <p>Optionale Profilangaben wie Name oder geschäftliche E-Mail helfen beim Ausfüllen von Formularen.</p>
       <p class="feature-note">Standardmäßig deaktiviert. Ist die Funktion aktiv, wird der Profiltext unverschlüsselt im Browser gespeichert und als Kontext an den ausgewählten Modellanbieter übermittelt, auch an den gehosteten WebBrain Compass, wenn dieser ausgewählt ist. Keine echten oder wiederverwendeten Passwörter oder andere Geheimnisse eingeben.</p>
     </div>
     <div class="feature-card" data-extra>
-      <div class="feature-icon">🧩</div>
+      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--cv-ochre)" stroke-width="5" opacity=".75"><path d="M40 156L62 132L84 156L106 132"/><path d="M294 68L316 44L338 68L360 44"/></g><path d="M200 100C200 84 218 80 226 92C236 108 220 130 198 128C170 126 156 96 168 72C182 46 222 40 246 62C272 86 266 136 232 154C194 174 142 156 128 112" stroke="var(--cv-ink)" stroke-width="7"/><path d="M62 100H194" stroke="var(--cv-red)" stroke-width="7"/><path d="M178 86L196 100L178 114" stroke="var(--cv-red)" stroke-width="6"/><circle cx="200" cy="100" r="8" fill="var(--cv-red)"/><g fill="var(--cv-ink)" stroke="none"><circle cx="298" cy="112" r="4"/><circle cx="316" cy="112" r="4"/><circle cx="334" cy="112" r="4"/><circle cx="307" cy="134" r="4"/><circle cx="325" cy="134" r="4"/><circle cx="343" cy="134" r="4"/></g></g></svg></div>
       <h3>Optionaler CAPTCHA-Solver</h3>
       <p>Aktivieren Sie optionale CAPTCHA-Anbieter mit eigenen API-Schlüsseln und einer nach Gewicht geordneten Ausweichreihenfolge. hCaptcha nutzt NopeCHA oder NoneCap; die Unterstützung anderer Typen hängt vom Anbieter ab. <a href="/docs/captcha/" style="color:var(--accent);text-decoration:none;">Unterstützte Typen und Einrichtung ansehen</a>.</p>
       <p class="feature-note">Standardmäßig aus. Eigener Schlüssel — es wird kein CAPTCHA-Dienst kontaktiert, sofern Sie es nicht aktivieren.</p>
@@ -6511,6 +6619,22 @@
     btn.addEventListener('click', function () {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       setTheme(next, true);
+      // Rise and set along the arc, always left to right: the incoming icon
+      // rises from bottom-left into the center, the outgoing one sets to
+      // bottom-right. Remove then re-add the classes (with a reflow) so a
+      // click mid-animation restarts the arc.
+      const incoming = btn.querySelector(next === 'light' ? '.icon-moon' : '.icon-sun');
+      const outgoing = btn.querySelector(next === 'light' ? '.icon-sun' : '.icon-moon');
+      [incoming, outgoing].forEach(function (el) {
+        el.classList.remove('icon-rise-in', 'icon-set-out');
+        void el.offsetWidth;
+      });
+      incoming.classList.add('icon-rise-in');
+      outgoing.classList.add('icon-set-out');
+    });
+
+    btn.addEventListener('animationend', function (e) {
+      e.target.classList.remove('icon-rise-in', 'icon-set-out');
     });
 
     // Track OS theme changes — but only honor them when the user hasn't

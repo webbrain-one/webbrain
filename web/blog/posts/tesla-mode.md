@@ -28,6 +28,10 @@ keywords:
   - screenshots
   - accessibility tree
   - vision language model
+tags:
+  - Tesla mode
+  - vision mode
+  - computer use
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

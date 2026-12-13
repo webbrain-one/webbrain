@@ -29,6 +29,11 @@ keywords:
   - browser agent
   - planner benchmark
   - tool calling
+tags:
+  - Agents-A1
+  - InternScience
+  - Qwen 3.6
+  - Ornith
 lede: >
   InternScience's **Agents-A1** model card makes the strongest kind of local-agent claim: a 35B-class MoE model that competes with much larger frontier systems and beats comparable Qwen 3.6 35B-A3B rows on several agentic benchmarks. We loaded `cyankiwi/Agents-A1-AWQ-INT4` behind vLLM as `agents-a1` and ran WebBrain's frozen 100-case browser-agent planner benchmark. The answer is interesting: yes, the agentic claim partially transfers, but not as a clean sweep.
 ---

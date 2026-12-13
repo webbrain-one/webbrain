@@ -33,6 +33,11 @@ keywords:
   - browser agent
   - planner benchmark
   - tool calling
+tags:
+  - Poolside
+  - Laguna M.1
+  - Laguna S 2.1
+  - Tencent Hy3
 lede: >
   **Poolside Laguna M.1** is the obvious size test for our Laguna S result. At 225B total parameters and 23B active per token, it is roughly 1.9 times larger in total and 2.7 times larger in active parameters than Laguna S 2.1. Poolside's published coding-agent scores are strong, and M.1 is now an Apache 2.0 open-weight release. We ran the same frozen 100-case WebBrain planner benchmark twice. The larger model does fix S's biggest operational weakness: both M.1 runs produced 92 valid tool calls and only eight no-tool outputs. Quality improved more modestly. The default run reached 71% Sonnet alignment and an explicit high-reasoning request reached 73%—enough to tie Tencent Hy3's headline score, but not enough to beat Hy3 on tool-required cases, MiniMax M3 overall, or our strongest 27–31B local rows.
 ---

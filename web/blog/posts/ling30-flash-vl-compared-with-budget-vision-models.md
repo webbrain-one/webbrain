@@ -20,6 +20,11 @@ keywords:
   - OpenRouter
   - screenshot benchmark
   - browser agent
+tags:
+  - Ling 3.0 Flash VL
+  - inclusionAI
+  - Qwen3-VL
+  - Qwen 3.5-35B-A3B
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

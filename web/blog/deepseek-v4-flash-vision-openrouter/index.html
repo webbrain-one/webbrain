@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,11 @@
     <div class="meta">August 27, 2026 &middot; 9 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>DeepSeek V4 Flash Vision Exp tested: a great planner with experimental eyes</h1>
     <p class="lede"><strong>DeepSeek&#39;s experimental multimodal route is a better browser planner than its name suggests—and a weaker vision model than the name might imply.</strong> We sent <code>deepseek/deepseek-v4-flash-vision-exp</code> through WebBrain&#39;s 100-case Chrome planning corpus and 100 production-prompt screenshots on OpenRouter. All 200 requests completed. DeepSeek produced more canonical first actions than Qwen3.8 Flash or GLM-5.3 Flash, matched Qwen&#39;s excellent planner latency, and delivered the best p95. On screenshots it was the fastest of the three, yet strict quality fell to <strong>68/100</strong>, eleven passes behind Qwen. This is a strong agentic text model with useful experimental eyes—not yet the best all-purpose multimodal default.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/deepseek-v4-flash-vision-exp" aria-label="Posts tagged DeepSeek V4 Flash Vision Exp"><img class="tag-pill-icon" src="/assets/providers/deepseek.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">DeepSeek V4 Flash Vision Exp</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/deepseek-v4-flash-0731" aria-label="Posts tagged DeepSeek V4 Flash 0731"><img class="tag-pill-icon" src="/assets/providers/deepseek.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">DeepSeek V4 Flash 0731</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/ai-api-pricing" aria-label="Posts tagged AI API pricing">AI API pricing</a></li>
+    </ul>
 <h2 id="the-short-verdict">The short verdict</h2>
 <p>DeepSeek V4 Flash Vision Exp splits cleanly into two personalities:</p>
 <div class="table-wrap"><table><thead><tr><th>Role</th><th>DeepSeek result</th><th>Position among the three Flash models</th></tr></thead><tbody><tr><td>Text planning</td><td><strong>45</strong> ideal-name-or-terminal outcomes; <strong>16</strong> exact ideals</td><td><strong>Best routing conformity</strong></td></tr><tr><td>Planner latency</td><td>2.60s median; <strong>8.55s p95</strong></td><td>Essentially tied with Qwen at the median; best tail latency</td></tr><tr><td>Browser vision</td><td>68 strict passes; 89.5% mean rubric</td><td>Third, behind Qwen&#39;s 79 and GLM&#39;s 76</td></tr><tr><td>Vision latency</td><td><strong>5.13s median; 7.60s p95</strong></td><td><strong>Fastest</strong></td></tr><tr><td>Observed cost</td><td>$0.0942 for all 200 calls</td><td>Slightly below Qwen in our run; above promotional GLM</td></tr></tbody></table></div>

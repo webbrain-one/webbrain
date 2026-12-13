@@ -30,6 +30,10 @@ keywords:
   - tool calling
   - AI API pricing
   - WebBrain
+tags:
+  - DeepSeek V4 Flash Vision Exp
+  - DeepSeek V4 Flash 0731
+  - AI API pricing
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

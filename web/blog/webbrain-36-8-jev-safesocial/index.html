@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">September 20, 2026 &middot; 8 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Jev and SafeSocial arrive in WebBrain 36.8.0</h1>
     <p class="lede">WebBrain 36.8.0 ships two optional features that both use a small model to keep a larger system focused: <strong>Jev</strong> helps choose a browser operation, while <strong>SafeSocial</strong> classifies Instagram images on your device. They sound like variations on the same idea. In practice, they taught us a useful lesson: a small model can be excellent when the question is narrow, but adding one to a general browser loop does not automatically make the loop faster.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/webbrain-36-8-0" aria-label="Posts tagged WebBrain 36.8.0">WebBrain 36.8.0</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/jev" aria-label="Posts tagged Jev">Jev</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/safesocial" aria-label="Posts tagged SafeSocial">SafeSocial</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/hugging-face" aria-label="Posts tagged Hugging Face">Hugging Face</a></li>
+    </ul>
 <h2 id="two-small-models-two-very-different-jobs">Two small models, two very different jobs</h2>
 <p>The headline for 36.8.0 is easy to summarize: <strong>Jev and SafeSocial are now available in WebBrain.</strong> The more interesting story is that they solve almost opposite problems.</p>
 <p>Jev sits beside the main browser agent. It looks at a bounded, structured view of the page and can classify the next supported operation: click, fill, select, check, scroll, wait, or a possible completion. The larger model remains available for reasoning, visual input, unsupported controls, text generation, and verification. In other words, Jev is not a replacement brain. It is a fast decision layer around one.</p>

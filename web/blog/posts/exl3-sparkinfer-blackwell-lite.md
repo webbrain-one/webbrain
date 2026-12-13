@@ -35,6 +35,10 @@ keywords:
   - local LLM
   - MoE
   - tensor parallel
+tags:
+  - EXL3
+  - SparkInfer
+  - ExLlamaV3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 html: true

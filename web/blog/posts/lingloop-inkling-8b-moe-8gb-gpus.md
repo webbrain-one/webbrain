@@ -32,6 +32,10 @@ keywords:
   - 8 GB GPU
   - local LLM
   - Bonsai
+tags:
+  - LingLoop
+  - Inkling
+  - Bonsai
 html: true
 lede: >
   We took [`inclusionAI/Ling-3.0-tiny`](https://huggingface.co/inclusionAI/Ling-3.0-tiny), made its 16 core layers run twice the way [Inkling 2 Mini](/blog/thinking-machines-inkling-openrouter-planner-benchmark) loops its middle layers, and trained a **12.63M-parameter adapter** with the base weights frozen. The result is [WebBrain-LingLoop-8B-A1.3B](https://huggingface.co/webbrain-one/WebBrain-LingLoop-8B-A1.3B): roughly 8B parameters total, 1.3B active per token, about 5.3 GB quantized, and **59.38% on our sampled BFCL tool-calling average in a matched quantized run** — ahead of the 5.99 GB ternary Bonsai 2.5 27B at 57.50%. We posted the full details to [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/comments/1ybm0lc/lingloop_an_inklinginspired_8b_moe_for_8_gb_gpus/).

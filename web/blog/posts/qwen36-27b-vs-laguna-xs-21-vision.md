@@ -32,6 +32,11 @@ keywords:
   - mixture of experts
   - open-weight AI
   - browser agent
+tags:
+  - Qwen 3.6 27B
+  - Laguna XS 2.1
+  - Laguna XS 2.1 Vision
+  - Poolside
 lede: >
   **Until now, Qwen 3.6 27B was the easy answer.** It is dense, natively multimodal, realistically quantizable for an RTX 5090, and already served successfully in our local planner test. Laguna XS 2.1 was faster and cheaper in our newer hosted comparison, but the upstream model was text-only. The new [Laguna XS 2.1 Vision NVFP4](https://huggingface.co/webbrain-one/Laguna-XS-2.1-Vision-NVFP4) changes the shape of that decision: Laguna is now a real local multimodal contender, although its vision package is still experimental and not yet a drop-in serving release.
 ---

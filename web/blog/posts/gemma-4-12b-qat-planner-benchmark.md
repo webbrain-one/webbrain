@@ -29,6 +29,10 @@ keywords:
   - browser agent
   - tool calling
   - Qwen 3.5 9B
+tags:
+  - Gemma 4
+  - QAT
+  - Qwen 3.5 9B
 lede: >
   We ran **google/gemma-4-12B-it-qat-w4a16-ct** through WebBrain's frozen first-tool-call planner harness on the currently running local vLLM server at port 8000. The result is a useful middle tier: much faster than the older Gemma 4 12B Coder Fable5 Composer 2.5 run and stronger on routing, but still a small step behind Qwen 3.5 9B on strict first-action quality.
 ---

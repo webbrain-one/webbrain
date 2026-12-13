@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">December 13, 2026 &middot; 7 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Your Compass plan can now run a coding agent</h1>
     <p class="lede">A Compass subscription has meant one thing so far: an assistant inside your browser. The new Companion changes that. On a paid plan it can now serve Compass to programs on your computer as an ordinary OpenAI-compatible model, which means the plan you pay for can also be the model behind a coding agent. Same allowance, same plan, a second job.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/webbrain-compass" aria-label="Posts tagged WebBrain Compass"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebBrain Compass</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/webbrain-companion" aria-label="Posts tagged WebBrain Companion"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebBrain Companion</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/deepseek-harness" aria-label="Posts tagged DeepSeek Harness"><img class="tag-pill-icon" src="/assets/providers/deepseek.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">DeepSeek Harness</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/mcp" aria-label="Posts tagged MCP">MCP</a></li>
+    </ul>
 <p>That is the headline, and it is worth saying plainly because it changes what the subscription is for. Compass used to be bounded by the tab: useful while you browsed, idle the rest of the day. Serving it on loopback makes it the model for whatever you run locally — and the obvious thing to run locally is a coding agent.</p>
 <h2 id="what-actually-changed">What actually changed</h2>
 <p>WebBrain Companion has always been a tray app that puts your subscriptions on a local address. Since this release it can do the same for Compass itself: open the panel on a paid plan, turn on <strong>Serve WebBrain Compass to apps on this computer</strong>, and <code>compass</code> and <code>compass-max</code> appear at <code>http://127.0.0.1:8327/v1</code> next to everything else. The switch is off by default, it listens on loopback only, network access has to stay off, and the service refuses free plans for this traffic, so it is a paid-plan feature rather than a setting anyone can flip.</p>

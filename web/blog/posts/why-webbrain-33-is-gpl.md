@@ -28,6 +28,10 @@ keywords:
   - libzim
   - Wikipedia offline
   - Apocalypse Mode
+tags:
+  - GPL
+  - Xapian
+  - Wikipedia offline
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">October 14, 2026 &middot; 9 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>HY4, MiMo V2.6, and Liquid LFM2.5: 600 browser-agent tests</h1>
     <p class="lede"><strong>MiMo-V2.6-Flash is the clearest budget result in this new batch:</strong> 81 strict screenshot passes, a <strong>1.20s planner median</strong>, and a <strong>$0.0110 bill for 100 planner requests</strong>. We tested it alongside Tencent HY4 Preview, MiMo-V2.6-Pro, and Liquid LFM2.5-24B-A2B: <strong>400 new first-action planner cases and 200 new screenshots</strong>, all completed without an API error or retry. Their different strengths make more sense when planning, vision, serving latency, and cost stay in separate columns.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/tencent-hy4-preview" aria-label="Posts tagged Tencent HY4 Preview">Tencent HY4 Preview</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/mimo-v2-6-pro" aria-label="Posts tagged MiMo V2.6 Pro"><img class="tag-pill-icon" src="/assets/providers/xiaomi.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">MiMo V2.6 Pro</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/mimo-v2-6-flash" aria-label="Posts tagged MiMo V2.6 Flash"><img class="tag-pill-icon" src="/assets/providers/xiaomi.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">MiMo V2.6 Flash</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/liquid-lfm2-5-24b-a2b" aria-label="Posts tagged Liquid LFM2.5-24B-A2B">Liquid LFM2.5-24B-A2B</a></li>
+    </ul>
 <p><strong>Pro leads the new planners on consensus and ideal-tool count; Flash wins the measured budget and screenshot tradeoff.</strong> HY4 emits the most schema-valid first calls in the new group, while Liquid dispatches quickly from a much smaller model. Both trail the MiMo pair on exact-action agreement, so neither becomes an automatic replacement for the stronger historical planners in this test.</p>
 <h2 id="four-very-different-models">Four very different models</h2>
 <p>This post extends our <a href="/blog/american-chinese-open-model-frontier-gap-benchmark">American and Chinese frontier planner benchmark</a> and <a href="/blog/qwen38-flash-vs-glm53-flash">Qwen3.8 Flash vs GLM-5.3 Flash comparison</a>. All four new OpenRouter routes support native tools; only the MiMo pair accepts screenshots.</p>

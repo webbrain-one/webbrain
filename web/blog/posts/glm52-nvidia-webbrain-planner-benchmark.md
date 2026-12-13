@@ -28,6 +28,10 @@ keywords:
   - planner benchmark
   - tool calling
   - frontier model
+tags:
+  - GLM-5.2
+  - NVIDIA
+  - z-ai
 lede: >
   `z-ai/glm-5.2` is the kind of open frontier-model candidate that should make WebBrain pay attention. We ran it through the frozen WebBrain planner set and the current Full, Mid, and Compact prompt tiers using NVIDIA's OpenAI-compatible chat-completions endpoint. The prior expectation was high: this class of model should be better than the older Sonnet reference in many general settings. In WebBrain's first-tool browser planner harness, though, the result is useful but not reference-setting.
 ---

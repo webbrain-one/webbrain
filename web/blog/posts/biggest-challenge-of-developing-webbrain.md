@@ -28,6 +28,9 @@ keywords:
   - cross-browser
   - web automation
   - challenge
+tags:
+  - model diversity
+  - tiny models
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
