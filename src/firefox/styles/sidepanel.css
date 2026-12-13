@@ -1337,7 +1337,11 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
 }
 
 .decision-backbone-menu:hover .decision-backbone-popover,
-.decision-backbone-menu:focus-within .decision-backbone-popover {
+.decision-backbone-menu:focus-within .decision-backbone-popover,
+/* The subscribe link sits well to the side of the bolt, so the switch's own
+   hover never reaches it: sidepanel.js pins the menu while the pointer is over
+   the switch or the popover, and for a short grace period after it leaves. */
+.decision-backbone-menu.is-pinned .decision-backbone-popover {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -1371,7 +1375,10 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
 }
 
 .decision-backbone-subscribe {
-  justify-self: start;
+  /* End-aligned, so the link sits right above the bolt and the pointer only has
+     to cross the gap. The padding is hit area, not ink. */
+  justify-self: end;
+  padding-block: 4px;
   color: var(--accent);
   font-size: 11px;
   line-height: 1.4;
