@@ -85,7 +85,7 @@ function readOnly(fn) {
 export function compactVisionRequest(messages, tools, enabled) {
   const full = { messages, tools };
   if (!enabled) return full;
-  // Never optimize a first turn, an error recovery or a partial response.
+  // Keep the full request for a first turn, recovery or incomplete batch.
   const last = messages.findLastIndex(message => message.role === 'assistant');
   const latest = messages[last]?.tool_calls;
   if (!Array.isArray(latest) || !latest.length) return full;
@@ -95,8 +95,16 @@ export function compactVisionRequest(messages, tools, enabled) {
     const msg = messages[i];
     if (msg.role === 'user' && !msg.webbrainAppOwned && !msg.webbrainVisionFrame) return full;
     if (msg.role !== 'tool') continue;
-    if (!pending.delete(msg.tool_call_id) || typeof msg.content !== 'string'
-        || !successful(parse(readBox(msg.content)?.raw || msg.content))) return full;
+    if (!pending.delete(msg.tool_call_id) || typeof msg.content !== 'string') return full;
+    const box = readBox(msg.content);
+    const result = parse(box?.raw || msg.content);
+    if (successful(result)) continue;
+    // A normal read_page window has no success flag. This exception only
+    // permits shorter descriptions. Partial page text stays intact below.
+    const call = latest.find(item => item.id === msg.tool_call_id);
+    if (!box || call?.function?.name !== 'read_page' || !result || Object.hasOwn(result, 'success')
+        || result.accessState !== 'no_blocking_page_gate' || typeof result.text !== 'string' || !result.text
+        || typeof result.url !== 'string' || !result.url || !successful({ ...result, success: true })) return full;
   }
   if (pending.size) return full;
 
