@@ -19,6 +19,7 @@
   if (!api?.runtime || !api?.storage?.local) return;
 
   const STORAGE_KEY = 'selectionShortcutEnabled';
+  const SHORTCUT_ENABLED_ATTRIBUTE = 'data-webbrain-extension-selection-shortcut';
   // Content scripts see the page's own protocol. Use the extension URL to
   // distinguish Safari, where the floating bar is an explicit opt-in.
   const defaultEnabled = !api.runtime.getURL?.('')?.startsWith('safari-web-extension:');
@@ -1332,6 +1333,17 @@
     if (sendButton) sendButton.disabled = true;
   }
 
+  function publishShortcutAvailability() {
+    // The embed runs in the page world, so share only the menu's enabled state via the DOM.
+    document.documentElement?.toggleAttribute(SHORTCUT_ENABLED_ATTRIBUTE, enabled);
+  }
+
+  function setShortcutEnabled(value) {
+    enabled = shortcutEnabled(value);
+    publishShortcutAvailability();
+    if (!enabled) destroySurface();
+  }
+
   function destroySurface() {
     hideToast();
     cancelInline();
@@ -1395,8 +1407,7 @@
   }
 
   function disableShortcut() {
-    enabled = false;
-    destroySurface();
+    setShortcutEnabled(false);
     Promise.resolve(api.storage.local.set({ [STORAGE_KEY]: false })).catch(() => {});
   }
 
@@ -1446,19 +1457,19 @@
   });
   api.storage.onChanged?.addListener?.((changes, area) => {
     if (area !== 'local') return;
-    if (changes[STORAGE_KEY]) {
-      enabled = shortcutEnabled(changes[STORAGE_KEY].newValue);
-      if (!enabled) destroySurface();
-    }
+    if (changes[STORAGE_KEY]) setShortcutEnabled(changes[STORAGE_KEY].newValue);
     if (changes[LOCALE_STORAGE_KEY]) void refreshLocalization(changes[LOCALE_STORAGE_KEY].newValue);
   });
+  // At document_start, the settings read can finish before <html> exists.
+  if (!document.documentElement) {
+    document.addEventListener('DOMContentLoaded', publishShortcutAvailability, { once: true });
+  }
   Promise.resolve(api.storage.local.get({ [STORAGE_KEY]: defaultEnabled, [LOCALE_STORAGE_KEY]: '' }))
     .then((stored) => {
-      enabled = shortcutEnabled(stored?.[STORAGE_KEY]);
+      setShortcutEnabled(stored?.[STORAGE_KEY]);
       void refreshLocalization(stored?.[LOCALE_STORAGE_KEY]);
-      if (!enabled) destroySurface();
     })
-    .catch(() => { enabled = defaultEnabled; });
+    .catch(() => { setShortcutEnabled(defaultEnabled); });
 
   function rectOf(selector) {
     return shadow?.querySelector(selector)?.getBoundingClientRect().toJSON() || null;

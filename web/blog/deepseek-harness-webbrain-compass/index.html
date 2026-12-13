@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DeepSeek Harness and WebBrain: one Compass subscription, two jobs - WebBrain Blog</title>
-  <meta name="description" content="DeepSeek Harness is DeepSeek&#39;s MIT-licensed agent harness where everything is a plugin, MCP included. Pair it with WebBrain so the harness does the thinking and a Compass subscription only pays for the browsing.">
-  <meta name="keywords" content="DeepSeek Harness, dsh, WebBrain Compass, WebBrain Companion, MCP, agent harness, browser agent, open source, plugin architecture, Cordis">
-  <meta property="og:title" content="DeepSeek Harness + WebBrain: one Compass subscription, two jobs">
-  <meta property="og:description" content="MIT-licensed, MCP-connected, and pointed at the browser you already use. How DeepSeek Harness and WebBrain split the work so a Compass allowance goes further.">
+  <title>Your Compass plan can now run a coding agent - WebBrain Blog</title>
+  <meta name="description" content="WebBrain Companion can serve a Compass subscription to programs on your computer, so the plan that answers questions in your browser is now also the model behind DeepSeek Harness. One subscription, a browser agent and a coding agent.">
+  <meta name="keywords" content="WebBrain Compass, WebBrain Companion, DeepSeek Harness, dsh, coding agent, MCP, browser agent, local model endpoint, OpenAI-compatible">
+  <meta property="og:title" content="Your Compass plan can now run a coding agent">
+  <meta property="og:description" content="Companion serves Compass as an OpenAI-compatible model on 127.0.0.1, so DeepSeek Harness can code with the plan you already pay for. The browser integration still works, and it no longer has to pay for the thinking.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://webbrain.one/blog/deepseek-harness-webbrain-compass">
   <meta property="og:image" content="https://webbrain.one/og-image.png">
@@ -17,8 +17,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DeepSeek Harness + WebBrain: one Compass allowance, two jobs">
-  <meta name="twitter:description" content="The harness plans, writes, and runs commands. WebBrain reads the tabs you are already signed into. The split that stops you paying twice for the same page.">
+  <meta name="twitter:title" content="Compass plan, coding agent included">
+  <meta name="twitter:description" content="The same weekly allowance now covers your browser assistant and the agent on your machine. Here is what that changes, and what it does not.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -509,8 +509,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "DeepSeek Harness and WebBrain: make one Compass subscription do the work of two",
-  "description": "DeepSeek Harness is DeepSeek's MIT-licensed agent harness where everything is a plugin, MCP included. Pair it with WebBrain so the harness does the thinking and a Compass subscription only pays for the browsing.",
+  "headline": "Your Compass plan can now run a coding agent",
+  "description": "WebBrain Companion can serve a Compass subscription to programs on your computer, so the plan that answers questions in your browser is now also the model behind DeepSeek Harness. One subscription, a browser agent and a coding agent.",
   "author": {
     "@type": "Person",
     "name": "Emre Sokullu",
@@ -559,42 +559,38 @@
 
   <article>
     <div class="meta">December 13, 2026 &middot; 7 min read &middot; <a href="/blog">&larr; All posts</a></div>
-    <h1>DeepSeek Harness and WebBrain: make one Compass subscription do the work of two</h1>
-    <p class="lede">DeepSeek Harness is DeepSeek&#39;s open-source agent harness: MIT-licensed, developer preview, built so that everything — the model adapter, the tool registry, the agent loop — is a plugin. One of those plugins lets it drive a real browser. If you already pay for WebBrain Compass, that combination is the cheapest way to get an agent that can actually see your tabs, because the harness plans and your allowance only pays for the browsing.</p>
-<p>There are two expensive ways to put an AI agent in front of the web. The first is to buy tokens for an agent that reads pages through a headless browser: you pay again for every login, every cookie transfer, and every CAPTCHA-adjacent detour, on a browser that has never seen your session. The second is to pay twice for the same work — once for a cloud agent that plans, once for a browser assistant that re-reads the same pages to answer the same question.</p>
-<p>Pairing DeepSeek Harness with WebBrain avoids both. The harness handles everything that is not a browser: planning, files, commands, tests, the loop itself. WebBrain handles the part that needs your session, using the Compass plan that is already active in the extension. Neither program pretends to be the other.</p>
-<h2 id="what-deepseek-harness-actually-is">What DeepSeek Harness actually is</h2>
-<p>DeepSeek Harness (<code>dsh</code>) is a developer-preview agent harness from DeepSeek AI, published under the MIT license at <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">github.com/deepseek-ai/deepseek-harness</a>. It is built on Cordis, and its architecture is uncompromisingly modular: the model adapter, the tool registry, the session log, and the agent loop are all plugins you can replace from configuration. There is no privileged core to patch.</p>
-<p>Two ideas do most of the work. A <strong>profile</strong> is a named composition stored under <code>~/.dsh</code>: which bundles it stacks, which out-of-tree plugins it installs, and your own patch file. A <strong>session</strong> is a log, and the log is what the model sees — the project&#39;s own rule is that if something is model-visible, it was logged. That is why the browser side is not an afterthought: if the harness asks WebBrain for a page, the answer lands in the session and stays inspectable.</p>
-<pre><code># Node 24.9 or newer
-npx @deepseek-ai/dsh web
-# Web UI on http://127.0.0.1:3080, opened for you</code></pre>
-<p>A desktop app exists too, and the shipped profiles cover the obvious shapes: <code>web</code> for the interface, <code>headless</code> for one task and one exit code, <code>acp</code>, and the two SDK profiles. Models are configured in Settings → Models, which speaks OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and Gemini — so a gateway, a local server, or DeepSeek&#39;s own API all work without code.</p>
-<h2 id="the-bridge-is-one-plugin">The bridge is one plugin</h2>
-<p>WebBrain ships a harness plugin, <code>@webbrain/dsh-local</code>, that registers its MCP server as a local stdio tool set. Install it in the desktop app under <strong>Plugins → Installed → Add plugin</strong>, or with one command:</p>
+    <h1>Your Compass plan can now run a coding agent</h1>
+    <p class="lede">A Compass subscription has meant one thing so far: an assistant inside your browser. The new Companion changes that. On a paid plan it can now serve Compass to programs on your computer as an ordinary OpenAI-compatible model, which means the plan you pay for can also be the model behind a coding agent. Same allowance, same plan, a second job.</p>
+<p>That is the headline, and it is worth saying plainly because it changes what the subscription is for. Compass used to be bounded by the tab: useful while you browsed, idle the rest of the day. Serving it on loopback makes it the model for whatever you run locally — and the obvious thing to run locally is a coding agent.</p>
+<h2 id="what-actually-changed">What actually changed</h2>
+<p>WebBrain Companion has always been a tray app that puts your subscriptions on a local address. Since this release it can do the same for Compass itself: open the panel on a paid plan, turn on <strong>Serve WebBrain Compass to apps on this computer</strong>, and <code>compass</code> and <code>compass-max</code> appear at <code>http://127.0.0.1:8327/v1</code> next to everything else. The switch is off by default, it listens on loopback only, network access has to stay off, and the service refuses free plans for this traffic, so it is a paid-plan feature rather than a setting anyone can flip.</p>
+<p>Any OpenAI-compatible client on the machine can use it. That includes DeepSeek Harness, DeepSeek&#39;s MIT-licensed agent harness, which is a coding agent first: it plans, edits files, runs commands and tests.</p>
+<h2 id="one-plan-two-jobs">One plan, two jobs</h2>
+<div class="table-wrap"><table><thead><tr><th>Job</th><th>Who does it</th><th>What it spends</th></tr></thead><tbody><tr><td>Answering questions about the page you are on, reading forms, filling them</td><td>WebBrain extension, Compass</td><td>Your weekly allowance</td></tr><tr><td>Writing and changing code, running the suite, reading the repo</td><td>DeepSeek Harness, same plan</td><td>The same weekly allowance</td></tr></tbody></table></div>
+<p>Before, a coding agent meant a second bill: an API key, a separate subscription, or a local model you had to size and install. Now the plan that already covers your browser covers the everyday coding work too, and the browser assistant keeps working while you do it. For anyone on the fence about the paid plan, that is the argument: the same money buys two surfaces instead of one.</p>
+<p>DeepSeek Harness makes a good partner for this because it is small and honest about what it is. Everything in it is a plugin, including the model adapter, so pointing it at a local OpenAI-compatible endpoint is a settings change, not a fork. And its session log keeps every tool call inspectable, which matters when the model is on a metered plan.</p>
+<h2 id="be-honest-about-the-coding-half">Be honest about the coding half</h2>
+<p>Two things are true at once. It is genuinely useful for a working day of small changes: scripts, a bug fix with a test, reading an unfamiliar repository, wiring two files together, a refactor you could describe in a paragraph. It is not a frontier coding model, and it will not carry a large multi-file change the way a dedicated coding subscription does. If most of your work looks like the second kind, keep the harness pointed at a stronger model and use Compass for what Compass is good at.</p>
+<p>The allowance is also shared, not doubled. Paid Compass is metered by the week, and a coding agent re-sends its context on every turn, so a long session spends the same pot your browsing comes out of. Watch the meter in the panel; the extension&#39;s 402 is the service telling you the week is done, not a local guess.</p>
+<p>Fair use still applies, and it is worded against unusually high-volume automated use. A person working with an agent all day is not the target; a fleet of them would be.</p>
+<h2 id="the-browser-half-is-still-the-nicer-trick">The browser half is still the nicer trick</h2>
+<p>Serving Compass as a model is the new thing. The older integration is still the one people underestimate: a small plugin, <code>@webbrain/dsh-local</code>, registers WebBrain&#39;s MCP server as a local stdio tool set, so the same harness can drive the browser you are already signed into.</p>
 <pre><code>dsh plugin --profile web add @webbrain/dsh-local@0.1.0</code></pre>
-<p>Then pair the extension once: <strong>Settings → Bridge → DeepSeek Harness</strong>, paste the pairing key that <code>npx -y @webbrain/mcp-server@0.1.2 pairing-key</code> prints, and click <strong>Save &amp; test connection</strong>. The harness sees six tools, and the one that matters first is <code>mcp__webbrain__webbrain_connection</code>. When it says <code>Connected.</code>, all four hops are alive — client, local server, socket, extension.</p>
-<p>The design detail worth appreciating: there is no MCP click-and-type primitive. The tools are <code>webbrain_run</code>, <code>webbrain_extract</code>, <code>webbrain_status</code>, <code>webbrain_respond</code>, <code>webbrain_abort</code>, and the connection check. You delegate a goal, and WebBrain&#39;s own permission gate and stop button stay in the loop. Exposing raw clicks over MCP would have put an agent below the boundary that exists to keep it honest.</p>
-<h2 id="the-split-that-saves-money">The split that saves money</h2>
-<p>Here is the part people get wrong. WebBrain Compass is a hosted provider inside the extension: built in, active by default, with free usage and more available for US$5 per month per device profile under fair-use wording. Requests go through <code>api.webbrain.one</code> and the identity behind them is the extension&#39;s device ID, not an API key. There is no documented public endpoint, no key issuance, and no support path for third-party clients.</p>
-<p>So do not try to point the harness at Compass. Point it at your browser, and let Compass do what it is built for:</p>
-<div class="table-wrap"><table><thead><tr><th>Work</th><th>Owner</th></tr></thead><tbody><tr><td>Decomposing the request, deciding what to look up</td><td>DeepSeek Harness</td></tr><tr><td>Reading the page you are signed into, asking for JSON</td><td>WebBrain, Ask mode</td></tr><tr><td>Typing, clicking, submitting, with approvals</td><td>WebBrain, Act mode</td></tr><tr><td>Comparing extracted rows, writing the summary</td><td>DeepSeek Harness</td></tr><tr><td>Screenshot reading and &quot;is this finished?&quot; checks</td><td>Compass VLD v6 2B, on your device</td></tr></tbody></table></div>
-<p>That last row is free to run once you download the model, and it is the difference between an allowance that lasts a month and one that disappears in a weekend of screenshot passes.</p>
-<h2 id="five-habits-that-stretch-an-allowance">Five habits that stretch an allowance</h2>
-<ol><li><strong>Extract once, reason in the harness.</strong> Ask for <code>webbrain_extract</code> with a schema, then let the harness compare, summarize, and write from that JSON. Re-running a browser pass for each follow-up question is the expensive habit.</li><li><strong>Name the tab.</strong> Pass <code>tab_id</code> so a run does not search, guess, and re-read the wrong page.</li><li><strong>Do not block on long jobs.</strong> Start with <code>wait: false</code>, keep working, poll <code>webbrain_status</code>. A run left alive is not a failed run, and re-issuing it doubles the cost.</li><li><strong>Stop early.</strong> <code>webbrain_abort</code> is cheaper than five more confused clicks, though it cannot undo what already happened.</li><li><strong>Answer the question yourself.</strong> When a run returns <code>needs_user_input</code>, relay it and reply with <code>webbrain_respond</code>. The cheapest token is a human sentence.</li></ol>
-<p>And if you want the harness&#39;s own model to stop costing anything per token, give it a local one: install <a href="https://www.webbrain.one/companion/" target="_blank" rel="noopener">WebBrain Companion</a>, add a subscription or install <code>bonsai-2.5-27b</code> or <code>lingloop</code>, and point the harness at <code>http://127.0.0.1:8327/v1</code>. Loopback needs no key. Compass stays in the browser unless you switch on local serving, which the next companion release offers on paid plans; free plans keep it in the extension.</p>
+<p>Pair it once in <strong>Settings → Bridge → DeepSeek Harness</strong> with the key that <code>npx -y @webbrain/mcp-server@0.1.2 pairing-key</code> prints, then ask the harness to call <code>mcp__webbrain__webbrain_connection</code>. Six tools appear; none of them is a raw click, because the extension&#39;s permission gate and stop button stay in the loop. WebBrain runs the page work with Compass, the harness reads the result, and the two halves stop paying for the same page twice.</p>
+<h2 id="five-habits-that-stretch-the-allowance">Five habits that stretch the allowance</h2>
+<ol><li><strong>Extract once, reason in the harness.</strong> Ask for <code>webbrain_extract</code> with a schema, then compare and summarize in the harness. Re-running a browser pass for each follow-up is the expensive habit.</li><li><strong>Name the tab.</strong> Pass <code>tab_id</code> so a run does not search, guess, and re-read the wrong page.</li><li><strong>Do not block on long jobs.</strong> Start with <code>wait: false</code>, keep working, poll <code>webbrain_status</code>.</li><li><strong>Stop early.</strong> <code>webbrain_abort</code> is cheaper than five more confused clicks.</li><li><strong>Answer the question yourself.</strong> When a run returns <code>needs_user_input</code>, relay it and reply with <code>webbrain_respond</code>; the cheapest token is a human sentence.</li></ol>
 <h2 id="what-is-still-rough">What is still rough</h2>
-<p>DeepSeek Harness is a developer preview and says so in capital letters: there will be compatibility-breaking changes. The 0.3.0 release line already replaced the tool executor and moved file editing to an <code>apply_patch</code> tool, and the project&#39;s upgrade guide tracks per-release migration items. Its own safety document is blunt that it has not been audited and that sandboxing reduces risk rather than removing it. In practice, the thing that breaks after an upgrade is the wiring, not the model: pin the plugin version, keep the approval policy on <code>ask</code>, and re-verify <code>webbrain_connection</code> before trusting a scheduled job.</p>
-<p>Two mechanical constraints worth knowing before you start. The extension holds exactly one outbound bridge socket — WebBrain Cloud on <code>17373</code>, MCP on <code>17374</code>, the LM Studio plugin on <code>17375</code> — so pointing it at the harness disconnects the other two. And a Compass subscription is tied to a device ID: reinstall the extension or start on a new machine and you are reattaching a paid plan, not signing in.</p>
+<p>DeepSeek Harness is a developer preview and says so in capital letters: releases break compatibility, and its own safety document is blunt that it has not been audited. The wiring is what breaks after an upgrade, not the model — pin the plugin, keep the approval policy on <code>ask</code>, and re-check <code>webbrain_connection</code> before you trust a scheduled job.</p>
+<p>The extension also holds exactly one outbound bridge socket: WebBrain Cloud on <code>17373</code>, MCP on <code>17374</code>, the LM Studio plugin on <code>17375</code>. Point it at the harness and the other two go quiet until you switch back. And a Compass subscription is tied to a device id, so reinstall the extension or move machines and you are reattaching a paid plan.</p>
 <h2 id="try-it-in-ten-minutes">Try it in ten minutes</h2>
-<pre><code>npx @deepseek-ai/dsh web                          # 1. the harness
-dsh plugin --profile web add @webbrain/dsh-local@0.1.0   # 2. the bridge
-npx -y @webbrain/mcp-server@0.1.2 pairing-key     # 3. the pairing key
-# 4. Settings → Bridge → DeepSeek Harness → paste → Save &amp; test
-# 5. ask the harness: call mcp__webbrain__webbrain_connection</code></pre>
-<p>Then give it a real job in Ask mode — &quot;extract my open invoices from the billing page as JSON and tell me which are overdue&quot; — and watch where the time goes. If the harness is doing the thinking and the browser is doing the reading, the allowance is being spent on the only part that could not have been done on your own machine.</p>
-<p>The full setup, the model configuration, the guardrails, and a troubleshooting table are in the new guide: <a href="/docs/deepseek-harness/">DeepSeek Harness with WebBrain</a>.</p>
-<p>Tags: #WebBrain #DeepSeekHarness #Compass #MCP #BrowserAgent #OpenSource #DeveloperPreview</p>
+<pre><code>npx @deepseek-ai/dsh web                                # 1. the harness
+dsh plugin --profile web add @webbrain/dsh-local@0.1.0  # 2. the browser bridge
+npx -y @webbrain/mcp-server@0.1.2 pairing-key           # 3. the pairing key
+# 4. Companion panel → Serve WebBrain Compass → compass
+# 5. Settings → Bridge → DeepSeek Harness → paste → Save &amp; test</code></pre>
+<p>Then ask the harness for something it needs both halves for: &quot;read the open issues in my repo, reproduce the one about the export button, and write a failing test.&quot; The harness plans and codes with Compass, WebBrain reads the page with the same plan, and neither half pays a second bill to do it.</p>
+<p>The full setup, the model options, the guardrails and a troubleshooting table are in the guide: <a href="/docs/deepseek-harness/">DeepSeek Harness with WebBrain</a>.</p>
+<p>Tags: #WebBrain #Compass #DeepSeekHarness #CodingAgent #MCP #BrowserAgent #OpenSource</p>
 
     <div class="author-box">
       Written by <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain is GPL-3.0-or-later and open on <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
