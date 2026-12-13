@@ -134,7 +134,14 @@
     }
     return false;
   };
+  let captureReads = null;
   const visible = el => {
+    if (!captureReads || el?.nodeType !== 1) return isVisible(el);
+    const { visibility } = captureReads;
+    if (!visibility.has(el)) visibility.set(el, isVisible(el));
+    return visibility.get(el);
+  };
+  const isVisible = el => {
     if (ignored(el)) return false;
     const style = getComputedStyle(el);
     if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0' || el.getClientRects().length === 0) return false;
@@ -974,7 +981,19 @@
     }
     return text;
   }
-  function modelSemantic(el, { text = false, directText = false, control = false, observedName = false, nameOnly = false, structuralFile = false } = {}) {
+  // A control is often collateral to every other control in the form.
+  // Share only immutable signatures during one synchronous capture. The
+  // target's observed name and every dispatch check stay fresh.
+  function modelSemantic(el, options) {
+    let cache;
+    if (!options) cache = captureReads?.ancestors;
+    else if (options.control && options.text && !options.observedName && !options.nameOnly && !options.structuralFile && !options.directText)
+      cache = captureReads?.controls;
+    if (!cache) return readModelSemantic(el, options);
+    if (!cache.has(el)) cache.set(el, readModelSemantic(el, options));
+    return cache.get(el);
+  }
+  function readModelSemantic(el, { text = false, directText = false, control = false, observedName = false, nameOnly = false, structuralFile = false } = {}) {
     const style = getComputedStyle(el);
     const redundantDescription = redundantDescriptionBinding(el);
     let accessibleName = null;
@@ -998,6 +1017,12 @@
       el instanceof HTMLImageElement ? el.currentSrc : null]);
   }
   function modelLabels(el) {
+    if (!captureReads) return readModelLabels(el);
+    const { labels } = captureReads;
+    if (!labels.has(el)) labels.set(el, readModelLabels(el));
+    return labels.get(el);
+  }
+  function readModelLabels(el) {
     const labels = new Set(el.labels || []);
     const redundantDescription = redundantDescriptionBinding(el);
     for (const attribute of ['aria-labelledby', 'aria-describedby']) {
@@ -1287,8 +1312,7 @@
   // A model capture certifies every visible control on the page, and each
   // control in the primary landmark asks for the same landmark scan. Within
   // one synchronous capture the page cannot change, so captureModel keeps
-  // each landmark's scan here and drops them when it returns.
-  let mainOwnerScans = null;
+  // each landmark's scan and drops them when it returns.
   function scanMainOwner(main) {
     const mains = document.querySelectorAll('main,[role="main"]');
     if (mains.length > 64 || [...mains].some(other => other !== main && visible(other))) return null;
@@ -1317,12 +1341,12 @@
       return active;
     };
     const activeNode = (node, structuralFile = false) => chainActive(structuralFile ? bindingParent(node) : node);
-    const headings = nodes.filter(node => local(node) && visible(node) && activeNode(node)
-      && node.matches('h1,h2,h3,h4,h5,h6,[role="heading"],[aria-current]'));
-    const controls = nodes.filter(node => local(node) && node.matches(modelControlSelector)
+    const headings = nodes.filter(node => node.matches('h1,h2,h3,h4,h5,h6,[role="heading"],[aria-current]')
+      && local(node) && visible(node) && activeNode(node));
+    const controls = nodes.filter(node => node.matches(modelControlSelector) && local(node)
       && activeNode(node, node.matches('input[type="file"]')));
-    const identities = nodes.filter(node => local(node) && visible(node) && activeNode(node) && node.matches(modelEntityIdentitySelector));
-    const owners = nodes.filter(node => local(node) && activeNode(node) && node.matches(entityOwnerSelector + ',form,[role="form"]'));
+    const identities = nodes.filter(node => node.matches(modelEntityIdentitySelector) && local(node) && visible(node) && activeNode(node));
+    const owners = nodes.filter(node => node.matches(entityOwnerSelector + ',form,[role="form"]') && local(node) && activeNode(node));
     // A main heading already supplies ownership. Its own account imagery is
     // still material collateral; another entity, feed item, form or navigation
     // must not turn all page imagery into the action's current account proof.
@@ -1334,10 +1358,10 @@
   function mainActionOwner(action) {
     const main = action.closest('main,[role="main"]');
     if (!main || main === action || main === document.body || main === document.documentElement || !visible(main)) return null;
-    let scan = mainOwnerScans?.get(main);
+    let scan = captureReads?.mains.get(main);
     if (scan === undefined) {
       scan = scanMainOwner(main);
-      mainOwnerScans?.set(main, scan);
+      captureReads?.mains.set(main, scan);
     }
     if (!scan) return null;
     const ownedHeadings = scan.headings.filter(node => !action.contains(node)
@@ -1620,7 +1644,8 @@
       for (const label of labels) {
         if (nodes.length >= nodeLimit) return false;
         if (!nodes.some(item => item.node === label.node)) {
-          nodes.push(label); boundTextNodes.add(label.node);
+          // A later control can strengthen its own label record in place.
+          nodes.push({ ...label }); boundTextNodes.add(label.node);
         } else if (!boundTextNodes.has(label.node)) uncoveredLabel = true;
       }
       return true;
@@ -2206,7 +2231,8 @@
     const authority = Object.freeze({ runToken, documentToken, owner: params.nativeChatOwner,
       userAt: lastUserAt, interventionRevision });
     identityPreparationCapture = authority;
-    mainOwnerScans = new Map();
+    captureReads = { mains: new Map(), ancestors: new WeakMap(), controls: new WeakMap(),
+      labels: new WeakMap(), visibility: new WeakMap() };
     try {
       const result = captureCurrentModel(params, authority);
       let unread = false;
@@ -2215,7 +2241,7 @@
       // and captures again.
       return unread && result && typeof result === 'object' ? { ...result, pageTextsUnread: true } : result;
     } finally {
-      mainOwnerScans = null;
+      captureReads = null;
       if (identityPreparationCapture === authority) identityPreparationCapture = null;
     }
   }

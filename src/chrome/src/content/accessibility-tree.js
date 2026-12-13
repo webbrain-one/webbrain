@@ -882,13 +882,11 @@
     if (SKIP_TAGS.has(tag)) return false;
 
     if (opts.filter !== 'all' && el.getAttribute('aria-hidden') === 'true') return false;
+    // On long diffs most descendants are off screen. Check geometry before
+    // computed style and offset sizes, still walking any visible children.
+    // A subtree requested by ref includes offscreen nodes as before.
+    if (opts.filter !== 'all' && !opts.refId && !isInViewport(el)) return false;
     if (opts.filter !== 'all' && !isVisible(el)) return false;
-
-    // The 'visible' default restricts to in-viewport elements, UNLESS we're
-    // anchored at a specific refId (then we want the whole subtree).
-    if (opts.filter !== 'all' && !opts.refId) {
-      if (!isInViewport(el)) return false;
-    }
 
     if (opts.filter === 'interactive') return isInteractive(el);
 
@@ -1559,7 +1557,7 @@
   function isPriorityActionSurface(el) {
     if (!el || !el.tagName || !el.isConnected) return false;
     try {
-      if (!isVisible(el) || !isInViewport(el)) return false;
+      if (!isInViewport(el) || !isVisible(el)) return false;
     } catch (e) {
       return false;
     }

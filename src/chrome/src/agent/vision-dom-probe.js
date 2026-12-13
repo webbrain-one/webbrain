@@ -504,7 +504,11 @@ export function visionDomProbe(request) {
       break;
     }
     const visibleModals = [];
+    // Reuse open roots only within this synchronous probe. A second
+    // querySelectorAll('*') is expensive on pages with large rendered diffs.
+    const roots = [];
     const collectModals = root => {
+      roots.push(root);
       try {
         root.querySelectorAll('dialog[open],[aria-modal="true"],[role="dialog"],[role="alertdialog"]').forEach(el => {
           if (isHiddenEl(el)) return;
@@ -525,19 +529,20 @@ export function visionDomProbe(request) {
         root.querySelectorAll(CAND_SELECTOR).forEach(el => {
           if (seenEls.has(el)) return;
           seenEls.add(el);
+          // Retain offscreen parents in seenEls for nested deduplication,
+          // but skip their full style and ancestor walks.
+          const r = el.getBoundingClientRect();
+          if (r.width < 6 || r.height < 6) return;
+          if (r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) return;
           for (let p = up(el), d = 0; p && d < 16; p = up(p), d++) {
             if (seenEls.has(p)) {
               const pr = p.getBoundingClientRect?.();
-              const er = el.getBoundingClientRect?.();
-              if (pr && er && Math.abs(pr.left - er.left) < 4 && Math.abs(pr.top - er.top) < 4) return;
+              if (pr && Math.abs(pr.left - r.left) < 4 && Math.abs(pr.top - r.top) < 4) return;
             }
           }
           if (isHiddenEl(el)) return;
           const st = el.ownerDocument?.defaultView?.getComputedStyle?.(el);
           if (st && st.pointerEvents === 'none') return;
-          const r = el.getBoundingClientRect();
-          if (r.width < 6 || r.height < 6) return;
-          if (r.right <= 0 || r.bottom <= 0 || r.left >= vw || r.top >= vh) return;
           const x0 = Math.max(0, r.left), y0 = Math.max(0, r.top);
           const x1 = Math.min(vw, r.right), y1 = Math.min(vh, r.bottom);
           if (x1 - x0 < 6 || y1 - y0 < 6) return;
@@ -575,10 +580,12 @@ export function visionDomProbe(request) {
             toolbarAction: !!label && !sensitive && (toolbar || (headerOrFooter && kind !== 'link')),
           });
         });
-        root.querySelectorAll('*').forEach(host => { if (host.shadowRoot) walkCands(host.shadowRoot); });
+        // A dialog gets its own scoped walk so background controls stay out.
+        if (topModal) root.querySelectorAll('*').forEach(host => { if (host.shadowRoot) walkCands(host.shadowRoot); });
       } catch (e) {}
     };
-    walkCands(topModal || document);
+    if (topModal) walkCands(topModal);
+    else for (const root of roots) walkCands(root);
     const deduped = [];
     for (const c of rawCands) {
       if (deduped.some(prev => Math.abs(prev.cx - c.cx) < 8 && Math.abs(prev.cy - c.cy) < 8)) continue;
