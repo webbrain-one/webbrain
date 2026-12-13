@@ -21,7 +21,10 @@ async function fixture(browser, build) {
     const runtime = {
       onMessage: { addListener: fn => messageListeners.push(fn), removeListener() {} },
       async sendMessage(message) {
-        if (message.action === 'get_page_monitor_state') return { active: true, runToken: RUN, documentToken: message.documentToken };
+        if (message.action === 'get_page_monitor_state') {
+          window.monitorDocument = message.documentToken;
+          return { active: true, runToken: RUN, documentToken: message.documentToken };
+        }
         if (message.action === 'page_feedback') { feedback.push(message.feedback); return { accepted: true }; }
         return {};
       },
@@ -57,6 +60,47 @@ for (const build of ['chrome', 'firefox']) {
   test(`${build}: a vision wheel keeps its own events and survives page churn, not a person`, { timeout: 120000 }, async t => {
     const browser = await chromium.launch({ headless: true });
     try {
+      await t.test('the exact clicked dialog closes a transition wait, including during inference', async () => {
+        const { context, page } = await fixture(browser, build);
+        try {
+          await page.evaluate(async () => {
+            const dialog = document.createElement('dialog');
+            dialog.innerHTML = '<button>Continue</button>';
+            document.body.append(dialog);
+            window.armDialog = async operationId => {
+              dialog.showModal();
+              const box = dialog.firstChild.getBoundingClientRect();
+              await deliver('page_monitor_prepare', { operationId, tool: 'click', visionPoint: true,
+                x: box.x + 2, y: box.y + 2 });
+            };
+            window.waitDialog = operationId => deliver('page_monitor_wait_dialog', {
+              operationId, documentToken: monitorDocument, timeoutMs: 1000,
+            });
+            await armDialog('first');
+          });
+          assert.deepEqual(await page.evaluate(() => waitDialog('different')), { closed: false });
+          const result = await page.evaluate(async () => {
+            const pending = waitDialog('first');
+            document.getElementById('ticker').textContent = 'churn';
+            const early = await Promise.race([pending, new Promise(resolve => setTimeout(() => resolve(null), 40))]);
+            document.querySelector('dialog').close();
+            return { early, result: await pending };
+          });
+          assert.deepEqual(result, { early: null, result: { closed: true } });
+          assert.deepEqual(await page.evaluate(async () => {
+            await armDialog('second');
+            document.querySelector('dialog').close();
+            return waitDialog('second');
+          }), { closed: true });
+          assert.deepEqual(await page.evaluate(async () => {
+            await armDialog('third');
+            const pending = waitDialog('third');
+            document.querySelector('dialog').replaceWith(document.createElement('dialog'));
+            document.querySelector('dialog').showModal();
+            return pending;
+          }), { closed: false });
+        } finally { await context.close(); }
+      });
       await t.test('two notches fenced before their wheel events arrive are both the agent\'s', async () => {
         const { context, page } = await fixture(browser, build);
         try {

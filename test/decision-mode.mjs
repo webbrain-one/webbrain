@@ -85,11 +85,14 @@ for (const build of ['chrome', 'firefox']) {
     for (const feature of config.DECISION_FEATURES) assert.equal(config.decisionFeatureEnabled(selected, feature), false, feature);
   });
 
-  test(`${build}: Auto with Compass and no D1 keeps its managed completion checks and semantic decisions only`, () => {
-    const selected = config.resolveDecisionConfig({ systemOneFastBrowser: true, systemOneFastClassifications: true }, COMPASS, { localAssistReady: true });
+  test(`${build}: Auto with Compass enables managed V50 browser routing, classifications, completion checks, and semantic decisions`, () => {
+    const selected = config.resolveDecisionConfig({ systemOneFastBrowser: false, systemOneFastClassifications: false }, COMPASS, { localAssistReady: true });
     assert.equal(selected.provider, 'compass'); assert.equal(selected.source, 'compass'); assert.equal(selected.enabled, true);
-    assert.deepEqual(selected.features, { ...NO_FEATURES, done: true, semantic: true });
-    assert.equal(config.decisionFeatureEnabled(selected, 'browser'), false, 'stored fast switches need On');
+    assert.equal(selected.model, 'jev-1.14.0');
+    assert.deepEqual(selected.features, { ...NO_FEATURES, done: true, semantic: true, browser: true, classifications: true });
+    assert.equal(config.decisionFeatureEnabled(selected, 'browser'), true, 'Compass Auto enables V50 browser routing by default');
+    assert.equal(config.decisionFeatureEnabled(selected, 'classifications'), true, 'Compass Auto enables fast classifications by default');
+    assert.equal(config.decisionFeatureEnabled(selected, 'watch'), false, 'Auto with Compass leaves watches to the main model or local assist');
   });
 
   test(`${build}: Off answers nothing, Compass included, whatever is downloaded`, () => {
@@ -505,7 +508,10 @@ for (const build of ['chrome', 'firefox']) {
         assert.equal((await agent._jevSettings(1, compassProvider, 'watch'))?.decisionConfig.provider, 'webgpu_d1', 'D1 first, Compass or not');
         assert.equal((await agent._jevSettings(1, compassProvider, 'semantic'))?.decisionConfig.provider, 'compass',
           "Compass's managed model keeps semantic decisions");
-        for (const feature of ['classifications', 'browser']) assert.equal(await agent._jevSettings(1, compassProvider, feature), null, feature);
+        for (const feature of ['classifications', 'browser']) {
+          assert.equal((await agent._jevSettings(1, compassProvider, feature))?.decisionConfig.provider, 'compass',
+            `Compass Auto answers ${feature} on its managed V50 endpoint`);
+        }
       });
     } finally {
       globalThis.chrome = globalThis.browser = saved;

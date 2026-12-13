@@ -118,6 +118,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         await page.addScriptTag({ type: 'module', content: `
           import {t, applyDOMTranslations} from '/src/${build}/src/ui/i18n.js';
           import {providerIconUrl} from '/src/${build}/src/ui/provider-icons.js';
+          ${build === 'firefox' ? "import {isSafariWebExtension, safariResearchEnabled} from '/src/firefox/src/safari-ai-consent.js';" : ''}
           const pinCoachmarkDismissed = Promise.resolve();
           const inputEl = document.getElementById('user-input');
           const providerSelect = document.getElementById('provider-select');

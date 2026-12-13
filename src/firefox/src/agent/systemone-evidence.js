@@ -31,7 +31,7 @@ export function boundedSystemOneText(value, limit) {
 export function redactSystemOneText(value) {
   return String(value ?? '').replace(/https?:\/\/[^\s"<>]+/gi, raw => {
     try { const url = new URL(raw); return `${url.origin}${url.pathname}`; } catch { return '[url]'; }
-  }).replace(/[^\n]*(?:password|passwd|api[_ -]?key|authorization|access[_ -]?token|refresh[_ -]?token|cookie|secret|recovery code)[^\n]*/gi, '[credential omitted]')
+  }).replace(/^[^\n]*(?:password|passwd|api[_ -]?key|authorization|access[_ -]?token|refresh[_ -]?token|cookie|secret|recovery code)[^\n]*/gim, '[credential omitted]')
     .replace(/\bBearer\s+\S+/gi, '[credential omitted]');
 }
 

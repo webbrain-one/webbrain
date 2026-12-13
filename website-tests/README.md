@@ -115,9 +115,13 @@ An arbitrary already-open personal browser cannot always be attached. Chrome
 136+ restricts debugging its default user-data directory; use a dedicated
 non-default profile with debugging intentionally enabled. See
 [Chrome's debugging changes](https://developer.chrome.com/blog/remote-debugging-port).
-For automated unpacked loading, use Playwright's bundled Chromium: current
-branded Chrome/Edge have removed the needed side-loading switches. See
-[Playwright extension guidance](https://playwright.dev/docs/chrome-extensions).
+The default launcher uses Playwright's bundled Chromium. To use installed
+Google Chrome, set `"channel": "chrome"` under `actors.A` in the private JSON
+configuration. The runner starts Chrome with the dedicated profile and uses
+Playwright's debugging pipe to load WebBrain. Run
+`npm run setup -- --role A --sites x,bluesky` once to sign in. Subsequent runs
+reuse that profile while the site sessions remain valid. See the
+[Chrome extension debugging protocol](https://chromedevtools.github.io/devtools-protocol/tot/Extensions/#method-loadUnpacked).
 `WBTEST_ACTOR_EXECUTABLE` is available for compatible explicitly chosen builds;
 unsupported loading is reported rather than bypassed.
 

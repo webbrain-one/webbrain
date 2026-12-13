@@ -176,6 +176,7 @@
   "features.label": "功能",
   "features.show_more": "显示更多功能",
   "features.show_less": "收起",
+  "features.workspace_note_html": "正在使用 Google 文档、表格、幻灯片、表单或云端硬盘？ <a href=\"/docs/google-workspace/\">了解 WebBrain 如何在 Google Workspace 中工作 →</a>",
   "features.title": "浏览器 AI 所需的一切",
   "features.subtitle": "一个功能齐全的 AI 代理,驻扎在浏览器侧边栏,能理解任何网页。",
   "apocalypse.label": "末日模式",

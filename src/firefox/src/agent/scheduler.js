@@ -2423,7 +2423,9 @@ export class ScheduledJobManager {
           // A planner question ends the run without a run_status update or a
           // done outcome; the agent's own report is the only sign that the
           // task is waiting for information only the user can give.
-          onRunFinished: (_status, details) => {
+          onRunFinished: (status, details) => {
+            // A terminal model error can have neither a done tool nor a run_status update.
+            if (status === 'error' && (!runStatus || runStatus === 'error')) runStatus = 'failed';
             endedForUserInput = details?.needsUserInput === true;
             ranLean = details?.leanMode === true;
           },

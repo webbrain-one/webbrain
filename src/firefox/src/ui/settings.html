@@ -62,6 +62,7 @@
   <section class="tab-panel active" data-panel="display" data-search>
     <h2 class="search-panel-heading"><button type="button" class="search-panel-link" data-search-tab="display" data-i18n="st.tab.display"></button></h2>
     <div id="display-settings" data-search-scope>
+      <div id="safari-capabilities" class="info-box" data-i18n="safari.capabilities" hidden></div>
       <div class="setting-row">
         <div class="setting-info">
           <div class="setting-label" data-i18n="st.display.theme.label"></div>
@@ -169,6 +170,7 @@
           <span class="toggle-slider"></span>
         </label>
       </div>
+      <!-- @firefox-only:start -->
       <!-- Firefox cannot hand a tab back to its own new tab page, so the takeover is
            not switchable here; the control is shown disabled and links to the switch
            in Firefox's own settings (about:preferences is openable from extension pages). -->
@@ -182,6 +184,7 @@
           <span class="toggle-slider"></span>
         </label>
       </div>
+      <!-- @firefox-only:end -->
     </div>
   </section>
 

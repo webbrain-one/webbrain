@@ -1077,6 +1077,37 @@
     return dialog.getAttribute('aria-modal') === 'true';
   }
 
+  // Navigation Timing is browser-supplied. A redirect alone (or a link to a
+  // login page) says nothing about access. Return no form data or controls.
+  function askReadBarrier() {
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (!nav || nav.name !== location.href) return null;
+    let kind;
+    if (nav.responseStatus === 401 || nav.responseStatus === 403) {
+      kind = 'http_' + nav.responseStatus;
+    } else if (nav.redirectCount > 0) {
+      const visible = el => !el.disabled && isVisiblyInteractive(el)
+        && el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false;
+      const fields = Array.from(document.querySelectorAll('input[type="password"]')).filter(input =>
+        input.form && visible(input));
+      if (fields.length !== 1 || fields[0].autocomplete === 'new-password') return null;
+      const password = fields[0];
+      const rect = password.getBoundingClientRect();
+      if (document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== password) return null;
+      const form = password.form;
+      if (form.closest('header, footer, nav, aside, [role="complementary"]')) return null;
+      const controls = Array.from(form.elements);
+      const username = controls.some(el => el.tagName === 'INPUT'
+        && ['text', 'email', 'tel'].includes(el.type) && visible(el));
+      const submit = controls.some(el => el.type === 'submit' && visible(el));
+      if (!username || !submit) return null;
+      kind = 'redirected_credential_form';
+    } else {
+      return null;
+    }
+    return { kind, documentToken: _axDocumentToken() };
+  }
+
   function _hasVisibleBox(el, minWidth = 1, minHeight = 1) {
     if (!el || typeof el.getBoundingClientRect !== 'function') return false;
     try {
@@ -9592,6 +9623,7 @@
 
     const handlers = {
       'jev_validate_target': () => ({ success: !!jevBinding }),
+      'ask_read_barrier': () => askReadBarrier() || { kind: null },
       'get_page_info': () => getPageInfo(msg.params || {}),
       'get_page_info_cdp': () => ({ ...getPageInfoFull(msg.params || {}), tableCount: document.querySelectorAll('table').length }),
       'get_interactive_elements': () => getInteractiveElements(),

@@ -9,7 +9,7 @@ import { evaluateWebgpuDecision } from '../providers/webgpu-decision.js';
 import { decisionFetch } from './decision-config.js';
 
 export const SYSTEM_ONE_API_URL = 'https://api.typesafe.ai/v1/systemone';
-export const SYSTEM_ONE_MODEL = 'jev-1.13.0';
+export const SYSTEM_ONE_MODEL = 'jev-1.14.0';
 export const SYSTEM_ONE_API_KEY = 'typesafeApiKey';
 export const SYSTEM_ONE_ENABLED_KEY = 'systemOneEnabled';
 export const SYSTEM_ONE_WATCH_ENABLED_KEY = 'systemOneWatchEnabled';
@@ -27,7 +27,8 @@ export const SYSTEM_ONE_MAX_THRESHOLD = 0.95;
 export const SYSTEM_ONE_DEFAULT_THRESHOLD = 0.7;
 export const SYSTEM_ONE_MIN_COMPLETENESS_SCORE = 1;
 
-const QUESTION_TYPES = new Set(['choice', 'score', 'noul']);
+const QUESTION_TYPES = new Set(['choice', 'score', 'noul', 'box']);
+const ASSET_IMAGE_FORMATS = new Set(['png', 'jpeg', 'jpg']);
 const RESPONSE_CONTRACT_ERROR_CODES = new Set([
   'JEV_INVALID_RESPONSE_JSON',
   'JEV_INVALID_USAGE',
@@ -38,6 +39,7 @@ const RESPONSE_CONTRACT_ERROR_CODES = new Set([
   'JEV_INVALID_DISTRIBUTION',
   'JEV_INVALID_CHOICE',
   'JEV_INVALID_SCORE',
+  'JEV_INVALID_BOX',
 ]);
 
 function isRecord(value) {
@@ -67,6 +69,7 @@ export function systemOneFailureReason(error) {
     JEV_INVALID_DISTRIBUTION: 'invalid_distribution',
     JEV_INVALID_CHOICE: 'invalid_choice',
     JEV_INVALID_SCORE: 'invalid_score',
+    JEV_INVALID_BOX: 'invalid_box',
     // The local D1 Worker (providers/d1-worker.js) answers without its model.
     D1_MODEL_LOADING: 'model_loading',
     D1_MODEL_NOT_LOADED: 'model_not_loaded',
@@ -119,12 +122,56 @@ function requestSignal(parentSignal, timeoutMs) {
   };
 }
 
-function validateState(state, multimodal = false) {
+function validateState(state, multimodal = false, maxTextBytes = 16_000) {
   const valid = typeof state === 'string' || Array.isArray(state) || isRecord(state);
   if (!valid) throw new Error('TypeSafe System One state must be a string, object, or array.');
   let serialized;
   try { serialized = JSON.stringify(state); } catch { throw new Error('TypeSafe System One state is not serializable.'); }
-  if (new TextEncoder().encode(serialized).length > (multimodal ? 8 * 1024 * 1024 : 16_000)) throw new Error('TypeSafe System One state is too large.');
+  const textCap = Math.max(16_000, Number(maxTextBytes) || 16_000);
+  const bytes = new TextEncoder().encode(serialized).length;
+  if (bytes > (multimodal ? Math.max(textCap, 8 * 1024 * 1024) : textCap)) throw new Error('TypeSafe System One state is too large.');
+  return bytes;
+}
+
+function validateAssets(assets) {
+  if (assets == null) return 0;
+  if (!isRecord(assets)) throw new Error('TypeSafe System One assets must be an object.');
+  for (const [key, entry] of Object.entries(assets)) {
+    if (!key || !isRecord(entry) || entry.type !== 'image' || !ASSET_IMAGE_FORMATS.has(String(entry.format || '').toLowerCase())
+      || typeof entry.data_base64 !== 'string' || !entry.data_base64.trim()) {
+      throw new Error(`TypeSafe System One asset "${key}" is invalid.`);
+    }
+  }
+  const bytes = new TextEncoder().encode(JSON.stringify(assets)).length;
+  if (bytes > 16 * 1024 * 1024) throw new Error('TypeSafe System One assets are too large.');
+  return bytes;
+}
+
+// Normalizes a data URL image into the active decision provider's wire shape.
+// TypeSafe assets only accept static PNG or JPEG (280..1568 px per side);
+// unsupported formats (e.g. WebP) return null so callers can re-encode or skip.
+export function prepareDecisionImagePayload(dataUrl, refName = 'screen', capabilities = {}) {
+  const raw = typeof dataUrl === 'string' ? dataUrl.trim() : '';
+  const match = raw.match(/^data:image\/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)$/i);
+  if (!match) return null;
+  const format = match[1].toLowerCase() === 'jpg' ? 'jpeg' : match[1].toLowerCase();
+  const base64 = match[2];
+  const protocol = capabilities?.imageProtocol || (capabilities?.images ? 'image_url' : 'none');
+  if (protocol === 'typesafe_assets') {
+    if (format !== 'png' && format !== 'jpeg') return null;
+    return {
+      protocol,
+      ref: refName,
+      assets: { [refName]: { type: 'image', format, data_base64: base64 } },
+    };
+  }
+  if (protocol === 'image_url') {
+    return { protocol, stateBlock: { type: 'image_url', image_url: { url: raw } } };
+  }
+  if (protocol === 'webgpu_images') {
+    return { protocol, images: [raw] };
+  }
+  return null;
 }
 
 // Models that read only the start of a long text state. OpenRouter's Clef Flash
@@ -194,6 +241,15 @@ export function validateSystemOneAnswers(answers, questions) {
     if (!isRecord(answer) || answer.type !== question.type) throw systemOneError('JEV_INVALID_ANSWER_TYPE', 'Invalid Jev answer type.');
     if (question.type === 'noul') {
       if (!unitNumber(answer.noul)) throw systemOneError('JEV_INVALID_PROBABILITY', 'Invalid Jev probability.');
+      continue;
+    }
+    if (question.type === 'box') {
+      const b = answer.box;
+      if (!isRecord(b) || !unitNumber(b.top) || !unitNumber(b.bottom) || !unitNumber(b.left) || !unitNumber(b.right)
+        || b.top >= b.bottom || b.left >= b.right
+        || (answer.confidence != null && !unitNumber(answer.confidence))) {
+        throw systemOneError('JEV_INVALID_BOX', 'Invalid Jev box.');
+      }
       continue;
     }
     const keys = question.type === 'choice' ? Object.keys(question.criteria) : question.criteria.map((_, i) => String(i));
@@ -309,13 +365,23 @@ export function createSystemOneJudge({
 } = {}) {
   if (typeof fetchImpl !== 'function') throw new Error('TypeSafe System One fetch is unavailable.');
   return {
-    async evaluate({ apiKey, state, images, questions, signal, beforeRequest, onUsage, config, headers = {}, metadata = {} } = {}) {
+    async evaluate({ apiKey, state, assets, images, questions, signal, beforeRequest, onUsage, config, headers = {}, metadata = {} } = {}) {
       const key = normalizeTypesafeApiKey(config?.apiKey ?? apiKey);
       if (!key && !['local', 'compass', 'webgpu_d1', 'webgpu_chat'].includes(config?.provider)) throw new Error('Decision API key is not configured.');
       const model = config?.model || SYSTEM_ONE_MODEL;
-      validateState(state, config?.supportsVision === true);
+      const hasAssets = isRecord(assets) && Object.keys(assets).length > 0;
+      if (hasAssets) validateAssets(assets);
+      const maxTextBytes = config?.capabilities?.maxTextBytes ?? (config?.capabilities?.longContext ? 128_000 : 16_000);
+      const stateBytes = validateState(state, config?.supportsVision === true && !hasAssets, maxTextBytes);
       validateQuestions(questions);
       assertStateFitsModel(model, state);
+      const requestHeaders = { ...headers };
+      if (hasAssets && requestHeaders['TypeSafe-Danger-Zone-Images'] == null) {
+        requestHeaders['TypeSafe-Danger-Zone-Images'] = 'true';
+      }
+      if (config?.capabilities?.longContext === true && stateBytes > 16_000 && requestHeaders['TypeSafe-Danger-Zone-Long-Context'] == null) {
+        requestHeaders['TypeSafe-Danger-Zone-Long-Context'] = 'true';
+      }
       const started = now();
       const cap = config?.provider === 'webgpu_chat' ? SYSTEM_ONE_WEBGPU_CHAT_TIMEOUT_MS : SYSTEM_ONE_TIMEOUT_MS;
       const request = requestSignal(signal, Math.max(1, Math.min(cap, Number(timeoutMs) || cap)));
@@ -346,8 +412,8 @@ export function createSystemOneJudge({
           const response = await abortable(fetchImpl(config?.url || SYSTEM_ONE_API_URL, {
             method: 'POST',
             credentials: 'omit', redirect: 'error',
-            headers: { ...(key ? { Authorization: `Bearer ${key}` } : {}), 'Content-Type': 'application/json', ...headers },
-            body: JSON.stringify({ ...metadata, state, model, questions }),
+            headers: { ...(key ? { Authorization: `Bearer ${key}` } : {}), 'Content-Type': 'application/json', ...requestHeaders },
+            body: JSON.stringify({ ...metadata, state, ...(hasAssets ? { assets } : {}), model, questions }),
             signal: request.signal,
           }), request.signal);
           if (!response?.ok) {
@@ -393,10 +459,14 @@ export function createSystemOneJudge({
           if (onUsage) await abortable(onUsage(usageMetadata), request.signal);
           throwIfAborted(request.signal);
           // Compass selects and validates its upstream model on the server.
+          // Jev alias pins (`jev-latest`, `jev-preview`) resolve to a concrete `jev-*` release.
           // Other providers must still return the model selected by the user.
+          const isJevAlias = model === 'jev-latest' || model === 'jev-preview';
           if (config?.provider === 'compass'
             ? typeof result.model !== 'string' || !result.model.trim()
-            : result.model !== model && !(config && typeof result.model === 'string' && result.model.startsWith(model + '-') && /^\d{8}$/.test(result.model.slice(model.length + 1)))) throw systemOneError('JEV_UNEXPECTED_MODEL', 'Unexpected Jev model version.');
+            : isJevAlias
+              ? typeof result.model !== 'string' || !/^jev-(?:\d+\.\d+(?:\.\d+)?|latest|preview)(?:-\d{8})?$/i.test(result.model)
+              : result.model !== model && !(config && typeof result.model === 'string' && result.model.startsWith(model + '-') && /^\d{8}$/.test(result.model.slice(model.length + 1)))) throw systemOneError('JEV_UNEXPECTED_MODEL', 'Unexpected Jev model version.');
           validateSystemOneAnswers(result.answers, questions);
           return { ...usageMetadata, answers: result.answers };
         }

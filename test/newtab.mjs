@@ -2156,7 +2156,8 @@ for (const browserName of ['chrome', 'firefox']) {
       pathToFileURL(path.join(root, 'src', browserName, 'src/agent/bot-memory.js')).href
     );
     const base = browserName === 'chrome' ? 'chrome-extension://abc123/' : 'moz-extension://uuid-1/';
-    const api = { runtime: { getURL: (p) => base + p } };
+    const manifest = JSON.parse(readFileSync(path.join(root, 'src', browserName, 'manifest.json'), 'utf8'));
+    const api = { runtime: { getURL: (p) => base + p, getManifest: () => manifest } };
     const prev = { chrome: globalThis.chrome, browser: globalThis.browser };
     globalThis.chrome = api;
     globalThis.browser = api;
@@ -2171,6 +2172,8 @@ for (const browserName of ['chrome', 'firefox']) {
       assert.equal(await check(`${base}src/ui/history.html`), false); // other extension pages: no
       assert.equal(await check('chrome-extension://evil/newtab/index.html'), browserName === 'chrome' ? false : false);
       assert.equal(await check('https://example.com/newtab/index.html'), false);
+      delete manifest.chrome_url_overrides;
+      assert.equal(await check(`${base}newtab/index.html`), false, 'Safari has no new tab override');
     } finally {
       globalThis.chrome = prev.chrome;
       globalThis.browser = prev.browser;

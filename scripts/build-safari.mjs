@@ -20,6 +20,51 @@ const safariPermissions = new Set([
   'unlimitedStorage', 'tabs', 'alarms', 'clipboardWrite', 'scripting', '<all_urls>',
 ]);
 
+// Safari never replaces the start page and doesn't ship a phone integration.
+// Omit both the assets and the corresponding entry points from the Firefox
+// sources shared with this target. Don't leave them behind a preference.
+const excludedFiles = new Set([
+  // These describe the Chrome/Firefox developer builds, not this extension.
+  'ARCHITECTURE.md',
+  'README.md',
+  'skills/phonr-calls.md',
+  'src/agent/smd-loader.js',
+  'src/ui/newtab-handoff.js',
+  'src/ui/tab-chat-backdrop.js',
+]);
+const sharedTemplates = new Set([
+  'src/agent/skills.js', 'src/background.js', 'src/ui/sidepanel.js',
+  'src/ui/sidepanel.html', 'src/ui/settings.html',
+]);
+
+function renderSafariSource(file, source) {
+  let excluding = false;
+  const lines = source.split('\n').filter(line => {
+    const marker = line.trim();
+    if (marker === '// @firefox-only:start' || marker === '<!-- @firefox-only:start -->') {
+      if (excluding) throw new Error(`Nested Firefox-only section in ${file}`);
+      excluding = true;
+      return false;
+    }
+    if (marker === '// @firefox-only:end' || marker === '<!-- @firefox-only:end -->') {
+      if (!excluding) throw new Error(`Unexpected Firefox-only section end in ${file}`);
+      excluding = false;
+      return false;
+    }
+    return !excluding && !marker.endsWith('// @firefox-only');
+  });
+  if (excluding) throw new Error(`Unclosed Firefox-only section in ${file}`);
+  return lines.join('\n');
+}
+
+// Firefox's instructions for disabling its start page are specific to
+// about:preferences. Keep them out of the Safari translation dictionaries.
+function safariLocale(source) {
+  return source.split('\n').filter(line =>
+    !/^\s*["'](?:ob\.newtab_firefox\.note|st\.display\.newtab_firefox\.(?:label|desc_html))["']\s*:/.test(line)
+  ).join('\n');
+}
+
 // Safari on macOS supports the Firefox background page. Its persistent
 // lifetime keeps active runs and webRequest observers alive when the user
 // dismisses the toolbar popup.
@@ -29,11 +74,17 @@ export function createSafariManifest(firefox) {
   return {
     ...manifest,
     name: safariName,
+    description: 'Ask about a page or use Act to click, fill forms and send messages through websites where you are signed in.',
     // App Store Connect flags these as unsupported manifest keys. Safari
     // never honored the Firefox/Chrome extras; page-monitor-shadow.js falls
     // back to the main-world <script> loader injected by the agent.
-    content_scripts: firefox.content_scripts.map(
-      ({ match_about_blank, match_origin_as_fallback, world, ...script }) => script,
+    // Don't inject a media recorder into social sites at document_start.
+    // Act can still load the DOM helper in the isolated world during a task.
+    content_scripts: firefox.content_scripts
+      .filter(script => !script.js?.includes('src/agent/smd-loader.js'))
+      .map(({ match_about_blank, match_origin_as_fallback, world, ...script }) => script),
+    web_accessible_resources: firefox.web_accessible_resources.filter(
+      file => file !== 'src/agent/social-media-downloader.js',
     ),
     options_ui: { page: firefox.options_ui.page },
     permissions: firefox.permissions.filter(permission => safariPermissions.has(permission))
@@ -83,12 +134,19 @@ export function buildSafari({ rootDir = root, outDir = 'build' } = {}) {
   try {
     for (const file of files) {
       if (file === 'manifest.json' || file.split('/').some(part => part.startsWith('.'))) continue;
+      if (file.startsWith('newtab/') || excludedFiles.has(file)) continue;
       const sourcePath = path.join(source, file);
       // git ls-files still lists a file staged-then-deleted in the worktree.
       if (!existsSync(sourcePath)) continue;
       const destination = path.join(stage, file);
       mkdirSync(path.dirname(destination), { recursive: true });
-      copyFileSync(sourcePath, destination);
+      if (sharedTemplates.has(file)) {
+        writeFileSync(destination, renderSafariSource(file, readFileSync(sourcePath, 'utf8')));
+      } else if (/^src\/ui\/locales\/[a-z]{2}\.js$/.test(file)) {
+        writeFileSync(destination, safariLocale(readFileSync(sourcePath, 'utf8')));
+      } else {
+        copyFileSync(sourcePath, destination);
+      }
     }
     for (const size of [512, 1024]) {
       copyFileSync(path.join(rootDir, 'assets', `logo-github-${size}.png`), path.join(stage, 'icons', `icon${size}.png`));

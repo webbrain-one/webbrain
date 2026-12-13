@@ -152,6 +152,111 @@ for (const build of ['chrome', 'firefox']) {
     return messages;
   }
 
+  test(`${build}: only a human reply on the live planner card reaches replanning`, async () => {
+    const agent = newAgent();
+    const tabId = 31;
+    const oldNavigation = api.webNavigation;
+    const listeners = new Set();
+    api.webNavigation = { onCommitted: { addListener: fn => listeners.add(fn), removeListener: fn => listeners.delete(fn) } };
+    let owner = { task: {}, taskSha: 'original', provider: {}, runId: 'current' };
+    agent._clarificationUiAuthority = () => owner;
+    agent._getTabUrlTitle = async () => TAB;
+    let reset = 0;
+    agent.permissions = { clearDeclinedSubmissions: () => { reset++; } };
+    let card;
+    const ask = () => agent._promptPlannerClarification(tabId, QUESTION, TAB.tabUrl, (type, data) => {
+      assert.equal(type, 'clarify');
+      card = data;
+    });
+    try {
+      const answer = ask();
+      assert.equal(card.requireExplicitAnswer, true);
+      assert.deepEqual(card.options, []);
+      assert.equal(card.deadlineTs, undefined);
+      assert.equal(agent.submitClarifyResponse(tabId + 1, card.clarifyId, 'wrong tab', 'text'), false);
+      assert.equal(agent.submitClarifyResponse(tabId, 'wrong-card', 'wrong card', 'text'), false);
+      for (const source of ['auto', 'timeout', 'option', 'user']) {
+        assert.equal(agent.submitClarifyResponse(tabId, card.clarifyId, 'continue', source), false);
+      }
+      const correction = 'Do not publish anything. Keep it as a draft.';
+      assert.equal(agent.submitClarifyResponse(tabId, card.clarifyId, correction, 'text'), true);
+      assert.equal(agent.submitClarifyResponse(tabId, card.clarifyId, 'duplicate', 'text'), false);
+      assert.equal(await answer, correction);
+      assert.equal(reset, 0, 'a planner reply cannot clear a declined submission');
+      const afterNavigation = ask();
+      for (const listener of listeners) listener({ tabId, frameId: 0, url: TAB.tabUrl });
+      assert.equal(await afterNavigation, null, 'same-URL navigation invalidates the card');
+      const superseded = ask();
+      owner = { ...owner, task: {} };
+      agent.submitClarifyResponse(tabId, card.clarifyId, 'old answer', 'text');
+      assert.equal(await superseded, null);
+      const stopped = ask();
+      agent._cancelClarifications(tabId, 'operator stopped');
+      assert.equal(await stopped, null);
+      assert.equal(listeners.size, 0);
+      assert.equal(agent._pendingClarifications.size, 0);
+    } finally { api.webNavigation = oldNavigation; }
+  });
+
+  test(`${build}: an interactive planner card replans the actual correction once and preserves the second verdict`, async () => {
+    const agent = newAgent(), tab = 31, updates = [];
+    agent.setPlanBeforeActMode('try');
+    agent._persistSubmittedTurn = async () => {};
+    agent._persist = () => {};
+    const correction = 'Cancel the upload. Only summarize the draft.';
+    const messages = [{ role: 'system', content: 'sys' }];
+    agent.conversations.set(tab, messages);
+    const asks = [], plans = [];
+    const firstGate = { proceed: false, requestKind: 'clarify', plannerClarification: true,
+      reason: 'clarify', message: QUESTION, requiresSubmission: true };
+    agent._runPlannerGate = async (_tab, enriched, _update, _cost, _runId, _digest, _info, _planning, _mode, _opts, context) => {
+      plans.push({ text: enriched.content, context });
+      return plans.length === 1 ? firstGate : { ...firstGate, requiresSubmission: false, message: SECOND_QUESTION };
+    };
+    agent._promptPlannerClarification = async (_tab, q) => { asks.push(q); return correction; };
+    const initial = 'Upload the draft after asking which draft to use.';
+    const result = await agent._maybeRunPlannerGate(tab, messages, user(initial), (...args) => updates.push(args),
+      'act', null, null, TAB, { interactiveChat: true });
+    assert.deepEqual(asks, [QUESTION]);
+    assert.equal(result.proceed, false, 'no action can escape a repeated or declined plan');
+    assert.equal(result.requiresSubmission, false);
+    assert.equal(result.message, SECOND_QUESTION);
+    assert.equal(plans[1].text, correction);
+    assert.equal(plans[1].context.answersPlannerQuestion, true);
+    assert.ok(plans[1].context.authenticTaskText.includes(initial));
+    assert.ok(plans[1].context.authenticTaskText.includes(correction));
+    assert.equal(messages.filter(m => m.role === 'user' && m.content === correction).length, 1);
+    assert.deepEqual(updates, []);
+  });
+
+  test(`${build}: a direct answer can mention its same observed field without implying consent or dispatching`, async () => {
+    const tabId = 33, ref = 'ref_00142';
+    const runCase = async ({ source = 'text', mode = 'act', purpose, consequence = 'none', changed = false, events = [] } = {}) => {
+      const agent = newAgent();
+      const model = { actionBinding: { fieldRef: ref }, runMode: mode };
+      const run = { modelState: model, events: new Set(events) };
+      agent._pageFeedbackRuns = new Map([[tabId, run]]);
+      agent._notePageFeedbackUserDecision = () => {};
+      agent._pageFeedbackStateCurrent = (_tab, owner, state) => owner === run && state === model;
+      const result = await agent._executeToolImpl(tabId, 'clarify', {
+        question: 'What value should be used?', consequence, purpose, require_explicit_answer: true,
+      }, (type, data) => {
+        assert.equal(type, 'clarify', 'the only runtime action must be asking the question');
+        if (changed) run.modelState = { ...model };
+        assert.ok(agent.submitClarifyResponse(tabId, data.clarifyId, 'a literal', source));
+      });
+      return result.note;
+    };
+    const positive = await runCase();
+    assert.ok(positive.includes(ref));
+    assert.match(positive, /If the user's original request is to fill the observed field/);
+    assert.match(positive, /submit:false/);
+    for (const options of [{ source: 'timeout' }, { source: 'option' }, { purpose: 'message_recipient' },
+      { consequence: 'credentials' }, { changed: true }, { events: ['user'] }, { mode: 'ask' }]) {
+      assert.ok(!(await runCase(options)).includes(ref), JSON.stringify(options));
+    }
+  });
+
   // ── The history digest ─────────────────────────────────────────────
 
   test(`${build}: a tool-heavy turn no longer pushes the answer and the request out of the planner digest`, () => {
@@ -628,7 +733,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.match(calls[1].messages[0].content, REASK);
     assert.equal(alignmentChecks.length, 1, 'the plan from the second look is checked against the task like any plan');
     assert.equal(alignmentChecks[0].proposed_plan.summary, plannerPlan().summary);
-    assert.match(String(alignmentChecks[0].current_request), /look at the screen - the same/);
+    assert.equal(alignmentChecks[0].current_request.actual_user_reply, answer.content);
     assert.ok(messages.includes(answer), 'the answer is recorded as the user turn');
     assert.ok(!JSON.stringify(messages).includes('Second look before asking again'), 'the guidance is not stored in the conversation');
   });
@@ -661,7 +766,7 @@ for (const build of ['chrome', 'firefox']) {
       assert.equal(gate.requiredSchedulingTool ?? null, tool, label);
       assert.equal(alignmentChecks.length, 1, `${label}: the alignment check reads the plan against the answer`);
       assert.deepEqual(alignmentChecks[0].proposed_plan.scheduling ?? null, plan.scheduling, label);
-      assert.ok(String(alignmentChecks[0].current_request).includes(answerText), label);
+      assert.equal(alignmentChecks[0].current_request.actual_user_reply, answerText, label);
     }
   });
 

@@ -92,6 +92,19 @@ for (const build of ['chrome', 'firefox']) {
     return h;
   }
 
+  test(`${build}: generic submission recovery distinguishes a first dispatch from an uncertain one`, async () => {
+    for (const dispatch of [false, true]) {
+      const h = await fixture({ dispatch });
+      try {
+        const decision = h.agent._planOnlyTerminalDecision(51, 'I will finish the form.');
+        assert.equal(decision?.retry, true);
+        assert.match(decision.nudge, /If the authorized submission has not been attempted/);
+        assert.match(decision.nudge, /If it was attempted or its outcome is uncertain, do not repeat it/);
+        assert.equal(h.guard.verifiedSubmissionEvidence, false);
+      } finally { h.close(); }
+    }
+  });
+
   test(`${build}: a fresh conversation result earns generic submission evidence despite unrelated page text`, async () => {
     const h = await fixture();
     try {

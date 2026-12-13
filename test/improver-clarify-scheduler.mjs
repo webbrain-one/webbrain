@@ -304,6 +304,31 @@ for (const { build, Scheduler, cloud } of builds) {
     }
   });
 
+  test(`${build}: three terminal provider errors pause a recurring Ask task`, async () => {
+    const message = 'Failed while requesting the model response.';
+    const h = makeSchedulerHarness(Scheduler, {
+      now: NOW,
+      processMessage: async (_tabId, _message, onUpdate, mode, _attachments, runOptions) => {
+        assert.equal(mode, 'ask');
+        onUpdate('error', { message });
+        runOptions.onRunFinished('error', { needsUserInput: false });
+        return message;
+      },
+    });
+    const created = await h.manager.createTaskJob({
+      tabId: 77, conversationId: 'conv-1', args: recurringArgs(5, { mode: 'ask' }),
+    });
+    for (let failures = 1; failures <= 3; failures++) {
+      h.setNow(NOW + MINUTE + (failures - 1) * 5 * MINUTE);
+      await h.manager.handleAlarm(h.alarmName(created.jobId));
+      const job = h.jobs()[0];
+      assert.equal(job.consecutiveFailures, failures);
+      assert.equal(job.lastOutcome, 'failed');
+      assert.equal(job.status, failures === 3 ? 'paused' : 'pending');
+    }
+    assert.equal(h.alarms.has(h.alarmName(created.jobId)), false);
+  });
+
   test(`${build}: only failed runs count toward the pause, and only success or partial resets them`, async () => {
     // null: the run ended without a done outcome (step limit, empty or
     // plain-prose ending). It proves neither failure nor success.

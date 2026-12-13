@@ -72,12 +72,12 @@ async function fixture(browser, build) {
   return { context, page };
 }
 
-async function capture(page, id) {
-  return page.evaluate(async id => {
-    const snapshot = await qaMessage('page_monitor_capture_model', { includeTree: true });
+async function capture(page, id, params = {}) {
+  return page.evaluate(async ({ id, params }) => {
+    const snapshot = await qaMessage('page_monitor_capture_model', { includeTree: true, ...params });
     const ref_id = __wb_ax_ref(document.getElementById(id));
     return { snapshot, ref_id, observed: snapshot.page?.pageContent.includes(`[${ref_id}]`) };
-  }, id);
+  }, { id, params });
 }
 
 const validate = (page, captured) => page.evaluate(({ snapshot, ref_id }) => qaMessage('page_monitor_validate_model', {
@@ -99,14 +99,46 @@ async function dispatch(page, captured) {
 }
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
-  // 19 subtests, each in its own context.
-  test(`${build}: observed native and authored controls retain exact context under passive churn`, { timeout: suiteTimeout(19) }, async t => {
+  // Each subtest uses its own context.
+  test(`${build}: observed native and authored controls retain exact context under passive churn`, { timeout: suiteTimeout(20) }, async t => {
     const browser = await browsers.lease(engine);
     try {
       const withFixture = async work => {
         const { context, page } = await fixture(browser, build);
         try { await work(page); } finally { await context.close(); }
       };
+      await t.test('only observed native refs are repairable and a replaced field cannot be written', () => withFixture(async page => {
+        const hiddenRef = await page.evaluate(() => {
+          owner.insertAdjacentHTML('beforeend', '<label>Display name<input id="entry"></label><input hidden id="hiddenEntry">');
+          const ref = __wb_ax_ref(hiddenEntry);
+          heading.textContent = 'Record with a quoted token [' + ref + ']';
+          return ref;
+        });
+        const plain = await capture(page, 'entry');
+        assert.equal(plain.snapshot.page.axBindings, undefined, 'a plain observation does not carry internal binding data');
+        const captured = await capture(page, 'entry', { includeAxBindings: true });
+        const { page: observation, ...metadata } = captured.snapshot;
+        assert.ok(Object.values(metadata).every(value => ['string', 'number', 'boolean'].includes(typeof value)));
+        assert.equal(metadata.fieldRef, undefined);
+        assert.equal(observation.axBindings.fieldRef, captured.ref_id);
+        assert.ok(observation.axBindings.certifiedAxRefs.includes(captured.ref_id));
+        assert.ok(!observation.axBindings.certifiedAxRefs.includes(hiddenRef), 'page-controlled text is not a reference source');
+        await page.evaluate(() => {
+          entry.replaceWith(entry.cloneNode());
+          owner.insertAdjacentHTML('beforeend', '<label>Other field<input id="otherEntry"></label>');
+        });
+        const stale = await page.evaluate(({ snapshot, ref_id }) => qaMessage('page_monitor_validate_model', {
+          tool: 'set_field', ref_id, snapshotToken: snapshot.snapshotToken,
+        }), captured);
+        // A removed original may be allowed to report "not found" at the
+        // receiver, but its replacement never inherits the old reference.
+        assert.ok(!stale.ready || await page.evaluate(ref => !__wb_ax_lookup(ref), captured.ref_id));
+        const refreshed = await capture(page, 'entry', { includeAxBindings: true });
+        assert.notEqual(refreshed.ref_id, captured.ref_id);
+        assert.ok(!refreshed.snapshot.page.axBindings.certifiedAxRefs.includes(captured.ref_id));
+        assert.equal(refreshed.snapshot.page.axBindings.fieldRef, null, 'two eligible fields receive no hint');
+        assert.deepEqual(await page.locator('#entry,#otherEntry').evaluateAll(nodes => nodes.map(n => n.value)), ['', '']);
+      }));
       for (const id of ['summary', 'tabbed', 'inline', 'aria', 'native']) {
         await t.test(`${id}: one original click survives unrelated counter updates`, () => withFixture(async page => {
           const captured = await capture(page, id);

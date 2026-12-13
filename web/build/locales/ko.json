@@ -176,6 +176,7 @@
   "features.label": "기능",
   "features.show_more": "기능 더 보기",
   "features.show_less": "간략히 보기",
+  "features.workspace_note_html": "Google 문서, 스프레드시트, 프레젠테이션, 설문지 또는 드라이브를 사용하시나요? <a href=\"/docs/google-workspace/\">WebBrain이 Google Workspace에서 작동하는 방식 알아보기 →</a>",
   "features.title": "브라우저 AI에 필요한 모든 것",
   "features.subtitle": "브라우저 사이드 패널에 자리 잡고 어떤 웹 페이지든 이해하는 완전한 기능의 AI 에이전트.",
   "apocalypse.label": "아포칼립스 모드",

@@ -77,7 +77,7 @@ function installStub({ lang, build, version, seed = {} }) {
       window.testRequests.push(msg);
       const result = msg.action === 'get_providers' ? { providers: { llamacpp: { label: 'llama.cpp', category: 'local', baseUrl: 'http://localhost:8080/v1', model: 'local-model', configured: true }, openai: { label: 'OpenAI', category: 'cloud', apiKey: '', model: 'gpt-4o-mini' },
         webbrain_cloud: { label: 'WebBrain Cloud', category: 'cloud', providerName: 'webbrain-cloud', configured: true } }, active: sessionStorage.getItem('active-provider') || 'llamacpp' }
-        : msg.action === 'test_system_one' ? { success: true, model: msg.settings?.decisionModel || 'jev-1.13.0', visionVerified: msg.settings?.decisionProvider === 'openrouter' }
+        : msg.action === 'test_system_one' ? { success: true, model: msg.settings?.decisionModel || 'jev-1.14.0', visionVerified: msg.settings?.decisionProvider === 'openrouter' }
           : msg.action === 'list_decision_models' ? { success: true, models: [{ id: 'cloudflare/clef-flash', name: 'Decider', supportsVision: true, inputRate: .02, outputRate: 0 }, { id: 'another/publisher', name: 'Another decision model', supportsVision: false, inputRate: .1, outputRate: 0 }] }
             : msg.action === 'get_user_memory' ? { ok: true, enabled: true, records: [] }
               : msg.action === 'get_in_browser_models' ? { ok: true, models: window.testInBrowserModels || [] } : {};

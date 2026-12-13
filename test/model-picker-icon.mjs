@@ -6,6 +6,9 @@ import { test } from 'node:test';
 import vm from 'node:vm';
 
 const read = (build, file) => readFileSync(new URL(`../src/${build}/${file}`, import.meta.url), 'utf8');
+// The picker refreshes its sibling lightning control after every selection.
+// Its storage and rendering are exercised by sidepanel-decision-backbone-ui.
+const pickerContext = globals => vm.createContext({ renderDecisionBackboneControl() {}, ...globals });
 const extract = (source, name) => {
   const start = source.search(new RegExp(`^(?:async )?function ${name}\\(`, 'm'));
   assert.ok(start >= 0, name);
@@ -34,7 +37,7 @@ for (const build of ['chrome', 'firefox']) {
     const attributes = {};
     const options = [{ dataset: { value: 'openrouter' }, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } },
       { dataset: { value: 'local' }, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }];
-    const context = vm.createContext({
+    const context = pickerContext({
       syncProviderPickerIcon() {},
       t: (key, params = {}) => String(en[key] || key).replace(/\{(\w+)\}/g, (_, k) => params[k] ?? ''),
       // The option text carries the provider's status, never its model.
@@ -80,7 +83,7 @@ for (const build of ['chrome', 'firefox']) {
     const en = (await import(`../src/${build}/src/ui/locales/en.js`)).default;
     const panel = read(build, 'src/ui/sidepanel.js');
     let answer;
-    const context = vm.createContext({
+    const context = pickerContext({
       syncProviderPickerIcon() {},
       t: (key, params = {}) => String(en[key] || key).replace(/\{(\w+)\}/g, (_, k) => params[k] ?? ''),
       providerSelect: { value: 'openrouter' },
@@ -107,7 +110,7 @@ for (const build of ['chrome', 'firefox']) {
     const panel = read(build, 'src/ui/sidepanel.js');
     let locale = 'en';
     let answer;
-    const context = vm.createContext({
+    const context = pickerContext({
       syncProviderPickerIcon() {},
       t: (key, params = {}) => String(dicts[locale][key] || key).replace(/\{(\w+)\}/g, (_, k) => params[k] ?? ''),
       providerSelect: { value: 'openrouter', selectedOptions: [{ textContent: 'OpenRouter — Active' }] },
@@ -156,7 +159,7 @@ for (const build of ['chrome', 'firefox']) {
       get selectedOptions() { return [{ textContent: options[this.value] }]; },
     };
     const wait = (name) => new Promise((resolve) => { pending[name] = resolve; });
-    const context = vm.createContext({
+    const context = pickerContext({
       syncProviderPickerIcon() {},
       t: (key, params = {}) => String(en[key] || key).replace(/\{(\w+)\}/g, (_, k) => params[k] ?? ''),
       providerSelect,
@@ -222,7 +225,7 @@ for (const build of ['chrome', 'firefox']) {
       dataset: {}, listeners: [], setAttribute() {}, appendChild() {},
       addEventListener(type, fn) { if (type === 'click') this.listeners.push(fn); },
     });
-    const context = vm.createContext({
+    const context = pickerContext({
       syncProviderPickerIcon() { syncedIcons.push(providerSelect.value); },
       t: (key, params = {}) => String(en[key] || key).replace(/\{(\w+)\}/g, (_, k) => params[k] ?? ''),
       document: { createElement: element },

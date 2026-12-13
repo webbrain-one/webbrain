@@ -2457,6 +2457,52 @@ export function backgroundReadNote(reads, { activeTabUnchanged = false } = {}) {
   return lines.join(' ');
 }
 
+export const MAX_CONCURRENT_RESEARCH_TABS = 4;
+let _activeResearchTabs = 0;
+const _researchTabWaiters = [];
+
+function acquireResearchTabSlot(abortSignal) {
+  if (abortSignal?.aborted) {
+    return Promise.reject(Object.assign(new Error('research_url aborted'), { name: 'AbortError' }));
+  }
+  if (_activeResearchTabs < MAX_CONCURRENT_RESEARCH_TABS) {
+    _activeResearchTabs += 1;
+    let released = false;
+    return Promise.resolve(() => {
+      if (released) return;
+      released = true;
+      _activeResearchTabs = Math.max(0, _activeResearchTabs - 1);
+      while (_researchTabWaiters.length > 0 && _activeResearchTabs < MAX_CONCURRENT_RESEARCH_TABS) {
+        const next = _researchTabWaiters.shift();
+        next();
+      }
+    });
+  }
+  return new Promise((resolve, reject) => {
+    const onAbort = () => {
+      const idx = _researchTabWaiters.indexOf(grant);
+      if (idx >= 0) _researchTabWaiters.splice(idx, 1);
+      reject(Object.assign(new Error('research_url aborted'), { name: 'AbortError' }));
+    };
+    const grant = () => {
+      abortSignal?.removeEventListener?.('abort', onAbort);
+      _activeResearchTabs += 1;
+      let released = false;
+      resolve(() => {
+        if (released) return;
+        released = true;
+        _activeResearchTabs = Math.max(0, _activeResearchTabs - 1);
+        while (_researchTabWaiters.length > 0 && _activeResearchTabs < MAX_CONCURRENT_RESEARCH_TABS) {
+          const next = _researchTabWaiters.shift();
+          next();
+        }
+      });
+    };
+    if (abortSignal?.addEventListener) abortSignal.addEventListener('abort', onAbort, { once: true });
+    _researchTabWaiters.push(grant);
+  });
+}
+
 export async function researchUrl(url, opts = {}) {
   if (!url) return { success: false, error: 'url is required' };
   // Same SSRF backstop as fetch_url / read_page_source: research_url opens
@@ -2467,48 +2513,70 @@ export async function researchUrl(url, opts = {}) {
   const urlCheck = validateFetchUrl(url, { allowLocalNetwork: getAllowLocalNetwork() });
   if (!urlCheck.ok) return { success: false, error: `URL is blocked: ${urlCheck.error}` };
   const timeoutMs = Math.min(opts.timeout || 8000, 30000);
+  const signal = opts.abortSignal || opts.signal;
+  let releaseSlot = null;
+  try {
+    releaseSlot = await acquireResearchTabSlot(signal);
+  } catch (e) {
+    return { success: false, cancelled: true, error: e?.message || 'research_url aborted' };
+  }
   // Addresses of the hidden tab's top-level responses, redirect hops
   // included. The tab id exists only after tabs.create() has started the
   // navigation, so record main frames by tab from the start.
   const addresses = watchResponseAddresses({ types: ['main_frame'] }, d => d.tabId, getAllowLocalNetwork());
   let createdTab = null;
+  let onAbort;
+  const stopped = new Promise((_, reject) => { onAbort = () => reject(responseAbortError(signal)); });
+  // tabs.create cannot be cancelled. Keep the slot until its id is known so
+  // a Stop during creation closes exactly the tab this call opened.
+  const untilStopped = promise => signal ? Promise.race([promise, stopped]) : promise;
+  stopped.catch(() => {});
+  signal?.addEventListener('abort', onAbort, { once: true });
   try {
+    if (signal?.aborted) throw responseAbortError(signal);
     const createProps = { url, active: false };
     if (opts.sourceTabId != null) {
       try {
-        const sourceTab = await chrome.tabs.get(opts.sourceTabId);
+        const sourceTab = await untilStopped(chrome.tabs.get(opts.sourceTabId));
         if (sourceTab?.windowId != null) createProps.windowId = sourceTab.windowId;
         if (typeof sourceTab?.index === 'number') createProps.index = sourceTab.index + 1;
         if (sourceTab?.id != null) createProps.openerTabId = sourceTab.id;
       } catch (_) {}
     }
+    if (signal?.aborted) throw responseAbortError(signal);
     createdTab = await chrome.tabs.create(createProps);
+    if (signal?.aborted) throw responseAbortError(signal);
     const tabId = createdTab.id;
 
     // Wait for the tab to finish loading.
-    await new Promise((resolve, reject) => {
-      const t = setTimeout(() => {
+    if (createdTab.status !== 'complete' || !createdTab.url || createdTab.url === 'about:blank') {
+      let timer;
+      let listener;
+      try {
+        await untilStopped(new Promise((resolve, reject) => {
+          listener = (id, info) => {
+            if (id === tabId && info.status === 'complete') resolve();
+          };
+          timer = setTimeout(() => reject(new Error(`research_url timeout after ${timeoutMs}ms`)), timeoutMs);
+          chrome.tabs.onUpdated.addListener(listener);
+          // The page can finish between tabs.create resolving and registration.
+          chrome.tabs.get(tabId).then(tab => {
+            if (tab?.status === 'complete' && tab.url && tab.url !== 'about:blank') resolve();
+          }, reject);
+        }));
+      } finally {
+        clearTimeout(timer);
         chrome.tabs.onUpdated.removeListener(listener);
-        reject(new Error(`research_url timeout after ${timeoutMs}ms`));
-      }, timeoutMs);
-      const listener = (updatedTabId, info) => {
-        if (updatedTabId === tabId && info.status === 'complete') {
-          clearTimeout(t);
-          chrome.tabs.onUpdated.removeListener(listener);
-          resolve();
-        }
-      };
-      chrome.tabs.onUpdated.addListener(listener);
-    });
-
-    // Give SPAs a beat to hydrate after onload.
-    await new Promise(r => setTimeout(r, 800));
+      }
+    }
+    await sleepAbortable(800, signal);
 
     // tabs.create follows redirects. Re-check the actual loaded URL before
     // reading the document so a permitted public URL cannot redirect the
     // hidden tab to cloud metadata, localhost, or an RFC1918 host and expose
     // that response to the agent.
-    const loadedTab = await chrome.tabs.get(tabId);
+    const loadedTab = await untilStopped(chrome.tabs.get(tabId));
+    if (signal?.aborted) throw responseAbortError(signal);
     const loadedUrlCheck = validateFetchUrl(loadedTab?.url || '', {
       allowLocalNetwork: getAllowLocalNetwork(),
     });
@@ -2520,7 +2588,7 @@ export async function researchUrl(url, opts = {}) {
 
     // Extract content via injected script. Strips chrome (header/nav/footer)
     // so we get the actual article/main content rather than navigation.
-    const results = await chrome.scripting.executeScript({
+    const results = await untilStopped(chrome.scripting.executeScript({
       target: { tabId },
       func: () => {
         const title = document.title || '';
@@ -2538,8 +2606,9 @@ export async function researchUrl(url, opts = {}) {
           .filter(l => l.text && l.href && !l.href.startsWith('javascript:'));
         return { title, url, text, originalLength: text.length, links };
       },
-    });
+    }));
 
+    if (signal?.aborted) throw responseAbortError(signal);
     const result = results?.[0]?.result;
     if (!result) return { success: false, error: 'extraction returned nothing' };
     // Close the navigation race between tabs.get() and executeScript(). SPAs
@@ -2567,12 +2636,15 @@ export async function researchUrl(url, opts = {}) {
       links: result.links?.slice(0, 30) || [],
     };
   } catch (e) {
+    if (signal?.aborted) return { success: false, cancelled: true, error: 'research_url aborted' };
     return { success: false, error: `research_url failed: ${e.message}` };
   } finally {
+    signal?.removeEventListener('abort', onAbort);
     addresses?.close();
     if (createdTab?.id != null) {
-      chrome.tabs.remove(createdTab.id).catch(() => {});
+      try { await chrome.tabs.remove(createdTab.id); } catch {}
     }
+    releaseSlot?.();
   }
 }
 

@@ -176,6 +176,7 @@
   "features.label": "คุณสมบัติ",
   "features.show_more": "แสดงคุณสมบัติเพิ่มเติม",
   "features.show_less": "แสดงน้อยลง",
+  "features.workspace_note_html": "คุณใช้ Google เอกสาร ชีต สไลด์ ฟอร์ม หรือไดรฟ์อยู่หรือไม่ <a href=\"/docs/google-workspace/\">ดูว่า WebBrain ทำงานร่วมกับ Google Workspace อย่างไร →</a>",
   "features.title": "ทุกอย่างที่ AI ในเบราว์เซอร์ควรมี",
   "features.subtitle": "AI agent เต็มรูปแบบที่อยู่ในแถบด้านข้างของเบราว์เซอร์และเข้าใจหน้าเว็บใด ๆ",
   "apocalypse.label": "โหมดอาคัปปอลิส",

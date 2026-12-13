@@ -1,3 +1,4 @@
+import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
 import { historyRecoveryMetadata } from '../chat-history-recovery.js';
 import { filenameInConfiguredDownloadDirectory } from '../download-directory.js';
 import { renderPageFeedbackNote } from './page-feedback-ui.js';
@@ -2279,6 +2280,55 @@ composerModePickerReady = true;
 renderPermissionGateControl();
 renderComposerModePicker();
 
+// The lightning switch follows the browser-decision feature selected in Settings.
+const V50_DECISION_BACKBONE_KEY = 'v50DecisionBackbone';
+const decisionBackboneKeys = [...DECISION_SETTINGS_KEYS, V50_DECISION_BACKBONE_KEY, 'strictSecretMode'];
+const decisionBackboneBtn = document.getElementById('btn-decision-backbone');
+let decisionBackboneRevision = 0;
+
+async function renderDecisionBackboneControl() {
+  if (!decisionBackboneBtn) return;
+  const revision = ++decisionBackboneRevision;
+  decisionBackboneBtn.disabled = true;
+  const source = providerPickerSourceById.get(selectedProviderId) || selectedProviderId;
+  const managed = ['webbrain_cloud', 'webbrain_cloud_max'].includes(source);
+  let available = false;
+  let active = false;
+  try {
+    const stored = await chrome.storage.local.get(decisionBackboneKeys);
+    // Auto's on-device checks do not include browser actions. Explicit On and
+    // managed Auto use the same browser capability resolver as the agent.
+    const config = resolveDecisionConfig(stored, managed ? {} : null, { feature: 'browser' });
+    available = managed && !stored.strictSecretMode && decisionFeatureEnabled(config, 'browser')
+      && (config.local || navigator.onLine !== false);
+    active = available && browserDecisionBackboneRequested(stored);
+  } catch { /* Missing storage or an invalid endpoint leaves the switch disabled. */ }
+  if (revision !== decisionBackboneRevision) return;
+  decisionBackboneBtn.classList.toggle('is-active', active);
+  decisionBackboneBtn.setAttribute('aria-pressed', String(active));
+  decisionBackboneBtn.disabled = !available;
+  const base = t(active ? 'sp.decision_backbone.button_on' : 'sp.decision_backbone.button');
+  const label = available ? base : `${base} — ${t('sp.decision_backbone.unavailable')}`;
+  decisionBackboneBtn.title = label;
+  decisionBackboneBtn.setAttribute('aria-label', label);
+}
+
+decisionBackboneBtn?.addEventListener('click', async () => {
+  if (decisionBackboneBtn.disabled) return;
+  const active = decisionBackboneBtn.getAttribute('aria-pressed') !== 'true';
+  decisionBackboneBtn.disabled = true;
+  try { await chrome.storage.local.set({ [V50_DECISION_BACKBONE_KEY]: active }); }
+  catch { /* Render the persisted choice if the write failed. */ }
+  await renderDecisionBackboneControl();
+});
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && decisionBackboneKeys.some(key => key in changes)) void renderDecisionBackboneControl();
+});
+window.addEventListener('online', renderDecisionBackboneControl);
+window.addEventListener('offline', renderDecisionBackboneControl);
+renderDecisionBackboneControl();
+
 // An automatically routed run that is acting in the visible tab.
 // The mode of the run on screen, while it is going. It can differ from the
 // mode the next message uses (Auto, or the one kept in the "!" menu): an
@@ -2576,6 +2626,7 @@ function updatesContainStoreReviewFailure(updates) {
   return runUiUpdatesForCurrentTask(updates).some((u) => (
     u?.type === 'error' || u?.type === 'quota' ||
     (u?.type === 'run_status' && ['persistence_degraded', 'cancelled', 'stopped'].includes(u?.data?.status)) ||
+    (u?.type === 'run_status' && ['ask_done', 'ask_unread_content'].includes(u?.data?.reason) && ['partial', 'failed'].includes(u.data.status)) ||
     u?.type === 'attachment_rejected' ||
     u?.type === 'max_steps_reached' ||
     u?.error ||
@@ -6238,7 +6289,7 @@ async function restoreActiveRunState(tabId = currentTabId) {
 }
 
 function isTerminalRunUiStatus(status) {
-  return ['completed', 'stopped', 'failed', 'cancelled', 'clarification_required'].includes(String(status || ''));
+  return ['completed', 'partial', 'stopped', 'failed', 'cancelled', 'clarification_required'].includes(String(status || ''));
 }
 
 /**
@@ -6612,7 +6663,7 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
     const restoredAllowanceCardMissing = (!!parseCostAllowanceError(runUi?.finalContent)
       && !currentAssistantEl?.querySelector('.cost-allowance-error'))
       || (runUi?.quota?.code === 'webbrain_cloud_free_tier_exceeded' && !currentAssistantEl?.querySelector('.compass-quota'));
-    if (runUi && ['completed', 'stopped', 'failed', 'cancelled', 'clarification_required'].includes(runUi.status)
+    if (runUi && ['completed', 'partial', 'stopped', 'failed', 'cancelled', 'clarification_required'].includes(runUi.status)
         && (Number(currentAssistantEl?.dataset.lastRenderedSeq || 0) < Number(runUi.seq || 0)
           || restoredAllowanceCardMissing)) {
       handleAgentUpdateMessage({
@@ -6624,6 +6675,7 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
         restored: true,
         data: {
           status: runUi.status,
+          ...(runUi.askOutcome ? { askOutcome: runUi.askOutcome } : {}),
           finalContent: runUi.finalContent,
           quota: runUi.quota || null,
           submittedTurnDurable: state?.submittedTurnDurable === true,
@@ -6955,7 +7007,7 @@ function rebindClarifyCards() {
     // the card. Skip permission/form-submit cards (they never auto-timeout).
     if (card.dataset.permission === '1' || card.dataset.submitConfirmation === '1'
       || card.dataset.recipientConfirmation === '1' || card.dataset.mutationConfirmation === '1'
-      || card.dataset.videoLengthConfirmation === '1' || card.dataset.downloadReadConfirmation === '1') return;
+      || card.dataset.modeConfirmation === '1' || card.dataset.videoLengthConfirmation === '1' || card.dataset.downloadReadConfirmation === '1') return;
     const deadlineTs = Number(card.dataset.deadlineTs);
     if (!Number.isFinite(deadlineTs) || deadlineTs <= 0) return;
     const firstOption = card.dataset.firstOption
@@ -8659,6 +8711,7 @@ function syncProviderPickerButton() {
       btn.setAttribute('aria-selected', btn.dataset.value === id ? 'true' : 'false');
     });
   }
+  renderDecisionBackboneControl();
 }
 
 function appendProviderPickerGroup(label) {
@@ -10949,7 +11002,7 @@ async function sendMessage(extraChatParams = {}) {
         }
         addMessageCopyButton(assistantEl);
       } else if (textEl && (getStreamedAssistantText(textEl) === String(res.content)
-          || (textEl.dataset.responseIncomplete === 'true' && isSuccessfulAskCompletion(modeForSend, res)))) {
+          || (textEl.dataset.responseIncomplete === 'true' && (res.askOutcome || isSuccessfulAskCompletion(modeForSend, res))))) {
         renderAssistantTextUpdate(assistantEl, res.content);
       } else if (textEl && !textEl.textContent.trim()) {
         if (!renderCostAllowanceError(textEl, res.content, modeForSend, {
@@ -11666,8 +11719,8 @@ function handleAgentUpdateMessage(msg) {
       showInspectionBanner(data.name);
       if (currentAssistantEl) {
         clearTransientAssistantTextForToolCall();
-        if (verboseMode) appendVerboseToolCall(data.name, data.args);
-        else appendCompactStep(data.name, data.args);
+        if (verboseMode) appendVerboseToolCall(data.name, data.args, data.callId || '', data.parallel === true);
+        else appendCompactStep(data.name, data.args, data.callId || '', data.parallel === true);
       }
       scrollToBottom();
       break;
@@ -11675,7 +11728,7 @@ function handleAgentUpdateMessage(msg) {
     case 'tool_progress':
       if (data?.message) showActivity(data.message);
       if (currentAssistantEl && data?.message) {
-        updateActiveToolProgress(data.name, data.message);
+        updateActiveToolProgress(data.name, data.message, data.callId || '');
       }
       scrollToBottom();
       break;
@@ -11694,8 +11747,8 @@ function handleAgentUpdateMessage(msg) {
           void appendGeneratedMedia(currentAssistantEl.querySelector('.message-content'), data.result, t);
           schedulePersist();
         }
-        if (verboseMode) appendVerboseToolResult(data.name, data.result);
-        else markLastStepDone(data.name, data.result);
+        if (verboseMode) appendVerboseToolResult(data.name, data.result, data.callId || '');
+        else markLastStepDone(data.name, data.result, data.callId || '');
       }
       scrollToBottom();
       break;
@@ -11879,7 +11932,7 @@ function handleAgentUpdateMessage(msg) {
           }
           addMessageCopyButton(currentAssistantEl);
         } else if (textEl && (hasStreamedText
-            || (data.status === 'completed' && textEl.dataset.responseIncomplete === 'true'))) {
+            || ((data.status === 'completed' || data.askOutcome) && textEl.dataset.responseIncomplete === 'true'))) {
           // Background/restored runs do not necessarily reach the local
           // sendRunWithReconnect response handler. Finalize their lightweight
           // live Markdown here, cancelling any queued frame and enabling the
@@ -12076,7 +12129,7 @@ function renderClarifyCard(data) {
     ? 'scheduled_clarification'
     : data.workflowHealing || data.pendingReconciliation === true || data.recipientConfirmation
       || data.mutationConfirmation || data.unverifiedStepConfirmation || data.videoLengthConfirmation
-      || data.downloadReadConfirmation
+      || data.downloadReadConfirmation || data.modeConfirmation
       ? ''
       : data.submitConfirmation
         ? 'form_confirmation'
@@ -12121,6 +12174,32 @@ function renderClarifyCard(data) {
   if (data.pendingReconciliation === true) qEl.style.whiteSpace = 'pre-wrap';
   qEl.textContent = String(data.question || '').slice(0, data.pendingReconciliation === true ? 6000 : 600);
   card.appendChild(qEl);
+
+  if (data.modeConfirmation === 'act' || data.modeConfirmation === 'dev') {
+    card.dataset.modeConfirmation = '1';
+    qEl.textContent = t(`sp.mode.${data.modeConfirmation}.confirm`);
+    qEl.style.whiteSpace = 'pre-wrap';
+    const optionsEl = document.createElement('div');
+    optionsEl.className = 'clarify-options';
+    for (const mode of ['ask', data.modeConfirmation]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'clarify-option';
+      button.textContent = t(`sp.mode.${mode}`);
+      button.title = t(`sp.mode.${mode}.title`);
+      button.dataset.value = mode;
+      button.addEventListener('click', () => {
+        card.dataset.answerLabel = button.textContent;
+        submitClarify(card, tabId, clarifyId, mode, 'option');
+      });
+      optionsEl.appendChild(button);
+    }
+    numberClarifyOptions(optionsEl);
+    card.appendChild(optionsEl);
+    content.appendChild(card);
+    scrollToBottom({ force: true });
+    return;
+  }
 
   if (data.workflowHealing) {
     card.dataset.workflowHealing = '1';
@@ -12802,7 +12881,7 @@ function lockClarifyCardFromAuto(data) {
     const unverifiedStep = card.dataset.unverifiedStepConfirmation === '1';
     if (card.dataset.permission === '1' || card.dataset.submitConfirmation === '1'
       || card.dataset.recipientConfirmation === '1' || card.dataset.mutationConfirmation === '1'
-      || card.dataset.videoLengthConfirmation === '1' || card.dataset.downloadReadConfirmation === '1') return;
+      || card.dataset.modeConfirmation === '1' || card.dataset.videoLengthConfirmation === '1' || card.dataset.downloadReadConfirmation === '1') return;
     clearClarifyCountdown(card);
     card.classList.add('clarify-answered');
     for (const el of card.querySelectorAll('button, input')) {
@@ -13218,9 +13297,12 @@ function getOrCreateStepsContainer(assistantEl = currentAssistantEl) {
   return container;
 }
 
-function findLastActiveCompactStep(toolName = '') {
+function findLastActiveCompactStep(toolName = '', callId = '') {
   if (!currentAssistantEl) return null;
   const activeSteps = [...currentAssistantEl.querySelectorAll('.steps-container .step-item.active')];
+  if (callId) {
+    return activeSteps.find(step => step.dataset.callId === String(callId)) || null;
+  }
   if (toolName) {
     const matchingStep = activeSteps
       .slice()
@@ -13260,15 +13342,16 @@ function restoreStepFriendlyLabel(step) {
   step.dataset.labelSource = 'friendly';
 }
 
-function appendCompactStep(toolName, args) {
+function appendCompactStep(toolName, args, callId = '', parallel = false) {
   const container = getOrCreateStepsContainer();
   if (!container) return;
 
   // A previous call may live before an answered clarification boundary while
   // this call belongs to the new segment after it. Never leave the old spinner
-  // active merely because the timeline now has more than one steps container.
+  // active merely because the timeline now has more than one steps container,
+  // unless both calls belong to the same concurrent parallel span.
   const prev = findLastActiveCompactStep();
-  if (prev) {
+  if (prev && !(parallel && prev.dataset?.parallel === 'true')) {
     prev.classList.remove('active');
     prev.classList.add('done');
     const icon = prev.querySelector('.step-icon');
@@ -13311,6 +13394,8 @@ function appendCompactStep(toolName, args) {
   step.dataset.tool = toolName;
   step.dataset.args = safeLabelArgs(args);
   step.dataset.labelSource = 'friendly';
+  if (callId) step.dataset.callId = String(callId);
+  if (parallel) step.dataset.parallel = 'true';
 
   const icon = document.createElement('span');
   icon.className = 'step-icon spinning';
@@ -13338,28 +13423,29 @@ function appendCompactStep(toolName, args) {
   bindCompactStepDetailsToggle(toggle);
 }
 
-function updateActiveToolProgress(toolName, message) {
+function updateActiveToolProgress(toolName, message, callId = '') {
   if (!currentAssistantEl || !message) return;
   if (verboseMode) {
     const content = currentAssistantEl.querySelector('.message-content');
-    const active = Array.from(content?.querySelectorAll('.tool-call[data-awaiting-result="true"]') || [])
-      .reverse()
-      .find(el => !toolName || el.dataset.toolName === toolName);
+    const awaiting = Array.from(content?.querySelectorAll('.tool-call[data-awaiting-result="true"]') || []);
+    const active = callId
+      ? awaiting.find(el => el.dataset.callId === String(callId))
+      : awaiting.reverse().find(el => !toolName || el.dataset.toolName === toolName);
     const label = active?.querySelector('.tool-call-name');
     if (label) label.textContent = ` ${message}`;
     return;
   }
-  const active = findLastActiveCompactStep(toolName);
+  const active = findLastActiveCompactStep(toolName, callId);
   const label = active?.querySelector('.step-label');
   if (label) label.textContent = message;
   if (active) active.dataset.labelSource = 'progress';
 }
 
-function markLastStepDone(toolName, result) {
+function markLastStepDone(toolName, result, callId = '') {
   // A blocking clarify/confirmation tool emits its result only after its card
   // is answered. Settle that original pre-card step; do not create or search a
   // post-card container until a later tool_call actually starts there.
-  const active = findLastActiveCompactStep(toolName);
+  const active = findLastActiveCompactStep(toolName, callId);
   if (active) {
     active.classList.remove('active');
     active.classList.add('done');
@@ -13435,12 +13521,14 @@ function finalizeSteps(assistantEl = currentAssistantEl) {
   });
 }
 
-function appendVerboseToolCall(name, args) {
+function appendVerboseToolCall(name, args, callId = '', parallel = false) {
   if (!currentAssistantEl) return;
   const content = currentAssistantEl.querySelector('.message-content');
   if (!content) return;
   content.querySelectorAll('.tool-call[data-awaiting-result="true"]').forEach(tool => {
-    tool.dataset.awaitingResult = 'false';
+    if (!(parallel && tool.dataset?.parallel === 'true')) {
+      tool.dataset.awaitingResult = 'false';
+    }
   });
 
   if (name === 'done') {
@@ -13466,6 +13554,8 @@ function appendVerboseToolCall(name, args) {
   el.className = 'tool-call';
   el.dataset.toolName = name || '';
   el.dataset.awaitingResult = 'true';
+  if (callId) el.dataset.callId = String(callId);
+  if (parallel) el.dataset.parallel = 'true';
 
   const header = document.createElement('div');
   header.className = 'tool-call-header';
@@ -13486,13 +13576,15 @@ function appendVerboseToolCall(name, args) {
   content.insertBefore(el, textEl);
 }
 
-function appendVerboseToolResult(name, result) {
+function appendVerboseToolResult(name, result, callId = '') {
   if (!currentAssistantEl) return;
   const content = currentAssistantEl.querySelector('.message-content');
   const awaitingTools = content?.querySelectorAll('.tool-call[data-awaiting-result="true"]') || [];
-  const lastTool = Array.from(awaitingTools)
-    .reverse()
-    .find(tool => !name || tool.dataset.toolName === name);
+  const lastTool = callId
+    ? Array.from(awaitingTools).find(tool => tool.dataset.callId === String(callId))
+    : Array.from(awaitingTools)
+        .reverse()
+        .find(tool => !name || tool.dataset.toolName === name);
   if (!lastTool) return;
 
   const resultEl = document.createElement('div');

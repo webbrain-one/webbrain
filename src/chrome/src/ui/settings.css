@@ -944,6 +944,21 @@ h2:first-of-type { margin-top: 0; }
   transform: translate(-50%, 0);
 }
 
+@media (max-width: 600px) {
+  /* Keep the tip over its field when a long label puts the badge near an edge. */
+  .field:has(> .field-info) { position: relative; }
+  .field-info { position: static; }
+  .field-info::before { content: none; }
+  .field-info::after {
+    inset-inline: 0;
+    width: auto;
+    max-width: 300px;
+    box-sizing: border-box;
+    transform: translateY(4px);
+  }
+  .field-info:hover::after, .field-info:focus-visible::after { transform: none; }
+}
+
 .provider-warning {
   margin-top: 12px;
   padding: 12px 14px;

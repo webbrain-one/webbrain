@@ -97,7 +97,7 @@ const SUBSCRIPTION_GUIDE_PRODUCTS = Object.freeze({
 
 // Version shown in the subtitle. Kept here so it only needs one update per
 // release; the subtitle string itself is translated.
-const EXT_VERSION = '49.4.2';
+const EXT_VERSION = '50.3.0';
 
 const providersContainer = document.getElementById('providers');
 const generalSearchInput = document.getElementById('input-general-search');
@@ -644,7 +644,11 @@ async function init() {
   if (agentIndicatorStyleSelect) {
     agentIndicatorStyleSelect.value = AGENT_INDICATOR_STYLES.includes(stored.agentIndicatorStyle) ? stored.agentIndicatorStyle : 'random';
   }
-  if (selectionShortcutToggle) selectionShortcutToggle.checked = stored.selectionShortcutEnabled !== false;
+  if (selectionShortcutToggle) {
+    selectionShortcutToggle.checked = isSafariWebExtension()
+      ? stored.selectionShortcutEnabled === true
+      : stored.selectionShortcutEnabled !== false;
+  }
   if (autoGroupTabsToggle) autoGroupTabsToggle.checked = stored[AUTO_GROUP_TABS_KEY] !== false;
   // Safari's research retention is an explicit opt-in, off by default.
   if (helpImproveToggle) helpImproveToggle.checked = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain !== false; // on by default
@@ -1774,7 +1778,7 @@ decisionProviderInput?.addEventListener('change', () => {
   decisionKeyDrafts.set(previousDecisionProvider, systemOneApiKeyInput.value);
   previousDecisionProvider = decisionProviderInput.value;
   systemOneApiKeyInput.value = decisionKeyDrafts.get(previousDecisionProvider) || '';
-  decisionModelInput.value = previousDecisionProvider === 'webgpu_d1' ? D1_MODEL_ID : previousDecisionProvider === 'typesafe' ? 'jev-1.13.0' : previousDecisionProvider === 'local' ? 'kev-latest' : DEFAULT_DECISION_MODEL;
+  decisionModelInput.value = previousDecisionProvider === 'webgpu_d1' ? D1_MODEL_ID : previousDecisionProvider === 'typesafe' ? 'jev-1.14.0' : previousDecisionProvider === 'local' ? 'kev-latest' : DEFAULT_DECISION_MODEL;
   decisionModels = []; decisionVisionSupported = false;
   document.getElementById('decision-models').replaceChildren();
   document.getElementById('decision-endpoint-field').hidden = previousDecisionProvider !== 'local';
@@ -4697,6 +4701,7 @@ init();
 // Firefox-only companion controls; kept off by default for extension-only users.
 if (isSafariWebExtension()) {
   document.getElementById('firefox-bidi-card')?.remove();
+  document.getElementById('safari-capabilities')?.removeAttribute('hidden');
   const consentContainer = document.getElementById('safari-ai-consent-settings');
   if (consentContainer) {
     installSafariConsentSettings(consentContainer, async () => {

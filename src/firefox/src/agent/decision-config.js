@@ -1,6 +1,7 @@
 import { fetchAIEndpoint } from '../providers/ai-endpoint-fetch.js';
 import { D1_MODEL_ID, D1_CONSENT_KEY, D1_CONSENT_VERSION } from '../providers/d1-config.js';
 export const DEFAULT_DECISION_MODEL = 'cloudflare/clef-flash';
+export const COMPASS_DECISION_MODEL = 'jev-1.14.0';
 // Auto (the default) uses a decision model only when one is already on hand,
 // On uses the configured one for every decision, Off never uses one.
 export const DECISION_MODE_KEY = 'decisionMode';
@@ -15,6 +16,14 @@ export const DECISION_FEATURE_KEYS = Object.freeze({
   classifications: 'systemOneFastClassifications',
   browser: 'systemOneFastBrowser',
 });
+// Manual runs keep the composer's choice. A profile that explicitly enabled
+// browser decisions in Settings also opted in, unless the composer is off.
+export const BROWSER_DECISION_PREFERENCE_KEYS = ['v50DecisionBackbone', DECISION_MODE_KEY, 'systemOneEnabled', 'systemOneFastBrowser'];
+export function browserDecisionBackboneRequested(stored = {}) {
+  if (typeof stored.v50DecisionBackbone === 'boolean') return stored.v50DecisionBackbone;
+  return resolveDecisionMode(stored) === 'on' && stored.systemOneFastBrowser === true;
+}
+
 export const DECISION_FEATURES = Object.freeze([...Object.keys(DECISION_FEATURE_KEYS), 'semantic']);
 export const DECISION_SETTINGS_KEYS = [
   DECISION_MODE_KEY, 'systemOneEnabled', 'typesafeApiKey', 'decisionProvider', 'decisionModel',
@@ -42,10 +51,10 @@ export const WEBGPU_CHAT_DECISION_MODELS = Object.freeze([
 ]);
 
 const NO_DECISION_FEATURES = Object.freeze(Object.fromEntries(DECISION_FEATURES.map(feature => [feature, false])));
-// Auto with Compass keeps what Compass did before modes existed: completion
-// checks and semantic decisions on its managed model. A downloaded D1 takes
-// the completion checks (AUTO_LOCAL_FEATURES).
-const AUTO_COMPASS_FEATURES = Object.freeze({ ...NO_DECISION_FEATURES, done: true, semantic: true });
+// Auto with Compass enables completion checks, semantic decisions, fast
+// classifications, and V50 browser action routing on Compass's managed Jev 1.14
+// endpoint. A downloaded D1 takes completion checks (AUTO_LOCAL_FEATURES).
+const AUTO_COMPASS_FEATURES = Object.freeze({ ...NO_DECISION_FEATURES, done: true, semantic: true, browser: true, classifications: true });
 // Auto with D1 downloaded: the checks D1 answers by itself (in Chrome, the
 // downloaded in-browser chat model answers the same ones). Once D1 is
 // downloaded it is Auto's decision model for them, in place of Compass's
@@ -131,6 +140,36 @@ export function resolveDecisionConfig(stored = {}, compass = null, { localAssist
   return { ...config, enabled: mode !== 'off' && config.enabled, doneEnabled: features.done, mode, source, features };
 }
 
+const JEV_VISION_MODEL_RE = /^jev-(?:1\.(?:1[3-9]|[2-9]\d)|[2-9]\.|latest|preview)/i;
+const JEV_BOX_MODEL_RE = /^jev-(?:1\.(?:1[4-9]|[2-9]\d)|[2-9]\.|latest|preview)/i;
+
+// Normalized capability descriptor across all decision providers (Jev 1.14 first,
+// graceful degradation for OpenRouter, Compass, local LAN servers, and WebGPU).
+export function resolveDecisionCapabilities(config = {}, stored = {}) {
+  const provider = String(config?.provider || '');
+  const model = String(config?.model || '');
+  const images = config?.supportsVision === true;
+  const longContext = provider === 'compass' || (provider === 'typesafe' && JEV_VISION_MODEL_RE.test(model));
+  const box = provider === 'compass'
+    || (provider === 'typesafe' && JEV_BOX_MODEL_RE.test(model))
+    || (['openrouter', 'local'].includes(provider) && stored?.decisionBoxSupported === true);
+  const imageProtocol = !images ? 'none'
+    : ['typesafe', 'compass'].includes(provider) ? 'typesafe_assets'
+      : ['webgpu_chat', 'webgpu_d1'].includes(provider) ? 'webgpu_images'
+        : 'image_url';
+  const maxTextBytes = model === 'cloudflare/clef-flash' ? 1500 : longContext ? 128_000 : 16_000;
+  return Object.freeze({
+    choice: true,
+    noul: true,
+    score: true,
+    box,
+    images,
+    longContext,
+    imageProtocol,
+    maxTextBytes,
+  });
+}
+
 // A profile saved before modes existed and left in On keeps the feature defaults it had then: a
 // missing switch means off. Writing an explicit mode makes the modern reading apply (missing means
 // on), so the switches the user sees have to be written down before the mode changes. Returns the
@@ -191,31 +230,37 @@ function selectedDecisionConfig(stored, compass, on) {
   const explicitD1 = stored.decisionProvider === 'webgpu_d1' && on && stored[D1_CONSENT_KEY] === D1_CONSENT_VERSION;
   const explicitChat = stored.decisionProvider === 'webgpu_chat' && on;
   const provider = explicitD1 ? 'webgpu_d1' : explicitChat ? 'webgpu_chat' : compass ? 'compass' : (stored.decisionProvider || (stored.typesafeApiKey ? 'typesafe' : 'openrouter'));
-  if (provider === 'webgpu_d1') return {
-    provider, model: D1_MODEL_ID, apiKey: '', baseUrl: '', url: '', local: true,
-    enabled: on && stored[D1_CONSENT_KEY] === D1_CONSENT_VERSION,
-    doneEnabled: stored.systemOneDoneEnabled === true,
-    threshold: doneThreshold(stored),
-    supportsVision: stored.decisionVisionMode !== 'off', experimental: true,
-    requiresIndependentSuccessConfirmation: true,
-    config: { category: 'local', providerName: provider, inputCostPerMillionUsd: 0, outputCostPerMillionUsd: 0 },
-  };
+  if (provider === 'webgpu_d1') {
+    const d1Config = {
+      provider, model: D1_MODEL_ID, apiKey: '', baseUrl: '', url: '', local: true,
+      enabled: on && stored[D1_CONSENT_KEY] === D1_CONSENT_VERSION,
+      doneEnabled: stored.systemOneDoneEnabled === true,
+      threshold: doneThreshold(stored),
+      supportsVision: stored.decisionVisionMode !== 'off', experimental: true,
+      requiresIndependentSuccessConfirmation: true,
+      config: { category: 'local', providerName: provider, inputCostPerMillionUsd: 0, outputCostPerMillionUsd: 0 },
+    };
+    return { ...d1Config, capabilities: resolveDecisionCapabilities(d1Config, stored) };
+  }
   // Explicitly selected, like D1: an on-device decision provider that never
   // leaves the browser. A positive completion still needs independent proof.
   // Chrome-only: Firefox keeps the selection (never a cloud fallback) but
   // never enables it; config-transfer.js imports it with System One off.
-  if (provider === 'webgpu_chat') return {
-    provider, model: WEBGPU_CHAT_DECISION_MODEL, apiKey: '', baseUrl: '', url: '', local: true,
-    enabled: false, unavailable: 'chrome_only',
-    doneEnabled: stored.systemOneDoneEnabled === true,
-    threshold: doneThreshold(stored),
-    supportsVision: stored.decisionVisionMode !== 'off', experimental: true,
-    requiresIndependentSuccessConfirmation: true,
-    config: { category: 'local', providerName: provider, inputCostPerMillionUsd: 0, outputCostPerMillionUsd: 0 },
-  };
+  if (provider === 'webgpu_chat') {
+    const chatConfig = {
+      provider, model: WEBGPU_CHAT_DECISION_MODEL, apiKey: '', baseUrl: '', url: '', local: true,
+      enabled: false, unavailable: 'chrome_only',
+      doneEnabled: stored.systemOneDoneEnabled === true,
+      threshold: doneThreshold(stored),
+      supportsVision: stored.decisionVisionMode !== 'off', experimental: true,
+      requiresIndependentSuccessConfirmation: true,
+      config: { category: 'local', providerName: provider, inputCostPerMillionUsd: 0, outputCostPerMillionUsd: 0 },
+    };
+    return { ...chatConfig, capabilities: resolveDecisionCapabilities(chatConfig, stored) };
+  }
   if (!['compass', 'openrouter', 'typesafe', 'local'].includes(provider)) throw new Error('Unknown decision provider.');
-  const defaults = { compass: DEFAULT_DECISION_MODEL, openrouter: DEFAULT_DECISION_MODEL, typesafe: 'jev-1.13.0', local: 'kev-latest' };
-  const model = compass ? DEFAULT_DECISION_MODEL : String(stored.decisionModel || defaults[provider]).trim();
+  const defaults = { compass: COMPASS_DECISION_MODEL, openrouter: DEFAULT_DECISION_MODEL, typesafe: 'jev-1.14.0', local: 'kev-latest' };
+  const model = compass ? COMPASS_DECISION_MODEL : String(stored.decisionModel || defaults[provider]).trim();
   const baseUrl = provider === 'compass' ? String(compass.baseUrl || 'https://api.webbrain.one/v1')
     : provider === 'openrouter' ? 'https://openrouter.ai/api/alpha'
       : provider === 'typesafe' ? 'https://api.typesafe.ai/v1'
@@ -227,18 +272,21 @@ function selectedDecisionConfig(stored, compass, on) {
   const apiKey = String((provider === 'compass' ? compass?.apiKey : provider === 'typesafe' ? stored.typesafeApiKey : provider === 'local' ? stored.decisionLocalApiKey : stored.decisionApiKey) || '').trim();
   const visionMode = compass ? 'auto' : (stored.decisionVisionMode || 'auto');
   const rate = (value, fallback) => Number.isFinite(value) && value >= 0 ? value : fallback;
-  return {
+  const supportsVision = visionMode === 'on' || (visionMode !== 'off' && (compass ? true
+    : provider === 'typesafe' ? JEV_VISION_MODEL_RE.test(model) : stored.decisionVisionSupported === true));
+  const resolved = {
     provider, model, apiKey, baseUrl: baseUrl.replace(/\/$/, ''),
-    url: baseUrl.replace(/\/$/, '') + (['compass', 'openrouter'].includes(provider) ? '/decisions' : provider === 'typesafe' || url.pathname.replace(/\/$/, '').endsWith('/v1') ? '/systemone' : '/v1/systemone'),
+    url: baseUrl.replace(/\/$/, '') + (provider === 'compass' ? (url.pathname.replace(/\/$/, '').endsWith('/v1') ? '/decisions' : '/v1/decisions') : provider === 'openrouter' ? '/decisions' : provider === 'typesafe' || url.pathname.replace(/\/$/, '').endsWith('/v1') ? '/systemone' : '/v1/systemone'),
     local: provider === 'local' && loopback,
     enabled: !!compass || (on && (provider === 'local' || !!apiKey)),
     doneEnabled: !!compass || stored.systemOneDoneEnabled !== false,
     threshold: doneThreshold(stored),
-    supportsVision: visionMode === 'on' || (visionMode !== 'off' && (compass ? true : stored.decisionVisionSupported === true)),
+    supportsVision,
     config: { category: provider === 'local' && loopback ? 'local' : 'cloud', providerName: provider === 'compass' ? 'webbrain-cloud' : provider,
-      inputCostPerMillionUsd: rate(stored.decisionInputRate, provider === 'typesafe' ? .042 : provider === 'local' ? 0 : .02),
+      inputCostPerMillionUsd: rate(stored.decisionInputRate, ['typesafe', 'compass'].includes(provider) ? .042 : provider === 'local' ? 0 : .02),
       outputCostPerMillionUsd: rate(stored.decisionOutputRate, 0) },
   };
+  return { ...resolved, capabilities: resolveDecisionCapabilities(resolved, stored) };
 }
 
 export async function listDecisionModels(config, fetchImpl = decisionFetch, signal) {

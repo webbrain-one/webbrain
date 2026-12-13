@@ -942,8 +942,12 @@
   let jevCollector = null;
   let lastJevSnapshot = null;
   let jevSensitiveControlSeen = false;
+  let jevTotalControlsSeen = 0;
+  let jevLinks = [];
+  let jevTreeExcerpt = '';
+  let jevTreeHasMore = false;
   function jevControl(el) {
-    if (window.top !== window || el.getRootNode() !== document || !isInteractive(el)) return null;
+    if (window.top !== window || !isInteractive(el)) return null;
     const tag = el.tagName.toLowerCase();
     const type = String(el.type || '').toLowerCase();
     const name = String(modelAccessibleName(el) || '').slice(0, 120);
@@ -953,6 +957,7 @@
       jevSensitiveControlSeen = true;
       return null;
     }
+    if (el.getRootNode() !== document) return null;
     const role = getRole(el);
     const kinds = [];
     if (tag === 'select') kinds.push('select');
@@ -976,7 +981,21 @@
     if (!jevCollector) return;
     try {
       const control = jevControl(el);
-      if (control && jevCollector.size < 24) jevCollector.set(control.ref, control);
+      if (control) {
+        jevTotalControlsSeen += 1;
+        if (jevCollector.size < 64) jevCollector.set(control.ref, control);
+        if ((control.role === 'link' || el.tagName?.toLowerCase?.() === 'a') && jevLinks.length < 20) {
+          const rawHref = el.getAttribute('href');
+          const href = rawHref ? modelHref(el, rawHref) : '';
+          if (href) {
+            jevLinks.push({
+              ref: control.ref,
+              text: String(control.name || '').slice(0, 100),
+              href: String(href).slice(0, 300),
+            });
+          }
+        }
+      }
     } catch { /* Optional inventory must not break the normal AX reader. */ }
   }
   function jevSnapshot() { return lastJevSnapshot; }
@@ -1915,6 +1934,10 @@
     jevCollector = filter === 'interactive' && !refId && (!page || page === 1) ? new Map() : null;
     lastJevSnapshot = null;
     jevSensitiveControlSeen = false;
+    jevTotalControlsSeen = 0;
+    jevLinks = [];
+    jevTreeExcerpt = '';
+    jevTreeHasMore = false;
     try {
       ensureRefScope();
       const effFilter = filter || 'all';
@@ -2028,6 +2051,17 @@
       sweepDeadRefs();
 
       const output = lines.join('\n');
+      if (jevCollector) {
+        jevTreeHasMore = effMaxChars != null && output.length > effMaxChars;
+        if (jevSensitiveControlSeen) {
+          jevTreeExcerpt = '';
+        } else {
+          jevTreeExcerpt = lines
+            .filter(line => !/\b(?:password|passwd|passcode|otp|pin|cvv|cvc|csc|ssn|iban|secret|token|one[-_\s]?time[-_\s]?code|verification.?code|security.?code|auth(?:entication)?.?code|credit.?card|card.?number|social.?security|(?:routing|account).?number)\b|type="(?:password|file|hidden)"/i.test(line))
+            .join('\n')
+            .slice(0, 1500);
+        }
+      }
       const treeRevision = fingerprintTreeContent(output);
       const depthTruncated = opts.depthTruncated === true;
       const revisionBound = !!refId;
@@ -2120,7 +2154,33 @@
       if (jevCollector) {
         const controls = [...jevCollector.values()];
         const structure = fingerprintTreeContent(JSON.stringify(controls.map(({ value, checked, signature, ...control }) => control)));
-        lastJevSnapshot = { controls, structure, progress: fingerprintTreeContent(JSON.stringify(controls)) + ':' + Math.round(scrollY), hasSensitiveControls: jevSensitiveControlSeen };
+        const scrollHeight = Math.max(document.documentElement?.scrollHeight || 0, document.body?.scrollHeight || 0);
+        const innerHeight = Number(window.innerHeight) || 0;
+        const currentScrollY = Number(window.scrollY) || 0;
+        let hasOpenDialog = false;
+        try {
+          const dlg = document.querySelector('dialog[open], [role="dialog"]:not([aria-hidden="true"]), [role="alertdialog"]:not([aria-hidden="true"])');
+          hasOpenDialog = !!(dlg && isVisible(dlg));
+        } catch {}
+        lastJevSnapshot = {
+          controls,
+          structure,
+          progress: fingerprintTreeContent(JSON.stringify(controls)) + ':' + Math.round(scrollY),
+          hasSensitiveControls: jevSensitiveControlSeen,
+          pageTitle: String(document.title || '').slice(0, 160),
+          hasOpenDialog,
+          scrollState: {
+            scrollY: Math.round(currentScrollY),
+            innerHeight: Math.round(innerHeight),
+            scrollHeight: Math.round(scrollHeight),
+            atTop: currentScrollY <= 4,
+            atBottom: scrollHeight <= currentScrollY + innerHeight + 4,
+          },
+          links: jevSensitiveControlSeen ? [] : jevLinks.slice(0, 20),
+          textExcerpt: jevSensitiveControlSeen ? '' : jevTreeExcerpt,
+          hasMore: jevTreeHasMore,
+          totalControlsSeen: jevTotalControlsSeen,
+        };
       }
       jevCollector = null;
     }

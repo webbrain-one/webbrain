@@ -7,7 +7,9 @@ import { isCredentialField } from './credential-fields.js';
 function isOwnNewTabPage(url) {
   try {
     const api = globalThis.browser?.runtime?.getURL ? globalThis.browser : globalThis.chrome;
-    const own = new URL(api.runtime.getURL('newtab/index.html'));
+    const page = api.runtime.getManifest().chrome_url_overrides?.newtab;
+    if (!page) return false;
+    const own = new URL(api.runtime.getURL(page));
     const candidate = new URL(url);
     return candidate.protocol === own.protocol && candidate.host === own.host && candidate.pathname === own.pathname;
   } catch {

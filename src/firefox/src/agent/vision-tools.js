@@ -163,10 +163,13 @@ export function visionToolDefinitions({ coordinates = 'pixel' } = {}) {
       type: 'function',
       function: {
         name: 'wait',
-        description: `Wait for the page to finish loading or animating, then WebBrain shows the updated screen. Seconds 0.2..${VISION_MAX_WAIT_SECONDS}.`,
+        description: `Wait 0.2..${VISION_MAX_WAIT_SECONDS} seconds, then inspect the updated screen. For loading after a click set untilTransition:true to wake on navigation or dialog close. Omit it for user-requested delays.`,
         parameters: {
           type: 'object',
-          properties: { seconds: { type: 'number', minimum: 0.2, maximum: VISION_MAX_WAIT_SECONDS } },
+          properties: {
+            seconds: { type: 'number', minimum: 0.2, maximum: VISION_MAX_WAIT_SECONDS },
+            untilTransition: { type: 'boolean', description: 'Use seconds as a maximum for a page transition after the last click. Always verify the new screen.' },
+          },
           required: ['seconds'],
         },
       },
@@ -174,7 +177,7 @@ export function visionToolDefinitions({ coordinates = 'pixel' } = {}) {
   ];
 }
 
-const VISION_TYPE_TEXT_DESCRIPTION = 'Type text into the focused field. Click the field with click_at first; the focused field receives the text. clear:true replaces the field\'s current content (WebBrain proves the field empty first; if it cannot, nothing is typed). For a native dropdown, click it and type the option label. For a native date or time field (a calendar or clock picker), click it and type one ISO value, whatever order the screen shows: YYYY-MM-DD, HH:MM (24-hour), YYYY-MM-DDTHH:MM, YYYY-MM or YYYY-Www.';
+const VISION_TYPE_TEXT_DESCRIPTION = 'Type into the focused field. If the browser reports that the intended editor is already focused, type directly. Otherwise focus it with click_at first. clear:true replaces the field\'s current content (WebBrain proves the field empty first; if it cannot, nothing is typed). For a native dropdown, click it and type the option label. For a native date or time field (a calendar or clock picker), click it and type one ISO value, whatever order the screen shows: YYYY-MM-DD, HH:MM (24-hour), YYYY-MM-DDTHH:MM, YYYY-MM or YYYY-Www.';
 
 /** type_text without selector targeting: in vision mode the focus decides. */
 export function visionTypeTextTool(baseTool) {
@@ -320,11 +323,12 @@ SCREEN AND COORDINATES:
 
 DEFAULT LOOP:
 1. Look at the latest screen. 2. Take the next action. 3. Check the update WebBrain shows. 4. Repeat until the task is done, then verify the final state on screen and call done.
+- Once independent source URLs are known, issue their fetch_url GET/HEAD or research_url calls together in one response.
 - One page-changing action per response when its result decides the next step. Independent steps may share a response (click a field, type_text, press Enter); WebBrain stops the rest if an earlier one changes the screen under a later point.
 - Report only what you saw on screen. Match the exact item (full title, name, amount) before acting on it or reporting it.
 
 TYPING AND FORMS:
-- Click the field (click_at), then type_text({text}). clear:true replaces the current value. press_keys for Enter, Tab, Escape and arrows.
+- When the browser reports a focused editor, match its position to the intended field on the screen and use type_text({text}) directly. Otherwise click the field first. clear:true replaces the current value. press_keys for Enter, Tab, Escape and arrows.
 - Type only values the user gave or facts the page states; a value the page pre-fills for a date, amount or recipient is not the user's choice. When a needed value is missing, ask with clarify (require_explicit_answer:true) instead of choosing.
 - Before filling an external email/message/post composer, settle the exact recipient, subject and body; save a long body as [pending draft] with scratchpad_write first.
 - After submitting, CONFIRM success on screen (the new item in a list/profile, or a detail page). An item that existed before is not yours. Do not chase transient toast buttons (they vanish mid-click). When verifying on a known SPA destination URL (such as a profile or items list), prefer navigate({url}) over clicking a sidebar link that can show stale cached data; once the complete new item is visible there, skip clicking into its detail page unless asked for its permalink or checking truncated text/replies.
@@ -346,7 +350,7 @@ ${planGuidance}
 
 TOOLS:
 - click_at({x, y, image?, button?, clicks?}), type_text({text, clear?}), press_keys({key}), scroll_at({direction, amount?, x?, y?}), hover_at({x, y}), drag_at({start_x, start_y, end_x, end_y}).
-- zoom({x, y, width, height}) for detail; take_screenshot() for a fresh full frame; wait({seconds}) for loading.
+- zoom({x, y, width, height}) for detail; take_screenshot() for a fresh full frame; wait({seconds, untilTransition:true}) for loading after a click. Use wait({seconds}) for an explicit delay.
 - navigate({url}), go_back(), go_forward() when available; read_page for exact text; scratchpad_write / progress_update for long or repeated tasks.
 - clarify only when materially blocked or ambiguous. done({summary, outcome}) after verifying: success only when the task is actually complete.`;
 }

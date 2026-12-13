@@ -3064,10 +3064,13 @@ test('research escalation is opt-in, tier-complete when enabled, and absent othe
     const generalIndex = general.indexOf('id="toggle-research-escalation"');
     const toggleTag = settingsHtml.slice(settingsHtml.lastIndexOf('<input', toggleIndex), settingsHtml.indexOf('>', toggleIndex) + 1);
     assert.ok(generalIndex >= 0, `${label}: research escalation should be a General setting`);
-    // Only Chrome's new-tab switch (added with the opt-in new tab) follows it.
-    const afterResearch = general.slice(generalIndex)
-      .replace(/<div class="setting-row">\s*<div class="setting-info">\s*<div class="setting-label" data-i18n="st\.display\.newtab\.label"><\/div>[\s\S]*?id="toggle-newtab">[\s\S]*?<\/label>\s*<\/div>/, '');
-    assert.doesNotMatch(afterResearch, /class="setting-row"/, `${label}: another General setting appears after research escalation`);
+    const followingRows = general.slice(generalIndex).split('<div class="setting-row">').slice(1);
+    assert.equal(followingRows.length, 1, `${label}: only the new-tab setting should follow research escalation`);
+    const switchId = label === 'firefox' ? 'toggle-newtab-firefox' : 'toggle-newtab';
+    const newTab = followingRows[0].match(/<input\b[^>]*>/)?.[0];
+    assert.ok(newTab?.includes(`id="${switchId}"`), `${label}: missing the platform's new-tab switch`);
+    assert.equal(/\bdisabled\b/.test(newTab), label === 'firefox', `${label}: only Firefox manages this switch outside the extension`);
+    assert.equal(/\bchecked\b/.test(newTab), label === 'firefox', `${label}: Chrome's new-tab switch should initially be off`);
     assert.doesNotMatch(toggleTag, /\bchecked\b/, `${label}: research escalation toggle should render off by default`);
     assert.match(settingsJs, /researchEscalationToggle\.checked = stored\.researchEscalationEnabled === true/, `${label}: missing opt-in settings hydration`);
     assert.match(backgroundJs, /researchEscalationEnabled = stored\.researchEscalationEnabled === true/, `${label}: missing opt-in runtime hydration`);
@@ -5172,7 +5175,8 @@ test('matches Bluesky and exposes a mirrored publish-post workflow', () => {
   assert.equal(chromeAdapter?.notes, firefoxAdapter?.notes);
   assert.match(chromeAdapter?.notes || '', /download_public_media[\s\S]*HLS into one MP4 with audio/);
   assert.match(chromeAdapter?.notes || '', /complete text, mentions, link card, media, language, and account/i);
-  assert.match(chromeAdapter?.notes || '', /new bsky\.app\/profile\/<account>\/post\/<id> link/i);
+  assert.match(chromeAdapter.notes, /navigate directly to https:\/\/bsky\.app\/profile\/<handle>.*fresh fetch/i);
+  assert.match(chromeAdapter.notes, /single new post card under the intended handle.*complete reviewed text and any attached image/i);
   for (const [getAdapter, resolveWorkflow, adapters] of [
     [getActiveAdapter, resolveAdapterWorkflowJob, listAdapters],
     [getActiveAdapterFx, resolveAdapterWorkflowJobFx, listAdaptersFx],
@@ -17708,8 +17712,10 @@ test('delivery checkpoints escalate at eight and reset only after meaningful pro
 test('delivery checkpoint enforcement is wired into both agent loops', () => {
   for (const browserName of ['chrome', 'firefox']) {
     const source = fs.readFileSync(path.join(ROOT, `src/${browserName}/src/agent/agent.js`), 'utf8');
-    assert.match(source, /const deliveryCheck = this\._checkDeliveryObservationStreak\([\s\S]{0,180}?toolResult,[\s\S]{0,800}?requiredReadProgress,[\s\S]{0,300}?enforceTerminal: runOptions\?\.cloudRun !== true[\s\S]{0,120}?!this\._isWebBrainCloudProvider\(provider\)[\s\S]{0,120}?allowedToolNames\.has\('done'\)/, `${browserName}: every eligible interactive mode with done must preserve required-read progress and enforce the second checkpoint`);
-    assert.doesNotMatch(source, /enforceTerminal:[\s\S]{0,160}?_isActionMode/, `${browserName}: Ask research must not be excluded from terminal delivery`);
+    const enforcement = source.match(/const enforceTerminal\s*=\s*([^;]+);/)?.[1] || '';
+    assert.match(enforcement, /^runOptions\?\.cloudRun !== true\s*&& !this\._isWebBrainCloudProvider\(provider\)\s*&& allowedToolNames\.has\('done'\)$/, `${browserName}: all interactive modes with done enforce the checkpoint, except Compass and managed runs`);
+    const deliveryChecks = source.match(/const deliveryCheck = this\._checkDeliveryObservationStreak\([\s\S]{0,180}?toolResult,[\s\S]{0,800}?requiredReadProgress,[\s\S]{0,400}?enforceTerminal,/g) || [];
+    assert.equal(deliveryChecks.length, 2, `${browserName}: serial and parallel calls must both preserve required-read progress and terminal enforcement`);
     assert.match(source, /deliveryCheck\.kind === 'nudge'/, `${browserName}: warning must reach the model`);
     assert.match(source, /deliveryCheck\.kind === 'deliver'[\s\S]{0,900}?action: 'deliver'/, `${browserName}: second checkpoint must leave the browser loop`);
     assert.match(source, /batchResult\.action === 'deliver'[\s\S]{0,300}?_recoverDeliveryCheckpointTurn/, `${browserName}: caller must enter done-only recovery`);
@@ -28577,7 +28583,7 @@ test('getToolsForMode: `done` outcome is required in every supported Act and Dev
     ['chrome', getToolsForModeCh],
     ['firefox', getToolsForModeFx],
   ]) {
-    for (const [modeLabel, tools, shouldExposeOutcome] of [
+    for (const [modeLabel, tools, requiresOutcome] of [
       ['ask', getTools('ask'), false],
       ['ask strict', getTools('ask', { strictSecretMode: true }), false],
       ['act full', getTools('act'), true],
@@ -28595,12 +28601,12 @@ test('getToolsForMode: `done` outcome is required in every supported Act and Dev
       assert.ok(done, `[${label}] ${modeLabel}: done tool missing`);
       const params = done.function.parameters;
       assert.ok(params.required.includes('summary'), `[${label}] ${modeLabel}: summary should remain required`);
-      if (shouldExposeOutcome) {
+      if (requiresOutcome) {
         assert.deepEqual(params.properties.outcome.enum, ['success', 'partial', 'failed'], `[${label}] ${modeLabel}: done outcome enum drifted`);
         assert.match(params.properties.outcome.description, /success only/i, `[${label}] ${modeLabel}: done outcome should describe success semantics`);
         assert.ok(params.required.includes('outcome'), `[${label}] ${modeLabel}: outcome should be required`);
       } else {
-        assert.equal(params.properties.outcome, undefined, `[${label}] ${modeLabel}: done outcome should not be exposed`);
+        assert.deepEqual(params.properties.outcome.enum, ['partial', 'failed'], `[${label}] ${modeLabel}: optional Ask outcome should report only incomplete reads`);
         assert.equal(params.required.includes('outcome'), false, `[${label}] ${modeLabel}: outcome should not be required`);
       }
     }
@@ -28610,7 +28616,7 @@ test('getToolsForMode: `done` outcome is required in every supported Act and Dev
     ['chrome', SYSTEM_PROMPT_ASK_CH, SYSTEM_PROMPT_ACT_COMPACT_CH, SYSTEM_PROMPT_ACT_CH, SYSTEM_PROMPT_ACT_MID_CH],
     ['firefox', SYSTEM_PROMPT_ASK_FX, SYSTEM_PROMPT_ACT_COMPACT_FX, SYSTEM_PROMPT_ACT_FX, SYSTEM_PROMPT_ACT_MID_FX],
   ]) {
-    assert.doesNotMatch(askPrompt, /done\(\{summary,\s*outcome/i, `[${label}] ask prompt should not teach outcome`);
+    assert.match(askPrompt, /Answer ordinary chat directly/i, `[${label}] ordinary Ask should allow plain answers`);
     assert.match(compactPrompt, /done\(\{summary[\s\S]{0,80}outcome:"success"/i, `[${label}] compact prompt should teach structured success`);
     assert.match(compactPrompt, /outcome:"partial"/i, `[${label}] compact prompt should teach structured blockers`);
     assert.match(fullPrompt, /done\(\{summary,\s*outcome/i, `[${label}] full act prompt should teach outcome`);
@@ -45856,13 +45862,14 @@ test('homepage leads with the browser extension and offers WebBrain for websites
   }
   assert.match(template, /<section class="path path-browser" aria-label="\{\{t:home\.browser\.title\}\}">\s*<!-- Browser mockup/, 'web home: the browser card opens straight on the carousel tabs');
   assert.doesNotMatch(template, /home\.browser\.features|View on GitHub|hero\.cta\.github/, 'web home: no Features link and no GitHub hero action');
-  assert.match(english, /Chris Messina[\s\S]*?Robert Scoble[\s\S]*?Asif Razzaq/, 'web home: word on the web stays on the homepage');
+  const visibleHtml = english.replace(/<!--[\s\S]*?-->/g, '');
+  assert.match(visibleHtml, /class="voice-name">Chris Messina<\/span>[\s\S]*?class="voice-name">Robert Scoble<\/span>/, 'web home: published endorsements appear on the homepage');
   const nav = english.match(/<div class="nav-links">([\s\S]*?)<div class="language-picker"/);
   assert.ok(nav, 'web home: nav links missing');
   assert.deepEqual(
-    [...nav[1].matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]),
-    ['Companion', 'Docs', 'Blog', 'Download'],
-    'web home: next to the Developers menu, the nav keeps Companion, Docs, Blog and Download',
+    [...nav[1].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]),
+    [['/desktop/', 'Desktop'], ['/docs/', 'Docs'], ['/blog/', 'Blog'], ['#download', 'Download']],
+    'web home: the primary navigation links to Desktop, Docs, Blog and Download',
   );
   // Developers: For websites (while launched), Research, WebBrain Cloud and MCP.
   const devMenu = nav[1].match(/<details class="nav-dev" id="nav-dev">\s*<summary>Developers<svg[\s\S]*?<\/details>/);
@@ -45963,7 +45970,7 @@ test('homepage MCP section gives a prompt to paste into the coding agent', () =>
   assert.ok(mcp.length > 0, 'web home: MCP section missing');
   assert.match(mcp, /<code id="mcp-prompt-text">Read https:\/\/webbrain\.one\/docs\/mcp\/ and set up the WebBrain MCP server for me\.<\/code>/);
   assert.match(mcp, /<button class="mcp-copy-btn" type="button" id="mcp-copy" data-copied="Copied"/);
-  assert.match(mcp, /class="mcp-example">Use WebBrain to summarize the CI dashboard open in my browser\.<\/p>/);
+  assert.match(mcp, /<p class="mcp-agent-user">(?:<i aria-hidden="true"><\/i>)?Use WebBrain to summarize the CI dashboard open in my browser\.<\/p>/);
   assert.match(mcp, /href="\/docs\/mcp\/" class="btn btn-primary">Open the complete MCP guide<\/a>/);
   assert.doesNotMatch(template, /mcp-showcase|mcp-tool|mcp-rail/, 'web home: the architecture diagram and tool chips are gone');
   assert.match(turkish, /<code id="mcp-prompt-text">https:\/\/webbrain\.one\/docs\/mcp\/ adresini oku/, 'web home: the prompt is localized and keeps the guide URL');
@@ -46289,18 +46296,44 @@ test('hero scene arrow keys work while the hero is visible or focused', () => {
   );
 });
 
-test('sidepanel awaits onboarding completion persistence before hiding', () => {
+test('sidepanel awaits onboarding completion persistence before hiding', async () => {
   for (const [label, panelRel] of [
     ['chrome', 'src/chrome/src/ui/sidepanel.js'],
     ['firefox', 'src/firefox/src/ui/sidepanel.js'],
   ]) {
     const panel = fs.readFileSync(path.join(ROOT, panelRel), 'utf8');
-    assert.match(
-      panel,
-      // Chrome stores the new-tab choice in the same write.
-      /async function dismissOnboarding\(\) \{[\s\S]*?await (chrome|browser)\.storage\.local\.set\(\{\s*onboardingComplete: true(?:,\s*\.\.\.\(newTabCheckbox \? \{ newTabEnabled: newTabCheckbox\.checked \} : \{\}\),)?\s*\}\)\.catch\(\(\) => \{\}\);\s*overlay\.classList\.add\('hidden'\);/,
-      `${label}: onboarding completion should persist before the overlay is hidden`,
-    );
+    const dismiss = panel.match(/async function dismissOnboarding\(\) \{[\s\S]*?\n  \}/)?.[0];
+    assert.ok(dismiss, `${label}: missing onboarding dismissal handler`);
+    for (const checked of [true, false, undefined]) {
+      const writes = [];
+      const classes = [];
+      let finishWrite;
+      const write = new Promise(resolve => { finishWrite = resolve; });
+      const api = {
+        storage: {
+          local: { set(value) { writes.push({ ...value }); return write; } },
+          onChanged: { removeListener() {} },
+        },
+      };
+      const selectionCheckbox = checked === undefined ? null : { checked };
+      const newTabCheckbox = checked === undefined ? null : { checked: !checked };
+      const dismissal = vm.runInNewContext(`(${dismiss})()`, {
+        [label === 'chrome' ? 'chrome' : 'browser']: api,
+        dismissed: false, scanGeneration: 0, onProviderChange() {},
+        newTabCheckbox, selectionCheckbox,
+        overlay: { classList: { add(value) { classes.push(value); } } },
+      });
+      const expected = { onboardingComplete: true };
+      if (selectionCheckbox) {
+        expected.selectionShortcutEnabled = checked;
+        if (label === 'chrome') expected.newTabEnabled = newTabCheckbox.checked;
+      }
+      assert.deepEqual(writes, [expected], `${label}: the completion write should include the offered preferences`);
+      assert.deepEqual(classes, [], `${label}: onboarding hid before storage finished`);
+      finishWrite();
+      await dismissal;
+      assert.deepEqual(classes, ['hidden'], `${label}: onboarding should hide after storage finishes`);
+    }
     assert.match(
       panel,
       /changeLink\.addEventListener\('click', async \(event\) => \{[\s\S]*?await dismissOnboarding\(\);[\s\S]*?\}\);/,
@@ -47894,9 +47927,6 @@ test('/foreground is a run-scoped compatibility override in both local builds', 
     ), `${label}: compatibility mode should activate the run tab and focus its window`);
     assert.match(background, /if \(msg\.foreground\) await activateForegroundCompatibilityTab\(tabId\);[\s\S]*?\.\.\.\(msg\.foreground \? \{ foreground: true \} : \{\}\)/,
       `${label}: background dispatch should scope foreground behavior to the requested run`);
-    assert.match(background, /case 'continue':[\s\S]*?foreground: msg\.foreground === true,[\s\S]*?const runOptions = \{\s*\.\.\.\(msg\.foreground \? \{ foreground: true \} : \{\}\)[\s\S]*?agent\.continueProcessing\(tabId, publishUpdate, mode, runOptions\)/,
-      `${label}: background continuations should persist foreground mode and configure the agent`);
-
     for (const [caseName, nextCaseName] of [
       ['chat', 'chat_stream'],
       ['chat_stream', 'continue'],
@@ -47905,6 +47935,14 @@ test('/foreground is a run-scoped compatibility override in both local builds', 
       const start = background.indexOf(`case '${caseName}': {`);
       const end = background.indexOf(`case '${nextCaseName}': {`, start);
       const body = background.slice(start, end);
+      if (caseName === 'continue') {
+        assert.match(body, /foreground: msg\.foreground === true,/,
+          `${label}: the continuation journal should persist foreground mode`);
+        const options = body.match(/const runOptions = \{([\s\S]*?)\n        \};/);
+        assert.ok(options, `${label}: the continuation should build run options`);
+        assert.match(options[1], /\.\.\.\(msg\.foreground \? \{ foreground: true \} : \{\}\)/);
+        assert.match(body, /agent\.continueProcessing\(tabId, publishUpdate, mode, runOptions\)/);
+      }
       const tryIndex = body.indexOf('try {');
       const activationIndex = body.indexOf('await activateForegroundCompatibilityTab(tabId)');
       const finallyIndex = body.lastIndexOf('finally {');
@@ -49553,7 +49591,7 @@ test('sidepanel activity-step labels treat tool names as text', () => {
     ['firefox', 'src/firefox/src/ui/sidepanel.js'],
   ]) {
     const panel = fs.readFileSync(path.join(ROOT, panelRel), 'utf8');
-    const start = panel.indexOf('function appendCompactStep(toolName, args) {');
+    const start = panel.indexOf('function appendCompactStep(');
     const end = panel.indexOf('function updateActiveToolProgress(', start);
     assert.ok(start >= 0 && end > start, `${label}: activity-step renderer missing`);
     const body = panel.slice(start, end);
@@ -49645,7 +49683,7 @@ test('sidepanel suppresses streamed raw tool-call text before rendering tool ste
     assert.match(panel, /async function flushRenderedTabChat\(\{ allowHidden = false \} = \{\}\)[\s\S]*?flushPendingStreamedAssistantMarkdownRenders\(\);[\s\S]*?const html = messagesEl\.innerHTML;[\s\S]*?return persistTabChat\(tabId, html, \{ allowHidden \}\);/, `${label}: tab switches and visibility handoffs should render a queued frame before serializing its last acknowledged stream chunk`);
     assert.doesNotMatch(panel, /const nextText = textEl\.textContent \+ data\.content;/, `${label}: rendered Markdown must never become the source for later deltas`);
     assert.match(panel, /function formatMarkdown\(text, options = \{\}\)[\s\S]*?const enhance = options\.enhance !== false;[\s\S]*?const highlighted = enhance \? highlightCode\(code, lang\) : escapeHtml\(code\);[\s\S]*?if \(enhance\) scheduleMathRender\(\);[\s\S]*?if \(enhance && codeBlocks\.length > 0\)/, `${label}: syntax highlighting and interactive Markdown enhancements should wait for the terminal render`);
-    assert.match(panel, /case 'run_complete':[\s\S]*?const streamedText = getStreamedAssistantText\(textEl\);[\s\S]*?const hasStreamedText = hasStreamedAssistantText\(textEl\);[\s\S]*?const visibleStreamedText = streamedText[\s\S]*?\|\| \(hasStreamedText \? textEl\?\.innerText \|\| textEl\?\.textContent \|\| '' : ''\);[\s\S]*?else if \(textEl && \(hasStreamedText\s*\|\| \(data\.status === 'completed' && textEl\.dataset\.responseIncomplete === 'true'\)\)\)[\s\S]*?const terminalContent = data\.status === 'stopped' \|\| data\.status === 'cancelled'[\s\S]*?\? visibleStreamedText[\s\S]*?renderAssistantTextUpdate\(currentAssistantEl, terminalContent, \{[\s\S]*?replace: terminalContent !== streamedText,[\s\S]*?else if \(textEl && !textEl\.textContent\.trim\(\)\)/, `${label}: restored/background streams and incomplete completed replies should receive one enhanced authoritative terminal render while stopped runs preserve visible partial text`);
+    assert.match(panel, /case 'run_complete':[\s\S]*?const streamedText = getStreamedAssistantText\(textEl\);[\s\S]*?const hasStreamedText = hasStreamedAssistantText\(textEl\);[\s\S]*?const visibleStreamedText = streamedText[\s\S]*?\|\| \(hasStreamedText \? textEl\?\.innerText \|\| textEl\?\.textContent \|\| '' : ''\);[\s\S]*?else if \(textEl && \(hasStreamedText\s*\|\| \(\(data\.status === 'completed' \|\| data\.askOutcome\) && textEl\.dataset\.responseIncomplete === 'true'\)\)\)[\s\S]*?const terminalContent = data\.status === 'stopped' \|\| data\.status === 'cancelled'[\s\S]*?\? visibleStreamedText[\s\S]*?renderAssistantTextUpdate\(currentAssistantEl, terminalContent, \{[\s\S]*?replace: terminalContent !== streamedText,[\s\S]*?else if \(textEl && !textEl\.textContent\.trim\(\)\)/, `${label}: restored streams, completed replies and explicit Ask outcomes should receive one authoritative terminal render while stopped runs preserve visible partial text`);
     const liveStreamBody = panel.slice(panel.indexOf("case 'text_delta':"), panel.indexOf("case 'response_retry':"));
     assert.doesNotMatch(liveStreamBody, /dataset\.streamedAssistantText\s*=/, `${label}: active stream chunks must not duplicate raw text into serialized attributes`);
     assert.match(panel, /function markResponseIncomplete\(assistantEl, \{ retrying = false \} = \{\}\)[\s\S]*?textEl\.dataset\.responseIncomplete = 'true';[\s\S]*?if \(partialText\) textEl\.dataset\.streamedAssistantText = partialText;/, `${label}: only an explicitly incomplete retained response should persist its raw partial text for restoration`);
@@ -52443,11 +52481,29 @@ test('settings warns on missing or short API keys and shows the Ollama localhost
       /const DUMMY_API_KEYS = new Set\(\['ollama', 'lm-studio'\]\);[\s\S]*?DUMMY_API_KEYS\.has\(rawApiKey\) \? '' : rawApiKey/,
       `${label}: seeded local sentinel keys should be treated as empty instead of invalid`,
     );
-    assert.match(
-      settings,
-      /function providerApiKeyWarning\(id, config\) \{[\s\S]*?data-key="apiKey"[\s\S]*?const keyIsOptional = providersData\[id\]\?\.category === 'local' && config\.requiresApiKey !== true;[\s\S]*?apiKey\.length < MIN_API_KEY_LENGTH[\s\S]*?aria-invalid[\s\S]*?st\.providers\.api_key_warning/,
-      `${label}: API-key warning should allow ordinary empty local auth while enforcing authenticated local proxies`,
-    );
+    const warningSource = settings.match(/^function providerApiKeyWarning\(id, config\) \{[\s\S]*?^\}/m)?.[0];
+    const loopbackSource = settings.match(/^function isLoopbackHostname\(hostname\) \{[\s\S]*?^\}/m)?.[0];
+    assert.ok(warningSource && loopbackSource, `${label}: API-key warning helpers missing`);
+    for (const [id, category, config, invalid] of [
+      ['ollama', 'local', { apiKey: 'ollama' }, false],
+      ['unsloth', 'local', { requiresApiKey: true }, true],
+      ['openllm', 'cloud', { baseUrl: 'http://127.0.0.1:3000' }, false],
+      ['openllm', 'cloud', { baseUrl: 'https://example.com' }, true],
+      ['openai', 'cloud', { apiKey: 'short' }, true],
+      ['openai', 'cloud', { apiKey: 'long-enough-test-key' }, false],
+    ]) {
+      const attributes = {};
+      const warning = vm.runInNewContext(`${loopbackSource}\n${warningSource}\nproviderApiKeyWarning(id, config)`, {
+        id, config, URL, providersData: { [id]: { category } }, providerDefinitionId: value => value,
+        MIN_API_KEY_LENGTH: 12, DUMMY_API_KEYS: new Set(['ollama', 'lm-studio']), t: key => key,
+        document: { querySelector(selector) {
+          assert.equal(selector, `input[data-provider="${id}"][data-key="apiKey"]`);
+          return { setAttribute: (key, value) => { attributes[key] = value; } };
+        } },
+      });
+      assert.equal(warning, invalid ? 'st.providers.api_key_warning' : '', `${label}: ${id} warning`);
+      assert.equal(attributes['aria-invalid'], String(invalid), `${label}: ${id} input validity`);
+    }
     assert.match(
       settings,
       /apiKeyWarning = providerApiKeyWarning\(id, config\);[\s\S]*?await sendToBackground\('update_provider'[\s\S]*?if \(apiKeyWarning\) \{[\s\S]*?setProviderTestResult\(id, 'warn', apiKeyWarning\)/,
@@ -54149,7 +54205,7 @@ test('agent propagates status-bearing terminal tool-batch returns to callers', (
     const source = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     // A batch status, or the end status of a done downgraded to partial.
     const statuses = source.match(/const endStatus = batchResult\.status \|\| batchResult\.endStatus;/g) || [];
-    const emissions = source.match(/onUpdate\('run_status', \{ status: endStatus, message: batchResult\.value \}\);/g) || [];
+    const emissions = source.match(/onUpdate\('run_status', \{ status: endStatus, message: batchResult\.value(?=\s*[,}])/g) || [];
     assert.equal(statuses.length, 2, `${label}: streaming and non-streaming terminal returns must both read the run status`);
     assert.equal(emissions.length, 2, `${label}: streaming and non-streaming terminal returns must both propagate run status`);
   }
@@ -59510,8 +59566,8 @@ test('sidepanel long replies use reading-first turn navigation', () => {
     );
     assert.match(
       compactLifecycleSource,
-      /querySelectorAll\('\.steps-container \.step-item\.active'\)[\s\S]*?step\.dataset\.tool === toolName/,
-      `${label}: compact results should find their pending step across timeline segments`,
+      /querySelectorAll\('\.steps-container \.step-item\.active'\)[\s\S]*?if \(callId\) \{\s*return activeSteps\.find\(step => step\.dataset\.callId === String\(callId\)\) \|\| null;[\s\S]*?step\.dataset\.tool === toolName/,
+      `${label}: compact results should find their pending step across timeline segments by call ID, falling back to tool name for older events`,
     );
     assert.match(
       compactLifecycleSource,
@@ -59524,7 +59580,7 @@ test('sidepanel long replies use reading-first turn navigation', () => {
     );
     assert.match(
       compactResultSource,
-      /const active = findLastActiveCompactStep\(toolName\);/,
+      /const active = findLastActiveCompactStep\(toolName, callId\);/,
       `${label}: compact tool results should settle the matching pre-clarification step`,
     );
     assert.doesNotMatch(
@@ -59928,9 +59984,21 @@ test('status-strip clicks hide default compact history while verbose restores fu
     const toolCallStart = panel.indexOf("case 'tool_call':");
     const toolResultEnd = panel.indexOf("case 'run_capture_warning':", toolCallStart);
     const activityDispatch = panel.slice(toolCallStart, toolResultEnd);
-    assert.match(activityDispatch, /if \(verboseMode\) appendVerboseToolCall\(data\.name, data\.args\);\s*else appendCompactStep\(data\.name, data\.args\);/, `${label}: verbose calls should use the original full-card renderer`);
-    assert.match(activityDispatch, /if \(verboseMode\) appendVerboseToolResult\(data\.name, data\.result\);\s*else markLastStepDone\(data\.name, data\.result\);/, `${label}: verbose results should settle the original full-card renderer`);
-    assert.match(panel, /function appendVerboseToolCall\(name, args\)[\s\S]*?className = 'tool-call'[\s\S]*?function appendVerboseToolResult\(name, result\)[\s\S]*?className = 'tool-result'/, `${label}: verbose mode should once again render always-open argument and result blocks`);
+    assert.match(
+      activityDispatch,
+      /if \(verboseMode\) appendVerboseToolCall\(data\.name, data\.args, data\.callId \|\| '', data\.parallel === true\);\s*else appendCompactStep\(data\.name, data\.args, data\.callId \|\| '', data\.parallel === true\);/,
+      `${label}: verbose and compact calls should pass the call ID and parallel flag to their respective renderers`,
+    );
+    assert.match(
+      activityDispatch,
+      /if \(verboseMode\) appendVerboseToolResult\(data\.name, data\.result, data\.callId \|\| ''\);\s*else markLastStepDone\(data\.name, data\.result, data\.callId \|\| ''\);/,
+      `${label}: verbose and compact results should settle the matching call in their respective renderers`,
+    );
+    assert.match(
+      panel,
+      /function appendVerboseToolCall\([^)]*\) \{[\s\S]*?className = 'tool-call'[\s\S]*?function appendVerboseToolResult\([^)]*\) \{[\s\S]*?className = 'tool-result'/,
+      `${label}: verbose mode should render always-open argument and result blocks`,
+    );
   }
 });
 
@@ -60244,7 +60312,7 @@ test('TypeSafe System One judge uses the documented wire contract and retries tr
           status: 200,
           async json() {
             return {
-              model: 'jev-1.13.0',
+              model: mod.SYSTEM_ONE_MODEL,
               answers: {
                 condition_met: { type: 'noul', noul: 0.91 },
                 task_completeness: { type: 'score', score: 1.8, confidence: 0.88, probabilities: { 0: 0, 1: 0.2, 2: 0.8 }, legend: { 0: 'none', 1: 'some', 2: 'clear' } },
@@ -79060,10 +79128,12 @@ test('agent repairs only terminal content after raw tool-call and plan gates', (
       rawDoneGate >= 0 && rawDoneGate < doneTerminalRepair,
       `${label}: done summary repair must run after the raw plan-only gate`,
     );
+    const doneDisplayEnd = source.indexOf("if (payloadCaveat) onUpdate", doneTerminalRepair);
+    assert.ok(doneDisplayEnd > doneTerminalRepair);
     assert.match(
-      source.slice(doneTerminalRepair, doneTerminalRepair + 900),
-      /if \(repairedDoneSummary !== rawDoneSummary\) \{[\s\S]*?onUpdate\('text', \{ content: finalResponse, replace: true \}\);/,
-      `${label}: repaired done summaries should replace already-streamed terminal text`,
+      source.slice(doneTerminalRepair, doneDisplayEnd),
+      /if \(unreadAsk\?\.notice \|\| repairedDoneSummary !== rawDoneSummary\) \{[\s\S]*?onUpdate\('text', \{ content: finalResponse, replace: true \}\);/,
+      `${label}: factual blocked-read notices and repaired done summaries should replace terminal text`,
     );
 
     const rawStreamFallback = source.indexOf(
@@ -79081,10 +79151,12 @@ test('agent repairs only terminal content after raw tool-call and plan gates', (
       rawStreamFallback >= 0 && rawStreamFallback < streamPlanGate && streamPlanGate < streamTerminalRepair,
       `${label}: streaming repair must run after raw semantic gates`,
     );
+    const streamDisplayEnd = source.indexOf('if (costStopMessage)', streamTerminalRepair);
+    assert.ok(streamDisplayEnd > streamTerminalRepair);
     assert.match(
-      source,
-      /if \(repairedFullText !== fullText\) \{[\s\S]{0,400}onUpdate\('text', \{ content: fullText, replace: true \}\);/,
-      `${label}: malformed streamed deltas should be replaced once at completion`,
+      source.slice(streamTerminalRepair, streamDisplayEnd),
+      /if \(repairedFullText !== fullText\) \{[\s\S]*?if \(!deferReadScopeText\) onUpdate\('text', \{ content: fullText, replace: true \}\);/,
+      `${label}: repair may replace previously displayed deltas only when the stream is visible`,
     );
   }
 });
@@ -79509,7 +79581,8 @@ test('Unsloth Studio defaults and settings stay mirrored and conservative', () =
     assert.match(block, /CONTEXT_WINDOW_FIELD/);
     assert.match(block, /key: 'supportsVision'/);
     assert.match(block, /PROMPT_TIER_FIELD/);
-    assert.match(settings, /localModelProviders = \[[^\]]*'unsloth'/s);
+    assert.match(settings, /modelLoadingProviders = \[[^\]]*'unsloth'/s);
+    assert.match(settings, /canLoadModels = field\.key === 'model' && modelLoadingProviders\.includes\(definitionId\)/);
 
     const icons = fs.readFileSync(path.join(ROOT, prefix, 'src/ui/provider-icons.js'), 'utf8');
     assert.match(icons, /unsloth: 'unsloth\.svg'/);
@@ -122585,8 +122658,8 @@ test('agent activity effect is a General setting, portable, and read live by the
 
     const select = settingsPanelHtml(settingsHtml, 'display').match(/<select id="select-agent-indicator-style"[\s\S]*?<\/select>/)?.[0];
     assert.ok(select, `${label}: the effect choice belongs to Settings → General`);
-    assert.deepEqual([...select.matchAll(/<option value="([a-z]+)"/g)].map(match => match[1]),
-      ['random', 'circuit', 'aurora', 'scan', 'gears', 'classic'], `${label}: effect options changed`);
+    const effects = [...select.matchAll(/<option value="([a-z]+)"/g)].map(match => match[1]);
+    assert.deepEqual(effects, ['random', 'circuit', 'aurora', 'scan', 'gears', 'classic', 'off'], `${label}: effect options changed`);
     assert.match(settingsJs, new RegExp(`${runtimeApi}\\.storage\\.local\\.set\\(\\{ agentIndicatorStyle: style \\}\\)`), `${label}: the select must save agentIndicatorStyle`);
     assert.match(indicator, /const STYLE_STORAGE_KEY = 'agentIndicatorStyle';/, `${label}: the indicator reads another key`);
     assert.match(indicator, /const DEFAULT_STYLE = 'random';/, `${label}: random should be the default effect`);
@@ -122599,12 +122672,13 @@ test('agent activity effect is a General setting, portable, and read live by the
 
     assert.equal(configTransfer.DEFAULT_CONFIG_SETTINGS.agentIndicatorStyle, 'random', `${label}: portable default changed`);
     assert.ok(configTransfer.CONFIG_STORAGE_KEYS.includes('agentIndicatorStyle'), `${label}: config export/import omitted the effect`);
-    const exported = JSON.stringify(configTransfer.createConfigExport({ agentIndicatorStyle: 'gears' }));
-    assert.equal(configTransfer.parseConfigImport(exported).settings.agentIndicatorStyle, 'gears', `${label}: a chosen effect should survive export and import`);
-    const randomExport = JSON.stringify(configTransfer.createConfigExport({ agentIndicatorStyle: 'random' }));
-    assert.equal(configTransfer.parseConfigImport(randomExport).settings.agentIndicatorStyle, 'random', `${label}: random should survive export and import`);
-    const unknown = JSON.stringify({ ...JSON.parse(exported), settings: { ...JSON.parse(exported).settings, agentIndicatorStyle: 'sparkles' } });
-    assert.throws(() => configTransfer.parseConfigImport(unknown), /agentIndicatorStyle/, `${label}: an unknown effect should be rejected on import`);
+    for (const effect of effects) {
+      const exported = configTransfer.createConfigExport({ agentIndicatorStyle: effect });
+      assert.equal(configTransfer.parseConfigImport(JSON.stringify(exported)).settings.agentIndicatorStyle, effect, `${label}: ${effect} should survive export and import`);
+    }
+    const unknown = configTransfer.createConfigExport({});
+    unknown.settings.agentIndicatorStyle = 'sparkles';
+    assert.throws(() => configTransfer.parseConfigImport(JSON.stringify(unknown)), /agentIndicatorStyle/, `${label}: an unknown effect should be rejected on import`);
   }
 });
 

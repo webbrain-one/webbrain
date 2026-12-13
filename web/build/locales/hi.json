@@ -176,6 +176,7 @@
   "features.label": "विशेषताएं",
   "features.show_more": "और सुविधाएँ देखें",
   "features.show_less": "कम दिखाएँ",
+  "features.workspace_note_html": "क्या आप Google Docs, Sheets, Slides, Forms या Drive में काम करते हैं? <a href=\"/docs/google-workspace/\">देखें कि WebBrain, Google Workspace के साथ कैसे काम करता है →</a>",
   "features.title": "ब्राउज़र AI में आपको जो कुछ भी चाहिए वह सब कुछ",
   "features.subtitle": "एक पूर्ण विशेषताओं वाला AI एजेंट जो आपके ब्राउज़र साइडबार में रहता है और किसी भी वेब पेज को समझता है।",
   "apocalypse.label": "अपोकैलिप्स मोड",

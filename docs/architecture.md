@@ -10,7 +10,7 @@ There are two builds that share almost all code:
 - **Chrome** — Manifest V3, service worker, CDP-backed trusted events
 - **Firefox** — Manifest V2, background page, synthetic events only
 
-This doc covers the shared architecture and calls out where the builds diverge.
+This doc covers the shared architecture and calls out where the builds diverge. For the V50 two-stage decision-first pipeline (provider-agnostic, Jev 1.14 first) and parallel tool execution engine, see [V50 Decision-First Architecture](v50-decision-first-architecture.md).
 
 ---
 

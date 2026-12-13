@@ -194,6 +194,25 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(modelFailureRecovery(new Error('timed out')).message, 'Failed while requesting the model response. You can retry from the current state.');
   });
 
+  test(`${browser}: exhausted credit clears same-state Retry while preserving submission context`, () => {
+    const agent = setup();
+    for (const error of [{ code: 'insufficient_quota', httpStatus: 429 }, { httpStatus: 402 }]) {
+      const details = modelFailureRecovery(error, { postAction: true });
+      assert.match(details.message, /credit.*action may have completed/);
+      assert.match(modelFailureRecovery(error, { earlierSubmission: { host: 'owned.example' } }).message, /earlier submission on owned\.example/);
+      assert.ok(agent._offerFailureRecovery(tabId, generic));
+      const updates = [];
+      assert.equal(agent._offerFailureRecovery(tabId, details, (type, data) => updates.push({ type, data })), null);
+      assert.equal(updates.length, 1);
+      assert.equal(updates[0].type, 'failure_recovery');
+      assert.equal(updates[0].data.retryMode, null);
+      assert.equal(updates[0].data.code, details.code);
+      assert.equal(agent.requestFailureRecovery(tabId, updates[0].data.recoveryId, 'retry', 'quota-retry').ok, false);
+      assert.equal(agent._pendingFailureRecoveryForUi(tabId), null);
+    }
+    assert.equal(modelFailureRecovery({ httpStatus: 429, code: 'rate_limit_exceeded' }).retryMode, 'resume');
+  });
+
   test(`${browser}: checker trace budgets survive metadata projection while raw validation content stays private`, () => {
     const request = projectTraceEventData('llm_request', { phase: 'planner_alignment', requestedMaxTokens: 2048,
       messages: [{ role: 'user', content: 'private-task-body' }] });

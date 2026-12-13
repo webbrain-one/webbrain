@@ -41,7 +41,7 @@ for (const build of ['chrome', 'firefox']) {
       assert.equal(requests.length, 2);
       for (const request of requests) {
         assert.equal(request.url, 'https://api.webbrain.one/v1/decisions');
-        assert.equal(request.body.model, 'cloudflare/clef-flash');
+        assert.equal(request.body.model, 'jev-1.14.0');
         assert.equal(request.headers['X-WebBrain-Device-Id'], 'decision-test-device');
         assert.equal(request.headers['X-WebBrain-Help-Improve'], '0');
         assert.equal(request.headers['X-WebBrain-Client'], 'extension');
@@ -63,7 +63,7 @@ for (const build of ['chrome', 'firefox']) {
     { ref: 'ref_3', name: 'Send', role: 'button', kinds: ['click'], signature: 'send' },
     { ref: 'ref_4', name: 'City', role: 'combobox', kinds: ['select'], signature: 'city', options: [{ value: '34', label: 'Istanbul' }] },
   ] });
-  test(`${build}: Compass master opt-out blocks optional fast calls and queued actions`, async () => {
+  test(`${build}: Compass Auto enables V50 fast calls and decisionMode off blocks them`, async () => {
     const saved = { ...storage };
     for (const key of Object.keys(storage)) delete storage[key];
     Object.assign(storage, { systemOneFastBrowser: true, systemOneFastClassifications: true });
@@ -78,19 +78,15 @@ for (const build of ['chrome', 'firefox']) {
     const classify = () => agent._jevClassify(1, 'Classify this request', { yes: 'yes', no: 'no' }, { task: 'Read the page' });
     const turn = () => agent._maybeJevFastTurn(1, 'Click Send', [], 'act', new Set(['get_accessibility_tree', 'click_ax']), provider, {});
     try {
-      storage.systemOneEnabled = true;
       assert.equal(await classify(), 'yes');
       assert.equal((await turn()).toolCalls[0].function.name, 'click_ax');
-      assert.equal(calls, 2, 'Explicit opt-in still enables optional fast paths');
+      assert.equal(calls, 2, 'Compass Auto enables V50 optional fast paths by default');
       session.pending = null;
       session.queue = [{ name: 'click_ax', args: { ref_id: 'ref_3' } }];
-      for (const master of [false, undefined]) {
-        if (master === undefined) delete storage.systemOneEnabled;
-        else storage.systemOneEnabled = master;
-        assert.equal(await classify(), null);
-        assert.equal(await turn(), null);
-      }
-      assert.equal(calls, 2, 'Disabled or unset master switch must prevent all optional judge calls');
+      storage.decisionMode = 'off';
+      assert.equal(await classify(), null);
+      assert.equal(await turn(), null);
+      assert.equal(calls, 2, 'decisionMode=off must prevent all optional judge calls');
       assert.equal(session.queue.length, 1, 'The fast path must not consume a queued action after opt-out');
     } finally {
       for (const key of Object.keys(storage)) delete storage[key];
@@ -135,6 +131,9 @@ for (const build of ['chrome', 'firefox']) {
     const session = new mod.JevFastSession(); session.observe(snapshot());
     session.dispatched({ success: true }); session.observe(snapshot()); assert.equal(session.noProgress, 1);
     session.dispatched({ success: true }); session.observe(snapshot()); assert.equal(session.disabled, true);
+    session.resetDocument();
+    assert.equal(session.disabled, false);
+    assert.equal(session.noProgress, 0);
     const another = new mod.JevFastSession(); another.observe(snapshot());
     another.queue = [{ binding: { ref: 'ref_1', structure: 'form', documentToken: 'doc', signature: 'name' } }];
     const changed = snapshot(); changed.controls[0].signature = 'different-value'; another.observe(changed); assert.equal(another.nextQueued(), null);
@@ -216,7 +215,7 @@ for (const build of ['chrome', 'firefox']) {
       const request = JSON.parse(options.body);
       assert.ok(Buffer.byteLength(JSON.stringify(request.state)) <= 16000);
       assert.match(request.state.context, /<untrusted_page_content.*[\s\S]*<\/untrusted_page_content/);
-      return { ok: true, json: async () => ({ model: 'jev-1.13.0', usage: { input_tokens: 1, output_tokens: 1 }, answers: {
+      return { ok: true, json: async () => ({ model: 'jev-1.14.0', usage: { input_tokens: 1, output_tokens: 1 }, answers: {
         classification: { type: 'choice', choice: 'yes', confidence: .95, probabilities: { yes: .95, no: .05 } },
       } }) };
     };
@@ -232,7 +231,7 @@ for (const build of ['chrome', 'firefox']) {
     Object.assign(storage, { systemOneEnabled: true, systemOneFastBrowser: true, typesafeApiKey: 'synthetic' });
     const session = new mod.JevFastSession(); session.observe(snapshot()); agent._jevSessions = new Map([[1, session]]);
     agent._jevPrepareValues = async () => [];
-    agent.evaluateSystemOne = async () => ({ model: 'jev-1.13.0', answers: { operation: choice('done') } });
+    agent.evaluateSystemOne = async () => ({ model: 'jev-1.14.0', answers: { operation: choice('done') } });
     const messages = [{ role: 'system', content: 'Original policy' }, { role: 'user', content: 'Save record' }];
     const original = structuredClone(messages);
     const result = await agent._maybeJevFastTurn(1, 'Save record', messages, 'act', new Set(['get_accessibility_tree', 'done']), provider, {});
@@ -247,6 +246,20 @@ for (const build of ['chrome', 'firefox']) {
     session.observe({ ...snapshot(), progress: 'new-observation' });
     assert.equal(agent._jevModelMessages(1, messages), messages);
     assert.equal(agent._jevPendingCalls?.size || 0, 0);
+    session.resetDocument();
+    assert.equal(session.disabled, false, 'A completion candidate belongs to the document it evaluated');
+  });
+  test(`${build}: a Stage-1 call already prepared for a replaced document cannot dispatch`, async () => {
+    const provider = { name: 'test', model: 'active-model' }, agent = new Agent({ getActive: () => provider });
+    const session = new mod.JevFastSession();
+    const result = agent._jevResultForCall(1, session, { name: 'click_ax', args: { ref_id: 'ref_3' } });
+    session.resetDocument();
+    agent.executeTool = async () => assert.fail('A replaced document cannot supply a click target');
+    const messages = [];
+    await agent._executeToolBatch(1, result.toolCalls, messages, () => {}, provider, null, new Set(['click_ax']));
+    assert.match(messages.at(-1).content, /replaced the document/);
+    assert.equal(agent._jevPendingCalls.size, 0);
+    assert.equal(session.disabled, false);
   });
   test(`${build}: generated calls denied by available tool policy cannot be retried by Jev`, async () => {
     const provider = { name: 'test', model: 'active-model' }; const agent = new Agent({ getActive: () => provider });
@@ -327,6 +340,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(await decide(), null);
     assert.equal(session.disabled, true);
     assert.equal(notes.at(-1)?.reason, 'invalid_distribution');
+    session.resetDocument();
     session.observe({ ...snapshot(), documentToken: 'changed-doc', structure: 'changed', progress: 'changed' });
     assert.equal(await decide(), null);
     assert.equal(calls, 1);

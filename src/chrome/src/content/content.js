@@ -673,6 +673,37 @@
     return dialog.getAttribute('aria-modal') === 'true';
   }
 
+  // Navigation Timing is browser-supplied. A redirect alone (or a link to a
+  // login page) says nothing about access. Return no form data or controls.
+  function askReadBarrier() {
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (!nav || nav.name !== location.href) return null;
+    let kind;
+    if (nav.responseStatus === 401 || nav.responseStatus === 403) {
+      kind = 'http_' + nav.responseStatus;
+    } else if (nav.redirectCount > 0) {
+      const visible = el => !el.disabled && isVisiblyInteractive(el)
+        && el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false;
+      const fields = Array.from(document.querySelectorAll('input[type="password"]')).filter(input =>
+        input.form && visible(input));
+      if (fields.length !== 1 || fields[0].autocomplete === 'new-password') return null;
+      const password = fields[0];
+      const rect = password.getBoundingClientRect();
+      if (document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== password) return null;
+      const form = password.form;
+      if (form.closest('header, footer, nav, aside, [role="complementary"]')) return null;
+      const controls = Array.from(form.elements);
+      const username = controls.some(el => el.tagName === 'INPUT'
+        && ['text', 'email', 'tel'].includes(el.type) && visible(el));
+      const submit = controls.some(el => el.type === 'submit' && visible(el));
+      if (!username || !submit) return null;
+      kind = 'redirected_credential_form';
+    } else {
+      return null;
+    }
+    return { kind, documentToken: _axDocumentToken() };
+  }
+
   function _hasVisibleBox(el, minWidth = 1, minHeight = 1) {
     if (!el || typeof el.getBoundingClientRect !== 'function') return false;
     try {
@@ -10449,6 +10480,7 @@
 
     const handlers = {
       'jev_validate_target': () => ({ success: !!jevBinding }),
+      'ask_read_barrier': () => askReadBarrier() || { kind: null },
       'get_page_info': () => getPageInfo(),
       'get_page_info_cdp': () => ({ ...getPageInfoFull(msg.params || {}), tableCount: document.querySelectorAll('table').length }),
       'get_interactive_elements': () => getInteractiveElements(),
@@ -11896,7 +11928,34 @@
           let focusedBefore = document.activeElement;
           while (focusedBefore?.shadowRoot?.activeElement) focusedBefore = focusedBefore.shadowRoot.activeElement;
           focusedBefore = focusedBefore === el;
+          const fieldCentre = () => {
+            const rect = el.getBoundingClientRect();
+            // Whether a press at the field's centre reaches the field or its
+            // plain contents (pressable), and whether what is there instead is
+            // outside the field (centreCovered), as the formatting bubble X
+            // draws where its editor was clicked, rather than a control inside it.
+            const centreX = rect.left + rect.width / 2, centreY = rect.top + rect.height / 2;
+            let centreHit = document.elementFromPoint(centreX, centreY);
+            for (let depth = 0; depth < 24 && centreHit?.shadowRoot; depth++) {
+              const inner = centreHit.shadowRoot.elementFromPoint?.(centreX, centreY);
+              if (!inner || inner === centreHit) break;
+              centreHit = inner;
+            }
+            let pressable = false, insideField = false, crossedActivator = false;
+            for (let node = centreHit, depth = 0; node && depth < 256; node = node.parentElement || node.getRootNode?.().host, depth++) {
+              if (node === el) { insideField = true; pressable = !crossedActivator; break; }
+              if (node.matches?.('button,a[href],input,textarea,select,summary,[onclick],[tabindex],[role="button"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="tab"],[role="menuitem"]')) crossedActivator = true;
+            }
+            return { rect, pressable, insideField };
+          };
           _withTypingPreparation('scroll', el, () => { try { el.scrollIntoView({ block: 'center', inline: 'center' }); } catch {} });
+          // Preparation must not give an obscured editor the focus that
+          // would make a later attempt eligible for keyboard-only input.
+          if (msg.params.checkPressTarget && el.isContentEditable && !focusedBefore && !fieldCentre().pressable) {
+            return { success: false, dispatched: false, noDispatch: true,
+              preparationVeto: { predicate: 'target_hit_changed' },
+              error: 'The editor does not have focus and a press would miss it. Re-observe before typing.' };
+          }
           _withTypingPreparation('focus', el, () => { try { el.focus({ preventScroll: true }); } catch {} });
           window.__wbPageMonitor?.beforeLocalDispatch({ preparation: true, kind: 'focus', target: el });
           if (el.isContentEditable) {
@@ -11919,23 +11978,7 @@
           const isCombobox = role === 'combobox'
             || (!el.isContentEditable && (!!(el.getAttribute && el.getAttribute('aria-autocomplete'))
               || (el.getAttribute && el.getAttribute('aria-expanded') === 'true')));
-          const rect = el.getBoundingClientRect();
-          // Whether a press at the field's centre reaches the field or its
-          // plain contents (pressable), and whether what is there instead is
-          // outside the field (centreCovered), as the formatting bubble X
-          // draws where its editor was clicked, rather than a control inside it.
-          const centreX = rect.left + rect.width / 2, centreY = rect.top + rect.height / 2;
-          let centreHit = document.elementFromPoint(centreX, centreY);
-          for (let depth = 0; depth < 24 && centreHit?.shadowRoot; depth++) {
-            const inner = centreHit.shadowRoot.elementFromPoint?.(centreX, centreY);
-            if (!inner || inner === centreHit) break;
-            centreHit = inner;
-          }
-          let pressable = false, insideField = false, crossedActivator = false;
-          for (let node = centreHit, depth = 0; node && depth < 256; node = node.parentElement || node.getRootNode?.().host, depth++) {
-            if (node === el) { insideField = true; pressable = !crossedActivator; break; }
-            if (node.matches?.('button,a[href],input,textarea,select,summary,[onclick],[tabindex],[role="button"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="tab"],[role="menuitem"]')) crossedActivator = true;
-          }
+          const { rect, pressable, insideField } = fieldCentre();
           return {
             success: true,
             ref_id,

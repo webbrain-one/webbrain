@@ -213,6 +213,15 @@ try {
       // with an inert status, so startup has no external contact.
       startupIntercepts.push(url.href); return route.fulfill({ status: 200, contentType: 'application/json', body: '{"subscription_status":"active"}' });
     }
+    if (url.href === 'https://api.webbrain.one/usage' && route.request().method() === 'GET'
+        && fromSettingsPage(route.request())) {
+      // The Settings bridge renders the selected Compass provider's weekly allowance.
+      startupIntercepts.push(url.href);
+      return route.fulfill({ contentType: 'application/json', body: JSON.stringify({
+        tier: 'free', base_weekly_allowance_usd: 0.375, weekly_limit_usd: 0.375, weekly_used_usd: 0,
+        promotional_balance_usd: 0, promotional_spent_usd: 0, next_reset_at: '2026-10-12T00:00:00Z',
+      }) });
+    }
     blocked.push({ origin: url.origin, path: url.pathname, type: route.request().resourceType(), method: route.request().method() }); return route.abort('blockedbyclient');
   });
   const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker', { timeout: 30000 });

@@ -176,6 +176,7 @@
   "features.label": "المزايا",
   "features.show_more": "عرض المزيد من الميزات",
   "features.show_less": "عرض أقل",
+  "features.workspace_note_html": "هل تعمل في «مستندات Google» أو «جداول بيانات Google» أو «العروض التقديمية من Google» أو «نماذج Google» أو Drive؟ <a href=\"/docs/google-workspace/\">تعرّف على كيفية تعامل WebBrain مع Google Workspace →</a>",
   "features.title": "كل ما تحتاجه في ذكاء اصطناعي للمتصفح",
   "features.subtitle": "وكيل ذكاء اصطناعي كامل المزايا يقطن لوحة المتصفح الجانبية ويفهم أي صفحة ويب.",
   "apocalypse.label": "وضع الكارثة",
