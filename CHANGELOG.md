@@ -10,9 +10,14 @@ This changelog was generated from the repository Git history and release tags. V
 - The side panel's lightning-bolt popover now carries a **Subscribe to WebBrain Compass** link whenever the bolt is grey because no managed Compass provider is selected. It is a real accent-colored, underlined link, so one click opens this browser's device-bound subscribe page in a new tab; the popover only takes pointer events while it is shown, and no link appears under Strict Secret mode or offline, which a subscription does not settle. Chrome and Firefox.
 
 ### Changed
+- In Try mode, a simple request such as merging one PR can use the shorter intent check. Conditional work keeps a plan. A follow-up to delete the merged branch still checks the target and requires fresh authorization.
+- Chrome and Firefox now read GitHub's merge panel directly, including its check status and the location of off-screen controls. A matching panel can show the result while the PR header is catching up.
 - Chrome and Firefox share repeated reads within a single page observation and can wake after a click changes its own toggle or panel. GitHub PR actions can now report a matching result directly from the page.
 - An interrupted GitHub PR draft can be offered for review after the same empty editor is rechecked. The agent flags file paths that it cannot match to the displayed changes.
 - Short follow-ups to completed actions can skip a full Ask turn when the decision model is off. Concurrent caption checks share work. Companion and Gemini can use shorter descriptions on repeated Vision requests.
+
+### Fixed
+- A viewport resize at startup could disable Jev for a visual task before the browser had chosen a mode. Traces now show why the browser decision model was selected or skipped.
 
 ## [50.5.1] - 2026-12-13
 
