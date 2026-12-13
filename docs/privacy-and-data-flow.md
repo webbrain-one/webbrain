@@ -248,19 +248,19 @@ responses, relevant page text, tool calls, browser-agent actions, feedback, and
 task outcome information for evaluation, development, improvement, fine-tuning,
 training, safety, and browser-automation research. Screenshots and uploaded
 images may be processed to answer the request. Ordinary Compass improvement
-records exclude image bytes, base64 media and image URLs. Sharing masked images
-for training requires the separate opt-in described below. The extension
+records exclude image bytes, base64 media and image URLs. For eligible clicks,
+the same Help Improve setting also covers masked images as described below. The extension
 sends the current preference, stable conversation id, and an allowlisted
 generation label with every WebBrain Compass model request. It never attaches
 those collection fields to local or bring-your-own providers.
 
-#### Optional masked screenshots for training
+#### Masked screenshots for training
 
-**Share masked screenshots for training** in Settings → Advanced → Privacy is
-off by default in Chrome and Firefox. It also requires Help Improve WebBrain.
-Enabling it applies to new runs. The choice stays on this browser and is
-excluded from configuration imports and exports. It can allow WebBrain to
-store masked screenshots for model training. Masking can miss personal details.
+On eligible Chrome and Firefox profiles, **Help Improve WebBrain** also
+covers masked screenshots taken before and after selected Compass clicks.
+The extension reads the existing preference without changing it on upgrade.
+Only profiles provisioned for visual collection can submit examples.
+Masking can miss personal details.
 
 Only eligible Compass Act runs in Vision mode can contribute. WebBrain reuses
 the viewport that informed one model click and its settled follow-up screen.
@@ -290,7 +290,7 @@ enter the in-memory queue, limited to two waiting and one active. There is no
 image retry or persistent training outbox. Managed chat and terminal requests
 can carry the platform-issued run ID to distinguish authorized runs.
 
-Turning off either choice stops new sharing, drops pending samples and tries
+Turning off Help Improve stops new sharing, drops pending samples and tries
 to abort an active transfer. The extension also requests revocation for up to
 16 recently submitted sessions remembered by the current background worker.
 Restarting the worker clears this list. Network failures, closed managed

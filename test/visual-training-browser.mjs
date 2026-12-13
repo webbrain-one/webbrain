@@ -106,8 +106,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           await agent._visionObserveAfterBatch(1, messages, null, { toolCalls: calls });
         };
         window.revoke = () => {
-          prefs.visualTrainingEnabled = false;
-          window.change({ visualTrainingEnabled: { oldValue: true, newValue: false } }, 'local');
+          prefs.helpImproveWebBrain = false;
+          window.change({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
         };
       }, build);
       assert.equal(await page.evaluate(() => window.requests.length), 0);
@@ -141,6 +141,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       const optOut = await page.evaluate(() => window.requests[1]);
       assert.deepEqual(optOut.body, { session_id: request.body.session_id, visual_consent: false });
       assert.equal(optOut.headers['X-WebBrain-Visual-Training'], '0');
+      assert.equal(optOut.headers['X-WebBrain-Help-Improve'], '0');
     } finally { await browser.close(); }
   });
 }

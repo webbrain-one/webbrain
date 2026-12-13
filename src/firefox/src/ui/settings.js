@@ -112,8 +112,6 @@ const AGENT_INDICATOR_STYLES = ['random', 'circuit', 'aurora', 'scan', 'gears', 
 const selectionShortcutToggle = document.getElementById('toggle-selection-shortcut');
 const autoGroupTabsToggle = document.getElementById('toggle-auto-group-tabs');
 const helpImproveToggle = document.getElementById('toggle-help-improve');
-const visualTrainingToggle = document.getElementById('toggle-visual-training');
-let visualTrainingManaged = false;
 const maxStepsRange = document.getElementById('range-max-steps');
 const stepsValueLabel = document.getElementById('steps-value');
 const requestTimeoutRange = document.getElementById('range-request-timeout');
@@ -634,7 +632,7 @@ async function init() {
   permissionsLoad.catch(() => {}); // awaited further down
 
   // Load display settings
-  const stored = await browser.storage.local.get([...DECISION_SETTINGS_KEYS, 'verboseMode', 'composerDeliveryMode', 'agentIndicatorStyle', 'selectionShortcutEnabled', AUTO_GROUP_TABS_KEY, 'helpImproveWebBrain', 'visualTrainingEnabled', 'webbrainCloudManaged', 'maxAgentSteps', 'autoScreenshot', 'useSiteAdapters', 'researchEscalationEnabled', 'researchEscalationEngine', 'voiceInputEnabled', 'alwaysAllowApiMutations', 'apiMutationObserverEnabled', 'openaiAskStreamingEnabled', 'planBeforeActMode', 'planBeforeAct', 'planReviewMode', 'planReviewConfidenceThreshold', DOWNLOAD_DIRECTORY_STORAGE_KEY, 'notifySound', 'completionConfetti', 'completionFlashTab', 'tracingEnabled', 'feedbackDiagnosticsEnabled', 'strictSecretMode', 'enforceActionGuards', 'strictGuards', 'leanMode', 'visionMode', 'visionQuality', 'agentAllowLocalNetwork', 'scheduledTasksEnabled', 'scheduledRequireConsequentialConfirmation', 'systemOneEnabled', 'systemOneWatchEnabled', 'systemOneCompletionEnabled', 'systemOneFastClassifications', 'systemOneFastBrowser', 'systemOneWatchThreshold', 'systemOneCompletionThreshold', 'typesafeApiKey', 'providerFilter', 'requestTimeoutMs', 'clarifyTimeoutSec', 'clarifyTimeoutSemanticsV2', 'clarifyTimeoutPolicy', 'costAllowanceSessionUsd', 'costAllowanceTotalUsd', 'meteredProviderCostSpentUsd', 'screenshotRedaction', 'imageDetail', 'maxScreenshotsPerTurn', 'maxImageDimension']);
+  const stored = await browser.storage.local.get([...DECISION_SETTINGS_KEYS, 'verboseMode', 'composerDeliveryMode', 'agentIndicatorStyle', 'selectionShortcutEnabled', AUTO_GROUP_TABS_KEY, 'helpImproveWebBrain', 'maxAgentSteps', 'autoScreenshot', 'useSiteAdapters', 'researchEscalationEnabled', 'researchEscalationEngine', 'voiceInputEnabled', 'alwaysAllowApiMutations', 'apiMutationObserverEnabled', 'openaiAskStreamingEnabled', 'planBeforeActMode', 'planBeforeAct', 'planReviewMode', 'planReviewConfidenceThreshold', DOWNLOAD_DIRECTORY_STORAGE_KEY, 'notifySound', 'completionConfetti', 'completionFlashTab', 'tracingEnabled', 'feedbackDiagnosticsEnabled', 'strictSecretMode', 'enforceActionGuards', 'strictGuards', 'leanMode', 'visionMode', 'visionQuality', 'agentAllowLocalNetwork', 'scheduledTasksEnabled', 'scheduledRequireConsequentialConfirmation', 'systemOneEnabled', 'systemOneWatchEnabled', 'systemOneCompletionEnabled', 'systemOneFastClassifications', 'systemOneFastBrowser', 'systemOneWatchThreshold', 'systemOneCompletionThreshold', 'typesafeApiKey', 'providerFilter', 'requestTimeoutMs', 'clarifyTimeoutSec', 'clarifyTimeoutSemanticsV2', 'clarifyTimeoutPolicy', 'costAllowanceSessionUsd', 'costAllowanceTotalUsd', 'meteredProviderCostSpentUsd', 'screenshotRedaction', 'imageDetail', 'maxScreenshotsPerTurn', 'maxImageDimension']);
   if (typeof stored.providerFilter === 'string' && ['all','active','local','cloud','router','private','uncensored'].includes(stored.providerFilter)) {
     providerFilter = stored.providerFilter;
   }
@@ -654,12 +652,6 @@ async function init() {
   if (autoGroupTabsToggle) autoGroupTabsToggle.checked = stored[AUTO_GROUP_TABS_KEY] !== false;
   // Safari's research retention is an explicit opt-in, off by default.
   if (helpImproveToggle) helpImproveToggle.checked = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain !== false; // on by default
-  if (visualTrainingToggle) {
-    if (isSafariWebExtension()) document.getElementById('visual-training-row')?.remove();
-    visualTrainingManaged = stored.webbrainCloudManaged === true;
-    visualTrainingToggle.checked = stored.visualTrainingEnabled === true && !!helpImproveToggle?.checked;
-    visualTrainingToggle.disabled = visualTrainingManaged || !helpImproveToggle?.checked;
-  }
   if (maxStepsRange && stepsValueLabel) {
     if (isUnlimitedMaxAgentSteps(stored.maxAgentSteps)) {
       maxStepsRange.value = MAX_AGENT_STEPS_UNLIMITED_SENTINEL;
@@ -1464,24 +1456,7 @@ helpImproveToggle?.addEventListener('change', async () => {
     }
     return;
   }
-  try {
-    if (helpImproveToggle.checked) await browser.storage.local.set({ helpImproveWebBrain: helpImproveToggle.checked });
-    else await browser.storage.local.set({ helpImproveWebBrain: false, visualTrainingEnabled: false });
-    if (visualTrainingToggle) {
-      if (!helpImproveToggle.checked) visualTrainingToggle.checked = false;
-      visualTrainingToggle.disabled = visualTrainingManaged || !helpImproveToggle.checked;
-    }
-  } catch { helpImproveToggle.checked = !helpImproveToggle.checked; }
-});
-
-visualTrainingToggle?.addEventListener('change', async () => {
-  if (visualTrainingManaged || !helpImproveToggle?.checked) return;
-  const enabled = visualTrainingToggle.checked;
-  visualTrainingToggle.disabled = true;
-  try {
-    await browser.storage.local.set({ visualTrainingEnabled: enabled });
-  } catch { visualTrainingToggle.checked = !enabled; }
-  finally { visualTrainingToggle.disabled = visualTrainingManaged || !helpImproveToggle?.checked; }
+  await browser.storage.local.set({ helpImproveWebBrain: helpImproveToggle.checked }).catch(() => {});
 });
 
 maxStepsRange?.addEventListener('input', () => {

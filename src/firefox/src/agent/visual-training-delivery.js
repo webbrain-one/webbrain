@@ -5,16 +5,12 @@ const MANAGED = 'https://webbrain.cloud/v1';
 const PREFS = ['visualTrainingEnabled', 'helpImproveWebBrain', 'webbrainCloudManaged', 'strictSecretMode', 'webbrainDeviceGuid'];
 const api = () => globalThis.browser || globalThis.chrome;
 
-// Settings, onboarding and profile imports can all change Help Improve.
-// Re-enabling text collection must never restore a revoked visual opt-in.
+// Help Improve is the existing user preference. Read pilot availability
+// from the provisioned profile without creating or migrating any settings.
 export function applyVisualPreferences(agent, values) {
   if (Object.hasOwn(values, 'visualTrainingEnabled')) agent.visualTrainingEnabled = values.visualTrainingEnabled === true;
   if (Object.hasOwn(values, 'webbrainCloudManaged')) agent.visualTrainingManaged = values.webbrainCloudManaged === true;
   if (Object.hasOwn(values, 'helpImproveWebBrain')) agent.visualHelpEnabled = values.helpImproveWebBrain !== false;
-  if (agent.visualHelpEnabled === false && agent.visualTrainingEnabled && agent.visualTrainingManaged === false) {
-    agent.visualTrainingEnabled = false;
-    void api().storage.local.set({ visualTrainingEnabled: false }).catch(() => {});
-  }
 }
 
 export function compassConfig(config, managed) {

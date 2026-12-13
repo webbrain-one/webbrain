@@ -58,7 +58,7 @@ function fixture(managed = false) {
   return { agent, provider, feedback, config };
 }
 
-test('visual modules match, local consent starts unchecked and is excluded from configuration import/export', async () => {
+test('visual modules match and Help Improve remains the only user preference for sharing Compass actions', async () => {
   for (const name of ['visual-training', 'visual-training-scan', 'visual-training-delivery']) {
     const file = build => fs.readFile('src/' + build + '/src/agent/' + name + '.js', 'utf8');
     assert.equal(await file('chrome'), await file('firefox'));
@@ -66,11 +66,14 @@ test('visual modules match, local consent starts unchecked and is excluded from 
   for (const build of ['chrome', 'firefox']) {
     const dir = 'src/' + build + '/src/';
     const html = await fs.readFile(dir + 'ui/settings.html', 'utf8');
-    assert.doesNotMatch(html.match(/<input[^>]+id="toggle-visual-training"[^>]*>/)[0], /\bchecked\b/);
+    assert.match(html, /data-i18n(?:-html)?="st.display.help_improve.desc_html"/);
+    assert.doesNotMatch(html, /toggle-visual-training|st\.display\.visual_training/);
+    assert.doesNotMatch(await fs.readFile(dir + 'ui/settings.js', 'utf8'), /visualTrainingEnabled/);
     assert.doesNotMatch(await fs.readFile(dir + 'config-transfer.js', 'utf8'), /visualTrainingEnabled/);
     for (const file of (await fs.readdir(dir + 'ui/locales')).filter(f => f.endsWith('.js'))) {
       const copy = (await import('../' + dir + 'ui/locales/' + file)).default;
-      assert.ok(copy['st.display.visual_training.label'] && copy['st.display.visual_training.desc']);
+      assert.ok(copy['st.display.help_improve.desc_html'], file);
+      assert.ok(!Object.keys(copy).some(k => k.startsWith('st.display.visual_training.')), file);
     }
   }
 });
@@ -248,13 +251,28 @@ for (const build of ['chrome', 'firefox']) {
     }
   });
 
-  test(build + ' turning Help Improve off elsewhere revokes local opt-in across re-enablement', async () => {
-    const { agent } = fixture();
-    delivery.applyVisualPreferences(agent, { helpImproveWebBrain: false });
-    await tick();
-    delivery.applyVisualPreferences(agent, { helpImproveWebBrain: true });
-    assert.equal(agent.visualTrainingEnabled, false);
-    assert.equal(prefs.visualTrainingEnabled, false);
+  test(build + ' upgrades preserve enabled, disabled and unset Help Improve without any storage writes', async t => {
+    const set = t.mock.method(api.storage.local, 'set');
+    for (const help of [true, false, undefined]) {
+      const { agent, config } = fixture();
+      delete prefs.visualTrainingEnabled;
+      if (help === undefined) delete prefs.helpImproveWebBrain;
+      else prefs.helpImproveWebBrain = help;
+      const original = { ...prefs };
+      delivery.applyVisualPreferences(agent, {
+        visualTrainingEnabled: prefs.visualTrainingEnabled,
+        helpImproveWebBrain: prefs.helpImproveWebBrain,
+        webbrainCloudManaged: prefs.webbrainCloudManaged,
+      });
+      assert.equal(agent.visualHelpEnabled, help !== false);
+      assert.equal(await delivery.consent(config, false), false);
+      assert.deepEqual(prefs, original);
+      prefs.visualTrainingEnabled = true; // A provisioned pilot profile uses the same Help Improve choice.
+      delivery.applyVisualPreferences(agent, prefs);
+      assert.equal(await delivery.consent(config, false), help !== false);
+      assert.equal(prefs.helpImproveWebBrain, help);
+    }
+    assert.equal(set.mock.callCount(), 0);
   });
 
   test(build + ' bounded queue drops overflow and rechecks live consent after encoding', async () => {
@@ -273,10 +291,10 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(requests.length, 3);
     requests = [];
     offer();
-    queueMicrotask(() => { prefs.visualTrainingEnabled = false; });
+    queueMicrotask(() => { prefs.helpImproveWebBrain = false; });
     await tick();
     assert.equal(requests.length, 0);
-    prefs.visualTrainingEnabled = true;
+    prefs.helpImproveWebBrain = true;
     let aborted = false;
     globalThis.fetch = async (_, options) => {
       if (!JSON.parse(options.body).visual_consent) return { ok: true };
@@ -284,7 +302,7 @@ for (const build of ['chrome', 'firefox']) {
     };
     offer();
     await tick();
-    for (const listener of listeners) listener({ visualTrainingEnabled: { oldValue: true, newValue: false } }, 'local');
+    for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
     await tick();
     assert.ok(aborted);
   });
