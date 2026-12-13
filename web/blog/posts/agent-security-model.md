@@ -28,6 +28,10 @@ keywords:
   - WebBrain
   - accessibility tree
   - Manifest V3
+tags:
+  - prompt injection
+  - browser agent security
+  - Manifest V3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

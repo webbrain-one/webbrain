@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">July 22, 2026 &middot; 8 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Nanbeige 4.2 3B punches above its size, but Qwen 3.5 9B still wins our frozen planner test</h1>
     <p class="lede"><strong>Nanbeige4.2-3B</strong> makes one of the boldest small-model claims we have seen recently. Its official card reports wins over Qwen 3.5 9B, Gemma 4 12B, and Gemma 4 E4B across a long list of agent and reasoning benchmarks. The naming is slightly confusing but defensible: it has about 4B total parameters and 3B non-embedding parameters. We loaded the full BF16 checkpoint on an RTX 5090 and ran WebBrain&#39;s frozen 100-case first-tool benchmark. It is genuinely capable for its size, highly parseable, and reasonably fast in single-request use. It did not reproduce the claimed ordering here: the clean c=1 run reached 67% Claude Sonnet 4.6 tool-name alignment, below Qwen 3.5 9B at 70% and Gemma 4 E4B at 68%, while strict exact and ideal-tool scores also trailed all three comparison models.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/nanbeige" aria-label="Posts tagged Nanbeige">Nanbeige</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/qwen-3-5-9b" aria-label="Posts tagged Qwen 3.5 9B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5 9B</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/gemma-4-12b" aria-label="Posts tagged Gemma 4 12B">Gemma 4 12B</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/gemma-4-e4b" aria-label="Posts tagged Gemma 4 E4B">Gemma 4 E4B</a></li>
+    </ul>
 <h2 id="why-the-official-numbers-are-exciting">Why the official numbers are exciting</h2>
 <p><a href="https://huggingface.co/Nanbeige/Nanbeige4.2-3B" target="_blank" rel="noopener">Nanbeige&#39;s official model card</a> describes 4.2-3B as a compact agentic model built around a <strong>Looped Transformer</strong>. The architecture feeds hidden states through reused transformer layers, aiming to increase effective capacity without adding another conventional stack of parameters.</p>
 <p>That is why both &quot;3B&quot; and &quot;4B&quot; appear around the same checkpoint:</p>

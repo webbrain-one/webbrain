@@ -32,6 +32,10 @@ keywords:
   - WebBrain
   - LM Studio
   - local LLM
+tags:
+  - Molmo2
+  - Ai2
+  - LM Studio
 html: true
 lede: >
   We tried to run `molmo2-8b` through WebBrain's frozen 100-case first-tool-call benchmark and the 10-case prompt-injection scenario pair. The model deserves real credit for something most "open" model releases still avoid: Molmo2 is open source in the meaningful sense, with open weights, open data, and a published recipe from the Allen Institute for AI (Ai2). But we could not give it the same native-tool serving interface as Qwen and Sonnet through the current LM Studio path: OpenAI structured tools failed before inference with a prompt-template error. The only successful run used a text-call compatibility shim; under that unfair fallback path, Molmo produced **2 parsed tool calls out of 100**, with **0 exact first-action matches**.

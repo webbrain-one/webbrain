@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">June 26, 2026 &middot; 6 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Ornith-1.0-35B in WebBrain&#39;s frozen planner benchmark</h1>
     <p class="lede">DeepReinforce&#39;s <strong>Ornith-1.0-35B</strong> model card makes a bold claim for a 35B-class open agent model: on their published agentic coding benchmarks, it beats the comparable Qwen 3.6 35B and Gemma 4 31B rows. We ran the local <code>ornith-35b</code> endpoint through WebBrain&#39;s frozen browser-agent planner benchmark to see whether that advantage transfers to first-tool browser control. The answer is mixed: Ornith is good, but it does not beat Gemma 4 31B here.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/ornith" aria-label="Posts tagged Ornith">Ornith</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/deepreinforce" aria-label="Posts tagged DeepReinforce">DeepReinforce</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/gemma-4" aria-label="Posts tagged Gemma 4">Gemma 4</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/qwen-3-6" aria-label="Posts tagged Qwen 3.6"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.6</a></li>
+    </ul>
 <h2 id="the-claim">The claim</h2>
 <p><a href="https://huggingface.co/deepreinforce-ai/Ornith-1.0-35B" target="_blank" rel="noopener">Ornith-1.0-35B</a> is the 35B MoE member of DeepReinforce&#39;s Ornith 1.0 family. The model card describes the family as open-source, MIT licensed, and post-trained for agentic coding with RL. Its benchmark table compares Ornith-1.0-35B against Qwen3.5-35B, Qwen3.6-35B, Gemma4-31B, and a larger Qwen3.5-397B row across Terminal-Bench, SWE-bench, NL2Repo, ClawEval, and SWE Atlas.</p>
 <p>The model card&#39;s own benchmark image:</p>

@@ -27,6 +27,11 @@ keywords:
   - edge AI
   - LFM2.5
   - Qwen
+tags:
+  - WebBrain Compass Tiny
+  - edge AI
+  - LFM 2.5
+  - Qwen
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

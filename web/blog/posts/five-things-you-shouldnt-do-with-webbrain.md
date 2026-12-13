@@ -26,6 +26,9 @@ keywords:
   - AI safety
   - responsible automation
   - YouTube
+tags:
+  - AI automation
+  - responsible automation
 html: true
 ---
 

@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,10 @@
     <div class="meta">August 22, 2026 &middot; 7 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Six budget Qwen vision models, compared: 600 requests, 54 cents on OpenRouter</h1>
     <p class="lede"><strong>You don&#39;t need an expensive API to give a browser agent eyes.</strong> We pushed all six of Qwen&#39;s current sub-dollar vision-capable models on OpenRouter through our <a href="https://github.com/webbrain-one/webbrain/tree/main/test/vision" target="_blank" rel="noopener">100-case browser-vision benchmark</a> — same screenshots, same production six-section prompt, same strict rubric we use to evaluate WebBrain&#39;s own vision subsystem. All 600 requests completed without a single error, and the entire sweep cost <strong>$0.53</strong>. The dense Qwen3-VL-32B Instruct won on quality. Its MoE sibling matched it at twice the speed. And the two &quot;thinking&quot; variants billed four to five times the output tokens for a gain you can count on one hand.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/qwen3-vl" aria-label="Posts tagged Qwen3-VL"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen3-VL</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/qwen-3-5-35b-a3b" aria-label="Posts tagged Qwen 3.5-35B-A3B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5-35B-A3B</a></li>
+    </ul>
 <h2 id="the-lineup">The lineup</h2>
 <p>Six model IDs, all served through the same OpenRouter account on August 22, 2026. Prices are OpenRouter list price per million tokens:</p>
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Architecture</th><th>In / 1M tok</th><th>Out / 1M tok</th></tr></thead><tbody><tr><td><code>qwen/qwen3-vl-8b-instruct</code></td><td>dense VL, 8B</td><td>$0.117</td><td>$0.455</td></tr><tr><td><code>qwen/qwen3-vl-8b-thinking</code></td><td>dense VL, 8B + reasoning</td><td>$0.18</td><td>$2.10</td></tr><tr><td><code>qwen/qwen3-vl-30b-a3b-instruct</code></td><td>MoE VL, ~3B active</td><td>$0.13</td><td>$0.52</td></tr><tr><td><code>qwen/qwen3-vl-30b-a3b-thinking</code></td><td>MoE VL, ~3B active + reasoning</td><td>$0.20</td><td>$2.40</td></tr><tr><td><code>qwen/qwen3-vl-32b-instruct</code></td><td>dense VL, 32B</td><td>$0.104</td><td>$0.416</td></tr><tr><td><code>qwen/qwen3.5-35b-a3b</code></td><td>MoE generalist (text+image+video)</td><td>$0.25</td><td>$1.25</td></tr></tbody></table></div>

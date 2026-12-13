@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">October 5, 2026 &middot; 4 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>SafeSocial is now on Google Play</h1>
     <p class="lede">SafeSocial has been accepted into Google Play and is now available for Android. It helps create a calmer Instagram browsing experience by blurring selected social-comparison triggers, while keeping the filtering choices in your hands.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/safesocial" aria-label="Posts tagged SafeSocial">SafeSocial</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/google-play" aria-label="Posts tagged Google Play">Google Play</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/android" aria-label="Posts tagged Android">Android</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/instagram" aria-label="Posts tagged Instagram">Instagram</a></li>
+    </ul>
 <h2 id="a-small-buffer-for-a-more-intentional-feed">A small buffer for a more intentional feed</h2>
 <p>Social feeds can make comparison hard to avoid. A post about romance, luxury, travel, or someone else&#39;s highlight reel may be exactly the thing you would rather not see in that moment. SafeSocial gives you a lightweight buffer: it checks Instagram media as you browse and blurs items that match the categories you select.</p>
 <p>The Android app analyzes images on your device with its bundled AI model. For videos, it samples frames so moving media can be checked too. When something matches, SafeSocial blurs it; you can decide how to configure filtering and what you want to see.</p>

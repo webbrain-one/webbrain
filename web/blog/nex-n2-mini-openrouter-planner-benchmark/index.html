@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">July 8, 2026 &middot; 6 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Nex-N2-mini is cheap and fast, but not a WebBrain planner win</h1>
     <p class="lede">Nex AGI&#39;s <strong>Nex-N2-mini</strong> is exactly the kind of model that should be interesting for WebBrain: open source, 35B parameters, built on <code>Qwen3.5-35B-A3B-Base</code>, pitched at coding, tool use, deep research, and long-horizon agentic workflows, and available on OpenRouter at a very low list price. We ran <code>nex-agi/nex-n2-mini</code> through the same frozen 100-case browser-agent planner benchmark to see whether that cheap 35B agentic profile turns into a strong WebBrain first-tool planner. The operational result is excellent. The planner-quality result is not.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/nex-n2-mini" aria-label="Posts tagged Nex-N2-mini">Nex-N2-mini</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/nex-agi" aria-label="Posts tagged Nex AGI">Nex AGI</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/qwen-3-7-plus" aria-label="Posts tagged Qwen 3.7 Plus"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.7 Plus</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/agents-a1" aria-label="Posts tagged Agents-A1">Agents-A1</a></li>
+    </ul>
 <h2 id="the-claim">The claim</h2>
 <p><a href="https://huggingface.co/nex-agi/Nex-N2-mini" target="_blank" rel="noopener">Nex-N2-mini&#39;s Hugging Face model card</a> describes Nex-N2 as an agentic model built for real-world productivity scenarios. The card frames its &quot;Agentic Thinking&quot; recipe around adaptive thinking, coherent thinking, coding, tool calling, terminal execution, deep research, and long-horizon workflows.</p>
 <p>The mini variant is the smaller open model in the Nex-N2 family. The model card says Nex-N2-Pro is built on <code>Qwen3.5-397B-A17B</code>, while <strong>Nex-N2-mini is built on <code>Qwen3.5-35B-A3B-Base</code></strong>. Hugging Face lists it as a 35B-parameter BF16 model under Apache-2.0.</p>

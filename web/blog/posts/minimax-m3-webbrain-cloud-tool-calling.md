@@ -28,6 +28,10 @@ keywords:
   - tool calling
   - Claude Sonnet
   - LLM benchmark
+tags:
+  - MiniMax M3
+  - WebBrain Compass
+  - Claude Sonnet
 lede: >
   We added two hosted OpenAI-compatible planner runs to WebBrain's frozen first-tool benchmark: **minimax/minimax-m3** through OpenRouter and **webbrain-cloud 1.0** through `https://api.webbrain.one/v1`. The surprise is that MiniMax M3 does not beat the older MiniMax M2.7 result in this harness. WebBrain Compass lands close behind M3 on Sonnet alignment, costs much less for the replay, but was much slower on this endpoint path.
 ---

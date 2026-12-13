@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">August 22, 2026 &middot; 8 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Tiny Vision Models Compared II: WebBrain, Gemma 4, and Larger Qwen 3.5 Models Join the Race</h1>
     <p class="lede"><strong>A 450M model trained for one narrow job can compete with much larger general-purpose vision models on that job.</strong> WebBrain VL 2 450M passed 44 of our 100 browser-vision cases in its deployed ONNX/WebGPU configuration. Qwen 3.5 2B passed 39 and Gemma 4 E4B passed 41. Their mean rubric scores remain higher, so this is not a claim that 450M broadly beats either model. It is evidence that task-specific fine-tuning can move a genuinely tiny model into the same useful browser-observation band.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/webbrain-vl-2-450m" aria-label="Posts tagged WebBrain VL 2 450M">WebBrain VL 2 450M</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/qwen-3-5-4b" aria-label="Posts tagged Qwen 3.5 4B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5 4B</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/qwen-3-5-2b" aria-label="Posts tagged Qwen 3.5 2B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5 2B</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/qwen-3-5-0-8b" aria-label="Posts tagged Qwen 3.5 0.8B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5 0.8B</a></li>
+    </ul>
 <h2 id="the-expanded-table">The expanded table</h2>
 <p>Our <a href="/blog/tiny-vision-models-qwen38-reference/">first tiny-vision comparison</a> established the baseline: the off-the-shelf LFM2.5-VL models were compact but weak under WebBrain&#39;s exact screenshot contract, while Qwen 3.5 0.8B was unexpectedly capable for its size.</p>
 <p>This follow-up adds four rows: <strong><a href="https://huggingface.co/webbrain-one/webbrain-vl-2-450M" target="_blank" rel="noopener">WebBrain VL 2 450M</a></strong>, <strong><a href="https://huggingface.co/Qwen/Qwen3.5-2B" target="_blank" rel="noopener">Qwen 3.5 2B</a></strong>, <strong><a href="https://huggingface.co/Qwen/Qwen3.5-4B" target="_blank" rel="noopener">Qwen 3.5 4B</a></strong>, and <strong><a href="https://huggingface.co/google/gemma-4-E4B-it" target="_blank" rel="noopener">Gemma 4 E4B IT</a></strong>. Every model saw the same 100 screenshots, the same production six-section prompt, and the same deterministic rubric.</p>

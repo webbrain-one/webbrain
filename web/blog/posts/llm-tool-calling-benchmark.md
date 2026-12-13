@@ -30,6 +30,10 @@ keywords:
   - self-hosted LLM
   - MoE
   - Gemma 4
+tags:
+  - Qwen 3.6
+  - Claude Sonnet
+  - Gemma 4
 html: true
 lede: >
   Our previous blog posts focused on vision — which model reads a screenshot best. This one is about the other half of a browser agent: **tool use and reasoning**. We ran 13 models through 100 real WebBrain prompts and scored them two ways: against majority-vote consensus and against Claude Sonnet 4.6. The consensus winner is not the Sonnet-match winner — and that gap tells you something useful about what “correct” means for tool calling.

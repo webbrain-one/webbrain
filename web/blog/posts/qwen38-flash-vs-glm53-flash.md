@@ -30,6 +30,9 @@ keywords:
   - tool calling
   - cheap AI API
   - WebBrain
+tags:
+  - Qwen 3.8 Flash
+  - GLM-5.3 Flash
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

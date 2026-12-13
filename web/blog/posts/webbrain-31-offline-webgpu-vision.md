@@ -30,6 +30,11 @@ keywords:
   - local AI
   - browser agent
   - text-only model
+tags:
+  - WebBrain 31
+  - WebGPU
+  - Liquid AI
+  - LFM2.5-VL-450M
 html: true
 lede: >
   **WebBrain 31.0.0 adds optional offline vision powered by WebGPU.** It uses Liquid AI's [LFM2.5-VL-450M](https://huggingface.co/LiquidAI/LFM2.5-VL-450M), a 450M-parameter vision-language model whose weights are under one gigabyte. It is small enough to run as a local visual layer in the browser, yet capable enough for the screenshot understanding and visual grounding a browser agent needs.

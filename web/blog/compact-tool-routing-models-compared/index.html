@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">September 7, 2026 &middot; 3 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Compact tool routing compared: 10 models, from 2B to 35B</h1>
     <p class="lede"><strong>We added six local models to the WebBrain Compact routing benchmark.</strong> The updated table now spans 10 models from 2B to 35B. Qwen3.8-27B leads strict exact-action accuracy and first-turn structured-call coverage. A separate, looser tool-family measure produces a different ordering, but should not be read as end-to-end scenario success.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/webbrain-compact" aria-label="Posts tagged WebBrain Compact">WebBrain Compact</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/gemma-4" aria-label="Posts tagged Gemma 4">Gemma 4</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/qwen-3-5" aria-label="Posts tagged Qwen 3.5"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/webbrain-compass-tiny" aria-label="Posts tagged WebBrain Compass Tiny"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebBrain Compass Tiny</a></li>
+    </ul>
 <h2 id="updated-results">Updated results</h2>
 <p>The suite contains 100 first-turn prompts and 100 stateful scenarios. Eleven scenarios are intentionally outside Compact mode, leaving 89 scored scenarios. <strong>Strict exact action</strong> requires both the reference tool name and its arguments to match. <strong>Loose tool-family match</strong> also gives credit for name-only matches and terminal prose mapped to the expected tool family; it is diagnostic, not a task-success score.</p>
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Parameters</th><th>First-turn structured calls</th><th><strong>Strict exact action (/89)</strong></th><th>Loose tool-family match (/89)</th><th>Loose match rate</th></tr></thead><tbody><tr><td>Qwen3.8-27B</td><td>27B</td><td><strong>99 / 100</strong></td><td><strong>17</strong></td><td>39</td><td>43.8%</td></tr><tr><td>Qwen3.5-4B</td><td>4B</td><td>89 / 100</td><td>16</td><td>36</td><td>40.4%</td></tr><tr><td>Qwen3.6-35B-A3B</td><td>35B A3B</td><td>89 / 100</td><td>15</td><td>42</td><td>47.2%</td></tr><tr><td>Gemma 4 E4B</td><td>7.5B</td><td>90 / 100</td><td>15</td><td>43</td><td>48.3%</td></tr><tr><td>Nanbeige4.2-3B</td><td>4.2B reported</td><td>89 / 100</td><td>13</td><td>37</td><td>41.6%</td></tr><tr><td>Gemma 4 12B QAT</td><td>12B</td><td>90 / 100</td><td>12</td><td>34</td><td>38.2%</td></tr><tr><td>Qwen3.5-2B</td><td>2B</td><td>92 / 100</td><td>11</td><td>28</td><td>31.5%</td></tr><tr><td>Gemma 4 E2B</td><td>4.6B</td><td>74 / 100</td><td>8</td><td><strong>45</strong></td><td><strong>50.6%</strong></td></tr><tr><td><strong>WebBrain Compass Tiny v1</strong></td><td><strong>2.6B</strong></td><td>81 / 100</td><td>4</td><td>42</td><td>47.2%</td></tr><tr><td>LFM2.5-2.6B base</td><td>2.6B</td><td>80 / 100</td><td>4</td><td>34</td><td>38.2%</td></tr></tbody></table></div>

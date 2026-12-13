@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">August 2, 2026 &middot; 22 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Two AI gaps are narrowing: American open weights and Chinese frontier models</h1>
     <p class="lede"><strong>Two gaps are narrowing at once.</strong> American open-weight releases from Thinking Machines and Poolside are finally making the cheap, self-hostable model conversation less one-sided. At the frontier, Chinese labs are putting models such as Kimi K3 and GLM-5.2 much closer to the operational territory occupied by Claude, Gemini, Grok, and GPT. We tested thirteen OpenRouter routes on the same 100-case WebBrain browser-planner payload, then ranked them without treating Sonnet 5—or any other single model—as the judge. The result is encouraging, complicated, and much more useful than a one-number leaderboard: inexpensive Chinese text planners lead first-action consensus, Gemini 3.6 Flash is exceptionally clean, tiny-active Poolside Laguna XS is a real American value result, Kimi K3 nearly matches Sonnet 5&#39;s dispatch reliability, and Qwen 3.6 27B is still the model we would put in a single RTX 5090 workstation.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/deepseek-v4" aria-label="Posts tagged DeepSeek V4"><img class="tag-pill-icon" src="/assets/providers/deepseek.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">DeepSeek V4</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/tencent-hy3" aria-label="Posts tagged Tencent HY3">Tencent HY3</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/glm-5-2" aria-label="Posts tagged GLM-5.2"><img class="tag-pill-icon" src="/assets/providers/z_ai.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">GLM-5.2</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/kimi-k3" aria-label="Posts tagged Kimi K3"><img class="tag-pill-icon" src="/assets/providers/kimi.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Kimi K3</a></li>
+    </ul>
 <h2 id="the-short-version">The short version</h2>
 <p>We sent <strong>1,300 comparable requests</strong>—100 per model—through the same WebBrain Chrome planner payload. All thirteen result sets completed without a final API error. Instead of measuring “alignment with Claude Sonnet 5,” we compared every model&#39;s normalized first action with the other twelve models on each case.</p>
 <p>The main findings:</p>

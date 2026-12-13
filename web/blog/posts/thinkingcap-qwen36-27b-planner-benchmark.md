@@ -29,6 +29,11 @@ keywords:
   - browser agent
   - planner benchmark
   - tool calling
+tags:
+  - ThinkingCap
+  - Qwen 3.6
+  - BottleCap AI
+  - vLLM
 lede: >
   BottleCap AI's **ThinkingCap-Qwen3.6-27B** is pitched as a minimally invasive finetune of Qwen 3.6 27B that keeps the base model's capability while using fewer thinking tokens. That is exactly the kind of claim worth testing against WebBrain's frozen browser-agent planner harness. We loaded a local INT4 AutoRound derivative behind vLLM as `thinkingcap-27b` and compared it with the saved Qwen 3.6 27B rows. The result: ThinkingCap ties the older Qwen 3.6 27B row on all-case Sonnet alignment, beats both saved Qwen 3.6 rows on strict exact first-call count, and runs close enough to the NVFP4 row to be taken seriously.
 ---

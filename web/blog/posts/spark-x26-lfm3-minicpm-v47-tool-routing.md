@@ -21,6 +21,11 @@ keywords:
   - tool calling
   - NVIDIA RTX 5060 Ti
   - llama.cpp
+tags:
+  - Spark-X2.6
+  - Liquid AI LFM3
+  - MiniCPM-V 4.7
+  - WebBrain Compass VLD
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

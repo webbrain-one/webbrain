@@ -31,6 +31,11 @@ keywords:
   - browser agent
   - planner benchmark
   - tool calling
+tags:
+  - Poolside
+  - Laguna S 2.1
+  - Tencent Hy3
+  - MiniMax M3
 lede: >
   [Poolside's Laguna S 2.1 launch](https://poolside.ai/blog/introducing-laguna-s-2-1) makes a compelling efficiency claim: a US open-weight, 118B-A8B coding model that is close to Tencent Hy3 on Terminal-Bench 2.1, ahead of it on two SWE benchmarks, and ahead of MiniMax M3 on Terminal-Bench. That is exactly the kind of cheap, self-hostable model we want to see challenge the recent Chinese planner leaders. We ran it twice through WebBrain's frozen 100-case browser-agent first-tool benchmark. The default OpenRouter run landed at 65% Sonnet alignment; an explicit high-reasoning request improved that to 71%. That closes much of the gap, but it also cuts parsed tool calls from 86 to 78 and still trails Hy3 at 73% and MiniMax M3 at 75%.
 ---

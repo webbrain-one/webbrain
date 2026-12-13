@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">July 21, 2026 &middot; 9 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Poolside Laguna M.1 reaches 73% in WebBrain, but 225B does not win</h1>
     <p class="lede"><strong>Poolside Laguna M.1</strong> is the obvious size test for our Laguna S result. At 225B total parameters and 23B active per token, it is roughly 1.9 times larger in total and 2.7 times larger in active parameters than Laguna S 2.1. Poolside&#39;s published coding-agent scores are strong, and M.1 is now an Apache 2.0 open-weight release. We ran the same frozen 100-case WebBrain planner benchmark twice. The larger model does fix S&#39;s biggest operational weakness: both M.1 runs produced 92 valid tool calls and only eight no-tool outputs. Quality improved more modestly. The default run reached 71% Sonnet alignment and an explicit high-reasoning request reached 73%—enough to tie Tencent Hy3&#39;s headline score, but not enough to beat Hy3 on tool-required cases, MiniMax M3 overall, or our strongest 27–31B local rows.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/poolside" aria-label="Posts tagged Poolside">Poolside</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/laguna-m-1" aria-label="Posts tagged Laguna M.1">Laguna M.1</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/laguna-s-2-1" aria-label="Posts tagged Laguna S 2.1">Laguna S 2.1</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/tencent-hy3" aria-label="Posts tagged Tencent Hy3">Tencent Hy3</a></li>
+    </ul>
 <h2 id="why-m-1-is-an-interesting-size-test">Why M.1 is an interesting size test</h2>
 <p><a href="https://huggingface.co/poolside/Laguna-M.1" target="_blank" rel="noopener">Poolside&#39;s Laguna M.1 model card</a> describes its flagship coding model as a 225B-A23B sparse Mixture-of-Experts model for agentic coding and long-horizon work. That makes it almost twice Laguna S 2.1&#39;s 118B total size and nearly three times its roughly 8.5B active footprint.</p>
 <p>The current official table reports:</p>

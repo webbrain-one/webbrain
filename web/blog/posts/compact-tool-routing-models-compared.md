@@ -26,6 +26,11 @@ keywords:
   - Gemma 4
   - Qwen 3.5
   - WebBrain Compass Tiny
+tags:
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

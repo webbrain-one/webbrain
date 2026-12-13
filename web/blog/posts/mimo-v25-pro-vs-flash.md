@@ -32,6 +32,11 @@ keywords:
   - Nemotron-3-Nano-Omni
   - OpenRouter
   - model routing
+tags:
+  - Xiaomi MiMo
+  - MiMo V2.5 Pro
+  - MiMo V2.5 Flash
+  - Qwen 3.6
 html: true
 lede: >
   Short answer: yes, these look like serious candidates. They pair strong reasoning with multimodal input, which is exactly where text-only models can bottleneck a browser agent. Long answer: read on for the routing-policy sketch, then check our [empirical follow-up](/blog/vision-shootout-round-3) for what actually held up.
