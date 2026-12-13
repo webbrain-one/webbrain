@@ -30455,6 +30455,56 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       && runOptions?.steeringRevision == null;
   }
 
+  // A joint verdict can settle Act but split the planning vote. Give just
+  // that question one bounded decision-model attempt. Keep the result local
+  // to this gate, including when the provider outlives the deadline.
+  async _retryPlanNeed(tabId, priorMessages, enriched, runOptions, followUpContext) {
+    const { modeRoute: route, autoModeRouting: routing } = runOptions;
+    if (!routing || route?.requested !== AUTO_MODE || route.mode !== 'act' || route.choice !== 'act'
+        || route.source !== 'decision_model' || route.researchIntent !== 'none' || route.plan
+        || route.decision?.purpose !== 'route' || route.decision.plan || route.decision.decisionModel !== 'answered'
+        || !(route.decision.decisionModelConfidence >= 0.85)
+        || routing.hasAttachments || routing.continuedTask || routing.corrections?.length
+        || runOptions.steeringRevision != null || runOptions.trustedContinuation || runOptions.plannerCardAnswered
+        || runOptions.scheduledRun || runOptions.scheduledResume || runOptions.cloudRun
+        || enriched.webbrainTurnKind !== 'request' || enriched.webbrainTaskClarifications?.length
+        || followUpContext.answersPlannerQuestion || followUpContext.plannerClarification
+        || this.strictSecretMode || this._checkAbort(tabId) || this._hasPendingSteering(tabId)) return null;
+    // Use the original words only. The enriched blocks can contain a screenshot,
+    // a page title or OCR. An unfinished earlier task can carry prerequisites.
+    const request = enriched.webbrainUserAuthoredText;
+    if (typeof request !== 'string' || !request.trim() || request.length > 120 || carriesUntrustedText(request)
+        || request.trim() !== followUpContext.authenticTaskText) return null;
+    const previous = this._autoModeTaskWords(priorMessages);
+    const page = { previous_mode: routing.previousMode || 'none', current_task: previous };
+    if (previous) {
+      if (!canProbeFollowUp({ request, page }, routing)) return null;
+      const reference = this._userTurnReference(priorMessages);
+      if (reference.task_status !== 'success' || reference.task_updates.length
+          || reference.user_answers.length || reference.last_question) return null;
+      page.previous_task_complete = true;
+    } else if (priorMessages.some(message => message?.role !== 'system')) return null;
+    const context = JSON.stringify({ request, page });
+    if (redactSystemOneText(context) !== context || systemOneStateBytes(context) > 12000) return null;
+    try {
+      const answer = await withCompletionTimeout(async signal => {
+        const settings = await this._jevSettings(tabId);
+        if (!settings || signal.aborted || this._hasPendingSteering(tabId)) return null;
+        const verdict = await this.evaluateSystemOne(tabId, createSystemOneJudge({ timeoutMs: 1000, maxRetries: 0 }), {
+          config: settings.decisionConfig, apiKey: settings.typesafeApiKey, signal,
+          state: { context: wrapSystemOneData(context) },
+          questions: { plan_need: semanticSystemOneQuestion('plan_need') },
+        });
+        return verdict.answers?.plan_need;
+      }, this._runAbortSignal(tabId), 1000);
+      if (this._checkAbort(tabId) || this._hasPendingSteering(tabId)) return null;
+      return autoModePlanForChoice(confidentChoice(answer, 0.85));
+    } catch (error) {
+      if (this._isCostAllowanceError(error) || this._checkAbort(tabId)) throw error;
+      return null;
+    }
+  }
+
   _plannerIsEnabled() {
     return this._plannerMode() !== 'off';
   }
@@ -30654,10 +30704,6 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     const plannerMode = this._isActionMode(mode) && runOptions?.cloudRun !== true && !standaloneChatRun
       ? this._plannerMode()
       : 'off';
-    // A turn the decision model routed as a direct task skips the planner; the
-    // intent check below still sets the task contract.
-    const directTask = this._routedDirectTask(plannerMode, runOptions);
-    const runPlanner = plannerMode !== 'off' && !directTask;
     const cloudIntent = this._isActionMode(mode) && runOptions?.cloudRun === true && runOptions?.trustedContinuation !== true
       && runOptions?.apiMutationsDenied !== true;
     const runIntent = this._isActionMode(mode) && !standaloneChatRun
@@ -30780,6 +30826,17 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     const followUpContext = cloudIntent ? { authenticTaskText: this._plannerUserAuthoredText(enriched) }
       : { ...this._buildPlannerFollowUpContext(priorMessages), authenticTaskText: this._plannerAuthenticTaskText(messages, runOptions.steeringRevision != null ? null : enriched),
         ...this._plannerQuestionAnswerContext(messages, messages.lastIndexOf(submittedUserMessage), runOptions) };
+    if (mode === 'act' && plannerMode === 'try' && !sourceBoundRun
+        && this._normalizePlanReviewMode(this.planReviewMode) !== 'always') {
+      const plan = await this._retryPlanNeed(tabId, priorMessages, enriched, runOptions, followUpContext);
+      if (plan) runOptions = { ...runOptions, modeRoute: { ...runOptions.modeRoute, plan } };
+    }
+    // A fresh direct action still builds its own intent and submission
+    // contract. A correction or clarification can change the original plan.
+    const directTask = this._routedDirectTask(plannerMode, runOptions) && !sourceBoundRun
+      && !runOptions.plannerCardAnswered && !followUpContext.answersPlannerQuestion
+      && enriched.webbrainTurnKind !== 'update' && !this._hasPendingSteering(tabId);
+    const runPlanner = plannerMode !== 'off' && !directTask;
     let gate;
     if (mode === 'act' && runPlanner && plannerMode === 'try' && runOptions.scheduledResume
         && this._isScheduledResumeTurn(enriched) && !sourceBoundRun) {
@@ -30789,7 +30846,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     if (gate) {
       this.plannerFollowUpSkipTabs.delete(tabId);
       this._armReadCompletenessFromPlan(tabId, { request_kind: 'execute', read_scope: gate.readScope });
-    } else if (runOptions.steeringRevision == null && this._shouldSkipPlannerForShortFollowUp(tabId, priorMessages, enriched, plannerMode)) {
+    } else if ((!runOptions.modeRoute || (runOptions.trustedContinuation && runOptions.modeRoute.source === 'continuation'))
+        && runOptions.steeringRevision == null
+        && this._shouldSkipPlannerForShortFollowUp(tabId, priorMessages, enriched, plannerMode)) {
       this.plannerFollowUpSkipTabs.delete(tabId);
       gate = await this._runPlannerIntentGate(
         tabId, intentMessage, onUpdate, costState, runId, historyDigest, tabInfo, mode, runOptions, followUpContext,
@@ -61675,6 +61734,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // context to the full Ask turn.
     const followUpProbe = priorAction?.task_status === 'success'
       && !priorAction.user_answers.length && !priorAction.last_question;
+    if (followUpProbe && !priorAction.task_updates.length) autoModeQuestion.page.previous_task_complete = true;
     const autoModeRoute = autoModeQuestion ? this._routeAutoRunMode(tabId, autoModeQuestion, followUpProbe) : null;
 
     // Resolve model-bound local vision metadata before enrichment captures a
