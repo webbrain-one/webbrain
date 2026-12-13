@@ -38,8 +38,10 @@ const WP_TEMPLATE_TITLE_RE = /\b(template|templates|template part|site editor|th
 const REMOTE_MEDIA_LOGIN_NOTE = 'FreeSkillz runs on a separate server: signing into this browser or rerunning while logged in cannot affect download_public_media because browser cookies are not sent to FreeSkillz. Never suggest browser sign-in as a fix.';
 
 // Scientific paper hosts and the path shapes that mark a paper page on them.
-// Publishers whose URL shapes vary widely (MDPI, Wiley, Taylor & Francis, …)
-// fall back to a generic paper-path check instead of per-site patterns.
+// Keyword-free publishers (IEEE Xplore /document/, MDPI numeric article paths,
+// BMJ /content/) need host-specific article-route checks; the remaining
+// keyword-bearing publishers (Wiley, Taylor & Francis, …) fall back to the
+// generic paper-path check.
 const SCIENTIFIC_HOST_RE = /(^|\.)(arxiv\.org|biorxiv\.org|medrxiv\.org|europepmc\.org|ncbi\.nlm\.nih\.gov|semanticscholar\.org|doi\.org|nature\.com|science\.org|sciencedirect\.com|link\.springer\.com|plos\.org|mdpi\.com|frontiersin\.org|dl\.acm\.org|ieeexplore\.ieee\.org|openreview\.net|researchgate\.net|academia\.edu|academic\.oup\.com|oup\.com|hindawi\.com|copernicus\.org|cambridge\.org|sagepub\.com|tandfonline\.com|onlinelibrary\.wiley\.com|cell\.com|thelancet\.com|nejm\.org|bmj\.com)$/i;
 const ARXIV_PAPER_PATH_RE = /^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5}(?:v\d+)?|[a-z][a-z0-9-]*(?:\.[A-Z]{2})?\/\d{7}(?:v\d+)?))(?:\.pdf)?(?:[/?#]|$)/i;
 const PUBMED_ARTICLE_PATH_RE = /^\/pubmed\/\d{4,}(?:[/?#]|$)/i;
@@ -142,6 +144,21 @@ function paperContextFromUrl(url = '') {
   if (host === 'doi.org') {
     if (!DOI_PATH_RE.test(path)) return null;
     return { kind: 'doi', doi: decodeURIComponent(path.slice(1).split(/[?#]/)[0]) };
+  }
+  if (host === 'ieeexplore.ieee.org') {
+    // IEEE Xplore articles live at /document/<id> and /abstract/document/<id>;
+    // /stamp/ and ?arnumber= are the citation-download and legacy query routes.
+    return /^\/(?:abstract\/)?document\/\d+|\/stamp\/|[?&]arnumber=\d+/i.test(`${path}${parsed.search}`) ? { kind: 'publisher' } : null;
+  }
+  if (host === 'mdpi.com') {
+    // MDPI uses keyword-free numeric paths like /1424-8220/21/2/432, plus
+    // /pdf, /htm and /xml resource routes.
+    return /^\/\d{4}-\d{3,4}\/\d{1,3}\/[\dA-Za-z-]+\/\d{1,4}(?:\/|$)|\/(?:pdf|htm|xml)$/i.test(path) ? { kind: 'publisher' } : null;
+  }
+  if (host === 'bmj.com' || host.endsWith('.bmj.com')) {
+    // BMJ and its titles serve articles under /content/<volume>/… and expose
+    // /abstract/ and /full/ reading routes.
+    return /^\/content\/|(?:\/abstract|\/full)\/\d/i.test(path) ? { kind: 'publisher' } : null;
   }
   if (isPdf) return { kind: 'pdf' };
   return PUBLISHER_PAPER_PATH_RE.test(path) ? { kind: 'publisher' } : null;

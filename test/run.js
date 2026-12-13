@@ -26162,6 +26162,10 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     { url: 'https://www.nature.com/articles/s41586-023-06132-1', title: 'Nature article' },
     { url: 'https://openreview.net/forum?id=abc123XYZ', title: 'OpenReview paper' },
     { url: 'https://dl.acm.org/doi/10.1145/3576917', title: 'ACM article' },
+    { url: 'https://ieeexplore.ieee.org/document/9876543', title: 'IEEE paper' },
+    { url: 'https://ieeexplore.ieee.org/abstract/document/9876543', title: 'IEEE paper' },
+    { url: 'https://www.mdpi.com/1424-8220/21/2/432', title: 'MDPI paper' },
+    { url: 'https://www.bmj.com/content/381/bmj.e071234', title: 'BMJ paper' },
   ];
   for (const [label, build, isDocumentTabUrl, isPdfDocumentUrl] of [
     ['chrome', buildRecommendedActionsCh, isDocumentTabUrlCh, isPdfDocumentUrlCh],
@@ -26196,6 +26200,14 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     assert.equal(build({ url: 'https://nature.com.evil.test/articles/x' }).some((a) => a.id === 'summarize-paper'), false, `${label}: lookalike Nature host got paper actions`);
     // arXiv listing and API routes are not paper pages.
     assert.equal(build({ url: 'https://arxiv.org/list/cs.CL/recent', title: 'arXiv cs.CL recent' }).some((a) => a.id === 'summarize-paper'), false, `${label}: arXiv listing got paper actions`);
+
+    // Keyword-free publisher roots and non-article routes stay out, while
+    // their article and resource routes stay in.
+    for (const rootUrl of ['https://ieeexplore.ieee.org/', 'https://www.mdpi.com/', 'https://www.bmj.com/']) {
+      assert.equal(build({ url: rootUrl, title: 'Home' }).some((a) => a.id === 'summarize-paper'), false, `${label}: ${rootUrl} root got paper actions`);
+    }
+    assert.ok(build({ url: 'https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9876543', title: 'IEEE' }).some((a) => a.id === 'summarize-paper'), `${label}: IEEE stamp route lost paper actions`);
+    assert.ok(build({ url: 'https://www.mdpi.com/1424-8220/21/2/432/pdf', title: 'MDPI pdf' }).some((a) => a.id === 'summarize-paper'), `${label}: MDPI pdf route lost paper actions`);
 
     // A generic PDF gets the plain document summary without paper-specific
     // author research.
