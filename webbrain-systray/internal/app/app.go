@@ -48,11 +48,14 @@ type App struct {
 	// upMu guards the upstream lists the proxy is given: the local model and
 	// the optional Compass forwarder are published together, because
 	// SetLocal replaces the whole list.
-	upMu        sync.Mutex
-	localUp     []core.LocalUpstream
-	compassUp   []core.LocalUpstream
-	compassSrv  *compass.Proxy
-	compassOnce sync.Mutex
+	upMu       sync.Mutex
+	localUp    []core.LocalUpstream
+	compassUp  []core.LocalUpstream
+	compassSrv *compass.Proxy
+	// compassMu guards the forwarder's lifecycle and the device id it was
+	// started with: a new id has to replace the old forwarder, not reuse it.
+	compassMu   sync.Mutex
+	compassGUID string
 
 	mu        sync.Mutex
 	creds     []core.Credential
@@ -122,70 +125,95 @@ func New(version string, store *settings.Store) *App {
 }
 
 func (a *App) registerLocal(local []core.LocalUpstream) error {
+	// Take the publication lock before snapshotting the state: a snapshot that
+	// is applied after a newer one would restore an upstream that already
+	// closed (the Compass forwarder changes ports on every start).
+	a.restartMu.Lock()
+	defer a.restartMu.Unlock()
 	a.upMu.Lock()
 	a.localUp = append([]core.LocalUpstream(nil), local...)
+	merged := append([]core.LocalUpstream(nil), a.localUp...)
+	merged = append(merged, a.compassUp...)
 	a.upMu.Unlock()
-	return a.publishUpstreams()
+	return a.Proxy.SetLocal(merged)
 }
 
-// publishUpstreams hands the proxy every upstream at once. SetLocal replaces
-// the list, so the local model and the Compass forwarder must be merged here.
-func (a *App) publishUpstreams() error {
+// publishUpstreamsLocked hands the proxy every upstream at once. SetLocal
+// replaces the list, so the local model and the Compass forwarder are merged
+// here. Callers hold restartMu, which is what orders publications.
+func (a *App) publishUpstreamsLocked() {
 	a.upMu.Lock()
 	merged := append([]core.LocalUpstream(nil), a.localUp...)
 	merged = append(merged, a.compassUp...)
 	a.upMu.Unlock()
-	a.restartMu.Lock()
-	defer a.restartMu.Unlock()
-	return a.Proxy.SetLocal(merged)
+	if err := a.Proxy.SetLocal(merged); err != nil {
+		logx.Printf("compass: publish upstreams: %v", err)
+	}
 }
 
 // SyncCompassServe starts or stops the loopback Compass forwarder to match the
-// settings and the plan. It is safe to call often: it is a no-op when nothing
-// changed, and it is the single place that decides whether Compass is served.
+// settings, the plan and the device id. It is the single place that decides
+// whether Compass is served, and it is safe to call often.
 func (a *App) SyncCompassServe() {
 	s := a.Store.Get()
 	a.mu.Lock()
 	tier := a.compass.Tier
 	a.mu.Unlock()
 
-	paid := tier != "" && tier != "free"
-	want := s.ServeCompass && paid && !s.Network && s.CompassGuid != ""
-
-	a.upMu.Lock()
-	running := a.compassSrv != nil
-	a.upMu.Unlock()
-
-	if want == running {
-		return
+	wantGUID := ""
+	if s.ServeCompass && tier != "" && tier != "free" && !s.Network {
+		wantGUID = s.CompassGuid
 	}
-	a.compassOnce.Lock()
-	defer a.compassOnce.Unlock()
 
-	if !want {
-		a.upMu.Lock()
-		srv := a.compassSrv
+	// restartMu orders publications, compassMu orders the lifecycle. Both are
+	// taken before the state is read, so two callers (a settings change and a
+	// usage refresh) cannot both decide to start a forwarder, and a stale
+	// upstream list cannot be published after a newer one.
+	a.restartMu.Lock()
+	a.compassMu.Lock()
+	changed := a.syncCompassLocked(wantGUID)
+	a.compassMu.Unlock()
+	a.restartMu.Unlock()
+
+	// Listeners rebuild the tray menu and the panel; do that outside the locks.
+	if changed {
+		a.changed()
+	}
+}
+
+// syncCompassLocked applies one desired state. The caller holds restartMu and
+// compassMu; the return value reports whether anything moved.
+func (a *App) syncCompassLocked(wantGUID string) bool {
+	if a.compassSrv != nil && wantGUID != "" && a.compassGUID == wantGUID {
+		return false
+	}
+	if a.compassSrv != nil {
+		// Off, plan lost, network on, or the device id changed: the running
+		// forwarder captured the old id when it started, so it has to go.
+		if err := a.compassSrv.Close(); err != nil {
+			logx.Printf("compass: close: %v", err)
+		}
 		a.compassSrv = nil
+		a.compassGUID = ""
+		a.upMu.Lock()
 		a.compassUp = nil
 		a.upMu.Unlock()
-		if srv != nil {
-			_ = srv.Close()
-			logx.Printf("compass: stopped serving Compass")
-		}
-		if err := a.publishUpstreams(); err != nil {
-			logx.Printf("compass: unregister upstream: %v", err)
-		}
-		a.changed()
-		return
+		logx.Printf("compass: stopped serving Compass")
+	}
+	if wantGUID == "" {
+		a.publishUpstreamsLocked()
+		return true
 	}
 
-	srv, err := compass.Start(s.CompassGuid)
+	srv, err := compass.Start(wantGUID)
 	if err != nil {
 		logx.Printf("compass: serve: %v", err)
-		return
+		a.publishUpstreamsLocked()
+		return true
 	}
-	a.upMu.Lock()
 	a.compassSrv = srv
+	a.compassGUID = wantGUID
+	a.upMu.Lock()
 	a.compassUp = []core.LocalUpstream{{
 		Name:    "WebBrain Compass",
 		BaseURL: srv.BaseURL(),
@@ -195,10 +223,8 @@ func (a *App) SyncCompassServe() {
 		},
 	}}
 	a.upMu.Unlock()
-	if err := a.publishUpstreams(); err != nil {
-		logx.Printf("compass: register upstream: %v", err)
-	}
-	a.changed()
+	a.publishUpstreamsLocked()
+	return true
 }
 
 // The panel must receive its response before a restart drops its connection.
@@ -310,11 +336,11 @@ func (a *App) Shutdown() {
 		logx.Printf("stop local model during shutdown: %v", err)
 	}
 	a.D1.Unload()
-	a.upMu.Lock()
+	a.compassMu.Lock()
 	srv := a.compassSrv
 	a.compassSrv = nil
-	a.compassUp = nil
-	a.upMu.Unlock()
+	a.compassGUID = ""
+	a.compassMu.Unlock()
 	if srv != nil {
 		_ = srv.Close()
 	}
