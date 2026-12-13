@@ -15,6 +15,7 @@ export default {
   "sp.decision_backbone.unavailable": "Geçerli ayarlarla tarayıcı adımları için karar modeli kullanılamıyor",
   "sp.decision_backbone.popover_title": "Karar modeline öncelik ver",
   "sp.decision_backbone.popover_body": "Desteklenen tarayıcı adımlarında önce karar modeli kullanılır. Kararın belirsiz olduğu adımları ana model üstlenir. Bu özellik Compass ile veya tarayıcı için bir karar modeli yapılandırıldığında kullanılabilir.",
+  "sp.decision_backbone.subscribe_link": "WebBrain Compass’a abone ol",
   "st.display.action_guards.label": "Eylem denetimlerini uygula",
   "st.display.action_guards.desc": "İşlemden önce alıcıyı ve önemli eylemleri denetler. Kapatırsanız gönderme, yeniden deneme, silme ve yayımlama kararını model verir. Site izinleri geçerlidir. Sonraki görevde uygulanır.",
   'st.providers.title': 'Sağlayıcı adı',

@@ -564,6 +564,7 @@ export default {
   'sp.decision_backbone.unavailable': 'browser decisions are unavailable with the current settings',
   'sp.decision_backbone.popover_title': 'Decision model backbone',
   'sp.decision_backbone.popover_body': 'Use the decision model first for supported browser steps. The main model handles uncertain steps. Available with Compass or a configured browser decision model.',
+  'sp.decision_backbone.subscribe_link': 'Subscribe to WebBrain Compass',
   "sp.help.shortcuts_html": "<strong>Keyboard Shortcuts</strong><br><code>Ctrl/Cmd+/</code> — Focus the input<br><code>Ctrl/Cmd+Shift+A</code> — Switch to Ask mode<br><code>Ctrl/Cmd+Shift+X</code> — Switch to Act mode<br><code>Ctrl/Cmd+Shift+D</code> — Switch to Dev mode<br><code>Escape</code> — Stop the active run<br><code>1</code>–<code>9</code> — Pick that answer when WebBrain asks",
   "sp.slash.record_transcribe": "Record and save a Whisper transcript after stop",
   "sp.slash.unknown_command": "Unknown slash command {command}. Use /help to see available commands.",

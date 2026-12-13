@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "Browserbeslissingen zijn met de huidige instellingen niet beschikbaar",
   "sp.decision_backbone.popover_title": "Beslismodel voorrang geven",
   "sp.decision_backbone.popover_body": "Gebruik voor ondersteunde browserstappen eerst het beslismodel. Bij twijfel neemt het hoofdmodel het over. Beschikbaar met Compass of een ingesteld beslismodel voor de browser.",
+  "sp.decision_backbone.subscribe_link": "Abonneren op WebBrain Compass",
   "st.providers.compass_usage": "Wekelijks Compass-tegoed: nog {pct}% over",
   "st.providers.compass_resets": "Wordt hersteld om {time}",
   "st.providers.compass_signup": "Meld je aan voor meer tegoed",
