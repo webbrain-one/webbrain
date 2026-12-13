@@ -30,6 +30,11 @@ keywords:
   - WebGPU
   - ONNX
   - teacher distillation
+tags:
+  - WebBrain VL 2 450M
+  - LFM2.5-VL-450M
+  - Liquid AI
+  - LoRA
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

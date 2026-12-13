@@ -29,6 +29,11 @@ keywords:
   - planner benchmark
   - Gemma 4
   - Qwen 3.6
+tags:
+  - Ornith
+  - DeepReinforce
+  - Gemma 4
+  - Qwen 3.6
 lede: >
   DeepReinforce's **Ornith-1.0-35B** model card makes a bold claim for a 35B-class open agent model: on their published agentic coding benchmarks, it beats the comparable Qwen 3.6 35B and Gemma 4 31B rows. We ran the local `ornith-35b` endpoint through WebBrain's frozen browser-agent planner benchmark to see whether that advantage transfers to first-tool browser control. The answer is mixed: Ornith is good, but it does not beat Gemma 4 31B here.
 ---

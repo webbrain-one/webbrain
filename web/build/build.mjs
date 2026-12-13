@@ -942,6 +942,7 @@ async function main() {
     { loc: `${SITE_ORIGIN}/docs/google-workspace/` },
     { loc: `${SITE_ORIGIN}/docs/mcp/` },
     { loc: `${SITE_ORIGIN}/docs/deepseek-harness/` },
+    { loc: `${SITE_ORIGIN}/docs/coding-agents/` },
     { loc: `${SITE_ORIGIN}/docs/omarchy/` },
     { loc: `${SITE_ORIGIN}/docs/lm-studio/` },
     { loc: `${SITE_ORIGIN}/docs/ollama/` },

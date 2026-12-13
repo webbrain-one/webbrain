@@ -29,6 +29,10 @@ keywords:
   - browser agent
   - tool calling
   - Qwen 3.6 27B
+tags:
+  - Gemma 4
+  - QAT
+  - Qwen 3.6 27B
 lede: >
   We ran **google/gemma-4-31B-it-qat-w4a16-ct** through the same frozen WebBrain first-tool-call harness we use for local planner comparisons. The result is small on branding and big in practice: the QAT build improves over the older Gemma 4 31B int4 result, narrowly edges Qwen 3.6 27B on strict first-action quality, and does it with sub-second median latency.
 ---

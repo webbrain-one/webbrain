@@ -30,6 +30,11 @@ keywords:
   - Qwen 3.7 Plus
   - Agents-A1
   - Tencent Hy3
+tags:
+  - Nex-N2-mini
+  - Nex AGI
+  - Qwen 3.7 Plus
+  - Agents-A1
 lede: >
   Nex AGI's **Nex-N2-mini** is exactly the kind of model that should be interesting for WebBrain: open source, 35B parameters, built on `Qwen3.5-35B-A3B-Base`, pitched at coding, tool use, deep research, and long-horizon agentic workflows, and available on OpenRouter at a very low list price. We ran `nex-agi/nex-n2-mini` through the same frozen 100-case browser-agent planner benchmark to see whether that cheap 35B agentic profile turns into a strong WebBrain first-tool planner. The operational result is excellent. The planner-quality result is not.
 ---

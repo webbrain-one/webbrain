@@ -31,6 +31,10 @@ keywords:
   - browser agent
   - tool calling
   - Poolside Laguna
+tags:
+  - Thinking Machines
+  - Inkling
+  - Poolside Laguna
 lede: >
   **Thinking Machines Inkling** is a different kind of American open-weight release: 975B total parameters, 41B active parameters, a permissive Apache 2.0 license, and native text, image, and audio input. At launch, it appears to be the largest US open-weight model by total parameter count, although that label depends on how "American" and "open" are defined. We ran the OpenRouter route through WebBrain's frozen 100-case first-action benchmark, repeated it with maximum reasoning, and added small image and audio probes. The result is not a new planner-score champion. It is something more interesting: a highly parseable, broad model that usually reaches the right tool family, handles all three advertised input modalities, and makes the recent US open-weight revival feel much less theoretical.
 ---

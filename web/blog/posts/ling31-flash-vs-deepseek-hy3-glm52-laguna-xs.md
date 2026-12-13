@@ -25,6 +25,11 @@ keywords:
   - OpenRouter
   - browser agent benchmark
   - tool calling
+tags:
+  - Ling 3.1 Flash
+  - inclusionAI
+  - DeepSeek V4 Flash
+  - Tencent HY3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

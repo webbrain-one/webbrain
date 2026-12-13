@@ -30,6 +30,11 @@ keywords:
   - WebGPU
   - browser vision
   - vision-language model
+tags:
+  - WebBrain VL 2 450M
+  - Qwen 3.5 4B
+  - Qwen 3.5 2B
+  - Qwen 3.5 0.8B
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

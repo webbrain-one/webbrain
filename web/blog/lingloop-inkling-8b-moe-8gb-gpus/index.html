@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,11 @@
     <div class="meta">December 3, 2026 &middot; 7 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>LingLoop: an Inkling-inspired 8B MoE that beats a 27B ternary model on tool calling</h1>
     <p class="lede">We took <a href="https://huggingface.co/inclusionAI/Ling-3.0-tiny" target="_blank" rel="noopener"><code>inclusionAI/Ling-3.0-tiny</code></a>, made its 16 core layers run twice the way <a href="/blog/thinking-machines-inkling-openrouter-planner-benchmark">Inkling 2 Mini</a> loops its middle layers, and trained a <strong>12.63M-parameter adapter</strong> with the base weights frozen. The result is <a href="https://huggingface.co/webbrain-one/WebBrain-LingLoop-8B-A1.3B" target="_blank" rel="noopener">WebBrain-LingLoop-8B-A1.3B</a>: roughly 8B parameters total, 1.3B active per token, about 5.3 GB quantized, and <strong>59.38% on our sampled BFCL tool-calling average in a matched quantized run</strong> — ahead of the 5.99 GB ternary Bonsai 2.5 27B at 57.50%. We posted the full details to <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ybm0lc/lingloop_an_inklinginspired_8b_moe_for_8_gb_gpus/" target="_blank" rel="noopener">r/LocalLLaMA</a>.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/lingloop" aria-label="Posts tagged LingLoop">LingLoop</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/inkling" aria-label="Posts tagged Inkling">Inkling</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/bonsai" aria-label="Posts tagged Bonsai">Bonsai</a></li>
+    </ul>
 <h2 id="what-lingloop-is">What LingLoop is</h2>
 <p>LingLoop is our first looped-depth model. The idea comes from Thinking Machines' Inkling 2 Mini, a looped transformer whose 12 middle layers run three times per forward pass, which we benchmarked earlier on our OpenRouter planner harness. Inkling 2 Mini is large — 26.4B total, 5.4B active, about 20 GB in mixed precision — so it does not fit the 8 GB GPU class WebBrain targets.</p>
 <p>LingLoop applies the same structural idea to a small, already-open base: Ling-3.0-tiny, a 24-layer hybrid mixture-of-experts model with 128 experts (8 active per token). The base weights stay frozen; we train only a small cross-pass adapter that lets the second pass of the looped layers read state from the first. Roughly 12.63M trainable parameters did the work.</p>

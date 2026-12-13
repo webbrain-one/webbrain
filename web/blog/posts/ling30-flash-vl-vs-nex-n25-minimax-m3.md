@@ -20,6 +20,11 @@ keywords:
   - OpenRouter
   - browser agent benchmark
   - tool calling
+tags:
+  - Ling 3.0 Flash VL
+  - inclusionAI
+  - Nex-N2.5-Pro
+  - Nex-N2.5-mini
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

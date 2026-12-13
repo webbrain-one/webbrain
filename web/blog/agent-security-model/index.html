@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,11 @@
     <div class="meta">June 2, 2026 &middot; 9 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>How WebBrain keeps a local AI agent from getting hijacked by the page it&#39;s reading</h1>
     <p class="lede">When an AI agent can read a web page, the worst case is a wrong answer. When an AI agent can <em>act</em> on a web page — click, type, navigate, submit, all while signed in as you — the worst case is much worse: a page that talks the model into doing something you never asked for. That is prompt injection, and for an act-mode browser agent it is the whole ballgame.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/prompt-injection" aria-label="Posts tagged prompt injection">prompt injection</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/browser-agent-security" aria-label="Posts tagged browser agent security">browser agent security</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/manifest-v3" aria-label="Posts tagged Manifest V3">Manifest V3</a></li>
+    </ul>
 <p>This post is about how WebBrain defends against it, what we actually tested, and an honest finding about where the defense matters most.</p>
 <h2 id="why-an-agent-needs-more-than-the-browser-s-sandbox">Why an agent needs more than the browser&#39;s sandbox</h2>
 <p>The browser already has a famous sandbox. It was built for a specific adversary: untrusted <em>code</em> — a page&#39;s JavaScript — trying to escape the renderer and reach your machine. That sandbox is excellent at its job and it does nothing for us here, because an agent introduces a different adversary: untrusted <em>content</em> trying to hijack a trusted actor.</p>

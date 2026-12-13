@@ -21,6 +21,11 @@ keywords:
   - tool calling
   - vision model
   - open weights
+tags:
+  - Tencent HY4 Preview
+  - MiMo V2.6 Pro
+  - MiMo V2.6 Flash
+  - Liquid LFM2.5-24B-A2B
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

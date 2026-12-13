@@ -30,6 +30,11 @@ keywords:
   - decision model
   - llama.cpp
   - RunPod
+tags:
+  - Liquid LFM3
+  - LFM3-VL-2B
+  - d1-2B
+  - WebBrain Compass VLD Tiny v5
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 html: true

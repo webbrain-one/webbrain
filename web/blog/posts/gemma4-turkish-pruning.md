@@ -31,6 +31,11 @@ keywords:
   - LoRA
   - small GPU
   - WebBrain
+tags:
+  - Gemma 4
+  - MoE pruning
+  - Turkish LLM
+  - GGUF
 html: true
 lede: >
   I’m pruning Google’s Gemma 4 26B-A4B for a Turkish + English deployment. The proof of concept is Turkish-first, but the method is language-agnostic: measure which experts are actually used, remove the long tail, then do a short LoRA heal to recover from the cuts.

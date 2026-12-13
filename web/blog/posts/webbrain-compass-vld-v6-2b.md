@@ -32,6 +32,11 @@ keywords:
   - WebBrain
   - multimodal
   - on-device AI
+tags:
+  - WebBrain Compass
+  - LFM3-VLD
+  - Liquid AI
+  - NVIDIA RTX 5060 Ti
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
