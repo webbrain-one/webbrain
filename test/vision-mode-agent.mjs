@@ -306,6 +306,57 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
     }
   });
 
+  test(`${build}: click marks expire on patches and recheck the control before dispatch`, async () => {
+    const { VisionSession } = await import(`../src/${build}/src/agent/vision-session.js`);
+    const { translateVisionClick } = await import(`../src/${build}/src/agent/vision-tools.js`);
+    const agent = new Agent({});
+    const session = new VisionSession({ coordinates: 'normalized' });
+    const frame = session.registerKeyframe({ imageWidth: 773, imageHeight: 596, cssWidth: 967, cssHeight: 745, devicePixelRatio: 2 });
+    agent._visionSessions = new Map([[1, session]]);
+    const messages = [agent._visionImageMessage('screen', [{ dataUrl: 'data:image/png;base64,AA==' }],
+      { kind: 'key', ids: [frame.id], epoch: 1 })];
+    const candidates = ['Add to collection', 'More', 'More', 'someone@example.com', 'Call +1 555 010 0199', 'API key: hidden'].map((label, i) =>
+      ({ role: 'button', label, cx: 170, cy: 341 + i * 32 }));
+    let meta = { hasPasswordField: true };
+    agent._visionLatestDecisionTargets = async () => ({ candidates, meta });
+    const attach = () => agent._visionWithClickMarks(1, messages, '', true);
+    assert.equal(await attach(), messages);
+    meta = {};
+    for (const setting of ['strictSecretMode', 'screenshotRedaction']) {
+      agent[setting] = true;
+      assert.equal(await attach(), messages);
+      agent[setting] = false;
+    }
+    const [marked] = await attach();
+    assert.match(textOf(marked), /f1:1 button "Add to collection"/);
+    assert.doesNotMatch(textOf(marked), /More|example.com|555|hidden/);
+    const mark = 'f1:1';
+    const click = () => translateVisionClick({ mark }, session);
+    assert.deepEqual(click().args, { x: 170, y: 341, coordinate_space: 'css' });
+    assert.equal(translateVisionClick({ mark, x: 1, y: 2 }, session).result.noDispatch, true);
+    let controlName = 'Add to collection';
+    agent._visionDomProbe = async (_tab, req) => {
+      assert.equal(req.focusSelect, false);
+      return { points: [{ found: true, clickable: true, controlRole: 'button', controlName }] };
+    };
+    const check = () => agent._visionClickPreflight(1, { ...click().args, mark });
+    assert.equal((await check()).control.name, controlName);
+    session.registerNoChange();
+    assert.equal(click().ok, true);
+    session.registerPatches([{ x: 104, y: 200, width: 208, height: 272 }]);
+    assert.equal(click().result.noDispatch, true);
+    messages.push(agent._visionImageMessage('patch', [{ dataUrl: 'data:image/png;base64,AA==' }],
+      { kind: 'patch', ids: ['p2'], epoch: 1 }));
+    await attach();
+    assert.equal(click().result.noDispatch, true);
+    controlName = 'Generate DOI';
+    const replacement = await agent._visionClickPreflight(1, { x: 170, y: 341, mark: 'p2:1' });
+    assert.equal(replacement.refusal.visionCoordinateError, 'stale_mark');
+    assert.equal(replacement.refusal.noDispatch, true);
+    assert.equal(session.forceKeyframe, true);
+    assert.equal(session.clickMarks, null);
+  });
+
   for (const streaming of [false, true]) {
     const label = `${build}${streaming ? ' (streaming)' : ''}`;
 
@@ -395,6 +446,37 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       // 1440x900 CSS on a DPR 2 screen is sent at the balanced Anthropic size, not 2880x1800.
       assert.match(textOf(frames[0]), /UNTRUSTED SCREENSHOT f1 — full viewport \(start of turn\)\. 1296x810 image; 1 image px = 1\.11 CSS px/);
       assert.match(frames[0].content.find(block => block.type === 'image_url').image_url.url, /^data:image\/(webp|jpeg);base64,/);
+    });
+
+    test(`${label}: click marks use CSS centers, replace the key on a patch and keep the screenshot clean`, async () => {
+      const scene = createScene();
+      const target = (role, label, cx, cy) => ({ role, label, cx, cy, rect: { x: cx - 12, y: cy - 12, w: 24, h: 24 } });
+      let opened = false;
+      const original = scene.probe;
+      scene.probe = request => request.listCandidates ? {
+        candidates: opened ? [target('link', 'Generate DOI', 170, 309), target('button', 'Add to collection', 170, 341)]
+          : [target('button', 'Collection actions', 835, 103), { ...target('button', 'Private', 840, 300), sensitive: true }],
+      } : original(request);
+      const ctx = runAgent(step => {
+        if (step < 3) return { toolCalls: [call('click_at', { mark: step === 1 ? 'f1:1' : 'p2:2' })] };
+        return { content: 'done' };
+      }, { scene, onDispatch: name => {
+        if (name === 'click' && !opened) {
+          opened = true;
+          scene.rects.push({ x: 120, y: 280, w: 200, h: 90, color: [200, 40, 40] });
+        }
+      } });
+      await runLoop(ctx.agent, nextTab++, streaming);
+      const first = visionMessages(ctx.requests[0].messages).at(-1);
+      assert.match(textOf(first), /<untrusted_page_content id="[^"]+">\nf1:1 button "Collection actions".*\n<\/untrusted_page_content/);
+      assert.doesNotMatch(textOf(first), /Private/);
+      assert.equal(imageCount(first), 1);
+      const [old, patch] = visionMessages(ctx.requests[1].messages);
+      assert.doesNotMatch(textOf(old), /CLICK MARKS/);
+      assert.match(textOf(patch), /p2:2 button "Add to collection"/);
+      assert.deepEqual(ctx.dispatched.filter(c => c.name === 'click').map(c => c.args), [
+        { x: 835, y: 103, coordinate_space: 'css' }, { x: 170, y: 341, coordinate_space: 'css' },
+      ]);
     });
 
     test(`${label}: click_at runs as a canonical CSS click, then the model gets a patch`, async () => {
