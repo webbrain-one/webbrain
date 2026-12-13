@@ -146,6 +146,11 @@
       showAllUsage: "Show all model usage on the main panel",
       startLogin: "Start at login",
       language: "Language",
+      compassServeTitle: "WebBrain Compass",
+      compassServe: "Serve WebBrain Compass to apps on this computer",
+      compassServeHelp: "Adds compass and compass-max to the local endpoint, so a coding agent can use your weekly allowance. This computer only.",
+      compassServePaid: "Needs a paid WebBrain Compass plan. Free plans keep Compass in the WebBrain extension.",
+      compassServeNetwork: "Turn network access off first: Compass is served to this computer only.",
       networkToggle: "Allow other devices on this network",
       networkHelp: "Listens on 0.0.0.0 instead of 127.0.0.1. Other devices connect with the API key; your system may ask you to allow incoming connections.",
       newKey: "Make a new API key",
@@ -337,6 +342,11 @@
       showAllUsage: "Ana panelde tüm model kullanımlarını göster",
       startLogin: "Oturum açılınca başlat",
       language: "Dil",
+      compassServeTitle: "WebBrain Compass",
+      compassServe: "WebBrain Compass'ı bu bilgisayardaki uygulamalara sun",
+      compassServeHelp: "Yerel uç noktaya compass ve compass-max ekler; bir kodlama ajanı haftalık kotanı kullanabilir. Yalnızca bu bilgisayar.",
+      compassServePaid: "Ücretli bir WebBrain Compass planı gerekir. Ücretsiz planlarda Compass WebBrain uzantısında kalır.",
+      compassServeNetwork: "Önce ağ erişimini kapat: Compass yalnızca bu bilgisayara sunulur.",
       networkToggle: "Bu ağdaki diğer cihazlara izin ver",
       networkHelp: "127.0.0.1 yerine 0.0.0.0'da dinler. Diğer cihazlar API anahtarıyla bağlanır; sistemin gelen bağlantılara izin vermeni isteyebilir.",
       newKey: "Yeni API anahtarı oluştur",
@@ -1092,6 +1102,8 @@
 
   function settingsSheet() {
     const s = state;
+    const compassTier = s.compass && s.compass.tier ? s.compass.tier : "";
+    const compassServable = compassTier !== "" && compassTier !== "free" && !s.network;
     const models = s.models || [];
     const copyRow = (label, value) => `<div class="kv"><span class="k">${label}</span><span class="v mono" title="${esc(value)}">${esc(value)}</span>
       <button class="btn small" data-act="copy" data-text="${esc(value)}">${t("copy")}</button></div>`;
@@ -1116,6 +1128,11 @@
         <label class="toggle"><input type="checkbox" data-change="network" ${s.network ? "checked" : ""}>${t("networkToggle")}</label>
         <p class="sheet-note">${t("networkHelp")}</p>
         ${network}
+      </div>
+      <h4>${t("compassServeTitle")}</h4>
+      <div class="opts">
+        <label class="toggle"><input type="checkbox" data-change="serve-compass" ${s.serve_compass ? "checked" : ""} ${compassServable ? "" : "disabled"}>${t("compassServe")}</label>
+        <p class="sheet-note">${compassServable || s.serve_compass ? t("compassServeHelp") : (s.network ? t("compassServeNetwork") : t("compassServePaid"))}</p>
       </div>
       <h4>${t("connection")}</h4>
       <div class="opts">
@@ -1372,6 +1389,7 @@
     switch (el.dataset.change) {
       case "autostart": run(api("PATCH", "/settings", { autostart: v })); break;
       case "network": run(api("PATCH", "/settings", { network: v })); break;
+      case "serve-compass": run(api("PATCH", "/settings", { serve_compass: v })); break;
       case "auto-update": run(api("PATCH", "/settings", { auto_update: v })); break;
       case "show-all-usage": run(api("PATCH", "/settings", { show_all_usage: v })); break;
       case "language": lang = v; state.language = v; run(api("PATCH", "/settings", { language: v })); el.blur(); reRender(); break;

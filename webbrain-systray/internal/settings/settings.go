@@ -85,6 +85,10 @@ type Settings struct {
 	// CompassGuid identifies this machine to WebBrain Compass, the cloud
 	// service at api.webbrain.one, whose weekly quota it tracks.
 	CompassGuid string `json:"compass_guid,omitempty"`
+	// ServeCompass registers WebBrain Compass as an upstream of the local
+	// proxy, so programs on this computer can use the plan as a model.
+	// Paid plans only, and never while network access is on.
+	ServeCompass bool `json:"serve_compass,omitempty"`
 	// CompassShared is set when Murshid hands over the WebBrain extension's
 	// device id, the identity its cloud requests use. Only then does the
 	// panel offer sign-up and billing: a generated id would buy credit for

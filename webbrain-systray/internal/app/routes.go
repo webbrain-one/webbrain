@@ -563,6 +563,8 @@ func (a *App) routes(e *gin.Engine) {
 			Welcomed     *bool   `json:"welcomed"`
 			ShowAllUsage *bool   `json:"show_all_usage"`
 			Network      *bool   `json:"network"`
+			// ServeCompass registers WebBrain Compass as a local upstream.
+			ServeCompass *bool `json:"serve_compass"`
 			// AutoUpdate installs new versions by themselves when idle.
 			AutoUpdate *bool `json:"auto_update"`
 		}
@@ -591,6 +593,28 @@ func (a *App) routes(e *gin.Engine) {
 				fail(c, http.StatusInternalServerError, err)
 				return
 			}
+		}
+		if req.ServeCompass != nil {
+			on := *req.ServeCompass
+			if on {
+				a.mu.Lock()
+				tier := a.compass.Tier
+				a.mu.Unlock()
+				if tier == "" || tier == "free" {
+					fail(c, http.StatusConflict, errors.New("WebBrain Compass on this computer needs a paid plan"))
+					return
+				}
+				if a.Store.Get().Network {
+					fail(c, http.StatusConflict, errors.New("turn network access off before serving WebBrain Compass"))
+					return
+				}
+			}
+			if _, err := a.Store.Update(func(s *settings.Settings) { s.ServeCompass = on }); err != nil {
+				fail(c, http.StatusInternalServerError, err)
+				return
+			}
+			a.SyncCompassServe()
+			a.changed()
 		}
 		if req.ShowAllUsage != nil {
 			if _, err := a.Store.Update(func(s *settings.Settings) { s.ShowAllUsage = *req.ShowAllUsage }); err != nil {
