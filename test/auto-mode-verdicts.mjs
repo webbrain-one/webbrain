@@ -376,6 +376,27 @@ for (const build of BUILDS) {
     }
   });
 
+  test(`${build}: recovered direct intent lowers the first tool decision only`, async () => {
+    const sure = choice => ({ type: 'choice', choice, confidence: 0.96, probabilities: { [choice]: 0.96 } });
+    const read = { toolCalls: [{ id: 'read', function: { name: 'read_page', arguments: '{}' } }] };
+    const finish = { toolCalls: [{ id: 'done', function: { name: 'done',
+      arguments: JSON.stringify({ summary: 'Checked.', outcome: 'success' }) } }] };
+    const f = fixture(Agent, {
+      decisionModel: { settings: { decisionConfig: { provider: 'compass' } } },
+      replies: [read, finish],
+    });
+    f.provider.config = { providerName: 'webbrain-cloud' };
+    delete f.agent._maybeRunPlannerGate;
+    f.agent._plannerMode = () => 'try';
+    f.agent.evaluateSystemOne = async (_tab, _judge, { questions }) => ({ answers: questions.run_mode
+      ? { run_mode: sure('act'), research_intent: sure('none') }
+      : { plan_need: sure('direct'), user_turn_kind: sure('request') } });
+    f.agent._runPlannerIntentGate = async () => ({ proceed: true, requestKind: 'execute', requiresStateChange: false });
+    await f.run('Check this');
+    assert.equal(f.routes[0].plan, undefined, 'the initial route is unchanged');
+    assert.deepEqual(f.calls.map(call => call.effort), ['low', undefined]);
+  });
+
   test(`${build}: only a complete visible tree repeated in a fresh, identical observation skips dispatch`, async () => {
     for (const scenario of ['same', 'navigation', 'changed', 'partial', 'scope', 'uncaptured', 'viewport']) {
       const read = (id, args = {}) => ({ toolCalls: [{ id, function: { name: 'get_accessibility_tree',

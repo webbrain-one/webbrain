@@ -457,6 +457,35 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       });
     }
 
+    test(`${label}: a disabled conflicted PR reaches partial done before another visual decision`, async () => {
+      const { agent, requests, dispatched, provider } = runAgent(() => ({
+        toolCalls: [call('done', { summary: 'Fallback', outcome: 'partial' })],
+      }), { provider: { ...VISION, config: { ...VISION.config, providerName: 'webbrain-cloud' } } });
+      const tab = nextTab++;
+      const panel = { number: 7, state: 'open', mergeability: 'conflicts', disabled: true, control: 'Merge pull request' };
+      const summary = 'PR #7 has conflicts. Merge is disabled.';
+      agent._runPlannerIntentGate = async () => ({ proceed: true, requestKind: 'execute',
+        requiresStateChange: true, requiresSubmission: true });
+      agent._completionDocumentStamp = async () => 'document';
+      agent._currentPullPanel = () => panel;
+      const capture = agent._capturePageFeedbackModelState.bind(agent);
+      agent._capturePageFeedbackModelState = async (...args) => {
+        await capture(...args);
+        agent._pageFeedbackRuns.get(tab).modelState.url = 'https://github.com/team/project/pull/7';
+      };
+      const original = provider.chat;
+      let proposals = 0;
+      provider.chat = async (messages, options) => {
+        if (!messages[0]?.content?.includes('sole request')) return original(messages, options);
+        proposals++;
+        return { content: JSON.stringify({ scope: 'merge_only', outcome: 'partial', number: 7, summary }) };
+      };
+      await runLoop(agent, tab, streaming, 'pls merge this');
+      assert.equal(proposals, 1);
+      assert.equal(requests.length, 0);
+      assert.deepEqual(dispatched.map(({ name, args }) => ({ name, args })), [{ name: 'done', args: { outcome: 'partial', summary } }]);
+    });
+
     test(`${label}: a vision run starts from a full frame, offers coordinate tools and the vision prompt`, async () => {
       const { agent, requests } = runAgent(step => (step === 1
         ? { toolCalls: [call('done', { summary: 'Looked.', outcome: 'success' })] }

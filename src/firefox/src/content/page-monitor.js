@@ -3238,24 +3238,43 @@
   // Scope PR observations to GitHub's own header and timeline. Keep the
   // page's branch names, text and event IDs here in the isolated document.
   const userContent = '.markdown-body,.comment-body,.js-comment-body,.timeline-comment,[contenteditable="true"]';
+  const outsidePanel = userContent + ',.js-timeline-item,.TimelineItem,.TimelineItem-body,.review-comment,.js-comment-container,.js-comment-form,pre';
   const pullRoute = /^\/([^/]+)\/([^/]+)\/pull\/(\d+)\/?$/;
   const compareRoute = /^\/([^/]+)\/([^/]+)\/compare\/(.+?)\.\.\.(.+)$/;
   function pullHeader() {
     const path = pullRoute.exec(location.pathname);
     if (location.origin !== 'https://github.com' || !path) return;
     const headers = [...document.querySelectorAll('main header [data-component="PageHeader"]')]
-      .filter(node => !node.closest(userContent) && visible(node));
-    if (headers.length !== 1) return;
-    const header = headers[0];
-    const description = header?.querySelector('[data-component="PageHeader.Description"]');
-    const badge = description?.querySelector('[data-component="StateLabel"]');
-    if (!badge || !visible(badge)
-        || !header.querySelector('h1')?.textContent.trim().endsWith('#' + path[3])) return;
+      .filter(node => !node.closest(outsidePanel) && visible(node));
+    if (!headers.length || headers.length > 2) return;
+    const header = headers.find(node => node.querySelector('h1'));
+    const title = header?.querySelector('h1');
+    if (!title || !visible(title) || !title.innerText.trim().endsWith('#' + path[3])) return;
+    const description = header.querySelector('[data-component="PageHeader.Description"]');
+    const badges = description?.querySelectorAll('[data-component="StateLabel"]');
+    if (badges?.length !== 1 || !visible(badges[0])) return;
+    const state = badges[0].dataset.status;
     const names = [...description.querySelectorAll('a[data-component="BranchName"]')];
     if (names.length !== 2 || !names.every(a => a.origin === location.origin && visible(a))) return;
     const refs = names.map(a => /^\/([^/]+)\/([^/]+)\/tree\/(.+)$/.exec(a.pathname));
     if (refs.some(ref => !ref) || refs[0][1] !== path[1] || refs[0][2] !== path[2]) return;
-    return { number: Number(path[3]), state: badge.dataset.status, base: refs[0], head: refs[1] };
+    // Scrolling leaves the full header in the DOM and adds a fixed copy.
+    // Re-read both on every capture. A second PR or a lagging badge during
+    // navigation cannot establish either an action target or a receipt.
+    const sticky = headers.find(node => node !== header);
+    if (sticky) {
+      if (sticky.closest('header') !== header.closest('header') || sticky.querySelector('h1')
+          || !['sticky', 'fixed'].includes(getComputedStyle(sticky).position)) return;
+      const compact = sticky.querySelector('h2[data-component="PH_Title"]');
+      const status = sticky.querySelectorAll('[data-component="PH_LeadingVisual"] [data-component="StateLabel"]');
+      if (!compact || status.length !== 1 || !visible(status[0]) || status[0].dataset.status !== state) return;
+      const numbers = [...compact.querySelectorAll('span')].filter(node =>
+        !node.closest('a') && /^#\d+$/.test(node.textContent.trim()) && visible(node));
+      if (numbers.length !== 1 || numbers[0].innerText.trim() !== '#' + path[3]) return;
+      const branches = compact.querySelectorAll('a[data-component="BranchName"]');
+      if (branches.length !== 2 || !names.every((name, i) => visible(branches[i]) && branches[i].href === name.href)) return;
+    }
+    return { number: Number(path[3]), state, base: refs[0], head: refs[1], main: header.closest('main') };
   }
 
   function newPullOpened(from) {
@@ -3274,7 +3293,6 @@
   // body, comments, review text or commit titles for checks or controls.
   const mergeRegion = '.js-merge-box,.merge-box,#partial-pull-request-merge,[data-testid="mergebox"],[data-testid="merge-box"],[data-component="MergeBox"]';
   const conversation = '.pull-discussion-timeline,.js-pull-discussion-timeline,[data-telemetry-action="pull_requests.conversation.region"]';
-  const outsidePanel = userContent + ',.js-timeline-item,.TimelineItem,.js-comment-container,.js-comment-form,pre';
   const mergeLabels = ['Merge pull request', 'Squash and merge', 'Rebase and merge'];
   const confirmLabels = ['Confirm merge', 'Confirm squash and merge', 'Confirm rebase and merge'];
   const panelLabels = [...mergeLabels, ...confirmLabels, 'Delete branch'];
@@ -3292,9 +3310,7 @@
     return roots;
   }
 
-  function mergePanel() {
-    const main = document.querySelector('main');
-    if (!main) return;
+  function mergePanel(main) {
     const widgets = pullRegions(main, mergeRegion);
     const regions = widgets.length ? widgets : pullRegions(main, conversation);
     if (regions.length !== 1) return;
@@ -3338,14 +3354,16 @@
     const state = { pullOpened: 'open', pullOpen: 'open', pullClosed: 'closed', pullMerged: 'merged', draft: 'draft', pullDraft: 'draft' }[pr.state];
     if (typeof state !== 'string') return;
     const facts = { number: pr.number, state, checks: 'unknown', mergeability: 'unknown' };
-    const panel = mergePanel();
+    const panel = mergePanel(pr.main);
     if (!panel) return facts;
     const { scope, lines, button, label } = panel;
     if (lines.some(line => /^(?:Some checks were not successful|All checks have failed|\d+ failing checks?)$/i.test(line))) facts.checks = 'failed';
     else if (lines.some(line => /^(?:Some checks (?:haven't|have not) completed yet|Checks? (?:pending|in progress)|\d+ (?:pending|in progress) checks?)$/i.test(line))) facts.checks = 'pending';
     else if (lines.includes('All checks have passed')) facts.checks = 'passed';
-    if (lines.some(line => /^This branch has conflicts(?: that must be resolved)?$/i.test(line))) facts.mergeability = 'conflicts';
-    else if (lines.includes('No conflicts with base branch')) facts.mergeability = 'no_conflicts';
+    const conflicts = lines.some(line => /^This branch has conflicts(?: that must be resolved)?$/i.test(line));
+    const clear = lines.includes('No conflicts with base branch');
+    if (conflicts && clear) return facts;
+    if (conflicts || clear) facts.mergeability = conflicts ? 'conflicts' : 'no_conflicts';
     if (scope && !scope.querySelector(outsidePanel) && /^[a-f0-9]{40}$/i.test(scope.dataset.headSha || '')) facts.headSha = scope.dataset.headSha;
     if (panel.merged && state === 'merged') facts.mergedPanel = true;
     if (!button || (label === 'Delete branch' ? state !== 'merged' : state !== 'open')) return facts;
@@ -3395,7 +3413,7 @@
     if (!pr) return;
     const before = { path: location.pathname, base: pr.base[0], head: pr.head[0] };
     if (confirmLabels.includes(label) && ['pullOpened', 'pullOpen'].includes(pr.state)) {
-      const prior = mergePanel();
+      const prior = mergePanel(pr.main);
       return { ...before, action: 'merge', confirm: new WeakRef(button), awaitingPanel: prior?.button === button && !prior.merged };
     }
     if (label === 'Delete branch' && pr.state === 'pullMerged' && button.closest('main')) {
@@ -3416,7 +3434,7 @@
       if (!before.awaitingPanel || !['pullOpened', 'pullOpen'].includes(pr.state)) return false;
       const confirm = before.confirm.deref();
       if (confirm?.isConnected && visible(confirm) && confirmLabels.includes(buttonName(confirm))) return false;
-      const panel = mergePanel();
+      const panel = mergePanel(pr.main);
       const head = decodeURIComponent(pr.head[3]);
       return panel?.merged && panel.label === 'Delete branch'
         && [...panel.scope.querySelectorAll('.commit-ref,[data-component="BranchName"],code')].some(node =>

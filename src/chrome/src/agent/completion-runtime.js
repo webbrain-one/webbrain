@@ -272,6 +272,13 @@ export function completionReportingContext(agent, tabId) {
     for (const key of ['success', 'dispatched', 'noDispatch', 'skipped', 'cancelled', 'outcomeUnknown', 'verified', 'remoteStateVerified', 'filePickerBlocked']) {
       if (typeof result[key] === 'boolean') item[key] = result[key];
     }
+    // A successful fetch can be a single window of a larger document. Keep
+    // this visible even after context compaction drops earlier page text.
+    if (['read_page', 'fetch_url', 'research_url'].includes(name) && result.success !== false && !result.error
+        && (result.hasMore === true || result.truncated === true || result.partial === true
+          || result.offset > 0 || (typeof result.text === 'string' && result.text.endsWith('\n[...page text truncated]')))) {
+      item.sourceWindow = 'partial';
+    }
     if (name === 'upload_file' && ['input_attached', 'page_consumed'].includes(result.attachmentState)) {
       item.attachmentState = result.attachmentState;
     }
@@ -292,6 +299,9 @@ export function completionReportingContext(agent, tabId) {
     + 'They do not by themselves establish a new attachment, save, or send in the present document. '
     + 'Local attachment acceptance is distinct from remote submission. Durable delivery, progress, calculation and document receipts retain their existing authority checks; this block neither resets them nor requires repeating an action. '
     + 'A freshly verified already-correct state may satisfy the task without a new mutation.\n'
+    + (results.some(item => item.sourceWindow === 'partial')
+      ? 'Some reads returned excerpts. Claim full review only with continuous coverage of the same source through its end. Otherwise report the part actually read. Read more only if the task needs it.\n'
+      : '')
     ;
   // Cap added model context independently of retained page/tool output size.
   while (prefix.length + JSON.stringify(facts).length > 3000 && facts.recordedCurrentResults.length) {

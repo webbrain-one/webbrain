@@ -255,11 +255,17 @@ for (const build of BUILDS) {
         { tabUrl: 'https://owned.test/pull/724', tabTitle: 'Never copy this title to the decision model' }, options);
       assert.equal(probes.length, 1);
       assert.deepEqual(Object.keys(probes[0].questions), ['plan_need']);
+      const retry = probes[0].questions.plan_need;
+      assert.match(retry.instructions, /clarify an ambiguous target before acting/);
+      assert.match(retry.instructions, /fixing conflicts is outside scope/);
+      assert.match(retry.instructions, /merging only if checks pass requires a plan/);
+      assert.deepEqual(retry.criteria, SEMANTIC_QUESTIONS.plan_need.choices);
       const data = JSON.parse(probes[0].state.context.split('\n')[1]);
       assert.deepEqual(data, { request, page: followUp
         ? { current_task: 'pls merge this', previous_mode: 'act', previous_task_complete: true }
         : { current_task: '', previous_mode: 'none' } });
       assert.equal(result.proceed, true, JSON.stringify(result));
+      assert.equal(!!result.directTask, !brief);
       assert.equal(result.requiresSubmission, submits, 'the earlier merge does not grant permission');
       assert.deepEqual(calls.map(c => c.name), brief ? ['planner', 'planner_alignment'] : ['planner_intent']);
       assert.equal(calls[0].options.extraBody.reasoning.effort, 'low');
@@ -267,6 +273,44 @@ for (const build of BUILDS) {
       assert.equal(reviewed.length, brief ? 1 : 0);
       if (brief) assert.equal(JSON.parse(calls[1].messages[1].content).current_request, request);
       assert.equal(options.modeRoute.plan, undefined, 'the recovery belongs to this invocation only');
+    }
+  });
+
+  test(`${build}: split direct and brief votes lower only the initial budget while retaining plan review`, async () => {
+    for (const [request, probabilities, budget] of [
+      ['pls merge this', { direct: 0.57, brief: 0.37, plan: 0.04, unclear: 0.02 }, 2048],
+      ['merge this', { direct: 0.35, brief: 0.56, plan: 0.05, unclear: 0.04 }, 2048],
+      ['merge if checks pass', { direct: 0.64, brief: 0.15, plan: 0.21, unclear: 0 }, 4096],
+      ['merge it later', { direct: 0.59, brief: 0.29, plan: 0.01, unclear: 0.11 }, 4096],
+    ]) {
+      const { agent, reviewed } = displayFixture({ locale: 'en', review: 'confidence' });
+      agent._activeProvider(42).config = { providerName: 'webbrain-cloud' };
+      agent.setPlanBeforeActMode('try');
+      agent._persist = () => {};
+      agent._persistSubmittedTurn = async () => {};
+      const messages = [{ role: 'system', content: 'fixture' }];
+      agent.conversations.set(42, messages);
+      const choice = probabilities.direct >= probabilities.brief ? 'direct' : 'brief';
+      agent._jevSettings = async () => ({ decisionConfig: { provider: 'compass' } });
+      agent.evaluateSystemOne = async () => ({ answers: {
+        plan_need: { type: 'choice', choice, confidence: probabilities[choice], probabilities },
+      } });
+      const calls = [];
+      agent._chatWithCostAllowance = async (_provider, _messages, options, _cost, meta) => {
+        calls.push([meta.generationName, options.maxTokens, options.extraBody?.reasoning?.effort]);
+        return { content: JSON.stringify(englishPlan({ summary: request, deliverables: [request], confidence: 0.5,
+          steps: [{ id: '1', action: 'Confirm target and prerequisites.', tools: ['read_page'] },
+            { id: '2', action: 'Merge and verify.', tools: ['click_ax', 'read_page'] }] })) };
+      };
+      const options = missingPlan();
+      const result = await agent._maybeRunPlannerGate(42, messages, { ...user(request), webbrainTurnKind: 'request' },
+        () => {}, 'act', {}, null, { tabUrl: 'https://owned.test/pulls', tabTitle: 'Pull requests' }, options);
+      assert.deepEqual(calls, [['planner', budget, budget === 2048 ? 'low' : undefined]], request);
+      assert.equal(reviewed.length, 1, request);
+      assert.equal(result.requiresSubmission, true);
+      assert.equal(result.directTask, undefined);
+      assert.equal(options.modeRoute.plan, undefined);
+      assert.equal(options.splitPlanBudget, undefined);
     }
   });
 
@@ -397,7 +441,8 @@ for (const build of BUILDS) {
     assert.equal(initial(route('direct'), 'try', true).extraBody.reasoning.effort, 'low');
     const regular = agent._plannerChatOptions(provider);
     assert.equal(regular.maxTokens, 4096);
-    for (const options of [route('plan'), route(null), {}, { ...route('brief'), scheduledRun: true },
+    for (const options of [route('plan'), route(null), {}, { ...route('plan'), splitPlanBudget: true },
+      { ...route('brief'), scheduledRun: true },
       { ...route('brief'), steeringRevision: 2 }, { ...route('brief'), plannerCardAnswered: true },
       { modeRoute: { ...route('brief').modeRoute, researchIntent: 'multi_source_parallel' } }]) {
       assert.deepEqual(initial(options), regular);

@@ -285,6 +285,7 @@ for (const build of ['chrome', 'firefox']) {
     agent.systemOneContext = () => ({ runId: 'run-v50-vision', costState: null, isCurrent: () => true });
     const feedback = { kind: 'interactive', revision: 0, events: new Map() };
     agent._pageFeedbackRuns = new Map([[tabId, feedback]]);
+    agent._runModeOverrides.set(tabId, 'act');
     agent._visionRunState = () => ({ active: false });
     const retired = new VisionSession({ coordinates: 'pixel' });
     retired.registerKeyframe({ imageWidth: 640, imageHeight: 480, cssWidth: 640, cssHeight: 480 }, null);
@@ -292,7 +293,6 @@ for (const build of ['chrome', 'firefox']) {
     agent._queuePageFeedback(tabId, { kind: 'resize', source: 'unknown', frameId: 0 });
     assert.equal(retired.forceKeyframe, true, 'the old viewport cannot ground a decision');
     feedback.events.clear();
-    agent._runModeOverrides.set(tabId, 'act');
     agent._visionRunState = () => ({ active: true, mode: 'act', profileId: 'default' });
     agent._jevSettings = async () => ({
       typesafeApiKey: 'test-key',
@@ -585,6 +585,54 @@ for (const build of ['chrome', 'firefox']) {
     const turnOnNewFrame = await agent._maybeV50VisionDecisionTurn(tabId, 'Click Sign Up', [], 'act', allowed, {}, null);
     assert.equal(activeSession.fallbackCount, 0);
     assert.equal(turnOnNewFrame?.toolCalls?.[0]?.function?.name, 'click_at');
+
+    // A page stylesheet can move controls without a user gesture. Even a
+    // drained feedback queue doesn't make the original frame current again.
+    agent._pageFeedbackRuns.set(tabId, feedback);
+    const choose = () => agent._maybeJevFastTurn(tabId, 'Click Sign Up', [], 'act', allowed, {}, null);
+    const style = () => agent._queuePageFeedback(tabId, { kind: 'dom', source: 'page', frameId: 0, target: 'style#theme' });
+    const refresh = () => {
+      const frame = vs.registerKeyframe({ imageWidth: 1280, imageHeight: 720, url: kfReset.url });
+      vs.latestDecisionFrame = { ...vs.latestDecisionFrame, id: frame.id, epoch: vs.epoch };
+    };
+    refresh();
+    activeSession.queue = [{ name: 'click_ax' }];
+    activeSession.snapshot = { structure: 'stale' };
+    vs.clickMarks = { stale: true };
+    style();
+    assert.equal(vs.clickMarks, null);
+    assert.deepEqual(activeSession.queue, []);
+    assert.equal(activeSession.snapshot, null);
+    assert.equal(await choose(), null);
+    feedback.events.clear();
+    assert.equal(await choose(), null);
+    assert.equal(verdicts.at(-1).reason, 'fresh_observation_required');
+    refresh();
+    vs.screenMoved = true;
+    assert.equal(await choose(), null);
+    refresh();
+    assert.equal(agent._jevBrowserInterruption(tabId, false), 'page_interruption');
+    assert.equal((await choose())?.toolCalls[0].function.name, 'click_at');
+
+    // A style change during inference invalidates the proposal, even if a
+    // second observation has the same significant screen version.
+    refresh();
+    const decide = agent.evaluateSystemOne;
+    agent.evaluateSystemOne = async (...args) => {
+      style();
+      feedback.events.clear();
+      vs.registerNoChange();
+      return decide(...args);
+    };
+    assert.equal(await choose(), null);
+    agent.evaluateSystemOne = decide;
+    assert.equal((await choose())?.toolCalls[0].function.name, 'click_at');
+    activeSession.hardStop();
+    style();
+    feedback.events.clear();
+    refresh();
+    assert.equal(await choose(), null);
+    assert.equal(activeSession.disabled, true);
   });
 
   test(`${build}: shortlist uses task labels locally and keeps prompts and coordinates bound to the rendered marks`, () => {

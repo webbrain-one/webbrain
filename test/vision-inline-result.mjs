@@ -147,6 +147,72 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         assert.deepEqual(result.comment, { number: 7, state: 'open', checks: 'unknown', mergeability: 'unknown' });
       });
 
+      await t.test('a matching sticky header keeps current conflict evidence after scrolling past a review', async () => {
+        const result = await page.evaluate(async () => {
+          const main = document.querySelector('main');
+          const old = main.innerHTML;
+          try {
+            const header = main.querySelector('header');
+            const original = header.firstElementChild;
+            const widget = document.createElement('section');
+            widget.className = 'js-merge-box';
+            widget.innerHTML = '<h3>This branch has conflicts that must be resolved</h3><button disabled>Merge pull request</button>';
+            header.insertAdjacentHTML('afterend', `
+              <div class="TimelineItem" style="height:1800px">
+                <section class="js-merge-box"><h3>No conflicts with base branch</h3><button>Merge pull request</button></section>
+              </div>`);
+            main.append(widget);
+            const capture = async () => (await message('page_monitor_capture_model', { includePullPanel: true })).pullPanel;
+            const before = await capture();
+            window.scrollTo(0, 1500);
+            header.insertAdjacentHTML('beforeend', `
+              <div data-component="PageHeader" style="position:fixed;top:0">
+                <div data-component="PH_LeadingVisual"><span data-component="StateLabel" data-status="pullOpened">Open</span></div>
+                <h2 data-component="PH_Title"><a href="#top">Title</a><span>#7</span>
+                  <a data-component="BranchName" href="/team/project/tree/main">main</a>
+                  <a data-component="BranchName" href="/alice/project/tree/feature/one">feature/one</a>
+                </h2>
+              </div>`);
+            const sticky = header.lastElementChild;
+            const after = await capture();
+            const badge = sticky.querySelector('[data-component="StateLabel"]');
+            const number = sticky.querySelector('h2 span');
+            const head = sticky.querySelector('a[href*="alice"]');
+            const extra = badge.cloneNode(true);
+            badge.after(extra);
+            const twoBadges = await capture();
+            extra.remove();
+            badge.dataset.status = 'pullMerged';
+            const mismatch = await capture();
+            badge.dataset.status = 'pullOpened';
+            number.textContent = '#70';
+            const different = await capture();
+            number.textContent = '#7';
+            head.href = '/alice/project/tree/other';
+            const wrongHead = await capture();
+            head.href = '/alice/project/tree/feature/one';
+            original.hidden = true;
+            const hidden = await capture();
+            original.hidden = false;
+            widget.insertAdjacentHTML('beforeend', '<h3>No conflicts with base branch</h3>');
+            const contradictory = await capture();
+            widget.lastElementChild.remove();
+            widget.querySelector('h3').hidden = true;
+            const refreshed = await capture();
+            sticky.replaceWith(original.cloneNode(true));
+            const duplicate = await capture();
+            return { before, after, twoBadges, mismatch, different, wrongHead, hidden, contradictory, refreshed, duplicate };
+          } finally { main.innerHTML = old; window.scrollTo(0, 0); }
+        });
+        assert.deepEqual(result.before, { number: 7, state: 'open', checks: 'unknown', mergeability: 'conflicts',
+          control: 'Merge pull request', disabled: true });
+        assert.deepEqual(result.after, result.before);
+        for (const key of ['twoBadges', 'mismatch', 'different', 'wrongHead', 'hidden', 'duplicate']) assert.equal(result[key], undefined, key);
+        assert.equal(result.contradictory.mergeability, 'unknown');
+        assert.equal(result.contradictory.control, undefined);
+        assert.equal(result.refreshed.mergeability, 'unknown');
+      });
+
       await t.test('a new same-head merge panel can precede the header without trusting comments or stale text', async () => {
         const result = await page.evaluate(async () => {
           const main = document.querySelector('main');
