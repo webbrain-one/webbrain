@@ -32,6 +32,10 @@ keywords:
   - llama.cpp
   - vLLM
   - A3B reasoning model
+tags:
+  - Nemotron Omni 30B
+  - Qwen 3.6 35B
+  - Qwen 3.6 27B
 html: true
 lede: >
   Last week we ran a [four-way vision-model shootout](/blog/vision-model-shootout) and Qwen 3.6 35B-A3B walked away with the round. Two new contenders showed up since: NVIDIA's **Nemotron Omni 30B-A3B-Reasoning**, and the dense **Qwen 3.6-27B** for an apples-to-MoE comparison within the same model family. Nemotron has two genuine wins over Qwen — and a third axis where it loses badly. Plus a multilingual gotcha that decides the round for most readers without us touching a benchmark.

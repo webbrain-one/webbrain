@@ -29,6 +29,11 @@ keywords:
   - browser agent
   - local model endpoint
   - OpenAI-compatible
+tags:
+  - WebBrain Compass
+  - WebBrain Companion
+  - DeepSeek Harness
+  - MCP
 lede: >
   A Compass subscription has meant one thing so far: an assistant inside your browser. The new Companion changes that. On a paid plan it can now serve Compass to programs on your computer as an ordinary OpenAI-compatible model, which means the plan you pay for can also be the model behind a coding agent. Same allowance, same plan, a second job.
 ---
@@ -39,7 +44,7 @@ That is the headline, and it is worth saying plainly because it changes what the
 
 WebBrain Companion has always been a tray app that puts your subscriptions on a local address. Since this release it can do the same for Compass itself: open the panel on a paid plan, turn on **Serve WebBrain Compass to apps on this computer**, and `compass` and `compass-max` appear at `http://127.0.0.1:8327/v1` next to everything else. The switch is off by default, it listens on loopback only, network access has to stay off, and the service refuses free plans for this traffic, so it is a paid-plan feature rather than a setting anyone can flip.
 
-Any OpenAI-compatible client on the machine can use it. That includes DeepSeek Harness, DeepSeek's MIT-licensed agent harness, which is a coding agent first: it plans, edits files, runs commands and tests.
+Any OpenAI-compatible client on the machine can use it, not just this harness: OpenCode, Goose, Kilo Code, Aider and Pi take the same base URL and model name, and [the coding agents guide](/docs/coding-agents/) has the exact settings for each. DeepSeek Harness is one of them, and it is a coding agent first: it plans, edits files, runs commands and tests.
 
 ## One plan, two jobs
 

@@ -49,6 +49,8 @@
     { "source": "/ambassadors/", "destination": "/ambassadors/index.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/", "destination": "/blog/index.html" },
+    { "source": "/blog/tag/:tag", "destination": "/blog/tag/:tag/index.html" },
+    { "source": "/blog/tag/:tag/", "destination": "/blog/tag/:tag/index.html" },
     { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
     { "source": "/blog/:slug/", "destination": "/blog/:slug/index.html" },
     { "source": "/docs", "destination": "/docs/index.html" },

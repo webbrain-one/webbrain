@@ -29,6 +29,11 @@ keywords:
   - browser agent
   - planner benchmark
   - tool calling
+tags:
+  - Qwen 3.6
+  - NVFP4
+  - NVIDIA
+  - vLLM
 lede: >
   We ran **nvidia/Qwen3.6-27B-NVFP4** through WebBrain's frozen 100-case browser-agent planner benchmark because the NVFP4 build is supposed to be the more performant Qwen 3.6 27B serving path. The performance claim holds: this run is dramatically faster than the older saved Qwen 3.6 27B row. The planner-quality claim is more nuanced: it enters the current Sonnet-reference top 10, but it does not beat old Qwen on all-case Sonnet alignment.
 ---

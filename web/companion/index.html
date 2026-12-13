@@ -201,19 +201,20 @@
   <div class="wrap">
     <h2 id="compass-h">Compass, for the agent on your machine</h2>
     <div class="split">
-      <p class="intro">On a paid WebBrain Compass plan, the next companion release lets the panel serve Compass on the same local address as everything else. Turn on <b>Serve WebBrain Compass to apps on this computer</b> and <code>compass</code> and <code>compass-max</code> appear beside your subscriptions, so a coding agent or a script can use the weekly allowance you already pay for. It is off by default, it listens on 127.0.0.1 only, and network access has to be off: the device ID it forwards is the plan itself. The address is the one your subscriptions already use — if 8327 was taken, copy the address the panel shows.</p>
+      <p class="intro">On a paid WebBrain Compass plan, the panel can serve Compass on the same local address as everything else. Turn on <b>Serve WebBrain Compass to apps on this computer</b> and <code>compass</code> and <code>compass-max</code> appear beside your subscriptions, so a coding agent or a script can use the weekly allowance you already pay for. It is off by default, it listens on 127.0.0.1 only, and network access has to be off: the device ID it forwards is the plan itself. The address is the one your subscriptions already use &mdash; if 8327 was taken, copy the address the panel shows.</p>
       <div>
         <p class="code-label">Any OpenAI-compatible client</p>
         <pre><code>base URL  http://127.0.0.1:8327/v1
-model     compass        # Compass Light
+model     compass        # Compass
 model     compass-max    # Compass Max</code></pre>
       </div>
     </div>
     <ul class="facts">
       <li>Free plans stay in the browser. The service answers tray-app traffic with <code>webbrain_cloud_companion_paid_required</code>, so the switch never turns on for a plan that cannot pay for it.</li>
       <li>Requests count against the same weekly allowance the extension uses, and a spent allowance comes back as Compass&#x27;s own 402 with its upgrade link, not a local guess.</li>
-      <li>Treat it as a browsing-sized coding allowance rather than a coding plan: Compass is tuned for short tool-driven browser turns, and the same weekly allowance pays for it, so a long agent session can spend the week you meant to browse with.</li>
-      <li>Compass is billed per token upstream: US$0.20 per million in and US$1.15 per million out for Light, five times that for Max. An agent that loops through long contexts spends a weekly allowance faster than a chat session does, so watch the meter in the panel.</li>
+      <li>Treat it as a browsing-sized coding allowance rather than a coding plan: Compass is tuned for short tool-driven browser turns, and a long agent session can spend the week you meant to browse with.</li>
+      <li>The forwarder refuses requests that carry <code>Origin</code> or <code>Sec-Fetch-Site</code>, so a web page cannot reach it even if an extension rewrites origins.</li>
+      <li>Which agents can connect, and which cannot, is in <a href="https://www.webbrain.one/docs/coding-agents/">the coding agents guide</a>.</li>
     </ul>
   </div>
 </section>

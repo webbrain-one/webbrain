@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">July 9, 2026 &middot; 8 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>ThinkingCap Qwen 3.6 27B is a serious WebBrain planner candidate</h1>
     <p class="lede">BottleCap AI&#39;s <strong>ThinkingCap-Qwen3.6-27B</strong> is pitched as a minimally invasive finetune of Qwen 3.6 27B that keeps the base model&#39;s capability while using fewer thinking tokens. That is exactly the kind of claim worth testing against WebBrain&#39;s frozen browser-agent planner harness. We loaded a local INT4 AutoRound derivative behind vLLM as <code>thinkingcap-27b</code> and compared it with the saved Qwen 3.6 27B rows. The result: ThinkingCap ties the older Qwen 3.6 27B row on all-case Sonnet alignment, beats both saved Qwen 3.6 rows on strict exact first-call count, and runs close enough to the NVFP4 row to be taken seriously.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/thinkingcap" aria-label="Posts tagged ThinkingCap">ThinkingCap</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/qwen-3-6" aria-label="Posts tagged Qwen 3.6"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.6</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/bottlecap-ai" aria-label="Posts tagged BottleCap AI">BottleCap AI</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/vllm" aria-label="Posts tagged vLLM"><img class="tag-pill-icon" src="/assets/providers/vllm.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">vLLM</a></li>
+    </ul>
 <h2 id="the-claim">The claim</h2>
 <p><a href="https://huggingface.co/bottlecapai/ThinkingCap-Qwen3.6-27B" target="_blank" rel="noopener">ThinkingCap-Qwen3.6-27B</a> is a BottleCap AI finetune of <code>Qwen/Qwen3.6-27B</code>. The model card frames it as a way to preserve Qwen 3.6 27B capability while reducing thinking-token budget.</p>
 <p>That claim is adjacent to WebBrain, but not identical. WebBrain&#39;s frozen planner benchmark does not ask the model to solve long reasoning problems. It asks one narrower production question: given a browser state, a user instruction, and a 41-tool browser-control schema, what is the first tool call?</p>

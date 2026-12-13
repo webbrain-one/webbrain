@@ -32,6 +32,10 @@ keywords:
   - open-weight AI
   - browser agent
   - UI understanding
+tags:
+  - Inkling Small
+  - Thinking Machines
+  - GLM-5.2 Vision
 lede: >
   **This is a comparison between two very different routes to multimodality.** Thinking Machines trained Inkling Small as a native text-image-audio model: a 276B-parameter MoE with 12B active. The original GLM-5.2 release is text-only, but open weights let Baseten attach Kimi K2.6's MoonViT vision tower through a small trained projector; a community checkpoint then compressed the full model enough to serve on four 96 GB RTX PRO 6000 Blackwell GPUs. We sent both the exact same Google sign-in screenshot, system prompt, user message, temperature, and output limit. Both read the page. Inkling Small produced the better browser-state description, while GLM-5.2 Vision delivered the more consequential ecosystem result: the open graft actually works.
 ---

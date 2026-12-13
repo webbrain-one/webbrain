@@ -28,6 +28,9 @@ keywords:
   - agentic web
   - W3C standard
   - web automation
+tags:
+  - WebMCP
+  - MCP
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

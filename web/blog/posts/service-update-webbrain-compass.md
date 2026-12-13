@@ -24,6 +24,9 @@ keywords:
   - service update
   - Novita
   - system status
+tags:
+  - WebBrain Compass
+  - Novita
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

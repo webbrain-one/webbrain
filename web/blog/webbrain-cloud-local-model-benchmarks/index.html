@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">June 19, 2026 &middot; 5 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>WebBrain Compass is live, and these are the local models we are benchmarking next</h1>
     <p class="lede">Two updates. First: <strong>WebBrain Compass is now live</strong> in the latest <code>main</code> branch, so you can start using WebBrain without a local LLM and without bringing your own API access. It is limited to a small number of hosted requests, but that is enough to see the product loop, test the browser-agent flow, and decide whether you want to wire in your own local or API-backed model. Second: our next benchmark pass will focus on the best local models for the hardware people actually have, grouped by VRAM.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/webbrain-compass" aria-label="Posts tagged WebBrain Compass"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebBrain Compass</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/vibethinker-3b" aria-label="Posts tagged VibeThinker-3B">VibeThinker-3B</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/gemma-4-12b-coder" aria-label="Posts tagged Gemma 4 12B Coder">Gemma 4 12B Coder</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/diffusiongemma" aria-label="Posts tagged DiffusionGemma">DiffusionGemma</a></li>
+    </ul>
 <h2 id="webbrain-compass-is-live">WebBrain Compass is live</h2>
 <p>Until now, trying WebBrain seriously meant having one of two things ready: a local model server, or an API key for a hosted model provider. That is still the best setup for sustained use, but it is too much friction for a first look.</p>
 <p>The new cloud path removes that first-run blocker. Download and install the latest <code>main</code> branch from the <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">WebBrain GitHub repo</a>, then run WebBrain as usual. You can use the built-in WebBrain Compass route for a limited number of requests without configuring a local LLM or external API provider.</p>

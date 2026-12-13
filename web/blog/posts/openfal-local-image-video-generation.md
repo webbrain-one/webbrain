@@ -15,6 +15,10 @@ keywords:
   - video generation
   - self-hosting
   - RTX 5090
+tags:
+  - openfal
+  - image generation
+  - video generation
 ---
 
 **openfal** gives applications a local API for generating images and video. The project grew out of requests for video explanations in WebBrain. Handling those requests offline called for a way to run media generation on the same machine as the browser agent.

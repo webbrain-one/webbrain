@@ -5,6 +5,7 @@
  * Reads Markdown files from web/blog/posts/*.md and writes:
  *   web/blog/index.html
  *   web/blog/<slug>/index.html
+ *   web/blog/tag/<tag-slug>/index.html
  *
  * Markdown files use a small front-matter block:
  *
@@ -20,6 +21,9 @@
  * keywords:
  *   - browser agent
  *   - local llm
+ * tags:
+ *   - Qwen 3.6
+ *   - planner benchmark
  * author: Emre Sokullu
  * authorUrl: https://emresokullu.com
  * html: true
@@ -556,6 +560,120 @@ function renderInline(value, options = {}) {
   return text;
 }
 
+// Generic keywords that should never become tag pills when a post has no
+// explicit `tags:` front matter. Compared by slug.
+const TAG_FALLBACK_STOP = new Set([
+  'webbrain', 'browser-agent', 'tool-calling', 'local-llm', 'openrouter',
+  'planner-benchmark', 'browser-agent-benchmark', 'vision-model-benchmark',
+  'open-weight-ai', 'vision-language-model', 'browser-vision',
+  'mixture-of-experts', 'moe', 'on-device-ai', 'local-ai',
+  'vision-language-model', 'vision-benchmark', 'multimodal-model',
+  'open-weight-model', 'calibrated-uncertainty', 'accessibility-tree',
+  'american-ai', 'web-automation', 'multimodal', 'local-vision-model',
+  'llm-benchmark', 'open-weights', 'open-source', 'ai-safety',
+  'browser-agent-security', 'ai-browser-agent', 'parallel-work',
+  'productivity', 'model-diversity', 'llm-quirks', 'cross-browser',
+  'challenge', 'tiny-language-model', 'vision-model', 'local-vlm',
+  'multimodal-model-benchmark', 'llama-cpp-vision', 'vllm-vision',
+  'reasoning-models', 'reasoning-model', 'open-model', 'browser-automation',
+  'local-multimodal-model', 'multimodal-ai', 'audio-model', 'free-model',
+  'agent-benchmark', 'local-model-benchmark', 'tool-routing',
+  'model-routing', 'vision-probe', 'omni-modal', 'text-only-model',
+  'offline-vision', 'chrome-extension', 'browser-extension', 'chinese-ai',
+  'open-source-ai', 'local-inference', 'self-hosting', 'self-hosted-llm',
+  'frontier-model',
+]);
+
+function parseTags(meta, keywords) {
+  const raw = meta.tags;
+  const list = Array.isArray(raw)
+    ? raw.map(String)
+    : (typeof raw === 'string' ? raw.split(',').map((s) => s.trim()).filter(Boolean) : null);
+  if (list) {
+    const seen = new Set();
+    const tags = [];
+    for (const tag of list) {
+      const label = tag.trim();
+      const slug = slugify(label);
+      if (!label || seen.has(slug)) continue;
+      seen.add(slug);
+      tags.push(label);
+    }
+    return tags;
+  }
+  // Fallback for posts without explicit tags: model-like keywords only.
+  const seen = new Set();
+  const tags = [];
+  for (const keyword of keywords) {
+    const label = String(keyword).trim();
+    const slug = slugify(label);
+    if (!label || seen.has(slug) || TAG_FALLBACK_STOP.has(slug)) continue;
+    if (!/[\dA-Z]/.test(label)) continue;
+    seen.add(slug);
+    tags.push(label);
+    if (tags.length >= 4) break;
+  }
+  return tags;
+}
+
+// Stable shade index (0-5) for a tag slug so the same tag always renders in
+// the same shade on every card and page.
+function tagShade(slug) {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i += 1) {
+    hash = ((hash * 31) + slug.charCodeAt(i)) >>> 0;
+  }
+  return hash % 6;
+}
+
+// Provider brand icons for model tags, matched by slug prefix. Files live
+// in web/assets/providers/ (copied from the extension's Lobe icon subset).
+// Note: alibaba.svg is the Qwen mark (the extension ships it under the
+// Alibaba provider id); GLM models are Z.ai's.
+const TAG_ICON_RULES = [
+  ['webbrain-compass', 'webbrain_cloud.png'],
+  ['webbrain-companion', 'webbrain_cloud.png'],
+  ['deepseek', 'deepseek.svg'],
+  ['claude', 'anthropic.svg'],
+  ['gpt', 'openai.svg'],
+  ['gemini', 'gemini.svg'],
+  ['grok', 'xai.svg'],
+  ['kimi', 'kimi.svg'],
+  ['minimax', 'minimax.svg'],
+  ['glm', 'z_ai.svg'],
+  ['z-ai', 'z_ai.svg'],
+  ['qwen', 'alibaba.svg'],
+  ['mimo', 'xiaomi.svg'],
+  ['xiaomi', 'xiaomi.svg'],
+  ['nvidia', 'nvidia.svg'],
+  ['vllm', 'vllm.svg'],
+  ['llamacpp', 'llamacpp.svg'],
+  ['ollama', 'ollama.svg'],
+  ['lm-studio', 'lmstudio.svg'],
+  ['webgpu', 'webgpu.svg'],
+  ['huggingface', 'huggingface.svg'],
+];
+
+function tagIconFile(slug) {
+  for (const [prefix, file] of TAG_ICON_RULES) {
+    if (slug.startsWith(prefix)) return file;
+  }
+  return '';
+}
+
+function tagPillsHtml(post, className = 'post-tags') {
+  if (!post.tags || !post.tags.length) return '';
+  const pills = post.tags.map((label, index) => {
+    const slug = post.tagSlugs[index];
+    const icon = tagIconFile(slug);
+    const iconHtml = icon
+      ? `<img class="tag-pill-icon" src="/assets/providers/${escAttr(icon)}" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">`
+      : '';
+    return `      <li><a class="tag-pill" data-shade="${tagShade(slug)}" href="/blog/tag/${escAttr(slug)}" aria-label="Posts tagged ${escAttr(label)}">${iconHtml}${escHtml(label)}</a></li>`;
+  }).join('\n');
+  return `    <ul class="${escAttr(className)}" aria-label="Tags">\n${pills}\n    </ul>`;
+}
+
 async function buildPost(filePath, args) {
   const raw = await readFile(filePath, 'utf8');
   const { meta, markdown } = parseFrontMatter(raw, filePath);
@@ -578,6 +696,7 @@ async function buildPost(filePath, args) {
     : (typeof meta.keywords === 'string' ? meta.keywords.split(',').map((s) => s.trim()).filter(Boolean) : []);
   const author = String(meta.author || DEFAULT_AUTHOR);
   const authorUrl = String(meta.authorUrl || meta.author_url || DEFAULT_AUTHOR_URL);
+  const tags = parseTags(meta, keywords);
 
   return {
     filePath,
@@ -591,6 +710,8 @@ async function buildPost(filePath, args) {
     excerpt,
     cardTitle: String(meta.cardTitle || meta.card_title || title),
     keywords,
+    tags,
+    tagSlugs: tags.map(slugify),
     author,
     authorUrl,
     ledeHtml,
@@ -1014,6 +1135,58 @@ function blogStyle() {
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -1167,11 +1340,41 @@ function blogIndexStyle() {
       gap: 16px;
     }
     .blog-index .post-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       height: 100%;
       min-width: 0;
       padding: 20px 22px;
+    }
+    .blog-index .post-card-link {
+      display: block;
+      color: inherit;
+    }
+    .blog-index .post-card-link:hover { text-decoration: none; }
+    .blog-index .post-card-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    .blog-index .post-card-link:focus-visible { outline: none; }
+    .blog-index .post-card:focus-within {
+      outline: 2px solid var(--accent2);
+      outline-offset: 3px;
+    }
+    .blog-index .post-card .post-tags {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+    .blog-tag .tag-back { margin: 0 0 8px; font-size: 13px; }
+    .blog-tag .tag-title { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+    .blog-tag .tag-count {
+      color: var(--text-dim);
+      font-size: 14px;
+      margin: 0 0 22px;
     }
     .blog-index .post-meta { margin-bottom: 8px; }
     .blog-index .post-title {
@@ -1589,6 +1792,30 @@ ${escJsonLd(jsonLd)}
 </head>`;
 }
 
+function postCardHtml(post) {
+  const searchText = [
+    post.title,
+    post.cardTitle,
+    post.excerpt,
+    post.description,
+    post.displayDate,
+    post.date,
+    ...post.keywords,
+    ...post.tags,
+  ].join(' ');
+  const tagsAttr = post.tagSlugs && post.tagSlugs.length
+    ? ` data-tags="${escAttr(post.tagSlugs.join(' '))}"`
+    : '';
+  const pills = tagPillsHtml(post);
+  return `<article class="post-card" data-search="${escAttr(searchText)}"${tagsAttr}>
+      <a href="${escAttr(post.urlPath)}" class="post-card-link">
+        <div class="post-meta">${escHtml(post.displayDate)} &middot; ${escHtml(post.readTime)}</div>
+        <div class="post-title">${escHtml(post.cardTitle || post.title)}</div>
+        <div class="post-excerpt">${escHtml(post.excerpt)}</div>
+      </a>${pills ? `\n${pills}` : ''}
+    </article>`;
+}
+
 function renderPostPage(post, args) {
   const canonical = `${args.site}${post.urlPath}`;
   const socialImageUrl = `${args.site}${SOCIAL_IMAGE_PATH}`;
@@ -1640,6 +1867,7 @@ ${sharedHead({
     <div class="meta">${escHtml(post.displayDate)} &middot; ${escHtml(post.readTime)} &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>${escHtml(post.title)}</h1>
     ${post.ledeHtml ? `<p class="lede">${post.ledeHtml}</p>` : ''}
+${tagPillsHtml(post, 'post-tags post-tags--page')}
 ${post.bodyHtml}
 
     <div class="author-box">
@@ -1659,22 +1887,7 @@ function renderIndexPage(posts, args) {
   const canonical = `${args.site}/blog`;
   const socialImageUrl = `${args.site}${SOCIAL_IMAGE_PATH}`;
   const description = 'Engineering notes from WebBrain - the open-source AI browser agent.';
-  const cards = posts.map((post) => {
-    const searchText = [
-      post.title,
-      post.cardTitle,
-      post.excerpt,
-      post.description,
-      post.displayDate,
-      post.date,
-      ...post.keywords,
-    ].join(' ');
-    return `<a href="${escAttr(post.urlPath)}" class="post-card" data-search="${escAttr(searchText)}">
-        <div class="post-meta">${escHtml(post.displayDate)} &middot; ${escHtml(post.readTime)}</div>
-        <div class="post-title">${escHtml(post.cardTitle || post.title)}</div>
-        <div class="post-excerpt">${escHtml(post.excerpt)}</div>
-      </a>`;
-  }).join('\n');
+  const cards = posts.map(postCardHtml).join('\n');
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -1757,6 +1970,86 @@ ${sharedHead({
 `;
 }
 
+function buildTagIndex(posts) {
+  const bySlug = new Map();
+  for (const post of posts) {
+    post.tags.forEach((label, index) => {
+      const slug = post.tagSlugs[index];
+      if (!bySlug.has(slug)) {
+        bySlug.set(slug, { slug, labels: new Map(), posts: [] });
+      }
+      const entry = bySlug.get(slug);
+      entry.labels.set(label, (entry.labels.get(label) || 0) + 1);
+      entry.posts.push(post);
+    });
+  }
+  return Array.from(bySlug.values()).map((entry) => {
+    // Canonical label: most-used spelling, ties broken lexicographically.
+    const label = Array.from(entry.labels.entries())
+      .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))[0][0];
+    return { slug: entry.slug, label, posts: entry.posts };
+  }).sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+function renderTagPage(tag, args) {
+  const canonical = `${args.site}/blog/tag/${tag.slug}`;
+  const socialImageUrl = `${args.site}${SOCIAL_IMAGE_PATH}`;
+  const title = `Posts tagged ${tag.label} - WebBrain Blog`;
+  const description = `WebBrain blog posts tagged ${tag.label}.`;
+  const cards = tag.posts.map(postCardHtml).join('\n');
+  const count = tag.posts.length === 1 ? '1 note' : `${tag.posts.length} notes`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: `WebBrain Blog - ${tag.label}`,
+    description,
+    url: canonical,
+    image: socialImageUrl,
+    blogPost: tag.posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      url: `${args.site}${post.urlPath}`,
+      datePublished: post.date,
+      description: post.description,
+      author: { '@type': 'Person', name: post.author, url: post.authorUrl },
+    })),
+  };
+
+  return `<!DOCTYPE html>
+<html lang="en">
+${sharedHead({
+    title,
+    description,
+    canonical,
+    ogTitle: title,
+    ogDescription: description,
+    twitterTitle: title,
+    twitterDescription: description,
+    jsonLd,
+    extraHead: blogIndexStyle(),
+  }, args.site)}
+<body class="blog-index blog-tag">
+  <div class="glow-bg"></div>
+  ${navHtml()}
+
+  <main>
+    <p class="tag-back"><a href="/blog">&larr; All posts</a></p>
+    <h1 class="tag-title">Posts tagged ${escHtml(tag.label)}</h1>
+    <p class="tag-count">${count}</p>
+
+    <div class="post-list">
+      ${cards}
+    </div>
+  </main>
+
+  ${footerHtml()}
+  ${themeToggleScript()}
+  ${languageScript()}
+</body>
+</html>
+`;
+}
+
 function footerHtml() {
   return siteFooter(ENGLISH_STRINGS, { desktopPath: '/desktop/' });
 }
@@ -1803,6 +2096,12 @@ async function main() {
   const indexFile = path.join(args.out, 'index.html');
   await writeOutput(indexFile, renderIndexPage(sorted, args), args.dryRun);
   console.log(`${args.dryRun ? 'would write' : 'wrote'} ${path.relative(process.cwd(), indexFile)}`);
+
+  for (const tag of buildTagIndex(sorted)) {
+    const tagFile = path.join(args.out, 'tag', tag.slug, 'index.html');
+    await writeOutput(tagFile, renderTagPage(tag, args), args.dryRun);
+    console.log(`${args.dryRun ? 'would write' : 'wrote'} ${path.relative(process.cwd(), tagFile)}`);
+  }
 }
 
 main().catch((error) => {

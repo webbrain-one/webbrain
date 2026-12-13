@@ -39,6 +39,11 @@ keywords:
   - tool calling
   - thinking mode
   - WebBrain
+tags:
+  - LFM 2.5 24B-A2B
+  - Liquid AI
+  - Gemma 4 26B-A4B
+  - Qwen 3.5 9B
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

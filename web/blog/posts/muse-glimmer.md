@@ -30,6 +30,11 @@ keywords:
   - open-weight AI
   - local multimodal model
   - WebBrain
+tags:
+  - Muse Glimmer
+  - Meta Muse Glimmer 30B
+  - GPT-5.6 Luna
+  - Qwen3-VL
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

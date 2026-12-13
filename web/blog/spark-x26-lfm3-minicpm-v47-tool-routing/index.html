@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">October 29, 2026 &middot; 9 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Spark-X2.6, LFM3, MiniCPM-V 4.7, and WebBrain VLD Models: Compact Agent Routing on NVIDIA RTX 5060</h1>
     <p class="lede">We evaluated <strong>Spark-X2.6-4B, Liquid AI LFM3-1.7B, MiniCPM-V-4.7-1B, WebBrain-Compass-VLD-Tiny-v5, and LFM3-VLD-2B</strong> locally on dual NVIDIA GeForce RTX 5060 Ti GPUs using official revision-pinned Q4<em>K</em>M GGUF checkpoints. The benchmark executed WebBrain&#39;s frozen September 7 Compact contract across 100 first-turn routing prompts and 100 seeded multi-turn scenarios.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/spark-x2-6" aria-label="Posts tagged Spark-X2.6">Spark-X2.6</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/liquid-ai-lfm3" aria-label="Posts tagged Liquid AI LFM3">Liquid AI LFM3</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/minicpm-v-4-7" aria-label="Posts tagged MiniCPM-V 4.7">MiniCPM-V 4.7</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/webbrain-compass-vld" aria-label="Posts tagged WebBrain Compass VLD"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebBrain Compass VLD</a></li>
+    </ul>
 <p>Spark-X2.6-4B leads the evaluated models on strict exact-action matching with <strong>11/89 (12.4%)</strong>. webbrain-compass-vld-tiny-v5 and lfm3-vld-2b lead the looser tool-family match with <strong>32/89 (36.0%)</strong>.</p>
 <h2 id="comparison-the-newly-evaluated-models">Comparison: the newly evaluated models</h2>
 <p>The suite contains 100 first-turn prompts and 100 seeded scenarios. Eleven Dev scenarios are outside Compact mode, leaving <strong>89 scored scenarios</strong>. Strict means the model&#39;s next tool call matches the reference tool name <strong>and arguments</strong>. Loose matching additionally credits tool-name matches with divergent arguments and terminal prose that answers the user question without calling redundant tools. Structured-call coverage measures whether the model emitted valid JSON tool calls.</p>

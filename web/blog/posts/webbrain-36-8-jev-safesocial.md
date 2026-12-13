@@ -32,6 +32,11 @@ keywords:
   - Instagram
   - local AI
   - EfficientNet-Lite0
+tags:
+  - WebBrain 36.8.0
+  - Jev
+  - SafeSocial
+  - Hugging Face
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 html: true

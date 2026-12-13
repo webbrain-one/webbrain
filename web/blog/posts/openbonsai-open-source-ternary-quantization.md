@@ -30,6 +30,11 @@ keywords:
   - Ternary Bonsai
   - llama.cpp
   - local AI
+tags:
+  - OpenBonsai
+  - Qwen 3.5 9B
+  - Prism ML
+  - Ternary Bonsai
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

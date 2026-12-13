@@ -27,6 +27,11 @@ keywords:
   - social comparison
   - on-device AI
   - WebBrain
+tags:
+  - SafeSocial
+  - Google Play
+  - Android
+  - Instagram
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

@@ -12,6 +12,9 @@ keywords:
   - AI browser agent
   - parallel work
   - productivity
+tags:
+  - ADHD
+  - browser extension
 ---
 
 WebBrain is the browser extension for ADHD. If your browser feels like a collection of half-finished jobs, the idea is simple: visit a page, hand off a mundane task, and go to the next tab for the next job.

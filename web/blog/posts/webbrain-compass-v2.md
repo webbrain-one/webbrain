@@ -23,6 +23,9 @@ keywords:
   - tool calling
   - browser agent benchmark
   - local AI
+tags:
+  - WebBrain Compass Tiny v2
+  - MiniCPM5-2B
 html: true
 lede: >
   **Meet WebBrain Compass Tiny v2**, our new small model for choosing WebBrain browser tools and their arguments. Built on MiniCPM5-2B, it shows a substantial routing improvement over its base. We expect to incorporate it into WebBrain soon, subject to runtime validation and release checks.

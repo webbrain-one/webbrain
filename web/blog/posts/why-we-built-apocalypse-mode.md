@@ -29,6 +29,11 @@ keywords:
   - local LLM
   - Emergency Box
   - WebBrain
+tags:
+  - Apocalypse Mode
+  - offline AI
+  - WebGPU
+  - Wikipedia offline
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

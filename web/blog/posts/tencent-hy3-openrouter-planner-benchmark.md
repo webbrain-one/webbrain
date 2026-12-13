@@ -29,6 +29,11 @@ keywords:
   - browser agent
   - planner benchmark
   - tool calling
+tags:
+  - Tencent Hy3
+  - MiniMax M3
+  - MiniMax M2.7
+  - Qwen 3.7 Plus
 lede: >
   We ran **tencent/hy3:free** through WebBrain's frozen 100-case browser-agent first-tool benchmark on OpenRouter. The short version: Hy3 is a very good hosted text planner. It does not beat the top MiniMax M2.7 / MiniMax M3 neighborhood on every headline number, but it absolutely belongs in that conversation. The practical caveat is just as important: Hy3 is text-only today, so it is not a full browser-agent model until Tencent adds image input.
 ---

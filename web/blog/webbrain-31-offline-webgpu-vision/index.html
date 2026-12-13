@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">August 14, 2026 &middot; 5 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>WebBrain 31 brings offline WebGPU vision to text-only models</h1>
     <p class="lede"><strong>WebBrain 31.0.0 adds optional offline vision powered by WebGPU.</strong> It uses Liquid AI's <a href="https://huggingface.co/LiquidAI/LFM2.5-VL-450M" target="_blank" rel="noopener">LFM2.5-VL-450M</a>, a 450M-parameter vision-language model whose weights are under one gigabyte. It is small enough to run as a local visual layer in the browser, yet capable enough for the screenshot understanding and visual grounding a browser agent needs.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/webbrain-31" aria-label="Posts tagged WebBrain 31">WebBrain 31</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/webgpu" aria-label="Posts tagged WebGPU"><img class="tag-pill-icon" src="/assets/providers/webgpu.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebGPU</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/liquid-ai" aria-label="Posts tagged Liquid AI">Liquid AI</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/lfm2-5-vl-450m" aria-label="Posts tagged LFM2.5-VL-450M">LFM2.5-VL-450M</a></li>
+    </ul>
 <h2 id="vision-from-webbrain-planning-from-your-model">Vision from WebBrain, planning from your model</h2>
 <p>The important part of this design is that the local vision model does not replace your main model.</p>
 <p>WebBrain uses LFM2.5-VL-450M to inspect visual browser state—screenshots, visible controls, layout relationships, selected elements, dialogs, charts, canvases, and other details that may not appear in page text or the accessibility tree. It then turns those observations into text for the main model to reason over.</p>
