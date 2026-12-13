@@ -473,9 +473,30 @@ export function visionDomProbe(request) {
       }
       if (role === 'tab') return 'tab';
       if (role === 'checkbox' || role === 'radio' || role === 'switch') return 'checkbox';
+      if (role === 'button' || role === 'menuitem') return 'button';
       if (tag === 'a' || role === 'link') return 'link';
-      if (tag === 'button' || role === 'button' || role === 'menuitem') return 'button';
+      if (tag === 'button') return 'button';
       return 'control';
+    };
+    // A header or footer inside a document section belongs to that section.
+    // Keep explicit navigation separate, even when nested inside a header.
+    const candidateArea = el => {
+      let toolbar = false, headerOrFooter = false;
+      for (let n = el, d = 0; n && d < 12; n = up(n), d++) {
+        if (n.nodeType !== 1) continue;
+        const role = attr(n, 'role').toLowerCase();
+        const tag = n.localName;
+        if (role === 'toolbar') toolbar = true;
+        if (tag === 'nav' || tag === 'aside' || role === 'navigation' || role === 'complementary') {
+          return { inNavigation: true, toolbar, headerOrFooter: false };
+        }
+        if (tag === 'header' || tag === 'footer' || role === 'banner' || role === 'contentinfo') headerOrFooter = true;
+        if (tag === 'main' || role === 'main' || n === topModal
+            || (headerOrFooter && (tag === 'article' || tag === 'section' || role === 'article' || role === 'region'))) {
+          return { inNavigation: false, toolbar, headerOrFooter };
+        }
+      }
+      return { inNavigation: headerOrFooter, toolbar, headerOrFooter };
     };
     let activeEl = document.activeElement;
     for (let i = 0; activeEl && i < 16; i++) {
@@ -535,17 +556,7 @@ export function visionDomProbe(request) {
           const sensitive = isPwd || /^(?:current-password|new-password|one-time-code|cc-)/.test(ac)
             || /password|passwd|passcode|\botp\b|secret|card.?number|\bcvv\b|\bcvc\b|\bssn\b/i.test(`${label} ${idName}`);
           const kind = kindOfCand(el, role);
-          let inNavigation = false;
-          for (let n = el, d = 0; n && d < 12; n = up(n), d++) {
-            if (n.nodeType === 1 && typeof n.matches === 'function') {
-              try {
-                if (n.matches('nav,aside,header,footer,[role="navigation"],[role="banner"],[role="complementary"]')) {
-                  inNavigation = true;
-                  break;
-                }
-              } catch (e) {}
-            }
-          }
+          const { inNavigation, toolbar, headerOrFooter } = candidateArea(el);
           rawCands.push({
             kind,
             role: role || '',
@@ -557,6 +568,7 @@ export function visionDomProbe(request) {
             sensitive,
             isPwd,
             inNavigation,
+            toolbarAction: !!label && !sensitive && (toolbar || (headerOrFooter && kind !== 'link')),
           });
         });
         root.querySelectorAll('*').forEach(host => { if (host.shadowRoot) walkCands(host.shadowRoot); });
@@ -603,7 +615,15 @@ export function visionDomProbe(request) {
         else extraPool.push(c);
       }
       primaryPool.sort((a, b) => scoreCand(b) - scoreCand(a));
-      capped = primaryPool.slice(0, limit);
+      // Keep a few distinct actions inside both the 96-control pool and
+      // the first 18 marks, even when the request shares no label words.
+      // A long toolbar cannot claim the entire shortlist this way.
+      const actions = new Set();
+      for (const c of primaryPool) {
+        if (c.toolbarAction && freq.get(`${c.kind}:${c.label.toLowerCase()}`) === 1) actions.add(c);
+        if (actions.size === 4) break;
+      }
+      capped = [...actions, ...primaryPool.filter(c => !actions.has(c))].slice(0, limit);
       if (capped.length < limit && extraPool.length) {
         extraPool.sort((a, b) => scoreCand(b) - scoreCand(a));
         capped = capped.concat(extraPool.slice(0, limit - capped.length));
