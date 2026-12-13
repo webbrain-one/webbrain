@@ -45,6 +45,14 @@ type App struct {
 	restartMu sync.Mutex // serializes settings changes and their proxy restarts
 	queueMu   sync.Mutex // orders restarts requested by the panel before they run
 	queueTail chan struct{}
+	// upMu guards the upstream lists the proxy is given: the local model and
+	// the optional Compass forwarder are published together, because
+	// SetLocal replaces the whole list.
+	upMu        sync.Mutex
+	localUp     []core.LocalUpstream
+	compassUp   []core.LocalUpstream
+	compassSrv  *compass.Proxy
+	compassOnce sync.Mutex
 
 	mu        sync.Mutex
 	creds     []core.Credential
@@ -114,9 +122,83 @@ func New(version string, store *settings.Store) *App {
 }
 
 func (a *App) registerLocal(local []core.LocalUpstream) error {
+	a.upMu.Lock()
+	a.localUp = append([]core.LocalUpstream(nil), local...)
+	a.upMu.Unlock()
+	return a.publishUpstreams()
+}
+
+// publishUpstreams hands the proxy every upstream at once. SetLocal replaces
+// the list, so the local model and the Compass forwarder must be merged here.
+func (a *App) publishUpstreams() error {
+	a.upMu.Lock()
+	merged := append([]core.LocalUpstream(nil), a.localUp...)
+	merged = append(merged, a.compassUp...)
+	a.upMu.Unlock()
 	a.restartMu.Lock()
 	defer a.restartMu.Unlock()
-	return a.Proxy.SetLocal(local)
+	return a.Proxy.SetLocal(merged)
+}
+
+// SyncCompassServe starts or stops the loopback Compass forwarder to match the
+// settings and the plan. It is safe to call often: it is a no-op when nothing
+// changed, and it is the single place that decides whether Compass is served.
+func (a *App) SyncCompassServe() {
+	s := a.Store.Get()
+	a.mu.Lock()
+	tier := a.compass.Tier
+	a.mu.Unlock()
+
+	paid := tier != "" && tier != "free"
+	want := s.ServeCompass && paid && !s.Network && s.CompassGuid != ""
+
+	a.upMu.Lock()
+	running := a.compassSrv != nil
+	a.upMu.Unlock()
+
+	if want == running {
+		return
+	}
+	a.compassOnce.Lock()
+	defer a.compassOnce.Unlock()
+
+	if !want {
+		a.upMu.Lock()
+		srv := a.compassSrv
+		a.compassSrv = nil
+		a.compassUp = nil
+		a.upMu.Unlock()
+		if srv != nil {
+			_ = srv.Close()
+			logx.Printf("compass: stopped serving Compass")
+		}
+		if err := a.publishUpstreams(); err != nil {
+			logx.Printf("compass: unregister upstream: %v", err)
+		}
+		a.changed()
+		return
+	}
+
+	srv, err := compass.Start(s.CompassGuid)
+	if err != nil {
+		logx.Printf("compass: serve: %v", err)
+		return
+	}
+	a.upMu.Lock()
+	a.compassSrv = srv
+	a.compassUp = []core.LocalUpstream{{
+		Name:    "WebBrain Compass",
+		BaseURL: srv.BaseURL(),
+		Models: []core.LocalModel{
+			{Upstream: "webbrain-cloud 1.0", Alias: compass.ModelID, DisplayName: "WebBrain Compass"},
+			{Upstream: "max", Alias: compass.MaxModelID, DisplayName: "WebBrain Compass Max"},
+		},
+	}}
+	a.upMu.Unlock()
+	if err := a.publishUpstreams(); err != nil {
+		logx.Printf("compass: register upstream: %v", err)
+	}
+	a.changed()
 }
 
 // The panel must receive its response before a restart drops its connection.
@@ -228,6 +310,14 @@ func (a *App) Shutdown() {
 		logx.Printf("stop local model during shutdown: %v", err)
 	}
 	a.D1.Unload()
+	a.upMu.Lock()
+	srv := a.compassSrv
+	a.compassSrv = nil
+	a.compassUp = nil
+	a.upMu.Unlock()
+	if srv != nil {
+		_ = srv.Close()
+	}
 	a.Proxy.Stop()
 }
 
@@ -279,6 +369,7 @@ func (a *App) RefreshCompass() {
 	}
 	a.mu.Unlock()
 	a.changed()
+	a.SyncCompassServe()
 }
 
 func (a *App) refreshAccounts() {
@@ -583,8 +674,12 @@ func (a *App) SetNetwork(on bool) error {
 		if fallbackErr := a.restartOn(s, port, false); fallbackErr != nil {
 			return errors.Join(err, fallbackErr)
 		}
+		// SetNetwork holds restartMu; SyncCompassServe publishes upstreams,
+		// so it has to run after this function returns.
+		go a.SyncCompassServe()
 		return nil
 	}
+	go a.SyncCompassServe()
 	return nil
 }
 

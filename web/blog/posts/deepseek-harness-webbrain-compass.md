@@ -88,7 +88,7 @@ That last row is free to run once you download the model, and it is the differen
 4. **Stop early.** `webbrain_abort` is cheaper than five more confused clicks, though it cannot undo what already happened.
 5. **Answer the question yourself.** When a run returns `needs_user_input`, relay it and reply with `webbrain_respond`. The cheapest token is a human sentence.
 
-And if you want the harness's own model to stop costing anything per token, give it a local one: install [WebBrain Companion](https://www.webbrain.one/companion/), add a subscription or install `bonsai-2.5-27b` or `lingloop`, and point the harness at `http://127.0.0.1:8327/v1`. Loopback needs no key. Compass stays in the browser, untouched.
+And if you want the harness's own model to stop costing anything per token, give it a local one: install [WebBrain Companion](https://www.webbrain.one/companion/), add a subscription or install `bonsai-2.5-27b` or `lingloop`, and point the harness at `http://127.0.0.1:8327/v1`. Loopback needs no key. Compass stays in the browser unless you switch on local serving, which the next companion release offers on paid plans; free plans keep it in the extension.
 
 ## What is still rough
 
