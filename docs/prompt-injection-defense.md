@@ -151,6 +151,9 @@ messages.push({ role: 'user', content: `[…]\n${wrapped}` });
 > through `_wrapUntrusted`, not just a `[warning]` prefix.
 
 Known non-tool ingestion points (keep this list current):
+- the Vision click-mark key on the current model request. Its page-derived
+  labels are wrapped together with their roles and positions using
+  `_wrapUntrusted('screenshot', ...)` and never act as instructions or grants.
 - auto-screenshot re-injection (vision description + interactive-elements list);
 - the current page URL and title in the `[Current page context …]` note of
   `_enrichUserMessageWithCurrentPage`. That note shares the user-role message

@@ -6,7 +6,7 @@
 // provider instance (its base URL hosts the backend), independent of which
 // provider produced the run.
 
-import { projectTraceEventData } from './privacy.js';
+import { LOCAL_CLICK_NOTES, projectTraceEventData } from './privacy.js';
 
 const STORAGE_KEY = 'webbrainShareOutboxV1';
 const MAX_OUTBOX_ITEMS = 100;
@@ -329,7 +329,8 @@ export function buildShareDiagnosticItem({
     'terminal_runtime', 'turn_start', 'turn_end', 'step_start', 'step_end',
     'vision_route', 'vision_sub_call', 'screenshot',
   ]);
-  const projected = events.filter(event => allowedKinds.has(event?.kind)).map(event => {
+  const projected = events.filter(event => allowedKinds.has(event?.kind)
+    && !(event.kind === 'note' && LOCAL_CLICK_NOTES.has(event.data?.note))).map(event => {
     // The default recorder tier already projects tool results. Projecting a
     // second time would turn its resultStatus into "unknown" because the raw
     // result field is intentionally absent. Lossless events still need the

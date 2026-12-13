@@ -14236,7 +14236,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // A vision run: the point the model gave (image px), and only what the
     // run offers; repeats count only while the screen stays unchanged.
     if (vision?.tool === 'click_at') {
-      const point = vision.modelArgs || args;
+      const point = vision.mark ? vision.keyframePoint : vision.modelArgs || args;
       return `[COORDINATE CLICK WARNING: You've clicked at or near (${point.x}, ${point.y}) several times and the screen did not change after any of those clicks. The point may be missing its target. Zoom into that area to see exactly where the control is, then click its centre, use a different control or key, or scroll it into view. Do not click this point again unless the screen has changed.]`;
     }
     const cssBoxHint = this._canUseToolInCurrentBatch(allowedToolNames, 'inspect_element_styles')
@@ -14247,7 +14247,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
 
   _coordinateClickStopMessage(args = {}, vision = null) {
     if (vision?.tool === 'click_at') {
-      const point = vision.modelArgs || args;
+      const point = vision.mark ? vision.keyframePoint : vision.modelArgs || args;
       return `Stopped: I clicked at (or near) (${point.x}, ${point.y}) in the screenshot several times and the screen did not change after any of those clicks. That point is missing its target, or the control there does nothing. Please give a different instruction or check the page yourself.`;
     }
     // Show the model's actual args, not _checkCoordClickLoop's 5px bucket —
@@ -19932,6 +19932,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // A native <select> is focused for type_text instead of opening a popup
     // no screenshot shows; a repeated click on a control is refused.
     const preflight = await this._visionClickPreflight(tabId, {
+      mark: vision?.mark,
       x, y, button: vision?.button || 'left', clickCount: vision?.clickCount || 1,
       submitDetected: detectedSubmitAction?.isSubmit === true,
     });
@@ -53316,7 +53317,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         if (!result) {
         const useTools = provider.supportsTools && tools.length > 0;
         const { messages: prunedMessages, tools: requestTools, reduction } = compactVisionRequest(
-          this._pruneOldImages(modelMessagesForRun(), provider), tools,
+          await this._visionWithClickMarks(tabId, this._pruneOldImages(modelMessagesForRun(), provider),
+            userMessage, visionPromptNow && mode === 'act' && allowedToolNames.has('click_at')), tools,
           visionPromptNow && mode === 'act' && steps > 1 && tier === 'full' && this._isWebBrainCloudProvider(provider)
             && useTools && !this.strictSecretMode && !completionRecoveryPolicy && !calculationToolPolicy && !completionToolChoice);
           const chatOpts = {
@@ -54808,7 +54810,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         const tokenLimitTrial = tokenLimitTrialPending;
         tokenLimitTrialPending = false;
         const { messages: prunedMessages, tools: requestTools, reduction } = compactVisionRequest(
-          pendingVisionFallbackMessages || this._pruneOldImages(tokenLimitTrial ? this._emergencyTrimModelCopy(modelMessagesForRun()) : modelMessagesForRun(), provider),
+          pendingVisionFallbackMessages || await this._visionWithClickMarks(tabId,
+            this._pruneOldImages(tokenLimitTrial ? this._emergencyTrimModelCopy(modelMessagesForRun()) : modelMessagesForRun(), provider),
+            userMessage, !fastResult && !tokenLimitTrial && visionPromptNow && mode === 'act' && allowedToolNames.has('click_at')),
           tools, !fastResult && !pendingVisionFallbackMessages && !tokenLimitTrial
             && visionPromptNow && mode === 'act' && steps > 1 && tier === 'full' && this._isWebBrainCloudProvider(provider)
             && provider.supportsTools && !this.strictSecretMode && !completionRecoveryPolicy && !calculationToolPolicy && !completionToolChoice);
