@@ -30,7 +30,7 @@ import {
   saveUiScale,
   uiScaleShortcutAction,
 } from './ui-scale.js';
-import { buildRecommendedActions, shouldShowRecommendedActions } from './recommended-actions.js';
+import { buildRecommendedActions, isDocumentTabUrl, shouldShowRecommendedActions } from './recommended-actions.js';
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
 import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js';
 import {
@@ -6832,7 +6832,19 @@ async function refreshRecommendedActions() {
 
   const tabId = currentTabId;
   try {
-    const pageInfo = await sendToBackground('get_page_info', { tabId });
+    let pageInfo;
+    try {
+      pageInfo = await sendToBackground('get_page_info', { tabId });
+    } catch {
+      // PDF tabs answer get_page_info with nothing: Chrome shows the PDF in
+      // our own viewer page and Firefox's built-in pdf.js viewer blocks
+      // content scripts. Fall back to the tab URL and title when the URL
+      // itself identifies a paper page or PDF, so document contexts still
+      // get suggested actions.
+      const tab = await chrome.tabs.get(tabId);
+      if (!isDocumentTabUrl(tab?.url || '')) throw new Error('no page info');
+      pageInfo = { url: tab.url, title: tab.title || '' };
+    }
     if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     const sourceUrl = typeof pageInfo?.url === 'string' ? pageInfo.url : '';
     const webbrainPromotionVariant = Math.random() < 0.5 ? 'linkedin' : 'x';

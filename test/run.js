@@ -26003,6 +26003,24 @@ test('read-only recommendations carry immediate first-tool run options', () => {
       'get_accessibility_tree',
       { filter: 'visible', maxDepth: 10 },
     ],
+    [
+      { url: 'https://arxiv.org/abs/2501.12345', title: '[2501.12345] Example paper' },
+      'summarize-paper',
+      'read_page',
+      { includeChrome: false },
+    ],
+    [
+      { url: 'https://arxiv.org/abs/2501.12345', title: '[2501.12345] Example paper' },
+      'paper-authors',
+      'read_page',
+      { includeChrome: false },
+    ],
+    [
+      { url: 'https://example.com/annual-report.pdf', title: 'Annual report' },
+      'summarize-pdf',
+      'read_page',
+      { includeChrome: false },
+    ],
   ];
 
   for (const buildRecommendedActions of [buildRecommendedActionsCh, buildRecommendedActionsFx]) {
@@ -26120,6 +26138,69 @@ test('X and LinkedIn profile pages get a person research suggestion', () => {
     }
     assert.equal(buildRecommendedActions({ url: 'https://x.com/messages/123', title: 'Messages' }).some((a) => a.id === 'research-person'), false);
   }
+});
+
+test('scientific paper pages get paper, author, citation and related-work suggestions', () => {
+  const paperPages = [
+    { url: 'https://arxiv.org/abs/2501.12345', title: '[2501.12345] Example paper' },
+    { url: 'https://arxiv.org/pdf/2501.12345v2', title: 'Example paper' },
+    { url: 'https://arxiv.org/html/2501.12345v2', title: 'Example paper' },
+    { url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Farxiv.org%2Fpdf%2F2501.12345', title: 'Example paper' },
+    { url: 'https://www.biorxiv.org/content/10.1101/2024.01.01.123456v1', title: 'A preprint' },
+    { url: 'https://pubmed.ncbi.nlm.nih.gov/12345678/', title: 'PubMed abstract' },
+    { url: 'https://www.nature.com/articles/s41586-023-06132-1', title: 'Nature article' },
+    { url: 'https://openreview.net/forum?id=abc123XYZ', title: 'OpenReview paper' },
+    { url: 'https://dl.acm.org/doi/10.1145/3576917', title: 'ACM article' },
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const pageInfo of paperPages) {
+      const actions = build(pageInfo);
+      const ids = actions.map((a) => a.id);
+      assert.ok(ids.includes('summarize-paper'), `${label}: no paper summary for ${pageInfo.url}`);
+      assert.ok(ids.includes('paper-authors'), `${label}: no author research for ${pageInfo.url}`);
+      const authors = actions.find((a) => a.id === 'paper-authors');
+      assert.equal(authors.label, 'Research the authors', `${label}: wrong author action label for ${pageInfo.url}`);
+      assert.equal(authors.mode, 'ask', `${label}: author research must stay read-only for ${pageInfo.url}`);
+      assert.match(authors.prompt, /h-index/i, `${label}: author research must cover h-index for ${pageInfo.url}`);
+      assert.match(authors.prompt, /LinkedIn/i, `${label}: author research must cover LinkedIn for ${pageInfo.url}`);
+      assert.match(authors.prompt, /semanticscholar\.org\/graph\/v1\/author\/search/i, `${label}: author research must name the Semantic Scholar API for ${pageInfo.url}`);
+    }
+
+    const arxiv = build(paperPages[0], { max: 8 });
+    const byId = new Map(arxiv.map((action) => [action.id, action]));
+    assert.match(byId.get('summarize-paper')?.prompt || '', /arxiv\.org\/pdf\/2501\.12345/, 'arXiv summary should name the PDF endpoint');
+    assert.match(byId.get('cite-paper')?.prompt || '', /arxiv\.org\/bibtex\/2501\.12345/, 'arXiv citation should name the BibTeX endpoint');
+    assert.match(byId.get('related-papers')?.prompt || '', /arXiv:2501\.12345/, 'related work should carry the arXiv id');
+    assert.match(byId.get('paper-code-data')?.prompt || '', /paperswithcode\.com\/api\/v1\/papers\/\?arxiv_id=2501\.12345/, 'code search should carry the arXiv id');
+
+    // A versioned PDF behind WebBrain's own viewer page still unwraps to the paper.
+    const viewer = build(paperPages[3]);
+    assert.match(viewer.find((a) => a.id === 'cite-paper')?.prompt || '', /arxiv\.org\/bibtex\/2501\.12345/, 'viewer-wrapped arXiv PDF lost the BibTeX endpoint');
+
+    // Lookalike hosts must not trigger paper actions.
+    assert.equal(build({ url: 'https://arxiv.org.evil.test/abs/2501.12345' }).some((a) => a.id === 'summarize-paper'), false, `${label}: lookalike arXiv host got paper actions`);
+    assert.equal(build({ url: 'https://nature.com.evil.test/articles/x' }).some((a) => a.id === 'summarize-paper'), false, `${label}: lookalike Nature host got paper actions`);
+    // arXiv listing and API routes are not paper pages.
+    assert.equal(build({ url: 'https://arxiv.org/list/cs.CL/recent', title: 'arXiv cs.CL recent' }).some((a) => a.id === 'summarize-paper'), false, `${label}: arXiv listing got paper actions`);
+
+    // A generic PDF gets the plain document summary without paper-specific
+    // author research.
+    const pdf = build({ url: 'https://example.com/annual-report.pdf', title: 'Annual report' });
+    assert.ok(pdf.some((a) => a.id === 'summarize-pdf'), `${label}: generic PDF lost the document summary`);
+    assert.equal(pdf.some((a) => a.id === 'paper-authors'), false, `${label}: generic PDF got author research`);
+    assert.match(pdf.find((a) => a.id === 'summarize-pdf')?.prompt || '', /read_pdf/, `${label}: PDF summary must name read_pdf`);
+
+    // Researcher profile pages and Scholar searches.
+    const profile = build({ url: 'https://scholar.google.com/citations?user=ABC123&hl=en', title: 'Author profile' });
+    assert.ok(profile.some((a) => a.id === 'researcher-profile'), `${label}: Scholar profile lost the researcher summary`);
+    assert.ok(build({ url: 'https://orcid.org/0000-0002-1825-0097', title: 'ORCID' }).some((a) => a.id === 'researcher-profile'), `${label}: ORCID lost the researcher summary`);
+    assert.ok(build({ url: 'https://www.semanticscholar.org/author/Ada-Lovelace/145116671', title: 'Ada Lovelace' }).some((a) => a.id === 'researcher-profile'), `${label}: Semantic Scholar author lost the researcher summary`);
+    const search = build({ url: 'https://scholar.google.com/scholar?q=graph+neural+networks', title: 'Google Scholar results' });
+    assert.ok(search.some((a) => a.id === 'scholar-search'), `${label}: Scholar search lost the ranking action`);
+    assert.equal(search.some((a) => a.id === 'researcher-profile'), false, `${label}: Scholar search got a researcher summary`);
+  }
+
+  assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
 test('WordPress admin pages get drafting and template suggestions', () => {
