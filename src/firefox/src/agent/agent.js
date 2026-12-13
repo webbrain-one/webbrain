@@ -13646,6 +13646,11 @@ export class Agent extends LoopDetector {
     'compare-price': new Set(['get_accessibility_tree']),
     'find-coupons': new Set(['get_accessibility_tree']),
     'summarize-google-drive-view': new Set(['get_accessibility_tree']),
+    // On PDF tabs read_page redirects to read_pdf, so one first-tool covers
+    // both paper pages and open PDF documents.
+    'summarize-paper': new Set(['read_page']),
+    'paper-authors': new Set(['read_page']),
+    'summarize-pdf': new Set(['read_page']),
   });
   // Tools that return page or document content. Deliberately excludes
   // screenshot, scroll, waits, and window probes: they observe that something
