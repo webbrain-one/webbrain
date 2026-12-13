@@ -4782,6 +4782,9 @@ test('matches github.com and documents account and generated-content guidance', 
     assert.match(adapter?.notes || '', /blank description, prefer Copilot > "Summary"/i);
     assert.match(adapter?.notes || '', /Summary ignores existing description text/i);
     assert.match(adapter?.notes || '', /preserve repository templates and user content/i);
+    assert.match(adapter?.notes || '', /only observed changed files.*only from inspected diffs.*tests only from observed results/i);
+    assert.match(adapter?.notes || '', /short sync summary.*verified refs and commit count/i);
+    assert.match(adapter?.notes || '', /distinguish conflicts from CI.*requested prerequisites on the current head commit/i);
     const bulletCount = (adapter?.notes || '').split('\n').filter(line => line.startsWith('- ')).length;
     assert.equal(bulletCount, 8, 'GitHub adapter must stay within its documented eight-bullet prompt budget');
   }

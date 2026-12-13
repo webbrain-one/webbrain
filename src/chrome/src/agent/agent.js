@@ -10929,6 +10929,7 @@ export class Agent extends LoopDetector {
 
   _jevModelMessages(tabId, messages, runOptions = {}, researchHint = '') {
     messages = this._completionEvidenceMessages(tabId, messages, runOptions);
+    messages = this._withPullRequestGuidance(tabId, messages);
     const completionCandidate = this._jevSessions?.get(tabId)?.completionCandidate;
     if (!completionCandidate && !researchHint) return messages;
     // Model-only guidance: never add an invented user turn to the conversation.

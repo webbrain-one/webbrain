@@ -2162,6 +2162,41 @@
     return current && previous.value === current.value && previous.parent === current.parent && previous.form === current.form
       ? { uncertified: true, certificationFailure: snapshot.captureFailures.get(target) || 'owner_unresolved' } : {};
   }
+  // The private snapshot binds an *unsent suggestion* to a blank PR editor.
+  // A new model decision and the normal dispatch certificate are still required.
+  // Only boolean facts leave the content script, never form values or paths.
+  function pullRequestEditor(params, focusTarget, focusedEditor) {
+    if (!params.includePullRequest || location.origin !== 'https://github.com'
+        || !/^\/[^/]+\/[^/]+\/(compare(?:\/|$)|pull\/new\/)/.test(location.pathname)) return;
+    const fields = document.querySelectorAll('textarea[name="pull_request[body]"], textarea#pull_request_body');
+    const field = fields.length === 1 && fields[0];
+    const form = field?.form;
+    if (!form || !form.querySelector('input[name="pull_request[title]"], input#pull_request_title')) return;
+    const facts = {};
+    // The form may show only a subset of the files. Missing evidence prompts
+    // review, never an assertion that a file is absent from the actual diff.
+    if (field.value && field.value !== field.defaultValue && field.value.length <= 12000) {
+      const paths = field.value.match(/(?<![\w./:-])(?:[\w.-]{1,128}\/){1,24}[\w.-]{1,128}\.[a-zA-Z0-9]{1,12}\b/g);
+      if (paths) {
+        const files = new Set(Array.from(document.querySelectorAll('.file-header[data-path], .file[data-path]'),
+          node => node.getAttribute('data-path')));
+        facts.reviewPaths = paths.some(path => !files.has(path));
+      }
+    }
+    if (field !== focusTarget || !focusedEditor || field.value || field.defaultValue || field.disabled
+        || field.readOnly || pendingDOM?.source === 'user' || interventionUnreported) return { facts };
+    const scope = JSON.stringify([location.href, form.action, field.name, field.id,
+      ...Array.from(form.querySelectorAll('input[name^="pull_request["], input#pull_request_title'))
+        .filter(input => input.id === 'pull_request_title' || /^pull_request\[(?:title|head|base|compare)\w*\]$/.test(input.name))
+        .map(input => [input.name, input.value])]);
+    const prior = modelSnapshots.get(params.priorDraftSnapshot);
+    facts.emptyEditor = true;
+    facts.sameEditor = modelSnapshotLive(prior) && prior.runToken === runToken && prior.userAt === lastUserAt
+      && prior.interventionRevision === interventionRevision && prior.prEditor?.field === field
+      && prior.prEditor.form === form && prior.prEditor.scope === scope;
+    return { facts, binding: { field, form, scope } };
+  }
+
   function captureModel(params = {}) {
     if (!active || params.runToken !== runToken) return { ready: false, runToken, documentToken };
     // Which header controls of a conversation are actions, read by the
@@ -2524,10 +2559,11 @@
       const y = (rect.top + rect.height / 2 - (viewport?.offsetTop || 0)) / (viewport?.height || innerHeight);
       if (x >= 0 && x <= 1 && y >= 0 && y <= 1) focusedEditor = { xPercent: Math.round(100 * x), yPercent: Math.round(100 * y) };
     }
+    const pr = !relaxedGrantToken && pullRequestEditor(params, focusTarget, focusedEditor);
     // Metadata-only tests/integration use an existing AX lookup without a new
     // tree. Record those refs lazily only when they resolve to an original node.
     modelSnapshots.set(snapshotToken, { runToken, until: Date.now() + MODEL_SNAPSHOT_MS, targets, uncertified, refs,
-      relaxedGrantToken, relaxedTargets, relaxedInvalidated, captureFailures,
+      relaxedGrantToken, relaxedTargets, relaxedInvalidated, captureFailures, prEditor: pr?.binding,
       hasRefs: !!page || !!window.__wbElementMap, focusTarget, userAt: lastUserAt, interventionRevision });
     for (const [key, snapshot] of modelSnapshots) if (!modelSnapshotLive(snapshot)) modelSnapshots.delete(key);
     while (modelSnapshots.size > 2) modelSnapshots.delete(modelSnapshots.keys().next().value);
@@ -2544,6 +2580,7 @@
     }
     return { ready: true, runToken, documentToken, snapshotToken, targetCount: targets.size, focusedTargetAvailable,
       ...(focusedEditor ? { focusedEditor } : {}),
+      ...(pr?.facts ? { pullRequest: pr.facts } : {}),
       monitoringRelaxed: !!relaxedGrantToken && currentRelaxedGrant(relaxedGrantToken),
       ...(priorityTarget && captureFailures.has(priorityTarget) ? { certificationFailure: captureFailures.get(priorityTarget) } : {}),
       ...(params.observationRef ? { observationScopeCaptured } : {}),
