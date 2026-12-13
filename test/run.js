@@ -26273,6 +26273,8 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     assert.match(status.prompt, /is_retracted/, `${label}: status check must read is_retracted`);
     assert.match(status.prompt, /pull_notice_works/, `${label}: status check must use OpenAlex notice metadata, not related_works`);
     assert.doesNotMatch(status.prompt, /related_works/, `${label}: status check must not treat related_works as notices`);
+    assert.match(status.prompt, /crossref\.org\/works\?filter=updates:/, `${label}: status Crossref check must use the updates filter`);
+    assert.doesNotMatch(status.prompt, /crossref[^ ]*filter=references:/, `${label}: status Crossref check must not use the references filter`);
     assert.match(status.prompt, /retracted|corrected|editorial notice/i, `${label}: status check must cover retraction and notices`);
     // A publisher (DOI-based) status prompt tells the agent to use the on-page DOI.
     const pubStatus = build({ url: 'https://www.bmj.com/content/381/bmj.e071234', title: 'BMJ' }, { max: 6 }).find((a) => a.id === 'paper-status');
