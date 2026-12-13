@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- The side panel's lightning-bolt popover now carries a **Subscribe to WebBrain Compass** link whenever the bolt is grey because no managed Compass provider is selected. It is a real accent-colored, underlined link, so one click opens this browser's device-bound subscribe page in a new tab; the popover only takes pointer events while it is shown, and no link appears under Strict Secret mode or offline, which a subscription does not settle. Chrome and Firefox.
+
 ## [50.5.0] - 2026-12-13
 
 ### Added

@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "Поточні налаштування не дозволяють моделі ухвалювати рішення для браузера",
   "sp.decision_backbone.popover_title": "Пріоритет моделі ухвалення рішень",
   "sp.decision_backbone.popover_body": "Для підтримуваних дій у браузері спочатку використовується модель ухвалення рішень. У неоднозначних випадках керування переходить до основної моделі. Доступно з Compass або налаштованою моделлю ухвалення рішень для браузера.",
+  "sp.decision_backbone.subscribe_link": "Підписатися на WebBrain Compass",
   "st.providers.compass_usage": "Тижнева квота Compass: залишилося {pct} %",
   "st.providers.compass_resets": "Оновлення: {time}",
   "st.providers.compass_signup": "Зареєструватися, щоб збільшити квоту",

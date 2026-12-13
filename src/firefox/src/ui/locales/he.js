@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "ההגדרות הנוכחיות אינן מאפשרות להשתמש במודל ההחלטות לפעולות בדפדפן",
   "sp.decision_backbone.popover_title": "העדפת מודל ההחלטות",
   "sp.decision_backbone.popover_body": "בפעולות דפדפן נתמכות נעשה שימוש תחילה במודל ההחלטות. במקרים של חוסר ודאות המודל הראשי מטפל בפעולה. האפשרות זמינה עם Compass או לאחר הגדרת מודל החלטות לדפדפן.",
+  "sp.decision_backbone.subscribe_link": "הירשם ל-WebBrain Compass",
   "st.providers.compass_usage": "מכסת Compass השבועית: נותרו {pct}%",
   "st.providers.compass_resets": "מועד האיפוס: {time}",
   "st.providers.compass_signup": "הרשמה להגדלת המכסה",

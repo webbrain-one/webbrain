@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "현재 설정에서는 브라우저 작업에 판단 모델을 사용할 수 없습니다",
   "sp.decision_backbone.popover_title": "판단 모델 우선 사용",
   "sp.decision_backbone.popover_body": "지원되는 브라우저 작업에는 먼저 판단 모델을 사용합니다. 판단이 어려운 작업은 기본 모델이 처리합니다. Compass를 사용하거나 브라우저용 판단 모델을 구성하면 이 기능을 사용할 수 있습니다.",
+  "sp.decision_backbone.subscribe_link": "WebBrain Compass 구독하기",
   "st.providers.compass_usage": "Compass 주간 사용 한도: {pct}% 남음",
   "st.providers.compass_resets": "초기화 시각: {time}",
   "st.providers.compass_signup": "가입하여 사용 한도 늘리기",

@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "Las decisiones del navegador no están disponibles con los ajustes actuales",
   "sp.decision_backbone.popover_title": "Prioridad del modelo de decisión",
   "sp.decision_backbone.popover_body": "Usa primero el modelo de decisión para los pasos del navegador compatibles. El modelo principal se encarga de los pasos dudosos. Disponible con Compass o con un modelo de decisión configurado para el navegador.",
+  "sp.decision_backbone.subscribe_link": "Suscríbete a WebBrain Compass",
   "st.providers.compass_usage": "Cupo semanal de Compass: queda un {pct} %",
   "st.providers.compass_resets": "Se restablece {time}",
   "st.providers.compass_signup": "Regístrate para ampliar el cupo",

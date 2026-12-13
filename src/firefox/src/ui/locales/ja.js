@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "現在の設定ではブラウザー操作に判断モデルを使用できません",
   "sp.decision_backbone.popover_title": "判断モデルを優先",
   "sp.decision_backbone.popover_body": "対応するブラウザー操作では、まず判断モデルを使用します。判断が難しい操作はメインモデルが担当します。Compass の使用時、またはブラウザー用の判断モデルを設定すると利用できます。",
+  "sp.decision_backbone.subscribe_link": "WebBrain Compass に登録する",
   "st.providers.compass_usage": "Compass の週間利用枠：残り {pct}%",
   "st.providers.compass_resets": "リセット時刻：{time}",
   "st.providers.compass_signup": "登録して利用枠を増やす",
