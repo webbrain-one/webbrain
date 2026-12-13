@@ -253,6 +253,7 @@ export default {
   // --- Onboarding --------------------------------------------------------
   'ob.step': '{current} daripada {total}',
   'ob.welcome.title': 'Selamat datang ke WebBrain',
+  'safari.capabilities': 'Gunakan Tanya untuk mengetahui lebih lanjut tentang sesuatu halaman. Dalam mod Lakukan, anda boleh meminta WebBrain mengklik, mengisi borang atau menghantar mesej daripada akaun anda di laman seperti WhatsApp Web dan Telegram Web. Jika diminta meneruskan perbualan, ia boleh membalas mesej seterusnya. Mod Dev membolehkan anda memeriksa halaman. Auto memilih mod bagi setiap permintaan.',
   'ob.welcome.body': 'WebBrain ialah agen pelayar AI yang berada di bar sisi anda. Ia boleh membaca halaman, menjawab soalan, mengisi borang, mengklik butang dan mengautomasi tugasan web berbilang langkah.',
   'ob.welcome.note': 'Mari semak beberapa perkara sebelum bermula.',
   'ob.act.title': 'Semak sebelum mod Act',

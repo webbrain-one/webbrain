@@ -253,6 +253,7 @@ export default {
   // --- Onboarding --------------------------------------------------------
   'ob.step': '{current} de {total}',
   'ob.welcome.title': 'Bienvenido a WebBrain',
+  'safari.capabilities': 'Usa Preguntar para obtener información sobre una página. En el modo Actuar, puedes pedirle a WebBrain que haga clic, rellene formularios o envíe mensajes desde tus cuentas en sitios como WhatsApp Web y Telegram Web. Si le pides que continúe una conversación, puede responder a los mensajes siguientes. Dev permite inspeccionar la página. Auto elige un modo para cada solicitud.',
   'ob.welcome.body': 'WebBrain es un agente de navegador con IA que vive en tu barra lateral. Puede leer páginas, responder preguntas, rellenar formularios, hacer clic en botones y automatizar tareas de varios pasos en la web.',
   'ob.welcome.note': 'Repasemos un par de cosas antes de empezar.',
   'ob.act.title': 'Revisa antes de usar el modo Actuar',

@@ -699,6 +699,7 @@ export default {
   // --- Onboarding ---
   'ob.step': '{current} von {total}',
   'ob.welcome.title': 'Willkommen bei WebBrain',
+  'safari.capabilities': 'Mit „Fragen“ erfährst du mehr über eine Seite. Im Modus „Handeln“ kannst du WebBrain bitten, auf Elemente zu klicken, Formulare auszufüllen oder über deine Konten auf Websites wie WhatsApp Web und Telegram Web Nachrichten zu senden. Wenn du darum bittest, ein Gespräch fortzusetzen, kann es auch auf weitere Nachrichten antworten. Mit „Dev“ kannst du die Seite untersuchen. „Auto“ wählt für jede Anfrage den passenden Modus.',
   'ob.welcome.body': 'WebBrain ist ein KI-Browser-Agent in Ihrer Seitenleiste. Er kann Seiten lesen, Fragen beantworten, Formulare ausfüllen, auf Buttons klicken und mehrstufige Aufgaben im Web automatisieren.',
   'ob.welcome.note': 'Lassen Sie uns einige Punkte durchgehen, bevor Sie loslegen.',
   'ob.act.title': 'Vor dem Handeln-Modus überprüfen',
