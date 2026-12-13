@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "Hindi magagamit ang modelo ng pagpapasya para sa mga hakbang sa browser sa kasalukuyang mga setting",
   "sp.decision_backbone.popover_title": "Unahin ang modelo ng pagpapasya",
   "sp.decision_backbone.popover_body": "Para sa mga sinusuportahang hakbang sa browser, gamitin muna ang modelo ng pagpapasya. Ang pangunahing modelo ang hahawak sa mga hakbang na hindi tiyak. Magagamit ito sa Compass o kapag may nakatakdang modelo ng pagpapasya para sa browser.",
+  "sp.decision_backbone.subscribe_link": "Mag-subscribe sa WebBrain Compass",
   "st.providers.compass_usage": "Lingguhang quota sa Compass: {pct}% ang natitira",
   "st.providers.compass_resets": "Magrereset sa {time}",
   "st.providers.compass_signup": "Mag-sign up para sa mas malaking quota",

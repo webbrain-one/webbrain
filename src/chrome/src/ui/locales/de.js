@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "Browserentscheidungen sind mit den aktuellen Einstellungen nicht verfügbar",
   "sp.decision_backbone.popover_title": "Entscheidungsmodell bevorzugen",
   "sp.decision_backbone.popover_body": "Bei unterstützten Browserschritten kommt zuerst das Entscheidungsmodell zum Einsatz. Bei Unsicherheit übernimmt das Hauptmodell. Verfügbar mit Compass oder einem konfigurierten Entscheidungsmodell für den Browser.",
+  "sp.decision_backbone.subscribe_link": "WebBrain Compass abonnieren",
   "st.providers.compass_usage": "Wöchentliches Compass-Kontingent: noch {pct} % verfügbar",
   "st.providers.compass_resets": "Wird {time} zurückgesetzt",
   "st.providers.compass_signup": "Registrieren, um das Kontingent zu erhöhen",

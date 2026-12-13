@@ -1464,13 +1464,29 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
 }
 
 .decision-backbone-menu:hover .decision-backbone-popover,
-.decision-backbone-menu:focus-within .decision-backbone-popover {
+.decision-backbone-menu:focus-within .decision-backbone-popover,
+/* The subscribe link sits well to the side of the bolt, so the switch's own
+   hover never reaches it: sidepanel.js pins the menu while the pointer is over
+   the switch or the popover, and for a short grace period after it leaves. */
+.decision-backbone-menu.is-pinned .decision-backbone-popover {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
 .decision-backbone-popover.hidden { display: none; }
+
+/* The popover carries a subscribe link, so the pointer has to be able to reach
+   it: pointer events turn on only while it is shown, and a transparent bridge
+   covers the 10px gap above the bolt so the hover survives the trip up. */
+.decision-backbone-popover::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% - 2px);
+  height: 12px;
+}
 
 .decision-backbone-popover-title {
   color: var(--text-primary);
@@ -1484,6 +1500,27 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
   font-size: 11px;
   line-height: 1.4;
 }
+
+.decision-backbone-subscribe {
+  /* End-aligned, so the link sits right above the bolt and the pointer only has
+     to cross the gap. The padding is hit area, not ink. */
+  justify-self: end;
+  padding-block: 4px;
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.decision-backbone-subscribe:hover { color: var(--accent-hover); }
+
+.decision-backbone-subscribe:focus-visible {
+  outline: 2px solid var(--accent, #6c63ff);
+  outline-offset: 2px;
+}
+
+.decision-backbone-subscribe[hidden] { display: none; }
 
 .status-dot {
   width: 8px;

@@ -14,6 +14,7 @@ export default {
   "sp.decision_backbone.unavailable": "Cài đặt hiện tại không cho phép dùng mô hình ra quyết định cho các bước trên trình duyệt",
   "sp.decision_backbone.popover_title": "Ưu tiên mô hình ra quyết định",
   "sp.decision_backbone.popover_body": "Dùng mô hình ra quyết định trước cho các bước được hỗ trợ trên trình duyệt. Mô hình chính xử lý các bước chưa chắc chắn. Có thể dùng tính năng này với Compass hoặc sau khi cấu hình mô hình ra quyết định cho trình duyệt.",
+  "sp.decision_backbone.subscribe_link": "Đăng ký WebBrain Compass",
   "st.providers.compass_usage": "Hạn mức Compass hằng tuần: còn {pct}%",
   "st.providers.compass_resets": "Đặt lại lúc {time}",
   "st.providers.compass_signup": "Đăng ký để tăng hạn mức",

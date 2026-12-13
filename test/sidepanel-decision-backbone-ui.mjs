@@ -73,7 +73,13 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
         const state = () => page.evaluate(() => {
           const btn = document.getElementById('btn-decision-backbone');
           const popover = document.getElementById('decision-backbone-popover');
+          const menu = document.getElementById('decision-backbone-menu');
           const bolt = btn.querySelector('svg polygon');
+          const subscribe = document.getElementById('decision-backbone-subscribe');
+          const subscribeStyle = subscribe && getComputedStyle(subscribe);
+          const hex = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().replace('#', '');
+          const digits = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex;
+          const rgb = parseInt(digits, 16);
           return {
             title: btn.title,
             label: btn.getAttribute('aria-label'),
@@ -82,7 +88,17 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
             disabled: btn.disabled,
             boltFill: getComputedStyle(bolt).fill,
             popoverOpacity: getComputedStyle(popover).opacity,
+            popoverPointerEvents: getComputedStyle(popover).pointerEvents,
+            popoverPinned: menu.classList.contains('is-pinned'),
             popoverText: popover.textContent,
+            accentColor: `rgb(${(rgb >> 16) & 255}, ${(rgb >> 8) & 255}, ${rgb & 255})`,
+            subscribe: subscribe && {
+              hidden: subscribe.hidden,
+              href: subscribe.getAttribute('href'),
+              text: subscribe.textContent,
+              color: subscribeStyle.color,
+              underline: subscribeStyle.textDecorationLine,
+            },
             log: structuredClone(window.__log),
             store: { ...window.__store },
           };
@@ -198,6 +214,81 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
         assert.match(s.popoverText, /Decision model backbone/);
         assert.match(s.popoverText, /configured browser decision model/);
       }, { provider: 'webbrain_cloud' });
+    });
+
+    test('a greyed bolt for want of Compass offers one-click WebBrain Compass subscribe', async () => {
+      await fixture(async ({ page, state }) => {
+        let s = await state();
+        assert.equal(s.disabled, true);
+        assert.equal(s.subscribe.hidden, false, 'the popover carries the subscribe link');
+        assert.equal(s.subscribe.text, 'Subscribe to WebBrain Compass');
+        assert.equal(s.subscribe.underline, 'underline', 'the link is underlined');
+        assert.equal(s.subscribe.color, s.accentColor, 'the link is accent-colored');
+        assert.equal(s.subscribe.href, 'https://webbrain.one/subscribe', 'no device id yet, no client_reference_id');
+        assert.equal(s.popoverPointerEvents, 'none', 'the resting popover takes no clicks');
+        await page.hover('#decision-backbone-menu');
+        await page.waitForFunction(() => getComputedStyle(document.getElementById('decision-backbone-popover')).opacity === '1');
+        s = await state();
+        assert.equal(s.popoverPointerEvents, 'auto', 'the shown popover is clickable');
+        const popup = page.waitForEvent('popup');
+        await page.click('#decision-backbone-subscribe');
+        assert.equal((await popup).url(), 'https://webbrain.one/subscribe');
+      }, { provider: 'openrouter' });
+    });
+
+    test('the subscribe link is bound to this browser once a Compass device id exists', async () => {
+      await fixture(async ({ state }) => {
+        assert.equal((await state()).subscribe.href, 'https://webbrain.one/subscribe?client_reference_id=device-guid-1');
+      }, { provider: 'openrouter', settings: { webbrainDeviceGuid: 'device-guid-1' } });
+    });
+
+    test('the subscribe link stays out when the bolt is live or subscribing cannot help', async () => {
+      await fixture(async ({ state }) => {
+        assert.equal((await state()).subscribe.hidden, true, 'a managed Compass provider needs no nudge');
+      }, { provider: 'webbrain_cloud' });
+      // Strict Secret mode and an offline browser refuse browser decisions under
+      // any provider, so a grey bolt there is not a missing subscription.
+      for (const provider of ['webbrain_cloud', 'openrouter']) {
+        await fixture(async ({ state }) => {
+          const s = await state();
+          assert.equal(s.disabled, true);
+          assert.equal(s.subscribe.hidden, true, `${provider}: Strict Secret mode is not solved by subscribing`);
+        }, { provider, settings: { strictSecretMode: true } });
+      }
+      await fixture(async ({ page, state }) => {
+        assert.equal((await state()).subscribe.hidden, false, 'online, the grey bolt offers the link');
+        await page.evaluate(() => {
+          Object.defineProperty(navigator, 'onLine', { get: () => false, configurable: true });
+          window.dispatchEvent(new Event('offline'));
+        });
+        await page.waitForFunction(() => document.getElementById('decision-backbone-subscribe').hidden);
+        assert.equal((await state()).subscribe.hidden, true, 'offline is not solved by subscribing');
+      }, { provider: 'openrouter' });
+    });
+
+    // The link sits to the side of the bolt, so the pointer leaves the switch's
+    // 28px box on the way to it. A hover-only popover closed there and the link
+    // was effectively unclickable; the menu pins it open instead.
+    test('the popover survives the sideways trip to the subscribe link', async () => {
+      await fixture(async ({ page, state }) => {
+        const bolt = await page.locator('#btn-decision-backbone').boundingBox();
+        await page.hover('#btn-decision-backbone');
+        await page.waitForFunction(() => getComputedStyle(document.getElementById('decision-backbone-popover')).opacity === '1');
+        for (let step = 1; step <= 6; step += 1) {
+          await page.mouse.move(bolt.x - step * 12, bolt.y + bolt.height / 2);
+          const s = await state();
+          assert.equal(s.popoverPinned, true, `step ${step}: the menu stays pinned past the switch`);
+          assert.equal(s.popoverPointerEvents, 'auto', `step ${step}: the popover stays clickable on the way`);
+        }
+        const link = await page.locator('#decision-backbone-subscribe').boundingBox();
+        await page.mouse.move(link.x + link.width / 2, link.y + link.height / 2);
+        assert.equal((await state()).popoverPointerEvents, 'auto', 'the pointer re-enters the pinned popover');
+        const popup = page.waitForEvent('popup');
+        await page.click('#decision-backbone-subscribe');
+        assert.equal((await popup).url(), 'https://webbrain.one/subscribe');
+        // Taking the link releases the pin, so the box does not linger behind it.
+        await page.waitForFunction(() => !document.getElementById('decision-backbone-menu').classList.contains('is-pinned'));
+      }, { provider: 'openrouter' });
     });
   });
 }
