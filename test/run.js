@@ -26192,7 +26192,8 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     { url: 'https://www.pnas.org/doi/10.1073/pnas.2025621118', title: 'PNAS paper' },
     { url: 'https://bmcbiol.biomedcentral.com/articles/10.1186/1741-7007-7-10', title: 'BMC paper' },
     { url: 'https://www.lens.org/lens/scholar/article/181-440-771-548-406/citations/citing', title: 'Lens paper' },
-    { url: 'https://www.clinicaltrials.gov/ct2/show/NCT03502551', title: 'Clinical trial' },
+    { url: 'https://www.clinicaltrials.gov/study/NCT03502551', title: 'Clinical trial' },
+    { url: 'https://clinicaltrials.gov/ct2/show/NCT03502551', title: 'Clinical trial (legacy)' },
     { url: 'https://connectedpapers.com/main/0b4c513b66754d5e7c700508629e2d28b1061609', title: 'Connected Papers graph' },
   ];
   for (const [label, build, isDocumentTabUrl, isPdfDocumentUrl] of [
@@ -26234,7 +26235,7 @@ test('scientific paper pages get paper, author, citation and related-work sugges
 
     // Keyword-free publisher roots and non-article routes stay out, while
     // their article and resource routes stay in.
-    for (const rootUrl of ['https://ieeexplore.ieee.org/', 'https://www.mdpi.com/', 'https://www.bmj.com/']) {
+    for (const rootUrl of ['https://ieeexplore.ieee.org/', 'https://www.mdpi.com/', 'https://www.bmj.com/', 'https://www.clinicaltrials.gov/', 'https://connectedpapers.com/']) {
       assert.equal(build({ url: rootUrl, title: 'Home' }).some((a) => a.id === 'summarize-paper'), false, `${label}: ${rootUrl} root got paper actions`);
     }
     assert.ok(build({ url: 'https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9876543', title: 'IEEE' }).some((a) => a.id === 'summarize-paper'), `${label}: IEEE stamp route lost paper actions`);
@@ -26270,6 +26271,8 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     assert.equal(status.mode, 'ask', `${label}: status check must stay read-only`);
     assert.match(status.prompt, /api\.openalex\.org\/works\/arXiv:2501\.12345/, `${label}: arXiv status must name the OpenAlex arXiv lookup`);
     assert.match(status.prompt, /is_retracted/, `${label}: status check must read is_retracted`);
+    assert.match(status.prompt, /pull_notice_works/, `${label}: status check must use OpenAlex notice metadata, not related_works`);
+    assert.doesNotMatch(status.prompt, /related_works/, `${label}: status check must not treat related_works as notices`);
     assert.match(status.prompt, /retracted|corrected|editorial notice/i, `${label}: status check must cover retraction and notices`);
     // A publisher (DOI-based) status prompt tells the agent to use the on-page DOI.
     const pubStatus = build({ url: 'https://www.bmj.com/content/381/bmj.e071234', title: 'BMJ' }, { max: 6 }).find((a) => a.id === 'paper-status');

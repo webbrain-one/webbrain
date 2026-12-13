@@ -161,8 +161,10 @@ function paperContextFromUrl(url = '') {
     return /^\/content\/|(?:\/abstract|\/full)\/\d/i.test(path) ? { kind: 'publisher' } : null;
   }
   if (host === 'clinicaltrials.gov') {
-    // Trial records, not papers, but the same citation/status affordances apply.
-    return /^\/ct2\/(?:show|study)\/NCT\d{6,9}/i.test(path) ? { kind: 'publisher' } : null;
+    // Trial records, not papers, but the same citation/status affordances
+    // apply. The canonical route is /study/NCT…; legacy /ct2/show/ and
+    // /ct2/study/ still resolve.
+    return /^\/(?:ct2\/(?:show|study)|study)\/NCT\d{6,9}/i.test(path) ? { kind: 'publisher' } : null;
   }
   if (host === 'connectedpapers.com') {
     return /^\/main\/[0-9a-f]{6,}/i.test(path) ? { kind: 'publisher' } : null;
@@ -725,7 +727,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     addUnique(actions, {
       id: 'paper-status',
       label: 'Check retraction & status',
-      prompt: `Check whether this paper has been retracted, corrected, or carries an editorial notice. ${read} Resolve it in OpenAlex with fetch_url on ${paper.kind === 'arxiv' ? `https://api.openalex.org/works/arXiv:${paper.bareId}?select=id,title,doi,type,is_retracted,is_paratext,related_works` : 'https://api.openalex.org/works/doi:<doi>?select=id,title,doi,type,is_retracted,is_paratext,related_works using the DOI shown on the page (or the .../works/arXiv:<id> form for a preprint)'}. If is_retracted is true or the title begins with RETRACTED, report it as retracted and link the OpenAlex record and the DOI; also flag corrections or expressions of concern among related_works. If OpenAlex has no matching record, say so instead of guessing. Do not modify anything.`,
+      prompt: `Check whether this paper has been retracted, corrected, or carries an editorial notice. ${read} Resolve it in OpenAlex with fetch_url on ${paper.kind === 'arxiv' ? `https://api.openalex.org/works/arXiv:${paper.bareId}?select=id,title,doi,type,is_retracted,is_paratext,pull_notice_works` : 'https://api.openalex.org/works/doi:<doi>?select=id,title,doi,type,is_retracted,is_paratext,pull_notice_works using the DOI shown on the page (or the .../works/arXiv:<id> form for a preprint)'}. Report it as retracted when is_retracted is true or the title begins with RETRACTED, and list the pull_notice_works (retractions, corrections, errata and expressions of concern) with their titles and links. Crossref is a secondary check for notices via fetch_url on https://api.crossref.org/works?filter=references:<doi>,type:retraction, but it is often rate-limited (HTTP 429) and its coverage is incomplete, so never declare a paper clean from a single source. If OpenAlex has no matching record, say so instead of guessing. Do not modify anything.`,
       mode: 'ask',
     });
     addUnique(actions, {
