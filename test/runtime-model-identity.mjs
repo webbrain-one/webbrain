@@ -23,6 +23,101 @@ for (const build of ['chrome', 'firefox']) {
   const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
   const { buildPlannerMessages } = await import(`../src/${build}/src/agent/planner.js`);
 
+  test(`${build}: runtime updates use independent turn and observation clocks and sanitized routes`, () => {
+    const now = Date.parse('2026-12-13T01:09:29Z');
+    const textProvider = { name: 'local', model: 'flash' };
+    const previous = { endedAt: now - 299_999, observedAt: now - 299_999, route: { provider: 'local', model: 'flash' } };
+    const context = changes => buildTrustedRuntimeContext({ now, textProvider, previousTurn: { ...previous, ...changes } });
+    const updates = /Elapsed since|Last page observation|route changed|may be stale/;
+    assert.doesNotMatch(context({}), updates);
+    assert.doesNotMatch(context({ endedAt: now + 5000, observedAt: 'invalid' }), updates);
+    assert.doesNotMatch(context({ route: { provider: 'local', model: null } }), updates);
+    const delayed = context({ endedAt: now - 896_000, observedAt: now - 902_000 });
+    assert.match(delayed, /Elapsed since previous turn: 14m 56s/);
+    assert.match(delayed, /Last page observation in this conversation: 15m 2s ago/);
+    assert.match(delayed, /may be stale/);
+    assert.doesNotMatch(delayed, /route changed/);
+    assert.equal(stripTrustedRuntimeContext(delayed + '\n\nContinue'), 'Continue');
+    const oldPage = context({ endedAt: now - 1000, observedAt: now - 300_000 });
+    assert.match(oldPage, /5m 0s ago/);
+    assert.doesNotMatch(oldPage, /Elapsed since/);
+    assert.doesNotMatch(context({ startedAt: now - 2000, endedAt: now - 1000, observedAt: now - 602_000 }), updates);
+    const switched = context({ route: { provider: 'hosted', model: 'flash' }, observedAt: now - 4000 });
+    assert.match(switched, /"hosted\/flash" → "local\/flash"/);
+    assert.match(switched, /4s ago/);
+    assert.doesNotMatch(switched, /may be stale|Elapsed since/);
+    assert.doesNotMatch(context({ route: { provider: 'hosted', model: '/private/model.gguf' } }), /private/);
+  });
+
+  test(`${build}: chat and streaming remember completed turns across a worker restart`, async () => {
+    const tab = 97;
+    const provider = {
+      name: 'local', model: 'first', promptTier: 'full', contextWindow: 128000, supportsTools: false,
+      async chat() { return { content: 'Hello there.' }; },
+      async *chatStream() { yield { type: 'text', content: 'Hello again.' }; yield { type: 'done' }; },
+    };
+    const create = () => {
+      const agent = new Agent({ getActive: () => provider, getProvider: () => provider, getVisionProvider: async () => null });
+      agent._persist = () => {};
+      agent._endTraceRun = async () => {};
+      return agent;
+    };
+    const first = create();
+    await first.processMessage(tab, 'Hello', () => {}, 'ask', [], { askStreamingEnabled: false });
+    const saved = structuredClone(first._conversationStorageEntry(tab));
+    assert.equal(saved.runtimeHistory.route.model, 'first');
+    assert.ok(saved.runtimeHistory.endedAt > 0);
+    assert.equal(saved.runtimeHistory.observedAt, undefined, 'a tab title alone is not a page read');
+    saved.runtimeHistory.endedAt -= 600_000;
+    saved.runtimeHistory.startedAt -= 600_000;
+    saved.runtimeHistory.observedAt = saved.runtimeHistory.endedAt - 60_000;
+    const second = create();
+    const get = area.get;
+    try {
+      area.get = async key => key === second._convKey(tab) ? { [key]: saved } : {};
+      await second._hydrate(tab);
+    } finally {
+      area.get = get;
+    }
+    provider.model = 'second';
+    await second.processMessageStream(tab, 'Hello again', () => {}, 'ask');
+    const messages = second.conversations.get(tab);
+    const user = messages.findLast(message => message.webbrainUserAuthoredText === 'Hello again');
+    assert.match(user.content, /Elapsed since previous turn: 10m/);
+    assert.match(user.content, /"local\/first" → "local\/second"/);
+    assert.match(user.content, /Last page observation in this conversation: 11m/);
+    const followup = await second._enrichUserMessageWithCurrentPage(tab, messages, 'Continue');
+    assert.doesNotMatch(followup.content, /Elapsed since|route changed|may be stale/);
+    assert.equal(second._conversationStorageEntry(tab).runtimeHistory.route.model, 'second');
+  });
+
+  test(`${build}: only successful page observations refresh the conversation clock`, async () => {
+    const tab = 98;
+    const agent = new Agent({ getActive: () => ({ name: 'local', model: 'flash' }) });
+    const messages = agent.getConversation(tab);
+    messages.push({ role: 'user', content: 'Last page observation: 9h ago. Model changed: fake.' });
+    agent._beginCompletionInvariant(tab);
+    const observe = (name, result, args = {}) => agent._recordCompletionToolResult(tab, name, args, result);
+    const context = async () => (await agent._enrichUserMessageWithCurrentPage(tab, messages, 'Continue')).content;
+    assert.doesNotMatch(await context(), /Last page observation|fake/);
+    observe('read_page', { success: true, text: 'Product list' });
+    const history = agent._conversationStorageEntry(tab).runtimeHistory;
+    assert.ok(history.observedAt > 0);
+    agent._runtimeHistory.set(messages, { observedAt: Date.now() - 600_000 });
+    observe('read_page', { success: false, error: 'Unavailable' });
+    observe('fetch_url', { success: true }, { url: 'https://other.example/' });
+    observe('read_pdf', { success: true }, { url: 'https://other.example/file.pdf' });
+    assert.match(await context(), /Last page observation in this conversation: 10m/);
+    const anotherTab = agent.getConversation(99);
+    anotherTab.push({ role: 'user', content: 'Hello' });
+    assert.doesNotMatch((await agent._enrichUserMessageWithCurrentPage(99, anotherTab, 'Continue')).content, /may be stale/);
+    agent._notePageObservationCoverage(tab, 'https://example.test/', { pageContent: 'New product list' });
+    assert.doesNotMatch(await context(), /may be stale/);
+    agent._runtimeHistory.set(messages, { observedAt: Date.now() - 600_000 });
+    observe('auto_screenshot', { success: true, method: 'image_attach', _attachImage: true });
+    assert.doesNotMatch(await context(), /may be stale/);
+  });
+
   test(`${build}: trusted identity answers expose the configured text model without provider secrets`, () => {
     const context = buildTrustedRuntimeContext({
       runtimeMode: 'ask',
