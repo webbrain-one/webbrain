@@ -49,6 +49,27 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         sheet.textContent = 'button::before { content: "private text" }';
         if (scanVisualViewport()) throw new Error('Generated content was accepted');
         sheet.remove();
+        const svg = document.body.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'svg'));
+        svg.style.cssText = 'position:absolute;left:400px;top:20px;width:1px;height:1px;overflow:visible';
+        svg.innerHTML = '<image width="200" height="200"/>';
+        const image = svg.firstChild;
+        const loaded = new Promise((resolve, reject) => {
+          image.onload = resolve;
+          image.onerror = () => reject(new Error('SVG fixture failed to load'));
+        });
+        image.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="red"/></svg>'));
+        await loaded;
+        if (document.elementFromPoint(500, 120) !== image) throw new Error('Fixture did not overflow');
+        if (scanVisualViewport()) throw new Error('Overflowing SVG image was accepted');
+        svg.style.width = svg.style.height = '0px';
+        if (scanVisualViewport()) throw new Error('Zero-sized overflowing SVG was accepted');
+        svg.style.width = svg.style.height = '20px';
+        svg.style.overflow = 'hidden';
+        if (!scanVisualViewport()?.masks.some(m => m.x === 400 && m.y === 20 && m.w === 20 && m.h === 20)) {
+          throw new Error('Clipped SVG must be masked');
+        }
+        svg.remove();
         window.requests = [];
         window.fetch = async (url, options) => {
           window.requests.push({ url, headers: options.headers, body: JSON.parse(options.body), redirect: options.redirect });

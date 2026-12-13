@@ -35,6 +35,10 @@ export function scanVisualViewport() {
     const rect = el.getBoundingClientRect();
     const box = clip(rect);
     const style = getComputedStyle(el);
+    // SVG descendants can paint beyond even a zero-sized viewport. Only
+    // trust the viewport mask when the SVG clips its content on both axes.
+    if (el.matches('svg') && style.display !== 'none' && (style.display === 'contents'
+        || style.overflowX !== 'hidden' || style.overflowY !== 'hidden')) return null;
     if (style.display === 'none' || (!el.getClientRects().length && style.display !== 'contents')) continue;
     if (el.matches('canvas,video') || !['none', 'normal'].includes(style.content)) return null;
     if (style.textShadow !== 'none' || style.filter !== 'none' || style.transform !== 'none') return null;
