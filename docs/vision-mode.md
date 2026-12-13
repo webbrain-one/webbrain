@@ -166,6 +166,20 @@ is withheld when site adapters are off or strict secrets or screenshot
 redaction are enabled. These untrusted page observations carry no permission
 or final task verdict.
 
+After scrolling, GitHub can show a second, fixed header. The monitor
+matches the PR number, state and both branch links to the original header
+on each capture. Conflicting headers suppress the panel.
+
+When the live panel shows an open PR with explicit conflicts and a disabled
+merge control, the active model handles the scope decision. Eligible WebBrain
+Cloud runs can make one small text request (`blocked_pull`) to check whether
+the user asked only for an immediate merge. Its only possible proposal is
+`done` with outcome `partial`. A pending check alone never qualifies.
+The full model handles uncertain scope, investigation, additional work and
+stale observations. The normal completion and interruption checks still
+apply. A successful fetch of a diff excerpt gives evidence about that
+excerpt alone.
+
 ### Latency
 
 With an instant model the MV3 fixture's four steps (click and type, send, scroll, done) took about 15 s before these changes and about 7.5 s after:

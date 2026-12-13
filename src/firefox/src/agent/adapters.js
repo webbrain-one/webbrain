@@ -17976,8 +17976,12 @@ const ADAPTERS = [
 
 // A PR conversation has its own controls. Avoid sending release, account
 // setup and file editing instructions to the planner for this page.
+const GITHUB_LIST_NOTES = `
+- Use the pull request number and repository to identify the requested PR. If ambiguous, clarify before acting. Open the conversation for live merge status. A review or list badge cannot establish mergeability.`;
+
 const GITHUB_PULL_NOTES = `
 - On the PR conversation, use the current merge panel and named controls. For a requested merge, check the target, conflicts and required checks. Honor user prerequisites on the current head commit. If uncertain, inspect the relevant control or checks directly.
+- Current widget status takes precedence over historical reviews. For a merge-only request, report a confirmed conflict and disabled merge as partial now. Do not open Resolve conflicts, inspect diffs or investigate further unless requested. A permission denial applies to this session.
 - Prefer the panel's scroll hint over paging through comments. Avoid redundant API requests, especially after a rate limit. Verify the requested change on this PR. Mention visible failures or pending checks without extra reads. Look up a SHA or full report only on request or when needed to verify a condition.
 - Delete a source branch only on explicit request after confirming the merged PR and its head. Verify deletion for that branch.`;
 
@@ -17990,7 +17994,10 @@ export function getActiveAdapter(url) {
     try {
       if (!a.matches(url)) continue;
       if (a.name === 'github' && /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+\/?(?:[?#]|$)/.test(url)) {
-        return { ...a, notes: GITHUB_PULL_NOTES };
+        return { ...a, guidanceVariant: 'pull', notes: GITHUB_PULL_NOTES };
+      }
+      if (a.name === 'github' && /^https:\/\/github\.com\/[^/]+\/[^/]+\/pulls\/?(?:[?#]|$)/.test(url)) {
+        return { ...a, guidanceVariant: 'pulls', notes: GITHUB_LIST_NOTES };
       }
       return a;
     } catch (e) { /* malformed URL or broken matcher — skip */ }

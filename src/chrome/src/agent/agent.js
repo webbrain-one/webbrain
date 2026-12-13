@@ -3,7 +3,7 @@ import { historyMessagesForRecovery } from '../chat-history-recovery.js';
 import '../content/file-upload-policy.js';
 const { validateUploadFile, source: FILE_UPLOAD_POLICY_SOURCE } = globalThis.__wbFileUploadPolicy;
 import { captureCalculationCompletion, captureCalculationEvidence, completionReportingContext, refreshCalculationEvidence, verifyBrowserCompletion } from './completion-runtime.js';
-import { compactCompletionEvidence, compactCompletionMessages, compactCompletionSummary, hasVisionClickWait, recordVisionClick } from './compact-completion.js';
+import { blockedPullPanel, mergeOnlyMessages, mergeOnlySummary, compactCompletionEvidence, compactCompletionMessages, compactCompletionSummary, hasVisionClickWait, recordVisionClick } from './compact-completion.js';
 import { compactVisionRequest, supportsCompactVisionRequest } from './vision-request.js';
 import { bindResumePlan, restoreResumePlan, resumePlanKey, saveResumePlan } from './resume-plan.js';
 import { DECISION_SETTINGS_KEYS, decisionFeatureEnabled } from './decision-config.js';
@@ -1388,7 +1388,8 @@ export class Agent extends LoopDetector {
     // tabId -> { toolName, streak }. Burst state must not leak across tabs or
     // be consumed by read-only preflight checks.
     this.autoScreenshotBursts = new Map();
-    this.lastSeenAdapter = new Map(); // tabId -> adapter name from last enrichment
+    this.lastSeenAdapter = new Map(); // Keep the site name stable for skills.
+    this.lastAdapterVariant = new Map(); // Page-specific guidance can change within one site.
     this._huggingFaceSignupRecoveries = new Map(); // tabId -> task-bound, value-free signup checkpoint
     // tabId -> Set(downloadId): the downloads this conversation produced, the
     // only ones list_downloads shows and read_downloaded_file reads without
@@ -7150,12 +7151,14 @@ export class Agent extends LoopDetector {
       const pageUrl = await this._currentUrl(tabId);
       if (this._checkAbort(tabId) || this._steeringRuns.get(tabId) !== run) break;
       if (run.revision !== revision || this._hasPendingSteering(tabId)) continue;
-      const adapterName = getActiveAdapter(pageUrl)?.name || '';
+      const adapter = getActiveAdapter(pageUrl);
+      const adapterName = adapter?.name || '';
       // A plan or load_skill activates tools for that revision only. Rebuild
       // the current site's automatic baseline, excluding the old task's
       // recommended action, before the revised planner can choose new skills.
       this._resetActiveSkillsForRun(tabId, { refreshPrompt: false });
       this.lastSeenAdapter.set(tabId, adapterName);
+      this.lastAdapterVariant.set(tabId, adapter?.guidanceVariant);
       this._preactivateNyTimesSkillForRun(tabId, mode);
       this._preactivateHumanizerSkillForRun(tabId, mode);
       this._refreshSystemPromptForTab(tabId, mode);
@@ -11010,9 +11013,17 @@ export class Agent extends LoopDetector {
   _jevBrowserInterruption(tabId, vision) {
     const run = this._pageFeedbackRuns?.get(tabId);
     if (this._steeringRuns.get(tabId)?.acceptedIds.size) return 'steering_accepted';
-    if (run?.jevInterrupted) return 'page_interruption';
+    if (run?.jevInterrupted || (run?.jevStyleChange && !vision)) return 'page_interruption';
     if (run?.jevInitialResize && !vision) return 'initial_viewport_resize';
     if (this._pageFeedbackSupersedesHandoff?.(tabId)) return 'pending_intervention';
+    const change = run?.jevStyleChange;
+    if (change) {
+      const screen = this._visionSessions?.get(tabId);
+      if (!screen?.keyframe || screen.forceKeyframe || screen.observationFailed || screen.screenMoved
+          || !(screen.epoch > change.epoch || (screen.epoch === change.epoch && screen.updateSeq > change.seq))) {
+        return 'fresh_observation_required';
+      }
+    }
     return '';
   }
 
@@ -11033,6 +11044,70 @@ export class Agent extends LoopDetector {
     this.recordSystemOneVerdict(tabId, { phase: 'browser_decision_gate',
       decision: reason === 'eligible' ? 'check' : 'skip', reason, protocol, preference }, context);
     return null;
+  }
+
+  async _compactCompletionRequest(tabId, provider, costState, messages, phase, imageBlockCount) {
+    const runId = this.currentRunId.get(tabId);
+    const maxTokens = Math.min(512, this._providerMaxOutputTokens(provider));
+    if (runId) trace.recordLLMRequest(runId, 0, { phase, model: provider.model, messageCount: 2,
+      toolsCount: 0, imageBlockCount, requestedMaxTokens: maxTokens });
+    const start = Date.now();
+    const reply = await withCompletionTimeout(signal => this._chatWithCostAllowance(provider, messages,
+      { temperature: 0, maxTokens, signal, extraBody: { reasoning: { effort: 'low' } } },
+      costState, { tabId, generationName: phase }), this._runAbortSignal(tabId), 5000);
+    if (runId) trace.recordLLMResponse(runId, 0, { phase, model: provider.model, usage: reply.usage,
+      latencyMs: Date.now() - start, content: '', toolCalls: null });
+    if (reply.costAllowanceMessage) throw this._costAllowanceError(reply.costAllowanceMessage);
+    return reply;
+  }
+
+  // A live conflict is a scope decision. Let the user's task decide whether
+  // a partial report suffices, before selecting another visual action.
+  async _compactBlockedPull(tabId, task, panel, provider, costState, options) {
+    const run = this._pageFeedbackRuns.get(tabId);
+    const guard = this._planExecutionGuards.get(tabId);
+    const state = this.completionInvariants.get(tabId);
+    const model = run?.modelState;
+    if (!model || run.blockedPullAttempted || run.kind !== 'interactive' || !state?.runToken
+        || options.v50AxRouter === false || !provider?.supportsVision || !this._canLowerRoutingEffort(provider, {})
+        || options.cloudRun || options.scheduledRun || options.scheduledResume || options.trustedContinuation
+        || (options.modeRoute?.researchIntent && options.modeRoute.researchIntent !== 'none')
+        || this.selectionGroundingScopes.has(tabId) || this._isStandaloneChatRun(options)
+        || options.autoModeRouting?.hasAttachments || options.traceAttachments?.length || this._userAttachmentHandles.get(tabId)?.size
+        || this._currentCompletionSubmitState(tabId) || this._jevBrowserInterruption(tabId, true)) return null;
+    const history = this.conversations.get(tabId) || [];
+    const turns = history.filter(m => m.role === 'user' && !this._isAgentInjectedUserMessage(m));
+    if (turns.length !== 1 || jevVisualInputRequiresMainModel(history, { allowVisionFrames: true })
+        || (Array.isArray(turns[0].content) && turns[0].content.some(b => this._isUserAttachmentNoticeBlock(b)))) return null;
+    const observation = this._wrapUntrusted('page_feedback', JSON.stringify({
+      path: new URL(model.url).pathname, number: panel.number, state: panel.state,
+      mergeability: panel.mergeability, disabled: panel.disabled, control: panel.control,
+    }));
+    const messages = mergeOnlyMessages(task, guard, observation);
+    if (!messages) return null;
+    const current = () => !this._checkAbort(tabId) && this._pageFeedbackRuns.get(tabId) === run && run.modelState === model
+      && this._currentPullPanel(tabId) === panel && this._activeProvider(tabId) === provider
+      && this.completionInvariants.get(tabId) === state && !this._currentCompletionSubmitState(tabId)
+      && this._planExecutionGuards.get(tabId) === guard && guard.taskKey === this._progressTaskKeyHash(tabId)
+      && !this._jevBrowserInterruption(tabId, true) && !this._hasPendingSteering(tabId);
+    try {
+      const stamp = await this._completionDocumentStamp(tabId);
+      if (!stamp || !current()) return null;
+      run.blockedPullAttempted = true;
+      // If a passive repaint invalidates the observation during inference,
+      // the normal model still needs a fresh check, never the old facts.
+      model.prGuidance = '[GitHub PR] Recheck the current merge panel if needed. For a merge alone, report a confirmed conflict as partial. Ignore historical review claims about mergeability.';
+      const reply = await this._compactCompletionRequest(tabId, provider, costState, messages, 'blocked_pull', 0);
+      const summary = mergeOnlySummary(reply, panel);
+      if (!summary || !current() || stamp !== await this._completionDocumentStamp(tabId) || !current()) return null;
+      return { content: '', compactCompletion: true, toolCalls: [{
+        id: 'compact_' + secureRandomBase36Token(12), type: 'function',
+        function: { name: 'done', arguments: JSON.stringify({ outcome: 'partial', summary }) },
+      }] };
+    } catch (error) {
+      if (this._checkAbort(tabId) || this._isCostAllowanceError(error) || completionStopError(error, this._runAbortSignal(tabId))) throw error;
+      return null;
+    }
   }
 
   // undefined = ineligible (keep routing), null = inconclusive (full model).
@@ -11061,8 +11136,6 @@ export class Agent extends LoopDetector {
       && this._currentCompletionSubmitState(tabId) === submit
       && this._planExecutionGuards.get(tabId) === guard && guard.taskKey === this._progressTaskKeyHash(tabId)
       && !this._hasPendingPageFeedback(tabId) && !this._hasPendingSteering(tabId);
-    const runId = this.currentRunId.get(tabId);
-    const phase = 'compact_completion';
     try {
       const frame = await this._visionLatestDecisionFrame(tabId, null, { viewportOnly: true });
       if (!live() || !frame?.dataUrl || frame.url !== evidence.receipt.url) return;
@@ -11070,16 +11143,7 @@ export class Agent extends LoopDetector {
       if (!stamp || !live()) return;
       run.compactCompletionAttempted = true;
       const messages = compactCompletionMessages(task, guard, evidence, frame.dataUrl);
-      const maxTokens = Math.min(512, this._providerMaxOutputTokens(provider));
-      if (runId) trace.recordLLMRequest(runId, 0, { phase, model: provider.model, messageCount: 2,
-        toolsCount: 0, imageBlockCount: 1, requestedMaxTokens: maxTokens });
-      const start = Date.now();
-      const reply = await withCompletionTimeout(signal => this._chatWithCostAllowance(provider, messages,
-        { temperature: 0, maxTokens, signal, extraBody: { reasoning: { effort: 'low' } } },
-        costState, { tabId, generationName: phase }), this._runAbortSignal(tabId), 5000);
-      if (runId) trace.recordLLMResponse(runId, 0, { phase, model: provider.model, usage: reply.usage,
-        latencyMs: Date.now() - start, content: '', toolCalls: null });
-      if (reply.costAllowanceMessage) throw this._costAllowanceError(reply.costAllowanceMessage);
+      const reply = await this._compactCompletionRequest(tabId, provider, costState, messages, 'compact_completion', 1);
       const summary = compactCompletionSummary(reply, evidence);
       if (!summary || !live() || stamp !== await this._completionDocumentStamp(tabId) || !live()) return null;
       return { content: '', compactCompletion: true, toolCalls: [{
@@ -11141,8 +11205,10 @@ export class Agent extends LoopDetector {
       if (visionSession?.forceKeyframe) return gate('fresh_keyframe_required');
       const documentRevision = session.documentRevision;
       const epoch = visionSession?.epoch, screenVersion = visionSession?.significantScreenVersion;
+      const styleChange = this._pageFeedbackRuns?.get(tabId)?.jevStyleChange;
       const current = () => context.isCurrent() && !this._checkAbort(tabId) && !session.disabled
         && session.documentRevision === documentRevision && !visionSession?.forceKeyframe
+        && this._pageFeedbackRuns?.get(tabId)?.jevStyleChange === styleChange
         && this._visionSessions?.get(tabId) === visionSession
         && visionSession?.epoch === epoch && visionSession?.significantScreenVersion === screenVersion
         && !this._jevBrowserInterruption(tabId, true);
@@ -11347,6 +11413,11 @@ export class Agent extends LoopDetector {
   async _maybeJevFastTurn(tabId, task, messages, mode, allowed, provider, costState, runOptions = {}, recovery = null) {
     const priorSession = this._jevSessions?.get(tabId);
     if (priorSession) priorSession.lastEscalation = null;
+    const panel = mode === 'act' && !recovery && allowed?.has('done') && this._currentPullPanel(tabId);
+    if (blockedPullPanel(panel) && this._planExecutionGuards.get(tabId)?.requiresStateChange !== false) {
+      this._recordJevBrowserGate(tabId, 'vision', 'pull_conflicts', runOptions);
+      return this._compactBlockedPull(tabId, task, panel, provider, costState, runOptions);
+    }
     const resumed = this._planExecutionGuards.get(tabId);
     if (resumed?.reusedPlan && runOptions.scheduledResume) {
       // The full model must consider the fresh read and any conditions on
@@ -14552,7 +14623,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       const adapter = getActiveAdapter(url);
       const currentName = adapter ? adapter.name : null;
       const lastName = this.lastSeenAdapter.get(tabId) || null;
-      const shouldInjectAdapter = !hasPriorUserTurn || currentName !== lastName;
+      const shouldInjectAdapter = !hasPriorUserTurn || currentName !== lastName
+        || this.lastAdapterVariant.get(tabId) !== adapter?.guidanceVariant;
+      this.lastAdapterVariant.set(tabId, adapter?.guidanceVariant);
       // Always remember the current adapter (or null) so mid-conversation
       // re-injection can detect a real change.
       this.lastSeenAdapter.set(tabId, currentName);
@@ -15338,7 +15411,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     const lastName = this.lastSeenAdapter.get(tabId) || null;
     const currentName = adapter ? adapter.name : null;
 
-    if (currentName === lastName) return false;
+    if (currentName === lastName && this.lastAdapterVariant.get(tabId) === adapter?.guidanceVariant) return false;
+    this.lastAdapterVariant.set(tabId, adapter?.guidanceVariant);
     this.lastSeenAdapter.set(tabId, currentName);
 
     if (!adapter) return false; // moved off an adapted site → no inject needed
@@ -30546,15 +30620,30 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       const answer = await withCompletionTimeout(async signal => {
         const settings = await this._jevSettings(tabId);
         if (!settings || signal.aborted || this._hasPendingSteering(tabId)) return null;
+        const question = semanticSystemOneQuestion('plan_need');
+        // Resolve the scope of the request without guessing what the page
+        // contains. Repeating the joint question can reproduce the same tie.
+        question.instructions += ' Count requested outcomes. Finding the target of "this" and verifying the result '
+          + 'belong to one action. The agent must clarify an ambiguous target before acting. '
+          + 'For "merge this", fixing conflicts is outside scope. Waiting for approval, '
+          + 'resolving conflicts or merging only if checks pass requires a plan when requested.';
         const verdict = await this.evaluateSystemOne(tabId, createSystemOneJudge({ timeoutMs: 1000, maxRetries: 0 }), {
           config: settings.decisionConfig, apiKey: settings.typesafeApiKey, signal,
           state: { context: wrapSystemOneData(context) },
-          questions: { plan_need: semanticSystemOneQuestion('plan_need') },
+          questions: { plan_need: question },
         });
         return verdict.answers?.plan_need;
       }, this._runAbortSignal(tabId), 1000);
       if (this._checkAbort(tabId) || this._hasPendingSteering(tabId)) return null;
-      return autoModePlanForChoice(confidentChoice(answer, 0.85));
+      const plan = autoModePlanForChoice(confidentChoice(answer, 0.85));
+      if (plan) return plan;
+      // Both one-job choices use the smaller first budget. If the validated
+      // distribution agrees on scope but splits on safeguards, keep the full
+      // planner, review and repair path. Only a sure direct vote can skip it.
+      const candidate = confidentChoice(answer, 0.5);
+      if ((candidate === 'direct' || candidate === 'brief')
+          && answer.probabilities.direct + answer.probabilities.brief >= 0.9) return 'split';
+      return null;
     } catch (error) {
       if (this._isCostAllowanceError(error) || this._checkAbort(tabId)) throw error;
       return null;
@@ -30885,7 +30974,11 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     if (mode === 'act' && plannerMode === 'try' && !sourceBoundRun
         && this._normalizePlanReviewMode(this.planReviewMode) !== 'always') {
       const plan = await this._retryPlanNeed(tabId, priorMessages, enriched, runOptions, followUpContext);
-      if (plan) runOptions = { ...runOptions, modeRoute: { ...runOptions.modeRoute, plan } };
+      if (plan) {
+        if (runId) trace.recordNote(runId, 0, 'plan_need_retry', { reason: plan });
+        runOptions = plan === 'split' ? { ...runOptions, splitPlanBudget: true }
+          : { ...runOptions, modeRoute: { ...runOptions.modeRoute, plan } };
+      }
     }
     // A fresh direct action still builds its own intent and submission
     // contract. A correction or clarification can change the original plan.
@@ -31037,6 +31130,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     return {
       proceed: true,
       approvedScratchpadText: gate.approvedScratchpadText || '',
+      ...(directTask && gate.requestKind === 'execute' && !gate.plannerFailedContinueAct ? { directTask: true } : {}),
       ...(gate.reusedPlan ? { reusedPlan: true, resumablePlan: true }
         : gate.planId && !gate.skillIds?.length && !gate.responseLanguageApprovedPlanOverride
           ? { resumablePlan: true } : {}),
@@ -31117,8 +31211,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   _initialPlannerChatOptions(provider, plannerMode, conversationMode, runOptions, intentOnly) {
     const options = this._plannerChatOptions(provider, false, intentOnly);
     const route = runOptions?.modeRoute;
+    const splitBudget = !intentOnly && !route?.plan && runOptions?.splitPlanBudget === true;
     if (plannerMode !== 'try' || conversationMode !== 'act' || route?.mode !== 'act'
-        || route.plan !== (intentOnly ? 'direct' : 'brief')
+        || (!splitBudget && route.plan !== (intentOnly ? 'direct' : 'brief'))
         || (route.researchIntent && route.researchIntent !== 'none')
         || runOptions.steeringRevision != null || runOptions.plannerCardAnswered || runOptions.trustedContinuation
         || runOptions.scheduledRun || runOptions.scheduledResume || runOptions.cloudRun
@@ -32174,6 +32269,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     return {
       messages: messages.slice(),
       lastSeenAdapter: entry(this.lastSeenAdapter),
+      lastAdapterVariant: entry(this.lastAdapterVariant),
       submittedRunRequestId: entry(this.submittedRunRequestIds),
       apiAllowedInjected: this.apiAllowedInjected.has(tabId),
       plannerFollowUpSkip: this.plannerFollowUpSkipTabs.has(tabId),
@@ -32187,6 +32283,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     const toggle = (set, on) => (on ? set.add(tabId) : set.delete(tabId));
     messages.splice(0, messages.length, ...snapshot.messages);
     restore(this.lastSeenAdapter, snapshot.lastSeenAdapter);
+    restore(this.lastAdapterVariant, snapshot.lastAdapterVariant);
     restore(this.submittedRunRequestIds, snapshot.submittedRunRequestId);
     toggle(this.apiAllowedInjected, snapshot.apiAllowedInjected);
     toggle(this.plannerFollowUpSkipTabs, snapshot.plannerFollowUpSkip);
@@ -42115,6 +42212,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     void this._clearBackgroundFocusEmulation(tabId);
     this._foregroundCaptureTabs.delete(tabId);
     this.lastSeenAdapter.delete(tabId);
+    this.lastAdapterVariant.delete(tabId);
     this._huggingFaceSignupRecoveries.delete(tabId);
     this.pendingAdapterMatchTraces.delete(tabId);
     this._clearOtpEmailSession(tabId);
@@ -62283,7 +62381,10 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         // source-grounded, pruned model input for this call.
         currentNonStreamRequestMessages = chatMessages;
         const route = runOptions.modeRoute;
-        const direct = route?.plan === 'direct' && mode === 'act';
+        // A sure retry belongs to this gate only. Use it for the first tool
+        // decision without changing the cached route or a later turn.
+        const direct = mode === 'act' && !initialTaskRevalidated
+          && (route?.plan === 'direct' || (!route?.plan && gateOutcome.directTask));
         const unresolved = mode === 'ask' && this._autoModeEscalationTabs.has(tabId)
           && route?.choice !== 'answer' && route?.decision?.plan !== 'plan' && autoModeQuestion?.request?.length <= 120;
         const routine = steps === 1 && chatOptions.tools?.length && !chatOptions.toolChoice

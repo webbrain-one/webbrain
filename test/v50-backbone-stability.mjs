@@ -436,12 +436,13 @@ for (const build of ['chrome', 'firefox']) {
   test(`${build}: initial viewport resize waits for the actual route and preserves interruption fences`, async () => {
     const tab = 7;
     const allowed = new Set(['click_at', 'get_accessibility_tree']);
-    for (const scenario of ['vision', 'ax', 'user', 'unknown_navigation', 'pending', 'steer']) {
+    for (const scenario of ['vision', 'override', 'ax', 'user', 'unknown_navigation', 'pending', 'steer']) {
       const agent = newAgent();
       const run = { kind: 'interactive', events: new Map(), revision: 0 };
       agent.currentRunId.set(tab, 'test-initial-resize');
       agent._pageFeedbackRuns = new Map([[tab, run]]);
-      agent._visionRunState = (_tab, mode) => ({ active: scenario !== 'ax' && (mode || agent._effectiveRunMode(tab)) === 'act' });
+      let providerReady = scenario !== 'override';
+      agent._visionRunState = (_tab, mode) => ({ active: providerReady && scenario !== 'ax' && (mode || agent._effectiveRunMode(tab)) === 'act' });
       const events = [];
       agent.recordSystemOneVerdict = (_tab, event) => events.push(event);
       let settingsReads = 0;
@@ -450,9 +451,11 @@ for (const build of ['chrome', 'firefox']) {
         return { decisionConfig: { enabled: true, features: { browser: true }, capabilities: { images: true } } };
       };
       agent._visionLatestDecisionFrame = async () => null;
-      // The monitor starts before the new run's mode has been selected.
+      // A mode override can land while the provider is still starting up.
+      if (scenario === 'override') agent._runModeOverrides.set(tab, 'act');
       agent._queuePageFeedback(tab, { kind: 'activity', source: 'page', frameId: 0 });
       agent._queuePageFeedback(tab, { kind: 'resize', source: 'unknown', frameId: 0 });
+      providerReady = true;
       if (scenario === 'user') agent._queuePageFeedback(tab, { kind: 'scroll', source: 'user', frameId: 0 });
       if (scenario === 'unknown_navigation') agent._queuePageFeedback(tab, { kind: 'navigation', source: 'unknown', frameId: 0 });
       if (scenario === 'steer') agent._steeringRuns.set(tab, { acceptedIds: new Set(['accepted']) });
@@ -460,11 +463,37 @@ for (const build of ['chrome', 'firefox']) {
       agent._runModeOverrides.set(tab, 'act');
       const result = await agent._maybeJevFastTurn(tab, 'Read the current form', [], 'act', allowed, {}, null, { v50AxRouter: true });
       assert.equal(result, null);
-      assert.equal(settingsReads, scenario === 'vision' ? 1 : 0, scenario);
+      assert.equal(settingsReads, ['vision', 'override'].includes(scenario) ? 1 : 0, scenario);
       assert.equal(events.at(-1)?.reason, {
-        vision: 'no_decision_frame', ax: 'initial_viewport_resize', user: 'page_interruption',
+        vision: 'no_decision_frame', override: 'no_decision_frame', ax: 'initial_viewport_resize', user: 'page_interruption',
         unknown_navigation: 'page_interruption', pending: 'pending_intervention', steer: 'steering_accepted',
       }[scenario], scenario);
+    }
+  });
+
+  test(`${build}: new frames and page style changes never release user or ambiguous interventions`, () => {
+    const tab = 7;
+    for (const event of [
+      { kind: 'activity', source: 'user' },
+      { kind: 'scroll', source: 'user' },
+      { kind: 'resize', source: 'user' },
+      { kind: 'navigation', source: 'unknown' },
+      { kind: 'dom', source: 'unknown', target: 'style#theme' },
+      { kind: 'dom', source: 'page', target: 'base' },
+      { kind: 'dom', source: 'page', target: 'link#next' },
+    ]) {
+      const agent = newAgent();
+      const run = { kind: 'interactive', events: new Map(), revision: 0 };
+      const screen = { keyframe: {}, epoch: 1, updateSeq: 1 };
+      agent._pageFeedbackRuns = new Map([[tab, run]]);
+      agent._visionSessions.set(tab, screen);
+      agent._visionRunState = () => ({ active: true });
+      agent._queuePageFeedback(tab, { frameId: 0, ...event });
+      run.events.clear();
+      agent._queuePageFeedback(tab, { frameId: 0, kind: 'dom', source: 'page', target: 'style#theme' });
+      run.events.clear();
+      screen.epoch++;
+      assert.equal(agent._jevBrowserInterruption(tab, true), 'page_interruption', JSON.stringify(event));
     }
   });
 

@@ -151,6 +151,10 @@ messages.push({ role: 'user', content: `[…]\n${wrapped}` });
 > through `_wrapUntrusted`, not just a `[warning]` prefix.
 
 Known non-tool ingestion points (keep this list current):
+- The current GitHub PR panel and the narrow conflict check wrap their
+  observations with `_wrapUntrusted('page_feedback', ...)`. A conflict
+  check can only propose an ordinary partial result. It cannot confirm
+  success or grant permission to click, push or resolve conflicts.
 - In GitHub's new pull request editor, a superseded, undispatched draft
   may be offered for review on the next decision after the same empty
   editor is observed again. The model's proposal may contain copied page

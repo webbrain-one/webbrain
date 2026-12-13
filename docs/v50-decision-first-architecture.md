@@ -162,6 +162,8 @@ The extension draws up to 24 numbered controls on a current viewport image offsc
 
 After an agent-initiated navigation, Jev can select from fresh candidates on the destination page. The active model handles zoom, visual targets without a matching DOM candidate, and steps that require composing text. A current browser observation can identify an already-focused writable editor so the model can type directly. A completion candidate goes through the usual completion checks.
 
+Vision can start after an initial viewport resize while the provider loads. A page-originated top-frame style edit invalidates the old visual decision. Jev can resume once the screen has a fresh observation. The AX route keeps its veto. User activity, steering and ambiguous navigation still take priority.
+
 In a trace, `system_one` notes with phase `browser_decision_gate` record changes in browser-decision eligibility for vision and AX. The preference identifies the composer choice, the browser decision setting, or the default. The reason distinguishes a disabled route, an interruption, a missing fresh frame, and a repeated observation. Use `vision_fast_turn` to examine the vision decision or fallback.
 
 ### 4.2 AX-Tree Mode

@@ -62,6 +62,17 @@ function setup(Agent, next) {
 }
 for (const build of ['chrome', 'firefox']) {
   const { Agent } = await import(new URL(`src/${build}/src/agent/agent.js`, ROOT));
+  test(`${build}: partial diff and page reads stay qualified in final reporting across pagination`, () => {
+    const { a, tab } = fixture(Agent);
+    add(a, tab, 'start', 'fetch_url', { success: true, text: 'PRIVATE', offset: 0, hasMore: true });
+    add(a, tab, 'middle', 'fetch_url', { success: true, offset: 7000, truncated: true, hasMore: true });
+    add(a, tab, 'last', 'fetch_url', { success: true, offset: 21000, hasMore: false });
+    add(a, tab, 'whole', 'read_page', { success: true, offset: 0, hasMore: false });
+    const { note } = context(a, tab);
+    assert.deepEqual(facts(note).recordedCurrentResults.map(x => x.sourceWindow), ['partial', 'partial', 'partial', undefined]);
+    assert.match(note.content, /continuous coverage/);
+    assert.doesNotMatch(note.content, /PRIVATE/);
+  });
   test(`${build}: earlier upload and orphan receipts cannot become current effects`, () => {
     const { a, tab, messages } = fixture(Agent); const original = structuredClone(messages);
     add(a, tab, 'current-chooser', 'click_ax', { success: false, dispatched: true, filePickerBlocked: true, selector: '#private' });
