@@ -222,6 +222,24 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
       }, { provider: 'webbrain_cloud' });
     });
 
+    // The bolt sits ~127px from the panel's end edge (the permission, mic and
+    // send buttons follow it), so a popover anchored to the bolt's own box ran
+    // off the start edge of a narrow panel and its first words were clipped.
+    // Anchored to the toolbar it stays inside at every width, including below
+    // its 272px width cap.
+    test('the hover popover stays inside a narrow panel', async () => {
+      for (const width of [360, 300, 260]) {
+        await fixture(async ({ page }) => {
+          await page.hover('#decision-backbone-menu');
+          await page.waitForFunction(() => getComputedStyle(document.getElementById('decision-backbone-popover')).opacity === '1');
+          const box = await page.locator('#decision-backbone-popover').boundingBox();
+          assert.ok(box, 'the shown popover has a box');
+          assert.ok(box.x >= 0, `${width}px panel: popover left edge ${box.x} is off-panel`);
+          assert.ok(box.x + box.width <= width, `${width}px panel: popover right edge ${box.x + box.width} is off-panel`);
+        }, { provider: 'webbrain_cloud', width });
+      }
+    });
+
     test('a greyed bolt for want of Compass offers one-click WebBrain Compass subscribe', async () => {
       await fixture(async ({ page, state }) => {
         let s = await state();

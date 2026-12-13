@@ -6,6 +6,8 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [50.7.1] - 2026-12-14
+
 ### Changed
 - When the only request is to merge a pull request, WebBrain can report a conflict as soon as GitHub shows both a conflict and a disabled merge button. It keeps requests to wait, investigate or fix conflicts on the full path.
 - A split decision between one direct action and a short plan can use a smaller initial planning budget. Review and repair still apply.
@@ -14,6 +16,7 @@ This changelog was generated from the repository Git history and release tags. V
 ### Fixed
 - GitHub guidance now follows navigation from the pull request list to a conversation. Chrome and Firefox keep reading the merge panel after scrolling when the fixed header matches the original.
 - Jev can use a fresh visual observation after a startup resize during provider loading or a page stylesheet change. User intervention still takes priority.
+- The side panel's lightning-bolt popover no longer runs off the edge of a narrow panel, where its first words were cut off. The popover was anchored to the bolt, which sits 127px in from the edge because the permission, mic and send buttons follow it, so below a panel width of about 400px the box overflowed. It now anchors to the composer toolbar instead, like the permission popover. Chrome and Firefox.
 
 ## [50.6.0] - 2026-12-13
 
