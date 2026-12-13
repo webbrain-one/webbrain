@@ -365,8 +365,15 @@ function formatRecentVisionActions(recentActions) {
   }).filter(Boolean);
 }
 
+function panelScroll(panel) {
+  const scroll = panel?.scroll;
+  return ['up', 'down'].includes(scroll?.direction) && Number.isInteger(scroll.amount)
+    && scroll.amount >= 1 && scroll.amount <= 30 ? scroll : null;
+}
+
 export function buildV50VisionSomRequest({
   task,
+  pullPanel = null,
   frame,
   canWaitForTransition = false,
   candidates = [],
@@ -448,6 +455,7 @@ export function buildV50VisionSomRequest({
       ),
     } : {}),
     scroll_dir: choiceQ('If action is scroll, choose scroll direction.', {
+      ...(panelScroll(pullPanel) ? { pr_control: 'Reveal the off-screen PR control if it matches the task.' } : {}),
       down: 'Scroll down',
       up: 'Scroll up',
       bottom: 'Scroll to bottom',
@@ -470,6 +478,7 @@ export function buildV50VisionSomRequest({
       screen: wrapSystemOneData(redactSystemOneText(JSON.stringify({
         url: boundedSystemOneText(redactSystemOneText(String(frame.url || '')), 300),
         hasModal: candidatesMeta?.hasModal === true,
+        ...(pullPanel ? { pullPanel } : {}),
         focusedKind: String(candidatesMeta?.focusedKind || ''),
         focusedEmpty: candidatesMeta?.focusedEmpty === true,
         recentActions: formatRecentVisionActions(recentActions),
@@ -501,6 +510,7 @@ export function buildV50VisionSomRequest({
 
 export function decideV50VisionSomStep({
   answers,
+  pullPanel = null,
   frame,
   canWaitForTransition = false,
   candidates = [],
@@ -573,6 +583,11 @@ export function decideV50VisionSomStep({
   if (pickAction === 'scroll') {
     if (!toolAllowed('scroll_at')) return escalate(STAGE2_ESCALATIONS.LLM_COMPLEX_UI, 'tool_disallowed_scroll_at');
     const dir = confidentChoice(answers?.scroll_dir, ESCALATION_CONFIDENCE) || 'down';
+    if (dir === 'pr_control') {
+      const move = panelScroll(pullPanel);
+      if (!move) return escalate(STAGE2_ESCALATIONS.LLM_COMPLEX_UI, 'stale_pull_panel');
+      return { kind: 'tools', calls: [{ name: 'scroll_at', args: { direction: move.direction, amount: move.amount } }], meta: baseMeta };
+    }
     const direction = (dir === 'up' || dir === 'top') ? 'up' : 'down';
     const amount = (dir === 'top' || dir === 'bottom') ? 10 : 5;
     return { kind: 'tools', calls: [{ name: 'scroll_at', args: { direction, amount } }], meta: baseMeta };

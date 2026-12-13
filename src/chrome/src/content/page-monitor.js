@@ -134,7 +134,14 @@
     }
     return false;
   };
+  let captureReads = null;
   const visible = el => {
+    if (!captureReads || el?.nodeType !== 1) return isVisible(el);
+    const { visibility } = captureReads;
+    if (!visibility.has(el)) visibility.set(el, isVisible(el));
+    return visibility.get(el);
+  };
+  const isVisible = el => {
     if (ignored(el)) return false;
     const style = getComputedStyle(el);
     if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0' || el.getClientRects().length === 0) return false;
@@ -974,7 +981,19 @@
     }
     return text;
   }
-  function modelSemantic(el, { text = false, directText = false, control = false, observedName = false, nameOnly = false, structuralFile = false } = {}) {
+  // A control is often collateral to every other control in the form.
+  // Share only immutable signatures during one synchronous capture. The
+  // target's observed name and every dispatch check stay fresh.
+  function modelSemantic(el, options) {
+    let cache;
+    if (!options) cache = captureReads?.ancestors;
+    else if (options.control && options.text && !options.observedName && !options.nameOnly && !options.structuralFile && !options.directText)
+      cache = captureReads?.controls;
+    if (!cache) return readModelSemantic(el, options);
+    if (!cache.has(el)) cache.set(el, readModelSemantic(el, options));
+    return cache.get(el);
+  }
+  function readModelSemantic(el, { text = false, directText = false, control = false, observedName = false, nameOnly = false, structuralFile = false } = {}) {
     const style = getComputedStyle(el);
     const redundantDescription = redundantDescriptionBinding(el);
     let accessibleName = null;
@@ -998,6 +1017,12 @@
       el instanceof HTMLImageElement ? el.currentSrc : null]);
   }
   function modelLabels(el) {
+    if (!captureReads) return readModelLabels(el);
+    const { labels } = captureReads;
+    if (!labels.has(el)) labels.set(el, readModelLabels(el));
+    return labels.get(el);
+  }
+  function readModelLabels(el) {
     const labels = new Set(el.labels || []);
     const redundantDescription = redundantDescriptionBinding(el);
     for (const attribute of ['aria-labelledby', 'aria-describedby']) {
@@ -1287,8 +1312,7 @@
   // A model capture certifies every visible control on the page, and each
   // control in the primary landmark asks for the same landmark scan. Within
   // one synchronous capture the page cannot change, so captureModel keeps
-  // each landmark's scan here and drops them when it returns.
-  let mainOwnerScans = null;
+  // each landmark's scan and drops them when it returns.
   function scanMainOwner(main) {
     const mains = document.querySelectorAll('main,[role="main"]');
     if (mains.length > 64 || [...mains].some(other => other !== main && visible(other))) return null;
@@ -1317,12 +1341,12 @@
       return active;
     };
     const activeNode = (node, structuralFile = false) => chainActive(structuralFile ? bindingParent(node) : node);
-    const headings = nodes.filter(node => local(node) && visible(node) && activeNode(node)
-      && node.matches('h1,h2,h3,h4,h5,h6,[role="heading"],[aria-current]'));
-    const controls = nodes.filter(node => local(node) && node.matches(modelControlSelector)
+    const headings = nodes.filter(node => node.matches('h1,h2,h3,h4,h5,h6,[role="heading"],[aria-current]')
+      && local(node) && visible(node) && activeNode(node));
+    const controls = nodes.filter(node => node.matches(modelControlSelector) && local(node)
       && activeNode(node, node.matches('input[type="file"]')));
-    const identities = nodes.filter(node => local(node) && visible(node) && activeNode(node) && node.matches(modelEntityIdentitySelector));
-    const owners = nodes.filter(node => local(node) && activeNode(node) && node.matches(entityOwnerSelector + ',form,[role="form"]'));
+    const identities = nodes.filter(node => node.matches(modelEntityIdentitySelector) && local(node) && visible(node) && activeNode(node));
+    const owners = nodes.filter(node => node.matches(entityOwnerSelector + ',form,[role="form"]') && local(node) && activeNode(node));
     // A main heading already supplies ownership. Its own account imagery is
     // still material collateral; another entity, feed item, form or navigation
     // must not turn all page imagery into the action's current account proof.
@@ -1334,10 +1358,10 @@
   function mainActionOwner(action) {
     const main = action.closest('main,[role="main"]');
     if (!main || main === action || main === document.body || main === document.documentElement || !visible(main)) return null;
-    let scan = mainOwnerScans?.get(main);
+    let scan = captureReads?.mains.get(main);
     if (scan === undefined) {
       scan = scanMainOwner(main);
-      mainOwnerScans?.set(main, scan);
+      captureReads?.mains.set(main, scan);
     }
     if (!scan) return null;
     const ownedHeadings = scan.headings.filter(node => !action.contains(node)
@@ -1620,7 +1644,8 @@
       for (const label of labels) {
         if (nodes.length >= nodeLimit) return false;
         if (!nodes.some(item => item.node === label.node)) {
-          nodes.push(label); boundTextNodes.add(label.node);
+          // A later control can strengthen its own label record in place.
+          nodes.push({ ...label }); boundTextNodes.add(label.node);
         } else if (!boundTextNodes.has(label.node)) uncoveredLabel = true;
       }
       return true;
@@ -2162,6 +2187,41 @@
     return current && previous.value === current.value && previous.parent === current.parent && previous.form === current.form
       ? { uncertified: true, certificationFailure: snapshot.captureFailures.get(target) || 'owner_unresolved' } : {};
   }
+  // The private snapshot binds an *unsent suggestion* to a blank PR editor.
+  // A new model decision and the normal dispatch certificate are still required.
+  // Only boolean facts leave the content script, never form values or paths.
+  function pullRequestEditor(params, focusTarget, focusedEditor) {
+    if (!params.includePullRequest || location.origin !== 'https://github.com'
+        || !/^\/[^/]+\/[^/]+\/(compare(?:\/|$)|pull\/new\/)/.test(location.pathname)) return;
+    const fields = document.querySelectorAll('textarea[name="pull_request[body]"], textarea#pull_request_body');
+    const field = fields.length === 1 && fields[0];
+    const form = field?.form;
+    if (!form || !form.querySelector('input[name="pull_request[title]"], input#pull_request_title')) return;
+    const facts = {};
+    // The form may show only a subset of the files. Missing evidence prompts
+    // review, never an assertion that a file is absent from the actual diff.
+    if (field.value && field.value !== field.defaultValue && field.value.length <= 12000) {
+      const paths = field.value.match(/(?<![\w./:-])(?:[\w.-]{1,128}\/){1,24}[\w.-]{1,128}\.[a-zA-Z0-9]{1,12}\b/g);
+      if (paths) {
+        const files = new Set(Array.from(document.querySelectorAll('.file-header[data-path], .file[data-path]'),
+          node => node.getAttribute('data-path')));
+        facts.reviewPaths = paths.some(path => !files.has(path));
+      }
+    }
+    if (field !== focusTarget || !focusedEditor || field.value || field.defaultValue || field.disabled
+        || field.readOnly || pendingDOM?.source === 'user' || interventionUnreported) return { facts };
+    const scope = JSON.stringify([location.href, form.action, field.name, field.id,
+      ...Array.from(form.querySelectorAll('input[name^="pull_request["], input#pull_request_title'))
+        .filter(input => input.id === 'pull_request_title' || /^pull_request\[(?:title|head|base|compare)\w*\]$/.test(input.name))
+        .map(input => [input.name, input.value])]);
+    const prior = modelSnapshots.get(params.priorDraftSnapshot);
+    facts.emptyEditor = true;
+    facts.sameEditor = modelSnapshotLive(prior) && prior.runToken === runToken && prior.userAt === lastUserAt
+      && prior.interventionRevision === interventionRevision && prior.prEditor?.field === field
+      && prior.prEditor.form === form && prior.prEditor.scope === scope;
+    return { facts, binding: { field, form, scope } };
+  }
+
   function captureModel(params = {}) {
     if (!active || params.runToken !== runToken) return { ready: false, runToken, documentToken };
     // Which header controls of a conversation are actions, read by the
@@ -2171,7 +2231,8 @@
     const authority = Object.freeze({ runToken, documentToken, owner: params.nativeChatOwner,
       userAt: lastUserAt, interventionRevision });
     identityPreparationCapture = authority;
-    mainOwnerScans = new Map();
+    captureReads = { mains: new Map(), ancestors: new WeakMap(), controls: new WeakMap(),
+      labels: new WeakMap(), visibility: new WeakMap() };
     try {
       const result = captureCurrentModel(params, authority);
       let unread = false;
@@ -2180,7 +2241,7 @@
       // and captures again.
       return unread && result && typeof result === 'object' ? { ...result, pageTextsUnread: true } : result;
     } finally {
-      mainOwnerScans = null;
+      captureReads = null;
       if (identityPreparationCapture === authority) identityPreparationCapture = null;
     }
   }
@@ -2524,10 +2585,21 @@
       const y = (rect.top + rect.height / 2 - (viewport?.offsetTop || 0)) / (viewport?.height || innerHeight);
       if (x >= 0 && x <= 1 && y >= 0 && y <= 1) focusedEditor = { xPercent: Math.round(100 * x), yPercent: Math.round(100 * y) };
     }
+    const pr = !relaxedGrantToken && pullRequestEditor(params, focusTarget, focusedEditor);
+    let pullPanel;
+    if (!relaxedGrantToken && params.includePullPanel === true && window === window.top) {
+      try {
+        pullPanel = currentPullPanel();
+        if (pullPanel && params.pullOperation && clickTarget?.operationId === params.pullOperation
+            && clickTarget.userAt === lastUserAt && clickTarget.pull && pullUpdated(clickTarget.pull)) {
+          pullPanel.freshEffect = clickTarget.pull.action;
+        }
+      } catch { /* A changing widget can be read from the next frame. */ }
+    }
     // Metadata-only tests/integration use an existing AX lookup without a new
     // tree. Record those refs lazily only when they resolve to an original node.
     modelSnapshots.set(snapshotToken, { runToken, until: Date.now() + MODEL_SNAPSHOT_MS, targets, uncertified, refs,
-      relaxedGrantToken, relaxedTargets, relaxedInvalidated, captureFailures,
+      relaxedGrantToken, relaxedTargets, relaxedInvalidated, captureFailures, prEditor: pr?.binding,
       hasRefs: !!page || !!window.__wbElementMap, focusTarget, userAt: lastUserAt, interventionRevision });
     for (const [key, snapshot] of modelSnapshots) if (!modelSnapshotLive(snapshot)) modelSnapshots.delete(key);
     while (modelSnapshots.size > 2) modelSnapshots.delete(modelSnapshots.keys().next().value);
@@ -2544,6 +2616,8 @@
     }
     return { ready: true, runToken, documentToken, snapshotToken, targetCount: targets.size, focusedTargetAvailable,
       ...(focusedEditor ? { focusedEditor } : {}),
+      ...(pr?.facts ? { pullRequest: pr.facts } : {}),
+      ...(pullPanel ? { pullPanel } : {}),
       monitoringRelaxed: !!relaxedGrantToken && currentRelaxedGrant(relaxedGrantToken),
       ...(priorityTarget && captureFailures.has(priorityTarget) ? { certificationFailure: captureFailures.get(priorityTarget) } : {}),
       ...(params.observationRef ? { observationScopeCaptured } : {}),
@@ -3161,26 +3235,275 @@
     animationAttribution.delete(el);
     onMutations([{ type: 'animation-settled', target: el, ...(Number.isFinite(agentUserAt) ? { agentUserAt } : {}) }]);
   }
-  // A post-click wait can watch only the dialog that held that exact
-  // vision point. Never turn generic DOM activity into an early wakeup.
+  // Scope PR observations to GitHub's own header and timeline. Keep the
+  // page's branch names, text and event IDs here in the isolated document.
+  const userContent = '.markdown-body,.comment-body,.js-comment-body,.timeline-comment,[contenteditable="true"]';
+  const outsidePanel = userContent + ',.js-timeline-item,.TimelineItem,.TimelineItem-body,.review-comment,.js-comment-container,.js-comment-form,pre';
+  const pullRoute = /^\/([^/]+)\/([^/]+)\/pull\/(\d+)\/?$/;
+  const compareRoute = /^\/([^/]+)\/([^/]+)\/compare\/(.+?)\.\.\.(.+)$/;
+  function pullHeader() {
+    const path = pullRoute.exec(location.pathname);
+    if (location.origin !== 'https://github.com' || !path) return;
+    const headers = [...document.querySelectorAll('main header [data-component="PageHeader"]')]
+      .filter(node => !node.closest(outsidePanel) && visible(node));
+    if (!headers.length || headers.length > 2) return;
+    const header = headers.find(node => node.querySelector('h1'));
+    const title = header?.querySelector('h1');
+    if (!title || !visible(title) || !title.innerText.trim().endsWith('#' + path[3])) return;
+    const description = header.querySelector('[data-component="PageHeader.Description"]');
+    const badges = description?.querySelectorAll('[data-component="StateLabel"]');
+    if (badges?.length !== 1 || !visible(badges[0])) return;
+    const state = badges[0].dataset.status;
+    const names = [...description.querySelectorAll('a[data-component="BranchName"]')];
+    if (names.length !== 2 || !names.every(a => a.origin === location.origin && visible(a))) return;
+    const refs = names.map(a => /^\/([^/]+)\/([^/]+)\/tree\/(.+)$/.exec(a.pathname));
+    if (refs.some(ref => !ref) || refs[0][1] !== path[1] || refs[0][2] !== path[2]) return;
+    // Scrolling leaves the full header in the DOM and adds a fixed copy.
+    // Re-read both on every capture. A second PR or a lagging badge during
+    // navigation cannot establish either an action target or a receipt.
+    const sticky = headers.find(node => node !== header);
+    if (sticky) {
+      if (sticky.closest('header') !== header.closest('header') || sticky.querySelector('h1')
+          || !['sticky', 'fixed'].includes(getComputedStyle(sticky).position)) return;
+      const compact = sticky.querySelector('h2[data-component="PH_Title"]');
+      const status = sticky.querySelectorAll('[data-component="PH_LeadingVisual"] [data-component="StateLabel"]');
+      if (!compact || status.length !== 1 || !visible(status[0]) || status[0].dataset.status !== state) return;
+      const numbers = [...compact.querySelectorAll('span')].filter(node =>
+        !node.closest('a') && /^#\d+$/.test(node.textContent.trim()) && visible(node));
+      if (numbers.length !== 1 || numbers[0].innerText.trim() !== '#' + path[3]) return;
+      const branches = compact.querySelectorAll('a[data-component="BranchName"]');
+      if (branches.length !== 2 || !names.every((name, i) => visible(branches[i]) && branches[i].href === name.href)) return;
+    }
+    return { number: Number(path[3]), state, base: refs[0], head: refs[1], main: header.closest('main') };
+  }
+
+  function newPullOpened(from) {
+    const prior = new URL(from);
+    const source = compareRoute.exec(prior.pathname);
+    if (prior.origin !== location.origin || !source) return false;
+    const pr = pullHeader();
+    if (!pr || !['pullOpened', 'pullOpen'].includes(pr.state)
+        || source[1] !== pr.base[1] || source[2] !== pr.base[2] || pr.head[2] !== pr.base[2]) return false;
+    const [owner, ref, extra] = decodeURIComponent(source[4]).split(':');
+    return extra === undefined && decodeURIComponent(source[3]) === decodeURIComponent(pr.base[3])
+      && (ref ? owner : source[1]) === pr.head[1] && (ref || owner) === decodeURIComponent(pr.head[3]);
+  }
+
+  // The merge widget is adjacent to the conversation. Do not mine the PR
+  // body, comments, review text or commit titles for checks or controls.
+  const mergeRegion = '.js-merge-box,.merge-box,#partial-pull-request-merge,[data-testid="mergebox"],[data-testid="merge-box"],[data-component="MergeBox"]';
+  const conversation = '.pull-discussion-timeline,.js-pull-discussion-timeline,[data-telemetry-action="pull_requests.conversation.region"]';
+  const mergeLabels = ['Merge pull request', 'Squash and merge', 'Rebase and merge'];
+  const confirmLabels = ['Confirm merge', 'Confirm squash and merge', 'Confirm rebase and merge'];
+  const panelLabels = [...mergeLabels, ...confirmLabels, 'Delete branch'];
+  const buttonName = button => (button.innerText || '').trim().replace(/\s+/g, ' ');
+  const checkRow = 'a,button,[role="button"],summary,li,tr,[role="row"],[role="listitem"],.status-check-item';
+  // Nested wrappers can describe the same widget. Independent visible
+  // widgets during a page transition cannot safely establish a result.
+  function pullRegions(main, selector) {
+    const roots = [];
+    for (const node of main.querySelectorAll(selector)) {
+      if (node.closest(outsidePanel) || !visible(node) || roots.some(root => root.contains(node))) continue;
+      roots.push(node);
+      if (roots.length > 1) break;
+    }
+    return roots;
+  }
+
+  function mergePanel(main) {
+    const widgets = pullRegions(main, mergeRegion);
+    const regions = widgets.length ? widgets : pullRegions(main, conversation);
+    if (regions.length !== 1) return;
+    const [region] = regions;
+    const [widget] = widgets;
+    const buttons = [];
+    for (const button of region.querySelectorAll('button,[role="button"]')) {
+      if (!panelLabels.includes(button.textContent.trim().replace(/\s+/g, ' ')) || button.closest(outsidePanel) || !visible(button)) continue;
+      const label = buttonName(button);
+      if (panelLabels.includes(label)) buttons.push({ button, label });
+    }
+    if (buttons.length > 1) return;
+    const { button, label } = buttons[0] || {};
+    let scope = widget;
+    if (!scope && button) {
+      // GitHub also renders the widget without a stable container ID.
+      // Walk only up its own subtree, stopping before any timeline entry.
+      for (let node = button.parentElement; node && node !== region; node = node.parentElement) {
+        if (node.querySelector(outsidePanel)) break;
+        scope = node;
+      }
+    }
+    if (!scope && !button) return;
+    // Status check names are repository-controlled. Only use the widget's
+    // own visible headings, never rows, links or arbitrary lines of prose.
+    const lines = [];
+    if (scope && !scope.querySelector(outsidePanel)) {
+      const headings = scope.querySelectorAll('h1,h2,h3,h4,h5,h6,strong,[role="heading"],[data-component="Heading"],.status-heading');
+      for (const heading of headings) {
+        if (heading.closest(checkRow) || heading.querySelector(checkRow) || !visible(heading)) continue;
+        lines.push(heading.innerText.trim().replace(/\s+/g, ' '));
+      }
+    }
+    const merged = lines.includes('Pull request successfully merged and closed');
+    return { scope, lines, button, label, merged };
+  }
+
+  function currentPullPanel() {
+    const pr = pullHeader();
+    if (!pr) return;
+    const state = { pullOpened: 'open', pullOpen: 'open', pullClosed: 'closed', pullMerged: 'merged', draft: 'draft', pullDraft: 'draft' }[pr.state];
+    if (typeof state !== 'string') return;
+    const facts = { number: pr.number, state, checks: 'unknown', mergeability: 'unknown' };
+    const panel = mergePanel(pr.main);
+    if (!panel) return facts;
+    const { scope, lines, button, label } = panel;
+    if (lines.some(line => /^(?:Some checks were not successful|All checks have failed|\d+ failing checks?)$/i.test(line))) facts.checks = 'failed';
+    else if (lines.some(line => /^(?:Some checks (?:haven't|have not) completed yet|Checks? (?:pending|in progress)|\d+ (?:pending|in progress) checks?)$/i.test(line))) facts.checks = 'pending';
+    else if (lines.includes('All checks have passed')) facts.checks = 'passed';
+    const conflicts = lines.some(line => /^This branch has conflicts(?: that must be resolved)?$/i.test(line));
+    const clear = lines.includes('No conflicts with base branch');
+    if (conflicts && clear) return facts;
+    if (conflicts || clear) facts.mergeability = conflicts ? 'conflicts' : 'no_conflicts';
+    if (scope && !scope.querySelector(outsidePanel) && /^[a-f0-9]{40}$/i.test(scope.dataset.headSha || '')) facts.headSha = scope.dataset.headSha;
+    if (panel.merged && state === 'merged') facts.mergedPanel = true;
+    if (!button || (label === 'Delete branch' ? state !== 'merged' : state !== 'open')) return facts;
+    if ([...document.querySelectorAll(dialogSelector)].some(modal => visible(modal) && !modal.contains(button))) return facts;
+    facts.control = label;
+    if (button.matches(':disabled,[aria-disabled="true"]') || button.closest('[inert]')) {
+      facts.disabled = true;
+      return facts;
+    }
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2, y = box.top + box.height / 2;
+    if (y < 0 || y >= innerHeight) {
+      // scroll_at uses 100 CSS pixels per step and a limit of 30 steps.
+      const delta = y - innerHeight / 2;
+      facts.scroll = { direction: delta > 0 ? 'down' : 'up', amount: Math.min(30, Math.max(1, Math.round(Math.abs(delta) / 100))) };
+    } else if (button.contains(document.elementFromPoint(x, y))) {
+      facts.pointPercent = { x: Math.round(100 * x / innerWidth), y: Math.round(100 * y / innerHeight) };
+    }
+    return facts;
+  }
+
+  const timelineEvent = '.js-discussion .TimelineItem[id^="event-"]';
+  function hasPullControl(root, name) {
+    return root && [...root.querySelectorAll('button,[role="button"]')].some(button => button.textContent.trim() === name
+      && !button.closest(userContent) && visible(button));
+  }
+
+  function newDeletion(head, stale) {
+    for (const branch of document.querySelectorAll(timelineEvent + ' .TimelineItem-body .commit-ref')) {
+      const row = branch.closest('.TimelineItem');
+      if (/^event-\d+$/.test(row?.id) && !stale.has(row.id) && !branch.closest(userContent)
+          && /deleted the\s*$/i.test(branch.previousSibling?.textContent || '')
+          && /^\s*branch\b/i.test(branch.nextSibling?.textContent || '')
+          && visible(branch) && branch.innerText.trim() === head
+          && hasPullControl(row, 'Restore branch')) return true;
+    }
+    return false;
+  }
+
+  function pullTarget(button) {
+    if (location.origin !== 'https://github.com' || !button || button.closest(userContent)) return;
+    const label = buttonName(button);
+    if (label === 'Create pull request' && compareRoute.test(location.pathname)
+        && button.form?.querySelector('input[name="pull_request[title]"],#pull_request_title')) return { action: 'create' };
+    if ((!confirmLabels.includes(label) && label !== 'Delete branch') || button.closest(outsidePanel)) return;
+    const pr = pullHeader();
+    if (!pr) return;
+    const before = { path: location.pathname, base: pr.base[0], head: pr.head[0] };
+    if (confirmLabels.includes(label) && ['pullOpened', 'pullOpen'].includes(pr.state)) {
+      const prior = mergePanel(pr.main);
+      return { ...before, action: 'merge', confirm: new WeakRef(button), awaitingPanel: prior?.button === button && !prior.merged };
+    }
+    if (label === 'Delete branch' && pr.state === 'pullMerged' && button.closest('main')) {
+      // Count hidden and partially loaded old timeline items as stale too.
+      return { ...before, action: 'delete', stale: new Set([...document.querySelectorAll(timelineEvent)].map(row => row.id)) };
+    }
+  }
+
+  function pullUpdated(before) {
+    if (before.path !== location.pathname) return false;
+    const pr = pullHeader();
+    if (!pr || before.head !== pr.head[0] || before.base !== pr.base[0]) return false;
+    if (before.action === 'merge') {
+      if (pr.state === 'pullMerged') return true;
+      // The widget often settles before GitHub's page header. Require the
+      // confirmation widget to be replaced by both a new success panel and
+      // its branch-specific deletion control. A vanished button proves nothing.
+      if (!before.awaitingPanel || !['pullOpened', 'pullOpen'].includes(pr.state)) return false;
+      const confirm = before.confirm.deref();
+      if (confirm?.isConnected && visible(confirm) && confirmLabels.includes(buttonName(confirm))) return false;
+      const panel = mergePanel(pr.main);
+      const head = decodeURIComponent(pr.head[3]);
+      return panel?.merged && panel.label === 'Delete branch'
+        && [...panel.scope.querySelectorAll('.commit-ref,[data-component="BranchName"],code')].some(node =>
+          !node.closest(userContent) && !node.closest(checkRow) && !node.querySelector(checkRow)
+          && visible(node) && node.innerText.trim() === head);
+    }
+    if (pr.state !== 'pullMerged') return false;
+    return newDeletion(decodeURIComponent(pr.head[3]), before.stale) && !hasPullControl(document.querySelector('main'), 'Delete branch');
+  }
+
+  // An explicit transition wait can also observe a changed toggle or
+  // newly shown/hidden panel owned by the same button. Other page activity,
+  // including animation and nearby status updates, never wakes the wait.
+  const toggleAttributes = ['aria-expanded', 'aria-selected', 'aria-checked', 'aria-pressed'];
+  function bindClick(params, hit) {
+    const dialog = hit?.closest(dialogSelector);
+    const button = hit?.closest('button,[role="button"],[role="tab"],[role="switch"],[role="checkbox"]');
+    const panelId = button?.getAttribute('aria-controls');
+    const panel = panelId && document.getElementById(panelId);
+    const toggles = toggleAttributes.filter(key => button?.hasAttribute(key)).map(key => [key, button.getAttribute(key)]);
+    const pull = params.watchPullAction === true ? pullTarget(button) : null;
+    if (!pull && !dialog && !panelId && !toggles.length) return null;
+    return {
+      operationId: params.operationId, userAt: lastUserAt, pull,
+      dialog: dialog && visible(dialog) ? new WeakRef(dialog) : null,
+      button: (panelId || toggles.length) ? new WeakRef(button) : null,
+      toggles, id: button?.id, panelId, shown: !!panel && visible(panel),
+    };
+  }
+
+  function inlineChanged(bound) {
+    const button = bound.button?.deref();
+    if (!button?.isConnected || button.id !== bound.id || button.getAttribute('aria-controls') !== bound.panelId || !visible(button)) return false;
+    if (bound.toggles.some(([key, value]) => button.hasAttribute(key) && button.getAttribute(key) !== value)) return true;
+    if (!bound.panelId) return false;
+    const panel = document.getElementById(bound.panelId);
+    return (!!panel && visible(panel)) !== bound.shown;
+  }
   const dialogSelector = 'dialog,[role="dialog"],[role="alertdialog"],[aria-modal="true"]';
-  let clickDialog = null, dialogWait = null;
-  function waitForClickDialog(params, respond) {
-    const bound = clickDialog;
+  let clickTarget = null, transitionWait = null;
+  function waitForClickTransition(params, respond) {
+    const bound = clickTarget;
     if (!active || runToken !== params.runToken || documentToken !== params.documentToken
         || !bound || bound.operationId !== params.operationId || bound.userAt !== lastUserAt
         || !Number.isFinite(params.timeoutMs) || params.timeoutMs <= 0) {
       respond({ closed: false });
       return;
     }
-    clickDialog = null;
-    const finish = closed => {
+    transitionWait?.finish(false);
+    let checkTimer, statusObserver;
+    const finish = (closed, update) => {
+      statusObserver?.disconnect();
       clearTimeout(timer);
-      dialogWait = null;
-      try { respond({ closed }); } catch { /* Tab or run already closed. */ }
+      clearTimeout(checkTimer);
+      transitionWait = null;
+      // A background probe precedes the next model turn. Keep its
+      // baseline for one explicit transition wait, which must recheck it.
+      if (!params.probe) clickTarget = null;
+      try { respond({ closed, ...(update ? { update } : {}) }); } catch { /* Tab or run already closed. */ }
     };
     const check = () => {
       if (!active || lastUserAt !== bound.userAt) return finish(false);
+      try {
+        if (bound.pull) {
+          if (pullUpdated(bound.pull)) return finish(false, bound.pull.action);
+          if (params.probe) return;
+        } else if (inlineChanged(bound)) return finish(false, 'inline');
+      } catch { return finish(false); }
+      if (!bound.dialog) return;
       const dialog = bound.dialog.deref();
       if (dialog?.isConnected && !dialog.hidden && dialog.getAttribute('aria-hidden') !== 'true'
           && !(dialog.localName === 'dialog' && !dialog.open)) return;
@@ -3188,13 +3511,26 @@
       finish(!Array.from(document.querySelectorAll(dialogSelector)).some(visible));
     };
     const timer = setTimeout(() => finish(false), Math.min(params.timeoutMs, 10000));
-    dialogWait = { finish, check };
+    // Coalesce GitHub's burst of timeline mutations before querying the
+    // header again. The first check catches updates that already happened.
+    transitionWait = { finish, check: bound.pull ? () => {
+      checkTimer ??= setTimeout(() => { checkTimer = null; check(); }, 40);
+    } : check };
+    // GitHub may settle the status attribute separately from the badge
+    // text. Watch it only for the duration of a bound merge observation.
+    if (bound.pull?.action === 'merge') {
+      const header = document.querySelector('main header');
+      if (header) {
+        statusObserver = new MutationObserver(transitionWait.check);
+        statusObserver.observe(header, { subtree: true, attributeFilter: ['data-status'] });
+      }
+    }
     check();
   }
 
   function onMutations(records) {
     if (!active) return;
-    dialogWait?.check();
+    transitionWait?.check();
     // Every captured candidate retains its own tombstone, even before the
     // model selects it. Churn on an unselected control does not expire the
     // run; selecting a target changed during inference does.
@@ -3719,8 +4055,8 @@
     listen(window, 'pagehide', () => stop());
   }
   function stop() {
-    dialogWait?.finish(false);
-    clickDialog = null;
+    transitionWait?.finish(false);
+    clickTarget = null;
     revokeRelaxedGrant();
     active = false; runToken = ''; activePointers.clear(); pointerHeld = false; composing = false;
     clearTimeout(agentResize?.timer); agentResize = null;
@@ -3771,10 +4107,8 @@
     const coordinateSensitive = !scrollIntent && Number.isFinite(params.x) && Number.isFinite(params.y);
     const coordinateHit = coordinateSensitive ? document.elementFromPoint(params.x, params.y) : null;
     if (params.tool === 'click' && params.visionPoint && window === window.top) {
-      dialogWait?.finish(false);
-      const dialog = coordinateHit?.closest(dialogSelector);
-      clickDialog = dialog && visible(dialog)
-        ? { operationId: params.operationId, userAt: lastUserAt, dialog: new WeakRef(dialog) } : null;
+      transitionWait?.finish(false);
+      try { clickTarget = bindClick(params, coordinateHit); } catch { clickTarget = null; }
     }
     const coordinateTarget = coordinateSensitive ? target || coordinateHit : null;
     const coordinateTargetAtPoint = !target || !coordinateHit || target === coordinateHit || target.contains?.(coordinateHit);
@@ -3825,6 +4159,7 @@
       ...(certified?.relaxed ? { relaxed: true, bindingKind: 'relaxed_target' } : {}),
       ...(bindingResult?.reason ? { reason: bindingResult.reason } : {}),
       ...(bindingResult?.certificationFailure ? { certificationFailure: bindingResult.certificationFailure } : {}) } : {};
+    if (clickTarget?.pull && clickTarget.operationId === params.operationId) result.pullAction = clickTarget.pull.action;
     // A vision operation's native input reaches the embedded frame at its
     // point (or holding focus); the agent then prepares that frame as well
     // (page-feedback.js prepareReceiverFrame).
@@ -4222,8 +4557,16 @@
       }
       else if (!msg.runToken || msg.runToken === runToken) { requestGeneration++; stop(); respond({ ready: true }); }
     } else if (msg.action === 'page_monitor_wait_dialog') {
-      waitForClickDialog(msg.params || {}, respond);
+      waitForClickTransition(msg.params || {}, respond);
       return true;
+    } else if (msg.action === 'page_monitor_pull_open') {
+      const params = msg.params || {};
+      let opened = false;
+      try {
+        opened = active && window === window.top && runToken === params.runToken && documentToken === params.documentToken
+          && location.href === params.url && newPullOpened(params.from);
+      } catch { /* Unrecognised route. */ }
+      respond({ opened });
     } else if (msg.action === 'page_monitor_capture_model') { respond(captureModel(msg.params || {})); }
     else if (msg.action === 'page_monitor_validate_model') {
       const params = msg.params || {};

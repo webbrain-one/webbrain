@@ -170,25 +170,31 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
 
     const byok = { decisionMode: 'on', decisionProvider: 'typesafe', typesafeApiKey: 'test-key', systemOneFastBrowser: true };
 
-    test('explicit browser decisions use BYOK Jev with a separate chat provider until switched off', async () => {
+    test('explicit BYOK Jev settings do not enable the Compass switch for another chat provider', async () => {
       await fixture(async ({ page, state }) => {
-        assert.equal((await state()).pressed, 'true');
-        await page.click('#btn-decision-backbone');
-        await page.waitForFunction(() => window.__store.v50DecisionBackbone === false);
-        assert.equal((await state()).pressed, 'false');
-        assert.equal((await state()).disabled, false);
+        assert.equal((await state()).disabled, true);
+        await page.click('#btn-decision-backbone', { force: true });
+        const s = await state();
+        assert.equal(s.pressed, 'false');
+        assert.equal(s.store.decisionMode, 'on');
+        assert.equal(s.store.v50DecisionBackbone, undefined);
+        assert.deepEqual(s.log.writes, []);
       }, { provider: 'openrouter', settings: byok });
     });
 
     test('an explicit composer Off survives a configured Jev and subsequent feature changes', async () => {
       await fixture(async ({ page, state }) => {
         assert.equal((await state()).pressed, 'false');
+        assert.equal((await state()).disabled, true);
+        await page.evaluate(() => window.setProvider('webbrain_cloud'));
         assert.equal((await state()).disabled, false);
+        assert.equal((await state()).pressed, 'false');
         await page.evaluate(() => window.setSetting('decisionMode', 'off'));
         await page.waitForFunction(() => document.querySelector('#btn-decision-backbone').disabled);
         await page.evaluate(() => window.setSetting('decisionMode', 'on'));
         await page.waitForFunction(() => !document.querySelector('#btn-decision-backbone').disabled);
         assert.equal((await state()).pressed, 'false');
+        assert.equal((await state()).store.v50DecisionBackbone, false);
         assert.equal((await state()).log.writes.length, 0);
       }, { provider: 'openrouter', settings: byok, stored: false });
     });

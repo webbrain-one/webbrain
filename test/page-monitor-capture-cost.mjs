@@ -13,11 +13,11 @@ const control = index => `${'<div class="w">'.repeat(DEPTH)}<button type="button
 const body = `<!doctype html><meta charset="utf-8"><style>body{margin:8px;font:12px sans-serif}.w{display:inline}button{padding:1px 4px}</style>
 <main><h1>Readme</h1>${Array.from({ length: CONTROLS }, (_, index) => control(index)).join('')}</main>`;
 
-async function fixture(engine, build) {
+async function fixture(engine, build, markup = body) {
   const { installPageFeedback } = await import(`../src/${build}/src/agent/page-feedback.js`);
   const browser = await engine.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1200, height: 900 } });
-  await context.route('https://capture-cost.invalid/**', route => route.fulfill({ contentType: 'text/html', body }));
+  await context.route('https://capture-cost.invalid/**', route => route.fulfill({ contentType: 'text/html', body: markup }));
   let page;
   class Host {
     static STATE_CHANGE_TOOLS = new Set(['click_ax']);
@@ -93,10 +93,66 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.ok(capture, 'capture did not complete');
       assert.equal(capture.result.targetCount, CONTROLS, 'every copy button is bound to the main landmark');
       const elements = await f.page.evaluate(() => document.querySelectorAll('*').length);
-      // Once per control the old capture walked every element of main and
-      // read the style of each one's ancestors again: about a million reads
-      // here. One scan of main per capture keeps it near 75 per element.
-      assert.ok(capture.styleReads < 150 * elements, `${capture.styleReads} style reads for ${elements} elements`);
+      // Collateral controls share immutable signatures in this one capture.
+      assert.ok(capture.styleReads < 40 * elements, `${capture.styleReads} style reads for ${elements} elements`);
+    } finally {
+      await f.browser.close();
+    }
+  });
+  test(`${build}: a PR form above a large diff shares collateral reads, then rechecks the live target`, { timeout: 60000 }, async () => {
+    const { visionDomProbe } = await import(`../src/${build}/src/agent/vision-dom-probe.js`);
+    const file = '<article><h3>File</h3>' + '<div><span>Code</span><button>Comment</button></div>'.repeat(8) + '</article>';
+    const f = await fixture(engine, build, `<!doctype html><main><h1>Compare</h1>
+      <form><h2>Open a pull request</h2><input placeholder="Title"><textarea placeholder="Description"></textarea>
+        <div role="toolbar">${Array.from({ length: 20 }, (_, i) => `<button type="button">Tool ${i}</button>`).join('')}</div>
+        <button id="create">Create pull request</button><input type="hidden" id="base" value="main"></form>
+      <div style="margin-top:1200px" id="diff">${file.repeat(114)}</div></main>`);
+    try {
+      const { page } = f;
+      await page.evaluate(() => {
+        const style = window.getComputedStyle;
+        window.qaCollateral = window.qaOffscreen = 0;
+        window.getComputedStyle = function (el, ...args) {
+          if (el.id === 'base') window.qaCollateral++;
+          if (el.closest?.('#diff')) window.qaOffscreen++;
+          return style.call(this, el, ...args);
+        };
+      });
+      await f.host._capturePageFeedbackModelState(1, []);
+      const { runToken, snapshotToken, targetCount } = f.captures.find(c => c.result.ready).result;
+      assert.ok(targetCount >= 23, `only ${targetCount} controls observed`);
+      // The monitor can also sample the hidden input outside a capture.
+      // It must not reread it for every toolbar control.
+      assert.ok(await page.evaluate(() => qaCollateral > 0 && qaCollateral < 8));
+      const probe = () => page.evaluate(visionDomProbe, { listCandidates: true, candidatePool: true, clickMarks: true });
+      const labels = (await probe()).candidates.map(c => c.label);
+      assert.ok(labels.includes('Create pull request'));
+      assert.ok(!labels.includes('Comment'));
+      assert.equal(await page.evaluate(() => qaOffscreen), 0);
+      const validate = () => page.evaluate(({ runToken, snapshotToken }) => qaSend('page_monitor_validate_model',
+        { runToken, snapshotToken, tool: 'click_ax', ref_id: __wb_ax_ref(document.getElementById('create')) }),
+      { runToken, snapshotToken });
+      assert.equal((await validate()).ready, true);
+      await page.evaluate(() => { document.getElementById('base').value = 'different'; });
+      assert.equal((await validate()).ready, false, 'stale collateral must not authorize the click');
+      await page.evaluate(() => document.getElementById('diff').scrollIntoView());
+      assert.ok((await probe()).candidates.some(c => c.label === 'Comment'));
+      // An offscreen ancestor may still host a visible fixed control.
+      await page.evaluate(() => {
+        const host = document.createElement('div');
+        document.querySelector('main').prepend(host);
+        host.attachShadow({ mode: 'open' }).innerHTML =
+          '<button style="position:fixed;right:20px;top:20px">Open review</button>';
+      });
+      assert.ok((await probe()).candidates.some(c => c.label === 'Open review'));
+      await page.evaluate(() => {
+        const dialog = document.body.appendChild(document.createElement('dialog'));
+        dialog.style.padding = '64px';
+        dialog.appendChild(document.createElement('div')).attachShadow({ mode: 'open' }).innerHTML =
+          '<button>Confirm review</button>';
+        dialog.showModal();
+      });
+      assert.deepEqual((await probe()).candidates.map(c => c.label), ['Confirm review']);
     } finally {
       await f.browser.close();
     }

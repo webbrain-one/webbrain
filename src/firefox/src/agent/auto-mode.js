@@ -14,7 +14,9 @@
 //      AUTO_MODE_ROUTE_GRACE_MS after that context is ready. The same request
 //      asks `plan_need`: a turn routed to Act or Dev that it is sure is a
 //      direct task skips the planner in Try mode (agent._routedDirectTask).
-//   3. Without a sure answer the turn starts in Ask, read-only. The main
+//   3. With the decision model off, a short follow-up to a completed Act
+//      task may ask the active model the same page-free question first.
+//      Without a sure answer the turn starts in Ask, read-only. The main
 //      model can call `request_action_mode`, quoting the user's own words.
 //      Because that model has read the page, the hand-off requires a separate
 //      page-free act/dev verdict or, after inconclusive checks, the user's
@@ -35,6 +37,17 @@ export const AUTO_MODE = 'auto';
 export const RUN_MODES = Object.freeze(['ask', 'act', 'dev']);
 export const AUTO_MODE_ROUTE_GRACE_MS = 250;
 export const AUTO_MODE_REMOTE_ROUTE_GRACE_MS = 1200;
+export const FOLLOW_UP_ROUTE_MS = 2500;
+
+// This admits a *question*, never a mode switch. The previous task supplies
+// context but cannot grant permission or carry over a direct planner route.
+export function canProbeFollowUp(question, routing) {
+  const { request, page } = question || {};
+  return page?.previous_mode === 'act' && !!page.current_task?.trim() && page.current_task.length <= 600
+    && typeof request === 'string' && !!request.trim() && request.length <= 120
+    && !carriesUntrustedText(request) && !carriesUntrustedText(page.current_task)
+    && !routing?.hasAttachments && !routing?.continuedTask && !routing?.corrections?.length;
+}
 export const REQUEST_ACTION_MODE_TOOL_NAME = 'request_action_mode';
 
 export const isRunMode = mode => RUN_MODES.includes(mode);

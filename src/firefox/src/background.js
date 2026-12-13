@@ -1,5 +1,5 @@
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
-import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionBackboneRequested } from './agent/decision-config.js';
+import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
 import { evaluateD1LocalFixture } from './providers/d1-diagnostic.js';
@@ -3595,9 +3595,9 @@ async function handleMessage(msg, sender) {
         }
 
         const askStreamingSettings = await browser.storage.local.get('openaiAskStreamingEnabled').catch(() => ({}));
-        const backboneSettings = await browser.storage.local.get(BROWSER_DECISION_PREFERENCE_KEYS).catch(() => ({}));
+        const backboneSettings = await browser.storage.local.get(BROWSER_DECISION_PREFERENCE_KEYS).catch(() => null);
         const runOptions = {
-          v50AxRouter: browserDecisionBackboneRequested(backboneSettings),
+          ...browserDecisionRunOptions(backboneSettings),
           ...(isWorkflowRun ? { independentRun: true } : {}),
           ...(msg.recommendedAction ? { recommendedAction: msg.recommendedAction } : {}),
           ...(msg.foreground ? { foreground: true } : {}),
@@ -3754,9 +3754,9 @@ async function handleMessage(msg, sender) {
       try {
         if (msg.foreground) await activateForegroundCompatibilityTab(tabId);
 
-        const backboneSettings = await browser.storage.local.get(BROWSER_DECISION_PREFERENCE_KEYS).catch(() => ({}));
+        const backboneSettings = await browser.storage.local.get(BROWSER_DECISION_PREFERENCE_KEYS).catch(() => null);
         const runOptions = {
-          v50AxRouter: browserDecisionBackboneRequested(backboneSettings),
+          ...browserDecisionRunOptions(backboneSettings),
           ...(msg.recommendedAction ? { recommendedAction: msg.recommendedAction } : {}),
           ...(msg.foreground ? { foreground: true } : {}),
           ...(msg.standaloneChat === true ? { standaloneChat: true } : {}),
@@ -3830,9 +3830,9 @@ async function handleMessage(msg, sender) {
           updates.push({ type, data });
           sendAgentUpdate(tabId, runUi.requestId, type, data);
         };
-        const backboneSettings = await browser.storage.local.get(BROWSER_DECISION_PREFERENCE_KEYS).catch(() => ({}));
+        const backboneSettings = await browser.storage.local.get(BROWSER_DECISION_PREFERENCE_KEYS).catch(() => null);
         const runOptions = {
-          v50AxRouter: browserDecisionBackboneRequested(backboneSettings),
+          ...browserDecisionRunOptions(backboneSettings),
           ...(msg.foreground ? { foreground: true } : {}),
           // Continue keeps the standalone boundary (and the new tab full-page chat's web tools);
           // without these a continued standalone run would become a page-aware side panel run.

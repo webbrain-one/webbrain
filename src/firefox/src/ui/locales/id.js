@@ -254,6 +254,7 @@ export default {
   // --- Onboarding --------------------------------------------------------
   'ob.step': '{current} dari {total}',
   'ob.welcome.title': 'Selamat datang di WebBrain',
+  'safari.capabilities': 'Gunakan Tanya untuk mengetahui lebih lanjut tentang suatu halaman. Dalam mode Aksi, Anda dapat meminta WebBrain untuk mengeklik, mengisi formulir, atau mengirim pesan dari akun Anda di situs seperti WhatsApp Web dan Telegram Web. Jika diminta melanjutkan percakapan, fitur ini juga dapat membalas pesan berikutnya. Dev memungkinkan Anda memeriksa halaman. Otomatis memilih mode untuk setiap permintaan.',
   'ob.welcome.body': 'WebBrain adalah agen browser AI yang berada di bilah samping Anda. WebBrain dapat membaca halaman, menjawab pertanyaan, mengisi formulir, mengeklik tombol, dan mengotomatiskan tugas web multi-langkah.',
   'ob.welcome.note': 'Mari tinjau beberapa hal sebelum mulai.',
   'ob.act.title': 'Tinjau sebelum mode Act',

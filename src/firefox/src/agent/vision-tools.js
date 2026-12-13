@@ -165,7 +165,7 @@ export function visionToolDefinitions({ coordinates = 'pixel' } = {}) {
       type: 'function',
       function: {
         name: 'wait',
-        description: `Wait 0.2..${VISION_MAX_WAIT_SECONDS} seconds, then inspect the updated screen. For loading after a click set untilTransition:true to wake on navigation or dialog close. Omit it for user-requested delays.`,
+        description: `Wait 0.2..${VISION_MAX_WAIT_SECONDS} seconds, then inspect the updated screen. For loading after a click set untilTransition:true to wake on navigation, dialog close or a change to the clicked control or its panel. Omit it for user-requested delays.`,
         parameters: {
           type: 'object',
           properties: {
