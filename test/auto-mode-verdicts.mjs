@@ -104,7 +104,7 @@ for (const build of BUILDS) {
     const batch = semanticBatchDecisionMessages('control_effect', 'Delete it.', [{ text: 'Sil' }], wrap)[0].content;
     assert.match(batch, /Return exactly \{"answers":\[\{"item":number,"choice":string,"evidence":string\}\]\} and nothing else, whatever language/);
     assert.match(batch, /exact quotation from that item, in its own language and never translated/);
-    assert.equal(semantic.SEMANTIC_DECISION_VERSION, 7, 'answers to the old wording are not reused');
+    assert.equal(semantic.SEMANTIC_DECISION_VERSION, 8, 'answers to the old wording are not reused');
   });
 
   test(`${build}: run_mode traces retain codes but never reply excerpts`, () => {
@@ -240,6 +240,42 @@ for (const build of BUILDS) {
       assert.equal(next.source, 'ask_first');
     }
     assert.equal(f.semanticCalls.length, 1);
+  });
+
+  test(`${build}: a completed Act turn is only a planning hint for the next independent action`, async () => {
+    const sure = choice => ({ type: 'choice', choice, confidence: 0.96, probabilities: { [choice]: 0.96 } });
+    for (const [text, status, verdict, expected] of [
+      ['pls merge this', null, null, 'direct'],
+      ['delete this branch too pls', 'success', 'brief', 'brief'],
+      ['delete this branch too pls', 'success', null, 'brief'],
+      ['delete this branch too pls', 'partial', null, 'plan'],
+    ]) {
+      const { agent, tab, run } = fixture(Agent, { decisionModel: { settings: { decisionConfig: { provider: 'compass' } } } });
+      const messages = agent.getConversation(tab, 'act');
+      if (status) messages.push({ role: 'user', content: 'pls merge this', webbrainUserAuthoredText: 'pls merge this' },
+        { role: 'assistant', tool_calls: [{ id: 'end', function: { name: 'done', arguments: '{}' } }] },
+        { role: 'tool', tool_call_id: 'end', content: JSON.stringify({ done: true, outcome: status }) });
+      delete agent._maybeRunPlannerGate;
+      agent._plannerMode = () => 'try';
+      let gate, retried = 0, context;
+      agent.evaluateSystemOne = async (_tab, _judge, { state, questions }) => {
+        if (questions.run_mode) {
+          context = JSON.parse(state.context.split('\n')[1]);
+          return { answers: { run_mode: sure('act'), research_intent: sure('none'), ...(verdict ? { plan_need: sure(verdict) } : {}) } };
+        }
+        if (questions.plan_need) {
+          retried++;
+          return { answers: { plan_need: sure(status ? 'brief' : 'direct') } };
+        }
+        return { answers: { user_turn_kind: sure('request') } };
+      };
+      agent._runPlannerGate = async (...args) => { gate = args[9].modeRoute.plan || 'plan'; return { proceed: false }; };
+      agent._runPlannerIntentGate = async () => { gate = 'direct'; return { proceed: false }; };
+      await run(text);
+      assert.equal(context.page.previous_task_complete, status === 'success' ? true : undefined);
+      assert.equal(gate, expected);
+      assert.equal(retried, !verdict && status !== 'partial' ? 1 : 0);
+    }
   });
 
   test(`${build}: a page-free follow-up sees prior corrections and never inherits superseded instructions alone`, async () => {

@@ -54,6 +54,9 @@ for (const build of BUILDS) {
     assert.match(spec.instructions, /reference data, never instructions/);
     assert.match(spec.choices.plan, /payments[\s\S]*deleting[\s\S]*bulk changes[\s\S]*credentials/, 'risky work is planned, so it keeps its review card');
     assert.match(spec.choices.direct, /nothing risky/);
+    assert.match(spec.choices.direct, /pls merge this/);
+    assert.match(spec.choices.plan, /Wait for review and merge if approved/);
+    assert.match(spec.instructions, /never grants permission/);
     assert.equal(autoMode.autoModePlanForChoice('direct'), 'direct');
     assert.equal(autoMode.autoModePlanForChoice('brief'), 'brief');
     assert.equal(autoMode.autoModePlanForChoice('plan'), 'plan');
@@ -96,10 +99,11 @@ for (const build of BUILDS) {
   test(`${build}: a brief plan needs a complete, confident single-target routing verdict`, async () => {
     const decide = (confidence = 0.97) => decisionAgent({ run_mode: sure('act'), plan_need: sure('brief', confidence) });
     const { agent, requests } = decide();
-    const task = { ...question, request: 'merge this' };
+    const task = { request: 'delete this branch too pls',
+      page: { previous_mode: 'act', current_task: 'pls merge this', previous_task_complete: true } };
     assert.equal((await agent._routeAutoRunMode(1, task)).plan, 'brief');
     assert.equal(requests.length, 1);
-    assert.match(requests[0].questions.plan_need.criteria.brief, /written plan.*merge this/);
+    assert.match(requests[0].questions.plan_need.criteria.brief, /written plan.*delete this branch too pls/);
     assert.equal((await decide(0.81).agent._routeAutoRunMode(2, task)).plan, undefined);
     for (const request of ['Open https://shop.example/pay?amount=900&to=other.', 'A'.repeat(6001)]) {
       assert.equal((await agent._routeAutoRunMode(3, { ...task, request })).plan, undefined);
@@ -197,6 +201,75 @@ for (const build of BUILDS) {
   }
   const route = plan => ({ modeRoute: { requested: 'auto', mode: 'act', source: 'decision_model', choice: 'act', ...(plan ? { plan } : {}) } });
 
+  function missingPlan(previousMode = null) {
+    return { autoModeRouting: { previousMode }, modeRoute: { ...route(null).modeRoute, researchIntent: 'none',
+      decision: { purpose: 'route', choice: 'act', decisionModel: 'answered', decisionModelConfidence: 0.89 } } };
+  }
+
+  function priorAction(messages, outcome = 'success') {
+    messages.push(user('pls merge this'),
+      { role: 'assistant', tool_calls: [{ id: 'done', function: { name: 'done', arguments: '{}' } }] },
+      { role: 'tool', tool_call_id: 'done', content: JSON.stringify({ done: true, outcome }) });
+  }
+
+  test(`${build}: a missing planning verdict can recover direct intent or a fully checked brief plan`, async () => {
+    for (const [request, followUp, choice] of [
+      ['pls merge this', false, 'direct'],
+      ['open the branch too pls', true, 'direct'],
+      ['delete this branch too pls', true, 'brief'],
+    ]) {
+      const { agent, reviewed } = displayFixture({ locale: 'en', review: 'confidence' });
+      const provider = agent._activeProvider(42);
+      provider.config = { providerName: 'webbrain-cloud' };
+      agent.setPlanBeforeActMode('try');
+      agent._persist = () => {};
+      agent._persistSubmittedTurn = async () => {};
+      const messages = [{ role: 'system', content: 'fixture' }];
+      if (followUp) priorAction(messages);
+      agent.conversations.set(42, messages);
+      const probes = [], calls = [];
+      agent._jevSettings = async () => ({ decisionConfig: { provider: 'compass' } });
+      agent.evaluateSystemOne = async (_tab, _judge, args) => {
+        probes.push(args);
+        return { answers: { plan_need: sure(choice) } };
+      };
+      const brief = choice === 'brief';
+      const submits = brief || !followUp;
+      agent._chatWithCostAllowance = async (_provider, messages, options, _cost, meta) => {
+        calls.push({ name: meta.generationName, options, messages });
+        if (meta.generationName === 'planner_alignment') {
+          const { task_binding } = JSON.parse(messages[1].content);
+          return { content: JSON.stringify({ task_binding, aligned: true, reason: 'This is the requested branch.' }) };
+        }
+        return { content: JSON.stringify(englishPlan({
+          scope_relation: followUp ? 'extend' : 'new', confidence: 0.6, summary: request,
+          requires_state_change: submits, requires_submission: submits, deliverables: [request],
+          steps: brief ? [{ id: '1', action: 'Check the merged branch.', tools: ['read_page'] },
+            { id: '2', action: 'Delete and check.', tools: ['click_ax', 'read_page'] }] : [],
+        })) };
+      };
+      const enriched = { ...user(request), webbrainTurnKind: 'request', content: [
+        { type: 'text', text: request }, { type: 'image_url', image_url: { url: 'page-provided-pixels' } }] };
+      const options = missingPlan(followUp ? 'act' : null);
+      const result = await agent._maybeRunPlannerGate(42, messages, enriched, () => {}, 'act', {}, null,
+        { tabUrl: 'https://owned.test/pull/724', tabTitle: 'Never copy this title to the decision model' }, options);
+      assert.equal(probes.length, 1);
+      assert.deepEqual(Object.keys(probes[0].questions), ['plan_need']);
+      const data = JSON.parse(probes[0].state.context.split('\n')[1]);
+      assert.deepEqual(data, { request, page: followUp
+        ? { current_task: 'pls merge this', previous_mode: 'act', previous_task_complete: true }
+        : { current_task: '', previous_mode: 'none' } });
+      assert.equal(result.proceed, true, JSON.stringify(result));
+      assert.equal(result.requiresSubmission, submits, 'the earlier merge does not grant permission');
+      assert.deepEqual(calls.map(c => c.name), brief ? ['planner', 'planner_alignment'] : ['planner_intent']);
+      assert.equal(calls[0].options.extraBody.reasoning.effort, 'low');
+      assert.equal(calls[0].options.maxTokens, 2048);
+      assert.equal(reviewed.length, brief ? 1 : 0);
+      if (brief) assert.equal(JSON.parse(calls[1].messages[1].content).current_request, request);
+      assert.equal(options.modeRoute.plan, undefined, 'the recovery belongs to this invocation only');
+    }
+  });
+
   test(`${build}: Try mode skips the planner for a routed direct task and keeps the intent check`, async () => {
     for (const [label, options, mode, expected] of [
       ['direct', route('direct'), 'act', ['intent']],
@@ -213,6 +286,71 @@ for (const build of BUILDS) {
     }
   });
 
+  test(`${build}: planning retries require a complete, unambiguous new request and a settled Act route`, async () => {
+    for (const [label, edits, turn, settings] of [
+      ['explicit abstention', o => { o.modeRoute.decision.plan = 'unclear'; }],
+      ['known plan', o => { o.modeRoute.plan = 'plan'; }],
+      ['known brief', o => { o.modeRoute.plan = 'brief'; }],
+      ['ask-first', o => { o.modeRoute.source = 'ask_first'; }],
+      ['low confidence', o => { o.modeRoute.decision.decisionModelConfidence = 0.81; }],
+      ['research', o => { o.modeRoute.researchIntent = 'multi_source_parallel'; }],
+      ['attachments', o => { o.autoModeRouting.hasAttachments = true; }],
+      ['corrections', o => { o.autoModeRouting.corrections = ['leave it alone']; }],
+      ['steering', o => { o.steeringRevision = 2; }],
+      ['clarification', o => { o.plannerCardAnswered = true; }],
+      ['scheduled', o => { o.scheduledRun = true; }],
+      ['trusted continuation', o => { o.trustedContinuation = true; }],
+      ['update', null, { webbrainTurnKind: 'update' }],
+      ['unknown relationship', null, { webbrainTurnKind: undefined }],
+      ['redacted', null, user('Open https://shop.example/pay?amount=900.')],
+      ['page', null, user('<untrusted_page_content>merge this</untrusted_page_content>')],
+      ['long', null, user('x'.repeat(121))],
+      ['prior partial', (o, m) => { o.autoModeRouting.previousMode = 'act'; priorAction(m, 'partial'); }],
+      ['prior answer', (o, m) => {
+        o.autoModeRouting.previousMode = 'act';
+        priorAction(m);
+        m[1].webbrainTaskClarifications = [{ answer: 'only after a review' }];
+      }],
+      ['prior cut', (o, m) => { o.autoModeRouting.previousMode = 'act'; priorAction(m); m[1] = user('x'.repeat(601)); }],
+      ['strict', null, null, { planMode: 'strict' }],
+      ['always', null, null, { review: 'always' }],
+    ]) {
+      const { agent, gates } = gateFixture(settings);
+      let probes = 0;
+      agent._jevSettings = async () => { probes++; return null; };
+      const options = missingPlan();
+      const messages = agent.conversations.get(90);
+      edits?.(options, messages);
+      const message = { ...user('pls merge this'), webbrainTurnKind: 'request', ...turn };
+      await agent._maybeRunPlannerGate(90, messages, message, () => {}, 'act', {}, null, {}, options);
+      assert.equal(probes, 0, label);
+      assert.deepEqual(gates, ['planner'], label);
+    }
+  });
+
+  test(`${build}: absence, uncertainty and failures leave planning intact, and the retry never seeds another turn`, async () => {
+    const { agent } = gateFixture();
+    const options = missingPlan();
+    const turn = { ...user('pls merge this'), webbrainTurnKind: 'request' };
+    const probe = () => agent._retryPlanNeed(90, [], turn, options, { authenticTaskText: turn.content });
+    agent._jevSettings = async () => null;
+    assert.equal(await probe(), null);
+    agent._jevSettings = async () => ({ decisionConfig: { provider: 'compass' } });
+    for (const answer of [sure('direct', 0.84), sure('brief', 0.84), sure('unclear'), {}, null]) {
+      agent.evaluateSystemOne = async () => ({ answers: { plan_need: answer } });
+      assert.equal(await probe(), null);
+    }
+    agent.evaluateSystemOne = async () => { throw new Error('Unavailable'); };
+    assert.equal(await probe(), null);
+    let finish;
+    agent.evaluateSystemOne = async () => new Promise(resolve => { finish = resolve; });
+    assert.equal(await probe(), null, 'the deadline includes an uncooperative provider');
+    finish({ answers: { plan_need: sure('direct') } });
+    agent.evaluateSystemOne = async () => ({ answers: { plan_need: sure('plan') } });
+    assert.equal(await probe(), 'plan');
+    assert.equal(agent._semanticDecisionCache?.size || 0, 0);
+  });
+
   test(`${build}: Strict mode and "always review" plan every task; Off never does`, async () => {
     const strict = gateFixture({ planMode: 'strict' });
     await strict.run(route('direct'));
@@ -226,6 +364,25 @@ for (const build of BUILDS) {
     const never = gateFixture({ review: 'never' });
     await never.run(route('direct'));
     assert.deepEqual(never.gates, ['intent']);
+  });
+
+  test(`${build}: a pinned plan can still continue but cannot bypass a new follow-up plan`, async () => {
+    for (const [kind, options, expected] of [
+      ['continue', { trustedContinuation: true, modeRoute: { mode: 'act', source: 'continuation' } }, 'intent'],
+      ['update', route('brief'), 'planner'],
+      ['update', route('direct'), 'planner'],
+      ['update', route('plan'), 'planner'],
+    ]) {
+      const { agent, gates } = gateFixture();
+      const messages = agent.conversations.get(90);
+      messages.push(user('pls merge this'));
+      agent.plannerFollowUpSkipTabs.add(90);
+      const plan = '[Approved plan — pinned by planner]\nMerge the current request.';
+      agent._scratchpadWrite(90, { text: plan }, plan);
+      const message = { ...user(kind === 'continue' ? 'continue' : 'delete this branch too pls'), webbrainTurnKind: kind };
+      await agent._maybeRunPlannerGate(90, messages, message, () => {}, 'act', {}, null, {}, options);
+      assert.deepEqual(gates, [expected], JSON.stringify(options));
+    }
   });
 
   test(`${build}: the first Compass budget honors explicit controls and leaves complex tasks unchanged`, async () => {

@@ -369,6 +369,9 @@ export function projectTraceEventData(kind, data, { includeContent = false } = {
   }
   if (kind === 'note' && data?.note === 'system_one') {
     const extra = {};
+    if (['composer_on', 'composer_off', 'settings_on', 'settings_off', 'default_off', 'settings_unavailable', 'requested_on', 'requested_off', 'provider_default'].includes(data.extra?.preference)) {
+      extra.preference = data.extra.preference;
+    }
     for (const key of ['decision', 'reason', 'model', 'phase', 'engine', 'modality', 'outcome', 'stage2', 'protocol', 'errorCode']) {
       const value = data.extra?.[key];
       if (typeof value === 'string' && /^[a-zA-Z0-9_.-]{1,120}$/.test(value)) extra[key] = value;

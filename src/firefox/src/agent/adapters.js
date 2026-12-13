@@ -15912,7 +15912,7 @@ const ADAPTERS = [
 - On the release form, use named controls rather than unstable indexes (never reuse remembered element #38). The release body is a CodeMirror editor: click its "Describe this release" surface before typing. Read current upload status with filter="visible"; filter="all" also includes hidden loading/error templates, which do not establish an active failure.
 - Release binaries on both /releases/new and /releases/edit/<tag>: call \`get_interactive_elements\` and use the exact selector on the asset input record (normally #releases-upload). The other file input belongs to Markdown attachments. Reuse each saved downloadId with \`upload_file\`; never guess a name selector or use generic input[type="file"]. After each attachment, inspect the visible asset row/status before attaching the next file. Finish with "Publish release", "Save draft", or "Update release" as requested, then verify every filename on the saved release page; navigating away before saving loses staged changes.
 - Files in a /tree/.../<folder> view (e.g. /tree/main/dist) can be downloaded via raw URLs of the form https://github.com/<owner>/<repo>/raw/<branch>/<path>. Once downloaded, the file is on local disk; do not re-download to "verify".
-- Creating a pull request: when no exact title was supplied, prefer the title field's Copilot button. For a blank description, prefer Copilot > "Summary". Summary ignores existing description text, so preserve repository templates and user content. Verify suggestions against the comparison. Name only observed changed files, describe internals only from inspected diffs and report tests only from observed results. Otherwise keep a short sync summary using verified refs and commit count. PR descriptions/comments may use CodeMirror with a separate Markdown preview. Before merging, distinguish conflicts from CI. Honor requested prerequisites on the current head commit. Report any failing or pending checks even when GitHub permits merging.
+- Creating a pull request: when no exact title was supplied, prefer the title field's Copilot button. For a blank description, prefer Copilot > "Summary". Summary ignores existing description text, so preserve repository templates and user content. Verify suggestions against the comparison. Name only observed changed files, describe internals only from inspected diffs and report tests only from observed results. Otherwise keep a short sync summary using verified refs and commit count. PR descriptions/comments may use CodeMirror with a separate Markdown preview. Before merging, distinguish conflicts from CI. Honor requested prerequisites on the current head commit. Mention already visible failures or pending checks without extra reads.
 - File browser: pressing "t" opens the fuzzy file finder (faster than navigating folders). When editing a repository file, verify the complete editor value before clicking "Commit changes"; then open or observe the new /commit/<sha> link so WebBrain can verify the raw file at that exact commit and reject duplicated or partial content.
 - Settings/admin actions often require re-entering the repo name as a confirmation — read the modal carefully.`,
   },
@@ -17974,6 +17974,13 @@ const ADAPTERS = [
   ...CMS_ADAPTERS,
 ];
 
+// A PR conversation has its own controls. Avoid sending release, account
+// setup and file editing instructions to the planner for this page.
+const GITHUB_PULL_NOTES = `
+- On the PR conversation, use the current merge panel and named controls. For a requested merge, check the target, conflicts and required checks. Honor user prerequisites on the current head commit. If uncertain, inspect the relevant control or checks directly.
+- Prefer the panel's scroll hint over paging through comments. Avoid redundant API requests, especially after a rate limit. Verify the requested change on this PR. Mention visible failures or pending checks without extra reads. Look up a SHA or full report only on request or when needed to verify a condition.
+- Delete a source branch only on explicit request after confirming the merged PR and its head. Verify deletion for that branch.`;
+
 /**
  * Find the first adapter matching the given URL.
  */
@@ -17981,7 +17988,11 @@ export function getActiveAdapter(url) {
   if (!url) return null;
   for (const a of ADAPTERS) {
     try {
-      if (a.matches(url)) return a;
+      if (!a.matches(url)) continue;
+      if (a.name === 'github' && /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+\/?(?:[?#]|$)/.test(url)) {
+        return { ...a, notes: GITHUB_PULL_NOTES };
+      }
+      return a;
     } catch (e) { /* malformed URL or broken matcher — skip */ }
   }
   return null;

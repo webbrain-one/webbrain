@@ -433,6 +433,87 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(agent._visionHasUnreadExternalSource(multiSameHost, bothRead, here, allowed, multiRoute), false);
   });
 
+  test(`${build}: initial viewport resize waits for the actual route and preserves interruption fences`, async () => {
+    const tab = 7;
+    const allowed = new Set(['click_at', 'get_accessibility_tree']);
+    for (const scenario of ['vision', 'ax', 'user', 'unknown_navigation', 'pending', 'steer']) {
+      const agent = newAgent();
+      const run = { kind: 'interactive', events: new Map(), revision: 0 };
+      agent.currentRunId.set(tab, 'test-initial-resize');
+      agent._pageFeedbackRuns = new Map([[tab, run]]);
+      agent._visionRunState = (_tab, mode) => ({ active: scenario !== 'ax' && (mode || agent._effectiveRunMode(tab)) === 'act' });
+      const events = [];
+      agent.recordSystemOneVerdict = (_tab, event) => events.push(event);
+      let settingsReads = 0;
+      agent._jevSettings = async () => {
+        settingsReads++;
+        return { decisionConfig: { enabled: true, features: { browser: true }, capabilities: { images: true } } };
+      };
+      agent._visionLatestDecisionFrame = async () => null;
+      // The monitor starts before the new run's mode has been selected.
+      agent._queuePageFeedback(tab, { kind: 'activity', source: 'page', frameId: 0 });
+      agent._queuePageFeedback(tab, { kind: 'resize', source: 'unknown', frameId: 0 });
+      if (scenario === 'user') agent._queuePageFeedback(tab, { kind: 'scroll', source: 'user', frameId: 0 });
+      if (scenario === 'unknown_navigation') agent._queuePageFeedback(tab, { kind: 'navigation', source: 'unknown', frameId: 0 });
+      if (scenario === 'steer') agent._steeringRuns.set(tab, { acceptedIds: new Set(['accepted']) });
+      if (scenario !== 'pending') run.events.clear();
+      agent._runModeOverrides.set(tab, 'act');
+      const result = await agent._maybeJevFastTurn(tab, 'Read the current form', [], 'act', allowed, {}, null, { v50AxRouter: true });
+      assert.equal(result, null);
+      assert.equal(settingsReads, scenario === 'vision' ? 1 : 0, scenario);
+      assert.equal(events.at(-1)?.reason, {
+        vision: 'no_decision_frame', ax: 'initial_viewport_resize', user: 'page_interruption',
+        unknown_navigation: 'page_interruption', pending: 'pending_intervention', steer: 'steering_accepted',
+      }[scenario], scenario);
+    }
+  });
+
+  test(`${build}: a disabled backbone reports its origin once without reading settings or sending a decision`, async () => {
+    const agent = newAgent();
+    const tab = 7;
+    const events = [];
+    agent.currentRunId.set(tab, 'test-disabled');
+    agent._pageFeedbackRuns = new Map([[tab, { events: new Map() }]]);
+    agent._visionRunState = () => ({ active: true });
+    agent._jevSettings = async () => assert.fail('disabled backbone read decision settings');
+    agent.recordSystemOneVerdict = (_tab, event) => events.push(event);
+    for (const choice of ['composer_off', 'composer_off', 'default_off']) {
+      assert.equal(await agent._maybeJevFastTurn(tab, 'Finish the form', [], 'act', new Set(), {}, null,
+        { v50AxRouter: false, browserDecisionPreference: choice }), null);
+    }
+    assert.deepEqual(events.map(({ phase, decision, reason, protocol, preference }) => [phase, decision, reason, protocol, preference]), [
+      ['browser_decision_gate', 'skip', 'backbone_off', 'vision', 'composer_off'],
+      ['browser_decision_gate', 'skip', 'backbone_off', 'vision', 'default_off'],
+    ]);
+  });
+
+  test(`${build}: browser decision eligibility reports disabled settings without including their values`, async t => {
+    const { browserDecisionRunOptions } = await import(`../src/${build}/src/agent/decision-config.js`);
+    const agent = newAgent();
+    agent.currentRunId.set(7, 'test-settings');
+    agent._pageFeedbackRuns = new Map([[7, { events: new Map() }]]);
+    agent._visionRunState = () => ({ active: true });
+    const events = [];
+    agent.recordSystemOneVerdict = (_tab, event) => events.push(event);
+    let stored = {};
+    t.mock.method(area, 'get', async () => stored);
+    for (const [settings, preference, reason] of [
+      [null, 'settings_unavailable', 'backbone_off'],
+      [{}, 'default_off', 'backbone_off'],
+      [{ decisionMode: 'off' }, 'settings_off', 'backbone_off'],
+      [{ decisionMode: 'on', systemOneFastBrowser: true, v50DecisionBackbone: false }, 'composer_off', 'backbone_off'],
+      [{ v50DecisionBackbone: true, decisionMode: 'off' }, 'composer_on', 'decision_mode_off'],
+      [{ v50DecisionBackbone: true, decisionMode: 'on', decisionProvider: 'typesafe', typesafeApiKey: 'private-test-key', systemOneFastBrowser: false }, 'composer_on', 'decision_feature_off'],
+      [{ decisionMode: 'on', decisionProvider: 'typesafe', systemOneFastBrowser: true }, 'settings_on', 'decision_provider_unavailable'],
+    ]) {
+      stored = settings;
+      await agent._maybeJevFastTurn(7, 'Open the form', [], 'act', new Set(), {}, null, browserDecisionRunOptions(settings));
+      assert.equal(events.at(-1).reason, reason);
+      assert.equal(events.at(-1).preference, preference);
+      assert.equal(JSON.stringify(events).includes('private-test-key'), false);
+    }
+  });
+
   test(`${build}: the vision and AX routers skip during a decision cooldown and for unread external sources`, async () => {
     const agent = newAgent();
     const verdicts = [];

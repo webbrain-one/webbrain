@@ -92,6 +92,100 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         }), { closed: false, update: 'inline' });
       });
 
+      await t.test('the current PR panel isolates the real controls, scroll distance and checks', async () => {
+        const result = await page.evaluate(async () => {
+          const main = document.querySelector('main');
+          const old = main.innerHTML;
+          try {
+            main.querySelector('header').insertAdjacentHTML('afterend', `
+              <div class="pull-discussion-timeline" data-telemetry-action="pull_requests.conversation.region">
+                <div class="js-discussion"><div class="markdown-body">
+                  <h3>All checks have passed</h3><button>Merge pull request</button>
+                </div></div>
+                <div style="height:5200px"></div>
+                <div id="widget">
+                  <ul><li><strong>Some checks were not successful</strong></li></ul>
+                  <a href="#"><strong>This branch has conflicts</strong></a>
+                  <div>Some checks were not successful</div>
+                  <button><strong>All checks have passed</strong></button>
+                  <h3 id="checks">Some checks were not successful</h3>
+                  <h3 id="conflict">No conflicts with base branch</h3>
+                  <button id="action"><span>Merge pull request</span></button>
+                </div>
+              </div>`);
+            const capture = async (include = true) => (await message('page_monitor_capture_model', { includePullPanel: include })).pullPanel;
+            const off = await capture(false);
+            const down = await capture();
+            const action = document.getElementById('action');
+            action.scrollIntoView({ block: 'center' });
+            const checks = document.getElementById('checks');
+            checks.textContent = "Some checks haven't completed yet";
+            const point = await capture();
+            checks.remove();
+            const checkName = await capture();
+            main.querySelector('#widget').prepend(checks);
+            checks.textContent = 'All checks have passed';
+            document.getElementById('conflict').textContent = 'This branch has conflicts that must be resolved';
+            action.disabled = true;
+            const disabled = await capture();
+            action.remove();
+            const comment = await capture();
+            return { off, down, point, checkName, disabled, comment };
+          } finally { main.innerHTML = old; window.scrollTo(0, 0); }
+        });
+        assert.equal(result.off, undefined);
+        assert.deepEqual(result.down, { number: 7, state: 'open', checks: 'failed', mergeability: 'no_conflicts',
+          control: 'Merge pull request', scroll: { direction: 'down', amount: 30 } });
+        assert.equal(result.point.checks, 'pending');
+        assert.equal(result.checkName.checks, 'unknown');
+        assert.ok(result.point.pointPercent.y > 0 && result.point.pointPercent.y < 100);
+        assert.equal(result.point.scroll, undefined);
+        assert.equal(result.disabled.checks, 'passed');
+        assert.equal(result.disabled.mergeability, 'conflicts');
+        assert.equal(result.disabled.disabled, true);
+        assert.equal(result.disabled.pointPercent, undefined);
+        assert.deepEqual(result.comment, { number: 7, state: 'open', checks: 'unknown', mergeability: 'unknown' });
+      });
+
+      await t.test('a new same-head merge panel can precede the header without trusting comments or stale text', async () => {
+        const result = await page.evaluate(async () => {
+          const main = document.querySelector('main');
+          const old = main.innerHTML;
+          try {
+            main.querySelector('#delete').remove();
+            const region = document.createElement('div');
+            region.className = 'pull-discussion-timeline';
+            main.append(region);
+            const widget = document.createElement('div');
+            widget.className = 'js-merge-box';
+            region.append(widget);
+            widget.append(main.querySelector('#merge'));
+            const label = '<h3>Pull request successfully merged and closed</h3>';
+            const html = label + '<span class="commit-ref">feature/one</span><button>Delete branch</button>';
+            widget.insertAdjacentHTML('afterbegin', label);
+            await arm('merge');
+            const confirm = widget.querySelector('button');
+            widget.innerHTML = html;
+            const stale = await message('page_monitor_wait_dialog', { operationId: 'merge', documentToken: doc, timeoutMs: 100 });
+            widget.replaceChildren(confirm);
+            await arm('merge');
+            const pending = wait('merge');
+            const other = widget.cloneNode(false);
+            other.innerHTML = html;
+            region.prepend(other);
+            const early = () => Promise.race([pending, new Promise(resolve => setTimeout(() => resolve(null), 90))]);
+            const duplicate = await early();
+            other.remove();
+            main.querySelector('.markdown-body').innerHTML = html;
+            widget.innerHTML = html.replace('feature/one', 'other') + '<li><code>feature/one</code></li>';
+            const wrong = await early();
+            widget.innerHTML = html;
+            return { stale, duplicate, wrong, update: await pending };
+          } finally { main.innerHTML = old; }
+        });
+        assert.deepEqual(result, { stale: { closed: false }, duplicate: null, wrong: null, update: { closed: false, update: 'merge' } });
+      });
+
       await t.test('the PR badge can settle after the visible text without any other DOM change', async () => {
         const reply = await page.evaluate(async () => {
           await arm('merge');
@@ -128,6 +222,72 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         });
         assert.deepEqual(result, { start: 'merge', closed: null, wrong: null,
           reply: { closed: false, update: 'merge' }, explicit: { closed: false, update: 'merge' }, already: null });
+      });
+
+      await t.test('a delayed deletion reaches only the same fresh model turn after the probe expires', async () => {
+        const { pageFeedbackMethods } = await import(`../src/${build}/src/agent/page-feedback.js`);
+        const previous = globalThis.browser;
+        const original = await page.locator('main').innerHTML();
+        try {
+          await page.addScriptTag({ content: fs.readFileSync(new URL(`../src/${build}/src/content/accessibility-tree.js`, import.meta.url), 'utf8') });
+          const [token, timeout] = await page.evaluate(async () => {
+            await arm('delete');
+            const timeout = await message('page_monitor_wait_dialog', {
+              operationId: 'delete', documentToken: doc, timeoutMs: 65, probe: true,
+            });
+            document.getElementById('delete').remove();
+            const row = document.querySelector('.TimelineItem').cloneNode(true);
+            row.id = 'event-701';
+            row.querySelector('.TimelineItem-body').insertAdjacentHTML('beforeend', '<button>Restore branch</button>');
+            document.querySelector('.js-discussion').append(row);
+            return [doc, timeout];
+          });
+          assert.deepEqual(timeout, { closed: false });
+          const screen = { keyframe: { id: 'f9', url: pull }, updateSeq: 9 };
+          let owner = 'task-1', requested;
+          globalThis.browser = { tabs: { get: async () => ({ url: pull }), sendMessage: async (_, msg) => {
+            requested = msg.params;
+            return page.evaluate(msg => message(msg.action, msg.params), msg);
+          } } };
+          const run = { token: 'test', url: pull, documents: new Map(), events: new Map(), revision: 0, lastUserAt: 0,
+            frames: new Map([[0, { token }]]), ownedMessages: new WeakSet(),
+            lastVisionClick: { operationId: 'other', pendingPull: 'delete', documentToken: token, userAt: 0, at: Date.now() } };
+          const host = { ...pageFeedbackMethods, _pageFeedbackRuns: new Map([[1, run]]), useSiteAdapters: true,
+            _visionSessions: new Map([[1, screen]]), _visionRunState: () => ({ active: true }),
+            _nativeChatOwnerScope: () => owner, _effectiveRunMode: () => 'act',
+            _appOwnedUserMessage: (content, webbrainAppOwnedKind) => ({ role: 'user', content, webbrainAppOwnedKind }),
+            _wrapUntrusted: (name, value) => '<untrusted:' + name + '>' + value + '</untrusted>' };
+          const history = [];
+          const observe = async () => {
+            await host._capturePageFeedbackModelState(1, history);
+            return host._currentPullPanel(1);
+          };
+          assert.deepEqual(await observe(), { number: 7, state: 'merged', checks: 'unknown', mergeability: 'unknown' });
+          run.lastVisionClick.operationId = 'delete';
+          assert.equal((await observe()).freshEffect, 'delete');
+          assert.match(host._withPullRequestGuidance(1, history).at(-1).content, /<untrusted:page_feedback>.*"freshEffect":"delete".*<\/untrusted>/);
+          assert.deepEqual(history, []);
+          owner = 'task-2';
+          assert.equal(host._currentPullPanel(1), null);
+          owner = 'task-1';
+          screen.updateSeq++;
+          assert.equal(host._currentPullPanel(1), null);
+          run.lastVisionClick.at -= 40000;
+          assert.equal((await observe()).freshEffect, undefined);
+          assert.equal(requested.pullOperation, undefined);
+          run.frames.set(0, { token: 'reloaded' });
+          assert.equal(host._currentPullPanel(1), null);
+          run.frames.set(0, { token });
+          for (const setting of ['strictSecretMode', 'screenshotRedaction', 'useSiteAdapters']) {
+            host[setting] = setting !== 'useSiteAdapters';
+            assert.equal(await observe(), null);
+            assert.equal(requested.includePullPanel, undefined);
+            host[setting] = !host[setting];
+          }
+        } finally {
+          globalThis.browser = previous;
+          await page.evaluate(html => { document.querySelector('main').innerHTML = html; }, original);
+        }
       });
 
       await t.test('deletion needs a fresh timeline event on the head and a restore control', async () => {
@@ -201,6 +361,7 @@ for (const build of ['chrome', 'firefox']) {
         }
         if (message.action === 'page_monitor_wait_dialog') {
           reads++;
+          assert.ok(message.params.timeoutMs <= 1800);
           if (stale) run.frames.set(0, { token: 'unexpected' });
           return { update: action };
         }

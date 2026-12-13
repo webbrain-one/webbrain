@@ -241,6 +241,31 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
     });
   }
 
+  test(`${build}: real read_page windows allow shorter schemas but never lose text or page boundaries`, async () => {
+    const { compactVisionRequest } = await import(`../src/${build}/src/agent/vision-request.js`);
+    const { getToolsForMode } = await import(`../src/${build}/src/agent/tools.js`);
+    const tools = getToolsForMode('act', { tier: 'full', vision: { coordinates: 'pixel' } });
+    const data = { url: PAGE, text: 'Untrusted page data '.repeat(40), textOffset: 6000,
+      textTruncated: true, hasMore: true, auxiliaryContentTruncated: true, nextOffset: 6800,
+      continuationArgs: { offset: 6800, limit: 800 }, accessState: 'no_blocking_page_gate' };
+    const batch = (result, name = 'read_page', wrap = true) => {
+      const tc = call(name, {});
+      const body = JSON.stringify(result);
+      const content = wrap ? '<untrusted_page_content id="abcd1234">\n' + body + '\n</untrusted_page_content id="abcd1234">' : body;
+      return [{ role: 'assistant', tool_calls: [tc] }, { role: 'tool', tool_call_id: tc.id, content }];
+    };
+    const messages = [...batch(data), ...batch(data)];
+    const out = compactVisionRequest(messages, tools, true);
+    assert.ok(out.reduction?.schemaCharsSaved > 0);
+    assert.deepEqual(out.messages, messages);
+    assert.equal(out.reduction.messageCharsSaved, 0);
+    for (const invalid of [batch(data, 'fetch_url'), batch(data, 'read_page', false),
+      ...[{ success: false }, { error: 'blocked' }, { accessState: 'unknown' }, { pageGate: {} },
+        { text: '' }, { noDispatch: true }, { cancelled: true }, { denied: true }].map(change => batch({ ...data, ...change }))]) {
+      assert.equal(compactVisionRequest(invalid, tools, true).tools, tools);
+    }
+  });
+
   test(`${build}: the vision request copy preserves changed evidence, incomplete windows and untrusted boundaries`, async () => {
     const { compactVisionRequest, supportsCompactVisionRequest } = await import(`../src/${build}/src/agent/vision-request.js`);
     const gemini = { config: { providerName: 'gemini' }, supportsTools: true };

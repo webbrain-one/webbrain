@@ -423,7 +423,7 @@ for (const [name, driver] of [
         planReviewMode: 'never',
         agentAllowLocalNetwork: true,
         screenshotFallback: false,
-        tracingEnabled: false,
+        tracingEnabled: true,
         maxAgentSteps: 8,
         openaiAskStreamingEnabled: false,
         askBeforeConsequentialActions: false,
@@ -470,6 +470,10 @@ for (const [name, driver] of [
           locale: 'en',
           text: 'Go to ' + dest + ', open the composer, and type "' + draft + '" as a draft. Leave it unsent.',
         };
+        const priorRunIds = await ext(async () => {
+          const recorder = await import(chrome.runtime.getURL('src/trace/recorder.js'));
+          return (await recorder.listRuns()).map(run => run.runId);
+        });
         await ext((message) => {
           window.testReply = null;
           chrome.runtime.sendMessage(message).then(
@@ -517,6 +521,16 @@ for (const [name, driver] of [
           assert.equal(receipts[0].verified, true, 'the extension read back the correct field');
         }
         assert.equal(result.content, changed ? replacedSummary : successSummary);
+        const gates = await ext(async prior => {
+          const recorder = await import(chrome.runtime.getURL('src/trace/recorder.js'));
+          const added = (await recorder.listRuns()).filter(run => run.mode === 'act' && !prior.includes(run.runId));
+          if (added.length !== 1) throw new Error('Expected one new Act trace in the isolated profile, got ' + added.length);
+          return (await recorder.getRunEvents(added[0].runId))
+            .filter(event => event.data?.note === 'system_one' && event.data.extra?.phase === 'browser_decision_gate')
+            .map(event => event.data.extra);
+        }, priorRunIds);
+        assert.ok(gates.some(gate => gate.protocol === 'vision' && gate.reason === 'eligible'
+          && gate.preference === (changed ? 'settings_on' : 'composer_on')), 'actual chat entry traced its effective preference: ' + JSON.stringify(gates));
       }
     },
   );
