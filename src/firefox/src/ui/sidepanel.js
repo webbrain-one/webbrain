@@ -2463,8 +2463,11 @@ renderComposerModePicker();
 
 // The lightning switch follows the browser-decision feature selected in Settings.
 const V50_DECISION_BACKBONE_KEY = 'v50DecisionBackbone';
-const decisionBackboneKeys = [...DECISION_SETTINGS_KEYS, V50_DECISION_BACKBONE_KEY, 'strictSecretMode'];
+const WEBBRAIN_DEVICE_GUID_KEY = 'webbrainDeviceGuid';
+const WEBBRAIN_SUBSCRIBE_URL = 'https://webbrain.one/subscribe';
+const decisionBackboneKeys = [...DECISION_SETTINGS_KEYS, V50_DECISION_BACKBONE_KEY, 'strictSecretMode', WEBBRAIN_DEVICE_GUID_KEY];
 const decisionBackboneBtn = document.getElementById('btn-decision-backbone');
+const decisionBackboneSubscribe = document.getElementById('decision-backbone-subscribe');
 let decisionBackboneRevision = 0;
 
 async function renderDecisionBackboneControl() {
@@ -2475,6 +2478,7 @@ async function renderDecisionBackboneControl() {
   const managed = ['webbrain_cloud', 'webbrain_cloud_max'].includes(source);
   let available = false;
   let active = false;
+  let deviceGuid = '';
   try {
     const stored = await browser.storage.local.get(decisionBackboneKeys);
     // Auto's on-device checks do not include browser actions. Explicit On and
@@ -2483,6 +2487,7 @@ async function renderDecisionBackboneControl() {
     available = managed && !stored.strictSecretMode && decisionFeatureEnabled(config, 'browser')
       && (config.local || navigator.onLine !== false);
     active = available && browserDecisionBackboneRequested(stored);
+    deviceGuid = String(stored[WEBBRAIN_DEVICE_GUID_KEY] || '');
   } catch { /* Missing storage or an invalid endpoint leaves the switch disabled. */ }
   if (revision !== decisionBackboneRevision) return;
   decisionBackboneBtn.classList.toggle('is-active', active);
@@ -2492,6 +2497,16 @@ async function renderDecisionBackboneControl() {
   const label = available ? base : `${base} — ${t('sp.decision_backbone.unavailable')}`;
   decisionBackboneBtn.title = label;
   decisionBackboneBtn.setAttribute('aria-label', label);
+  // A bolt that is grey because no managed Compass provider is selected gets the
+  // one click that changes it: the device-bound subscribe page, the same link
+  // the quota card and Settings hand out. Strict Secret mode and an offline
+  // browser are not solved by a subscription, so no link there.
+  if (decisionBackboneSubscribe) {
+    decisionBackboneSubscribe.hidden = managed || available;
+    const subscribe = new URL(WEBBRAIN_SUBSCRIBE_URL);
+    if (deviceGuid) subscribe.searchParams.set('client_reference_id', deviceGuid);
+    decisionBackboneSubscribe.href = subscribe.toString();
+  }
 }
 
 decisionBackboneBtn?.addEventListener('click', async () => {

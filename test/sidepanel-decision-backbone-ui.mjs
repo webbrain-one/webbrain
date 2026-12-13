@@ -74,6 +74,11 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
           const btn = document.getElementById('btn-decision-backbone');
           const popover = document.getElementById('decision-backbone-popover');
           const bolt = btn.querySelector('svg polygon');
+          const subscribe = document.getElementById('decision-backbone-subscribe');
+          const subscribeStyle = subscribe && getComputedStyle(subscribe);
+          const hex = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().replace('#', '');
+          const digits = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex;
+          const rgb = parseInt(digits, 16);
           return {
             title: btn.title,
             label: btn.getAttribute('aria-label'),
@@ -82,7 +87,16 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
             disabled: btn.disabled,
             boltFill: getComputedStyle(bolt).fill,
             popoverOpacity: getComputedStyle(popover).opacity,
+            popoverPointerEvents: getComputedStyle(popover).pointerEvents,
             popoverText: popover.textContent,
+            accentColor: `rgb(${(rgb >> 16) & 255}, ${(rgb >> 8) & 255}, ${rgb & 255})`,
+            subscribe: subscribe && {
+              hidden: subscribe.hidden,
+              href: subscribe.getAttribute('href'),
+              text: subscribe.textContent,
+              color: subscribeStyle.color,
+              underline: subscribeStyle.textDecorationLine,
+            },
             log: structuredClone(window.__log),
             store: { ...window.__store },
           };
@@ -198,6 +212,43 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
         assert.match(s.popoverText, /Decision model backbone/);
         assert.match(s.popoverText, /configured browser decision model/);
       }, { provider: 'webbrain_cloud' });
+    });
+
+    test('a greyed bolt for want of Compass offers one-click WebBrain Compass subscribe', async () => {
+      await fixture(async ({ page, state }) => {
+        let s = await state();
+        assert.equal(s.disabled, true);
+        assert.equal(s.subscribe.hidden, false, 'the popover carries the subscribe link');
+        assert.equal(s.subscribe.text, 'Subscribe to WebBrain Compass');
+        assert.equal(s.subscribe.underline, 'underline', 'the link is underlined');
+        assert.equal(s.subscribe.color, s.accentColor, 'the link is accent-colored');
+        assert.equal(s.subscribe.href, 'https://webbrain.one/subscribe', 'no device id yet, no client_reference_id');
+        assert.equal(s.popoverPointerEvents, 'none', 'the resting popover takes no clicks');
+        await page.hover('#decision-backbone-menu');
+        await page.waitForFunction(() => getComputedStyle(document.getElementById('decision-backbone-popover')).opacity === '1');
+        s = await state();
+        assert.equal(s.popoverPointerEvents, 'auto', 'the shown popover is clickable');
+        const popup = page.waitForEvent('popup');
+        await page.click('#decision-backbone-subscribe');
+        assert.equal((await popup).url(), 'https://webbrain.one/subscribe');
+      }, { provider: 'openrouter' });
+    });
+
+    test('the subscribe link is bound to this browser once a Compass device id exists', async () => {
+      await fixture(async ({ state }) => {
+        assert.equal((await state()).subscribe.href, 'https://webbrain.one/subscribe?client_reference_id=device-guid-1');
+      }, { provider: 'openrouter', settings: { webbrainDeviceGuid: 'device-guid-1' } });
+    });
+
+    test('the subscribe link stays out when the bolt is live or subscribing cannot help', async () => {
+      await fixture(async ({ state }) => {
+        assert.equal((await state()).subscribe.hidden, true, 'a managed Compass provider needs no nudge');
+      }, { provider: 'webbrain_cloud' });
+      await fixture(async ({ state }) => {
+        const s = await state();
+        assert.equal(s.disabled, true);
+        assert.equal(s.subscribe.hidden, true, 'Strict Secret mode is not solved by subscribing');
+      }, { provider: 'webbrain_cloud', settings: { strictSecretMode: true } });
     });
   });
 }
