@@ -127,6 +127,38 @@ test('embed.js loads as a classic script without page errors', async () => {
   await page.close();
 });
 
+test('the website selection bar yields to the extension highlight menu', async () => {
+  const { page, pageErrors } = await openPage({ selectionShortcut: true });
+  try {
+    const attribute = 'data-webbrain-extension-selection-shortcut';
+    const selectText = () => page.evaluate(async () => {
+      const paragraph = document.querySelector('main p');
+      const range = document.createRange();
+      range.selectNodeContents(paragraph);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      paragraph.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    const barHidden = () => window.__testShadow.getElementById('wb-selection-bar').classList.contains('hidden');
+
+    await selectText();
+    assert.equal(await page.evaluate(barHidden), false);
+
+    await page.evaluate((name) => document.documentElement.setAttribute(name, ''), attribute);
+    await page.waitForFunction(barHidden);
+    await selectText();
+    assert.equal(await page.evaluate(barHidden), true);
+
+    await page.evaluate((name) => document.documentElement.removeAttribute(name), attribute);
+    await selectText();
+    assert.equal(await page.evaluate(barHidden), false);
+    assert.deepEqual(pageErrors, []);
+  } finally {
+    await page.close();
+  }
+});
+
 test('a hidden launcher leaves page buttons and the chat SDK working', async () => {
   const { page, pageErrors } = await openPage({ modePolicy: 'ask_only', showLauncher: false }, [
     { content: 'Answer from the page button.' },
