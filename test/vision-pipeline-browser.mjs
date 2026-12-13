@@ -503,6 +503,50 @@ test('content-script vision input (Firefox path) marks the element at the point 
 });
 
 for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]]) {
+  test(`${build}: a cluttered review page keeps both the status link and requested control at their true points`, async () => {
+    const browser = await browserType.launch();
+    try {
+      const page = await browser.newPage({ viewport: { width: 1000, height: 700 } });
+      const links = Array.from({ length: 32 }, (_, i) => `<a href="#${i}">Page ${i}</a>`).join('');
+      const tools = Array.from({ length: 30 }, (_, i) => `<button>Tool ${i}</button>`).join('');
+      await page.setContent(`<style>
+        nav,main { display:grid; grid-template-columns:repeat(6, 150px); gap:6px; margin:12px }
+        a,button { height:32px; text-align:center; line-height:32px }
+      </style><nav>${links}<a id="review" href="#review">Review checks</a></nav>
+        <main><button disabled>Merge disabled</button><button hidden>Merge hidden</button>
+        <button id="first">Show changes</button>${tools}<button id="merge">Merge pull request</button></main>`);
+      const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
+      const { visionDomProbeExpression } = await import(`../src/${build}/src/agent/vision-dom-probe.js`);
+      const { candidateToVisionPoint } = await import(`../src/${build}/src/agent/decision-vision.js`);
+      const agent = new Agent({});
+      agent._withIndicatorsHidden = (_tab, fn) => fn();
+      const probes = [];
+      agent._visionPlatformDomProbe = (_tab, request) => {
+        probes.push(request);
+        return page.evaluate(visionDomProbeExpression(request));
+      };
+      const generic = await agent._visionLatestDecisionTargets(1);
+      assert.ok(generic.candidates.some(c => c.label === 'Show changes'), 'navigation cannot crowd out the work area');
+      assert.ok(!generic.candidates.some(c => c.label === 'Merge pull request'), 'target starts outside the top 24');
+      const { candidates, meta } = await agent._visionLatestDecisionTargets(1, 'Check the review first. If approved, merge this.');
+      assert.equal(meta.totalVisible, 65);
+      assert.equal(candidates.length, 24);
+      assert.deepEqual(candidates.map(c => c.id), Array.from({ length: 24 }, (_, i) => String(i + 1)));
+      assert.ok(!candidates.some(c => /hidden|disabled/.test(c.label)));
+      for (const [label, expected] of [['Review checks', 'review'], ['Merge pull request', 'merge']]) {
+        const target = candidates.find(c => c.label === label);
+        assert.ok(target, label);
+        const point = candidateToVisionPoint(target, { cssWidth: 1000, cssHeight: 700, width: 1500, height: 1050 });
+        assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x / 1.5, y / 1.5).id, point), expected);
+      }
+      assert.deepEqual(probes[0], probes[1], 'task text never goes to the DOM probe');
+      await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('beforeend', '<input type="password">'));
+      assert.equal((await agent._visionLatestDecisionTargets(1, 'merge')).meta.hasPasswordField, true);
+    } finally {
+      await browser.close();
+    }
+  });
+
   test(`${build}: Set-of-Mark candidates include the page control under the active Stop button`, async () => {
     const browser = await browserType.launch();
     const apiName = build === 'chrome' ? 'chrome' : 'browser';

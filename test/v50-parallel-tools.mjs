@@ -46,6 +46,13 @@ for (const build of ['chrome', 'firefox']) {
       assert.equal(mod.isParallelSafeToolCall({ function: { name, arguments: '{}' } }, new Set([name])), false);
     }
     assert.equal(mod.isParallelSafeToolCall({ function: { name: 'research_url', arguments: '{"url":"https://b.com"}' } }, allowed), true);
+    for (const name of ['fetch_url', 'research_url']) {
+      for (const unsafe of [{ method: 'POST' }, { body: 'data' }, { apiReplayRequestId: 'r1' },
+        { headers: { 'X-HTTP-Method-Override': 'DELETE' } }]) {
+        const args = { url: 'https://b.example', ...unsafe };
+        assert.equal(mod.isParallelSafeToolCall({ function: { name, arguments: args } }, allowed), false);
+      }
+    }
   });
 
   test(`${build}: partitionToolCallsForExecution groups contiguous >=2 parallel-safe spans and preserves sequential barriers`, () => {
@@ -357,6 +364,129 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(outcome.status, 'persistence_degraded');
     assert.deepEqual(events, ['save fetch_url', 'sent fetch_url', 'settled fetch_url', 'save research_url']);
     assert.equal(JSON.parse(messages.find(m => m.tool_call_id === '1').content).noDispatch, true);
+  });
+
+  test(`${build}: resumed fetch_url calls overlap at the network boundary with a six-request cap`, async t => {
+    const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
+    const provider = { model: 'test' };
+    const agent = new Agent({ provider });
+    agent._currentUrl = async () => 'https://example.com/';
+    agent._skipPermissionGate = true;
+    agent._persistNow = async () => true;
+    const calls = Array.from({ length: 7 }, (_, i) => ({
+      id: String(i), function: { name: 'fetch_url', arguments: JSON.stringify({ url: 'https://example.com/review/' + i }) },
+    }));
+    const requests = [], messages = [];
+    let active = 0, peak = 0, settled = false;
+    t.mock.method(globalThis, 'fetch', async (url, opts) => {
+      requests.push([url, opts.method]);
+      peak = Math.max(peak, ++active);
+      await new Promise(resolve => setTimeout(resolve, url.endsWith('0') ? 15 : 1));
+      active--;
+      return new Response(JSON.stringify({ review: url }), {
+        status: url.endsWith('3') ? 404 : 200, headers: { 'Content-Type': 'application/json' },
+      });
+    });
+    await agent._executeToolBatch(407, calls, messages, () => {}, provider, '', new Set(['fetch_url']), 1, {
+      scheduledRun: true, scheduledResume: true, parallelReadCheckpoints: true,
+      beforeConsequentialTool: async ({ readCount }) => readCount === calls.length,
+      afterConsequentialTool: async () => { settled = true; return true; },
+    });
+    assert.equal(peak, 6);
+    assert.deepEqual(requests, calls.map((_, i) => ['https://example.com/review/' + i, 'GET']));
+    assert.deepEqual(messages.map(m => m.tool_call_id), calls.map(call => call.id));
+    assert.match(messages[3].content, /HTTP 404/);
+    assert.match(messages[6].content, /review\/6/);
+    assert.equal(settled, true);
+  });
+
+  test(`${build}: incomplete scheduled read batches stop even with optional guards off and never dispatch a later action`, async () => {
+    const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
+    const provider = { model: 'test', supportsVision: false };
+    for (const scenario of ['checkpoint', 'missing', 'inconclusive', 'persistence', 'settlement']) {
+      const agent = new Agent({ provider });
+      agent._currentUrl = async () => 'https://example.com';
+      agent._skipPermissionGate = true;
+      agent._actionGuardsEnabled = () => false;
+      agent._persistNow = async () => ({ ok: scenario !== 'persistence' });
+      const calls = [0, 1].map(i => ({
+        id: String(i), function: { name: 'fetch_url', arguments: JSON.stringify({ url: 'https://example.com/' + i }) },
+      }));
+      calls.push({ id: '2', function: { name: 'click_ax', arguments: '{"ref_id":"ref_1"}' } });
+      const sent = [], messages = [], hooks = [];
+      agent.executeTool = async (_tab, name, args) => {
+        sent.push(name);
+        if (args.url.endsWith('0')) return { success: true, text: 'first response' };
+        if (scenario === 'missing') return null;
+        return { success: true, inconclusive: scenario === 'inconclusive', text: 'second response' };
+      };
+      const outcome = await agent._executeToolBatch(405, calls, messages, () => {}, provider, '',
+        new Set(['fetch_url', 'click_ax']), 1, {
+          scheduledRun: true, scheduledResume: true, parallelReadCheckpoints: true,
+          beforeConsequentialTool: async ({ readCount }) => { hooks.push('begin ' + readCount); return scenario !== 'checkpoint'; },
+          afterConsequentialTool: async ({ readCount }) => { hooks.push('end ' + readCount); return scenario !== 'settlement'; },
+        });
+      assert.deepEqual(sent, scenario === 'checkpoint' ? [] : ['fetch_url', 'fetch_url'], scenario);
+      assert.deepEqual(hooks, scenario === 'settlement' ? ['begin 2', 'end 2'] : ['begin 2'], scenario);
+      assert.equal(outcome.status, ['missing', 'inconclusive'].includes(scenario) ? 'clarification_required' : 'persistence_degraded', scenario);
+      assert.deepEqual(messages.map(m => m.tool_call_id), ['0', '1', '2'], scenario);
+      assert.equal(JSON.parse(messages.at(-1).content).noDispatch, true);
+    }
+  });
+
+  test(`${build}: steering during a scheduled checkpoint clears it without reporting a dispatch`, async () => {
+    const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
+    const provider = { model: 'test' };
+    const agent = new Agent({ provider });
+    agent._currentUrl = async () => 'https://example.com';
+    agent._skipPermissionGate = true;
+    agent._persistNow = async () => true;
+    let steered = false, dispatched = false, settlement;
+    agent._hasPendingSteering = () => steered;
+    agent.executeTool = async () => { dispatched = true; };
+    const calls = ['A', 'B'].map(id => ({
+      id, function: { name: 'fetch_url', arguments: JSON.stringify({ url: 'https://example.com/' + id }) },
+    }));
+    await agent._executeToolBatch(408, calls, [], () => {}, provider, '', new Set(['fetch_url']), 1, {
+      scheduledRun: true, parallelReadCheckpoints: true,
+      beforeConsequentialTool: async () => { steered = true; return true; },
+      afterConsequentialTool: async receipt => { settlement = receipt; return true; },
+    });
+    assert.equal(dispatched, false);
+    assert.equal(settlement.readCount, 2);
+    assert.equal(settlement.result.noDispatch, true);
+  });
+
+  test(`${build}: scheduled reads recheck the remaining hosts after permission and serialize repeated targets`, async () => {
+    const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
+    const provider = { model: 'test', supportsVision: false };
+    for (const sameTarget of [false, true]) {
+      const agent = new Agent({ provider });
+      const calls = [0, 1, 2].map(i => ({
+        id: String(i), function: { name: 'fetch_url', arguments: JSON.stringify({ url: 'https://example.com/' + (sameTarget ? '#' : '') + i }) },
+      }));
+      const log = [];
+      agent._currentUrl = async () => 'https://example.com';
+      agent._skipPermissionGate = sameTarget;
+      agent._ensureGateSetting = async () => sameTarget;
+      agent._persistNow = async () => ({ ok: true });
+      let granted = false;
+      Object.assign(agent.permissions, {
+        hydrate: async () => {},
+        check: () => ({ allowed: granted, needsPrompt: !granted }),
+        record: async () => { granted = true; },
+      });
+      agent._promptPermission = async () => { log.push('permission'); return 'once'; };
+      agent.executeTool = async (_tab, _name, args) => { log.push(args.url.at(-1)); return { success: true, text: 'read' }; };
+      await agent._executeToolBatch(406, calls, [], () => {}, provider, '', new Set(['fetch_url']), 1, {
+        scheduledRun: true, scheduledResume: true, parallelReadCheckpoints: true,
+        beforeConsequentialTool: async ({ readCount }) => { log.push(readCount || 'one'); return true; },
+        afterConsequentialTool: async () => { log.push('saved'); return true; },
+      });
+      assert.deepEqual(log, sameTarget
+        ? ['one', '0', 'saved', 'one', '1', 'saved', 'one', '2', 'saved']
+        : ['permission', 'one', '0', 'saved', 2, '1', '2', 'saved']);
+    }
   });
 
   test(`${build}: repeated network reads after a timed-out clarification return to the user`, async () => {

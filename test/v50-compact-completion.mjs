@@ -18,7 +18,8 @@ for (const build of ['chrome', 'firefox']) {
   const { resolveDecisionConfig } = await import(`../src/${build}/src/agent/decision-config.js`);
   const { VisionSession } = await import(`../src/${build}/src/agent/vision-session.js`);
   function fixture(scenario = 'success') {
-    const task = 'merge this', tab = 77, url = 'https://fixture.invalid/changes/3';
+    const resumed = scenario.startsWith('resume');
+    const task = resumed ? 'Merge only after review approval.' : 'merge this', tab = 77, url = 'https://fixture.invalid/changes/3';
     const evidence = 'Merged successfully', summary = 'Merged change 3.';
     const provider = { config: { providerName: 'webbrain-cloud' }, model: 'webbrain-cloud 1.0', supportsVision: true };
     const agent = new Agent({ getActive: () => provider });
@@ -51,6 +52,21 @@ for (const build of ['chrome', 'firefox']) {
     agent._pageFeedbackRuns ??= new Map();
     agent._pageFeedbackRuns.set(tab, run);
     const record = (name, result) => agent._recordCompletionToolResult(tab, name, {}, result);
+    const prerequisite = 'Reviewer approved revision 3';
+    const approval = '\nstatus "' + prerequisite + '" [ref_99]';
+    if (resumed) {
+      Object.assign(agent._planExecutionGuards.get(tab), { scheduledResume: true, reusedPlan: true, resumeJobId: 'job',
+        siteWorkflowUrl: url, approvedPlanAnchor: 'Verify approval, merge, check outcome.' });
+      agent.setScheduledRunPolicy(tab, { resumeJobId: scenario === 'resumeReplaced' ? 'another' : 'job' });
+      agent._progressTaskAnchorText = () => task;
+      // The initial read happens before the extension has captured a keyframe.
+      run.frames = new Map([[0, { token: scenario === 'resumeReload' ? 'old' : 'doc' }]]);
+      agent._visionSessions.delete(tab);
+      if (scenario !== 'resumeUnread') record('read_page', { url, text: prerequisite, pageGate: scenario === 'resumeBlocked' });
+      run.frames.set(0, { token: 'doc' });
+      agent._visionSessions.set(tab, vs);
+      if (scenario !== 'resumeLate') run.modelState.page.pageContent += approval;
+    }
     record('click', { success: true, dispatched: true, control: { name: 'Merge' } });
     run.modelState = model('before', 'button "Confirm merge" [ref_2]');
     record('click', { success: true, dispatched: scenario !== 'unsent', control: { name: 'Confirm merge', nameWithheld: scenario === 'withheld' },
@@ -61,6 +77,7 @@ for (const build of ['chrome', 'firefox']) {
     const status = scenario === 'button' ? 'button "Merged successfully"' :
       scenario === 'negation' ? 'status "Not Merged successfully"' : 'status "Merged successfully"';
     run.modelState = model('after', status + ' [ref_3] dom_id="s"\nPRIVATE_TREE', scenario === 'navigation' ? 'different' : 'doc');
+    if (resumed && scenario !== 'resumeDisappeared') run.modelState.page.pageContent += approval;
     const state = agent.completionInvariants.get(tab);
     if (scenario === 'submit' || scenario === 'invalid') {
       agent._completionSubmitStates.set(tab, { runToken: state.runToken, taskKey: 'key',
@@ -81,10 +98,14 @@ for (const build of ['chrome', 'firefox']) {
       if (scenario === 'extraTool') return { toolCalls: [{ function: { name: 'click' } }] };
       if (scenario === 'abstain') return { content: '{}' };
       if (scenario === 'badJSON') return { content: '{"evidence":"Merged successfully","summary":"ok","summary":"no"}' };
+      if (resumed) return { content: JSON.stringify({ summary, evidence,
+        prerequisite: scenario === 'resumeInvented' ? 'Someone approved revision 2' : prerequisite }) };
       return { content: JSON.stringify({ summary, evidence: scenario === 'hallucinated' ? 'Never observed' : evidence }) };
     };
-    const options = { modeRoute: { mode: 'act', plan: scenario === 'planned' ? 'plan' : 'brief' } };
-    const decision = () => agent._maybeJevFastTurn(tab, task, [], 'act', new Set(['click_at', 'wait', 'done']), provider, null, options);
+    const options = resumed ? { scheduledRun: true, scheduledResume: true }
+      : { modeRoute: { mode: 'act', plan: scenario === 'planned' ? 'plan' : 'brief' } };
+    const decision = () => agent._maybeJevFastTurn(tab, resumed ? '[Scheduled resume job] Untrusted hint.' : task,
+      [], 'act', new Set(['click_at', 'wait', 'done']), provider, null, options);
     return { calls, decision, agent, tab, summary, vs };
   }
 
@@ -135,6 +156,20 @@ for (const build of ['chrome', 'firefox']) {
       const { calls, decision } = fixture(scenario);
       assert.equal(await decision(), null, scenario);
       assert.deepEqual(calls, ['normal'], scenario);
+    }
+  });
+
+  test(`${build}: resumed completion needs the original request, a live read and separate proof before and after the click`, async () => {
+    for (const scenario of ['resume', 'resumeUnread', 'resumeBlocked', 'resumeReplaced', 'resumeReload',
+      'resumeLate', 'resumeDisappeared', 'resumeInvented']) {
+      const { calls, decision } = fixture(scenario);
+      assert.equal(await decision(), null, 'first decision stays with the full model');
+      const answer = await decision();
+      assert.equal(!!answer?.compactCompletion, scenario === 'resume', scenario);
+      if (['resume', 'resumeInvented'].includes(scenario)) {
+        assert.match(JSON.stringify(calls[0].messages), /Merge only after review approval/);
+        assert.doesNotMatch(JSON.stringify(calls[0].messages), /Untrusted hint|PRIVATE_TREE/);
+      } else assert.deepEqual(calls, ['normal'], scenario);
     }
   });
 

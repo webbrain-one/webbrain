@@ -22,7 +22,7 @@ import {
   normalizeVisionQuality,
 } from './vision-budget.js';
 import { rasterizeFrame, encodeCanvasRegion, cropImage, supportsWebpEncoding, renderSetOfMarkOverlay } from './vision-encoder.js';
-import { TYPESAFE_MIN_IMAGE_DIM, TYPESAFE_MAX_IMAGE_DIM } from './decision-vision.js';
+import { TYPESAFE_MIN_IMAGE_DIM, TYPESAFE_MAX_IMAGE_DIM, selectVisionCandidates } from './decision-vision.js';
 import {
   VISION_NATIVE_TOOLS, VISION_TRANSLATED_TOOLS, VISION_NO_OBSERVE_TOOLS, VISION_TOOL_NAMES,
   VISION_SCROLL_STEP_CSS_PX, VISION_DEFAULT_SCROLL_STEPS, VISION_MAX_WAIT_SECONDS,
@@ -1798,13 +1798,13 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
   };
 
   /** Collect visible, interactive DOM candidates in viewport CSS coords for Set-of-Mark routing. */
-  proto._visionLatestDecisionTargets = async function _visionLatestDecisionTargets(tabId) {
+  proto._visionLatestDecisionTargets = async function _visionLatestDecisionTargets(tabId, task = '') {
     try {
       // Hit-test the same UI the screenshot showed, including page controls underneath WebBrain's Stop button.
       const probe = await this._withIndicatorsHidden(tabId, () => this._visionBounded(tabId, 'decision target probe',
-        () => this._visionDomProbe(tabId, { listCandidates: true })));
+        () => this._visionDomProbe(tabId, { listCandidates: true, candidatePool: true })));
       return {
-        candidates: Array.isArray(probe?.candidates) ? probe.candidates : [],
+        candidates: selectVisionCandidates(probe?.candidates, task),
         meta: probe?.candidatesMeta || null,
       };
     } catch (error) {

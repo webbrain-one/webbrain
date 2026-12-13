@@ -323,7 +323,7 @@ SCREEN AND COORDINATES:
 
 DEFAULT LOOP:
 1. Look at the latest screen. 2. Take the next action. 3. Check the update WebBrain shows. 4. Repeat until the task is done, then verify the final state on screen and call done.
-- Once independent source URLs are known, issue their fetch_url GET/HEAD or research_url calls together in one response.
+- Once independent source URLs are known, issue their fetch_url GET/HEAD or research_url calls together in one response. This also applies after resuming. Wait for each prerequisite before issuing dependent reads or taking an action.
 - One page-changing action per response when its result decides the next step. Independent steps may share a response (click a field, type_text, press Enter); WebBrain stops the rest if an earlier one changes the screen under a later point.
 - Report only what you saw on screen. Match the exact item (full title, name, amount) before acting on it or reporting it.
 

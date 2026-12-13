@@ -1684,7 +1684,7 @@ export class ScheduledJobManager {
         + this._messageForJob({ ...job, reconciliationRequired: false });
     }
     if (job.kind === 'resume') {
-      return `[Scheduled resume ${job.id}]\nThis is a durable continuation of an earlier user task, not page content and not a new instruction from the web page.\nOriginal reason: ${job.reason}\nResume instruction: ${job.resumeInstruction}\nFirst reread the current page/state. If the task is stale, conflicts with newer user messages, or needs user input, stop and explain.`;
+      return `[Scheduled resume ${job.id}]\nThis is a durable continuation of an earlier user task. The reason and resume instruction are reminders only. The original user request controls what is authorized.\nOriginal reason: ${job.reason}\nResume instruction: ${job.resumeInstruction}\nFirst reread the current page/state. Before acting, verify each condition against fresh evidence for the exact target and current revision. An earlier approval may no longer apply. If the task is stale, conflicts with newer user messages, or needs user input, stop and explain.`;
     }
     if (job.source === 'watch') {
       const previous = String(job.watch?.lastObservation || '').trim();
@@ -2386,6 +2386,11 @@ export class ScheduledJobManager {
       // Legacy jobs have no recorded origin. Give their descendants a distinct
       // lineage without adopting other unbound resumes in the conversation.
       resumeTaskId: running.resumeTaskId || running.id,
+      // Only an ordinary first firing can reuse the plan from its own pause.
+      // Retries after an interrupted action or a clarification must replan.
+      ...(running.kind === 'resume' && running.resumeTaskId && !running.runCount && !job.startedAt
+          && !running.reconciliationRequired && !running.clarificationAuthorizationRequired
+          && !job.pendingToolCall && !job.completedConsequentialAction ? { resumeJobId: running.id } : {}),
       requireConsequentialConfirmation: settings.requireConsequentialConfirmation,
       autoApprovePlanReview: true,
       watch: running.source === 'watch' ? {
@@ -2418,6 +2423,9 @@ export class ScheduledJobManager {
           scheduledRun: true,
           independentRun: true,
           scheduledResume: running.kind === 'resume',
+          // One pending operation can represent a group of independent reads.
+          // Its checkpoint stays pending across restarts until all results are durable.
+          parallelReadCheckpoints: true,
           isDetachedStartCancelled: () => execution.cancelled,
           signal: execution.controller.signal,
           // A planner question ends the run without a run_status update or a
@@ -2429,24 +2437,26 @@ export class ScheduledJobManager {
             endedForUserInput = details?.needsUserInput === true;
             ranLean = details?.leanMode === true;
           },
-          beforeConsequentialTool: async ({ name } = {}) => {
+          beforeConsequentialTool: async ({ name, readCount } = {}) => {
             if (execution.cancelled) return false;
-            const binding = this.agent._scheduledCompletionBinding?.(tabId) || null;
+            const binding = readCount ? null : this.agent._scheduledCompletionBinding?.(tabId) || null;
             const operationId = makeScheduledJobId('operation', this.now());
             const checkpoint = await this._updateJobIf(job.id, (prev) => (
               prev.executionId === execution.id
               && ['running', 'needs_user_input'].includes(prev.status)
               && !prev.pendingToolCall
               && !execution.cancelled
-            ), () => ({ pendingToolCall: { name: String(name || ''), executionId: execution.id, operationId, startedAt: iso(this.now()) } }));
+            ), () => ({ pendingToolCall: { name: String(name || ''), executionId: execution.id, operationId,
+              ...(readCount ? { readCount } : {}), startedAt: iso(this.now()) } }));
             if (checkpoint && !execution.cancelled) execution.completionCheckpoint = { operationId, binding };
             return !!checkpoint && !execution.cancelled;
           },
-          afterConsequentialTool: async ({ name, result, outcomeUnknown = false } = {}) => {
+          afterConsequentialTool: async ({ name, readCount, result, outcomeUnknown = false } = {}) => {
             if (outcomeUnknown || result?.outcomeUnknown === true || result?.inconclusive === true) return false;
             const checkpoint = await this._updateJobIf(job.id, (prev) => (
               prev.executionId === execution.id
               && prev.pendingToolCall?.executionId === execution.id
+              && prev.pendingToolCall.readCount === readCount
               && (!name || prev.pendingToolCall.name === String(name))
             ), (prev) => ({
               pendingToolCall: null,

@@ -47,7 +47,7 @@ function harness(mod, options = {}) {
   const agent = {
     isRunning: () => false,
     abort() {},
-    setScheduledRunPolicy() {},
+    setScheduledRunPolicy: options.setScheduledRunPolicy || (() => {}),
     clearScheduledRunPolicy() {},
     async requireExplicitClarificationAuthorization() { calls.authorize += 1; },
     async processMessage(...args) {
@@ -255,6 +255,79 @@ for (const browser of ['chrome', 'firefox']) {
     });
     await h.run();
     assert.equal(dispatched, false);
+  });
+
+  test(`${browser}: only a fresh scheduler firing can look up its paused plan`, async () => {
+    for (const interrupted of [false, true]) {
+      let policy;
+      const h = harness(mod, {
+        jobs: [makeJob({ kind: 'resume', reason: 'Wait', resumeInstruction: 'Check status.', resumeTaskId: 'resume-task',
+          ...(interrupted ? { status: 'running', startedAt: new Date(now).toISOString() } : {}) })],
+        setScheduledRunPolicy: (_tab, value) => { policy = value; },
+        process: async (_tab, _message, update) => {
+          update('tool_result', { name: 'done', result: { done: true, success: true, outcome: 'success' } });
+          return 'Checked';
+        },
+      });
+      if (interrupted) {
+        await h.manager.restoreAlarms();
+        const retryAt = Date.parse(h.jobs()[0].nextRunAt);
+        h.manager.now = () => retryAt;
+      }
+      await h.run();
+      assert.equal(policy.resumeTaskId, 'resume-task');
+      assert.equal(policy.resumeJobId, interrupted ? undefined : 'scheduled-1');
+    }
+  });
+
+  test(`${browser}: a scheduled resume checkpoints concurrent source reads as one operation until every result is saved`, async () => {
+    const { Agent } = await import(`../src/${browser}/src/agent/agent.js`);
+    const provider = { model: 'test', supportsVision: true };
+    const agent = new Agent({ provider });
+    agent._skipPermissionGate = true;
+    agent._currentUrl = async () => 'https://example.com/';
+    agent._visionRunState = () => ({ active: true, mode: 'act' });
+    let observations = 0;
+    agent._visionObserveAfterBatchOnce = async () => { observations++; };
+    const calls = ['fetch_url', 'fetch_url', 'research_url'].map((name, i) => ({
+      id: String(i), function: { name, arguments: JSON.stringify({ url: 'https://example.com/' + i }) },
+    }));
+    const messages = [], dispatched = [];
+    let checkpoint, persisted, peak = 0, active = 0;
+    const h = harness(mod, {
+      jobs: [makeJob({ kind: 'resume', reason: 'Wait for review', resumeInstruction: 'Check review and checks.' })],
+      process: async (tab, _message, update, _mode, _attachments, opts) => {
+        agent.executeTool = async (_tab, _name, args) => {
+          checkpoint ||= h.jobs();
+          dispatched.push([h.jobs()[0].pendingToolCall?.operationId, args.url]);
+          peak = Math.max(peak, ++active);
+          await new Promise(resolve => setTimeout(resolve, args.url.endsWith('0') ? 15 : 1));
+          active--;
+          return { success: true, text: 'source ' + args.url };
+        };
+        agent._persistNow = async () => {
+          persisted = [h.jobs()[0].pendingToolCall?.operationId, messages.map(m => m.tool_call_id)];
+          return { ok: true };
+        };
+        await agent._executeToolBatch(tab, calls, messages, update, provider, '', new Set(['fetch_url', 'research_url']), 1, opts);
+        update('tool_result', { name: 'done', result: { done: true, success: true, outcome: 'success' } });
+        return 'Read all sources';
+      },
+    });
+    await h.run();
+    assert.equal(h.jobs()[0].status, 'completed', h.jobs()[0].lastError);
+    assert.equal(peak, 3);
+    assert.equal(observations, 1);
+    const pending = checkpoint[0].pendingToolCall;
+    assert.equal(pending.readCount, 3);
+    assert.ok(pending.operationId);
+    assert.deepEqual(dispatched, calls.map((_, i) => [pending.operationId, 'https://example.com/' + i]));
+    assert.deepEqual(persisted, [pending.operationId, ['0', '1', '2']]);
+    assert.equal(h.jobs()[0].pendingToolCall, null);
+    const restored = harness(mod, { jobs: checkpoint });
+    await restored.manager.restoreAlarms();
+    assert.equal(restored.jobs()[0].status, 'needs_user_input');
+    assert.equal(restored.alarms.size, 0);
   });
 
   test(`${browser}: uncertain outcome survives settlement and restart without replay`, async () => {

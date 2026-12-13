@@ -2,6 +2,8 @@ import '../content/file-upload-policy.js';
 const { validateUploadFile, source: FILE_UPLOAD_POLICY_SOURCE } = globalThis.__wbFileUploadPolicy;
 import { captureCalculationCompletion, captureCalculationEvidence, completionReportingContext, refreshCalculationEvidence, verifyBrowserCompletion } from './completion-runtime.js';
 import { compactCompletionEvidence, compactCompletionMessages, compactCompletionSummary, hasVisionClickWait, recordVisionClick } from './compact-completion.js';
+import { compactVisionRequest } from './vision-request.js';
+import { bindResumePlan, restoreResumePlan, resumePlanKey, saveResumePlan } from './resume-plan.js';
 import { DECISION_SETTINGS_KEYS, decisionFeatureEnabled } from './decision-config.js';
 import { resolveCurrentDecisionConfig } from './decision-availability.js';
 import { completionStopError, withCompletionTimeout } from './completion-verifier.js';
@@ -2119,7 +2121,10 @@ export class Agent extends LoopDetector {
     if (backgroundReads !== state.backgroundReads) next.backgroundReads = backgroundReads;
     if (!state.runTabChanged && changedRunTab(name, completionArgs, result)) next.runTabChanged = true;
     this.completionInvariants.set(tabId, next);
-    if (this._visionSessions?.has(tabId)) recordVisionClick(this._pageFeedbackRuns?.get(tabId), next, name, result);
+    // The scheduler rereads the page before the first vision keyframe.
+    if (this._visionSessions?.has(tabId) || (name === 'read_page' && terminalGuard?.reusedPlan)) {
+      recordVisionClick(this._pageFeedbackRuns?.get(tabId), next, name, result, terminalGuard, args);
+    }
     // The completion state does not count an app-owned read repair as an
     // action either: the model did not send it. Nor does the dispatch record
     // count any call of the batch the app runs as its own repair.
@@ -9290,6 +9295,7 @@ export class Agent extends LoopDetector {
   setScheduledRunPolicy(tabId, policy) {
     this.scheduledRunPolicies.set(tabId, {
       resumeTaskId: String(policy?.resumeTaskId || ''),
+      resumeJobId: String(policy?.resumeJobId || ''),
       requireConsequentialConfirmation: policy?.requireConsequentialConfirmation !== false,
       autoApprovePlanReview: policy?.autoApprovePlanReview === true,
       watch: policy?.watch?.beep === true ? {
@@ -10680,19 +10686,24 @@ export class Agent extends LoopDetector {
   // A successful proposal still goes through the normal done tool pipeline.
   async _compactVisionCompletion(tabId, task, provider, costState, runOptions, current, candidate) {
     const run = this._pageFeedbackRuns?.get(tabId);
+    const guard = this._planExecutionGuards.get(tabId);
+    const resumed = guard?.reusedPlan && guard.scheduledResume && runOptions.scheduledRun && runOptions.scheduledResume
+      && guard.resumeJobId && guard.resumeJobId === this.scheduledRunPolicies.get(tabId)?.resumeJobId;
     if (!run || run.compactCompletionAttempted || this.strictSecretMode || !provider?.supportsVision
-        || !this._canLowerRoutingEffort(provider, {}) || runOptions.scheduledRun || runOptions.scheduledResume
+        || !this._canLowerRoutingEffort(provider, {}) || ((runOptions.scheduledRun || runOptions.scheduledResume) && !resumed)
         || runOptions.trustedContinuation || this._hasPendingPageFeedback(tabId)) return;
     const state = this.completionInvariants.get(tabId);
-    const guard = this._planExecutionGuards.get(tabId);
     const model = run.modelState;
-    const evidence = compactCompletionEvidence(run, state, guard, task, runOptions.modeRoute, candidate);
+    if (resumed) task = this._progressTaskAnchorText(tabId);
+    const evidence = compactCompletionEvidence(run, state, guard, task, runOptions.modeRoute, candidate, resumed);
     if (!evidence) return;
     const submit = this._currentCompletionSubmitState(tabId);
     if ((guard.requiresSubmission || submit) && (!submit?.dispatched || !submit.observedAfterSubmit
         || submit.runToken !== state.runToken || submit.actionSequence !== state.lastAction.sequence
         || submit.formValidationFailed || submit.nonCommitting || submit.documentChanged || submit.iframeSubmission)) return;
     const live = () => current() && this._pageFeedbackRuns.get(tabId) === run && run.modelState === model
+      && (!resumed || (guard.resumeJobId === this.scheduledRunPolicies.get(tabId)?.resumeJobId
+        && this._progressTaskAnchorText(tabId) === task))
       && this._activeProvider(tabId) === provider && this.completionInvariants.get(tabId) === state
       && this._currentCompletionSubmitState(tabId) === submit
       && this._planExecutionGuards.get(tabId) === guard && guard.taskKey === this._progressTaskKeyHash(tabId)
@@ -10828,7 +10839,7 @@ export class Agent extends LoopDetector {
       if (!frame) return fallback('no_decision_frame', STAGE2_ESCALATIONS.LLM_COORDINATE_TARGET);
 
       const targets = typeof this._visionLatestDecisionTargets === 'function'
-        ? await this._visionLatestDecisionTargets(tabId)
+        ? await this._visionLatestDecisionTargets(tabId, task)
         : { candidates: [], meta: null };
       if (!current()) return null;
       const candidates = Array.isArray(targets?.candidates) ? targets.candidates : [];
@@ -10969,6 +10980,13 @@ export class Agent extends LoopDetector {
   async _maybeJevFastTurn(tabId, task, messages, mode, allowed, provider, costState, runOptions = {}, recovery = null) {
     const priorSession = this._jevSessions?.get(tabId);
     if (priorSession) priorSession.lastEscalation = null;
+    const resumed = this._planExecutionGuards.get(tabId);
+    if (resumed?.reusedPlan && runOptions.scheduledResume) {
+      // The full model must consider the fresh read and any conditions on
+      // the first turn. A scheduler-generated hint is never the user's task.
+      if (!resumed.resumeReviewed) { resumed.resumeReviewed = true; return null; }
+      task = this._progressTaskAnchorText(tabId);
+    }
     // Manual runs use the composer preference or the explicit browser decision
     // setting. An unset flag (workflows, cloud, scheduled runs) keeps the provider default.
     if (runOptions.v50AxRouter === false) return null;
@@ -16099,6 +16117,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   }) {
     const preflight = [];
     const seenPermGrants = new Map();
+    const readTargets = new Set();
     const curUrl = await this._currentUrl(tabId);
     const scheduledBypassesGate = this.scheduledRunPolicies?.get?.(tabId)?.requireConsequentialConfirmation === false;
     let gateDisabled = !!this._skipPermissionGate || scheduledBypassesGate;
@@ -16148,6 +16167,15 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       const parameters = this._toolParametersForValidation(tabId, fnName, toolSchemas);
       const argumentValidation = parameters ? validateToolArguments(fnName, fnArgs, parameters) : { ok: true };
       if (!argumentValidation.ok) return { sequential: true };
+      if (runOptions.scheduledRun) {
+        // Repeated reads of one resource may be checks for a state transition.
+        // Only distinct targets are eligible for the scheduler's shared checkpoint.
+        let url;
+        try { url = new URL(fnArgs.url); } catch { return { sequential: true }; }
+        url.hash = '';
+        if (readTargets.has(url.href)) return { sequential: true };
+        readTargets.add(url.href);
+      }
 
       const capabilities = capabilitiesFor(fnName, fnArgs);
       if (this._clarificationAuthorizationArmed(tabId)) return { sequential: true };
@@ -16178,6 +16206,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
               seenPermGrants.set(grantKey, 'allow');
               continue;
             }
+            // Never gather new permissions for an unattended batch. Re-enter
+            // ordinary per-call authorization before dispatching any of it.
+            if (runOptions.scheduledRun) return { sequential: true, recheckPermissions: verdict.needsPrompt === true };
             const choice = verdict.needsPrompt
               ? await this._promptPermission(tabId, capability, host, onUpdate)
               : 'deny';
@@ -16268,13 +16299,15 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         const active = parallel.calls.get(startIndex + entryIdx);
         onUpdate('tool_call', { callId: entry.tc.id, parallel: true, name: entry.fnName, args: entry.fnArgs, outcomeUnknown: true });
         if (runOptions.beforeConsequentialTool) {
-          // Interactive recovery holds the first pending call until the whole span is durable.
+          // Hold a single recovery checkpoint until the whole span is durable.
           if (!parallel.checkpoint) {
             parallel.checkpointName = entry.fnName;
-            parallel.checkpoint = Promise.resolve().then(() => runOptions.beforeConsequentialTool({ name: entry.fnName }))
+            parallel.checkpoint = Promise.resolve().then(() => runOptions.beforeConsequentialTool({
+              name: entry.fnName, ...(runOptions.scheduledRun ? { readCount: parallel.calls.size } : {}),
+            }))
               .then(checkpoint => checkpoint === true || checkpoint?.ok === true, () => false);
           }
-          if (!await parallel.checkpoint && this._actionGuardsEnabled(tabId)) {
+          if (!await parallel.checkpoint && (runOptions.scheduledRun || this._actionGuardsEnabled(tabId))) {
             checkpointFailed = true;
             return { skippedReason: 'checkpoint' };
           }
@@ -16323,7 +16356,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // Optional Stage-1 research triage over >= 2 retrieved sources (never blocks or alters raw fields).
     let triagedSlots = executionSlots;
     try {
-      if (!interruptedByFeedback && !interruptedByAbort && typeof this.evaluateSystemOne === 'function') {
+      // Scheduled checks want the original receipts immediately. Don't add
+      // a classification round trip to the critical path of a short poll.
+      if (!runOptions.scheduledRun && !interruptedByFeedback && !interruptedByAbort && typeof this.evaluateSystemOne === 'function') {
         const triageSettings = await this._jevSettings?.(tabId, provider, 'classifications');
         const decisionCfg = triageSettings?.decisionConfig || null;
         if (decisionCfg?.enabled) {
@@ -16710,10 +16745,11 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       }
 
       const parallelEnd = parallelEndByStart.get(toolIndex);
-      // Single-operation checkpoint owners (including the scheduler), manual handoff,
+      // Single-operation checkpoint owners, manual handoff,
       // and a timed-out clarification all require the ordinary per-call boundary.
       const singleCheckpoint = (runOptions.beforeConsequentialTool || runOptions.afterConsequentialTool)
-        && !runOptions.parallelReadCheckpoints;
+        && (!runOptions.parallelReadCheckpoints
+          || (runOptions.scheduledRun && !(runOptions.beforeConsequentialTool && runOptions.afterConsequentialTool)));
       if (parallelEnd && !singleCheckpoint && !runOptions.handoffBoundary && !this._clarificationAuthorizationArmed(tabId)) {
         let admittedEnd = parallelEnd;
         if (enforceTerminal) {
@@ -16735,13 +16771,44 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         );
         const parallel = cancellationState.parallel;
         if (parallel?.checkpointName && runOptions.afterConsequentialTool) {
-          const known = [...parallel.calls.values()].every(call => !call.invoked
-            || (call.settled && !call.result?.missingToolResponse && !call.result?.outcomeUnknown && !call.result?.inconclusive));
+          const invoked = [...parallel.calls.values()].filter(call => call.invoked);
+          const unsent = result => result?.noDispatch === true || result?.dispatched === false;
+          const known = invoked.every(({ settled, result }) => {
+            if (!settled || !result || result.missingToolResponse || result.outcomeUnknown
+                || result.inconclusive || result.mutationMayHaveOccurred) return false;
+            // An HTTP error is still a response. A lost reply leaves the
+            // scheduler's checkpoint open for reconciliation.
+            return !runOptions.scheduledRun || result.success === true || unsent(result)
+              || (Number.isInteger(result.status) && result.status >= 400 && result.status <= 599);
+          });
+          let settled = false;
           if (known && spanOutcome?.control?.status !== 'persistence_degraded') {
             const durable = await this._persistNow(tabId);
             if (durable === true || durable?.ok === true) {
-              try { await runOptions.afterConsequentialTool({ name: parallel.checkpointName, outcomeUnknown: false }); } catch {}
+              try {
+                const result = await runOptions.afterConsequentialTool({
+                  name: parallel.checkpointName, outcomeUnknown: false,
+                  ...(runOptions.scheduledRun ? { readCount: parallel.calls.size } : {}),
+                  ...(invoked.every(call => unsent(call.result)) ? { result: { noDispatch: true } } : {}),
+                });
+                settled = result === true || result?.ok === true;
+              } catch {}
             }
+          }
+          // A pending scheduler checkpoint must never be overwritten or cleared
+          // by a later action, even in a lean run with optional guards disabled.
+          if (runOptions.scheduledRun && !settled && spanOutcome?.control?.status !== 'persistence_degraded') {
+            const value = known ? 'Stopped because the read results could not be saved.'
+              : 'Stopped because a scheduled read has an unknown result. Check the task before resuming.';
+            if (!spanOutcome?.control && admittedEnd < toolCalls.length) {
+              this._appendSyntheticToolResults(tabId, toolCalls, admittedEnd, messages, onUpdate, step, () => ({
+                success: false, skipped: true, noDispatch: true, dispatched: false, error: value,
+              }));
+            }
+            cancellationState.parallel = null;
+            if (known) this._markPersistenceDegraded(tabId, 'run_ui');
+            onUpdate('warning', { message: value });
+            return { action: 'return', status: known ? 'persistence_degraded' : 'clarification_required', value };
           }
         }
         cancellationState.parallel = null;
@@ -16750,6 +16817,11 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           if (admittedEnd < parallelEnd) parallelEndByStart.set(admittedEnd, parallelEnd);
           toolIndex = admittedEnd - 1;
           continue;
+        }
+        // The normal single call below may acquire the host grant. Recheck
+        // the remaining calls from scratch without replaying the first one.
+        if (spanOutcome.recheckPermissions && toolIndex + 2 < parallelEnd) {
+          parallelEndByStart.set(toolIndex + 1, parallelEnd);
         }
       }
 
@@ -27051,14 +27123,16 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     return null;
   }
 
-  async _maybeExecuteSelectionRestorationFirstRead(tabId, enriched, messages, onUpdate, provider, allowedToolNames, toolSchemas = null) {
-    const firstRead = this._selectionRestorationFirstRead(enriched, allowedToolNames);
+  async _maybeExecuteSelectionRestorationFirstRead(tabId, enriched, messages, onUpdate, provider, allowedToolNames, toolSchemas = null, runOptions = {}) {
+    const resumed = this._planExecutionGuards.get(tabId)?.reusedPlan && runOptions.scheduledResume;
+    const firstRead = resumed && allowedToolNames.has('read_page')
+      ? { tool: 'read_page', args: {} } : this._selectionRestorationFirstRead(enriched, allowedToolNames);
     if (!firstRead) return null;
     // A conversation can restore broader context more than once (a second
     // selection shortcut can re-arm the boundary), so the call id must be
     // unique across the whole transcript, not a fixed constant.
     const toolCall = {
-      id: `selection_scope_restored_first_read_${messages.length}`,
+      id: resumed ? `resume_first_read_${messages.length}` : `selection_scope_restored_first_read_${messages.length}`,
       type: 'function',
       function: {
         name: firstRead.tool,
@@ -27071,7 +27145,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       tool_calls: [toolCall],
     });
     return await this._executeToolBatch(
-      tabId, [toolCall], messages, onUpdate, provider, null, allowedToolNames, 0, {}, toolSchemas,
+      tabId, [toolCall], messages, onUpdate, provider, null, allowedToolNames, 0, resumed ? runOptions : {}, toolSchemas,
     );
   }
 
@@ -27225,7 +27299,15 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       : { ...this._buildPlannerFollowUpContext(priorMessages), authenticTaskText: this._plannerAuthenticTaskText(messages, runOptions.steeringRevision != null ? null : enriched),
         ...this._plannerQuestionAnswerContext(messages, messages.lastIndexOf(submittedUserMessage), runOptions) };
     let gate;
-    if (runOptions.steeringRevision == null && this._shouldSkipPlannerForShortFollowUp(tabId, priorMessages, enriched, plannerMode)) {
+    if (mode === 'act' && runPlanner && plannerMode === 'try' && runOptions.scheduledResume
+        && this._isScheduledResumeTurn(enriched) && !sourceBoundRun) {
+      gate = await restoreResumePlan(browser, this, tabId, runOptions, tabInfo);
+      if (runId) trace.recordNote(runId, 0, 'resume_plan', { decision: gate ? 'reuse' : 'replan' });
+    }
+    if (gate) {
+      this.plannerFollowUpSkipTabs.delete(tabId);
+      this._armReadCompletenessFromPlan(tabId, { request_kind: 'execute', read_scope: gate.readScope });
+    } else if (runOptions.steeringRevision == null && this._shouldSkipPlannerForShortFollowUp(tabId, priorMessages, enriched, plannerMode)) {
       this.plannerFollowUpSkipTabs.delete(tabId);
       gate = await this._runPlannerIntentGate(
         tabId, intentMessage, onUpdate, costState, runId, historyDigest, tabInfo, mode, runOptions, followUpContext,
@@ -27319,7 +27401,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       this._activateSkillsForRun(tabId, gate.skillIds, mode, this._resolvePromptTier());
     }
 
-    if (gate.approvedScratchpadText) {
+    if (gate.approvedScratchpadText && !gate.reusedPlan) {
       // Strict secret mode: credentials this conversation already knows are
       // struck before the plan is pinned, and the run's guard is built from
       // the same text (one that becomes known later: _scrubKnownCredentialsFromNotes).
@@ -27357,6 +27439,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     return {
       proceed: true,
       approvedScratchpadText: gate.approvedScratchpadText || '',
+      ...(gate.reusedPlan ? { reusedPlan: true, resumablePlan: true }
+        : gate.planId && !gate.skillIds?.length && !gate.responseLanguageApprovedPlanOverride
+          ? { resumablePlan: true } : {}),
       requestKind: gate.requestKind || 'execute',
       responseOnly: gate.responseOnly === true,
       plannerFailedContinueAct: gate.plannerFailedContinueAct === true,
@@ -38026,7 +38111,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       this._taskAttemptCheckpoints?.delete(tabId);
       // The record saved before an action belongs to the cleared conversation.
       try { void Promise.resolve(browser.storage.session.remove(this._taskAttemptCheckpointKey(tabId))).catch(() => {}); } catch {}
-      const removed = browser.storage.session.remove(this._convKey(tabId));
+      const removed = browser.storage.session.remove([this._convKey(tabId), resumePlanKey(tabId)]);
       if (this._nativeCaptchaSolutions?.has(tabId)) {
         return Promise.all([removed.then(() => this._persistNow(tabId)).catch(() => {}), steeringDiscarded]);
       }
@@ -42337,7 +42422,12 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       runtimeModeCorrectionAttempted: false,
       staleCancellationRecoveryAttempted: false,
     };
+    if (gateOutcome.reusedPlan && runOptions.scheduledResume) {
+      state.reusedPlan = true;
+      state.resumeJobId = this.scheduledRunPolicies.get(tabId)?.resumeJobId;
+    }
     this._planExecutionGuards.set(tabId, state);
+    bindResumePlan(state, gateOutcome, runOptions, mode);
     // Start or keep the record of what this task has attempted, before any of
     // this run's actions. Without it the record is incomplete, which only
     // holds posts back.
@@ -46456,6 +46546,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         currentUrl: tab?.url || '',
         currentTitle: tab?.title || '',
       }, creation);
+      await saveResumePlan(browser, this, tabId, resumeTaskId, tab?.url, result);
       return this._scheduleCreationResult(result);
     }
     if (name === 'schedule_task') {
@@ -52998,7 +53089,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     }
     if (!recommendedFirstTool) {
       const restorationFirstRead = await this._maybeExecuteSelectionRestorationFirstRead(
-        tabId, enriched, messages, onUpdate, provider, allowedToolNames, toolSchemas,
+        tabId, enriched, messages, onUpdate, provider, allowedToolNames, toolSchemas, runOptions,
       );
       if (restorationFirstRead?.action === 'return') {
         finalResponse = restorationFirstRead.value;
@@ -53185,16 +53276,20 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       try {
         if (!result) {
         const useTools = provider.supportsTools && tools.length > 0;
+        const { messages: prunedMessages, tools: requestTools, reduction } = compactVisionRequest(
+          this._pruneOldImages(modelMessagesForRun(), provider), tools,
+          visionPromptNow && mode === 'act' && steps > 1 && tier === 'full' && this._isWebBrainCloudProvider(provider)
+            && useTools && !this.strictSecretMode && !completionRecoveryPolicy && !calculationToolPolicy && !completionToolChoice);
           const chatOpts = {
-            tools: useTools || provider.requiresPromptedTools ? tools : undefined,
+            tools: useTools || provider.requiresPromptedTools ? requestTools : undefined,
             temperature: plannerTemperature,
             maxTokens: mainMaxTokens,
             ...(completionToolChoice ? { toolChoice: completionToolChoice } : {}),
           };
-        const prunedMessages = this._pruneOldImages(modelMessagesForRun(), provider);
         this._logDebug({ type: 'llm_request', step: steps, provider: provider.constructor.name, messages: prunedMessages, options: chatOpts });
         const _llmStart = Date.now();
         if (runId) {
+          if (reduction) trace.recordNote(runId, steps, 'vision_request_reduction', reduction);
           const writeRequestTrace = () => trace.recordLLMRequest(runId, steps, {
             providerClass: provider.constructor.name,
             model: provider.model,
@@ -53217,7 +53312,10 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           this._lastInputTokens.set(tabId, result.usage.prompt_tokens);
           // Snapshot the conversation size at this reading so the next
           // _manageContext can add only the growth since (see its delta logic).
-          this._lastEstCharsAtReport.set(tabId, this._estimateContextChars(this._completionEvidenceMessages(tabId, messages, runOptions)));
+          // A compact request can return to full on the very next step. In
+          // that case budget the complete conversation and schemas again.
+          if (requestTools !== tools) this._lastEstCharsAtReport.delete(tabId);
+          else this._lastEstCharsAtReport.set(tabId, this._estimateContextChars(this._completionEvidenceMessages(tabId, messages, runOptions)));
         }
         if (runId) {
           const writeResponseTrace = () => trace.recordLLMResponse(runId, steps, {
@@ -54460,7 +54558,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     }
     if (!recommendedFirstTool) {
       const restorationFirstRead = await this._maybeExecuteSelectionRestorationFirstRead(
-        tabId, enriched, messages, onUpdate, provider, allowedToolNames, toolSchemas,
+        tabId, enriched, messages, onUpdate, provider, allowedToolNames, toolSchemas, runOptions,
       );
       if (restorationFirstRead?.action === 'return') {
         return finish(restorationFirstRead.value);
@@ -54662,19 +54760,22 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         const streamParallelHint = !fastResult && (provider.supportsTools || provider.requiresPromptedTools) && !this._steeringRuns.get(tabId)?.acceptedIds.size
           ? this._v50PrepareResearchPlan(userMessage, pendingResearchRoute, allowedToolNames, completionToolChoice) : '';
         researchHint = [streamParallelHint, streamStage2Plan.hint].filter(Boolean).join('\n\n');
-        const streamOpts = this._cloudGenerationOptions(provider, {
-          signal: this._runAbortSignal(tabId),
-          tools: (provider.supportsTools || provider.requiresPromptedTools) && tools.length > 0 ? tools : undefined,
-          temperature: plannerTemperature,
-          maxTokens: mainMaxTokens,
-            ...(completionToolChoice ? { toolChoice: completionToolChoice } : {}),
-        }, { tabId, generationName: 'main' });
         // A token-limit trial sends a trimmed copy; the history is trimmed
         // only once the provider accepts it (below).
         const tokenLimitTrial = tokenLimitTrialPending;
         tokenLimitTrialPending = false;
-        const prunedMessages = pendingVisionFallbackMessages
-          || this._pruneOldImages(tokenLimitTrial ? this._emergencyTrimModelCopy(modelMessagesForRun()) : modelMessagesForRun(), provider);
+        const { messages: prunedMessages, tools: requestTools, reduction } = compactVisionRequest(
+          pendingVisionFallbackMessages || this._pruneOldImages(tokenLimitTrial ? this._emergencyTrimModelCopy(modelMessagesForRun()) : modelMessagesForRun(), provider),
+          tools, !fastResult && !pendingVisionFallbackMessages && !tokenLimitTrial
+            && visionPromptNow && mode === 'act' && steps > 1 && tier === 'full' && this._isWebBrainCloudProvider(provider)
+            && provider.supportsTools && !this.strictSecretMode && !completionRecoveryPolicy && !calculationToolPolicy && !completionToolChoice);
+        const streamOpts = this._cloudGenerationOptions(provider, {
+          signal: this._runAbortSignal(tabId),
+          tools: (provider.supportsTools || provider.requiresPromptedTools) && tools.length > 0 ? requestTools : undefined,
+          temperature: plannerTemperature,
+          maxTokens: mainMaxTokens,
+            ...(completionToolChoice ? { toolChoice: completionToolChoice } : {}),
+        }, { tabId, generationName: 'main' });
         pendingVisionFallbackMessages = null;
         currentStreamRequestMessages = prunedMessages;
         if (!fastResult) this._logDebug({ type: 'llm_stream_request', step: steps, provider: provider.constructor.name, messages: prunedMessages, options: streamOpts });
@@ -54688,6 +54789,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           return finish(beforeCost, 'cost_limit');
         }
         if (runId && !fastResult) {
+          if (reduction) trace.recordNote(runId, steps, 'vision_request_reduction', reduction);
           await trace.recordLLMRequest(runId, steps, {
             providerClass: provider.constructor.name,
             model: provider.model,

@@ -383,6 +383,19 @@ export function projectTraceEventData(kind, data, { includeContent = false } = {
     if (Object.keys(usage).length) extra.usage = usage;
     return { step: Number.isFinite(data.step) ? data.step : 0, note: 'system_one', extra };
   }
+  if (kind === 'note' && data?.note === 'resume_plan') {
+    const decision = data.extra?.decision;
+    const extra = ['reuse', 'replan'].includes(decision) ? { decision } : {};
+    return { step: Number.isFinite(data.step) ? data.step : 0, note: 'resume_plan', extra };
+  }
+  if (kind === 'note' && data?.note === 'vision_request_reduction') {
+    const extra = {};
+    for (const key of ['shorterSchemas', 'schemaCharsSaved', 'repeatedReads', 'messageCharsSaved', 'minifiedJson']) {
+      const value = data.extra?.[key];
+      if (Number.isSafeInteger(value) && value >= 0) extra[key] = Math.min(value, 10_000_000);
+    }
+    return { step: Number.isFinite(data.step) ? data.step : 0, note: 'vision_request_reduction', extra };
+  }
   if (kind === 'note' && data?.note === 'parallel_batch') {
     const extra = {};
     for (const key of ['count', 'concurrency', 'durationMs', 'sequentialEstimateMs']) {

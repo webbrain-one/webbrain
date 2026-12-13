@@ -154,7 +154,9 @@ Stage 1 Vision requires an enabled browser decision feature and a provider confi
 
 ### 4.1 Vision Mode
 
-The browser collects up to 24 visible DOM controls and draws their numbers on a current viewport image offscreen. Stage 1 receives the marked image, candidate descriptions, task and recent actions. It can select a candidate, scroll, press an allowed key, flag possible completion, or escalate. A click resolves against the same viewport geometry even when the main model has an active zoom. Confidence checks and the normal tool guards apply before dispatch.
+The browser checks visible controls and returns up to 96 candidates to the extension, favoring the working area over global navigation. On crowded screens the extension keeps the first 18 candidates and can use up to six more places for labels that share words with the task. The task stays out of the page probe. Matching words affects only which controls get a number.
+
+The extension draws up to 24 numbered controls on a current viewport image offscreen. Stage 1 receives the marked image, candidate descriptions, task and recent attempts. It can select a candidate, scroll, press an allowed key, flag possible completion, or escalate. Each choice identifies the type of control and its region on the screen. Labels stay inside the untrusted page data. A click resolves against the same viewport geometry even when the main model has an active zoom. Confidence checks and the normal tool guards apply before dispatch.
 
 After an agent-initiated navigation, Jev can select from fresh candidates on the destination page. The active model handles zoom, visual targets without a matching DOM candidate, and steps that require composing text. A current browser observation can identify an already-focused writable editor so the model can type directly. A completion candidate goes through the usual completion checks.
 
@@ -191,13 +193,25 @@ Every non-direct decision outcome returns an explicit `stage2` escalation code:
 
 ---
 
+### 4.5 Reusing a plan after a scheduled pause
+
+In Try mode, a task that pauses before making a change can keep its approved plan. The extension stores a bounded checkpoint in session storage for the tab. It binds the scheduler job to the original user turn, conversation, pinned plan and document. The check includes the URL, page title, heading, account and revision when available. The first scheduled run checks these values again. A changed target, missing checkpoint, interrupted run, previous mutation or specialized workflow keeps the usual planner. The `resume_plan` trace event records the choice.
+
+A reused plan starts with fresh execution and submission records. WebBrain reads the current page and gives the full model the first decision. The user’s original request still controls what the agent can do. On eligible single-action vision tasks, compact completion requires a separate visible prerequisite before and after the click and a newly visible result. If either is missing or the model cannot quote both, the ordinary completion path remains available.
+
+### 4.6 Repeated vision requests
+
+On eligible follow-up turns, Compass sends shorter descriptions for standard tools and keeps the original argument schemas. A repeated read can refer to the latest identical result within the same turn. Complete earlier JSON responses can lose formatting whitespace when they round-trip exactly. These changes apply only to the outgoing request. Recovery and incomplete batches retain the full context. The `vision_request_reduction` event records counts and characters saved without recording page text.
+
 ## 5. Parallel Execution Architecture
 
 The dispatcher groups contiguous built-in `fetch_url` GET/HEAD calls without replay IDs and `research_url` calls. It admits up to six reads at once, including at most four rendered research tabs. A fifth tab waits while a plain fetch can use a free slot. Grants are checked before dispatch, and results return in the original tool-call order. Navigation, mutations, custom skills and other tools form serial barriers. Callers that require a single active-operation checkpoint keep serial dispatch.
 
 Parallel runs record pending calls before browser work begins. Stop preserves completed results and accounts for omitted or cancelled calls. Hidden research tabs close and release their pool slots after cancellation, including a Stop that arrives during tab creation.
 
-When classifications are enabled, one optional request labels each eligible source as relevant, duplicate, irrelevant or blocked/paywalled. The result's `triage.verdict` accompanies the source content. Failed or unavailable triage leaves that content available for synthesis.
+The scheduler saves one pending operation for a group of independent reads, including on a scheduled resume. It dispatches concurrent reads only for distinct targets that already have the required permission. Repeated targets and new permission prompts keep individual checkpoints. The scheduler clears the group's checkpoint after all outcomes are known and the conversation has been saved. A restart with a pending checkpoint requires reconciliation before any retry.
+
+In interactive runs with classifications enabled, one optional request labels each eligible source as relevant, duplicate, irrelevant or blocked/paywalled. The result's `triage.verdict` accompanies the source content. Failed or unavailable triage leaves that content available for synthesis. Scheduled runs use the original results immediately.
 
 Semantic classification chunks can run up to three at a time. Metered foreground workers reserve budget before starting a request. When the remaining budget can cover only one estimate, later chunks wait for actual usage before trying again.
 

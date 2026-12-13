@@ -50,13 +50,12 @@ export function isParallelSafeToolCall(toolCall, allowedToolNames) {
   if (!PARALLEL_SAFE_TOOLS.has(fnName)) return false;
   if (allowedToolNames && !allowedToolNames.has(fnName)) return false;
   const args = parseArgsObject(toolCall?.function?.arguments);
-  if (!args) return false;
-  if (fnName === 'fetch_url') {
-    if (args.replayRequestId || args.apiReplayRequestId) return false;
-    const method = args.method == null ? 'GET' : String(args.method).trim().toUpperCase();
-    if (method && method !== 'GET' && method !== 'HEAD') return false;
-  }
-  return true;
+  if (!args || args.replayRequestId || args.apiReplayRequestId || args.body != null) return false;
+  // A rendered URL never accepts a method. Resolve every other operation
+  // (including requests with HTTP method overrides) through the ordinary gate.
+  if (args.headers && Object.keys(args.headers).some(key => /^x-(?:http-)?method(?:-override)?$/i.test(key))) return false;
+  if (args.method == null) return true;
+  return fnName === 'fetch_url' && typeof args.method === 'string' && /^(?:GET|HEAD)$/i.test(args.method);
 }
 
 export function partitionToolCallsForExecution(toolCalls, allowedToolNames) {
