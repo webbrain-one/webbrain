@@ -244,11 +244,24 @@ for (const [build, engine, api] of [['chrome', chromium, 'chrome'], ['firefox', 
       await fixture(async ({ state }) => {
         assert.equal((await state()).subscribe.hidden, true, 'a managed Compass provider needs no nudge');
       }, { provider: 'webbrain_cloud' });
-      await fixture(async ({ state }) => {
-        const s = await state();
-        assert.equal(s.disabled, true);
-        assert.equal(s.subscribe.hidden, true, 'Strict Secret mode is not solved by subscribing');
-      }, { provider: 'webbrain_cloud', settings: { strictSecretMode: true } });
+      // Strict Secret mode and an offline browser refuse browser decisions under
+      // any provider, so a grey bolt there is not a missing subscription.
+      for (const provider of ['webbrain_cloud', 'openrouter']) {
+        await fixture(async ({ state }) => {
+          const s = await state();
+          assert.equal(s.disabled, true);
+          assert.equal(s.subscribe.hidden, true, `${provider}: Strict Secret mode is not solved by subscribing`);
+        }, { provider, settings: { strictSecretMode: true } });
+      }
+      await fixture(async ({ page, state }) => {
+        assert.equal((await state()).subscribe.hidden, false, 'online, the grey bolt offers the link');
+        await page.evaluate(() => {
+          Object.defineProperty(navigator, 'onLine', { get: () => false, configurable: true });
+          window.dispatchEvent(new Event('offline'));
+        });
+        await page.waitForFunction(() => document.getElementById('decision-backbone-subscribe').hidden);
+        assert.equal((await state()).subscribe.hidden, true, 'offline is not solved by subscribing');
+      }, { provider: 'openrouter' });
     });
   });
 }
