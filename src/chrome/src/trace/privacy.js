@@ -120,7 +120,8 @@ function projectDoneTiming(data) {
 // page or the model said.
 const PREDISPATCH_TIMING_MS_FIELDS = [
   'argumentsMs', 'workflowAdoptMs', 'captchaGateMs', 'preparationMs', 'clarificationMs', 'submitPreflightMs',
-  'submitProbeMs', 'submitCaptionReadingMs', 'resultBaselineMs', 'validationSnapshotMs',
+  'submitProbeMs', 'submitCaptionReadingMs', 'submitCaptionQueueMs', 'submitCaptionDecisionMs', 'submitCaptionMainMs',
+  'resultBaselineMs', 'validationSnapshotMs',
   'workflowPreSubmitMs', 'resourceMutationMs', 'githubTransitionMs', 'workflowDispatchMs',
   'publicationContractMs', 'publicationAuditMs', 'publicationAuditReusedMs', 'publicationAuditAwaitedMs',
   'publicationRereadMs', 'submitDetectionMs', 'submitConfirmationMs', 'permissionMs', 'completionChecksMs',

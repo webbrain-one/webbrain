@@ -227,6 +227,37 @@ for (const build of ['chrome', 'firefox']) {
     for (const opts of options) assert.equal(opts.retryUnansweredAfterMs, 30_000);
   });
 
+  test(`${build}: overlapping foreground probes share only identical captions in the same observation`, async () => {
+    const agent = newAgent();
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    const reads = [];
+    agent._pageFeedbackRuns = new Map([[1, { modelState: {} }]]);
+    agent._readPageTexts = async (_tab, _kind, texts) => { reads.push(texts); await held; };
+    const one = agent._readControlEffect(1, '  Merge   request');
+    const two = agent._readControlEffects(1, ['Merge request', 'Confirm merge']);
+    const three = agent._readControlEffect(1, 'Confirm merge');
+    await tick();
+    assert.deepEqual(reads, [['Merge request'], ['Confirm merge']]);
+    agent._pageFeedbackRuns.get(1).modelState = {};
+    const four = agent._readControlEffect(1, 'Confirm merge');
+    release();
+    await Promise.all([one, two, three, four]);
+    assert.deepEqual(reads[2], ['Confirm merge']);
+    assert.equal(agent._foregroundCaptionReads.size, 0);
+  });
+
+  test(`${build}: visible submit controls get a slot even after sixteen navigation controls`, async () => {
+    const agent = newAgent();
+    const reads = [];
+    agent._readPageTexts = async (_tab, _kind, texts) => { reads.push(texts); };
+    const tree = Array.from({ length: 32 }, (_, i) => `button "Item ${i}" [ref_${i}]`).join('\n');
+    agent._preReadControlCaptions(1, tree + '\nbutton "Save" [ref_40] type="submit"');
+    await tick();
+    assert.equal(reads[0].length, 16);
+    assert.equal(reads[0][0], 'Save');
+  });
+
   test(`${build}: a submit probe joins its parallel caption read and keeps a new caption independent`, async () => {
     const agent = newAgent();
     const calls = [];
@@ -281,7 +312,7 @@ for (const build of ['chrome', 'firefox']) {
   });
 
   test(`${build}: recent same-run low confidence sends only the requested label to the active fallback`, async () => {
-    for (const scenario of ['same', 'different model', 'new run', 'provider error', 'invalid evidence']) {
+    for (const scenario of ['same', 'different model', 'new run', 'provider error', 'timeout', 'invalid evidence']) {
       const provider = { name: 'mock', model: 'webbrain-cloud 1.0', config: { providerName: 'webbrain-cloud' }, chat: async () => {} };
       const agent = newAgent(provider);
       const config = { provider: 'compass', model: 'decision' };
@@ -290,6 +321,7 @@ for (const build of ['chrome', 'firefox']) {
       const mains = [];
       agent.evaluateSystemOne = async () => {
         decisions++;
+        if (scenario === 'timeout' && decisions === 1) throw new Error('request timed out');
         if (scenario === 'provider error' && decisions === 1) throw new Error('unavailable');
         const unsure = { type: 'choice', choice: 'view', confidence: 0.52, probabilities: { view: 0.52 } };
         return { answers: { item_0: unsure, item_1: unsure } };
@@ -308,8 +340,12 @@ for (const build of ['chrome', 'firefox']) {
       assert.equal(agent._controlEffectReading('Save changes'), null);
       if (scenario === 'different model') config.model = 'new-decision';
       if (scenario === 'new run') agent._preReadAttemptedCaptions.delete(1);
+      const timings = {};
+      agent._predispatchTimings = new Map([[1, timings]]);
       await agent._readControlEffects(1, ['Save changes']);
-      assert.equal(decisions, ['same', 'invalid evidence'].includes(scenario) ? 1 : 2, scenario);
+      assert.ok(timings.submitCaptionMainMs >= 0);
+      assert.equal('submitCaptionDecisionMs' in timings, decisions === 2);
+      assert.equal(decisions, ['same', 'timeout', 'invalid evidence'].includes(scenario) ? 1 : 2, scenario);
       assert.equal(mains.length, 1, scenario);
       assert.equal(mains[0].effort, 'low');
       assert.match(mains[0].body, /Save changes/);

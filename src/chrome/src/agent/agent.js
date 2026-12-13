@@ -10551,6 +10551,7 @@ export class Agent extends LoopDetector {
       ? { ...runContext, background: true, lowPriority: lowPriority === true, runId: background.runId,
         costState: background.costState || this._newCostRunState(), isCurrent: () => runContext.isCurrent() && !stopped() }
       : (lowPriority ? { ...runContext, lowPriority: true } : runContext);
+    const captionProbe = kind === 'control_effect' && mainModel && !background;
     let open = pending();
     if (open.length) {
       let settings = null;
@@ -10558,9 +10559,14 @@ export class Agent extends LoopDetector {
         settings = await this._jevSettings(tabId, provider);
         decisionKey = this._semanticDecisionKey(settings);
         // A click can land while its own AX caption is being classified.
-        // Reuse a recent low-confidence *attempt* only to go straight to
+        // Reuse a recent inconclusive *attempt* only to go straight to
         // the active model. It never supplies a verdict or bypasses a guard.
         const captions = kind === 'control_effect' && this._preReadAttemptedCaptions?.get(tabId);
+        const rememberAttempt = index => {
+          if (!captions || !lowPriority || mainModel || !decisionKey || stopped()) return;
+          const entry = captions.get('ce:' + data[index]?.text);
+          if (entry) Object.assign(entry, { key: keys[index], decisionKey, expiresAt: Date.now() + 10_000 });
+        };
         if (captions && mainModel && provider?.chat && decisionKey) {
           open = open.filter(index => {
             const prior = captions.get('ce:' + data[index]?.text);
@@ -10575,6 +10581,7 @@ export class Agent extends LoopDetector {
         if (chunks.length) {
           const initialOpen = open.slice();
           const chunkIndexes = chunks.map(chunk => chunk.map(position => initialOpen[position]));
+          const decisionStarted = Date.now();
           const decisionContext = !background && chunks.length > 1
             ? { ...context, costState: context.costState || this._newCostRunState(), parallelDecision: true }
             : context;
@@ -10597,7 +10604,7 @@ export class Agent extends LoopDetector {
                   state: { context: wrapSystemOneData(boundedSystemOneText(redactSystemOneText(JSON.stringify({
                     request: trusted, items: indexes.map(index => data[index]) })), 12000)) },
                   questions: semanticSystemOneBatchQuestions(kind, indexes.length),
-                }, decisionContext);
+                }, captionProbe ? { ...decisionContext, captionProbe } : decisionContext);
                 // A background read whose run ended or moved on while the request
                 // was in flight keeps nothing from it.
                 if (firstError || (background && stopped())) return;
@@ -10606,16 +10613,16 @@ export class Agent extends LoopDetector {
                   const answer = verdict.answers?.[`item_${position}`];
                   const choice = confidentChoice(answer, spec.authorizing.includes(answer?.choice) ? 0.85 : 0.7);
                   if (choice) { sure += 1; remember(index, { choice, evidence: '', source: 'decision_model' }); }
-                  else if (captions && lowPriority && !mainModel && answer?.type === 'choice'
-                      && Number.isFinite(answer.confidence) && Object.hasOwn(spec.choices, answer.choice)) {
-                    const entry = captions.get('ce:' + data[index]?.text);
-                    if (entry) Object.assign(entry, { key: keys[index], decisionKey, expiresAt: Date.now() + 10_000 });
-                  }
+                  else if (answer?.type === 'choice' && Number.isFinite(answer.confidence)
+                      && Object.hasOwn(spec.choices, answer.choice)) rememberAttempt(index);
                 });
                 this.recordSystemOneVerdict(tabId, { decision: sure ? 'semantic' : 'fallback',
                   reason: sure === indexes.length ? kind : `${kind}_low_confidence`, model: verdict.model }, context);
               } catch (err) {
                 if (!firstError) {
+                  // Only the timed-out chunk was attempted. Keep transport
+                  // failures, queued captions and cancelled reads retryable.
+                  if (systemOneFailureReason(err) === 'timeout') indexes.forEach(rememberAttempt);
                   firstError = err;
                   if (!this._isCostAllowanceError(err)) batchAbort.abort(err);
                 }
@@ -10628,6 +10635,7 @@ export class Agent extends LoopDetector {
             await Promise.allSettled(Array.from({ length: workerLimit }, worker));
           } finally {
             runSignal?.removeEventListener?.('abort', onRunAbort);
+            if (captionProbe) this._predispatchStage(tabId, 'submitCaptionDecisionMs', Date.now() - decisionStarted);
           }
           if (firstError) throw firstError;
         }
@@ -10645,6 +10653,7 @@ export class Agent extends LoopDetector {
       for (const chunk of semanticBatchChunks(open.map(index => data[index]), SEMANTIC_BATCH_LIMITS.main)) {
         if (background && stopped()) break;
         const indexes = chunk.map(position => open[position]);
+        const mainStarted = Date.now();
         try {
           const messages = semanticBatchDecisionMessages(kind, trusted, indexes.map(index => data[index]),
             text => this._wrapUntrusted('read_page', text));
@@ -10665,6 +10674,8 @@ export class Agent extends LoopDetector {
           });
         } catch (error) {
           if (this._isCostAllowanceError(error) || stopped()) throw error;
+        } finally {
+          if (captionProbe) this._predispatchStage(tabId, 'submitCaptionMainMs', Date.now() - mainStarted);
         }
       }
     }
@@ -11491,7 +11502,10 @@ export class Agent extends LoopDetector {
     let hold = null;
     let releaseSlot = null;
     try {
+      const queuedAt = Date.now();
       releaseSlot = await this._acquireRemoteSystemOneSlot(args.config, context, args.signal);
+      // Nested in submitCaptionDecisionMs. Concurrent slots can overlap.
+      if (context.captionProbe) this._predispatchStage(tabId, 'submitCaptionQueueMs', Date.now() - queuedAt);
       if (context.parallelDecision && this._isCostMeteredProvider(costProvider)) {
         hold = await this._reserveParallelDecision(costState, args.signal, reserve);
       }
@@ -34101,15 +34115,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
 
   async _readControlEffect(tabId, caption) {
     if (!caption) return null;
-    try {
-      await this._readPageTexts(tabId, 'control_effect', [caption], {}, {
-        maxChars: 200,
-        mainTimeoutMs: CONTROL_READING_TIMEOUT_MS,
-        retryUnansweredAfterMs: PAGE_BLOCKER_RETRY_MS,
-      });
-    } catch (error) {
-      if (this._checkAbort(tabId)) throw error;
-    }
+    await this._readControlEffects(tabId, [caption]);
     return this._controlEffectReading(caption);
   }
 
@@ -34126,17 +34132,43 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // A caption a background prefetch is reading now is joined, not read a
     // second time: _readPageTexts below asks only what is still unread, and
     // makes a held reading one of the most recent the submit probe gets.
-    if (!background) await this._joinBackgroundPageTextReads('control_effect', list);
-    try {
-      await this._readPageTexts(tabId, 'control_effect', list, {}, {
-        maxChars: 200,
-        mainTimeoutMs: CONTROL_READING_TIMEOUT_MS,
-        retryUnansweredAfterMs: PAGE_BLOCKER_RETRY_MS,
-        ...(background ? { background } : {}),
-      });
-    } catch (error) {
-      if (!background && this._checkAbort(tabId)) throw error;
+    const read = async texts => {
+      if (!background) await this._joinBackgroundPageTextReads('control_effect', texts);
+      try {
+        await this._readPageTexts(tabId, 'control_effect', texts, {}, {
+          maxChars: 200,
+          mainTimeoutMs: CONTROL_READING_TIMEOUT_MS,
+          retryUnansweredAfterMs: PAGE_BLOCKER_RETRY_MS,
+          ...(background ? { background } : {}),
+        });
+      } catch (error) {
+        if (!background && this._checkAbort(tabId)) throw error;
+      }
+    };
+    if (background) return read(list);
+
+    // A submit probe and another foreground check can request overlapping
+    // batches before either has populated the semantic cache. Share only
+    // outstanding work in the same run and observation, never a verdict.
+    const scope = this._pageFeedbackRuns?.get(tabId)?.modelState || this._runAbortSignal(tabId);
+    const provider = this._activeProvider(tabId);
+    const pending = this._foregroundCaptionReads ??= new Map();
+    let group = pending.get(tabId);
+    if (!group || group.scope !== scope || group.provider !== provider || group.model !== provider?.model) {
+      group = { scope, provider, model: provider?.model, reads: new Map() };
+      pending.set(tabId, group);
     }
+    const fresh = list.filter(text => !group.reads.has(text));
+    const joining = new Set(list.map(text => group.reads.get(text)).filter(Boolean));
+    if (fresh.length) {
+      const work = read(fresh).finally(() => {
+        for (const text of fresh) group.reads.delete(text);
+        if (!group.reads.size && pending.get(tabId) === group) pending.delete(tabId);
+      });
+      for (const text of fresh) group.reads.set(text, work);
+      joining.add(work);
+    }
+    await Promise.all(joining);
   }
 
   // While the active model decides on a page, the decision model alone reads
@@ -34158,15 +34190,21 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         if (attempted.size > 512) attempted.delete(attempted.keys().next().value);
       }
     };
-    const names = [];
+    const names = [], priority = [];
     const role = /^\s*(?:button|menuitem|menuitemcheckbox|menuitemradio|tab|option|switch|checkbox|radio)\s+("(?:[^"\\]|\\.)*")/gm;
-    for (const match of pageContent.slice(0, 60000).matchAll(role)) {
+    const tree = pageContent.slice(0, 60000);
+    for (const match of tree.matchAll(role)) {
       let caption = '';
       try { caption = JSON.parse(match[1]); } catch { continue; }
       caption = String(caption).replace(/\s+/g, ' ').trim();
-      if (caption && caption.length <= 200) names.push(caption);
+      if (!caption || caption.length > 200) continue;
+      names.push(caption);
+      // Reserve space in a crowded tree for explicit submit controls.
+      // Structure only changes speculative ordering, never the answer.
+      const tail = tree.slice(match.index + match[0].length, match.index + match[0].length + 160).split('\n', 1)[0];
+      if (/\btype="submit"/i.test(tail)) priority.push(caption);
     }
-    const captions = [...new Set(names)];
+    const captions = [...new Set(names.length > 16 ? [...priority, ...names] : names)];
     const unread = captions
       .filter(caption => !attempted.has(`ce:${caption}`) && this._controlEffectReading(caption) === null)
       .slice(0, 16);

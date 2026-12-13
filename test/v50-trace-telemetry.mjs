@@ -32,6 +32,14 @@ for (const build of ['chrome', 'firefox']) {
     pathToFileURL(path.join(ROOT, `src/${build}/src/trace/privacy.js`)).href
   );
 
+  test(`${build}: control reading times expose no caption or model text`, () => {
+    const durations = { submitCaptionDecisionMs: 800, submitCaptionQueueMs: 52, submitCaptionMainMs: 1020 };
+    const note = projectTraceEventData('note', {
+      step: 1, note: 'predispatch_timing', extra: { ...durations, caption: 'private', raw: 'private' },
+    });
+    assert.deepEqual(note.extra, durations);
+  });
+
   test(`${build}: system_one trace note projection retains V50 metadata and strips untrusted fields`, () => {
     const projected = projectTraceEventData('note', {
       step: 4,
