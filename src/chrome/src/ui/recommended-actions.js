@@ -66,13 +66,15 @@ function isPdfViewerTabUrl(url = '') {
 }
 
 // True for a direct .pdf URL or for WebBrain's viewer page wrapping one.
+// The viewer page is only ever opened for an application/pdf response, so a
+// wrapped tab is a PDF whatever the inner path's extension is — mirroring
+// isPdfHandlerTabUrl in the agent's pdf-extraction.js, which skips the
+// Content-Type probe for exactly this reason (servers answer
+// /download?id=42 with a PDF and no filename to see).
 export function isPdfDocumentUrl(url = '') {
   try {
-    let parsed = new URL(String(url));
-    const inner = viewerWrappedUrl(parsed);
-    if (inner) {
-      parsed = new URL(inner);
-    }
+    const parsed = new URL(String(url));
+    if (viewerWrappedUrl(parsed)) return true;
     return PDF_PATH_RE.test(parsed.pathname || '');
   } catch {
     return false;

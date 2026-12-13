@@ -1232,10 +1232,20 @@ const { AwsBedrockProvider: AwsBedrockProviderCh } = await import(
 const { AwsBedrockProvider: AwsBedrockProviderFx } = await import(
   'file://' + path.join(ROOT, 'src/firefox/src/providers/aws-bedrock.js').replace(/\\/g, '/')
 );
-const { buildRecommendedActions: buildRecommendedActionsCh, shouldShowRecommendedActions: shouldShowRecommendedActionsCh } = await import(
+const {
+  buildRecommendedActions: buildRecommendedActionsCh,
+  isDocumentTabUrl: isDocumentTabUrlCh,
+  isPdfDocumentUrl: isPdfDocumentUrlCh,
+  shouldShowRecommendedActions: shouldShowRecommendedActionsCh,
+} = await import(
   'file://' + path.join(ROOT, 'src/chrome/src/ui/recommended-actions.js').replace(/\\/g, '/')
 );
-const { buildRecommendedActions: buildRecommendedActionsFx, shouldShowRecommendedActions: shouldShowRecommendedActionsFx } = await import(
+const {
+  buildRecommendedActions: buildRecommendedActionsFx,
+  isDocumentTabUrl: isDocumentTabUrlFx,
+  isPdfDocumentUrl: isPdfDocumentUrlFx,
+  shouldShowRecommendedActions: shouldShowRecommendedActionsFx,
+} = await import(
   'file://' + path.join(ROOT, 'src/firefox/src/ui/recommended-actions.js').replace(/\\/g, '/')
 );
 const { t: translateRecommendedActionCh } = await import(
@@ -25598,7 +25608,8 @@ test('WebBrain promotion chooses a fresh 50/50 variant per display with motion-s
       /function animateWebbrainPromotionOnce\(\) \{[\s\S]*?webbrainPromotionHasAnimated \|\| recommendedActionsCollapsed[\s\S]*?recommended-action-chip-promotion-enter[\s\S]*?webbrainPromotionHasAnimated = true;[\s\S]*?\}/,
       `${label}: glow should run once and wait until the action list is expanded`,
     );
-    assert.match(panel, /buildRecommendedActions\(pageInfo, \{ max: 4, webbrainPromotionVariant \}\)/, `${label}: rendering should use the per-display choice`);
+    assert.match(panel, /const maxActions = isDocumentTabUrl\(sourceUrl\) \? 5 : 4;/, `${label}: document tabs should get the fifth pill slot`);
+    assert.match(panel, /buildRecommendedActions\(pageInfo, \{ max: maxActions, webbrainPromotionVariant \}\)/, `${label}: rendering should use the per-display choice`);
 
     assert.match(css, /\.recommended-action-chip-promotion \{[\s\S]*?--promotion-action-accent[\s\S]*?background:/, `${label}: both variants should use the dedicated restrained contrast treatment`);
     assert.match(css, /@keyframes recommended-promotion-action-glow \{/, `${label}: promotion should define its brief glow`);
@@ -26152,7 +26163,10 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     { url: 'https://openreview.net/forum?id=abc123XYZ', title: 'OpenReview paper' },
     { url: 'https://dl.acm.org/doi/10.1145/3576917', title: 'ACM article' },
   ];
-  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+  for (const [label, build, isDocumentTabUrl, isPdfDocumentUrl] of [
+    ['chrome', buildRecommendedActionsCh, isDocumentTabUrlCh, isPdfDocumentUrlCh],
+    ['firefox', buildRecommendedActionsFx, isDocumentTabUrlFx, isPdfDocumentUrlFx],
+  ]) {
     for (const pageInfo of paperPages) {
       const actions = build(pageInfo);
       const ids = actions.map((a) => a.id);
@@ -26189,6 +26203,23 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     assert.ok(pdf.some((a) => a.id === 'summarize-pdf'), `${label}: generic PDF lost the document summary`);
     assert.equal(pdf.some((a) => a.id === 'paper-authors'), false, `${label}: generic PDF got author research`);
     assert.match(pdf.find((a) => a.id === 'summarize-pdf')?.prompt || '', /read_pdf/, `${label}: PDF summary must name read_pdf`);
+
+    // A PDF served through WebBrain's own viewer page with no .pdf in the
+    // inner URL is still a document tab and still gets Summarize this PDF:
+    // the viewer only ever opens for application/pdf responses.
+    const wrappedDownload = 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fexample.com%2Fdownload%3Fid%3D42';
+    assert.equal(isDocumentTabUrl(wrappedDownload), true, `${label}: wrapped extensionless PDF is not a document tab`);
+    assert.equal(isPdfDocumentUrl(wrappedDownload), true, `${label}: wrapped extensionless PDF is not a PDF`);
+    const wrapped = build({ url: wrappedDownload, title: 'download' });
+    assert.ok(wrapped.some((a) => a.id === 'summarize-pdf'), `${label}: wrapped extensionless PDF lost the document summary`);
+    assert.equal(wrapped.some((a) => a.id === 'explain-page'), false, `${label}: wrapped extensionless PDF fell back to page explanation`);
+
+    // The side panel gives document tabs five pill slots, so every paper
+    // action is reachable in the real UI, not just in max-8 test builds.
+    const five = build(paperPages[0], { max: 5 });
+    for (const paperId of ['summarize-paper', 'paper-authors', 'cite-paper', 'related-papers', 'paper-code-data']) {
+      assert.ok(five.some((a) => a.id === paperId), `${label}: ${paperId} unreachable at the document-tab budget`);
+    }
 
     // Researcher profile pages and Scholar searches.
     const profile = build({ url: 'https://scholar.google.com/citations?user=ABC123&hl=en', title: 'Author profile' });

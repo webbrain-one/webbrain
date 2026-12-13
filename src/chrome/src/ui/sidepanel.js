@@ -6848,7 +6848,10 @@ async function refreshRecommendedActions() {
     if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     const sourceUrl = typeof pageInfo?.url === 'string' ? pageInfo.url : '';
     const webbrainPromotionVariant = Math.random() < 0.5 ? 'linkedin' : 'x';
-    const actions = buildRecommendedActions(pageInfo, { max: 4, webbrainPromotionVariant });
+    // Paper and PDF contexts carry five useful actions; give a document tab
+    // the fifth pill slot instead of silently dropping one.
+    const maxActions = isDocumentTabUrl(sourceUrl) ? 5 : 4;
+    const actions = buildRecommendedActions(pageInfo, { max: maxActions, webbrainPromotionVariant });
     recommendedActionsListEl.replaceChildren();
     actions.forEach((action) => {
       const actionForClick = sourceUrl ? { ...action, sourceUrl } : action;
