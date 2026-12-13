@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "Bieżące ustawienia nie pozwalają na podejmowanie decyzji w przeglądarce",
   "sp.decision_backbone.popover_title": "Pierwszeństwo modelu decyzyjnego",
   "sp.decision_backbone.popover_body": "W obsługiwanych czynnościach przeglądarki najpierw używany jest model decyzyjny. W razie wątpliwości zadanie przejmuje model główny. Funkcja jest dostępna z usługą Compass lub po skonfigurowaniu modelu decyzyjnego dla przeglądarki.",
+  "sp.decision_backbone.subscribe_link": "Zasubskrybuj WebBrain Compass",
   "st.providers.compass_usage": "Tygodniowy limit Compass: pozostało {pct}%",
   "st.providers.compass_resets": "Odnowienie: {time}",
   "st.providers.compass_signup": "Zarejestruj się, aby zwiększyć limit",

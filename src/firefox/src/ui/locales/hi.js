@@ -14,6 +14,7 @@ export default {
   "sp.decision_backbone.unavailable": "मौजूदा सेटिंग में ब्राउज़र के चरणों के लिए निर्णय मॉडल उपलब्ध नहीं है",
   "sp.decision_backbone.popover_title": "निर्णय मॉडल को प्राथमिकता दें",
   "sp.decision_backbone.popover_body": "ब्राउज़र के समर्थित चरणों के लिए पहले निर्णय मॉडल का इस्तेमाल होता है। अनिश्चित चरणों को मुख्य मॉडल संभालता है। यह सुविधा Compass के साथ या ब्राउज़र के लिए निर्णय मॉडल कॉन्फ़िगर करने पर उपलब्ध है।",
+  "sp.decision_backbone.subscribe_link": "WebBrain Compass की सदस्यता लें",
   "st.providers.compass_usage": "Compass का साप्ताहिक कोटा: {pct}% बचा है",
   "st.providers.compass_resets": "रीसेट का समय: {time}",
   "st.providers.compass_signup": "ज़्यादा कोटे के लिए साइन अप करें",

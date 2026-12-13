@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "لا تتيح الإعدادات الحالية استخدام نموذج القرار لخطوات التصفح",
   "sp.decision_backbone.popover_title": "أولوية نموذج القرار",
   "sp.decision_backbone.popover_body": "يُستخدم نموذج القرار أولًا لخطوات التصفح المدعومة. ويتولى النموذج الرئيسي الخطوات التي يلتبس فيها القرار. تتوفر هذه الميزة مع Compass أو عند إعداد نموذج قرار للمتصفح.",
+  "sp.decision_backbone.subscribe_link": "اشترك في WebBrain Compass",
   "st.providers.compass_usage": "حصة Compass الأسبوعية: تبقى {pct}٪",
   "st.providers.compass_resets": "موعد التجديد: {time}",
   "st.providers.compass_signup": "سجّل للحصول على حصة أكبر",

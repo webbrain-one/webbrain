@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "Model keputusan untuk langkah pelayar tidak tersedia dengan tetapan semasa",
   "sp.decision_backbone.popover_title": "Keutamaan model keputusan",
   "sp.decision_backbone.popover_body": "Gunakan model keputusan terlebih dahulu untuk langkah pelayar yang disokong. Model utama mengendalikan langkah yang tidak pasti. Tersedia dengan Compass atau selepas model keputusan untuk pelayar dikonfigurasikan.",
+  "sp.decision_backbone.subscribe_link": "Langgan WebBrain Compass",
   "st.providers.compass_usage": "Kuota mingguan Compass: baki {pct}%",
   "st.providers.compass_resets": "Ditetapkan semula pada {time}",
   "st.providers.compass_signup": "Daftar untuk menambah kuota",

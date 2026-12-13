@@ -14,6 +14,7 @@ export default {
   "sp.decision_backbone.unavailable": "با تنظیمات فعلی نمی‌توان برای مراحل مرورگر از مدل تصمیم‌گیری استفاده کرد",
   "sp.decision_backbone.popover_title": "اولویت مدل تصمیم‌گیری",
   "sp.decision_backbone.popover_body": "برای مراحل پشتیبانی‌شدهٔ مرورگر ابتدا از مدل تصمیم‌گیری استفاده می‌شود. مراحل مبهم به مدل اصلی سپرده می‌شوند. این قابلیت با Compass یا پس از تنظیم مدل تصمیم‌گیری مرورگر در دسترس است.",
+  "sp.decision_backbone.subscribe_link": "اشتراک WebBrain Compass",
   "st.providers.compass_usage": "سهمیهٔ هفتگی Compass: ‏{pct}٪ باقی مانده است",
   "st.providers.compass_resets": "زمان بازنشانی: {time}",
   "st.providers.compass_signup": "برای سهمیهٔ بیشتر ثبت‌نام کنید",

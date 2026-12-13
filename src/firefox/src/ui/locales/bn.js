@@ -14,6 +14,7 @@ export default {
   "sp.decision_backbone.unavailable": "বর্তমান সেটিংসে ব্রাউজারের ধাপগুলোর জন্য সিদ্ধান্ত মডেল ব্যবহার করা যাচ্ছে না",
   "sp.decision_backbone.popover_title": "সিদ্ধান্ত মডেলকে অগ্রাধিকার দিন",
   "sp.decision_backbone.popover_body": "ব্রাউজারের সমর্থিত ধাপগুলোতে প্রথমে সিদ্ধান্ত মডেল ব্যবহৃত হয়। সিদ্ধান্ত অনিশ্চিত হলে মূল মডেল সেই ধাপটি সামলায়। Compass ব্যবহার করলে বা ব্রাউজারের জন্য সিদ্ধান্ত মডেল সেট আপ করলে এই সুবিধা পাওয়া যায়।",
+  "sp.decision_backbone.subscribe_link": "WebBrain Compass-এর সদস্যতা নিন",
   "st.providers.compass_usage": "Compass-এর সাপ্তাহিক কোটা: {pct}% বাকি",
   "st.providers.compass_resets": "কোটা নবায়নের সময়: {time}",
   "st.providers.compass_signup": "বেশি কোটা পেতে নিবন্ধন করুন",

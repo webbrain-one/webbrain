@@ -16,6 +16,7 @@ export default {
   "sp.decision_backbone.unavailable": "การตั้งค่าปัจจุบันไม่อนุญาตให้ใช้โมเดลตัดสินใจสำหรับขั้นตอนในเบราว์เซอร์",
   "sp.decision_backbone.popover_title": "ให้โมเดลตัดสินใจทำงานก่อน",
   "sp.decision_backbone.popover_body": "ใช้โมเดลตัดสินใจก่อนสำหรับขั้นตอนในเบราว์เซอร์ที่รองรับ โมเดลหลักจะจัดการขั้นตอนที่ยังไม่แน่ชัด ใช้งานได้กับ Compass หรือเมื่อกำหนดค่าโมเดลตัดสินใจสำหรับเบราว์เซอร์แล้ว",
+  "sp.decision_backbone.subscribe_link": "สมัครสมาชิก WebBrain Compass",
   "st.providers.compass_usage": "โควตา Compass รายสัปดาห์: เหลือ {pct}%",
   "st.providers.compass_resets": "รีเซ็ตเมื่อ {time}",
   "st.providers.compass_signup": "ลงทะเบียนเพื่อเพิ่มโควตา",
