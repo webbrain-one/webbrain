@@ -4764,6 +4764,24 @@ test('chrome target blank redirect ignores browser new-tab placeholders', async 
 
 console.log('\nadapters');
 
+test('GitHub PR guidance checks the current target without turning every merge into an audit', () => {
+  for (const lookup of [getActiveAdapter, getActiveAdapterFx]) {
+    const url = 'https://github.com/example/project/pull/724';
+    const pr = lookup(url + '?tab=conversation#issuecomment-9');
+    const general = lookup('https://github.com/example/project');
+    assert.equal(pr.name, general.name);
+    assert.equal(pr.workflow, general.workflow);
+    assert.match(pr.notes, /current head commit/);
+    assert.match(pr.notes, /required checks/i);
+    assert.match(pr.notes, /without extra reads/i);
+    assert.doesNotMatch(pr.notes, /Report any failing or pending|Generate release notes|Copilot/);
+    assert.ok(pr.notes.length < general.notes.length / 2);
+    for (const other of [url + '/files', url + 'x', url.replace('/pull/', '/issues/'), url.replace('https:', 'http:')]) {
+      assert.equal(lookup(other).notes, general.notes);
+    }
+  }
+});
+
 test('matches github.com and documents account and generated-content guidance', () => {
   const adapters = [
     getActiveAdapter('https://github.com/esokullu/webbrain'),

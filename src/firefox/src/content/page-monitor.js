@@ -2586,6 +2586,16 @@
       if (x >= 0 && x <= 1 && y >= 0 && y <= 1) focusedEditor = { xPercent: Math.round(100 * x), yPercent: Math.round(100 * y) };
     }
     const pr = !relaxedGrantToken && pullRequestEditor(params, focusTarget, focusedEditor);
+    let pullPanel;
+    if (!relaxedGrantToken && params.includePullPanel === true && window === window.top) {
+      try {
+        pullPanel = currentPullPanel();
+        if (pullPanel && params.pullOperation && clickTarget?.operationId === params.pullOperation
+            && clickTarget.userAt === lastUserAt && clickTarget.pull && pullUpdated(clickTarget.pull)) {
+          pullPanel.freshEffect = clickTarget.pull.action;
+        }
+      } catch { /* A changing widget can be read from the next frame. */ }
+    }
     // Metadata-only tests/integration use an existing AX lookup without a new
     // tree. Record those refs lazily only when they resolve to an original node.
     modelSnapshots.set(snapshotToken, { runToken, until: Date.now() + MODEL_SNAPSHOT_MS, targets, uncertified, refs,
@@ -2607,6 +2617,7 @@
     return { ready: true, runToken, documentToken, snapshotToken, targetCount: targets.size, focusedTargetAvailable,
       ...(focusedEditor ? { focusedEditor } : {}),
       ...(pr?.facts ? { pullRequest: pr.facts } : {}),
+      ...(pullPanel ? { pullPanel } : {}),
       monitoringRelaxed: !!relaxedGrantToken && currentRelaxedGrant(relaxedGrantToken),
       ...(priorityTarget && captureFailures.has(priorityTarget) ? { certificationFailure: captureFailures.get(priorityTarget) } : {}),
       ...(params.observationRef ? { observationScopeCaptured } : {}),
@@ -3232,16 +3243,19 @@
   function pullHeader() {
     const path = pullRoute.exec(location.pathname);
     if (location.origin !== 'https://github.com' || !path) return;
-    const header = document.querySelector('main header [data-component="PageHeader"]');
+    const headers = [...document.querySelectorAll('main header [data-component="PageHeader"]')]
+      .filter(node => !node.closest(userContent) && visible(node));
+    if (headers.length !== 1) return;
+    const header = headers[0];
     const description = header?.querySelector('[data-component="PageHeader.Description"]');
     const badge = description?.querySelector('[data-component="StateLabel"]');
-    if (!badge || header.closest(userContent) || !visible(badge)
+    if (!badge || !visible(badge)
         || !header.querySelector('h1')?.textContent.trim().endsWith('#' + path[3])) return;
     const names = [...description.querySelectorAll('a[data-component="BranchName"]')];
     if (names.length !== 2 || !names.every(a => a.origin === location.origin && visible(a))) return;
     const refs = names.map(a => /^\/([^/]+)\/([^/]+)\/tree\/(.+)$/.exec(a.pathname));
     if (refs.some(ref => !ref) || refs[0][1] !== path[1] || refs[0][2] !== path[2]) return;
-    return { state: badge.dataset.status, base: refs[0], head: refs[1] };
+    return { number: Number(path[3]), state: badge.dataset.status, base: refs[0], head: refs[1] };
   }
 
   function newPullOpened(from) {
@@ -3254,6 +3268,103 @@
     const [owner, ref, extra] = decodeURIComponent(source[4]).split(':');
     return extra === undefined && decodeURIComponent(source[3]) === decodeURIComponent(pr.base[3])
       && (ref ? owner : source[1]) === pr.head[1] && (ref || owner) === decodeURIComponent(pr.head[3]);
+  }
+
+  // The merge widget is adjacent to the conversation. Do not mine the PR
+  // body, comments, review text or commit titles for checks or controls.
+  const mergeRegion = '.js-merge-box,.merge-box,#partial-pull-request-merge,[data-testid="mergebox"],[data-testid="merge-box"],[data-component="MergeBox"]';
+  const conversation = '.pull-discussion-timeline,.js-pull-discussion-timeline,[data-telemetry-action="pull_requests.conversation.region"]';
+  const outsidePanel = userContent + ',.js-timeline-item,.TimelineItem,.js-comment-container,.js-comment-form,pre';
+  const mergeLabels = ['Merge pull request', 'Squash and merge', 'Rebase and merge'];
+  const confirmLabels = ['Confirm merge', 'Confirm squash and merge', 'Confirm rebase and merge'];
+  const panelLabels = [...mergeLabels, ...confirmLabels, 'Delete branch'];
+  const buttonName = button => (button.innerText || '').trim().replace(/\s+/g, ' ');
+  const checkRow = 'a,button,[role="button"],summary,li,tr,[role="row"],[role="listitem"],.status-check-item';
+  // Nested wrappers can describe the same widget. Independent visible
+  // widgets during a page transition cannot safely establish a result.
+  function pullRegions(main, selector) {
+    const roots = [];
+    for (const node of main.querySelectorAll(selector)) {
+      if (node.closest(outsidePanel) || !visible(node) || roots.some(root => root.contains(node))) continue;
+      roots.push(node);
+      if (roots.length > 1) break;
+    }
+    return roots;
+  }
+
+  function mergePanel() {
+    const main = document.querySelector('main');
+    if (!main) return;
+    const widgets = pullRegions(main, mergeRegion);
+    const regions = widgets.length ? widgets : pullRegions(main, conversation);
+    if (regions.length !== 1) return;
+    const [region] = regions;
+    const [widget] = widgets;
+    const buttons = [];
+    for (const button of region.querySelectorAll('button,[role="button"]')) {
+      if (!panelLabels.includes(button.textContent.trim().replace(/\s+/g, ' ')) || button.closest(outsidePanel) || !visible(button)) continue;
+      const label = buttonName(button);
+      if (panelLabels.includes(label)) buttons.push({ button, label });
+    }
+    if (buttons.length > 1) return;
+    const { button, label } = buttons[0] || {};
+    let scope = widget;
+    if (!scope && button) {
+      // GitHub also renders the widget without a stable container ID.
+      // Walk only up its own subtree, stopping before any timeline entry.
+      for (let node = button.parentElement; node && node !== region; node = node.parentElement) {
+        if (node.querySelector(outsidePanel)) break;
+        scope = node;
+      }
+    }
+    if (!scope && !button) return;
+    // Status check names are repository-controlled. Only use the widget's
+    // own visible headings, never rows, links or arbitrary lines of prose.
+    const lines = [];
+    if (scope && !scope.querySelector(outsidePanel)) {
+      const headings = scope.querySelectorAll('h1,h2,h3,h4,h5,h6,strong,[role="heading"],[data-component="Heading"],.status-heading');
+      for (const heading of headings) {
+        if (heading.closest(checkRow) || heading.querySelector(checkRow) || !visible(heading)) continue;
+        lines.push(heading.innerText.trim().replace(/\s+/g, ' '));
+      }
+    }
+    const merged = lines.includes('Pull request successfully merged and closed');
+    return { scope, lines, button, label, merged };
+  }
+
+  function currentPullPanel() {
+    const pr = pullHeader();
+    if (!pr) return;
+    const state = { pullOpened: 'open', pullOpen: 'open', pullClosed: 'closed', pullMerged: 'merged', draft: 'draft', pullDraft: 'draft' }[pr.state];
+    if (typeof state !== 'string') return;
+    const facts = { number: pr.number, state, checks: 'unknown', mergeability: 'unknown' };
+    const panel = mergePanel();
+    if (!panel) return facts;
+    const { scope, lines, button, label } = panel;
+    if (lines.some(line => /^(?:Some checks were not successful|All checks have failed|\d+ failing checks?)$/i.test(line))) facts.checks = 'failed';
+    else if (lines.some(line => /^(?:Some checks (?:haven't|have not) completed yet|Checks? (?:pending|in progress)|\d+ (?:pending|in progress) checks?)$/i.test(line))) facts.checks = 'pending';
+    else if (lines.includes('All checks have passed')) facts.checks = 'passed';
+    if (lines.some(line => /^This branch has conflicts(?: that must be resolved)?$/i.test(line))) facts.mergeability = 'conflicts';
+    else if (lines.includes('No conflicts with base branch')) facts.mergeability = 'no_conflicts';
+    if (scope && !scope.querySelector(outsidePanel) && /^[a-f0-9]{40}$/i.test(scope.dataset.headSha || '')) facts.headSha = scope.dataset.headSha;
+    if (panel.merged && state === 'merged') facts.mergedPanel = true;
+    if (!button || (label === 'Delete branch' ? state !== 'merged' : state !== 'open')) return facts;
+    if ([...document.querySelectorAll(dialogSelector)].some(modal => visible(modal) && !modal.contains(button))) return facts;
+    facts.control = label;
+    if (button.matches(':disabled,[aria-disabled="true"]') || button.closest('[inert]')) {
+      facts.disabled = true;
+      return facts;
+    }
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2, y = box.top + box.height / 2;
+    if (y < 0 || y >= innerHeight) {
+      // scroll_at uses 100 CSS pixels per step and a limit of 30 steps.
+      const delta = y - innerHeight / 2;
+      facts.scroll = { direction: delta > 0 ? 'down' : 'up', amount: Math.min(30, Math.max(1, Math.round(Math.abs(delta) / 100))) };
+    } else if (button.contains(document.elementFromPoint(x, y))) {
+      facts.pointPercent = { x: Math.round(100 * x / innerWidth), y: Math.round(100 * y / innerHeight) };
+    }
+    return facts;
   }
 
   const timelineEvent = '.js-discussion .TimelineItem[id^="event-"]';
@@ -3276,14 +3387,17 @@
 
   function pullTarget(button) {
     if (location.origin !== 'https://github.com' || !button || button.closest(userContent)) return;
-    const label = button.innerText.trim();
+    const label = buttonName(button);
     if (label === 'Create pull request' && compareRoute.test(location.pathname)
         && button.form?.querySelector('input[name="pull_request[title]"],#pull_request_title')) return { action: 'create' };
-    if (label !== 'Confirm merge' && label !== 'Delete branch') return;
+    if ((!confirmLabels.includes(label) && label !== 'Delete branch') || button.closest(outsidePanel)) return;
     const pr = pullHeader();
     if (!pr) return;
     const before = { path: location.pathname, base: pr.base[0], head: pr.head[0] };
-    if (label === 'Confirm merge' && ['pullOpened', 'pullOpen'].includes(pr.state)) return { ...before, action: 'merge' };
+    if (confirmLabels.includes(label) && ['pullOpened', 'pullOpen'].includes(pr.state)) {
+      const prior = mergePanel();
+      return { ...before, action: 'merge', confirm: new WeakRef(button), awaitingPanel: prior?.button === button && !prior.merged };
+    }
     if (label === 'Delete branch' && pr.state === 'pullMerged' && button.closest('main')) {
       // Count hidden and partially loaded old timeline items as stale too.
       return { ...before, action: 'delete', stale: new Set([...document.querySelectorAll(timelineEvent)].map(row => row.id)) };
@@ -3293,8 +3407,23 @@
   function pullUpdated(before) {
     if (before.path !== location.pathname) return false;
     const pr = pullHeader();
-    if (pr?.state !== 'pullMerged' || before.head !== pr.head[0] || before.base !== pr.base[0]) return false;
-    if (before.action === 'merge') return true;
+    if (!pr || before.head !== pr.head[0] || before.base !== pr.base[0]) return false;
+    if (before.action === 'merge') {
+      if (pr.state === 'pullMerged') return true;
+      // The widget often settles before GitHub's page header. Require the
+      // confirmation widget to be replaced by both a new success panel and
+      // its branch-specific deletion control. A vanished button proves nothing.
+      if (!before.awaitingPanel || !['pullOpened', 'pullOpen'].includes(pr.state)) return false;
+      const confirm = before.confirm.deref();
+      if (confirm?.isConnected && visible(confirm) && confirmLabels.includes(buttonName(confirm))) return false;
+      const panel = mergePanel();
+      const head = decodeURIComponent(pr.head[3]);
+      return panel?.merged && panel.label === 'Delete branch'
+        && [...panel.scope.querySelectorAll('.commit-ref,[data-component="BranchName"],code')].some(node =>
+          !node.closest(userContent) && !node.closest(checkRow) && !node.querySelector(checkRow)
+          && visible(node) && node.innerText.trim() === head);
+    }
+    if (pr.state !== 'pullMerged') return false;
     return newDeletion(decodeURIComponent(pr.head[3]), before.stale) && !hasPullControl(document.querySelector('main'), 'Delete branch');
   }
 
