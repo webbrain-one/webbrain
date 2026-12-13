@@ -31,7 +31,7 @@ import {
   visionFilePickerBlockedResult,
 } from './vision-tools.js';
 import {
-  VISION_MIN_DRAG_CSS_PX, visionMultiClickRefusal, visionDragRefusal, visionWheelRefusal, visionClickedControl,
+  VISION_MIN_DRAG_CSS_PX, visionMultiClickRefusal, visionDragRefusal, visionWheelRefusal, visionClickedControl, visionControlIdentity,
 } from './vision-dom-probe.js';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -569,9 +569,9 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
       // Never reinterpret a retired id as a click on the underlying page.
       const session = this._visionSessions?.get(tabId);
       const target = session?.clickMarks?.targets.get(mark);
-      const live = visionClickedControl(point, { redaction: true });
+      const live = visionControlIdentity(point, { redaction: true });
       if (!target || target.cx !== x || target.cy !== y || !live?.name
-          || live.role !== target.role || live.name !== target.label || point.opaqueFrame) {
+          || live.role !== target.role || live.name !== target.name || point.opaqueFrame) {
         if (session) {
           session.clickMarks = null;
           session.forceKeyframe = true;
@@ -1829,24 +1829,24 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
     if (index < 0) return messages;
 
     if (!session.clickMarks) {
-      const { candidates, meta } = await this._visionLatestDecisionTargets(tabId, task);
+      const { candidates, meta } = await this._visionLatestDecisionTargets(tabId, task, { clickMarks: true });
       if (this._visionSessions?.get(tabId) !== session || session.keyframe !== frame
           || currentViewport() !== latest
           || session.observationFailed || session.screenMoved || session.forceKeyframe
           || meta?.hasPasswordField || !candidates.length) return messages;
       const targets = new Map();
       const lines = [];
-      for (const { role, label, cx, cy, sensitive } of candidates) {
+      for (const { role, label, markName = label, cx, cy, sensitive } of candidates) {
         if (sensitive || !['link', 'button', 'menuitem', 'tab', 'option', 'checkbox', 'radio', 'switch'].includes(role)
             || !Number.isFinite(cx) || !Number.isFinite(cy) || cx < 0 || cy < 0 || cx >= frame.cssWidth || cy >= frame.cssHeight
-            || !label || /\[(email|phone)\]/i.test(label) || redactSystemOneText(label) !== label) continue;
-        const control = visionClickedControl({ found: true, clickable: true, controlName: label, controlRole: role }, { redaction: true });
+            || !label || /\[(email|phone)\]/i.test(markName) || redactSystemOneText(markName) !== markName) continue;
+        const control = visionControlIdentity({ found: true, clickable: true, controlName: markName, controlRole: role }, { redaction: true });
         // Two identical row actions could trade places without changing the
         // role and name at the point. Leave them to the visual path.
-        if (!control?.name || control.name !== label
+        if (!control?.name || control.name !== markName
             || candidates.filter(c => c.role === role && c.label === label).length !== 1) continue;
         const id = latest.id + ':' + (targets.size + 1);
-        targets.set(id, { role, label, cx, cy });
+        targets.set(id, { role, name: control.name, cx, cy });
         const left = Math.round(100 * cx / frame.cssWidth);
         const top = Math.round(100 * cy / frame.cssHeight);
         lines.push(id + ' ' + role + ' ' + JSON.stringify(label) + ' ' + left + '%,' + top + '%');
@@ -1863,11 +1863,11 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
   };
 
   /** Collect visible, interactive DOM candidates in viewport CSS coords for Set-of-Mark routing. */
-  proto._visionLatestDecisionTargets = async function _visionLatestDecisionTargets(tabId, task = '') {
+  proto._visionLatestDecisionTargets = async function _visionLatestDecisionTargets(tabId, task = '', { clickMarks = false } = {}) {
     try {
       // Hit-test the same UI the screenshot showed, including page controls underneath WebBrain's Stop button.
       const probe = await this._withIndicatorsHidden(tabId, () => this._visionBounded(tabId, 'decision target probe',
-        () => this._visionDomProbe(tabId, { listCandidates: true, candidatePool: true })));
+        () => this._visionDomProbe(tabId, { listCandidates: true, candidatePool: true, clickMarks })));
       return {
         candidates: selectVisionCandidates(probe?.candidates, task),
         meta: probe?.candidatesMeta || null,
