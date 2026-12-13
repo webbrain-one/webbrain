@@ -10,6 +10,7 @@ This changelog was generated from the repository Git history and release tags. V
 
 ### Added
 - WebBrain Companion can serve **WebBrain Compass** to programs on this computer. On a paid Compass plan the panel gains **Serve WebBrain Compass to apps on this computer**; it registers `compass` and `compass-max` on the same local endpoint as the subscriptions, forwards the device ID and a `X-WebBrain-Client: companion` marker, and stays loopback-only with network access off. The service answers free-tier tray traffic with `webbrain_cloud_companion_paid_required`, so the switch is a paid-plan feature rather than a client-side hint. The companion page, the DeepSeek Harness guide and a new **Coding agents** guide document the pairing and the settings for OpenCode, Goose, Kilo Code, Aider and Pi; Codex and Claude Code speak other protocols and are documented as not yet supported. Companion and website.
+- New provider card in Settings → Models → LLM: **NotHoly** (`https://api.notholy.com/v1`), an OpenAI-compatible API for abliterated open-weight models, listed under **Private** and **Uncensored**. It defaults to `notholy-wisp` with 1,048,576 tokens of context, a 131,072 output cap, vision on and the default model's token rates for cost tracking. Settings → Models → LLM now lists 158 built-in providers on Chromium and 157 on Firefox. Chrome and Firefox.
 
 ## [50.2.0] - 2026-12-13
 
