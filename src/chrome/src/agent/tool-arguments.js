@@ -209,6 +209,13 @@ export function validateToolArguments(toolName, args, parameters) {
     ].filter(Boolean).join(' ');
     return validationFailure(toolName, failures, detail);
   }
+  if (toolName === 'click_at') {
+    const marked = Object.hasOwn(args, 'mark');
+    const hasPoint = ['x', 'y', 'image'].some(key => Object.hasOwn(args, key));
+    if (marked ? hasPoint || !/^[fp][1-9]\d{0,5}:[1-9]\d?$/.test(args.mark) : args.x == null || args.y == null) {
+      return validationFailure(toolName, ['$'], 'Give either a current mark alone or both x and y.');
+    }
+  }
   if (toolName === 'get_accessibility_tree') {
     const refs = [['$.ref_id', normalizedArgs.ref_id],
       ['$.continuationArgs.ref_id', normalizedArgs.continuationArgs?.ref_id]];

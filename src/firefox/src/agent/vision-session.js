@@ -65,6 +65,7 @@ export class VisionSession {
     this.epoch = Math.max(0, Math.floor(finite(startEpoch) || 0));
     this.updateSeq = 0;
     this.keyframe = null;
+    this.clickMarks = null;
     this.images = new Map();
     this.retired = new Map();
     this.changes = [];
@@ -128,6 +129,7 @@ export class VisionSession {
       const drop = [...this.retired.keys()].slice(0, this.retired.size - 64);
       for (const id of drop) this.retired.delete(id);
     }
+    this.clickMarks = null;
     this.epoch += 1;
     this.updateSeq += 1;
     if (!unchanged || !this.keyframe) {
@@ -182,6 +184,7 @@ export class VisionSession {
     for (const [id, image] of this.images) this.retired.set(id, { epoch: image.epoch, replacedBy: null });
     this.images = new Map();
     this.keyframe = null;
+    this.clickMarks = null;
     this.seenPixels = null;
     this.changes = [];
     this.patchChainLength = 0;
@@ -197,6 +200,7 @@ export class VisionSession {
    */
   registerPatches(regions = [], pixels = null, { lookedOnly = false, changedRatio = 1 } = {}) {
     if (!this.keyframe) throw new Error('A keyframe is required before patches.');
+    this.clickMarks = null;
     this.updateSeq += 1;
     this.observationFailed = false;
     if (regions.length) {

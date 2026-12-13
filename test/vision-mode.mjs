@@ -452,6 +452,10 @@ for (const build of ['chrome', 'firefox']) {
   test(`${build}: vision schemas are closed and validate model calls`, () => {
     const vision = tools.getToolsForMode('act', { tier: 'full', vision: { coordinates: 'pixel' } });
     const schema = name => vision.find(tool => tool.function.name === name).function.parameters;
+    assert.equal(validateToolArguments('click_at', { mark: 'f1:3' }, schema('click_at')).ok, true);
+    for (const bad of [{ mark: 'z2:3' }, { mark: 'f1:3', x: 2, y: 3 }, { mark: 'p4:1', image: 'p4' }, {}]) {
+      assert.equal(validateToolArguments('click_at', bad, schema('click_at')).ok, false);
+    }
     assert.equal(validateToolArguments('click_at', { x: 10, y: 20 }, schema('click_at')).ok, true);
     assert.equal(validateToolArguments('click_at', { x: 10, y: 20, image: 'p3', clicks: 2, button: 'right' }, schema('click_at')).ok, true);
     assert.notEqual(validateToolArguments('click_at', { x: 10 }, schema('click_at')).ok, true);
@@ -762,7 +766,7 @@ test('a vision click names the control it clicked: role and a bounded, one-line 
   assert.deepEqual(visionClickedControl(call, { redaction: true }), { role: 'link', nameWithheld: true });
   assert.deepEqual(visionClickedControl(at({ controlRole: 'button', controlName: 'Page 2 of 10' }), { redaction: true }), { role: 'button', name: 'Page 2 of 10' });
   // The click preflight asks for the description; other probes do not.
-  assert.match(read('src/chrome/src/agent/vision-runtime.js'), /focusSelect: button === 'left', describeControl: true \}\);/);
+  assert.match(read('src/chrome/src/agent/vision-runtime.js'), /focusSelect: !mark && button === 'left', describeControl: true \}\);/);
   assert.equal((read('src/chrome/src/agent/vision-runtime.js').match(/describeControl: true/g) || []).length, 1);
 });
 

@@ -435,8 +435,7 @@ export function visionDomProbe(request) {
       .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
       .replace(/(?:\+?\d[\d\s().-]{7,}\d)/g, '[phone]')
       .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 60);
+      .trim();
     const labelOfCand = (el, role) => {
       const aria = sanitizeLabel(attr(el, 'aria-label'));
       if (aria) return aria;
@@ -549,18 +548,23 @@ export function visionDomProbe(request) {
           const hEl = hitAt.el;
           if (hEl !== el && !(el.contains && el.contains(hEl)) && !(hEl.contains && hEl.contains(el))) return;
           const role = roleOf(el);
-          const label = labelOfCand(el, role);
+          // A mark must use the same accessible name as the dispatch probe.
+          // Keep the complete, bounded name local to mark selection and rechecks.
+          const markName = req.clickMarks && role ? sanitizeLabel(describe(el).name) : null;
+          const label = markName === null ? labelOfCand(el, role).slice(0, 60)
+            : Array.from(markName).slice(0, 60).join('').trimEnd();
           const ac = attr(el, 'autocomplete').toLowerCase();
           const idName = `${attr(el, 'id')} ${attr(el, 'name')}`;
           const isPwd = String(el.tagName || '').toLowerCase() === 'input' && attr(el, 'type').toLowerCase() === 'password';
           const sensitive = isPwd || /^(?:current-password|new-password|one-time-code|cc-)/.test(ac)
-            || /password|passwd|passcode|\botp\b|secret|card.?number|\bcvv\b|\bcvc\b|\bssn\b/i.test(`${label} ${idName}`);
+            || /password|passwd|passcode|\botp\b|secret|card.?number|\bcvv\b|\bcvc\b|\bssn\b/i.test(`${markName ?? label} ${idName}`);
           const kind = kindOfCand(el, role);
           const { inNavigation, toolbar, headerOrFooter } = candidateArea(el);
           rawCands.push({
             kind,
             role: role || '',
             label,
+            markName,
             rect: { x: Math.round(x0), y: Math.round(y0), w: Math.round(x1 - x0), h: Math.round(y1 - y0) },
             cx,
             cy,
@@ -654,6 +658,7 @@ export function visionDomProbe(request) {
       kind: c.kind,
       ...(c.role ? { role: c.role } : {}),
       label: c.label,
+      ...(c.markName && c.markName !== c.label ? { markName: c.markName } : {}),
       rect: c.rect,
       cx: c.cx,
       cy: c.cy,
@@ -701,13 +706,20 @@ const visibleNameText = text => Array.from(String(text), char => {
  * screenshot pixelates; `nameWithheld` says so.
  */
 export function visionClickedControl(point, { redaction = false } = {}) {
+  const control = visionControlIdentity(point, { redaction });
+  if (!control?.name) return control;
+  const chars = Array.from(control.name);
+  if (chars.length > VISION_CONTROL_NAME_MAX) control.name = `${chars.slice(0, VISION_CONTROL_NAME_MAX - 1).join('').trimEnd()}…`;
+  return control;
+}
+
+/** Compare names before the click result's display limit can hide a changed suffix. */
+export function visionControlIdentity(point, { redaction = false } = {}) {
   if (!point || point.found !== true || point.clickable !== true) return null;
   const role = typeof point.controlRole === 'string' && /^[a-z]{2,32}$/.test(point.controlRole) ? point.controlRole : '';
-  let name = typeof point.controlName === 'string'
+  const name = typeof point.controlName === 'string'
     ? visibleNameText(point.controlName).replace(/\s+/g, ' ').trim() : '';
   const withheld = point.controlNameWithheld === true || (!!name && (textHoldsEmail(name) || (redaction === true && textHoldsPhone(name))));
-  const chars = Array.from(name);
-  if (chars.length > VISION_CONTROL_NAME_MAX) name = `${chars.slice(0, VISION_CONTROL_NAME_MAX - 1).join('').trimEnd()}…`;
   if (!role && !name && !withheld) return null;
   return {
     ...(role ? { role } : {}),
