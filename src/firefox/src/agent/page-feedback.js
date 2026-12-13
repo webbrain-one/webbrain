@@ -1152,10 +1152,15 @@ export const pageFeedbackMethods = {
       run.events.delete(expendable?.[0] ?? run.events.keys().next().value);
     }
     const session = this._jevSessions?.get(tabId);
-    const visionResize = stored.kind === 'resize' && stored.frameId === 0
-      && ['page', 'unknown'].includes(stored.source) && this._visionRunState?.(tabId)?.active === true;
-    if (visionResize) this._visionSessions?.get(tabId)?.retireKeyframe();
-    if (!isAutomaticPageFeedbackEvent(stored) && !visionResize && !(sameArrival && stored.source === 'unknown')) {
+    const viewportResize = stored.kind === 'resize' && stored.frameId === 0 && ['page', 'unknown'].includes(stored.source);
+    const visionResize = viewportResize && this._visionRunState?.(tabId)?.active === true;
+    // Interactive monitoring starts before the new run chooses its mode. The
+    // first vision frame captures the resized viewport; AX keeps its resize veto.
+    const initialResize = viewportResize && run.kind === 'interactive' && !session && !run.modelState
+      && !this._runModeOverrides?.has(tabId);
+    if (initialResize) run.jevInitialResize = true;
+    if (visionResize || initialResize) this._visionSessions?.get(tabId)?.retireKeyframe();
+    if (!isAutomaticPageFeedbackEvent(stored) && !visionResize && !initialResize && !(sameArrival && stored.source === 'unknown')) {
       run.jevInterrupted = true;
       if (session) session.disabled = true;
     }

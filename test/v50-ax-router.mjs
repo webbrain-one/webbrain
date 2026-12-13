@@ -644,7 +644,9 @@ for (const build of ['chrome', 'firefox']) {
     const offTurn = await off.agent._maybeJevFastTurn(off.tabId, 'Click Action 3', [], 'act', allowed, {}, null, { v50AxRouter: false });
     assert.equal(offTurn, null, 'an off switch skips the decision-model backbone');
     assert.equal(off.judgeCalls(), 0, 'no decision model is asked when the backbone is off');
-    assert.deepEqual(off.verdicts, [], 'no verdicts are recorded when the backbone is off');
+    assert.deepEqual(off.verdicts, [{
+      phase: 'browser_decision_gate', decision: 'skip', reason: 'backbone_off', protocol: 'ax', preference: 'requested_off',
+    }], 'the trace records the local gate without a model verdict');
 
     // Switch on: the decision model answers the step through the V50 router.
     const on = buildAgent();
