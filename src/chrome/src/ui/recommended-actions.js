@@ -721,14 +721,14 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     addUnique(actions, {
       id: 'paper-authors',
       label: 'Research the authors',
-      prompt: `Give me information about the authors of this paper. ${read} Extract the author names and affiliations first. Then for each author, call fetch_url on https://api.semanticscholar.org/graph/v1/author/search?query=<author name>&fields=name,hIndex,citationCount,paperCount,affiliations,homepage for the h-index, citation totals and profile links, and use research_url on their Google Scholar, LinkedIn, ORCID or institutional page when a search names one. Report per author: affiliation, h-index and citations where found, research focus, notable work, and profile links. Clearly label uncertain name matches as possible matches. Do not sign in, follow, or message anyone.`,
+      prompt: `Give me information about the authors of this paper. ${read} Extract the author names and affiliations first. For each author's metrics, call fetch_url on https://api.openalex.org/authors?search=<author name>&per-page=5 and read summary_stats.h_index, cited_by_count, works_count, orcid, homepage and affiliations[].institution.display_name. Semantic Scholar is a secondary source (https://api.semanticscholar.org/graph/v1/author/search?query=<author name>&fields=name,hIndex,citationCount,affiliations,homepage) but is frequently rate-limited with HTTP 429: on a 429 do not repeat that call, keep the OpenAlex result and move on. Send at most two fetch_url calls per turn and never retry the same failing endpoint more than once. Then find each author's public social and profile pages: research_url on https://duckduckgo.com/html/?q=<author name> <affiliation> (linkedin OR twitter OR x.com OR "google scholar") and list every Google Scholar, X/Twitter, LinkedIn, homepage, ORCID and institutional link you actually find. When several same-name authors exist, match on affiliation and papers and label uncertain ones as possible matches. Report per author: affiliation, h-index and citations where found, research focus, notable work, and all profile links found. Do not sign in, follow, or message anyone.`,
       mode: 'ask',
       runOptions: firstToolRunOptions(
         'paper-authors',
         'read_page',
         { includeChrome: false },
         'Read the paper page before researching its authors.',
-        ['Call read_page with includeChrome:false and extract the author names.', 'Research each author from public sources and report summaries with links.'],
+        ['Call read_page with includeChrome:false and extract the author names and affiliations.', 'Get metrics from OpenAlex first and Semantic Scholar second; on a 429 keep OpenAlex and move on, and never repeat a failing endpoint.', 'research_url a search for each author to find and list their Google Scholar, X/Twitter, LinkedIn, homepage and ORCID links.'],
       ),
     });
     addUnique(actions, {
@@ -772,7 +772,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     addUnique(actions, {
       id: 'researcher-profile',
       label: 'Summarize this researcher',
-      prompt: 'Summarize this researcher profile. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Report the affiliation, research areas, h-index and citation totals as shown, and the most-cited papers with links. Where the profile lacks metrics, cross-check with fetch_url on https://api.semanticscholar.org/graph/v1/author/search?query=<name>&fields=name,hIndex,citationCount,affiliations. Do not follow, message, or sign in anywhere.',
+      prompt: 'Summarize this researcher profile. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Report the affiliation, research areas, h-index and citation totals as shown, and the most-cited papers with links. Cross-check metrics with fetch_url on https://api.openalex.org/authors?search=<name>&per-page=5 (summary_stats.h_index, cited_by_count, orcid, homepage) or https://api.semanticscholar.org/graph/v1/author/search?query=<name>&fields=name,hIndex,citationCount,affiliations; Semantic Scholar often returns HTTP 429, so never repeat a 429 call. Then research_url on https://duckduckgo.com/html/?q=<name> <affiliation> (linkedin OR twitter OR x.com OR "google scholar") and list the Google Scholar, X/Twitter, LinkedIn, homepage and ORCID links you find. Do not follow, message, or sign in anywhere.',
       mode: 'ask',
     });
   }

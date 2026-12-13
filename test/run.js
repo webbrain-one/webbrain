@@ -26201,8 +26201,11 @@ test('scientific paper pages get paper, author, citation and related-work sugges
       assert.equal(authors.label, 'Research the authors', `${label}: wrong author action label for ${pageInfo.url}`);
       assert.equal(authors.mode, 'ask', `${label}: author research must stay read-only for ${pageInfo.url}`);
       assert.match(authors.prompt, /h-index/i, `${label}: author research must cover h-index for ${pageInfo.url}`);
-      assert.match(authors.prompt, /LinkedIn/i, `${label}: author research must cover LinkedIn for ${pageInfo.url}`);
+      assert.match(authors.prompt, /api\.openalex\.org\/authors/i, `${label}: author research must use OpenAlex as the primary metric source for ${pageInfo.url}`);
       assert.match(authors.prompt, /semanticscholar\.org\/graph\/v1\/author\/search/i, `${label}: author research must name the Semantic Scholar API for ${pageInfo.url}`);
+      assert.match(authors.prompt, /429/, `${label}: author research must handle Semantic Scholar rate limits for ${pageInfo.url}`);
+      assert.match(authors.prompt, /linkedin OR twitter OR x\.com OR "google scholar"/i, `${label}: author research must search social and Scholar profiles for ${pageInfo.url}`);
+      assert.match(authors.prompt, /X\/Twitter/i, `${label}: author research must list X/Twitter handles for ${pageInfo.url}`);
     }
 
     const arxiv = build(paperPages[0], { max: 8 });
@@ -26256,7 +26259,10 @@ test('scientific paper pages get paper, author, citation and related-work sugges
 
     // Researcher profile pages and Scholar searches.
     const profile = build({ url: 'https://scholar.google.com/citations?user=ABC123&hl=en', title: 'Author profile' });
-    assert.ok(profile.some((a) => a.id === 'researcher-profile'), `${label}: Scholar profile lost the researcher summary`);
+    const researcher = profile.find((a) => a.id === 'researcher-profile');
+    assert.ok(researcher, `${label}: Scholar profile lost the researcher summary`);
+    assert.match(researcher.prompt, /api\.openalex\.org\/authors/i, `${label}: researcher summary must cross-check with OpenAlex`);
+    assert.match(researcher.prompt, /linkedin OR twitter OR x\.com OR "google scholar"/i, `${label}: researcher summary must search social and Scholar profiles`);
     assert.ok(build({ url: 'https://orcid.org/0000-0002-1825-0097', title: 'ORCID' }).some((a) => a.id === 'researcher-profile'), `${label}: ORCID lost the researcher summary`);
     assert.ok(build({ url: 'https://www.semanticscholar.org/author/Ada-Lovelace/145116671', title: 'Ada Lovelace' }).some((a) => a.id === 'researcher-profile'), `${label}: Semantic Scholar author lost the researcher summary`);
     const search = build({ url: 'https://scholar.google.com/scholar?q=graph+neural+networks', title: 'Google Scholar results' });
