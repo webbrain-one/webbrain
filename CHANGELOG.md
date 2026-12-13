@@ -6,6 +6,17 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Changed
+- When the only request is to merge a pull request, WebBrain can report a conflict as soon as GitHub shows both a conflict and a disabled merge button. It keeps requests to wait, investigate or fix conflicts on the full path.
+- A split decision between one direct action and a short plan can use a smaller initial planning budget. Review and repair still apply.
+- The agent now identifies partial page and file reads when summarizing what it verified.
+
+### Fixed
+- GitHub guidance now follows navigation from the pull request list to a conversation. Chrome and Firefox keep reading the merge panel after scrolling when the fixed header matches the original.
+- Jev can use a fresh visual observation after a startup resize during provider loading or a page stylesheet change. User intervention still takes priority.
+
+## [50.6.0] - 2026-12-13
+
 ### Added
 - The side panel's lightning-bolt popover now carries a **Subscribe to WebBrain Compass** link whenever the bolt is grey because no managed Compass provider is selected. It is a real accent-colored, underlined link, so one click opens this browser's device-bound subscribe page in a new tab; the popover only takes pointer events while it is shown, and no link appears under Strict Secret mode or offline, which a subscription does not settle. Chrome and Firefox.
 
