@@ -1612,16 +1612,24 @@
   });
 
   // Floating Text Selection Bar
+  const extensionSelectionShortcutAttribute = 'data-webbrain-extension-selection-shortcut';
+  const extensionSelectionShortcutEnabled = () => document.documentElement.hasAttribute(extensionSelectionShortcutAttribute);
   let selectedSnippet = '';
+
+  // The extension can finish loading its settings or be enabled after this bar is open.
+  new MutationObserver(() => {
+    if (extensionSelectionShortcutEnabled()) selectionBarEl.classList.add('hidden');
+  }).observe(document.documentElement, { attributeFilter: [extensionSelectionShortcutAttribute] });
+
   document.addEventListener('mouseup', (e) => {
     // Clicks inside the widget leave the page selection in place; they must not
     // bring the bar back.
     if (e.composedPath().includes(hostEl)) return;
-    if (!siteConfig.selectionShortcut) {
-      selectionBarEl.classList.add('hidden');
-      return;
-    }
     setTimeout(() => {
+      if (!siteConfig.selectionShortcut || extensionSelectionShortcutEnabled()) {
+        selectionBarEl.classList.add('hidden');
+        return;
+      }
       const sel = window.getSelection();
       const text = String(sel?.toString() || '').trim();
       if (text.length < 12 || text.length > 2400 || !sel.rangeCount) {
