@@ -3198,26 +3198,139 @@
     animationAttribution.delete(el);
     onMutations([{ type: 'animation-settled', target: el, ...(Number.isFinite(agentUserAt) ? { agentUserAt } : {}) }]);
   }
-  // A post-click wait can watch only the dialog that held that exact
-  // vision point. Never turn generic DOM activity into an early wakeup.
+  // Scope PR observations to GitHub's own header and timeline. Keep the
+  // page's branch names, text and event IDs here in the isolated document.
+  const userContent = '.markdown-body,.comment-body,.js-comment-body,.timeline-comment,[contenteditable="true"]';
+  const pullRoute = /^\/([^/]+)\/([^/]+)\/pull\/(\d+)\/?$/;
+  const compareRoute = /^\/([^/]+)\/([^/]+)\/compare\/(.+?)\.\.\.(.+)$/;
+  function pullHeader() {
+    const path = pullRoute.exec(location.pathname);
+    if (location.origin !== 'https://github.com' || !path) return;
+    const header = document.querySelector('main header [data-component="PageHeader"]');
+    const description = header?.querySelector('[data-component="PageHeader.Description"]');
+    const badge = description?.querySelector('[data-component="StateLabel"]');
+    if (!badge || header.closest(userContent) || !visible(badge)
+        || !header.querySelector('h1')?.textContent.trim().endsWith('#' + path[3])) return;
+    const names = [...description.querySelectorAll('a[data-component="BranchName"]')];
+    if (names.length !== 2 || !names.every(a => a.origin === location.origin && visible(a))) return;
+    const refs = names.map(a => /^\/([^/]+)\/([^/]+)\/tree\/(.+)$/.exec(a.pathname));
+    if (refs.some(ref => !ref) || refs[0][1] !== path[1] || refs[0][2] !== path[2]) return;
+    return { state: badge.dataset.status, base: refs[0], head: refs[1] };
+  }
+
+  function newPullOpened(from) {
+    const prior = new URL(from);
+    const source = compareRoute.exec(prior.pathname);
+    if (prior.origin !== location.origin || !source) return false;
+    const pr = pullHeader();
+    if (!pr || !['pullOpened', 'pullOpen'].includes(pr.state)
+        || source[1] !== pr.base[1] || source[2] !== pr.base[2] || pr.head[2] !== pr.base[2]) return false;
+    const [owner, ref, extra] = decodeURIComponent(source[4]).split(':');
+    return extra === undefined && decodeURIComponent(source[3]) === decodeURIComponent(pr.base[3])
+      && (ref ? owner : source[1]) === pr.head[1] && (ref || owner) === decodeURIComponent(pr.head[3]);
+  }
+
+  const timelineEvent = '.js-discussion .TimelineItem[id^="event-"]';
+  function hasPullControl(root, name) {
+    return root && [...root.querySelectorAll('button,[role="button"]')].some(button => button.textContent.trim() === name
+      && !button.closest(userContent) && visible(button));
+  }
+
+  function newDeletion(head, stale) {
+    for (const branch of document.querySelectorAll(timelineEvent + ' .TimelineItem-body .commit-ref')) {
+      const row = branch.closest('.TimelineItem');
+      if (/^event-\d+$/.test(row?.id) && !stale.has(row.id) && !branch.closest(userContent)
+          && /deleted the\s*$/i.test(branch.previousSibling?.textContent || '')
+          && /^\s*branch\b/i.test(branch.nextSibling?.textContent || '')
+          && visible(branch) && branch.innerText.trim() === head
+          && hasPullControl(row, 'Restore branch')) return true;
+    }
+    return false;
+  }
+
+  function pullTarget(button) {
+    if (location.origin !== 'https://github.com' || !button || button.closest(userContent)) return;
+    const label = button.innerText.trim();
+    if (label === 'Create pull request' && compareRoute.test(location.pathname)
+        && button.form?.querySelector('input[name="pull_request[title]"],#pull_request_title')) return { action: 'create' };
+    if (label !== 'Confirm merge' && label !== 'Delete branch') return;
+    const pr = pullHeader();
+    if (!pr) return;
+    const before = { path: location.pathname, base: pr.base[0], head: pr.head[0] };
+    if (label === 'Confirm merge' && ['pullOpened', 'pullOpen'].includes(pr.state)) return { ...before, action: 'merge' };
+    if (label === 'Delete branch' && pr.state === 'pullMerged' && button.closest('main')) {
+      // Count hidden and partially loaded old timeline items as stale too.
+      return { ...before, action: 'delete', stale: new Set([...document.querySelectorAll(timelineEvent)].map(row => row.id)) };
+    }
+  }
+
+  function pullUpdated(before) {
+    if (before.path !== location.pathname) return false;
+    const pr = pullHeader();
+    if (pr?.state !== 'pullMerged' || before.head !== pr.head[0] || before.base !== pr.base[0]) return false;
+    if (before.action === 'merge') return true;
+    return newDeletion(decodeURIComponent(pr.head[3]), before.stale) && !hasPullControl(document.querySelector('main'), 'Delete branch');
+  }
+
+  // An explicit transition wait can also observe a changed toggle or
+  // newly shown/hidden panel owned by the same button. Other page activity,
+  // including animation and nearby status updates, never wakes the wait.
+  const toggleAttributes = ['aria-expanded', 'aria-selected', 'aria-checked', 'aria-pressed'];
+  function bindClick(params, hit) {
+    const dialog = hit?.closest(dialogSelector);
+    const button = hit?.closest('button,[role="button"],[role="tab"],[role="switch"],[role="checkbox"]');
+    const panelId = button?.getAttribute('aria-controls');
+    const panel = panelId && document.getElementById(panelId);
+    const toggles = toggleAttributes.filter(key => button?.hasAttribute(key)).map(key => [key, button.getAttribute(key)]);
+    const pull = params.watchPullAction === true ? pullTarget(button) : null;
+    if (!pull && !dialog && !panelId && !toggles.length) return null;
+    return {
+      operationId: params.operationId, userAt: lastUserAt, pull,
+      dialog: dialog && visible(dialog) ? new WeakRef(dialog) : null,
+      button: (panelId || toggles.length) ? new WeakRef(button) : null,
+      toggles, id: button?.id, panelId, shown: !!panel && visible(panel),
+    };
+  }
+
+  function inlineChanged(bound) {
+    const button = bound.button?.deref();
+    if (!button?.isConnected || button.id !== bound.id || button.getAttribute('aria-controls') !== bound.panelId || !visible(button)) return false;
+    if (bound.toggles.some(([key, value]) => button.hasAttribute(key) && button.getAttribute(key) !== value)) return true;
+    if (!bound.panelId) return false;
+    const panel = document.getElementById(bound.panelId);
+    return (!!panel && visible(panel)) !== bound.shown;
+  }
   const dialogSelector = 'dialog,[role="dialog"],[role="alertdialog"],[aria-modal="true"]';
-  let clickDialog = null, dialogWait = null;
-  function waitForClickDialog(params, respond) {
-    const bound = clickDialog;
+  let clickTarget = null, transitionWait = null;
+  function waitForClickTransition(params, respond) {
+    const bound = clickTarget;
     if (!active || runToken !== params.runToken || documentToken !== params.documentToken
         || !bound || bound.operationId !== params.operationId || bound.userAt !== lastUserAt
         || !Number.isFinite(params.timeoutMs) || params.timeoutMs <= 0) {
       respond({ closed: false });
       return;
     }
-    clickDialog = null;
-    const finish = closed => {
+    transitionWait?.finish(false);
+    let checkTimer, statusObserver;
+    const finish = (closed, update) => {
+      statusObserver?.disconnect();
       clearTimeout(timer);
-      dialogWait = null;
-      try { respond({ closed }); } catch { /* Tab or run already closed. */ }
+      clearTimeout(checkTimer);
+      transitionWait = null;
+      // A background probe precedes the next model turn. Keep its
+      // baseline for one explicit transition wait, which must recheck it.
+      if (!params.probe) clickTarget = null;
+      try { respond({ closed, ...(update ? { update } : {}) }); } catch { /* Tab or run already closed. */ }
     };
     const check = () => {
       if (!active || lastUserAt !== bound.userAt) return finish(false);
+      try {
+        if (bound.pull) {
+          if (pullUpdated(bound.pull)) return finish(false, bound.pull.action);
+          if (params.probe) return;
+        } else if (inlineChanged(bound)) return finish(false, 'inline');
+      } catch { return finish(false); }
+      if (!bound.dialog) return;
       const dialog = bound.dialog.deref();
       if (dialog?.isConnected && !dialog.hidden && dialog.getAttribute('aria-hidden') !== 'true'
           && !(dialog.localName === 'dialog' && !dialog.open)) return;
@@ -3225,13 +3338,26 @@
       finish(!Array.from(document.querySelectorAll(dialogSelector)).some(visible));
     };
     const timer = setTimeout(() => finish(false), Math.min(params.timeoutMs, 10000));
-    dialogWait = { finish, check };
+    // Coalesce GitHub's burst of timeline mutations before querying the
+    // header again. The first check catches updates that already happened.
+    transitionWait = { finish, check: bound.pull ? () => {
+      checkTimer ??= setTimeout(() => { checkTimer = null; check(); }, 40);
+    } : check };
+    // GitHub may settle the status attribute separately from the badge
+    // text. Watch it only for the duration of a bound merge observation.
+    if (bound.pull?.action === 'merge') {
+      const header = document.querySelector('main header');
+      if (header) {
+        statusObserver = new MutationObserver(transitionWait.check);
+        statusObserver.observe(header, { subtree: true, attributeFilter: ['data-status'] });
+      }
+    }
     check();
   }
 
   function onMutations(records) {
     if (!active) return;
-    dialogWait?.check();
+    transitionWait?.check();
     // Every captured candidate retains its own tombstone, even before the
     // model selects it. Churn on an unselected control does not expire the
     // run; selecting a target changed during inference does.
@@ -3756,8 +3882,8 @@
     listen(window, 'pagehide', () => stop());
   }
   function stop() {
-    dialogWait?.finish(false);
-    clickDialog = null;
+    transitionWait?.finish(false);
+    clickTarget = null;
     revokeRelaxedGrant();
     active = false; runToken = ''; activePointers.clear(); pointerHeld = false; composing = false;
     clearTimeout(agentResize?.timer); agentResize = null;
@@ -3808,10 +3934,8 @@
     const coordinateSensitive = !scrollIntent && Number.isFinite(params.x) && Number.isFinite(params.y);
     const coordinateHit = coordinateSensitive ? document.elementFromPoint(params.x, params.y) : null;
     if (params.tool === 'click' && params.visionPoint && window === window.top) {
-      dialogWait?.finish(false);
-      const dialog = coordinateHit?.closest(dialogSelector);
-      clickDialog = dialog && visible(dialog)
-        ? { operationId: params.operationId, userAt: lastUserAt, dialog: new WeakRef(dialog) } : null;
+      transitionWait?.finish(false);
+      try { clickTarget = bindClick(params, coordinateHit); } catch { clickTarget = null; }
     }
     const coordinateTarget = coordinateSensitive ? target || coordinateHit : null;
     const coordinateTargetAtPoint = !target || !coordinateHit || target === coordinateHit || target.contains?.(coordinateHit);
@@ -3862,6 +3986,7 @@
       ...(certified?.relaxed ? { relaxed: true, bindingKind: 'relaxed_target' } : {}),
       ...(bindingResult?.reason ? { reason: bindingResult.reason } : {}),
       ...(bindingResult?.certificationFailure ? { certificationFailure: bindingResult.certificationFailure } : {}) } : {};
+    if (clickTarget?.pull && clickTarget.operationId === params.operationId) result.pullAction = clickTarget.pull.action;
     // A vision operation's native input reaches the embedded frame at its
     // point (or holding focus); the agent then prepares that frame as well
     // (page-feedback.js prepareReceiverFrame).
@@ -4259,8 +4384,16 @@
       }
       else if (!msg.runToken || msg.runToken === runToken) { requestGeneration++; stop(); respond({ ready: true }); }
     } else if (msg.action === 'page_monitor_wait_dialog') {
-      waitForClickDialog(msg.params || {}, respond);
+      waitForClickTransition(msg.params || {}, respond);
       return true;
+    } else if (msg.action === 'page_monitor_pull_open') {
+      const params = msg.params || {};
+      let opened = false;
+      try {
+        opened = active && window === window.top && runToken === params.runToken && documentToken === params.documentToken
+          && location.href === params.url && newPullOpened(params.from);
+      } catch { /* Unrecognised route. */ }
+      respond({ opened });
     } else if (msg.action === 'page_monitor_capture_model') { respond(captureModel(msg.params || {})); }
     else if (msg.action === 'page_monitor_validate_model') {
       const params = msg.params || {};

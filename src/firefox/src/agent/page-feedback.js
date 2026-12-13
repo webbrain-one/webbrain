@@ -755,14 +755,72 @@ export const pageFeedbackMethods = {
     return { accepted: true };
   },
 
+  // Catch the usual PR updates before collecting another full observation
+  // of the outgoing form. Include only fixed observations in the click's
+  // untrusted result. These do not certify any other part of the task.
+  async _observeVisionPull(tabId, run, action, from, signal) {
+    const signals = [signal, this._runAbortSignal?.(tabId)].filter(Boolean);
+    const click = run.lastVisionClick;
+    const current = () => this.useSiteAdapters === true && this._pageFeedbackRuns?.get(tabId) === run && run.lastVisionClick === click
+      && run.lastUserAt === click.userAt && !this._hasPendingSteering?.(tabId)
+      && !signals.some(item => item.aborted) && !this._checkAbort(tabId);
+    if (!current() || !click.documentToken) return;
+    const timeoutMs = 1800;
+    let timer, retry, stopWatching, abort;
+    let listening = true;
+    const deadline = new Promise(resolve => { abort = () => resolve(); });
+    try {
+      timer = setTimeout(abort, timeoutMs);
+      for (const item of signals) item.addEventListener('abort', abort, { once: true });
+      const update = new Promise(resolve => { stopWatching = this._watchVisionClickTransition(tabId, timeoutMs, resolve, action); });
+      const transition = await Promise.race([deadline, update]);
+      if (!current()) return;
+      if (action === 'create' && transition === 'navigation') {
+        // A navigation can beat the content script in the new document.
+        // Only the route owned by this click can supply the new PR.
+        const url = run.url;
+        const arrived = () => current() && run.url === url && [run.agentDocument, run.agentRoute]
+          .some(marker => marker?.operationId === click.operationId && marker.url === url);
+        if (!arrived() || !/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+\/?(?:[?#]|$)/.test(url)) return;
+        let finish;
+        const observed = new Promise(resolve => { finish = resolve; });
+        const check = async () => {
+          if (!arrived()) return finish();
+          const documentToken = run.frames.get(0)?.token;
+          if (documentToken) {
+            try {
+              const reply = await apiFor().tabs.sendMessage(tabId, { target: 'content', action: 'page_monitor_pull_open',
+                params: { runToken: run.token, documentToken, from, url } }, { frameId: 0 });
+              if (listening && reply?.opened === true && arrived() && documentToken === run.frames.get(0)?.token) {
+                return finish('Open pull request observed with matching source and destination.');
+              }
+            } catch { /* The receiving document may still be loading. */ }
+          }
+          if (listening) retry = setTimeout(check, 120);
+        };
+        void check();
+        return await Promise.race([deadline, observed]);
+      }
+      if (run.url !== from || run.frames.get(0)?.token !== click.documentToken) return;
+      if (action === 'merge' && transition === 'merge') return 'This PR changed from open to merged with the same base and head.';
+      if (action === 'delete' && transition === 'delete') return 'New deletion event for this PR head branch and Restore branch control observed.';
+    } finally {
+      listening = false;
+      clearTimeout(timer);
+      clearTimeout(retry);
+      for (const item of signals) item.removeEventListener('abort', abort);
+      stopWatching?.();
+    }
+  },
+
   // A single-use wakeup for a vision wait. Only the last dispatched click
   // can wake it. Page churn, another frame and manual navigation cannot.
   // An early wakeup asks for a fresh observation, never certifies success.
-  _watchVisionClickTransition(tabId, timeoutMs, wake) {
+  _watchVisionClickTransition(tabId, timeoutMs, wake, probe = '') {
     const run = this._pageFeedbackRuns?.get(tabId);
     const click = run?.lastVisionClick;
     if (!click) return;
-    run.lastVisionClick = null;
+    if (!probe) run.lastVisionClick = null;
     const current = () => this._pageFeedbackRuns?.get(tabId) === run
       && run.lastUserAt === click.userAt && !this._hasPendingSteering?.(tabId)
       && Date.now() - click.at < 30000;
@@ -777,15 +835,21 @@ export const pageFeedbackMethods = {
     };
     if (navigation()) return;
     run.onVisionNavigation = navigation;
-    if (click.documentToken && run.frames.get(0)?.token === click.documentToken) {
+    // Creation navigates away. The outgoing document may disconnect before
+    // the browser delivers the navigation event for this operation.
+    if (probe !== 'create' && click.documentToken && run.frames.get(0)?.token === click.documentToken) {
       const params = { runToken: run.token, documentToken: click.documentToken,
-        operationId: click.operationId, timeoutMs };
+        operationId: click.operationId, timeoutMs, probe: !!probe };
       void (async () => {
         try {
           const reply = await apiFor().tabs.sendMessage(tabId,
             { target: 'content', action: 'page_monitor_wait_dialog', params }, { frameId: 0 });
-          if (reply?.closed === true && run.onVisionNavigation === navigation && current()
-              && run.frames.get(0)?.token === click.documentToken) wake('dialog_closed');
+          if (run.onVisionNavigation !== navigation || !current() || run.frames.get(0)?.token !== click.documentToken) {
+            if (probe) wake();
+            return;
+          }
+          if (reply?.closed === true) wake('dialog_closed');
+          else if (['merge', 'delete', 'inline'].includes(reply?.update)) wake(probe ? reply.update : 'inline');
         } catch { /* The original timer still owns the deadline. */ }
       })();
     }
@@ -2329,7 +2393,7 @@ export function installPageFeedback(Agent) {
     const terminal = TERMINAL_TOOLS.has(name) && !executionContext.pageFeedbackRead;
     let terminalStreak;
     let noDispatch = false;
-    let commitBrowserBatchInput = false;
+    let commitBrowserBatchInput = false, pullAction;
     const expectedModelSnapshot = modelBound ? modelState.actionBinding.snapshotToken : undefined;
     const relaxedMonitorGrantToken = expectedModelSnapshot && this._monitoringRetryCurrent(tabId, run)?.grantToken;
     // The monitor rebases these over passive churn while the element at the
@@ -2357,12 +2421,17 @@ export function installPageFeedback(Agent) {
         prepared = await apiFor().tabs.sendMessage(tabId, { target: 'content', action: 'page_monitor_prepare',
           params: { ...safeAction(name, args), runToken: run.token, operationId, allowPassiveRebase: allowPassiveRebase === true,
             ...visionBinding, ...(visionPoint ? { x: visionPoint.x, y: visionPoint.y } : {}),
+            ...(visionPoint && name === 'click' && this.useSiteAdapters === true && /^https:\/\/github\.com\//.test(run.url)
+              ? { watchPullAction: true } : {}),
             ...(receiverPoint ? { receiverPoint: { x: receiverPoint.x, y: receiverPoint.y } } : {}),
             ...(batchId ? { batchId } : {}),
             ...(relaxedMonitorGrantToken ? { relaxedMonitorGrantToken } : {}),
             ...(expectedModelSnapshot ? { expectedModelSnapshot } : {}),
             ...(modelHeldMs > 0 ? { modelHeldMs } : {}) } }, { frameId: 0 });
       } catch {}
+      if (this.useSiteAdapters === true && prepared?.ready && ['create', 'merge', 'delete'].includes(prepared.pullAction)) {
+        pullAction = prepared.pullAction;
+      }
       if (frameReceiver && prepared?.receiverFrame === true && (receiverPoint || focusFollowUp)) {
         await prepareReceiverFrame(this, apiFor(), tabId, owner, { runToken: run.token, operationId, binding: frameReceiver,
           point: focusFollowUp ? null : receiverPoint, allowPassiveRebase });
@@ -2389,6 +2458,10 @@ export function installPageFeedback(Agent) {
       if (operationId && name === 'click' && visionPoint && !noDispatch && result?.success === true
           && !result.error && !result.outcomeUnknown && !result.denied && !result.cancelled) {
         run.lastVisionClick = { operationId, documentToken: observationDocument, userAt, at: Date.now() };
+        if (pullAction && result.dispatched === true) {
+          const effect = await this._observeVisionPull(tabId, run, pullAction, observationUrl, executionContext?._contentActionAbortSignal);
+          if (effect) result.observedEffect = effect;
+        }
       }
       commitBrowserBatchInput = !!batchId && modelBound && ['set_field', 'type_ax', 'type_text'].includes(name)
         && result?.success === true && result.verified === true && !noDispatch && !result.error

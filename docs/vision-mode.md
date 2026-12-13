@@ -136,6 +136,24 @@ The page monitor (`content/page-monitor.js`) and page feedback (`agent/page-feed
 - **A set-aside decision is remade on the current screen** (`_visionObserveNow`: a patch, a new frame or "no visible change"), never on tree text.
 - **An unchanged screen is not sent again before a decision.** When the only news is automatic churn, or a viewport change of no known origin (the debugger infobar appearing when a run starts), one capture is compared with what the model last saw; within a micro change no message and no image are added (`_visionScreenUnchanged`), and such a resize does not hold the decision for the idle wait. A person's input is always reported, with a fresh look.
 
+### Click transitions
+
+`wait({seconds, untilTransition:true})` can wake on navigation owned by the
+last click, closure of its dialog, a changed toggle on the clicked control,
+or a visibility change of the panel it controls. The monitor compares against
+the state at preparation so a change during inference also counts. An early
+wake requests a fresh screen. An explicit delay without this option runs for
+its whole duration.
+
+With site adapters enabled, for GitHub PR form submission, merge confirmation or head branch deletion,
+the click can spend up to 1.8 seconds observing the result before capturing
+the next screen. The resulting click observation describes only a matching
+open PR after navigation, a new merged state of the same PR and branches, or
+a new deletion event naming the head branch with a Restore branch control
+in the event row after Delete branch disappears. Missing or ambiguous
+evidence falls back to the usual observation.
+These observations carry no permission or final task verdict.
+
 ### Latency
 
 With an instant model the MV3 fixture's four steps (click and type, send, scroll, done) took about 15 s before these changes and about 7.5 s after:
@@ -197,6 +215,9 @@ Every hard guard and quality check runs on vision calls; these are the places wh
 | `bidi/client.js` (Firefox) | `visionInput`: a left click and a hover as trusted input through the companion |
 
 ## Tests
+
+- `test/vision-inline-result.mjs` exercises inline transitions, stale and
+  mismatched PR observations, and the dispatch wrapper on both builds.
 
 ```sh
 npm run test:vision-mode
