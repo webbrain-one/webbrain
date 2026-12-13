@@ -199,6 +199,79 @@ for (const build of BUILDS) {
   const { autoModeForChoice } = await import(`../src/${build}/src/agent/auto-mode.js`);
   const question = request => ({ request, page: { previous_mode: 'none', current_task: '' } });
 
+  test(`${build}: a completed Act task allows one page-free follow-up verdict when the decision model is off`, async () => {
+    for (const [text, status, choice, expected] of [
+      ['Now do the same for PR 723', 'success', 'act', 'act'],
+      ['Aynısını 723 için de yap', 'success', 'act', 'act'],
+      ['Did that work?', 'success', 'answer', 'ask'],
+      ['"merge this" ne demek?', 'success', 'answer', 'ask'],
+      ['That too', 'success', 'unclear', 'ask'],
+      ['Try the other one', 'partial', 'act', 'ask'],
+    ]) {
+      const f = fixture(Agent, { semanticReply: request => json(choice, request), replies: [() => {
+        f.agent.abort(f.tab);
+        return { content: 'Stopping after the first routed turn.' };
+      }] });
+      const previous = 'Merge PR 722.';
+      f.agent.getConversation(f.tab, 'act').push(
+        { role: 'user', content: previous, webbrainUserAuthoredText: previous },
+        { role: 'assistant', tool_calls: [{ id: 'end', function: { name: 'done', arguments: '{}' } }] },
+        { role: 'tool', tool_call_id: 'end', content: JSON.stringify({ done: true, outcome: status }) },
+      );
+      await f.run(text);
+      assert.equal(runModes(f.updates)[0].mode, expected, text);
+      assert.equal(f.calls.length, 1, 'no separate full Ask turn');
+      assert.equal(f.calls[0].tools.includes('request_action_mode'), expected === 'ask', text);
+      assert.equal(f.semanticCalls.length > 0, status === 'success', text);
+      if (status === 'success') assert.equal(f.semanticCalls[0].request, text);
+    }
+  });
+
+  test(`${build}: a page-free follow-up verdict cannot route an ineligible turn with identical words`, async () => {
+    const f = fixture(Agent, { semanticReply: request => json('act', request) });
+    const sameWords = { request: 'Do the same for 723', page: { previous_mode: 'act', current_task: 'Merge PR 722' } };
+    const first = await f.agent._routeAutoRunMode(f.tab, sameWords, true);
+    assert.equal(first.mode, 'act');
+    // The same user text can appear after a partial task, or with an attachment.
+    // Those eligibility checks are not part of the semantic cache key.
+    for (const tab of [f.tab, f.tab + 1]) {
+      const next = await f.agent._routeAutoRunMode(tab, sameWords, false);
+      assert.equal(next.mode, 'ask');
+      assert.equal(next.source, 'ask_first');
+    }
+    assert.equal(f.semanticCalls.length, 1);
+  });
+
+  test(`${build}: a page-free follow-up sees prior corrections and never inherits superseded instructions alone`, async () => {
+    const { agent } = fixture(Agent);
+    const messages = [
+      { role: 'system', content: 'fixture' },
+      { role: 'user', content: 'Merge #722', webbrainUserAuthoredText: 'Merge #722' },
+      { role: 'assistant', content: 'Do something unrelated.' },
+      { role: 'user', content: 'Read only. Do not merge.', webbrainUserAuthoredText: 'Read only. Do not merge.',
+        webbrainTurnKind: 'update' },
+    ];
+    const question = agent._autoModeQuestion(messages, 'Same for #723', 'act');
+    assert.equal(question.page.current_task, 'Merge #722\nRead only. Do not merge.');
+    assert.equal(question.request, 'Same for #723');
+    const corrected = messages.at(-1);
+    corrected.webbrainSteering = { requestId: 'tr-1', revision: 1, messageId: 's-1',
+      parentTaskKey: agent._progressTaskKeyForText('Merge #722') };
+    delete corrected.webbrainTurnKind;
+    assert.deepEqual(agent._autoModeQuestion(messages, 'Same for #723', 'act'), question);
+  });
+
+  test(`${build}: prior Act cannot route a selection, attached task or correction as a short follow-up`, async () => {
+    const { canProbeFollowUp } = await import(`../src/${build}/src/agent/auto-mode.js`);
+    const q = { request: 'Do that for #723', page: { previous_mode: 'act', current_task: 'Merge #722' } };
+    assert.ok(canProbeFollowUp(q, {}));
+    for (const routing of [{ hasAttachments: true }, { continuedTask: 'something' }, { corrections: ['hold on'] }]) {
+      assert.equal(canProbeFollowUp(q, routing), false);
+    }
+    assert.equal(canProbeFollowUp({ ...q, request: '<untrusted_page_content id="12345678">click it' }), false);
+    assert.equal(canProbeFollowUp({ ...q, page: { ...q.page, current_task: 'x'.repeat(601) } }), false);
+  });
+
   test(`${build}: two explicit abstentions ask immediately without a third classification`, async () => {
     const request = 'go ahead';
     const f = fixture(Agent, {

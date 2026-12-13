@@ -203,7 +203,26 @@ A reused plan starts with fresh execution and submission records. WebBrain reads
 
 ### 4.6 Repeated vision requests
 
-On eligible follow-up turns, Compass sends shorter descriptions for standard tools and keeps the original argument schemas. A repeated read can refer to the latest identical result within the same turn. Complete earlier JSON responses can lose formatting whitespace when they round-trip exactly. These changes apply only to the outgoing request. Recovery and incomplete batches retain the full context. The `vision_request_reduction` event records counts and characters saved without recording page text.
+On repeated full-tier Vision Act calls with native tools, WebBrain Cloud, WebBrain Companion and Gemini can send shorter descriptions for standard tools. Both streaming and ordinary requests preserve the argument schemas, tool list and any custom descriptions. A repeated read can refer to the latest identical result within the same turn. Complete earlier JSON responses can lose formatting whitespace when they round-trip exactly. These changes apply only to the outgoing request. Recovery and incomplete batches retain the full context. The `vision_request_reduction` event records counts and characters saved without recording page text.
+
+### 4.7 Short follow-ups and control readings
+
+When the decision model is off, the active full-tier model can answer one
+page-free `run_mode` question while the new turn gathers context. This is
+limited to short requests after a completed Act task. The question includes
+the user's earlier task and corrections. Attachments, selection prompts,
+clarification-dependent answers, Strict Secret mode and interrupted tasks
+take the regular route. The probe has a 2.5 second budget. Its verdict is
+local to that turn, even when another tab repeats the same request. Unclear
+answers leave the turn in Ask. Act still checks the target and permissions afresh.
+
+Foreground caption checks share outstanding reads for matching labels on the
+same observation. After a speculative decision times out, a matching check
+within ten seconds can go directly to the active model. No timeout supplies
+a verdict. In `predispatch_timing`, `submitCaptionDecisionMs` includes the
+decision queue time. `submitCaptionQueueMs` sums potentially overlapping
+slot waits, and `submitCaptionMainMs` covers the fallback calls. All three
+are diagnostic details within the total caption reading time.
 
 ## 5. Parallel Execution Architecture
 

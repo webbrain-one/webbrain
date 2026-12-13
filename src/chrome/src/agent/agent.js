@@ -40,7 +40,7 @@ import {
 } from './parallel-tools.js';
 import { redactSystemOneText, wrapSystemOneData, boundedSystemOneText, systemOneStateBytes } from './systemone-evidence.js';
 import { createSystemOneJudge, isSystemOneResponseContractError, systemOneFailureReason, SYSTEM_ONE_COST_PROVIDER } from './systemone-judge.js';
-import { AUTO_MODE, AUTO_MODE_ASK_NOTE, AUTO_MODE_REMOTE_ROUTE_GRACE_MS, AUTO_MODE_ROUTE_GRACE_MS, autoModeGenerativeMediaNote, REQUEST_ACTION_MODE_TOOL_NAME, RUN_MODE_DECISION_NOTE, autoModeForChoice, autoModeHardRoute, autoModePlanForChoice, carriesUntrustedText, confirmedEscalationMode, isRunMode, modeEscalationRefusal, readModeEscalation, runModeDecisionNote, settleAutoModeRoute, withRoutedRuntimeMode } from './auto-mode.js';
+import { AUTO_MODE, AUTO_MODE_ASK_NOTE, FOLLOW_UP_ROUTE_MS, canProbeFollowUp, AUTO_MODE_REMOTE_ROUTE_GRACE_MS, AUTO_MODE_ROUTE_GRACE_MS, autoModeGenerativeMediaNote, REQUEST_ACTION_MODE_TOOL_NAME, RUN_MODE_DECISION_NOTE, autoModeForChoice, autoModeHardRoute, autoModePlanForChoice, carriesUntrustedText, confirmedEscalationMode, isRunMode, modeEscalationRefusal, readModeEscalation, runModeDecisionNote, settleAutoModeRoute, withRoutedRuntimeMode } from './auto-mode.js';
 import { SEMANTIC_BATCH_LIMITS, SEMANTIC_DECISION_VERSION, acceptSemanticAnswer, acceptSemanticBatchAnswers, boundedSemanticData, controlEffectCommits, readSemanticReply, semanticAnswerRefusal, semanticDataComplete, semanticBatchChunks, semanticBatchDecisionMessages, semanticDecisionMessages, semanticQuestion, semanticSystemOneBatchQuestions, semanticSystemOneQuestion, WORKFLOW_STATES } from './semantic-decisions.js';
 import { SOCIAL_PLATFORMS, socialPublicationApiPlatform, normalizePublicationContract, resolvePublicationText, publicationProgress, exactPublicationText, publicationMediaMatches, publicationContractMessages, publicationAuditMessages, parsePublicationJson, publicationAuditValidation } from './social-publish-contract.js';
 import { mastodonPublicationIntentMessages, normalizeMastodonPublicationIntent, captureNativeMastodonPublication, mastodonPublicationBinding, mastodonPublicationReceipt, mastodonPublicationNavigation } from './mastodon-publication.js';
@@ -10374,7 +10374,7 @@ export class Agent extends LoopDetector {
    * answer counted and the active model's parsed reply shape. Never the reply
    * text or evidence.
    */
-  async _semanticDecision(tabId, kind, { request = '', page = {} } = {}, { provider = this._activeProvider(tabId), signal = null, mainModel = true, retryChoices = [], alongside = [], diagnostics = null } = {}) {
+  async _semanticDecision(tabId, kind, { request = '', page = {} } = {}, { provider = this._activeProvider(tabId), signal = null, mainModel = true, followUpProbe = false, retryChoices = [], alongside = [], diagnostics = null } = {}) {
     const spec = semanticQuestion(kind);
     const diag = diagnostics && typeof diagnostics === 'object' ? diagnostics : {};
     const startedAt = Date.now();
@@ -10479,7 +10479,8 @@ export class Agent extends LoopDetector {
       }, context);
       Object.assign(diag, { decisionModel: 'failed', decisionModelFailure: systemOneFailureReason(error) });
     }
-    if (!mainModel || !provider?.chat || this._checkAbort(tabId)) {
+    const probe = followUpProbe && kind === 'run_mode' && inputComplete && settings === null && diag.decisionModel === 'off';
+    if ((!mainModel && !probe) || !provider?.chat || this._checkAbort(tabId)) {
       diag.mainModel = 'not_asked';
       return settled(withAlongside({ choice: null, evidence: '', source: 'unavailable' }));
     }
@@ -10495,9 +10496,9 @@ export class Agent extends LoopDetector {
         };
         const first = await ask(400);
         // A reasoning model can spend its entire budget before emitting the route.
-        if (kind === 'run_mode' && first.failure === 'output_limit' && !first.content.trim()) return ask(1200);
+        if (!probe && kind === 'run_mode' && first.failure === 'output_limit' && !first.content.trim()) return ask(1200);
         return first;
-      }, runSignal, 10000);
+      }, runSignal, probe ? FOLLOW_UP_ROUTE_MS : 10000);
       const accepted = reply.answer ? acceptSemanticAnswer(kind, reply.answer, trusted) : null;
       Object.assign(diag, {
         mainModel: accepted ? 'answered' : 'rejected',
@@ -10505,6 +10506,8 @@ export class Agent extends LoopDetector {
         ...(reply.format ? { format: reply.format } : {}),
         ...(accepted ? {} : { failure: reply.failure || semanticAnswerRefusal(kind, reply.answer, trusted) }),
       });
+      // Follow-up eligibility belongs to this turn and is absent from the shared cache key.
+      if (accepted && probe) return settled(withAlongside({ ...accepted, source: 'main_model' }));
       if (accepted) return remember({ ...accepted, source: 'main_model' });
     } catch (error) {
       if (this._isCostAllowanceError(error) || this._checkAbort(tabId)) throw error;
@@ -31791,7 +31794,13 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   // The user's own words of the task a continuation resumes: its request and
   // the answers, updates and corrections bound to it.
   _autoModeContinuedTask(tabId) {
-    const binding = this._activeTaskBinding(this.conversations.get(tabId) || []);
+    return this._autoModeTaskWords(this.conversations.get(tabId) || []);
+  }
+
+  // Include later user corrections in order. requestText alone can still
+  // ask for an action the user subsequently withdrew.
+  _autoModeTaskWords(messages) {
+    const binding = this._activeTaskBinding(messages || []);
     if (binding.index < 0) return '';
     const bound = binding.updates || (binding.answers || []).map(text => ({ text }));
     return [binding.requestText || binding.text, ...bound.map(item => item?.text)]
@@ -31802,8 +31811,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   // conversation: the user's words, the previous turn's mode and the earlier
   // task, never page content.
   _autoModeQuestion(messages, userMessage, previousMode = null, corrections = [], continuedTask = '', provider = null) {
-    const binding = this._activeTaskBinding(messages || []);
-    const task = binding.index >= 0 ? String(binding.requestText || binding.text || '') : '';
+    const task = this._autoModeTaskWords(messages);
     return {
       // A rerouted hand-off restart also reads the corrections it carries; a
       // continuation reads the words of the task it continues.
@@ -31821,13 +31829,13 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
 
   // The decision model's `run_mode` answer for a routed turn, and in the same
   // request its `plan_need` answer (whether an action turn needs the planner).
-  // It never asks the main model and never rejects: without a sure answer the
-  // turn starts read-only.
-  async _routeAutoRunMode(tabId, question) {
+  // A bounded page-free classification can replace a full Ask turn on a
+  // follow-up without a decision model. Uncertainty still starts read-only.
+  async _routeAutoRunMode(tabId, question, followUpProbe = false) {
     const startedAt = Date.now();
     const diagnostics = {};
     try {
-      const verdict = await this._semanticDecision(tabId, 'run_mode', question, { mainModel: false, alongside: ['plan_need', 'research_intent'], diagnostics });
+      const verdict = await this._semanticDecision(tabId, 'run_mode', question, { mainModel: false, followUpProbe, alongside: ['plan_need', 'research_intent'], diagnostics });
       const tier = this._resolvePromptTier(this._activeProvider(tabId));
       const plan = autoModePlanForChoice(verdict.alongside?.plan_need);
       const researchIntent = verdict.alongside?.research_intent || null;
@@ -31846,13 +31854,16 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     }
   }
 
-  async _autoModeRouteGraceMs(tabId) {
+  async _autoModeRouteGraceMs(tabId, followUpProbe = false) {
     try {
       let timer = null;
       const settings = await Promise.race([
         this._jevSettings(tabId, this._activeProvider(tabId)),
-        new Promise(resolve => { timer = setTimeout(() => resolve(null), 50); }),
+        new Promise(resolve => { timer = setTimeout(resolve, 50); }),
       ]).finally(() => clearTimeout(timer));
+      // Only confirmed Off (null) starts a main-model probe. An unavailable
+      // settings store (undefined) must retain the short default grace.
+      if (settings === null && followUpProbe) return FOLLOW_UP_ROUTE_MS;
       const cfg = settings?.decisionConfig;
       if (cfg?.enabled === true && ['compass', 'typesafe', 'openrouter'].includes(cfg.provider)) {
         return AUTO_MODE_REMOTE_ROUTE_GRACE_MS;
@@ -31864,9 +31875,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   // Applies the route once the page context is ready, waiting for it only a
   // short grace period. An action mode replaces the provisional Ask setup:
   // run mode, system prompt, the turn's runtime line and dialog handling.
-  async _settleAutoModeRun(tabId, route, enriched, onUpdate, runOptions = {}) {
+  async _settleAutoModeRun(tabId, route, enriched, onUpdate, runOptions = {}, followUpProbe = false) {
     const waitStartedAt = Date.now();
-    const graceMs = await this._autoModeRouteGraceMs(tabId);
+    const graceMs = await this._autoModeRouteGraceMs(tabId, followUpProbe);
     let routed = await settleAutoModeRoute(route, graceMs);
     // The route read the request and the corrections it was given. One the
     // user sent while it ran, or while the action run's browser setup below
@@ -61658,7 +61669,13 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       ? this._autoModeQuestion(messages, userMessage, runOptions.autoModeRouting.previousMode, runOptions.autoModeRouting.corrections,
         runOptions.autoModeRouting.continuedTask, this._activeProvider(tabId))
       : null;
-    const autoModeRoute = autoModeQuestion ? this._routeAutoRunMode(tabId, autoModeQuestion) : null;
+    const priorAction = !this.strictSecretMode && canProbeFollowUp(autoModeQuestion, runOptions?.autoModeRouting)
+      && this._resolvePromptTier(this._activeProvider(tabId)) === 'full' && this._userTurnReference(messages);
+    // A clarification can depend on an earlier model question. Leave that
+    // context to the full Ask turn.
+    const followUpProbe = priorAction?.task_status === 'success'
+      && !priorAction.user_answers.length && !priorAction.last_question;
+    const autoModeRoute = autoModeQuestion ? this._routeAutoRunMode(tabId, autoModeQuestion, followUpProbe) : null;
 
     // Resolve model-bound local vision metadata before enrichment captures a
     // screenshot or attachment validation consults provider.supportsVision.
@@ -61693,7 +61710,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       { imageAttachment: !selectionOnly && Array.isArray(attachments) && attachments.some(attachment => attachment?.kind === 'image') },
     );
     if (autoModeRoute) {
-      ({ mode, runOptions } = await this._settleAutoModeRun(tabId, autoModeRoute, enriched, onUpdate, runOptions));
+      ({ mode, runOptions } = await this._settleAutoModeRun(tabId, autoModeRoute, enriched, onUpdate, runOptions, followUpProbe));
     }
     // A turn routed into an action mode reads how it relates to the earlier
     // task the way an action-mode turn does.

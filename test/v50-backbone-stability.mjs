@@ -80,7 +80,7 @@ for (const build of ['chrome', 'firefox']) {
   });
 
   // ─── P0-2: auto-mode grace and research intent ─────────────────────────────
-  test(`${build}: remote decision providers get the longer auto-mode route grace`, async () => {
+  test(`${build}: remote decision providers get the longer auto-mode route grace`, async t => {
     assert.equal(autoMode.AUTO_MODE_ROUTE_GRACE_MS, 250);
     assert.equal(autoMode.AUTO_MODE_REMOTE_ROUTE_GRACE_MS, 1200);
     const agent = newAgent();
@@ -96,10 +96,15 @@ for (const build of ['chrome', 'firefox']) {
       agent._jevSettings = async () => settings;
       assert.equal(await agent._autoModeRouteGraceMs(1), expected, JSON.stringify(settings));
     }
+    agent._jevSettings = async () => null;
+    assert.equal(await agent._autoModeRouteGraceMs(1, true), 2500);
     agent._jevSettings = () => new Promise(() => {});
-    const started = Date.now();
-    assert.equal(await agent._autoModeRouteGraceMs(1), 250, 'a hung settings read falls back to the short grace');
-    assert.ok(Date.now() - started < 1000);
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    for (const probe of [false, true]) {
+      const grace = agent._autoModeRouteGraceMs(1, probe);
+      t.mock.timers.tick(50);
+      assert.equal(await grace, 250, 'a hung settings read falls back to the short grace');
+    }
     agent._jevSettings = async () => { throw new Error('storage down'); };
     assert.equal(await agent._autoModeRouteGraceMs(1), 250);
   });
