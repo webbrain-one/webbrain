@@ -1244,7 +1244,7 @@ export default {
   "sp.export_traces.partial": "ツールチェーンを書き出しましたが、一部のターンのイベントを読めませんでした。",
   "sp.export_traces.truncated": "ツールチェーンを書き出しました。この会話にトレースが多い場合、古いターンが欠けることがあります。",
   "st.display.help_improve.label": "WebBrain の改善に協力する",
-  "st.display.help_improve.desc_html": "選択された WebBrain Compass の操作を保持し、評価、改善、微調整、トレーニングに使用することを許可します。既定でオンです。今後の Compass 操作がこれらの目的に使用されないようにするにはオフにしてください。<u>ローカルモデルやご自身のAPIへのリクエストは、「研究のためにクエリを共有」をオンにしたプロバイダーからのみWebBrainが収集します。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">プライバシーポリシー →</a>",
+  "st.display.help_improve.desc_html": "選択された WebBrain Compass の操作を保持し、評価、改善、微調整、トレーニングに使用することを許可します。モデルの学習用に、WebBrain は一部の Compass のクリック前後に撮影したマスク処理済みのスクリーンショットを、操作内容や結果とともに保存することがあります。マスク処理後も個人情報が残る場合があります。通常の閲覧は対象外です。既定でオンです。今後の Compass 操作がこれらの目的に使用されないようにするにはオフにしてください。<u>ローカルモデルやご自身のAPIへのリクエストは、「研究のためにクエリを共有」をオンにしたプロバイダーからのみWebBrainが収集します。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">プライバシーポリシー →</a>",
   "st.providers.compass_plan": "WebBrain がホストするクラウドモデルです。毎週無料の利用枠があり、月額5米ドルのプランでは利用枠が増えます。",
   "st.providers.compass_plan_details": "プランの詳細",
   "st.providers.compass_free_credit": "毎週の無料利用クレジット：{amount}。",

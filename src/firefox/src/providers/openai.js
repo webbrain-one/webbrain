@@ -249,6 +249,10 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
       headers['X-WebBrain-Client'] = 'extension';
       const helpImprove = options.helpImprove ?? (this.config.helpImproveWebBrain === false ? '0' : '1');
       headers['X-WebBrain-Help-Improve'] = helpImprove;
+      if (helpImprove === '1' && this.config.baseUrl === 'https://webbrain.cloud/v1'
+          && this.config._providerId === 'webbrain_cloud' && /^[a-f0-9]{32}$/.test(options.visualTrainingRunId || '')) {
+        headers['X-WebBrain-Visual-Run-Id'] = options.visualTrainingRunId;
+      }
     }
     // OpenRouter-specific headers
     if (providerName === 'openrouter') {
@@ -280,7 +284,7 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
     return this._opencodeSessionFallback;
   }
 
-  async sendRuntimeEvents(sessionId, events, { timeoutMs = 2500 } = {}) {
+  async sendRuntimeEvents(sessionId, events, { timeoutMs = 2500, visualTrainingRunId } = {}) {
     if (String(this.config.providerName || '').toLowerCase() !== 'webbrain-cloud') {
       return { ok: false, retryable: false, status: 0 };
     }
@@ -289,7 +293,8 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
     try {
       const response = await fetchWithTimeout(`${this.baseUrl}/improvement/runtime-events`, {
         method: 'POST',
-        headers: this._headers(),
+        headers: this._headers({ visualTrainingRunId }),
+        ...(visualTrainingRunId ? { redirect: 'error', credentials: 'omit' } : {}),
         body: JSON.stringify({ session_id: String(sessionId || ''), events }),
         ...(controller ? { signal: controller.signal } : {}),
       });
@@ -1048,6 +1053,7 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
       res = await fetchWithTimeout(url, {
         method: 'POST',
         headers: this._headers(options),
+        ...(options.visualTrainingRunId ? { redirect: 'error', credentials: 'omit' } : {}),
         body: JSON.stringify(this._responsesBody(messages, options, false)),
         ...this._chatAbortOptions(options),
       });
@@ -1075,6 +1081,7 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
       res = await fetchWithTimeout(url, {
         method: 'POST',
         headers: this._headers(options),
+        ...(options.visualTrainingRunId ? { redirect: 'error', credentials: 'omit' } : {}),
         body: JSON.stringify(this._responsesBody(messages, options, true)),
         signal: options.signal,
       });
@@ -1230,6 +1237,7 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
       res = await fetchWithTimeout(url, {
         method: 'POST',
         headers: this._headers(options),
+        ...(options.visualTrainingRunId ? { redirect: 'error', credentials: 'omit' } : {}),
         body: JSON.stringify(body),
         ...this._chatAbortOptions(options),
       });
@@ -1299,6 +1307,7 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
       res = await fetchWithTimeout(streamUrl, {
         method: 'POST',
         headers: this._headers(options),
+        ...(options.visualTrainingRunId ? { redirect: 'error', credentials: 'omit' } : {}),
         body: JSON.stringify(body),
         signal: options.signal,
       });

@@ -133,13 +133,14 @@ function updateOutbox(update) {
   return next;
 }
 
-export async function enqueueCloudRuntimeEvent(sessionId, item) {
+export async function enqueueCloudRuntimeEvent(sessionId, item, { visualTrainingRunId } = {}) {
   const normalizedSessionId = String(sessionId || '').trim();
   if (!normalizedSessionId || !item?.event_id || !item?.event) return false;
   await updateOutbox(current => {
     if (current.some(entry => entry?.event_id === item.event_id)) return current;
     return [...current, {
       session_id: normalizedSessionId,
+      ...(/^[a-f0-9]{32}$/.test(visualTrainingRunId || '') ? { visualTrainingRunId } : {}),
       event_id: item.event_id,
       event: item.event,
       queued_at: Date.now(),
@@ -157,18 +158,29 @@ export async function flushCloudRuntimeOutbox(provider) {
   if (!snapshot.length) return 0;
   const groups = new Map();
   for (const entry of snapshot) {
-    if (!groups.has(entry.session_id)) groups.set(entry.session_id, []);
-    groups.get(entry.session_id).push(entry);
+    // Never apply a pilot run header to a private event in the same conversation.
+    const key = JSON.stringify([entry.session_id, entry.visualTrainingRunId]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(entry);
   }
   const removeIds = new Set();
-  for (const [sessionId, entries] of groups) {
+  for (const entries of groups.values()) {
+    const { session_id: sessionId } = entries[0];
+    let { visualTrainingRunId } = entries[0];
     for (let index = 0; index < entries.length; index += 50) {
       const batch = entries.slice(index, index + 50);
       let result;
       try {
+        if (visualTrainingRunId) {
+          const current = await localStorageArea().get(['webbrainCloudManaged', 'visualTrainingEnabled', 'helpImproveWebBrain']);
+          if (current.webbrainCloudManaged !== true || current.visualTrainingEnabled !== true || current.helpImproveWebBrain !== true) {
+            visualTrainingRunId = undefined;
+          }
+        }
         result = await provider.sendRuntimeEvents(
           sessionId,
           batch.map(({ event_id, event }) => ({ event_id, event })),
+          ...(visualTrainingRunId ? [{ visualTrainingRunId }] : []),
         );
       } catch {
         result = { ok: false, retryable: true };
