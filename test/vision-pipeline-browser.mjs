@@ -503,6 +503,59 @@ test('content-script vision input (Firefox path) marks the element at the point 
 });
 
 for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]]) {
+  test(`${build}: visible toolbar and page actions stay numbered among many links even without a label match`, async () => {
+    const browser = await browserType.launch();
+    try {
+      const page = await browser.newPage({ viewport: { width: 1000, height: 700 } });
+      const { Agent } = await import(`../src/${build}/src/agent/agent.js`);
+      const { visionDomProbeExpression } = await import(`../src/${build}/src/agent/vision-dom-probe.js`);
+      const { candidateToVisionPoint } = await import(`../src/${build}/src/agent/decision-vision.js`);
+      const agent = new Agent({});
+      agent._withIndicatorsHidden = (_tab, fn) => fn();
+      agent._visionPlatformDomProbe = (_tab, request) => page.evaluate(visionDomProbeExpression(request));
+      const frame = { cssWidth: 1000, cssHeight: 700, width: 1500, height: 1050 };
+      const missing = [];
+      const check = async (html, count, labels, tasks = ['go ahead']) => {
+        await page.setContent(`<style>
+          section,nav { display:grid; grid-template-columns:repeat(10, 92px); gap:4px }
+          a,button { height:32px; line-height:30px }
+        </style>${html}`);
+        for (const task of tasks) {
+          const { candidates, meta } = await agent._visionLatestDecisionTargets(1, task);
+          assert.equal(meta.totalVisible, count + labels.length, 'all competing controls must be visible');
+          assert.equal(candidates.length, 24);
+          for (const label of labels) {
+            const target = candidates.find(c => c.label === label);
+            if (!target) {
+              missing.push(`${label} among ${count} controls for "${task}"`);
+              continue;
+            }
+            const point = candidateToVisionPoint(target, frame);
+            assert.equal(await page.evaluate(({ x, y }) => document.elementFromPoint(x / 1.5, y / 1.5).textContent, point), label);
+          }
+        }
+      };
+      const links = n => '<section>' + Array.from({ length: n }, (_, i) => `<a href="#${i}">File ${i}</a>`).join('') + '</section>';
+      for (const count of [32, 100]) {
+        await check(`<main><header role="toolbar"><button>Merge pull request</button></header>${links(count)}</main>`,
+          count, ['Merge pull request'], ['go ahead', 'Bunu birleştir', 'merge this']);
+      }
+      await check(`<main><header><button>Edit</button></header>${links(100)}<footer><button>Save draft</button></footer></main>`,
+        100, ['Edit', 'Save draft']);
+      await check(`<header><button>Export</button></header><main>${links(100)}</main>`, 100, ['Export']);
+      const menu = Array.from({ length: 100 }, (_, i) => `<button>Menu ${i}</button>`).join('');
+      await check(`<div role="banner"><a href="#export" role="button">Export</a>
+        <div role="toolbar"><a href="#branch">New branch</a></div></div><main><section>${menu}</section></main>`,
+        100, ['Export', 'New branch']);
+      await check(`<header><nav>${menu}</nav></header><main><button>Publish changes</button></main>`, 100, ['Publish changes']);
+      await check(`<header role="toolbar"><section>${menu}</section></header><main><button>Publish changes</button></main>`,
+        100, ['Publish changes']);
+      assert.deepEqual(missing, [], 'missing work controls');
+    } finally {
+      await browser.close();
+    }
+  });
+
   test(`${build}: a cluttered review page keeps both the status link and requested control at their true points`, async () => {
     const browser = await browserType.launch();
     try {

@@ -154,7 +154,9 @@ Stage 1 Vision requires an enabled browser decision feature and a provider confi
 
 ### 4.1 Vision Mode
 
-The browser checks visible controls and returns up to 96 candidates to the extension, favoring the working area over global navigation. On crowded screens the extension keeps the first 18 candidates and can use up to six more places for labels that share words with the task. The task stays out of the page probe. Matching words affects only which controls get a number.
+The browser checks visible controls and returns up to 96 candidates to the extension, favoring the working area over global navigation. Headers and footers inside a document section count as part of that section. Before truncating the list, the browser moves up to four uniquely labeled actions from toolbars, headers and footers to the front. This keeps those controls available even when the request uses a different language or refers to an earlier task.
+
+On crowded screens the extension keeps the first 18 candidates and can use up to six more places for labels that share words with the task. The task stays out of the page probe. Matching words affects only which controls get a number.
 
 The extension draws up to 24 numbered controls on a current viewport image offscreen. Stage 1 receives the marked image, candidate descriptions, task and recent attempts. It can select a candidate, scroll, press an allowed key, flag possible completion, or escalate. Each choice identifies the type of control and its region on the screen. Labels stay inside the untrusted page data. A click resolves against the same viewport geometry even when the main model has an active zoom. Confidence checks and the normal tool guards apply before dispatch.
 
