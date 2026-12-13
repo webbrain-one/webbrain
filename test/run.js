@@ -16321,6 +16321,8 @@ test('every setting the Settings page writes is exported or deliberately device-
     losslessTrace: ['chrome', 'firefox'],
     // Accumulated spend; Settings only resets it.
     meteredProviderCostSpentUsd: ['chrome', 'firefox'],
+    // Sharing visual training examples requires explicit consent on each device.
+    visualTrainingEnabled: ['chrome', 'firefox'],
     // The WebBrain Cloud bridge pairing of this browser.
     webbrainCloudBridgeBrowserId: ['chrome', 'firefox'],
     webbrainCloudBridgeClient: ['chrome', 'firefox'],
