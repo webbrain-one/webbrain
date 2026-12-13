@@ -57403,9 +57403,11 @@ test('selection scope lifecycle keeps transcript and model views aligned across 
             if (writes === 1) throw new Error('QUOTA_BYTES quota exceeded');
             Object.assign(session, values);
           },
-          remove: async key => {
-            removed.push(key);
-            delete session[key];
+          remove: async keys => {
+            for (const key of [keys].flat()) {
+              removed.push(key);
+              delete session[key];
+            }
           },
         },
       },
@@ -57505,9 +57507,12 @@ test('selection scope lifecycle keeps transcript and model views aligned across 
       assert.equal(await restarted.restoreSelectionGroundingScope(tabId), true, `${label}: explicit scope restore was not accepted`);
       assert.equal(restarted.selectionGroundingScopes.has(tabId), false, `${label}: explicit restore left the scope active`);
 
+      const resumeKey = 'agentResumePlan:' + tabId;
+      session[resumeKey] = { jobId: 'old-job' };
       restarted.clearConversation(tabId);
       await new Promise(resolve => setTimeout(resolve, 0));
       assert.equal(restarted.conversations.has(tabId), false, `${label}: New conversation left visible messages in memory`);
+      assert.equal(session[resumeKey], undefined, `${label}: New conversation left a reusable action plan behind`);
       assert.equal(restarted.selectionGroundingScopes.has(tabId), false, `${label}: New conversation left the scope in memory`);
       assert.equal(session[storageKey], undefined, `${label}: New conversation left the durable model snapshot behind`);
       assert.equal(removed.includes(storageKey), true, `${label}: New conversation did not remove the durable model snapshot`);

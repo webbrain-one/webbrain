@@ -18912,7 +18912,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         && fnArgs.filter === 'visible' && !fnArgs.ref_id && !fnArgs.tree_revision && !(fnArgs.page > 1)
         && this._effectiveRunMode(tabId, '') === 'ask' && !this._hasPendingSteering(tabId)
         && !this._hasPendingPageFeedback(tabId) && !this._visionRunState?.(tabId)?.active
-        ? this._pageFeedbackRuns.get(tabId) : null;
+        ? this._pageFeedbackRuns?.get(tabId) : null;
       const binding = treeRun?.modelState?.actionBinding;
       const treeKey = binding?.documentToken && binding.snapshotToken ? JSON.stringify(fnArgs) : null;
       const prior = treeRun?.lastCompleteTree;
@@ -51419,7 +51419,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         currentUrl: tab?.url || '',
         currentTitle: tab?.title || '',
       }, creation);
-      await saveResumePlan(chrome, this, tabId, resumeTaskId, tab?.url, result);
+      await saveResumePlan(globalThis.chrome, this, tabId, resumeTaskId, tab?.url, result);
       return this._scheduleCreationResult(result);
     }
     if (name === 'schedule_task') {
