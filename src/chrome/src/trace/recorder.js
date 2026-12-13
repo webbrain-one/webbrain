@@ -12,7 +12,7 @@ import {
   TRACE_REPAIR_STALE_AFTER_MS,
 } from './repair.js';
 import { createTraceStats, addTraceEvent, aggregateTraceRuns } from './stats.js';
-import { projectTraceEventData, projectTraceRun } from './privacy.js';
+import { LOCAL_CLICK_NOTES, clickRole, projectTraceEventData, projectTraceRun } from './privacy.js';
 import { toolOutcome } from './tool-outcome.js';
 import { feedbackRecordingPolicy, feedbackRunsToEvict, FEEDBACK_RUN_BYTES, FEEDBACK_HISTORY_BYTES } from './feedback-policy.js';
 import { normalizeRejectedToolResponse } from '../agent/model-output-diagnostics.js';
@@ -531,6 +531,52 @@ function _putAuxiliaryUsage(db, runId, event) {
   });
 }
 
+// Run-local only. Keep a single previous point/ref in memory, never persist
+// either as a metric. Proximity is a retry proxy, not proof of user intent.
+export function clickMetrics(state, kind, data) {
+  if (kind === 'step_start') {
+    state.hit = null;
+    state.pendingClicks = 0;
+    state.decisionClick = false;
+  }
+  if (kind === 'note' && data?.note === 'decision_click') state.decisionClick = true;
+  if (kind === 'note' && data?.note === 'vision_hit') state.hit = data.extra;
+  if (kind !== 'tool' || !['click', 'click_at'].includes(data?.name)) return null;
+
+  const args = data.args || {};
+  const result = data.result || {};
+  const hit = state.hit;
+  state.hit = null;
+  const code = result.visionCoordinateError;
+  const selected = hit?.selected === true || Object.hasOwn(args, 'mark') || ['invalid_mark', 'stale_mark'].includes(code);
+  const point = Number.isFinite(args.x) && Number.isFinite(args.y);
+  const source = state.decisionClick ? 'decision'
+    : selected ? 'llm_mark' : point || data.name === 'click_at' ? 'llm_coordinates' : 'ax';
+  const last = state.previousClick;
+  const ref = typeof args.ref_id === 'string' ? args.ref_id : '';
+  const same = last && (ref ? ref === last.ref : point && last.x !== null && last.space === args.coordinate_space
+    && Math.hypot(args.x - last.x, args.y - last.y) <= 5);
+  const attempt = same ? last.attempt + 1 : 1;
+  state.previousClick = { ref, x: point ? args.x : null, y: point ? args.y : null, space: args.coordinate_space, attempt };
+  const tag = result.tag || result.target?.tag;
+  const role = clickRole(hit?.role || result.control?.role || result.target?.role || result.resolvedTarget?.role
+    || result.coordinateReconciliation?.semanticTarget?.role || (tag === 'a' ? 'link' : tag));
+  if (result.dispatched === true && !result.noDispatch) {
+    state.pendingClicks = (state.pendingClicks || 0) + 1;
+    state.clickStep = data.step;
+  }
+  const validation = ['invalid_mark', 'stale_mark'].includes(code) ? code : null;
+  const changed = result.pageUrlChanged === true || result.redirectedFromNewTab === true
+    || result.changed === true || (Array.isArray(result.observedEffects) && result.observedEffects.includes('target_state'));
+  return {
+    source, selected, validation, role, attempt,
+    interactive: typeof hit?.interactive === 'boolean' ? hit.interactive : (role !== 'unknown' ? true : null),
+    dispatched: result.noDispatch === true ? false : typeof result.dispatched === 'boolean' ? result.dispatched : null,
+    changed: changed ? true : result.changed === false ? false : null,
+    grounding: validation ? 'verified_rejection' : hit?.outsideMenu && result.dispatched === true ? 'suspected_miss' : 'unknown',
+  };
+}
+
 async function _appendEventNow(runId, kind, data) {
   if (!(await tracingEnabledForRun(runId))) return;
   try {
@@ -547,7 +593,21 @@ async function _appendEventNow(runId, kind, data) {
       }
     }
     let resolvedData = typeof data === 'function' ? data(state) : data;
+    if (state?.feedbackOnly && kind === 'note' && LOCAL_CLICK_NOTES.has(resolvedData?.note)) return null;
+    const click = state && !state.feedbackOnly ? clickMetrics(state, kind, resolvedData) : null;
     resolvedData = projectTraceEventData(kind, resolvedData, { includeContent: state?.lossless === true });
+    if (click) resolvedData.click = click;
+    // One settled screen can cover several actions. Never attribute a
+    // frame delta to a particular click or turn it into a success verdict.
+    if (state?.pendingClicks && kind === 'note' && ['vision_frame', 'vision_frame_error'].includes(resolvedData.note)
+        && resolvedData.extra?.kind !== 'zoom') {
+      const frame = resolvedData.extra || {};
+      const observation = frame.reason === 'page changed' ? 'navigation'
+        : frame.kind === 'none' || frame.unchanged === true ? 'no_visible_change'
+        : frame.kind === 'patch' || frame.reason === 'large change' ? 'visible_change' : 'unknown';
+      resolvedData.afterClicks = { step: state.clickStep, count: state.pendingClicks, observation };
+      state.pendingClicks = 0;
+    }
     let losslessBytes = 0;
     let losslessBudgetOmitted = false;
     if (state?.lossless === true && (kind === 'llm_request' || kind === 'tool')) {
