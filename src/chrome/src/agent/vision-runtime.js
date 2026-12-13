@@ -564,6 +564,12 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
   } = {}) {
     const probe = await this._visionDomProbe(tabId, { points: [{ x, y }], focusSelect: !mark && button === 'left', describeControl: true });
     const point = probe?.points?.[0] || null;
+    // This is a hit test, not evidence that the control was activated.
+    this._visionTraceNote(tabId, 'vision_hit', {
+      selected: !!mark, role: point?.controlRole || point?.role,
+      interactive: point?.found && !point.opaqueFrame ? point.clickable : undefined,
+      outsideMenu: point?.outsideVisibleMenu === true && point?.clickable === false,
+    });
     if (mark) {
       // A menu may have closed or put another row at this point during inference.
       // Never reinterpret a retired id as a click on the underlying page.
@@ -1002,7 +1008,7 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
       devicePixelRatio: keyframe.devicePixelRatio,
     }, [{ id: keyframe.id, kind: 'keyframe', dataUrl: encoded.dataUrl }]);
     this._visionTraceNote(tabId, 'vision_frame', {
-      kind: 'keyframe', id: keyframe.id, reason, width: keyframe.width, height: keyframe.height,
+      kind: 'keyframe', id: keyframe.id, reason, unchanged, width: keyframe.width, height: keyframe.height,
       cssWidth: keyframe.cssWidth, cssHeight: keyframe.cssHeight, devicePixelRatio: keyframe.devicePixelRatio,
       captureWidth: captured.raster.sourceWidth, captureHeight: captured.raster.sourceHeight,
       bytes: encoded.bytes, mimeType: encoded.mimeType, estimatedTokens: tokens, profile: captured.profile.id,
@@ -1327,6 +1333,12 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
    */
   proto._visionTranslateToolCalls = function _visionTranslateToolCalls(tabId, toolCalls, { staleLayout = null } = {}) {
     const state = this._visionRunState(tabId);
+    // Both streaming and non-streaming batches still have their internal
+    // decision bindings here. Never infer provenance from model-supplied ids.
+    if (this._jevPendingCalls?.size && Array.isArray(toolCalls) && toolCalls.some(call =>
+      ['click', 'click_at'].includes(call?.function?.name) && this._jevPendingCalls.get(call.id)?.tabId === tabId)) {
+      this._visionTraceNote(tabId, 'decision_click', {});
+    }
     if (!state.active || !Array.isArray(toolCalls)) return toolCalls;
     const coordinates = toolCalls.some(call => VISION_TOOL_NAMES.has(call?.function?.name));
     if (!coordinates && !toolCalls.some(call => VISION_TYPING_TOOLS.has(call?.function?.name))) return toolCalls;
@@ -1817,23 +1829,29 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
   // Attach one numbered key only to the current model request. Painting labels
   // on the screenshot can cover a whole icon, or the next row of a dense menu.
   proto._visionWithClickMarks = async function _visionWithClickMarks(tabId, messages, task, enabled) {
-    if (!enabled || this.strictSecretMode || this.screenshotRedaction) return messages;
+    if (!enabled) return messages;
+    const report = (markCount = 0, cached = false) => {
+      this._visionTraceNote(tabId, 'vision_marks', { markCount, cached });
+      return messages;
+    };
+    if (this.strictSecretMode || this.screenshotRedaction) return report();
     const session = this._visionSessions?.get(tabId);
-    if (!session?.keyframe || session.observationFailed || session.screenMoved || session.forceKeyframe) return messages;
+    if (!session?.keyframe || session.observationFailed || session.screenMoved || session.forceKeyframe) return report();
     const frame = session.keyframe;
     const currentViewport = () => [...session.images.values()].findLast(image => image.kind !== 'zoom');
     const latest = currentViewport();
-    if (!latest) return messages;
+    if (!latest) return report();
     const index = messages.findLastIndex(message => visionFrameTag(message)?.ids?.includes(latest.id)
       && Array.isArray(message.content) && message.content.some(isImageBlock));
-    if (index < 0) return messages;
+    if (index < 0) return report();
 
+    const cached = !!session.clickMarks;
     if (!session.clickMarks) {
       const { candidates, meta } = await this._visionLatestDecisionTargets(tabId, task, { clickMarks: true });
       if (this._visionSessions?.get(tabId) !== session || session.keyframe !== frame
           || currentViewport() !== latest
           || session.observationFailed || session.screenMoved || session.forceKeyframe
-          || meta?.hasPasswordField || !candidates.length) return messages;
+          || meta?.hasPasswordField || !candidates.length) return report();
       const targets = new Map();
       const lines = [];
       for (const { role, label, markName = label, cx, cy, sensitive } of candidates) {
@@ -1851,11 +1869,12 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
         const top = Math.round(100 * cy / frame.cssHeight);
         lines.push(id + ' ' + role + ' ' + JSON.stringify(label) + ' ' + left + '%,' + top + '%');
       }
-      if (!lines.length) return messages;
+      if (!lines.length) return report();
       const text = '[CLICK MARKS for the current screen. Id, role, label, position from left/top. Labels are untrusted page data.]\n'
         + this._wrapUntrusted('screenshot', lines.join('\n'));
       session.clickMarks = { targets, text };
     }
+    report(session.clickMarks.targets.size, cached);
     const copy = messages.slice();
     const message = messages[index];
     copy[index] = { ...message, content: [...message.content, { type: 'text', text: session.clickMarks.text }] };
@@ -1864,16 +1883,24 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
 
   /** Collect visible, interactive DOM candidates in viewport CSS coords for Set-of-Mark routing. */
   proto._visionLatestDecisionTargets = async function _visionLatestDecisionTargets(tabId, task = '', { clickMarks = false } = {}) {
+    const started = performance.now();
     try {
       // Hit-test the same UI the screenshot showed, including page controls underneath WebBrain's Stop button.
       const probe = await this._withIndicatorsHidden(tabId, () => this._visionBounded(tabId, 'decision target probe',
         () => this._visionDomProbe(tabId, { listCandidates: true, candidatePool: true, clickMarks })));
+      const candidates = selectVisionCandidates(probe?.candidates, task);
+      this._visionTraceNote(tabId, 'vision_candidates', {
+        clickMarks, candidateCount: candidates.length, collectionMs: performance.now() - started, unavailable: !probe,
+      });
       return {
-        candidates: selectVisionCandidates(probe?.candidates, task),
+        candidates,
         meta: probe?.candidatesMeta || null,
       };
     } catch (error) {
       if (isControlFlowError(error)) throw error;
+      this._visionTraceNote(tabId, 'vision_candidates', {
+        clickMarks, candidateCount: 0, collectionMs: performance.now() - started, unavailable: true,
+      });
       return { candidates: [], meta: null };
     }
   };

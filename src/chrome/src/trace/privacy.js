@@ -214,6 +214,15 @@ function projectClickAxTiming(data) {
 // traces keep their codes from closed lists and their bounded numbers, never
 // an error text, a region or a page size string: a capture failure must read
 // as one, not as the generic note stage 'model'.
+export const LOCAL_CLICK_NOTES = new Set(['decision_click', 'vision_hit', 'vision_marks', 'vision_candidates']);
+
+const CLICK_ROLES = new Set(['button', 'link', 'menuitem', 'option', 'tab', 'checkbox', 'radio',
+  'switch', 'textbox', 'combobox', 'listbox', 'slider', 'searchbox', 'spinbutton', 'menuitemcheckbox', 'menuitemradio']);
+
+export function clickRole(role) {
+  return CLICK_ROLES.has(role) ? role : 'unknown';
+}
+
 const VISION_NOTES = new Set([
   'vision_frame', 'vision_frame_error', 'vision_tool_error', 'vision_upload_handoff',
   'vision_redaction_skipped', 'vision_capture_retry', 'vision_layout_changed',
@@ -253,6 +262,7 @@ function projectVisionNote(data) {
     const ids = source.ids.filter(id => typeof id === 'string' && VISION_IMAGE_ID.test(id)).slice(0, 16);
     if (ids.length) extra.ids = ids;
   }
+  if (typeof source.unchanged === 'boolean') extra.unchanged = source.unchanged;
   if (typeof source.dispatched === 'boolean') extra.dispatched = source.dispatched;
   if (typeof source.profile === 'string' && /^[a-z0-9_-]{1,32}$/i.test(source.profile)) extra.profile = source.profile;
   return {
@@ -343,6 +353,19 @@ export function projectTraceEventData(kind, data, { includeContent = false } = {
     data = { ...data, rejectedToolResponse: normalizeRejectedToolResponse(data.rejectedToolResponse) };
   }
   // Auxiliary decisions never retain evidence, even in the opt-in content tier.
+  // Apply the same closed vocabulary even in a lossless run.
+  if (kind === 'note' && LOCAL_CLICK_NOTES.has(data?.note)) {
+    const extra = {};
+    const source = data.extra || {};
+    for (const key of ['cached', 'clickMarks', 'unavailable', 'selected', 'interactive', 'outsideMenu']) {
+      if (typeof source[key] === 'boolean') extra[key] = source[key];
+    }
+    for (const key of ['markCount', 'candidateCount', 'collectionMs']) {
+      if (Number.isFinite(source[key]) && source[key] >= 0) extra[key] = Math.round(source[key] * 100) / 100;
+    }
+    if (data.note === 'vision_hit') extra.role = clickRole(source.role);
+    return { step: Number.isInteger(data.step) ? data.step : null, note: data.note, extra };
+  }
   if (kind === 'note' && data?.note === 'system_one') {
     const extra = {};
     for (const key of ['decision', 'reason', 'model', 'phase', 'engine', 'modality', 'outcome', 'stage2', 'protocol', 'errorCode']) {
