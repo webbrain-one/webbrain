@@ -46,6 +46,7 @@ import { SOCIAL_PLATFORMS, socialPublicationApiPlatform, normalizePublicationCon
 import { mastodonPublicationIntentMessages, normalizeMastodonPublicationIntent, captureNativeMastodonPublication, mastodonPublicationBinding, mastodonPublicationReceipt, mastodonPublicationNavigation } from './mastodon-publication.js';
 import { AGENT_TOOLS, AGENT_TOOL_NAMES, RESERVED_AGENT_TOOL_NAMES, RETIRED_AGENT_TOOL_NAMES, getToolsForMode, SYSTEM_PROMPT_BATCHING, SYSTEM_PROMPT_ASK, SYSTEM_PROMPT_ACT, SYSTEM_PROMPT_ACT_COMPACT, SYSTEM_PROMPT_ACT_MID, SYSTEM_PROMPT_LEAN_NOTE, SYSTEM_PROMPT_GENERATIVE_MEDIA, SYSTEM_PROMPT_DEV_APPENDIX, getVisionActPrompt } from './tools.js';
 import { installVisionRuntime } from './vision-runtime.js';
+import { beginVisualRun, bindVisualClick, managedVisualRunId, modelVisualFrame, noteVisualDispatch, rememberVisualDecision, visualDecision } from './visual-training.js';
 import { VISION_CAPTCHA_MANUAL_NOTE, VISION_CAPTCHA_UNAPPLIED_NOTE, VISION_NATIVE_TOOLS, visionCaptchaSolverNote, visionFilePickerBlockedResult, visionSiteNotesPreface, visionUniversalPreamble } from './vision-tools.js';
 import { visionDomProbeExpression } from './vision-dom-probe.js';
 import { normalizeVisionModeSetting } from './vision-mode.js';
@@ -9225,6 +9226,7 @@ export class Agent extends LoopDetector {
     return {
       ...options,
       webbrainSessionId: String(effectiveConversationId),
+      ...managedVisualRunId(this, tabId, provider),
       webbrainGenerationName: String(generationName || 'main'),
       webbrainRuntimeConfig: this._runtimeTraceConfig(provider, { tabId }),
     };
@@ -11111,7 +11113,8 @@ export class Agent extends LoopDetector {
         ...(decision.meta?.actionConfidence != null ? { actionConfidence: decision.meta.actionConfidence } : {}),
         ...(decision.meta?.candidateConfidence != null ? { candidateConfidence: decision.meta.candidateConfidence } : {}),
       }, context);
-      return this._jevResultForCall(tabId, session, decision.calls[0]);
+      return rememberVisualDecision(this._jevResultForCall(tabId, session, decision.calls[0]),
+        settings.decisionConfig.provider, frame, chosenCand);
     } catch (error) {
       const costLimit = this._isCostAllowanceError(error);
       // A stopped run or exhausted Compass allowance must not schedule
@@ -13646,6 +13649,11 @@ export class Agent extends LoopDetector {
     'compare-price': new Set(['get_accessibility_tree']),
     'find-coupons': new Set(['get_accessibility_tree']),
     'summarize-google-drive-view': new Set(['get_accessibility_tree']),
+    // On PDF tabs read_page redirects to read_pdf, so one first-tool covers
+    // both paper pages and open PDF documents.
+    'summarize-paper': new Set(['read_page']),
+    'paper-authors': new Set(['read_page']),
+    'summarize-pdf': new Set(['read_page']),
   });
   // Tools that return page or document content. Deliberately excludes
   // screenshot, scroll, waits, and window probes: they observe that something
@@ -15936,7 +15944,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     return { settled: false, navigationObserved };
   }
 
-  async _executeToolBatch(tabId, toolCalls, messages, onUpdate, provider, partialAssistantText = null, allowedToolNames = AGENT_TOOL_NAMES, step = null, runOptions = {}, toolSchemas = null) {
+  async _executeToolBatch(tabId, toolCalls, messages, onUpdate, provider, partialAssistantText = null, allowedToolNames = AGENT_TOOL_NAMES, step = null, runOptions = {}, toolSchemas = null, visualSource = null) {
     const messageStart = messages.length;
     const respondingAssistant = messages.findLast(message => message.role === 'assistant'
       && message.tool_calls?.length === toolCalls.length
@@ -15985,6 +15993,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // window was resized or zoomed since are refused first.
     const staleLayout = await this._visionStaleLayoutRefusal(tabId, toolCalls);
     toolCalls = this._visionTranslateToolCalls(tabId, toolCalls, { staleLayout });
+    if (!parentCalls.length && originalCalls.length === 1) bindVisualClick(this, tabId, visualSource, toolCalls, step);
     const originalUpdate = onUpdate;
     const cancellationState = { active: null };
     // Begin wrapper rows at their execution position, including rejected batches.
@@ -18612,6 +18621,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       attemptRecordNotSaved = pipelineResult.attemptRecordNotSaved === true;
       if (pipelineResult.timedOut !== true) toolbarPreflight = pipelineResult.toolbarPreflight;
       rawToolResult = pipelineResult.rawToolResult;
+      noteVisualDispatch(toolCalls, rawToolResult, pipelineResult.toolResult);
       toolResult = pipelineResult.toolResult;
       if (predispatchConsequential()) {
         predispatch.emit(step, { tool: fnName, outcome: steeringBeforeDispatch || attemptRecordNotSaved
@@ -19969,7 +19979,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
    * the whole content area, classic scrollbars included, while the probe's
    * visual viewport excludes them, and points would drift by the scrollbar.
    */
-  async _visionPlatformCapture(tabId, { probe, cssRegion = null, outWidth, outHeight, hold = null }) {
+  async _visionPlatformCapture(tabId, { probe, cssRegion = null, outWidth, outHeight, hold = null, withScan = null }) {
     const region = cssRegion || { x: 0, y: 0, width: probe.cssWidth, height: probe.cssHeight };
     const scale = Math.max(0.05, Math.min(4, Number(outWidth) / Math.max(1, region.width)));
     const options = {
@@ -19983,7 +19993,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         height: Math.max(1, region.height),
       },
     };
-    return this._withIndicatorsHidden(tabId, () => captureTabImage(browser.tabs, tabId, options), { hold });
+    return this._withIndicatorsHidden(tabId, () => captureTabImage(browser.tabs, tabId, options), { hold, withScan });
   }
 
   /**
@@ -21101,7 +21111,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
    * The hide is bounded by the capture deadline and run abort signal so an
    * unresponsive renderer or stop request cannot leave the run hung.
    */
-  async _withIndicatorsHidden(tabId, fn, { hold = null } = {}) {
+  async _withIndicatorsHidden(tabId, fn, { hold = null, withScan = null } = {}) {
     let hidden = false;
     try {
       try {
@@ -21122,7 +21132,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         }
         /* content script absent — capture without hiding */
       }
-      return await fn();
+      return await (withScan ? withScan(fn) : fn());
     } finally {
       if (hidden && (!hold || hold.ended)) this._showIndicatorsAfterToolUse(tabId);
     }
@@ -26554,7 +26564,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
             browserTarget: 'firefox',
             extensionVersion,
           });
-          if (item) await enqueueCloudRuntimeEvent(sessionId, item);
+          if (item) await enqueueCloudRuntimeEvent(sessionId, item, managedVisualRunId(this, tabId, provider));
         }
         // The durable write above is awaited; network delivery is deliberately
         // detached from UI completion and retried by the next Compass run.
@@ -52565,6 +52575,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       if ((mode === 'act' || mode === 'dev') && !this._isStandaloneChatRun(runOptions)) await firefoxBidi.startRun(tabId, this._runAbortSignal(tabId));
       messageProcessingStarted = true;
       this._beginVisionRun(tabId);
+      beginVisualRun(this, tabId, runOptions, userMessage, attachments);
       const result = await this._processMessageInner(tabId, userMessage, onUpdate, mode, attachments, runOptions);
       void this._maybeEmitAskModeHandoff(tabId, this._effectiveRunMode(tabId, mode), userMessage, result, onUpdate, runOptions);
       return result;
@@ -53574,6 +53585,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
 
       await this._capturePageFeedbackModelState(tabId, messages);
       let result = await this._maybeJevFastTurn(tabId, userMessage, messages, mode, allowedToolNames, provider, costState, runOptions, completionRecoveryPolicy);
+      let visualSource = visualDecision(result);
       const stage2Esc = this._consumeStage2Escalation(tabId);
       const stage2Plan = !result
         ? this._stage2EscalationGuidance(tabId, stage2Esc, tools, messages, !completionRecoveryPolicy && !calculationToolPolicy && !completionToolChoice)
@@ -53621,6 +53633,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
             else await writeRequestTrace();
           } catch {}
         }
+        visualSource = modelVisualFrame(this, tabId, prunedMessages);
         result = await chatMainTurn(prunedMessages, chatOpts, { tabId, generationName: 'main' });
         if (result?.usage?.prompt_tokens) {
           this._lastInputTokens.set(tabId, result.usage.prompt_tokens);
@@ -53683,6 +53696,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
               };
             const prunedMessages = this._pruneOldImages(modelMessagesForRun(), provider);
             this._logDebug({ type: 'llm_request_retry', step: steps, provider: provider.constructor.name, messages: prunedMessages, options: chatOpts });
+            visualSource = modelVisualFrame(this, tabId, prunedMessages);
             result = await chatMainTurn(prunedMessages, chatOpts, { tabId, generationName: 'main' });
             this._logDebug({ type: 'llm_response_retry', step: steps, content: result.content, toolCalls: result.toolCalls });
             if (runId) trace.recordStepEnd(runId, steps, this._traceStepEndForResult(result, { retried: true }));
@@ -53985,7 +53999,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         }, result.responseItems, result.reasoningContent, provider));
 
         const batchResult = await this._executeToolBatch(
-          tabId, result.toolCalls, messages, onUpdate, provider, assistantToolContent, allowedToolNames, steps, runOptions, toolSchemas
+          tabId, result.toolCalls, messages, onUpdate, provider, assistantToolContent, allowedToolNames, steps, runOptions, toolSchemas, visualSource
         );
         // An executed done (success, partial or failed) is terminal: page
         // activity, including the user's own clicks, cannot reopen it. Only an
@@ -54550,6 +54564,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       } else this._botMemorySessions.delete(tabId);
       if ((mode === 'act' || mode === 'dev') && !this._isStandaloneChatRun(runOptions)) await firefoxBidi.startRun(tabId, this._runAbortSignal(tabId));
       this._beginVisionRun(tabId);
+      beginVisualRun(this, tabId, runOptions, userMessage, runOptions.attachments);
       const result = await this._processMessageStreamInner(tabId, userMessage, onUpdate, mode, runOptions);
       void this._maybeEmitAskModeHandoff(tabId, mode, userMessage, result, onUpdate, runOptions);
       return result;
@@ -55089,6 +55104,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           tools, !fastResult && !pendingVisionFallbackMessages && !tokenLimitTrial
             && visionPromptNow && mode === 'act' && steps > 1 && tier === 'full' && supportsCompactVisionRequest(provider)
             && provider.supportsTools && !this.strictSecretMode && !completionRecoveryPolicy && !calculationToolPolicy && !completionToolChoice);
+        const visualSource = fastResult ? visualDecision(fastResult) : modelVisualFrame(this, tabId, prunedMessages);
         const streamOpts = this._cloudGenerationOptions(provider, {
           signal: this._runAbortSignal(tabId),
           tools: (provider.supportsTools || provider.requiresPromptedTools) && tools.length > 0 ? requestTools : undefined,
@@ -55322,7 +55338,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
             tool_calls: toolCalls,
           }, responseItems, reasoningContent, provider));
           const batchResult = await this._executeToolBatch(
-            tabId, toolCalls, messages, onUpdate, provider, fullText, allowedToolNames, steps, runOptions, toolSchemas
+            tabId, toolCalls, messages, onUpdate, provider, fullText, allowedToolNames, steps, runOptions, toolSchemas, visualSource
           );
           // An executed done (success, partial or failed) is terminal: page
           // activity, including the user's own clicks, cannot reopen it. Only

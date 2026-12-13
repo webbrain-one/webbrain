@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- Suggested actions now recognize **scientific papers**: on arXiv (abstract, PDF and HTML pages, including papers opened in WebBrain's own PDF viewer), bioRxiv/medRxiv, PubMed, Europe PMC, Semantic Scholar, OpenReview, ResearchGate, DOIs and major publisher sites (Nature, Science, ScienceDirect, Springer, PLOS, MDPI, ACM, IEEE, Cell, Lancet, NEJM, BMJ, Wiley, Taylor & Francis, SAGE, OUP, Cambridge, Hindawi, Copernicus), the side panel offers **Summarize this paper**, **Research the authors**, **Get citation & BibTeX**, **Find related & citing papers** and **Find code & datasets**. The author action reads the author list from the page or PDF, then pulls h-index, citation counts, ORCID and affiliations from the public OpenAlex author API first and Semantic Scholar second — Semantic Scholar's free pool is often rate-limited (HTTP 429), so it keeps the OpenAlex result and moves on instead of retrying and stalling — and it searches each author's public social and profile pages (Google Scholar, X/Twitter, LinkedIn, homepage, ORCID) and lists the links it actually finds, with clearly-labeled name-match uncertainty. Google Scholar profile pages get **Summarize this researcher**, Scholar result pages get **Rank these search results**, and any other open PDF gets **Summarize this PDF**. PDF tabs answer no page scraping — Chrome shows them in WebBrain's viewer and Firefox's pdf.js blocks content scripts — so the panel now falls back to the tab URL and title for document tabs, and the paper actions read them through `read_pdf`; a PDF served through WebBrain's viewer without a `.pdf` filename is still recognized as a PDF, and document tabs get a fifth pill slot so all five paper actions are reachable. Issue #335. Chrome and Firefox.
+
 ## [50.7.1] - 2026-12-14
 
 ### Changed

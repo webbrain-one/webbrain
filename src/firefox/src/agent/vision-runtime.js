@@ -15,6 +15,7 @@
 //      older images become short placeholders (_visionPruneImages).
 
 import { redactSystemOneText } from './systemone-evidence.js';
+import { finishVisualClick, inspectVisualFrame, registerVisualFrame } from './visual-training.js';
 import { resolveVisionMode, normalizeVisionModeSetting } from './vision-mode.js';
 import { VisionSession, VISION_MAX_LIVE_ZOOMS } from './vision-session.js';
 import { diffFrames, planFrameUpdate, pointTouchesChangedCells } from './vision-diff.js';
@@ -723,7 +724,15 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
     if (!probe || !(probe.cssWidth > 0) || !(probe.cssHeight > 0)) throw new Error('The page viewport could not be measured.');
     const profile = VISION_PROFILES[state.profileId] || VISION_PROFILES.default;
     const size = planVisionImageSize({ cssWidth: probe.cssWidth, cssHeight: probe.cssHeight, profile, quality: state.quality });
-    let dataUrl = await this._visionBounded(tabId, 'screenshot', () => this._visionPlatformCapture(tabId, { probe, outWidth: size.width, outHeight: size.height, hold }));
+    // Inspect only while the extension cursor and decorative canvases are hidden.
+    let firstScan, lastScan;
+    const withScan = this.visualTrainingEnabled === true ? async capture => {
+      firstScan = await inspectVisualFrame(this, tabId, probe);
+      const shot = await capture();
+      lastScan = firstScan && await inspectVisualFrame(this, tabId, probe);
+      return shot;
+    } : null;
+    let dataUrl = await this._visionBounded(tabId, 'screenshot', () => this._visionPlatformCapture(tabId, { probe, outWidth: size.width, outHeight: size.height, hold, withScan }));
     if (!dataUrl) throw new Error('The browser returned no screenshot.');
     let redaction = null;
     if (this.screenshotRedaction && typeof this._redactScreenshotDataUrl === 'function') {
@@ -752,6 +761,7 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
     const raster = await this._visionRasterize(dataUrl, size.width, size.height);
     assertCurrentCapture(this, tabId, session, captureGeneration);
     if (probe.url) (this._lastTabUrls ??= new Map()).set(tabId, String(probe.url));
+    registerVisualFrame(raster.canvas, firstScan, lastScan, redaction);
     return { raster, probe, size, profile, redaction, captureGeneration };
   };
 
@@ -1196,7 +1206,9 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
         let frame = await this._visionCaptureSettled(tabId, state);
         if ((await rerouteLateTab())?.redirected) frame = await this._visionCaptureSettled(tabId, state);
         stage = 'encode';
-        return this._visionObserveFrame(tabId, messages, onUpdate, { state, session, frame, lookedOnly });
+        const observed = await this._visionObserveFrame(tabId, messages, onUpdate, { state, session, frame, lookedOnly });
+        finishVisualClick(this, tabId, toolCalls, frame.raster.canvas);
+        return observed;
       });
     } catch (error) {
       if (isControlFlowError(error)) throw error;

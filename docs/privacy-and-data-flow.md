@@ -247,11 +247,57 @@ on by default. When it is on, WebBrain may retain eligible Compass prompts, mode
 responses, relevant page text, tool calls, browser-agent actions, feedback, and
 task outcome information for evaluation, development, improvement, fine-tuning,
 training, safety, and browser-automation research. Screenshots and uploaded
-images may be processed to answer the request, but image bytes, base64 media,
-and image URLs are excluded from WebBrain's improvement database. The extension
+images may be processed to answer the request. Ordinary Compass improvement
+records exclude image bytes, base64 media and image URLs. For eligible clicks,
+the same Help Improve setting also covers masked images as described below. The extension
 sends the current preference, stable conversation id, and an allowlisted
 generation label with every WebBrain Compass model request. It never attaches
 those collection fields to local or bring-your-own providers.
+
+#### Masked screenshots for training
+
+On eligible Chrome and Firefox profiles, **Help Improve WebBrain** also
+covers masked screenshots taken before and after selected Compass clicks.
+The extension reads the existing preference without changing it on upgrade.
+Only profiles provisioned for visual collection can submit examples.
+Masking can miss personal details.
+
+Only eligible Compass Act runs in Vision mode can contribute. WebBrain reuses
+the viewport that informed one model click and its settled follow-up screen.
+The feature takes no extra screenshots and does not record ordinary browsing.
+It skips mixed batches, other providers, ambiguous or stale targets, user
+intervention, private tabs, sensitive tasks and pages, and local Strict Secret
+Mode. Managed browsers need separate platform authorization and a per-run ID.
+Their existing Strict Secret Mode stays enabled. Private results, task memory
+and saved workflow runs are excluded.
+
+Two isolated checks around each capture must agree on the document, viewport,
+controls and masks. Visible text, images and form field contents are covered
+on a copy. Inaccessible frames, unsupported surfaces, scan errors and unsupported
+image encoders drop the sample. The original image stays on the normal vision
+path. The training request contains two masked WebP files, an opaque run and
+action ID, step number, a broad intent category, control roles and normalized
+bounds, proposed and executed targets and the observed outcome. Labels, URLs,
+typed values, prompts and raw tool results are excluded from this request.
+A dispatch alone has unknown outcome. Confirmed navigation tied to the click
+or a matching control state transition can establish click success. This does
+not verify task completion.
+
+The extension sends to `/v1/improvement/visual-actions` on the official Compass
+API or the managed WebBrain platform, with the existing conversation and
+device identifiers. It checks consent again before upload. Only masked copies
+enter the in-memory queue, limited to two waiting and one active. There is no
+image retry or persistent training outbox. Managed chat and terminal requests
+can carry the platform-issued run ID to distinguish authorized runs.
+
+Turning off Help Improve stops new sharing, drops pending samples and tries
+to abort an active transfer. The extension also requests revocation for up to
+16 recently submitted sessions remembered by the current background worker.
+Restarting the worker clears this list. Network failures, closed managed
+browsers and older sessions can prevent revocation. The switch cannot guarantee
+deletion of previously submitted samples.
+
+#### Compass terminal outcomes and preferences
 
 For WebBrain Compass only, an enabled Help Improve preference also allows the
 extension to retain one bounded terminal tool call/result and the final run

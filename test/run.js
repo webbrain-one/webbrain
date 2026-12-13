@@ -1232,10 +1232,20 @@ const { AwsBedrockProvider: AwsBedrockProviderCh } = await import(
 const { AwsBedrockProvider: AwsBedrockProviderFx } = await import(
   'file://' + path.join(ROOT, 'src/firefox/src/providers/aws-bedrock.js').replace(/\\/g, '/')
 );
-const { buildRecommendedActions: buildRecommendedActionsCh, shouldShowRecommendedActions: shouldShowRecommendedActionsCh } = await import(
+const {
+  buildRecommendedActions: buildRecommendedActionsCh,
+  isDocumentTabUrl: isDocumentTabUrlCh,
+  isPdfDocumentUrl: isPdfDocumentUrlCh,
+  shouldShowRecommendedActions: shouldShowRecommendedActionsCh,
+} = await import(
   'file://' + path.join(ROOT, 'src/chrome/src/ui/recommended-actions.js').replace(/\\/g, '/')
 );
-const { buildRecommendedActions: buildRecommendedActionsFx, shouldShowRecommendedActions: shouldShowRecommendedActionsFx } = await import(
+const {
+  buildRecommendedActions: buildRecommendedActionsFx,
+  isDocumentTabUrl: isDocumentTabUrlFx,
+  isPdfDocumentUrl: isPdfDocumentUrlFx,
+  shouldShowRecommendedActions: shouldShowRecommendedActionsFx,
+} = await import(
   'file://' + path.join(ROOT, 'src/firefox/src/ui/recommended-actions.js').replace(/\\/g, '/')
 );
 const { t: translateRecommendedActionCh } = await import(
@@ -25619,7 +25629,8 @@ test('WebBrain promotion chooses a fresh 50/50 variant per display with motion-s
       /function animateWebbrainPromotionOnce\(\) \{[\s\S]*?webbrainPromotionHasAnimated \|\| recommendedActionsCollapsed[\s\S]*?recommended-action-chip-promotion-enter[\s\S]*?webbrainPromotionHasAnimated = true;[\s\S]*?\}/,
       `${label}: glow should run once and wait until the action list is expanded`,
     );
-    assert.match(panel, /buildRecommendedActions\(pageInfo, \{ max: 4, webbrainPromotionVariant \}\)/, `${label}: rendering should use the per-display choice`);
+    assert.match(panel, /const maxActions = isDocumentTabUrl\(sourceUrl\) \? 5 : 4;/, `${label}: document tabs should get the fifth pill slot`);
+    assert.match(panel, /buildRecommendedActions\(pageInfo, \{ max: maxActions, webbrainPromotionVariant \}\)/, `${label}: rendering should use the per-display choice`);
 
     assert.match(css, /\.recommended-action-chip-promotion \{[\s\S]*?--promotion-action-accent[\s\S]*?background:/, `${label}: both variants should use the dedicated restrained contrast treatment`);
     assert.match(css, /@keyframes recommended-promotion-action-glow \{/, `${label}: promotion should define its brief glow`);
@@ -26024,6 +26035,24 @@ test('read-only recommendations carry immediate first-tool run options', () => {
       'get_accessibility_tree',
       { filter: 'visible', maxDepth: 10 },
     ],
+    [
+      { url: 'https://arxiv.org/abs/2501.12345', title: '[2501.12345] Example paper' },
+      'summarize-paper',
+      'read_page',
+      { includeChrome: false },
+    ],
+    [
+      { url: 'https://arxiv.org/abs/2501.12345', title: '[2501.12345] Example paper' },
+      'paper-authors',
+      'read_page',
+      { includeChrome: false },
+    ],
+    [
+      { url: 'https://example.com/annual-report.pdf', title: 'Annual report' },
+      'summarize-pdf',
+      'read_page',
+      { includeChrome: false },
+    ],
   ];
 
   for (const buildRecommendedActions of [buildRecommendedActionsCh, buildRecommendedActionsFx]) {
@@ -26141,6 +26170,107 @@ test('X and LinkedIn profile pages get a person research suggestion', () => {
     }
     assert.equal(buildRecommendedActions({ url: 'https://x.com/messages/123', title: 'Messages' }).some((a) => a.id === 'research-person'), false);
   }
+});
+
+test('scientific paper pages get paper, author, citation and related-work suggestions', () => {
+  const paperPages = [
+    { url: 'https://arxiv.org/abs/2501.12345', title: '[2501.12345] Example paper' },
+    { url: 'https://arxiv.org/pdf/2501.12345v2', title: 'Example paper' },
+    { url: 'https://arxiv.org/html/2501.12345v2', title: 'Example paper' },
+    { url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Farxiv.org%2Fpdf%2F2501.12345', title: 'Example paper' },
+    { url: 'https://www.biorxiv.org/content/10.1101/2024.01.01.123456v1', title: 'A preprint' },
+    { url: 'https://pubmed.ncbi.nlm.nih.gov/12345678/', title: 'PubMed abstract' },
+    { url: 'https://www.nature.com/articles/s41586-023-06132-1', title: 'Nature article' },
+    { url: 'https://openreview.net/forum?id=abc123XYZ', title: 'OpenReview paper' },
+    { url: 'https://dl.acm.org/doi/10.1145/3576917', title: 'ACM article' },
+    { url: 'https://ieeexplore.ieee.org/document/9876543', title: 'IEEE paper' },
+    { url: 'https://ieeexplore.ieee.org/abstract/document/9876543', title: 'IEEE paper' },
+    { url: 'https://www.mdpi.com/1424-8220/21/2/432', title: 'MDPI paper' },
+    { url: 'https://www.bmj.com/content/381/bmj.e071234', title: 'BMJ paper' },
+  ];
+  for (const [label, build, isDocumentTabUrl, isPdfDocumentUrl] of [
+    ['chrome', buildRecommendedActionsCh, isDocumentTabUrlCh, isPdfDocumentUrlCh],
+    ['firefox', buildRecommendedActionsFx, isDocumentTabUrlFx, isPdfDocumentUrlFx],
+  ]) {
+    for (const pageInfo of paperPages) {
+      const actions = build(pageInfo);
+      const ids = actions.map((a) => a.id);
+      assert.ok(ids.includes('summarize-paper'), `${label}: no paper summary for ${pageInfo.url}`);
+      assert.ok(ids.includes('paper-authors'), `${label}: no author research for ${pageInfo.url}`);
+      const authors = actions.find((a) => a.id === 'paper-authors');
+      assert.equal(authors.label, 'Research the authors', `${label}: wrong author action label for ${pageInfo.url}`);
+      assert.equal(authors.mode, 'ask', `${label}: author research must stay read-only for ${pageInfo.url}`);
+      assert.match(authors.prompt, /h-index/i, `${label}: author research must cover h-index for ${pageInfo.url}`);
+      assert.match(authors.prompt, /api\.openalex\.org\/authors/i, `${label}: author research must use OpenAlex as the primary metric source for ${pageInfo.url}`);
+      assert.match(authors.prompt, /semanticscholar\.org\/graph\/v1\/author\/search/i, `${label}: author research must name the Semantic Scholar API for ${pageInfo.url}`);
+      assert.match(authors.prompt, /429/, `${label}: author research must handle Semantic Scholar rate limits for ${pageInfo.url}`);
+      assert.match(authors.prompt, /linkedin OR twitter OR x\.com OR "google scholar"/i, `${label}: author research must search social and Scholar profiles for ${pageInfo.url}`);
+      assert.match(authors.prompt, /X\/Twitter/i, `${label}: author research must list X/Twitter handles for ${pageInfo.url}`);
+    }
+
+    const arxiv = build(paperPages[0], { max: 8 });
+    const byId = new Map(arxiv.map((action) => [action.id, action]));
+    assert.match(byId.get('summarize-paper')?.prompt || '', /arxiv\.org\/pdf\/2501\.12345/, 'arXiv summary should name the PDF endpoint');
+    assert.match(byId.get('cite-paper')?.prompt || '', /arxiv\.org\/bibtex\/2501\.12345/, 'arXiv citation should name the BibTeX endpoint');
+    assert.match(byId.get('related-papers')?.prompt || '', /arXiv:2501\.12345/, 'related work should carry the arXiv id');
+    assert.match(byId.get('paper-code-data')?.prompt || '', /paperswithcode\.com\/api\/v1\/papers\/\?arxiv_id=2501\.12345/, 'code search should carry the arXiv id');
+
+    // A versioned PDF behind WebBrain's own viewer page still unwraps to the paper.
+    const viewer = build(paperPages[3]);
+    assert.match(viewer.find((a) => a.id === 'cite-paper')?.prompt || '', /arxiv\.org\/bibtex\/2501\.12345/, 'viewer-wrapped arXiv PDF lost the BibTeX endpoint');
+
+    // Lookalike hosts must not trigger paper actions.
+    assert.equal(build({ url: 'https://arxiv.org.evil.test/abs/2501.12345' }).some((a) => a.id === 'summarize-paper'), false, `${label}: lookalike arXiv host got paper actions`);
+    assert.equal(build({ url: 'https://nature.com.evil.test/articles/x' }).some((a) => a.id === 'summarize-paper'), false, `${label}: lookalike Nature host got paper actions`);
+    // arXiv listing and API routes are not paper pages.
+    assert.equal(build({ url: 'https://arxiv.org/list/cs.CL/recent', title: 'arXiv cs.CL recent' }).some((a) => a.id === 'summarize-paper'), false, `${label}: arXiv listing got paper actions`);
+
+    // Keyword-free publisher roots and non-article routes stay out, while
+    // their article and resource routes stay in.
+    for (const rootUrl of ['https://ieeexplore.ieee.org/', 'https://www.mdpi.com/', 'https://www.bmj.com/']) {
+      assert.equal(build({ url: rootUrl, title: 'Home' }).some((a) => a.id === 'summarize-paper'), false, `${label}: ${rootUrl} root got paper actions`);
+    }
+    assert.ok(build({ url: 'https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9876543', title: 'IEEE' }).some((a) => a.id === 'summarize-paper'), `${label}: IEEE stamp route lost paper actions`);
+    assert.ok(build({ url: 'https://www.mdpi.com/1424-8220/21/2/432/pdf', title: 'MDPI pdf' }).some((a) => a.id === 'summarize-paper'), `${label}: MDPI pdf route lost paper actions`);
+
+    // A generic PDF gets the plain document summary without paper-specific
+    // author research.
+    const pdf = build({ url: 'https://example.com/annual-report.pdf', title: 'Annual report' });
+    assert.ok(pdf.some((a) => a.id === 'summarize-pdf'), `${label}: generic PDF lost the document summary`);
+    assert.equal(pdf.some((a) => a.id === 'paper-authors'), false, `${label}: generic PDF got author research`);
+    assert.match(pdf.find((a) => a.id === 'summarize-pdf')?.prompt || '', /read_pdf/, `${label}: PDF summary must name read_pdf`);
+
+    // A PDF served through WebBrain's own viewer page with no .pdf in the
+    // inner URL is still a document tab and still gets Summarize this PDF:
+    // the viewer only ever opens for application/pdf responses.
+    const wrappedDownload = 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fexample.com%2Fdownload%3Fid%3D42';
+    assert.equal(isDocumentTabUrl(wrappedDownload), true, `${label}: wrapped extensionless PDF is not a document tab`);
+    assert.equal(isPdfDocumentUrl(wrappedDownload), true, `${label}: wrapped extensionless PDF is not a PDF`);
+    const wrapped = build({ url: wrappedDownload, title: 'download' });
+    assert.ok(wrapped.some((a) => a.id === 'summarize-pdf'), `${label}: wrapped extensionless PDF lost the document summary`);
+    assert.equal(wrapped.some((a) => a.id === 'explain-page'), false, `${label}: wrapped extensionless PDF fell back to page explanation`);
+
+    // The side panel gives document tabs five pill slots, so every paper
+    // action is reachable in the real UI, not just in max-8 test builds.
+    const five = build(paperPages[0], { max: 5 });
+    for (const paperId of ['summarize-paper', 'paper-authors', 'cite-paper', 'related-papers', 'paper-code-data']) {
+      assert.ok(five.some((a) => a.id === paperId), `${label}: ${paperId} unreachable at the document-tab budget`);
+    }
+
+    // Researcher profile pages and Scholar searches.
+    const profile = build({ url: 'https://scholar.google.com/citations?user=ABC123&hl=en', title: 'Author profile' });
+    const researcher = profile.find((a) => a.id === 'researcher-profile');
+    assert.ok(researcher, `${label}: Scholar profile lost the researcher summary`);
+    assert.match(researcher.prompt, /api\.openalex\.org\/authors/i, `${label}: researcher summary must cross-check with OpenAlex`);
+    assert.match(researcher.prompt, /linkedin OR twitter OR x\.com OR "google scholar"/i, `${label}: researcher summary must search social and Scholar profiles`);
+    assert.ok(build({ url: 'https://orcid.org/0000-0002-1825-0097', title: 'ORCID' }).some((a) => a.id === 'researcher-profile'), `${label}: ORCID lost the researcher summary`);
+    assert.ok(build({ url: 'https://www.semanticscholar.org/author/Ada-Lovelace/145116671', title: 'Ada Lovelace' }).some((a) => a.id === 'researcher-profile'), `${label}: Semantic Scholar author lost the researcher summary`);
+    const search = build({ url: 'https://scholar.google.com/scholar?q=graph+neural+networks', title: 'Google Scholar results' });
+    assert.ok(search.some((a) => a.id === 'scholar-search'), `${label}: Scholar search lost the ranking action`);
+    assert.equal(search.some((a) => a.id === 'researcher-profile'), false, `${label}: Scholar search got a researcher summary`);
+  }
+
+  assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
 test('WordPress admin pages get drafting and template suggestions', () => {

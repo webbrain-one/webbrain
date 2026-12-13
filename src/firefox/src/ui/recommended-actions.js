@@ -37,6 +37,163 @@ const WP_TEMPLATE_ROUTE_RE = /\/wp-admin\/(?:site-editor\.php|themes\.php|custom
 const WP_TEMPLATE_TITLE_RE = /\b(template|templates|template part|site editor|theme editor|customize|patterns)\b/i;
 const REMOTE_MEDIA_LOGIN_NOTE = 'FreeSkillz runs on a separate server: signing into this browser or rerunning while logged in cannot affect download_public_media because browser cookies are not sent to FreeSkillz. Never suggest browser sign-in as a fix.';
 
+// Scientific paper hosts and the path shapes that mark a paper page on them.
+// Keyword-free publishers (IEEE Xplore /document/, MDPI numeric article paths,
+// BMJ /content/) need host-specific article-route checks; the remaining
+// keyword-bearing publishers (Wiley, Taylor & Francis, …) fall back to the
+// generic paper-path check.
+const SCIENTIFIC_HOST_RE = /(^|\.)(arxiv\.org|biorxiv\.org|medrxiv\.org|europepmc\.org|ncbi\.nlm\.nih\.gov|semanticscholar\.org|doi\.org|nature\.com|science\.org|sciencedirect\.com|link\.springer\.com|plos\.org|mdpi\.com|frontiersin\.org|dl\.acm\.org|ieeexplore\.ieee\.org|openreview\.net|researchgate\.net|academia\.edu|academic\.oup\.com|oup\.com|hindawi\.com|copernicus\.org|cambridge\.org|sagepub\.com|tandfonline\.com|onlinelibrary\.wiley\.com|cell\.com|thelancet\.com|nejm\.org|bmj\.com)$/i;
+const ARXIV_PAPER_PATH_RE = /^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5}(?:v\d+)?|[a-z][a-z0-9-]*(?:\.[A-Z]{2})?\/\d{7}(?:v\d+)?))(?:\.pdf)?(?:[/?#]|$)/i;
+const PUBMED_ARTICLE_PATH_RE = /^\/pubmed\/\d{4,}(?:[/?#]|$)/i;
+const EUROPEPMC_ARTICLE_PATH_RE = /^\/article\/[^/?#]+\/[^/?#]+(?:[/?#]|$)/i;
+const BIORXIV_PAPER_PATH_RE = /^\/(?:content|abstract|doi)\/(?:10\.1101\/|doi\/|[^/?#]+\/\d{4}\/)/i;
+const DOI_PATH_RE = /^\/10\.\d{4,9}\/[^?#]+/i;
+const PUBLISHER_PAPER_PATH_RE = /\/(?:article|articles|abstract|fulltext|full-text|chapter|doi)\/|\/10\.\d{4,9}\//i;
+const PDF_PATH_RE = /\.pdf$/i;
+// WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
+const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
+
+function viewerWrappedUrl(parsed) {
+  if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
+  return parsed.searchParams.get('url') || '';
+}
+
+function isPdfViewerTabUrl(url = '') {
+  try {
+    return Boolean(viewerWrappedUrl(new URL(String(url))));
+  } catch {
+    return false;
+  }
+}
+
+// True for a direct .pdf URL or for WebBrain's viewer page wrapping one.
+// The viewer page is only ever opened for an application/pdf response, so a
+// wrapped tab is a PDF whatever the inner path's extension is — mirroring
+// isPdfHandlerTabUrl in the agent's pdf-extraction.js, which skips the
+// Content-Type probe for exactly this reason (servers answer
+// /download?id=42 with a PDF and no filename to see).
+export function isPdfDocumentUrl(url = '') {
+  try {
+    const parsed = new URL(String(url));
+    if (viewerWrappedUrl(parsed)) return true;
+    return PDF_PATH_RE.test(parsed.pathname || '');
+  } catch {
+    return false;
+  }
+}
+
+// Whether a tab URL belongs to a document context (paper page or PDF) whose
+// suggested actions work from URL and title alone, without page scraping.
+// PDF tabs answer get_page_info with nothing: Chrome shows our own viewer
+// page and Firefox's built-in pdf.js viewer blocks content scripts.
+export function isDocumentTabUrl(url = '') {
+  const value = String(url || '');
+  return Boolean(paperContextFromUrl(value)) || isPdfDocumentUrl(value) || isPdfViewerTabUrl(value);
+}
+
+function paperContextFromUrl(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) return paperContextFromUrl(inner);
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  const isPdf = PDF_PATH_RE.test(path);
+  if (host === 'arxiv.org' || host.endsWith('.arxiv.org')) {
+    const match = ARXIV_PAPER_PATH_RE.exec(path);
+    if (!match) return null;
+    const id = match[1].replace(/\.pdf$/i, '');
+    const bareId = id.replace(/v\d+$/i, '');
+    return {
+      kind: 'arxiv',
+      id,
+      bareId,
+      pdfUrl: `https://arxiv.org/pdf/${id}`,
+      api: `https://export.arxiv.org/api/query?id_list=${bareId}`,
+      bibtex: `https://arxiv.org/bibtex/${bareId}`,
+    };
+  }
+  if (!SCIENTIFIC_HOST_RE.test(host)) return null;
+  if (host === 'pubmed.ncbi.nlm.nih.gov') {
+    // The canonical PubMed article URL is just the PMID under the subdomain;
+    // the legacy /pubmed/<pmid> shape lives on www.ncbi.nlm.nih.gov.
+    return /^\/\d{4,}(?:[/?#]|$)/.test(path) ? { kind: 'pubmed' } : null;
+  }
+  if (host === 'ncbi.nlm.nih.gov' || host.endsWith('.ncbi.nlm.nih.gov')) {
+    return PUBMED_ARTICLE_PATH_RE.test(path) ? { kind: 'pubmed' } : null;
+  }
+  if (host === 'europepmc.org') {
+    return EUROPEPMC_ARTICLE_PATH_RE.test(path) ? { kind: 'publisher' } : null;
+  }
+  if (host === 'biorxiv.org' || host === 'medrxiv.org') {
+    return (BIORXIV_PAPER_PATH_RE.test(path) || DOI_PATH_RE.test(path) || isPdf) ? { kind: 'preprint' } : null;
+  }
+  if (host === 'semanticscholar.org') {
+    return /^\/paper\//i.test(path) ? { kind: 'publisher' } : null;
+  }
+  if (host === 'researchgate.net') {
+    return /^\/publication\//i.test(path) ? { kind: 'publisher' } : null;
+  }
+  if (host === 'openreview.net') {
+    return path === '/forum' && parsed.searchParams.get('id') ? { kind: 'publisher' } : null;
+  }
+  if (host === 'doi.org') {
+    if (!DOI_PATH_RE.test(path)) return null;
+    return { kind: 'doi', doi: decodeURIComponent(path.slice(1).split(/[?#]/)[0]) };
+  }
+  if (host === 'ieeexplore.ieee.org') {
+    // IEEE Xplore articles live at /document/<id> and /abstract/document/<id>;
+    // /stamp/ and ?arnumber= are the citation-download and legacy query routes.
+    return /^\/(?:abstract\/)?document\/\d+|\/stamp\/|[?&]arnumber=\d+/i.test(`${path}${parsed.search}`) ? { kind: 'publisher' } : null;
+  }
+  if (host === 'mdpi.com') {
+    // MDPI uses keyword-free numeric paths like /1424-8220/21/2/432, plus
+    // /pdf, /htm and /xml resource routes.
+    return /^\/\d{4}-\d{3,4}\/\d{1,3}\/[\dA-Za-z-]+\/\d{1,4}(?:\/|$)|\/(?:pdf|htm|xml)$/i.test(path) ? { kind: 'publisher' } : null;
+  }
+  if (host === 'bmj.com' || host.endsWith('.bmj.com')) {
+    // BMJ and its titles serve articles under /content/<volume>/… and expose
+    // /abstract/ and /full/ reading routes.
+    return /^\/content\/|(?:\/abstract|\/full)\/\d/i.test(path) ? { kind: 'publisher' } : null;
+  }
+  if (isPdf) return { kind: 'pdf' };
+  return PUBLISHER_PAPER_PATH_RE.test(path) ? { kind: 'publisher' } : null;
+}
+
+function researcherProfileContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  if (/^scholar\.google\./i.test(host)) {
+    if (path === '/citations' && (parsed.searchParams.get('user') || parsed.searchParams.get('view_op'))) return { kind: 'scholar-profile' };
+    if (path === '/scholar' && parsed.searchParams.get('q')) return { kind: 'scholar-search' };
+    return null;
+  }
+  if (host === 'orcid.org' && /^\/\d{4}-\d{4}-\d{4}-[\dX]{4}$/i.test(path)) return { kind: 'orcid' };
+  if (host === 'semanticscholar.org' && /^\/author\//i.test(path)) return { kind: 'semantic-scholar-author' };
+  if (host === 'researchgate.net' && /^\/profile\//i.test(path)) return { kind: 'researchgate-profile' };
+  return null;
+}
+
+function paperReadSteps(paper = {}) {
+  if (paper.kind === 'arxiv') {
+    return `This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the abstract page. For the full text call read_pdf with url ${paper.pdfUrl}, paginating long papers with fromPage/toPage. For clean metadata and the abstract call fetch_url on ${paper.api}.`;
+  }
+  if (paper.kind === 'pdf') {
+    return 'This tab is a PDF: use read_page on this tab, which redirects to read_pdf, and continue with read_pdf fromPage/toPage until the document is covered. If read_pdf reports hasExtractableText:false the PDF is scanned; say so instead of guessing.';
+  }
+  return 'This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). If the full text is paywalled, summarize the publicly visible abstract and metadata and say which parts you could not read.';
+}
+
 function hostFromUrl(url) {
   try {
     return new URL(url).hostname.replace(/^www\./i, '');
@@ -525,6 +682,89 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'summarize-recent-pr-activity',
       label: 'Summarize recent PR activity',
       prompt: `Use read_page to read the visible pull-request list for ${pulls.owner}/${pulls.repo}, including open and recently updated pull requests. Summarize activity by theme, review status, stale items, blockers, and which pull requests need attention. Do not open, comment on, or modify any pull request.`,
+      mode: 'ask',
+    });
+  }
+
+  const paper = paperContextFromUrl(pageInfo.url || '');
+  if (paper) {
+    const read = paperReadSteps(paper);
+    addUnique(actions, {
+      id: 'summarize-paper',
+      label: 'Summarize this paper',
+      prompt: `Summarize this research paper. ${read} Cover the research question, the method, headline results with concrete numbers, and the authors' stated limitations. Do not modify anything.`,
+      mode: 'ask',
+      runOptions: firstToolRunOptions(
+        'summarize-paper',
+        'read_page',
+        { includeChrome: false },
+        'Read the paper before summarizing it.',
+        ['Call read_page with includeChrome:false; on a PDF tab it redirects to read_pdf.', 'While read_page returns hasMore:true, call it again with the exact returned continuationArgs until hasMore is false.', 'Summarize the research question, method, results, and limitations.'],
+      ),
+    });
+    addUnique(actions, {
+      id: 'paper-authors',
+      label: 'Research the authors',
+      prompt: `Give me information about the authors of this paper. ${read} Extract the author names and affiliations first. For each author's metrics, call fetch_url on https://api.openalex.org/authors?search=<author name>&per-page=5 and read summary_stats.h_index, cited_by_count, works_count, orcid, homepage and affiliations[].institution.display_name. Semantic Scholar is a secondary source (https://api.semanticscholar.org/graph/v1/author/search?query=<author name>&fields=name,hIndex,citationCount,affiliations,homepage) but is frequently rate-limited with HTTP 429: on a 429 do not repeat that call, keep the OpenAlex result and move on. Send at most two fetch_url calls per turn and never retry the same failing endpoint more than once. Then find each author's public social and profile pages: research_url on https://duckduckgo.com/html/?q=<author name> <affiliation> (linkedin OR twitter OR x.com OR "google scholar") and list every Google Scholar, X/Twitter, LinkedIn, homepage, ORCID and institutional link you actually find. When several same-name authors exist, match on affiliation and papers and label uncertain ones as possible matches. Report per author: affiliation, h-index and citations where found, research focus, notable work, and all profile links found. Do not sign in, follow, or message anyone.`,
+      mode: 'ask',
+      runOptions: firstToolRunOptions(
+        'paper-authors',
+        'read_page',
+        { includeChrome: false },
+        'Read the paper page before researching its authors.',
+        ['Call read_page with includeChrome:false and extract the author names and affiliations.', 'Get metrics from OpenAlex first and Semantic Scholar second; on a 429 keep OpenAlex and move on, and never repeat a failing endpoint.', 'research_url a search for each author to find and list their Google Scholar, X/Twitter, LinkedIn, homepage and ORCID links.'],
+      ),
+    });
+    addUnique(actions, {
+      id: 'cite-paper',
+      label: 'Get citation & BibTeX',
+      prompt: `Prepare how to cite this paper. ${read} Output a plain-text citation and a BibTeX entry. ${paper.kind === 'arxiv' ? `Fetch the official BibTeX with fetch_url on ${paper.bibtex}.` : paper.kind === 'doi' ? `Fetch BibTeX with fetch_url on https://doi.org/${paper.doi} using the header {"Accept":"application/x-bibtex"}.` : 'If the page shows a DOI, fetch BibTeX with fetch_url on https://doi.org/<doi> using the header {"Accept":"application/x-bibtex"}; otherwise build the BibTeX entry from visible metadata and say it was derived rather than fetched.'} Do not open export dialogs or modify the page.`,
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'related-papers',
+      label: 'Find related & citing papers',
+      prompt: `Find research related to this paper. ${read} Call fetch_url on https://api.semanticscholar.org/graph/v1/paper/<id>/citations?fields=title,year,venue,citationCount,externalIds&limit=20 and on the same path with /references instead of /citations; for <id> use ${paper.kind === 'arxiv' ? `arXiv:${paper.bareId}` : paper.kind === 'doi' ? `DOI:${paper.doi}` : 'arXiv:<arXiv id> or DOI:<doi> from the page'}. Group the closest related work with links and one line each on how it relates. Do not open or modify anything.`,
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'paper-code-data',
+      label: 'Find code & datasets',
+      prompt: `Find code, data, and demos for this paper. ${read} First collect links already on this page, such as GitHub, Papers with Code, Hugging Face, or supplementary archives. ${paper.kind === 'arxiv' ? `Then call fetch_url on https://paperswithcode.com/api/v1/papers/?arxiv_id=${paper.bareId} and follow its repositories.` : 'Then, when the page shows an arXiv identifier, call fetch_url on https://paperswithcode.com/api/v1/papers/?arxiv_id=<arXiv id>.'} Verify each link belongs to this paper before reporting it, and summarize what each repository or dataset holds.`,
+      mode: 'ask',
+    });
+  }
+
+  if (!paper && isPdfDocumentUrl(pageInfo.url || '')) {
+    addUnique(actions, {
+      id: 'summarize-pdf',
+      label: 'Summarize this PDF',
+      prompt: `Summarize this PDF document. ${paperReadSteps({ kind: 'pdf' })} Then give 5-8 concise bullets: what the document is, its key facts, and anything that needs my attention.`,
+      mode: 'ask',
+      runOptions: firstToolRunOptions(
+        'summarize-pdf',
+        'read_page',
+        { includeChrome: false },
+        'Read the PDF before summarizing it.',
+        ['Call read_page with includeChrome:false; the PDF tab redirects it to read_pdf.', 'Continue with read_pdf fromPage/toPage until the document is covered.', 'Summarize the document in 5-8 concise bullets.'],
+      ),
+    });
+  }
+
+  const researcher = researcherProfileContext(pageInfo.url || '');
+  if (researcher && researcher.kind !== 'scholar-search') {
+    addUnique(actions, {
+      id: 'researcher-profile',
+      label: 'Summarize this researcher',
+      prompt: 'Summarize this researcher profile. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Report the affiliation, research areas, h-index and citation totals as shown, and the most-cited papers with links. Cross-check metrics with fetch_url on https://api.openalex.org/authors?search=<name>&per-page=5 (summary_stats.h_index, cited_by_count, orcid, homepage) or https://api.semanticscholar.org/graph/v1/author/search?query=<name>&fields=name,hIndex,citationCount,affiliations; Semantic Scholar often returns HTTP 429, so never repeat a 429 call. Then research_url on https://duckduckgo.com/html/?q=<name> <affiliation> (linkedin OR twitter OR x.com OR "google scholar") and list the Google Scholar, X/Twitter, LinkedIn, homepage and ORCID links you find. Do not follow, message, or sign in anywhere.',
+      mode: 'ask',
+    });
+  }
+  if (researcher && researcher.kind === 'scholar-search') {
+    addUnique(actions, {
+      id: 'scholar-search',
+      label: 'Rank these search results',
+      prompt: 'Rank these Google Scholar results. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Group duplicates and preprint/journal versions of the same work, rank the papers by relevance, recency, venue, and citations, and recommend which to read first and why. Do not open any result.',
       mode: 'ask',
     });
   }
