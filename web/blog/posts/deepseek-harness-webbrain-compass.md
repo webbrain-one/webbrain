@@ -29,6 +29,11 @@ keywords:
   - browser agent
   - local model endpoint
   - OpenAI-compatible
+tags:
+  - WebBrain Compass
+  - WebBrain Companion
+  - DeepSeek Harness
+  - MCP
 lede: >
   A Compass subscription has meant one thing so far: an assistant inside your browser. The new Companion changes that. On a paid plan it can now serve Compass to programs on your computer as an ordinary OpenAI-compatible model, which means the plan you pay for can also be the model behind a coding agent. Same allowance, same plan, a second job.
 ---

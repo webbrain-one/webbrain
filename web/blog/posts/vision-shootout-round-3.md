@@ -33,6 +33,10 @@ keywords:
   - reasoning model
   - undici headers timeout
   - vision probe
+tags:
+  - MiMo V2.5
+  - Xiaomi MiMo
+  - Qwen 3.6
 html: true
 lede: >
   A week ago we wrote a [research note about Xiaomi's MiMo V2.5](/blog/mimo-v25-pro-vs-flash) calling it a promising candidate for WebBrain — multimodal by design, long context, strong vendor benchmarks. This post is the empirical follow-up: same probe as [round 2](/blog/vision-shootout-round-2), same Google sign-in screen, same prompt. The speculation held up on most axes. On the one axis a browser agent values most, MiMo joined the wrong club.

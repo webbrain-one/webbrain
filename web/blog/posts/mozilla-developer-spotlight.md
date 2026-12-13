@@ -29,6 +29,10 @@ keywords:
   - privacy
   - Apocalypse Mode
   - open source
+tags:
+  - Mozilla
+  - Firefox
+  - Developer Spotlight
 lede: >
   Mozilla published a [Developer Spotlight about WebBrain](https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/) this week. Scott DeVaney talked with Emre Sokullu about running AI locally in the browser, the privacy case for offline models, and the feature people ask about most: Apocalypse Mode.
 ---

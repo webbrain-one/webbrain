@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">October 3, 2026 &middot; 8 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Nex-N2.5 Pro vs mini: low prices meet the frozen planner test</h1>
     <p class="lede"><strong>Nex-N2.5&#39;s prices make it an attractive browser-agent candidate.</strong> We tested Pro and mini through OpenRouter using WebBrain&#39;s frozen 100-case first-tool suite. Pro completed the suite for about <strong>$0.15</strong>, emitted <strong>95 structured tool calls</strong>, and reached <strong>67% Sonnet tool-name alignment</strong>. Mini&#39;s route rejected every native tool request before inference, leaving its planner quality unmeasured. The cost advantage is real for Pro; the results do not establish a new default planner.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/nex-n2-5-pro" aria-label="Posts tagged Nex-N2.5-Pro">Nex-N2.5-Pro</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/nex-n2-5-mini" aria-label="Posts tagged Nex-N2.5-mini">Nex-N2.5-mini</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/nex-agi" aria-label="Posts tagged Nex AGI">Nex AGI</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/minimax-m3" aria-label="Posts tagged MiniMax M3"><img class="tag-pill-icon" src="/assets/providers/minimax.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">MiniMax M3</a></li>
+    </ul>
 <h2 id="two-models-two-very-different-deployment-sizes">Two models, two very different deployment sizes</h2>
 <p><a href="https://huggingface.co/nex-agi/Nex-N2.5-Pro" target="_blank" rel="noopener">Nex-N2.5-Pro</a> and <a href="https://huggingface.co/nex-agi/Nex-N2.5-mini" target="_blank" rel="noopener">Nex-N2.5-mini</a> belong to Nex AGI&#39;s family of models for coding, computer use, browsing, and workflows that use visual feedback. Their released configurations share the Qwen3.5 MoE architecture, but the larger model stores substantially more parameters.</p>
 <div class="table-wrap"><table><thead><tr><th>Property</th><th>Nex-N2.5-mini</th><th>Nex-N2.5-Pro</th></tr></thead><tbody><tr><td>Total parameters listed on Hugging Face</td><td>35B</td><td>397B</td></tr><tr><td>Text layers</td><td>40</td><td>60</td></tr><tr><td>Text hidden size</td><td>2,048</td><td>4,096</td></tr><tr><td>Routed experts / selected per token</td><td>256 / 8</td><td>512 / 10</td></tr><tr><td>Attention pattern</td><td>Three linear-attention layers, then one full-attention layer</td><td>Three linear-attention layers, then one full-attention layer</td></tr><tr><td>Configured context</td><td>262,144 tokens</td><td>262,144 tokens</td></tr><tr><td>Advertised input surface</td><td>Text and images</td><td>Text and images</td></tr><tr><td>Captured OpenRouter route quantization</td><td>BF16</td><td>FP8</td></tr></tbody></table></div>

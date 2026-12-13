@@ -37,6 +37,11 @@ keywords:
   - llama.cpp
   - Intel Arc Pro B70
   - NVIDIA Blackwell
+tags:
+  - Qwen3.8-27B-Perplexing-Pegasus-Heretic
+  - Qwen3.8-27B
+  - Heretic ARA
+  - Multi-Token Prediction
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

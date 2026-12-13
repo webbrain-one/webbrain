@@ -30,6 +30,11 @@ keywords:
   - VibeThinker-3B
   - llama.cpp
   - vLLM
+tags:
+  - Gemma 4 12B Coder
+  - North-Mini-Code
+  - DiffusionGemma
+  - VibeThinker-3B
 html: true
 lede: >
   We pulled four new local candidates into the WebBrain bench: **Gemma 4 12B Coder Fable5 Composer 2.5**, **Cohere North-Mini-Code 1.0**, **DiffusionGemma-26B-A4B-it**, and **VibeThinker-3B**. The practical result: Gemma and North both completed the frozen legacy first-tool-call run at Q4, DiffusionGemma could not use the normal llama.cpp server path but did complete the harness through vLLM at very high speed, and VibeThinker matched its own caveat: it is not trained for tool-calling or autonomous agents. DiffusionGemma is promising, but not yet something I would put in WebBrain's default path.

@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">August 17, 2026 &middot; 6 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>The world needs offline access. That&#39;s why we built Apocalypse Mode.</h1>
     <p class="lede"><strong>The internet feels permanent until it isn&#39;t.</strong> A disaster cuts power and fiber. A war isolates a region. A government blocks access. A storm floods a data center. A cable breaks, a provider fails, or an ordinary family simply loses the connection it depended on. The unexpected does not schedule an appointment—and useful knowledge should not disappear with the signal.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/apocalypse-mode" aria-label="Posts tagged Apocalypse Mode">Apocalypse Mode</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tag/offline-ai" aria-label="Posts tagged offline AI">offline AI</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/webgpu" aria-label="Posts tagged WebGPU"><img class="tag-pill-icon" src="/assets/providers/webgpu.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebGPU</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/wikipedia-offline" aria-label="Posts tagged Wikipedia offline">Wikipedia offline</a></li>
+    </ul>
 <h2 id="the-network-is-powerful-not-guaranteed">The network is powerful, not guaranteed</h2>
 <p>Modern software quietly assumes that the network will always answer. Our documents live in clouds. Our search boxes are remote. Our AI assistants send every question to a data center. Even simple reference material is often wrapped in an application that becomes an empty shell when its servers cannot be reached.</p>
 <p>Most days, that design is convenient. On the worst days, it is a single point of failure.</p>

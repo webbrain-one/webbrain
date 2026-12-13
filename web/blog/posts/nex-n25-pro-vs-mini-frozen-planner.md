@@ -20,6 +20,11 @@ keywords:
   - Qwen 3.8 27B
   - browser agent benchmark
   - tool calling
+tags:
+  - Nex-N2.5-Pro
+  - Nex-N2.5-mini
+  - Nex AGI
+  - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

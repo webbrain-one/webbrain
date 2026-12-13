@@ -28,6 +28,10 @@ keywords:
   - local vision model
   - Qwen3.5 27B
   - browser automation OCR
+tags:
+  - Qwen3.6
+  - Gemma 4
+  - Qwen3.5 27B
 html: true
 lede: >
   We fed the same Google sign-in page through four open-weight vision models using the exact system prompt WebBrain's vision sub-call ships with. The spread on OCR accuracy, latency, and token cost is wider than you'd expect — and one model quietly changed our mind about which architecture to reach for.

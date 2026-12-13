@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">July 8, 2026 &middot; 7 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Agents-A1 in WebBrain&#39;s frozen planner benchmark</h1>
     <p class="lede">InternScience&#39;s <strong>Agents-A1</strong> model card makes the strongest kind of local-agent claim: a 35B-class MoE model that competes with much larger frontier systems and beats comparable Qwen 3.6 35B-A3B rows on several agentic benchmarks. We loaded <code>cyankiwi/Agents-A1-AWQ-INT4</code> behind vLLM as <code>agents-a1</code> and ran WebBrain&#39;s frozen 100-case browser-agent planner benchmark. The answer is interesting: yes, the agentic claim partially transfers, but not as a clean sweep.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/agents-a1" aria-label="Posts tagged Agents-A1">Agents-A1</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/internscience" aria-label="Posts tagged InternScience">InternScience</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/qwen-3-6" aria-label="Posts tagged Qwen 3.6"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.6</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tag/ornith" aria-label="Posts tagged Ornith">Ornith</a></li>
+    </ul>
 <h2 id="the-claim">The claim</h2>
 <p><a href="https://huggingface.co/InternScience/Agents-A1" target="_blank" rel="noopener">Agents-A1</a> is a 35B Mixture-of-Experts model from InternScience, positioned around long-horizon search, engineering, scientific research, instruction following, and tool-calling. The model card describes a training recipe built around agent trajectories, domain-level teacher models, and multi-domain on-policy distillation.</p>
 <p>The benchmark claim is broad. The published table compares Agents-A1 with Qwen3.5-35B-A3B, Qwen3.6-35B-A3B, Nex-N2-mini, Step-3.5-Flash, Kimi-K2.6, DeepSeek-V4-pro, and GPT-5.5 across search, engineering, scientific, instruction-following, general-agentic, and scientific-agentic tasks. Agents-A1 does not win every cell, but the card presents it as one of the best comparable 35B-class models across that agentic spread.</p>

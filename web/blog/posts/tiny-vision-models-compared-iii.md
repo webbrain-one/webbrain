@@ -31,6 +31,10 @@ keywords:
   - WebBrain
   - multimodal
   - on-device AI
+tags:
+  - MiniCPM-V 4.7
+  - LFM3-VLD
+  - Liquid AI
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

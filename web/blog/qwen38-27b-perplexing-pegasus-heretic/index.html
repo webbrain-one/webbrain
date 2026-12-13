@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">November 16, 2026 &middot; 4 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Qwen3.8-27B-Perplexing-Pegasus-Heretic: One 27B Model for Local Vision, Tool Calling, and Typed Decisions</h1>
     <p class="lede">Running autonomous browser agents locally just got a lot simpler.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/qwen3-8-27b-perplexing-pegasus-heretic" aria-label="Posts tagged Qwen3.8-27B-Perplexing-Pegasus-Heretic"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen3.8-27B-Perplexing-Pegasus-Heretic</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/qwen3-8-27b" aria-label="Posts tagged Qwen3.8-27B"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen3.8-27B</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/heretic-ara" aria-label="Posts tagged Heretic ARA">Heretic ARA</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/multi-token-prediction" aria-label="Posts tagged Multi-Token Prediction">Multi-Token Prediction</a></li>
+    </ul>
 <p>When we build and test WebBrain on local LLMs, peak agent performance usually comes from pairing two or three separate models in parallel:</p>
 <ul><li>A <strong>vision-capable LLM</strong> to see and reason over UI and browser state.</li><li>A <strong>fast Jev-style / typed-decision model</strong> for structured routing and scoring.</li><li><strong>Uncensored (abliterated) alignment</strong> so real-world agent workflows don&#39;t stall on false-positive refusals.</li></ul>
 <p>On local hardware, juggling multiple 20B+ models at once is brutal on VRAM and latency.</p>

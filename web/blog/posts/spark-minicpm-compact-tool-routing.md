@@ -12,6 +12,9 @@ keywords:
   - browser agent benchmark
   - tool calling
   - RTX 5090
+tags:
+  - Spark-X2.5
+  - MiniCPM5-2B
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 ---

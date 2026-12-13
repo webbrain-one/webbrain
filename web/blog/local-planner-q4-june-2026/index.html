@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,12 @@
     <div class="meta">June 19, 2026 &middot; 9 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>DiffusionGemma hits 0.35s median in the WebBrain local planner bench</h1>
     <p class="lede">We pulled four new local candidates into the WebBrain bench: <strong>Gemma 4 12B Coder Fable5 Composer 2.5</strong>, <strong>Cohere North-Mini-Code 1.0</strong>, <strong>DiffusionGemma-26B-A4B-it</strong>, and <strong>VibeThinker-3B</strong>. The practical result: Gemma and North both completed the frozen legacy first-tool-call run at Q4, DiffusionGemma could not use the normal llama.cpp server path but did complete the harness through vLLM at very high speed, and VibeThinker matched its own caveat: it is not trained for tool-calling or autonomous agents. DiffusionGemma is promising, but not yet something I would put in WebBrain's default path.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/gemma-4-12b-coder" aria-label="Posts tagged Gemma 4 12B Coder">Gemma 4 12B Coder</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tag/north-mini-code" aria-label="Posts tagged North-Mini-Code">North-Mini-Code</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/diffusiongemma" aria-label="Posts tagged DiffusionGemma">DiffusionGemma</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/vibethinker-3b" aria-label="Posts tagged VibeThinker-3B">VibeThinker-3B</a></li>
+    </ul>
 <h2 id="what-we-ran">What we ran</h2>
 <p>This was not a leaderboard run. It was a local-serving reality check: can these models sit behind WebBrain as a first-action browser planner?</p>
 <p>For the comparable runs, we used the frozen first-tool-call harness:</p>

@@ -30,6 +30,11 @@ keywords:
   - Cohere North-Mini-Code
   - local model benchmark
   - VRAM
+tags:
+  - WebBrain Compass
+  - VibeThinker-3B
+  - Gemma 4 12B Coder
+  - DiffusionGemma
 html: true
 lede: >
   Two updates. First: **WebBrain Compass is now live** in the latest `main` branch, so you can start using WebBrain without a local LLM and without bringing your own API access. It is limited to a small number of hosted requests, but that is enough to see the product loop, test the browser-agent flow, and decide whether you want to wire in your own local or API-backed model. Second: our next benchmark pass will focus on the best local models for the hardware people actually have, grouped by VRAM.

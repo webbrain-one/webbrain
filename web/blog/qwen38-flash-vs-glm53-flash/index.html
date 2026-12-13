@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,10 @@
     <div class="meta">August 27, 2026 &middot; 9 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Qwen3.8 Flash vs GLM-5.3 Flash: the budget multimodal tier just reset</h1>
     <p class="lede"><strong>Two releases arriving within hours made the old budget multimodal shortlist look ancient.</strong> Qwen3.8 Flash and GLM-5.3 Flash are not tiny models. They are enormous sparse systems that execute only a small fraction of their weights for each token, accept text, images, and video, and expose roughly million-token context windows. On OpenRouter their normal token prices are almost identical. We sent both through WebBrain&#39;s 100-case text-planner suite and 100-case production vision suite: <strong>400 final case results, zero errors</strong>. Qwen won vision quality and text speed. GLM followed our canonical first-action hint more often, answered screenshots faster, and was cheaper only because its launch price is temporarily cut in half.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/qwen3-8-flash" aria-label="Posts tagged Qwen3.8 Flash"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen3.8 Flash</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/tag/glm-5-3-flash" aria-label="Posts tagged GLM-5.3 Flash"><img class="tag-pill-icon" src="/assets/providers/z_ai.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">GLM-5.3 Flash</a></li>
+    </ul>
 <h2 id="the-short-verdict">The short verdict</h2>
 <p>These are both credible one-model backends for a browser agent. Neither behaves like a bargain-bin checkpoint.</p>
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Text planner</th><th>Browser vision</th><th>Best reason to choose it</th></tr></thead><tbody><tr><td><strong>Qwen3.8 Flash</strong></td><td>97 tool calls + 3 terminal prose answers; 2.55s median</td><td><strong>79 strict passes</strong>, <strong>94.8%</strong> mean rubric</td><td>Better overall vision and much faster text planning</td></tr><tr><td><strong>GLM-5.3 Flash</strong></td><td><strong>100 tool calls</strong>; more canonical first routes</td><td>76 strict passes, 93.8% mean rubric; <strong>5.49s median</strong></td><td>Faster screenshots and exceptional promotional pricing</td></tr></tbody></table></div>

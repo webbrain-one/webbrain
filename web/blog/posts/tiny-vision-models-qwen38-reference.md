@@ -30,6 +30,11 @@ keywords:
   - browser agent
   - Apocalypse Mode
   - vision benchmark
+tags:
+  - Qwen 3.8 27B
+  - Qwen 3.5 0.8B
+  - LFM2.5-VL-450M
+  - LFM2.5-VL-1.6B
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

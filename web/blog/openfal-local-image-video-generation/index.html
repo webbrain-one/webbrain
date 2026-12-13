@@ -419,6 +419,58 @@
       font-size: 15px;
       line-height: 1.6;
     }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
     @media (max-width: 700px) {
       :root { --wb-footer-width: calc(100% - 40px); }
       body { font-size: 16px; }
@@ -561,6 +613,11 @@
     <div class="meta">November 26, 2026 &middot; 2 min read &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>Introducing openfal for local image and video generation</h1>
     <p class="lede"><strong>openfal</strong> gives applications a local API for generating images and video. The project grew out of requests for video explanations in WebBrain. Handling those requests offline called for a way to run media generation on the same machine as the browser agent.</p>
+    <ul class="post-tags post-tags--page" aria-label="Tags">
+      <li><a class="tag-pill" data-shade="1" href="/blog/tag/openfal" aria-label="Posts tagged openfal">openfal</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/image-generation" aria-label="Posts tagged image generation">image generation</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tag/video-generation" aria-label="Posts tagged video generation">video generation</a></li>
+    </ul>
 <h2 id="from-prompt-to-file">From prompt to file</h2>
 <p>Apps can submit jobs through a fal-style HTTP API or the Python SDK. The server returns a request ID for each queued job. Clients can poll for status or subscribe to server-sent events, then fetch the finished image or video. The browser-based Studio lets developers try the same workflows interactively.</p>
 <p>The API covers image generation and editing with Qwen-Image-2.1, video generation with Wan 2.2, and selected image and video workflows with MiniMax H3. The server listens on localhost by default. With the required model files and inputs on disk, generation can run offline.</p>

@@ -28,6 +28,10 @@ keywords:
   - tool calling
   - planner benchmark
   - Qwen 3.5
+tags:
+  - LFM 2.5
+  - Liquid AI
+  - Qwen 3.5
 lede: >
   We ran two tiny raw Liquid LFM 2.5 checkpoints through WebBrain's frozen browser-agent first-tool benchmark: **lfm2.5-230m** and **lfm2.5-350m** served locally from `http://localhost:8000`. Both runs completed all 100 cases without transport errors. The quality numbers are low, but that is not a surprise: these are tiny raw checkpoints, not WebBrain-tuned browser planners. The useful result is the shape of the mistakes.
 ---

@@ -28,6 +28,9 @@ keywords:
   - Chrome extension
   - Firefox extension
   - Ollama launch
+tags:
+  - Ollama
+  - Firefox extension
 html: true
 lede: >
   We have a first working WebBrain handoff for **Ollama launch**. From a local Ollama build, you can run one command, pick a model, approve a WebBrain browser prompt, and WebBrain will switch its local provider to that Ollama model. This is not integrated into upstream Ollama yet. For now, you can install it from the [codex/ollama-webbrain-launch-handoff branch of esokullu/ollama](https://github.com/esokullu/ollama/tree/codex/ollama-webbrain-launch-handoff). We hope Ollama will integrate it upstream.

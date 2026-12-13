@@ -30,6 +30,9 @@ keywords:
   - reasoning models
   - vision language model
   - WebBrain
+tags:
+  - Qwen3-VL
+  - Qwen3.5-35B-A3B
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >

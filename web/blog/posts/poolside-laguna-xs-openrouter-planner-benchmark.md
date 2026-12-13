@@ -28,6 +28,9 @@ keywords:
   - planner benchmark
   - tool calling
   - free model
+tags:
+  - Poolside
+  - Laguna XS
 lede: >
   `poolside/laguna-xs-2.1:free` is a tempting OpenRouter target for WebBrain because it is free, fast, and exposes native tool calling through the OpenAI-compatible API. We ran it through the same frozen 100-case browser-agent first-tool benchmark used in the recent planner posts. The result is useful, but not flattering: Laguna XS is one of the faster hosted rows we have tested, yet it lands in the 65% Sonnet-alignment band and produces only six strict exact first-call matches.
 ---
