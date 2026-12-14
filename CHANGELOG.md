@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **news/research** vertical: on major outlets' article pages (NYT, Washington Post, Guardian, BBC, CNN, AP, Reuters, Bloomberg, Politico, Axios, NPR, Al Jazeera, The Atlantic, Economist, ProPublica, and more) the panel offers **Trace this story to its source** (find the study, filing, dataset or press release it rests on and check the article against it), **Who funded or owns this** (sponsorship, disclosures and outlet ownership), and **Summarize & flag unverified claims** (sourced vs unsupported, without editorializing). Home and section/column/topic landing pages are excluded. All read-only Ask actions that never modify anything and do not claim to be a formal fact-check. Issue #335. Chrome and Firefox.
+
 ## [50.10.1] - 2026-12-14
 
 ### Added

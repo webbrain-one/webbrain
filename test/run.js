@@ -26297,6 +26297,35 @@ test('scientific paper pages get paper, author, citation and related-work sugges
   assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
+test('news articles get source-tracing, funding, and claim-flagging actions', () => {
+  const articlePages = [
+    'https://www.nytimes.com/2026/01/02/technology/ai-news.html',
+    'https://www.theguardian.com/world/2026/jan/02/some-story',
+    'https://www.bbc.com/news/articles/abcdef',
+    'https://www.reuters.com/markets/some-story-2026-01-02/',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of articlePages) {
+      const ids = build({ url, title: 'article' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['trace-claim-source', 'who-funded-this', 'summarize-flag-claims']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const trace = build({ url, title: 'article' }, { max: 6 }).find((a) => a.id === 'trace-claim-source');
+      assert.equal(trace.mode, 'ask', `${label}: source trace must stay read-only for ${url}`);
+      assert.match(trace.prompt, /primary source|study, filing, dataset|press release/i, `${label}: source trace must seek the primary source for ${url}`);
+      assert.match(build({ url, title: 'article' }, { max: 6 }).find((a) => a.id === 'summarize-flag-claims').prompt, /sourced|unsupported|unsourced/i, `${label}: claim flagging must separate sourced claims for ${url}`);
+    }
+    // Home and section/column/topic landings get no news actions.
+    for (const u of ['https://www.nytimes.com/', 'https://www.nytimes.com/column/tech', 'https://www.theguardian.com/topics/ai']) {
+      assert.equal(build({ url: u, title: 'Hub' }, { max: 6 }).some((a) => a.id === 'trace-claim-source'), false, `${label}: ${u} landing got news actions`);
+    }
+    // A non-news host and a lookalike stay out.
+    assert.equal(build({ url: 'https://example.com/blog/some-post', title: 'Post' }, { max: 6 }).some((a) => a.id === 'trace-claim-source'), false, `${label}: non-news host got news actions`);
+    assert.equal(build({ url: 'https://nytimes.com.evil.test/a/b', title: 'x' }, { max: 6 }).some((a) => a.id === 'trace-claim-source'), false, `${label}: lookalike news host got news actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: articlePages[0], title: 'article' }), buildRecommendedActionsCh({ url: articlePages[0], title: 'article' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };
