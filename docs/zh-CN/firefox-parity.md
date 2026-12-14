@@ -53,5 +53,5 @@ PDF 查看器设置不适用于 Firefox。Firefox 的路由基于 URL/GET，无�
 
 ## 另见
 
-- [架构——Chrome 与 Firefox 的关键差异](architecture.md#chrome-vs-firefox-key-differences)
+- [架构——Chrome 与 Firefox 主要差异](architecture.md#chrome-与-firefox-主要差异)
 - [Firefox 伴生程序](../../firefox-companion/README.md)

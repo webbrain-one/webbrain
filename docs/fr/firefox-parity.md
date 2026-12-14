@@ -67,5 +67,5 @@ content-script après une navigation côté client sur Firefox.
 
 ## Voir aussi
 
-- [Architecture — différences clés Chrome vs Firefox](architecture.md#chrome-vs-firefox-key-differences)
+- [Architecture — différences clés entre Chrome et Firefox](architecture.md#différences-clés-entre-chrome-et-firefox)
 - [Compagnon Firefox](../../firefox-companion/README.md)
