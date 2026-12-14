@@ -54,6 +54,32 @@ const PDF_PATH_RE = /\.pdf$/i;
 // WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
 const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 
+// Stripe: the payments dashboard. WebBrain acts as a co-pilot for billing
+// operations, suggesting high-leverage actions for the current view. Read and
+// draft flows run in Ask mode (read_page on the dashboard tab); guided changes
+// run in Act mode and always show the exact change and wait for approval before
+// anything is created, saved, charged or credited.
+const STRIPE_DASHBOARD_HOST_RE = /(^|\.)dashboard\.stripe\.com$/i;
+
+function stripeContext(host = '', path = '') {
+  if (!STRIPE_DASHBOARD_HOST_RE.test(host)) return null;
+  // Stripe prefixes routes with an optional test-mode segment (/test) and an
+  // optional account-scoped segment (/acct_…); strip any leading combination of
+  // them so the anchored route checks classify these URLs like plain ones.
+  path = String(path).replace(/^(?:\/(?:test|acct_[A-Za-z0-9]+))+/i, '') || '/';
+  if (/^\/settings\/(?:billing|customer-portal|emails)|\/billing\/(?:retries|collections)|^\/settings\b/i.test(path)) return { kind: 'settings' };
+  if (/^\/products\/[^/?#]+/i.test(path) || /^\/prices\/[^/?#]+/i.test(path)) return { kind: 'product' };
+  if (/^\/products\b|^\/prices\b|^\/coupons?\b/i.test(path)) return { kind: 'products' };
+  if (/^\/subscriptions\/[^/?#]+/i.test(path)) return { kind: 'subscription' };
+  if (/^\/subscriptions\b/i.test(path)) return { kind: 'customers' };
+  if (/^\/customers\/[^/?#]+/i.test(path)) return { kind: 'customer' };
+  if (/^\/customers\b/i.test(path)) return { kind: 'customers' };
+  if (/^\/invoices\/[^/?#]+/i.test(path)) return { kind: 'invoice' };
+  if (/^\/invoices\b/i.test(path)) return { kind: 'invoices' };
+  if (/^\/(?:home|getstarted)?\/?$/i.test(path)) return { kind: 'dashboard' };
+  return { kind: 'other' };
+}
+
 // Programmers: package registries, Q&A sites, CI runs, and stack-trace signals.
 // Each registry has a free, reliable JSON endpoint the prompts name directly.
 const PACKAGE_HOST_RE = /(^|\.)(npmjs\.com|pypi\.org|crates\.io|pkg\.go\.dev|docs\.rs|packagist\.org|rubygems\.org)$/i;
@@ -1538,6 +1564,85 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       prompt: 'Summarize this article and separate sourced claims from unsourced ones. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Give a neutral summary of what the article asserts, then list its key claims and mark each as sourced (with what it cites) or unsupported. Note loaded language or missing context without editorializing. Do not modify anything.',
       mode: 'ask',
       runOptions: firstToolRunOptions('summarize-flag-claims', 'read_page', { includeChrome: false }, 'Read the article before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Summarize the claims and mark each sourced or unsupported.']),
+    });
+  }
+
+  const stripe = stripeContext(host, path);
+  if (stripe && (stripe.kind === 'dashboard' || stripe.kind === 'settings' || stripe.kind === 'products' || stripe.kind === 'other')) {
+    addUnique(actions, {
+      id: 'stripe-optimize-churn',
+      label: 'Optimize billing to reduce churn',
+      prompt: 'Review this Stripe account\u2019s billing settings and propose changes that reduce involuntary churn. This is an Act run: work step by step and stop for my approval before saving anything. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to see the current configuration, then guide me through: enabling Stripe Smart Retries; turning on customer emails for upcoming renewals and failed cards; setting sensible dunning/retry intervals; and enabling cancellation-prevention and pause options in the Customer Portal. For each, tell me the current value, what you recommend and why, and the exact click you are about to make. Do not save, toggle, or change any setting until I approve that specific change.',
+      mode: 'act',
+    });
+    addUnique(actions, {
+      id: 'stripe-find-churn',
+      label: 'Find churned-customer emails',
+      prompt: 'Build a win-back list from this Stripe account. This is an Act run used only to read: navigate and click to open the canceled-subscriptions and churned-customers views, then read them, but do not change, refund, cancel or email anything. Use read_page (continuing with read_page continuationArgs while hasMore is true) on each list. For every churned customer, extract the email, the plan/product, the amount, and the cancellation/churn date. Output a clean table I can copy or export for outreach, and note the total at-risk revenue. If a list needs a filter (for example subscription status = canceled), set that filter, but make no other change.',
+      mode: 'act',
+      runOptions: firstToolRunOptions('stripe-find-churn', 'read_page', { includeChrome: false }, 'Read the Stripe dashboard before extracting churned customers.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'List churned customers with email, plan, amount and churn date.']),
+    });
+    addUnique(actions, {
+      id: 'stripe-add-product',
+      label: 'Add a new product',
+      prompt: 'Help me add a new product to this Stripe account. This is an Act run: ask me for the product name, whether the price is recurring or one-time, the billing interval and amount and currency, then create the product and its price and generate a payment link. Show me each value you are about to enter and get my approval before you click Create or Save. Do not create or charge anything until I approve.',
+      mode: 'act',
+    });
+  }
+  if (stripe && stripe.kind === 'product') {
+    addUnique(actions, {
+      id: 'stripe-add-coupon',
+      label: 'Add a coupon / promo code',
+      prompt: 'Create a coupon for this Stripe product. This is an Act run: ask me whether the discount is a percentage or a fixed amount, the amount, and the duration (once, repeating for N months, or forever), then create the coupon and attach it to this product\u2019s price where Stripe allows. Show the exact coupon you will create and wait for my approval before clicking Save. Do not create or change pricing until I approve.',
+      mode: 'act',
+    });
+    addUnique(actions, {
+      id: 'stripe-update-price',
+      label: 'Update this product\u2019s price',
+      prompt: 'Change the price of this Stripe product. Stripe prices are immutable once created, so this is an Act run that: reads the current price with read_page, asks me for the new amount and currency, archives the old price, creates the new price, and sets it as the default for the product. Before each create or archive, tell me exactly what will change and get my approval. Do not archive, create or save a price until I approve.',
+      mode: 'act',
+    });
+    addUnique(actions, {
+      id: 'stripe-payment-link',
+      label: 'Create a payment link',
+      prompt: 'Create a Stripe Checkout payment link for this product. This is an Act run: read the product and its default price with read_page, then open the payment-link flow, confirm the product and price, and create the link. Show me the resulting URL so I can copy it. Wait for my approval before creating the link, and do not change the product or price.',
+      mode: 'act',
+    });
+  }
+  if (stripe && (stripe.kind === 'customer' || stripe.kind === 'subscription' || stripe.kind === 'customers')) {
+    addUnique(actions, {
+      id: 'stripe-draft-dunning',
+      label: 'Draft a dunning / win-back email',
+      prompt: 'Draft a payment-recovery or win-back email for this Stripe customer or subscription. This is a read-only Ask run: you cannot navigate, click or send. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the customer name, plan, amount, and the failed or canceled charge. Then write the email in two tones I can pick from: Loose and friendly (a casual card-expiry nudge for consumer/SaaS plans) and Strict and formal (an overdue-notice / possible-service-interruption tone for enterprise). Include a clear call to update payment. Do not send anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('stripe-draft-dunning', 'read_page', { includeChrome: false }, 'Read the customer before drafting the email.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Draft the email in a loose and a strict tone.']),
+    });
+    addUnique(actions, {
+      id: 'stripe-offer-discount',
+      label: 'Offer a discount to prevent churn',
+      prompt: 'Apply a retention discount to this Stripe subscription. This is an Act run: ask me for the discount (for example 20% off for 3 months), find or create the coupon, and attach it to this subscription. Show me the exact coupon and the subscription it will apply to, and wait for my approval before saving. Do not create, apply or change billing until I approve.',
+      mode: 'act',
+    });
+    addUnique(actions, {
+      id: 'stripe-extend-pause',
+      label: 'Extend trial or pause subscription',
+      prompt: 'Extend the trial or pause this Stripe subscription as a retention gesture. This is an Act run: read the current trial end date or billing period with read_page, ask me how many days to extend or whether to pause and for how long, then make the change. Show the new dates before saving and get my approval. Do not change the subscription until I approve.',
+      mode: 'act',
+    });
+  }
+  if (stripe && (stripe.kind === 'invoice' || stripe.kind === 'invoices')) {
+    addUnique(actions, {
+      id: 'stripe-follow-up-invoice',
+      label: 'Follow up on an overdue invoice',
+      prompt: 'Draft a reminder for this overdue Stripe invoice. This is a read-only Ask run: you cannot navigate, click or send. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the invoice number, amount, due date and the customer contact, then write a short, courteous follow-up that includes the hosted invoice pay link. Do not send it or change the invoice.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('stripe-follow-up-invoice', 'read_page', { includeChrome: false }, 'Read the invoice before drafting the reminder.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Draft the reminder with amount, due date and pay link.']),
+    });
+    addUnique(actions, {
+      id: 'stripe-void-invoice',
+      label: 'Void or write off the invoice',
+      prompt: 'Void or write off an uncollectible Stripe invoice. This is an Act run: read the invoice with read_page, tell me the current status and the consequence of voiding versus writing off, ask which I want, and then perform it. Wait for my explicit approval before clicking Void or Write off, because this affects revenue.',
+      mode: 'act',
     });
   }
 
