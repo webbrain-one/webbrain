@@ -70,3 +70,6 @@ build/
 
 # Mobile app (local dev)
 mobile/
+
+# Temp logs from runjs sandbox executions
+.tmp-runjs*.log
