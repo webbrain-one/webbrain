@@ -146,17 +146,23 @@ function withDocsFooter(html, file, dictionaries) {
   // renders the footer in each FAQ's own language.
   if (normalized.endsWith('/faq/index.html')) return html;
   const lang = guideLanguageFor(normalized);
+  // Keep the footer's "For websites" link in sync with the localized homepage:
+  // /websites/<lang>/ where a localized websites page exists, else English.
+  // Mirror WEBSITES_LANGS in web/build/build.mjs.
+  const WEBSITES_LANGS = ['tr', 'fr', 'zh'];
+  const websitesPath = WEBSITES_LANGS.includes(lang) ? `/websites/${lang}/` : '/websites/';
   if (lang !== 'en') {
     const { overview, faq } = GUIDE_LANGUAGES[lang];
     return withSiteFooter(html, dictionaries[lang], {
       browserPath: `/${lang}/`,
       companionPath: `/companion/${lang}/`,
       desktopPath: `/desktop/${lang}/`,
+      websitesPath,
       docsPath: overview,
       faqPath: faq,
     });
   }
-  return withSiteFooter(html, dictionaries.en, { desktopPath: '/desktop/' });
+  return withSiteFooter(html, dictionaries.en, { desktopPath: '/desktop/', websitesPath });
 }
 
 async function main() {

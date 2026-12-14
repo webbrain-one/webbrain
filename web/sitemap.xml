@@ -1148,6 +1148,35 @@
   </url>
   <url>
     <loc>https://webbrain.one/websites/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/websites/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/websites/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/websites/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/websites/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/websites/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/websites/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/websites/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/websites/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/websites/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/websites/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/websites/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/websites/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/websites/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/websites/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/websites/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/websites/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/websites/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/websites/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/websites/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/websites/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/websites/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/websites/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/websites/"/>
   </url>
   <url>
     <loc>https://webbrain.one/ai-browser-agent/</loc>

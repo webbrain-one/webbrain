@@ -346,7 +346,7 @@ function browserPathFor(locale) {
 }
 
 function pageUrlFor(page, locale) {
-  if (page === 'websites') return `${SITE_ORIGIN}${WEBSITES_PATH}`;
+  if (page === 'websites') return websitesUrlFor(locale);
   if (page === 'ambassadors') return `${SITE_ORIGIN}/ambassadors/`;
   if (page === 'desktop') return desktopUrlFor(locale);
   return homeUrlFor(locale);
@@ -358,6 +358,23 @@ function desktopPathFor(locale) {
 
 function desktopUrlFor(locale) {
   return `${SITE_ORIGIN}${desktopPathFor(locale)}`;
+}
+
+// WebBrain for websites is localized into English plus WEBSITES_LANGS; other
+// locales keep linking to the English page (no localized page exists yet).
+const WEBSITES_LANGS = ['tr', 'fr', 'zh'];
+
+function websitesHasLocalizedPage(locale) {
+  return locale.isDefault || WEBSITES_LANGS.includes(locale.code);
+}
+
+function websitesPathFor(locale) {
+  if (!websitesHasLocalizedPage(locale)) return WEBSITES_PATH;
+  return locale.isDefault ? WEBSITES_PATH : `${WEBSITES_PATH}${locale.code}/`;
+}
+
+function websitesUrlFor(locale) {
+  return `${SITE_ORIGIN}${websitesPathFor(locale)}`;
 }
 
 function standaloneBrowserUrlFor(locale) {
@@ -411,7 +428,7 @@ function siteFooterFor(dict, locale, page) {
     : [];
   return siteFooter(dict, {
     browserPath: browserPathFor(locale),
-    websitesPath: WEBSITES_LAUNCHED ? WEBSITES_PATH : null,
+    websitesPath: WEBSITES_LAUNCHED ? websitesPathFor(locale) : null,
     companionPath: companionPathFor(locale),
     // Every page's footer points at the Desktop chooser, in the page's language.
     desktopPath: desktopPathFor(locale),
@@ -447,9 +464,16 @@ function homeTitleSize(dict) {
 }
 
 function hreflangBlockFor(page) {
-  // The websites, research, landing, and ambassador pages are English-only,
-  // so they have no alternates to announce.
-  if (page === 'websites' || page === 'research' || page === 'landing' || page === 'ambassadors') return '';
+  // WebBrain for websites is localized into English plus WEBSITES_LANGS; only
+  // those alternates exist. Research, landing, and ambassador pages stay
+  // English-only.
+  if (page === 'websites') {
+    const langs = LOCALES.filter((l) => l.isDefault || WEBSITES_LANGS.includes(l.code));
+    const links = langs.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${websitesUrlFor(l)}">`);
+    const xDefault = `  <link rel="alternate" hreflang="x-default" href="${websitesUrlFor(LOCALES[0])}">`;
+    return [...links, xDefault].join('\n');
+  }
+  if (page === 'research' || page === 'landing' || page === 'ambassadors') return '';
   if (page === 'desktop') return buildHreflangBlock(desktopUrlFor);
   return buildHreflangBlock(homeUrlFor);
 }
@@ -794,7 +818,7 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{page_url\}\}/g, pageUrlFor(page, locale))
     .replace(/\{\{browser_path\}\}/g, browserPathFor(locale))
     .replace(/\{\{companion_path\}\}/g, companionPathFor(locale))
-    .replace(/\{\{websites_path\}\}/g, WEBSITES_PATH)
+    .replace(/\{\{websites_path\}\}/g, websitesPathFor(locale))
     .replace(/\{\{sites_dashboard_url\}\}/g, SITES_DASHBOARD_URL)
     .replace(/\{\{sites_demo_site_id\}\}/g, SITES_DEMO_SITE_ID)
     .replace(/\{\{mockup_panel_header\}\}/g, () => MOCKUP_PANEL_HEADER)
@@ -884,6 +908,7 @@ async function main() {
   const websitesTemplate = await readFile(WEBSITES_TEMPLATE_PATH, 'utf8');
   const desktopTemplate = await readFile(DESKTOP_TEMPLATE_PATH, 'utf8');
   const desktopKeys = ['nav.desktop', ...Array.from(desktopTemplate.matchAll(/\{\{t:([\w.]+)\}\}/g), ([, key]) => key)];
+  const websitesKeys = Array.from(websitesTemplate.matchAll(/\{\{t(?:-html)?:([\w.]+)\}\}/g), ([, key]) => key);
   const faqTemplate = await readFile(FAQ_TEMPLATE_PATH, 'utf8');
   const researchTemplate = await readFile(RESEARCH_TEMPLATE_PATH, 'utf8');
   const researchData = JSON.parse(await readFile(RESEARCH_DATA_PATH, 'utf8'));
@@ -929,6 +954,12 @@ async function main() {
     if (missingDesktopKeys.length) {
       throw new Error(`[${locale.code}] missing Desktop translations: ${missingDesktopKeys.join(', ')}`);
     }
+    if (WEBSITES_LANGS.includes(locale.code)) {
+      const missingWebsitesKeys = websitesKeys.filter((key) => typeof raw[key] !== 'string' || !raw[key].trim());
+      if (missingWebsitesKeys.length) {
+        throw new Error(`[${locale.code}] missing websites translations: ${missingWebsitesKeys.join(', ')}`);
+      }
+    }
 
     let dict = raw;
     if (!locale.isDefault) {
@@ -956,9 +987,11 @@ async function main() {
       { page: 'home', source: template, outPath: path.join(localeDir, 'index.html') },
       { page: 'desktop', source: desktopTemplate, outPath: path.join(ROOT, desktopPathFor(locale), 'index.html') },
     ];
-    // WebBrain for websites launches in English only.
+    // WebBrain for websites is localized into English plus WEBSITES_LANGS.
+    if (locale.isDefault || WEBSITES_LANGS.includes(locale.code)) {
+      pages.push({ page: 'websites', source: websitesTemplate, outPath: path.join(ROOT, websitesPathFor(locale), 'index.html') });
+    }
     if (locale.isDefault) {
-      pages.push({ page: 'websites', source: websitesTemplate, outPath: path.join(ROOT, 'websites', 'index.html') });
       // Search-intent pages and video walkthroughs use the English landing template.
       for (const landing of [...landingPages, ...useCasePages]) {
         pages.push({
@@ -1019,7 +1052,9 @@ async function main() {
   const sitemapUrls = [
     ...LOCALES.map((l) => ({ loc: homeUrlFor(l), alternates: 'home' })),
     ...LOCALES.map((l) => ({ loc: desktopUrlFor(l), alternates: 'desktop' })),
-    ...(WEBSITES_LAUNCHED ? [{ loc: `${SITE_ORIGIN}${WEBSITES_PATH}` }] : []),
+    ...(WEBSITES_LAUNCHED
+      ? LOCALES.filter((l) => l.isDefault || WEBSITES_LANGS.includes(l.code)).map((l) => ({ loc: websitesUrlFor(l), alternates: 'websites' }))
+      : []),
     ...landingPages.map(({ path: landingPath }) => ({ loc: `${SITE_ORIGIN}${landingPath}` })),
     ...useCasePages.map(({ path, video }) => ({ loc: `${SITE_ORIGIN}${path}`, video })),
     ...researchPages.map(({ slug }) => ({ loc: `${SITE_ORIGIN}${researchPathFor(slug)}` })),
@@ -1056,14 +1091,17 @@ async function main() {
     ...(useCasePages.length ? ['        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"'] : []),
     '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...sitemapUrls.map((u) => {
-      const alternateUrlFor = { desktop: desktopUrlFor, faq: faqUrlFor, home: homeUrlFor }[u.alternates];
+      const alternateUrlFor = { desktop: desktopUrlFor, faq: faqUrlFor, home: homeUrlFor, websites: websitesUrlFor }[u.alternates];
+      const alternateLocales = u.alternates === 'websites'
+        ? LOCALES.filter((l) => l.isDefault || WEBSITES_LANGS.includes(l.code))
+        : LOCALES;
       const alts = u.alternates === 'easy-cli-proxy'
         ? ['en', ...TRANSLATED_DOCS_LANGS]
             .map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE_ORIGIN}/docs/${code === 'en' ? '' : `${code}/`}easy-cli-proxy/"/>`)
             .concat([`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/docs/easy-cli-proxy/"/>`])
             .join('\n') + '\n'
         : u.alternates
-          ? LOCALES.map(
+          ? alternateLocales.map(
               (l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${alternateUrlFor(l)}"/>`,
             ).concat([`    <xhtml:link rel="alternate" hreflang="x-default" href="${alternateUrlFor(LOCALES[0])}"/>`]).join('\n') + '\n'
           : '';
