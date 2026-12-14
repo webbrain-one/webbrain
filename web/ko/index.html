@@ -265,7 +265,7 @@
       "name": "LM Studio에서도 사용할 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "예. WebBrain의 읽기 전용 네트워크 도구 — fetch_url과 research_url — 는 LM Studio의 독립 플러그인으로도 제공되며 webbrain/web-tools에서 받을 수 있습니다. lms clone webbrain/web-tools로 설치하고 LM Studio의 아무 채팅에서나 켜면, 도구 호출이 가능한 모든 모델이 브라우저 확장을 설치하지 않고도 이 두 도구를 호출할 수 있습니다. 순수 Node, 헤드리스 브라우저 없음. 소스: lmstudio-plugin/."
+        "text": "예. WebBrain의 읽기 전용 네트워크 도구 — fetch_url과 research_url — 는 LM Studio의 독립 플러그인으로도 제공되며 webbrain/web-tools에서 받을 수 있습니다. lms clone webbrain/web-tools로 설치하고 LM Studio의 아무 채팅에서나 켜면, 도구 호출이 가능한 모든 모델이 브라우저 확장을 설치하지 않고도 이 두 도구를 호출할 수 있습니다. 순수 Node, 헤드리스 브라우저 없음. 소스: integrations/lmstudio-plugin/."
       }
     },
     {
@@ -5988,34 +5988,8 @@
     </ol>
     <div class="mcp-foot">
       <a href="/docs/mcp/" class="btn btn-primary">전체 MCP 가이드 열기</a>
-      <a href="https://github.com/webbrain-one/webbrain/tree/main/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
       <p class="mcp-req">WebBrain이 설치된 Chrome, Edge, Brave, Opera 또는 Vivaldi와 같은 컴퓨터의 Node.js 20 이상이 필요합니다.</p>
-    </div>
-  </div>
-
-  <div class="developer-frameworks-wrap">
-    <h3 class="developer-frameworks-heading">vs. AI 에이전트 프레임워크 <span style="font-weight:400; font-size:13px;">(다른 범주)</span></h3>
-    <div class="compare-table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>측면</th>
-            <th class="highlight">WebBrain</th>
-            <th>OpenClaw / Browser-Use / 등</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>그게 무엇인가요?</td><td class="highlight">브라우저 확장 (최종 사용자 도구)</td><td>에이전트 프레임워크 / SDK (개발자 도구)</td></tr>
-          <tr><td>대상 사용자</td><td class="highlight">누구나 — 코딩 필요 없음</td><td>자동화를 만드는 개발자</td></tr>
-          <tr><td>설치</td><td class="highlight">원클릭 브라우저 설치</td><td>Python/Docker 설정 필요</td></tr>
-          <tr><td>UI</td><td class="highlight">내장 사이드 패널 채팅</td><td>UI 없음 — 코드 또는 API만</td></tr>
-          <tr><td>브라우저 제어</td><td>Content script (경량)</td><td>CDP / Playwright (완전 제어)</td></tr>
-          <tr><td>멀티 탭 워크플로</td><td>탭별 대화</td><td>프로그래머블 멀티 탭 오케스트레이션</td></tr>
-          <tr><td>헤드리스 모드</td><td>아니요 — 당신의 브라우저에서 실행</td><td>예 — 헤드리스 자동화</td></tr>
-          <tr><td>확장성</td><td>커스텀 LLM 프로바이더 추가</td><td>완전한 Python SDK, 커스텀 도구</td></tr>
-          <tr><td>가장 적합한 용도</td><td class="highlight">일상 브라우징 AI 어시스턴트</td><td>자동 스크래핑 / 테스트 파이프라인</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>

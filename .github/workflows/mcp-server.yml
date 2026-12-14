@@ -4,14 +4,14 @@ on:
   pull_request:
     paths:
       - ".github/workflows/mcp-server.yml"
-      - "mcp-server/**"
+      - "integrations/mcp-server/**"
       - "web/docs/mcp/**"
   push:
     branches:
       - main
     paths:
       - ".github/workflows/mcp-server.yml"
-      - "mcp-server/**"
+      - "integrations/mcp-server/**"
       - "web/docs/mcp/**"
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 5
     defaults:
       run:
-        working-directory: mcp-server
+        working-directory: integrations/mcp-server
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: mcp-server/package-lock.json
+          cache-dependency-path: integrations/mcp-server/package-lock.json
 
       - name: Install dependencies
         run: npm ci

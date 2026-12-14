@@ -5,7 +5,7 @@ on:
     paths:
       - ".github/workflows/safari.yml"
       - "package.json"
-      - "safari/**"
+      - "integrations/safari/**"
       - "scripts/build-safari.mjs"
       - "scripts/build-unpacked.mjs"
       - "scripts/build-zip.mjs"

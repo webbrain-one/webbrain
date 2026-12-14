@@ -69,6 +69,6 @@ its image is rebuilt. Rebuild archives from the validated release commit;
 older ZIPs can omit fixes even when their filenames have the current version.
 
 Run the extension checks with `npm run test:bot-memory` and the relay checks
-with `npm test --prefix mcp-server`. The platform's
+with `npm test --prefix integrations/mcp-server`. The platform's
 `scripts/browser-capabilities.mjs` also verifies `run_provider_v1`,
 `private_results_v1`, and `bot_memory_v1` against the candidate Chrome source.

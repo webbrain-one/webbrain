@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>WebBrain কিভাবে OpenClaw, ব্রাউজার-ব্যবহার এবং অন্যান্য AI এজেন্ট ফ্রেমওয়ার্কের সাথে তুলনা করে?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>এগুলি বিভিন্ন ধরণের সরঞ্জাম। WebBrain হল একটি ব্রাউজার এক্সটেনশন — আপনি এটিকে Chrome বা Firefox-এ ইনস্টল করুন এবং পাশের প্যানেলে এটির সাথে চ্যাট করুন, কোন কোডিংয়ের প্রয়োজন নেই৷ OpenClaw এবং Browser-Use-এর মত ফ্রেমওয়ার্ক হল Python-এ স্বয়ংক্রিয় ব্রাউজার পাইপলাইন তৈরির জন্য ডেভেলপার SDK, সাধারণত হেডলেস ব্রাউজার এবং CDP ব্যবহার করে। এইভাবে চিন্তা করুন: WebBrain একটি AI সহকারীর সাথে প্রতিদিন ব্রাউজ করার জন্য; এজেন্ট ফ্রেমওয়ার্ক স্ক্র্যাপিং বট এবং পরীক্ষা অটোমেশন নির্মাণের জন্য। আপনি উভয়ই ব্যবহার করতে পারেন - তারা একে অপরের পরিপূরক।</p></div>
+        <div class="faq-answer"><p>এগুলি বিভিন্ন ধরণের সরঞ্জাম। WebBrain হল একটি ব্রাউজার এক্সটেনশন — আপনি এটিকে Chrome বা Firefox-এ ইনস্টল করুন এবং পাশের প্যানেলে এটির সাথে চ্যাট করুন, কোন কোডিংয়ের প্রয়োজন নেই৷ OpenClaw এবং Browser-Use-এর মত ফ্রেমওয়ার্ক হল Python-এ স্বয়ংক্রিয় ব্রাউজার পাইপলাইন তৈরির জন্য ডেভেলপার SDK, সাধারণত হেডলেস ব্রাউজার এবং CDP ব্যবহার করে। এইভাবে চিন্তা করুন: WebBrain একটি AI সহকারীর সাথে প্রতিদিন ব্রাউজ করার জন্য; এজেন্ট ফ্রেমওয়ার্ক স্ক্র্যাপিং বট এবং পরীক্ষা অটোমেশন নির্মাণের জন্য। আপনি উভয়ই ব্যবহার করতে পারেন - তারা একে অপরের পরিপূরক।</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">বনাম এআই এজেন্ট ফ্রেমওয়ার্ক <span style="font-weight:400; font-size:13px;">(বিভিন্ন বিভাগ)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>দৃষ্টিভঙ্গি</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw/Browser-Use/ etc.</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>এটা কি?</td><td class="highlight">ব্রাউজার এক্সটেনশন (শেষ-ব্যবহারকারীর টুল)</td><td>এজেন্ট ফ্রেমওয়ার্ক / SDK (ডেভেলপার টুল)</td></tr>
+            <tr><td>লক্ষ্য ব্যবহারকারী</td><td class="highlight">যে কেউ - কোন কোডিং প্রয়োজন</td><td>বিকাশকারীরা অটোমেশন তৈরি করছে</td></tr>
+            <tr><td>ইনস্টলেশন</td><td class="highlight">এক-ক্লিক ব্রাউজার ইনস্টল</td><td>পাইথন/ডকার সেটআপ প্রয়োজন</td></tr>
+            <tr><td>UI</td><td class="highlight">অন্তর্নির্মিত সাইড প্যানেল চ্যাট</td><td>কোন UI নেই — শুধুমাত্র কোড বা API</td></tr>
+            <tr><td>ব্রাউজার নিয়ন্ত্রণ</td><td>বিষয়বস্তুর স্ক্রিপ্ট (হালকা)</td><td>সিডিপি / নাট্যকার (সম্পূর্ণ নিয়ন্ত্রণ)</td></tr>
+            <tr><td>মাল্টি-ট্যাব ওয়ার্কফ্লো</td><td>ট্যাব প্রতি কথোপকথন</td><td>প্রোগ্রামেবল মাল্টি-ট্যাব অর্কেস্ট্রেশন</td></tr>
+            <tr><td>মাথাবিহীন মোড</td><td>না — আপনার ব্রাউজারে চলে</td><td>হ্যাঁ — হেডলেস অটোমেশন</td></tr>
+            <tr><td>এক্সটেনসিবিলিটি</td><td>কাস্টম এলএলএম প্রদানকারী যোগ করুন</td><td>সম্পূর্ণ পাইথন SDK, কাস্টম টুল</td></tr>
+            <tr><td>জন্য সেরা</td><td class="highlight">দৈনিক ব্রাউজিং এআই সহকারী</td><td>স্বয়ংক্রিয় স্ক্র্যাপিং / টেস্টিং পাইপলাইন</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>আমি কি WebBrain ওয়ার্কফ্লো সম্পাদনা করতে পারি?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
@@ -734,7 +792,7 @@
       </details>
       <details class="faq-question" id="lm-studio" data-faq-item>
         <summary><span>আমি কি এটি LM Studio তেও ব্যবহার করতে পারি?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>হ্যাঁ। WebBrain-এর শুধুমাত্র পঠনযোগ্য নেটওয়ার্ক টুলস — <code>fetch_url</code> এবং <code>research_url</code> - এছাড়াও একটি স্বতন্ত্র হিসাবে জাহাজ <a href="https://lmstudio.ai" target="_blank">LM Studio</a> এ প্লাগইন করুন <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">ওয়েবব্রেন/ওয়েব-টুল</a>. দিয়ে ইনস্টল করুন <code>lms clone webbrain/web-tools</code> এবং যেকোনো LM Studio চ্যাটে এটিকে টগল করুন — যেকোনো টুল-সক্ষম মডেল আপনি ব্রাউজার এক্সটেনশন ইনস্টল না করেই সেই দুটি টুলকে কল করতে পারেন। বিশুদ্ধ নোড, কোন হেডলেস ব্রাউজার। সূত্র: <a href="https://github.com/webbrain-one/webbrain/tree/main/lmstudio-plugin" target="_blank">lmstudio-প্লাগইন/</a>.</p></div>
+        <div class="faq-answer"><p>হ্যাঁ। WebBrain-এর শুধুমাত্র পঠনযোগ্য নেটওয়ার্ক টুলস — <code>fetch_url</code> এবং <code>research_url</code> - এছাড়াও একটি স্বতন্ত্র হিসাবে জাহাজ <a href="https://lmstudio.ai" target="_blank">LM Studio</a> এ প্লাগইন করুন <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">ওয়েবব্রেন/ওয়েব-টুল</a>. দিয়ে ইনস্টল করুন <code>lms clone webbrain/web-tools</code> এবং যেকোনো LM Studio চ্যাটে এটিকে টগল করুন — যেকোনো টুল-সক্ষম মডেল আপনি ব্রাউজার এক্সটেনশন ইনস্টল না করেই সেই দুটি টুলকে কল করতে পারেন। বিশুদ্ধ নোড, কোন হেডলেস ব্রাউজার। সূত্র: <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/lmstudio-plugin" target="_blank">lmstudio-প্লাগইন/</a>.</p></div>
       </details>
     </section>
     <section class="faq-topic" id="topic-browsers" data-faq-topic>

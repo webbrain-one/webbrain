@@ -16,11 +16,11 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="README.hi.md">हिन्दी</a> ·
-  <a href="README.zh-CN.md">中文</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.tr.md">Türkçe</a> ·
+  <a href="docs/translations/README.hi.md">हिन्दी</a> ·
+  <a href="docs/translations/README.zh-CN.md">中文</a> ·
+  <a href="docs/translations/README.fr.md">Français</a> ·
+  <a href="docs/translations/README.ja.md">日本語</a> ·
+  <a href="docs/translations/README.tr.md">Türkçe</a> ·
   <a href="docs/">Docs</a> ·
   <a href="https://webbrain.one">Website</a> ·
   <a href="https://discord.gg/cgC325ssfw">Discord</a> ·
@@ -267,12 +267,14 @@ configuration. Bug reports and feature requests belong in
 src/chrome/     Manifest V3 build — service worker, chrome.scripting, sidePanel
 src/firefox/    Manifest V2 build — background page, executeScript, sidebar_action
 docs/           Design and reference docs (en, zh-CN, fr)
-mcp-server/     MCP server — delegate browser tasks from Claude Code, Codex, Cursor
-integrations/omarchy/  Omarchy Quickshell plugin and selected-agent setup helper
-lmstudio-plugin/  Web tools + browser delegation as a standalone LM Studio plugin
+apps/           Murshid browser and WebBrain Companion desktop app
+integrations/   MCP, LM Studio, Safari, embed widget, DeepSeek Harness, Omarchy
 web/            Landing site and docs site
 test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
+
+For desktop setup, see [Run Murshid from source](apps/murshid/README.md#run-it)
+or [WebBrain Companion](apps/webbrain-systray/README.md).
 
 Nearly all agent code is shared between the two builds. See
 [architecture](docs/architecture.md#chrome-vs-firefox-key-differences) for where
@@ -293,7 +295,7 @@ content-script re-injection after client-side navigation.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). To add a tool, follow the checklist in
+See [CONTRIBUTING.md](docs/CONTRIBUTING.md). To add a tool, follow the checklist in
 [adding a tool](docs/adding-a-tool.md). To add a provider, subclass
 `BaseLLMProvider`, implement `chat()` (and optionally `chatStream()`), and
 register it in `providers/manager.js` — mirroring both changes to
@@ -302,6 +304,9 @@ register it in `providers/manager.js` — mirroring both changes to
 [providers and models](docs/providers-and-models.md#adding-a-provider).
 
 Recent changes are in [CHANGELOG.md](CHANGELOG.md).
+
+[Open tasks](docs/TODOs.md) · [Code of conduct](docs/CODE_OF_CONDUCT.md) ·
+[Governance](docs/GOVERNANCE.md) · [Report a vulnerability](docs/SECURITY.md)
 
 ## MCP server
 
@@ -351,7 +356,7 @@ commands can use the opt-in token handshake described in
 If Settings reports **Connection error: WebSocket error**, nothing is normally
 listening at the configured URL. Start the MCP server, confirm that the URL uses
 port `17374`, and leave its process running. See the
-[`mcp-server` troubleshooting guide](mcp-server/README.md#troubleshooting) for a
+[`mcp-server` troubleshooting guide](integrations/mcp-server/README.md#troubleshooting) for a
 listener check and the other bridge ports.
 
 ```
@@ -368,7 +373,7 @@ connection diagnostics.
 in-browser approval prompts a human gets. The server exposes task delegation
 rather than the ~50 low-level browser primitives: WebBrain's permission gate
 lives in the agent loop, so per-primitive access over a socket would sit below
-the gate and bypass it. Details in [`mcp-server/`](mcp-server/).
+the gate and bypass it. Details in [`integrations/mcp-server/`](integrations/mcp-server/).
 
 The complete client setup, tool arguments, run lifecycle, structured-output
 examples, safety boundaries, and troubleshooting guide live at
@@ -413,7 +418,7 @@ reaching the authenticated and client-rendered pages plain HTTP cannot. It
 degrades with an actionable message when no extension is attached, and the HTTP
 tools keep working on Firefox.
 
-Source: [`lmstudio-plugin/`](lmstudio-plugin/).
+Source: [`integrations/lmstudio-plugin/`](integrations/lmstudio-plugin/).
 
 
 ## Sponsors

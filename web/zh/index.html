@@ -265,7 +265,7 @@
       "name": "我能在 LM Studio 里也用吗?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。WebBrain 的只读网络工具 —— fetch_url 和 research_url —— 也作为独立的 LM Studio 插件发布在 webbrain/web-tools。用 lms clone webbrain/web-tools 安装,然后在任意 LM Studio 聊天里开启 —— 任何支持工具调用的模型都能调用这两个工具,你不需要安装浏览器扩展。纯 Node,无 headless 浏览器。源码:lmstudio-plugin/。"
+        "text": "可以。WebBrain 的只读网络工具 —— fetch_url 和 research_url —— 也作为独立的 LM Studio 插件发布在 webbrain/web-tools。用 lms clone webbrain/web-tools 安装,然后在任意 LM Studio 聊天里开启 —— 任何支持工具调用的模型都能调用这两个工具,你不需要安装浏览器扩展。纯 Node,无 headless 浏览器。源码:integrations/lmstudio-plugin/。"
       }
     },
     {
@@ -5988,34 +5988,8 @@
     </ol>
     <div class="mcp-foot">
       <a href="/docs/mcp/" class="btn btn-primary">打开完整 MCP 指南</a>
-      <a href="https://github.com/webbrain-one/webbrain/tree/main/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
       <p class="mcp-req">需要安装了 WebBrain 的 Chrome、Edge、Brave、Opera 或 Vivaldi，以及同一台电脑上的 Node.js 20+。</p>
-    </div>
-  </div>
-
-  <div class="developer-frameworks-wrap">
-    <h3 class="developer-frameworks-heading">对比 AI 代理框架 <span style="font-weight:400; font-size:13px;">(不同品类)</span></h3>
-    <div class="compare-table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>维度</th>
-            <th class="highlight">WebBrain</th>
-            <th>OpenClaw / Browser-Use / 等</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>是什么?</td><td class="highlight">浏览器扩展(面向终端用户的工具)</td><td>代理框架 / SDK(面向开发者的工具)</td></tr>
-          <tr><td>目标用户</td><td class="highlight">任何人 —— 无需编码</td><td>构建自动化的开发者</td></tr>
-          <tr><td>安装</td><td class="highlight">一键浏览器安装</td><td>需要 Python/Docker 环境</td></tr>
-          <tr><td>界面</td><td class="highlight">内置侧边栏聊天</td><td>无 UI —— 仅代码或 API</td></tr>
-          <tr><td>浏览器控制</td><td>Content script(轻量)</td><td>CDP / Playwright(完全控制)</td></tr>
-          <tr><td>多标签工作流</td><td>按标签独立会话</td><td>可编程多标签编排</td></tr>
-          <tr><td>无头模式</td><td>否 —— 在你的浏览器中运行</td><td>是 —— 无头自动化</td></tr>
-          <tr><td>可扩展性</td><td>添加自定义 LLM 提供商</td><td>完整 Python SDK、自定义工具</td></tr>
-          <tr><td>最适合</td><td class="highlight">日常浏览的 AI 助手</td><td>自动化抓取 / 测试流水线</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>

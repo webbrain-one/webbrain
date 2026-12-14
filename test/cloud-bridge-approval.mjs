@@ -5,7 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { createHmac, randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { startApprovalServer } from '../examples/cloud-bridge-approval-server.mjs';
+import { startApprovalServer } from '../docs/examples/cloud-bridge-approval-server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = fs.readFileSync(path.join(ROOT, 'src/chrome/src/offscreen/cloud-bridge.js'), 'utf8');
@@ -638,7 +638,7 @@ for (const [label, createController] of [['chrome', null], ['firefox', createFxC
 }
 
 // ---- Local bridge pairing (MCP server / LM Studio plugin) ----
-// Same vector as mcp-server/test/pairing.test.mjs and the LM Studio test, so
+// Same vector as integrations/mcp-server/test/pairing.test.mjs and the LM Studio test, so
 // the extension and both servers cannot drift apart.
 const PAIRING_VECTOR = {
   key: 'webbrain-pairing-test-vector-key',

@@ -1,5 +1,5 @@
 // Parity fixtures for the Companion's Go port of Compass VLD v6 2B
-// (webbrain-systray/internal/d1/compass*.go): synthetic screens rendered by
+// (apps/webbrain-systray/internal/d1/compass*.go): synthetic screens rendered by
 // Chromium at several sizes, the same screens as JPEG and WebP, and
 // d1-format decision requests (text-only and with screenshots). Each image is
 // also decoded the way the extension's offscreen worker decodes it (fetch ->

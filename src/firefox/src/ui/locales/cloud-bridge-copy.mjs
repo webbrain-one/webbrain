@@ -40,7 +40,7 @@ export default {
   "st.cb.approved": 'Connected and approved.',
   "st.cb.rejected": 'Rejected by the backend: {reason}',
   "st.cb.unreachable": 'Backend unreachable at {url}.',
-  "st.cb.howto_html": 'To try it locally, run <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> from the WebBrain checkout, enter the same token here, then press “Save &amp; test connection”. Type <code>approve</code> in that terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentation</a>',
+  "st.cb.howto_html": 'To try it locally, run <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> from the WebBrain checkout, enter the same token here, then press “Save &amp; test connection”. Type <code>approve</code> in that terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentation</a>',
 };
 
 // Per-locale translations for the Bridge settings tab. Every locale below must
@@ -89,7 +89,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'متصل وتمت الموافقة.',
     "st.cb.rejected": 'رفضته الواجهة الخلفية: {reason}',
     "st.cb.unreachable": 'تعذر الوصول إلى الواجهة الخلفية على {url}.',
-    "st.cb.howto_html": 'لتجربته محليًا، شغّل <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> من نسخة WebBrain، وأدخل نفس الرمز هنا، ثم اضغط “حفظ &amp; اختبار الاتصال”. اكتب <code>approve</code> في تلك الوحدة الطرفية. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">الوثائق</a>'
+    "st.cb.howto_html": 'لتجربته محليًا، شغّل <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> من نسخة WebBrain، وأدخل نفس الرمز هنا، ثم اضغط “حفظ &amp; اختبار الاتصال”. اكتب <code>approve</code> في تلك الوحدة الطرفية. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">الوثائق</a>'
   },
   bn: {
     "st.cb.invalid_url": '127.0.0.1, localhost অথবা ::1 সহ একটি স্থানীয় ws:// URL ব্যবহার করুন।',
@@ -132,7 +132,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'সংযুক্ত এবং অনুমোদিত।',
     "st.cb.rejected": 'ব্যাকএন্ড দ্বারা প্রত্যাখ্যাত: {reason}',
     "st.cb.unreachable": 'ব্যাকএন্ড {url}-এ পৌঁছানো যাচ্ছে না।',
-    "st.cb.howto_html": 'স্থানীয়ভাবে চেষ্টা করতে, WebBrain চেকআউট থেকে <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> চালান, একই টোকেন এখানে লিখুন, তারপর “সংরক্ষণ &amp; সংযোগ পরীক্ষা” চাপুন। সেই টার্মিনালে <code>approve</code> টাইপ করুন। <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">ডকুমেন্টেশন</a>'
+    "st.cb.howto_html": 'স্থানীয়ভাবে চেষ্টা করতে, WebBrain চেকআউট থেকে <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> চালান, একই টোকেন এখানে লিখুন, তারপর “সংরক্ষণ &amp; সংযোগ পরীক্ষা” চাপুন। সেই টার্মিনালে <code>approve</code> টাইপ করুন। <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">ডকুমেন্টেশন</a>'
   },
   de: {
     "st.cb.invalid_url": 'Verwende eine lokale ws://-URL mit 127.0.0.1, localhost oder ::1.',
@@ -175,7 +175,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Verbunden und genehmigt.',
     "st.cb.rejected": 'Vom Backend abgelehnt: {reason}',
     "st.cb.unreachable": 'Backend unter {url} nicht erreichbar.',
-    "st.cb.howto_html": 'Zum lokalen Ausprobieren <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> aus dem WebBrain-Checkout ausführen, dasselbe Token hier eingeben, dann “Speichern &amp; Verbindung testen” drücken. <code>approve</code> in dieses Terminal eingeben. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentation</a>'
+    "st.cb.howto_html": 'Zum lokalen Ausprobieren <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> aus dem WebBrain-Checkout ausführen, dasselbe Token hier eingeben, dann “Speichern &amp; Verbindung testen” drücken. <code>approve</code> in dieses Terminal eingeben. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentation</a>'
   },
   es: {
     "st.cb.invalid_url": 'Usa una URL ws:// local con 127.0.0.1, localhost o ::1.',
@@ -218,7 +218,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Conectado y aprobado.',
     "st.cb.rejected": 'Rechazado por el backend: {reason}',
     "st.cb.unreachable": 'Backend inaccesible en {url}.',
-    "st.cb.howto_html": 'Para probarlo localmente, ejecuta <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> desde la copia de WebBrain, introduce el mismo token aquí y pulsa “Guardar &amp; probar la conexión”. Escribe <code>approve</code> en ese terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentación</a>'
+    "st.cb.howto_html": 'Para probarlo localmente, ejecuta <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> desde la copia de WebBrain, introduce el mismo token aquí y pulsa “Guardar &amp; probar la conexión”. Escribe <code>approve</code> en ese terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentación</a>'
   },
   fa: {
     "st.cb.invalid_url": 'از یک نشانی محلی ws:// با 127.0.0.1، localhost یا ::1 استفاده کنید.',
@@ -261,7 +261,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'متصل و تأیید شد.',
     "st.cb.rejected": 'توسط بک‌اند رد شد: {reason}',
     "st.cb.unreachable": 'بک‌اند در {url} در دسترس نیست.',
-    "st.cb.howto_html": 'برای امتحان محلی، از نسخه WebBrain دستور <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> را اجرا کنید، همان رمز را اینجا وارد کنید، سپس “ذخیره &amp; آزمایش اتصال” را بزنید. در آن ترمینال <code>approve</code> را تایپ کنید. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">مستندات</a>'
+    "st.cb.howto_html": 'برای امتحان محلی، از نسخه WebBrain دستور <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> را اجرا کنید، همان رمز را اینجا وارد کنید، سپس “ذخیره &amp; آزمایش اتصال” را بزنید. در آن ترمینال <code>approve</code> را تایپ کنید. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">مستندات</a>'
   },
   fr: {
     "st.cb.invalid_url": 'Utilisez une URL ws:// locale avec 127.0.0.1, localhost ou ::1.',
@@ -304,7 +304,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Connecté et approuvé.',
     "st.cb.rejected": 'Refusé par le backend : {reason}',
     "st.cb.unreachable": 'Backend inaccessible à l’adresse {url}.',
-    "st.cb.howto_html": 'Pour essayer localement, exécutez <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> depuis le dépôt WebBrain, saisissez le même jeton ici, puis cliquez sur “Enregistrer &amp; tester la connexion”. Tapez <code>approve</code> dans ce terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentation</a>'
+    "st.cb.howto_html": 'Pour essayer localement, exécutez <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> depuis le dépôt WebBrain, saisissez le même jeton ici, puis cliquez sur “Enregistrer &amp; tester la connexion”. Tapez <code>approve</code> dans ce terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentation</a>'
   },
   he: {
     "st.cb.invalid_url": 'השתמש בכתובת ws:// מקומית עם 127.0.0.1, localhost או ::1.',
@@ -347,7 +347,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'מחובר ומאושר.',
     "st.cb.rejected": 'נדחה על ידי הבקאנד: {reason}',
     "st.cb.unreachable": 'לא ניתן להגיע אל הבקאנד בכתובת {url}.',
-    "st.cb.howto_html": 'כדי לנסות מקומית, הריצו <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> מתוך עותק WebBrain, הזינו את אותו אסימון כאן, ואז לחצו על “שמירה &amp; בדיקת חיבור”. הקלידו <code>approve</code> באותו טרמינל. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">תיעוד</a>'
+    "st.cb.howto_html": 'כדי לנסות מקומית, הריצו <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> מתוך עותק WebBrain, הזינו את אותו אסימון כאן, ואז לחצו על “שמירה &amp; בדיקת חיבור”. הקלידו <code>approve</code> באותו טרמינל. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">תיעוד</a>'
   },
   hi: {
     "st.cb.invalid_url": '127.0.0.1, localhost या ::1 वाला स्थानीय ws:// URL इस्तेमाल करें।',
@@ -390,7 +390,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'कनेक्टेड और स्वीकृत।',
     "st.cb.rejected": 'बैकएंड द्वारा अस्वीकृत: {reason}',
     "st.cb.unreachable": 'बैकएंड {url} पर उपलब्ध नहीं है।',
-    "st.cb.howto_html": 'स्थानीय रूप से आज़माने के लिए, WebBrain चेकआउट से <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> चलाएँ, वही टोकन यहाँ दर्ज करें, फिर “सहेजें &amp; कनेक्शन जांचें” दबाएँ। उस टर्मिनल में <code>approve</code> टाइप करें। <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">दस्तावेज़</a>'
+    "st.cb.howto_html": 'स्थानीय रूप से आज़माने के लिए, WebBrain चेकआउट से <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> चलाएँ, वही टोकन यहाँ दर्ज करें, फिर “सहेजें &amp; कनेक्शन जांचें” दबाएँ। उस टर्मिनल में <code>approve</code> टाइप करें। <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">दस्तावेज़</a>'
   },
   id: {
     "st.cb.invalid_url": 'Gunakan URL ws:// lokal dengan 127.0.0.1, localhost, atau ::1.',
@@ -433,7 +433,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Terhubung dan disetujui.',
     "st.cb.rejected": 'Ditolak oleh backend: {reason}',
     "st.cb.unreachable": 'Backend tidak dapat dijangkau di {url}.',
-    "st.cb.howto_html": 'Untuk mencoba secara lokal, jalankan <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> dari checkout WebBrain, masukkan token yang sama di sini, lalu tekan “Simpan &amp; uji koneksi”. Ketik <code>approve</code> di terminal tersebut. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentasi</a>'
+    "st.cb.howto_html": 'Untuk mencoba secara lokal, jalankan <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> dari checkout WebBrain, masukkan token yang sama di sini, lalu tekan “Simpan &amp; uji koneksi”. Ketik <code>approve</code> di terminal tersebut. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentasi</a>'
   },
   ja: {
     "st.cb.invalid_url": '127.0.0.1、localhost、または ::1 を使ったローカル ws:// URL を指定してください。',
@@ -476,7 +476,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": '接続・承認済みです。',
     "st.cb.rejected": 'バックエンドに拒否されました: {reason}',
     "st.cb.unreachable": '{url} のバックエンドに接続できません。',
-    "st.cb.howto_html": 'ローカルで試すには、WebBrain のチェックアウトから <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> を実行し、同じトークンをここに入力して「保存して接続テスト」を押します。そのターミナルで <code>approve</code> と入力してください。 <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">ドキュメント</a>'
+    "st.cb.howto_html": 'ローカルで試すには、WebBrain のチェックアウトから <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> を実行し、同じトークンをここに入力して「保存して接続テスト」を押します。そのターミナルで <code>approve</code> と入力してください。 <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">ドキュメント</a>'
   },
   ko: {
     "st.cb.invalid_url": '127.0.0.1, localhost 또는 ::1을 사용하는 로컬 ws:// URL을 입력하세요.',
@@ -519,7 +519,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": '연결 및 승인됨.',
     "st.cb.rejected": '백엔드에서 거부됨: {reason}',
     "st.cb.unreachable": '{url}의 백엔드에 연결할 수 없습니다.',
-    "st.cb.howto_html": '로컬에서 시험하려면 WebBrain 체크아웃에서 <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code>을 실행하고, 같은 토큰을 여기에 입력한 뒤 “저장 및 연결 테스트”를 누르세요. 해당 터미널에 <code>approve</code>를 입력하세요. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">문서</a>'
+    "st.cb.howto_html": '로컬에서 시험하려면 WebBrain 체크아웃에서 <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code>을 실행하고, 같은 토큰을 여기에 입력한 뒤 “저장 및 연결 테스트”를 누르세요. 해당 터미널에 <code>approve</code>를 입력하세요. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">문서</a>'
   },
   ms: {
     "st.cb.invalid_url": 'Gunakan URL ws:// setempat dengan 127.0.0.1, localhost atau ::1.',
@@ -562,7 +562,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Disambungkan dan diluluskan.',
     "st.cb.rejected": 'Ditolak oleh backend: {reason}',
     "st.cb.unreachable": 'Backend tidak dapat dicapai di {url}.',
-    "st.cb.howto_html": 'Untuk mencuba secara setempat, jalankan <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> dari checkout WebBrain, masukkan token yang sama di sini, kemudian tekan “Simpan &amp; uji sambungan”. Taip <code>approve</code> dalam terminal tersebut. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentasi</a>'
+    "st.cb.howto_html": 'Untuk mencuba secara setempat, jalankan <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> dari checkout WebBrain, masukkan token yang sama di sini, kemudian tekan “Simpan &amp; uji sambungan”. Taip <code>approve</code> dalam terminal tersebut. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentasi</a>'
   },
   nl: {
     "st.cb.invalid_url": 'Gebruik een lokale ws://-URL met 127.0.0.1, localhost of ::1.',
@@ -605,7 +605,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Verbonden en goedgekeurd.',
     "st.cb.rejected": 'Geweigerd door de backend: {reason}',
     "st.cb.unreachable": 'Backend onbereikbaar op {url}.',
-    "st.cb.howto_html": 'Om lokaal te proberen, voer <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> uit vanuit de WebBrain-checkout, voer hier dezelfde token in en druk op “Opslaan &amp; verbinding testen”. Typ <code>approve</code> in die terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentatie</a>'
+    "st.cb.howto_html": 'Om lokaal te proberen, voer <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> uit vanuit de WebBrain-checkout, voer hier dezelfde token in en druk op “Opslaan &amp; verbinding testen”. Typ <code>approve</code> in die terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentatie</a>'
   },
   pl: {
     "st.cb.invalid_url": 'Użyj lokalnego adresu ws:// z 127.0.0.1, localhost lub ::1.',
@@ -648,7 +648,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Połączono i zatwierdzono.',
     "st.cb.rejected": 'Odrzucone przez backend: {reason}',
     "st.cb.unreachable": 'Backend nieosiągalny pod adresem {url}.',
-    "st.cb.howto_html": 'Aby wypróbować lokalnie, uruchom <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> z katalogu WebBrain, wprowadź ten sam token tutaj, a następnie naciśnij “Zapisz &amp; testuj połączenie”. Wpisz <code>approve</code> w tym terminalu. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentacja</a>'
+    "st.cb.howto_html": 'Aby wypróbować lokalnie, uruchom <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> z katalogu WebBrain, wprowadź ten sam token tutaj, a następnie naciśnij “Zapisz &amp; testuj połączenie”. Wpisz <code>approve</code> w tym terminalu. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentacja</a>'
   },
   pt: {
     "st.cb.invalid_url": 'Use uma URL ws:// local com 127.0.0.1, localhost ou ::1.',
@@ -691,7 +691,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Conectado e aprovado.',
     "st.cb.rejected": 'Rejeitado pelo backend: {reason}',
     "st.cb.unreachable": 'Backend inacessível em {url}.',
-    "st.cb.howto_html": 'Para testar localmente, execute <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> a partir da cópia do WebBrain, insira o mesmo token aqui e pressione “Salvar &amp; testar a conexão”. Digite <code>approve</code> nesse terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentação</a>'
+    "st.cb.howto_html": 'Para testar localmente, execute <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> a partir da cópia do WebBrain, insira o mesmo token aqui e pressione “Salvar &amp; testar a conexão”. Digite <code>approve</code> nesse terminal. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Documentação</a>'
   },
   ru: {
     "st.cb.invalid_url": 'Используйте локальный URL ws:// с 127.0.0.1, localhost или ::1.',
@@ -734,7 +734,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Подключено и одобрено.',
     "st.cb.rejected": 'Отклонено бэкендом: {reason}',
     "st.cb.unreachable": 'Бэкенд недоступен по адресу {url}.',
-    "st.cb.howto_html": 'Чтобы попробовать локально, выполните <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> из папки с исходным кодом WebBrain, введите тот же токен здесь, затем нажмите “Сохранить &amp; проверить соединение”. Введите <code>approve</code> в этом терминале. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Документация</a>'
+    "st.cb.howto_html": 'Чтобы попробовать локально, выполните <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> из папки с исходным кодом WebBrain, введите тот же токен здесь, затем нажмите “Сохранить &amp; проверить соединение”. Введите <code>approve</code> в этом терминале. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Документация</a>'
   },
   th: {
     "st.cb.invalid_url": 'ใช้ URL ws:// ภายในเครื่องกับ 127.0.0.1, localhost หรือ ::1',
@@ -777,7 +777,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'เชื่อมต่อและได้รับการอนุมัติแล้ว',
     "st.cb.rejected": 'แบ็กเอนด์ปฏิเสธ: {reason}',
     "st.cb.unreachable": 'ไม่สามารถเข้าถึงแบ็กเอนด์ที่ {url} ได้',
-    "st.cb.howto_html": 'หากต้องการลองในเครื่อง ให้รัน <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> จากซอร์ส WebBrain ป้อนโทเค็นเดียวกันที่นี่ แล้วกด “บันทึก &amp; ทดสอบการเชื่อมต่อ” พิมพ์ <code>approve</code> ในเทอร์มินัลนั้น <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">เอกสาร</a>'
+    "st.cb.howto_html": 'หากต้องการลองในเครื่อง ให้รัน <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> จากซอร์ส WebBrain ป้อนโทเค็นเดียวกันที่นี่ แล้วกด “บันทึก &amp; ทดสอบการเชื่อมต่อ” พิมพ์ <code>approve</code> ในเทอร์มินัลนั้น <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">เอกสาร</a>'
   },
   tl: {
     "st.cb.invalid_url": 'Gumamit ng lokal na ws:// URL na may 127.0.0.1, localhost, o ::1.',
@@ -820,7 +820,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Konektado at naaprubahan.',
     "st.cb.rejected": 'Tinanggihan ng backend: {reason}',
     "st.cb.unreachable": 'Hindi maabot ang backend sa {url}.',
-    "st.cb.howto_html": 'Upang subukan ito nang lokal, patakbuhin ang <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> mula sa WebBrain checkout, ilagay ang parehong token dito, pagkatapos ay pindutin ang “I-save &amp; subukan ang koneksyon”. I-type ang <code>approve</code> sa terminal na iyon. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentasyon</a>'
+    "st.cb.howto_html": 'Upang subukan ito nang lokal, patakbuhin ang <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> mula sa WebBrain checkout, ilagay ang parehong token dito, pagkatapos ay pindutin ang “I-save &amp; subukan ang koneksyon”. I-type ang <code>approve</code> sa terminal na iyon. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Dokumentasyon</a>'
   },
   tr: {
     "st.cb.invalid_url": '127.0.0.1, localhost veya ::1 içeren yerel bir ws:// URL’si kullanın.',
@@ -863,7 +863,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Bağlandı ve onaylandı.',
     "st.cb.rejected": 'Arka uç tarafından reddedildi: {reason}',
     "st.cb.unreachable": '{url} adresindeki arka uca ulaşılamıyor.',
-    "st.cb.howto_html": 'Yerelde denemek için WebBrain kopyasından <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> komutunu çalıştır, aynı jetonu buraya gir, ardından “Kaydet &amp; bağlantıyı sına” düğmesine bas. O terminalde <code>approve</code> yaz. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Belgeler</a>'
+    "st.cb.howto_html": 'Yerelde denemek için WebBrain kopyasından <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> komutunu çalıştır, aynı jetonu buraya gir, ardından “Kaydet &amp; bağlantıyı sına” düğmesine bas. O terminalde <code>approve</code> yaz. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Belgeler</a>'
   },
   uk: {
     "st.cb.invalid_url": 'Використовуйте локальний URL ws:// із 127.0.0.1, localhost або ::1.',
@@ -906,7 +906,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Підключено й схвалено.',
     "st.cb.rejected": 'Відхилено бекендом: {reason}',
     "st.cb.unreachable": 'Бекенд недоступний за адресою {url}.',
-    "st.cb.howto_html": 'Щоб спробувати локально, запустіть <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> з папки з вихідним кодом WebBrain, введіть той самий токен тут, потім натисніть “Зберегти &amp; перевірити з’єднання”. Введіть <code>approve</code> у цьому терміналі. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Документація</a>'
+    "st.cb.howto_html": 'Щоб спробувати локально, запустіть <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> з папки з вихідним кодом WebBrain, введіть той самий токен тут, потім натисніть “Зберегти &amp; перевірити з’єднання”. Введіть <code>approve</code> у цьому терміналі. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Документація</a>'
   },
   vi: {
     "st.cb.invalid_url": 'Hãy dùng URL ws:// cục bộ với 127.0.0.1, localhost hoặc ::1.',
@@ -949,7 +949,7 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": 'Đã kết nối và được phê duyệt.',
     "st.cb.rejected": 'Bị backend từ chối: {reason}',
     "st.cb.unreachable": 'Không thể kết nối tới backend tại {url}.',
-    "st.cb.howto_html": 'Để thử cục bộ, hãy chạy <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> từ bản checkout WebBrain, nhập cùng mã thông báo tại đây, rồi nhấn “Lưu &amp; kiểm tra kết nối”. Gõ <code>approve</code> trong terminal đó. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Tài liệu</a>'
+    "st.cb.howto_html": 'Để thử cục bộ, hãy chạy <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code> từ bản checkout WebBrain, nhập cùng mã thông báo tại đây, rồi nhấn “Lưu &amp; kiểm tra kết nối”. Gõ <code>approve</code> trong terminal đó. <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">Tài liệu</a>'
   },
   zh: {
     "st.cb.invalid_url": '请使用包含 127.0.0.1、localhost 或 ::1 的本地 ws:// URL。',
@@ -992,6 +992,6 @@ export const cloudBridgeTranslations = Object.freeze({
     "st.cb.approved": '已连接并已批准。',
     "st.cb.rejected": '被后端拒绝：{reason}',
     "st.cb.unreachable": '无法连接到后端 {url}。',
-    "st.cb.howto_html": '要在本地试用，请在 WebBrain 检出目录中运行 <code>node examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code>，在此处输入相同令牌，然后点击“保存并测试连接”。在该终端中输入 <code>approve</code>。 <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">文档</a>'
+    "st.cb.howto_html": '要在本地试用，请在 WebBrain 检出目录中运行 <code>node docs/examples/cloud-bridge-approval-server.mjs --token YOUR_TOKEN</code>，在此处输入相同令牌，然后点击“保存并测试连接”。在该终端中输入 <code>approve</code>。 <a href="https://github.com/webbrain-one/webbrain/blob/main/docs/cloud-bridge-browser-approval.md" target="_blank" rel="noopener noreferrer">文档</a>'
   },
 });

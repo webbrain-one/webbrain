@@ -5,11 +5,11 @@ on:
     branches: [main]
     tags: ["systray-v*"]
     paths:
-      - "webbrain-systray/**"
+      - "apps/webbrain-systray/**"
       - ".github/workflows/systray-build.yml"
   pull_request:
     paths:
-      - "webbrain-systray/**"
+      - "apps/webbrain-systray/**"
       - ".github/workflows/systray-build.yml"
   workflow_dispatch:
 
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: webbrain-systray
+        working-directory: apps/webbrain-systray
     env:
       CGO_ENABLED: "0"
     steps:
@@ -29,8 +29,8 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version-file: webbrain-systray/go.mod
-          cache-dependency-path: webbrain-systray/go.sum
+          go-version-file: apps/webbrain-systray/go.mod
+          cache-dependency-path: apps/webbrain-systray/go.sum
 
       - name: Vet and test
         run: |
@@ -59,7 +59,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: webbrain-companion
-          path: webbrain-systray/dist/*
+          path: apps/webbrain-systray/dist/*
           if-no-files-found: error
 
   release:

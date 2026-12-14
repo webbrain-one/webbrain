@@ -1098,6 +1098,389 @@
         "href": "/docs/formats/",
         "body": "How saved workflows are stored and replayed — the no-code repeat button."
       }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "AI for developers",
+      "title": "An AI browser agent for developers, docs, and dependencies",
+      "metaTitle": "AI for Developers — Read Docs, Packages & Errors in the Browser | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for developers. Summarize npm/PyPI/crates.io packages, check versions and security advisories, explain Stack Overflow answers, GitHub issues and CI failures, and decode stack traces — read-only, with local models.",
+      "lede": "WebBrain reads the developer web for you: package registries, docs sites, Stack Overflow, GitHub issues and Actions runs, and raw stack traces. It summarizes, checks versions and advisories, and explains errors from the page you already have open — read-only, so it never installs or pushes.",
+      "media": { "type": "video", "src": "/assets/use-cases/summarize-python-packages.mp4", "poster": "/assets/use-cases/summarize-python-packages.jpg", "caption": "WebBrain summarizing a Python package — purpose, license, popularity, dependencies and maintenance — from its PyPI page." },
+      "steps": [
+        { "title": "Open the page you're on", "body": "A package, a docs page, a Stack Overflow thread, a failing CI run, or a console error — WebBrain reads the real page, not just the HTML." },
+        { "title": "Pick a suggested action", "body": "One click summarizes the library, checks versions and advisories, explains the Q&A or build, or decodes the stack trace." },
+        { "title": "Stay read-only", "body": "Ask mode never installs, runs, comments, or pushes. It names the free JSON APIs it uses so even a local model can run it." }
+      ],
+      "capabilities": [
+        { "title": "Package intel", "body": "Summarize npm, PyPI, crates.io, Go, RubyGems and Packagist packages — purpose, license, popularity, dependencies and maintenance." },
+        { "title": "Versions & advisories", "body": "Compare the latest version and pull known security advisories from the GitHub Advisory Database." },
+        { "title": "Explain errors & threads", "body": "Decode a stack trace, summarize a Stack Overflow answer, a GitHub issue, or a failed Actions run." },
+        { "title": "Bring any model", "body": "Works with Ollama, LM Studio, llama.cpp or any OpenAI-compatible endpoint, and with cloud models." }
+      ],
+      "useCases": [
+        { "title": "Evaluate a dependency", "body": "Decide whether a library is maintained, licensed and safe before you add it." },
+        { "title": "Debug faster", "body": "Turn a wall of red stack-trace text into a cause and fix steps." },
+        { "title": "Triage issues & CI", "body": "Read a bug report or a failed build and get the next action." },
+        { "title": "Learn a new API", "body": "Pull real usage examples and docs without leaving the tab." }
+      ],
+      "faq": [
+        { "q": "Does it install or run anything?", "a": "No. Developer actions are read-only Ask runs — it summarizes and explains, never installs, runs, or pushes." },
+        { "q": "Where do vulnerability checks come from?", "a": "The free GitHub Advisory Database, via a GET request that works in read-only mode." },
+        { "q": "Does it work with a local model?", "a": "Yes. The prompts name the exact endpoints, so small local models can run the whole flow." }
+      ],
+      "tutorial": { "title": "Watch: summarize a package", "href": "/use-cases/summarize-python-packages", "body": "A silent demo of WebBrain reading a Python package page and reporting purpose, license and dependencies." }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "intent": "AI for lawyers",
+      "title": "An AI browser agent for case law, dockets, statutes and bills",
+      "metaTitle": "AI for Lawyers — Read Court Opinions, Statutes & Bills in the Browser | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for legal work. Summarize court opinions on CourtListener, Google Scholar Case Law and Cornell LII, find precedent and similar cases, extract citations, and summarize dockets, statutes and bills — read-only, not legal advice.",
+      "lede": "WebBrain reads the law with you: court opinions, dockets, statutes and regulations, and legislature bills. It summarizes holdings, finds precedent, extracts the authorities a document relies on, and reports deadlines — read-only, and every summary says plainly it is not legal advice.",
+      "media": { "type": "video", "src": "/assets/use-cases/summarize-court-opinions.mp4", "poster": "/assets/use-cases/summarize-court-opinions.jpg", "caption": "WebBrain summarizing a court opinion — parties, procedural posture, holding, reasoning and disposition — from the page you have open." },
+      "steps": [
+        { "title": "Open the document", "body": "An opinion on CourtListener or Google Scholar, a statute on eCFR or Cornell LII, or a bill on congress.gov — WebBrain reads the page (a PDF opinion goes through read_pdf)." },
+        { "title": "Choose an action", "body": "Summarize the case, find precedent, extract key citations, summarize a docket's deadlines, or check a statute's current text." },
+        { "title": "No citator faked", "body": "It uses rendered case-law search and says when subsequent treatment was not verified — it does not pretend to be KeyCite or Shepard's." }
+      ],
+      "capabilities": [
+        { "title": "Case summaries", "body": "Parties and posture, the legal questions, the holding and reasoning, dissents, and the disposition with page references." },
+        { "title": "Precedent & citations", "body": "Find citing and similar decisions, and list the authorities a document relies on." },
+        { "title": "Dockets, statutes & bills", "body": "Chronological docket summaries with deadlines, and current-text and status reads for statutes and bills." },
+        { "title": "Read-only & private", "body": "It never files, signs, or edits, and runs on local models if you want nothing to leave your machine." }
+      ],
+      "useCases": [
+        { "title": "First-pass reading", "body": "Get the shape of a long opinion before you commit to the full text." },
+        { "title": "Deadline triage", "body": "Pull upcoming dates from a docket at a glance." },
+        { "title": "Research starts", "body": "Surface related authority and cited statutes with links." },
+        { "title": "Legislative tracking", "body": "Summarize a bill and where it stands." }
+      ],
+      "faq": [
+        { "q": "Is this legal advice?", "a": "No. Every summary is labeled not legal advice, and WebBrain never files or signs anything." },
+        { "q": "Does it check if a case is good law?", "a": "It finds citing and similar decisions but says when subsequent treatment was not verified — a citator still needs a human." },
+        { "q": "Which sites does it read?", "a": "CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance and congress.gov, among others." }
+      ],
+      "tutorial": { "title": "Watch: summarize a court opinion", "href": "/use-cases/summarize-court-opinions", "body": "A silent demo of WebBrain reading an opinion and returning the posture, holding and reasoning." }
+    },
+    {
+      "slug": "ai-for-students",
+      "intent": "AI for students",
+      "title": "A free AI study assistant: explain, flashcards, and self-quizzes",
+      "metaTitle": "AI Study Assistant — Explain, Flashcards & Quiz from Any Page | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI study assistant for Chrome and Firefox. Explain a lesson or Wikipedia article simply, make flashcards, quiz yourself, summarize a lecture video, and build a study plan from your Canvas or Google Classroom deadlines — read-only.",
+      "lede": "WebBrain turns any lesson, article, lecture video, or syllabus into study material: a plain-language explanation, flashcards, a self-quiz, and a deadline-aware study plan. It reads and drills — it never answers the quiz for you or submits an assignment.",
+      "media": { "type": "video", "src": "/assets/use-cases/make-flashcards-from-wikipedia.mp4", "poster": "/assets/use-cases/make-flashcards-from-wikipedia.jpg", "caption": "WebBrain making study flashcards from a Wikipedia article — question-and-answer pairs, basics to harder." },
+      "steps": [
+        { "title": "Open what you're studying", "body": "A Khan Academy lesson, a Wikipedia article, a Coursera or MIT OCW page, a PDF reading, or a recorded lecture." },
+        { "title": "Pick a study action", "body": "Explain this simply, make flashcards, quiz me, summarize the lecture, or build a study plan from your LMS deadlines." },
+        { "title": "You do the learning", "body": "It explains, drills and plans — it never types your answer or submits an assignment." }
+      ],
+      "capabilities": [
+        { "title": "Explain it simply", "body": "Plain language, a concrete analogy, prerequisite terms defined, and the key takeaways." },
+        { "title": "Flashcards & quizzes", "body": "Q&A cards you can paste into Anki, and self-tests with a separate answer key." },
+        { "title": "Lecture summaries", "body": "Summarize a recorded lecture or turn its transcript into flashcards." },
+        { "title": "Deadline-aware planning", "body": "Read Canvas, Google Classroom, Schoology or D2L and build a day-by-day plan." }
+      ],
+      "useCases": [
+        { "title": "Exam revision", "body": "Convert a chapter or lecture into cards and a practice quiz." },
+        { "title": "Understand a hard topic", "body": "Get a plain-language explanation with the prerequisites." },
+        { "title": "Stay on top of due dates", "body": "See what is due and at risk across your courses." },
+        { "title": "Read faster", "body": "Summarize long articles and PDFs before deciding what to read closely." }
+      ],
+      "faq": [
+        { "q": "Will it do my homework?", "a": "It explains and drills, but it does not submit or answer for you — the learning stays yours." },
+        { "q": "Does it work on lecture videos?", "a": "Yes. It uses the transcript to summarize and make flashcards, and says when there is none." },
+        { "q": "Is it free and private?", "a": "Free and open-source; with a local model nothing leaves your machine." }
+      ],
+      "tutorial": { "title": "Watch: flashcards from an article", "href": "/use-cases/make-flashcards-from-wikipedia", "body": "A silent demo of WebBrain turning a Wikipedia article into study flashcards." }
+    },
+    {
+      "slug": "ai-research-assistant",
+      "intent": "AI research assistant",
+      "title": "An AI research assistant for papers, preprints and PDFs",
+      "metaTitle": "AI Research Assistant — Read Papers, Check Retractions, Find Related Work | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI research assistant. Summarize arXiv, PubMed and publisher papers (even open PDFs), research authors with h-index and LinkedIn, check retractions, get BibTeX, and find related work and code — read-only.",
+      "lede": "WebBrain reads scientific papers with you: summarize a paper, dig into the authors' h-indexes and profiles, check for retractions, grab the BibTeX, find related and citing work, and locate the code — and it keeps working when the paper is an open PDF with no scrapeable page.",
+      "media": { "type": "video", "src": "/assets/use-cases/summarize-pubchem-compounds.mp4", "poster": "/assets/use-cases/summarize-pubchem-compounds.jpg", "caption": "WebBrain reading a scientific document and returning a structured summary — one of many research affordances." },
+      "steps": [
+        { "title": "Open the paper", "body": "An arXiv, PubMed, bioRxiv, Semantic Scholar or publisher page, or the paper as a bare PDF." },
+        { "title": "Choose a research action", "body": "Summarize, research the authors, check retraction and status, get citation & BibTeX, find related work, or locate code and data." },
+        { "title": "Built on free APIs", "body": "OpenAlex first, Semantic Scholar as backup, with retractions via OpenAlex — it says when a source is incomplete." }
+      ],
+      "capabilities": [
+        { "title": "Paper summaries", "body": "Question, method, headline results with numbers, and stated limitations — leading with any retraction." },
+        { "title": "Author research", "body": "h-index, citations, ORCID and affiliations, plus Google Scholar, X and LinkedIn links." },
+        { "title": "Retraction & status", "body": "Modeled on Asta/Scite: flags retractions, corrections and expressions of concern." },
+        { "title": "Citations, related work & code", "body": "BibTeX, citing and referenced papers, and code/dataset links." }
+      ],
+      "useCases": [
+        { "title": "Literature triage", "body": "Decide which papers are worth a full read." },
+        { "title": "Vetting a source", "body": "Check authors' standing and whether a paper was retracted." },
+        { "title": "Cite it right", "body": "Grab a BibTeX entry and the reference list." },
+        { "title": "Find the code", "body": "Locate repositories and datasets behind a result." }
+      ],
+      "faq": [
+        { "q": "Does it work on PDFs?", "a": "Yes. It reads open PDFs through its own extractor, even when the file has no scrapeable page." },
+        { "q": "Why OpenAlex over Semantic Scholar?", "a": "Semantic Scholar's free tier is often rate-limited, so WebBrain uses OpenAlex first and keeps Semantic Scholar as a backup." },
+        { "q": "Is it a citation manager?", "a": "It produces citations and BibTeX and finds related work; it does not store a library." }
+      ],
+      "tutorial": { "title": "Read the research feature post", "href": "/blog/scientific-paper-suggested-actions", "body": "How WebBrain's paper actions detect sources and read open PDFs." }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "AI for investors",
+      "title": "An AI browser agent for SEC filings and market pages",
+      "metaTitle": "AI for Investors — Read 10-K Filings & Stock Quotes in the Browser | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for investors. Summarize SEC EDGAR filings, pull key financials and risk factors, compare with prior filings via data.sec.gov, and read company financials and quote pages — read-only, not investment advice.",
+      "lede": "WebBrain reads your filings and quotes: summarize a 10-K or 10-Q, pull the key financials and risk factors, compare with the prior period through the free SEC data API, and read a company's financials and what is moving its stock — read-only, and never a trade.",
+      "media": { "type": "video", "src": "/assets/use-cases/read-sec-filings.mp4", "poster": "/assets/use-cases/read-sec-filings.jpg", "caption": "WebBrain summarizing an SEC filing — filer, period, key figures and risk factors — straight from EDGAR." },
+      "steps": [
+        { "title": "Open the document or quote", "body": "A 10-K, 10-Q or 8-K on SEC EDGAR, or a quote page on Yahoo Finance, Nasdaq and more." },
+        { "title": "Pick an action", "body": "Summarize the filing, extract financials and risks, compare with the prior filing, or see what is moving the stock." },
+        { "title": "Never trades", "body": "Read-only Ask actions; every figure is tied to its section and labeled not investment advice." }
+      ],
+      "capabilities": [
+        { "title": "Filing summaries", "body": "Filer, form and period, material developments, key figures, and risk factors with section references." },
+        { "title": "Financials & risks", "body": "Revenue, income, cash and debt, guidance, and the principal risks in plain terms." },
+        { "title": "Prior-period compare", "body": "Finds the comparable filing via data.sec.gov and reports year-over-year changes." },
+        { "title": "Quote context", "body": "Company fundamentals and recent filings and news that explain a move." }
+      ],
+      "useCases": [
+        { "title": "Skim a 10-K", "body": "Get the substance of a long filing before reading it in full." },
+        { "title": "Track risk changes", "body": "See new or dropped risk factors between filings." },
+        { "title": "Understand a move", "body": "Surface the filings and news behind a price change." },
+        { "title": "Compare periods", "body": "Line up this year against last year on the key metrics." }
+      ],
+      "faq": [
+        { "q": "Is this investment advice?", "a": "No. Every read is labeled not investment advice, and it never places a trade." },
+        { "q": "Where does the data come from?", "a": "The free SEC EDGAR data API and the open page you have in the tab." },
+        { "q": "Does it cover non-US filings?", "a": "It focuses on SEC EDGAR and major market sites; other filings are read as ordinary documents." }
+      ],
+      "tutorial": { "title": "Watch: read an SEC filing", "href": "/use-cases/read-sec-filings", "body": "A silent demo of WebBrain summarizing a 10-K and pulling its key figures." }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "AI for clinicians",
+      "title": "An AI browser agent for drug labels, compounds and health pages",
+      "metaTitle": "AI for Doctors — Read Drug Labels, Compounds & Guidance in the Browser | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for medical reference. Summarize FDA drug labels on DailyMed, pull side effects and interactions, summarize PubChem compounds, explain a MedlinePlus condition, and summarize CDC/WHO guidance — read-only, not medical advice.",
+      "lede": "WebBrain reads the medical reference web: FDA drug labels, PubChem compounds, MedlinePlus conditions, and CDC/WHO guidance. It summarizes indications, dosing, contraindications, side effects and interactions — read-only, and every summary says plainly it is not medical advice.",
+      "media": { "type": "video", "src": "/assets/use-cases/summarize-pubchem-compounds.mp4", "poster": "/assets/use-cases/summarize-pubchem-compounds.jpg", "caption": "WebBrain summarizing a PubChem compound — identity, formula and properties, uses and hazards." },
+      "steps": [
+        { "title": "Open the reference", "body": "A DailyMed label, a PubChem compound, a MedlinePlus page, or a CDC/WHO guidance document." },
+        { "title": "Choose an action", "body": "Summarize the label, pull side effects and interactions, summarize the compound, or explain the condition plainly." },
+        { "title": "Never doses", "body": "Read-only; it does not prescribe, and it flags that it is not medical advice." }
+      ],
+      "capabilities": [
+        { "title": "Drug-label summaries", "body": "Indications, dosing, contraindications, warnings, interactions and special populations by section." },
+        { "title": "Safety profile", "body": "Common and serious adverse reactions, boxed warnings, and key interactions." },
+        { "title": "Compound facts", "body": "Identity, formula and weight, uses and hazards via PubChem." },
+        { "title": "Plain-language conditions", "body": "Causes, symptoms, treatment and when to seek care." }
+      ],
+      "useCases": [
+        { "title": "Quick label read", "body": "Get the essentials of a drug label without parsing the full PDF." },
+        { "title": "Interaction check", "body": "Surface the clinically important interactions a label lists." },
+        { "title": "Patient-facing explanation", "body": "Rewrite a condition page in plain language." },
+        { "title": "Guidance summary", "body": "Summarize CDC/WHO recommendations with dates." }
+      ],
+      "faq": [
+        { "q": "Is this medical advice?", "a": "No. Every action is labeled not medical advice and it never doses or diagnoses." },
+        { "q": "Does it cover clinical trials?", "a": "ClinicalTrials.gov is handled by the research-paper actions; the medical slice covers labels, compounds, conditions and guidance." },
+        { "q": "Where does the data come from?", "a": "The open pages you read plus the free PubChem API; nothing is invented." }
+      ],
+      "tutorial": { "title": "Watch: summarize a compound", "href": "/use-cases/summarize-pubchem-compounds", "body": "A silent demo of WebBrain reading a PubChem compound page." }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "AI for patents",
+      "title": "An AI browser agent for reading and searching patents",
+      "metaTitle": "AI for Patents — Summarize Claims & Find Prior Art in the Browser | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for patents. Summarize a patent on Google Patents, Espacenet or the USPTO, find prior art and similar patents, and extract claims and legal status — read-only, not a legal opinion.",
+      "lede": "WebBrain reads the densest documents of all: patents. It summarizes the identifiers, parties, dates and independent claims, finds prior art and similar patents, and lists the claims and the legal status the page shows — read-only, and not a legal opinion on scope or validity.",
+      "media": { "type": "video", "src": "/assets/use-cases/read-patent-claims.mp4", "poster": "/assets/use-cases/read-patent-claims.jpg", "caption": "WebBrain summarizing a patent — identifiers, field, the problem, and a plain-language read of the independent claims." },
+      "steps": [
+        { "title": "Open the patent", "body": "A page on Google Patents, Espacenet, FreePatentsOnline or the USPTO (a patent PDF uses read_pdf)." },
+        { "title": "Pick an action", "body": "Summarize the patent, find prior art and similar patents, or extract the claims and legal status." },
+        { "title": "No fake legal read", "body": "It says which status the page reflects and that scope and validity were not independently verified." }
+      ],
+      "capabilities": [
+        { "title": "Patent summaries", "body": "Identifiers, assignee and inventors, dates, field, the problem, and the independent claims." },
+        { "title": "Prior art", "body": "Renders Espacenet and Google Patents searches and groups related documents." },
+        { "title": "Claims & status", "body": "Independent claims verbatim, dependent claims summarized, plus status and family events." },
+        { "title": "Read-only", "body": "It never files, pays a fee, or edits a record." }
+      ],
+      "useCases": [
+        { "title": "Understand a patent", "body": "Get the claims in plain language before reading the whole specification." },
+        { "title": "Starting prior-art search", "body": "Surface earlier and related documents with links." },
+        { "title": "Check status", "body": "See whether the page shows it active, expired or abandoned." },
+        { "title": "Map the family", "body": "Note related filings and maintenance events on the page." }
+      ],
+      "faq": [
+        { "q": "Is this a legal opinion?", "a": "No. It summarizes the document and labels it not a legal opinion on scope or validity." },
+        { "q": "Does it do a formal prior-art search?", "a": "It is a starting search across public databases, not a formal opinion." },
+        { "q": "Which sites does it read?", "a": "Google Patents, Espacenet, FreePatentsOnline and the USPTO." }
+      ],
+      "tutorial": { "title": "Watch: read patent claims", "href": "/use-cases/read-patent-claims", "body": "A silent demo of WebBrain summarizing a patent and its claims." }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "AI for job seekers",
+      "title": "An AI browser agent for job postings, listings and companies",
+      "metaTitle": "AI for Job Search — Read Postings, Salary & Company in the Browser | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for the job hunt. Summarize a posting and match it to your saved profile, extract salary and requirements, draft a tailored application, rank a list of openings, and research a company — read-only, and it never applies for you.",
+      "lede": "WebBrain reads job postings for you: summarize a role and match it to your saved profile, pull the salary and requirements, draft a tailored application without submitting it, rank a board's listings, and research the company — read-only, so it never applies on your behalf.",
+      "media": { "type": "video", "src": "/assets/use-cases/extract-job-requirements.mp4", "poster": "/assets/use-cases/extract-job-requirements.jpg", "caption": "WebBrain reading a job posting — role, requirements, salary and benefits — and matching it to your saved profile." },
+      "steps": [
+        { "title": "Open the posting", "body": "A job on Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs or Glassdoor." },
+        { "title": "Pick an action", "body": "Summarize and match to your profile, extract salary and requirements, or draft a tailored application." },
+        { "title": "You stay in control", "body": "It reads and drafts; it never fills the form, applies, follows or messages." }
+      ],
+      "capabilities": [
+        { "title": "Match to your profile", "body": "Role, requirements, seniority — and where you match and the gaps." },
+        { "title": "Terms extraction", "body": "Salary range and currency, required skills, benefits and application steps." },
+        { "title": "Tailored draft", "body": "A cover note and resume bullets using the posting's own keywords." },
+        { "title": "Rank & research", "body": "Triage a list of listings, and research the company and its reviews." }
+      ],
+      "useCases": [
+        { "title": "Filter the feed", "body": "Rank many listings by fit, pay and location." },
+        { "title": "Tailor each application", "body": "Map your experience to the posting's wording." },
+        { "title": "Spot the salary", "body": "Pull the pay range even when it is buried." },
+        { "title": "Vet the employer", "body": "Summarize size, funding, culture and reviews." }
+      ],
+      "faq": [
+        { "q": "Will it apply for me?", "a": "No. It drafts text and reads; it never fills a form or submits unless you ask." },
+        { "q": "Does it work on LinkedIn?", "a": "Yes — job routes get job actions, company pages get research, and /in/ profiles keep the person-research action." },
+        { "q": "Which boards?", "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK, We Work Remotely, Dice and more." }
+      ],
+      "tutorial": { "title": "Watch: extract job requirements", "href": "/use-cases/extract-job-requirements", "body": "A silent demo of WebBrain reading a posting and pulling salary and requirements." }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "AI for real estate",
+      "title": "An AI browser agent for property listings and portals",
+      "metaTitle": "AI for Real Estate — Read Listings, Value & Comparables in the Browser | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for house hunting. Summarize a property listing, estimate value and flag red flags, compare with nearby listings, and rank a portal's search results — read-only, across Zillow, Redfin, Rightmove, Idealista, Hepsiemlak and more.",
+      "lede": "WebBrain walks you through a listing: summarize the price, size, features and fees, estimate value and flag red flags, compare with nearby listings, and rank a portal's search against your criteria — read-only, and it never contacts an agent or books a tour.",
+      "media": { "type": "video", "src": "/assets/use-cases/summarize-property-listings.mp4", "poster": "/assets/use-cases/summarize-property-listings.jpg", "caption": "WebBrain summarizing a property listing — price, beds and baths, area, features, price history and fees." },
+      "steps": [
+        { "title": "Open the listing", "body": "A property on Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak, Sahibinden and more." },
+        { "title": "Pick an action", "body": "Summarize the listing, estimate value and flag red flags, or compare with nearby listings." },
+        { "title": "It won't reach out", "body": "Read-only; it never contacts an agent, books a tour, or changes anything." }
+      ],
+      "capabilities": [
+        { "title": "Listing summaries", "body": "Price and currency, beds/baths, area, features, price history and fees, quoted from the page." },
+        { "title": "Value & red flags", "body": "Price history, price-per-area, condition and cost caveats — a rough read, not an appraisal." },
+        { "title": "Comparables", "body": "Searches the portal for similar listings and weighs price, timing and flexibility." },
+        { "title": "Rank a search", "body": "Triage many listings against your saved criteria." }
+      ],
+      "useCases": [
+        { "title": "Screen a listing", "body": "Get the facts and the fees before you enquire." },
+        { "title": "Spot overpricing", "body": "Compare asking price to history and per-area." },
+        { "title": "Shortlist a search", "body": "Rank many results by fit." },
+        { "title": "Across markets", "body": "US, UK, EU and Turkish portals." }
+      ],
+      "faq": [
+        { "q": "Is this a valuation?", "a": "No. It is a rough read from the page, labeled not financial advice." },
+        { "q": "Will it contact the agent?", "a": "No. It reads and compares; it never sends an enquiry or books a tour." },
+        { "q": "Which portals?", "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet and more." }
+      ],
+      "tutorial": { "title": "Watch: summarize a listing", "href": "/use-cases/summarize-property-listings", "body": "A silent demo of WebBrain reading a property listing and its fees." }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "AI for reading news",
+      "title": "An AI browser agent for reading news critically",
+      "metaTitle": "AI News Digest — Trace Sources, Check Funding & Flag Claims | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for news. Trace a story to its primary source, check who funded or owns the outlet, and summarize an article while separating sourced claims from unsupported ones — read-only, across major outlets.",
+      "lede": "WebBrain reads past the headline: trace a story to the study, filing or press release it rests on, check who funded or owns the outlet, and get a summary that separates sourced claims from unsupported ones — read-only, and not a formal fact-check.",
+      "media": { "type": "video", "src": "/assets/use-cases/trace-news-sources.mp4", "poster": "/assets/use-cases/trace-news-sources.jpg", "caption": "WebBrain tracing a news article back to its primary source and checking the claims against it." },
+      "steps": [
+        { "title": "Open the article", "body": "A story on the NYT, Guardian, BBC, Reuters, AP and other major outlets." },
+        { "title": "Pick an action", "body": "Trace it to its source, check funding and ownership, or summarize and flag unverified claims." },
+        { "title": "No verdicts", "body": "It shows what is sourced and where the primary source is; you judge." }
+      ],
+      "capabilities": [
+        { "title": "Source tracing", "body": "Finds the study, filing, dataset or press release and checks the article against it." },
+        { "title": "Funding & ownership", "body": "Surfaces sponsorship, disclosures and outlet ownership." },
+        { "title": "Claim flagging", "body": "Marks each key claim as sourced or unsupported, without editorializing." },
+        { "title": "Section-aware", "body": "Only article pages qualify; home and topic pages are left alone." }
+      ],
+      "useCases": [
+        { "title": "Read a study-backed story", "body": "See what the claim actually rests on." },
+        { "title": "Check for sponsorship", "body": "Spot paid or opinion content." },
+        { "title": "Neutral summary", "body": "Get what the article asserts, claim by claim." },
+        { "title": "Media literacy", "body": "Understand who is behind the outlet." }
+      ],
+      "faq": [
+        { "q": "Is this a fact-check?", "a": "No. It shows what is sourced and what is not; it does not hand down a verdict." },
+        { "q": "Which outlets?", "a": "A curated list of major English-language outlets plus some Turkish ones." },
+        { "q": "Does it fire on any blog?", "a": "No — only recognized outlets' article pages, not home or section pages." }
+      ],
+      "tutorial": { "title": "Watch: trace news sources", "href": "/use-cases/trace-news-sources", "body": "A silent demo of WebBrain tracing an article to its primary source." }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "AI for travel",
+      "title": "An AI browser agent for flights, hotels and itineraries",
+      "metaTitle": "AI for Travel — Read Options, Fare Rules & Itineraries in the Browser | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for travel. Summarize a flight or hotel option and its fees, explain fare and cancellation rules, compare with alternatives, and summarize a confirmation and its deadlines — read-only, and it never books or pays.",
+      "lede": "WebBrain reads the booking maze: summarize a flight or hotel and the fees that appear at checkout, explain cancellation and change rules, compare with alternatives, and pull the key dates from a confirmation — read-only, and it never books, pays, or touches your card.",
+      "media": { "type": "video", "src": "/assets/use-cases/check-hotel-cancellation-rules.mp4", "poster": "/assets/use-cases/check-hotel-cancellation-rules.jpg", "caption": "WebBrain explaining a hotel booking's cancellation and change rules, quoting the exact policy wording." },
+      "steps": [
+        { "title": "Open the trip page", "body": "A flight, hotel or rental on Booking.com, Expedia, Kayak, Skyscanner, Airbnb or Google Travel." },
+        { "title": "Pick an action", "body": "Summarize the option, explain fare and cancellation rules, compare with alternatives, or summarize a confirmation." },
+        { "title": "It won't book", "body": "Read-only; it never reserves, pays, or enters a card, and prices are flagged as subject to change." }
+      ],
+      "capabilities": [
+        { "title": "Option summaries", "body": "Price and coverage, dates, route or location, type, and the fees added at checkout." },
+        { "title": "Fare & cancellation rules", "body": "Change and cancel deadlines and fees, refundability, baggage and deposits." },
+        { "title": "Comparables", "body": "Searches the site for similar options on your dates." },
+        { "title": "Itinerary & deadlines", "body": "Confirmation numbers, check-in and boarding times, and payment and cancellation deadlines." }
+      ],
+      "useCases": [
+        { "title": "Read the fine print", "body": "Know the cancellation rules before you commit." },
+        { "title": "See the real price", "body": "Surface the taxes and fees that appear at checkout." },
+        { "title": "Compare options", "body": "Weigh total price, timing and flexibility." },
+        { "title": "Digest a booking", "body": "Turn a confirmation into dates and deadlines." }
+      ],
+      "faq": [
+        { "q": "Will it book or pay?", "a": "No. It reads and compares; it never reserves or enters payment." },
+        { "q": "Are the prices final?", "a": "They are as shown on the page and flagged as subject to change." },
+        { "q": "Which sites?", "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda and Google Travel." }
+      ],
+      "tutorial": { "title": "Watch: check cancellation rules", "href": "/use-cases/check-hotel-cancellation-rules", "body": "A silent demo of WebBrain explaining a hotel's cancellation rules." }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "AI for support teams",
+      "title": "An AI browser agent for the support ticket queue",
+      "metaTitle": "AI for Customer Support — Summarize Tickets & Search the Help Center | WebBrain",
+      "metaDescription": "WebBrain is a free, open-source AI browser agent for support teams. Summarize a Zendesk, Intercom, Freshdesk or Help Scout ticket with its next step, draft a reply, and search the company help center for the reported error — read-only, and it never sends or closes a ticket.",
+      "lede": "WebBrain works the queue: summarize a support ticket and its next step, draft a reply without sending it, and search the company's help center for the exact error — read-only, so the agent stays in control of every send.",
+      "steps": [
+        { "title": "Open the ticket", "body": "A conversation in Zendesk, Intercom, Freshdesk or Help Scout." },
+        { "title": "Pick an action", "body": "Summarize the ticket and next steps, draft a reply, or search the help center." },
+        { "title": "Nothing auto-sends", "body": "It reads and drafts; it never sends, assigns, tags, or closes without you." }
+      ],
+      "capabilities": [
+        { "title": "Ticket triage", "body": "Issue, environment, what was tried, status, and the one next action." },
+        { "title": "Reply drafts", "body": "A concise, courteous answer to the latest message, as text only." },
+        { "title": "Help-center lookup", "body": "Finds the knowledge-base article for the reported error or symptom." },
+        { "title": "Queue-safe", "body": "Read-only; the agent keeps control of the send." }
+      ],
+      "useCases": [
+        { "title": "Catch up on a thread", "body": "Read a long ticket and get the state and next step." },
+        { "title": "Answer from the KB", "body": "Surface the existing help article for the issue." },
+        { "title": "Draft the response", "body": "Get reply text you can edit and send." },
+        { "title": "Onboard faster", "body": "New agents get context without clicking through the thread." }
+      ],
+      "faq": [
+        { "q": "Does it reply to customers?", "a": "It drafts; it never sends, assigns or closes unless you ask." },
+        { "q": "Which consoles?", "a": "Zendesk, Intercom, Freshdesk and Help Scout agent ticket pages." },
+        { "q": "Will it fire on an inbox list?", "a": "No — only an open conversation with an identifier qualifies." }
+      ],
+      "tutorial": { "title": "How WebBrain runs safely", "href": "/docs/", "body": "Read-only by default, approval-gated actions, and every run shows its steps — why it is safe next to your ticket queue." }
     }
   ]
 }

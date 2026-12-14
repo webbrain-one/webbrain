@@ -265,7 +265,7 @@
       "name": "هل يمكنني استخدامه في LM Studio أيضًا؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "نعم. أدوات الشبكة للقراءة فقط في WebBrain — fetch_url و research_url — تأتي أيضًا كإضافة مستقلة لـ LM Studio على webbrain/web-tools. ثبّتها بـ lms clone webbrain/web-tools وفعّلها في أي محادثة LM Studio — أي نموذج يدعم استدعاء الأدوات يستطيع حينئذ استدعاء هاتين الأداتين دون تثبيت امتداد المتصفح. Node خالص، بلا متصفح headless. المصدر: lmstudio-plugin/."
+        "text": "نعم. أدوات الشبكة للقراءة فقط في WebBrain — fetch_url و research_url — تأتي أيضًا كإضافة مستقلة لـ LM Studio على webbrain/web-tools. ثبّتها بـ lms clone webbrain/web-tools وفعّلها في أي محادثة LM Studio — أي نموذج يدعم استدعاء الأدوات يستطيع حينئذ استدعاء هاتين الأداتين دون تثبيت امتداد المتصفح. Node خالص، بلا متصفح headless. المصدر: integrations/lmstudio-plugin/."
       }
     },
     {
@@ -5988,34 +5988,8 @@
     </ol>
     <div class="mcp-foot">
       <a href="/docs/mcp/" class="btn btn-primary">افتح دليل MCP الكامل</a>
-      <a href="https://github.com/webbrain-one/webbrain/tree/main/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
       <p class="mcp-req">يتطلب Chrome أو Edge أو Brave أو Opera أو Vivaldi مع تثبيت WebBrain، وNode.js 20+ على الجهاز نفسه.</p>
-    </div>
-  </div>
-
-  <div class="developer-frameworks-wrap">
-    <h3 class="developer-frameworks-heading">مقابل إطارات وكلاء الذكاء الاصطناعي <span style="font-weight:400; font-size:13px;">(فئة مختلفة)</span></h3>
-    <div class="compare-table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>الجانب</th>
-            <th class="highlight">WebBrain</th>
-            <th>OpenClaw / Browser-Use / إلخ</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>ما هو؟</td><td class="highlight">امتداد متصفح (أداة للمستخدم النهائي)</td><td>إطار وكلاء / SDK (أداة للمطوّرين)</td></tr>
-          <tr><td>المستخدم المستهدف</td><td class="highlight">أي شخص — دون الحاجة إلى برمجة</td><td>المطوّرون الذين يبنون أتمتة</td></tr>
-          <tr><td>التثبيت</td><td class="highlight">تثبيت بنقرة واحدة في المتصفح</td><td>يحتاج إعدادًا لـ Python/Docker</td></tr>
-          <tr><td>الواجهة</td><td class="highlight">محادثة مدمجة في لوحة جانبية</td><td>بلا واجهة — كود أو API فقط</td></tr>
-          <tr><td>التحكّم في المتصفح</td><td>Content script (خفيف)</td><td>CDP / Playwright (تحكّم كامل)</td></tr>
-          <tr><td>سير عمل متعدّد علامات التبويب</td><td>محادثة لكل علامة تبويب</td><td>تنسيق برمجي لعدّة علامات تبويب</td></tr>
-          <tr><td>وضع headless</td><td>لا — يعمل داخل متصفحك</td><td>نعم — أتمتة headless</td></tr>
-          <tr><td>قابلية التوسعة</td><td>إضافة مزوّدي LLM مخصّصين</td><td>SDK كامل بـ Python وأدوات مخصّصة</td></tr>
-          <tr><td>الأنسب لـ</td><td class="highlight">مساعد ذكاء اصطناعي للتصفّح اليومي</td><td>خطوط أتمتة للتجريف / الاختبار</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>

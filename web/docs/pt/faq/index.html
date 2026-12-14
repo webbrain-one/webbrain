@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>Como o WebBrain se compara ao OpenClaw, Browser-Use e outras estruturas de agente de IA?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>São categorias diferentes de ferramentas. WebBrain é uma extensão do navegador – você a instala em Chrome ou Firefox e conversa com ela em um painel lateral, sem necessidade de codificação. Frameworks como OpenClaw e Browser-Use são SDKs de desenvolvedor para construir pipelines de navegador automatizados em Python, normalmente usando navegadores headless e CDP. Pense desta forma: WebBrain é para navegação diária com um assistente de IA; estruturas de agentes servem para construir bots de scraping e automação de testes. Você pode usar ambos – eles se complementam.</p></div>
+        <div class="faq-answer"><p>São categorias diferentes de ferramentas. WebBrain é uma extensão do navegador – você a instala em Chrome ou Firefox e conversa com ela em um painel lateral, sem necessidade de codificação. Frameworks como OpenClaw e Browser-Use são SDKs de desenvolvedor para construir pipelines de navegador automatizados em Python, normalmente usando navegadores headless e CDP. Pense desta forma: WebBrain é para navegação diária com um assistente de IA; estruturas de agentes servem para construir bots de scraping e automação de testes. Você pode usar ambos – eles se complementam.</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">versus estruturas de agente de IA <span style="font-weight:400; font-size:13px;">(categoria diferente)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Aspecto</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw / Uso do navegador / etc.</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>O que é isso?</td><td class="highlight">Extensão do navegador (ferramenta do usuário final)</td><td>Estrutura de agente/SDK (ferramenta de desenvolvedor)</td></tr>
+            <tr><td>Usuário alvo</td><td class="highlight">Qualquer pessoa – sem necessidade de codificação</td><td>Desenvolvedores criando automações</td></tr>
+            <tr><td>Instalação</td><td class="highlight">Instalação do navegador com um clique</td><td>Configuração Python/Docker necessária</td></tr>
+            <tr><td>IU</td><td class="highlight">Bate-papo integrado no painel lateral</td><td>Sem UI – apenas código ou API</td></tr>
+            <tr><td>Controle do navegador</td><td>Script de conteúdo (leve)</td><td>CDP / Dramaturgo (controle total)</td></tr>
+            <tr><td>Fluxos de trabalho com várias guias</td><td>Conversas por guia</td><td>Orquestração multi-guias programável</td></tr>
+            <tr><td>Modo sem cabeça</td><td>Não – é executado no seu navegador</td><td>Sim – automação sem cabeça</td></tr>
+            <tr><td>Extensibilidade</td><td>Adicione provedores de LLM personalizados</td><td>SDK Python completo, ferramentas personalizadas</td></tr>
+            <tr><td>Melhor para</td><td class="highlight">Assistente de IA de navegação diária</td><td>Pipelines de raspagem/teste automatizados</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>Posso editar um fluxo de trabalho do WebBrain?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
@@ -734,7 +792,7 @@
       </details>
       <details class="faq-question" id="lm-studio" data-faq-item>
         <summary><span>Posso usá-lo em LM Studio também?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>Sim. Ferramentas de rede somente leitura do WebBrain — <code>fetch_url</code> e <code>research_url</code> - também enviado como independente <a href="https://lmstudio.ai" target="_blank">LM Studio</a> plug-in em <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">webbrain / ferramentas da web</a>. Instalar com <code>lms clone webbrain/web-tools</code> e ative-o em qualquer bate-papo LM Studio – qualquer modelo compatível com ferramentas pode chamar essas duas ferramentas sem você instalar a extensão do navegador. Pure Node, sem navegador sem cabeça. Fonte: <a href="https://github.com/webbrain-one/webbrain/tree/main/lmstudio-plugin" target="_blank">plugin-lmstudio/</a>.</p></div>
+        <div class="faq-answer"><p>Sim. Ferramentas de rede somente leitura do WebBrain — <code>fetch_url</code> e <code>research_url</code> - também enviado como independente <a href="https://lmstudio.ai" target="_blank">LM Studio</a> plug-in em <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">webbrain / ferramentas da web</a>. Instalar com <code>lms clone webbrain/web-tools</code> e ative-o em qualquer bate-papo LM Studio – qualquer modelo compatível com ferramentas pode chamar essas duas ferramentas sem você instalar a extensão do navegador. Pure Node, sem navegador sem cabeça. Fonte: <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/lmstudio-plugin" target="_blank">plugin-lmstudio/</a>.</p></div>
       </details>
     </section>
     <section class="faq-topic" id="topic-browsers" data-faq-topic>

@@ -4,13 +4,13 @@ on:
   pull_request:
     paths:
       - ".github/workflows/lmstudio-plugin.yml"
-      - "lmstudio-plugin/**"
+      - "integrations/lmstudio-plugin/**"
   push:
     branches:
       - main
     paths:
       - ".github/workflows/lmstudio-plugin.yml"
-      - "lmstudio-plugin/**"
+      - "integrations/lmstudio-plugin/**"
 
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 5
     defaults:
       run:
-        working-directory: lmstudio-plugin
+        working-directory: integrations/lmstudio-plugin
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: lmstudio-plugin/package-lock.json
+          cache-dependency-path: integrations/lmstudio-plugin/package-lock.json
 
       - name: Install dependencies
         run: npm ci

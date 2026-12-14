@@ -34,7 +34,7 @@ Clone the integration and MCP source from the same WebBrain checkout:
 ```bash
 git clone --filter=blob:none --sparse --depth 1 https://github.com/webbrain-one/webbrain.git
 cd webbrain
-git sparse-checkout set integrations/omarchy mcp-server
+git sparse-checkout set integrations/omarchy integrations/mcp-server
 node integrations/omarchy/bin/webbrain-omarchy.mjs install --agent claude
 ```
 
@@ -134,7 +134,7 @@ the desktop panel does not stream them.
 WebBrain's task-level tools preserve its browser action and permission checks.
 For read-only work, ask the agent to use `webbrain_extract` or Ask mode on the
 already-open page. Use Act mode when a task needs navigation or interaction.
-See the [MCP guide](../mcp-server/README.md#tools) for run status, clarification,
+See the [MCP guide](../integrations/mcp-server/README.md#tools) for run status, clarification,
 and abort behavior.
 
 The panel also opens the extension's store page, this guide, and the Cloud
@@ -217,7 +217,7 @@ agent's other settings and credentials, so keep them private.
 | `webbrain-omarchy: command not found` | Ensure `~/.local/bin` is on your `PATH`; reopen the terminal after installation. |
 | No WebBrain widget | Check `omarchy plugin list`; enable `webbrain.browser` if needed. The plugin requires Omarchy's Quickshell shell. |
 | Panel says setup is missing | Run `webbrain-omarchy status --json`, then rerun the source installer for the selected agent. |
-| Node or build error | Use Node 20+, npm, and a complete `mcp-server/` directory from the same checkout. Setup needs access to the locked dependencies. |
+| Node or build error | Use Node 20+, npm, and a complete `integrations/mcp-server/` directory from the same checkout. Setup needs access to the locked dependencies. |
 | Stored Node runtime missing | Uninstall, then rerun the source installer with your current Node runtime. The MCP registration uses the absolute Node path selected at installation. |
 | Existing WebBrain registration | Disable or remove the old enabled WebBrain server in the selected agent, then rerun setup. The installer does not overwrite it. |
 | Agent does not expose WebBrain tools | Restart its MCP connection and check that the active account/configuration contains the `webbrain-omarchy` registration. |
@@ -249,6 +249,6 @@ Several simultaneous agent processes and a standalone browser-execution panel
 would need a shared broker with task ownership. Starting more copies of the
 current stdio MCP server does not provide that capability.
 
-For the underlying interfaces, see the [MCP server](../mcp-server/README.md),
+For the underlying interfaces, see the [MCP server](../integrations/mcp-server/README.md),
 [Omarchy plugin source](../integrations/omarchy/), and
 [Omarchy shell plugin manual](https://omarchy.org/manual/shell-plugins/).

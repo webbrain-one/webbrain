@@ -24904,7 +24904,7 @@ test('version 33-and-later licensing boundary is consistent across project metad
   assert.doesNotMatch(rootLicense, /releases before 33\.0\.0 remain available under the MIT License/i);
   assert.match(fs.readFileSync(path.join(ROOT, 'LICENSES/MIT.txt'), 'utf8'), /^MIT License/);
 
-  for (const subproject of ['mcp-server', 'lmstudio-plugin']) {
+  for (const subproject of ['integrations/mcp-server', 'integrations/lmstudio-plugin']) {
     const metadata = JSON.parse(fs.readFileSync(path.join(ROOT, subproject, 'package.json'), 'utf8'));
     assert.equal(metadata.license, 'MIT', `${subproject}: independent package should retain its stated license`);
     assert.match(fs.readFileSync(path.join(ROOT, subproject, 'LICENSE'), 'utf8'), /^MIT License/);
@@ -26752,6 +26752,54 @@ test('support ticket pages get summary, reply-draft, and help-center actions', (
     assert.equal(build({ url: 'https://zendesk.com.evil.test/agent/tickets/1', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: lookalike zendesk host got ticket actions`);
   }
   assert.deepEqual(buildRecommendedActionsFx({ url: ticketPages[0], title: 'ticket' }), buildRecommendedActionsCh({ url: ticketPages[0], title: 'ticket' }));
+});
+
+test('Stripe dashboard routes get churn, product, retention, and invoice actions', () => {
+  const expected = {
+    'https://dashboard.stripe.com/': ['stripe-optimize-churn', 'stripe-find-churn', 'stripe-add-product'],
+    'https://dashboard.stripe.com/settings/billing': ['stripe-optimize-churn'],
+    'https://dashboard.stripe.com/products': ['stripe-add-product'],
+    'https://dashboard.stripe.com/products/prod_1': ['stripe-add-coupon', 'stripe-update-price', 'stripe-payment-link'],
+    'https://dashboard.stripe.com/customers/cus_1': ['stripe-draft-dunning', 'stripe-offer-discount', 'stripe-extend-pause'],
+    'https://dashboard.stripe.com/subscriptions/sub_1': ['stripe-draft-dunning'],
+    'https://dashboard.stripe.com/invoices/in_1': ['stripe-follow-up-invoice', 'stripe-void-invoice'],
+    // Test-mode routes (a /test/ prefix) classify the same as live ones.
+    'https://dashboard.stripe.com/test/products/prod_1': ['stripe-add-coupon', 'stripe-update-price', 'stripe-payment-link'],
+    'https://dashboard.stripe.com/test/customers/cus_1': ['stripe-draft-dunning'],
+    'https://dashboard.stripe.com/test/invoices/in_1': ['stripe-follow-up-invoice'],
+    // Account-scoped routes (an /acct_… prefix, alone or with /test) too.
+    'https://dashboard.stripe.com/acct_12AB34/products/prod_1': ['stripe-add-coupon', 'stripe-update-price'],
+    'https://dashboard.stripe.com/test/acct_12AB34/customers/cus_1': ['stripe-draft-dunning', 'stripe-offer-discount'],
+  };
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const [url, ids] of Object.entries(expected)) {
+      const got = build({ url, title: 'Stripe' }, { max: 6 }).map((a) => a.id);
+      for (const id of ids) assert.ok(got.includes(id), `${label}: ${id} missing for ${url}`);
+    }
+    // Read/draft flows stay read-only and pre-read the page.
+    const dunning = build({ url: 'https://dashboard.stripe.com/customers/cus_1', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-draft-dunning');
+    assert.equal(dunning.mode, 'ask', `${label}: dunning draft must stay read-only`);
+    assert.match(dunning.prompt, /loose|friendly/i, `${label}: dunning must offer a loose tone`);
+    assert.match(dunning.prompt, /strict|formal/i, `${label}: dunning must offer a strict tone`);
+    assert.match(dunning.runOptions?.tool || '', /read_page/, `${label}: dunning should pre-read the customer`);
+    // The win-back scan is an Act run so it can reach the canceled-subscription
+    // records, but it must stay non-mutating.
+    const churnScan = build({ url: 'https://dashboard.stripe.com/', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-find-churn');
+    assert.equal(churnScan.mode, 'act', `${label}: churn scan navigates to reach the records`);
+    assert.match(churnScan.prompt, /do not change, refund|no other change|used only to read/i, `${label}: churn scan must forbid mutations`);
+    // Guided-change flows are Act runs that always wait for approval before mutating.
+    const churn = build({ url: 'https://dashboard.stripe.com/settings/billing', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-optimize-churn');
+    assert.equal(churn.mode, 'act', `${label}: churn optimization is an act flow`);
+    assert.match(churn.prompt, /until I approve|my approval/i, `${label}: act flows must gate on approval`);
+    assert.match(build({ url: 'https://dashboard.stripe.com/products/prod_1', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-update-price').prompt, /immutable|archive/i, `${label}: price update must handle immutable prices`);
+    // Marketing site and lookalike hosts get no Stripe actions.
+    assert.equal(build({ url: 'https://stripe.com/pricing', title: 'Stripe' }, { max: 6 }).some((a) => a.id.startsWith('stripe-')), false, `${label}: stripe.com marketing got Stripe actions`);
+    assert.equal(build({ url: 'https://dashboard.stripe.com.evil.test/', title: 'x' }, { max: 6 }).some((a) => a.id.startsWith('stripe-')), false, `${label}: lookalike Stripe host got Stripe actions`);
+  }
+  assert.deepEqual(
+    buildRecommendedActionsFx({ url: 'https://dashboard.stripe.com/products/prod_1', title: 'Stripe' }),
+    buildRecommendedActionsCh({ url: 'https://dashboard.stripe.com/products/prod_1', title: 'Stripe' }),
+  );
 });
 
 test('WordPress admin pages get drafting and template suggestions', () => {
@@ -46598,7 +46646,7 @@ test('homepage MCP section gives a prompt to paste into the coding agent', () =>
   const template = fs.readFileSync(path.join(ROOT, 'web/build/template.html'), 'utf8');
   const english = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8');
   const turkish = fs.readFileSync(path.join(ROOT, 'web/tr/index.html'), 'utf8');
-  const mcp = english.slice(english.indexOf('id="mcp"'), english.indexOf('class="developer-frameworks-wrap"'));
+  const mcp = english.slice(english.indexOf('id="mcp"'), english.indexOf('id="apocalypse"'));
   assert.ok(mcp.length > 0, 'web home: MCP section missing');
   assert.match(mcp, /<code id="mcp-prompt-text">Read https:\/\/webbrain\.one\/docs\/mcp\/ and set up the WebBrain MCP server for me\.<\/code>/);
   assert.match(mcp, /<button class="mcp-copy-btn" type="button" id="mcp-copy" data-copied="Copied"/);
@@ -46607,6 +46655,24 @@ test('homepage MCP section gives a prompt to paste into the coding agent', () =>
   assert.doesNotMatch(template, /mcp-showcase|mcp-tool|mcp-rail/, 'web home: the architecture diagram and tool chips are gone');
   assert.match(turkish, /<code id="mcp-prompt-text">https:\/\/webbrain\.one\/docs\/mcp\/ adresini oku/, 'web home: the prompt is localized and keeps the guide URL');
   assert.match(template, /navigator\.clipboard\.writeText\(value\)\.then\(copied, fallback\)/, 'web home: copy uses the clipboard with a selection fallback');
+});
+
+test('the WebBrain-vs-frameworks comparison table lives in the FAQ, not the home', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8');
+  const faq = fs.readFileSync(path.join(ROOT, 'web/docs/faq/index.html'), 'utf8');
+  // Gone from the homepage (its sub-block and localized cells).
+  assert.doesNotMatch(home, /class="developer-frameworks-wrap"/, 'web home: the frameworks comparison block should be removed');
+  assert.doesNotMatch(home, /vs\. AI Agent Frameworks/, 'web home: the frameworks heading should be gone');
+  assert.doesNotMatch(home, /programmable_multitab|compare\.cell\./, 'web home: the frameworks table cells should be gone');
+  // Present in the FAQ, inside the vs_frameworks answer.
+  assert.match(faq, /id="vs-frameworks"[\s\S]*?<div class="faq-answer">[\s\S]*?<div class="faq-compare">/, 'faq: the comparison table belongs to the vs_frameworks answer');
+  assert.match(faq, /<table class="compare-table">[\s\S]*?<th class="highlight">WebBrain<\/th>[\s\S]*?<\/thead>/, 'faq: the comparison table has the highlighted WebBrain column');
+  assert.match(faq, /faq-compare-heading">vs\. AI Agent Frameworks/, 'faq: the comparison table carries the vs-frameworks heading');
+  assert.ok((faq.match(/<table class="compare-table">/g) || []).length >= 1, 'faq: at least one comparison table');
+  assert.match(faq, /Smart Retries|Python|headless|scraping/i, 'faq: the comparison table carries real cell content');
+  // Localized FAQ carries it too.
+  const faqTr = fs.readFileSync(path.join(ROOT, 'web/docs/tr/faq/index.html'), 'utf8');
+  assert.match(faqTr, /<div class="faq-compare">[\s\S]*?<table class="compare-table">/, 'faq tr: the localized FAQ carries the comparison table');
 });
 
 test('research section renders a mosaic with local pages and external links', () => {
@@ -46767,6 +46833,31 @@ test('every webbrain.one page shares one footer', () => {
     /<div class="wb-footer-languages">[\s\S]*?href="\/tr\/" hreflang="tr"/,
     'homepage: the no-JavaScript language list points at the homepage in each language',
   );
+});
+
+test('the Desktop page moves its language options into a top select box', () => {
+  const locales = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/languages.json'), 'utf8'));
+  const desktopPages = ['web/desktop/index.html'].concat(
+    fs.readdirSync(path.join(ROOT, 'web/desktop'), { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => `web/desktop/${e.name}/index.html`),
+  );
+  assert.ok(desktopPages.length >= 2, 'the Desktop page exists in several languages');
+  for (const rel of desktopPages) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    // A native language <select> sits in the top navigation.
+    assert.match(html, /<nav class="desktop-nav"[\s\S]*?<select data-desktop-language aria-label=/, `${rel}: top language select missing from the nav`);
+    // One option per site language, each pointing at a Desktop page via the route map.
+    const optionCodes = [...html.matchAll(/<option value="([a-z]{2})"/g)].map((m) => m[1]);
+    assert.deepEqual(optionCodes.sort(), locales.map((l) => l.code).sort(), `${rel}: select should list every language`);
+    assert.match(html, /"tr":\s*"\/desktop\/tr\/"/, `${rel}: language route map should point at the localized Desktop page`);
+    // The footer no longer force-shows the language list; it is a no-JS fallback.
+    assert.doesNotMatch(html, /\.desktop-page \.wb-footer-languages \{ display: flex/, `${rel}: footer language list should not be always visible`);
+    assert.match(html, /<noscript>[\s\S]*?\.wb-footer-languages \{ display: flex !important/, `${rel}: no-JS should reveal the footer language list`);
+    assert.match(html, /window\.location\.assign\(route\)/, `${rel}: the select should navigate on change`);
+    // The header wraps on narrow viewports so the picker and link fit.
+    assert.match(html, /@media \(max-width: 520px\)[\s\S]*?\.desktop-nav \{ flex-wrap: wrap/, `${rel}: header should wrap on narrow screens`);
+  }
 });
 
 test('download FAQ bridge is a single block-level link', () => {
@@ -69262,20 +69353,20 @@ test('MCP bridge settings live under Bridge and keep setup guidance in sync acro
     }
   }
 
-  for (const rel of ['README.md', 'mcp-server/README.md', 'lmstudio-plugin/README.md']) {
+  for (const rel of ['README.md', 'integrations/mcp-server/README.md', 'integrations/lmstudio-plugin/README.md']) {
     const readme = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.match(readme, /Settings → Bridge/, `${rel}: bridge setup path should match the Chromium UI`);
   }
   const rootReadme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  const mcpReadme = fs.readFileSync(path.join(ROOT, 'mcp-server/README.md'), 'utf8');
+  const mcpReadme = fs.readFileSync(path.join(ROOT, 'integrations/mcp-server/README.md'), 'utf8');
   for (const [label, readme] of [['root README', rootReadme], ['MCP README', mcpReadme]]) {
     assert.match(readme, /npx -y @webbrain\/mcp-server/, `${label}: should document how to launch the MCP bridge`);
     assert.match(readme, /Connection error: WebSocket error/, `${label}: should explain the generic listener failure`);
     assert.match(readme, /17373[\s\S]*17374[\s\S]*17375/, `${label}: should distinguish the three bridge destinations`);
   }
-  const mcpBridge = fs.readFileSync(path.join(ROOT, 'mcp-server/src/bridge.ts'), 'utf8');
-  const mcpIndex = fs.readFileSync(path.join(ROOT, 'mcp-server/src/index.ts'), 'utf8');
-  const lmBridge = fs.readFileSync(path.join(ROOT, 'lmstudio-plugin/src/util/bridgeClient.ts'), 'utf8');
+  const mcpBridge = fs.readFileSync(path.join(ROOT, 'integrations/mcp-server/src/bridge.ts'), 'utf8');
+  const mcpIndex = fs.readFileSync(path.join(ROOT, 'integrations/mcp-server/src/index.ts'), 'utf8');
+  const lmBridge = fs.readFileSync(path.join(ROOT, 'integrations/lmstudio-plugin/src/util/bridgeClient.ts'), 'utf8');
   for (const [label, source] of [['MCP error', mcpBridge], ['MCP connection', mcpIndex], ['LM Studio connection', lmBridge]]) {
     assert.match(source, /Settings → Bridge/, `${label}: runtime setup guidance should match the UI`);
   }

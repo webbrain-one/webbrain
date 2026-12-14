@@ -95,7 +95,7 @@
         <p>Use the integration and MCP source from the same WebBrain checkout:</p>
         <pre class="code-block"><code>git clone --filter=blob:none --sparse --depth 1 https://github.com/webbrain-one/webbrain.git
 cd webbrain
-git sparse-checkout set integrations/omarchy mcp-server
+git sparse-checkout set integrations/omarchy integrations/mcp-server
 node integrations/omarchy/bin/webbrain-omarchy.mjs install --agent claude</code></pre>
         <p>Replace <code>claude</code> with <code>codex</code> or <code>opencode</code>. Add <code>--dry-run</code> to preview setup without installing.</p>
         <p>The installer enables the widget when the Omarchy shell is running. Add <code>--no-enable</code> to skip activation; it does not disable an already-enabled copy during an update. If setup reports that the shell was unavailable, enable it later from the desktop:</p>

@@ -279,7 +279,7 @@
       "name": "هل يمكنني استخدامه في LM Studio أيضًا؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "نعم. أدوات الشبكة للقراءة فقط في WebBrain — fetch_url و research_url — تأتي أيضًا كإضافة مستقلة لـ LM Studio على webbrain/web-tools. ثبّتها بـ lms clone webbrain/web-tools وفعّلها في أي محادثة LM Studio — أي نموذج يدعم استدعاء الأدوات يستطيع حينئذ استدعاء هاتين الأداتين دون تثبيت امتداد المتصفح. Node خالص، بلا متصفح headless. المصدر: lmstudio-plugin/."
+        "text": "نعم. أدوات الشبكة للقراءة فقط في WebBrain — fetch_url و research_url — تأتي أيضًا كإضافة مستقلة لـ LM Studio على webbrain/web-tools. ثبّتها بـ lms clone webbrain/web-tools وفعّلها في أي محادثة LM Studio — أي نموذج يدعم استدعاء الأدوات يستطيع حينئذ استدعاء هاتين الأداتين دون تثبيت امتداد المتصفح. Node خالص، بلا متصفح headless. المصدر: integrations/lmstudio-plugin/."
       }
     },
     {
@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>كيف يقارن WebBrain بـ OpenClaw و Browser-Use وغيرهما من إطارات وكلاء الذكاء الاصطناعي؟</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>هما فئتان مختلفتان من الأدوات. WebBrain امتداد متصفح — تثبّته في Chrome أو Firefox وتتحدّث إليه في لوحة جانبية، دون أي برمجة. أمّا أُطر مثل OpenClaw و Browser-Use فهي SDKs للمطوّرين لبناء خطوط أتمتة متصفح بلغة Python، وعادةً عبر متصفحات headless و CDP. ببساطة: WebBrain للتصفّح اليومي مع مساعد ذكاء اصطناعي؛ وأُطر الوكلاء لبناء بوتات تجريف وأتمتة اختبارات. يمكنك استخدامهما معًا — يكملان بعضهما.</p></div>
+        <div class="faq-answer"><p>هما فئتان مختلفتان من الأدوات. WebBrain امتداد متصفح — تثبّته في Chrome أو Firefox وتتحدّث إليه في لوحة جانبية، دون أي برمجة. أمّا أُطر مثل OpenClaw و Browser-Use فهي SDKs للمطوّرين لبناء خطوط أتمتة متصفح بلغة Python، وعادةً عبر متصفحات headless و CDP. ببساطة: WebBrain للتصفّح اليومي مع مساعد ذكاء اصطناعي؛ وأُطر الوكلاء لبناء بوتات تجريف وأتمتة اختبارات. يمكنك استخدامهما معًا — يكملان بعضهما.</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">مقابل إطارات وكلاء الذكاء الاصطناعي <span style="font-weight:400; font-size:13px;">(فئة مختلفة)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>الجانب</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw / Browser-Use / إلخ</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>ما هو؟</td><td class="highlight">امتداد متصفح (أداة للمستخدم النهائي)</td><td>إطار وكلاء / SDK (أداة للمطوّرين)</td></tr>
+            <tr><td>المستخدم المستهدف</td><td class="highlight">أي شخص — دون الحاجة إلى برمجة</td><td>المطوّرون الذين يبنون أتمتة</td></tr>
+            <tr><td>التثبيت</td><td class="highlight">تثبيت بنقرة واحدة في المتصفح</td><td>يحتاج إعدادًا لـ Python/Docker</td></tr>
+            <tr><td>الواجهة</td><td class="highlight">محادثة مدمجة في لوحة جانبية</td><td>بلا واجهة — كود أو API فقط</td></tr>
+            <tr><td>التحكّم في المتصفح</td><td>Content script (خفيف)</td><td>CDP / Playwright (تحكّم كامل)</td></tr>
+            <tr><td>سير عمل متعدّد علامات التبويب</td><td>محادثة لكل علامة تبويب</td><td>تنسيق برمجي لعدّة علامات تبويب</td></tr>
+            <tr><td>وضع headless</td><td>لا — يعمل داخل متصفحك</td><td>نعم — أتمتة headless</td></tr>
+            <tr><td>قابلية التوسعة</td><td>إضافة مزوّدي LLM مخصّصين</td><td>SDK كامل بـ Python وأدوات مخصّصة</td></tr>
+            <tr><td>الأنسب لـ</td><td class="highlight">مساعد ذكاء اصطناعي للتصفّح اليومي</td><td>خطوط أتمتة للتجريف / الاختبار</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>هل يمكنني تعديل سير عمل WebBrain؟</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
@@ -734,7 +792,7 @@
       </details>
       <details class="faq-question" id="lm-studio" data-faq-item>
         <summary><span>هل يمكنني استخدامه في LM Studio أيضًا؟</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>نعم. أدوات الشبكة للقراءة فقط في WebBrain — <code>fetch_url</code> و <code>research_url</code> — تأتي أيضًا كإضافة مستقلة لـ <a href="https://lmstudio.ai" target="_blank">LM Studio</a> على <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">webbrain/web-tools</a>. ثبّتها بـ <code>lms clone webbrain/web-tools</code> وفعّلها في أي محادثة LM Studio — أي نموذج يدعم استدعاء الأدوات يستطيع حينئذ استدعاء هاتين الأداتين دون تثبيت امتداد المتصفح. Node خالص، بلا متصفح headless. المصدر: <a href="https://github.com/webbrain-one/webbrain/tree/main/lmstudio-plugin" target="_blank">lmstudio-plugin/</a>.</p></div>
+        <div class="faq-answer"><p>نعم. أدوات الشبكة للقراءة فقط في WebBrain — <code>fetch_url</code> و <code>research_url</code> — تأتي أيضًا كإضافة مستقلة لـ <a href="https://lmstudio.ai" target="_blank">LM Studio</a> على <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">webbrain/web-tools</a>. ثبّتها بـ <code>lms clone webbrain/web-tools</code> وفعّلها في أي محادثة LM Studio — أي نموذج يدعم استدعاء الأدوات يستطيع حينئذ استدعاء هاتين الأداتين دون تثبيت امتداد المتصفح. Node خالص، بلا متصفح headless. المصدر: <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/lmstudio-plugin" target="_blank">integrations/lmstudio-plugin/</a>.</p></div>
       </details>
     </section>
     <section class="faq-topic" id="topic-browsers" data-faq-topic>

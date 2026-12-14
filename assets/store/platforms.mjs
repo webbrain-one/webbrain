@@ -66,7 +66,7 @@ export async function buildPlatforms(rows) {
           'Promotional text': promo, Description: safari } },
     };
   }
-  writeFileSync(root + '../../safari/Host/Localizable.xcstrings', JSON.stringify(catalog, null, 2) + '\n');
+  writeFileSync(root + '../../integrations/safari/Host/Localizable.xcstrings', JSON.stringify(catalog, null, 2) + '\n');
   writeFileSync(root + 'platforms.js', 'const listings = ' + JSON.stringify(listings, null, 2) + ';\n');
   execFileSync('python3', ['-c', `
 import json, sys, zipfile

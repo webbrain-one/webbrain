@@ -279,7 +279,7 @@
       "name": "Can I use it in LM Studio too?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. WebBrain's read-only network tools — fetch_url and research_url — also ship as a standalone LM Studio plugin at webbrain/web-tools. Install with lms clone webbrain/web-tools and toggle it on in any LM Studio chat — any tool-capable model can then call those two tools without you installing the browser extension. Pure Node, no headless browser. Source: lmstudio-plugin/."
+        "text": "Yes. WebBrain's read-only network tools — fetch_url and research_url — also ship as a standalone LM Studio plugin at webbrain/web-tools. Install with lms clone webbrain/web-tools and toggle it on in any LM Studio chat — any tool-capable model can then call those two tools without you installing the browser extension. Pure Node, no headless browser. Source: integrations/lmstudio-plugin/."
       }
     },
     {
@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>How does WebBrain compare to OpenClaw, Browser-Use, and other AI agent frameworks?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>They're different categories of tools. WebBrain is a browser extension — you install it in Chrome or Firefox and chat with it in a side panel, no coding required. Frameworks like OpenClaw and Browser-Use are developer SDKs for building automated browser pipelines in Python, typically using headless browsers and CDP. Think of it this way: WebBrain is for daily browsing with an AI assistant; agent frameworks are for building scraping bots and test automation. You can use both — they complement each other.</p></div>
+        <div class="faq-answer"><p>They're different categories of tools. WebBrain is a browser extension — you install it in Chrome or Firefox and chat with it in a side panel, no coding required. Frameworks like OpenClaw and Browser-Use are developer SDKs for building automated browser pipelines in Python, typically using headless browsers and CDP. Think of it this way: WebBrain is for daily browsing with an AI assistant; agent frameworks are for building scraping bots and test automation. You can use both — they complement each other.</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">vs. AI Agent Frameworks <span style="font-weight:400; font-size:13px;">(different category)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw / Browser-Use / etc.</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>What is it?</td><td class="highlight">Browser extension (end-user tool)</td><td>Agent framework / SDK (developer tool)</td></tr>
+            <tr><td>Target user</td><td class="highlight">Anyone — no coding needed</td><td>Developers building automations</td></tr>
+            <tr><td>Installation</td><td class="highlight">One-click browser install</td><td>Python/Docker setup required</td></tr>
+            <tr><td>UI</td><td class="highlight">Built-in side panel chat</td><td>No UI — code or API only</td></tr>
+            <tr><td>Browser control</td><td>Content script (lightweight)</td><td>CDP / Playwright (full control)</td></tr>
+            <tr><td>Multi-tab workflows</td><td>Per-tab conversations</td><td>Programmable multi-tab orchestration</td></tr>
+            <tr><td>Headless mode</td><td>No — runs in your browser</td><td>Yes — headless automation</td></tr>
+            <tr><td>Extensibility</td><td>Add custom LLM providers</td><td>Full Python SDK, custom tools</td></tr>
+            <tr><td>Best for</td><td class="highlight">Daily browsing AI assistant</td><td>Automated scraping / testing pipelines</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>Can I edit a WebBrain workflow?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
@@ -734,7 +792,7 @@
       </details>
       <details class="faq-question" id="lm-studio" data-faq-item>
         <summary><span>Can I use it in LM Studio too?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>Yes. WebBrain's read-only network tools — <code>fetch_url</code> and <code>research_url</code> — also ship as a standalone <a href="https://lmstudio.ai" target="_blank">LM Studio</a> plugin at <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">webbrain/web-tools</a>. Install with <code>lms clone webbrain/web-tools</code> and toggle it on in any LM Studio chat — any tool-capable model can then call those two tools without you installing the browser extension. Pure Node, no headless browser. Source: <a href="https://github.com/webbrain-one/webbrain/tree/main/lmstudio-plugin" target="_blank">lmstudio-plugin/</a>.</p></div>
+        <div class="faq-answer"><p>Yes. WebBrain's read-only network tools — <code>fetch_url</code> and <code>research_url</code> — also ship as a standalone <a href="https://lmstudio.ai" target="_blank">LM Studio</a> plugin at <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">webbrain/web-tools</a>. Install with <code>lms clone webbrain/web-tools</code> and toggle it on in any LM Studio chat — any tool-capable model can then call those two tools without you installing the browser extension. Pure Node, no headless browser. Source: <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/lmstudio-plugin" target="_blank">integrations/lmstudio-plugin/</a>.</p></div>
       </details>
     </section>
     <section class="faq-topic" id="topic-browsers" data-faq-topic>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebBrain Companion : vos abonnements IA en WebBrain</title>
+<meta name="description" content="Une petite application de plateau pour macOS, Windows et Linux qui sert vos abonnements Claude, ChatGPT, Google, Grok et Kimi à WebBrain sur 127.0.0.1, indique la quantité de chaque plan. à gauche et exécute Bonsai 2.5 27B sur votre propre machine.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a0f18" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://webbrain.one/companion/fr/">
+<link rel="alternate" hreflang="en" href="https://webbrain.one/companion/">
+<link rel="alternate" hreflang="hi" href="https://webbrain.one/companion/hi/">
+<link rel="alternate" hreflang="es" href="https://webbrain.one/companion/es/">
+<link rel="alternate" hreflang="fr" href="https://webbrain.one/companion/fr/">
+<link rel="alternate" hreflang="tr" href="https://webbrain.one/companion/tr/">
+<link rel="alternate" hreflang="zh" href="https://webbrain.one/companion/zh/">
+<link rel="alternate" hreflang="ru" href="https://webbrain.one/companion/ru/">
+<link rel="alternate" hreflang="uk" href="https://webbrain.one/companion/uk/">
+<link rel="alternate" hreflang="ar" href="https://webbrain.one/companion/ar/">
+<link rel="alternate" hreflang="ja" href="https://webbrain.one/companion/ja/">
+<link rel="alternate" hreflang="ko" href="https://webbrain.one/companion/ko/">
+<link rel="alternate" hreflang="id" href="https://webbrain.one/companion/id/">
+<link rel="alternate" hreflang="th" href="https://webbrain.one/companion/th/">
+<link rel="alternate" hreflang="ms" href="https://webbrain.one/companion/ms/">
+<link rel="alternate" hreflang="tl" href="https://webbrain.one/companion/tl/">
+<link rel="alternate" hreflang="he" href="https://webbrain.one/companion/he/">
+<link rel="alternate" hreflang="pt" href="https://webbrain.one/companion/pt/">
+<link rel="alternate" hreflang="vi" href="https://webbrain.one/companion/vi/">
+<link rel="alternate" hreflang="bn" href="https://webbrain.one/companion/bn/">
+<link rel="alternate" hreflang="fa" href="https://webbrain.one/companion/fa/">
+<link rel="alternate" hreflang="nl" href="https://webbrain.one/companion/nl/">
+<link rel="alternate" hreflang="de" href="https://webbrain.one/companion/de/">
+<link rel="alternate" hreflang="x-default" href="https://webbrain.one/companion/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WebBrain">
+<meta property="og:title" content="WebBrain Companion">
+<meta property="og:description" content="Une petite application de plateau pour macOS, Windows et Linux qui sert vos abonnements Claude, ChatGPT, Google, Grok et Kimi à WebBrain sur 127.0.0.1, indique la quantité de chaque plan. à gauche et exécute Bonsai 2.5 27B sur votre propre machine.">
+<meta property="og:url" content="https://webbrain.one/companion/fr/">
+<meta property="og:image" content="https://webbrain.one/companion/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.replace("no-js", "js")</script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Passer au contenu</a>
+<header class="wrap site-head">
+  <a class="brand" href="./"><img src="../assets/img/logo-128.png" alt="" width="30" height="30">WebBrain Companion</a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#panel">Le panneau</a>
+    <a href="#local">Modèle local</a>
+    <a href="#connect">Se connecter</a>
+    <a href="#download">Télécharger</a>
+  </nav>
+  <details class="language-picker">
+    <summary aria-label="Choisir la langue" title="Choisir la langue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg>
+    </summary>
+    <nav class="language-menu" aria-label="Choisir la langue">
+      <a href="../" hreflang="en" lang="en" dir="ltr">English</a>
+      <a href="../hi/" hreflang="hi" lang="hi" dir="ltr">हिन्दी</a>
+      <a href="../es/" hreflang="es" lang="es" dir="ltr">Español</a>
+      <a href="../fr/" hreflang="fr" lang="fr" dir="ltr" aria-current="page">Français</a>
+      <a href="../tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a>
+      <a href="../zh/" hreflang="zh" lang="zh" dir="ltr">中文</a>
+      <a href="../ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a>
+      <a href="../uk/" hreflang="uk" lang="uk" dir="ltr">Українська</a>
+      <a href="../ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+      <a href="../ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a>
+      <a href="../ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a>
+      <a href="../id/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a>
+      <a href="../th/" hreflang="th" lang="th" dir="ltr">ไทย</a>
+      <a href="../ms/" hreflang="ms" lang="ms" dir="ltr">Bahasa Melayu</a>
+      <a href="../tl/" hreflang="tl" lang="tl" dir="ltr">Filipino</a>
+      <a href="../he/" hreflang="he" lang="he" dir="rtl">עברית</a>
+      <a href="../pt/" hreflang="pt" lang="pt" dir="ltr">Português</a>
+      <a href="../vi/" hreflang="vi" lang="vi" dir="ltr">Tiếng Việt</a>
+      <a href="../bn/" hreflang="bn" lang="bn" dir="ltr">বাংলা</a>
+      <a href="../fa/" hreflang="fa" lang="fa" dir="rtl">فارسی</a>
+      <a href="../nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a>
+      <a href="../de/" hreflang="de" lang="de" dir="ltr">Deutsch</a>
+    </nav>
+  </details>
+</header>
+
+<main id="main">
+<section class="wrap hero">
+  <div>
+    <h1>Vos abonnements IA, prêts à être utilisés dans WebBrain</h1>
+    <p class="lede">WebBrain Companion se trouve dans votre barre de menus ou dans la barre d&#x27;état système. Connectez-vous une fois à Claude, ChatGPT, Google, Grok ou Kimi, et WebBrain les atteint tous à une seule adresse sur votre ordinateur. Le plateau indique la quantité restante de chaque plan et quand il est réinitialisé.</p>
+    <div class="cta">
+      <a class="button primary" id="get" href="#download" data-mac="Télécharger pour macOS" data-win="Télécharger pour Windows" data-linux="Télécharger pour Linux" data-mac-href="https://github.com/webbrain-one/webbrain/releases/download/systray-v0.4.0/WebBrain-Companion-0.4.0-macos-universal.zip" data-win-href="https://github.com/webbrain-one/webbrain/releases/download/systray-v0.4.0/WebBrain-Companion-0.4.0-windows-setup.exe" data-linux-href="#download">Télécharger</a>
+      <span class="cta-note">Version 0.4.0 pour macOS, Windows et Linux. Gratuit et open source.</span>
+    </div>
+  </div>
+  <div class="desk-wrap">
+    <div class="desk" data-os="mac" role="img" aria-label="Illustration du menu de la barre d&#x27;état Companion : en cours d&#x27;exécution, l&#x27;adresse à copier et la quantité restante de Claude Max, ChatGPT Pro, Google AI Pro et SuperGrok.">
+      <div class="bar" aria-hidden="true"><span class="s s3"></span><span class="s s2"></span><span class="icon"><span class="glyph"></span></span><span class="s s1"></span></div>
+      <div class="menu" aria-hidden="true">
+        <div class="row dim"><span>WebBrain Companion — En cours d’exécution</span></div>
+        <div class="row"><span>Copier&nbsp;&nbsp;http://127.0.0.1:8327/v1</span></div>
+        <div class="sep"></div>
+        <div class="row plan"><span>Claude Max</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span>64% · 2h 13min</span></div>
+        <div class="row plan"><span>ChatGPT Pro</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span>57% · 4j</span></div>
+        <div class="row plan"><span>Google AI Pro</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span>71% · 5j</span></div>
+        <div class="row plan"><span>Grok SuperGrok</span><span class="meter"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>12% · 3D</span></div>
+        <div class="sep"></div>
+        <div class="row"><span>Ouvrir le panneau…</span></div>
+        <div class="row"><span>Quitter WebBrain Companion</span></div>
+      </div>
+    </div>
+    <div class="os-switch"><span id="os-label">Menu activé</span><span class="seg" role="group" aria-labelledby="os-label"><button type="button" data-os="mac" aria-pressed="true">macOS</button><button type="button" data-os="win" aria-pressed="false">Windows</button><button type="button" data-os="linux" aria-pressed="false">Linux</button></span></div>
+  </div>
+</section>
+
+<section class="section" id="panel" aria-labelledby="panel-h">
+  <div class="wrap">
+    <h2 id="panel-h">Tout le reste se passe dans un petit panneau</h2>
+    <p class="intro">Cliquez sur l&#x27;icône pour l&#x27;ouvrir. Une page contient l&#x27;adresse de WebBrain, chaque plan avec ce qui reste et les deux modèles locaux ; cliquez sur une ligne pour ses détails ou sur l&#x27;engrenage pour les paramètres. Il suit votre environnement clair ou sombre et parle anglais et turc.</p>
+    <ul class="windows">
+      <li><figure>
+        <div class="window"><div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>WebBrain Companion</span></div>
+          <picture><source srcset="../assets/img/panel-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="../assets/img/panel-en-light.webp" width="460" height="760" alt="Le panneau : l&#x27;adresse http://127.0.0.1:8327/v1 avec un bouton Copier, des compteurs d&#x27;utilisation pour Claude Max, ChatGPT Pro, Google AI Pro et SuperGrok, et Bonsai 2.5 27B fonctionnant à côté du modèle de décision Compass VLD v6 2B." loading="lazy" decoding="async"></picture></div>
+        <figcaption><h3>Une page</h3><p>L&#x27;adresse dont WebBrain a besoin, chaque plan avec la limite la plus proche d&#x27;être épuisée et les modèles locaux avec leur bouton principal. Aucune clé API sur cet ordinateur.</p></figcaption>
+      </figure></li>
+      <li><figure>
+        <div class="window"><div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>WebBrain Companion</span></div>
+          <picture><source srcset="../assets/img/add-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="../assets/img/add-en-light.webp" width="460" height="760" alt="La feuille d&#x27;ajout d&#x27;abonnement répertoriant Claude, ChatGPT, Google, Grok et Kimi, chacune indiquant la manière dont vous vous connectez." loading="lazy" decoding="async"></picture></div>
+        <figcaption><h3>Ajouter un abonnement</h3><p>Connectez-vous sur la page propre du fournisseur. La connexion reste sur votre ordinateur.</p></figcaption>
+      </figure></li>
+      <li><figure>
+        <div class="window"><div class="titlebar" aria-hidden="true"><i></i><i></i><i></i><span>WebBrain Companion</span></div>
+          <picture><source srcset="../assets/img/local-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="../assets/img/local-en-light.webp" width="460" height="760" alt="Le Bonsai 2.5 27B détaille sur le panneau : fonctionnant sur le Apple GPU avec la saisie d&#x27;image activée, 65 536 jetons de contexte et ses options." loading="lazy" decoding="async"></picture></div>
+        <figcaption><h3>Modèles locaux</h3><p>Cliquez sur Bonsai 2.5 27B pour voir où il s&#x27;exécute et si les images s&#x27;adaptent, et pour modifier ses options. Compass VLD v6 2B s&#x27;ouvre de la même manière.</p></figcaption>
+      </figure></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="local" aria-labelledby="local-h">
+  <div class="wrap">
+    <h2 id="local-h">Bonsai 2.5 27B, dimensionné pour votre machine</h2>
+    <div class="split">
+      <p class="intro">Le Ternary Bonsai 2.5 27B du PrismML regroupe 27 milliards de paramètres dans 5,99 Go. Le compagnon l'installe avec son projecteur de vision Q8_0 et la version PrismML de lama.cpp, ou en tant que pack MLX sur Apple Silicon, et le répertorie à côté de vos abonnements sous le nom <code>bonsai-2.5-27b</code>.</p>
+      <p class="intro">Avant tout téléchargement, il détermine où le modèle s&#x27;exécute et si l&#x27;entrée d&#x27;image convient. Le projecteur de vision s&#x27;allume sur le GPU lorsqu&#x27;il reste environ 1 Go de mémoire GPU après le modèle et son contexte, sur le CPU lorsque seul le système RAM a de la place, et reste éteint dans le cas contraire. Vous pouvez remplacer le choix dans le panneau.</p>
+    </div>
+    <table class="machines">
+      <caption>Ce que le compagnon choisit sur les machines typiques</caption>
+      <thead><tr><th scope="col">Machine</th><th scope="col">Fonctionne sur</th><th scope="col">Saisie d&#x27;images</th><th scope="col">Contexte</th></tr></thead>
+      <tbody>
+        <tr><td>MacBook Air, 8 Go</td><td data-label="Fonctionne sur">Apple GPU avec Metal. Il a besoin de plus de mémoire que le Mac, alors attendez-vous à un échange.</td><td data-label="Saisie d&#x27;images"><span class="vis off">Désactivé</span></td><td data-label="Contexte">Jetons 8K</td></tr>
+        <tr><td>MacBook Pro, 16 Go</td><td data-label="Fonctionne sur">Apple GPU avec Metal</td><td data-label="Saisie d&#x27;images"><span class="vis gpu">Allumé, GPU</span></td><td data-label="Contexte">Jetons 16K</td></tr>
+        <tr><td>Ordinateur portable avec un RTX 4060 (8 Go) et un RAM de 16 Go</td><td data-label="Fonctionne sur">CUDA, 56 des 64 couches du GPU</td><td data-label="Saisie d&#x27;images"><span class="vis cpu">Allumé, CPU</span></td><td data-label="Contexte">Jetons 8K</td></tr>
+        <tr><td>Ordinateur de bureau avec un RTX 4090 (24 Go) et un RAM de 64 Go</td><td data-label="Fonctionne sur">CUDA, tout sur le GPU</td><td data-label="Saisie d&#x27;images"><span class="vis gpu">Allumé, GPU</span></td><td data-label="Contexte">Jetons 64K</td></tr>
+        <tr><td>Ordinateur de bureau avec un Radeon RX 7600 (8 Go) et un RAM de 32 Go</td><td data-label="Fonctionne sur">Vulkan, 61 des 64 couches du GPU</td><td data-label="Saisie d&#x27;images"><span class="vis cpu">Allumé, CPU</span></td><td data-label="Contexte">Jetons 8K</td></tr>
+        <tr><td>PC sans carte graphique, 16 Go RAM</td><td data-label="Fonctionne sur">CPU</td><td data-label="Saisie d&#x27;images"><span class="vis cpu">Allumé, CPU</span></td><td data-label="Contexte">Jetons 8K</td></tr>
+        <tr><td>PC sans carte graphique, 8 Go RAM</td><td data-label="Fonctionne sur">CPU, avec peu de place disponible</td><td data-label="Saisie d&#x27;images"><span class="vis off">Désactivé</span></td><td data-label="Contexte">Jetons 8K</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Élaboré par le planificateur du compagnon à partir de la mémoire totale et libre ; les numéros sur votre machine au moment de l&#x27;installation décident. Sur le Apple Silicon, le pack MLX possède sa propre tour de vision, les images sont donc toujours actives.</p>
+    <p><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF#quickstart">Télécharger et configurer Bonsai 2.5</a></p>
+  </div>
+</section>
+
+<section class="section" id="decision" aria-labelledby="d1-h">
+  <div class="wrap">
+    <h2 id="d1-h">Modèle de décision de WebBrain, en dehors du navigateur</h2>
+    <div class="split">
+      <p class="intro">Le modèle d1 du WebBrain répond aux questions oui/non, de choix et de score sur une page et jusqu&#x27;à quatre captures d&#x27;écran, par exemple si une tâche est terminée. Le compagnon l&#x27;exécute sur ONNX Runtime et répond via HTTP, de sorte qu&#x27;un onglet de navigateur n&#x27;a pas besoin de charger 1,9 Go. Son port Go renvoie les mêmes jetons et probabilités que l&#x27;adaptateur JavaScript de WebBrain. Le d1 natif est disponible sur les Mac Windows, Linux et Apple Silicon ; il n&#x27;est pas disponible sur les Mac Intel.</p>
+      <div>
+        <p class="code-label">Demander</p>
+        <pre><code>curl http://127.0.0.1:8327/companion/v1/decide \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;state&quot;: &quot;Order #1042 is confirmed.&quot;,
+       &quot;questions&quot;: {&quot;completion&quot;: {
+         &quot;type&quot;: &quot;choice&quot;,
+         &quot;instructions&quot;: &quot;Did the task finish?&quot;,
+         &quot;criteria&quot;: {&quot;completed&quot;: &quot;Confirmed&quot;,
+                      &quot;not_completed&quot;: &quot;Failed or unfinished&quot;,
+                      &quot;unknown&quot;: &quot;Not established&quot;}}}}&#x27;</code></pre>
+        <p class="code-label">Réponse (273 ms sur le runtime CPU)</p>
+        <pre><code>{&quot;answers&quot;: {&quot;completion&quot;: {
+   &quot;choice&quot;: &quot;completed&quot;,
+   &quot;confidence&quot;: 0.99997,
+   &quot;probabilities&quot;: {&quot;completed&quot;: 0.99997,
+                     &quot;not_completed&quot;: 0.000002,
+                     &quot;unknown&quot;: 0.000033}}},
+ &quot;diagnostics&quot;: {&quot;runtime&quot;: &quot;onnxruntime 1.31.0 (CPU)&quot;, …}}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="connect" aria-labelledby="connect-h">
+  <div class="wrap">
+    <h2 id="connect-h">Connectez WebBrain</h2>
+    <p class="intro">Vous faites cela une fois. Les applications sur cet ordinateur n&#x27;ont besoin d&#x27;aucune clé API.</p>
+    <ol class="steps">
+      <li>Installez le compagnon et ouvrez-le. Ajoutez un abonnement dans son panneau et terminez la connexion dans votre navigateur.</li>
+      <li>L'adresse par défaut est <code>http://127.0.0.1:8327/v1</code>. Si le port a changé, copiez l'adresse affichée dans le menu du panneau ou du bac.</li>
+      <li>Dans WebBrain, ouvrez la page <b>Providers</b> (<b>Plus…</b> dans le menu Modèle du panneau latéral) et choisissez <b>WebBrain Companion</b>. Conservez son adresse par défaut, sauf si l'application affiche un autre port. Aucune clé API n'est nécessaire sur cet ordinateur.</li>
+      <li>Cliquez sur <b>Charger les modèles</b>, choisissez un modèle, <b>Enregistrez</b> et exécutez <b>Test de connexion</b> avant d'activer la carte. Activez la vision uniquement pour un modèle qui accepte les images.</li>
+    </ol>
+    <p class="after-steps">Tout client OpenAI, Anthropic ou Gemini sur cet ordinateur peut utiliser la même adresse. Pour l&#x27;utiliser depuis un autre appareil, activez l&#x27;accès au réseau dans les paramètres du panneau ; cet appareil a alors besoin de la clé API affichée par le panneau.</p>
+  </div>
+</section>
+
+<section class="section" id="download" aria-labelledby="download-h">
+  <div class="wrap">
+    <h2 id="download-h">Télécharger</h2>
+    <p class="intro">Version 0.4.0. Chaque package contient un seul programme ; vos paramètres et connexions se trouvent dans votre dossier utilisateur.</p>
+    <div class="downloads">
+      <div class="dl" data-os="mac">
+        <div><h3>macOS</h3><p class="req">macOS 12 ou version ultérieure, Apple Silicon et Intel (d1 nécessite Apple Silicon)</p><span class="yours">Votre système</span></div>
+        <ul class="files"><li><a href="https://github.com/webbrain-one/webbrain/releases/download/systray-v0.4.0/WebBrain-Companion-0.4.0-macos-universal.zip">Application universelle <small>zip, 37 MB</small></a></li></ul>
+        <p class="how">Déplacez WebBrain Companion vers Applications. La version n&#x27;est pas notariée par Apple : la première fois, autorisez-la dans Paramètres système, Confidentialité et sécurité (Ouvrir quand même). Sur macOS 14 et versions antérieures, faites un Ctrl-clic dessus et choisissez Ouvrir.</p>
+      </div>
+      <div class="dl" data-os="win">
+        <div><h3>Windows</h3><p class="req">Windows 10 et 11, x64 et Arm64</p><span class="yours">Votre système</span></div>
+        <ul class="files"><li><a href="https://github.com/webbrain-one/webbrain/releases/download/systray-v0.4.0/WebBrain-Companion-0.4.0-windows-setup.exe">Installateur <small>setup.exe, 24 MB</small></a></li></ul>
+        <p class="how">Exécutez le programme d&#x27;installation : il s&#x27;installe pour votre compte, sans invite d&#x27;administrateur, et ajoute WebBrain Companion au menu Démarrer. Jusqu&#x27;à ce que le programme d&#x27;installation soit signé par code, SmartScreen peut indiquer « Windows a protégé votre PC » : choisissez Plus d&#x27;informations, puis Exécuter quand même.</p>
+      </div>
+      <div class="dl" data-os="linux">
+        <div><h3>Linux</h3><p class="req">x64 et Arm64</p><span class="yours">Votre système</span></div>
+        <ul class="files"><li><a href="https://github.com/webbrain-one/webbrain/releases/download/systray-v0.4.0/WebBrain-Companion-0.4.0-linux-x64.tar.gz">x64 <small>tar.gz, 20 MB</small></a></li><li><a href="https://github.com/webbrain-one/webbrain/releases/download/systray-v0.4.0/WebBrain-Companion-0.4.0-linux-arm64.tar.gz">Arm64 <small>tar.gz, 19 MB</small></a></li></ul>
+        <p class="how">Décompressez et exécutez webbrain-companion. L&#x27;icône nécessite une barre d&#x27;état StatusNotifierItem : KDE, XFCE ou GNOME avec l&#x27;extension AppIndicator.</p>
+      </div>
+    </div>
+    <p class="more-links"><a href="https://github.com/webbrain-one/webbrain/releases/download/systray-v0.4.0/WebBrain-Companion-0.4.0-SHA256SUMS.txt">Sommes de contrôle SHA-256</a><a href="https://github.com/webbrain-one/webbrain/tree/main/apps/webbrain-systray">Code source</a><a href="https://github.com/webbrain-one/webbrain/releases">Toutes les versions</a></p>
+  </div>
+</section>
+
+<section class="section safety" id="safety" aria-labelledby="safety-h">
+  <div class="wrap">
+    <h2 id="safety-h">Avant de vous connecter</h2>
+    <div class="split even">
+      <div>
+        <h3>Ce qui reste sur votre ordinateur</h3>
+        <ul class="facts">
+          <li>Sur cet ordinateur, aucune clé API n&#x27;est nécessaire : le compagnon répond uniquement aux requêtes du 127.0.0.1 et refuse les pages Web, de sorte qu&#x27;un site que vous visitez ne peut pas dépenser vos projets. Les extensions de navigateur telles que WebBrain et les applications sur cet ordinateur peuvent l&#x27;utiliser.</li>
+          <li>Les autres appareils ne peuvent se connecter que si vous activez l&#x27;accès au réseau dans les paramètres du panneau. Il écoute ensuite sur 0.0.0.0 et a besoin de la clé API affichée par le panneau.</li>
+          <li>Les connexions sont stockées dans votre dossier utilisateur et envoyées uniquement au fournisseur auquel elles appartiennent.</li>
+          <li>Il n&#x27;y a pas d&#x27;analyse. Outre les fournisseurs auxquels vous vous connectez, il récupère uniquement la liste publique des modèles de CLIProxyAPI et, lorsque vous installez un modèle, ses fichiers de Hugging Face, GitHub et, pour MLX, PyPI.</li>
+          <li>Les invites envoyées à un abonnement sont toujours envoyées à ce fournisseur. Seuls Bonsai 2.5 27B et d1 fonctionnent sur votre ordinateur.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ce que décide votre fournisseur</h3>
+        <ul class="facts">
+          <li>Un abonnement qui fonctionne via un proxy n’est pas le même que celui autorisé par le fournisseur. Les conditions de consommation de Anthropic restreignent l&#x27;accès automatisé en dehors d&#x27;une clé API, et les conditions Gemini CLI de Google indiquent que sa connexion ne peut pas être utilisée avec des outils tiers.</li>
+          <li>Vérifiez les conditions de votre forfait et de votre région avant de l&#x27;ajouter. Si un compte est important pour vous, une clé API de fournisseur constitue la voie la plus sûre.</li>
+          <li>Gardez l&#x27;accès au réseau désactivé sur le Wi-Fi public et ne transférez jamais le port 8327 vers Internet. La clé API n’est pas une sécurité de niveau Internet.</li>
+        </ul>
+        <p><a href="https://webbrain.one/docs/providers/#companion">Connectez WebBrain à Companion</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>WebBrain Companion est un logiciel libre sous licence GPL-3.0-or-later et embarque CLIProxyAPI. Il n&#x27;est pas affilié à Anthropic, OpenAI, Google, xAI, Moonshot AI, Meta ou Cognition.</p>
+    <nav aria-label="Plus"><a href="https://webbrain.one/">WebBrain</a><a href="https://github.com/webbrain-one/webbrain/tree/main/apps/webbrain-systray">Code source</a></nav>
+  </div>
+</footer>
+</body>
+</html>

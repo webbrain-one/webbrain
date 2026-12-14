@@ -265,7 +265,7 @@
       "name": "LM Studio でも使えますか?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。WebBrain の読み取り専用ネットワークツール — fetch_url と research_url — は単独の LM Studio プラグインとしても webbrain/web-tools で提供されています。lms clone webbrain/web-tools でインストールし、LM Studio の任意のチャットでオンに切り替えれば、ツール呼び出しに対応した任意のモデルが、ブラウザ拡張を入れなくてもこの 2 つのツールを呼び出せます。純粋な Node で、ヘッドレスブラウザは不要。ソース: lmstudio-plugin/。"
+        "text": "はい。WebBrain の読み取り専用ネットワークツール — fetch_url と research_url — は単独の LM Studio プラグインとしても webbrain/web-tools で提供されています。lms clone webbrain/web-tools でインストールし、LM Studio の任意のチャットでオンに切り替えれば、ツール呼び出しに対応した任意のモデルが、ブラウザ拡張を入れなくてもこの 2 つのツールを呼び出せます。純粋な Node で、ヘッドレスブラウザは不要。ソース: integrations/lmstudio-plugin/。"
       }
     },
     {
@@ -5988,34 +5988,8 @@
     </ol>
     <div class="mcp-foot">
       <a href="/docs/mcp/" class="btn btn-primary">完全版 MCP ガイドを開く</a>
-      <a href="https://github.com/webbrain-one/webbrain/tree/main/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
       <p class="mcp-req">WebBrain をインストールした Chrome、Edge、Brave、Opera、Vivaldi と、同じパソコンの Node.js 20 以上が必要です。</p>
-    </div>
-  </div>
-
-  <div class="developer-frameworks-wrap">
-    <h3 class="developer-frameworks-heading">vs. AI エージェントフレームワーク <span style="font-weight:400; font-size:13px;">(別カテゴリ)</span></h3>
-    <div class="compare-table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>観点</th>
-            <th class="highlight">WebBrain</th>
-            <th>OpenClaw / Browser-Use / その他</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>これは何?</td><td class="highlight">ブラウザ拡張 (エンドユーザー向けツール)</td><td>エージェントフレームワーク / SDK (開発者向けツール)</td></tr>
-          <tr><td>対象ユーザー</td><td class="highlight">誰でも — コーディング不要</td><td>自動化を構築する開発者</td></tr>
-          <tr><td>インストール</td><td class="highlight">ブラウザにワンクリック</td><td>Python/Docker のセットアップが必要</td></tr>
-          <tr><td>UI</td><td class="highlight">サイドパネルのチャットを内蔵</td><td>UI なし — コード/API のみ</td></tr>
-          <tr><td>ブラウザ制御</td><td>Content script (軽量)</td><td>CDP / Playwright (フル制御)</td></tr>
-          <tr><td>マルチタブワークフロー</td><td>タブごとの会話</td><td>プログラム可能なマルチタブのオーケストレーション</td></tr>
-          <tr><td>ヘッドレスモード</td><td>なし — あなたのブラウザ内で動作</td><td>あり — ヘッドレス自動化</td></tr>
-          <tr><td>拡張性</td><td>カスタム LLM プロバイダーを追加可能</td><td>本格的な Python SDK、カスタムツール</td></tr>
-          <tr><td>向いている用途</td><td class="highlight">日常のブラウジング AI アシスタント</td><td>自動スクレイピング / テストパイプライン</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>

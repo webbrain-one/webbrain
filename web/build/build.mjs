@@ -470,6 +470,48 @@ function faqKeysForGroup(group) {
   return FAQ_KEYS.filter((base) => FAQ_CATEGORY[base] === group);
 }
 
+// The WebBrain-vs-AI-agent-frameworks comparison table, rebuilt from the shared
+// compare.* locale keys so it can live inside the FAQ answer instead of the
+// homepage. The WebBrain column is highlighted on the rows where it is the
+// differentiator, exactly as the homepage table did.
+function buildFaqCompareTable(dict) {
+  const cell = (key) => escHtml(dict[key] || '');
+  const rows = [
+    ['compare.row.what_is_it', 'compare.cell.extension_end_user', 'compare.cell.framework_sdk', true],
+    ['compare.row.target_user', 'compare.cell.anyone', 'compare.cell.developers', true],
+    ['compare.row.install', 'compare.cell.one_click', 'compare.cell.python_docker', true],
+    ['compare.row.ui', 'compare.cell.builtin_panel', 'compare.cell.no_ui', true],
+    ['compare.row.browser_control', 'compare.cell.content_script_lightweight', 'compare.cell.cdp_full', false],
+    ['compare.row.multi_tab', 'compare.cell.per_tab_chats', 'compare.cell.programmable_multitab', false],
+    ['compare.row.headless', 'compare.cell.headless_no', 'compare.cell.headless_yes', false],
+    ['compare.row.extensibility', 'compare.cell.custom_providers', 'compare.cell.python_sdk', false],
+    ['compare.row.best_for', 'compare.cell.daily_ai', 'compare.cell.scraping_testing', true],
+  ];
+  const body = rows
+    .map(([aspect, webbrain, frameworks, highlight]) => (
+      `            <tr><td>${cell(aspect)}</td><td${highlight ? ' class="highlight"' : ''}>${cell(webbrain)}</td><td>${cell(frameworks)}</td></tr>`
+    ))
+    .join('\n');
+  return `
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">${dict['compare.vs_frameworks.heading_html'] || ''}</h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>${cell('compare.col_aspect')}</th>
+                  <th class="highlight">${cell('compare.col_webbrain')}</th>
+                  <th>${cell('compare.col_frameworks')}</th>
+                </tr>
+              </thead>
+              <tbody>
+${body}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+}
+
 function answerHtml(value) {
   const html = String(value || '').trim();
   return /^<p(?:\s|>)/i.test(html) ? html : `<p>${html}</p>`;
@@ -480,9 +522,12 @@ function buildFaqSections(dict) {
     const items = faqKeysForGroup(group);
     const questions = items.map((base) => {
       const id = faqAnchorFor(base);
+      // The "vs. AI agent frameworks" answer carries the comparison table that
+      // used to sit on the homepage; build it from the shared compare.* keys.
+      const table = base === 'faq.vs_frameworks' ? buildFaqCompareTable(dict) : '';
       return `      <details class="faq-question" id="${id}" data-faq-item>
         <summary><span>${escHtml(dict[`${base}.q`])}</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer">${answerHtml(dict[`${base}.a_html`])}</div>
+        <div class="faq-answer">${answerHtml(dict[`${base}.a_html`])}${table}</div>
       </details>`;
     }).join('\n');
     return `    <section class="faq-topic" id="topic-${group}" data-faq-topic>
@@ -510,6 +555,21 @@ function buildFaqLanguageOptions(activeLocale) {
 function buildFaqLanguageRoutes() {
   return serializeScriptJson(Object.fromEntries(
     LOCALES.map((locale) => [locale.code, faqPathFor(locale)]),
+  ));
+}
+
+// The Desktop page's top language picker: options + a JS route map. Without
+// scripting the footer's <a href> language list (already rendered by the shared
+// footer) is revealed instead, so the picker is progressive enhancement.
+function buildDesktopLanguageOptions(activeLocale) {
+  return LOCALES.map((locale) => (
+    `<option value="${locale.code}"${locale.code === activeLocale.code ? ' selected' : ''}>${escHtml(locale.label)}</option>`
+  )).join('');
+}
+
+function buildDesktopLanguageRoutes() {
+  return serializeScriptJson(Object.fromEntries(
+    LOCALES.map((locale) => [locale.code, desktopPathFor(locale)]),
   ));
 }
 
@@ -753,6 +813,8 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{faq_hreflang_links\}\}/g, buildFaqHreflangBlock())
     .replace(/\{\{faq_language_options\}\}/g, buildFaqLanguageOptions(locale))
     .replace(/\{\{faq_language_routes\}\}/g, () => buildFaqLanguageRoutes())
+    .replace(/\{\{desktop_language_options\}\}/g, buildDesktopLanguageOptions(locale))
+    .replace(/\{\{desktop_language_routes\}\}/g, () => buildDesktopLanguageRoutes())
     .replace(/\{\{faq_sidebar_links\}\}/g, buildFaqSidebarLinks(dict))
     .replace(/\{\{faq_sections\}\}/g, buildFaqSections(dict))
     .replace(/\{\{faq_jsonld\}\}/g, () => buildFaqJsonLd(dict, locale.bcp47))
@@ -845,13 +907,13 @@ async function main() {
   await syncLanguageFlagAssets();
   await syncProviderIconAssets();
   // Keep the published Companion download page in sync with the standalone app.
-  await cp(path.join(ROOT, '..', 'webbrain-systray', 'web'), path.join(ROOT, 'companion'), {
+  await cp(path.join(ROOT, '..', 'apps', 'webbrain-systray', 'web'), path.join(ROOT, 'companion'), {
     recursive: true,
     force: true,
     filter: (source) => !['build.py', 'README.md', 'tools', 'locales', '__pycache__'].includes(path.basename(source)),
   });
   await mkdir(path.join(ROOT, 'desktop'), { recursive: true });
-  await cp(path.join(ROOT, '..', 'murshid', 'web', 'art', 'screenshot', 'murshid-webbrain-1x.webp'),
+  await cp(path.join(ROOT, '..', 'apps', 'murshid', 'web', 'art', 'screenshot', 'murshid-webbrain-1x.webp'),
     path.join(ROOT, 'desktop', 'murshid.webp'));
 
   // Load English first so others can fall back for missing keys.

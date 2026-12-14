@@ -302,7 +302,7 @@ export function install(c, agent, dryRun = false, enable = true) {
   const previousEntry = registration(c, agent), wanted = expected(c, agent);
   rejectConflictingServer(c, agent);
   if (previousEntry && (!prior || !matches(previousEntry, wanted))) throw new Error('An existing webbrain-omarchy MCP registration is not owned by this installation.');
-  const mcpSource = path.join(c.sourceRoot, 'mcp-server');
+  const mcpSource = path.join(c.sourceRoot, 'integrations/mcp-server');
   const integrationSource = path.join(c.sourceRoot, 'integrations/omarchy');
   if (!exists(path.join(mcpSource, 'package-lock.json')) || !exists(path.join(integrationSource, 'manifest.json'))) throw new Error('Run install from a complete WebBrain source checkout with the Omarchy integration.');
   const manifest = json(path.join(integrationSource, 'manifest.json'));

@@ -279,7 +279,7 @@
       "name": "ใช้ใน LM Studio ก็ได้เหมือนกันไหม?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ได้ เครื่องมือเครือข่ายแบบอ่านอย่างเดียวของ WebBrain — fetch_url และ research_url — มาในรูปของปลั๊กอิน LM Studio เดี่ยว ๆ ที่ webbrain/web-tools ติดตั้งด้วย lms clone webbrain/web-tools แล้วเปิดใช้ในแชต LM Studio ใดก็ได้ — โมเดลใด ๆ ที่รองรับการเรียกใช้เครื่องมือจะสามารถเรียกใช้สองเครื่องมือนี้ได้โดยไม่ต้องติดตั้งส่วนขยายเบราว์เซอร์ Node ล้วน ไม่ใช้เบราว์เซอร์ headless ซอร์ส: lmstudio-plugin/"
+        "text": "ได้ เครื่องมือเครือข่ายแบบอ่านอย่างเดียวของ WebBrain — fetch_url และ research_url — มาในรูปของปลั๊กอิน LM Studio เดี่ยว ๆ ที่ webbrain/web-tools ติดตั้งด้วย lms clone webbrain/web-tools แล้วเปิดใช้ในแชต LM Studio ใดก็ได้ — โมเดลใด ๆ ที่รองรับการเรียกใช้เครื่องมือจะสามารถเรียกใช้สองเครื่องมือนี้ได้โดยไม่ต้องติดตั้งส่วนขยายเบราว์เซอร์ Node ล้วน ไม่ใช้เบราว์เซอร์ headless ซอร์ส: integrations/lmstudio-plugin/"
       }
     },
     {
@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>WebBrain เปรียบเทียบกับ OpenClaw, Browser-Use และเฟรมเวิร์กเอเจนต์ AI อื่น ๆ ได้อย่างไร?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>เป็นเครื่องมือคนละหมวด WebBrain คือส่วนขยายเบราว์เซอร์ — คุณติดตั้งใน Chrome หรือ Firefox และสนทนากับมันในแถบด้านข้าง ไม่ต้องเขียนโค้ด ส่วนเฟรมเวิร์กอย่าง OpenClaw และ Browser-Use คือ SDK สำหรับนักพัฒนาเพื่อสร้างไปป์ไลน์เบราว์เซอร์อัตโนมัติด้วย Python โดยทั่วไปจะใช้เบราว์เซอร์แบบ headless และ CDP คิดอย่างนี้: WebBrain ใช้สำหรับท่องเว็บประจำวันคู่กับผู้ช่วย AI; เฟรมเวิร์กเอเจนต์ใช้สำหรับสร้างบอท scraping และระบบทดสอบอัตโนมัติ ใช้คู่กันได้ — เสริมกัน</p></div>
+        <div class="faq-answer"><p>เป็นเครื่องมือคนละหมวด WebBrain คือส่วนขยายเบราว์เซอร์ — คุณติดตั้งใน Chrome หรือ Firefox และสนทนากับมันในแถบด้านข้าง ไม่ต้องเขียนโค้ด ส่วนเฟรมเวิร์กอย่าง OpenClaw และ Browser-Use คือ SDK สำหรับนักพัฒนาเพื่อสร้างไปป์ไลน์เบราว์เซอร์อัตโนมัติด้วย Python โดยทั่วไปจะใช้เบราว์เซอร์แบบ headless และ CDP คิดอย่างนี้: WebBrain ใช้สำหรับท่องเว็บประจำวันคู่กับผู้ช่วย AI; เฟรมเวิร์กเอเจนต์ใช้สำหรับสร้างบอท scraping และระบบทดสอบอัตโนมัติ ใช้คู่กันได้ — เสริมกัน</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">เทียบกับเฟรมเวิร์กเอเจนต์ AI <span style="font-weight:400; font-size:13px;">(คนละหมวด)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>ด้าน</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw / Browser-Use / ฯลฯ</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>มันคืออะไร?</td><td class="highlight">ส่วนขยายเบราว์เซอร์ (เครื่องมือผู้ใช้ปลายทาง)</td><td>เฟรมเวิร์กเอเจนต์ / SDK (เครื่องมือสำหรับนักพัฒนา)</td></tr>
+            <tr><td>ผู้ใช้เป้าหมาย</td><td class="highlight">ทุกคน — ไม่ต้องเขียนโค้ด</td><td>นักพัฒนาที่สร้างระบบอัตโนมัติ</td></tr>
+            <tr><td>การติดตั้ง</td><td class="highlight">ติดตั้งในเบราว์เซอร์ด้วยคลิกเดียว</td><td>ต้องตั้งค่า Python/Docker</td></tr>
+            <tr><td>UI</td><td class="highlight">แชตในแถบด้านข้างในตัว</td><td>ไม่มี UI — โค้ดหรือ API เท่านั้น</td></tr>
+            <tr><td>ควบคุมเบราว์เซอร์</td><td>Content script (เบา)</td><td>CDP / Playwright (ควบคุมเต็มที่)</td></tr>
+            <tr><td>เวิร์กโฟลว์หลายแท็บ</td><td>การสนทนาแยกตามแท็บ</td><td>ออเคสเตรชันหลายแท็บที่โปรแกรมได้</td></tr>
+            <tr><td>โหมด headless</td><td>ไม่ — รันในเบราว์เซอร์ของคุณ</td><td>ใช่ — ระบบอัตโนมัติแบบ headless</td></tr>
+            <tr><td>ความสามารถในการขยาย</td><td>เพิ่มผู้ให้บริการ LLM ที่กำหนดเองได้</td><td>Python SDK เต็มรูปแบบ เครื่องมือกำหนดเอง</td></tr>
+            <tr><td>เหมาะที่สุดสำหรับ</td><td class="highlight">ผู้ช่วย AI สำหรับท่องเว็บประจำวัน</td><td>ไปป์ไลน์ scraping / ทดสอบอัตโนมัติ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>ฉันแก้ไขเวิร์กโฟลว์ของ WebBrain ได้หรือไม่?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
@@ -734,7 +792,7 @@
       </details>
       <details class="faq-question" id="lm-studio" data-faq-item>
         <summary><span>ใช้ใน LM Studio ก็ได้เหมือนกันไหม?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>ได้ เครื่องมือเครือข่ายแบบอ่านอย่างเดียวของ WebBrain — <code>fetch_url</code> และ <code>research_url</code> — มาในรูปของปลั๊กอิน <a href="https://lmstudio.ai" target="_blank">LM Studio</a> เดี่ยว ๆ ที่ <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">webbrain/web-tools</a> ติดตั้งด้วย <code>lms clone webbrain/web-tools</code> แล้วเปิดใช้ในแชต LM Studio ใดก็ได้ — โมเดลใด ๆ ที่รองรับการเรียกใช้เครื่องมือจะสามารถเรียกใช้สองเครื่องมือนี้ได้โดยไม่ต้องติดตั้งส่วนขยายเบราว์เซอร์ Node ล้วน ไม่ใช้เบราว์เซอร์ headless ซอร์ส: <a href="https://github.com/webbrain-one/webbrain/tree/main/lmstudio-plugin" target="_blank">lmstudio-plugin/</a></p></div>
+        <div class="faq-answer"><p>ได้ เครื่องมือเครือข่ายแบบอ่านอย่างเดียวของ WebBrain — <code>fetch_url</code> และ <code>research_url</code> — มาในรูปของปลั๊กอิน <a href="https://lmstudio.ai" target="_blank">LM Studio</a> เดี่ยว ๆ ที่ <a href="https://lmstudio.ai/webbrain/web-tools" target="_blank">webbrain/web-tools</a> ติดตั้งด้วย <code>lms clone webbrain/web-tools</code> แล้วเปิดใช้ในแชต LM Studio ใดก็ได้ — โมเดลใด ๆ ที่รองรับการเรียกใช้เครื่องมือจะสามารถเรียกใช้สองเครื่องมือนี้ได้โดยไม่ต้องติดตั้งส่วนขยายเบราว์เซอร์ Node ล้วน ไม่ใช้เบราว์เซอร์ headless ซอร์ส: <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/lmstudio-plugin" target="_blank">integrations/lmstudio-plugin/</a></p></div>
       </details>
     </section>
     <section class="faq-topic" id="topic-browsers" data-faq-topic>

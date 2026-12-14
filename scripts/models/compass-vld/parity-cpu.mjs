@@ -6,7 +6,7 @@
 // "probe" orchestration copied from inference-worker.js. Images are the
 // pixels Chromium decoded (parity-fixtures.mjs), as the offscreen worker's
 // load_image returns them. Writes the same trace as
-// `go run ./tools/d1check -engine compass -trace` (in webbrain-systray/).
+// `go run ./tools/d1check -engine compass -trace` (in apps/webbrain-systray/).
 //
 //   npm install --no-save onnxruntime-node@1.31.1   (outside the repo is fine)
 //   node scripts/models/compass-vld/parity-cpu.mjs --model <bundle dir> --fixtures <dir> \

@@ -265,7 +265,7 @@
       "name": "Puis-je l'utiliser aussi dans LM Studio ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. Les outils réseau en lecture seule de WebBrain — fetch_url et research_url — sont aussi publiés comme plugin autonome LM Studio sur webbrain/web-tools. Installez-le avec lms clone webbrain/web-tools et activez-le dans n'importe quel chat LM Studio — tout modèle compatible avec les outils peut alors appeler ces deux outils sans que vous installiez l'extension navigateur. Pur Node, pas de navigateur headless. Source : lmstudio-plugin/."
+        "text": "Oui. Les outils réseau en lecture seule de WebBrain — fetch_url et research_url — sont aussi publiés comme plugin autonome LM Studio sur webbrain/web-tools. Installez-le avec lms clone webbrain/web-tools et activez-le dans n'importe quel chat LM Studio — tout modèle compatible avec les outils peut alors appeler ces deux outils sans que vous installiez l'extension navigateur. Pur Node, pas de navigateur headless. Source : integrations/lmstudio-plugin/."
       }
     },
     {
@@ -5988,34 +5988,8 @@
     </ol>
     <div class="mcp-foot">
       <a href="/docs/mcp/" class="btn btn-primary">Ouvrir le guide MCP complet</a>
-      <a href="https://github.com/webbrain-one/webbrain/tree/main/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/integrations/mcp-server" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
       <p class="mcp-req">Nécessite Chrome, Edge, Brave, Opera ou Vivaldi avec WebBrain installé, et Node.js 20+ sur le même ordinateur.</p>
-    </div>
-  </div>
-
-  <div class="developer-frameworks-wrap">
-    <h3 class="developer-frameworks-heading">Face aux frameworks d'agents IA <span style="font-weight:400; font-size:13px;">(catégorie différente)</span></h3>
-    <div class="compare-table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>Aspect</th>
-            <th class="highlight">WebBrain</th>
-            <th>OpenClaw / Browser-Use / etc.</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Qu&#39;est-ce que c&#39;est ?</td><td class="highlight">Extension de navigateur (outil utilisateur final)</td><td>Framework / SDK (outil développeur)</td></tr>
-          <tr><td>Utilisateur cible</td><td class="highlight">Tout le monde — sans code</td><td>Développeurs construisant des automatisations</td></tr>
-          <tr><td>Installation</td><td class="highlight">Installation en un clic</td><td>Installation Python/Docker requise</td></tr>
-          <tr><td>Interface</td><td class="highlight">Chat intégré en panneau latéral</td><td>Pas d&#39;UI — code ou API uniquement</td></tr>
-          <tr><td>Contrôle du navigateur</td><td>Content script (léger)</td><td>CDP / Playwright (contrôle total)</td></tr>
-          <tr><td>Flux multi-onglets</td><td>Conversations par onglet</td><td>Orchestration multi-onglets programmable</td></tr>
-          <tr><td>Mode headless</td><td>Non — s&#39;exécute dans votre navigateur</td><td>Oui — automatisation headless</td></tr>
-          <tr><td>Extensibilité</td><td>Ajouter des fournisseurs LLM personnalisés</td><td>SDK Python complet, outils personnalisés</td></tr>
-          <tr><td>Idéal pour</td><td class="highlight">Assistant IA de navigation quotidienne</td><td>Pipelines de scraping / tests automatisés</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>
