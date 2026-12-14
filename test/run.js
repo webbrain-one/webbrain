@@ -46617,7 +46617,7 @@ test('websites page says it is free and leads to the dashboard only while launch
   const page = fs.readFileSync(path.join(ROOT, 'web/websites/index.html'), 'utf8');
   const template = fs.readFileSync(path.join(ROOT, 'web/build/websites-template.html'), 'utf8');
   const runtimeAttributes = ['data-webbrain-ask', 'data-webbrain-act'];
-  assert.match(page, /<h2 id="free-title">It's <span>free\.<\/span><\/h2>/);
+  assert.match(page, /<h2 id="free-title">It&#39;s <span>free\.<\/span><\/h2>/);
   assert.doesNotMatch(page, /forever|here to stay/i, 'websites: the page says free without promising it forever');
   // The launched page stays in the template: the form hands the address to
   // the dashboard as ?url=.
@@ -46639,7 +46639,17 @@ test('websites page says it is free and leads to the dashboard only while launch
   for (const attribute of runtimeAttributes) {
     assert.ok(page.includes(attribute), `websites: documents ${attribute}`);
   }
-  assert.doesNotMatch(page, /hreflang=/, 'websites: English-only page announces no alternates');
+  // WebBrain for websites is localized; the English page announces alternates.
+  assert.match(page, /hreflang="tr"/, 'websites: the English page announces the Turkish alternate');
+  for (const [rel, needle] of [
+    ['web/websites/tr/index.html', 'Sitenize bir yapay zek'],
+    ['web/websites/fr/index.html', 'Ajoutez un guide IA'],
+    ['web/websites/zh/index.html', '为你的网站'],
+  ]) {
+    const localized = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.ok(localized.includes(needle), `${rel}: localized websites copy missing`);
+    assert.match(localized, /hreflang="en"/, `${rel}: localized websites page announces the English alternate`);
+  }
 });
 
 test('homepage MCP section gives a prompt to paste into the coding agent', () => {

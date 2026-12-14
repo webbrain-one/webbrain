@@ -1,35 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="{{locale_bcp47}}" dir="{{locale_dir}}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WebBrain for websites — Add a free AI guide to your website</title>
-  <meta name="description" content="Paste one script tag and every visitor gets an AI guide that explains your pages, answers questions, and fills in forms when you allow it. Free.">
-  <meta property="og:title" content="WebBrain for websites — Add an AI guide to your website">
-  <meta property="og:description" content="One script tag gives every visitor an AI guide that explains your pages, answers questions, and fills in forms when you allow it. Free.">
+  <title>{{t:websites.meta_title}}</title>
+  <meta name="description" content="{{t:websites.meta_description}}">
+  <meta property="og:title" content="{{t:websites.og_title}}">
+  <meta property="og:description" content="{{t:websites.og_description}}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{page_url}}">
   <meta property="og:site_name" content="WebBrain">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{{locale_bcp47}}">
   <meta property="og:image" content="https://webbrain.one/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WebBrain for websites — Add an AI guide to your website">
-  <meta name="twitter:description" content="One script tag gives every visitor an AI guide that explains your pages, answers questions, and fills in forms when you allow it. Free.">
+  <meta name="twitter:title" content="{{t:websites.og_title}}">
+  <meta name="twitter:description" content="{{t:websites.og_description}}">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <!-- if websites --><meta name="robots" content="index, follow"><!-- else websites --><meta name="robots" content="noindex, follow"><!-- end websites -->
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="{{page_url}}">
+{{hreflang_links}}
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "WebBrain for websites",
+  "name": "{{t:websites.jsonld_name}}",
   "url": "{{page_url}}",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Any",
-  "description": "An embeddable AI guide that explains web pages, answers visitor questions, and fills in forms when the site owner allows it.",
+  "description": "{{t:websites.jsonld_description}}",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "isAccessibleForFree": true,
   "publisher": { "@type": "Organization", "name": "WebBrain", "url": "https://webbrain.one/" }
@@ -495,7 +496,7 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <!-- if websites --><a class="nav-cta" href="{{sites_dashboard_url}}/dashboard">Open the dashboard</a><!-- else websites --><span class="nav-cta is-disabled" aria-disabled="true">Dashboard coming soon</span><!-- end websites -->
+      <!-- if websites --><a class="nav-cta" href="{{sites_dashboard_url}}/dashboard">{{t:websites.nav_dashboard}}</a><!-- else websites --><span class="nav-cta is-disabled" aria-disabled="true">{{t:websites.nav_soon}}</span><!-- end websites -->
     </div>
   </div>
 </header>
@@ -503,34 +504,34 @@
 <main>
   <section class="hero-grid" aria-labelledby="websites-title">
     <div class="hero-copy">
-      <p class="kicker">WebBrain for websites</p>
-      <h1 id="websites-title">Add an AI guide <span class="accent-line">to your website.</span></h1>
-      <p class="lede">Paste one line of code and every visitor can ask about the page they're on. WebBrain reads the page, answers from it, and, if you allow it, fills in forms and clicks through for them.</p>
+      <p class="kicker">{{t:websites.kicker}}</p>
+      <h1 id="websites-title">{{t:websites.title_a}} <span class="accent-line">{{t:websites.title_b}}</span></h1>
+      <p class="lede">{{t:websites.lede}}</p>
       <!-- if websites -->
       <form class="get-script" id="get-script" action="{{sites_dashboard_url}}/dashboard" method="get">
-        <label for="get-script-url">Your website address</label>
-        <input id="get-script-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" spellcheck="false">
-        <button class="btn" type="submit">Get your script</button>
+        <label for="get-script-url">{{t:websites.form_label}}</label>
+        <input id="get-script-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="{{t:websites.form_placeholder}}" spellcheck="false">
+        <button class="btn" type="submit">{{t:websites.form_btn}}</button>
       </form>
       <!-- else websites -->
       <form class="get-script" aria-describedby="get-script-soon" onsubmit="return false">
-        <label for="get-script-url">Your website address</label>
-        <input id="get-script-url" type="text" placeholder="yourwebsite.com" disabled>
-        <button class="btn" type="button" disabled>Coming soon</button>
+        <label for="get-script-url">{{t:websites.form_label}}</label>
+        <input id="get-script-url" type="text" placeholder="{{t:websites.form_placeholder}}" disabled>
+        <button class="btn" type="button" disabled>{{t:websites.form_btn_soon}}</button>
       </form>
       <!-- end websites -->
       <p class="hero-note">
-        <span class="free-dot">Free</span>
-        <span>No credit card. Nothing for visitors to install.</span>
-        <!-- if websites --><a href="{{sites_dashboard_url}}/playground">Try the live demo</a><!-- else websites --><span id="get-script-soon">The dashboard opens soon.</span><!-- end websites -->
+        <span class="free-dot">{{t:websites.free}}</span>
+        <span>{{t:websites.hero_note}}</span>
+        <!-- if websites --><a href="{{sites_dashboard_url}}/playground">{{t:websites.demo_link}}</a><!-- else websites --><span id="get-script-soon">{{t:websites.demo_soon}}</span><!-- end websites -->
       </p>
     </div>
 
     <div class="code-console">
       <div class="console-heading">
         <div>
-          <p>Embed code</p>
-          <h2>Paste it before &lt;/body&gt;.</h2>
+          <p>{{t:websites.embed_code}}</p>
+          <h2>{{t-html:websites.paste_before}}</h2>
         </div>
         <span class="console-route">embed.js · data-site-id</span>
       </div>
@@ -539,190 +540,189 @@
         <span class="window-dot" aria-hidden="true"></span>
         <span class="window-dot" aria-hidden="true"></span>
         <span class="file-name" id="code-file-name">index.html</span>
-        <div class="code-tabs" role="tablist" aria-label="Code examples">
-          <button class="code-tab" type="button" role="tab" id="tab-script" aria-controls="code-script" aria-selected="true" data-code-tab="script" data-file="index.html">Script</button>
-          <button class="code-tab" type="button" role="tab" id="tab-buttons" aria-controls="code-buttons" aria-selected="false" tabindex="-1" data-code-tab="buttons" data-file="pricing.html">Buttons</button>
-          <button class="code-tab" type="button" role="tab" id="tab-js" aria-controls="code-js" aria-selected="false" tabindex="-1" data-code-tab="js" data-file="app.js">JavaScript</button>
+        <div class="code-tabs" role="tablist" aria-label="{{t:websites.code_tabs_label}}">
+          <button class="code-tab" type="button" role="tab" id="tab-script" aria-controls="code-script" aria-selected="true" data-code-tab="script" data-file="index.html">{{t:websites.tab_script}}</button>
+          <button class="code-tab" type="button" role="tab" id="tab-buttons" aria-controls="code-buttons" aria-selected="false" tabindex="-1" data-code-tab="buttons" data-file="pricing.html">{{t:websites.tab_buttons}}</button>
+          <button class="code-tab" type="button" role="tab" id="tab-js" aria-controls="code-js" aria-selected="false" tabindex="-1" data-code-tab="js" data-file="app.js">{{t:websites.tab_js}}</button>
         </div>
       </div>
-<pre class="code-panel" id="code-script" role="tabpanel" aria-labelledby="tab-script"><span class="tok-comment">&lt;!-- WebBrain for websites --&gt;</span>
+<pre class="code-panel" id="code-script" role="tabpanel" aria-labelledby="tab-script"><span class="tok-comment">&lt;!-- {{t:websites.code_script_c1}} --&gt;</span>
 <span class="tok-tag">&lt;script</span> <span class="tok-attr">src</span>=<span class="tok-string">"{{sites_dashboard_url}}/embed.js"</span>
         <span class="tok-attr">data-site-id</span>=<span class="tok-string">"site_your_id"</span>
         <span class="tok-attr">defer</span><span class="tok-tag">&gt;&lt;/script&gt;</span>
 
-<span class="tok-comment">&lt;!-- That's it. The launcher appears in the
-     corner, styled the way you set it up. --&gt;</span></pre>
-<pre class="code-panel" id="code-buttons" role="tabpanel" aria-labelledby="tab-buttons" hidden><span class="tok-comment">&lt;!-- Any element can ask a question --&gt;</span>
-<span class="tok-tag">&lt;button</span> <span class="tok-attr">data-webbrain-ask</span>=<span class="tok-string">"Compare these plans for a team of 5"</span><span class="tok-tag">&gt;</span>
-  Which plan fits me?
+<span class="tok-comment">&lt;!-- {{t:websites.code_script_c2}} --&gt;</span></pre>
+<pre class="code-panel" id="code-buttons" role="tabpanel" aria-labelledby="tab-buttons" hidden><span class="tok-comment">&lt;!-- {{t:websites.code_btns_c1}} --&gt;</span>
+<span class="tok-tag">&lt;button</span> <span class="tok-attr">data-webbrain-ask</span>=<span class="tok-string">"{{t:websites.code_btns_q1}}"</span><span class="tok-tag">&gt;</span>
+  {{t:websites.code_btns_label1}}
 <span class="tok-tag">&lt;/button&gt;</span>
 
-<span class="tok-comment">&lt;!-- Or let WebBrain act, when Ask + Act is on --&gt;</span>
-<span class="tok-tag">&lt;button</span> <span class="tok-attr">data-webbrain-act</span>=<span class="tok-string">"Fill in the demo request form"</span><span class="tok-tag">&gt;</span>
-  Fill it in for me
+<span class="tok-comment">&lt;!-- {{t:websites.code_btns_c2}} --&gt;</span>
+<span class="tok-tag">&lt;button</span> <span class="tok-attr">data-webbrain-act</span>=<span class="tok-string">"{{t:websites.code_btns_q2}}"</span><span class="tok-tag">&gt;</span>
+  {{t:websites.code_btns_label2}}
 <span class="tok-tag">&lt;/button&gt;</span></pre>
-<pre class="code-panel" id="code-js" role="tabpanel" aria-labelledby="tab-js" hidden><span class="tok-comment">// Open the assistant from your own UI</span>
+<pre class="code-panel" id="code-js" role="tabpanel" aria-labelledby="tab-js" hidden><span class="tok-comment">// {{t:websites.code_js_c1}}</span>
 WebBrain.<span class="tok-attr">open</span>();
 
-<span class="tok-comment">// Ask about the current page</span>
-WebBrain.<span class="tok-attr">ask</span>(<span class="tok-string">'Summarize this page in 3 points'</span>);
+<span class="tok-comment">// {{t:websites.code_js_c2}}</span>
+WebBrain.<span class="tok-attr">ask</span>(<span class="tok-string">'{{t:websites.code_js_q1}}'</span>);
 
-<span class="tok-comment">// Let it act (sites with Ask + Act enabled)</span>
-WebBrain.<span class="tok-attr">act</span>(<span class="tok-string">'Add the annual plan to my cart'</span>);
+<span class="tok-comment">// {{t:websites.code_js_c3}}</span>
+WebBrain.<span class="tok-attr">act</span>(<span class="tok-string">'{{t:websites.code_js_q2}}'</span>);
 
-<span class="tok-comment">// Pick up dashboard changes without a reload</span>
+<span class="tok-comment">// {{t:websites.code_js_c4}}</span>
 WebBrain.<span class="tok-attr">reloadConfig</span>();</pre>
       <div class="code-foot">
-        <span>Your real site ID is in the dashboard.</span>
-        <button class="copy-btn" type="button" id="copy-code">Copy</button>
+        <span>{{t:websites.code_foot}}</span>
+        <button class="copy-btn" type="button" id="copy-code">{{t:websites.copy}}</button>
       </div>
     </div>
   </section>
 
   <section class="section embedded-ai" id="ai-built-in" aria-labelledby="embedded-ai-title">
     <div class="section-intro">
-      <h2 class="section-title" id="embedded-ai-title">Google and X do it.<br>Your website can, too.</h2>
-      <p class="section-description">They put AI right where people are already reading and working. Give your visitors that same kind of help, built into your own website.</p>
+      <h2 class="section-title" id="embedded-ai-title">{{t-html:websites.ai_title}}</h2>
+      <p class="section-description">{{t:websites.ai_desc}}</p>
     </div>
 
     <figure class="ai-example">
       <figcaption>
-        <span class="ai-example-product">Gmail + Gemini</span>
-        <h3>Clean up email with a simple request.</h3>
-        <p>Ask Gemini to find and archive messages without leaving Gmail. Here, it prepares an inbox cleanup for the user to review and confirm.</p>
-        <a class="ai-example-source" href="https://support.google.com/mail/answer/14355636?hl=en">See how Google does it</a>
+        <span class="ai-example-product">{{t:websites.ex_gmail_product}}</span>
+        <h3>{{t:websites.ex_gmail_h}}</h3>
+        <p>{{t:websites.ex_gmail_p}}</p>
+        <a class="ai-example-source" href="https://support.google.com/mail/answer/14355636?hl=en">{{t:websites.ex_gmail_src}}</a>
       </figcaption>
-      <a class="ai-example-image ai-example-image--gmail" href="/assets/websites/gmail-gemini.png" aria-label="View the full Gmail and Gemini screenshot">
-        <img src="/assets/websites/gmail-gemini.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Gmail's Gemini sidebar prepares to archive 64 conversations matching an appointment confirmation request, with an Archive all button for confirmation.">
-        <span class="ai-example-image-note">Google product demo. Open full image.</span>
+      <a class="ai-example-image ai-example-image--gmail" href="/assets/websites/gmail-gemini.png" aria-label="{{t:websites.ex_gmail_aria}}">
+        <img src="/assets/websites/gmail-gemini.png" width="1920" height="1080" loading="lazy" decoding="async" alt="{{t:websites.ex_gmail_alt}}">
+        <span class="ai-example-image-note">{{t:websites.ex_gmail_note}}</span>
       </a>
     </figure>
 
     <figure class="ai-example">
       <figcaption>
-        <span class="ai-example-product">X + Grok</span>
-        <h3>Ask about the post you're reading.</h3>
-        <p>On X, readers can open Grok from a post to ask for context and understand what they're seeing. The help starts with the content already in front of them.</p>
-        <a class="ai-example-source" href="https://x.ai/news/grok-1212">See how X does it</a>
+        <span class="ai-example-product">{{t:websites.ex_x_product}}</span>
+        <h3>{{t:websites.ex_x_h}}</h3>
+        <p>{{t:websites.ex_x_p}}</p>
+        <a class="ai-example-source" href="https://x.ai/news/grok-1212">{{t:websites.ex_x_src}}</a>
       </figcaption>
-      <a class="ai-example-image" href="/assets/websites/x-grok.jpg" aria-label="View the full X and Grok screenshot">
-        <img src="/assets/websites/x-grok.jpg" width="2464" height="1402" loading="lazy" decoding="async" alt="xAI's demo shows a post about Woman Reading with a Grok button and an adjacent explanation of the artist, artwork, and context.">
-        <span class="ai-example-image-note">xAI product demo. Open full image.</span>
+      <a class="ai-example-image" href="/assets/websites/x-grok.jpg" aria-label="{{t:websites.ex_x_aria}}">
+        <img src="/assets/websites/x-grok.jpg" width="2464" height="1402" loading="lazy" decoding="async" alt="{{t:websites.ex_x_alt}}">
+        <span class="ai-example-image-note">{{t:websites.ex_x_note}}</span>
       </a>
     </figure>
 
     <div class="ai-your-site">
       <div>
-        <h3>Now bring it to your website.</h3>
-        <p>Help readers understand an article, shoppers choose a product, or customers complete a form. WebBrain for Websites adds an AI guide to the site you already have, with actions only when you enable them.</p>
+        <h3>{{t:websites.your_site_h}}</h3>
+        <p>{{t:websites.your_site_p}}</p>
       </div>
-      <a class="btn" href="#how-it-works">See how to add it</a>
+      <a class="btn" href="#how-it-works">{{t:websites.your_site_btn}}</a>
     </div>
   </section>
 
   <section class="section" id="how-it-works" aria-labelledby="how-title">
     <div class="section-intro">
-      <h2 class="section-title" id="how-title">Live on your site in three steps.</h2>
-      <p class="section-description">No SDK to install and no build step. WebBrain loads after your page does and stays out of your styles.</p>
+      <h2 class="section-title" id="how-title">{{t:websites.steps_title}}</h2>
+      <p class="section-description">{{t:websites.steps_desc}}</p>
     </div>
     <ol class="steps">
       <li class="step">
-        <h3>Add your site</h3>
-        <p>Enter your site's address in the dashboard. You get a site ID and your script tag right away.</p>
+        <h3>{{t:websites.step1_h}}</h3>
+        <p>{{t:websites.step1_p}}</p>
       </li>
       <li class="step">
-        <h3>Paste one line</h3>
-        <p>Put the script before <code>&lt;/body&gt;</code>. Anything that lets you add a script tag works: static sites, CMS themes, and single-page apps.</p>
+        <h3>{{t:websites.step2_h}}</h3>
+        <p>{{t-html:websites.step2_p}}</p>
       </li>
       <li class="step">
-        <h3>Visitors ask</h3>
-        <p>A launcher appears in the corner. Visitors ask about the page they're on, and WebBrain answers from what's actually there.</p>
+        <h3>{{t:websites.step3_h}}</h3>
+        <p>{{t:websites.step3_p}}</p>
       </li>
     </ol>
   </section>
 
   <section class="section" id="features" aria-labelledby="controls-title">
     <div class="section-intro">
-      <h2 class="section-title" id="controls-title">You decide what it can do.</h2>
-      <p class="section-description">Every setting lives in the dashboard and reaches your site the moment you save. Visitors never see a key, a model picker, or a setup screen.</p>
+      <h2 class="section-title" id="controls-title">{{t:websites.ctrl_title}}</h2>
+      <p class="section-description">{{t:websites.ctrl_desc}}</p>
     </div>
     <div class="controls">
       <div class="control">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Ask, or Ask and Act</h3>
-        <p>Keep WebBrain read-only, or let it type, tick boxes, and click buttons for the visitor, with a visible glow and a Stop button while it works. The server enforces your choice.</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{{t:websites.c1_h}}</h3>
+        <p>{{t:websites.c1_p}}</p>
       </div>
       <div class="control">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>Your model, your key</h3>
-        <p>Use any OpenAI-compatible endpoint: OpenAI, OpenRouter, Groq, DeepSeek, Gemini, Together AI, xAI, or your own server. Keys stay on the server.</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>{{t:websites.c2_h}}</h3>
+        <p>{{t:websites.c2_p}}</p>
       </div>
       <div class="control">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Starter questions</h3>
-        <p>Put one-click questions in the drawer, like “Summarize this page” or “Compare the plans,” so visitors know what to ask.</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>{{t:websites.c3_h}}</h3>
+        <p>{{t:websites.c3_p}}</p>
       </div>
       <div class="control">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h8"/></svg>Buttons in your page</h3>
-        <p>Turn any element into a question with <code>data-webbrain-ask</code>, or add “Explain this” buttons to every matching section with a CSS selector.</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h8"/></svg>{{t:websites.c4_h}}</h3>
+        <p>{{t-html:websites.c4_p}}</p>
       </div>
       <div class="control">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>Highlight to ask</h3>
-        <p>When a visitor selects text, a small pill offers to explain exactly that passage.</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>{{t:websites.c5_h}}</h3>
+        <p>{{t:websites.c5_p}}</p>
       </div>
       <div class="control">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg>Your look</h3>
-        <p>Light, dark, or matching the visitor's system. Choose the launcher style, icon, label, accent color, and corner.</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg>{{t:websites.c6_h}}</h3>
+        <p>{{t:websites.c6_p}}</p>
       </div>
     </div>
   </section>
 
   <section class="free-band" aria-labelledby="free-title">
-    <h2 id="free-title">It's <span>free.</span></h2>
+    <h2 id="free-title">{{t:websites.free_h_a}} <span>{{t:websites.free_h_b}}</span></h2>
     <div>
-      <p>WebBrain for websites is free to use. Paid tiers with extra features will come later, for teams that want more.</p>
-      <!-- if websites --><a class="btn" href="{{sites_dashboard_url}}/dashboard">Get your script</a><!-- else websites --><span class="btn is-disabled" aria-disabled="true">Coming soon</span><!-- end websites -->
+      <p>{{t:websites.free_p}}</p>
+      <!-- if websites --><a class="btn" href="{{sites_dashboard_url}}/dashboard">{{t:websites.free_btn}}</a><!-- else websites --><span class="btn is-disabled" aria-disabled="true">{{t:websites.free_btn_soon}}</span><!-- end websites -->
     </div>
   </section>
 
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="faq-intro">
-      <h2 class="section-title" id="faq-title">A few things worth knowing.</h2>
-      <p>What WebBrain sees, what it can do, and what it costs.</p>
+      <h2 class="section-title" id="faq-title">{{t:websites.faq_title}}</h2>
+      <p>{{t:websites.faq_desc}}</p>
     </div>
     <div class="faq-list">
       <details open>
-        <summary>Is it really free?</summary>
-        <div class="faq-answer">Yes. The dashboard, the script, and the assistant your visitors use cost nothing. Paid tiers with extra features will come later for those who want them.</div>
+        <summary>{{t:websites.faq_q1}}</summary>
+        <div class="faq-answer">{{t:websites.faq_a1}}</div>
       </details>
       <details>
-        <summary>What does WebBrain see on my site?</summary>
-        <div class="faq-answer">The page the visitor has open, read as an accessibility tree (the same structure screen readers use), plus the visitor's question. That goes to WebBrain's server and on to the model configured for your site. <strong>API keys stay on the server</strong> and never reach the browser.</div>
+        <summary>{{t:websites.faq_q2}}</summary>
+        <div class="faq-answer">{{t-html:websites.faq_a2}}</div>
       </details>
       <details>
-        <summary>Can it change anything on my site?</summary>
-        <div class="faq-answer">Only if you allow it. In Ask mode WebBrain reads and answers. In Ask + Act mode it can type into fields, tick boxes, click buttons, and scroll, with a visible glow, cursor, and Stop button. Everything happens in the visitor's own tab, on their behalf; it can't touch your site's code.</div>
+        <summary>{{t:websites.faq_q3}}</summary>
+        <div class="faq-answer">{{t:websites.faq_a3}}</div>
       </details>
       <details>
-        <summary>Which AI models can I use?</summary>
-        <div class="faq-answer">Any OpenAI-compatible endpoint: OpenAI, OpenRouter, Groq, DeepSeek, Google Gemini, Together AI, xAI, or your own OpenAI-compatible server. Set it once in the dashboard; visitors never see a key or a model picker.</div>
+        <summary>{{t:websites.faq_q4}}</summary>
+        <div class="faq-answer">{{t:websites.faq_a4}}</div>
       </details>
       <details>
-        <summary>Will it work on my site?</summary>
-        <div class="faq-answer">If you can add a script tag before <code>&lt;/body&gt;</code>, yes: static sites, CMS themes, and single-page apps alike. The assistant draws itself in its own shadow DOM, so your styles and its styles don't collide.</div>
+        <summary>{{t:websites.faq_q5}}</summary>
+        <div class="faq-answer">{{t-html:websites.faq_a5}}</div>
       </details>
       <details>
-        <summary>How is this different from the WebBrain extension?</summary>
-        <div class="faq-answer">The <a href="/">browser extension</a> helps you on any site you visit. WebBrain for websites helps your visitors on your site, and they don't need to install anything. Both are built on the same open-source WebBrain engine.</div>
+        <summary>{{t:websites.faq_q6}}</summary>
+        <div class="faq-answer">{{t-html:websites.faq_a6}}</div>
       </details>
     </div>
   </section>
 
   <section class="closing" aria-labelledby="closing-title">
-    <h2 id="closing-title">Give every visitor a guide to your site.</h2>
+    <h2 id="closing-title">{{t:websites.closing_h}}</h2>
     <div class="closing-actions">
       <!-- if websites -->
-      <a class="btn" href="{{sites_dashboard_url}}/dashboard">Get your script</a>
-      <a class="btn btn-quiet" href="{{sites_dashboard_url}}/playground">Try the live demo</a>
+      <a class="btn" href="{{sites_dashboard_url}}/dashboard">{{t:websites.closing_btn}}</a>
+      <a class="btn btn-quiet" href="{{sites_dashboard_url}}/playground">{{t:websites.closing_demo}}</a>
       <!-- else websites -->
-      <span class="btn is-disabled" aria-disabled="true">Coming soon</span>
+      <span class="btn is-disabled" aria-disabled="true">{{t:websites.closing_soon}}</span>
       <!-- end websites -->
     </div>
   </section>

@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="tr-TR" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebBrain for websites — Sitenize ücretsiz bir yapay zekâ rehberi ekleyin</title>
+  <meta name="description" content="Tek bir script etiketi yapıştırın; her ziyaretçi sayfalarınızı açıklayan, soruları yanıtlayan ve izin verdiğinizde formları dolduran bir yapay zekâ rehberi kazanır. Ücretsiz.">
+  <meta property="og:title" content="WebBrain for websites — Sitenize bir yapay zekâ rehberi ekleyin">
+  <meta property="og:description" content="Tek bir script etiketi, her ziyaretçiye sayfalarınızı açıklayan, soruları yanıtlayan ve izin verdiğinizde formları dolduran bir yapay zekâ rehberi verir. Ücretsiz.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://webbrain.one/websites/tr/">
+  <meta property="og:site_name" content="WebBrain">
+  <meta property="og:locale" content="tr-TR">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebBrain for websites — Sitenize bir yapay zekâ rehberi ekleyin">
+  <meta name="twitter:description" content="Tek bir script etiketi, her ziyaretçiye sayfalarınızı açıklayan, soruları yanıtlayan ve izin verdiğinizde formları dolduran bir yapay zekâ rehberi verir. Ücretsiz.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/websites/tr/">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/websites/">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/websites/fr/">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/websites/tr/">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/websites/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/websites/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "WebBrain for websites",
+  "url": "https://webbrain.one/websites/tr/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "description": "Web sayfalarını açıklayan, ziyaretçi sorularını yanıtlayan ve site sahibi izin verdiğinde formları dolduran gömülebilir bir yapay zekâ rehberi.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "WebBrain", "url": "https://webbrain.one/" }
+}
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.08);
+      --border-strong: rgba(255,255,255,0.16);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-hover: #5a52d5;
+      --accent-text: #9d97ff;
+      --accent2: #a78bfa;
+      --accent-glow: rgba(108,99,255,0.22);
+      --success: #34d399;
+      --success-bg: rgba(52,211,153,0.10);
+      --amber: #f4cc7d;
+      --warning: #fbbf24;
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --shadow-card: rgba(0,0,0,0.32);
+      --nav-bg: rgba(11,14,23,0.80);
+      --grid-line: rgba(255,255,255,0.035);
+      --code-bg: #0f1420;
+      --code-text: #e4e4ec;
+      --site-width: min(calc(100% - 48px), 1100px);
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --border-strong: rgba(89,55,25,0.28);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-hover: #4940ce;
+      --accent-text: #5b52e8;
+      --accent2: #7c6ce6;
+      --accent-glow: rgba(91,82,232,0.12);
+      --success: #247554;
+      --success-bg: rgba(36,117,84,0.09);
+      --amber: #946000;
+      --warning: #b97a00;
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --shadow-card: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --grid-line: rgba(89,55,25,0.05);
+      --code-bg: #fffdf8;
+      --code-text: #2c1810;
+      color-scheme: light;
+    }
+
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font);
+      background: radial-gradient(circle at 76% 10%, var(--accent-glow), transparent 30%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 820px;
+      z-index: -1;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent 88%);
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+      pointer-events: none;
+    }
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    code { font-family: var(--mono); font-size: 0.92em; }
+
+    /* ----- Nav (same as the homepage) ----- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+    }
+    .nav-inner { width: var(--site-width); min-height: 66px; margin: 0 auto; display: flex; align-items: center; gap: 24px; }
+    .nav-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-word { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-brand:hover { text-decoration: none; }
+    .brand-tile { width: 30px; height: 30px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 8px; background: #060d32; box-shadow: 0 6px 16px var(--accent-glow); }
+    .brand-tile img { width: 22px; height: 22px; display: block; }
+    .brand-domain { margin-inline-start: 3px; font-weight: 400; opacity: 0.55; }
+    .nav-links { display: flex; align-items: center; gap: 22px; margin-inline-start: auto; }
+    .nav-links a { color: var(--text-dim); font-size: 14px; font-weight: 550; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); text-decoration: none; }
+    /* Developers: For websites, Research, WebBrain Cloud and MCP in one menu. */
+    .nav-dev { position: relative; }
+    .nav-dev summary { display: inline-flex; align-items: center; gap: 4px; color: var(--text-dim); font-size: 14px; font-weight: 550; white-space: nowrap; cursor: pointer; list-style: none; }
+    .nav-dev summary::-webkit-details-marker { display: none; }
+    .nav-dev summary:hover, .nav-dev[open] summary, .nav-dev.is-current summary { color: var(--text); }
+    .nav-dev summary:focus-visible { outline: 2px solid var(--accent2); outline-offset: 4px; border-radius: 4px; }
+    .nav-dev summary svg { width: 14px; height: 14px; transition: transform 0.2s; }
+    .nav-dev[open] summary svg { transform: rotate(180deg); }
+    .nav-dev-menu { position: absolute; z-index: 110; top: calc(100% + 14px); inset-inline-start: -12px; width: 300px; padding: 6px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 18px 45px var(--shadow-card); }
+    .nav-links .nav-dev-menu a { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 7px; color: var(--text); white-space: normal; }
+    .nav-links .nav-dev-menu a:hover, .nav-links .nav-dev-menu a[aria-current="page"] { background: var(--tint-soft-2); color: var(--text); }
+    .nav-dev-menu strong { font-size: 14px; font-weight: 650; }
+    .nav-dev-menu span { color: var(--text-dim); font-size: 12.5px; line-height: 1.4; }
+    .nav-tools { display: flex; align-items: center; gap: 10px; }
+    .nav-cta {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--accent-hover); text-decoration: none; }
+    .theme-toggle {
+      appearance: none; -webkit-appearance: none;
+      width: 32px; height: 32px;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-dim);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .theme-toggle:hover { background: var(--tint-medium); border-color: var(--accent); color: var(--text); }
+    .theme-toggle svg {
+      width: 16px; height: 16px; display: block;
+      position: absolute; top: 50%; left: 50%;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    /* Sun/moon swap: on toggle the outgoing icon sinks down and fades out
+       while the incoming one rises up into its place, and vice versa. */
+    .theme-toggle .icon-sun { transform: translate(-50%, -50%); opacity: 1; }
+    .theme-toggle .icon-moon { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { transform: translate(-50%, calc(-50% + 18px)); opacity: 0; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { transform: translate(-50%, -50%); opacity: 1; }
+    /* Real rise and set, always left to right: the incoming icon rises from
+       bottom-left, over the top, into the center while the outgoing one
+       leaves center, over the top, and sets at bottom-right. */
+    .theme-toggle svg.icon-rise-in { animation: icon-rise-in 0.45s ease forwards; }
+    .theme-toggle svg.icon-set-out { animation: icon-set-out 0.45s ease forwards; }
+    @keyframes icon-rise-in {
+      0% { transform: translate(calc(-50% - 11px), calc(-50% + 12px)); opacity: 0; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% - 4px), calc(-50% - 9px)); }
+      100% { transform: translate(-50%, -50%); opacity: 1; }
+    }
+    @keyframes icon-set-out {
+      0% { transform: translate(-50%, -50%); opacity: 1; }
+      45% { opacity: 1; }
+      55% { transform: translate(calc(-50% + 4px), calc(-50% - 9px)); }
+      100% { transform: translate(calc(-50% + 11px), calc(-50% + 12px)); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle svg { transition: none; }
+      .theme-toggle svg.icon-rise-in, .theme-toggle svg.icon-set-out { animation: none; }
+      .theme-toggle .icon-moon,
+      :root[data-theme="light"] .theme-toggle .icon-sun { transform: translate(-50%, -50%); }
+    }
+
+    /* ----- Hero: copy left, the one line of code right ----- */
+    main { flex: 1; width: var(--site-width); margin: 0 auto; padding: 72px 0 40px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(36px, 5vw, 72px); }
+    .kicker { margin: 0 0 20px; color: var(--accent-text); font: 730 11px/1.2 var(--mono); letter-spacing: 0.15em; text-transform: uppercase; }
+    h1 { font-size: clamp(46px, 5.6vw, 76px); font-weight: 770; line-height: 0.95; letter-spacing: -0.06em; text-wrap: balance; }
+    h1 .accent-line { display: block; color: var(--accent-text); }
+    .lede { max-width: 560px; margin-top: 26px; color: var(--text-dim); font-size: clamp(16px, 1.5vw, 18.5px); line-height: 1.65; }
+
+    .get-script { display: flex; gap: 8px; max-width: 520px; margin-top: 30px; }
+    .get-script label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .get-script input {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--text);
+      font: 500 15px/1.2 var(--font);
+    }
+    .get-script input::placeholder { color: var(--text-dim); opacity: 0.8; }
+    .get-script input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font: 700 15px/1.2 var(--font);
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 10px 26px var(--accent-glow);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; text-decoration: none; transform: translateY(-1px); }
+    .btn-quiet { background: transparent; color: var(--text); border-color: var(--border-strong); box-shadow: none; }
+    .btn-quiet:hover { background: var(--bg-card-hover); color: var(--text); }
+    /* Until the dashboard launches every action that leads to it is shown
+       but switched off (WEBSITES_LAUNCHED in site-footer.mjs). */
+    .btn:disabled, .btn.is-disabled, .nav-cta.is-disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .btn:disabled:hover, .btn.is-disabled:hover { background: var(--accent); }
+    .nav-cta.is-disabled:hover { background: var(--accent); }
+    .get-script input:disabled { opacity: 0.6; cursor: not-allowed; }
+    .hero-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; color: var(--text-dim); font-size: 14px; }
+    .free-dot { display: inline-flex; align-items: center; gap: 7px; color: var(--success); font-weight: 700; }
+    .free-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px var(--success-bg); }
+    .hero-note a { color: var(--text); font-weight: 650; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
+
+    .code-console { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-card); box-shadow: 0 28px 80px var(--shadow-card); }
+    .console-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 20px; border-bottom: 1px solid var(--border); }
+    .console-heading p { margin: 0 0 4px; color: var(--success); font: 720 10px/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+    .console-heading h2 { font-size: 18px; letter-spacing: -0.02em; }
+    .console-route { color: var(--text-dim); font: 610 11px/1.4 var(--mono); white-space: nowrap; }
+    .code-titlebar { min-height: 45px; display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .window-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); opacity: 0.45; }
+    .window-dot.live { background: var(--success); opacity: 1; box-shadow: 0 0 0 4px var(--success-bg); }
+    .file-name { margin-left: 5px; color: var(--text-dim); font: 620 11px/1 var(--mono); }
+    .code-tabs { margin-left: auto; display: flex; gap: 3px; }
+    .code-tab { min-height: 27px; padding: 5px 9px; border: 0; border-radius: 5px; background: transparent; color: var(--text-dim); font: 680 11px/1 var(--mono); cursor: pointer; }
+    .code-tab[aria-selected="true"] { background: var(--bg-card); color: var(--accent-text); }
+    .code-tab:hover:not([aria-selected="true"]) { color: var(--text); }
+    .code-panel { min-height: 250px; margin: 0; overflow: auto; padding: 24px 22px 26px; background: var(--code-bg); color: var(--code-text); font: 12.5px/1.75 var(--mono); tab-size: 2; white-space: pre; }
+    .code-panel[hidden] { display: none; }
+    .tok-tag { color: var(--accent-text); }
+    .tok-attr { color: var(--success); }
+    .tok-string { color: var(--amber); }
+    .tok-comment { color: var(--text-dim); font-style: italic; }
+    .code-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 20px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 12px; }
+    .copy-btn { min-height: 30px; padding: 5px 11px; border: 1px solid var(--border-strong); border-radius: 7px; background: transparent; color: var(--text); font: 700 12px/1 var(--font); cursor: pointer; }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+
+    /* ----- Sections ----- */
+    .section { margin-top: 104px; padding-top: 60px; border-top: 1px solid var(--border); scroll-margin-top: 84px; }
+    .section-intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end; gap: 56px; margin-bottom: 40px; }
+    .section-title { font-size: clamp(32px, 3.6vw, 50px); font-weight: 750; line-height: 1.06; letter-spacing: -0.045em; text-wrap: balance; }
+    .section-description { max-width: 470px; color: var(--text-dim); font-size: 16px; line-height: 1.75; }
+
+    /* Real product examples: keep the interface large enough to read. */
+    .embedded-ai .section-intro { align-items: center; }
+    .ai-example { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); align-items: center; gap: 40px; margin-top: 48px; }
+    .ai-example figcaption { min-width: 0; }
+    .ai-example-product { display: block; margin-bottom: 14px; color: var(--accent-text); font-size: 14px; font-weight: 700; }
+    .ai-example h3 { font-size: clamp(24px, 2.4vw, 31px); font-weight: 730; line-height: 1.15; letter-spacing: -0.035em; text-wrap: balance; }
+    .ai-example p { margin-top: 16px; color: var(--text-dim); font-size: 15px; line-height: 1.75; }
+    .ai-example-source { display: inline-block; margin-top: 18px; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+    .ai-example-image { display: block; min-width: 0; overflow: hidden; border: 1px solid var(--border-strong); border-radius: 14px; background: #fff; box-shadow: 0 16px 40px var(--shadow-card); }
+    .ai-example-image img { display: block; width: 100%; height: auto; }
+    /* The Google demo's unused right margin stays in the full-size source. */
+    .ai-example-image--gmail img { width: 138%; max-width: none; }
+    .ai-example-image:hover { outline: 2px solid var(--accent-text); outline-offset: 4px; text-decoration: none; }
+    .ai-example-image:focus-visible { outline-offset: 4px; }
+    .ai-example-image-note { display: block; padding: 9px 14px; border-top: 1px solid #e5e7eb; background: #f8fafc; color: #475569; font-size: 12px; text-align: end; }
+    .ai-your-site { display: flex; align-items: center; justify-content: space-between; gap: 36px; margin-top: 48px; padding: 30px 0 0; border-top: 1px solid var(--border); }
+    .ai-your-site h3 { font-size: 25px; line-height: 1.2; letter-spacing: -0.03em; }
+    .ai-your-site p { max-width: 690px; margin-top: 12px; color: var(--text-dim); font-size: 15.5px; line-height: 1.75; }
+    .ai-your-site .btn { flex-shrink: 0; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: step; list-style: none; }
+    .step { position: relative; padding: 24px 24px 26px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-card); counter-increment: step; }
+    .step::before {
+      content: counter(step);
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      color: var(--accent-text);
+      font: 800 15px/1 var(--font);
+    }
+    .step h3 { font-size: 19px; font-weight: 720; letter-spacing: -0.025em; }
+    .step p { margin-top: 10px; color: var(--text-dim); font-size: 14.5px; line-height: 1.7; }
+    .step code { color: var(--text); }
+
+    .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 44px; }
+    .control h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 720; letter-spacing: -0.025em; }
+    .control h3 svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--accent-text); }
+    .control p { max-width: 340px; margin-top: 10px; color: var(--text-dim); font-size: 14.5px; line-height: 1.75; }
+    .control code { color: var(--text); }
+
+    /* The one bold statement on the page. */
+    .free-band {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: end;
+      gap: 40px;
+      margin-top: 104px;
+      padding: 52px 52px 48px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--bg-card);
+      box-shadow: 0 28px 80px var(--shadow-card);
+    }
+    .free-band::after {
+      content: '';
+      position: absolute;
+      width: 460px; height: 460px;
+      right: -160px; top: -240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--success-bg), transparent 68%);
+      pointer-events: none;
+    }
+    .free-band h2 { font-size: clamp(44px, 6vw, 84px); font-weight: 780; line-height: 0.92; letter-spacing: -0.065em; }
+    .free-band h2 span { display: block; color: var(--success); }
+    .free-band p { position: relative; z-index: 1; color: var(--text-dim); font-size: 16.5px; line-height: 1.75; }
+    .free-band .btn { position: relative; z-index: 1; margin-top: 22px; }
+
+    .faq { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 80px; }
+    .faq-intro p { margin-top: 18px; color: var(--text-dim); font-size: 15px; line-height: 1.7; }
+    .faq-list { min-width: 0; border-top: 1px solid var(--border); }
+    .faq-list details { border-bottom: 1px solid var(--border); }
+    .faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 21px 0; font-size: 16px; font-weight: 650; line-height: 1.5; list-style: none; cursor: pointer; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: '+'; flex: 0 0 20px; color: var(--accent-text); font-size: 24px; font-weight: 400; text-align: center; }
+    .faq-list details[open] summary::after { content: '−'; }
+    .faq-list summary:hover { color: var(--accent-text); }
+    .faq-answer { padding: 0 36px 22px 0; color: var(--text-dim); font-size: 14.5px; line-height: 1.8; }
+    .faq-answer strong { color: var(--text); font-weight: 650; }
+
+    .closing { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-top: 96px; padding: 38px 0 64px; border-top: 1px solid var(--border); }
+    .closing h2 { max-width: 640px; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.12; letter-spacing: -0.04em; text-wrap: balance; }
+    .closing-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+
+
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .hero-copy, .code-console { animation: rise 0.5s ease-out both; }
+    .code-console { animation-delay: 0.08s; }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero-copy { max-width: 700px; }
+      .section-intro { grid-template-columns: 1fr; gap: 18px; }
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .free-band { grid-template-columns: 1fr; gap: 20px; padding: 40px 34px; }
+      .faq { grid-template-columns: 1fr; gap: 28px; }
+      .closing { flex-direction: column; align-items: flex-start; gap: 22px; }
+    }
+    @media (max-width: 860px) {
+      :root { --site-width: calc(100% - 32px); }
+      main { padding-top: 52px; }
+      .steps { grid-template-columns: 1fr; }
+      .ai-example { grid-template-columns: 1fr; gap: 22px; margin-top: 38px; }
+      .ai-example figcaption { max-width: 580px; }
+      .ai-example-product { margin-bottom: 9px; }
+      .ai-example p { margin-top: 12px; }
+      .ai-example-source { margin-top: 12px; }
+      .ai-your-site { flex-direction: column; align-items: flex-start; gap: 22px; }
+      .nav-links .nav-secondary { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner { gap: 12px; min-height: 60px; }
+      .nav-links { display: none; }
+      .nav-tools { margin-inline-start: auto; }
+      .theme-toggle { display: none; }
+      .get-script { flex-direction: column; }
+      .btn { width: 100%; }
+      .controls { grid-template-columns: 1fr; gap: 28px; }
+      .console-heading { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .file-name { display: none; }
+      .code-titlebar { padding-left: 14px; }
+      .code-panel { min-height: 260px; padding: 18px 14px 20px; font-size: 11.5px; }
+      .free-band { padding: 32px 22px; border-radius: 18px; }
+      .faq-answer { padding-right: 0; }
+      .section { margin-top: 72px; padding-top: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand" aria-label="WebBrain">
+      <span class="brand-tile"><img src="/favicon.png" alt="" width="22" height="22"></span>
+      <span class="brand-word">WebBrain<span class="brand-domain">.one</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/">Tarayıcı uzantısı</a>
+      <details class="nav-dev is-current" id="nav-dev">
+        <summary>Geliştiriciler<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="nav-dev-menu">
+          <a href="/websites/" aria-current="page"><strong>Web siteleri için</strong><span>Tek bir script etiketiyle sitenize AI asistanı</span></a>
+          <a href="/research/"><strong>Araştırma</strong><span>Modellerimiz, veri setlerimiz ve karşılaştırmalarımız</span></a>
+          <a href="https://webbrain.cloud"><strong>WebBrain Cloud</strong><span>Tarayıcı görevlerini bir API ile çalıştırın</span></a>
+          <a href="/docs/mcp/"><strong>MCP sunucusu</strong><span>WebBrain&#39;i Claude Code, Codex veya Cursor&#39;dan kullanın</span></a>
+        </div>
+      </details>
+      <a href="/docs/websites/" class="nav-secondary">Belgeler</a>
+      <a href="/blog/" class="nav-secondary">Blog</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Açık / koyu temayı değiştir" title="Açık / koyu temayı değiştir">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <a class="nav-cta" href="https://sites.webbrain.one/dashboard">Panele aç</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-grid" aria-labelledby="websites-title">
+    <div class="hero-copy">
+      <p class="kicker">WebBrain for websites</p>
+      <h1 id="websites-title">Sitenize bir yapay zekâ <span class="accent-line">rehberi ekleyin.</span></h1>
+      <p class="lede">Tek satır kod yapıştırın; her ziyaretçi bulunduğu sayfayı sorabilsin. WebBrain sayfayı okur, ondan yanıtlar ve izin verirseniz formları doldurup tıklar.</p>
+      
+      <form class="get-script" id="get-script" action="https://sites.webbrain.one/dashboard" method="get">
+        <label for="get-script-url">Web sitenizin adresi</label>
+        <input id="get-script-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="websiteniz.com" spellcheck="false">
+        <button class="btn" type="submit">Scriptinizi alın</button>
+      </form>
+      
+      <p class="hero-note">
+        <span class="free-dot">Ücretsiz</span>
+        <span>Kredi kartı yok. Ziyaretçilerin kuracağı bir şey yok.</span>
+        <a href="https://sites.webbrain.one/playground">Canlı demoyu deneyin</a>
+      </p>
+    </div>
+
+    <div class="code-console">
+      <div class="console-heading">
+        <div>
+          <p>Gömme kodu</p>
+          <h2>Onu &lt;/body&gt; etiketinden önce yapıştırın.</h2>
+        </div>
+        <span class="console-route">embed.js · data-site-id</span>
+      </div>
+      <div class="code-titlebar">
+        <span class="window-dot live" aria-hidden="true"></span>
+        <span class="window-dot" aria-hidden="true"></span>
+        <span class="window-dot" aria-hidden="true"></span>
+        <span class="file-name" id="code-file-name">index.html</span>
+        <div class="code-tabs" role="tablist" aria-label="Kod örnekleri">
+          <button class="code-tab" type="button" role="tab" id="tab-script" aria-controls="code-script" aria-selected="true" data-code-tab="script" data-file="index.html">Script</button>
+          <button class="code-tab" type="button" role="tab" id="tab-buttons" aria-controls="code-buttons" aria-selected="false" tabindex="-1" data-code-tab="buttons" data-file="pricing.html">Düğmeler</button>
+          <button class="code-tab" type="button" role="tab" id="tab-js" aria-controls="code-js" aria-selected="false" tabindex="-1" data-code-tab="js" data-file="app.js">JavaScript</button>
+        </div>
+      </div>
+<pre class="code-panel" id="code-script" role="tabpanel" aria-labelledby="tab-script"><span class="tok-comment">&lt;!-- WebBrain for websites --&gt;</span>
+<span class="tok-tag">&lt;script</span> <span class="tok-attr">src</span>=<span class="tok-string">"https://sites.webbrain.one/embed.js"</span>
+        <span class="tok-attr">data-site-id</span>=<span class="tok-string">"site_your_id"</span>
+        <span class="tok-attr">defer</span><span class="tok-tag">&gt;&lt;/script&gt;</span>
+
+<span class="tok-comment">&lt;!-- Bu kadar. Başlatıcı köşede belirir, sizin kurduğunuz tarzda görür. --&gt;</span></pre>
+<pre class="code-panel" id="code-buttons" role="tabpanel" aria-labelledby="tab-buttons" hidden><span class="tok-comment">&lt;!-- Her öğe bir soru sorabilir --&gt;</span>
+<span class="tok-tag">&lt;button</span> <span class="tok-attr">data-webbrain-ask</span>=<span class="tok-string">"5 kişilik bir ekip için bu planları karşılaştır"</span><span class="tok-tag">&gt;</span>
+  Hangi plan bana uyar?
+<span class="tok-tag">&lt;/button&gt;</span>
+
+<span class="tok-comment">&lt;!-- Ya da Ask + Act açıkken WebBrain’in işlemesine izin verin --&gt;</span>
+<span class="tok-tag">&lt;button</span> <span class="tok-attr">data-webbrain-act</span>=<span class="tok-string">"Demo talebi formunu doldur"</span><span class="tok-tag">&gt;</span>
+  Benim için doldur
+<span class="tok-tag">&lt;/button&gt;</span></pre>
+<pre class="code-panel" id="code-js" role="tabpanel" aria-labelledby="tab-js" hidden><span class="tok-comment">// Asistanı kendi arayüzünüzden açın</span>
+WebBrain.<span class="tok-attr">open</span>();
+
+<span class="tok-comment">// Geçerli sayfa hakkında sorun</span>
+WebBrain.<span class="tok-attr">ask</span>(<span class="tok-string">'Bu sayfayı 3 maddede özetle'</span>);
+
+<span class="tok-comment">// İşlemesine izin verin (Ask + Act etkin sitelerde)</span>
+WebBrain.<span class="tok-attr">act</span>(<span class="tok-string">'Yıllık planı sepetime ekle'</span>);
+
+<span class="tok-comment">// Yenilemeden panel değişikliklerini alın</span>
+WebBrain.<span class="tok-attr">reloadConfig</span>();</pre>
+      <div class="code-foot">
+        <span>Gerçek site kimliğiniz panelde.</span>
+        <button class="copy-btn" type="button" id="copy-code">Kopyala</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section embedded-ai" id="ai-built-in" aria-labelledby="embedded-ai-title">
+    <div class="section-intro">
+      <h2 class="section-title" id="embedded-ai-title">Google ve X yapıyor.<br>Siteniz de yapabilir.</h2>
+      <p class="section-description">Yapay zekâyı insanların zaten okuyup çalıştığı yere koyuyorlar. Ziyaretçilerinize aynı yardımı, kendi sitenize gömülü olarak verin.</p>
+    </div>
+
+    <figure class="ai-example">
+      <figcaption>
+        <span class="ai-example-product">Gmail + Gemini</span>
+        <h3>Basit bir istekle e-postayı temizleyin.</h3>
+        <p>Gemini’den Gmail’den çıkmadan mesajları bulup arşivlemesini isteyin. Burada, kullanıcının gözden geçirip onaylayacağı bir gelen kutusu temizliği hazırlıyor.</p>
+        <a class="ai-example-source" href="https://support.google.com/mail/answer/14355636?hl=en">Google’ın nasıl yaptığını görün</a>
+      </figcaption>
+      <a class="ai-example-image ai-example-image--gmail" href="/assets/websites/gmail-gemini.png" aria-label="Tam Gmail ve Gemini ekran görüntüsünü gör">
+        <img src="/assets/websites/gmail-gemini.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Gmail’in Gemini kenar çubuğu, bir randevu onayı isteğiyle eşleşen 64 konuşmayı arşivlemeye hazırlar ve onay için bir Tümü arşivle düğmesi gösterir.">
+        <span class="ai-example-image-note">Google ürün demosu. Tam görüntüyü aç.</span>
+      </a>
+    </figure>
+
+    <figure class="ai-example">
+      <figcaption>
+        <span class="ai-example-product">X + Grok</span>
+        <h3>Okuduğunuz gönderi hakkında sorun.</h3>
+        <p>X’te okuyucular bir gönderiden Grok’u açıp bağlam sorabilir ve gördüklerini anlayabilir. Yardım, önlerinde zaten içerikle başlar.</p>
+        <a class="ai-example-source" href="https://x.ai/news/grok-1212">X’in nasıl yaptığını görün</a>
+      </figcaption>
+      <a class="ai-example-image" href="/assets/websites/x-grok.jpg" aria-label="Tam X ve Grok ekran görüntüsünü gör">
+        <img src="/assets/websites/x-grok.jpg" width="2464" height="1402" loading="lazy" decoding="async" alt="xAI’ın demosu, Woman Reading hakkında bir gönderiyi bir Grok düğmesiyle ve yanında sanatçı, eser ve bağlam açıklamasıyla gösterir.">
+        <span class="ai-example-image-note">xAI ürün demosu. Tam görüntüyü aç.</span>
+      </a>
+    </figure>
+
+    <div class="ai-your-site">
+      <div>
+        <h3>Şimdi onu kendi sitenize getirin.</h3>
+        <p>Okuyucuların bir makaleyi anlamasına, alışveriş yapanların ürün seçmesine ya da müşterilerin formu tamamlamasına yardım edin. WebBrain for Websites, zaten sahip olduğunuz siteye bir yapay zekâ rehberi ekler; işlemler yalnızca siz etkinleştirdiğinizde.</p>
+      </div>
+      <a class="btn" href="#how-it-works">Nasıl ekleneceğini görün</a>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="section-intro">
+      <h2 class="section-title" id="how-title">Üç adımda sitenizde canlı.</h2>
+      <p class="section-description">Kurulacak SDK yok, derleme adımı yok. WebBrain sayfanız yüklendikten sonra yüklenir ve stillerinizin dışında kalır.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <h3>Sitenizi ekleyin</h3>
+        <p>Panelde sitenizin adresini girin. Hemen bir site kimliği ve script etiketiniz olur.</p>
+      </li>
+      <li class="step">
+        <h3>Tek satır yapıştırın</h3>
+        <p>Scripti <code>&lt;/body&gt;</code> öncesine koyun. Script etiketi eklemenize izin veren her şey işe yarar: statik siteler, CMS temaları ve tek sayfalı uygulamalar.</p>
+      </li>
+      <li class="step">
+        <h3>Ziyaretçiler sorar</h3>
+        <p>Köşede bir başlatıcı belirir. Ziyaretçiler bulundukları sayfayı sorar, WebBrain orada gerçekten olandan yanıtlar.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="controls-title">
+    <div class="section-intro">
+      <h2 class="section-title" id="controls-title">Ne yapabileceğine siz karar verirsiniz.</h2>
+      <p class="section-description">Her ayar panelde durur ve kaydettiğiniz an sitenize ulaşır. Ziyaretçiler asla bir anahtar, model seçici ya da kurulum ekranı görmez.</p>
+    </div>
+    <div class="controls">
+      <div class="control">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Ask ya da Ask ve Act</h3>
+        <p>WebBrain’i salt okunur tutun ya da ziyaretçi için yazmasına, kutuları işaretlemesine ve düğmelere tıklamasına izin verin; çalışırken görünen bir parlama ve bir Durdur düğmesiyle. Seçiminizi sunucu uygular.</p>
+      </div>
+      <div class="control">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>Modeliniz, anahtarınız</h3>
+        <p>Herhangi bir OpenAI uyumlu uç nokta kullanın: OpenAI, OpenRouter, Groq, DeepSeek, Gemini, Together AI, xAI ya da kendi sunucunuz. Anahtarlar sunucuda kalır.</p>
+      </div>
+      <div class="control">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Başlangıç soruları</h3>
+        <p>Çekmeceye tek tıkla sorular koyun, örneğin “Bu sayfayı özetle” ya da “Planları karşılaştır”; böylece ziyaretçiler ne soracağını bilir.</p>
+      </div>
+      <div class="control">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h8"/></svg>Sayfanızdaki düğmeler</h3>
+        <p><code>data-webbrain-ask</code> ile herhangi bir öğeyi bir soruya dönüştürün ya da bir CSS seçiciyle eşleşen her bölüme “Bunu açıkla” düğmeleri ekleyin.</p>
+      </div>
+      <div class="control">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>Sormak için vurgulayın</h3>
+        <p>Bir ziyaretçi metin seçtiğinde, küçük bir baloncuk tam o parçayı açıklamayı teklif eder.</p>
+      </div>
+      <div class="control">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg>Görünümünüz</h3>
+        <p>Açık, koyu ya da ziyaretçinin sistemine uyumlu. Başlatıcının tarzını, simgesini, etiketini, vurgu rengini ve köşesini seçin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="free-band" aria-labelledby="free-title">
+    <h2 id="free-title">Bu <span>ücretsiz.</span></h2>
+    <div>
+      <p>WebBrain for websites kullanımı ücretsizdir. Daha fazlasını isteyen ekipler için ek özellikli ücretli planlar sonra gelecek.</p>
+      <a class="btn" href="https://sites.webbrain.one/dashboard">Scriptinizi alın</a>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="faq-intro">
+      <h2 class="section-title" id="faq-title">Bilmeye değer birkaç şey.</h2>
+      <p>WebBrain’in ne gördüğü, ne yapabildiği ve ne kadara mal olduğu.</p>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Gerçekten ücretsiz mi?</summary>
+        <div class="faq-answer">Evet. Panel, script ve ziyaretçilerinizin kullandığı asistan ücretsizdir. Ek özellikli ücretli planlar sonra, isteyenler için gelecek.</div>
+      </details>
+      <details>
+        <summary>WebBrain sitemde ne görür?</summary>
+        <div class="faq-answer">Ziyaretçinin açık olduğu sayfa, bir erişilebilirlik ağacı olarak (ekran okuyucuların kullandığı aynı yapı) ve ziyaretçinin sorusuyla birlikte okunur. Bu WebBrain’in sunucusuna ve siteniz için ayarlanmış modele gider. <strong>API anahtarları sunucuda kalır</strong> ve asla tarayıcıya ulaşmaz.</div>
+      </details>
+      <details>
+        <summary>Sitemde bir şey değiştirebilir mi?</summary>
+        <div class="faq-answer">Yalnızca izin verirseniz. Ask modunda WebBrain okur ve yanıtlar. Ask + Act modunda alanlara yazabilir, kutuları işaretleyebilir, düğmelere tıklayabilir ve kaydırabilir; görünen bir parlama, imleç ve Durdur düğmesiyle. Her şey ziyaretçinin kendi sekmesinde, onun adına olur; sitenizin koduna dokunamaz.</div>
+      </details>
+      <details>
+        <summary>Hangi yapay zekâ modellerini kullanabilirim?</summary>
+        <div class="faq-answer">Herhangi bir OpenAI uyumlu uç nokta: OpenAI, OpenRouter, Groq, DeepSeek, Google Gemini, Together AI, xAI ya da kendi OpenAI uyumlu sunucunuz. Panelde bir kez ayarlayın; ziyaretçiler asla bir anahtar ya da model seçici görmez.</div>
+      </details>
+      <details>
+        <summary>Sitemde çalışır mı?</summary>
+        <div class="faq-answer"><code>&lt;/body&gt;</code> öncesine bir script etiketi ekleyebiliyorsanız, evet: statik siteler, CMS temaları ve tek sayfalı uygulamalar alike. Asistan kendini kendi gölge DOM’unda çizer, böylece sizin stillerinizle onun stilleri çarpışmaz.</div>
+      </details>
+      <details>
+        <summary>Bu WebBrain eklentisinden nasıl farklı?</summary>
+        <div class="faq-answer"><a href="/">Tarayıcı eklentisi</a> sizi ziyaret ettiğiniz her sitede destekler. WebBrain for websites ise ziyaretçilerinizi kendi sitenizde destekler ve hiçbir şey kurmaları gerekmez. İkisi de aynı açık kaynaklı WebBrain motoru üzerinde kuruludur.</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <h2 id="closing-title">Her ziyaretçiye siteniz için bir rehber verin.</h2>
+    <div class="closing-actions">
+      
+      <a class="btn" href="https://sites.webbrain.one/dashboard">Scriptinizi alın</a>
+      <a class="btn btn-quiet" href="https://sites.webbrain.one/playground">Canlı demoyu deneyin</a>
+      
+    </div>
+  </section>
+</main>
+
+<!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Misyonumuz: interneti daha akıllı hale getirmek.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> ve <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">katkıda bulunanlar</a> tarafından yapıldı.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/tr/">Tarayıcı uzantısı</a>
+        <a href="/websites/">Web siteleri için</a>
+        <a href="/desktop/tr/">Masaüstü</a>
+        <a href="/research/">Araştırma</a>
+        <a href="/docs/tr/">Belgeler</a>
+        <a href="/docs/tr/faq/">SSS</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Elçiler</a>
+        <a href="/privacy">Gizlilik politikası</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Hata bildir</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 Lisansı</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Basın</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass Aboneliği</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain Mastodon’da" title="WebBrain Mastodon’da" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain Bluesky’da" title="WebBrain Bluesky’da" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain Discord’da" title="WebBrain Discord’da" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain Hugging Face’de" title="WebBrain Hugging Face’de" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+
+<!-- "Get your script": hand the address to the dashboard, which pre-fills it. -->
+<script>
+  (function () {
+    var form = document.getElementById('get-script');
+    var input = document.getElementById('get-script-url');
+    if (!form || !input) return;
+    form.addEventListener('submit', function (event) {
+      var value = input.value.trim();
+      if (!value) {
+        event.preventDefault();
+        window.location.href = form.action;
+      }
+    });
+  })();
+</script>
+
+<!-- Code tabs, keyboard-navigable like the ones on webbrain.cloud. -->
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-code-tab]'));
+    var fileName = document.getElementById('code-file-name');
+    var copyBtn = document.getElementById('copy-code');
+    if (!tabs.length) return;
+    function select(tab) {
+      tabs.forEach(function (candidate) {
+        var on = candidate === tab;
+        candidate.setAttribute('aria-selected', on ? 'true' : 'false');
+        candidate.tabIndex = on ? 0 : -1;
+        document.getElementById(candidate.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (fileName) fileName.textContent = tab.dataset.file || '';
+    }
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (event) {
+        var next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
+          : event.key === 'ArrowLeft' ? (index - 1 + tabs.length) % tabs.length
+          : event.key === 'Home' ? 0
+          : event.key === 'End' ? tabs.length - 1
+          : -1;
+        if (next === -1) return;
+        event.preventDefault();
+        tabs[next].focus();
+        select(tabs[next]);
+      });
+    });
+    if (copyBtn && navigator.clipboard) {
+      copyBtn.addEventListener('click', function () {
+        var active = tabs.find(function (tab) { return tab.getAttribute('aria-selected') === 'true'; });
+        var panel = active && document.getElementById(active.getAttribute('aria-controls'));
+        if (!panel) return;
+        navigator.clipboard.writeText(panel.textContent).then(function () {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function () {});
+      });
+    } else if (copyBtn) {
+      copyBtn.hidden = true;
+    }
+  })();
+</script>
+
+<script>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    function setTheme(theme, persist) {
+      root.setAttribute('data-theme', theme);
+      if (persist) {
+        try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+      }
+    }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      setTheme(next, true);
+      var incoming = btn.querySelector(next === 'light' ? '.icon-moon' : '.icon-sun');
+      var outgoing = btn.querySelector(next === 'light' ? '.icon-sun' : '.icon-moon');
+      [incoming, outgoing].forEach(function (el) {
+        el.classList.remove('icon-rise-in', 'icon-set-out');
+        void el.offsetWidth;
+      });
+      incoming.classList.add('icon-rise-in');
+      outgoing.classList.add('icon-set-out');
+    });
+    btn.addEventListener('animationend', function (e) {
+      e.target.classList.remove('icon-rise-in', 'icon-set-out');
+    });
+    var mq = window.matchMedia('(prefers-color-scheme: light)');
+    function onMQ(e) {
+      try { if (localStorage.getItem('webbrain-theme')) return; } catch (_) {}
+      setTheme(e.matches ? 'light' : 'dark', false);
+    }
+    if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+    else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+  })();
+</script>
+
+<script>
+  // The Developers menu is a <details>: it works without script. This closes
+  // it on a click elsewhere or Escape.
+  (function () {
+    var menu = document.getElementById('nav-dev');
+    if (!menu) return;
+    document.addEventListener('click', function (event) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
