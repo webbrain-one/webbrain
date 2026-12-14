@@ -884,7 +884,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
 
   const pkg = packageContextFromUrl(pageInfo.url || '');
   if (pkg) {
-    const ecosystem = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', go: 'Go', ruby: 'RubyGems', composer: 'Packagist' }[pkg.kind] || pkg.kind;
+    const ghsa = { npm: 'npm', pypi: 'pip', crates: 'rust', go: 'go', ruby: 'rubygems', composer: 'composer' }[pkg.kind] || pkg.kind;
     addUnique(actions, {
       id: 'summarize-library',
       label: 'Summarize this library',
@@ -894,7 +894,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     addUnique(actions, {
       id: 'package-versions',
       label: 'Check versions & vulnerabilities',
-      prompt: `Check this package's versions and known advisories. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the latest version and compare it with the version shown on this page. Then call fetch_url with method POST, header {"Content-Type":"application/json"}, and body {"version":"<installed version if shown>","package":{"name":"${pkg.name}","ecosystem":"${ecosystem}"}} on https://api.osv.dev/v1/query to list security advisories. Report the current version, whether this page is outdated, and each advisory with its severity and fixed version. If OSV returns nothing, say no known advisories were found rather than that it is definitely safe. Do not install or upgrade anything.`,
+      prompt: `Check this package's versions and known security advisories. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the latest version and compare it with the version shown on this page. Then call fetch_url on https://api.github.com/advisories?ecosystem=${ghsa}&affects=${pkg.name} (URL-encode the package name) to list advisories from the GitHub Advisory Database, reading each one's CVE id, summary, severity, and affected and fixed version ranges. Report the current version, whether this page is outdated, and each advisory with its severity and fixed version. An empty result means GitHub has no advisories for it, not that it is definitely safe. Do not install or upgrade anything.`,
       mode: 'ask',
     });
     addUnique(actions, {

@@ -8,13 +8,13 @@ readTime: 5 min read
 description: >
   Open an npm, PyPI, crates.io, Go, RubyGems or Packagist page and WebBrain's side panel now offers one-click actions: summarize the library, check its versions and security advisories, and find real usage examples. Stack Overflow questions, GitHub issues and Actions runs, and any stack trace get their own actions.
 excerpt: >
-  WebBrain's suggested-action pills now cover a programmers vertical. One click summarizes a package with its license, popularity and maintenance health, checks versions against OSV.dev advisories, pulls the top-voted Stack Overflow answer, summarizes a GitHub issue, explains a failed CI run, or decodes a stack trace — all read-only.
+  WebBrain's suggested-action pills now cover a programmers vertical. One click summarizes a package with its license, popularity and maintenance health, checks versions against the GitHub Advisory Database, pulls the top-voted Stack Overflow answer, summarizes a GitHub issue, explains a failed CI run, or decodes a stack trace — all read-only.
 titleTag: >
   Suggested actions for packages, Stack Overflow, GitHub issues and CI — WebBrain Blog
 ogTitle: >
   WebBrain reads your stack: package, Q&A, issue, CI and error actions
 ogDescription: >
-  One-click library summaries, OSV.dev vulnerability checks, Stack Overflow answers, GitHub issue and CI explanations, and stack-trace decoding — in Chrome and Firefox.
+  One-click library summaries, GitHub Advisory vulnerability checks, Stack Overflow answers, GitHub issue and CI explanations, and stack-trace decoding — in Chrome and Firefox.
 twitterTitle: >
   WebBrain now reads your stack
 twitterDescription: >
@@ -27,7 +27,7 @@ keywords:
   - pkg.go.dev
   - RubyGems
   - Packagist
-  - OSV.dev
+  - GitHub Advisory Database
   - Stack Overflow
   - GitHub issue
   - GitHub Actions
@@ -55,10 +55,10 @@ A suggested action is just three things: recognize the page from its URL, decide
 | Pill | What it does |
 | --- | --- |
 | **Summarize this library** | Reads the registry metadata and the README and reports what the package does, its entry points and API surface, latest version and release cadence, license, popularity (downloads or stars), key dependencies, and maintenance health. |
-| **Check versions & vulnerabilities** | Compares the latest version to the one on the page, then queries the free [OSV.dev](https://osv.dev) database for security advisories with severity and the fixed version. If OSV has nothing, it says "no known advisories," not "definitely safe." |
+| **Check versions & vulnerabilities** | Compares the latest version to the one on the page, then queries the free [GitHub Advisory Database](https://github.com/advisories) for security advisories with severity and the fixed version. If GitHub has nothing, it says "no advisories found," not "definitely safe." |
 | **Find usage examples** | Pulls copy-pasteable import and call snippets from the README and the project's own docs, noting the version each targets and flagging deprecated calls. |
 
-It covers **npm** (`registry.npmjs.org`), **PyPI** (`pypi.org/pypi/<pkg>/json`), **crates.io**, **docs.rs**, **pkg.go.dev** (via deps.dev), **RubyGems**, and **Packagist**. Each prompt hard-codes that ecosystem's real API and the right OSV ecosystem label, so the agent does not have to guess — the same lesson from the paper actions, where guessing an API shape produced a run of 400s.
+It covers **npm** (`registry.npmjs.org`), **PyPI** (`pypi.org/pypi/<pkg>/json`), **crates.io**, **docs.rs**, **pkg.go.dev** (via deps.dev), **RubyGems**, and **Packagist**. Each prompt hard-codes that ecosystem's real API and the matching GitHub Advisory Database ecosystem label (`npm`, `pip`, `rust`, `go`, `rubygems`, `composer`), so the agent does not have to guess — the same lesson from the paper actions, where guessing an API shape produced a run of 400s. The advisory lookup is deliberately a **GET** to `api.github.com/advisories`, because Ask mode treats a POST as a mutation and would refuse it; that is also why OSV.dev, whose query endpoint is POST-only, is not used here.
 
 ## Q&A, issues, and CI
 
@@ -72,7 +72,7 @@ Some errors do not live on a friendly site — they are a page full of `TypeErro
 
 ## Read-only, and honest about coverage
 
-Every action runs in Ask mode and says so: no installs, no `npm add`, no comments, no re-runs, no pushes. And where a source is incomplete — OSV with no advisories, a collapsed CI log, a truncated trace — the prompt tells the model to report that plainly rather than claim safety or completeness. Because the prompts name the exact endpoints, a small local model can execute the whole flow without a frontier planner.
+Every action runs in Ask mode and says so: no installs, no `npm add`, no comments, no re-runs, no pushes. And where a source is incomplete — an empty advisory list, a collapsed CI log, a truncated trace — the prompt tells the model to report that plainly rather than claim safety or completeness. Because the prompts name the exact endpoints, a small local model can execute the whole flow without a frontier planner.
 
 ## Availability
 

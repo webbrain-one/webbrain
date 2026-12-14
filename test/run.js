@@ -26301,12 +26301,12 @@ test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions'
   const packagePages = [
     { url: 'https://www.npmjs.com/package/react', name: 'react', api: 'https://registry.npmjs.org/react', eco: 'npm' },
     { url: 'https://www.npmjs.com/package/@scope/pkg', name: '@scope/pkg', api: 'https://registry.npmjs.org/@scope/pkg', eco: 'npm' },
-    { url: 'https://pypi.org/project/requests/', name: 'requests', api: 'https://pypi.org/pypi/requests/json', eco: 'PyPI' },
-    { url: 'https://crates.io/crates/serde', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'crates.io' },
-    { url: 'https://docs.rs/serde/1.0.0/serde/', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'crates.io' },
-    { url: 'https://pkg.go.dev/github.com/spf13/cobra', name: 'github.com/spf13/cobra', api: 'https://api.deps.dev/v3alpha/systems/go/packages/github.com/spf13/cobra', eco: 'Go' },
-    { url: 'https://rubygems.org/gems/rails', name: 'rails', api: 'https://rubygems.org/api/v1/gems/rails.json', eco: 'RubyGems' },
-    { url: 'https://packagist.org/packages/laravel/framework', name: 'laravel/framework', api: 'https://repo.packagist.org/p2/laravel/framework.json', eco: 'Packagist' },
+    { url: 'https://pypi.org/project/requests/', name: 'requests', api: 'https://pypi.org/pypi/requests/json', eco: 'pip' },
+    { url: 'https://crates.io/crates/serde', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'rust' },
+    { url: 'https://docs.rs/serde/1.0.0/serde/', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'rust' },
+    { url: 'https://pkg.go.dev/github.com/spf13/cobra', name: 'github.com/spf13/cobra', api: 'https://api.deps.dev/v3alpha/systems/go/packages/github.com/spf13/cobra', eco: 'go' },
+    { url: 'https://rubygems.org/gems/rails', name: 'rails', api: 'https://rubygems.org/api/v1/gems/rails.json', eco: 'rubygems' },
+    { url: 'https://packagist.org/packages/laravel/framework', name: 'laravel/framework', api: 'https://repo.packagist.org/p2/laravel/framework.json', eco: 'composer' },
   ];
   for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
     for (const p of packagePages) {
@@ -26317,9 +26317,10 @@ test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions'
         assert.equal(byId.get(id).mode, 'ask', `${label}: ${id} must stay read-only for ${p.url}`);
       }
       assert.match(byId.get('summarize-library').prompt, new RegExp(p.api.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${label}: library summary must name the registry API for ${p.url}`);
-      assert.match(byId.get('package-versions').prompt, /api\.osv\.dev\/v1\/query/, `${label}: version check must query OSV for ${p.url}`);
-      assert.match(byId.get('package-versions').prompt, new RegExp(`"ecosystem":"${p.eco}"`), `${label}: OSV query must use the right ecosystem for ${p.url}`);
-      assert.match(byId.get('package-versions').prompt, /no known advisories|not that it is definitely safe/i, `${label}: version check must be honest about coverage for ${p.url}`);
+      assert.match(byId.get('package-versions').prompt, /api\.github\.com\/advisories\?ecosystem=/, `${label}: version check must use the GitHub Advisory Database (GET) for ${p.url}`);
+      assert.match(byId.get('package-versions').prompt, new RegExp(`ecosystem=${p.eco}&affects=`), `${label}: advisory lookup must use the right GHSA ecosystem for ${p.url}`);
+      assert.doesNotMatch(byId.get('package-versions').prompt, /method POST|osv\.dev/i, `${label}: version check must stay GET-only for Ask mode for ${p.url}`);
+      assert.match(byId.get('package-versions').prompt, /no advisories for it, not that it is definitely safe/i, `${label}: version check must be honest about coverage for ${p.url}`);
       assert.match(actions.map((a) => a.prompt).join(' '), /Do not install/i, `${label}: package actions must forbid installing for ${p.url}`);
     }
 
