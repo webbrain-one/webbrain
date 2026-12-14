@@ -180,6 +180,7 @@ Chrome 侧边面板快捷键在 WebBrain 侧边面板获得焦点时生效。
 | | |
 |---|---|
 | [架构](../zh-CN/architecture.md) | 系统概览、轮次流程、子系统 |
+| [Firefox 一致性](../zh-CN/firefox-parity.md) | 与 Chrome 相同之处、BiDi 伴生程序，以及差异 |
 | [智能体工具](../zh-CN/agent-tools.md) | 层级、模式与完整工具矩阵 |
 | [斜杠命令](../zh-CN/slash-commands.md) | 所有命令与参数 |
 | [提供商与模型](../zh-CN/providers-and-models.md) | Chromium 106 张、Firefox 105 张提供商卡片，本地配置、层级 |
@@ -212,7 +213,7 @@ test/           Node 测试套件、LLM 场景基准、安全语料
 
 Firefox 构建在智能体本身方面与 Chrome 一致；差异在浏览器传输层（没有 CDP）。
 可信输入可通过可选的 [Firefox BiDi 伴生程序](../../firefox-companion/README.md)
-获得。完整且最新的对比：**[Firefox 一致性](../firefox-parity.md)**。
+获得。完整且最新的对比：**[Firefox 一致性](../zh-CN/firefox-parity.md)**。
 
 ## 贡献
 

@@ -211,6 +211,7 @@ WebBrain a le focus.
 | | |
 |---|---|
 | [Architecture](../fr/architecture.md) | Vue d'ensemble, flux d'un tour, sous-systèmes |
+| [Parité Firefox](../fr/firefox-parity.md) | Ce qui correspond à Chrome, le compagnon BiDi, et les différences |
 | [Outils de l'agent](../fr/agent-tools.md) | Niveaux, modes et matrice complète |
 | [Commandes slash](../fr/slash-commands.md) | Toutes les commandes et options |
 | [Fournisseurs et modèles](../fr/providers-and-models.md) | 106 cartes sur Chromium, 105 sur Firefox, configuration locale, niveaux |
@@ -245,7 +246,7 @@ Le build Firefox est à parité avec Chrome pour l'agent lui-même ; les
 différences portent sur la couche de transport du navigateur (pas de CDP). La
 saisie approuvée (trusted) est disponible via le
 [compagnon BiDi Firefox](../../firefox-companion/README.md) facultatif.
-Comparaison complète et à jour : **[parité Firefox](../firefox-parity.md)**.
+Comparaison complète et à jour : **[parité Firefox](../fr/firefox-parity.md)**.
 
 ## Contribuer
 
