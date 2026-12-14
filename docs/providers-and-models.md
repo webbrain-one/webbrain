@@ -544,11 +544,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 122 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 123 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **157 built-in providers on Chromium** and **156
+Settings → Models → LLM lists **158 built-in providers on Chromium** and **157
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -560,7 +560,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | IDs                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
-| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
+| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
@@ -1000,6 +1000,27 @@ This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 Atlara and the upstream model provider. See the
 [privacy policy](https://atlara.ai/privacy).
+
+#### Kunavo
+
+In **Settings → Models → LLM → Kunavo**, enter a
+[Kunavo inference key](https://kunavo.com/docs/authentication#api-keys).
+The card uses OpenAI-compatible Chat Completions at
+`https://api.kunavo.com/v1`. **Test Connection** sends a short request
+that can use prepaid credit.
+
+Use the full model ID. For example, select `claude-sonnet-4-6` for Sonnet 4.6.
+If you get a model 404, check `GET /v1/models` for the exact ID and make sure
+its `kunavo.endpoint` is `chat`. The list also contains media models.
+
+The default `claude-haiku-4-5` supports images, tools and streaming with a
+200,000-token context window. Its initial estimates per million tokens are
+$0.70 input and $3.50 output. Check the model's context limit and rates when
+switching models.
+
+This cloud provider starts disabled. When you enable and use it, prompts,
+page context and any screenshots you include go to Kunavo and the upstream
+model provider. See the [privacy policy](https://kunavo.com/legal/privacy).
 
 #### Private and Uncensored providers
 

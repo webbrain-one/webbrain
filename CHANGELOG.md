@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- Added an opt-in Kunavo card under Settings → Models → LLM in Chrome and Firefox. It defaults to Claude Haiku 4.5 and offers Claude Sonnet 4.6 by its full model ID.
+
 ## [51.0.0] - 2026-12-14
 
 ### Changed

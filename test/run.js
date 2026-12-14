@@ -78569,7 +78569,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     cloudferro-sherlock cohere cortecs dagon deepinfra digitalocean dinference drun
     evroc experientiallabs fastrouter freebuff2api friendli google-vertex google-vertex-anthropic heabsy helicone
     iflowcn impact-relay inception inference io-net jiekou kilo kimi-for-coding
-    kuae-cloud-coding-plan lebrel llama llmtr lucidquery lutheos lyber maple martllm meganova minimax-cn-coding-plan
+    kuae-cloud-coding-plan kunavo lebrel llama llmtr lucidquery lutheos lyber maple martllm meganova minimax-cn-coding-plan
     minimax-coding-plan moark modelscope morph morse nano-gpt nearai nebius nodecode nova novita-ai
     ollama-cloud onomeo opencode opencode-go openllm openuncensored opper orcarouter ovhcloud perplexity
     perplexity-agent phala poe pollinations privatemode-ai qihang-ai qiniu-ai redpill refuseless requesty routerhub runcrate scaleway silkcompute siliconflow
@@ -78580,7 +78580,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   `.trim().split(/\s+/);
   const excluded = ['github-models', 'github-copilot', 'gitlab', 'sap-ai-core'];
 
-  assert.equal(expectedIds.length, 122);
+  assert.equal(expectedIds.length, 123);
   assert.deepEqual(ProviderCatalogCh.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(ProviderCatalogFx.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(
@@ -78595,8 +78595,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 157/156 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 158 : 157;
+    // deliberately omitted from the 158/157 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 159 : 158;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,
