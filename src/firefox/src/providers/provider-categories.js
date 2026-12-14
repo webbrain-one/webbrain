@@ -84,6 +84,7 @@ export const PRIVATE_PROVIDER_IDS = new Set([
   'heabsy',
   'morse',
   'nodecode',
+  'notholy',
 ]);
 
 // Providers focusing on uncensored / abliterated models or minimal-refusal
@@ -103,6 +104,7 @@ export const UNCENSORED_PROVIDER_IDS = new Set([
   'martllm',
   'morse',
   'nodecode',
+  'notholy',
   'openuncensored',
   'phala',
   'redpill',

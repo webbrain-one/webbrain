@@ -8,6 +8,7 @@ This changelog was generated from the repository Git history and release tags. V
 
 ### Added
 - Added an opt-in Kunavo card under Settings → Models → LLM in Chrome and Firefox. It defaults to Claude Haiku 4.5 and offers Claude Sonnet 4.6 by its full model ID.
+- New provider card in Settings → Models → LLM: **NotHoly** (`https://api.notholy.com/v1`), an OpenAI-compatible API for abliterated open-weight models, listed under **Private** and **Uncensored**. It defaults to `notholy-wisp` with 1,048,576 tokens of context, a 131,072 output cap, vision on and the default model's token rates for cost tracking. Settings → Models → LLM now lists 159 built-in providers on Chromium and 158 on Firefox. Chrome and Firefox.
 
 ### Changed
 - The "vs. AI Agent Frameworks" comparison table moved off the homepage and into the detailed FAQ (`/docs/faq/`), under the existing "How does WebBrain compare to OpenClaw, Browser-Use, and other AI agent frameworks?" question. It is built from the same localized `compare.*` copy, so it renders in every FAQ language.
