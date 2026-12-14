@@ -64,7 +64,7 @@ function newsContext(host = '', path = '') {
   if (/^\/(?:about|site-index|topics?|sections?|columns?|authors?|live)\b/i.test(path)) return null;
   // An article route carries a date, an /articles/ or /story/ segment, a hashed
   // slug, or a .html/.htm document — not just two path segments.
-  if (/\/\d{4}\/\d{1,2}\/\d{1,2}\/|\d{4}-\d{2}-\d{2}|\/(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\/\d{2}\/|\/(?:articles?|story)\b|\/[a-z0-9-]+-[a-f0-9]{6,}(?:\/|$)|\.html?\b/i.test(path)) return { kind: 'article' };
+  if (/\/\d{4}\/\d{1,2}\/\d{1,2}\/|\d{4}-\d{2}-\d{2}|\/(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\/\d{2}\/|\/(?:articles?|story)\/|\/\d{5,}\/|\/[a-z0-9-]+-[a-f0-9]{6,}(?:\/|$)|\.html?\b/i.test(path)) return { kind: 'article' };
   return null;
 }
 

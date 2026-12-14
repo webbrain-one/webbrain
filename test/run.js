@@ -26303,6 +26303,7 @@ test('news articles get source-tracing, funding, and claim-flagging actions', ()
     'https://www.theguardian.com/world/2026/jan/02/some-story',
     'https://www.bbc.com/news/articles/abcdef',
     'https://www.reuters.com/markets/some-story-2026-01-02/',
+    'https://time.com/7211053/asteroid-samples-contain-building-blocks-of-life/',
   ];
   for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
     for (const url of articlePages) {
