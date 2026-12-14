@@ -14159,6 +14159,7 @@ export class Agent extends LoopDetector {
     'summarize-patent': new Set(['read_page']),
     'summarize-job': new Set(['read_page']),
     'summarize-listing': new Set(['read_page']),
+    'summarize-flag-claims': new Set(['read_page']),
   });
   // Tools that return page or document content. Deliberately excludes
   // screenshot, scroll, waits, and window probes: they observe that something

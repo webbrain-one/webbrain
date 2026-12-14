@@ -331,6 +331,21 @@ function realEstateContext(host = '', path = '') {
   return null;
 }
 
+// News/research: major outlets' article pages. Actions read the open article
+// and use research_url to trace claims to primary sources and check ownership
+// and bias; there is no reliable JSON API for this, so it is page-driven.
+const NEWS_HOST_RE = /(^|\.)(nytimes\.com|washingtonpost\.com|theguardian\.com|bbc\.com|bbc\.co\.uk|cnn\.com|apnews\.com|reuters\.com|bloomberg\.com|politico\.com|axios\.com|npr\.org|pbs\.org|aljazeera\.com|theatlantic\.com|newyorker\.com|economist\.com|propublica\.org|theintercept\.com|latimes\.com|wsj\.com|ft\.com|time\.com|newsweek\.com|cbsnews\.com|nbcnews\.com|abcnews\.go\.com|foxnews\.com|independent\.co\.uk|telegraph\.co\.uk|dw\.com|france24\.com|trt\.net|aa\.com\.tr|hurriyet\.com\.tr|cnnturk\.com|sabah\.com\.tr)$/i;
+
+function newsContext(host = '', path = '') {
+  if (!NEWS_HOST_RE.test(host)) return null;
+  // Section/column/topic/author landings are never articles.
+  if (/^\/(?:about|site-index|topics?|sections?|columns?|authors?|live)\b/i.test(path)) return null;
+  // An article route carries a date, an /articles/ or /story/ segment, a hashed
+  // slug, or a .html/.htm document — not just two path segments.
+  if (/\/\d{4}\/\d{1,2}\/\d{1,2}\/|\d{4}-\d{2}-\d{2}|\/(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\/\d{2}\/|\/(?:articles?|story)\/|\/\d{5,}\/|\/[a-z0-9-]+-[a-f0-9]{6,}(?:\/|$)|\.html?\b/i.test(path)) return { kind: 'article' };
+  return null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -1397,6 +1412,29 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
         'Read the error page before explaining it.',
         ['Call read_page with includeChrome:false.', 'While read_page returns hasMore:true, continue with the exact returned continuationArgs until hasMore is false.', 'Explain the error type, root cause, and fix from the trace.'],
       ),
+    });
+  }
+
+  const news = newsContext(host, path);
+  if (news && news.kind === 'article') {
+    addUnique(actions, {
+      id: 'trace-claim-source',
+      label: 'Trace this story to its source',
+      prompt: 'Trace this article back to its primary source. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to find what the story rests on, then research_url the underlying study, filing, dataset, press release or official document it cites. Report the original source with a link, note whether the article\u2019s claims match it, and flag any strong claim with no source. Do not treat this as a formal fact-check. Do not modify anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'who-funded-this',
+      label: 'Who funded or owns this',
+      prompt: 'Check the money and ownership behind this piece. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for funding, sponsorship, disclosure and conflict-of-interest statements, and research_url the outlet\u2019s ownership and any funder named. Report who owns or funds the outlet and the story, whether it is sponsored or opinion, and any disclosed conflicts. Label what you could not confirm. Do not modify anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'summarize-flag-claims',
+      label: 'Summarize & flag unverified claims',
+      prompt: 'Summarize this article and separate sourced claims from unsourced ones. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Give a neutral summary of what the article asserts, then list its key claims and mark each as sourced (with what it cites) or unsupported. Note loaded language or missing context without editorializing. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-flag-claims', 'read_page', { includeChrome: false }, 'Read the article before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Summarize the claims and mark each sourced or unsupported.']),
     });
   }
 
