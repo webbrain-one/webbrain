@@ -140,6 +140,21 @@ function looksLikeStacktrace(pageInfo = {}) {
   return STACKTRACE_RE.test(text);
 }
 
+// Students: learning platforms, reference articles, and learning-management
+// systems. Detection is URL-shaped; the actions need only read_page/transcript.
+const LEARN_HOST_RE = /(^|\.)(khanacademy\.org|coursera\.org|edx\.org|ocw\.mit\.edu|brilliant\.org|udacity\.com)$/i;
+const WIKI_HOST_RE = /(^|\.)wikipedia\.org$/i;
+const LMS_HOST_RE = /(^|\.)(classroom\.google\.com|instructure\.com|schoology\.com|myd2l\.com|blackboard\.com)$/i;
+const LEARN_CONTENT_RE = /\/(?:learn|courses?|lessons?|problems|guides|math|science|economics|finance|computing|arts-and-humanities|test-prep|reading-and-english|careers)\b/i;
+const WIKI_ARTICLE_RE = /^\/wiki\/(?!Help:|Special:|Talk:|Main_Page)/i;
+
+function learningContext(host = '', path = '/') {
+  if (WIKI_HOST_RE.test(host)) return WIKI_ARTICLE_RE.test(path) ? { kind: 'wiki' } : null;
+  if (LMS_HOST_RE.test(host)) return { kind: 'lms' };
+  if (LEARN_HOST_RE.test(host)) return LEARN_CONTENT_RE.test(path) ? { kind: 'lesson' } : null;
+  return null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -916,6 +931,45 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     });
   }
 
+  const learning = learningContext(host, path);
+  if (learning && learning.kind !== 'lms') {
+    addUnique(actions, {
+      id: 'explain-concept',
+      label: 'Explain this simply',
+      prompt: 'Explain this lesson or article simply. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Re-explain the core idea in plain language with a concrete analogy, define any prerequisite terms it assumes, and end with the two or three things most worth remembering. Do not change the page.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('explain-concept', 'read_page', { includeChrome: false }, 'Read the lesson before explaining it.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Explain the idea plainly with an analogy and the key takeaways.']),
+    });
+    addUnique(actions, {
+      id: 'make-flashcards',
+      label: 'Make flashcards',
+      prompt: 'Turn this page into study flashcards. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Produce 10-15 question-and-answer pairs as a two-column list (front, then back), each testing one fact or concept from the material, ordered from basics to harder. Do not change the page.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('make-flashcards', 'read_page', { includeChrome: false }, 'Read the page before making flashcards.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Write the Q&A flashcards from the material.']),
+    });
+    addUnique(actions, {
+      id: 'quiz-me',
+      label: 'Quiz me',
+      prompt: 'Make a self-test from this page. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Write 6-10 questions mixing recall and application about the material, then give a separate answer key below them so I can test myself before checking. Do not change the page.',
+      mode: 'ask',
+    });
+  }
+  if (learning && learning.kind === 'lms') {
+    addUnique(actions, {
+      id: 'lms-due-work',
+      label: 'Summarize due work & grades',
+      prompt: 'Summarize my due work and grades. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the visible assignments, grades, and dates. List each item with its due date and current grade, and flag anything overdue or at risk. Do not submit, click, or change anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('lms-due-work', 'read_page', { includeChrome: false }, 'Read the dashboard before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'List assignments with due dates and grades and flag what is at risk.']),
+    });
+    addUnique(actions, {
+      id: 'lms-study-plan',
+      label: 'Build a study plan',
+      prompt: 'Build a study plan from my deadlines. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the visible assignments and due dates, then propose a day-by-day plan to the nearest deadlines, weighting heavier or lower-graded work first. Ask me how many hours per day I have before finalizing. Do not submit or change anything.',
+      mode: 'ask',
+    });
+  }
+
   const ghIssue = host === 'github.com' ? githubIssueContext(path) : null;
   if (ghIssue) {
     addUnique(actions, {
@@ -1194,6 +1248,21 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
         ['Call read_youtube_transcript for the active tab with timestamps:true, text_limit:6000, and include_segments:false.', 'Summarize the transcript with key points and timestamps when available.'],
       ),
     });
+    if (/lecture|lesson|course|tutorial|training|chapter|walkthrough|introduction to|intro to|\blearn\b/i.test(pageInfo.title || '')) {
+      addUnique(actions, {
+        id: 'lecture-flashcards',
+        label: 'Flashcards from this lecture',
+        prompt: 'Make study flashcards from this lecture video. Use read_youtube_transcript for the current video first, omitting url so it uses the active tab. If there is no transcript, say so and use only the visible page context. Then produce 10-15 question-and-answer pairs (front, then back) testing the key concepts from the lecture, ordered basics to harder. Do not post or change anything.',
+        mode: 'ask',
+        runOptions: firstToolRunOptions(
+          'lecture-flashcards',
+          'read_youtube_transcript',
+          { timestamps: false, text_limit: 8000, include_segments: false },
+          'Read the lecture transcript before making flashcards.',
+          ['Call read_youtube_transcript for the active tab with text_limit:8000 and include_segments:false.', 'Write Q&A flashcards from the lecture content.'],
+        ),
+      });
+    }
   }
 
   const publicMediaHost = PUBLIC_MEDIA_HOST_RE.test(host) || isMastodonMediaPage(pageInfo.url || '');

@@ -26397,6 +26397,48 @@ test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions'
   assert.deepEqual(buildRecommendedActionsFx(packagePages[0] && { url: packagePages[0].url, title: 'pkg' }), buildRecommendedActionsCh({ url: packagePages[0].url, title: 'pkg' }));
 });
 
+test('student pages get explain, flashcard, quiz, LMS, and lecture actions', () => {
+  const lessonPages = [
+    { url: 'https://en.wikipedia.org/wiki/Photosynthesis', title: 'Photosynthesis' },
+    { url: 'https://www.khanacademy.org/math/algebra/x2f8bb11598b61c86/functions', title: 'Functions' },
+    { url: 'https://www.coursera.org/learn/machine-learning', title: 'ML' },
+    { url: 'https://ocw.mit.edu/courses/res-6-007-electromagnetic-energy/', title: 'OCW' },
+    { url: 'https://brilliant.org/problems/', title: 'Brilliant' },
+  ];
+  const lmsPages = [
+    { url: 'https://classroom.google.com/c/123456', title: 'Classwork' },
+    { url: 'https://school.instructure.com/', title: 'Dashboard' },
+    { url: 'https://uni.myd2l.com/d2l/home', title: 'D2L' },
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const pageInfo of lessonPages) {
+      const ids = build(pageInfo, { max: 6 }).map((a) => a.id);
+      for (const id of ['explain-concept', 'make-flashcards', 'quiz-me']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${pageInfo.url}`);
+      }
+      const explain = build(pageInfo, { max: 6 }).find((a) => a.id === 'explain-concept');
+      assert.equal(explain.mode, 'ask', `${label}: explain must stay read-only for ${pageInfo.url}`);
+      assert.match(explain.prompt, /analogy|plain language/i, `${label}: explain should ask for plain language for ${pageInfo.url}`);
+      assert.match(explain.runOptions?.tool || '', /read_page/, `${label}: explain should pre-read for ${pageInfo.url}`);
+    }
+    for (const pageInfo of lmsPages) {
+      const ids = build(pageInfo, { max: 6 }).map((a) => a.id);
+      assert.ok(ids.includes('lms-due-work') && ids.includes('lms-study-plan'), `${label}: LMS actions missing for ${pageInfo.url}`);
+      assert.equal(ids.includes('explain-concept'), false, `${label}: LMS dashboard got a lesson explain for ${pageInfo.url}`);
+      assert.match(build(pageInfo, { max: 6 }).find((a) => a.id === 'lms-due-work').prompt, /Do not submit/i, `${label}: LMS action must not submit for ${pageInfo.url}`);
+    }
+    // A YouTube lecture gets flashcards from the transcript.
+    const yt = build({ url: 'https://www.youtube.com/watch?v=abc123', title: 'Lecture' }, { max: 6 }).find((a) => a.id === 'lecture-flashcards');
+    assert.equal(yt?.runOptions?.tool, 'read_youtube_transcript', `${label}: lecture flashcards must use the transcript`);
+    // Negatives: Wikipedia non-article namespaces and lookalike hosts.
+    assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Main_Page', title: 'Wikipedia' }).some((a) => a.id === 'explain-concept'), false, `${label}: Wikipedia main page got lesson actions`);
+    assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Help:Contents', title: 'Help' }).some((a) => a.id === 'explain-concept'), false, `${label}: Wikipedia help page got lesson actions`);
+    assert.equal(build({ url: 'https://wikipedia.org.evil.test/wiki/Photosynthesis' }).some((a) => a.id === 'explain-concept'), false, `${label}: lookalike wiki host got lesson actions`);
+    assert.equal(build({ url: 'https://khanacademy.org.evil.test/math/algebra' }).some((a) => a.id === 'explain-concept'), false, `${label}: lookalike Khan host got lesson actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx(lessonPages[0]), buildRecommendedActionsCh(lessonPages[0]));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };
