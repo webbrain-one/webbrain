@@ -185,6 +185,41 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
   const imageCount = message => (Array.isArray(message.content) ? message.content.filter(block => block.type === 'image_url').length : 0);
   const textOf = message => (Array.isArray(message.content) ? message.content.filter(block => block.type === 'text').map(block => block.text).join('\n') : String(message.content || ''));
 
+  test(build + ': comparison frames skip training scans but retain redaction, retries and stability checks', async () => {
+    const { agent, scene } = runAgent(() => assert.fail('No model request is needed'));
+    const tab = nextTab++, inspections = [];
+    await agent._claimRunEntry(tab, 'interactive');
+    try {
+      agent._runModeOverrides.set(tab, 'act');
+      agent.visualHelpEnabled = true;
+      agent.screenshotRedaction = true;
+      let redactions = 0, retries = 0;
+      const capture = agent._visionPlatformCapture;
+      agent._visionPlatformCapture = (id, options) => {
+        inspections.push(!!options.withScan);
+        return capture(id, options);
+      };
+      agent._redactScreenshotDataUrl = async (_id, url, { outcome }) => {
+        outcome.status = ++redactions === 2 ? 'scan_unavailable' : 'no_regions';
+        return url;
+      };
+      agent._visionTabLoading = async () => true;
+      agent._visionAwaitRedactionScan = async () => { retries++; };
+      await agent._visionEnsureKeyframe(tab, [], () => {});
+      assert.equal(await agent._visionScreenUnchanged(tab), true);
+      assert.equal(retries, 1);
+      scene.rects.push({ x: 80, y: 80, w: 64, h: 64, color: [0, 0, 0] });
+      const block = await agent._visionStabilityBlock(tab, { x: 100, y: 100 });
+      assert.equal(block?.visionScreenChanged, true);
+      const zoom = await agent._executeVisionTool(tab, 'zoom', { x: 80, y: 80, width: 160, height: 160 },
+        { _vision: { needsStabilityCheck: true } });
+      assert.equal(zoom.success, true);
+      // Keyframe, page comparison + retry, stability, zoom baseline and crop.
+      assert.deepEqual(inspections, [true, false, false, false, false, false]);
+      assert.equal(redactions, inspections.length);
+    } finally { agent._releaseRunEntry(tab); }
+  });
+
   for (const kind of ['keyframe', 'patch', 'zoom']) {
     test(`${build}: a ${kind} still encoding when the screen is retired cannot publish old pixels`, async () => {
       const { agent, scene } = runAgent(() => assert.fail('No model request is needed'));
@@ -400,7 +435,25 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       const { agent, scene } = ctx;
       Object.assign(agent, { visualTrainingEnabled: true, visualTrainingManaged: false, visualHelpEnabled: true });
       const originalCapture = agent._visionPlatformCapture;
-      agent._visionPlatformCapture = (id, options) => options.withScan(() => originalCapture(id, options));
+      // Let each held post-scan finish only after rasterization. Both checks
+      // must still complete before the final observation can be paired.
+      let rasterGate, heldCaptures = 0;
+      agent._visionPlatformCapture = (id, options) => {
+        if (!options.withScan) return originalCapture(id, options);
+        return options.withScan(() => {
+          if (options.hold) {
+            heldCaptures++;
+            rasterGate = Promise.withResolvers();
+          }
+          return originalCapture(id, options);
+        });
+      };
+      const rasterize = agent._visionRasterize;
+      agent._visionRasterize = async (...args) => {
+        const raster = await rasterize(...args);
+        rasterGate?.resolve();
+        return raster;
+      };
       const originalDispatch = agent._executeToolWithLifecycle;
       agent._executeToolWithLifecycle = async function (id, name, args, update, context) {
         const result = await originalDispatch.call(this, id, name, args, update, context);
@@ -408,7 +461,10 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
         return { ...result, method: build === 'chrome' ? 'cdp-vision-pointer' : 'synthetic-vision-pointer',
           x: args.x, y: args.y, image: context._vision.imageId, control: { role: 'button', name: 'Local only' } };
       };
-      t.mock.method(api.tabs, 'get', async id => ({ id, url: PAGE, status: 'complete', incognito: false }));
+      t.mock.method(api.tabs, 'get', async id => {
+        if (rasterGate) await rasterGate.promise;
+        return { id, url: PAGE, status: 'complete', incognito: false, active: true };
+      });
       t.mock.method(area, 'get', async () => ({ webbrainDeviceGuid: deviceGuid, visualTrainingEnabled: true, helpImproveWebBrain: true }));
       t.mock.method(api.scripting, 'executeScript', async ({ func }) => [{ result: func?.name === 'scanVisualViewport' ? {
         width: scene.cssWidth, height: scene.cssHeight, left: 0, top: 0, url: PAGE, documentStart: 1234,
@@ -430,6 +486,7 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       };
       await runLoop(agent, tab, streaming, 'Open the menu.');
       await new Promise(resolve => setImmediate(resolve));
+      assert.ok(heldCaptures >= 2);
       assert.equal(uploads.length, 1, JSON.stringify(ctx.dispatched));
       assert.equal(uploads[0].action.intent, 'open');
       assert.equal(uploads[0].action.outcome, 'unknown');
