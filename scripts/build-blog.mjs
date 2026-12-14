@@ -27,6 +27,7 @@
  * author: Emre Sokullu
  * authorUrl: https://emresokullu.com
  * html: true
+ * intro: Optional Markdown between the lede and the tags.
  * ---
  *
  * The first Markdown paragraph becomes the article lede unless front matter
@@ -715,6 +716,7 @@ async function buildPost(filePath, args) {
     author,
     authorUrl,
     ledeHtml,
+    introHtml: typeof meta.intro === 'string' ? renderMarkdown(meta.intro, { allowHtml }) : '',
     bodyHtml,
     urlPath: `/blog/${slug}`,
     titleTag: String(meta.titleTag || meta.title_tag || `${title} - WebBrain Blog`),
@@ -1816,6 +1818,28 @@ function postCardHtml(post) {
     </article>`;
 }
 
+function introVideoStyle() {
+  return `<style>
+    article .lede { margin-bottom: 22px; }
+    .intro-video { margin: 0 0 30px; container-type: inline-size; }
+    .intro-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* Reserve space below the 4:3 recording so controls don't cover captions. */
+      height: calc(75cqw + 62px);
+      object-fit: contain;
+      object-position: center top;
+      background: #0e1826;
+      border-radius: var(--radius);
+      box-shadow: 0 0 0 1px var(--tint-medium);
+    }
+    .intro-video video:fullscreen { height: 100%; object-position: center; }
+    .intro-video figcaption { font-size: 14px; line-height: 1.6; color: var(--text-dim); margin: 10px 0 0; }
+    .intro-video figcaption a { text-underline-offset: 3px; text-decoration: underline; }
+  </style>`;
+}
+
 function renderPostPage(post, args) {
   const canonical = `${args.site}${post.urlPath}`;
   const socialImageUrl = `${args.site}${SOCIAL_IMAGE_PATH}`;
@@ -1857,6 +1881,7 @@ ${sharedHead({
     twitterTitle: post.twitterTitle,
     twitterDescription: post.twitterDescription,
     keywords: post.keywords,
+    extraHead: post.introHtml.includes('class="intro-video"') ? introVideoStyle() : '',
     jsonLd,
   }, args.site)}
 <body>
@@ -1867,7 +1892,7 @@ ${sharedHead({
     <div class="meta">${escHtml(post.displayDate)} &middot; ${escHtml(post.readTime)} &middot; <a href="/blog">&larr; All posts</a></div>
     <h1>${escHtml(post.title)}</h1>
     ${post.ledeHtml ? `<p class="lede">${post.ledeHtml}</p>` : ''}
-${tagPillsHtml(post, 'post-tags post-tags--page')}
+${post.introHtml ? post.introHtml + '\n' : ''}${tagPillsHtml(post, 'post-tags post-tags--page')}
 ${post.bodyHtml}
 
     <div class="author-box">
