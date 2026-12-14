@@ -6,6 +6,12 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [51.0.0] - 2026-12-14
+
+### Changed
+- First-run onboarding uses the browser interface language when supported. An existing language choice takes precedence.
+- Optional visual capture runs separately from DOM actions. Verified frames can be reused for eligible interactions.
+
 ### Added
 - Suggested actions now cover a **programmers** vertical: on package pages (npm, PyPI, crates.io, docs.rs, pkg.go.dev, RubyGems, Packagist) the panel offers **Summarize this library**, **Check versions & vulnerabilities** (latest version plus security advisories from the free GitHub Advisory Database, via a GET so it works in read-only Ask mode), and **Find usage examples**; a Stack Overflow / Stack Exchange question gets **Explain this Q&A** with the top-voted answer from the Stack Exchange API; a GitHub issue gets **Summarize this issue & repro** and a GitHub Actions run gets **Explain this failed build**; and any page whose text looks like a stack trace gets **Explain this error**. All are read-only Ask actions that name the exact free JSON endpoint, so a local model can run them, and they never install, run, comment, or re-run anything. Issue #335. Chrome and Firefox.
 - Suggested actions now cover a **students** vertical: on learning platforms (Khan Academy, Coursera, edX, MIT OpenCourseWare, Brilliant, Udacity) and Wikipedia articles the panel offers **Explain this simply** (plain language, an analogy, prerequisite terms, key takeaways), **Make flashcards** (10-15 Q&A pairs, basics to harder), and **Quiz me** (questions plus a separate answer key); on learning-management systems (Google Classroom, Canvas/Instructure, Schoology, D2L/Brightspace, Blackboard) it offers **Summarize due work & grades** and **Build a study plan** from the visible deadlines; and on a lecture video it adds **Flashcards from this lecture** using the transcript. All are read-only Ask actions that never submit, click, or change a page. Issue #335. Chrome and Firefox.
