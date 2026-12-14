@@ -513,6 +513,21 @@ function buildFaqLanguageRoutes() {
   ));
 }
 
+// The Desktop page's top language picker: options + a JS route map. Without
+// scripting the footer's <a href> language list (already rendered by the shared
+// footer) is revealed instead, so the picker is progressive enhancement.
+function buildDesktopLanguageOptions(activeLocale) {
+  return LOCALES.map((locale) => (
+    `<option value="${locale.code}"${locale.code === activeLocale.code ? ' selected' : ''}>${escHtml(locale.label)}</option>`
+  )).join('');
+}
+
+function buildDesktopLanguageRoutes() {
+  return serializeScriptJson(Object.fromEntries(
+    LOCALES.map((locale) => [locale.code, desktopPathFor(locale)]),
+  ));
+}
+
 function validateFaqLocale(dict, localeCode) {
   const missing = FAQ_PAGE_KEYS.filter((key) => !String(dict[key] || '').trim());
   if (missing.length) {
@@ -753,6 +768,8 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{faq_hreflang_links\}\}/g, buildFaqHreflangBlock())
     .replace(/\{\{faq_language_options\}\}/g, buildFaqLanguageOptions(locale))
     .replace(/\{\{faq_language_routes\}\}/g, () => buildFaqLanguageRoutes())
+    .replace(/\{\{desktop_language_options\}\}/g, buildDesktopLanguageOptions(locale))
+    .replace(/\{\{desktop_language_routes\}\}/g, () => buildDesktopLanguageRoutes())
     .replace(/\{\{faq_sidebar_links\}\}/g, buildFaqSidebarLinks(dict))
     .replace(/\{\{faq_sections\}\}/g, buildFaqSections(dict))
     .replace(/\{\{faq_jsonld\}\}/g, () => buildFaqJsonLd(dict, locale.bcp47))

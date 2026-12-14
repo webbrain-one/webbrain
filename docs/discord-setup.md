@@ -112,7 +112,7 @@ it before posting. Reuse the same text as a pinned message in `#rules`.
    Never discuss active vulnerabilities in public channels.
 5. Respect maintainer and moderator direction in this server.
 6. The project Code of Conduct applies here in full:
-   https://github.com/webbrain-one/webbrain/blob/main/CODE_OF_CONDUCT.md
+   https://github.com/webbrain-one/webbrain/blob/main/docs/CODE_OF_CONDUCT.md
 ```
 
 ---

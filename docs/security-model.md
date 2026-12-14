@@ -2,7 +2,7 @@
 
 This document describes the security architecture of WebBrain — what the extension can do, what it trusts, how it handles credentials, and how it defends against prompt injection.
 
-For vulnerability disclosure, see [SECURITY.md](../SECURITY.md).
+For vulnerability disclosure, see [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -729,4 +729,4 @@ identically in `src/firefox/src/trace/recorder.js`) — is the same.
 
 ## Reporting Issues
 
-See [SECURITY.md](../SECURITY.md) for the disclosure contact and policy.
+See [SECURITY.md](SECURITY.md) for the disclosure contact and policy.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo-mark.png" alt="WebBrain のロゴ" width="92">
+  <img src="../../assets/logo-mark.png" alt="WebBrain のロゴ" width="92">
 </p>
 
 <h1 align="center">WebBrain</h1>
@@ -15,19 +15,19 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> ·
+  <a href="../../README.md">English</a> ·
   <a href="README.hi.md">हिन्दी</a> ·
   <a href="README.zh-CN.md">中文</a> ·
   <a href="README.fr.md">Français</a> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.tr.md">Türkçe</a> ·
-  <a href="docs/">ドキュメント</a> ·
+  <a href="../">ドキュメント</a> ·
   <a href="https://webbrain.one">Web サイト</a> ·
   <a href="https://discord.gg/cgC325ssfw">Discord</a> ·
-  <a href="LICENSE">GPL-3.0-or-later</a>
+  <a href="../../LICENSE">GPL-3.0-or-later</a>
 </p>
 
-![WebBrain がページを読み、フォームに入力し、ファイルを取得している様子](assets/webbrain-demo.gif)
+![WebBrain がページを読み、フォームに入力し、ファイルを取得している様子](../../assets/webbrain-demo.gif)
 
 WebBrain は、タブの横のサイドパネルに AI エージェントを置く Web ブラウザの拡張機能です。
 今開いているページについて質問したり、タスクを任せてクリック、入力、ナビゲーションを
@@ -103,20 +103,20 @@ LM Studio（`:1234/v1`）、Osaurus（`:1337/v1`）、Jan（`:1337/v1`）、Loca
 **WebBrain Companion** のプロバイダーカードを選び、**モデルを読み込み** をクリックして、
 モデルを選択し、接続をテストします。ローカルのエンドポイントのデフォルトは
 `http://127.0.0.1:8327/v1` で、このコンピューター上では API キーは不要です。
-[Companion のセットアップ](docs/providers-and-models.md#webbrain-companion)をご覧ください。
+[Companion のセットアップ](../providers-and-models.md#webbrain-companion)をご覧ください。
 汎用の **Local OpenAI-compatible Proxy** のカードも、ほかの
 OpenAI 互換のゲートウェイ向けに引き続き利用できます。
 **Unsloth Studio (Local)** は、ユーザーが設定した Studio の
 ポートと `sk-unsloth-` の API キーで、同じ OpenAI 互換の経路を使います。
-[Unsloth Studio のセットアップ](docs/providers-and-models.md#unsloth-studio)をご覧ください。
+[Unsloth Studio のセットアップ](../providers-and-models.md#unsloth-studio)をご覧ください。
 **Osaurus (Local)** は、モデルの検出、ストリーミング、ツールの呼び出しに対応して、Mac の Osaurus サーバーに接続します。
-[Osaurus のセットアップ](docs/providers-and-models.md#osaurus)をご覧ください。
+[Osaurus のセットアップ](../providers-and-models.md#osaurus)をご覧ください。
 読み込むコンテキストウィンドウのサイズは、選択したティアのシステムプロンプトとツールの
 スキーマ、ページ/履歴、要求する出力に合わせて決めてください。**16k は設定上のフォールバックであり、
 保証された最小値ではありません。Compact が 8k に収まることも保証されていません。**
 Mid と Full は、履歴がたまる前でも 16k を超えることがあり、コンパクションでは
 固定の指示やスキーマを縮められません。サイズの見積もりはモデルの
-正確なトークナイザーによるものではありません。[コンテキストのガイダンス](docs/providers-and-models.md#local-providers)をご覧ください。
+正確なトークナイザーによるものではありません。[コンテキストのガイダンス](../providers-and-models.md#local-providers)をご覧ください。
 WebBrain は、llama.cpp、Ollama、LM Studio の実際のウィンドウを自動で検出し、
 会話がいっぱいになるにつれて自動でコンパクションします。Ollama、
 llama.cpp、LM Studio、LocalAI では、スクリーンショットを追加する前に、サーバーのネイティブのメタデータも読み取ります。
@@ -124,7 +124,7 @@ llama.cpp、LM Studio、LocalAI では、スクリーンショットを追加す
 モデル（任意）の欄が空の場合は、ユーザーのターンごとに読み込まれたモデルの能力を
 再確認するため、サーバー側でのホットスワップが反映されます。また、
 プレビュー版の `ollama launch webbrain --model <model>` の引き継ぎもあります。詳細：
-[プロバイダーとモデル](docs/providers-and-models.md#local-providers)。
+[プロバイダーとモデル](../providers-and-models.md#local-providers)。
 
 **クラウド API** — OpenAI、Anthropic Claude、Google Gemini、Azure OpenAI、AWS
 Bedrock、Mistral、DeepSeek、xAI Grok、MiniMax、Kimi、Qwen、z.ai GLM、Groq、
@@ -132,7 +132,7 @@ Together、Cloudflare、Nvidia NIM、Hugging Face、Fireworks、OpenRouter な�
 設定 → モデル → LLM には、**Chromium では 119 の組み込みのプロバイダーカード**（Firefox では 118）があり、
 テスト済みの LFM2.5 2.6B のプリセットを備えたエンドポイント不要のローカルの WebGPU の選択肢と、
 実験的なカスタムの Hugging Face ONNX リポジトリの選択肢も含まれています。
-[カタログの全体](docs/providers-and-models.md#extended-provider-catalog)をご覧ください。
+[カタログの全体](../providers-and-models.md#extended-provider-catalog)をご覧ください。
 
 ローカルのプロバイダーや、自分で用意したプロバイダーでは、プロバイダーごとの **研究のためにクエリを共有**
 のスイッチは、引き続きデフォルトでオフです。有効にすると、既存のスクラブ済みのプロンプト/レスポンスの共有に加えて、
@@ -153,7 +153,7 @@ Together、Cloudflare、Nvidia NIM、Hugging Face、Fireworks、OpenRouter な�
 - **ビジョンモード**（別名「Tesla」モード） — カメラだけで走る Tesla のように、視覚だけを使います：画像を
   受け付けるモデルでは、Act の実行でページをスクリーンショットとして見て、座標でクリック、入力、スクロールします。各操作のあとには、
   画面の変化した部分だけが送信され、Retina ディスプレイやブラウザの
-  ズームにも対応しています（[詳細](docs/vision-mode.md)）
+  ズームにも対応しています（[詳細](../vision-mode.md)）
 - **Act の前に計画** — Act と Dev では、構造化された計画を生成して承認のために表示し、
   ツールを実行する前に、承認された計画をスクラッチパッドに固定できます
 - **複数ステップのエージェント** — 自律的なツール使用のループで、最大 195 ステップまで設定できます
@@ -168,7 +168,7 @@ Together、Cloudflare、Nvidia NIM、Hugging Face、Fireworks、OpenRouter な�
 - **タブごとの会話** — 各タブが独自の履歴を持ちます。明示した好みのための、オプションのローカルの
   ユーザーメモリーもあります
 - **オプションのデバイス間の呼び出し** — OAuth で MemCode に接続して読み取り専用で
-  参照できます。デフォルトはローカルのメモリーのままです（[セットアップとプライバシー](docs/memcode-recall.md)）
+  参照できます。デフォルトはローカルのメモリーのままです（[セットアップとプライバシー](../memcode-recall.md)）
 - **読むことを優先したサイドパネル** — ストリーミングされる Ask の返答、回答が長くなっても
   質問が見える位置に留まるフローティングのコントロール、コピーボタン、ページの検査の
   バナー、実行の途中でも効く停止ボタン
@@ -183,7 +183,7 @@ WebBrain は **ティア** と **モード** を分けています。ティア�
 （`ask`、`act`、`dev`）は、ユーザーが何を許可しているかを制御します。
 
 ティアごとのツールの完全な対応表、WebMCP についての注記、Dev モードの診断については、
-[エージェントのツール](docs/agent-tools.md)をご覧ください。
+[エージェントのツール](../agent-tools.md)をご覧ください。
 
 ## スラッシュコマンド
 
@@ -209,7 +209,7 @@ WebBrain は **ティア** と **モード** を分けています。ティア�
 同じ安定したイベントのキーに対する繰り返しの通知を抑えます。
 
 `/dangerously-skip-permissions` や実行の記録用のサフィックスを含む完全なリファレンス：
-[スラッシュコマンド](docs/slash-commands.md)。
+[スラッシュコマンド](../slash-commands.md)。
 
 ## キーボードショートカット
 
@@ -228,29 +228,29 @@ Chrome のサイドパネルのショートカットは、WebBrain のサイド�
 
 |                                                                                                                          |                                                          |
 | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| [アーキテクチャ](docs/architecture.md)                                                                                     | システムの概要、ターンの流れ、サブシステム                   |
-| [エージェントのツール](docs/agent-tools.md)                                                                                       | ティア、モード、ツールの完全な対応表                   |
-| [スラッシュコマンド](docs/slash-commands.md)                                                                                 | すべてのコマンドとフラグ                                   |
-| [プロバイダーとモデル](docs/providers-and-models.md)                                                                     | すべてのプロバイダーカード、ローカルのセットアップ、ティア                   |
-| [Skills](docs/skills.md)                                                                                                 | 同梱のスキル、インポート、スキルのツール                   |
-| [セキュリティモデル](docs/security-model.md)                                                                                 | 権限、認証情報、信頼の境界               |
-| [Cloud Bridge の承認](docs/cloud-bridge-browser-approval.md)                                                           | バックエンドのための、オプトインのブラウザの登録と承認    |
-| [プロンプトインジェクションへの防御](docs/prompt-injection-defense.md)                                                             | 防御のレイヤーと既知の欠落                            |
-| [プライバシーとデータの流れ](docs/privacy-and-data-flow.md)                                                                   | 何がブラウザの外に出て、何が出ないか                |
-| [アクセシビリティツリーと参照](docs/accessibility-tree-and-refs.md)                                                       | ページをどう読み取り、どう対象を指定するか                          |
-| [サイトアダプター](docs/site-adapters.md)                                                                                   | サイトごとのガイダンスと、バージョン管理されたワークフローの契約       |
-| [エクスポートとワークフローの形式](docs/export-and-workflow-formats.md)                                                       | `webbrain-config/1`、`webbrain-workflow/1`               |
-| [ツールの追加](docs/adding-a-tool.md) · [ローカライズ](docs/localization.md) · [テストシナリオ](docs/test-scenarios.md) | コントリビューター向けのガイド                                       |
-| [コミュニティ](docs/community.md)                                                                                           | Discord サーバーのガイド：チャンネル、ロール、ルール、エスカレーション |
+| [アーキテクチャ](../architecture.md)                                                                                     | システムの概要、ターンの流れ、サブシステム                   |
+| [エージェントのツール](../agent-tools.md)                                                                                       | ティア、モード、ツールの完全な対応表                   |
+| [スラッシュコマンド](../slash-commands.md)                                                                                 | すべてのコマンドとフラグ                                   |
+| [プロバイダーとモデル](../providers-and-models.md)                                                                     | すべてのプロバイダーカード、ローカルのセットアップ、ティア                   |
+| [Skills](../skills.md)                                                                                                 | 同梱のスキル、インポート、スキルのツール                   |
+| [セキュリティモデル](../security-model.md)                                                                                 | 権限、認証情報、信頼の境界               |
+| [Cloud Bridge の承認](../cloud-bridge-browser-approval.md)                                                           | バックエンドのための、オプトインのブラウザの登録と承認    |
+| [プロンプトインジェクションへの防御](../prompt-injection-defense.md)                                                             | 防御のレイヤーと既知の欠落                            |
+| [プライバシーとデータの流れ](../privacy-and-data-flow.md)                                                                   | 何がブラウザの外に出て、何が出ないか                |
+| [アクセシビリティツリーと参照](../accessibility-tree-and-refs.md)                                                       | ページをどう読み取り、どう対象を指定するか                          |
+| [サイトアダプター](../site-adapters.md)                                                                                   | サイトごとのガイダンスと、バージョン管理されたワークフローの契約       |
+| [エクスポートとワークフローの形式](../export-and-workflow-formats.md)                                                       | `webbrain-config/1`、`webbrain-workflow/1`               |
+| [ツールの追加](../adding-a-tool.md) · [ローカライズ](../localization.md) · [テストシナリオ](../test-scenarios.md) | コントリビューター向けのガイド                                       |
+| [コミュニティ](../community.md)                                                                                           | Discord サーバーのガイド：チャンネル、ロール、ルール、エスカレーション |
 
-[中文](docs/zh-CN/) と [Français](docs/fr/) でもご覧いただけます。
+[中文](../zh-CN/) と [Français](../fr/) でもご覧いただけます。
 
 ## コミュニティ
 
 ヘルプ、ローカルとクラウドのモデルのセットアップ、サイトアダプター、作品の紹介、コントリビューター間の調整など、
 WebBrain に関するあらゆることを、[WebBrain の Discord](https://discord.gg/cgC325ssfw) で話し合いましょう。
-サーバーの構成については[コミュニティ](docs/community.md)を、
-チャンネル、ロール、ウェルカム画面の設定については [discord-setup](docs/discord-setup.md) を
+サーバーの構成については[コミュニティ](../community.md)を、
+チャンネル、ロール、ウェルカム画面の設定については [discord-setup](../discord-setup.md) を
 ご覧ください。バグの報告と機能のリクエストは、Discord ではなく
 [GitHub の Issue](https://github.com/webbrain-one/webbrain/issues) にお願いします。
 
@@ -267,7 +267,7 @@ test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
 
 エージェントのコードは、ほぼすべてが 2 つのビルドで共有されています。どこで違いがあるかについては、
-[アーキテクチャ](docs/architecture.md#chrome-vs-firefox-key-differences)を
+[アーキテクチャ](../architecture.md#chrome-vs-firefox-key-differences)を
 ご覧ください。
 
 ## 既知の問題
@@ -285,15 +285,15 @@ Chrome のピクセル単位で正確なキャプチャや、ページ全体の 
 
 ## コントリビュート
 
-[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。ツールを追加するには、
-[ツールの追加](docs/adding-a-tool.md)のチェックリストに従ってください。プロバイダーを追加するには、
+[CONTRIBUTING.md](../CONTRIBUTING.md) をご覧ください。ツールを追加するには、
+[ツールの追加](../adding-a-tool.md)のチェックリストに従ってください。プロバイダーを追加するには、
 `BaseLLMProvider` を継承し、`chat()`（必要に応じて `chatStream()` も）を実装して、
 `providers/manager.js` に登録します。その際、両方の変更を
 `src/chrome/` と `src/firefox/` に反映してください。すべてのプロバイダーは
 `{ content, toolCalls, usage }` に正規化されます。詳細は
-[プロバイダーとモデル](docs/providers-and-models.md#adding-a-provider)をご覧ください。
+[プロバイダーとモデル](../providers-and-models.md#adding-a-provider)をご覧ください。
 
-最近の変更は [CHANGELOG.md](CHANGELOG.md) にあります。
+最近の変更は [CHANGELOG.md](../../CHANGELOG.md) にあります。
 
 ## MCP サーバー
 
@@ -326,14 +326,14 @@ Chromium 系のブラウザでは、ブリッジは拡張機能のオフスク�
 Firefox では、バックグラウンドページでホストされ、同じ
 **設定 → ブリッジ** タブで設定します（実際の Firefox のインストールで MCP サーバーとの組み合わせはまだ
 検証していません）。コマンドを送る前に各ブラウザを承認する必要があるバックエンドでは、
-[Cloud Bridge のブラウザの承認](docs/cloud-bridge-browser-approval.md)で説明している
+[Cloud Bridge のブラウザの承認](../cloud-bridge-browser-approval.md)で説明している
 オプトインのトークンのハンドシェイクを使えます。
 
 設定に **接続エラー: WebSocket error** と表示される場合は、通常、設定した URL で
 何も待ち受けていません。MCP サーバーを起動し、URL が
 ポート `17374` を使っていることを確認して、そのプロセスを実行したままにしてください。
 待ち受けの確認方法とほかのブリッジのポートについては、
-[`mcp-server` のトラブルシューティングガイド](mcp-server/README.md#troubleshooting)をご覧ください。
+[`mcp-server` のトラブルシューティングガイド](../../mcp-server/README.md#troubleshooting)をご覧ください。
 
 ```
 webbrain_run(task: "open the Stripe dashboard and list last week's failed
@@ -349,11 +349,11 @@ JSON Schema とともに `webbrain_extract` を使ってください。サーバ
 ブラウザ内の承認のプロンプトで制御されます。サーバーが公開しているのはタスクの委任であり、
 約 50 の低レベルのブラウザのプリミティブではありません：WebBrain の権限のゲートは
 エージェントのループの中にあるため、ソケット経由でプリミティブ単位にアクセスできるようにすると、
-ゲートの下を通ってそれを迂回してしまうからです。詳細は [`mcp-server/`](mcp-server/) をご覧ください。
+ゲートの下を通ってそれを迂回してしまうからです。詳細は [`mcp-server/`](../../mcp-server/) をご覧ください。
 
 クライアントの完全なセットアップ、ツールの引数、実行のライフサイクル、構造化された出力の
 例、安全の境界、トラブルシューティングのガイドは、
-[`web/docs/mcp/`](web/docs/mcp/) にあります。
+[`web/docs/mcp/`](../../web/docs/mcp/) にあります。
 
 > 拡張機能が一度に保持するブリッジのソケットは **1 つ** だけです：WebBrain Cloud（17373）、
 > MCP サーバー（17374）、または LM Studio のプラグイン（17375）。切り替えるには、
@@ -375,7 +375,7 @@ Cookie もセッションも JavaScript もありません。Chromium 系のブ�
 拡張機能が接続されていない場合は、対処方法を示すメッセージとともに機能を縮退させ、HTTP の
 ツールは Firefox でも引き続き動作します。
 
-ソース：[`lmstudio-plugin/`](lmstudio-plugin/)。
+ソース：[`lmstudio-plugin/`](../../lmstudio-plugin/)。
 
 
 ## コントリビューター
@@ -399,7 +399,7 @@ Cookie もセッションも JavaScript もありません。Chromium 系のブ�
 ## ライセンス
 
 WebBrain は
-[GPL-3.0-or-later](LICENSE) のもとでライセンスされています。配布されているブラウザの拡張機能が、
+[GPL-3.0-or-later](../../LICENSE) のもとでライセンスされています。配布されているブラウザの拡張機能が、
 GPL ライセンスの Xapian/libzim の WebAssembly ランタイムを同梱し、統合しているためです。
 
 [Emre Sokullu](https://emresokullu.com) と[オープンソースのコントリビューター](https://github.com/webbrain-one/webbrain/graphs/contributors)が ❤️ を込めて作りました。

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo-mark.png" alt="Logo WebBrain" width="92">
+  <img src="../../assets/logo-mark.png" alt="Logo WebBrain" width="92">
 </p>
 
 <h1 align="center">WebBrain</h1>
@@ -15,18 +15,18 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> ·
+  <a href="../../README.md">English</a> ·
   <a href="README.hi.md">हिन्दी</a> ·
   <a href="README.zh-CN.md">中文</a> ·
   <a href="README.fr.md">Français</a> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.tr.md">Türkçe</a> ·
-  <a href="docs/fr/">Documentation</a> ·
+  <a href="../fr/">Documentation</a> ·
   <a href="https://webbrain.one">Site web</a> ·
-  <a href="LICENSE">GPL-3.0-or-later</a>
+  <a href="../../LICENSE">GPL-3.0-or-later</a>
 </p>
 
-![WebBrain lit une page, remplit un formulaire et télécharge un fichier](assets/webbrain-demo.gif)
+![WebBrain lit une page, remplit un formulaire et télécharge un fichier](../../assets/webbrain-demo.gif)
 
 WebBrain est une extension de navigateur qui place un agent IA dans un panneau
 latéral, à côté de vos onglets. Posez-lui des questions sur la page où vous
@@ -86,7 +86,7 @@ macOS ou Linux](https://github.com/webbrain-one/webbrain/releases/tag/systray-v0
 puis sélectionnez la carte **WebBrain Companion** dans Paramètres → Modèles → LLM. L'adresse
 locale par défaut est `http://127.0.0.1:8327/v1` ; aucune clé API n'est requise
 pour l'extension sur cet ordinateur. Chargez les modèles et testez la connexion.
-Le [guide de configuration](docs/providers-and-models.md#webbrain-companion)
+Le [guide de configuration](../providers-and-models.md#webbrain-companion)
 donne plus de détails.
 
 **WebBrain Compass 1.0** est l'option par défaut : ni clé API, ni configuration
@@ -111,18 +111,18 @@ configuration par défaut, pas un minimum garanti ; Compact ne tient pas
 nécessairement dans 8k.** Mid et Full peuvent dépasser 16k avant même que
 l'historique s'accumule ; la compression ne réduit pas le prompt ni les schémas
 fixes. L'estimation ne remplace pas le tokenizer du modèle ; consultez le
-[guide de contexte](docs/providers-and-models.md#local-providers). WebBrain détecte
+[guide de contexte](../providers-and-models.md#local-providers). WebBrain détecte
 automatiquement la fenêtre réelle pour llama.cpp, Ollama et LM Studio, et
 compacte la conversation à mesure qu'elle se remplit. Il existe aussi un relais
 `ollama launch webbrain --model <model>` en préversion. Détails :
-[fournisseurs et modèles](docs/fr/providers-and-models.md#fournisseurs-locaux).
+[fournisseurs et modèles](../fr/providers-and-models.md#fournisseurs-locaux).
 
 **API cloud** — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS
 Bedrock, Mistral, DeepSeek, xAI Grok, MiniMax, Kimi, Qwen, z.ai GLM, Groq,
 Together, Cloudflare, Nvidia NIM, Hugging Face, Fireworks, OpenRouter et
 d'autres. Les Paramètres embarquent **106 cartes de fournisseurs sur Chromium**
 (105 sur Firefox), dont l'option WebGPU locale sans endpoint — voir le
-[catalogue complet](docs/fr/providers-and-models.md#catalogue-étendu-de-fournisseurs).
+[catalogue complet](../fr/providers-and-models.md#catalogue-étendu-de-fournisseurs).
 
 ## Fonctionnalités
 
@@ -163,7 +163,7 @@ frames et shadow DOM. Le mode (`ask`, `act`, `dev`) contrôle ce que
 l'utilisateur autorise.
 
 La matrice complète outil × niveau, les notes WebMCP et les diagnostics du mode
-Dev se trouvent dans [outils de l'agent](docs/fr/agent-tools.md).
+Dev se trouvent dans [outils de l'agent](../fr/agent-tools.md).
 
 ## Commandes slash
 
@@ -190,7 +190,7 @@ vérification ; `--keep` maintient la surveillance active et supprime les alerte
 répétées pour la même clé d'événement stable.
 
 Référence complète, y compris `/dangerously-skip-permissions` et les suffixes de
-capture d'exécution : [commandes slash](docs/fr/slash-commands.md).
+capture d'exécution : [commandes slash](../fr/slash-commands.md).
 
 ## Raccourcis clavier
 
@@ -210,20 +210,20 @@ WebBrain a le focus.
 
 | | |
 |---|---|
-| [Architecture](docs/fr/architecture.md) | Vue d'ensemble, flux d'un tour, sous-systèmes |
-| [Outils de l'agent](docs/fr/agent-tools.md) | Niveaux, modes et matrice complète |
-| [Commandes slash](docs/fr/slash-commands.md) | Toutes les commandes et options |
-| [Fournisseurs et modèles](docs/fr/providers-and-models.md) | 106 cartes sur Chromium, 105 sur Firefox, configuration locale, niveaux |
-| [Compétences](docs/fr/skills.md) | Compétences intégrées, import, outils de compétence |
-| [Modèle de sécurité](docs/fr/security-model.md) | Permissions, identifiants, frontières de confiance |
-| [Défense contre l'injection de prompt](docs/fr/prompt-injection-defense.md) | Couches de défense et limites connues |
-| [Confidentialité et flux de données](docs/fr/privacy-and-data-flow.md) | Ce qui quitte le navigateur, et ce qui reste |
-| [Arbre d'accessibilité et refs](docs/fr/accessibility-tree-and-refs.md) | Comment les pages sont lues et ciblées |
-| [Adaptateurs de sites](docs/fr/site-adapters.md) | Consignes par site |
-| [Export and workflow formats](docs/export-and-workflow-formats.md) | `webbrain-config/1`, `webbrain-workflow/1` (en anglais) |
-| [Ajouter un outil](docs/fr/adding-a-tool.md) · [Localisation](docs/fr/localization.md) · [Scénarios de test](docs/fr/test-scenarios.md) | Guides pour contributeurs |
+| [Architecture](../fr/architecture.md) | Vue d'ensemble, flux d'un tour, sous-systèmes |
+| [Outils de l'agent](../fr/agent-tools.md) | Niveaux, modes et matrice complète |
+| [Commandes slash](../fr/slash-commands.md) | Toutes les commandes et options |
+| [Fournisseurs et modèles](../fr/providers-and-models.md) | 106 cartes sur Chromium, 105 sur Firefox, configuration locale, niveaux |
+| [Compétences](../fr/skills.md) | Compétences intégrées, import, outils de compétence |
+| [Modèle de sécurité](../fr/security-model.md) | Permissions, identifiants, frontières de confiance |
+| [Défense contre l'injection de prompt](../fr/prompt-injection-defense.md) | Couches de défense et limites connues |
+| [Confidentialité et flux de données](../fr/privacy-and-data-flow.md) | Ce qui quitte le navigateur, et ce qui reste |
+| [Arbre d'accessibilité et refs](../fr/accessibility-tree-and-refs.md) | Comment les pages sont lues et ciblées |
+| [Adaptateurs de sites](../fr/site-adapters.md) | Consignes par site |
+| [Export and workflow formats](../export-and-workflow-formats.md) | `webbrain-config/1`, `webbrain-workflow/1` (en anglais) |
+| [Ajouter un outil](../fr/adding-a-tool.md) · [Localisation](../fr/localization.md) · [Scénarios de test](../fr/test-scenarios.md) | Guides pour contributeurs |
 
-Également disponible en [English](docs/) et [中文](docs/zh-CN/).
+Également disponible en [English](../) et [中文](../zh-CN/).
 
 ## Structure du dépôt
 
@@ -237,7 +237,7 @@ test/           Suite de tests Node, benchmarks de scénarios LLM, corpus de sé
 ```
 
 La quasi-totalité du code de l'agent est partagée entre les deux builds. Voir
-[architecture](docs/fr/architecture.md) pour les points de divergence.
+[architecture](../fr/architecture.md) pour les points de divergence.
 
 ## Problèmes connus
 
@@ -255,15 +255,15 @@ du content-script après une navigation côté client.
 
 ## Contribuer
 
-Voir [CONTRIBUTING.md](CONTRIBUTING.md). Pour ajouter un outil, suivez la
-checklist d'[ajout d'un outil](docs/fr/adding-a-tool.md). Pour ajouter un
+Voir [CONTRIBUTING.md](../CONTRIBUTING.md). Pour ajouter un outil, suivez la
+checklist d'[ajout d'un outil](../fr/adding-a-tool.md). Pour ajouter un
 fournisseur, étendez `BaseLLMProvider`, implémentez `chat()` (et éventuellement
 `chatStream()`), et enregistrez-le dans `providers/manager.js` — en répercutant
 les deux changements dans `src/chrome/` et `src/firefox/`. Tous les fournisseurs
 se normalisent vers `{ content, toolCalls, usage }` ; détails dans
-[fournisseurs et modèles](docs/fr/providers-and-models.md#ajouter-un-fournisseur).
+[fournisseurs et modèles](../fr/providers-and-models.md#ajouter-un-fournisseur).
 
-Les changements récents sont dans [CHANGELOG.md](CHANGELOG.md).
+Les changements récents sont dans [CHANGELOG.md](../../CHANGELOG.md).
 
 ## Plugin LM Studio
 
@@ -277,7 +277,7 @@ navigateur. Pur Node, sans navigateur sans interface.
 lms clone webbrain/web-tools
 ```
 
-Source : [`lmstudio-plugin/`](lmstudio-plugin/).
+Source : [`lmstudio-plugin/`](../../lmstudio-plugin/).
 
 
 ## Contributeurs
@@ -301,7 +301,7 @@ Source : [`lmstudio-plugin/`](lmstudio-plugin/).
 ## Licence
 
 WebBrain est distribué sous
-[GPL-3.0-or-later](LICENSE), car l’extension de navigateur distribuée intègre
+[GPL-3.0-or-later](../../LICENSE), car l’extension de navigateur distribuée intègre
 le runtime WebAssembly Xapian/libzim sous GPL.
 
 Créé avec ❤️ par [Emre Sokullu](https://emresokullu.com) et les [contributeurs open source](https://github.com/webbrain-one/webbrain/graphs/contributors).

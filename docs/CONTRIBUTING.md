@@ -24,7 +24,7 @@ input is `input#releases-upload`, not the generic `input[type='file']`"_.
 
 We have decent coverage for English-first global sites: GitHub, GitLab,
 Stack Overflow, Hacker News, Gmail, Google Docs/Calendar, Slack, Notion,
-Stripe, etc. (See [`src/chrome/src/agent/adapters.js`](src/chrome/src/agent/adapters.js).)
+Stripe, etc. (See [`src/chrome/src/agent/adapters.js`](../src/chrome/src/agent/adapters.js).)
 
 What we don't have, and what causes user-facing failures every day, is
 **adapters for the sites people in non-US markets actually use**. Examples
@@ -50,8 +50,8 @@ ten files.**
 
 ### How to write a site adapter
 
-Adapters live in [`src/chrome/src/agent/adapters.js`](src/chrome/src/agent/adapters.js)
-and the parallel [`src/firefox/src/agent/adapters.js`](src/firefox/src/agent/adapters.js).
+Adapters live in [`src/chrome/src/agent/adapters.js`](../src/chrome/src/agent/adapters.js)
+and the parallel [`src/firefox/src/agent/adapters.js`](../src/firefox/src/agent/adapters.js).
 The shape is:
 
 ```js
@@ -182,19 +182,19 @@ the loop ended. A screenshot or "it didn't work" message tells us nothing.
 ### Translations
 
 The plugin UI ships in 23 locales: ar, bn, de, en, es, fa, fr, he, hi, id, ja, ko, ms, nl, pl, pt, ru, th, tl, tr, uk, vi, zh
-([`src/chrome/src/ui/locales/`](src/chrome/src/ui/locales/)). Adding a new
+([`src/chrome/src/ui/locales/`](../src/chrome/src/ui/locales/)). Adding a new
 locale is mechanical — copy `en.js`, translate the values, run the build,
 mirror to firefox.
 If you do RTL, add a brief CSS audit pass for the side-panel layout — most
 flexbox in the UI works, but call out anything that breaks.
 
 The marketing site has a parallel locale system in
-[`web/build/locales/`](web/build/locales/) — `npm run build:web` after edits.
+[`web/build/locales/`](../web/build/locales/) — `npm run build:web` after edits.
 
 ### Local model recommendations
 
 We track which open-weight models work well for browser-agent tasks in
-[`web/blog/vision-model-shootout/`](web/blog/vision-model-shootout/) and in
+[`web/blog/vision-model-shootout/`](../web/blog/vision-model-shootout/) and in
 the FAQ on the main page. If you've benchmarked a model that should be on
 that list (or shouldn't, for a stated reason), open an issue with the
 benchmark setup, the trace, and the comparison data.
@@ -214,7 +214,7 @@ want a code task.
   marketing site.
 - Chrome (MV3) and Firefox (MV2) are mostly mirror codebases — when you
   change one, mirror to the other. The differences live in
-  [`src/chrome/ARCHITECTURE.md`](src/chrome/ARCHITECTURE.md).
+  [`src/chrome/ARCHITECTURE.md`](../src/chrome/ARCHITECTURE.md).
 - Comments earn their place by explaining **why**, not what. The agent's
   prompt-engineering decisions are full of "we tried X, it broke Y, we
   switched to Z" rationale — preserve that voice.
@@ -222,7 +222,7 @@ want a code task.
   JS + CSS, intentionally.
 - `node test/run.js` runs the unit tests. Don't break them.
 - **Touching the agent's tools, page reads, or message-building?** Read
-  [`docs/prompt-injection-defense.md`](docs/prompt-injection-defense.md) first.
+  [`docs/prompt-injection-defense.md`](prompt-injection-defense.md) first.
   It explains what counts as untrusted page content, the two registries that
   must stay exhaustive (`UNTRUSTED_CONTENT_TOOLS` and the capability map), and
   the rule that page-derived bytes must go through `_wrapUntrusted` — not a
@@ -246,6 +246,6 @@ Open a [GitHub Discussion](https://github.com/webbrain-one/webbrain/discussions)
 or file an issue. Don't email Emre directly with code questions; the
 conversation is more useful in public. For quick help and community discussion,
 join the [WebBrain Discord](https://discord.gg/cgC325ssfw) — see
-[`docs/community.md`](docs/community.md) for the channel layout and rules.
+[`docs/community.md`](community.md) for the channel layout and rules.
 Questions that turn into bugs or features should be moved back to a GitHub issue
 so they stay tracked.
