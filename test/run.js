@@ -26304,6 +26304,8 @@ test('finance pages get filing, financials, and market actions', () => {
     const fIds = filing.map((a) => a.id);
     for (const id of ['summarize-filing', 'extract-financials', 'compare-filings']) assert.ok(fIds.includes(id), `${label}: ${id} missing for an EDGAR filing`);
     assert.match(filing.find((a) => a.id === 'compare-filings').prompt, /data\.sec\.gov\/submissions\/CIK0000320193\.json/, `${label}: compare must use the CIK from the filing URL`);
+    assert.match(filing.find((a) => a.id === 'compare-filings').prompt, /fetch_url for HTML or read_pdf for a PDF/, `${label}: compare must read the prior document off-tab`);
+    assert.doesNotMatch(filing.find((a) => a.id === 'compare-filings').prompt, /read both with read_page/, `${label}: compare must not claim read_page reads the prior filing`);
     assert.match(filing.find((a) => a.id === 'summarize-filing').prompt, /not investment advice/i, `${label}: filing summary must disclaim advice`);
     assert.match(filing.find((a) => a.id === 'summarize-filing').runOptions?.tool || '', /read_page/, `${label}: filing summary should pre-read`);
     // A browse-edgar list page has no CIK, so no compare action.

@@ -828,7 +828,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       addUnique(actions, {
         id: 'compare-filings',
         label: 'Compare with prior filing',
-        prompt: `Compare this filing with the prior comparable period. This is a read-only Ask run: you cannot navigate or click. Call fetch_url with header {"User-Agent":"WebBrain research contact@example.com"} on https://data.sec.gov/submissions/CIK${finance.cik}.json to find the same form type for the prior period, then read both with read_page (or read_pdf for the documents). Report the year-over-year changes in the key figures and any new or dropped risk factors. This is not investment advice. Do not modify anything.`,
+        prompt: `Compare this filing with the prior comparable period. This is a read-only Ask run: you cannot navigate or click. Call fetch_url with header {"User-Agent":"WebBrain research contact@example.com"} on https://data.sec.gov/submissions/CIK${finance.cik}.json to find the accession of the same form type for the prior period and build its document URL (https://www.sec.gov/Archives/edgar/data/${finance.cik}/<accession-without-dashes>/). Read the prior document with fetch_url for HTML or read_pdf for a PDF, and use read_page for the current filing. Report the year-over-year changes in the key figures and any new or dropped risk factors. This is not investment advice. Do not modify anything.`,
         mode: 'ask',
       });
     }
