@@ -1,0 +1,165 @@
+{
+  "disclosure": "Demo ini menggunakan suara janaan AI dan beberapa tempoh menunggu telah dipendekkan.",
+  "videos": {
+    "733": {
+      "title": "Cara menyemak kod asal pakej Requests di PyPI melalui GitHub",
+      "tags": [
+        "pakej Python",
+        "Requests di PyPI",
+        "kod sumber",
+        "commit GitHub",
+        "semakan hash"
+      ],
+      "cues": [
+        "Kod mana yang digunakan dalam keluaran Requests? Minta WebBrain ringkaskan pakejnya.",
+        "Semak nama domain dahulu sebelum membenarkan akses sekali sahaja.",
+        "Ikut pautan dalam butiran keluaran untuk mencari commit di GitHub.",
+        "Sebelum memasang pakej, padankan keseluruhan hash commit dengan butiran fail di PyPI."
+      ]
+    },
+    "734": {
+      "title": "Cara membuat kad imbas fotosintesis daripada rencana Wikipedia",
+      "tags": [
+        "kad imbas",
+        "belajar fotosintesis",
+        "ulang kaji biologi",
+        "rencana Wikipedia",
+        "latihan mengingat"
+      ],
+      "cues": [
+        "Masih ingat proses fotosintesis? Minta WebBrain hasilkan kad imbas daripada Wikipedia.",
+        "Baca soalan di lajur kiri sahaja. Tutup jawapannya dahulu.",
+        "Mengapa tumbuhan kelihatan hijau? Cuba jawab sebelum melihat jawapannya.",
+        "Klorofil memantulkan cahaya hijau. Rujuk semula rencana tadi untuk membaca penerangan yang lengkap."
+      ]
+    },
+    "735": {
+      "title": "Cara menyemak alasan penghakiman dalam Brown v. Board of Education",
+      "tags": [
+        "alasan penghakiman",
+        "Brown v. Board of Education",
+        "pengasingan kaum di sekolah",
+        "ringkasan kes",
+        "Mahkamah Agung AS"
+      ],
+      "cues": [
+        "Mengapa mahkamah memutuskan demikian? Buka kes Brown melawan Board of Education.",
+        "Gunakan WebBrain untuk mengenal pasti pihak terlibat dan keputusan mahkamah.",
+        "Cari perenggan tentang pengasingan kaum di sekolah pada halaman 495.",
+        "Sebelum memetik mana-mana ayat, baca seluruh perenggan dalam teks penghakiman yang asal."
+      ]
+    },
+    "736": {
+      "title": "Cara menyemak jualan bersih Apple dalam laporan 10-K tahun 2024",
+      "tags": [
+        "jualan bersih Apple",
+        "laporan tahunan",
+        "penyata kewangan",
+        "tahun kewangan 2024",
+        "SEC EDGAR"
+      ],
+      "cues": [
+        "Berapakah jumlah jualan bersih Apple bagi tahun kewangan 2024?",
+        "Minta WebBrain ringkaskan laporan tahunan itu dan semak tahunnya.",
+        "Pada halaman 29, angka dalam jadual dinyatakan dalam jutaan dolar.",
+        "Semak jumlah jualan bersih. Nilainya lebih sedikit daripada 391 bilion dolar Amerika."
+      ]
+    },
+    "737": {
+      "title": "Cara menyemak formula molekul dan jisim molar kafein di PubChem",
+      "tags": [
+        "maklumat kafein",
+        "carian PubChem",
+        "formula molekul",
+        "jisim molar",
+        "ulang kaji kimia"
+      ],
+      "cues": [
+        "Cari kafein di PubChem. Minta WebBrain ringkaskan maklumat sebatian itu.",
+        "Benarkan carian sekali sahaja, kemudian padankan nombor rekod sebatian.",
+        "Semak formula molekul kafein dengan merujuk kepada rekod asal.",
+        "Apabila mencatat jisim molar, sertakan sekali unit ukuran dan pautan ke rekod asal."
+      ]
+    },
+    "738": {
+      "title": "Bagaimana blok mainan bercantum? Teliti paten tahun 1961",
+      "tags": [
+        "cara membaca paten",
+        "tuntutan paten",
+        "blok mainan",
+        "reka bentuk produk",
+        "Google Patents"
+      ],
+      "cues": [
+        "Bagaimana dua blok mainan ini bercantum? Buka paten tahun 1961.",
+        "WebBrain meringkaskan sebahagian daripada halaman ini sebagai panduan bacaan.",
+        "Bonjolan tersepit antara tiub dengan dinding dalam. Semak tuntutan pertama.",
+        "Baca keseluruhan paten. Ringkasan sebahagian dokumen sahaja tidak memadai untuk menentukan skop perlindungan paten."
+      ]
+    },
+    "739": {
+      "title": "Jawatan sama di dua bandar, adakah julat gaji Vercel berbeza?",
+      "tags": [
+        "iklan kerja Vercel",
+        "julat gaji",
+        "kerja hibrid",
+        "gaji di San Francisco",
+        "kerjaya di New York"
+      ],
+      "cues": [
+        "Jawatan yang sama di dua bandar. Adakah gajinya sama?",
+        "Minta WebBrain senaraikan butiran jawatan yang menawarkan aturan kerja hibrid ini.",
+        "Julat gaji yang Vercel nyatakan khusus untuk San Francisco.",
+        "Kalau memohon di New York, tanyakan julat gaji di sana kerana kadarnya mungkin berbeza."
+      ]
+    },
+    "740": {
+      "title": "Berapakah caj perkhidmatan tahunan pangsapuri ini di Rightmove?",
+      "tags": [
+        "caj perkhidmatan",
+        "iklan Rightmove",
+        "membeli pangsapuri",
+        "kos tahunan",
+        "hartanah UK"
+      ],
+      "cues": [
+        "Selain harga belian, berapakah kos tahunan untuk pangsapuri ini?",
+        "Gunakan WebBrain untuk menyemak butiran iklan hartanah di Rightmove.",
+        "Caj perkhidmatan yang tertera di situ kira-kira 3,500 paun sterling.",
+        "Semak ungkapan dalam iklan asal. Jumlah itu anggaran caj untuk tempoh setahun."
+      ]
+    },
+    "741": {
+      "title": "Bilakah kali terakhir gelang Neptun kelihatan sejelas ini?",
+      "tags": [
+        "gelang Neptun",
+        "berita astronomi",
+        "kenyataan NASA",
+        "semakan fakta",
+        "teleskop James Webb"
+      ],
+      "cues": [
+        "Bilakah kali terakhir kita melihat gelang Neptun sejelas ini?",
+        "Minta WebBrain jejaki sumber asal laporan berita ini.",
+        "Buka kenyataan media NASA dan bandingkan tarikhnya dengan tarikh laporan.",
+        "Menurut NASA, sudah lebih 30 tahun. Ini menyokong laporan akhbar yang menyebut beberapa dekad."
+      ]
+    },
+    "742": {
+      "title": "Bolehkah tempahan bilik di Booking.com dibatalkan secara percuma?",
+      "tags": [
+        "pembatalan percuma",
+        "tempahan bilik hotel",
+        "caj pembatalan",
+        "polisi hotel",
+        "Booking.com"
+      ],
+      "cues": [
+        "Bolehkah tempahan bilik hotel ini dibatalkan tanpa sebarang caj?",
+        "WebBrain menyemak tawaran. Kita belum memilih tarikh dan kadar bilik.",
+        "Masa daftar masuk tidak menunjukkan had masa untuk pembatalan.",
+        "Pilih bilik dan kadar dahulu. Semak caj serta tempoh pembatalan bagi tarikh penginapan itu."
+      ]
+    }
+  }
+}

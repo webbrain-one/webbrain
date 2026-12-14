@@ -1,0 +1,105 @@
+{
+  "disclosure": "Bu demoda yapay zekâ ile seslendirme yaptık ve bazı bekleme sürelerini kısalttık.",
+  "videos": {
+    "733": {
+      "title": "PyPI’daki Requests sürümünün kaynak kodunu GitHub’da bulalım",
+      "tags": ["Python paketleri", "PyPI", "Requests kütüphanesi", "GitHub", "paket kaynağı doğrulama"],
+      "cues": [
+        "Requests’in bu sürümünde hangi kod var? WebBrain ile paketi özetleyin.",
+        "Erişim isteğinde alan adını kontrol edin. Ardından tek seferlik izin verin.",
+        "Sürüm bilgileri sizi GitHub’daki kaynak koda kadar götürüyor.",
+        "Kurulumdan önce GitHub’daki tam commit kimliğini PyPI’daki dosya ayrıntılarında yer alan kimlikle karşılaştırın."
+      ]
+    },
+    "734": {
+      "title": "Vikipedi’den çalışma kartları hazırlayın ve fotosentez bilginizi sınayın",
+      "tags": ["çalışma kartları", "aktif hatırlama", "Vikipedi", "fotosentez", "biyoloji testi"],
+      "cues": [
+        "Fotosentezi ezberden anlatabilir misiniz? WebBrain ile Vikipedi maddesini çalışma kartlarına dönüştürün.",
+        "Tablonun sağ tarafını kapatın. Şimdilik yalnızca soldaki soruları okuyun.",
+        "Bitkiler neden yeşil görünür? Yanıta bakmadan önce biraz düşünün.",
+        "Klorofil yeşil ışığı yansıtır. Şimdi karttaki yanıtı Vikipedi maddesindeki açıklamayla karşılaştırın."
+      ]
+    },
+    "735": {
+      "title": "Brown davasında mahkeme kararının gerekçesi nasıl bulunur?",
+      "tags": ["mahkeme kararı özeti", "Brown v. Board of Education", "hukuk araştırması", "Justia", "karar gerekçesi"],
+      "cues": [
+        "Mahkeme bu kararı neden verdi? Brown davasının karar metnini açalım.",
+        "WebBrain ile davanın taraflarını ve mahkemenin neye hükmettiğini bulalım.",
+        "Okullardaki ırk ayrımını ele alan bölümü 495. sayfada bulabilirsiniz.",
+        "Alıntı yapmadan önce kararın aslına dönün ve ilgili paragrafı baştan sona okuyun."
+      ]
+    },
+    "736": {
+      "title": "Apple’ın 2024 net satışlarını 10-K raporundan nasıl doğrularsınız?",
+      "tags": ["Apple bilançosu", "10-K raporu", "net satışlar", "finansal tablo okuma", "SEC EDGAR"],
+      "cues": [
+        "Apple’ın 2024 mali yılındaki net satışları ne kadardı?",
+        "Yıllık raporu WebBrain ile özetleyin. Önce mali yılı kontrol edin.",
+        "29. sayfadaki tabloya dikkat edin. Tutarlar milyon dolar cinsinden verilmiş.",
+        "Şimdi o yılın toplamına bakın. Apple’ın net satışları 391 milyar doların biraz üzerinde."
+      ]
+    },
+    "737": {
+      "title": "PubChem’de kafeinin molekül formülünü ve ağırlığını doğrulayın",
+      "tags": ["PubChem", "kafein", "molekül formülü", "molekül ağırlığı", "kimya ders notları"],
+      "cues": [
+        "PubChem’de kafeini bulun ve WebBrain’den bu bileşiği özetlemesini isteyin.",
+        "Sorgu için tek seferlik izin verin. Ardından kayıt numaralarını karşılaştırın.",
+        "Özetteki molekül formülü PubChem’deki kafein kaydıyla eşleşiyor mu?",
+        "Molekül ağırlığını not ederken ölçü birimini ve PubChem kaydının bağlantısını da yanına ekleyin."
+      ]
+    },
+    "738": {
+      "title": "Oyuncak bloklar nasıl kenetleniyor? Patentteki ilk istemi okuyalım",
+      "tags": ["patent okuma", "patent istemleri", "Google Patents", "oyuncak tasarımı", "teknik çizim"],
+      "cues": [
+        "Bu oyuncak bloklar nasıl kenetleniyor? 1961 tarihli patenti açalım.",
+        "WebBrain bu örnekte sayfanın yalnızca bir bölümünü özetliyor.",
+        "Çıkıntılar tüple iç duvar arasına sıkışıyor. İlk istemle karşılaştıralım.",
+        "Patentin tamamını okuyun. Metnin yalnızca bir bölümünü özetleyerek patentin hukuki kapsamını belirleyemezsiniz."
+      ]
+    },
+    "739": {
+      "title": "İş ilanındaki maaş aralığı hangi şehir için geçerli?",
+      "tags": ["iş ilanı inceleme", "maaş aralığı", "hibrit çalışma", "Vercel", "Greenhouse"],
+      "cues": [
+        "Tek ilan, iki şehir. Maaş aralığı ikisi için de geçerli mi?",
+        "WebBrain’den bu hibrit pozisyonun çalışma koşullarını ve ücret bilgilerini çıkarmasını isteyin.",
+        "Vercel’in verdiği maaş aralığı yalnızca San Francisco için geçerli.",
+        "New York’a başvuracaksanız o şehirdeki maaş aralığını ayrıca sorun. Ücret değişebilir."
+      ]
+    },
+    "740": {
+      "title": "Rightmove’daki satılık daire ilanında yıllık aidatı nasıl bulursunuz?",
+      "tags": ["Rightmove", "İngiltere’de ev almak", "yıllık aidat", "emlak ilanı", "service charge"],
+      "cues": [
+        "Satış fiyatını biliyoruz. Peki bu dairenin yıllık aidatı ne kadar?",
+        "Rightmove’daki ilanı WebBrain ile özetleyip diğer masraflara bakalım.",
+        "Dairenin aidatı yaklaşık üç bin beş yüz sterlin görünüyor.",
+        "İlandaki ifadeyi kontrol edin. Bu rakam bir yıllık aidat için verilmiş bir tahmin."
+      ]
+    },
+    "741": {
+      "title": "Neptün’ün halkalarıyla ilgili bir haberi NASA’dan nasıl doğrularsınız?",
+      "tags": ["kaynak doğrulama", "haber teyidi", "Neptün’ün halkaları", "James Webb", "NASA"],
+      "cues": [
+        "Neptün’ün halkalarını en son ne zaman bu kadar net görmüştük?",
+        "WebBrain’den haberdeki bu iddianın ilk kaynağını bulmasını isteyin.",
+        "NASA’nın duyurusunu açın ve yayın tarihini haberin tarihiyle karşılaştırın.",
+        "Duyuruya göre otuz yılı aşkın süre geçmiş. Bu da gazetenin “onlarca yıl” ifadesini doğruluyor."
+      ]
+    },
+    "742": {
+      "title": "Booking.com’da ücretsiz iptal koşullarını nasıl kontrol edersiniz?",
+      "tags": ["Booking.com", "ücretsiz iptal", "otel rezervasyonu", "iptal ücreti", "oda fiyatları"],
+      "cues": [
+        "Bu oda için rezervasyon yaparsam sonradan ücretsiz iptal edebilir miyim?",
+        "WebBrain otel sayfasını inceliyor. Henüz tarih ve tarife seçmedik.",
+        "Buradaki saatler otele giriş için. İptal süresi hâlâ belirsiz.",
+        "Tarihleri, odayı ve tarifeyi seçin. Ardından son iptal tarihini ve olası ücretleri kontrol edin."
+      ]
+    }
+  }
+}

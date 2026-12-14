@@ -1,0 +1,105 @@
+{
+  "disclosure": "W tym nagraniu słychać głos wygenerowany przez sztuczną inteligencję. W kilku miejscach skróciliśmy czas oczekiwania.",
+  "videos": {
+    "733": {
+      "title": "Jak znaleźć na GitHubie kod źródłowy wersji Requests z PyPI",
+      "tags": ["pakiety Pythona", "biblioteka Requests", "PyPI", "kod źródłowy", "commit na GitHubie"],
+      "cues": [
+        "Jaki kod zawiera ta wersja Requests? Poproś WebBrain o opis pakietu.",
+        "Sprawdź nazwę domeny, zanim zezwolisz na jednorazowy dostęp.",
+        "W szczegółach wydania znajdziesz odnośnik do repozytorium na GitHubie.",
+        "Przed instalacją porównaj pełny identyfikator commitu z danymi pliku w serwisie PyPI."
+      ]
+    },
+    "734": {
+      "title": "Jak zrobić fiszki z artykułu w Wikipedii i powtórzyć fotosyntezę",
+      "tags": ["tworzenie fiszek", "Wikipedia", "fotosynteza", "powtórka z biologii", "aktywne przypominanie"],
+      "cues": [
+        "Wyjaśnisz fotosyntezę z pamięci? WebBrain zamieni artykuł z Wikipedii w fiszki.",
+        "Zasłoń odpowiedzi i przeczytaj tylko pytania z lewej kolumny.",
+        "Dlaczego rośliny są zielone? Zastanów się, zanim odsłonisz odpowiedź.",
+        "Chlorofil odbija zielone światło. Teraz porównaj odpowiedź na fiszce z wyjaśnieniem w artykule."
+      ]
+    },
+    "735": {
+      "title": "Jak znaleźć uzasadnienie wyroku w sprawie Brown v. Board of Education?",
+      "tags": ["uzasadnienie wyroku", "Brown v. Board of Education", "analiza orzeczeń", "Sąd Najwyższy USA", "Justia"],
+      "cues": [
+        "Dlaczego sąd tak orzekł? Otwórzmy wyrok w sprawie Browna.",
+        "W podsumowaniu WebBrain sprawdźmy strony sporu i rozstrzygnięcie sądu.",
+        "Na stronie 495 znajdź fragment o segregacji rasowej w szkołach.",
+        "Zanim zacytujesz te słowa, wróć do oryginału wyroku i przeczytaj cały akapit."
+      ]
+    },
+    "736": {
+      "title": "Jak sprawdzić sprzedaż netto Apple w raporcie rocznym 10-K za 2024 rok",
+      "tags": ["raport roczny Apple", "sprzedaż netto", "formularz 10-K", "SEC EDGAR", "analiza finansowa"],
+      "cues": [
+        "Ile wyniosła sprzedaż netto Apple w roku obrotowym 2024?",
+        "Poproś WebBrain o streszczenie raportu rocznego i sprawdź okres sprawozdawczy.",
+        "Na stronie 29 wszystkie kwoty podano w milionach dolarów.",
+        "Spójrz na łączną wartość sprzedaży netto. To nieco ponad 391 miliardów dolarów."
+      ]
+    },
+    "737": {
+      "title": "Jak sprawdzić wzór sumaryczny i masę cząsteczkową kofeiny w PubChem",
+      "tags": ["PubChem", "kofeina", "wzór sumaryczny", "masa cząsteczkowa", "notatki z chemii"],
+      "cues": [
+        "Znajdź kofeinę w PubChem i poproś WebBrain o krótki opis związku.",
+        "Zezwól na jednorazowy dostęp i porównaj numer wpisu z oryginałem.",
+        "Czy wzór sumaryczny zgadza się z tym na stronie kofeiny?",
+        "Kiedy zapisujesz masę cząsteczkową, dodaj też jednostkę i odnośnik do wpisu w bazie."
+      ]
+    },
+    "738": {
+      "title": "Jak łączą się klocki? Czytamy pierwsze zastrzeżenie patentowe",
+      "tags": ["zastrzeżenia patentowe", "rysunek techniczny", "Google Patents", "budowa klocków", "analiza patentu"],
+      "cues": [
+        "Jak te klocki trzymają się razem? Otwórzmy patent z 1961 roku.",
+        "WebBrain streszcza tu tylko część tekstu na stronie.",
+        "Wypustki klinują się między rurką a wewnętrzną ścianką. Sprawdź pierwsze zastrzeżenie.",
+        "Przeczytaj cały patent. Samo streszczenie fragmentu nie wystarczy do ustalenia zakresu ochrony."
+      ]
+    },
+    "739": {
+      "title": "Jedna oferta pracy, dwa miasta. Gdzie obowiązują podane widełki płacowe?",
+      "tags": ["oferta pracy", "widełki wynagrodzeń", "praca hybrydowa", "Vercel", "Greenhouse"],
+      "cues": [
+        "Jedno stanowisko, dwa miasta. Czy w obu zarobisz tyle samo?",
+        "Poproś WebBrain o wyszukanie warunków płacowych i zasad pracy hybrydowej.",
+        "Widełki płacowe w ogłoszeniu firmy Vercel dotyczą tylko San Francisco.",
+        "Chcesz pracować w Nowym Jorku? Zapytaj o widełki dla tego miasta. Stawki mogą się różnić."
+      ]
+    },
+    "740": {
+      "title": "Jak znaleźć roczną opłatę za utrzymanie budynku w ofercie na Rightmove",
+      "tags": ["Rightmove", "zakup mieszkania w Anglii", "opłaty eksploatacyjne", "service charge", "koszty mieszkania"],
+      "cues": [
+        "Znamy cenę mieszkania. Ile rocznie kosztuje utrzymanie budynku?",
+        "Sprawdźmy z WebBrain, jakie opłaty wymienia ogłoszenie na Rightmove.",
+        "Opłata za utrzymanie budynku wynosi około trzech i pół tysiąca funtów.",
+        "Sprawdź dokładne brzmienie ogłoszenia. Podana kwota to szacunkowy koszt za cały rok."
+      ]
+    },
+    "741": {
+      "title": "Jak zweryfikować wiadomość o pierścieniach Neptuna w komunikacie NASA",
+      "tags": ["weryfikacja informacji", "źródło wiadomości", "pierścienie Neptuna", "teleskop Jamesa Webba", "NASA"],
+      "cues": [
+        "Kiedy ostatnio widzieliśmy pierścienie Neptuna tak wyraźnie jak teraz?",
+        "Poproś WebBrain o znalezienie źródła informacji podanej przez gazetę.",
+        "Otwórz oryginalny komunikat NASA i porównaj daty obu publikacji.",
+        "Według NASA minęło ponad trzydzieści lat. Gazeta słusznie pisze więc o kilku dekadach."
+      ]
+    },
+    "742": {
+      "title": "Jak sprawdzić warunki bezpłatnego odwołania rezerwacji na Booking.com",
+      "tags": ["bezpłatne odwołanie rezerwacji", "Booking.com", "rezerwacja hotelu", "opłata za anulowanie", "warunki rezerwacji"],
+      "cues": [
+        "Czy rezerwację tego pokoju można odwołać bez żadnych opłat?",
+        "WebBrain sprawdza ofertę hotelu. Brakuje jeszcze dat pobytu i taryfy.",
+        "Widzimy godziny zameldowania. Terminu bezpłatnego odwołania rezerwacji nadal nie znamy.",
+        "Wybierz daty, pokój i taryfę. Potem sprawdź termin odwołania rezerwacji i ewentualne opłaty."
+      ]
+    }
+  }
+}

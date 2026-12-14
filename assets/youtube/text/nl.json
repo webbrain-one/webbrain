@@ -1,0 +1,105 @@
+{
+  "disclosure": "Deze demo gebruikt een door AI gegenereerde stem. We hebben sommige wachttijden ingekort.",
+  "videos": {
+    "733": {
+      "title": "Welke code op GitHub hoort bij deze versie van Requests op PyPI?",
+      "tags": ["Python-pakketten", "PyPI", "Requests", "broncode controleren", "GitHub-commit"],
+      "cues": [
+        "Welke code zit in deze versie van Requests? Vraag WebBrain om een samenvatting.",
+        "Controleer de domeinnaam voordat je eenmalig toegang geeft.",
+        "Volg de link in de versiegegevens naar GitHub.",
+        "Vergelijk vóór installatie de volledige hash van de commit met de bestandsgegevens op PyPI."
+      ]
+    },
+    "734": {
+      "title": "Maak flitskaarten van Wikipedia en test je kennis van fotosynthese",
+      "tags": ["flitskaarten maken", "Wikipedia", "fotosynthese", "biologie leren", "actief oefenen"],
+      "cues": [
+        "Kun je fotosynthese uitleggen? Laat WebBrain flitskaarten maken van het Wikipedia-artikel.",
+        "Dek de antwoorden af en lees alleen de vragen links.",
+        "Waarom zien planten er groen uit? Bedenk eerst zelf een antwoord.",
+        "Bladgroen kaatst groen licht terug. Vergelijk het antwoord met de uitleg in het artikel."
+      ]
+    },
+    "735": {
+      "title": "De motivering van de uitspraak in Brown v. Board of Education vinden",
+      "tags": ["jurisprudentie zoeken", "rechterlijke uitspraak", "Brown v. Board of Education", "Justia", "juridisch onderzoek"],
+      "cues": [
+        "Waarom oordeelde het hof zo? Open de uitspraak in de zaak Brown.",
+        "Zoek met WebBrain de procespartijen en de uitspraak op.",
+        "Op pagina 495 staat de passage over rassenscheiding op scholen.",
+        "Lees de hele alinea in de oorspronkelijke uitspraak voordat je er een zin uit citeert."
+      ]
+    },
+    "736": {
+      "title": "Zo controleer je de netto-omzet van Apple in het jaarverslag van 2024",
+      "tags": ["jaarverslag Apple", "netto-omzet", "10-K lezen", "SEC EDGAR", "jaarcijfers controleren"],
+      "cues": [
+        "Hoeveel netto-omzet boekte Apple in het boekjaar 2024?",
+        "Laat WebBrain het jaarverslag samenvatten en controleer het boekjaar.",
+        "Op pagina 29 staan de bedragen in miljoenen dollars.",
+        "Kijk nu naar de totale netto-omzet. Dat is iets meer dan 391 miljard dollar."
+      ]
+    },
+    "737": {
+      "title": "De molecuulformule en molecuulmassa van cafeïne controleren in PubChem",
+      "tags": ["PubChem", "cafeïne", "molecuulformule", "molecuulmassa", "scheikunde leren"],
+      "cues": [
+        "Zoek cafeïne op in PubChem. Vraag WebBrain om een samenvatting.",
+        "Geef eenmalig toegang en vergelijk het nummer met dat op de pagina.",
+        "Komt de formule overeen met de oorspronkelijke vermelding van cafeïne?",
+        "Schrijf bij de molecuulmassa ook de eenheid en de link naar de bron."
+      ]
+    },
+    "738": {
+      "title": "Hoe klikken bouwsteentjes vast? Lees de eerste conclusie van het octrooi",
+      "tags": ["octrooi lezen", "octrooiconclusies", "Google Patents", "technische tekeningen", "bouwsteentjes"],
+      "cues": [
+        "Hoe blijven deze bouwsteentjes vastzitten? Open het octrooi uit 1961.",
+        "WebBrain vat hier een deel van de pagina samen.",
+        "De nopjes klemmen tussen buis en binnenwand. Controleer de eerste conclusie.",
+        "Lees het hele octrooi. Met deze samenvatting alleen kun je de beschermingsomvang niet bepalen."
+      ]
+    },
+    "739": {
+      "title": "Eén vacature in twee steden. Waar geldt het genoemde salaris?",
+      "tags": ["vacature analyseren", "salarisschaal", "hybride werken", "Vercel", "Greenhouse"],
+      "cues": [
+        "Eén baan, twee steden. Verdien je in beide steden evenveel?",
+        "Laat WebBrain de arbeidsvoorwaarden voor deze hybride functie opzoeken.",
+        "Vercel noemt hier alleen de salarissen voor San Francisco.",
+        "Solliciteer je in New York? Vraag wat je daar kunt verdienen. Het salaris kan verschillen."
+      ]
+    },
+    "740": {
+      "title": "Zo vind je de jaarlijkse servicekosten van een appartement op Rightmove",
+      "tags": ["Rightmove", "servicekosten", "appartement kopen", "woning in Engeland", "jaarlijkse woonlasten"],
+      "cues": [
+        "De vraagprijs kennen we. Wat betaal je jaarlijks aan servicekosten?",
+        "Bekijk met WebBrain de kosten in de advertentie op Rightmove.",
+        "De servicekosten bedragen ongeveer drieduizend vijfhonderd Britse pond.",
+        "Controleer de precieze woorden in de advertentie. Dit is een schatting voor het hele jaar."
+      ]
+    },
+    "741": {
+      "title": "Zo controleer je een nieuwsbericht over de ringen van Neptunus bij NASA",
+      "tags": ["feiten controleren", "nieuwsbron achterhalen", "ringen van Neptunus", "James Webb", "NASA"],
+      "cues": [
+        "Wanneer zagen we de ringen van Neptunus voor het laatst zo scherp?",
+        "Vraag WebBrain om de oorspronkelijke bron van dit nieuwsbericht.",
+        "Open het persbericht van NASA en vergelijk de publicatiedata.",
+        "Volgens NASA was dat ruim dertig jaar geleden. De krant schrijft dus terecht over decennia."
+      ]
+    },
+    "742": {
+      "title": "Kun je gratis annuleren? Zo controleer je de voorwaarden op Booking.com",
+      "tags": ["gratis annuleren", "hotel boeken", "Booking.com", "annuleringskosten", "boekingsvoorwaarden"],
+      "cues": [
+        "Kun je deze hotelkamer na het boeken gratis annuleren?",
+        "WebBrain bekijkt de hotelpagina. De reisdata en het tarief ontbreken nog.",
+        "Je ziet de inchecktijden. De deadline voor annulering blijft onduidelijk.",
+        "Kies je reisdata, kamer en tarief. Controleer daarna de annuleringskosten en de uiterste annuleringsdatum."
+      ]
+    }
+  }
+}

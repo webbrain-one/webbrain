@@ -1,0 +1,165 @@
+{
+  "disclosure": "Gawa ng AI ang boses sa demo na ito at pinaikli ang ilang eksenang may paghihintay.",
+  "videos": {
+    "733": {
+      "title": "Paano matutunton ang pinagmulan ng Requests sa PyPI?",
+      "tags": [
+        "Python package",
+        "Requests sa PyPI",
+        "GitHub commit",
+        "pagsuri ng source code",
+        "commit hash"
+      ],
+      "cues": [
+        "Saang commit galing ang Requests? Ipasuri sa WebBrain ang package.",
+        "Suriin ang domain bago payagan ang isang beses na pag-access.",
+        "Sundan ang detalye ng release hanggang sa GitHub.",
+        "Bago mag-install, itugma ang buong commit hash sa detalye ng file sa PyPI."
+      ]
+    },
+    "734": {
+      "title": "Gawing flashcards ang artikulo sa Wikipedia tungkol sa photosynthesis",
+      "tags": [
+        "paggawa ng flashcards",
+        "pag-aaral ng biology",
+        "photosynthesis",
+        "Wikipedia sa Filipino",
+        "active recall"
+      ],
+      "cues": [
+        "Naaalala mo ang photosynthesis? Gumawa ng flashcards mula sa Wikipedia.",
+        "Sa WebBrain, basahin muna ang mga tanong. Takpan ang mga sagot.",
+        "Bakit berde ang mga halaman? Mag-isip muna bago sumilip.",
+        "Berdeng liwanag ang ibinabalik ng chlorophyll. Balikan ang artikulo para sa buong paliwanag."
+      ]
+    },
+    "735": {
+      "title": "Paano suriin ang desisyon sa Brown v. Board of Education?",
+      "tags": [
+        "pagbasa ng kaso",
+        "Brown v. Board of Education",
+        "Korte Suprema ng US",
+        "paghihiwalay sa paaralan",
+        "case digest"
+      ],
+      "cues": [
+        "Bakit ganoon ang hatol sa Brown laban sa Board of Education?",
+        "Alamin sa WebBrain kung sino ang magkalaban at ano ang desisyon.",
+        "Sa pahina 495, hanapin ang talata tungkol sa segregasyon sa paaralan.",
+        "Bago sumipi, basahin muna ang buong talata sa orihinal na desisyon ng korte."
+      ]
+    },
+    "736": {
+      "title": "Magkano ang net sales ng Apple noong 2024? Basahin ang 10-K",
+      "tags": [
+        "ulat ng Apple",
+        "net sales ng Apple",
+        "pagbasa ng 10-K",
+        "SEC EDGAR",
+        "taong piskal 2024"
+      ],
+      "cues": [
+        "Magkano ang net sales ng Apple noong taong piskal 2024?",
+        "Ipabuod sa WebBrain ang taunang ulat. Tiyakin ang taon.",
+        "Sa pahina 29, ang mga halaga ay nasa milyong dolyar.",
+        "Tingnan ang kabuuang net sales. Bahagya itong lumampas sa 391 bilyong dolyar."
+      ]
+    },
+    "737": {
+      "title": "Paano tiyakin ang pormula ng caffeine sa PubChem?",
+      "tags": [
+        "caffeine sa PubChem",
+        "pormulang molekular",
+        "molecular weight",
+        "pag-aaral ng kimika",
+        "PubChem CID"
+      ],
+      "cues": [
+        "Hanapin ang caffeine sa PubChem. Ipabuod sa WebBrain ang datos.",
+        "Payagan ito nang minsan lang. Itugma ang numero sa rekord.",
+        "Ihambing ang pormula sa orihinal na tala ng caffeine.",
+        "Isama sa tala mo ang molecular weight, ang yunit nito at ang link sa pinagmulan."
+      ]
+    },
+    "738": {
+      "title": "Paano nagkakapit ang mga laruang bloke? Basahin ang patent noong 1961",
+      "tags": [
+        "pagbasa ng patent",
+        "Google Patents",
+        "laruang bloke",
+        "disenyo ng laruan",
+        "patent claims"
+      ],
+      "cues": [
+        "Paano nagkakapit ang mga bloke? Buksan ang patent noong 1961.",
+        "Bahagi lang ng pahina ang ibinuod ng WebBrain.",
+        "Sa unang claim, naiipit ang umbok sa tubo at dingding.",
+        "Basahin ang buong patent. Kulang ang buod para matukoy ang saklaw ng proteksiyon."
+      ]
+    },
+    "739": {
+      "title": "Iisa ba ang suweldo sa San Francisco at New York para sa trabahong ito?",
+      "tags": [
+        "pagbasa ng job posting",
+        "suweldo sa San Francisco",
+        "sahod sa New York",
+        "hybrid na trabaho",
+        "Vercel"
+      ],
+      "cues": [
+        "Iisang trabaho sa dalawang lungsod. Pareho kaya ang suweldo?",
+        "Ipalista sa WebBrain ang mga detalye ng hybrid na trabaho.",
+        "Para sa San Francisco ang nakasaad na suweldo sa Vercel.",
+        "Sa New York ka magtatrabaho? Itanong ang saklaw ng sahod doon. Baka iba."
+      ]
+    },
+    "740": {
+      "title": "Magkano ang taunang service charge ng apartment na ito sa Rightmove?",
+      "tags": [
+        "pagbili ng apartment",
+        "Rightmove UK",
+        "taunang bayarin",
+        "service charge",
+        "gastos sa pabahay"
+      ],
+      "cues": [
+        "Bukod sa presyo ng apartment, magkano ang babayaran mo taun-taon?",
+        "Ipasuri sa WebBrain ang anunsiyo ng apartment sa Rightmove.",
+        "Higit-kumulang 3,500 pounds ang singil para sa mga serbisyo.",
+        "Basahin ang eksaktong nakasulat sa anunsiyo. Tantiyang halaga iyan para sa isang taon."
+      ]
+    },
+    "741": {
+      "title": "Mga singsing ng Neptune, kailan huling nakita nang ganito kalinaw?",
+      "tags": [
+        "mga singsing ng Neptune",
+        "balita sa agham",
+        "pahayag ng NASA",
+        "pagsuri ng balita",
+        "James Webb"
+      ],
+      "cues": [
+        "Kailan huling nakita nang ganito kalinaw ang mga singsing ng Neptune?",
+        "Ipatunton sa WebBrain ang orihinal na pinagmulan ng balita.",
+        "Buksan ang pahayag ng NASA at ikumpara ang mga petsa.",
+        "Mahigit 30 taon ang sabi ng NASA. Tama ang ulat na ilang dekada na."
+      ]
+    },
+    "742": {
+      "title": "Libre ba ang pagkansela ng kuwarto sa Booking.com?",
+      "tags": [
+        "pagkansela sa hotel",
+        "libreng kanselasyon",
+        "Booking.com",
+        "bayad sa pagkansela",
+        "pagpapareserba ng kuwarto"
+      ],
+      "cues": [
+        "Puwede bang kanselahin nang libre ang reserbasyon sa kuwartong ito?",
+        "Sinuri ng WebBrain ang alok. Wala pang napiling petsa at presyo.",
+        "Magkaiba ang oras ng pagdating at ang deadline sa pagkansela.",
+        "Pumili ng kuwarto at presyo. Suriin ang singil at deadline para sa mga petsang iyon."
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "disclosure": "Video này dùng giọng đọc do AI tạo và đã rút ngắn một số đoạn chờ.",
+  "videos": {
+    "733": {
+      "title": "Cách tìm commit trên GitHub của bản Requests phát hành trên PyPI",
+      "tags": [
+        "gói Python",
+        "thư viện Requests",
+        "tra cứu PyPI",
+        "commit GitHub",
+        "kiểm tra mã nguồn"
+      ],
+      "cues": [
+        "Bản Requests này từ commit nào? Nhờ WebBrain tóm tắt gói.",
+        "Xem tên miền trước khi cấp quyền truy cập một lần.",
+        "Theo thông tin phát hành, tìm commit trên GitHub.",
+        "Trước khi cài, so mã băm đầy đủ với chi tiết tệp trên PyPI."
+      ]
+    },
+    "734": {
+      "title": "Tạo thẻ ghi nhớ về quang hợp từ bài viết trên Wikipedia",
+      "tags": [
+        "thẻ ghi nhớ",
+        "ôn tập sinh học",
+        "quang hợp",
+        "tạo flashcard",
+        "học với Wikipedia"
+      ],
+      "cues": [
+        "Còn nhớ quang hợp không? Nhờ WebBrain tạo thẻ từ Wikipedia.",
+        "Che đáp án, chỉ đọc cột câu hỏi bên trái.",
+        "Vì sao lá có màu xanh? Thử trả lời trước nhé.",
+        "Diệp lục phản xạ ánh sáng xanh lục. Đọc lại bài để hiểu thêm."
+      ]
+    },
+    "735": {
+      "title": "Cách tra cứu lập luận của tòa trong vụ Brown v. Board of Education",
+      "tags": [
+        "đọc phán quyết",
+        "Brown v. Board of Education",
+        "phân biệt chủng tộc",
+        "tóm tắt vụ án",
+        "Tòa án Tối cao Mỹ"
+      ],
+      "cues": [
+        "Xem vì sao tòa phán quyết như vậy trong vụ Brown.",
+        "Dùng WebBrain tìm các bên liên quan và phán quyết.",
+        "Trang 495 nói về phân biệt chủng tộc trong trường học.",
+        "Trước khi trích dẫn, đọc trọn đoạn văn trong phán quyết gốc."
+      ]
+    },
+    "736": {
+      "title": "Cách kiểm tra doanh thu thuần của Apple trong báo cáo 10-K năm 2024",
+      "tags": [
+        "doanh thu thuần Apple",
+        "năm tài chính 2024",
+        "đọc báo cáo 10-K",
+        "SEC EDGAR",
+        "báo cáo thường niên"
+      ],
+      "cues": [
+        "Năm tài chính 2024, doanh thu thuần Apple là bao nhiêu?",
+        "Nhờ WebBrain tóm tắt báo cáo rồi kiểm tra niên độ.",
+        "Ở trang 29, đơn vị là triệu đô la Mỹ.",
+        "Tổng doanh thu thuần nhỉnh hơn 391 tỷ đô la. Hãy kiểm tra lại."
+      ]
+    },
+    "737": {
+      "title": "Tra công thức phân tử và khối lượng mol của caffeine trên PubChem",
+      "tags": [
+        "caffeine trên PubChem",
+        "công thức phân tử",
+        "khối lượng mol",
+        "tra cứu hóa học",
+        "mã CID"
+      ],
+      "cues": [
+        "Tìm caffeine trên PubChem. Nhờ WebBrain tóm tắt thông tin.",
+        "Cho phép tra cứu một lần rồi đối chiếu mã số.",
+        "So công thức phân tử với dữ liệu gốc của caffeine.",
+        "Ghi cả đơn vị và nguồn khi lưu khối lượng mol của caffeine."
+      ]
+    },
+    "738": {
+      "title": "Vì sao các khối đồ chơi khớp nhau? Đọc bằng sáng chế năm 1961",
+      "tags": [
+        "đọc bằng sáng chế",
+        "yêu cầu bảo hộ",
+        "thiết kế đồ chơi",
+        "khối lắp ghép",
+        "Google Patents"
+      ],
+      "cues": [
+        "Sao chúng khớp nhau? Xem bằng sáng chế năm 1961.",
+        "WebBrain chỉ tóm tắt một phần của trang này.",
+        "Xem yêu cầu đầu tiên. Chốt kẹp giữa ống và thành.",
+        "Đọc toàn văn. Bản tóm tắt chưa đủ để xác định phạm vi bảo hộ."
+      ]
+    },
+    "739": {
+      "title": "Cùng vị trí tại Vercel, lương ở New York và San Francisco có giống nhau?",
+      "tags": [
+        "tin tuyển dụng Vercel",
+        "mức lương tại Mỹ",
+        "làm việc kết hợp",
+        "lương ở New York",
+        "lương ở San Francisco"
+      ],
+      "cues": [
+        "Cùng vị trí ở hai thành phố, lương có giống nhau?",
+        "Nhờ WebBrain lọc chi tiết về vị trí làm việc hybrid.",
+        "Vercel chỉ ghi khoảng lương dành cho San Francisco.",
+        "Ứng tuyển ở New York? Hãy hỏi mức lương tại đó vì có thể khác."
+      ]
+    },
+    "740": {
+      "title": "Cách tìm phí dịch vụ hằng năm của căn hộ trên Rightmove",
+      "tags": [
+        "phí dịch vụ chung cư",
+        "mua căn hộ",
+        "đọc tin bất động sản",
+        "Rightmove",
+        "chi phí hằng năm"
+      ],
+      "cues": [
+        "Ngoài giá mua, căn hộ còn tốn bao nhiêu mỗi năm?",
+        "Dùng WebBrain kiểm tra tin rao bán trên Rightmove.",
+        "Phí dịch vụ vào khoảng 3.500 bảng Anh.",
+        "Đọc kỹ tin gốc. Đây là mức phí ước tính cho cả một năm."
+      ]
+    },
+    "741": {
+      "title": "Lần gần nhất ta thấy rõ vành đai sao Hải Vương là khi nào?",
+      "tags": [
+        "vành đai sao Hải Vương",
+        "tin thiên văn",
+        "thông cáo NASA",
+        "kiểm chứng tin tức",
+        "kính James Webb"
+      ],
+      "cues": [
+        "Đã bao lâu vành đai sao Hải Vương mới rõ vậy?",
+        "Nhờ WebBrain tìm nguồn gốc của bản tin này.",
+        "Mở thông cáo NASA và đối chiếu ngày công bố.",
+        "NASA nói hơn 30 năm, khớp với thông tin vài thập kỷ trên báo."
+      ]
+    },
+    "742": {
+      "title": "Đặt phòng trên Booking.com có được hủy miễn phí không?",
+      "tags": [
+        "hủy phòng miễn phí",
+        "chính sách khách sạn",
+        "Booking.com",
+        "phí hủy phòng",
+        "hạn hủy đặt phòng"
+      ],
+      "cues": [
+        "Đặt phòng này có được hủy miễn phí không?",
+        "WebBrain kiểm tra khi ta chưa chọn ngày và mức giá.",
+        "Giờ nhận phòng không cho biết hạn hủy phòng.",
+        "Chọn phòng và mức giá rồi xem phí và hạn hủy cho ngày đã chọn."
+      ]
+    }
+  }
+}
