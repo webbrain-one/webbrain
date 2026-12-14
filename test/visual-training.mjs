@@ -245,15 +245,16 @@ for (const build of ['chrome', 'firefox']) {
   });
 
   test(build + ' cloud_run forwards an eligible ACT token internally without publishing the token', async () => {
-    for (const mode of ['act', 'ask']) {
+    for (const [mode, providerId] of [['act'], ['ask'], ['act', 'openrouter'], ['ask', 'openai']]) {
       const seen = [];
-      const agent = { isRunning: () => false, async processMessage(_tab, _task, _update, _mode, _attachments, options) {
+      const agent = { providerManager: { getProvider: () => ({ model: 'fixture' }) }, isRunning: () => false, async processMessage(_tab, _task, _update, _mode, _attachments, options) {
         seen.push(options.visualTrainingRunId); options.onRunFinished('done'); return 'done';
       } };
       const chromeApi = { tabs: { get: async () => ({ id: 1, url: probe.url }), update: async () => {} },
         storage: { session: { get: async () => ({}), set: async () => {} } } };
       const controller = createCloudRunController({ chromeApi, agent, makeRunId: () => 'run_1', ensureOffscreen: async () => {} });
-      const run = await controller.startRun({ tabId: 1, task: 'Open a menu', mode, visualTrainingRunId: managedId });
+      const run = await controller.startRun({ tabId: 1, task: 'Open a menu', mode, visualTrainingRunId: managedId,
+        ...(providerId && { providerId, expectedModel: 'fixture' }) });
       await tick();
       assert.deepEqual(seen, [mode === 'act' ? managedId : undefined]);
       assert.ok(!JSON.stringify(await controller.status({ runId: run.runId })).includes(managedId));
