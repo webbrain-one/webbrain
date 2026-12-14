@@ -270,18 +270,12 @@ test/           Node test suite, LLM scenario benchmarks, security corpora
 [アーキテクチャ](../architecture.md#chrome-vs-firefox-key-differences)を
 ご覧ください。
 
-## 既知の問題
+## ブラウザの同等性
 
-**Firefox は Chrome よりも明らかに機能が劣ります。** Firefox には、`chrome.debugger` を通じた
-Chrome DevTools Protocol に相当するものがないため、Firefox のビルドには、
-Shadow DOM の貫通、本物の信頼されたマウスイベント（一部の React/Vue のハンドラーが
-発火しません）、閉じた Shadow Root の走査、`resolveSelector` のリトライの予算、
-SPA のナビゲーションを考慮したリトライ、CDP のスクリーンショットがありません。ビューポートのスクリーンショットには、
-非アクティブな実行のタブも含めて `tabs.captureTab` を使いますが、
-Chrome のピクセル単位で正確なキャプチャや、ページ全体の CDP のキャプチャは引き続き提供できません。サイトアダプター、ビジョンの
-検出、ループの検出、自動スクリーンショットのループ、Compact のプロンプト/ツールの
-セットは、Firefox にも反映 _されています_。一部のシングルページアプリでは、
-クライアント側のナビゲーションのあとで、コンテンツスクリプトの再注入が起きないこともあります。
+Firefox ビルドはエージェント本体では Chrome と同等です。違いはブラウザの転送
+レイヤーにあります（CDP がない）。信頼された（trusted）入力力は、オプションの
+[Firefox BiDi コンパニオン](../../firefox-companion/README.md)で利用できます。
+完全で最新の比較は **[Firefox の同等性](../firefox-parity.md)** をご覧ください。
 
 ## コントリビュート
 

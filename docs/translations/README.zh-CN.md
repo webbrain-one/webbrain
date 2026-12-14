@@ -208,15 +208,11 @@ test/           Node 测试套件、LLM 场景基准、安全语料
 两个构建之间几乎所有智能体代码都是共享的。差异之处见
 [架构](../zh-CN/architecture.md)。
 
-## 已知问题
+## 浏览器一致性
 
-**Firefox 明显弱于 Chrome。** Firefox 没有通过 `chrome.debugger` 提供的 Chrome
-DevTools Protocol 等价物，因此 Firefox 构建没有 shadow-DOM 穿透、没有真正可信的鼠标
-事件（某些 React/Vue 处理器不会触发）、没有封闭 shadow root 遍历、没有
-`resolveSelector` 重试预算、没有 SPA 导航感知的重试，也没有 CDP 截图（改用
-`tabs.captureVisibleTab`，仅对活动标签页有效）。站点适配器、视觉检测、循环检测、
-自动截图循环以及 Compact 提示/工具集*确实*已镜像到 Firefox。某些单页应用在客户端
-导航后也可能不会触发内容脚本重新注入。
+Firefox 构建在智能体本身方面与 Chrome 一致；差异在浏览器传输层（没有 CDP）。
+可信输入可通过可选的 [Firefox BiDi 伴生程序](../../firefox-companion/README.md)
+获得。完整且最新的对比：**[Firefox 一致性](../firefox-parity.md)**。
 
 ## 贡献
 

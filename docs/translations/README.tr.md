@@ -262,9 +262,12 @@ Ajan kodunun neredeyse tamamı her iki derleme arasında ortaktır.
 Farklılaştıkları noktalar için [mimari](../architecture.md#chrome-vs-firefox-key-differences)
 bölümüne bakın.
 
-## Bilinen sorunlar
+## Tarayıcı eşdeğerliği
 
-**Firefox, Chrome'a ​​kıyasla belirgin şekilde daha zayıf özelliklere sahip.** Firefox'ta `chrome.debugger` aracılığıyla sunulan Chrome DevTools Protokolü'nün (CDP) bir karşılığı bulunmamaktadır; bu nedenle Firefox sürümünde shadow-DOM'a erişim (piercing), gerçek güvenilir fare olayları (bazı React/Vue işleyicileri tetiklenmeyebilir), kapalı shadow-root (closed-shadow-root) içinde gezinme, `resolveSelector` yeniden deneme bütçesi, SPA gezinmesi farkındalıklı yeniden deneme ve CDP ekran görüntüleri gibi özellikler mevcut değildir. Görünüm alanı (viewport) ekran görüntüleri için —etkin olmayan sekmeler dahil— `tabs.captureTab` kullanılır; ancak bu yöntem, Chrome'un sunduğu piksel hassasiyetindeki veya tam sayfa CDP yakalama kalitesini sağlayamaz. Site bağdaştırıcıları (adapters), görsel algılama, döngü algılama, otomatik ekran görüntüsü döngüsü ve Kompakt istem/araç seti Firefox'a da aynen aktarılmıştır. Ayrıca bazı tek sayfalık uygulamalarda (SPA), istemci tarafındaki gezinme sonrasında içerik betiğinin (content-script) yeniden enjekte edilmesi başarısız olabilir.
+Firefox derlemesi ajanın kendisinde Chrome ile aynıdır; farklar tarayıcı
+taşıma katmanındadır (CDP yok). Güvenilir (trusted) girdi, isteğe bağlı
+[Firefox BiDi companion](../../firefox-companion/README.md) ile sağlanır. Güncel
+ve tam karşılaştırma: **[Firefox eşdeğerliği](../firefox-parity.md)**.
 
 ## Katkıda bulunma
 
