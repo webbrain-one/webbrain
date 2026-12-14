@@ -26333,6 +26333,20 @@ test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions'
     // A Go module path must be percent-encoded in the deps.dev API path.
     const go = build({ url: 'https://pkg.go.dev/github.com/spf13/cobra', title: 'cobra' }, { max: 6 }).find((a) => a.id === 'summarize-library');
     assert.match(go.prompt, /deps\.dev\/v3alpha\/systems\/go\/packages\/github\.com%2Fspf13%2Fcobra/, `${label}: go module path must be percent-encoded`);
+    // A docs.rs crate overview (/crate/<name>/<version>) resolves to the crate,
+    // not the literal "crate" segment.
+    const docsRs = build({ url: 'https://docs.rs/crate/serde/latest', title: 'serde' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(docsRs.prompt, /crates\.io\/api\/v1\/crates\/serde(?!\/)/, `${label}: docs.rs overview must resolve to the crate name`);
+    // A pkg.go.dev version page strips the @version suffix from both lookups.
+    const goVer = build({ url: 'https://pkg.go.dev/github.com/spf13/cobra@v1.8.0', title: 'cobra' }, { max: 6 });
+    assert.match(goVer.find((a) => a.id === 'summarize-library').prompt, /packages\/github\.com%2Fspf13%2Fcobra(?!%40)/, `${label}: go version page must strip the @version suffix`);
+    assert.match(goVer.find((a) => a.id === 'package-versions').prompt, /affects=github\.com\/spf13\/cobra(?![@%40])/, `${label}: go advisory must use the bare module path`);
+    // Localized and meta Stack Overflow sites map to their own API site id.
+    for (const [host, site] of [['ru.stackoverflow.com', 'ru.stackoverflow'], ['meta.stackoverflow.com', 'meta.stackoverflow'], ['unix.stackexchange.com', 'unix.stackexchange']]) {
+      const q = build({ url: `https://${host}/questions/1/x`, title: 'Q' }, { max: 6 }).find((a) => a.id === 'explain-qna');
+      assert.ok(q, `${label}: ${host} lost the Q&A action`);
+      assert.match(q.prompt, new RegExp(`site=${site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}&`), `${label}: ${host} must map to site=${site}`);
+    }
 
     // Q&A threads.
     const so = build({ url: 'https://stackoverflow.com/questions/231767/why-does-x', title: 'Q' });

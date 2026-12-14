@@ -95,14 +95,22 @@ function packageContextFromUrl(url = '') {
     return { kind: 'crates', name: m[1], api: `https://crates.io/api/v1/crates/${m[1]}`, page: `https://crates.io/crates/${m[1]}` };
   }
   if (host === 'docs.rs') {
-    const m = DOCRS_CRATE_PATH_RE.exec(path);
-    if (!m) return null;
-    return { kind: 'crates', name: m[1], api: `https://crates.io/api/v1/crates/${m[1]}`, page: `https://docs.rs/${m[1]}` };
+    // /crate/<name>/<version> is the crate overview; /<name>/<version>/... is
+    // the rustdoc route. Take the crate name from either, never the literal
+    // "crate" segment.
+    const overview = /^\/crate\/([\w.-]+)(?:[/?#]|$)/i.exec(path);
+    const name = overview ? overview[1] : (DOCRS_CRATE_PATH_RE.exec(path)?.[1] || '');
+    if (!name || name === 'crate') return null;
+    return { kind: 'crates', name, api: `https://crates.io/api/v1/crates/${name}`, page: `https://docs.rs/${name}` };
   }
   if (host === 'pkg.go.dev') {
     const m = PKGGO_MODULE_PATH_RE.exec(path);
     if (!m) return null;
-    return { kind: 'go', name: m[1], api: `https://api.deps.dev/v3alpha/systems/go/packages/${encodeURIComponent(m[1])}`, page: `https://pkg.go.dev/${m[1]}` };
+    // Strip an @version suffix (pkg.go.dev/<module>@v1.2.3) so the deps.dev and
+    // advisory lookups use the bare module path.
+    const name = m[1].replace(/@[\w.+-]+$/, '');
+    if (!name) return null;
+    return { kind: 'go', name, api: `https://api.deps.dev/v3alpha/systems/go/packages/${encodeURIComponent(name)}`, page: `https://pkg.go.dev/${name}` };
   }
   if (host === 'rubygems.org') {
     const m = RUBYGEMS_GEM_PATH_RE.exec(path);
@@ -927,13 +935,8 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
 
   const qna = QNA_HOST_RE.test(host) ? SO_QUESTION_PATH_RE.exec(path) : null;
   if (qna) {
-    const seSite = host === 'stackoverflow.com' ? 'stackoverflow'
-      : host === 'superuser.com' ? 'superuser'
-      : host === 'serverfault.com' ? 'serverfault'
-      : host === 'askubuntu.com' ? 'askubuntu'
-      : host === 'codereview.stackoverflow.com' ? 'codereview'
-      : host.endsWith('.stackexchange.com') ? host.slice(0, -'.stackexchange.com'.length)
-      : 'stackoverflow';
+    const seSite = host === 'codereview.stackoverflow.com' ? 'codereview'
+      : (host.replace(/\.com$/i, '') || 'stackoverflow');
     addUnique(actions, {
       id: 'explain-qna',
       label: 'Explain this Q&A',
