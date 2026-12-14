@@ -26763,6 +26763,10 @@ test('Stripe dashboard routes get churn, product, retention, and invoice actions
     'https://dashboard.stripe.com/customers/cus_1': ['stripe-draft-dunning', 'stripe-offer-discount', 'stripe-extend-pause'],
     'https://dashboard.stripe.com/subscriptions/sub_1': ['stripe-draft-dunning'],
     'https://dashboard.stripe.com/invoices/in_1': ['stripe-follow-up-invoice', 'stripe-void-invoice'],
+    // Test-mode routes (a /test/ prefix) classify the same as live ones.
+    'https://dashboard.stripe.com/test/products/prod_1': ['stripe-add-coupon', 'stripe-update-price', 'stripe-payment-link'],
+    'https://dashboard.stripe.com/test/customers/cus_1': ['stripe-draft-dunning'],
+    'https://dashboard.stripe.com/test/invoices/in_1': ['stripe-follow-up-invoice'],
   };
   for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
     for (const [url, ids] of Object.entries(expected)) {
@@ -26775,7 +26779,11 @@ test('Stripe dashboard routes get churn, product, retention, and invoice actions
     assert.match(dunning.prompt, /loose|friendly/i, `${label}: dunning must offer a loose tone`);
     assert.match(dunning.prompt, /strict|formal/i, `${label}: dunning must offer a strict tone`);
     assert.match(dunning.runOptions?.tool || '', /read_page/, `${label}: dunning should pre-read the customer`);
-    assert.equal(build({ url: 'https://dashboard.stripe.com/', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-find-churn').mode, 'ask', `${label}: churn scan must stay read-only`);
+    // The win-back scan is an Act run so it can reach the canceled-subscription
+    // records, but it must stay non-mutating.
+    const churnScan = build({ url: 'https://dashboard.stripe.com/', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-find-churn');
+    assert.equal(churnScan.mode, 'act', `${label}: churn scan navigates to reach the records`);
+    assert.match(churnScan.prompt, /do not change, refund|no other change|used only to read/i, `${label}: churn scan must forbid mutations`);
     // Guided-change flows are Act runs that always wait for approval before mutating.
     const churn = build({ url: 'https://dashboard.stripe.com/settings/billing', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-optimize-churn');
     assert.equal(churn.mode, 'act', `${label}: churn optimization is an act flow`);

@@ -63,6 +63,9 @@ const STRIPE_DASHBOARD_HOST_RE = /(^|\.)dashboard\.stripe\.com$/i;
 
 function stripeContext(host = '', path = '') {
   if (!STRIPE_DASHBOARD_HOST_RE.test(host)) return null;
+  // Stripe test mode prefixes every route with /test; normalize it so the
+  // anchored route checks below classify test-mode URLs the same as live ones.
+  path = String(path).replace(/^\/test(?=\/|$)/i, '') || '/';
   if (/^\/settings\/(?:billing|customer-portal|emails)|\/billing\/(?:retries|collections)|^\/settings\b/i.test(path)) return { kind: 'settings' };
   if (/^\/products\/[^/?#]+/i.test(path) || /^\/prices\/[^/?#]+/i.test(path)) return { kind: 'product' };
   if (/^\/products\b|^\/prices\b|^\/coupons?\b/i.test(path)) return { kind: 'products' };
@@ -1574,8 +1577,8 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     addUnique(actions, {
       id: 'stripe-find-churn',
       label: 'Find churned-customer emails',
-      prompt: 'Build a win-back list from this Stripe account. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to scan recently canceled subscriptions and churned customers. For each, extract the customer email, the plan/product, the amount, and the cancellation/churn date. Output a clean table I can copy or export for outreach, and note the total at-risk revenue. Do not change, refund, or email anyone.',
-      mode: 'ask',
+      prompt: 'Build a win-back list from this Stripe account. This is an Act run used only to read: navigate and click to open the canceled-subscriptions and churned-customers views, then read them, but do not change, refund, cancel or email anything. Use read_page (continuing with read_page continuationArgs while hasMore is true) on each list. For every churned customer, extract the email, the plan/product, the amount, and the cancellation/churn date. Output a clean table I can copy or export for outreach, and note the total at-risk revenue. If a list needs a filter (for example subscription status = canceled), set that filter, but make no other change.',
+      mode: 'act',
       runOptions: firstToolRunOptions('stripe-find-churn', 'read_page', { includeChrome: false }, 'Read the Stripe dashboard before extracting churned customers.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'List churned customers with email, plan, amount and churn date.']),
     });
     addUnique(actions, {
