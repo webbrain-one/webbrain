@@ -54,6 +54,325 @@ const PDF_PATH_RE = /\.pdf$/i;
 // WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
 const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 
+// Programmers: package registries, Q&A sites, CI runs, and stack-trace signals.
+// Each registry has a free, reliable JSON endpoint the prompts name directly.
+const PACKAGE_HOST_RE = /(^|\.)(npmjs\.com|pypi\.org|crates\.io|pkg\.go\.dev|docs\.rs|packagist\.org|rubygems\.org)$/i;
+const NPM_PACKAGE_PATH_RE = /^\/package\/(@[^/?#]+\/[^/?#]+|[^/?#]+)(?:[/?#]|$)/i;
+const PYPI_PACKAGE_PATH_RE = /^\/project\/([\w][\w.[-]*)(?:[/?#]|$)/i;
+const CRATES_PACKAGE_PATH_RE = /^\/crates\/([\w.-]+)(?:[/?#]|$)/i;
+const PKGGO_MODULE_PATH_RE = /^\/([a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s?#]*?)?)(?:[?#]|$)/i;
+const DOCRS_CRATE_PATH_RE = /^\/([\w.-]+)\/([\w.+-]+)(?:[/?#]|$)/i;
+const RUBYGEMS_GEM_PATH_RE = /^\/gems\/([\w.-]+)(?:[/?#]|$)/i;
+const PACKAGIST_PKG_PATH_RE = /^\/packages\/([\w.-]+\/[\w.-]+)(?:[/?#]|$)/i;
+const QNA_HOST_RE = /(^|\.)(stackoverflow\.com|stackexchange\.com|superuser\.com|serverfault\.com|askubuntu\.com|codereview\.stackoverflow\.com)$/i;
+const SO_QUESTION_PATH_RE = /^\/q(?:uestions)?\/(\d+)(?:[/?#]|$)/i;
+const GITHUB_ISSUE_PATH_RE = /^\/([\w.-]+)\/([\w.-]+)\/issues\/(\d+)(?:[/?#]|$)/i;
+const GITHUB_ACTIONS_RUN_PATH_RE = /^\/([\w.-]+)\/([\w.-]+)\/actions\/runs\/(\d+)/i;
+const STACKTRACE_RE = /\b(?:TypeError|ReferenceError|SyntaxError|AttributeError|ValueError|NameError|KeyError|IndexError|NullPointer\w*|StackOverflowError|Exception in thread|Uncaught \w+Error|Segmentation fault)\b|panic:|Fatal error:|Traceback \(most recent call last\)|(?:\bat\s+[\w.$<>]+\s+\([^)]*?:\d+:\d+\))|(?:File\s+"[^"]+",\s+line\s+\d+)|(?:\.py", line \d+)|(?:\.js",? line \d+)/i;
+
+function packageContextFromUrl(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  if (host === 'npmjs.com' || host.endsWith('.npmjs.com')) {
+    const m = NPM_PACKAGE_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'npm', name: m[1], api: `https://registry.npmjs.org/${m[1]}`, page: `https://www.npmjs.com/package/${m[1]}` };
+  }
+  if (host === 'pypi.org' || host.endsWith('.pypi.org')) {
+    const m = PYPI_PACKAGE_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'pypi', name: m[1], api: `https://pypi.org/pypi/${m[1]}/json`, page: `https://pypi.org/project/${m[1]}/` };
+  }
+  if (host === 'crates.io') {
+    const m = CRATES_PACKAGE_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'crates', name: m[1], api: `https://crates.io/api/v1/crates/${m[1]}`, page: `https://crates.io/crates/${m[1]}` };
+  }
+  if (host === 'docs.rs') {
+    // /crate/<name>/<version> is the crate overview; /<name>/<version>/... is
+    // the rustdoc route. Take the crate name from either, never the literal
+    // "crate" segment.
+    const overview = /^\/crate\/([\w.-]+)(?:[/?#]|$)/i.exec(path);
+    const name = overview ? overview[1] : (DOCRS_CRATE_PATH_RE.exec(path)?.[1] || '');
+    if (!name || name === 'crate') return null;
+    return { kind: 'crates', name, api: `https://crates.io/api/v1/crates/${name}`, page: `https://docs.rs/${name}` };
+  }
+  if (host === 'pkg.go.dev') {
+    const m = PKGGO_MODULE_PATH_RE.exec(path);
+    if (!m) return null;
+    // Strip an @version suffix (pkg.go.dev/<module>@v1.2.3) so the deps.dev and
+    // advisory lookups use the bare module path.
+    const name = m[1].replace(/@[\w.+-]+$/, '');
+    if (!name) return null;
+    return { kind: 'go', name, api: `https://api.deps.dev/v3alpha/systems/go/packages/${encodeURIComponent(name)}`, page: `https://pkg.go.dev/${name}` };
+  }
+  if (host === 'rubygems.org') {
+    const m = RUBYGEMS_GEM_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'ruby', name: m[1], api: `https://rubygems.org/api/v1/gems/${m[1]}.json`, page: `https://rubygems.org/gems/${m[1]}` };
+  }
+  if (host === 'packagist.org') {
+    const m = PACKAGIST_PKG_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'composer', name: m[1], api: `https://repo.packagist.org/p2/${m[1]}.json`, page: `https://packagist.org/packages/${m[1]}` };
+  }
+  return null;
+}
+
+function githubIssueContext(path = '') {
+  const match = GITHUB_ISSUE_PATH_RE.exec(String(path));
+  return match ? { owner: match[1], repo: match[2], number: match[3] } : null;
+}
+
+function githubActionsRunContext(path = '') {
+  const match = GITHUB_ACTIONS_RUN_PATH_RE.exec(String(path));
+  return match ? { owner: match[1], repo: match[2], run: match[3] } : null;
+}
+
+function looksLikeStacktrace(pageInfo = {}) {
+  const text = `${pageInfo.title || ''} ${String(pageInfo.text || '').slice(0, 4000)}`;
+  return STACKTRACE_RE.test(text);
+}
+
+// Students: learning platforms, reference articles, and learning-management
+// systems. Detection is URL-shaped; the actions need only read_page/transcript.
+const LEARN_HOST_RE = /(^|\.)(khanacademy\.org|coursera\.org|edx\.org|ocw\.mit\.edu|brilliant\.org|udacity\.com)$/i;
+const WIKI_HOST_RE = /(^|\.)wikipedia\.org$/i;
+const LMS_HOST_RE = /(^|\.)(classroom\.google\.com|instructure\.com|schoology\.com|myd2l\.com|blackboard\.com)$/i;
+const LEARN_CONTENT_RE = /\/(?:learn|courses?|lessons?|problems|guides|math|science|economics|finance|computing|arts-and-humanities|test-prep|reading-and-english|careers)\b/i;
+const WIKI_ARTICLE_RE = /^\/wiki\/(?!Help:|Special:|Talk:|Main_Page)/i;
+
+function learningContext(host = '', path = '/') {
+  if (WIKI_HOST_RE.test(host)) return WIKI_ARTICLE_RE.test(path) ? { kind: 'wiki' } : null;
+  if (LMS_HOST_RE.test(host)) return { kind: 'lms' };
+  if (LEARN_HOST_RE.test(host)) return LEARN_CONTENT_RE.test(path) ? { kind: 'lesson' } : null;
+  return null;
+}
+
+// Legal: courts, case-law and statute sites, and legislatures. Actions read the
+// open page and, for precedent, use research_url on a case-law search — the
+// free CourtListener JSON API now needs a token, so it is not relied on.
+const LEGAL_HOST_RE = /(^|\.)(courtlistener\.com|law\.cornell\.edu|ecfr\.gov|eur-lex\.europa\.eu|justia\.com|congress\.gov|legislation\.gov\.uk|legifrance\.gouv\.fr|supremecourt\.gov|uscourts\.gov|casetext\.com|vlex\.com|findacase\.com|justcite\.us|lawresource\.com)$/i;
+
+function legalContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  // A Chrome opinion PDF opens in WebBrain's viewer page (pdf-handler.html?url=…);
+  // classify the underlying court URL, not the extension page.
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) {
+    try {
+      parsed = new URL(inner);
+    } catch { /* keep the outer URL */ }
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  if (/^scholar\.google\./i.test(host) && /^\/scholar_case\b/i.test(path)) return { kind: 'case' };
+  if (!LEGAL_HOST_RE.test(host)) return null;
+  if (host === 'courtlistener.com' || host.endsWith('.courtlistener.com')) {
+    return /^\/docket\//i.test(path) ? { kind: 'docket' } : { kind: 'case' };
+  }
+  if (host === 'law.cornell.edu') {
+    // Only opinion routes are cases; constitutional text, Wex reference and
+    // code/CFR are treated as statutes.
+    return /^\/(?:supremecourt|usct|cases)\b/i.test(path) ? { kind: 'case' } : { kind: 'statute' };
+  }
+  if (host === 'congress.gov') return /^\/bill\//i.test(path) ? { kind: 'bill' } : { kind: 'legal' };
+  if (host === 'ecfr.gov' || host === 'eur-lex.europa.eu' || host === 'legislation.gov.uk' || host === 'legifrance.gouv.fr') return { kind: 'statute' };
+  if (host === 'justia.com' || host.endsWith('.justia.com')) {
+    if (host === 'codes.justia.com') return { kind: 'statute' };
+    return /\/(?:supreme-court-opinions|case-law|opinions|court)\b/i.test(path) ? { kind: 'case' } : { kind: 'legal' };
+  }
+  return { kind: 'legal' };
+}
+
+// Finance: SEC EDGAR filings and market/quote sites. EDGAR's data.sec.gov JSON
+// needs a User-Agent header with a contact, which the prompts supply.
+const SEC_HOST_RE = /(^|\.)sec\.gov$/i;
+const EDGAR_FILING_RE = /\/Archives\/edgar\/data\/(\d{1,10})\//i;
+const FINANCE_QUOTE_HOST_RE = /(^|\.)(finance\.yahoo\.com|marketwatch\.com|investing\.com|nasdaq\.com|stockanalysis\.com|macrotrends\.net)$/i;
+const FINANCE_NEWS_HOST_RE = /(^|\.)(wsj\.com|bloomberg\.com|reuters\.com|ft\.com)$/i;
+// A quote route must name a specific instrument (…/quote/AAPL, …/stocks/aapl,
+// …/equities/<company>), not a market/news landing page.
+const QUOTE_PATH_RE = /\/(?:quotes?|stocks|equities|etfs|funds|companies)\/[A-Za-z0-9.$_-]{1,48}(?:[\/:?#]|$)/i;
+
+function financeContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  // An SEC filing PDF opens in WebBrain's viewer page (pdf-handler.html?url=…);
+  // classify the underlying sec.gov URL, not the extension page.
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) {
+    try {
+      parsed = new URL(inner);
+    } catch { /* keep the outer URL */ }
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  const full = parsed.href;
+  if (SEC_HOST_RE.test(host)) {
+    const m = EDGAR_FILING_RE.exec(full);
+    if (m) return { kind: 'filing', cik: m[1].padStart(10, '0') };
+    if (/\/(?:cgi-bin\/(?:browse-edgar|viewaction)|edgar\/(?:search|companyinfo|browse)|Archives\/)/i.test(path)) return { kind: 'filing' };
+    return null;
+  }
+  if ((FINANCE_QUOTE_HOST_RE.test(host) || FINANCE_NEWS_HOST_RE.test(host)) && QUOTE_PATH_RE.test(path)) return { kind: 'quote' };
+  if (host === 'google.com' && /^\/finance\/quote\/[A-Za-z0-9.$_:-]{1,20}(?:[\/?#]|$)/i.test(path)) return { kind: 'quote' };
+  return null;
+}
+
+// Medical: drug labels, chemical compounds, consumer condition pages, and
+// public-health guidance. ClinicalTrials.gov is already handled by the
+// scientific slice, so it is not repeated here.
+const MEDICAL_HOST_RE = /(^|\.)(dailymed\.nlm\.nih\.gov|pubchem\.ncbi\.nlm\.nih\.gov|medlineplus\.gov|who\.int|cdc\.gov)$/i;
+
+function medicalContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  // A DailyMed label PDF opens in WebBrain's viewer page (pdf-handler.html?url=…);
+  // classify the underlying host, not the extension page.
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) {
+    try {
+      parsed = new URL(inner);
+    } catch { /* keep the outer URL */ }
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  if (!MEDICAL_HOST_RE.test(host)) return null;
+  if (host === 'dailymed.nlm.nih.gov') return { kind: 'drug' };
+  if (host === 'pubchem.ncbi.nlm.nih.gov') return /^\/compound\//i.test(path) ? { kind: 'compound' } : null;
+  if (host === 'medlineplus.gov' || host.endsWith('.medlineplus.gov')) return /^\/(?:druginfo|ency|encyclopedia|a-d|condition)/i.test(path) || /\/(encyclopedia|druginfo)\//i.test(path) ? { kind: 'condition' } : null;
+  return { kind: 'guidance' };
+}
+
+// Patents: patent databases and offices. Actions read the open page and, for
+// prior art, use research_url on the patent search — no fragile JSON API.
+const PATENT_HOST_RE = /(^|\.)(patents.google.com|worldwide\.espacenet\.com|espacenet\.com|freepatentsonline\.com|patft\.uspto\.gov|ppubs\.uspto\.gov|patents\.uspto\.gov|uspto\.gov)$/i;
+
+function patentContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) {
+    try {
+      parsed = new URL(inner);
+    } catch { /* keep the outer URL */ }
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  if (!PATENT_HOST_RE.test(host)) return null;
+  // Patent detail/publication pages, not search or landing roots.
+  if (/^\/patent\//i.test(path)) return { kind: 'patent' };
+  if (host === 'worldwide.espacenet.com' || host === 'espacenet.com') return /\/(patent\/|publication\/|doc\/)[^/?#]/i.test(path) ? { kind: 'patent' } : null;
+  if (host === 'freepatentsonline.com') return /^\/\d[\w-]*\.html$|\/patent-/i.test(path) ? { kind: 'patent' } : null;
+  if (host === 'patft.uspto.gov') return /^\/netac\/servlet\//i.test(path) || /patft/i.test(parsed.search) ? { kind: 'patent' } : null;
+  if (host === 'patents.uspto.gov' || host === 'ppubs.uspto.gov') return /pubweb|patft|\/patent/i.test(path + parsed.search) ? { kind: 'patent' } : null;
+  return null;
+}
+
+// Jobs/recruiting: posting boards and company pages. All actions read the open
+// tab (read_page) plus research_url for company context; the boards themselves
+// are bot-gated to a plain fetch, so no JSON API is relied on.
+const JOB_HOST_RE = /(^|\.)(indeed\.com|glassdoor\.[a-z]+|greenhouse\.io|lever\.co|myworkdayjobs\.com|wellfound\.com|workatastartup\.com|remoteok\.com|weworkremotely\.com|ziprecruiter\.com|dice\.com|monster\.com|kariyer\.net|jobseeker\.com\.tr)$/i;
+
+function jobContext(host = '', rawPath = '') {
+  const path = String(rawPath).replace(/\/+$/, '') || '/';
+  if (/^linkedin\.com$/i.test(host) || /\.linkedin\.com$/i.test(host)) {
+    if (/^\/jobs\/view\/\d+/i.test(path)) return { kind: 'job' };
+    if (/^\/jobs(\/(search|jobs))?$/i.test(path)) return { kind: 'joblist' };
+    if (/^\/company\/[^/?#]+/i.test(path)) return { kind: 'company' };
+    return null;
+  }
+  if (!JOB_HOST_RE.test(host)) return null;
+  if (/\/(EmployerReviews|Reviews)\b|\/Profile\b|\/company\/[^/?#]+/i.test(path)) return { kind: 'company' };
+  if (/greenhouse\.io$/i.test(host) || /\.greenhouse\.io$/i.test(host)) return /\/jobs\/\d+/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
+  if (/lever\.co$/i.test(host) || /\.lever\.co$/i.test(host)) return path.split('/').filter(Boolean).length >= 2 ? { kind: 'job' } : { kind: 'joblist' };
+  if (/myworkdayjobs\.com$/i.test(host)) return /\/job\/|\/job-detail|_[A-Za-z0-9]+$/.test(path) ? { kind: 'job' } : { kind: 'joblist' };
+  if (/indeed\.com$/i.test(host)) return /\/viewjob/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
+  if (/glassdoor/i.test(host)) return /\/(JobListing|job-listing|job-view)/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
+  // Remaining boards: a job detail carries an id or a remote-…-job slug; a root,
+  // search or category page is a list; anything else is unrelated.
+  if (/\/(?:jobs?|position|viewjob)\/\d|remote-[\w-]+-job-\d|[-/]\d{5,}(?:\/|$)|\/p\/[\w-]+|\/job-detail\/[^/?#]+|\/remote-jobs\/[^/?#]+/i.test(path)) return { kind: 'job' };
+  if (/^\/(?:jobs?|search|remote[\w-]*-jobs)?$/i.test(path)) return { kind: 'joblist' };
+  return null;
+}
+
+// Real estate: listing portals (US/UK/EU/TR). Actions read the open page and
+// use research_url for comparable listings; portals are bot-gated to a plain
+// fetch, so no JSON API is relied on.
+const RE_HOST_RE = /(^|\.)(zillow\.com|realtor\.com|redfin\.com|trulia\.com|homes\.com|movoto\.com|rightmove\.co\.uk|zoopla\.co\.uk|onthehouse\.com|idealista\.com|immobilienscout24\.de|seloger\.com|hepsiemlak\.com|sahibinden\.com|emlakjet\.com|fang\.com|apartments\.com|rent\.com|loopnet\.com)$/i;
+
+function realEstateContext(host = '', path = '') {
+  if (!RE_HOST_RE.test(host)) return null;
+  if (/\/(?:homedetails|inmueble|detalle|expose|ilan)\/|[-/]detail\/|property\.\d|zpid|\/home\/\d|\/\d{6,}(?:\/|\.|$)/i.test(path)) return { kind: 'listing' };
+  if (/^\/(?:search|for[-_](?:sale|rent)|homes?\/for|properties\/for-sale|satilik|kiralik|liste|buy|rent|newhomes)\b|\/(?:search|for[-_]sale|for[-_]rent|homes)\b|[-/]search\b/i.test(path)) return { kind: 'search' };
+  return null;
+}
+
+// News/research: major outlets' article pages. Actions read the open article
+// and use research_url to trace claims to primary sources and check ownership
+// and bias; there is no reliable JSON API for this, so it is page-driven.
+const NEWS_HOST_RE = /(^|\.)(nytimes\.com|washingtonpost\.com|theguardian\.com|bbc\.com|bbc\.co\.uk|cnn\.com|apnews\.com|reuters\.com|bloomberg\.com|politico\.com|axios\.com|npr\.org|pbs\.org|aljazeera\.com|theatlantic\.com|newyorker\.com|economist\.com|propublica\.org|theintercept\.com|latimes\.com|wsj\.com|ft\.com|time\.com|newsweek\.com|cbsnews\.com|nbcnews\.com|abcnews\.go\.com|foxnews\.com|independent\.co\.uk|telegraph\.co\.uk|dw\.com|france24\.com|trt\.net|aa\.com\.tr|hurriyet\.com\.tr|cnnturk\.com|sabah\.com\.tr)$/i;
+
+function newsContext(host = '', path = '') {
+  if (!NEWS_HOST_RE.test(host)) return null;
+  // Section/column/topic/author landings are never articles.
+  if (/^\/(?:about|site-index|topics?|sections?|columns?|authors?|live)\b/i.test(path)) return null;
+  // An article route carries a date, an /articles/ or /story/ segment, a hashed
+  // slug, or a .html/.htm document — not just two path segments.
+  if (/\/\d{4}\/\d{1,2}\/\d{1,2}\/|\d{4}-\d{2}-\d{2}|\/(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\/\d{2}\/|\/(?:articles?|story)\/|\/\d{5,}\/|\/[a-z0-9-]+-[a-f0-9]{6,}(?:\/|$)|\.html?\b/i.test(path)) return { kind: 'article' };
+  return null;
+}
+
+// Travel: booking sites and trip pages. Actions read the open page and use
+// research_url to compare options; the sites are bot-gated to a plain fetch,
+// so no JSON API is relied on. It never books, pays, or enters payment.
+const TRAVEL_HOST_RE = /(^|\.)(booking|expedia|kayak|skyscanner|airbnb|hotels|tripadvisor|trivago|priceline|agoda|orbitz|travelocity)\.(?:com|net|co\.[a-z]{2}|com\.[a-z]{2}|[a-z]{2})$/i;
+const TRAVEL_CONFIRM_RE = /confirmation|itinerary|\/trip\/|\/booking\/|manage-?booking|\/mh\/home/i;
+const TRAVEL_OFFER_RE = /\/(?:hotel|room|rooms|listing|searchresults|search|flights?|flight-routes|activities|attractions?|reviews?|stay|property|destinations?|packages?)(?:[\/?#-]|$)|[-.](?:a)?\d{5,}|\.html?\b/i;
+
+function travelContext(host = '', path = '', url = '') {
+  if (/^google\.com$/i.test(host)) return /^\/travel\/(?:flights|hotels)/i.test(path) ? { kind: 'offer' } : null;
+  if (!TRAVEL_HOST_RE.test(host)) return null;
+  if (TRAVEL_CONFIRM_RE.test(path + ' ' + url)) return { kind: 'booking' };
+  if (TRAVEL_OFFER_RE.test(path)) return { kind: 'offer' };
+  return null;
+}
+
+// Support/helpdesk: agent ticketing consoles (Zendesk, Intercom, Freshdesk,
+// Help Scout). Actions read the open ticket; nothing sends, assigns or closes
+// without asking.
+const SUPPORT_HOST_RE = /(^|\.)([\w-]+\.zendesk\.com|app\.intercom\.com|intercom\.com|[\w-]+\.freshdesk\.com|app\.helpscout\.com|helpscout\.com|helpscout\.net)$/i;
+const SUPPORT_TICKET_RE = /\/agent\/(?:tickets|conversations)\/\d+|\/agent\/[^/]+\/(?:conversations|tickets)\/\d+|\/a\/tickets\/\d+|\/helpdesk\/[^/]+\/tickets\/\d+|\/inbox\/conversations?\/[\w-]+|\/conversation\/\d+\/\d+/i;
+
+function supportContext(host = '', path = '') {
+  if (!SUPPORT_HOST_RE.test(host)) return null;
+  return SUPPORT_TICKET_RE.test(path) ? { kind: 'ticket' } : null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -804,6 +1123,424 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     });
   }
 
+  const pkg = packageContextFromUrl(pageInfo.url || '');
+  if (pkg) {
+    const ghsa = { npm: 'npm', pypi: 'pip', crates: 'rust', go: 'go', ruby: 'rubygems', composer: 'composer' }[pkg.kind] || pkg.kind;
+    // Go lookups take the owning module, not a subpackage: pkg.go.dev pages for
+    // a subpackage (…/x/crypto/ssh) must resolve to the module (…/x/crypto).
+    const goNote = pkg.kind === 'go' ? ' For Go, use the owning module path, not a subpackage: if this page is deeper than the module, read the module name from the page (for example golang.org/x/crypto for a …/ssh subpackage) and use that, percent-encoded, in the deps.dev path and the advisory affects value.' : '';
+    addUnique(actions, {
+      id: 'summarize-library',
+      label: 'Summarize this library',
+      prompt: `Summarize this software package. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the registry metadata, and use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the README. Report what the package does, its main entry points and API surface, the latest version and release cadence, the license, downloads or stars as a popularity signal, key dependencies and peer requirements, and maintenance health (last release date, open issues). Do not install it, add it to a project, or open any page.${goNote}`,
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'package-versions',
+      label: 'Check versions & vulnerabilities',
+      prompt: `Check this package's versions and known security advisories. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the latest version and compare it with the version shown on this page. Then call fetch_url on https://api.github.com/advisories?ecosystem=${ghsa}&affects=${pkg.name} (URL-encode the package name) to list advisories from the GitHub Advisory Database, reading each one's CVE id, summary, severity, and affected and fixed version ranges. Report the current version, whether this page is outdated, and each advisory with its severity and fixed version. An empty result means GitHub has no advisories for it, not that it is definitely safe. Do not install or upgrade anything.${goNote}`,
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'package-usage',
+      label: 'Find usage examples',
+      prompt: `Collect real usage examples for this package. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the README examples, and call fetch_url on ${pkg.api} to find the repository or homepage; then research_url that project's docs or examples page if it has one. Report copy-pasteable import and call snippets for the common tasks, note the version each example targets, and flag anything that looks deprecated. Do not install it or open a terminal.${goNote}`,
+      mode: 'ask',
+    });
+  }
+
+  const support = supportContext(host, path);
+  if (support && support.kind === 'ticket') {
+    addUnique(actions, {
+      id: 'summarize-ticket',
+      label: 'Summarize this ticket & next steps',
+      prompt: 'Summarize this support ticket and what to do next. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the whole conversation. Give the customer\u2019s issue, the account and environment details, what has already been tried, the current status, and the single next action. Quote the key message. Do not reply, assign, tag, or close the ticket.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-ticket', 'read_page', { includeChrome: false }, 'Read the ticket before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Summarize the issue, history, status, and next step.']),
+    });
+    addUnique(actions, {
+      id: 'draft-ticket-reply',
+      label: 'Draft a reply',
+      prompt: 'Draft a reply to this support ticket. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the customer\u2019s latest message, then write a concise, courteous reply that addresses it and states any next step or information needed. Present it as text only; do not send, assign, or change the ticket unless I ask.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'search-help-center',
+      label: 'Search the help center',
+      prompt: 'Find help-center answers for this ticket\u2019s issue. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the product and the exact error or symptom, then research_url the company\u2019s help center or knowledge base for it. Report the most relevant articles with links and a short answer to the customer\u2019s question. Do not post or change anything.',
+      mode: 'ask',
+    });
+  }
+
+  const travel = travelContext(host, path, pageInfo.url || '');
+  if (travel && travel.kind === 'offer') {
+    addUnique(actions, {
+      id: 'summarize-offer',
+      label: 'Summarize this option',
+      prompt: 'Summarize this travel option. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Report the price and currency and what it covers, the dates or times, location or route, layovers or check-in details, room or seat type, any review score shown, and included vs paid extras (baggage, taxes, fees). Quote the figures from the page and note the price may change. Do not book, pay, or change anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-offer', 'read_page', { includeChrome: false }, 'Read the travel option before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'Summarize price, dates, location, type, and fees.']),
+    });
+    addUnique(actions, {
+      id: 'explain-fare-rules',
+      label: 'Explain fare & cancellation rules',
+      prompt: 'Explain the fare or booking rules. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Summarize cancellation and change deadlines and fees, refundability, no-show rules, baggage or deposit terms, and check-in times, quoting the exact policy wording and flagging anything non-obvious. Do not book, pay, or change anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'compare-travel',
+      label: 'Compare with alternatives',
+      prompt: 'Compare this with alternatives. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the option\u2019s price, dates and terms, then research_url a search for comparable flights, hotels or rentals for the same dates on this site. Compare a few on total price, timing, location and flexibility, and recommend the best value with the tradeoffs. Prices shown may change. Do not book or pay for anything.',
+      mode: 'ask',
+    });
+  }
+  if (travel && travel.kind === 'booking') {
+    addUnique(actions, {
+      id: 'summarize-itinerary',
+      label: 'Summarize this itinerary',
+      prompt: 'Summarize this booking or itinerary. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List each leg or stay with dates, times, confirmation numbers, locations and traveler names, and the total paid. Flag anything missing or conflicting. Do not change, cancel, or pay for anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-itinerary', 'read_page', { includeChrome: false }, 'Read the itinerary before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'List legs, dates, confirmation numbers and totals.']),
+    });
+    addUnique(actions, {
+      id: 'trip-deadlines',
+      label: 'Key details & deadlines',
+      prompt: 'Pull the important dates and details from this booking. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List check-in and check-out or boarding times, cancellation and change deadlines, payment due dates, and any documents or actions required, each with its date. Do not change, cancel, or pay for anything.',
+      mode: 'ask',
+    });
+  }
+
+  const job = jobContext(host, path);
+  if (job && job.kind === 'job') {
+    addUnique(actions, {
+      id: 'summarize-job',
+      label: 'Summarize this job & match to me',
+      prompt: 'Summarize this job posting and how it fits me. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). State the role, company, location and work mode, seniority, the must-have and nice-to-have requirements, and then compare against my saved profile, calling out where I match and the gaps. Do not apply or submit anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-job', 'read_page', { includeChrome: false }, 'Read the job posting before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'Summarize the role and requirements and compare to my saved profile.']),
+    });
+    addUnique(actions, {
+      id: 'job-details',
+      label: 'Extract salary, requirements & benefits',
+      prompt: 'Pull the concrete terms from this job posting. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List the salary or pay range and currency (say if it is not stated), the required skills and experience, education, benefits and equity, and any application steps or deadlines. Quote the exact wording for pay and requirements. Do not apply or submit anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'draft-application',
+      label: 'Draft a tailored application',
+      prompt: 'Draft a tailored application for this job. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the posting and compare it with my saved profile, then write a short cover note and 3-5 resume bullets that map my experience to their requirements, using the posting\u2019s own keywords. Present it as text only; do not fill the form, apply, or submit anything unless I ask.',
+      mode: 'ask',
+    });
+  }
+  if (job && job.kind === 'joblist') {
+    addUnique(actions, {
+      id: 'rank-jobs',
+      label: 'Rank these listings for me',
+      prompt: 'Rank these job listings for me. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the visible listings. Rank them by fit to my saved profile, title match, location/work mode and pay where shown, and flag duplicates or staffing-agency reposts. Recommend which to apply to first and why. Do not open or apply to any listing.',
+      mode: 'ask',
+    });
+  }
+  if (job && job.kind === 'company') {
+    addUnique(actions, {
+      id: 'research-company',
+      label: 'Research this company',
+      prompt: 'Research this company for a job seeker. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the profile and reviews, and research_url recent news, funding and Glassdoor-style reviews. Summarize what the company does, size and funding, culture and review sentiment with representative quotes, and anything a candidate should probe in an interview. Label uncertain claims. Do not follow, message, or apply.',
+      mode: 'ask',
+    });
+  }
+
+  const restate = realEstateContext(host, path);
+  if (restate && restate.kind === 'listing') {
+    addUnique(actions, {
+      id: 'summarize-listing',
+      label: 'Summarize this listing',
+      prompt: 'Summarize this property listing. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Report the asking price and currency, property type, beds and baths, floor area and lot size, address or area, year built, key features, listing age and any price changes, and the HOA fees, taxes or other costs shown. Quote the figures from the page. Do not contact an agent, book a tour, or change anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-listing', 'read_page', { includeChrome: false }, 'Read the listing before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'Summarize price, size, features, history and costs.']),
+    });
+    addUnique(actions, {
+      id: 'listing-value-flags',
+      label: 'Estimate value & flag red flags',
+      prompt: 'Assess this listing\u2019s price and risks. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Compare the asking price with the price history and any price-per-area shown, note red flags (long time on market, repeated cuts, occupancy or condition caveats, high fees or special assessments), and list what to verify in person or with records. This is a rough read, not a valuation or financial advice. Do not contact an agent or change anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'compare-listings',
+      label: 'Compare with nearby listings',
+      prompt: 'Find comparable nearby listings. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the address, price, size and type, then research_url a search for similar homes in the same area on this portal. Compare the subject with a few close comparables on price, price-per-area, size and days on market, and say whether the asking price looks high, in line, or low. This is not a formal appraisal. Do not open or contact any listing.',
+      mode: 'ask',
+    });
+  }
+  if (restate && restate.kind === 'search') {
+    addUnique(actions, {
+      id: 'rank-listings',
+      label: 'Rank these listings for me',
+      prompt: 'Rank these property listings for me. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the visible listings. Rank them by fit to my saved criteria (price, size, beds/baths, area and commute where shown), flag stale or duplicate listings, and recommend which to look at first and why. Do not open or contact any listing.',
+      mode: 'ask',
+    });
+  }
+
+  const patent = patentContext(pageInfo.url || '');
+  if (patent) {
+    addUnique(actions, {
+      id: 'summarize-patent',
+      label: 'Summarize this patent',
+      prompt: 'Summarize this patent. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true); a patent PDF redirects to read_pdf. Report the title, publication and application numbers, assignee and inventors, the filing and priority dates, the technical field, the problem it solves, and a plain-language summary of the independent claims. Quote claim numbers you rely on. This is a summary, not a legal opinion on scope or validity. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-patent', 'read_page', { includeChrome: false }, 'Read the patent before summarizing it.', ['Call read_page with includeChrome:false; a patent PDF redirects to read_pdf.', 'Continue with continuationArgs while hasMore is true.', 'Summarize identifiers, parties, dates, field, problem, and independent claims.']),
+    });
+    addUnique(actions, {
+      id: 'find-prior-art',
+      label: 'Find prior art & similar patents',
+      prompt: 'Find prior art and similar patents. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the title, classification, and the claims, then research_url https://worldwide.espacenet.com/search?q=<key terms> and https://patents.google.com/?q=<key terms> to surface earlier or related documents. Group the results with publication numbers and links and explain how each relates to the claims. Note that this is a starting search, not a formal prior-art opinion. Do not modify anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'patent-claims-status',
+      label: 'Extract claims & legal status',
+      prompt: 'List this patent\u2019s claims and current legal status. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Reproduce the independent claims in full and summarize the dependent ones, then report the status shown (active, expired, abandoned, pending) and any family members or maintenance-fee events on the page. Say which legal status the page reflects and that it was not independently verified. This is not legal advice. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+
+  const medical = medicalContext(pageInfo.url || '');
+  if (medical && medical.kind === 'drug') {
+    addUnique(actions, {
+      id: 'summarize-drug-label',
+      label: 'Summarize this drug label',
+      prompt: 'Summarize this FDA drug label. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true); a label PDF redirects to read_pdf. Report the drug and strength/form, approved indications, dosing, contraindications, key warnings and precautions, notable interactions, and special populations, each with its section reference. This is a summary, not medical advice, and it is not dosing guidance for a specific patient. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-drug-label', 'read_page', { includeChrome: false }, 'Read the label before summarizing it.', ['Call read_page with includeChrome:false; a label PDF redirects to read_pdf.', 'Continue with continuationArgs while hasMore is true.', 'Summarize indications, dosing, contraindications, warnings, interactions.']),
+    });
+    addUnique(actions, {
+      id: 'drug-safety',
+      label: 'Side effects & interactions',
+      prompt: 'Pull the safety profile from this drug label. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List the common and serious adverse reactions, the boxed warning if any, contraindications, and the clinically important drug interactions with what to watch for. Note the section each comes from. This is not medical advice. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+  if (medical && medical.kind === 'compound') {
+    addUnique(actions, {
+      id: 'summarize-compound',
+      label: 'Summarize this compound',
+      prompt: 'Summarize this chemical compound. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the identity and uses, and call fetch_url on https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/<compound>/property/MolecularFormula,MolecularWeight,CanonicalSMILES/JSON for computed properties. Report the name and identifiers, molecular formula and weight, what it is used for, and its key hazards or safety notes from the page. Do not treat this as a substitute for a full safety data sheet. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+  if (medical && medical.kind === 'condition') {
+    addUnique(actions, {
+      id: 'explain-condition',
+      label: 'Explain this condition',
+      prompt: 'Explain this health topic in plain language. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Summarize what it is, common causes and risk factors, typical symptoms, how it is diagnosed and treated, and when to seek medical care, avoiding jargon. This is general information, not medical advice or a diagnosis. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('explain-condition', 'read_page', { includeChrome: false }, 'Read the health page before explaining it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'Explain causes, symptoms, treatment, and when to seek care.']),
+    });
+  }
+  if (medical && medical.kind === 'guidance') {
+    addUnique(actions, {
+      id: 'summarize-guidance',
+      label: 'Summarize this guidance',
+      prompt: 'Summarize this public-health guidance. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). State the issuing body and date, who the recommendation applies to, the key recommendations, and any caveats or evidence strength noted. This is a summary, not medical advice. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+
+  const finance = financeContext(pageInfo.url || '');
+  if (finance && finance.kind === 'filing') {
+    addUnique(actions, {
+      id: 'summarize-filing',
+      label: 'Summarize this filing',
+      prompt: 'Summarize this SEC filing. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true); a filing PDF redirects to read_pdf. Identify the filer, the form type and period, and summarize the material business and financial developments, the key figures, and any risk factors or material legal proceedings. Quote figures with their section references. This is a summary, not investment advice. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-filing', 'read_page', { includeChrome: false }, 'Read the filing before summarizing it.', ['Call read_page with includeChrome:false; a filing PDF redirects to read_pdf.', 'Continue with continuationArgs while hasMore is true.', 'Summarize the filer, form, period, developments, figures, and risks.']),
+    });
+    addUnique(actions, {
+      id: 'extract-financials',
+      label: 'Key financials & risk factors',
+      prompt: 'Pull the key financials and risk factors from this filing. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List revenue, net income, cash and debt, segment results, and guidance as stated, then summarize the principal risk factors in plain terms. Note the period and units for every figure. This is not investment advice. Do not modify anything.',
+      mode: 'ask',
+    });
+    if (finance.cik) {
+      addUnique(actions, {
+        id: 'compare-filings',
+        label: 'Compare with prior filing',
+        prompt: `Compare this filing with the prior comparable period. This is a read-only Ask run: you cannot navigate or click. Call fetch_url with header {"User-Agent":"WebBrain research contact@example.com"} on https://data.sec.gov/submissions/CIK${finance.cik}.json to find the accession of the same form type for the prior period and build its document URL (https://www.sec.gov/Archives/edgar/data/${finance.cik}/<accession-without-dashes>/). Read the prior document with fetch_url for HTML or read_pdf for a PDF, and use read_page for the current filing. Report the year-over-year changes in the key figures and any new or dropped risk factors. This is not investment advice. Do not modify anything.`,
+        mode: 'ask',
+      });
+    }
+  }
+  if (finance && finance.kind === 'quote') {
+    addUnique(actions, {
+      id: 'summarize-company-financials',
+      label: "Summarize this company's financials",
+      prompt: 'Summarize this company for an investor. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the quote and headline fundamentals, and call fetch_url with header {"User-Agent":"WebBrain research contact@example.com"} on https://www.sec.gov/files/company_tickers.json to map the ticker to a CIK, then https://data.sec.gov/submissions/CIK<cik>.json for the latest filings. Report the business, recent revenue and profit trend, valuation figures shown, and the most recent material filings. This is a summary, not investment advice. Do not trade or modify anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'whats-moving-it',
+      label: 'Recent filings & what is moving it',
+      prompt: 'Explain what is driving this stock right now. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the price move and any news shown, and research_url a recent-news and latest-SEC-filings search for the company. Summarize the catalysts (earnings, guidance, filings, news) with dates and links, and say what you could not confirm. This is not investment advice. Do not trade or modify anything.',
+      mode: 'ask',
+    });
+  }
+
+  const legal = legalContext(pageInfo.url || '');
+  if (legal && (legal.kind === 'case' || legal.kind === 'legal')) {
+    addUnique(actions, {
+      id: 'summarize-legal-case',
+      label: 'Summarize this case',
+      prompt: 'Summarize this court opinion or legal document. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true); on a PDF opinion it redirects to read_pdf. Report the parties and procedural posture, the legal questions, the holding and the decisive reasoning, any dissent or concurrence, and the disposition. Quote the key passages with page or section references. This is a summary, not legal advice. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-legal-case', 'read_page', { includeChrome: false }, 'Read the opinion before summarizing it.', ['Call read_page with includeChrome:false; a PDF opinion redirects to read_pdf.', 'Continue with continuationArgs while hasMore is true.', 'Summarize posture, questions, holding, reasoning, and disposition.']),
+    });
+    addUnique(actions, {
+      id: 'find-precedent',
+      label: 'Find precedent & similar cases',
+      prompt: 'Find authority relevant to this case. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the case name, citation, and the legal issues, then research_url https://www.courtlistener.com/?q=<issue or citation> and https://scholar.google.com/scholar?q=<issue>&as_sdt=2006 to surface citing and similar decisions. Group the results by how they bear on the issue (supporting, contrasting, foundational) with citations and links, and note that you could not verify subsequent treatment without a citator. Do not file or cite anything into a document.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'extract-legal-citations',
+      label: 'Extract key citations',
+      prompt: 'List the authorities this document relies on. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Extract the cited cases, statutes, and regulations with their citations and the point each supports, and flag any that look overruled, amended, or repealed if the page says so. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+  if (legal && legal.kind === 'docket') {
+    addUnique(actions, {
+      id: 'summarize-docket',
+      label: 'Summarize the docket & deadlines',
+      prompt: 'Summarize this case docket. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Give a chronological summary of the filings and orders, the current posture, the parties and counsel, and any upcoming deadlines or hearing dates shown. Flag gaps where the docket is not fully loaded. Do not file, sign, or change anything.',
+      mode: 'ask',
+    });
+  }
+  if (legal && legal.kind === 'statute') {
+    addUnique(actions, {
+      id: 'summarize-statute',
+      label: 'Summarize this statute & current text',
+      prompt: 'Summarize this statute or regulation. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). State the jurisdiction and citation, what the provision requires or prohibits, defined terms, exceptions, penalties, and the effective or amendment date shown on the page. Say which version you read and that currency of law was not independently verified. This is a summary, not legal advice. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+  if (legal && legal.kind === 'bill') {
+    addUnique(actions, {
+      id: 'summarize-bill',
+      label: 'Summarize this bill & status',
+      prompt: 'Summarize this bill and its status. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Report the official title, sponsors, current legislative stage and last action, the main provisions and their practical effect, and any committee referrals or deadlines. Do not take any action on the page.',
+      mode: 'ask',
+    });
+  }
+
+  const learning = learningContext(host, path);
+  if (learning && learning.kind !== 'lms') {
+    addUnique(actions, {
+      id: 'explain-concept',
+      label: 'Explain this simply',
+      prompt: 'Explain this lesson or article simply. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Re-explain the core idea in plain language with a concrete analogy, define any prerequisite terms it assumes, and end with the two or three things most worth remembering. Do not change the page.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('explain-concept', 'read_page', { includeChrome: false }, 'Read the lesson before explaining it.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Explain the idea plainly with an analogy and the key takeaways.']),
+    });
+    addUnique(actions, {
+      id: 'make-flashcards',
+      label: 'Make flashcards',
+      prompt: 'Turn this page into study flashcards. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Produce 10-15 question-and-answer pairs as a two-column list (front, then back), each testing one fact or concept from the material, ordered from basics to harder. Do not change the page.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('make-flashcards', 'read_page', { includeChrome: false }, 'Read the page before making flashcards.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Write the Q&A flashcards from the material.']),
+    });
+    addUnique(actions, {
+      id: 'quiz-me',
+      label: 'Quiz me',
+      prompt: 'Make a self-test from this page. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Write 6-10 questions mixing recall and application about the material, then give a separate answer key below them so I can test myself before checking. Do not change the page.',
+      mode: 'ask',
+    });
+  }
+  if (learning && learning.kind === 'lms') {
+    addUnique(actions, {
+      id: 'lms-due-work',
+      label: 'Summarize due work & grades',
+      prompt: 'Summarize my due work and grades. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the visible assignments, grades, and dates. List each item with its due date and current grade, and flag anything overdue or at risk. Do not submit, click, or change anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('lms-due-work', 'read_page', { includeChrome: false }, 'Read the dashboard before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'List assignments with due dates and grades and flag what is at risk.']),
+    });
+    addUnique(actions, {
+      id: 'lms-study-plan',
+      label: 'Build a study plan',
+      prompt: 'Build a study plan from my deadlines. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the visible assignments and due dates, then propose a day-by-day plan to the nearest deadlines, weighting heavier or lower-graded work first. Ask me how many hours per day I have before finalizing. Do not submit or change anything.',
+      mode: 'ask',
+    });
+  }
+
+  const ghIssue = host === 'github.com' ? githubIssueContext(path) : null;
+  if (ghIssue) {
+    addUnique(actions, {
+      id: 'summarize-github-issue',
+      label: 'Summarize this issue & repro',
+      prompt: `Summarize GitHub issue ${ghIssue.owner}/${ghIssue.repo}#${ghIssue.number}. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the issue body and comments, and call fetch_url on https://api.github.com/repos/${ghIssue.owner}/${ghIssue.repo}/issues/${ghIssue.number} for the structured report. Summarize the problem, the reproduction steps and environment, expected versus actual behavior, current triage and linked work, and which code the fix would likely touch. Do not comment, label, close, or modify the issue.`,
+      mode: 'ask',
+    });
+  }
+
+  const ghRun = host === 'github.com' ? githubActionsRunContext(path) : null;
+  if (ghRun) {
+    addUnique(actions, {
+      id: 'explain-ci-run',
+      label: 'Explain this failed build',
+      prompt: `Explain the failure in GitHub Actions run ${ghRun.owner}/${ghRun.repo}#${ghRun.run}. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the failed job's log. Identify the failing step and the exact error line, explain the likely root cause, and give concrete fix steps or the config to change. If the log is collapsed or not loaded, say which part you could not read. Do not re-run, cancel, or edit the workflow.`,
+      mode: 'ask',
+    });
+  }
+
+  const qna = QNA_HOST_RE.test(host) ? SO_QUESTION_PATH_RE.exec(path) : null;
+  if (qna) {
+    const seSite = host === 'codereview.stackoverflow.com' ? 'codereview'
+      : (host.replace(/\.com$/i, '') || 'stackoverflow');
+    addUnique(actions, {
+      id: 'explain-qna',
+      label: 'Explain this Q&A',
+      prompt: `Explain this Q&A thread and its best answer. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the question and answers, and call fetch_url on https://api.stackexchange.com/2.3/questions/${qna[1]}/answers?site=${seSite}&order=desc&sort=votes&filter=withbody for the ranked answers. Restate the problem, give the accepted or top-voted solution with its code, explain why it works, and note caveats, version constraints, and any better alternatives. Do not post, vote, or comment.`,
+      mode: 'ask',
+    });
+  }
+
+  if (!pkg && !ghIssue && !ghRun && !qna && looksLikeStacktrace(pageInfo)) {
+    addUnique(actions, {
+      id: 'explain-error',
+      label: 'Explain this error',
+      prompt: 'Explain the error or stack trace on this page. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the full error and trace. Identify the exception type and the deepest in-project frame, explain the likely root cause, and give concrete fix steps or the code/config to change. Quote the exact error line you are reasoning from, and say if the trace is truncated. Do not run or install anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions(
+        'explain-error',
+        'read_page',
+        { includeChrome: false },
+        'Read the error page before explaining it.',
+        ['Call read_page with includeChrome:false.', 'While read_page returns hasMore:true, continue with the exact returned continuationArgs until hasMore is false.', 'Explain the error type, root cause, and fix from the trace.'],
+      ),
+    });
+  }
+
+  const news = newsContext(host, path);
+  if (news && news.kind === 'article') {
+    addUnique(actions, {
+      id: 'trace-claim-source',
+      label: 'Trace this story to its source',
+      prompt: 'Trace this article back to its primary source. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to find what the story rests on, then research_url the underlying study, filing, dataset, press release or official document it cites. Report the original source with a link, note whether the article\u2019s claims match it, and flag any strong claim with no source. Do not treat this as a formal fact-check. Do not modify anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'who-funded-this',
+      label: 'Who funded or owns this',
+      prompt: 'Check the money and ownership behind this piece. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for funding, sponsorship, disclosure and conflict-of-interest statements, and research_url the outlet\u2019s ownership and any funder named. Report who owns or funds the outlet and the story, whether it is sponsored or opinion, and any disclosed conflicts. Label what you could not confirm. Do not modify anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'summarize-flag-claims',
+      label: 'Summarize & flag unverified claims',
+      prompt: 'Summarize this article and separate sourced claims from unsourced ones. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Give a neutral summary of what the article asserts, then list its key claims and mark each as sourced (with what it cites) or unsupported. Note loaded language or missing context without editorializing. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-flag-claims', 'read_page', { includeChrome: false }, 'Read the article before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Summarize the claims and mark each sourced or unsupported.']),
+    });
+  }
+
   const googleDoc = exactHost === 'docs.google.com' ? googleDocContext(path) : null;
   if (googleDoc) {
     const readSteps = googleDocReadSteps(googleDoc.docId);
@@ -1034,6 +1771,21 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
         ['Call read_youtube_transcript for the active tab with timestamps:true, text_limit:6000, and include_segments:false.', 'Summarize the transcript with key points and timestamps when available.'],
       ),
     });
+    if (/lecture|lesson|course|tutorial|training|chapter|walkthrough|introduction to|intro to|\blearn\b/i.test(pageInfo.title || '')) {
+      addUnique(actions, {
+        id: 'lecture-flashcards',
+        label: 'Flashcards from this lecture',
+        prompt: 'Make study flashcards from this lecture video. Use read_youtube_transcript for the current video first, omitting url so it uses the active tab. If there is no transcript, say so and use only the visible page context. Then produce 10-15 question-and-answer pairs (front, then back) testing the key concepts from the lecture, ordered basics to harder. Do not post or change anything.',
+        mode: 'ask',
+        runOptions: firstToolRunOptions(
+          'lecture-flashcards',
+          'read_youtube_transcript',
+          { timestamps: false, text_limit: 8000, include_segments: false },
+          'Read the lecture transcript before making flashcards.',
+          ['Call read_youtube_transcript for the active tab with text_limit:8000 and include_segments:false.', 'Write Q&A flashcards from the lecture content.'],
+        ),
+      });
+    }
   }
 
   const publicMediaHost = PUBLIC_MEDIA_HOST_RE.test(host) || isMastodonMediaPage(pageInfo.url || '');

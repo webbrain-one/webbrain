@@ -33,6 +33,7 @@ import {
 import { buildRecommendedActions, isDocumentTabUrl, shouldShowRecommendedActions } from './recommended-actions.js';
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
 import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js';
+import { isEdgeBrowser } from './install.js';
 import {
   formatSelectionPromptForDisplay,
   normalizeSelectionAction,
@@ -309,6 +310,11 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
       helpImproveSavePromise = persistHelpImprovePreference();
     });
   }
+
+  // On Edge the new tab cannot be handed back to the browser, so the gate always
+  // shows the WebBrain page and the opt-out is inert. Hide it so onboarding does
+  // not promise a switch that does nothing there.
+  if (newTabCheckbox && isEdgeBrowser()) document.getElementById('ob-newtab')?.toggleAttribute('hidden', true);
 
   async function dismissOnboarding() {
     if (dismissed) return;

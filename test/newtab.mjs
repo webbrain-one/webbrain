@@ -3207,15 +3207,17 @@ test('opt-in: the new tab hands the tab to the browser unless newTabEnabled is t
   const on = chromeEnv({ stored: { newTabEnabled: true } });
   assert.equal(await gate.shouldShowWebBrainNewTab(on.env), true);
   assert.deepEqual(on.calls.filter((c) => c[0] === 'update'), []);
-  // Edge does not serve chrome://new-tab-page/, so it gets its own fallback (by brand or by UA)
+  // Edge cannot be handed back to its own new tab: chrome-search://local-ntp is blocked
+  // (ERR_BLOCKED_BY_CLIENT) and edge://newtab re-triggers this override. So, like Firefox,
+  // the gate never redirects on Edge and the page is always shown (by brand or by UA).
   for (const navigator of [
     { userAgentData: { brands: [{ brand: 'Chromium' }, { brand: 'Microsoft Edge' }] }, userAgent: 'x' },
     { userAgent: 'Mozilla/5.0 AppleWebKit/537.36 Chrome/141.0 Safari/537.36 Edg/141.0.0.0' },
   ]) {
     const edge = chromeEnv();
     edge.env.navigator = navigator;
-    assert.equal(await gate.shouldShowWebBrainNewTab(edge.env), false);
-    assert.deepEqual(edge.calls.filter((c) => c[0] === 'update'), [['update', 7, { url: 'chrome-search://local-ntp/local-ntp.html' }]]);
+    assert.equal(await gate.shouldShowWebBrainNewTab(edge.env), true, 'Edge shows the page, never a blocked redirect');
+    assert.deepEqual(edge.calls.filter((c) => c[0] === 'update'), [], 'Edge must not navigate to the blocked local-ntp');
   }
   const chromeUa = chromeEnv();
   chromeUa.env.navigator = { userAgentData: { brands: [{ brand: 'Google Chrome' }] }, userAgent: 'Mozilla/5.0 Chrome/141.0 Safari/537.36' };

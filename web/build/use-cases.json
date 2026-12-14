@@ -1,0 +1,389 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Summarize a Python package on PyPI",
+    "description": "Which GitHub commit produced Requests 2.34.2? See how to trace a Python package to its source from the PyPI page before installing it.",
+    "category": "Programming",
+    "demoTitle": "Review Requests on PyPI before installing it",
+    "steps": [
+      {
+        "title": "Open Requests on PyPI",
+        "body": "Check the version at the top of the project page. This example uses Requests 2.34.2. Open the WebBrain side panel beside it."
+      },
+      {
+        "title": "Choose “Summarize this library”",
+        "body": "WebBrain reads the project page and asks PyPI for package metadata. If you see a permission prompt, check for pypi.org and choose “Allow once”."
+      },
+      {
+        "title": "Match the release to the source",
+        "body": "In this example, the summary points to commit 6e83187 in psf/requests. Open the release files on PyPI and compare the full commit hash in each file’s provenance details."
+      }
+    ],
+    "transcript": "Which commit shipped as Requests 2.34.2?\nStart on the package page.\nChoose “Summarize this library” in WebBrain.\nWebBrain reads the project page.\nIt also requests release details from the PyPI registry.\nCheck the domain before granting access.\nChoose “Allow once” for pypi.org.\nWebBrain checks the release metadata.\nLookup time shortened for this demo.\nBoth files used PyPI Trusted Publishing.\nThe summary identifies the GitHub repository.\nThe release traces back to commit 6e83187.\nCheck the full hash in the file details on PyPI.\nReview the release without installing it.\nwebbrain.one   ·   WebBrain for developers",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Open Requests 2.34.2 on PyPI",
+    "date": "2026-12-14",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Does WebBrain install the package?",
+        "answer": "No. This action reads the project page and public registry data. It leaves your Python environment and project files alone."
+      },
+      {
+        "question": "Can I summarize packages outside PyPI?",
+        "answer": "Yes. The same action appears on supported package pages on npm, crates.io, RubyGems, and Packagist, among others."
+      }
+    ],
+    "captions": "Which commit shipped as Requests 2.34.2?\nStart on the package page.\nChoose “Summarize this library” in WebBrain.\nWebBrain reads the project page.\nIt also requests release details from the PyPI registry.\nCheck the domain before granting access.\nChoose “Allow once” for pypi.org.\nWebBrain checks the release metadata.\nLookup time shortened for this demo.\nBoth files used PyPI Trusted Publishing.\nThe summary identifies the GitHub repository.\nThe release traces back to commit 6e83187.\nCheck the full hash in the file details on PyPI.\nReview the release without installing it.\nwebbrain.one   ·   WebBrain for developers"
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Make flashcards from a Wikipedia article",
+    "description": "Could you explain photosynthesis from memory? Turn a Wikipedia article into practice questions, then check your answers alongside the source.",
+    "category": "Studying",
+    "demoTitle": "Turn the photosynthesis article into study cards",
+    "steps": [
+      {
+        "title": "Open the article",
+        "body": "Start with the Wikipedia article on photosynthesis. Open the WebBrain side panel to see the study actions for that page."
+      },
+      {
+        "title": "Choose “Make flashcards”",
+        "body": "WebBrain reads the article and asks for 10 to 15 question-and-answer pairs, starting with the basics. Each card focuses on one idea."
+      },
+      {
+        "title": "Try answering from memory",
+        "body": "Cover the answer column and read a question. If a card trips you up, find that term in the article and explain it in your own words."
+      }
+    ],
+    "transcript": "On Wikipedia, choose “Make flashcards” in WebBrain. The demo follows a question from the article on photosynthesis, then highlights the answer in the next column.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Read Photosynthesis on Wikipedia",
+    "date": "2026-12-14",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Can I keep the answers out of sight?",
+        "answer": "Choose “Quiz me” for a self-test with a separate answer key below the questions. The flashcard view puts each answer beside its question."
+      },
+      {
+        "question": "Can I make flashcards from a course lesson?",
+        "answer": "Yes. Look for “Make flashcards” on supported lesson pages from Khan Academy, Coursera, edX, and MIT OpenCourseWare."
+      }
+    ],
+    "captions": "Could you explain photosynthesis from memory?\nTurn the article into flashcards.\nChoose “Make flashcards” in the WebBrain side panel.\nWebBrain reads the open article.\nReading time shortened for this demo.\nEach row pairs a question with an answer.\nRead the left column first.\nPick one question and cover the answer.\nWhy do plants appear green?\nPause here and try to answer.\nChlorophyll reflects green light.\nCheck your answer against the card.\nGo back to the article for the details.\nwebbrain.one   ·   Study with WebBrain"
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Summarize a court opinion on Justia",
+    "description": "What did the court decide, and why? Use Brown v. Board of Education to separate the holding from the reasoning while you read the opinion.",
+    "category": "Legal research",
+    "demoTitle": "Read Brown v. Board of Education with WebBrain",
+    "steps": [
+      {
+        "title": "Open the 1954 opinion",
+        "body": "Find Brown v. Board of Education on Justia. Check the citation, 347 U.S. 483, to make sure you have the right decision."
+      },
+      {
+        "title": "Choose “Summarize this case”",
+        "body": "In the WebBrain side panel, look for the legal question, the court’s answer, and the reasons behind it. The summary also covers how the case reached the court."
+      },
+      {
+        "title": "Trace the holding to the opinion",
+        "body": "Search the opinion for “inherently unequal” with Command+F on Mac or Ctrl+F on Windows. Read the full paragraph on page 495 before quoting it in a case brief."
+      }
+    ],
+    "transcript": "Open Brown v. Board of Education on Justia and choose “Summarize this case” in WebBrain. Read the parties, holding, and reasoning in the side panel. Search the opinion for “inherently unequal” and compare the summary with the full paragraph on page 495.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Read Brown v. Board of Education on Justia",
+    "date": "2026-12-14",
+    "duration": 30,
+    "note": "Use the summary as a reading aid. Check the opinion and later decisions before relying on a legal proposition.",
+    "faq": [
+      {
+        "question": "Can I see which cases the court cited?",
+        "answer": "Choose “Extract key citations” for the authorities discussed in the opinion and the point each supports. Check the citations against the original text."
+      },
+      {
+        "question": "Does the summary tell me whether the case is still good law?",
+        "answer": "No. WebBrain summarizes the document you opened. Use a legal citator to check how later courts have treated the decision."
+      }
+    ],
+    "captions": "What did the Court decide, and why?\nBrown v. Board of Education, 1954\nChoose “Summarize this case” in WebBrain.\nWebBrain reads the opinion on Justia.\nReading time shortened for this demo.\nStart with the parties.\nWho brought the case to the Supreme Court?\nFind the holding and the Court’s reasoning.\nPick a phrase from the summary.\nLook for “inherently unequal” on page 495.\nFind the same words in the opinion.\nUse Command+F on Mac or Ctrl+F on Windows.\nRead the full paragraph before you cite.\nwebbrain.one   ·   Read with WebBrain"
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Check net sales in a 10-K filing on SEC EDGAR",
+    "description": "What were Apple’s net sales in fiscal 2024? Summarize its Form 10-K with WebBrain, then check the reporting period, units and total on SEC EDGAR.",
+    "category": "Financial research",
+    "demoTitle": "Verify Apple’s fiscal 2024 net sales in its Form 10-K",
+    "steps": [
+      {
+        "title": "Open Apple’s Form 10-K",
+        "body": "Go to Apple’s annual report on SEC EDGAR. Check the cover for the fiscal year ended September 28, 2024."
+      },
+      {
+        "title": "Choose “Summarize this filing”",
+        "body": "Open WebBrain beside the report. Under “Key financial figures,” the summary lists net sales of $391.035 billion and points to Item 8, page 29."
+      },
+      {
+        "title": "Verify the total on page 29",
+        "body": "Find “Total net sales” in the Consolidated Statements of Operations. The 2024 column shows 391,035. The heading says “In millions,” so divide by 1,000 to get $391.035 billion."
+      }
+    ],
+    "transcript": "What were Apple’s net sales in fiscal 2024?\nOpen Apple’s 10-K on SEC EDGAR.\nChoose “Summarize this filing” in WebBrain.\nWebBrain reads the filing.\nWe cut two retries and the wait from this demo.\nCheck the company and reporting period.\nApple’s fiscal year ended September 28, 2024.\nThe summary shows $391.035 billion in net sales.\nIt points to page 29 in Item 8.\nCheck the units on page 29.\nApple reports net sales in millions of dollars.\nRead the 2024 column for total net sales.\n$391,035 million equals $391.035 billion.\nThe figure matches Apple’s 10-K.\nwebbrain.one   ·   WebBrain for financial research",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Open Apple’s 2024 Form 10-K on SEC EDGAR",
+    "date": "2026-12-14",
+    "duration": 30,
+    "note": "WebBrain read only part of this long filing. Check each figure in the original financial statements. This walkthrough does not provide investment advice.",
+    "faq": [
+      {
+        "question": "Can I focus on the financial statements and risks?",
+        "answer": "Choose “Key financials & risk factors” to focus on figures such as revenue, net income, cash, and debt, along with the risks the company describes."
+      },
+      {
+        "question": "Can I compare this filing with the previous one?",
+        "answer": "Look for “Compare with prior filing” when the SEC filing URL includes the company’s Central Index Key (CIK). WebBrain uses that identifier to look up the previous filing of the same type."
+      }
+    ],
+    "captions": "What were Apple’s net sales in fiscal 2024?\nOpen Apple’s 10-K on SEC EDGAR.\nChoose “Summarize this filing” in WebBrain.\nWebBrain reads the filing.\nWe cut two retries and the wait from this demo.\nCheck the company and reporting period.\nApple’s fiscal year ended September 28, 2024.\nThe summary shows $391.035 billion in net sales.\nIt points to page 29 in Item 8.\nCheck the units on page 29.\nApple reports net sales in millions of dollars.\nRead the 2024 column for total net sales.\n$391,035 million equals $391.035 billion.\nThe figure matches Apple’s 10-K.\nwebbrain.one   ·   WebBrain for financial research"
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Summarize a PubChem compound",
+    "description": "Which record did that formula come from? See how WebBrain brings caffeine’s PubChem ID, molecular formula and weight together in the side panel.",
+    "category": "Chemistry",
+    "demoTitle": "Look up caffeine in PubChem",
+    "steps": [
+      {
+        "title": "Open the compound record",
+        "body": "Search PubChem for caffeine and open the result with compound ID 2519. That number identifies the exact record you’re reading."
+      },
+      {
+        "title": "Choose “Summarize this compound”",
+        "body": "Open the WebBrain side panel. If WebBrain asks to contact pubchem.ncbi.nlm.nih.gov, choose “Allow once” to look up the compound data for this request."
+      },
+      {
+        "title": "Check the values against the source",
+        "body": "Look for C₈H₁₀N₄O₂ and 194.19 g/mol on the caffeine page. Keep the unit and the record link with the values in your notes."
+      }
+    ],
+    "transcript": "Open the caffeine record on PubChem and select “Summarize this compound” in WebBrain. Choose “Allow once” for the PubChem request. The summary shows CID 2519, molecular formula C₈H₁₀N₄O₂ and molecular weight 194.19 g/mol. Keep the source link with those values.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Open caffeine on PubChem",
+    "date": "2026-12-14",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Why don’t I see the action on PubChem’s home page?",
+        "answer": "WebBrain looks for an individual compound record. Open a result with /compound/ in its address, then check the side panel."
+      },
+      {
+        "question": "Does WebBrain contact PubChem directly?",
+        "answer": "Yes. The action requests computed properties from PubChem’s PUG REST service using the compound name."
+      }
+    ],
+    "captions": "Which record did that formula come from?\nStart with caffeine on PubChem.\nChoose “Summarize this compound” in WebBrain.\nReview the request to contact PubChem.\nChoose “Allow once” for this lookup.\nWebBrain fetches the compound data.\nReading time shortened for this demo.\nMatch the compound ID to the open record.\nPubChem lists caffeine as CID 2519.\nFind the molecular formula.\nFor caffeine, it’s C8H10N4O2.\nKeep the unit with the molecular weight.\nCaffeine’s molecular weight is 194.19 g/mol.\nSave the record link with your notes.\nwebbrain.one   ·   Study with WebBrain"
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Read patent claims in plain English",
+    "description": "How do two toy bricks hold together? Follow WebBrain’s explanation of a 1961 patent back to the numbered claim and the drawing.",
+    "category": "Patent research",
+    "demoTitle": "Read the toy building brick patent",
+    "steps": [
+      {
+        "title": "Open the patent on Google Patents",
+        "body": "Look up US3005282A, “Toy building brick.” Keep the drawings visible so you can compare the words in the claims with the parts they describe."
+      },
+      {
+        "title": "Choose “Summarize this patent”",
+        "body": "WebBrain reads the document and explains the problem the inventor set out to solve. Look for the independent claim numbers in the summary."
+      },
+      {
+        "title": "Find the connection in claim 1",
+        "body": "Jump to Claims. Trace how the round studs on one brick fit between a tube and a wall inside the next brick. Compare that passage with the drawing."
+      }
+    ],
+    "transcript": "What holds these two bricks together? Open the toy building brick patent on Google Patents. Choose “Summarize this patent” in WebBrain. Follow the explanation back to claim 1. Find the studs, the tube and the wall in the drawing.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Open US3005282A on Google Patents",
+    "date": "2026-12-14",
+    "duration": 30,
+    "note": "Use the summary as a reading guide. It cannot establish a patent’s legal scope or validity.",
+    "faq": [
+      {
+        "question": "Can I see the exact claim language?",
+        "answer": "Choose “Extract claims & legal status” to request the original text of the independent claims and a summary of the dependent ones. Check the wording in the published document."
+      },
+      {
+        "question": "What if I want to compare similar inventions?",
+        "answer": "Choose “Find prior art & similar patents” to search Google Patents and Espacenet. Use the publication numbers to open promising matches."
+      }
+    ],
+    "captions": "How do two toy bricks hold together?\nOpen the 1961 patent for a toy building brick.\nChoose “Summarize this patent” in WebBrain.\nWebBrain reads the patent.\nWe retried once and shortened the wait.\nThis summary covers part of the page.\nUse it as a reading guide.\nWhat does claim 1 describe?\nStuds on one brick grip a tube and a wall inside the other.\nFind claim 1 in the original patent.\nLook for “clamping engagement”.\nCompare the final lines of the claim with the summary.\nCheck the full document and its disclaimer.\nA partial summary cannot establish legal scope."
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Extract salary and job requirements",
+    "description": "Two cities, one salary range. See how to check which location the posted pay covers and pull the role’s requirements and benefits into one view.",
+    "category": "Job search",
+    "demoTitle": "Check the pay range on a Greenhouse listing",
+    "steps": [
+      {
+        "title": "Open a single job posting",
+        "body": "The example is a Next.js engineering role at Vercel. The listing names both San Francisco and New York City, so the location attached to the salary matters."
+      },
+      {
+        "title": "Choose “Extract salary, requirements & benefits”",
+        "body": "WebBrain reads the posting in the current tab. It pulls out the pay range, required experience and benefits, with the employer’s wording for pay and qualifications."
+      },
+      {
+        "title": "Check which city the range covers",
+        "body": "Compare the pay quote with the compensation section. Vercel lists $196,000–$294,000 in base pay for San Francisco and says pay elsewhere may vary. Ask the recruiter for the New York City range."
+      }
+    ],
+    "transcript": "Two cities. One salary range. Does it apply to both? Open the Greenhouse listing and choose “Extract salary, requirements & benefits” in WebBrain. The pay quote covers San Francisco. Review the benefits, then check the compensation paragraph in the original posting. Ask the recruiter for the New York City range.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Open Vercel’s listing on Greenhouse",
+    "date": "2026-12-14",
+    "duration": 30,
+    "note": "Job listings can change or close. If this one has expired, try another open role on Greenhouse or Lever.",
+    "faq": [
+      {
+        "question": "What happens if the employer leaves out the salary?",
+        "answer": "The action asks WebBrain to mark the pay as unstated. It does not request a market estimate."
+      },
+      {
+        "question": "Does this send an application?",
+        "answer": "No. This action reads the posting. You can review the requirements and decide whether to apply yourself."
+      }
+    ],
+    "captions": "Two cities. One salary range.\nDoes it apply to both?\nOpen Vercel’s job posting on Greenhouse.\nChoose “Extract salary, requirements & benefits” in WebBrain.\nWebBrain reads the posting.\nReading time shortened for this demo.\nThe role is hybrid in either city.\nSan Francisco or New York City, with three days a week in the office.\nThe pay quote names just one city.\nSan Francisco base pay is $196,000–$294,000.\nBenefits appear separately.\nVercel also lists equity and health coverage.\nCheck the original compensation paragraph.\nVercel says pay outside San Francisco may vary.\nApplying in New York? Ask for that range.\nwebbrain.one   ·   WebBrain for job search"
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Summarize a property listing",
+    "description": "The asking price is easy to spot. What about recurring fees? Use WebBrain to find the charges listed alongside a home’s price, floor area and features.",
+    "category": "Real estate",
+    "demoTitle": "Find recurring fees in a property listing",
+    "steps": [
+      {
+        "title": "Open one property",
+        "body": "Open the full listing so WebBrain can read the description and property details together. This Rightmove example shows a two-bedroom flat in London."
+      },
+      {
+        "title": "Choose “Summarize this listing”",
+        "body": "In the WebBrain side panel, start with the asking price of £1,095,000. Scroll down to “Costs shown” to see the service charge and its billing period."
+      },
+      {
+        "title": "Check how often each fee applies",
+        "body": "Compare the summary with “Key features” in the listing. The agent quotes approximately £3,500 per year. Keep both the estimate and the yearly period with the amount."
+      }
+    ],
+    "transcript": "What is the annual service charge on this London flat? Choose “Summarize this listing” in WebBrain. The asking price is £1,095,000. Under “Costs shown,” the summary lists a service charge of approximately £3,500 per year. Check the amount and period against “Key features” on Rightmove.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Open the Rightmove listing",
+    "date": "2026-12-14",
+    "duration": 30,
+    "note": "Listings change. If the example has been removed, open another property on Rightmove, Zoopla or Redfin.",
+    "faq": [
+      {
+        "question": "Can I see previous asking prices?",
+        "answer": "WebBrain looks for price changes on the page you have open. A listing without a price history may only show the current asking price."
+      },
+      {
+        "question": "Does the summary contact the agent?",
+        "answer": "No. The action reads the listing without sending a message or booking a tour."
+      }
+    ],
+    "captions": "You’ve seen the asking price.\nWhat’s the annual service charge for this flat?\nOpen the Rightmove listing.\nChoose “Summarize this listing” in WebBrain.\nWebBrain reads the property details.\nReading time shortened for this demo.\nThe summary shows a £1,095,000 asking price.\nScroll down to see the other costs.\nLook under “Costs shown”.\nThe service charge is about £3,500 per year.\nCheck the original listing.\nThe agent lists the charge under “Key features”.\nTwo details matter here.\n“Approx” means it’s an estimate. “Per annum” means yearly.\nCheck both the amount and the billing period.\nwebbrain.one   ·   WebBrain for property listings"
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Trace a news story to its source",
+    "description": "How many years make up “decades”? Follow a claim about Neptune’s rings from The Guardian to the original Webb telescope announcement and compare the wording.",
+    "category": "News research",
+    "demoTitle": "Check a claim about Neptune’s rings against the Webb release",
+    "steps": [
+      {
+        "title": "Start with one claim",
+        "body": "In September 2022, The Guardian reported that the Webb telescope had captured Neptune’s rings in “detail not seen in decades”. How long had it been since astronomers had such a clear view?"
+      },
+      {
+        "title": "Choose “Trace this story to its source”",
+        "body": "Open the WebBrain side panel on the article. Review each website request as it appears. The demo uses “Allow once” for science.nasa.gov. Look under “Primary source” for the link to release 2022-046."
+      },
+      {
+        "title": "Read the release alongside the story",
+        "body": "The Space Telescope Science Institute published release 2022-046 for NASA on September 21, 2022. The announcement describes the clearest view of the rings in more than 30 years. That supports the article’s wording about the rings."
+      }
+    ],
+    "transcript": "How long had it been since astronomers had seen Neptune’s rings this clearly? Open The Guardian’s story in WebBrain. Choose “Trace this story to its source” and review the request for access to science.nasa.gov. Follow the primary source link to release 2022-046. The release says more than 30 years. That supports the article’s wording about the rings.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Open the story in The Guardian",
+    "date": "2026-12-14",
+    "duration": 30,
+    "note": "The video skips the wait and additional permission prompts. Review each request before allowing WebBrain to check another site.",
+    "faq": [
+      {
+        "question": "How do I know I have the right release?",
+        "answer": "Match the release number, publication date and subject. In this example the September 21 announcement describes Webb’s image of Neptune’s rings. Check the sentence about the rings to see how long it had been."
+      },
+      {
+        "question": "Does that verify the entire article?",
+        "answer": "No. This comparison supports the claim about the clarity of the rings. Other details, including quotations attributed to scientists, need their own sources."
+      }
+    ],
+    "captions": "How long since Neptune’s rings looked this clear?\nThe Guardian reported “detail not seen in decades” in 2022.\nLook for the original announcement.\nChoose “Trace this story to its source” in WebBrain.\nCheck the request for science.nasa.gov.\nHere we choose “Allow once”.\nWebBrain checks the sources.\nWaits and further permission prompts omitted.\nFollow the primary source link.\nWebBrain points to STScI/NASA release 2022-046.\nCheck the release number and date.\nBoth the story and the release are dated September 21, 2022.\nHow many decades?\nThe release says “more than 30 years”.\nThat supports the claim about the rings.\nwebbrain.one   ·   Trace news sources with WebBrain"
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Check hotel cancellation rules",
+    "description": "Can I cancel this room for free? Use WebBrain to read a hotel’s house rules on Booking.com and see which details depend on the room and dates you choose.",
+    "category": "Travel",
+    "demoTitle": "Check cancellation terms on Booking.com",
+    "steps": [
+      {
+        "title": "Open the hotel listing",
+        "body": "The example uses Six Senses London on Booking.com. No room or dates are selected, so the first place to look is the hotel’s House rules section."
+      },
+      {
+        "title": "Choose “Explain fare & cancellation rules”",
+        "body": "Open the WebBrain side panel and compare its explanation with the listing. The hotel gives a check-in window of 15:00 to 23:30, but says cancellation and prepayment policies vary by accommodation type."
+      },
+      {
+        "title": "Check the rate for your stay",
+        "body": "Enter your dates and read the conditions for the room and rate you want. Look for a free cancellation deadline, the fee after that deadline and any payment due in advance."
+      }
+    ],
+    "transcript": "Can I cancel this room for free? Open Six Senses London on Booking.com. Choose “Explain fare & cancellation rules” in WebBrain. The house rules say cancellation and prepayment vary by accommodation type. Check the terms for your exact room, rate and dates before you book.",
+    "sourceUrl": "https://www.booking.com/hotel/gb/six-senses-london.en-gb.html",
+    "sourceLabel": "Open Six Senses London on Booking.com",
+    "date": "2026-12-14",
+    "duration": 30,
+    "note": "The demo stops at the public listing. It leaves the room and dates open, so free cancellation remains unconfirmed.",
+    "faq": [
+      {
+        "question": "Does the check-in time tell me when free cancellation ends?",
+        "answer": "No. The check-in window tells you when you can arrive. Look for a separate cancellation deadline in the conditions for your rate."
+      },
+      {
+        "question": "Does this action reserve or cancel a room?",
+        "answer": "No. WebBrain reads the open page and explains the terms. It leaves reservations and payments untouched."
+      }
+    ],
+    "captions": "Can I cancel this room for free?\nLet’s check Six Senses London before choosing dates.\nOpen WebBrain on the hotel page.\nChoose “Explain fare & cancellation rules”.\nWebBrain reads the listing.\nReading time shortened for this demo.\nFree cancellation is still unconfirmed.\nWe haven’t picked dates, a room or a rate.\nWhat’s missing?\nThe page doesn’t show a cancellation deadline or fee for this stay.\nThe check-in window is a separate rule.\n15:00 to 23:30 tells you when you can arrive.\nCheck the cancellation terms on Booking.com.\nCancellation and prepayment vary by accommodation type.\nRead the terms for your room, rate and dates.\nwebbrain.one   ·   WebBrain for travel"
+  }
+]

@@ -5,6 +5,7 @@
  * Reads web/build/template.html (the homepage), web/build/websites-template.html,
  * web/build/desktop-template.html, web/build/faq-template.html,
  * web/build/landing-template.html + landing.json + landing.css,
+ * web/build/use-cases.json + use-cases.css for published demos,
  * web/build/ambassadors-template.html,
  * and web/build/locales/*.json and writes:
  *   web/index.html                       the homepage: the browser extension
@@ -13,6 +14,7 @@
  *   web/{ai-browser-agent,automate-chrome-with-ai,local-ai-browser,
  *        ollama-browser-agent,ai-web-research,web-data-extraction,
  *        ai-page-summarizer}/index.html   search-intent landing pages (English)
+ *   web/use-cases/<slug>/index.html       video walkthroughs (English)
  *   web/desktop/{,es/,fr/,tr/,...}index.html   desktop product chooser
  *   web/docs/faq/index.html
  *   web/docs/{es,fr,tr,zh,...}/faq/index.html
@@ -89,6 +91,8 @@ const RESEARCH_STYLES_PATH = path.join(BUILD_DIR, 'research.css');
 const LANDING_TEMPLATE_PATH = path.join(BUILD_DIR, 'landing-template.html');
 const LANDING_DATA_PATH = path.join(BUILD_DIR, 'landing.json');
 const LANDING_STYLES_PATH = path.join(BUILD_DIR, 'landing.css');
+const USE_CASES_DATA_PATH = path.join(BUILD_DIR, 'use-cases.json');
+const USE_CASES_STYLES_PATH = path.join(BUILD_DIR, 'use-cases.css');
 // The ambassador program page is English-only; unlike the landing pages it
 // carries its own copy and markup, and just reuses the shared chrome.
 const AMBASSADORS_TEMPLATE_PATH = path.join(BUILD_DIR, 'ambassadors-template.html');
@@ -783,6 +787,36 @@ function applyTemplate(template, dict, locale, page = 'home') {
   return { html: out, missing };
 }
 
+async function loadUseCasePages(template) {
+  if (!existsSync(USE_CASES_DATA_PATH)) return [];
+  const { renderUseCases } = await import('./use-cases.mjs');
+  const data = JSON.parse(await readFile(USE_CASES_DATA_PATH, 'utf8'));
+  const styles = await readFile(USE_CASES_STYLES_PATH, 'utf8');
+  const pages = renderUseCases(template, data, styles, { origin: SITE_ORIGIN, serializeScriptJson });
+  for (const { slug } of pages) {
+    for (const ext of ['mp4', 'jpg']) {
+      const file = path.join(ROOT, 'assets', 'use-cases', `${slug}.${ext}`);
+      if (!existsSync(file)) throw new Error(`Missing use case asset: ${file}`);
+    }
+  }
+  return pages;
+}
+
+function sitemapVideo(video) {
+  if (!video) return '';
+  const seconds = /^PT(\d+)S$/.exec(video.duration)?.[1];
+  return [
+    '    <video:video>',
+    `      <video:thumbnail_loc>${escHtml(video.thumbnailUrl)}</video:thumbnail_loc>`,
+    `      <video:title>${escHtml(video.name)}</video:title>`,
+    `      <video:description>${escHtml(video.description)}</video:description>`,
+    `      <video:content_loc>${escHtml(video.contentUrl)}</video:content_loc>`,
+    ...(seconds ? [`      <video:duration>${seconds}</video:duration>`] : []),
+    `      <video:publication_date>${escHtml(video.uploadDate)}</video:publication_date>`,
+    '    </video:video>',
+  ].join('\n') + '\n';
+}
+
 async function main() {
   const template = await readFile(TEMPLATE_PATH, 'utf8');
   const websitesTemplate = await readFile(WEBSITES_TEMPLATE_PATH, 'utf8');
@@ -804,6 +838,7 @@ async function main() {
   const landingPages = renderLandingPages(landingTemplate, landingData, landingStyles, {
     origin: SITE_ORIGIN,
   });
+  const useCasePages = await loadUseCasePages(landingTemplate);
   const ambassadorsTemplate = await readFile(AMBASSADORS_TEMPLATE_PATH, 'utf8');
   validateFaqRegistry();
   validateFooterLanguageOrder();
@@ -862,8 +897,8 @@ async function main() {
     // WebBrain for websites launches in English only.
     if (locale.isDefault) {
       pages.push({ page: 'websites', source: websitesTemplate, outPath: path.join(ROOT, 'websites', 'index.html') });
-      // Search-intent landing pages are English-only too.
-      for (const landing of landingPages) {
+      // Search-intent pages and video walkthroughs use the English landing template.
+      for (const landing of [...landingPages, ...useCasePages]) {
         pages.push({
           page: 'landing',
           source: landing.html,
@@ -924,6 +959,7 @@ async function main() {
     ...LOCALES.map((l) => ({ loc: desktopUrlFor(l), alternates: 'desktop' })),
     ...(WEBSITES_LAUNCHED ? [{ loc: `${SITE_ORIGIN}${WEBSITES_PATH}` }] : []),
     ...landingPages.map(({ path: landingPath }) => ({ loc: `${SITE_ORIGIN}${landingPath}` })),
+    ...useCasePages.map(({ path, video }) => ({ loc: `${SITE_ORIGIN}${path}`, video })),
     ...researchPages.map(({ slug }) => ({ loc: `${SITE_ORIGIN}${researchPathFor(slug)}` })),
     ...LOCALES.map((l) => ({ loc: faqUrlFor(l), alternates: 'faq' })),
     { loc: `${SITE_ORIGIN}/privacy` },
@@ -955,6 +991,7 @@ async function main() {
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+    ...(useCasePages.length ? ['        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"'] : []),
     '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...sitemapUrls.map((u) => {
       const alternateUrlFor = { desktop: desktopUrlFor, faq: faqUrlFor, home: homeUrlFor }[u.alternates];
@@ -968,7 +1005,7 @@ async function main() {
               (l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${alternateUrlFor(l)}"/>`,
             ).concat([`    <xhtml:link rel="alternate" hreflang="x-default" href="${alternateUrlFor(LOCALES[0])}"/>`]).join('\n') + '\n'
           : '';
-      return `  <url>\n    <loc>${u.loc}</loc>\n${alts}  </url>`;
+      return `  <url>\n    <loc>${u.loc}</loc>\n${alts}${sitemapVideo(u.video)}  </url>`;
     }),
     '</urlset>',
   ].join('\n');

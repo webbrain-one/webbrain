@@ -41,6 +41,8 @@
     { "source": "/browser-agent-existing-tabs/", "destination": "/browser-agent-existing-tabs/index.html" },
     { "source": "/no-code-browser-automation", "destination": "/no-code-browser-automation/index.html" },
     { "source": "/no-code-browser-automation/", "destination": "/no-code-browser-automation/index.html" },
+    { "source": "/use-cases/:slug", "destination": "/use-cases/:slug/index.html" },
+    { "source": "/use-cases/:slug/", "destination": "/use-cases/:slug/index.html" },
     { "source": "/research", "destination": "/research/index.html" },
     { "source": "/research/", "destination": "/research/index.html" },
     { "source": "/research/:slug", "destination": "/research/:slug/index.html" },

@@ -14143,6 +14143,27 @@ export class Agent extends LoopDetector {
     'summarize-paper': new Set(['read_page']),
     'paper-authors': new Set(['read_page']),
     'summarize-pdf': new Set(['read_page']),
+    // Programmer page-content reads (issue body, CI log, Q&A thread, stack
+    // trace) all start from the current tab, so read_page is the first tool.
+    'summarize-github-issue': new Set(['read_page']),
+    'explain-ci-run': new Set(['read_page']),
+    'explain-qna': new Set(['read_page']),
+    'explain-error': new Set(['read_page']),
+    'explain-concept': new Set(['read_page']),
+    'make-flashcards': new Set(['read_page']),
+    'lms-due-work': new Set(['read_page']),
+    'lecture-flashcards': new Set(['read_youtube_transcript']),
+    'summarize-legal-case': new Set(['read_page']),
+    'summarize-filing': new Set(['read_page']),
+    'summarize-drug-label': new Set(['read_page']),
+    'explain-condition': new Set(['read_page']),
+    'summarize-patent': new Set(['read_page']),
+    'summarize-job': new Set(['read_page']),
+    'summarize-listing': new Set(['read_page']),
+    'summarize-flag-claims': new Set(['read_page']),
+    'summarize-offer': new Set(['read_page']),
+    'summarize-itinerary': new Set(['read_page']),
+    'summarize-ticket': new Set(['read_page']),
   });
   // Tools that return page or document content. Deliberately excludes
   // screenshot, scroll, waits, and window probes: they observe that something

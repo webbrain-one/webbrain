@@ -53,6 +53,14 @@ export function getBrowserGuide(browserKey) {
   return GUIDES[browserKey] || GUIDES.unknown;
 }
 
+// Synchronous Edge check for UI that must hide or disable a control the
+// extension cannot honor on Edge (e.g. the new-tab opt-out — see newtab gate).
+export function isEdgeBrowser(navigatorLike = globalThis.navigator) {
+  const brands = navigatorLike?.userAgentData?.brands || [];
+  if (brands.some((entry) => /microsoft edge/i.test(String(entry?.brand || '')))) return true;
+  return /\bEdg(e|A|iOS)?\//.test(String(navigatorLike?.userAgent || ''));
+}
+
 export function selectInstallFeature(feature, { documentLike = globalThis.document } = {}) {
   const tabs = Array.from(documentLike?.querySelectorAll?.('[data-feature]') || []);
   const panels = Array.from(documentLike?.querySelectorAll?.('[data-feature-panel]') || []);

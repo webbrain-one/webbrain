@@ -26308,6 +26308,452 @@ test('scientific paper pages get paper, author, citation and related-work sugges
   assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
+test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions', () => {
+  const packagePages = [
+    { url: 'https://www.npmjs.com/package/react', name: 'react', api: 'https://registry.npmjs.org/react', eco: 'npm' },
+    { url: 'https://www.npmjs.com/package/@scope/pkg', name: '@scope/pkg', api: 'https://registry.npmjs.org/@scope/pkg', eco: 'npm' },
+    { url: 'https://pypi.org/project/requests/', name: 'requests', api: 'https://pypi.org/pypi/requests/json', eco: 'pip' },
+    { url: 'https://crates.io/crates/serde', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'rust' },
+    { url: 'https://docs.rs/serde/1.0.0/serde/', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'rust' },
+    { url: 'https://pkg.go.dev/github.com/spf13/cobra', name: 'github.com/spf13/cobra', api: 'https://api.deps.dev/v3alpha/systems/go/packages/github.com%2Fspf13%2Fcobra', eco: 'go' },
+    { url: 'https://rubygems.org/gems/rails', name: 'rails', api: 'https://rubygems.org/api/v1/gems/rails.json', eco: 'rubygems' },
+    { url: 'https://packagist.org/packages/laravel/framework', name: 'laravel/framework', api: 'https://repo.packagist.org/p2/laravel/framework.json', eco: 'composer' },
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const p of packagePages) {
+      const actions = build({ url: p.url, title: 'pkg' }, { max: 6 });
+      const byId = new Map(actions.map((a) => [a.id, a]));
+      for (const id of ['summarize-library', 'package-versions', 'package-usage']) {
+        assert.ok(byId.get(id), `${label}: ${id} missing for ${p.url}`);
+        assert.equal(byId.get(id).mode, 'ask', `${label}: ${id} must stay read-only for ${p.url}`);
+      }
+      assert.match(byId.get('summarize-library').prompt, new RegExp(p.api.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${label}: library summary must name the registry API for ${p.url}`);
+      assert.match(byId.get('package-versions').prompt, /api\.github\.com\/advisories\?ecosystem=/, `${label}: version check must use the GitHub Advisory Database (GET) for ${p.url}`);
+      assert.match(byId.get('package-versions').prompt, new RegExp(`ecosystem=${p.eco}&affects=`), `${label}: advisory lookup must use the right GHSA ecosystem for ${p.url}`);
+      assert.doesNotMatch(byId.get('package-versions').prompt, /method POST|osv\.dev/i, `${label}: version check must stay GET-only for Ask mode for ${p.url}`);
+      assert.match(byId.get('package-versions').prompt, /no advisories for it, not that it is definitely safe/i, `${label}: version check must be honest about coverage for ${p.url}`);
+      assert.match(actions.map((a) => a.prompt).join(' '), /Do not install/i, `${label}: package actions must forbid installing for ${p.url}`);
+    }
+
+    // An unscoped npm version route resolves to the package, not react/v.
+    const npmVer = build({ url: 'https://www.npmjs.com/package/react/v/18.0.0', title: 'react' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(npmVer.prompt, /registry\.npmjs\.org\/react(?!\/v)/, `${label}: npm version route must resolve to the package, not react/v`);
+    // A scoped npm package keeps its scope.
+    const npmScoped = build({ url: 'https://www.npmjs.com/package/@babel/core', title: 'babel' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(npmScoped.prompt, /registry\.npmjs\.org\/@babel\/core/, `${label}: scoped npm must keep its scope`);
+    // A Go module path must be percent-encoded in the deps.dev API path.
+    const go = build({ url: 'https://pkg.go.dev/github.com/spf13/cobra', title: 'cobra' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(go.prompt, /deps\.dev\/v3alpha\/systems\/go\/packages\/github\.com%2Fspf13%2Fcobra/, `${label}: go module path must be percent-encoded`);
+    // A docs.rs crate overview (/crate/<name>/<version>) resolves to the crate,
+    // not the literal "crate" segment.
+    const docsRs = build({ url: 'https://docs.rs/crate/serde/latest', title: 'serde' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(docsRs.prompt, /crates\.io\/api\/v1\/crates\/serde(?!\/)/, `${label}: docs.rs overview must resolve to the crate name`);
+    // A pkg.go.dev version page strips the @version suffix from both lookups.
+    const goVer = build({ url: 'https://pkg.go.dev/github.com/spf13/cobra@v1.8.0', title: 'cobra' }, { max: 6 });
+    assert.match(goVer.find((a) => a.id === 'summarize-library').prompt, /packages\/github\.com%2Fspf13%2Fcobra(?!%40)/, `${label}: go version page must strip the @version suffix`);
+    assert.match(goVer.find((a) => a.id === 'package-versions').prompt, /affects=github\.com\/spf13\/cobra(?![@%40])/, `${label}: go advisory must use the bare module path`);
+    // Localized and meta Stack Overflow sites map to their own API site id.
+    for (const [host, site] of [['ru.stackoverflow.com', 'ru.stackoverflow'], ['meta.stackoverflow.com', 'meta.stackoverflow'], ['unix.stackexchange.com', 'unix.stackexchange']]) {
+      const q = build({ url: `https://${host}/questions/1/x`, title: 'Q' }, { max: 6 }).find((a) => a.id === 'explain-qna');
+      assert.ok(q, `${label}: ${host} lost the Q&A action`);
+      assert.match(q.prompt, new RegExp(`site=${site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}&`), `${label}: ${host} must map to site=${site}`);
+    }
+    // A Go subpackage page must tell the agent to resolve the owning module.
+    const goSub = build({ url: 'https://pkg.go.dev/golang.org/x/crypto/ssh', title: 'ssh' }, { max: 6 });
+    for (const id of ['summarize-library', 'package-versions', 'package-usage']) {
+      assert.match(goSub.find((a) => a.id === id).prompt, /owning module path, not a subpackage/, `${label}: ${id} must resolve the Go module, not the subpackage`);
+    }
+    // Non-Go packages must NOT carry the Go module note.
+    assert.doesNotMatch(build({ url: 'https://www.npmjs.com/package/react', title: 'r' }, { max: 6 }).find((a) => a.id === 'summarize-library').prompt, /owning module path/, `${label}: npm must not carry the Go module note`);
+
+    // Q&A threads.
+    const so = build({ url: 'https://stackoverflow.com/questions/231767/why-does-x', title: 'Q' });
+    assert.equal(so.find((a) => a.id === 'explain-qna')?.mode, 'ask');
+    assert.match(so.find((a) => a.id === 'explain-qna')?.prompt || '', /api\.stackexchange\.com\/2\.3\/questions\/231767\/answers\?site=stackoverflow/, 'SO Q&A must use the Stack Exchange API');
+    assert.match(build({ url: 'https://superuser.com/questions/123/x', title: 'Q' }).find((a) => a.id === 'explain-qna')?.prompt || '', /site=superuser/, 'superuser must map to its site');
+
+    // GitHub issues and Actions runs (extend the existing GitHub context).
+    const issue = build({ url: 'https://github.com/webbrain-one/webbrain/issues/335', title: 'Issue' });
+    assert.match(issue.find((a) => a.id === 'summarize-github-issue')?.prompt || '', /webbrain-one\/webbrain#335/, 'issue summary must name the issue');
+    assert.match(issue.find((a) => a.id === 'summarize-github-issue')?.prompt || '', /api\.github\.com\/repos\/webbrain-one\/webbrain\/issues\/335/, 'issue summary must fetch the issue API');
+    assert.equal(issue.some((a) => a.id === 'review-pull-request'), false, 'an issue is not a pull request');
+    const ci = build({ url: 'https://github.com/o/r/actions/runs/12345', title: 'Run' });
+    assert.match(ci.find((a) => a.id === 'explain-ci-run')?.prompt || '', /o\/r#12345/, 'CI explanation must name the run');
+
+    // A generic page whose text looks like a stack trace gets Explain this error.
+    const crash = build({ url: 'https://example.com/crash', title: 'TypeError', text: 'TypeError: foo is not a function\n    at Bar (app.js:12:3)\n    at Module._compile (node:internal/modules/cjs/loader:1105:14)' });
+    const explain = crash.find((a) => a.id === 'explain-error');
+    assert.ok(explain, `${label}: stack-trace page lost Explain this error`);
+    assert.equal(explain.runOptions?.autoExecute, true, `${label}: Explain this error should pre-read the page`);
+    assert.equal(explain.runOptions?.tool, 'read_page', `${label}: Explain this error first tool must be read_page`);
+    // Go panic, PHP fatal, and Python traceback markers must all match even
+    // though they end in punctuation (no trailing word boundary).
+    for (const trace of [
+      'panic: runtime error: invalid memory address or nil pointer dereference\n[signal SIGSEGV]\ngoroutine 1 [running]:',
+      'Fatal error: Uncaught Error: Call to undefined function foo() in /var/www/index.php:12',
+      'Traceback (most recent call last):\n  File "app.py", line 3, in <module>\nValueError: bad value',
+    ]) {
+      assert.ok(build({ url: 'https://example.com/log', title: 'log', text: trace }).some((a) => a.id === 'explain-error'), `${label}: stack-trace marker not detected: ${trace.slice(0, 24)}`);
+    }
+    // A normal prose page must NOT get Explain this error.
+    assert.equal(build({ url: 'https://example.com/blog', title: 'Post', text: 'A calm article about gardening with no errors here.' }).some((a) => a.id === 'explain-error'), false, `${label}: non-error page got Explain this error`);
+
+    // Lookalike hosts and non-package routes stay out.
+    assert.equal(build({ url: 'https://npmjs.com.evil.test/package/react' }).some((a) => a.id === 'summarize-library'), false, `${label}: lookalike npm host got library actions`);
+    assert.equal(build({ url: 'https://stackoverflow.com.evil.test/questions/1/x' }).some((a) => a.id === 'explain-qna'), false, `${label}: lookalike SO host got Q&A action`);
+    assert.equal(build({ url: 'https://www.npmjs.com/search?q=react', title: 'Search' }).some((a) => a.id === 'summarize-library'), false, `${label}: npm search got library actions`);
+    assert.equal(build({ url: 'https://pkg.go.dev/', title: 'Go' }).some((a) => a.id === 'summarize-library'), false, `${label}: pkg.go.dev root got library actions`);
+  }
+
+  assert.deepEqual(buildRecommendedActionsFx(packagePages[0] && { url: packagePages[0].url, title: 'pkg' }), buildRecommendedActionsCh({ url: packagePages[0].url, title: 'pkg' }));
+});
+
+test('student pages get explain, flashcard, quiz, LMS, and lecture actions', () => {
+  const lessonPages = [
+    { url: 'https://en.wikipedia.org/wiki/Photosynthesis', title: 'Photosynthesis' },
+    { url: 'https://www.khanacademy.org/math/algebra/x2f8bb11598b61c86/functions', title: 'Functions' },
+    { url: 'https://www.coursera.org/learn/machine-learning', title: 'ML' },
+    { url: 'https://ocw.mit.edu/courses/res-6-007-electromagnetic-energy/', title: 'OCW' },
+    { url: 'https://brilliant.org/problems/', title: 'Brilliant' },
+  ];
+  const lmsPages = [
+    { url: 'https://classroom.google.com/c/123456', title: 'Classwork' },
+    { url: 'https://school.instructure.com/', title: 'Dashboard' },
+    { url: 'https://uni.myd2l.com/d2l/home', title: 'D2L' },
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const pageInfo of lessonPages) {
+      const ids = build(pageInfo, { max: 6 }).map((a) => a.id);
+      for (const id of ['explain-concept', 'make-flashcards', 'quiz-me']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${pageInfo.url}`);
+      }
+      const explain = build(pageInfo, { max: 6 }).find((a) => a.id === 'explain-concept');
+      assert.equal(explain.mode, 'ask', `${label}: explain must stay read-only for ${pageInfo.url}`);
+      assert.match(explain.prompt, /analogy|plain language/i, `${label}: explain should ask for plain language for ${pageInfo.url}`);
+      assert.match(explain.runOptions?.tool || '', /read_page/, `${label}: explain should pre-read for ${pageInfo.url}`);
+    }
+    for (const pageInfo of lmsPages) {
+      const ids = build(pageInfo, { max: 6 }).map((a) => a.id);
+      assert.ok(ids.includes('lms-due-work') && ids.includes('lms-study-plan'), `${label}: LMS actions missing for ${pageInfo.url}`);
+      assert.equal(ids.includes('explain-concept'), false, `${label}: LMS dashboard got a lesson explain for ${pageInfo.url}`);
+      assert.match(build(pageInfo, { max: 6 }).find((a) => a.id === 'lms-due-work').prompt, /Do not submit/i, `${label}: LMS action must not submit for ${pageInfo.url}`);
+    }
+    // A YouTube lecture gets flashcards from the transcript.
+    const yt = build({ url: 'https://www.youtube.com/watch?v=abc123', title: 'Lecture' }, { max: 6 }).find((a) => a.id === 'lecture-flashcards');
+    assert.equal(yt?.runOptions?.tool, 'read_youtube_transcript', `${label}: lecture flashcards must use the transcript`);
+    // Negatives: Wikipedia non-article namespaces and lookalike hosts.
+    assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Main_Page', title: 'Wikipedia' }).some((a) => a.id === 'explain-concept'), false, `${label}: Wikipedia main page got lesson actions`);
+    assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Help:Contents', title: 'Help' }).some((a) => a.id === 'explain-concept'), false, `${label}: Wikipedia help page got lesson actions`);
+    assert.equal(build({ url: 'https://wikipedia.org.evil.test/wiki/Photosynthesis' }).some((a) => a.id === 'explain-concept'), false, `${label}: lookalike wiki host got lesson actions`);
+    assert.equal(build({ url: 'https://khanacademy.org.evil.test/math/algebra' }).some((a) => a.id === 'explain-concept'), false, `${label}: lookalike Khan host got lesson actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx(lessonPages[0]), buildRecommendedActionsCh(lessonPages[0]));
+});
+
+test('legal pages get case, docket, statute, and bill actions', () => {
+  const casePages = [
+    'https://www.courtlistener.com/opinion/123/roe-v-wade/',
+    'https://scholar.google.com/scholar_case?case=123',
+    'https://www.law.cornell.edu/supremecourt/text/20-1',
+    'https://supreme.justia.com/cases/federal/us/410/113/',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of casePages) {
+      const ids = build({ url, title: 'case' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-legal-case', 'find-precedent', 'extract-legal-citations']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'case' }, { max: 6 }).find((a) => a.id === 'summarize-legal-case');
+      assert.equal(sum.mode, 'ask', `${label}: case summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /not legal advice/i, `${label}: case summary must disclaim legal advice for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: case summary should pre-read for ${url}`);
+      assert.match(build({ url, title: 'case' }, { max: 6 }).find((a) => a.id === 'find-precedent').prompt, /courtlistener\.com\/\?q=|scholar\.google\.com\/scholar\?q=.*as_sdt=2006/, `${label}: precedent must search case law for ${url}`);
+    }
+    // Docket, statute, and bill routes get their own single action.
+    const docket = build({ url: 'https://www.courtlistener.com/docket/123/case/', title: 'Docket' }, { max: 6 });
+    assert.ok(docket.some((a) => a.id === 'summarize-docket') && !docket.some((a) => a.id === 'summarize-legal-case'), `${label}: docket route mislabeled`);
+    const statute = build({ url: 'https://www.law.cornell.edu/uscode/text/18/1347', title: 'Statute' }, { max: 6 });
+    assert.ok(statute.some((a) => a.id === 'summarize-statute') && !statute.some((a) => a.id === 'summarize-legal-case'), `${label}: statute route mislabeled`);
+    assert.match(statute.find((a) => a.id === 'summarize-statute').prompt, /effective|amendment date/i, `${label}: statute must cover currency`);
+    const bill = build({ url: 'https://www.congress.gov/bill/118-1234', title: 'Bill' }, { max: 6 });
+    assert.ok(bill.some((a) => a.id === 'summarize-bill') && !bill.some((a) => a.id === 'summarize-legal-case'), `${label}: bill route mislabeled`);
+    // Cornell constitutional text and Wex reference are statutes, not opinions.
+    const konst = build({ url: 'https://www.law.cornell.edu/constitution/amendmentxiv', title: 'Amendment' }, { max: 6 });
+    assert.ok(konst.some((a) => a.id === 'summarize-statute') && !konst.some((a) => a.id === 'summarize-legal-case'), `${label}: constitutional text got case actions`);
+    assert.ok(build({ url: 'https://www.law.cornell.edu/wex/contract', title: 'Wex' }, { max: 6 }).some((a) => a.id === 'summarize-statute'), `${label}: Wex reference got case actions`);
+    // Justia statutory codes route to the statute action, not the case action.
+    const justiaCode = build({ url: 'https://codes.justia.com/us/title-18/part-i/chapter-63/sec-1347/', title: '18 USC 1347' }, { max: 6 });
+    assert.ok(justiaCode.some((a) => a.id === 'summarize-statute') && !justiaCode.some((a) => a.id === 'summarize-legal-case'), `${label}: Justia codes got case actions instead of statute`);
+    // An opinion PDF opened in WebBrain's viewer is classified by the court URL.
+    const wrapped = build({ url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fwww.courtlistener.com%2Fopinion%2F123%2Froe-v-wade%2F', title: 'opinion' }, { max: 6 });
+    assert.ok(wrapped.some((a) => a.id === 'summarize-legal-case') && wrapped.some((a) => a.id === 'find-precedent'), `${label}: viewer-wrapped opinion PDF lost case actions`);
+    // Lookalike hosts stay out.
+    assert.equal(build({ url: 'https://courtlistener.com.evil.test/opinion/1', title: 'x' }).some((a) => a.id === 'summarize-legal-case'), false, `${label}: lookalike court host got case actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: casePages[0], title: 'case' }), buildRecommendedActionsCh({ url: casePages[0], title: 'case' }));
+});
+
+test('finance pages get filing, financials, and market actions', () => {
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    // An EDGAR filing with a CIK gets the compare action too.
+    const filing = build({ url: 'https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm', title: '10-K' }, { max: 6 });
+    const fIds = filing.map((a) => a.id);
+    for (const id of ['summarize-filing', 'extract-financials', 'compare-filings']) assert.ok(fIds.includes(id), `${label}: ${id} missing for an EDGAR filing`);
+    assert.match(filing.find((a) => a.id === 'compare-filings').prompt, /data\.sec\.gov\/submissions\/CIK0000320193\.json/, `${label}: compare must use the CIK from the filing URL`);
+    assert.match(filing.find((a) => a.id === 'compare-filings').prompt, /fetch_url for HTML or read_pdf for a PDF/, `${label}: compare must read the prior document off-tab`);
+    assert.doesNotMatch(filing.find((a) => a.id === 'compare-filings').prompt, /read both with read_page/, `${label}: compare must not claim read_page reads the prior filing`);
+    assert.match(filing.find((a) => a.id === 'summarize-filing').prompt, /not investment advice/i, `${label}: filing summary must disclaim advice`);
+    assert.match(filing.find((a) => a.id === 'summarize-filing').runOptions?.tool || '', /read_page/, `${label}: filing summary should pre-read`);
+    // A browse-edgar list page has no CIK, so no compare action.
+    const edgarList = build({ url: 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K', title: 'EDGAR' }, { max: 6 });
+    assert.ok(edgarList.some((a) => a.id === 'summarize-filing') && !edgarList.some((a) => a.id === 'compare-filings'), `${label}: EDGAR list mislabeled`);
+    // Quote pages and the finance hub get company actions.
+    for (const u of ['https://finance.yahoo.com/quote/AAPL', 'https://www.nasdaq.com/market-activity/stocks/aapl', 'https://www.google.com/finance/quote/AAPL:NASDAQ']) {
+      const q = build({ url: u, title: 'AAPL' }, { max: 6 }).map((a) => a.id);
+      assert.ok(q.includes('summarize-company-financials') && q.includes('whats-moving-it'), `${label}: quote page ${u} missing company actions`);
+    }
+    // A general news article on a finance-news host is NOT a quote page.
+    assert.equal(build({ url: 'https://www.wsj.com/some-news-article', title: 'Article' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), false, `${label}: WSJ article got quote actions`);
+    assert.ok(build({ url: 'https://www.wsj.com/market-data/quotes/AAPL', title: 'AAPL' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), `${label}: WSJ quote lost quote actions`);
+    // Market/news landing pages have no specific instrument, so no quote actions.
+    for (const land of ['https://www.reuters.com/markets/', 'https://www.ft.com/markets', 'https://finance.yahoo.com/news/', 'https://www.nasdaq.com/market-activity']) {
+      assert.equal(build({ url: land, title: 'Hub' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), false, `${label}: ${land} landing page got quote actions`);
+    }
+    // A company page on Investing.com uses /equities/<slug>, not /quote/.
+    assert.ok(build({ url: 'https://www.investing.com/equities/apple-computer-inc', title: 'AAPL' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), `${label}: Investing.com company page lost quote actions`);
+    // Non-EDGAR SEC pages are not filings.
+    for (const sec of ['https://www.sec.gov/', 'https://www.sec.gov/about']) {
+      assert.equal(build({ url: sec, title: 'SEC' }, { max: 6 }).some((a) => a.id === 'summarize-filing'), false, `${label}: ${sec} got filing actions`);
+    }
+    // Lookalike sec host stays out.
+    assert.equal(build({ url: 'https://sec.gov.evil.test/Archives/edgar/data/1/x', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-filing'), false, `${label}: lookalike sec host got filing actions`);
+    // A filing PDF opened in WebBrain's viewer is classified by the sec.gov URL.
+    const wrappedFiling = build({ url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fwww.sec.gov%2FArchives%2Fedgar%2Fdata%2F320193%2Fx%2Faapl.htm', title: 'filing' }, { max: 6 });
+    assert.ok(wrappedFiling.some((a) => a.id === 'summarize-filing') && wrappedFiling.some((a) => a.id === 'compare-filings'), `${label}: viewer-wrapped filing PDF lost filing actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: 'https://finance.yahoo.com/quote/AAPL', title: 'AAPL' }), buildRecommendedActionsCh({ url: 'https://finance.yahoo.com/quote/AAPL', title: 'AAPL' }));
+});
+
+test('medical pages get drug, compound, condition, and guidance actions', () => {
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    const labelPage = build({ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc', title: 'Label' }, { max: 6 });
+    assert.ok(labelPage.some((a) => a.id === 'summarize-drug-label') && labelPage.some((a) => a.id === 'drug-safety'), `${label}: DailyMed label actions missing`);
+    assert.match(labelPage.find((a) => a.id === 'summarize-drug-label').prompt, /not medical advice/i, `${label}: drug label must disclaim medical advice`);
+    assert.match(labelPage.find((a) => a.id === 'summarize-drug-label').runOptions?.tool || '', /read_page/, `${label}: drug label should pre-read`);
+    const compound = build({ url: 'https://pubchem.ncbi.nlm.nih.gov/compound/2244', title: 'Aspirin' }, { max: 6 });
+    assert.ok(compound.some((a) => a.id === 'summarize-compound'), `${label}: PubChem compound action missing`);
+    assert.match(compound.find((a) => a.id === 'summarize-compound').prompt, /pubchem\.ncbi\.nlm\.nih\.gov\/rest\/pug/, `${label}: compound must use PubChem PUG`);
+    // MedlinePlus encyclopedia and drug-info pages explain the condition.
+    for (const u of ['https://medlineplus.gov/ency/article/000123.htm', 'https://medlineplus.gov/druginfo/meds/a682580.html']) {
+      assert.ok(build({ url: u, title: 'Health' }, { max: 6 }).some((a) => a.id === 'explain-condition'), `${label}: MedlinePlus ${u} lost explain-condition`);
+    }
+    // Public-health guidance pages.
+    assert.ok(build({ url: 'https://www.cdc.gov/measels/about/index.html', title: 'CDC' }, { max: 6 }).some((a) => a.id === 'summarize-guidance'), `${label}: CDC guidance missing`);
+    assert.ok(build({ url: 'https://www.who.int/publications', title: 'WHO' }, { max: 6 }).some((a) => a.id === 'summarize-guidance'), `${label}: WHO guidance missing`);
+    // Negatives: PubChem root and a lookalike host get no medical actions.
+    assert.equal(build({ url: 'https://pubchem.ncbi.nlm.nih.gov/', title: 'PubChem' }, { max: 6 }).some((a) => a.id === 'summarize-compound'), false, `${label}: PubChem root got compound action`);
+    assert.equal(build({ url: 'https://medlineplus.gov.evil.test/ency/article/1', title: 'x' }, { max: 6 }).some((a) => a.id === 'explain-condition'), false, `${label}: lookalike MedlinePlus host got condition action`);
+    // A DailyMed label PDF opened in WebBrain's viewer is classified by its host.
+    const wrappedLabel = build({ url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fdailymed.nlm.nih.gov%2Fdailymed%2FdrugInfo.cfm%3Fsetid%3Dabc', title: 'label' }, { max: 6 });
+    assert.ok(wrappedLabel.some((a) => a.id === 'summarize-drug-label'), `${label}: viewer-wrapped label PDF lost drug-label actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc', title: 'Label' }), buildRecommendedActionsCh({ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc', title: 'Label' }));
+});
+
+test('patent pages get summary, prior-art, and claims actions', () => {
+  const patentPages = [
+    'https://patents.google.com/patent/US11000000B2/en',
+    'https://worldwide.espacenet.com/patent/search/family/123/publication/US11000000B2',
+    'https://www.freepatentsonline.com/11000000.html',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of patentPages) {
+      const ids = build({ url, title: 'patent' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-patent', 'find-prior-art', 'patent-claims-status']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'patent' }, { max: 6 }).find((a) => a.id === 'summarize-patent');
+      assert.equal(sum.mode, 'ask', `${label}: patent summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /not a legal opinion|not legal advice/i, `${label}: patent summary must disclaim legal opinion for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: patent summary should pre-read for ${url}`);
+      assert.match(build({ url, title: 'patent' }, { max: 6 }).find((a) => a.id === 'find-prior-art').prompt, /espacenet\.com|patents\.google\.com/, `${label}: prior-art must search patent databases for ${url}`);
+    }
+    // Search roots and lookalike hosts stay out.
+    assert.equal(build({ url: 'https://patents.google.com/', title: 'Google Patents' }, { max: 6 }).some((a) => a.id === 'summarize-patent'), false, `${label}: patent search root got patent actions`);
+    assert.equal(build({ url: 'https://patents.google.com.evil.test/patent/US1/en', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-patent'), false, `${label}: lookalike patent host got patent actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: patentPages[0], title: 'patent' }), buildRecommendedActionsCh({ url: patentPages[0], title: 'patent' }));
+});
+
+test('job pages get summary, terms, application, ranking, and company actions', () => {
+  const jobPages = [
+    'https://www.indeed.com/viewjob?jk=abc',
+    'https://boards.greenhouse.io/openai/jobs/12345',
+    'https://jobs.lever.co/stripe/abcdef01-2345-6789-abcd-ef0123456789',
+    'https://www.linkedin.com/jobs/view/4012345678',
+    'https://stripe.wd1.myworkdayjobs.com/en-US/external/job/Data-Scientist_J123',
+    'https://www.glassdoor.com/job-listing/mechanical-systems-engineer-applied-materials-JV_IC1147439.htm?jl=1010214081423',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of jobPages) {
+      const ids = build({ url, title: 'job' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-job', 'job-details', 'draft-application']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'job' }, { max: 6 }).find((a) => a.id === 'summarize-job');
+      assert.equal(sum.mode, 'ask', `${label}: job summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /saved profile/, `${label}: job summary must compare to my profile for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: job summary should pre-read for ${url}`);
+      assert.match(build({ url, title: 'job' }, { max: 6 }).find((a) => a.id === 'draft-application').prompt, /do not fill the form|do not .*submit|unless I ask/i, `${label}: application draft must not auto-submit for ${url}`);
+    }
+    // Board index/search pages rank listings, not a single job.
+    for (const u of ['https://www.indeed.com/search?q=react', 'https://boards.greenhouse.io/stripe', 'https://jobs.lever.co/stripe', 'https://www.linkedin.com/jobs/', 'https://wellfound.com/jobs', 'https://remoteok.com/', 'https://weworkremotely.com/']) {
+      const ids = build({ url: u, title: 'List' }, { max: 6 }).map((a) => a.id);
+      assert.ok(ids.includes('rank-jobs') && !ids.includes('summarize-job'), `${label}: ${u} should rank, not summarize a single job`);
+    }
+    // A job detail on the remaining boards still summarizes a single job.
+    for (const u of ['https://wellfound.com/jobs/1234567-senior-engineer', 'https://remoteok.com/remote-dev-job-245678/senior-engineer', 'https://weworkremotely.com/remote-jobs/localize-senior-full-stack-product-engineer', 'https://www.dice.com/job-detail/c4deba83-242f-4fd4-93ba-81c1983f4e0b']) {
+      assert.ok(build({ url: u, title: 'job' }, { max: 6 }).some((a) => a.id === 'summarize-job'), `${label}: ${u} lost the single-job actions`);
+    }
+    // Company/review pages research the company; LinkedIn /in stays person research.
+    assert.ok(build({ url: 'https://www.linkedin.com/company/stripe', title: 'Stripe' }, { max: 6 }).some((a) => a.id === 'research-company'), `${label}: LinkedIn company missing company research`);
+    assert.ok(build({ url: 'https://www.glassdoor.com/Reviews/Apple-Reviews-E9160.htm', title: 'Apple' }, { max: 6 }).some((a) => a.id === 'research-company'), `${label}: Glassdoor reviews missing company research`);
+    const liPerson = build({ url: 'https://www.linkedin.com/in/someone', title: 'Person' }, { max: 6 }).map((a) => a.id);
+    assert.ok(liPerson.includes('research-person') && !liPerson.includes('summarize-job'), `${label}: LinkedIn profile should stay person research`);
+    // Lookalike host stays out.
+    assert.equal(build({ url: 'https://indeed.com.evil.test/viewjob', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-job'), false, `${label}: lookalike job host got job actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: jobPages[0], title: 'job' }), buildRecommendedActionsCh({ url: jobPages[0], title: 'job' }));
+});
+
+test('real estate pages get listing, value, comparison, and ranking actions', () => {
+  const listingPages = [
+    'https://www.zillow.com/homedetails/123-Main-St/12345678_zpid/',
+    'https://www.redfin.com/CA/San-Jose/123-Main-St-95112/home/12345678',
+    'https://www.rightmove.co.uk/properties/for-sale/property.12345678',
+    'https://www.idealista.com/inmueble/12345678/',
+    'https://www.sahibinden.com/ilan/satilik-daire-12345678-emlak',
+    'https://www.realtor.com/realestateandhomes-detail/1492-E-57th-St_Brooklyn_NY_11234_M46117-61190',
+    'https://www.immobilienscout24.de/expose/70907513',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of listingPages) {
+      const ids = build({ url, title: 'listing' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-listing', 'listing-value-flags', 'compare-listings']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'listing' }, { max: 6 }).find((a) => a.id === 'summarize-listing');
+      assert.equal(sum.mode, 'ask', `${label}: listing summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /do not contact an agent|do not .*book a tour/i, `${label}: listing summary must not auto-contact for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: listing summary should pre-read for ${url}`);
+      assert.match(build({ url, title: 'listing' }, { max: 6 }).find((a) => a.id === 'listing-value-flags').prompt, /not a valuation|not .*financial advice/i, `${label}: value flag must disclaim advice for ${url}`);
+    }
+    // Search/list pages rank listings, not a single one.
+    for (const u of ['https://www.zoopla.co.uk/for-sale/property/london/', 'https://www.realtor.com/realestateandhomes-search/CA', 'https://www.zillow.com/homes/for_sale/']) {
+      const ids = build({ url: u, title: 'Search' }, { max: 6 }).map((a) => a.id);
+      assert.ok(ids.includes('rank-listings') && !ids.includes('summarize-listing'), `${label}: ${u} should rank, not summarize a single listing`);
+    }
+    // Roots and lookalike hosts stay out.
+    assert.equal(build({ url: 'https://www.zillow.com/', title: 'Zillow' }, { max: 6 }).some((a) => a.id === 'summarize-listing'), false, `${label}: portal root got listing actions`);
+    assert.equal(build({ url: 'https://zillow.com.evil.test/homedetails/1', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-listing'), false, `${label}: lookalike host got listing actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: listingPages[0], title: 'listing' }), buildRecommendedActionsCh({ url: listingPages[0], title: 'listing' }));
+});
+
+test('news articles get source-tracing, funding, and claim-flagging actions', () => {
+  const articlePages = [
+    'https://www.nytimes.com/2026/01/02/technology/ai-news.html',
+    'https://www.theguardian.com/world/2026/jan/02/some-story',
+    'https://www.bbc.com/news/articles/abcdef',
+    'https://www.reuters.com/markets/some-story-2026-01-02/',
+    'https://time.com/7211053/asteroid-samples-contain-building-blocks-of-life/',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of articlePages) {
+      const ids = build({ url, title: 'article' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['trace-claim-source', 'who-funded-this', 'summarize-flag-claims']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const trace = build({ url, title: 'article' }, { max: 6 }).find((a) => a.id === 'trace-claim-source');
+      assert.equal(trace.mode, 'ask', `${label}: source trace must stay read-only for ${url}`);
+      assert.match(trace.prompt, /primary source|study, filing, dataset|press release/i, `${label}: source trace must seek the primary source for ${url}`);
+      assert.match(build({ url, title: 'article' }, { max: 6 }).find((a) => a.id === 'summarize-flag-claims').prompt, /sourced|unsupported|unsourced/i, `${label}: claim flagging must separate sourced claims for ${url}`);
+    }
+    // Home and section/column/topic landings get no news actions.
+    for (const u of ['https://www.nytimes.com/', 'https://www.nytimes.com/column/tech', 'https://www.theguardian.com/topics/ai', 'https://www.bbc.com/news/world', 'https://www.theguardian.com/world/europe', 'https://www.reuters.com/world/europe/']) {
+      assert.equal(build({ url: u, title: 'Hub' }, { max: 6 }).some((a) => a.id === 'trace-claim-source'), false, `${label}: ${u} landing got news actions`);
+    }
+    // A non-news host and a lookalike stay out.
+    assert.equal(build({ url: 'https://example.com/blog/some-post', title: 'Post' }, { max: 6 }).some((a) => a.id === 'trace-claim-source'), false, `${label}: non-news host got news actions`);
+    assert.equal(build({ url: 'https://nytimes.com.evil.test/a/b', title: 'x' }, { max: 6 }).some((a) => a.id === 'trace-claim-source'), false, `${label}: lookalike news host got news actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: articlePages[0], title: 'article' }), buildRecommendedActionsCh({ url: articlePages[0], title: 'article' }));
+});
+
+test('travel pages get option, fare-rule, comparison, and itinerary actions', () => {
+  const offerPages = [
+    'https://www.booking.com/hotel/gr/acropolis.html',
+    'https://www.kayak.com/flight-routes/New-York-JFK/London-LHR',
+    'https://www.expedia.com/Hilton-Orlando-Review.a1234567',
+    'https://www.airbnb.com/rooms/12345678',
+    'https://www.tripadvisor.com/AttractionReview-g187147-d187215-Eiffel_Tower-Paris.html',
+    'https://www.google.com/travel/flights',
+    'https://www.airbnb.co.uk/rooms/12345678',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of offerPages) {
+      const ids = build({ url, title: 'trip' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-offer', 'explain-fare-rules', 'compare-travel']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'trip' }, { max: 6 }).find((a) => a.id === 'summarize-offer');
+      assert.equal(sum.mode, 'ask', `${label}: travel summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /do not book, pay|price may change/i, `${label}: travel summary must not book for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: travel summary should pre-read for ${url}`);
+    }
+    // A confirmation/itinerary page gets itinerary actions, not offer ones.
+    const conf = build({ url: 'https://www.booking.com/confirmation.html?id=123456', title: 'Confirmation' }, { max: 6 });
+    assert.ok(conf.some((a) => a.id === 'summarize-itinerary') && conf.some((a) => a.id === 'trip-deadlines'), `${label}: confirmation missing itinerary actions`);
+    // Portal roots get no travel actions.
+    for (const u of ['https://www.booking.com/', 'https://www.kayak.com/']) {
+      assert.equal(build({ url: u, title: 'Hub' }, { max: 6 }).some((a) => a.id === 'summarize-offer'), false, `${label}: ${u} root got travel actions`);
+    }
+    // Lookalike host stays out.
+    assert.equal(build({ url: 'https://booking.com.evil.test/hotel/x.html', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-offer'), false, `${label}: lookalike travel host got travel actions`);
+    assert.equal(build({ url: 'https://booking.example.com/hotel/x.html', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-offer'), false, `${label}: booking.example.com got travel actions`);
+    // A non-travel page merely containing the word "confirmation" is not an itinerary.
+    assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Confirmation_bias', title: 'Confirmation bias' }, { max: 6 }).some((a) => a.id === 'summarize-itinerary'), false, `${label}: Wikipedia confirmation page got itinerary actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: offerPages[0], title: 'trip' }), buildRecommendedActionsCh({ url: offerPages[0], title: 'trip' }));
+});
+
+test('support ticket pages get summary, reply-draft, and help-center actions', () => {
+  const ticketPages = [
+    'https://acme.zendesk.com/agent/tickets/12345',
+    'https://app.intercom.com/a/apps/xyz/inbox/conversations/1234567890',
+    'https://acme.freshdesk.com/a/tickets/999',
+    'https://secure.helpscout.net/conversation/123/89/',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of ticketPages) {
+      const ids = build({ url, title: 'ticket' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-ticket', 'draft-ticket-reply', 'search-help-center']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'ticket' }, { max: 6 }).find((a) => a.id === 'summarize-ticket');
+      assert.equal(sum.mode, 'ask', `${label}: ticket summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /do not reply, assign|do not.*close the ticket/i, `${label}: ticket summary must not act for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: ticket summary should pre-read for ${url}`);
+    }
+    // Non-ticket console pages and lookalike hosts stay out.
+    assert.equal(build({ url: 'https://acme.zendesk.com/agent/dashboard', title: 'Dash' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: zendesk dashboard got ticket actions`);
+    assert.equal(build({ url: 'https://app.intercom.com/a/apps/xyz/inbox', title: 'Inbox' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: intercom inbox list got ticket actions`);
+    assert.equal(build({ url: 'https://app.helpscout.com/app/inbox', title: 'Inbox' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: helpscout inbox list got ticket actions`);
+    assert.equal(build({ url: 'https://zendesk.com.evil.test/agent/tickets/1', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: lookalike zendesk host got ticket actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: ticketPages[0], title: 'ticket' }), buildRecommendedActionsCh({ url: ticketPages[0], title: 'ticket' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };
@@ -46827,6 +47273,11 @@ test('first install opens a browser-aware panel launcher without fake toolbar co
     assert.equal(installModule.getBrowserGuide('firefox').openKey, 'install.open_sidebar', `${label}: Firefox should use native sidebar wording`);
     assert.equal(installModule.getBrowserGuide('firefox').failureKey, 'install.open_failed_firefox', `${label}: Firefox should receive its native recovery instructions`);
     assert.equal(installModule.getBrowserGuide('vivaldi').failureKey, 'install.open_failed_chromium', `${label}: Chromium browsers should receive shortcut and Extensions-menu recovery`);
+    // isEdgeBrowser is the synchronous check the new-tab UI uses to hide the opt-out on Edge.
+    assert.equal(installModule.isEdgeBrowser({ userAgent: 'Mozilla/5.0 AppleWebKit/537.36 Chrome/141.0 Safari/537.36 Edg/141.0.0.0' }), true, `${label}: Edge UA should be detected`);
+    assert.equal(installModule.isEdgeBrowser({ userAgentData: { brands: [{ brand: 'Chromium' }, { brand: 'Microsoft Edge' }] }, userAgent: 'x' }), true, `${label}: Edge brand should be detected`);
+    assert.equal(installModule.isEdgeBrowser({ userAgent: 'Mozilla/5.0 Chrome/140.0 Safari/537.36' }), false, `${label}: Chrome should not be Edge`);
+    assert.equal(installModule.isEdgeBrowser({ userAgent: 'Mozilla/5.0 Firefox/142.0' }), false, `${label}: Firefox should not be Edge`);
 
     const classSet = new Set();
     const featureTabs = ['ask', 'act', 'model'].map((feature) => ({
@@ -47376,6 +47827,25 @@ test('chrome install page offers the shipped in-browser model with progress inst
     assert.equal(documentLike.nodes['local-model'].dataset.state, 'ready');
     assert.match(documentLike.nodes['local-model-status'].textContent, /^install\.local_model\.ready_detail\b/);
     controller.dispose();
+  }
+});
+
+test('Edge hides the inert new-tab opt-out and never navigates to blocked local-ntp', () => {
+  const settingsJs = fs.readFileSync(path.join(ROOT, 'src/chrome/src/ui/settings.js'), 'utf8');
+  const sidepanelJs = fs.readFileSync(path.join(ROOT, 'src/chrome/src/ui/sidepanel.js'), 'utf8');
+  assert.match(settingsJs, /import \{ isEdgeBrowser \} from '\.\/install\.js'/, 'settings.js should import the Edge check');
+  assert.match(settingsJs, /isEdgeBrowser\(\)[\s\S]{0,120}closest\('\.setting-row'\)\?\.toggleAttribute\('hidden', true\)/, 'settings.js should hide the new-tab row on Edge');
+  assert.match(sidepanelJs, /import \{ isEdgeBrowser \} from '\.\/install\.js'/, 'sidepanel.js should import the Edge check');
+  assert.match(sidepanelJs, /getElementById\('ob-newtab'\)\?\.toggleAttribute\('hidden', true\)/, 'onboarding should hide the new-tab opt-out on Edge');
+  // The shipped new-tab gate must not hand Edge to the blocked chrome-search scheme.
+  const gate = fs.readFileSync(path.join(ROOT, 'newtab/src/lib/gate.js'), 'utf8');
+  assert.doesNotMatch(gate, /EDGE_DEFAULT_NEWTAB/, 'the gate must not keep an Edge handover target');
+  assert.match(gate, /if \(isEdge\(env\)\) return null/, 'the gate must skip the handover on Edge');
+  for (const bundle of ['src/chrome', 'src/firefox']) {
+    const dir = path.join(ROOT, bundle, 'newtab', 'assets');
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.js'))) {
+      assert.doesNotMatch(fs.readFileSync(path.join(dir, file), 'utf8'), /chrome-search:\/\/local-ntp/, `${bundle} new-tab bundle should not reference local-ntp`);
+    }
   }
 });
 
