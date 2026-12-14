@@ -14152,6 +14152,7 @@ export class Agent extends LoopDetector {
     'make-flashcards': new Set(['read_page']),
     'lms-due-work': new Set(['read_page']),
     'lecture-flashcards': new Set(['read_youtube_transcript']),
+    'summarize-legal-case': new Set(['read_page']),
   });
   // Tools that return page or document content. Deliberately excludes
   // screenshot, scroll, waits, and window probes: they observe that something
