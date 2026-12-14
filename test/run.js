@@ -26305,6 +26305,7 @@ test('travel pages get option, fare-rule, comparison, and itinerary actions', ()
     'https://www.airbnb.com/rooms/12345678',
     'https://www.tripadvisor.com/AttractionReview-g187147-d187215-Eiffel_Tower-Paris.html',
     'https://www.google.com/travel/flights',
+    'https://www.airbnb.co.uk/rooms/12345678',
   ];
   for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
     for (const url of offerPages) {
@@ -26326,6 +26327,8 @@ test('travel pages get option, fare-rule, comparison, and itinerary actions', ()
     }
     // Lookalike host stays out.
     assert.equal(build({ url: 'https://booking.com.evil.test/hotel/x.html', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-offer'), false, `${label}: lookalike travel host got travel actions`);
+    // A non-travel page merely containing the word "confirmation" is not an itinerary.
+    assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Confirmation_bias', title: 'Confirmation bias' }, { max: 6 }).some((a) => a.id === 'summarize-itinerary'), false, `${label}: Wikipedia confirmation page got itinerary actions`);
   }
   assert.deepEqual(buildRecommendedActionsFx({ url: offerPages[0], title: 'trip' }), buildRecommendedActionsCh({ url: offerPages[0], title: 'trip' }));
 });
