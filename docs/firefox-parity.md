@@ -30,18 +30,21 @@ needs a small local helper and Firefox remote automation, and it is a
 Firefox-specific transport — not a CDP adapter — so other tools keep their
 existing implementations.
 
-## What remains Chromium-only
+## Remaining differences
+
+Some of these are closed by the optional BiDi companion (noted inline); the
+rest are genuinely Chromium-only.
 
 | Capability | Chrome | Firefox |
 |---|---|---|
 | Input events | CDP-trusted (`isTrusted=true`) | Synthetic by default; trusted via the BiDi companion |
-| Screenshots | CDP `Page.captureScreenshot`, incl. pixel-perfect and full-page | `tabs.captureTab()` viewport capture (works on inactive tabs) |
+| Screenshots | CDP `Page.captureScreenshot`, incl. pixel-perfect and full-page | `tabs.captureTab()` viewport capture by default (works on inactive tabs); full-page PNG via `/screenshot --full-page` when the BiDi companion is installed |
 | Shadow DOM | Pierces closed roots; `shadow_dom_query` | Open roots only |
 | Offscreen document | Yes (fetch proxy, recorder, local WebGPU) | Not available |
 | Localhost CORS | Offscreen fetch-proxy fallback | Server must send permissive CORS headers |
 | Endpoint-free WebGPU model | Yes | Not available |
 | Tab / screen recording, CDP upload, reversible Dev patches, console/network diagnostics | Yes | Not yet available |
-| Duplicate-submit guard | Yes | Not available |
+| Duplicate-submit guard | Yes | Yes — `guardRecentSubmitClick` runs on both builds |
 
 ## PDF handling (intentional platform difference)
 
