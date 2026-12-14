@@ -1,0 +1,10 @@
+private/
+__pycache__/
+sound/*.wav
+*.aiff
+*.wav
+*.m4a
+*.part.mp4
+client*.json
+*token*.json
+.env*

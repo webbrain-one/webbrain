@@ -1,0 +1,175 @@
+{
+  "disclosure": "En esta demostración usamos una voz generada por IA y acortamos algunas esperas.",
+  "videos": {
+    "733": {
+      "title": "Cómo rastrear un paquete de Python de PyPI hasta su commit en GitHub",
+      "tags": [
+        "Paquetes de Python",
+        "procedencia del código",
+        "PyPI",
+        "Requests 2.34.2",
+        "commit de GitHub",
+        "PyPI Trusted Publishing"
+      ],
+      "cues": [
+        "¿Qué código lleva Requests? Pide a WebBrain un resumen del paquete.",
+        "Verifica el dominio de PyPI y autoriza un único acceso.",
+        "Sigue los datos de la versión hasta el commit en GitHub.",
+        "Antes de instalar, contrasta el hash completo con la ficha del archivo en PyPI."
+      ]
+    },
+    "734": {
+      "title": "Cómo crear tarjetas de estudio con Wikipedia y repasar la fotosíntesis",
+      "tags": [
+        "Tarjetas de estudio",
+        "Wikipedia",
+        "repaso de biología",
+        "fotosíntesis",
+        "recuerdo activo",
+        "crear flashcards"
+      ],
+      "cues": [
+        "¿Recuerdas la fotosíntesis? WebBrain convierte el artículo de Wikipedia en tarjetas.",
+        "Tapa las respuestas y lee solo las preguntas.",
+        "¿Por qué vemos verdes las plantas?",
+        "La clorofila refleja la luz verde. Comprueba la explicación en el artículo."
+      ]
+    },
+    "735": {
+      "title": "Brown v. Board of Education – Cómo verificar una cita de la sentencia",
+      "tags": [
+        "Brown v. Board of Education",
+        "Tribunal Supremo de EE. UU.",
+        "resumen de sentencias",
+        "segregación escolar",
+        "investigación jurídica",
+        "Justia"
+      ],
+      "cues": [
+        "¿Por qué falló así el Tribunal en el caso Brown?",
+        "Usa WebBrain para identificar a las partes y el fallo.",
+        "Busca el pasaje sobre segregación escolar en la página 495.",
+        "Antes de citarlo, lee el párrafo entero en la sentencia original."
+      ]
+    },
+    "736": {
+      "title": "Cómo encontrar las ventas netas de Apple en el informe 10-K de 2024",
+      "tags": [
+        "Informe anual de Apple",
+        "ventas netas",
+        "ejercicio 2024",
+        "SEC EDGAR",
+        "formulario 10-K",
+        "análisis de estados financieros"
+      ],
+      "cues": [
+        "¿Cuáles fueron las ventas netas de Apple en el ejercicio 2024?",
+        "Resume el informe anual con WebBrain y comprueba el año.",
+        "La página 29 muestra las cifras en millones de dólares.",
+        "Fíjate en el total. Son algo más de 391 mil millones de dólares."
+      ]
+    },
+    "737": {
+      "title": "Cómo consultar la fórmula y el peso molecular de la cafeína en PubChem",
+      "tags": [
+        "Tutorial de PubChem",
+        "fórmula de la cafeína",
+        "peso molecular",
+        "CID 2519",
+        "apuntes de química",
+        "C8H10N4O2"
+      ],
+      "cues": [
+        "Busca cafeína en PubChem y pide un resumen a WebBrain.",
+        "Autoriza una sola consulta y compara los números de registro.",
+        "Comprueba la fórmula en la ficha original de la cafeína.",
+        "Al anotar el peso molecular, incluye la unidad y el enlace a la ficha."
+      ]
+    },
+    "738": {
+      "title": "Cómo leer una reivindicación de patente con bloques de juguete",
+      "tags": [
+        "Reivindicaciones de patente",
+        "bloques de construcción",
+        "Google Patents",
+        "diseño industrial",
+        "dibujos de patentes",
+        "US3005282A"
+      ],
+      "cues": [
+        "¿Cómo encajan estos bloques? Abre la patente de 1961.",
+        "WebBrain solo resume una parte de esta página.",
+        "Los salientes encajan entre tubo y pared. Revisa la primera reivindicación.",
+        "Lee la patente completa. Un resumen parcial no determina su alcance legal."
+      ]
+    },
+    "739": {
+      "title": "¿En qué ciudad se aplica el rango salarial de esta oferta de Vercel?",
+      "tags": [
+        "Rango salarial",
+        "oferta de empleo",
+        "trabajo híbrido",
+        "empleo en Vercel",
+        "transparencia salarial",
+        "San Francisco y Nueva York"
+      ],
+      "cues": [
+        "Un puesto en dos ciudades. ¿Se cobra lo mismo?",
+        "Pide a WebBrain los requisitos de este puesto híbrido.",
+        "La banda salarial que publica Vercel corresponde a San Francisco.",
+        "¿Te interesa Nueva York? Pregunta por la banda de allí. El sueldo puede variar."
+      ]
+    },
+    "740": {
+      "title": "Cómo encontrar los gastos de comunidad de un piso en Rightmove",
+      "tags": [
+        "Rightmove",
+        "gastos de comunidad",
+        "comprar piso en Reino Unido",
+        "anuncios inmobiliarios",
+        "gastos anuales",
+        "service charge"
+      ],
+      "cues": [
+        "Además del precio, ¿cuánto cuesta la comunidad al año?",
+        "Revisa el anuncio de este piso en Rightmove con WebBrain.",
+        "Los gastos de comunidad rondan las 3.500 libras.",
+        "Comprueba cómo lo expresa el anuncio. Es una estimación para todo un año."
+      ]
+    },
+    "741": {
+      "title": "Cómo verificar con la NASA una noticia sobre los anillos de Neptuno",
+      "tags": [
+        "Verificación de noticias",
+        "anillos de Neptuno",
+        "telescopio James Webb",
+        "comunicado de la NASA",
+        "fuentes primarias",
+        "The Guardian"
+      ],
+      "cues": [
+        "¿Cuánto hacía que no veíamos tan claros los anillos de Neptuno?",
+        "Pide a WebBrain que rastree el origen de la noticia.",
+        "Abre el comunicado de la NASA y compara las fechas.",
+        "Más de 30 años. El diario acertó al hablar de varias décadas."
+      ]
+    },
+    "742": {
+      "title": "Cómo comprobar si tu tarifa de Booking.com incluye cancelación gratuita",
+      "tags": [
+        "Cancelación gratuita",
+        "Booking.com",
+        "reservas de hotel",
+        "plazo de cancelación",
+        "tarifas de hotel",
+        "Six Senses London"
+      ],
+      "cues": [
+        "¿Puedes cancelar la reserva de esta habitación sin pagar?",
+        "WebBrain revisa el anuncio. Aún faltan las fechas y la tarifa.",
+        "El horario de entrada no indica el plazo de cancelación.",
+        "Elige habitación y tarifa. Comprueba los gastos y los plazos para esas fechas."
+      ]
+    }
+  }
+}

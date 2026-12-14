@@ -1,0 +1,105 @@
+{
+  "disclosure": "This demo uses an AI-generated voice, and we’ve shortened some wait times.",
+  "videos": {
+    "733": {
+      "title": "How to trace a Python package from PyPI to its GitHub commit",
+      "tags": ["Python packages", "PyPI provenance", "Requests 2.34.2", "GitHub commit hash", "PyPI Trusted Publishing", "Python dependency review"],
+      "cues": [
+        "Which code shipped with Requests? Ask WebBrain to summarize the package.",
+        "Check the PyPI domain before granting access just this once.",
+        "Follow the release details back to the commit on GitHub.",
+        "Before installing, compare the full commit hash with the file details on PyPI."
+      ]
+    },
+    "734": {
+      "title": "How to make flashcards from Wikipedia and quiz yourself on photosynthesis",
+      "tags": ["Wikipedia flashcards", "active recall", "photosynthesis quiz", "study biology", "how to make flashcards", "chlorophyll"],
+      "cues": [
+        "Remember photosynthesis? Turn the Wikipedia article into flashcards with WebBrain.",
+        "Cover the answers and read just the left column.",
+        "Why do plants look green? Pause and try answering.",
+        "Chlorophyll reflects green light. Now check the article for the full explanation."
+      ]
+    },
+    "735": {
+      "title": "Brown v. Board of Education – How to verify a quote in the ruling",
+      "tags": ["Brown v. Board of Education", "Supreme Court opinion", "case brief", "legal research", "school segregation", "Justia"],
+      "cues": [
+        "Why did the Court rule that way in Brown versus Board of Education?",
+        "Use WebBrain to identify the parties and the ruling.",
+        "Find the passage on segregated schools on page 495.",
+        "Before quoting the Court, read the whole paragraph in the original opinion."
+      ]
+    },
+    "736": {
+      "title": "How to find Apple’s 2024 net sales in its 10-K on SEC EDGAR",
+      "tags": ["Apple 10-K", "2024 net sales", "SEC EDGAR tutorial", "how to read a 10-K", "financial statements", "Apple annual report"],
+      "cues": [
+        "What were Apple’s net sales in fiscal year 2024?",
+        "Ask WebBrain to summarize the annual filing. Check the year.",
+        "Page 29 gives the figures in millions of dollars.",
+        "Look at the total. That comes to just over 391 billion dollars."
+      ]
+    },
+    "737": {
+      "title": "How to find caffeine’s formula and molecular weight on PubChem",
+      "tags": ["PubChem tutorial", "caffeine molecular formula", "molecular weight", "CID 2519", "chemistry notes", "C8H10N4O2"],
+      "cues": [
+        "Find caffeine on PubChem. Ask WebBrain to summarize the compound.",
+        "Allow this lookup once and compare the record numbers.",
+        "Check the formula against the original entry for caffeine.",
+        "When you save the molecular weight, include the unit and the source link."
+      ]
+    },
+    "738": {
+      "title": "How to read a patent claim using the 1961 toy brick patent",
+      "tags": ["Patent claims", "toy building brick", "Google Patents tutorial", "industrial design", "patent drawings", "US3005282A"],
+      "cues": [
+        "How do toy bricks stick together? Open the 1961 patent.",
+        "WebBrain summarizes just part of the page here.",
+        "The studs grip a tube and an inner wall. Check claim one.",
+        "Read the full patent. A partial summary can’t tell you its legal scope."
+      ]
+    },
+    "739": {
+      "title": "Vercel job posting – Does the salary range apply to both cities?",
+      "tags": ["Salary range", "hybrid jobs", "Vercel careers", "pay transparency", "San Francisco vs New York", "Greenhouse job posting"],
+      "cues": [
+        "One job, two cities. Is the pay the same?",
+        "Ask WebBrain to pull out the hybrid role’s requirements.",
+        "The salary range Vercel lists is for San Francisco.",
+        "Applying in New York? Ask for the local range. The pay may differ."
+      ]
+    },
+    "740": {
+      "title": "How to find a flat’s annual service charge on Rightmove",
+      "tags": ["Rightmove listings", "annual service charge", "buying a flat in England", "UK property search", "leasehold costs"],
+      "cues": [
+        "Beyond the asking price, what’s the annual service charge?",
+        "Use WebBrain to check the Rightmove listing for this flat.",
+        "The summary puts the charge at about 3,500 pounds.",
+        "Check the wording in the listing. That figure is an estimate for one year."
+      ]
+    },
+    "741": {
+      "title": "How to fact-check a story about Neptune’s rings using NASA’s own release",
+      "tags": ["Fact-checking", "Neptune’s rings", "James Webb Space Telescope", "NASA press release", "source verification", "The Guardian"],
+      "cues": [
+        "When did we last see Neptune’s rings this clearly?",
+        "Ask WebBrain to trace the story to its source.",
+        "Open the original NASA announcement and compare the dates.",
+        "More than 30 years. That backs up the newspaper’s claim about decades."
+      ]
+    },
+    "742": {
+      "title": "How to check free cancellation on Booking.com before you book",
+      "tags": ["Booking.com cancellation", "free cancellation", "hotel room rates", "cancellation deadline", "Six Senses London", "hotel cancellation fees"],
+      "cues": [
+        "Can you cancel this hotel room for free?",
+        "WebBrain checks the listing. We haven’t chosen dates or a rate.",
+        "Check-in hours won’t tell you when free cancellation ends.",
+        "Choose a room and rate, then check fees and deadlines for your dates."
+      ]
+    }
+  }
+}

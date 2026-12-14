@@ -1,0 +1,105 @@
+{
+  "disclosure": "Cette démo utilise une voix générée par IA et certains temps d’attente ont été réduits.",
+  "videos": {
+    "733": {
+      "title": "Retrouver le commit GitHub d’un paquet Python publié sur PyPI",
+      "tags": ["Paquets Python", "provenance du code", "PyPI", "Requests 2.34.2", "commit GitHub", "PyPI Trusted Publishing"],
+      "cues": [
+        "Quel code se cache derrière Requests ? Demandez un résumé à WebBrain.",
+        "Vérifiez le domaine de PyPI avant d’autoriser un accès ponctuel.",
+        "Remontez de cette version au commit sur GitHub.",
+        "Avant d’installer, vérifiez le hash complet du commit dans la fiche du fichier sur PyPI."
+      ]
+    },
+    "734": {
+      "title": "Créer des flashcards sur la photosynthèse à partir de Wikipédia",
+      "tags": ["Flashcards", "Wikipédia", "photosynthèse", "réviser la biologie", "rappel actif", "fiches de révision"],
+      "cues": [
+        "La photosynthèse ? Créez des fiches avec WebBrain à partir de Wikipédia.",
+        "Cachez les réponses et lisez seulement les questions.",
+        "Pourquoi les plantes semblent-elles vertes ? Prenez le temps de répondre.",
+        "La chlorophylle réfléchit la lumière verte. Vérifiez dans l’article."
+      ]
+    },
+    "735": {
+      "title": "Brown v. Board of Education – Comment vérifier une citation de l’arrêt",
+      "tags": ["Brown v. Board of Education", "Cour suprême américaine", "fiche d’arrêt", "ségrégation scolaire", "recherche juridique", "Justia"],
+      "cues": [
+        "Pourquoi la Cour suprême a-t-elle tranché ainsi dans l’affaire Brown ?",
+        "Avec WebBrain, repérez les parties et la décision.",
+        "Page 495, cherchez le passage sur la ségrégation scolaire.",
+        "Avant de citer la Cour, relisez le paragraphe entier dans l’arrêt original."
+      ]
+    },
+    "736": {
+      "title": "Où trouver les ventes nettes d’Apple dans son rapport 10-K de 2024 ?",
+      "tags": ["Rapport annuel Apple", "ventes nettes", "exercice 2024", "SEC EDGAR", "formulaire 10-K", "lecture des états financiers"],
+      "cues": [
+        "À combien s’élèvent les ventes nettes d’Apple pour l’exercice 2024 ?",
+        "Résumez le rapport annuel avec WebBrain et vérifiez l’année.",
+        "Page 29, les montants sont en millions de dollars.",
+        "Regardez le total. Cela représente un peu plus de 391 milliards de dollars."
+      ]
+    },
+    "737": {
+      "title": "Trouver la formule et la masse moléculaire de la caféine sur PubChem",
+      "tags": ["Tutoriel PubChem", "formule de la caféine", "masse moléculaire", "CID 2519", "fiches de chimie", "C8H10N4O2"],
+      "cues": [
+        "Sur PubChem, demandez à WebBrain de résumer la fiche de la caféine.",
+        "Autorisez cette seule consultation et comparez les identifiants.",
+        "Vérifiez la formule sur la fiche originale de la caféine.",
+        "Avec la masse moléculaire, notez aussi l’unité et le lien vers la fiche."
+      ]
+    },
+    "738": {
+      "title": "Comment lire une revendication du brevet de 1961 sur les briques de jeu ?",
+      "tags": ["Revendications de brevet", "briques de construction", "Google Patents", "design industriel", "dessins de brevet", "US3005282A"],
+      "cues": [
+        "Comment ces briques s’emboîtent-elles ? Ouvrez le brevet de 1961.",
+        "WebBrain résume ici une partie de la page.",
+        "Les tenons se calent entre tube et paroi. Vérifiez la première revendication.",
+        "Lisez le brevet entier. Un résumé partiel ne détermine pas sa portée juridique."
+      ]
+    },
+    "739": {
+      "title": "Offre d’emploi Vercel – Le salaire indiqué vaut-il aussi pour New York ?",
+      "tags": ["Fourchette de salaire", "travail hybride", "recrutement Vercel", "offre d’emploi", "transparence salariale", "San Francisco et New York"],
+      "cues": [
+        "Un poste dans deux villes. Le salaire est-il le même ?",
+        "Demandez à WebBrain les conditions de ce poste hybride.",
+        "La fourchette de salaire publiée par Vercel concerne San Francisco.",
+        "Vous postulez à New York ? Demandez la fourchette locale. Le salaire peut varier."
+      ]
+    },
+    "740": {
+      "title": "Où trouver les charges annuelles d’un appartement sur Rightmove ?",
+      "tags": ["Rightmove", "charges annuelles", "acheter en Angleterre", "annonce immobilière", "charges de copropriété", "service charge"],
+      "cues": [
+        "En plus du prix d’achat, quelles sont les charges annuelles ?",
+        "Examinez l’annonce de cet appartement sur Rightmove avec WebBrain.",
+        "Les charges s’élèvent à environ 3 500 livres sterling.",
+        "Relisez les termes de l’annonce. Ce montant est une estimation pour une année."
+      ]
+    },
+    "741": {
+      "title": "Vérifier une info sur les anneaux de Neptune avec le communiqué de la NASA",
+      "tags": ["Vérification des sources", "anneaux de Neptune", "télescope James Webb", "communiqué de la NASA", "éducation aux médias", "The Guardian"],
+      "cues": [
+        "Depuis quand n’avait-on pas vu les anneaux de Neptune aussi nettement ?",
+        "Demandez à WebBrain de retrouver la source de l’article.",
+        "Ouvrez le communiqué de la NASA et comparez les dates.",
+        "Plus de 30 ans. Le journal avait donc raison de parler de décennies."
+      ]
+    },
+    "742": {
+      "title": "Booking.com – Comment vérifier si l’annulation est gratuite ?",
+      "tags": ["Annulation gratuite", "Booking.com", "réservation d’hôtel", "délai d’annulation", "frais d’annulation", "Six Senses London"],
+      "cues": [
+        "Peut-on annuler la réservation de cette chambre sans frais ?",
+        "WebBrain consulte l’annonce. Il manque les dates et le tarif.",
+        "Les horaires d’arrivée ne précisent pas le délai d’annulation.",
+        "Choisissez la chambre et le tarif. Vérifiez les frais et délais pour ces dates."
+      ]
+    }
+  }
+}
