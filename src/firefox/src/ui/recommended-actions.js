@@ -53,6 +53,84 @@ const PDF_PATH_RE = /\.pdf$/i;
 // WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
 const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 
+// Programmers: package registries, Q&A sites, CI runs, and stack-trace signals.
+// Each registry has a free, reliable JSON endpoint the prompts name directly.
+const PACKAGE_HOST_RE = /(^|\.)(npmjs\.com|pypi\.org|crates\.io|pkg\.go\.dev|docs\.rs|packagist\.org|rubygems\.org)$/i;
+const NPM_PACKAGE_PATH_RE = /^\/package\/(@?[\w.-]+(?:\/[\w.-]+)?)(?:[/?#]|$)/i;
+const PYPI_PACKAGE_PATH_RE = /^\/project\/([\w][\w.[-]*)(?:[/?#]|$)/i;
+const CRATES_PACKAGE_PATH_RE = /^\/crates\/([\w.-]+)(?:[/?#]|$)/i;
+const PKGGO_MODULE_PATH_RE = /^\/([a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s?#]*?)?)(?:[?#]|$)/i;
+const DOCRS_CRATE_PATH_RE = /^\/([\w.-]+)\/([\w.+-]+)(?:[/?#]|$)/i;
+const RUBYGEMS_GEM_PATH_RE = /^\/gems\/([\w.-]+)(?:[/?#]|$)/i;
+const PACKAGIST_PKG_PATH_RE = /^\/packages\/([\w.-]+\/[\w.-]+)(?:[/?#]|$)/i;
+const QNA_HOST_RE = /(^|\.)(stackoverflow\.com|stackexchange\.com|superuser\.com|serverfault\.com|askubuntu\.com|codereview\.stackoverflow\.com)$/i;
+const SO_QUESTION_PATH_RE = /^\/q(?:uestions)?\/(\d+)(?:[/?#]|$)/i;
+const GITHUB_ISSUE_PATH_RE = /^\/([\w.-]+)\/([\w.-]+)\/issues\/(\d+)(?:[/?#]|$)/i;
+const GITHUB_ACTIONS_RUN_PATH_RE = /^\/([\w.-]+)\/([\w.-]+)\/actions\/runs\/(\d+)/i;
+const STACKTRACE_RE = /\b(?:TypeError|ReferenceError|SyntaxError|AttributeError|ValueError|NameError|KeyError|IndexError|NullPointer\w*|Segmentation fault|StackOverflowError|panic:|Traceback \(most recent call last\)|Exception in thread|Fatal error:|Uncaught \w+Error)\b|(?:\bat\s+[\w.$<>]+\s+\([^)]*?:\d+:\d+\))|(?:File\s+"[^"]+",\s+line\s+\d+)|(?:\.py", line \d+)|(?:\.js",? line \d+)/i;
+
+function packageContextFromUrl(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  if (host === 'npmjs.com' || host.endsWith('.npmjs.com')) {
+    const m = NPM_PACKAGE_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'npm', name: m[1], api: `https://registry.npmjs.org/${m[1]}`, page: `https://www.npmjs.com/package/${m[1]}` };
+  }
+  if (host === 'pypi.org' || host.endsWith('.pypi.org')) {
+    const m = PYPI_PACKAGE_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'pypi', name: m[1], api: `https://pypi.org/pypi/${m[1]}/json`, page: `https://pypi.org/project/${m[1]}/` };
+  }
+  if (host === 'crates.io') {
+    const m = CRATES_PACKAGE_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'crates', name: m[1], api: `https://crates.io/api/v1/crates/${m[1]}`, page: `https://crates.io/crates/${m[1]}` };
+  }
+  if (host === 'docs.rs') {
+    const m = DOCRS_CRATE_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'crates', name: m[1], api: `https://crates.io/api/v1/crates/${m[1]}`, page: `https://docs.rs/${m[1]}` };
+  }
+  if (host === 'pkg.go.dev') {
+    const m = PKGGO_MODULE_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'go', name: m[1], api: `https://api.deps.dev/v3alpha/systems/go/packages/${m[1]}`, page: `https://pkg.go.dev/${m[1]}` };
+  }
+  if (host === 'rubygems.org') {
+    const m = RUBYGEMS_GEM_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'ruby', name: m[1], api: `https://rubygems.org/api/v1/gems/${m[1]}.json`, page: `https://rubygems.org/gems/${m[1]}` };
+  }
+  if (host === 'packagist.org') {
+    const m = PACKAGIST_PKG_PATH_RE.exec(path);
+    if (!m) return null;
+    return { kind: 'composer', name: m[1], api: `https://repo.packagist.org/p2/${m[1]}.json`, page: `https://packagist.org/packages/${m[1]}` };
+  }
+  return null;
+}
+
+function githubIssueContext(path = '') {
+  const match = GITHUB_ISSUE_PATH_RE.exec(String(path));
+  return match ? { owner: match[1], repo: match[2], number: match[3] } : null;
+}
+
+function githubActionsRunContext(path = '') {
+  const match = GITHUB_ACTIONS_RUN_PATH_RE.exec(String(path));
+  return match ? { owner: match[1], repo: match[2], run: match[3] } : null;
+}
+
+function looksLikeStacktrace(pageInfo = {}) {
+  const text = `${pageInfo.title || ''} ${String(pageInfo.text || '').slice(0, 4000)}`;
+  return STACKTRACE_RE.test(text);
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -785,6 +863,82 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       label: 'Rank these search results',
       prompt: 'Rank these Google Scholar results. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Group duplicates and preprint/journal versions of the same work, rank the papers by relevance, recency, venue, and citations, and recommend which to read first and why. Do not open any result.',
       mode: 'ask',
+    });
+  }
+
+  const pkg = packageContextFromUrl(pageInfo.url || '');
+  if (pkg) {
+    const ecosystem = { npm: 'npm', pypi: 'PyPI', crates: 'crates.io', go: 'Go', ruby: 'RubyGems', composer: 'Packagist' }[pkg.kind] || pkg.kind;
+    addUnique(actions, {
+      id: 'summarize-library',
+      label: 'Summarize this library',
+      prompt: `Summarize this software package. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the registry metadata, and use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the README. Report what the package does, its main entry points and API surface, the latest version and release cadence, the license, downloads or stars as a popularity signal, key dependencies and peer requirements, and maintenance health (last release date, open issues). Do not install it, add it to a project, or open any page.`,
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'package-versions',
+      label: 'Check versions & vulnerabilities',
+      prompt: `Check this package's versions and known advisories. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the latest version and compare it with the version shown on this page. Then call fetch_url with method POST, header {"Content-Type":"application/json"}, and body {"version":"<installed version if shown>","package":{"name":"${pkg.name}","ecosystem":"${ecosystem}"}} on https://api.osv.dev/v1/query to list security advisories. Report the current version, whether this page is outdated, and each advisory with its severity and fixed version. If OSV returns nothing, say no known advisories were found rather than that it is definitely safe. Do not install or upgrade anything.`,
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'package-usage',
+      label: 'Find usage examples',
+      prompt: `Collect real usage examples for this package. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the README examples, and call fetch_url on ${pkg.api} to find the repository or homepage; then research_url that project's docs or examples page if it has one. Report copy-pasteable import and call snippets for the common tasks, note the version each example targets, and flag anything that looks deprecated. Do not install it or open a terminal.`,
+      mode: 'ask',
+    });
+  }
+
+  const ghIssue = host === 'github.com' ? githubIssueContext(path) : null;
+  if (ghIssue) {
+    addUnique(actions, {
+      id: 'summarize-github-issue',
+      label: 'Summarize this issue & repro',
+      prompt: `Summarize GitHub issue ${ghIssue.owner}/${ghIssue.repo}#${ghIssue.number}. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the issue body and comments, and call fetch_url on https://api.github.com/repos/${ghIssue.owner}/${ghIssue.repo}/issues/${ghIssue.number} for the structured report. Summarize the problem, the reproduction steps and environment, expected versus actual behavior, current triage and linked work, and which code the fix would likely touch. Do not comment, label, close, or modify the issue.`,
+      mode: 'ask',
+    });
+  }
+
+  const ghRun = host === 'github.com' ? githubActionsRunContext(path) : null;
+  if (ghRun) {
+    addUnique(actions, {
+      id: 'explain-ci-run',
+      label: 'Explain this failed build',
+      prompt: `Explain the failure in GitHub Actions run ${ghRun.owner}/${ghRun.repo}#${ghRun.run}. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the failed job's log. Identify the failing step and the exact error line, explain the likely root cause, and give concrete fix steps or the config to change. If the log is collapsed or not loaded, say which part you could not read. Do not re-run, cancel, or edit the workflow.`,
+      mode: 'ask',
+    });
+  }
+
+  const qna = QNA_HOST_RE.test(host) ? SO_QUESTION_PATH_RE.exec(path) : null;
+  if (qna) {
+    const seSite = host === 'stackoverflow.com' ? 'stackoverflow'
+      : host === 'superuser.com' ? 'superuser'
+      : host === 'serverfault.com' ? 'serverfault'
+      : host === 'askubuntu.com' ? 'askubuntu'
+      : host === 'codereview.stackoverflow.com' ? 'codereview'
+      : host.endsWith('.stackexchange.com') ? host.slice(0, -'.stackexchange.com'.length)
+      : 'stackoverflow';
+    addUnique(actions, {
+      id: 'explain-qna',
+      label: 'Explain this Q&A',
+      prompt: `Explain this Q&A thread and its best answer. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the question and answers, and call fetch_url on https://api.stackexchange.com/2.3/questions/${qna[1]}/answers?site=${seSite}&order=desc&sort=votes&filter=withbody for the ranked answers. Restate the problem, give the accepted or top-voted solution with its code, explain why it works, and note caveats, version constraints, and any better alternatives. Do not post, vote, or comment.`,
+      mode: 'ask',
+    });
+  }
+
+  if (!pkg && !ghIssue && !ghRun && !qna && looksLikeStacktrace(pageInfo)) {
+    addUnique(actions, {
+      id: 'explain-error',
+      label: 'Explain this error',
+      prompt: 'Explain the error or stack trace on this page. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the full error and trace. Identify the exception type and the deepest in-project frame, explain the likely root cause, and give concrete fix steps or the code/config to change. Quote the exact error line you are reasoning from, and say if the trace is truncated. Do not run or install anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions(
+        'explain-error',
+        'read_page',
+        { includeChrome: false },
+        'Read the error page before explaining it.',
+        ['Call read_page with includeChrome:false.', 'While read_page returns hasMore:true, continue with the exact returned continuationArgs until hasMore is false.', 'Explain the error type, root cause, and fix from the trace.'],
+      ),
     });
   }
 
