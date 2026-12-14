@@ -26297,6 +26297,29 @@ test('scientific paper pages get paper, author, citation and related-work sugges
   assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
+test('medical pages get drug, compound, condition, and guidance actions', () => {
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    const labelPage = build({ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc', title: 'Label' }, { max: 6 });
+    assert.ok(labelPage.some((a) => a.id === 'summarize-drug-label') && labelPage.some((a) => a.id === 'drug-safety'), `${label}: DailyMed label actions missing`);
+    assert.match(labelPage.find((a) => a.id === 'summarize-drug-label').prompt, /not medical advice/i, `${label}: drug label must disclaim medical advice`);
+    assert.match(labelPage.find((a) => a.id === 'summarize-drug-label').runOptions?.tool || '', /read_page/, `${label}: drug label should pre-read`);
+    const compound = build({ url: 'https://pubchem.ncbi.nlm.nih.gov/compound/2244', title: 'Aspirin' }, { max: 6 });
+    assert.ok(compound.some((a) => a.id === 'summarize-compound'), `${label}: PubChem compound action missing`);
+    assert.match(compound.find((a) => a.id === 'summarize-compound').prompt, /pubchem\.ncbi\.nlm\.nih\.gov\/rest\/pug/, `${label}: compound must use PubChem PUG`);
+    // MedlinePlus encyclopedia and drug-info pages explain the condition.
+    for (const u of ['https://medlineplus.gov/ency/article/000123.htm', 'https://medlineplus.gov/druginfo/meds/a682580.html']) {
+      assert.ok(build({ url: u, title: 'Health' }, { max: 6 }).some((a) => a.id === 'explain-condition'), `${label}: MedlinePlus ${u} lost explain-condition`);
+    }
+    // Public-health guidance pages.
+    assert.ok(build({ url: 'https://www.cdc.gov/measels/about/index.html', title: 'CDC' }, { max: 6 }).some((a) => a.id === 'summarize-guidance'), `${label}: CDC guidance missing`);
+    assert.ok(build({ url: 'https://www.who.int/publications', title: 'WHO' }, { max: 6 }).some((a) => a.id === 'summarize-guidance'), `${label}: WHO guidance missing`);
+    // Negatives: PubChem root and a lookalike host get no medical actions.
+    assert.equal(build({ url: 'https://pubchem.ncbi.nlm.nih.gov/', title: 'PubChem' }, { max: 6 }).some((a) => a.id === 'summarize-compound'), false, `${label}: PubChem root got compound action`);
+    assert.equal(build({ url: 'https://medlineplus.gov.evil.test/ency/article/1', title: 'x' }, { max: 6 }).some((a) => a.id === 'explain-condition'), false, `${label}: lookalike MedlinePlus host got condition action`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc', title: 'Label' }), buildRecommendedActionsCh({ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc', title: 'Label' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };

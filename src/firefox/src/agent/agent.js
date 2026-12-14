@@ -13654,6 +13654,8 @@ export class Agent extends LoopDetector {
     'summarize-paper': new Set(['read_page']),
     'paper-authors': new Set(['read_page']),
     'summarize-pdf': new Set(['read_page']),
+    'summarize-drug-label': new Set(['read_page']),
+    'explain-condition': new Set(['read_page']),
   });
   // Tools that return page or document content. Deliberately excludes
   // screenshot, scroll, waits, and window probes: they observe that something

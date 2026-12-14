@@ -54,6 +54,19 @@ const PDF_PATH_RE = /\.pdf$/i;
 // WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
 const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 
+// Medical: drug labels, chemical compounds, consumer condition pages, and
+// public-health guidance. ClinicalTrials.gov is already handled by the
+// scientific slice, so it is not repeated here.
+const MEDICAL_HOST_RE = /(^|\.)(dailymed\.nlm\.nih\.gov|pubchem\.ncbi\.nlm\.nih\.gov|medlineplus\.gov|who\.int|cdc\.gov)$/i;
+
+function medicalContext(host = '', path = '/') {
+  if (!MEDICAL_HOST_RE.test(host)) return null;
+  if (host === 'dailymed.nlm.nih.gov') return { kind: 'drug' };
+  if (host === 'pubchem.ncbi.nlm.nih.gov') return /^\/compound\//i.test(path) ? { kind: 'compound' } : null;
+  if (host === 'medlineplus.gov' || host.endsWith('.medlineplus.gov')) return /^\/(?:druginfo|ency|encyclopedia|a-d|condition)/i.test(path) || /\/(encyclopedia|druginfo)\//i.test(path) ? { kind: 'condition' } : null;
+  return { kind: 'guidance' };
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -800,6 +813,48 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'scholar-search',
       label: 'Rank these search results',
       prompt: 'Rank these Google Scholar results. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Group duplicates and preprint/journal versions of the same work, rank the papers by relevance, recency, venue, and citations, and recommend which to read first and why. Do not open any result.',
+      mode: 'ask',
+    });
+  }
+
+  const medical = medicalContext(host, path);
+  if (medical && medical.kind === 'drug') {
+    addUnique(actions, {
+      id: 'summarize-drug-label',
+      label: 'Summarize this drug label',
+      prompt: 'Summarize this FDA drug label. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true); a label PDF redirects to read_pdf. Report the drug and strength/form, approved indications, dosing, contraindications, key warnings and precautions, notable interactions, and special populations, each with its section reference. This is a summary, not medical advice, and it is not dosing guidance for a specific patient. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-drug-label', 'read_page', { includeChrome: false }, 'Read the label before summarizing it.', ['Call read_page with includeChrome:false; a label PDF redirects to read_pdf.', 'Continue with continuationArgs while hasMore is true.', 'Summarize indications, dosing, contraindications, warnings, interactions.']),
+    });
+    addUnique(actions, {
+      id: 'drug-safety',
+      label: 'Side effects & interactions',
+      prompt: 'Pull the safety profile from this drug label. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List the common and serious adverse reactions, the boxed warning if any, contraindications, and the clinically important drug interactions with what to watch for. Note the section each comes from. This is not medical advice. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+  if (medical && medical.kind === 'compound') {
+    addUnique(actions, {
+      id: 'summarize-compound',
+      label: 'Summarize this compound',
+      prompt: 'Summarize this chemical compound. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the identity and uses, and call fetch_url on https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/<compound>/property/MolecularFormula,MolecularWeight,CanonicalSMILES/JSON for computed properties. Report the name and identifiers, molecular formula and weight, what it is used for, and its key hazards or safety notes from the page. Do not treat this as a substitute for a full safety data sheet. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+  if (medical && medical.kind === 'condition') {
+    addUnique(actions, {
+      id: 'explain-condition',
+      label: 'Explain this condition',
+      prompt: 'Explain this health topic in plain language. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Summarize what it is, common causes and risk factors, typical symptoms, how it is diagnosed and treated, and when to seek medical care, avoiding jargon. This is general information, not medical advice or a diagnosis. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('explain-condition', 'read_page', { includeChrome: false }, 'Read the health page before explaining it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'Explain causes, symptoms, treatment, and when to seek care.']),
+    });
+  }
+  if (medical && medical.kind === 'guidance') {
+    addUnique(actions, {
+      id: 'summarize-guidance',
+      label: 'Summarize this guidance',
+      prompt: 'Summarize this public-health guidance. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). State the issuing body and date, who the recommendation applies to, the key recommendations, and any caveats or evidence strength noted. This is a summary, not medical advice. Do not modify anything.',
       mode: 'ask',
     });
   }

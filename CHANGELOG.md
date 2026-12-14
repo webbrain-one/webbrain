@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **medical** vertical: on FDA drug labels (DailyMed) the panel offers **Summarize this drug label** and **Side effects & interactions**; on PubChem compound pages, **Summarize this compound** (identity, formula and weight via the free PubChem PUG REST API, uses, hazards); on MedlinePlus encyclopedia and drug-info pages, **Explain this condition** in plain language; and on public-health guidance (CDC, WHO), **Summarize this guidance** with the issuing body and date. All are read-only Ask actions that never dose or diagnose, and each carries a "not medical advice" disclaimer. ClinicalTrials.gov is already covered by the scientific slice. Issue #335. Chrome and Firefox.
+
 ## [50.10.1] - 2026-12-14
 
 ### Added
