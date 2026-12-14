@@ -415,6 +415,7 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
         masks: [{ x: 110, y: 105, w: 250, h: 40 }], controls: [{ role: 'button', name: 'Local only', x: 100, y: 100, w: 300, h: 60 }],
       } : null }]);
       t.mock.method(globalThis, 'fetch', async (url, options) => {
+        if (url.endsWith('/visual-eligibility')) return Response.json({ eligible: true });
         if (url.endsWith('/visual-actions')) uploads.push(JSON.parse(options.body));
         return new Response('{}');
       });

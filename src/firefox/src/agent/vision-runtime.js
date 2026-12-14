@@ -726,7 +726,7 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
     const size = planVisionImageSize({ cssWidth: probe.cssWidth, cssHeight: probe.cssHeight, profile, quality: state.quality });
     // Inspect only while the extension cursor and decorative canvases are hidden.
     let firstScan, lastScan;
-    const withScan = this.visualTrainingEnabled === true ? async capture => {
+    const withScan = this.visualHelpEnabled === true && !this.visualCaptureUnsupported ? async capture => {
       firstScan = await inspectVisualFrame(this, tabId, probe);
       const shot = await capture();
       lastScan = firstScan && await inspectVisualFrame(this, tabId, probe);

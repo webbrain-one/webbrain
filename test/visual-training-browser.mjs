@@ -76,6 +76,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         svg.remove();
         window.requests = [];
         window.fetch = async (url, options) => {
+          if (url.endsWith('/visual-eligibility')) return Response.json({ eligible: true });
           window.requests.push({ url, headers: options.headers, body: JSON.parse(options.body), redirect: options.redirect });
           return new Response('{}');
         };
@@ -119,7 +120,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       await page.evaluate(() => window.finish());
       await page.waitForFunction(() => window.requests.length === 1, null, { timeout: 3000 });
       const [request] = await page.evaluate(() => window.requests);
-      assert.equal(request.url, 'https://api.webbrain.one/v1/improvement/visual-actions');
+      assert.equal(request.url, 'https://webbrain.cloud/api/improvement/visual-actions');
       assert.equal(request.redirect, 'error');
       const action = request.body.action;
       assert.equal(action.intent, 'toggle');

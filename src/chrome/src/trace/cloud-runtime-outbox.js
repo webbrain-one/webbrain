@@ -172,8 +172,8 @@ export async function flushCloudRuntimeOutbox(provider) {
       let result;
       try {
         if (visualTrainingRunId) {
-          const current = await localStorageArea().get(['webbrainCloudManaged', 'visualTrainingEnabled', 'helpImproveWebBrain']);
-          if (current.webbrainCloudManaged !== true || current.visualTrainingEnabled !== true || current.helpImproveWebBrain !== true) {
+          const current = await localStorageArea().get(['webbrainCloudManaged', 'helpImproveWebBrain']);
+          if (current.webbrainCloudManaged !== true || current.helpImproveWebBrain !== true) {
             visualTrainingRunId = undefined;
           }
         }
