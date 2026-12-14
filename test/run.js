@@ -26324,7 +26324,7 @@ test('job pages get summary, terms, application, ranking, and company actions', 
       assert.ok(ids.includes('rank-jobs') && !ids.includes('summarize-job'), `${label}: ${u} should rank, not summarize a single job`);
     }
     // A job detail on the remaining boards still summarizes a single job.
-    for (const u of ['https://wellfound.com/jobs/1234567-senior-engineer', 'https://remoteok.com/remote-dev-job-245678/senior-engineer', 'https://weworkremotely.com/remote-jobs/senior-engineer-5566777']) {
+    for (const u of ['https://wellfound.com/jobs/1234567-senior-engineer', 'https://remoteok.com/remote-dev-job-245678/senior-engineer', 'https://weworkremotely.com/remote-jobs/localize-senior-full-stack-product-engineer', 'https://www.dice.com/job-detail/c4deba83-242f-4fd4-93ba-81c1983f4e0b']) {
       assert.ok(build({ url: u, title: 'job' }, { max: 6 }).some((a) => a.id === 'summarize-job'), `${label}: ${u} lost the single-job actions`);
     }
     // Company/review pages research the company; LinkedIn /in stays person research.

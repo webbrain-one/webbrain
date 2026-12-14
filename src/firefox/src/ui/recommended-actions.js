@@ -75,7 +75,7 @@ function jobContext(host = '', rawPath = '') {
   if (/glassdoor/i.test(host)) return /\/(JobListing|job-listing|job-view)/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
   // Remaining boards: a job detail carries an id or a remote-…-job slug; a root,
   // search or category page is a list; anything else is unrelated.
-  if (/\/(?:jobs?|position|viewjob)\/\d|remote-[\w-]+-job-\d|[-/]\d{5,}(?:\/|$)|\/p\/[\w-]+/i.test(path)) return { kind: 'job' };
+  if (/\/(?:jobs?|position|viewjob)\/\d|remote-[\w-]+-job-\d|[-/]\d{5,}(?:\/|$)|\/p\/[\w-]+|\/job-detail\/[^/?#]+|\/remote-jobs\/[^/?#]+/i.test(path)) return { kind: 'job' };
   if (/^\/(?:jobs?|search|remote[\w-]*-jobs)?$/i.test(path)) return { kind: 'joblist' };
   return null;
 }
