@@ -1,0 +1,118 @@
+/* The real recording gets the largest share of the page. */
+main {
+  width: var(--site-width);
+  margin: 0 auto;
+  padding-bottom: clamp(20px, 4vw, 64px);
+  overflow-wrap: anywhere;
+}
+.demo, .guide {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  column-gap: clamp(32px, 5vw, 72px);
+}
+.demo { align-items: center; padding: clamp(40px, 5vw, 72px) 0; }
+.category {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  flex-wrap: wrap;
+  font-weight: 660;
+  color: var(--accent-text);
+  font-size: 15px;
+}
+.category span {
+  padding-inline-start: .8em;
+  border-inline-start: 1px solid var(--border-strong);
+  font-weight: 500;
+  color: var(--text-dim);
+}
+h1, h2, h3 { text-wrap: balance; }
+h1 {
+  font-size: clamp(36px, 4.15vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -.035em;
+  margin: 16px 0 20px;
+}
+.description { font-size: clamp(17px, 1.55vw, 20px); line-height: 1.55; color: var(--text-dim); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; }
+.actions a { display: inline-flex; align-items: center; min-height: 46px; font-size: 15px; font-weight: 660; }
+.install { padding: 10px 20px; border-radius: 10px; background: #5b52e8; color: #fff; }
+.install:hover { background: #4940ce; text-decoration: none; }
+.preview { margin-top: 16px; color: var(--text-dim); font-size: 14px; max-width: 47ch; }
+.preview a, .source { text-decoration: underline; text-underline-offset: .18em; }
+.preview a:hover, .source:hover { color: var(--text); }
+.demo figure { container-type: inline-size; min-width: 0; }
+.demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Keep native playback controls below the captions in the 4:3 recording. */
+  height: calc(75cqw + 62px);
+  object-fit: contain;
+  object-position: center top;
+  border-radius: 14px;
+  background: #0e1826;
+  box-shadow: 0 0 0 1px var(--border-strong), 0 20px 48px -20px var(--shadow-card);
+}
+.demo video:fullscreen { height: 100%; object-position: center; }
+.demo video:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
+figcaption {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+figcaption span:first-child { color: var(--text); font-weight: 570; }
+figcaption span:last-child { font-variant-numeric: tabular-nums; }
+.guide { padding: clamp(36px, 4.5vw, 64px) 0; border-top: 1px solid var(--border); }
+h2 { font-size: clamp(25px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -.025em; }
+.source { display: inline-block; margin-top: 14px; font-weight: 570; }
+.source svg { vertical-align: -.1em; margin-inline-start: 3px; }
+.guide p { margin-top: 6px; max-width: 67ch; color: var(--text-dim); font-size: 17px; line-height: 1.62; }
+.guide ol { padding-inline-start: 1.45rem; }
+.guide ol li { padding-inline-start: 10px; }
+.guide ol li::marker { color: var(--accent-text); font-weight: 680; font-size: 20px; }
+.guide ol li + li { margin-top: 30px; }
+h3 { font-size: 20px; line-height: 1.45; letter-spacing: -.01em; }
+.guide .note { margin-top: 30px; padding-inline-start: 18px; border-inline-start: 3px solid var(--accent-text); font-size: 15px; }
+.guide summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-weight: 630;
+  font-size: 18px;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+}
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::after { content: '+'; font-size: 24px; line-height: 1; color: var(--accent-text); }
+.guide details[open] summary::after { content: '−'; }
+.guide details + details { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
+.guide details p { margin: 8px 0 18px; }
+.transcript { white-space: pre-line; }
+.guide ul { list-style: none; }
+.guide li a { display: inline-block; padding: 9px 0; font-size: 17px; font-weight: 560; }
+@media (max-width: 920px) {
+  .demo, .guide { grid-template-columns: 1fr; gap: 26px; }
+  main { max-width: 700px; }
+  .demo { padding-top: 32px; }
+  h1 { font-size: clamp(32px, 6vw, 46px); margin: 10px 0 14px; }
+  .actions { margin-top: 18px; }
+  .preview { max-width: none; margin-top: 10px; }
+}
+@media (max-width: 500px) {
+  main { width: calc(100% - 36px); }
+  .demo video { border-radius: 9px; }
+  .actions { gap: 6px 16px; }
+  .actions a { font-size: 14px; }
+  .install { padding: 10px 14px; }
+  .guide p, .description { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
