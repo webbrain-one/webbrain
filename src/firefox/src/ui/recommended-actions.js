@@ -72,7 +72,7 @@ function jobContext(host = '', rawPath = '') {
   if (/lever\.co$/i.test(host) || /\.lever\.co$/i.test(host)) return path.split('/').filter(Boolean).length >= 2 ? { kind: 'job' } : { kind: 'joblist' };
   if (/myworkdayjobs\.com$/i.test(host)) return /\/job\/|\/job-detail|_[A-Za-z0-9]+$/.test(path) ? { kind: 'job' } : { kind: 'joblist' };
   if (/indeed\.com$/i.test(host)) return /\/viewjob/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
-  if (/glassdoor/i.test(host)) return /\/(JobListing|job-view)/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
+  if (/glassdoor/i.test(host)) return /\/(JobListing|job-listing|job-view)/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
   // Remaining boards: a job detail carries an id or a remote-…-job slug; a root,
   // search or category page is a list; anything else is unrelated.
   if (/\/(?:jobs?|position|viewjob)\/\d|remote-[\w-]+-job-\d|[-/]\d{5,}(?:\/|$)|\/p\/[\w-]+/i.test(path)) return { kind: 'job' };

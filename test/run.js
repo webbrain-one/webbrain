@@ -26304,7 +26304,7 @@ test('job pages get summary, terms, application, ranking, and company actions', 
     'https://jobs.lever.co/stripe/abcdef01-2345-6789-abcd-ef0123456789',
     'https://www.linkedin.com/jobs/view/4012345678',
     'https://stripe.wd1.myworkdayjobs.com/en-US/external/job/Data-Scientist_J123',
-    'https://www.glassdoor.com/JobListing/123',
+    'https://www.glassdoor.com/job-listing/mechanical-systems-engineer-applied-materials-JV_IC1147439.htm?jl=1010214081423',
   ];
   for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
     for (const url of jobPages) {
