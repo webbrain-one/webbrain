@@ -134,6 +134,25 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('atlara').endsWith('/atlara.svg'));
 
+  const kunavo = ADDITIONAL_PROVIDER_DEFAULTS.kunavo;
+  assert.equal(kunavo.type, 'openai');
+  assert.equal(kunavo.baseUrl, 'https://api.kunavo.com/v1');
+  assert.equal(kunavo.model, 'claude-haiku-4-5');
+  assert.equal(kunavo.contextWindow, 200000);
+  assert.equal(kunavo.maxOutputTokens, 64000);
+  assert.equal(kunavo.enabled, false);
+  assert.equal(kunavo.apiKey, '');
+  assert.equal(kunavo.apiKeyUrl, 'https://kunavo.com/docs/authentication#api-keys');
+  assert.equal(kunavo.supportsVision, true);
+  assert.equal(kunavo.supportsTools, true);
+  assert.equal(kunavo.supportsAskStreaming, true);
+  assert.equal(kunavo.inputCostPerMillionUsd, 0.7);
+  assert.equal(kunavo.cacheReadCostPerMillionUsd, 0.07);
+  assert.equal(kunavo.cacheWriteCostPerMillionUsd, 0.875);
+  assert.equal(kunavo.outputCostPerMillionUsd, 3.5);
+  assert.deepEqual(ADDITIONAL_PROVIDER_UI.kunavo.suggestions, ['claude-haiku-4-5', 'claude-sonnet-4-6']);
+  assert.ok(providerIconUrl('kunavo').endsWith('/kunavo.svg'));
+
   const llmtr = ADDITIONAL_PROVIDER_DEFAULTS.llmtr;
   assert.equal(llmtr.type, 'openai', `${browser}: LLMTR must use the OpenAI-compatible adapter`);
   assert.equal(llmtr.baseUrl, 'https://llmtr.com/v1', `${browser}: LLMTR endpoint changed`);
@@ -461,6 +480,36 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(atlaraRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(atlaraRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(atlaraResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('kunavo', { apiKey: 'synthetic-kunavo-key' });
+    const kunavoRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.kunavo.com/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-kunavo-key');
+      const body = JSON.parse(options.body);
+      kunavoRequests.push(body);
+      if (body.stream) {
+        return new Response('data: {"choices":[{"delta":{"content":"Ready"}}]}\n\ndata: [DONE]\n\n', {
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      }
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    assert.equal((await providers.testProvider('kunavo')).ok, true);
+    assert.equal(kunavoRequests.at(-1).model, 'claude-haiku-4-5');
+    const kunavoResult = await providers.providers.get('kunavo').chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.deepEqual(kunavoRequests.at(-1).tools, [morseTool]);
+    assert.equal(kunavoRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(kunavoResult.toolCalls, [morseToolCall]);
+    await providers.updateProvider('kunavo', { model: 'claude-sonnet-4-6' });
+    const kunavoChunks = [];
+    for await (const chunk of providers.providers.get('kunavo').chatStream(morseMessages)) {
+      if (chunk.type === 'text') kunavoChunks.push(chunk.content);
+    }
+    assert.equal(kunavoRequests.at(-1).model, 'claude-sonnet-4-6');
+    assert.equal(kunavoRequests.at(-1).stream, true);
+    assert.equal(kunavoChunks.join(''), 'Ready');
 
     const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {

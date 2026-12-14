@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- Added an opt-in Kunavo card under Settings → Models → LLM in Chrome and Firefox. It defaults to Claude Haiku 4.5 and offers Claude Sonnet 4.6 by its full model ID.
+
 ### Changed
 - The "vs. AI Agent Frameworks" comparison table moved off the homepage and into the detailed FAQ (`/docs/faq/`), under the existing "How does WebBrain compare to OpenClaw, Browser-Use, and other AI agent frameworks?" question. It is built from the same localized `compare.*` copy, so it renders in every FAQ language.
 
