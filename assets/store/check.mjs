@@ -54,9 +54,49 @@ try{
   }
   await page.click('#screenshots');
   await page.waitForSelector('#bundle');
+  const catalog=JSON.parse(readFileSync(root+'../../safari/Host/Localizable.xcstrings','utf8'));
+  assert.equal(Object.keys(catalog.strings).length,6);
+  for(const {localizations} of Object.values(catalog.strings)){
+    assert.equal(Object.keys(localizations).length,codes.length);
+    for(const code of codes){
+      const native=({zh_CN:'zh-Hans',pt_BR:'pt-BR'})[code]||code;
+      assert.ok(localizations[native].stringUnit.value.trim(),native);
+    }
+  }
+  for(const store of ['firefox','safari']){
+    await page.click('#'+store);
+    await page.waitForSelector('#'+store+'[aria-pressed=true]');
+    const zip=await page.getAttribute('#platformZip','href');
+    assert.equal(zip,'WebBrain-'+store+'.zip');
+    const fields=store==='firefox'?3:5;
+    for(const code of codes){
+      await page.selectOption('#lang',code);
+      await page.waitForFunction(code=>document.querySelector('#fields p:last-child')?.lang===code.replace('_','-'),code);
+      assert.equal(await page.locator('#fields article').count(),fields);
+      const locale=await page.evaluate(({code,store})=>listings[code][store].locale,{code,store});
+      assert.equal(await page.locator('#availability').evaluate(el=>el.classList.contains('reference')),!locale);
+      const folder=locale||'reference/'+code;
+      for(const card of await page.locator('#fields article').all()){
+        const key=await card.locator('h2').innerText();
+        const expected=execFileSync('unzip',['-p',root+zip,folder+'/'+key+'.txt'],{encoding:'utf8'});
+        await card.locator('button').evaluate(button=>button.click());
+        assert.equal(await page.evaluate(()=>window.lastCopy),expected);
+        if(key==='Description'){
+          assert.match(expected,store==='firefox'?/Firefox/:/Safari/);
+          assert.doesNotMatch(expected,/Chrome/);
+          if(store==='safari')assert.match(expected,/AI data access/);
+          assert.equal(await card.locator('p').getAttribute('dir'),['ar','he','fa'].includes(code)?'rtl':'ltr');
+        }
+      }
+    }
+  }
   for(const width of [390,1180]){
     await page.setViewportSize({width,height:900});
-    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    for(const tab of ['screenshots','descriptions','firefox','safari']){
+      await page.click('#'+tab);
+      await page.waitForSelector('#'+tab+'[aria-pressed=true]');
+      assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),tab);
+    }
   }
   console.log('Verified all locale previews, copy actions, PNGs and archives.');
 }finally{await browser.close()}

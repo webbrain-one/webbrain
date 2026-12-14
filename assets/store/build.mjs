@@ -1,3 +1,4 @@
+import { buildPlatforms } from "./platforms.mjs";
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {LANGUAGES} from '../../src/chrome/src/ui/i18n.js';
 import {fileURLToPath} from 'node:url';
@@ -21,3 +22,4 @@ with zipfile.ZipFile('WebBrain-23-descriptions.zip','w') as z:
     for code,name,_,text,_ in json.load(sys.stdin):
         z.writestr(zipfile.ZipInfo(name+' ('+code+').txt'),text,compress_type=zipfile.ZIP_DEFLATED)
 `],{cwd:root,input:JSON.stringify(rows)});
+await buildPlatforms(rows);

@@ -6,6 +6,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F2BEB0B72A354390BB34426A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = EDFB77F90A3586A6CA644057 /* Localizable.xcstrings */; };
 		C57658A681F1EB958984F65A /* appSource */ = {
 			isa = PBXBuildFile;
 			fileRef = 6B56E9CECF323A09D393FF94 /* WebBrainApp.swift */;
@@ -54,6 +55,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		EDFB77F90A3586A6CA644057 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		6B56E9CECF323A09D393FF94 /* WebBrainApp.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -117,6 +119,7 @@
 			isa = PBXGroup;
 			children = (
 				6B56E9CECF323A09D393FF94 /* WebBrainApp.swift */,
+				EDFB77F90A3586A6CA644057 /* Localizable.xcstrings */,
 				F0BEF3C0BE5199D3EFE85E22 /* HostInfo.plist */,
 			);
 			sourceTree = "<group>";
@@ -202,6 +205,28 @@
 			knownRegions = (
 				en,
 				Base,
+				"ar",
+				"bn",
+				"de",
+				"es",
+				"fa",
+				"fil",
+				"fr",
+				"he",
+				"hi",
+				"id",
+				"ja",
+				"ko",
+				"ms",
+				"nl",
+				"pl",
+				"pt-BR",
+				"ru",
+				"th",
+				"tr",
+				"uk",
+				"vi",
+				"zh-Hans",
 			);
 			mainGroup = AA9D9CCB05CC6D9EAA3FC30D /* WebBrain */;
 			productRefGroup = 3056DAE816375DD09A9D9CD7 /* Products */;
@@ -220,6 +245,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C8E2D827860A205B4832C9F7 /* iconResource */,
+				F2BEB0B72A354390BB34426A /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
