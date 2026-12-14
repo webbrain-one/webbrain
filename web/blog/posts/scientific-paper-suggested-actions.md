@@ -95,6 +95,6 @@ Every paper action runs in Ask mode. Nothing signs in, follows, messages, or mut
 
 ## Availability
 
-Chrome and Firefox, in the next release. The scientific slice of #335 landed in stages: the detection and the first paper actions in [PR #728](https://github.com/esokullu/webbrain/pull/728), the OpenAlex-first author research with social and X links in [PR #730](https://github.com/esokullu/webbrain/pull/730), and the retraction/status check with wider publisher coverage in [PR #731](https://github.com/esokullu/webbrain/pull/731). The Stripe slice of #335 is being picked up separately.
+Chrome and Firefox, in WebBrain 50.9.0 and later. The scientific slice of #335 landed in stages: the detection and the first paper actions in [PR #728](https://github.com/esokullu/webbrain/pull/728), the OpenAlex-first author research with social and X links in [PR #730](https://github.com/esokullu/webbrain/pull/730), and the retraction/status check with wider publisher coverage in [PR #731](https://github.com/esokullu/webbrain/pull/731). The Stripe slice of #335 is being picked up separately.
 
 If you read papers in the browser, the pill row should now feel like it finally read the room.
