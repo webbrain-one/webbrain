@@ -87,7 +87,10 @@ function legalContext(url = '') {
   }
   if (host === 'congress.gov') return /^\/bill\//i.test(path) ? { kind: 'bill' } : { kind: 'legal' };
   if (host === 'ecfr.gov' || host === 'eur-lex.europa.eu' || host === 'legislation.gov.uk' || host === 'legifrance.gouv.fr') return { kind: 'statute' };
-  if (host === 'justia.com' || host.endsWith('.justia.com')) return /\/(?:supreme-court-opinions|case-law|opinions|court)\b/i.test(path) ? { kind: 'case' } : { kind: 'legal' };
+  if (host === 'justia.com' || host.endsWith('.justia.com')) {
+    if (host === 'codes.justia.com') return { kind: 'statute' };
+    return /\/(?:supreme-court-opinions|case-law|opinions|court)\b/i.test(path) ? { kind: 'case' } : { kind: 'legal' };
+  }
   return { kind: 'legal' };
 }
 

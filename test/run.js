@@ -26328,6 +26328,9 @@ test('legal pages get case, docket, statute, and bill suggestions', () => {
     const konst = build({ url: 'https://www.law.cornell.edu/constitution/amendmentxiv', title: 'Amendment' }, { max: 6 });
     assert.ok(konst.some((a) => a.id === 'summarize-statute') && !konst.some((a) => a.id === 'summarize-legal-case'), `${label}: constitutional text got case actions`);
     assert.ok(build({ url: 'https://www.law.cornell.edu/wex/contract', title: 'Wex' }, { max: 6 }).some((a) => a.id === 'summarize-statute'), `${label}: Wex reference got case actions`);
+    // Justia statutory codes route to the statute action, not the case action.
+    const justiaCode = build({ url: 'https://codes.justia.com/us/title-18/part-i/chapter-63/sec-1347/', title: '18 USC 1347' }, { max: 6 });
+    assert.ok(justiaCode.some((a) => a.id === 'summarize-statute') && !justiaCode.some((a) => a.id === 'summarize-legal-case'), `${label}: Justia codes got case actions instead of statute`);
     // An opinion PDF opened in WebBrain's viewer is classified by the court URL.
     const wrapped = build({ url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fwww.courtlistener.com%2Fopinion%2F123%2Froe-v-wade%2F', title: 'opinion' }, { max: 6 });
     assert.ok(wrapped.some((a) => a.id === 'summarize-legal-case') && wrapped.some((a) => a.id === 'find-precedent'), `${label}: viewer-wrapped opinion PDF lost case actions`);
