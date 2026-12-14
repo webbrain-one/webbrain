@@ -63,9 +63,10 @@ const STRIPE_DASHBOARD_HOST_RE = /(^|\.)dashboard\.stripe\.com$/i;
 
 function stripeContext(host = '', path = '') {
   if (!STRIPE_DASHBOARD_HOST_RE.test(host)) return null;
-  // Stripe test mode prefixes every route with /test; normalize it so the
-  // anchored route checks below classify test-mode URLs the same as live ones.
-  path = String(path).replace(/^\/test(?=\/|$)/i, '') || '/';
+  // Stripe prefixes routes with an optional test-mode segment (/test) and an
+  // optional account-scoped segment (/acct_…); strip any leading combination of
+  // them so the anchored route checks classify these URLs like plain ones.
+  path = String(path).replace(/^(?:\/(?:test|acct_[A-Za-z0-9]+))+/i, '') || '/';
   if (/^\/settings\/(?:billing|customer-portal|emails)|\/billing\/(?:retries|collections)|^\/settings\b/i.test(path)) return { kind: 'settings' };
   if (/^\/products\/[^/?#]+/i.test(path) || /^\/prices\/[^/?#]+/i.test(path)) return { kind: 'product' };
   if (/^\/products\b|^\/prices\b|^\/coupons?\b/i.test(path)) return { kind: 'products' };

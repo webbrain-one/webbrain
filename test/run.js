@@ -26767,6 +26767,9 @@ test('Stripe dashboard routes get churn, product, retention, and invoice actions
     'https://dashboard.stripe.com/test/products/prod_1': ['stripe-add-coupon', 'stripe-update-price', 'stripe-payment-link'],
     'https://dashboard.stripe.com/test/customers/cus_1': ['stripe-draft-dunning'],
     'https://dashboard.stripe.com/test/invoices/in_1': ['stripe-follow-up-invoice'],
+    // Account-scoped routes (an /acct_… prefix, alone or with /test) too.
+    'https://dashboard.stripe.com/acct_12AB34/products/prod_1': ['stripe-add-coupon', 'stripe-update-price'],
+    'https://dashboard.stripe.com/test/acct_12AB34/customers/cus_1': ['stripe-draft-dunning', 'stripe-offer-discount'],
   };
   for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
     for (const [url, ids] of Object.entries(expected)) {
