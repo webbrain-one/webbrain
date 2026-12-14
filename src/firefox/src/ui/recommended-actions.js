@@ -361,6 +361,17 @@ function travelContext(host = '', path = '', url = '') {
   return null;
 }
 
+// Support/helpdesk: agent ticketing consoles (Zendesk, Intercom, Freshdesk,
+// Help Scout). Actions read the open ticket; nothing sends, assigns or closes
+// without asking.
+const SUPPORT_HOST_RE = /(^|\.)([\w-]+\.zendesk\.com|app\.intercom\.com|intercom\.com|[\w-]+\.freshdesk\.com|app\.helpscout\.com|helpscout\.com|helpscout\.net)$/i;
+const SUPPORT_TICKET_RE = /\/agent\/(?:tickets|conversations)\/\d+|\/agent\/[^/]+\/(?:conversations|tickets)\/\d+|\/a\/tickets\/\d+|\/helpdesk\/[^/]+\/tickets\/\d+|\/inbox\/conversations?\/[\w-]+|\/conversation\/\d+\/\d+/i;
+
+function supportContext(host = '', path = '') {
+  if (!SUPPORT_HOST_RE.test(host)) return null;
+  return SUPPORT_TICKET_RE.test(path) ? { kind: 'ticket' } : null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -1118,6 +1129,29 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'package-usage',
       label: 'Find usage examples',
       prompt: `Collect real usage examples for this package. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the README examples, and call fetch_url on ${pkg.api} to find the repository or homepage; then research_url that project's docs or examples page if it has one. Report copy-pasteable import and call snippets for the common tasks, note the version each example targets, and flag anything that looks deprecated. Do not install it or open a terminal.${goNote}`,
+      mode: 'ask',
+    });
+  }
+
+  const support = supportContext(host, path);
+  if (support && support.kind === 'ticket') {
+    addUnique(actions, {
+      id: 'summarize-ticket',
+      label: 'Summarize this ticket & next steps',
+      prompt: 'Summarize this support ticket and what to do next. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the whole conversation. Give the customer\u2019s issue, the account and environment details, what has already been tried, the current status, and the single next action. Quote the key message. Do not reply, assign, tag, or close the ticket.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-ticket', 'read_page', { includeChrome: false }, 'Read the ticket before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Summarize the issue, history, status, and next step.']),
+    });
+    addUnique(actions, {
+      id: 'draft-ticket-reply',
+      label: 'Draft a reply',
+      prompt: 'Draft a reply to this support ticket. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the customer\u2019s latest message, then write a concise, courteous reply that addresses it and states any next step or information needed. Present it as text only; do not send, assign, or change the ticket unless I ask.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'search-help-center',
+      label: 'Search the help center',
+      prompt: 'Find help-center answers for this ticket\u2019s issue. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the product and the exact error or symptom, then research_url the company\u2019s help center or knowledge base for it. Report the most relevant articles with links and a short answer to the customer\u2019s question. Do not post or change anything.',
       mode: 'ask',
     });
   }

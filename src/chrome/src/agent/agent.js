@@ -14162,6 +14162,7 @@ export class Agent extends LoopDetector {
     'summarize-flag-claims': new Set(['read_page']),
     'summarize-offer': new Set(['read_page']),
     'summarize-itinerary': new Set(['read_page']),
+    'summarize-ticket': new Set(['read_page']),
   });
   // Tools that return page or document content. Deliberately excludes
   // screenshot, scroll, waits, and window probes: they observe that something
