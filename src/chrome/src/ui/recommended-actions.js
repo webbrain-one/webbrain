@@ -893,22 +893,25 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
   const pkg = packageContextFromUrl(pageInfo.url || '');
   if (pkg) {
     const ghsa = { npm: 'npm', pypi: 'pip', crates: 'rust', go: 'go', ruby: 'rubygems', composer: 'composer' }[pkg.kind] || pkg.kind;
+    // Go lookups take the owning module, not a subpackage: pkg.go.dev pages for
+    // a subpackage (…/x/crypto/ssh) must resolve to the module (…/x/crypto).
+    const goNote = pkg.kind === 'go' ? ' For Go, use the owning module path, not a subpackage: if this page is deeper than the module, read the module name from the page (for example golang.org/x/crypto for a …/ssh subpackage) and use that, percent-encoded, in the deps.dev path and the advisory affects value.' : '';
     addUnique(actions, {
       id: 'summarize-library',
       label: 'Summarize this library',
-      prompt: `Summarize this software package. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the registry metadata, and use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the README. Report what the package does, its main entry points and API surface, the latest version and release cadence, the license, downloads or stars as a popularity signal, key dependencies and peer requirements, and maintenance health (last release date, open issues). Do not install it, add it to a project, or open any page.`,
+      prompt: `Summarize this software package. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the registry metadata, and use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) for the README. Report what the package does, its main entry points and API surface, the latest version and release cadence, the license, downloads or stars as a popularity signal, key dependencies and peer requirements, and maintenance health (last release date, open issues). Do not install it, add it to a project, or open any page.${goNote}`,
       mode: 'ask',
     });
     addUnique(actions, {
       id: 'package-versions',
       label: 'Check versions & vulnerabilities',
-      prompt: `Check this package's versions and known security advisories. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the latest version and compare it with the version shown on this page. Then call fetch_url on https://api.github.com/advisories?ecosystem=${ghsa}&affects=${pkg.name} (URL-encode the package name) to list advisories from the GitHub Advisory Database, reading each one's CVE id, summary, severity, and affected and fixed version ranges. Report the current version, whether this page is outdated, and each advisory with its severity and fixed version. An empty result means GitHub has no advisories for it, not that it is definitely safe. Do not install or upgrade anything.`,
+      prompt: `Check this package's versions and known security advisories. This is a read-only Ask run: you cannot navigate or click. Call fetch_url on ${pkg.api} for the latest version and compare it with the version shown on this page. Then call fetch_url on https://api.github.com/advisories?ecosystem=${ghsa}&affects=${pkg.name} (URL-encode the package name) to list advisories from the GitHub Advisory Database, reading each one's CVE id, summary, severity, and affected and fixed version ranges. Report the current version, whether this page is outdated, and each advisory with its severity and fixed version. An empty result means GitHub has no advisories for it, not that it is definitely safe. Do not install or upgrade anything.${goNote}`,
       mode: 'ask',
     });
     addUnique(actions, {
       id: 'package-usage',
       label: 'Find usage examples',
-      prompt: `Collect real usage examples for this package. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the README examples, and call fetch_url on ${pkg.api} to find the repository or homepage; then research_url that project's docs or examples page if it has one. Report copy-pasteable import and call snippets for the common tasks, note the version each example targets, and flag anything that looks deprecated. Do not install it or open a terminal.`,
+      prompt: `Collect real usage examples for this package. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the README examples, and call fetch_url on ${pkg.api} to find the repository or homepage; then research_url that project's docs or examples page if it has one. Report copy-pasteable import and call snippets for the common tasks, note the version each example targets, and flag anything that looks deprecated. Do not install it or open a terminal.${goNote}`,
       mode: 'ask',
     });
   }

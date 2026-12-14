@@ -26347,6 +26347,13 @@ test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions'
       assert.ok(q, `${label}: ${host} lost the Q&A action`);
       assert.match(q.prompt, new RegExp(`site=${site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}&`), `${label}: ${host} must map to site=${site}`);
     }
+    // A Go subpackage page must tell the agent to resolve the owning module.
+    const goSub = build({ url: 'https://pkg.go.dev/golang.org/x/crypto/ssh', title: 'ssh' }, { max: 6 });
+    for (const id of ['summarize-library', 'package-versions', 'package-usage']) {
+      assert.match(goSub.find((a) => a.id === id).prompt, /owning module path, not a subpackage/, `${label}: ${id} must resolve the Go module, not the subpackage`);
+    }
+    // Non-Go packages must NOT carry the Go module note.
+    assert.doesNotMatch(build({ url: 'https://www.npmjs.com/package/react', title: 'r' }, { max: 6 }).find((a) => a.id === 'summarize-library').prompt, /owning module path/, `${label}: npm must not carry the Go module note`);
 
     // Q&A threads.
     const so = build({ url: 'https://stackoverflow.com/questions/231767/why-does-x', title: 'Q' });
