@@ -26297,6 +26297,31 @@ test('scientific paper pages get paper, author, citation and related-work sugges
   assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
+test('patent pages get summary, prior-art, and claims actions', () => {
+  const patentPages = [
+    'https://patents.google.com/patent/US11000000B2/en',
+    'https://worldwide.espacenet.com/patent/search/family/123/publication/US11000000B2',
+    'https://www.freepatentsonline.com/11000000.html',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of patentPages) {
+      const ids = build({ url, title: 'patent' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-patent', 'find-prior-art', 'patent-claims-status']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'patent' }, { max: 6 }).find((a) => a.id === 'summarize-patent');
+      assert.equal(sum.mode, 'ask', `${label}: patent summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /not a legal opinion|not legal advice/i, `${label}: patent summary must disclaim legal opinion for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: patent summary should pre-read for ${url}`);
+      assert.match(build({ url, title: 'patent' }, { max: 6 }).find((a) => a.id === 'find-prior-art').prompt, /espacenet\.com|patents\.google\.com/, `${label}: prior-art must search patent databases for ${url}`);
+    }
+    // Search roots and lookalike hosts stay out.
+    assert.equal(build({ url: 'https://patents.google.com/', title: 'Google Patents' }, { max: 6 }).some((a) => a.id === 'summarize-patent'), false, `${label}: patent search root got patent actions`);
+    assert.equal(build({ url: 'https://patents.google.com.evil.test/patent/US1/en', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-patent'), false, `${label}: lookalike patent host got patent actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: patentPages[0], title: 'patent' }), buildRecommendedActionsCh({ url: patentPages[0], title: 'patent' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };

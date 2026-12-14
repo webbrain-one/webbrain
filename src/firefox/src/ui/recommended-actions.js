@@ -53,6 +53,35 @@ const PDF_PATH_RE = /\.pdf$/i;
 // WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
 const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 
+// Patents: patent databases and offices. Actions read the open page and, for
+// prior art, use research_url on the patent search — no fragile JSON API.
+const PATENT_HOST_RE = /(^|\.)(patents.google.com|worldwide\.espacenet\.com|espacenet\.com|freepatentsonline\.com|patft\.uspto\.gov|ppubs\.uspto\.gov|patents\.uspto\.gov|uspto\.gov)$/i;
+
+function patentContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) {
+    try {
+      parsed = new URL(inner);
+    } catch { /* keep the outer URL */ }
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  if (!PATENT_HOST_RE.test(host)) return null;
+  // Patent detail/publication pages, not search or landing roots.
+  if (/^\/patent\//i.test(path)) return { kind: 'patent' };
+  if (host === 'worldwide.espacenet.com' || host === 'espacenet.com') return /\/(patent\/|publication\/|doc\/)[^/?#]/i.test(path) ? { kind: 'patent' } : null;
+  if (host === 'freepatentsonline.com') return /^\/\d[\w-]*\.html$|\/patent-/i.test(path) ? { kind: 'patent' } : null;
+  if (host === 'patft.uspto.gov') return /^\/netac\/servlet\//i.test(path) || /patft/i.test(parsed.search) ? { kind: 'patent' } : null;
+  if (host === 'patents.uspto.gov' || host === 'ppubs.uspto.gov') return /pubweb|patft|\/patent/i.test(path + parsed.search) ? { kind: 'patent' } : null;
+  return null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -784,6 +813,29 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'scholar-search',
       label: 'Rank these search results',
       prompt: 'Rank these Google Scholar results. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Group duplicates and preprint/journal versions of the same work, rank the papers by relevance, recency, venue, and citations, and recommend which to read first and why. Do not open any result.',
+      mode: 'ask',
+    });
+  }
+
+  const patent = patentContext(pageInfo.url || '');
+  if (patent) {
+    addUnique(actions, {
+      id: 'summarize-patent',
+      label: 'Summarize this patent',
+      prompt: 'Summarize this patent. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true); a patent PDF redirects to read_pdf. Report the title, publication and application numbers, assignee and inventors, the filing and priority dates, the technical field, the problem it solves, and a plain-language summary of the independent claims. Quote claim numbers you rely on. This is a summary, not a legal opinion on scope or validity. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-patent', 'read_page', { includeChrome: false }, 'Read the patent before summarizing it.', ['Call read_page with includeChrome:false; a patent PDF redirects to read_pdf.', 'Continue with continuationArgs while hasMore is true.', 'Summarize identifiers, parties, dates, field, problem, and independent claims.']),
+    });
+    addUnique(actions, {
+      id: 'find-prior-art',
+      label: 'Find prior art & similar patents',
+      prompt: 'Find prior art and similar patents. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the title, classification, and the claims, then research_url https://worldwide.espacenet.com/search?q=<key terms> and https://patents.google.com/?q=<key terms> to surface earlier or related documents. Group the results with publication numbers and links and explain how each relates to the claims. Note that this is a starting search, not a formal prior-art opinion. Do not modify anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'patent-claims-status',
+      label: 'Extract claims & legal status',
+      prompt: 'List this patent\u2019s claims and current legal status. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Reproduce the independent claims in full and summarize the dependent ones, then report the status shown (active, expired, abandoned, pending) and any family members or maintenance-fee events on the page. Say which legal status the page reflects and that it was not independently verified. This is not legal advice. Do not modify anything.',
       mode: 'ask',
     });
   }

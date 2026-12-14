@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **patents** vertical: on patent pages (Google Patents, Espacenet, FreePatentsOnline, USPTO) the panel offers **Summarize this patent** (identifiers, assignee/inventors, dates, field, problem, independent claims), **Find prior art & similar patents** (rendered Espacenet/Google Patents search), and **Extract claims & legal status** (independent claims verbatim plus the status the page shows). All are read-only Ask actions that never file or modify anything and disclaim legal opinion on scope or validity. Issue #335. Chrome and Firefox.
+
 ## [50.10.1] - 2026-12-14
 
 ### Added
