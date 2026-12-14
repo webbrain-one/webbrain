@@ -11,12 +11,35 @@ declare const process: { env: Record<string, string | undefined> };
 type RequestContext = { waitUntil: (promise: Promise<unknown>) => void };
 
 export const config = {
-  matcher: ['/download/:path*', '/updates/stable.json'],
+  matcher: ['/', '/download/:path*', '/updates/stable.json'],
 };
 
 const DEFAULT_ENDPOINT = 'https://api.webbrain.one/v1/murshid/downloads';
 
-export default function middleware(request: Request, context?: RequestContext): undefined {
+// Murshid is deployed separately and has fewer translations than WebBrain.
+const languages: Record<string, string> = {
+  AZ: 'az', GR: 'el', TR: 'tr', IR: 'fa', IL: 'he', IN: 'hi', RU: 'ru', UA: 'uk',
+};
+for (const country of 'AE BH DZ EG IQ JO KW LB LY MA OM PS QA SA SD SY TN YE'.split(' ')) {
+  languages[country] = 'ar';
+}
+
+export default function middleware(request: Request, context?: RequestContext): Response | undefined {
+  const url = new URL(request.url);
+  if (url.pathname === '/') {
+    const { headers } = request;
+    const locale = languages[(headers.get('x-vercel-ip-country') || '').toUpperCase()];
+    if (!locale || request.method !== 'GET' || url.searchParams.has('lang')
+        || headers.get('sec-fetch-site') !== 'cross-site'
+        || headers.get('sec-fetch-dest') !== 'document') return undefined;
+    url.pathname = '/' + locale + '/';
+    return new Response(null, {
+      status: 307,
+      headers: { Location: url.href, 'Cache-Control': 'private, no-store' },
+    });
+  }
+
+  if (!url.pathname.startsWith('/download/') && url.pathname !== '/updates/stable.json') return undefined;
   const secret = process.env.MURSHID_DOWNLOAD_EVENT_SECRET;
   if (!secret || !context || request.method !== 'GET') return undefined;
 
@@ -33,7 +56,7 @@ export default function middleware(request: Request, context?: RequestContext): 
     referrerHost = '';
   }
   const event = {
-    path: new URL(request.url).pathname,
+    path: url.pathname,
     method: request.method,
     range,
     ip: headers.get('x-real-ip') || (headers.get('x-forwarded-for') || '').split(',')[0].trim(),
