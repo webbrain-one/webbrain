@@ -26323,6 +26323,12 @@ test('finance pages get filing, financials, and market actions', () => {
     for (const land of ['https://www.reuters.com/markets/', 'https://www.ft.com/markets', 'https://finance.yahoo.com/news/', 'https://www.nasdaq.com/market-activity']) {
       assert.equal(build({ url: land, title: 'Hub' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), false, `${label}: ${land} landing page got quote actions`);
     }
+    // A company page on Investing.com uses /equities/<slug>, not /quote/.
+    assert.ok(build({ url: 'https://www.investing.com/equities/apple-computer-inc', title: 'AAPL' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), `${label}: Investing.com company page lost quote actions`);
+    // Non-EDGAR SEC pages are not filings.
+    for (const sec of ['https://www.sec.gov/', 'https://www.sec.gov/about']) {
+      assert.equal(build({ url: sec, title: 'SEC' }, { max: 6 }).some((a) => a.id === 'summarize-filing'), false, `${label}: ${sec} got filing actions`);
+    }
     // Lookalike sec host stays out.
     assert.equal(build({ url: 'https://sec.gov.evil.test/Archives/edgar/data/1/x', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-filing'), false, `${label}: lookalike sec host got filing actions`);
     // A filing PDF opened in WebBrain's viewer is classified by the sec.gov URL.

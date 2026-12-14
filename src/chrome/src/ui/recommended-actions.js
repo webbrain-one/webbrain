@@ -60,9 +60,9 @@ const SEC_HOST_RE = /(^|\.)sec\.gov$/i;
 const EDGAR_FILING_RE = /\/Archives\/edgar\/data\/(\d{1,10})\//i;
 const FINANCE_QUOTE_HOST_RE = /(^|\.)(finance\.yahoo\.com|marketwatch\.com|investing\.com|nasdaq\.com|stockanalysis\.com|macrotrends\.net)$/i;
 const FINANCE_NEWS_HOST_RE = /(^|\.)(wsj\.com|bloomberg\.com|reuters\.com|ft\.com)$/i;
-// A quote route must name a specific instrument (…/quote/AAPL, …/stocks/aapl),
-// not a market/news landing page.
-const QUOTE_PATH_RE = /\/(?:quotes?|stocks)\/[A-Za-z0-9.$_-]{1,12}(?:[\/:?#]|$)/i;
+// A quote route must name a specific instrument (…/quote/AAPL, …/stocks/aapl,
+// …/equities/<company>), not a market/news landing page.
+const QUOTE_PATH_RE = /\/(?:quotes?|stocks|equities|etfs|funds|companies)\/[A-Za-z0-9.$_-]{1,48}(?:[\/:?#]|$)/i;
 
 function financeContext(url = '') {
   let parsed;
@@ -85,8 +85,8 @@ function financeContext(url = '') {
   if (SEC_HOST_RE.test(host)) {
     const m = EDGAR_FILING_RE.exec(full);
     if (m) return { kind: 'filing', cik: m[1].padStart(10, '0') };
-    if (/\/cgi-bin\/(?:browse-edgar|viewaction)/i.test(path)) return { kind: 'filing' };
-    return { kind: 'sec' };
+    if (/\/(?:cgi-bin\/(?:browse-edgar|viewaction)|edgar\/(?:search|companyinfo|browse)|Archives\/)/i.test(path)) return { kind: 'filing' };
+    return null;
   }
   if ((FINANCE_QUOTE_HOST_RE.test(host) || FINANCE_NEWS_HOST_RE.test(host)) && QUOTE_PATH_RE.test(path)) return { kind: 'quote' };
   if (host === 'google.com' && /^\/finance\/quote\/[A-Za-z0-9.$_:-]{1,20}(?:[\/?#]|$)/i.test(path)) return { kind: 'quote' };
@@ -844,7 +844,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
   }
 
   const finance = financeContext(pageInfo.url || '');
-  if (finance && (finance.kind === 'filing' || finance.kind === 'sec')) {
+  if (finance && finance.kind === 'filing') {
     addUnique(actions, {
       id: 'summarize-filing',
       label: 'Summarize this filing',
