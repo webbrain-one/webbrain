@@ -1,0 +1,38 @@
+WebBrain là tác nhân AI mã nguồn mở dành cho Chrome. Đặt câu hỏi về trang web và PDF, thu thập thông tin và tự động hóa công việc từ bảng điều khiển bên cạnh các thẻ. Dùng trình duyệt quen thuộc, giữ nguyên các phiên đăng nhập và chọn mô hình AI bạn thích.
+
+Đọc, nghiên cứu và hoàn thành công việc
+
+• Tóm tắt bài viết, tìm hiểu tài liệu, dịch đoạn văn và hỏi thêm mà không cần sao chép mọi thứ sang ứng dụng khác.
+• Mô tả yêu cầu bằng lời của bạn. Tác nhân có thể nhấp chuột, nhập văn bản, điền biểu mẫu, chuyển trang và thực hiện nhiều bước liên tiếp.
+• Trích xuất bảng, danh sách, liên kết và chi tiết trang để nghiên cứu, so sánh và làm báo cáo.
+• Lên lịch chạy tác vụ một lần hoặc định kỳ và theo dõi trang theo điều kiện bạn đặt. Trình duyệt phải đang chạy để thực hiện tác vụ theo lịch.
+• Lưu các lần chạy thành công, hướng dẫn tác nhân bằng cách làm mẫu, nhập hoặc xuất quy trình để dùng lại.
+
+Các công cụ tiện lợi trong cùng bảng điều khiển
+
+• Chụp và lưu phần đang hiển thị của thẻ hoặc toàn bộ trang, kể cả phần phải cuộn mới thấy.
+• Tải cùng lúc nhiều tệp từ các liên kết, bao gồm tài liệu và hình ảnh.
+• Đọc bài trên The New York Times và tóm tắt bản chép lời video YouTube bằng công cụ đọc tích hợp. Khả năng sử dụng tùy thuộc vào nguồn và dịch vụ kết nối.
+• Kết nối dịch vụ giải CAPTCHA tương thích để tiếp tục các tác vụ bị chặn bởi loại xác minh được hỗ trợ. Tùy chọn này cần thiết lập và tài khoản riêng, có thể phát sinh phí.
+
+Chọn nơi chạy AI
+
+Bắt đầu với mô hình tích hợp của WebBrain mà không cần khóa API. Để xử lý cục bộ, kết nối với mô hình trên máy tính qua LM Studio hoặc Ollama. Với mô hình đám mây, dùng khóa API riêng của OpenAI, Anthropic Claude, Gemini hoặc OpenRouter. Xem thêm kết nối trong phần Cài đặt.
+
+Chủ động kiểm soát
+
+Dùng Ask cho câu hỏi chỉ cần quyền đọc và Act cho thao tác trên trình duyệt. Xem trước kế hoạch bằng Plan before Act, quản lý quyền của từng trang và dừng tác vụ bất cứ lúc nào. Dev bổ sung công cụ kiểm tra và gỡ lỗi trang.
+
+Dịch vụ AI đã chọn xử lý ngữ cảnh cần thiết cho yêu cầu của bạn. Mô hình cục bộ có thể thực hiện suy luận ngay trên máy tính. Công cụ đọc và CAPTCHA được kết nối dùng dịch vụ trực tuyến. Tùy chọn Help Improve WebBrain của mô hình tích hợp được bật mặc định và có thể tắt. Xem chính sách quyền riêng tư để biết cách sử dụng dữ liệu.
+
+Đọc cả khi ngoại tuyến
+
+Chế độ tùy chọn Apocalypse Mode cung cấp AI ngoại tuyến, trình đọc Wikipedia và thư viện tham khảo. Hãy tải trước mô hình và kho dữ liệu. AI trên thiết bị cần hỗ trợ WebGPU tương thích. Dung lượng tải xuống tùy vào mô hình và kho dữ liệu.
+
+Cài đặt tiện ích miễn phí. AI và dịch vụ kết nối có thể có giới hạn sử dụng hoặc phí riêng. Mã nguồn được cung cấp theo giấy phép GPL-3.0-or-later.
+
+Mở bảng điều khiển bên và thử nhập “Tóm tắt trang này và liệt kê những thông tin chính.”
+
+Trang web: https://webbrain.one
+Quyền riêng tư: https://webbrain.one/privacy
+Mã nguồn và hỗ trợ: https://github.com/webbrain-one/webbrain

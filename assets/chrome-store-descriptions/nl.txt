@@ -1,0 +1,38 @@
+WebBrain is een opensource AI-agent voor Chrome. Stel vragen over webpagina’s en pdf’s, verzamel informatie en automatiseer taken vanuit het zijpaneel naast je tabbladen. Gebruik je vertrouwde browser, je bestaande aanmeldingen op websites en het AI-model van je keuze.
+
+Lezen, onderzoeken en taken uitvoeren
+
+• Vat artikelen samen, verken documenten, vertaal passages en stel vervolgvragen zonder alles naar een andere app te kopiëren.
+• Vertel in je eigen woorden wat je wilt doen. De agent kan klikken, typen, formulieren invullen, tussen pagina’s navigeren en meerdere stappen uitvoeren.
+• Verzamel tabellen, lijsten, links en paginagegevens voor onderzoek, vergelijkingen en rapporten.
+• Plan een taak voor later of laat die regelmatig uitvoeren. Laat een pagina controleren op een voorwaarde die je zelf opgeeft. Voor geplande taken moet je browser actief zijn.
+• Bewaar geslaagde taken, leer de agent een werkwijze door de stappen voor te doen en importeer of exporteer workflows voor hergebruik.
+
+Handige hulpmiddelen in hetzelfde zijpaneel
+
+• Maak een schermafbeelding van het zichtbare deel van een tabblad of de hele pagina, inclusief het deel waarvoor je moet scrollen.
+• Download meerdere gelinkte bestanden tegelijk, waaronder documenten en afbeeldingen.
+• Lees artikelen uit The New York Times en vat YouTube-transcripten samen met de ingebouwde leeshulpmiddelen. De beschikbaarheid hangt af van de bron en de gekoppelde dienst.
+• Koppel een dienst die ondersteunde CAPTCHA’s oplost om geblokkeerde taken te hervatten. Dit is optioneel en vereist configuratie en een apart account. Er kunnen kosten aan verbonden zijn.
+
+Kies waar je AI draait
+
+Begin met het ingebouwde model van WebBrain zonder API-sleutel. Gebruik voor lokale verwerking een model op je computer via LM Studio of Ollama. Voor cloudmodellen kun je je eigen API-sleutel voor OpenAI, Anthropic Claude, Gemini of OpenRouter gebruiken. Meer opties vind je in de instellingen.
+
+Houd zelf de controle
+
+Gebruik Ask om alleen informatie op te vragen en Act om acties in de browser uit te voeren. Bekijk met Plan before Act het plan vooraf, beheer rechten per website en stop een taak wanneer je wilt. Dev biedt extra tools voor pagina-inspectie en foutopsporing.
+
+De gekozen AI-dienst verwerkt de context die nodig is voor je verzoek. Lokale modellen kunnen de verwerking op je computer houden. Gekoppelde lees- en CAPTCHA-hulpmiddelen gebruiken onlinediensten. De optie Help Improve WebBrain van het ingebouwde model staat standaard aan. Je kunt die uitschakelen. Lees het privacybeleid voor meer informatie over gegevensgebruik.
+
+Ook offline lezen
+
+De optionele Apocalypse Mode biedt offline AI, een Wikipedia-lezer en een naslagbibliotheek. Download eerst de modellen en archieven. Voor AI op je apparaat is compatibele WebGPU-ondersteuning nodig. De downloadgrootte verschilt per model en archief.
+
+De extensie is gratis te installeren. Voor AI en gekoppelde diensten kunnen aparte gebruikslimieten of kosten gelden. De broncode valt onder GPL-3.0-or-later.
+
+Open het zijpaneel en probeer eens “Vat deze pagina samen en zet de belangrijkste feiten op een rij.”
+
+Website: https://webbrain.one
+Privacy: https://webbrain.one/privacy
+Broncode en ondersteuning: https://github.com/webbrain-one/webbrain

@@ -1,0 +1,38 @@
+WebBrain ist ein quelloffener KI-Agent für Chrome. Stelle in der Seitenleiste neben deinen Tabs Fragen zu Webseiten und PDFs, sammle Informationen und automatisiere Aufgaben. Arbeite in deinem gewohnten Browser mit deinen bestehenden Website-Sitzungen und dem KI-Modell deiner Wahl.
+
+Lesen, recherchieren und Aufgaben erledigen
+
+• Fasse Artikel zusammen, erschließe dir Dokumente, übersetze Textstellen und stelle Rückfragen, ohne alles in eine andere App kopieren zu müssen.
+• Beschreibe mit eigenen Worten, was du vorhast. Der Agent kann klicken, tippen, Formulare ausfüllen, zwischen Seiten wechseln und mehrstufige Aufgaben erledigen.
+• Erfasse Tabellen, Listen, Links und Seitendetails für Recherchen, Vergleiche und Berichte.
+• Plane einmalige oder wiederkehrende Aufgaben und überwache eine Seite auf eine selbst festgelegte Bedingung. Für geplante Aufgaben muss dein Browser laufen.
+• Speichere erfolgreiche Abläufe, bringe dem Agenten Arbeitsschritte durch Vormachen bei und importiere oder exportiere Arbeitsabläufe zur späteren Verwendung.
+
+Praktische Werkzeuge in derselben Seitenleiste
+
+• Speichere den sichtbaren Bereich eines Tabs oder die gesamte Seite einschließlich aller scrollbaren Inhalte als Screenshot.
+• Lade mehrere verlinkte Dateien wie Dokumente und Bilder in einem Arbeitsgang herunter.
+• Lies mit den integrierten Lesewerkzeugen Artikel der New York Times und fasse YouTube-Transkripte zusammen. Die Verfügbarkeit hängt von der Quelle und dem verbundenen Dienst ab.
+• Binde einen passenden Lösungsdienst ein, um Aufgaben fortzusetzen, die durch unterstützte CAPTCHAs blockiert sind. Die optionale Funktion erfordert eine Einrichtung und ein separates Dienstkonto. Es können Kosten anfallen.
+
+Entscheide, wo deine KI läuft
+
+Starte mit dem integrierten WebBrain-Modell ohne API-Schlüssel. Für lokale Verarbeitung verbindest du über LM Studio oder Ollama ein Modell auf deinem Computer. Für Cloud-Modelle verwendest du deinen eigenen API-Schlüssel für OpenAI, Anthropic Claude, Gemini oder OpenRouter. Weitere Optionen findest du in den Einstellungen.
+
+Behalte die Kontrolle
+
+Nutze Ask für Fragen mit reinem Lesezugriff und Act für Aktionen im Browser. Prüfe mit Plan before Act vorab den Ablauf, verwalte Website-Berechtigungen und stoppe Aufgaben jederzeit. Dev bietet zusätzlich Werkzeuge zur Seiteninspektion und Fehlersuche.
+
+Der gewählte KI-Dienst verarbeitet den für deine Anfrage nötigen Kontext. Bei lokalen Modellen kann die Inferenz auf deinem Computer bleiben. Verbundene Lese- und CAPTCHA-Werkzeuge nutzen Onlinedienste. Help Improve WebBrain ist beim integrierten Modell standardmäßig aktiviert und lässt sich ausschalten. Einzelheiten zur Datennutzung findest du in der Datenschutzerklärung.
+
+Auch offline lesen
+
+Der optionale Apocalypse Mode bietet Offline-KI, einen Wikipedia-Reader und eine Bibliothek mit Nachschlagewerken. Lade zuerst Modelle und Archive herunter. KI auf deinem Gerät erfordert kompatible WebGPU-Unterstützung. Die Downloadgröße hängt vom Modell und Archiv ab.
+
+Die Installation ist kostenlos. Für KI und verbundene Dienste können eigene Nutzungslimits oder Gebühren gelten. Der Quellcode steht unter GPL-3.0-or-later.
+
+Öffne die Seitenleiste und probiere es aus: „Fasse diese Seite zusammen und liste die wichtigsten Fakten auf.“
+
+Website: https://webbrain.one
+Datenschutz: https://webbrain.one/privacy
+Quellcode und Support: https://github.com/webbrain-one/webbrain

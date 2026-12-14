@@ -1,0 +1,38 @@
+WebBrain adalah agen AI sumber terbuka untuk Chrome. Tanyakan isi halaman dan PDF, kumpulkan informasi, dan otomatiskan pekerjaan web dari panel samping di sebelah tab. Gunakan browser Anda seperti biasa, dengan sesi situs yang masih aktif dan model AI pilihan Anda.
+
+Baca, teliti, dan selesaikan pekerjaan
+
+• Ringkas artikel, pahami dokumen, terjemahkan kutipan, dan ajukan pertanyaan lanjutan tanpa menyalin semuanya ke aplikasi lain.
+• Jelaskan kebutuhan Anda dengan bahasa sehari-hari. Agen dapat mengeklik, mengetik, mengisi formulir, berpindah halaman, dan menjalankan beberapa langkah berurutan.
+• Ambil tabel, daftar, tautan, dan detail halaman untuk riset, perbandingan, dan laporan.
+• Jadwalkan tugas sekali atau berulang dan pantau halaman sesuai kondisi yang Anda tentukan. Browser harus tetap berjalan untuk tugas terjadwal.
+• Simpan tugas yang berhasil, ajarkan alur kerja dengan memperagakan langkahnya, lalu impor atau ekspor alur kerja untuk digunakan kembali.
+
+Alat praktis di panel yang sama
+
+• Simpan tangkapan layar bagian tab yang terlihat atau seluruh halaman termasuk bagian yang perlu digulir.
+• Unduh beberapa berkas dari tautan sekaligus, termasuk dokumen dan gambar.
+• Baca artikel The New York Times dan ringkas transkrip YouTube dengan alat baca bawaan. Ketersediaan bergantung pada sumber dan layanan yang terhubung.
+• Hubungkan layanan pemecah CAPTCHA yang kompatibel untuk melanjutkan tugas yang terhenti akibat verifikasi yang didukung. Fitur opsional ini memerlukan pengaturan dan akun terpisah. Biaya mungkin berlaku.
+
+Pilih tempat AI berjalan
+
+Mulai dengan model bawaan WebBrain tanpa kunci API. Untuk pemrosesan lokal, hubungkan model di komputer Anda melalui LM Studio atau Ollama. Untuk model cloud, gunakan kunci API Anda sendiri dari OpenAI, Anthropic Claude, Gemini, atau OpenRouter. Lihat koneksi lain di Pengaturan.
+
+Anda memegang kendali
+
+Gunakan Ask untuk pertanyaan dengan akses baca saja dan Act untuk tindakan di browser. Tinjau rencana sebelum dijalankan dengan Plan before Act, kelola izin situs, dan hentikan tugas kapan saja. Dev menyediakan alat inspeksi halaman dan penelusuran kesalahan.
+
+Layanan AI yang dipilih memproses konteks yang diperlukan untuk permintaan Anda. Dengan model lokal, inferensi dapat berlangsung di komputer Anda. Alat baca dan CAPTCHA yang terhubung menggunakan layanan daring. Help Improve WebBrain pada model bawaan aktif secara default dan dapat dinonaktifkan. Lihat kebijakan privasi untuk detail penggunaan data.
+
+Baca juga saat offline
+
+Apocalypse Mode opsional menyediakan AI offline, pembaca Wikipedia, dan perpustakaan referensi. Unduh model dan arsip terlebih dahulu. AI di perangkat memerlukan dukungan WebGPU yang kompatibel. Ukuran unduhan berbeda menurut model dan arsip.
+
+Pemasangan gratis. AI dan layanan terhubung mungkin memiliki batas penggunaan atau biaya tersendiri. Kode sumber tersedia dengan lisensi GPL-3.0-or-later.
+
+Buka panel samping dan coba “Ringkas halaman ini dan buat daftar fakta utama.”
+
+Situs web: https://webbrain.one
+Privasi: https://webbrain.one/privacy
+Kode sumber dan dukungan: https://github.com/webbrain-one/webbrain

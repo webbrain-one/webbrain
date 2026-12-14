@@ -1,0 +1,38 @@
+WebBrain to agent AI o otwartym kodzie źródłowym dla Chrome. W panelu bocznym obok kart możesz pytać o strony i pliki PDF, zbierać informacje i automatyzować zadania. Korzystaj ze swojej przeglądarki, aktywnych sesji w witrynach i wybranego modelu AI.
+
+Czytaj, szukaj informacji i realizuj zadania
+
+• Streszczaj artykuły, analizuj dokumenty, tłumacz fragmenty i zadawaj dodatkowe pytania bez kopiowania wszystkiego do innej aplikacji.
+• Opisz zadanie własnymi słowami. Agent może klikać, pisać, wypełniać formularze, przechodzić między stronami i wykonywać kolejne kroki.
+• Zbieraj tabele, listy, linki i szczegóły stron do badań, porównań i raportów.
+• Planuj zadania jednorazowe lub cykliczne i monitoruj stronę pod kątem wybranego warunku. Do pracy zgodnie z harmonogramem przeglądarka musi być uruchomiona.
+• Zapisuj udane próby, ucz agenta procedur, pokazując mu działania, a także importuj i eksportuj procedury do ponownego użycia.
+
+Przydatne narzędzia w tym samym panelu
+
+• Zapisz zrzut widocznej części karty lub całej strony wraz z treścią wymagającą przewijania.
+• Pobieraj wiele plików z linków naraz, w tym dokumenty i obrazy.
+• Czytaj artykuły The New York Times i streszczaj transkrypcje z YouTube za pomocą wbudowanych narzędzi. Dostępność zależy od źródła i połączonej usługi.
+• Połącz zgodną usługę rozwiązywania CAPTCHA, aby wznowić zadania zatrzymane przez obsługiwane testy. Ta opcja wymaga konfiguracji i osobnego konta. Mogą obowiązywać opłaty.
+
+Wybierz, gdzie działa AI
+
+Zacznij od wbudowanego modelu WebBrain bez klucza API. Do pracy lokalnej podłącz model na komputerze przez LM Studio lub Ollama. W chmurze użyj własnego klucza API do OpenAI, Anthropic Claude, Gemini lub OpenRouter. Inne połączenia znajdziesz w ustawieniach.
+
+Zachowaj kontrolę
+
+Tryb Ask służy do pytań z dostępem tylko do odczytu, a Act do działań w przeglądarce. Sprawdź plan przed wykonaniem dzięki Plan before Act, zarządzaj uprawnieniami witryn i zatrzymuj zadania w dowolnej chwili. Dev dodaje narzędzia do inspekcji i debugowania stron.
+
+Wybrana usługa AI przetwarza kontekst potrzebny do realizacji prośby. Modele lokalne pozwalają prowadzić obliczenia na komputerze. Połączone narzędzia do czytania i CAPTCHA korzystają z usług online. Opcję Help Improve WebBrain wbudowanego modelu można wyłączyć. Domyślnie jest włączona. Szczegóły dotyczące danych znajdziesz w polityce prywatności.
+
+Czytaj także offline
+
+Opcjonalny tryb Apocalypse Mode oferuje AI offline, czytnik Wikipedii i bibliotekę podręczną. Najpierw pobierz modele i archiwa. AI na urządzeniu wymaga obsługi WebGPU. Rozmiar pobieranych danych zależy od modelu i archiwum.
+
+Instalacja jest bezpłatna. AI i połączone usługi mogą mieć osobne limity lub opłaty. Kod źródłowy jest dostępny na licencji GPL-3.0-or-later.
+
+Otwórz panel boczny i wpisz „Streść tę stronę i wymień najważniejsze fakty”.
+
+Witryna: https://webbrain.one
+Prywatność: https://webbrain.one/privacy
+Kod źródłowy i pomoc: https://github.com/webbrain-one/webbrain

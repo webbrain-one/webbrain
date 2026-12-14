@@ -1,0 +1,38 @@
+O WebBrain é um agente de IA de código aberto para o Chrome. Faça perguntas sobre páginas e PDFs, colete informações e automatize tarefas no painel lateral ao lado das abas. Use seu navegador habitual, as sessões já abertas nos sites e o modelo de IA que preferir.
+
+Leia, pesquise e realize tarefas
+
+• Resuma artigos, entenda documentos, traduza trechos e aprofunde a conversa sem copiar tudo para outro aplicativo.
+• Descreva o que precisa com suas palavras. O agente pode clicar, digitar, preencher formulários, navegar entre páginas e executar tarefas com várias etapas.
+• Extraia tabelas, listas, links e detalhes das páginas para pesquisas, comparações e relatórios.
+• Agende tarefas únicas ou recorrentes e monitore uma página com base em uma condição que você definir. O navegador precisa estar aberto para executar tarefas agendadas.
+• Salve execuções bem-sucedidas, ensine procedimentos ao agente demonstrando as ações e importe ou exporte fluxos de trabalho para reutilizá-los.
+
+Ferramentas práticas no mesmo painel
+
+• Capture e salve a parte visível da aba ou a página inteira, inclusive o conteúdo que exige rolagem.
+• Baixe vários arquivos vinculados em uma única tarefa, incluindo documentos e imagens.
+• Leia artigos do The New York Times e resuma transcrições do YouTube com as ferramentas de leitura incluídas. A disponibilidade depende da fonte e do serviço conectado.
+• Conecte um serviço compatível para resolver determinados CAPTCHAs e retomar tarefas bloqueadas. O recurso é opcional e requer configuração e uma conta separada. Pode haver cobrança.
+
+Escolha onde executar a IA
+
+Comece com o modelo integrado do WebBrain sem chave de API. Para uso local, conecte um modelo no seu computador via LM Studio ou Ollama. Para modelos na nuvem, use sua própria chave de API da OpenAI, do Anthropic Claude, do Gemini ou do OpenRouter. Veja outras conexões em Configurações.
+
+Mantenha o controle
+
+Use Ask para consultas somente leitura e Act para ações no navegador. Confira o plano antes da execução com Plan before Act, gerencie permissões por site e interrompa tarefas a qualquer momento. Dev adiciona ferramentas de inspeção e depuração de páginas.
+
+O serviço de IA escolhido processa o contexto necessário para atender à solicitação. Com modelos locais, a inferência pode ocorrer no seu computador. As ferramentas conectadas de leitura e CAPTCHA usam serviços online. A opção Help Improve WebBrain do modelo integrado vem ativada e pode ser desativada. Consulte a política de privacidade para saber como os dados são usados.
+
+Leitura offline
+
+O recurso opcional Apocalypse Mode oferece IA offline, leitor da Wikipédia e biblioteca de referência. Baixe primeiro os modelos e arquivos. A IA no dispositivo exige suporte compatível com WebGPU. O tamanho dos downloads varia conforme o modelo e o arquivo.
+
+A instalação é gratuita. A IA e os serviços conectados podem ter limites ou cobranças próprios. O código-fonte está disponível sob a licença GPL-3.0-or-later.
+
+Abra o painel lateral e experimente “Resuma esta página e liste os principais fatos”.
+
+Site: https://webbrain.one
+Privacidade: https://webbrain.one/privacy
+Código-fonte e suporte: https://github.com/webbrain-one/webbrain

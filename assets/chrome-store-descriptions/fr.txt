@@ -1,0 +1,38 @@
+WebBrain est un agent IA open source pour Chrome. Posez des questions sur des pages web et des PDF, recueillez des informations et automatisez vos tâches depuis le panneau latéral. Gardez votre navigateur, vos sessions en cours et le modèle d’IA de votre choix.
+
+Lire, chercher et passer à l’action
+
+• Résumez des articles, analysez des documents, traduisez des passages et approfondissez vos questions sans tout copier dans une autre application.
+• Décrivez votre objectif avec vos propres mots. L’agent peut cliquer, saisir du texte, remplir des formulaires, changer de page et enchaîner plusieurs étapes.
+• Récupérez des tableaux, des listes, des liens et des détails sur les pages pour vos recherches, comparatifs et rapports.
+• Programmez une tâche ponctuelle ou récurrente et surveillez une page selon vos critères. Le navigateur doit rester ouvert pour les tâches planifiées.
+• Enregistrez les opérations réussies, montrez à l’agent comment procéder et importez ou exportez vos procédures pour les réutiliser.
+
+Des outils pratiques dans le même panneau
+
+• Enregistrez une capture de la partie visible de l’onglet ou de la page entière, même si elle défile sur plusieurs écrans.
+• Téléchargez en une fois plusieurs fichiers accessibles par des liens, dont des documents et des images.
+• Lisez des articles du New York Times et résumez des transcriptions YouTube avec les outils de lecture intégrés. Leur disponibilité dépend de la source et du service connecté.
+• Connectez un service de résolution compatible pour reprendre les tâches bloquées par certains CAPTCHA. Cette option nécessite une configuration et un compte distinct. Des frais peuvent s’appliquer.
+
+Choisissez où fonctionne votre IA
+
+Commencez sans clé API avec le modèle intégré de WebBrain. Pour un traitement local, connectez un modèle sur votre ordinateur via LM Studio ou Ollama. Pour le cloud, utilisez votre propre clé API OpenAI, Anthropic Claude, Gemini ou OpenRouter. Les paramètres proposent d’autres connexions.
+
+Gardez la main
+
+Utilisez Ask pour les questions en lecture seule et Act pour les actions dans le navigateur. Avec Plan before Act, vérifiez le plan avant son exécution. Gérez les autorisations des sites et interrompez une tâche à tout moment. Dev ajoute des outils d’inspection et de débogage.
+
+Le service d’IA choisi traite le contexte nécessaire à votre demande. Avec un modèle local, l’inférence peut rester sur votre ordinateur. Les outils de lecture et de CAPTCHA connectés utilisent des services en ligne. L’option Help Improve WebBrain du modèle intégré est activée par défaut et peut être désactivée. Consultez la politique de confidentialité pour en savoir plus sur l’utilisation des données.
+
+Lecture hors ligne
+
+Le mode facultatif Apocalypse Mode propose une IA hors ligne, un lecteur Wikipédia et une bibliothèque de référence. Téléchargez d’abord les modèles et les archives. L’IA sur l’appareil nécessite une prise en charge compatible de WebGPU. La taille des téléchargements varie selon le modèle et l’archive.
+
+L’installation est gratuite. Les services d’IA et les services connectés peuvent avoir leurs propres limites ou tarifs. Le code source est disponible sous licence GPL-3.0-or-later.
+
+Ouvrez le panneau latéral et essayez « Résume cette page et indique les faits essentiels. »
+
+Site web: https://webbrain.one
+Confidentialité: https://webbrain.one/privacy
+Code source et assistance: https://github.com/webbrain-one/webbrain

@@ -1,0 +1,38 @@
+Ang WebBrain ay isang open-source na AI agent para sa Chrome. Magtanong tungkol sa mga web page at PDF, mangalap ng impormasyon, at mag-automate ng mga gawain sa side panel sa tabi ng mga tab. Gamitin ang nakasanayan mong browser, mga aktibong session sa mga site, at AI model na gusto mo.
+
+Magbasa, magsaliksik, at tapusin ang mga gawain
+
+• Magpabuod ng artikulo, magpaunawa ng dokumento, magsalin ng mga sipi, at magtanong pa nang hindi kinokopya ang lahat sa ibang app.
+• Sabihin sa sarili mong mga salita ang kailangan mo. Kayang mag-click, mag-type, sumagot sa mga form, lumipat ng pahina, at magsagawa ng sunod-sunod na hakbang ang agent.
+• Kumuha ng mga talahanayan, listahan, link, at detalye ng pahina para sa pananaliksik, paghahambing, at mga ulat.
+• Mag-iskedyul ng minsanan o paulit-ulit na gawain at subaybayan kung natutugunan ng pahina ang kondisyon mo. Kailangang nakabukas ang browser para sa mga nakaiskedyul na gawain.
+• I-save ang matagumpay na proseso, ituro ang mga hakbang sa pamamagitan ng pagpapakita, at mag-import o mag-export ng mga workflow para magamit muli.
+
+Mga praktikal na tool sa iisang panel
+
+• Kunan at i-save ang screenshot ng nakikitang bahagi ng tab o ng buong pahina, pati ang kailangang i-scroll.
+• Mag-download ng maraming file mula sa mga link sa isang gawain, kasama ang mga dokumento at larawan.
+• Basahin ang mga artikulo ng The New York Times at ibuod ang mga transcript sa YouTube gamit ang mga kasamang tool sa pagbabasa. Depende sa pinagmulan at nakakonektang serbisyo ang availability.
+• Magkonekta ng katugmang serbisyo para malutas ang mga suportadong CAPTCHA at maipagpatuloy ang nahintong gawain. Opsyonal ito at kailangan ng pag-set up at hiwalay na account. Maaaring may bayad.
+
+Piliin kung saan tatakbo ang AI
+
+Magsimula sa built-in na modelo ng WebBrain nang walang API key. Para sa lokal na pagproseso, ikonekta ang modelo sa computer mo gamit ang LM Studio o Ollama. Para sa cloud, gamitin ang sarili mong API key para sa OpenAI, Anthropic Claude, Gemini, o OpenRouter. Nasa Mga Setting ang iba pang koneksyon.
+
+Ikaw ang may kontrol
+
+Gamitin ang Ask para sa mga tanong na pagbasa lang ang kailangan at Act para sa mga aksyon sa browser. Suriin muna ang plano gamit ang Plan before Act, pamahalaan ang mga pahintulot ng site, at ihinto ang gawain anumang oras. May mga tool ang Dev para sa inspeksyon at pag-debug ng pahina.
+
+Pinoproseso ng napili mong serbisyo ng AI ang kontekstong kailangan sa kahilingan mo. Sa lokal na modelo, puwedeng manatili sa computer mo ang pagproseso ng modelo. Gumagamit ng mga online na serbisyo ang nakakonektang tool sa pagbabasa at CAPTCHA. Naka-on bilang default ang Help Improve WebBrain sa built-in na modelo at puwede itong i-off. Basahin ang patakaran sa privacy para sa paggamit ng data.
+
+Magbasa kahit offline
+
+May offline na AI, Wikipedia reader, at aklatan ng sanggunian ang opsyonal na Apocalypse Mode. I-download muna ang mga modelo at archive. Kailangan ng katugmang suporta sa WebGPU para sa AI sa device. Iba-iba ang laki ng mga modelo at archive.
+
+Libre ang pag-install. Maaaring may sariling limitasyon o singil ang AI at mga nakakonektang serbisyo. Available ang source code sa ilalim ng GPL-3.0-or-later.
+
+Buksan ang side panel at subukan ang “Ibuod ang pahinang ito at ilista ang mahahalagang impormasyon.”
+
+Website: https://webbrain.one
+Privacy: https://webbrain.one/privacy
+Source code at suporta: https://github.com/webbrain-one/webbrain

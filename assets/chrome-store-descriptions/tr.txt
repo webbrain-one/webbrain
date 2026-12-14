@@ -1,0 +1,38 @@
+WebBrain, Chrome için açık kaynaklı bir yapay zekâ ajanıdır. Sekmelerinizin yanındaki panelden web sayfaları ve PDF’ler hakkında sorular sorun, bilgi toplayın ve web’deki işleri otomatikleştirin. Kullandığınız tarayıcıda, sitelerdeki mevcut oturumlarınızla ve seçtiğiniz yapay zekâ modeliyle çalışın.
+
+Okuyun, araştırın ve işlerinizi tamamlayın
+
+• Her şeyi başka bir uygulamaya kopyalamadan makaleleri özetleyin, belgeleri inceleyin, metinleri çevirin ve yanıtlar üzerinden yeni sorular sorun.
+• Ne yapmak istediğinizi kendi sözlerinizle anlatın. Ajan tıklayabilir, yazı yazabilir, form doldurabilir, sayfalar arasında gezinebilir ve çok adımlı işleri yürütebilir.
+• Araştırma, karşılaştırma ve raporlar için tabloları, listeleri, bağlantıları ve sayfa ayrıntılarını derleyin.
+• Görevleri ileri bir tarihe planlayın veya düzenli olarak tekrarlayın. Bir sayfayı belirlediğiniz koşula göre izleyin. Planlı görevlerin çalışması için tarayıcınız açık olmalıdır.
+• Başarıyla tamamlanan işlemleri kaydedin. Adımları göstererek ajana bir iş akışı öğretin. İş akışlarını tekrar kullanmak için içe veya dışa aktarın.
+
+Aynı yan panelde pratik araçlar
+
+• Sekmenin görünen kısmının veya sayfanın tamamının ekran görüntüsünü alıp kaydedin.
+• Belgeler ve görseller dahil, bağlantısı verilen birden fazla dosyayı tek görevde indirin.
+• Yerleşik okuma araçlarıyla The New York Times makalelerini okuyun ve YouTube videolarının dökümlerini özetleyin. Kullanılabilirlik kaynağa ve bağlı hizmete göre değişir.
+• Desteklenen CAPTCHA’lar yüzünden duraklayan görevleri sürdürmek için uyumlu bir çözüm hizmeti bağlayın. Bu isteğe bağlı özellik kurulum ve ayrı bir hizmet hesabı gerektirir. Ücret alınabilir.
+
+Yapay zekânın nerede çalışacağını seçin
+
+API anahtarı olmadan WebBrain’in yerleşik modeliyle başlayın. Yerel kullanım için LM Studio veya Ollama üzerinden bilgisayarınızda çalışan bir modele bağlanın. Bulut modelleri için kendi OpenAI, Anthropic Claude, Gemini veya OpenRouter API anahtarınızı kullanın. Diğer bağlantı seçeneklerini Ayarlar’da bulabilirsiniz.
+
+Kontrol sizde
+
+Yalnızca bilgi almak için Ask, tarayıcıda işlem yapmak için Act modunu kullanın. Plan before Act ile planı uygulamadan önce inceleyin, site izinlerini yönetin ve görevi istediğiniz an durdurun. Dev modu sayfa inceleme ve hata ayıklama araçları sunar.
+
+Seçtiğiniz yapay zekâ hizmeti, isteğiniz için gereken bağlamı işler. Yerel modellerle çıkarım bilgisayarınızda yapılabilir. Bağlı okuma ve CAPTCHA araçları çevrimiçi hizmetlerden yararlanır. Yerleşik modelin Help Improve WebBrain ayarı varsayılan olarak açıktır ve kapatılabilir. Veri kullanımı hakkında ayrıntılı bilgi için gizlilik politikasına bakın.
+
+Çevrimdışı okuma
+
+İsteğe bağlı Apocalypse Mode, çevrimdışı yapay zekâ, Vikipedi okuyucusu ve bir başvuru kitaplığı sunar. Önce modelleri ve arşivleri indirin. Cihazda yapay zekâ çalıştırmak için uyumlu WebGPU desteği gerekir. İndirme boyutu modele ve arşive göre değişir.
+
+Uzantıyı yüklemek ücretsizdir. Yapay zekâ ve bağlı hizmetler için ayrı kullanım sınırları veya ücretler olabilir. Kaynak kodu GPL-3.0-or-later lisansıyla sunulur.
+
+Yan paneli açıp şunu deneyin: “Bu sayfayı özetle ve önemli bilgileri listele.”
+
+Web sitesi: https://webbrain.one
+Gizlilik: https://webbrain.one/privacy
+Kaynak kodu ve destek: https://github.com/webbrain-one/webbrain
