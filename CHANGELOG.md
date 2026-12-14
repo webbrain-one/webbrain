@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **students** vertical: on learning platforms (Khan Academy, Coursera, edX, MIT OpenCourseWare, Brilliant, Udacity) and Wikipedia articles the panel offers **Explain this simply** (plain language, an analogy, prerequisite terms, key takeaways), **Make flashcards** (10-15 Q&A pairs, basics to harder), and **Quiz me** (questions plus a separate answer key); on learning-management systems (Google Classroom, Canvas/Instructure, Schoology, D2L/Brightspace, Blackboard) it offers **Summarize due work & grades** and **Build a study plan** from the visible deadlines; and on a lecture video it adds **Flashcards from this lecture** using the transcript. All are read-only Ask actions that never submit, click, or change a page. Issue #335. Chrome and Firefox.
+
 ## [50.9.0] - 2026-12-14
 
 ### Added
