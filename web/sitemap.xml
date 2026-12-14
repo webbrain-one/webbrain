@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://webbrain.one/</loc>
@@ -1183,6 +1184,105 @@
   </url>
   <url>
     <loc>https://webbrain.one/no-code-browser-automation/</loc>
+  </url>
+  <url>
+    <loc>https://webbrain.one/use-cases/summarize-python-packages</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/summarize-python-packages.jpg</video:thumbnail_loc>
+      <video:title>Review Requests on PyPI before installing it</video:title>
+      <video:description>Which GitHub commit produced Requests 2.34.2? See how to trace a Python package to its source from the PyPI page before installing it.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/summarize-python-packages.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://webbrain.one/use-cases/make-flashcards-from-wikipedia</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/make-flashcards-from-wikipedia.jpg</video:thumbnail_loc>
+      <video:title>Turn the photosynthesis article into study cards</video:title>
+      <video:description>Could you explain photosynthesis from memory? Turn a Wikipedia article into practice questions, then check your answers alongside the source.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/make-flashcards-from-wikipedia.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://webbrain.one/use-cases/summarize-court-opinions</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/summarize-court-opinions.jpg</video:thumbnail_loc>
+      <video:title>Read Brown v. Board of Education with WebBrain</video:title>
+      <video:description>What did the court decide, and why? Use Brown v. Board of Education to separate the holding from the reasoning while you read the opinion.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/summarize-court-opinions.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://webbrain.one/use-cases/read-sec-filings</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/read-sec-filings.jpg</video:thumbnail_loc>
+      <video:title>Verify Apple’s fiscal 2024 net sales in its Form 10-K</video:title>
+      <video:description>What were Apple’s net sales in fiscal 2024? Summarize its Form 10-K with WebBrain, then check the reporting period, units and total on SEC EDGAR.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/read-sec-filings.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://webbrain.one/use-cases/summarize-pubchem-compounds</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/summarize-pubchem-compounds.jpg</video:thumbnail_loc>
+      <video:title>Look up caffeine in PubChem</video:title>
+      <video:description>Which record did that formula come from? See how WebBrain brings caffeine’s PubChem ID, molecular formula and weight together in the side panel.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/summarize-pubchem-compounds.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://webbrain.one/use-cases/read-patent-claims</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/read-patent-claims.jpg</video:thumbnail_loc>
+      <video:title>Read the toy building brick patent</video:title>
+      <video:description>How do two toy bricks hold together? Follow WebBrain’s explanation of a 1961 patent back to the numbered claim and the drawing.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/read-patent-claims.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://webbrain.one/use-cases/extract-job-requirements</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/extract-job-requirements.jpg</video:thumbnail_loc>
+      <video:title>Check the pay range on a Greenhouse listing</video:title>
+      <video:description>Two cities, one salary range. See how to check which location the posted pay covers and pull the role’s requirements and benefits into one view.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/extract-job-requirements.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://webbrain.one/use-cases/summarize-property-listings</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/summarize-property-listings.jpg</video:thumbnail_loc>
+      <video:title>Find recurring fees in a property listing</video:title>
+      <video:description>The asking price is easy to spot. What about recurring fees? Use WebBrain to find the charges listed alongside a home’s price, floor area and features.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/summarize-property-listings.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://webbrain.one/use-cases/trace-news-sources</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/trace-news-sources.jpg</video:thumbnail_loc>
+      <video:title>Check a claim about Neptune’s rings against the Webb release</video:title>
+      <video:description>How many years make up “decades”? Follow a claim about Neptune’s rings from The Guardian to the original Webb telescope announcement and compare the wording.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/trace-news-sources.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://webbrain.one/research/</loc>
