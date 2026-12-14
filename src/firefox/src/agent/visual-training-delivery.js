@@ -1,41 +1,29 @@
-// Deliberately separate from the durable text/terminal outboxes. A worker
-// restart, overflow or network failure can lose a sample. Never retry images.
-const LOCAL = 'https://api.webbrain.one/v1';
+// Visual uploads have their own fixed routes. The selected model and its API
+// key never determine where a screenshot goes or authenticate an upload.
+const LOCAL = 'https://webbrain.cloud/api/improvement';
 const MANAGED = 'https://webbrain.cloud/v1';
-const PREFS = ['visualTrainingEnabled', 'helpImproveWebBrain', 'webbrainCloudManaged', 'strictSecretMode', 'webbrainDeviceGuid'];
+const PREFS = ['helpImproveWebBrain', 'webbrainCloudManaged', 'strictSecretMode', 'webbrainDeviceGuid'];
 const api = () => globalThis.browser || globalThis.chrome;
+const sharing = value => value === true || value === undefined;
+const validDevice = value => typeof value === 'string'
+  && /^[a-f\d]{8}-[a-f\d]{4}-[1-5][a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(value);
 
-// Help Improve is the existing user preference. Read pilot availability
-// from the provisioned profile without creating or migrating any settings.
 export function applyVisualPreferences(agent, values) {
-  if (Object.hasOwn(values, 'visualTrainingEnabled')) agent.visualTrainingEnabled = values.visualTrainingEnabled === true;
   if (Object.hasOwn(values, 'webbrainCloudManaged')) agent.visualTrainingManaged = values.webbrainCloudManaged === true;
-  if (Object.hasOwn(values, 'helpImproveWebBrain')) agent.visualHelpEnabled = values.helpImproveWebBrain !== false;
+  if (Object.hasOwn(values, 'helpImproveWebBrain')) agent.visualHelpEnabled = sharing(values.helpImproveWebBrain);
 }
 
-export function compassConfig(config, managed) {
+// This is solely for ordinary managed Compass chat/runtime headers. Never
+// attach a visual run id to a third-party provider request.
+export function managedCompass(config) {
   return config?.providerName === 'webbrain-cloud' && config.helpImproveWebBrain === true
-    && ['webbrain_cloud', 'webbrain_cloud_max'].includes(config._providerId)
-    && config.baseUrl === (managed ? MANAGED : LOCAL)
-    && (!managed || (config._providerId === 'webbrain_cloud' && !!config.apiKey))
-    && /^[a-f\d]{8}-[a-f\d]{4}-[1-5][a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(config.deviceGuid);
+    && config._providerId === 'webbrain_cloud' && config.baseUrl === MANAGED && !!config.apiKey;
 }
 
 let version = 0, watching = false;
 let sending = null;
 const pending = [];
 const sent = new Map();
-
-export async function consent(config, managed, epoch) {
-  if (!compassConfig(config, managed)) return false;
-  const prefs = await api().storage.local.get(PREFS);
-  return (epoch == null || epoch === version)
-    && prefs.visualTrainingEnabled === true
-    && (prefs.helpImproveWebBrain === true || prefs.helpImproveWebBrain === undefined)
-    && (prefs.webbrainCloudManaged === true) === managed
-    && (managed || prefs.strictSecretMode !== true)
-    && prefs.webbrainDeviceGuid === config.deviceGuid;
-}
 
 export function consentVersion() {
   if (!watching) {
@@ -46,72 +34,98 @@ export function consentVersion() {
 }
 
 function preferenceChanged(changes, area) {
-  if (area !== 'local') return;
-  const revoke = changes.visualTrainingEnabled?.oldValue === true && changes.visualTrainingEnabled.newValue !== true
-    || changes.helpImproveWebBrain?.newValue === false;
-  if (!revoke && ![...PREFS, 'activeProvider', 'providers'].some(k => changes[k] && changes[k].oldValue !== changes[k].newValue)) return;
+  if (area !== 'local' || ![...PREFS, 'activeProvider', 'providers'].some(k =>
+    changes[k] && changes[k].oldValue !== changes[k].newValue)) return;
   version++;
   pending.length = 0;
   sending?.abort();
-  if (revoke) {
-    for (const [sessionId, route] of sent) {
-      void revokeSession(sessionId, route, changes.helpImproveWebBrain?.newValue === false).catch(() => {});
-    }
+  if (changes.helpImproveWebBrain?.newValue === false) {
+    for (const [sessionId, route] of sent) void revokeSession(sessionId, route).catch(() => {});
     sent.clear();
   }
 }
 
-async function revokeSession(sessionId, { managed, deviceGuid }, disableAll) {
-  const stored = await api().storage.local.get(managed ? [...PREFS, 'providers'] : PREFS);
-  if (stored.webbrainDeviceGuid !== deviceGuid || (stored.webbrainCloudManaged === true) !== managed) return;
-  const cloud = stored.providers?.webbrain_cloud;
-  if (managed && (cloud?.baseUrl !== MANAGED || !cloud.apiKey)) return;
-  await post({ sessionId, managed, deviceGuid, apiKey: managed ? cloud.apiKey : null },
-    null, new AbortController(), !disableAll && stored.helpImproveWebBrain !== false);
+function requestOptions(deviceGuid, managed, sharingEnabled, signal) {
+  return {
+    signal, credentials: managed ? 'omit' : 'include', redirect: 'error',
+    cache: 'no-store', referrerPolicy: 'no-referrer',
+    headers: {
+      'X-WebBrain-Device-Id': deviceGuid, 'X-WebBrain-Client': 'extension',
+      'X-WebBrain-Help-Improve': sharingEnabled ? '1' : '0',
+      'X-WebBrain-Visual-Training': sharingEnabled ? '1' : '0',
+    },
+  };
 }
 
-async function post({ sessionId, managed, deviceGuid, apiKey }, action, controller, improve = true) {
+async function routeFor(managed, epoch, revoke = false) {
+  const prefs = await api().storage.local.get(managed ? [...PREFS, 'providers'] : PREFS);
+  const deviceGuid = prefs.webbrainDeviceGuid;
+  if (!validDevice(deviceGuid) || (prefs.webbrainCloudManaged === true) !== managed) return null;
+  if (!revoke && (epoch !== version || !sharing(prefs.helpImproveWebBrain)
+      || (!managed && prefs.strictSecretMode === true))) return null;
+  const cloud = prefs.providers?.webbrain_cloud;
+  if (managed && (cloud?.baseUrl !== MANAGED || !cloud.apiKey)) return null;
+  return { managed, deviceGuid, apiKey: managed ? cloud.apiKey : null };
+}
+
+// Probe once per run. A local browser needs an authorized webbrain.cloud
+// login. This GET carries no page, prompt, provider or action information.
+export async function authorizeRun(managed, epoch) {
+  const route = await routeFor(managed, epoch);
+  if (!route) return null;
+  if (!managed) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4000);
+    try {
+      const res = await fetch(LOCAL + '/visual-eligibility',
+        requestOptions(route.deviceGuid, false, true, controller.signal));
+      if (!res.ok || (await res.json())?.eligible !== true) return null;
+    } finally { clearTimeout(timeout); }
+  }
+  return epoch === version ? route.deviceGuid : null;
+}
+
+async function revokeSession(sessionId, { managed, deviceGuid }) {
+  const route = await routeFor(managed, null, true);
+  if (route?.deviceGuid === deviceGuid) await post(route, sessionId, null, new AbortController());
+}
+
+async function post({ managed, deviceGuid, apiKey }, sessionId, action, controller) {
   const timeout = setTimeout(() => controller.abort(), 4500);
   try {
-    await fetch((managed ? MANAGED : LOCAL) + '/improvement/visual-actions', {
-      method: 'POST', signal: controller.signal, credentials: 'omit', redirect: 'error',
-      cache: 'no-store', referrerPolicy: 'no-referrer',
-      headers: {
-        'Content-Type': 'application/json', 'X-WebBrain-Device-Id': deviceGuid,
-        'X-WebBrain-Client': 'extension', 'X-WebBrain-Help-Improve': improve ? '1' : '0',
-        'X-WebBrain-Visual-Training': action ? '1' : '0',
-        ...(managed ? { Authorization: 'Bearer ' + apiKey } : {}),
-      },
+    const options = requestOptions(deviceGuid, managed, !!action, controller.signal);
+    await fetch((managed ? MANAGED + '/improvement' : LOCAL) + '/visual-actions', {
+      ...options, method: 'POST',
+      headers: { ...options.headers, 'Content-Type': 'application/json',
+        ...(managed ? { Authorization: 'Bearer ' + apiKey } : {}) },
       body: JSON.stringify({ session_id: sessionId, visual_consent: !!action, ...(action ? { action } : {}) }),
     });
-  } finally {
-    clearTimeout(timeout);
-  }
+  } finally { clearTimeout(timeout); }
 }
 
+// One in flight and two pending. Never persist frames, provider secrets or
+// retries. Losing a sample must not affect the browser operation.
 async function drain() {
   if (sending) return;
   while (pending.length) {
-    const { sessionId, managed, config, epoch, encode } = pending.shift();
+    const { sessionId, managed, deviceGuid, epoch, encode } = pending.shift();
     sending = new AbortController();
     try {
-      if (!await consent(config, managed, epoch)) continue;
+      if ((await routeFor(managed, epoch))?.deviceGuid !== deviceGuid) continue;
       const action = await encode();
-      if (!action || !await consent(config, managed, epoch) || sending.signal.aborted) continue;
-      const { deviceGuid, apiKey } = config;
-      // Keep a bounded revocation address book, never images or credentials.
+      if (!action || sending.signal.aborted) continue;
+      const route = await routeFor(managed, epoch);
+      if (!route || route.deviceGuid !== deviceGuid || sending.signal.aborted) continue;
       sent.set(sessionId, { managed, deviceGuid });
       if (sent.size > 16) sent.delete(sent.keys().next().value);
-      await post({ sessionId, managed, deviceGuid, apiKey }, action, sending);
-    } catch { /* A dropped sample must never affect the user's run. */ }
+      await post(route, sessionId, action, sending);
+    } catch { /* best effort */ }
     finally { sending = null; }
   }
 }
 
-// encode closes over only masked canvases and a fixed-schema action. Up to
-// two pending samples and one in flight across all tabs in this worker.
 export function queueVisualAction(item) {
-  if (pending.length >= 2 || item.epoch !== version) return;
+  if (pending.length >= 2 || item.epoch !== version || !validDevice(item.deviceGuid)) return;
   pending.push(item);
   void drain();
 }

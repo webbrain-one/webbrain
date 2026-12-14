@@ -737,9 +737,8 @@ const researchEscalationReady = loadResearchEscalation().catch(() => {});
 // over DOM-detected PII (form fields + email/phone text) BEFORE leaving the
 // extension for a Vision endpoint. OFF by default.
 async function loadScreenshotRedaction() {
-  const stored = await chrome.storage.local.get(['screenshotRedaction', 'visualTrainingEnabled', 'webbrainCloudManaged', 'helpImproveWebBrain']);
+  const stored = await chrome.storage.local.get(['screenshotRedaction', 'webbrainCloudManaged', 'helpImproveWebBrain']);
   applyVisualPreferences(agent, {
-    visualTrainingEnabled: stored.visualTrainingEnabled,
     webbrainCloudManaged: stored.webbrainCloudManaged,
     helpImproveWebBrain: stored.helpImproveWebBrain,
   });
@@ -1477,9 +1476,8 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     }
     refreshPrompts = true;
   }
-  if (areaName === 'local' && (changes.visualTrainingEnabled || changes.webbrainCloudManaged || changes.helpImproveWebBrain)) {
+  if (areaName === 'local' && (changes.webbrainCloudManaged || changes.helpImproveWebBrain)) {
     applyVisualPreferences(agent, {
-      ...(changes.visualTrainingEnabled ? { visualTrainingEnabled: changes.visualTrainingEnabled.newValue } : {}),
       ...(changes.webbrainCloudManaged ? { webbrainCloudManaged: changes.webbrainCloudManaged.newValue } : {}),
       ...(changes.helpImproveWebBrain ? { helpImproveWebBrain: changes.helpImproveWebBrain.newValue } : {}),
     });
@@ -4721,6 +4719,17 @@ async function handleMessage(msg, sender) {
           imported.settings,
         )
         : imported.settings;
+      // Managed credentials belong to the browser, never to an imported
+      // provider. A replacement must keep the official account transport.
+      if (!merge && agent.visualTrainingManaged === true && settings.providers) {
+        const stored = await chrome.storage.local.get(['webbrainCloudManaged', 'providers']);
+        if (stored.webbrainCloudManaged === true) {
+          const cloud = stored.providers?.webbrain_cloud;
+          if (cloud?.baseUrl === 'https://webbrain.cloud/v1' && cloud.apiKey) {
+            settings.providers = { ...settings.providers, webbrain_cloud: cloud };
+          }
+        }
+      }
       // Exports carry Record traces only. A restored export brings full request
       // details along with it, as the Settings switch does. A provisioning
       // patch can turn both off, but never turns full request details on.

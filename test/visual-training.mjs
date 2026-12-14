@@ -8,13 +8,13 @@ const session = 'conv_42_12345_abcdefghijkl';
 const managedId = 'e'.repeat(32);
 const webp = Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64');
 const listeners = new Set();
-let prefs, incognito, reads, inspect, requests, format;
+let prefs, incognito, reads, inspect, requests, format, authorized, checks, liveUrl;
 const api = {
   storage: {
     local: { async get() { reads++; return prefs; }, async set(update) { Object.assign(prefs, update); } },
     onChanged: { addListener(callback) { listeners.add(callback); } },
   },
-  tabs: { get: async () => ({ status: 'complete', incognito, url: probe.url }) },
+  tabs: { get: async () => ({ active: true, status: 'complete', incognito, url: liveUrl }) },
   scripting: { executeScript: async () => [{ result: inspect() }] },
 };
 globalThis.chrome = globalThis.browser = api;
@@ -34,13 +34,21 @@ class Canvas {
 globalThis.OffscreenCanvas = Canvas;
 
 function fixture(managed = false) {
-  prefs = { webbrainDeviceGuid: guid, visualTrainingEnabled: true, helpImproveWebBrain: true, webbrainCloudManaged: managed };
+  liveUrl = probe.url;
+  prefs = { webbrainDeviceGuid: guid, helpImproveWebBrain: true, webbrainCloudManaged: managed,
+    providers: managed ? { webbrain_cloud: { apiKey: 'fixture-key', baseUrl: 'https://webbrain.cloud/v1' } } : {} };
+  authorized = true;
+  checks = [];
   reads = 0;
   inspect = viewport;
   requests = [];
   incognito = false;
   format = 'image/webp';
   globalThis.fetch = async (url, options) => {
+    if (url.endsWith('/visual-eligibility')) {
+      checks.push({ url, options });
+      return { ok: true, json: async () => ({ eligible: authorized }) };
+    }
     requests.push({ url, options, body: JSON.parse(options.body) });
     return { ok: true };
   };
@@ -59,7 +67,7 @@ function fixture(managed = false) {
 }
 
 test('visual modules match and Help Improve remains the only user preference for sharing Compass actions', async () => {
-  for (const name of ['visual-training', 'visual-training-scan', 'visual-training-delivery']) {
+  for (const name of ['visual-training', 'visual-training-dom', 'visual-training-scan', 'visual-training-delivery']) {
     const file = build => fs.readFile('src/' + build + '/src/agent/' + name + '.js', 'utf8');
     assert.equal(await file('chrome'), await file('firefox'));
   }
@@ -88,7 +96,7 @@ for (const build of ['chrome', 'firefox']) {
   async function sample({ managed = false, alter, task = 'Visit the page', mode = 'main' } = {}) {
     const f = fixture(managed);
     const { agent, feedback } = f;
-    t.beginVisualRun(agent, 1, managed ? { cloudRun: true, visualTrainingRunId: managedId } : {}, task);
+    await t.beginVisualRun(agent, 1, managed ? { cloudRun: true, visualTrainingRunId: managedId } : {}, task);
     const first = await t.inspectVisualFrame(agent, 1, probe);
     assert.ok(first);
     const frame = { canvas: new Canvas(), kind: 'keyframe', dataUrl: 'RAW_IMAGE', id: 'f3', epoch: 2 };
@@ -127,16 +135,16 @@ for (const build of ['chrome', 'firefox']) {
     }
   });
 
-  test(build + ' excludes private, sensitive, non-Compass, stale and unavailable contexts before inspection', async () => {
+  test(build + ' excludes private, sensitive, unauthorized, stale and unavailable contexts before inspection', async () => {
     for (const change of [
-      ({ agent }) => { agent.visualTrainingEnabled = false; },
+      ({ agent }) => { agent.visualCaptureUnsupported = true; },
       ({ agent }) => { agent.visualHelpEnabled = false; },
       ({ agent }) => { agent.strictSecretMode = true; },
-      ({ config }) => { config.baseUrl = 'https://api.webbrain.one.bad.test/v1'; },
-      ({ config }) => { config._providerId = 'openrouter'; },
+      () => { authorized = false; },
+      () => { prefs.strictSecretMode = true; },
       ({ config }) => { config.helpImproveWebBrain = false; },
-      () => { delete prefs.visualTrainingEnabled; },
-      () => { prefs.visualTrainingEnabled = 'true'; },
+      () => { delete prefs.webbrainDeviceGuid; },
+      () => { prefs.helpImproveWebBrain = 'true'; },
       () => { prefs.helpImproveWebBrain = false; },
       () => { incognito = true; },
       () => { incognito = undefined; },
@@ -150,20 +158,48 @@ for (const build of ['chrome', 'firefox']) {
       const options = {};
       change({ ...f, options });
       t.beginVisualRun(f.agent, 1, options, 'Open the menu');
-      const off = f.agent.visualTrainingEnabled === false;
-      f.agent.visualTrainingEnabled = true; // enabling mid-run does not qualify it
+      const off = f.agent.visualHelpEnabled === false;
+      f.agent.visualHelpEnabled = true; // enabling mid-run does not qualify it
       assert.equal(await t.inspectVisualFrame(f.agent, 1, probe), null, String(change));
       if (off) assert.equal(reads, 0);
     }
     const { agent } = fixture();
-    t.beginVisualRun(agent, 1, {}, 'Open the menu');
+    liveUrl = 'about:blank';
+    await t.beginVisualRun(agent, 1, {}, 'Open the menu');
     for (const url of ['about:blank', 'https://localhost/', 'http://public.site/', 'https://a.site/login', 'https://bank.test/',
       'https://mail.test/', 'https://a.site/?token=private', 'https://a.site/%70ayment']) {
       assert.equal(await t.inspectVisualFrame(agent, 1, { ...probe, url }), null);
     }
     assert.equal(reads, 0);
+    liveUrl = probe.url;
     inspect = () => { throw new Error('renderer missing'); };
     assert.equal(await t.inspectVisualFrame(agent, 1, probe), null);
+  });
+
+  test(build + ' a pending account check never blocks a tool or grants early capture', async () => {
+    const { agent } = fixture();
+    let resolve, count = 0;
+    globalThis.fetch = () => new Promise(done => { resolve = done; count++; });
+    const warming = t.beginVisualRun(agent, 1, {}, 'Open a menu');
+    await tick();
+    let scans = 0;
+    inspect = () => { scans++; return viewport(); };
+    const attempts = Promise.all([t.getVisualContext(agent, 1), t.inspectVisualFrame(agent, 1, probe)]);
+    const result = await Promise.race([attempts, tick().then(() => 'blocked')]);
+    resolve(Response.json({ eligible: true }));
+    await warming;
+    assert.deepEqual(result, [null, null]);
+    assert.equal(scans, 0);
+    assert.ok(await t.inspectVisualFrame(agent, 1, probe));
+    assert.equal(count, 1);
+  });
+
+  test(build + ' masked canvases can be reused only for the original mask geometry', () => {
+    const scan = viewport(), raw = new Canvas(), safe = t.mask(raw, scan);
+    assert.notEqual(raw, safe);
+    assert.equal(safe.covered, true);
+    assert.equal(t.mask(safe, scan), safe);
+    assert.notEqual(t.mask(safe, viewport()), safe);
   });
 
   test(build + ' raw dispatch alone is unknown, only matching navigation confirms a successful click', async () => {
@@ -172,7 +208,8 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(r.options.headers['X-WebBrain-Visual-Training'], '1');
     assert.equal(r.options.headers['X-WebBrain-Help-Improve'], '1');
     assert.equal(r.options.headers.Authorization, undefined);
-    assert.equal(r.options.credentials, 'omit');
+    assert.equal(r.options.credentials, 'include');
+    assert.equal(r.url, 'https://webbrain.cloud/api/improvement/visual-actions');
     assert.equal(r.options.redirect, 'error');
     const a = r.body.action;
     assert.equal(a.outcome, 'unknown');
@@ -201,15 +238,16 @@ for (const build of ['chrome', 'firefox']) {
       c => { c.result.dispatched = false; }, c => { c.result.x++; }, c => { c.result.image = 'f4'; },
       c => { c.first.scan.controls.push(target); c.last.controls.push(target); },
       c => { c.first.scan.masks[0].h = c.last.masks[0].h = -1; }, () => { format = 'image/png'; },
-      () => { prefs.visualTrainingEnabled = false; }, () => { prefs.helpImproveWebBrain = false; },
+      () => { prefs.webbrainDeviceGuid = null; }, () => { prefs.helpImproveWebBrain = false; },
     ]) assert.equal((await sample({ alter })).length, 0, String(alter));
-    assert.equal((await sample({ mode: 'typesafe' })).length, 0);
+    assert.equal((await sample({ mode: 'typesafe' })).length, 1);
   });
 
   test(build + ' managed sessions require both consent and a server-issued run ID, private runs get no pilot header', async () => {
     const [r] = await sample({ managed: true });
     assert.equal(r.url, 'https://webbrain.cloud/v1/improvement/visual-actions');
     assert.equal(r.options.headers.Authorization, 'Bearer fixture-key');
+    assert.equal(r.options.credentials, 'omit');
     assert.equal(r.body.action.run_id, managedId);
     for (const options of [{}, { cloudRun: true }, { cloudRun: true, visualTrainingRunId: 'bad' },
       { cloudRun: true, visualTrainingRunId: managedId, taskMemory: {} },
@@ -224,27 +262,39 @@ for (const build of ['chrome', 'firefox']) {
     const context = t.managedVisualRunId(f.agent, 1, f.provider);
     assert.equal(new OpenAICompatibleProvider(f.config)._headers(context)['X-WebBrain-Visual-Run-Id'], managedId);
     assert.equal(new OpenAICompatibleProvider(fixture(false).config)._headers(context)['X-WebBrain-Visual-Run-Id'], undefined);
-    fixture(true);
-    const batches = [];
-    await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'eligible', event: {} }, context);
-    await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'private', event: {} });
-    await outbox.flushCloudRuntimeOutbox({ config: f.config, sendRuntimeEvents: async (_session, events, options) => {
-      batches.push([events.map(e => e.event_id), options?.visualTrainingRunId]);
-      return { ok: true };
-    } });
-    assert.deepEqual(batches, [[['eligible'], managedId], [['private'], undefined]]);
+  });
+
+  test(build + ' managed terminal events preserve the default-on visual header only on their own batch', async () => {
+    for (const [managed, help, expected] of [
+      [true, undefined, managedId], [true, true, managedId], [true, false, undefined],
+      [true, null, undefined], [true, 'true', undefined], [false, true, undefined],
+    ]) {
+      const { config } = fixture(true);
+      const provider = new OpenAICompatibleProvider(config);
+      await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'eligible', event: {} }, { visualTrainingRunId: managedId });
+      await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'private', event: {} });
+      // Recheck live storage at flush time, even when the provider is still enabled.
+      prefs.webbrainCloudManaged = managed;
+      if (help === undefined) delete prefs.helpImproveWebBrain;
+      else prefs.helpImproveWebBrain = help;
+      assert.equal(await outbox.flushCloudRuntimeOutbox(provider), 2);
+      const batches = requests.map(({ body, options }) =>
+        [body.events.map(e => e.event_id), options.headers['X-WebBrain-Visual-Run-Id']]);
+      assert.deepEqual(batches, [[['eligible'], expected], [['private'], undefined]], JSON.stringify({ managed, help }));
+    }
   });
 
   test(build + ' cloud_run forwards an eligible ACT token internally without publishing the token', async () => {
-    for (const mode of ['act', 'ask']) {
+    for (const [mode, providerId] of [['act'], ['ask'], ['act', 'openrouter'], ['ask', 'openai']]) {
       const seen = [];
-      const agent = { isRunning: () => false, async processMessage(_tab, _task, _update, _mode, _attachments, options) {
+      const agent = { providerManager: { getProvider: () => ({ model: 'fixture' }) }, isRunning: () => false, async processMessage(_tab, _task, _update, _mode, _attachments, options) {
         seen.push(options.visualTrainingRunId); options.onRunFinished('done'); return 'done';
       } };
       const chromeApi = { tabs: { get: async () => ({ id: 1, url: probe.url }), update: async () => {} },
         storage: { session: { get: async () => ({}), set: async () => {} } } };
       const controller = createCloudRunController({ chromeApi, agent, makeRunId: () => 'run_1', ensureOffscreen: async () => {} });
-      const run = await controller.startRun({ tabId: 1, task: 'Open a menu', mode, visualTrainingRunId: managedId });
+      const run = await controller.startRun({ tabId: 1, task: 'Open a menu', mode, visualTrainingRunId: managedId,
+        ...(providerId && { providerId, expectedModel: 'fixture' }) });
       await tick();
       assert.deepEqual(seen, [mode === 'act' ? managedId : undefined]);
       assert.ok(!JSON.stringify(await controller.status({ runId: run.runId })).includes(managedId));
@@ -255,7 +305,7 @@ for (const build of ['chrome', 'firefox']) {
     const set = t.mock.method(api.storage.local, 'set');
     for (const help of [true, false, undefined]) {
       const { agent, config } = fixture();
-      delete prefs.visualTrainingEnabled;
+      prefs.visualTrainingEnabled = false; // stale pilot configuration cannot override the user setting
       if (help === undefined) delete prefs.helpImproveWebBrain;
       else prefs.helpImproveWebBrain = help;
       const original = { ...prefs };
@@ -265,14 +315,40 @@ for (const build of ['chrome', 'firefox']) {
         webbrainCloudManaged: prefs.webbrainCloudManaged,
       });
       assert.equal(agent.visualHelpEnabled, help !== false);
-      assert.equal(await delivery.consent(config, false), false);
+      assert.equal(Boolean(await delivery.authorizeRun(false, delivery.consentVersion())), help !== false);
       assert.deepEqual(prefs, original);
-      prefs.visualTrainingEnabled = true; // A provisioned pilot profile uses the same Help Improve choice.
-      delivery.applyVisualPreferences(agent, prefs);
-      assert.equal(await delivery.consent(config, false), help !== false);
-      assert.equal(prefs.helpImproveWebBrain, help);
     }
     assert.equal(set.mock.callCount(), 0);
+  });
+
+  test(build + ' authorized local and managed runs are independent of provider and Vision setting', async () => {
+    for (const id of ['openai', 'openrouter', 'webbrain_companion']) {
+      for (const managed of [false, true]) {
+        const { agent, config, provider } = fixture(managed);
+        Object.assign(config, { providerName: id, _providerId: id, apiKey: 'never-forward',
+          baseUrl: 'https://model.example.test/v1', deviceGuid: undefined, helpImproveWebBrain: undefined });
+        agent._visionRunSnapshots.get(1).setting = 'off';
+        const opts = managed ? { cloudRun: true, visualTrainingRunId: managedId } : {};
+        await t.beginVisualRun(agent, 1, opts, 'Open a menu');
+        const context = await t.getVisualContext(agent, 1);
+        assert.ok(context);
+        assert.deepEqual(t.managedVisualRunId(agent, 1, provider), {});
+        const action = { step_id: 1, candidates: [], proposed: {}, executed: {}, outcome: 'unknown', evidence: 'none' };
+        t.queueMaskedPair(context, action, new Canvas(), viewport(), new Canvas(), viewport());
+        await tick();
+        assert.equal(checks.length, managed ? 0 : 1);
+        assert.equal(requests.length, 1);
+        const r = requests[0];
+        assert.equal(r.url, 'https://webbrain.cloud/' + (managed ? 'v1' : 'api') + '/improvement/visual-actions');
+        assert.equal(r.options.headers.Authorization, managed ? 'Bearer fixture-key' : undefined);
+        assert.doesNotMatch(JSON.stringify([checks, requests]), /never-forward|model\.example|NAME_MUST/);
+      }
+    }
+    const { agent } = fixture(true);
+    prefs.providers.webbrain_cloud.baseUrl = 'https://not-webbrain.example/v1';
+    t.beginVisualRun(agent, 1, { cloudRun: true, visualTrainingRunId: managedId }, 'Click a button');
+    assert.equal(await t.getVisualContext(agent, 1), null);
+    assert.equal(requests.length, 0);
   });
 
   test(build + ' bounded queue drops overflow and rechecks live consent after encoding', async () => {
@@ -280,7 +356,7 @@ for (const build of ['chrome', 'firefox']) {
     let release;
     const wait = new Promise(resolve => { release = resolve; });
     let encodes = 0;
-    const offer = () => delivery.queueVisualAction({ config, managed: false, epoch: delivery.consentVersion(), sessionId: session,
+    const offer = () => delivery.queueVisualAction({ deviceGuid: guid, managed: false, epoch: delivery.consentVersion(), sessionId: session,
       encode: async () => { encodes++; await wait; return { schema_version: 1 }; } });
     for (let i = 0; i < 20; i++) offer();
     await tick();

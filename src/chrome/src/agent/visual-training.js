@@ -1,5 +1,5 @@
 import { createCanvas, encodeCanvasRegion } from './vision-encoder.js';
-import { compassConfig, consent, consentVersion, queueVisualAction } from './visual-training-delivery.js';
+import { managedCompass, authorizeRun, consentVersion, queueVisualAction } from './visual-training-delivery.js';
 import { scanVisualViewport } from './visual-training-scan.js';
 
 // Keep training metadata off conversations, provider requests, traces and
@@ -23,10 +23,17 @@ export function visualIntent(task) {
   return matches.length === 1 ? matches[0][0] : 'other';
 }
 
+// An unresolved eligibility check must never hold up a browser interaction.
+// The first eligible page can appear after the run starts (e.g. navigation).
+function authorize(run) {
+  return run.authorization ??= authorizeRun(run.managed, run.epoch)
+    .catch(() => null).then(device => { run.device = device; });
+}
+
 export function beginVisualRun(agent, tabId, options, task, attachments) {
   const snapshot = agent._visionRunSnapshots?.get(tabId);
-  if (agent.visualTrainingEnabled !== true || agent.visualHelpEnabled !== true
-      || !snapshot || snapshot.setting === 'off' || options.privateFinalResult || options.taskMemory
+  if (agent.visualHelpEnabled !== true || agent.visualCaptureUnsupported
+      || !snapshot || options.privateFinalResult || options.taskMemory
       || options.scheduledResume || options.sourceGrounding || attachments?.length
       || typeof task !== 'string' || sensitive.test(task)) return;
   const managed = options.cloudRun === true;
@@ -34,22 +41,32 @@ export function beginVisualRun(agent, tabId, options, task, attachments) {
       || (managed && !/^[a-f\d]{32}$/.test(options.visualTrainingRunId || ''))) return;
   try {
     const config = agent._activeProvider(tabId)?.config;
-    if (!compassConfig(config, managed)) return;
-    runs.set(snapshot, { managed, config, intent: visualIntent(task),
-      runId: managed ? options.visualTrainingRunId : null, epoch: consentVersion() });
+    if (!config || config.helpImproveWebBrain === false) return;
+    const run = { managed, config, intent: visualIntent(task),
+      runId: managed ? options.visualTrainingRunId : null, epoch: consentVersion() };
+    runs.set(snapshot, run);
+    // Overlap the account check with inference. Never wait on it to run a tool.
+    if (!managed && agent._effectiveRunMode(tabId) === 'act') {
+      return (async () => {
+        const tab = await (globalThis.browser || globalThis.chrome).tabs.get(tabId);
+        if (tab.active === true && tab.incognito === false && tab.status === 'complete' && !tab.pendingUrl
+            && publicPage(tab.url) && run.epoch === consentVersion() && agent._visionRunSnapshots.get(tabId) === snapshot)
+          return authorize(run);
+      })().catch(() => {});
+    }
   } catch { /* No observable consent state, no training. */ }
 }
 
 export function managedVisualRunId(agent, tabId, provider) {
   const run = runs.get(agent._visionRunSnapshots?.get(tabId));
-  if (run?.managed && run.config === provider?.config && run.epoch === consentVersion()
-      && agent.visualTrainingEnabled && agent.visualHelpEnabled && agent.visualTrainingManaged) {
+  if (run?.managed && managedCompass(provider?.config) && run.config === provider.config && run.epoch === consentVersion()
+      && agent.visualHelpEnabled && agent.visualTrainingManaged) {
     return { visualTrainingRunId: run.runId };
   }
   return {};
 }
 
-function publicPage(url) {
+export function publicPage(url) {
   const u = new URL(url);
   return u.protocol === 'https:' && !u.username && !u.password && !u.port
     && /\.[a-z]{2,}$/i.test(u.hostname)
@@ -60,15 +77,39 @@ function publicPage(url) {
     && !/(?:token|password|secret|key|code|email|session)=/i.test(u.search + u.hash);
 }
 
+// Shared by the coordinate and DOM paths. Only check the account after the
+// current tab, task, mode and conversation have passed their local checks.
+export async function getVisualContext(agent, tabId) {
+  try {
+    const snapshot = agent._visionRunSnapshots?.get(tabId);
+    const run = runs.get(snapshot);
+    if (!run || !agent.visualHelpEnabled || agent.visualCaptureUnsupported || run.epoch !== consentVersion()
+        || (!run.managed && agent.strictSecretMode) || agent._effectiveRunMode(tabId) !== 'act') return null;
+    const config = agent._activeProvider(tabId)?.config;
+    const sessionId = agent.conversationIds.get(tabId);
+    if (!config || run.config !== config || config.helpImproveWebBrain === false
+        || typeof sessionId !== 'string' || !/^conv_[0-9]+_[a-z0-9]+_[a-z0-9]{12}$/.test(sessionId)) return null;
+    if (run.authorization && !run.device && !run.managed) return null;
+    const tab = await (globalThis.browser || globalThis.chrome).tabs.get(tabId);
+    if (tab.incognito !== false || tab.pendingUrl || tab.status !== 'complete' || !publicPage(tab.url)) return null;
+    const checking = authorize(run);
+    // Managed browsers only read local storage. Local browsers may still
+    // be waiting on the network. Skip that sample and try on the next turn.
+    if (run.managed) await checking;
+    const deviceGuid = run.device;
+    if (!deviceGuid || run.epoch !== consentVersion() || snapshot !== agent._visionRunSnapshots.get(tabId)
+        || sessionId !== agent.conversationIds.get(tabId) || config !== agent._activeProvider(tabId)?.config
+        || agent._checkAbort?.(tabId) || agent._hasPendingSteering?.(tabId)) return null;
+    run.runId ??= id();
+    return { run, sessionId, config, deviceGuid, url: tab.url, userAt: agent._pageFeedbackRuns?.get(tabId)?.lastUserAt };
+  } catch { return null; }
+}
+
 async function inspect(agent, tabId, probe, run) {
-  const config = agent._activeProvider(tabId)?.config;
-  if (run.config !== config || run.epoch !== consentVersion() || !compassConfig(config, run.managed)
-      || (!run.managed && agent.strictSecretMode) || !publicPage(probe.url)
-      || agent._effectiveRunMode(tabId) !== 'act' || !await consent(config, run.managed, run.epoch)) return null;
+  if (!publicPage(probe.url)) return null;
+  const context = await getVisualContext(agent, tabId);
+  if (!context || context.run !== run || context.url !== probe.url) return null;
   const api = globalThis.browser || globalThis.chrome;
-  const tab = await api.tabs.get(tabId);
-  if (tab.incognito !== false || tab.url !== probe.url || tab.pendingUrl || tab.status !== 'complete'
-      || run.epoch !== consentVersion()) return null;
   const scan = api.scripting?.executeScript
     ? (await api.scripting.executeScript({ target: { tabId, frameIds: [0] }, func: scanVisualViewport }))[0]?.result
     : (await api.tabs.executeScript(tabId, { frameId: 0, code: '(' + scanVisualViewport.toString() + ')()' }))[0];
@@ -77,10 +118,7 @@ async function inspect(agent, tabId, probe, run) {
       || !Array.isArray(scan.controls) || scan.controls.length > 100
       || ![[scan.width, probe.cssWidth], [scan.height, probe.cssHeight], [scan.left, probe.scrollX], [scan.top, probe.scrollY]]
         .every(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < 0.51)) return null;
-  const sessionId = agent.conversationIds.get(tabId);
-  if (typeof sessionId !== 'string' || !/^conv_[0-9]+_[a-z0-9]+_[a-z0-9]{12}$/.test(sessionId)) return null;
-  run.runId ??= id();
-  return { scan, run, sessionId, config, userAt: agent._pageFeedbackRuns?.get(tabId)?.lastUserAt };
+  return { ...context, scan };
 }
 
 // Fence an existing tab capture with two independent, bounded isolated-world
@@ -105,6 +143,19 @@ export function registerVisualFrame(canvas, first, last, redaction) {
   scans.set(canvas, first);
 }
 
+// Never retain an extra copy of a Vision screenshot. A DOM action may
+// borrow only the latest inspected, unmodified keyframe of this run.
+export function currentVisualFrame(agent, tabId) {
+  const session = agent._visionSessions?.get(tabId);
+  const frame = session?.latestDecisionFrame;
+  if (frame?.kind !== 'keyframe' || session.latestViewportDecisionFrame !== frame
+      || !session.keyframe || session.keyframe.id !== frame.id || session.keyframe.epoch !== frame.epoch
+      || session.epoch !== frame.epoch || session.pendingZooms?.length
+      || session.observationFailed || session.screenMoved || session.forceKeyframe) return;
+  const context = scans.get(frame.canvas);
+  if (context) return { context, canvas: frame.canvas, scan: context.scan };
+}
+
 export function modelVisualFrame(agent, tabId, messages) {
   const frame = agent._visionSessions?.get(tabId)?.latestDecisionFrame;
   if (frame?.kind !== 'keyframe' || !scans.has(frame.canvas)) return null;
@@ -113,10 +164,9 @@ export function modelVisualFrame(agent, tabId, messages) {
   return present ? { frame } : null;
 }
 
-// A Lightning decision can come from a different provider. Only a Compass
-// decision on the exact unmarked source of its overlay is eligible.
+// A decision must reference the exact unmarked source of its overlay.
 export function rememberVisualDecision(result, provider, frame, candidate) {
-  if (provider === 'compass' && candidate && scans.has(frame?.canvas)) decisions.set(result, { frame, candidate });
+  if (provider && candidate && scans.has(frame?.canvas)) decisions.set(result, { frame, candidate });
   return result;
 }
 
@@ -180,7 +230,11 @@ function verify(action, after) {
   return { outcome: 'unknown', evidence: 'none' };
 }
 
-function mask(source, scan) {
+// Only an immutable masked copy made here for this exact scan can bypass
+// masking. Vision canvases and unrelated scans always take the full path.
+const masked = new WeakMap();
+export function mask(source, scan) {
+  if (scan?.masks && masked.get(source) === scan.masks) return source;
   if (!source.width || !source.height || source.width > 2048 || source.height > 2048) throw new Error('Invalid frame');
   const canvas = createCanvas(source.width, source.height);
   const ctx = canvas.getContext('2d');
@@ -193,6 +247,7 @@ function mask(source, scan) {
     ctx.fillRect(Math.floor(x * sx) - 5, Math.floor(y * sy) - 5, Math.ceil(w * sx) + 11, Math.ceil(h * sy) + 11);
   }
   if (ctx.isContextLost?.()) throw new Error('Masking failed');
+  masked.set(canvas, scan.masks);
   return canvas;
 }
 
@@ -229,6 +284,14 @@ function encoder(fields, before, after) {
   return async () => ({ ...fields, before: await encode(before), after: await encode(after) });
 }
 
+export function queueMaskedPair(context, fields, beforeCanvas, beforeScan, afterCanvas, afterScan) {
+  const { sessionId, deviceGuid, run } = context;
+  if (run.epoch !== consentVersion()) return;
+  const action = { ...fields, schema_version: 1, run_id: run.runId, action_id: id(), intent: run.intent };
+  queueVisualAction({ sessionId, managed: run.managed, deviceGuid, epoch: run.epoch,
+    encode: encoder(action, mask(beforeCanvas, beforeScan), mask(afterCanvas, afterScan)) });
+}
+
 export function finishVisualClick(agent, tabId, calls, canvas) {
   const action = batches.get(calls);
   batches.delete(calls);
@@ -240,12 +303,10 @@ export function finishVisualClick(agent, tabId, calls, canvas) {
         || before.run.epoch !== consentVersion() || agent._hasPendingSteering?.(tabId)
         || agent._activeProvider(tabId)?.config !== before.config || agent._checkAbort(tabId)) return;
     const fields = {
-      schema_version: 1, run_id: before.run.runId, step_id: action.step, action_id: id(),
-      intent: before.run.intent, candidates: action.candidates,
+      step_id: action.step, candidates: action.candidates,
       proposed: { tool: 'click_at', target_id: targetId }, executed: { tool: 'click', target_id: targetId },
       ...verify(action, after),
     };
-    queueVisualAction({ sessionId: before.sessionId, managed: before.run.managed, config: before.config, epoch: before.run.epoch,
-      encode: encoder(fields, mask(action.canvas, before.scan), mask(canvas, after.scan)) });
+    queueMaskedPair(before, fields, action.canvas, before.scan, canvas, after.scan);
   } catch { /* Incomplete masks, unknown targets and encoder errors lose only this example. */ }
 }

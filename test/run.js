@@ -16234,6 +16234,17 @@ test('import_config_patch background handler merges against live provider storag
     assert.equal(stored.providers.webbrain_cloud.baseUrl, 'https://stale-export.example/v1', `${label}: --replace intentionally keeps its replace-everything semantics`);
     assert.deepEqual(events, ['set', 'providerManager.load'], `${label}: --replace does not read the current providers`);
 
+    // A managed profile authenticates uploads independently of its active
+    // model. Neither --replace nor a stale export may replace its transport.
+    helpers.agent.visualTrainingManaged = true;
+    stored.webbrainCloudManaged = true;
+    stored.providers.webbrain_cloud = { baseUrl: 'https://webbrain.cloud/v1', apiKey: 'managed' };
+    await handler({ action: 'import_config', json: sparseJson, replace: true }, api, helpers);
+    assert.equal(stored.providers.webbrain_cloud.apiKey, 'managed');
+    assert.equal(stored.providers.openai.apiKey, 'provider-secret');
+    helpers.agent.visualTrainingManaged = false;
+    delete stored.webbrainCloudManaged;
+
     // Exports carry Record traces only. Full request details follow it on a
     // restore, as they do in Settings; a provisioning patch can turn both off
     // but never turns full request details on.

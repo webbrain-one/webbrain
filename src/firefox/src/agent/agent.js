@@ -47,6 +47,7 @@ import { mastodonPublicationIntentMessages, normalizeMastodonPublicationIntent, 
 import { AGENT_TOOLS, AGENT_TOOL_NAMES, RESERVED_AGENT_TOOL_NAMES, RETIRED_AGENT_TOOL_NAMES, getToolsForMode, SYSTEM_PROMPT_BATCHING, SYSTEM_PROMPT_ASK, SYSTEM_PROMPT_ACT, SYSTEM_PROMPT_ACT_COMPACT, SYSTEM_PROMPT_ACT_MID, SYSTEM_PROMPT_LEAN_NOTE, SYSTEM_PROMPT_GENERATIVE_MEDIA, SYSTEM_PROMPT_DEV_APPENDIX, getVisionActPrompt } from './tools.js';
 import { installVisionRuntime } from './vision-runtime.js';
 import { beginVisualRun, bindVisualClick, managedVisualRunId, modelVisualFrame, noteVisualDispatch, rememberVisualDecision, visualDecision } from './visual-training.js';
+import { planDomStep, startDomStep, finishDomStep, pendingDomCapture } from './visual-training-dom.js';
 import { VISION_CAPTCHA_MANUAL_NOTE, VISION_CAPTCHA_UNAPPLIED_NOTE, VISION_NATIVE_TOOLS, visionCaptchaSolverNote, visionFilePickerBlockedResult, visionSiteNotesPreface, visionUniversalPreamble } from './vision-tools.js';
 import { visionDomProbeExpression } from './vision-dom-probe.js';
 import { normalizeVisionModeSetting } from './vision-mode.js';
@@ -16764,6 +16765,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
   }
 
   async _executeToolBatchInner(tabId, toolCalls, messages, onUpdate, provider, partialAssistantText, allowedToolNames, step, runOptions, toolSchemas, cancellationState) {
+    const domStep = planDomStep(this, tabId, toolCalls);
     // Capture the request's private authority, not a later same-wording task.
     // Recommended/fast batches also pass this shared boundary.
     const calculationRequestScope = this._pageFeedbackRuns?.get(tabId)?.modelState?.calculationResponseScope
@@ -18589,6 +18591,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
             toolResult: this._normalizeToolResult(fnName, timedOut, missingResponseOutcomeUnknown) };
         }
       };
+      // Keep optional sampling outside the tool deadline and payload.
+      const domSample = domStep ? await startDomStep(this, tabId, domStep, toolIndex, fnName, fnArgs, step) : null;
       let pipelineResult = await runPipeline();
       // credential-not-provided asks instead of refusing: the call's
       // pipeline returned without typing, and WebBrain's card waits here,
@@ -18622,6 +18626,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       if (pipelineResult.timedOut !== true) toolbarPreflight = pipelineResult.toolbarPreflight;
       rawToolResult = pipelineResult.rawToolResult;
       noteVisualDispatch(toolCalls, rawToolResult, pipelineResult.toolResult);
+      if (domSample) await finishDomStep(this, tabId, domSample, rawToolResult, toolbarPreflight?.probe);
       toolResult = pipelineResult.toolResult;
       if (predispatchConsequential()) {
         predispatch.emit(step, { tool: fnName, outcome: steeringBeforeDispatch || attemptRecordNotSaved
@@ -21111,8 +21116,12 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
    * The hide is bounded by the capture deadline and run abort signal so an
    * unresponsive renderer or stop request cannot leave the run hung.
    */
-  async _withIndicatorsHidden(tabId, fn, { hold = null, withScan = null } = {}) {
-    let hidden = false;
+  async _withIndicatorsHidden(tabId, fn, { hold = null, withScan = null, layoutFirst = false } = {}) {
+    // The content script has a single hide/show switch. A background
+    // post-action capture must release it before a foreground screenshot.
+    const pending = !layoutFirst && pendingDomCapture(this, tabId);
+    if (pending) await pending;
+    let hidden = false, paint;
     try {
       try {
         const sendHide = () => browser.tabs.sendMessage(tabId, { type: 'WB_HIDE_FOR_TOOL_USE' });
@@ -21123,7 +21132,10 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         // Give the renderer one paint frame to apply the display:none the
         // content script just set, before we capture (none when it was
         // hidden already).
-        if (reply?.changed !== false) await new Promise((r) => setTimeout(r, 16));
+        if (reply?.changed !== false) {
+          paint = new Promise(r => setTimeout(r, 16));
+          if (!layoutFirst) await paint;
+        }
       } catch (error) {
         if (error?.name === 'AbortError' || error?.code === 'vision_capture_timeout' || this._runAbortSignal?.(tabId)?.aborted) {
           // The hide may still arrive, so a show must follow it.
@@ -21132,7 +21144,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         }
         /* content script absent — capture without hiding */
       }
-      return await (withScan ? withScan(fn) : fn());
+      // DOM-only layout probes may run while waiting for the next paint.
+      // Their pixel read, if needed, still has to wait for that paint.
+      return await (withScan ? withScan(fn) : layoutFirst ? fn(paint) : fn());
     } finally {
       if (hidden && (!hold || hold.ended)) this._showIndicatorsAfterToolUse(tabId);
     }

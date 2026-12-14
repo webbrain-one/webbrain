@@ -1625,7 +1625,7 @@ export function createCloudRunController({
               handoffObserved: () => handoffGate.observed(),
               privateFinalResult: !!recipient,
               ...(!recipient && !taskMemory && !continuation && mode === 'act' && !apiMutationsAllowed
-                && (providerId == null || providerId === 'webbrain_cloud') && typeof msg.visualTrainingRunId === 'string'
+                && typeof msg.visualTrainingRunId === 'string'
                 && /^[a-f0-9]{32}$/.test(msg.visualTrainingRunId) ? { visualTrainingRunId: msg.visualTrainingRunId } : {}),
               ...(taskMemory ? { taskMemory } : {}),
               ...(providerId == null ? {} : { providerId }),
