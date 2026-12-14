@@ -2,10 +2,11 @@
   "disclosure": "Demo ini menggunakan suara buatan AI dan beberapa bagian saat menunggu telah dipersingkat.",
   "videos": {
     "733": {
-      "title": "Cara melacak versi Requests di PyPI ke commit asalnya di GitHub",
+      "title": "Cara melacak paket Python Requests dari PyPI ke commit GitHub",
       "tags": [
         "paket Python",
-        "Requests di PyPI",
+        "Requests 2.34.2",
+        "riwayat rilis PyPI",
         "commit GitHub",
         "memeriksa kode sumber",
         "hash commit"
@@ -18,12 +19,13 @@
       ]
     },
     "734": {
-      "title": "Ubah artikel Wikipedia jadi kartu belajar tentang fotosintesis",
+      "title": "Cara membuat flashcard dari Wikipedia untuk belajar fotosintesis",
       "tags": [
+        "cara membuat flashcard",
         "kartu belajar",
-        "flashcard Wikipedia",
+        "artikel Wikipedia",
         "belajar fotosintesis",
-        "latihan mengingat",
+        "active recall",
         "biologi tumbuhan"
       ],
       "cues": [
@@ -34,13 +36,14 @@
       ]
     },
     "735": {
-      "title": "Cara menelusuri alasan putusan Brown v. Board of Education",
+      "title": "Brown v. Board of Education dan cara menelusuri dasar putusannya",
       "tags": [
         "membaca putusan pengadilan",
         "Brown v. Board of Education",
         "segregasi sekolah",
         "ringkasan perkara",
-        "Mahkamah Agung AS"
+        "Mahkamah Agung AS",
+        "Justia"
       ],
       "cues": [
         "Apa alasan putusan ini? Buka perkara Brown melawan Board of Education.",
@@ -50,13 +53,14 @@
       ]
     },
     "736": {
-      "title": "Cara membaca laporan 10-K Apple dan mengecek penjualan bersih 2024",
+      "title": "Cara membaca laporan 10-K Apple untuk cek penjualan bersih 2024",
       "tags": [
         "penjualan bersih Apple",
         "laporan keuangan 2024",
-        "membaca laporan 10-K",
+        "cara membaca 10-K",
         "SEC EDGAR",
-        "tahun fiskal"
+        "tahun fiskal",
+        "satuan laporan keuangan"
       ],
       "cues": [
         "Berapa penjualan bersih Apple pada tahun fiskal 2024?",
@@ -66,13 +70,14 @@
       ]
     },
     "737": {
-      "title": "Cek rumus molekul dan massa molar kafein di PubChem",
+      "title": "Cara mencari rumus molekul dan massa molar kafein di PubChem",
       "tags": [
-        "kafein di PubChem",
-        "rumus molekul",
+        "cara menggunakan PubChem",
+        "rumus molekul kafein",
         "massa molar",
+        "CID 2519",
         "belajar kimia",
-        "nomor CID"
+        "basis data senyawa"
       ],
       "cues": [
         "Cari kafein di PubChem, lalu minta WebBrain merangkum data senyawanya.",
@@ -82,13 +87,14 @@
       ]
     },
     "738": {
-      "title": "Mengapa balok mainan bisa saling mengunci? Baca paten tahun 1961",
+      "title": "Cara membaca klaim paten lewat contoh balok mainan tahun 1961",
       "tags": [
         "cara membaca paten",
         "klaim paten",
         "balok mainan",
         "desain produk",
-        "Google Patents"
+        "Google Patents",
+        "US3005282A"
       ],
       "cues": [
         "Kenapa balok mainan bisa saling mengunci? Buka paten tahun 1961.",
@@ -98,13 +104,14 @@
       ]
     },
     "739": {
-      "title": "Lowongan Vercel di dua kota, apakah kisaran gajinya sama?",
+      "title": "Kisaran gaji di lowongan Vercel ini berlaku juga untuk New York?",
       "tags": [
-        "lowongan Vercel",
         "kisaran gaji",
+        "lowongan Vercel",
         "kerja hibrida",
-        "gaji di San Francisco",
-        "gaji di New York"
+        "gaji pokok di San Francisco",
+        "kerja di New York",
+        "Greenhouse"
       ],
       "cues": [
         "Satu posisi tersedia di dua kota. Apakah gajinya sama?",
@@ -114,13 +121,13 @@
       ]
     },
     "740": {
-      "title": "Selain harga apartemen, berapa biaya layanan tahunannya di Rightmove?",
+      "title": "Cara cek biaya layanan tahunan apartemen di Inggris lewat Rightmove",
       "tags": [
         "biaya layanan apartemen",
         "iklan Rightmove",
-        "membeli apartemen",
+        "beli apartemen di Inggris",
         "biaya tahunan",
-        "properti Inggris"
+        "service charge"
       ],
       "cues": [
         "Selain harga beli, berapa biaya tahunan untuk apartemen ini?",
@@ -130,13 +137,14 @@
       ]
     },
     "741": {
-      "title": "Kapan terakhir kali cincin Neptunus terlihat sejelas ini?",
+      "title": "Cara cek fakta berita cincin Neptunus lewat rilis asli NASA",
       "tags": [
+        "cek fakta",
         "cincin Neptunus",
         "berita astronomi",
         "rilis NASA",
-        "cek fakta",
-        "teleskop James Webb"
+        "teleskop James Webb",
+        "sumber berita asli"
       ],
       "cues": [
         "Kapan terakhir kali kita melihat cincin Neptunus sejelas ini?",
@@ -146,13 +154,14 @@
       ]
     },
     "742": {
-      "title": "Benarkah kamar hotel ini bisa dibatalkan gratis di Booking.com?",
+      "title": "Booking.com bisa batal gratis? Cek batas waktu dan biaya pembatalan",
       "tags": [
         "pembatalan gratis",
         "kebijakan hotel",
         "biaya pembatalan",
-        "Booking.com",
-        "pemesanan kamar"
+        "pesan hotel di Booking.com",
+        "batas waktu pembatalan",
+        "Six Senses London"
       ],
       "cues": [
         "Bisakah kita membatalkan pesanan kamar hotel ini secara gratis?",

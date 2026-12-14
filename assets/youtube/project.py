@@ -41,7 +41,7 @@ def manifest():
                 raise ValueError((code,pr))
             url = 'https://www.webbrain.one/use-cases/'+demo['slug']
             attribution = f'♫ {TRACKS[track_for(pr)]} · WebBrain · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Trimmed & mixed'
-            description = '\n\n'.join([url,' '.join(cues),demo['source'],locale['disclosure'],attribution])
+            description = '\n\n'.join([' '.join(cues[:2]),url,' '.join(cues[2:]),demo['source'],locale['disclosure'],attribution])
             title = v['title']+' | WebBrain'
             tags = list(dict.fromkeys(v['tags']+['WebBrain','Chrome','Firefox']))
             if len(title)>100 or len(description.encode())>5000 or len(','.join(tags))>450 or any(x in title+description for x in '<>'):

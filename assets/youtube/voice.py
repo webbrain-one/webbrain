@@ -1,6 +1,7 @@
 """Generate cached, per-cue WebBrain narration with OpenAI, never store the key."""
 import concurrent.futures as futures
 import getpass
+import fcntl
 import hashlib
 import io
 import json
@@ -33,10 +34,22 @@ def script(lang, pr):
     return json.loads((ROOT/'text'/f'{lang}.json').read_text(encoding='utf-8'))['videos'][str(pr)]
 
 
+def validate_audio(data):
+    with wave.open(io.BytesIO(data)) as w:
+        frames = w.readframes(w.getframerate()*30)
+        seconds = len(frames)/(w.getnchannels()*w.getsampwidth()*w.getframerate())
+        if not 0.55 <= seconds < 25 or not any(frames):
+            raise ValueError('Invalid audio duration or silent response')
+
+
 def utterance(lang, pr, number, line, key):
     output = cue_path(lang, pr, number, line)
     if output.is_file():
-        return
+        try:
+            validate_audio(output.read_bytes())
+            return
+        except (ValueError, EOFError, wave.Error):
+            pass
     body = {
         'model': MODEL, 'voice': SPEAKER, 'input': line, 'response_format': 'wav',
         'instructions': direction(lang),
@@ -48,11 +61,13 @@ def utterance(lang, pr, number, line, key):
         try:
             with urllib.request.urlopen(req, timeout=90) as response:
                 data = response.read()
-            with wave.open(io.BytesIO(data)) as w:
-                frames = w.readframes(w.getframerate()*30)
-                seconds = len(frames)/(w.getnchannels()*w.getsampwidth()*w.getframerate())
-                if not 0.45 < seconds < 25 or not any(frames):
-                    raise ValueError('Invalid audio duration or silent response')
+            try:
+                validate_audio(data)
+            except (ValueError, EOFError, wave.Error):
+                if attempt >= 2:
+                    return f'{lang}/{pr}/{number} invalid WAV'
+                time.sleep(2**attempt)
+                continue
             output.parent.mkdir(parents=True, exist_ok=True)
             tmp = output.with_suffix('.tmp')
             tmp.write_bytes(data)
@@ -65,11 +80,21 @@ def utterance(lang, pr, number, line, key):
                 code = None
             if err.code not in (429, 500, 502, 503, 504) or code in ('insufficient_quota','billing_hard_limit_reached') or attempt == 4:
                 raise RuntimeError(f'OpenAI HTTP {err.code} ({code or "request failed"})') from None
-            time.sleep(min(90, max(5 * 2**attempt, int(err.headers.get('Retry-After','0') or '0'))))
+            after = err.headers.get('Retry-After','0') or '0'
+            try:
+                pause = float(after)
+            except ValueError:
+                pause = 0
+            time.sleep(min(90, max(5 * 2**attempt, pause)))
+        except (TimeoutError, urllib.error.URLError):
+            if attempt == 4:
+                raise RuntimeError('OpenAI connection failed') from None
+            time.sleep(2**attempt)
 
 
 def batch(languages, cases, key):
     # Keep only four requests in flight. Authentication errors halt the queue.
+    failures = []
     with futures.ThreadPoolExecutor(4) as pool:
         for pr in cases:
             for lang in languages:
@@ -78,8 +103,16 @@ def batch(languages, cases, key):
                     raise ValueError('Expected exactly four cues')
                 jobs = [pool.submit(utterance, lang, pr, i, line, key) for i, line in enumerate(data['cues'])]
                 for task in jobs:
-                    task.result()
+                    failure = task.result()
+                    if failure:
+                        failures.append(failure)
+                        print('Will revisit:',failure,flush=True)
                 print(f'{lang:>3}  {pr}  {data["title"]}', flush=True)
+
+
+    if failures:
+        (ROOT/'private'/'voice-retry.json').write_text(json.dumps(failures))
+        raise RuntimeError('Missing cues: '+', '.join(failures))
 
 
 def main():
@@ -113,4 +146,10 @@ def main():
         raise SystemExit('Speech stopped: '+msg+' • Retrying reuses completed cues.') from None
 
 if __name__ == '__main__':
-    main()
+    (ROOT/'private').mkdir(exist_ok=True, mode=0o700)
+    with (ROOT/'private'/'speech.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit('A batch is already recording.') from None
+        main()

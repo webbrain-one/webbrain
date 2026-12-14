@@ -42,6 +42,12 @@ class Stop(Exception):
     """A public, non-sensitive error safe for the console."""
 
 
+class Limit(Stop):
+    def __init__(self, kind):
+        self.kind = kind
+        super().__init__(f"YouTube quota or upload limit reached ({kind}). Resume after the limit resets.")
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -77,11 +83,21 @@ def check(status, raw):
         return
     if status == 429 or any(t in raw for t in (b"quotaExceeded", b"dailyLimitExceeded",
                                                b"uploadLimitExceeded", b"rateLimitExceeded")):
-        raise Stop("YouTube quota or upload limit reached. Resume after the limit resets.")
+        if b"uploadLimitExceeded" in raw:
+            raise Limit("channel")
+        if b"quotaExceeded" in raw or b"dailyLimitExceeded" in raw:
+            raise Limit("daily")
+        raise Limit("rate")
     if status in (404, 410):
         raise Stop("Session unavailable. Check Studio before attempting any new upload.")
     if status == 401 or b"invalid_grant" in raw:
         raise Stop("Authorization expired. Run --whoami --reauthorize.")
+    try:
+        reason = json.loads(raw)["error"]["errors"][0]["reason"]
+        if re.fullmatch(r"[A-Za-z]{1,48}", reason):
+            raise Stop(f"Google returned HTTP {status} ({reason}). Check project, permissions and metadata.")
+    except (ValueError, TypeError, KeyError, IndexError):
+        pass
     raise Stop(f"Google returned HTTP {status}. Check the project, permissions and video metadata.")
 
 
@@ -265,6 +281,17 @@ def publish(private, auth, receipt, data, body, uploaded):
     path.unlink()
 
 
+def rotation(rows):
+    # Each pass visits every locale once. Spread full and vertical cuts apart.
+    languages = "en tr es pt fr de hi ja ar zh ko id pl ru vi nl uk ms th he tl fa bn".split()
+    subjects = "734 733 735 736 737/short 738 739 740 741 742/short 734/short 737 740/short 742".split()
+    def rank(row):
+        lang, topic = row["key"].split("/", 1)
+        i = languages.index(lang)
+        return (subjects.index(topic) - i) % len(subjects), i
+    return sorted(rows, key=rank)
+
+
 def run(root, args):
     private = root / "private"
     if private.is_symlink():
@@ -287,6 +314,8 @@ def run(root, args):
         rows = read(root / "manifest.json")
         if getattr(args, "with_shorts", False):
             rows += read(root / "shorts.json")
+        if getattr(args, "rotate_topics", False):
+            rows = rotation(rows)
         count, expiry = 0, 0
         for row in sorted(rows, key=lambda item: item["key"] != active):
             key = row["key"]
@@ -328,6 +357,7 @@ def main():
     parser.add_argument("--visibility", choices=["private", "unlisted", "public"])
     parser.add_argument("--limit", type=int, default=1)
     parser.add_argument("--with-shorts", action="store_true")
+    parser.add_argument("--rotate-topics", action="store_true", help="Interleave topics, languages and formats")
     parser.add_argument("--lang")
     parser.add_argument("--case")
     args = parser.parse_args()

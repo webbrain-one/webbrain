@@ -151,6 +151,12 @@ class Upload(unittest.TestCase):
         self.assertEqual([step.args[0] for step in api.call_args_list], ["POST", "PUT", "PUT"])
         self.assertEqual(api.call_args.args[2], b"")
 
+    def test_different_limits(self):
+        for detail,kind in [(b"quotaExceeded","daily"),(b"uploadLimitExceeded","channel"),(b"rateLimitExceeded","rate")]:
+            with self.assertRaises(yt.Limit) as caught:
+                yt.check(403,detail)
+            self.assertEqual(caught.exception.kind,kind)
+
     def test_ambiguous_response_preserves_session(self):
         api = self.api(START, (201, {}, b"{}"), (404, {}, b""))
         with self.assertRaisesRegex(yt.Stop, "valid video ID"):

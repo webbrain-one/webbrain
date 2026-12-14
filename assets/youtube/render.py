@@ -49,6 +49,29 @@ def render_image(row, vertical):
     cache.write_text(params)
     return target
 
+def speech_schedule(durations, beats):
+    # Prefer a slight shift into a neighboring cue's quiet gap over rushed speech.
+    # The time between adjacent spoken lines is always at least 200 ms.
+    if len(durations) != 4 or any(not .55 <= n < 25 for n in durations):
+        raise ValueError("Bad audio duration")
+    for percentage in range(100, 125):
+        cap = percentage / 100
+        starts, rates = [], []
+        cursor = 0.14
+        for i,seconds in enumerate(durations):
+            t = max(beats[i] + .14, cursor)
+            remaining = beats[i+1] - t - .14
+            if remaining <= 0 or t > beats[i]+1.45:
+                break
+            speed = min(cap, max(1,seconds/remaining))
+            starts.append(t)
+            rates.append(speed)
+            cursor = t + seconds/speed + .20
+        if len(starts) == 4 and cursor <= beats[-1] + .06:
+            return list(zip(starts, rates))
+    raise ValueError("Narration exceeds safe cue timing")
+
+
 def mix(row, video, vertical, proof):
     code, pr = row['key'].split('/')
     d = DEMOS[int(pr)]
@@ -62,21 +85,19 @@ def mix(row, video, vertical, proof):
     audio = ['-i',track]
     filters = [f'[1:a]aresample=48000,atrim=duration=30,volume={-6 if proof else -16}dB,afade=t=in:d=0.35,afade=t=out:st=28.4:d=1.6[bed]']
     joined = '[bed]'
+    durations = [float(media(w)['format']['duration']) for w in wavs]
+    timing = speech_schedule(durations,d['beats']) if durations else []
     for i, wave in enumerate(wavs):
-        seconds = float(media(wave)['format']['duration'])
-        start,end = d['beats'][i:i+2]
-        rate = max(1,seconds/(end-start-0.48))
-        if seconds < .55 or rate > 1.32:
-            raise ValueError(f'{code} {pr} cue {i+1} needs review ({seconds:.2f} seconds, speed {rate:.2f})')
+        start,rate = timing[i]
         if rate > 1.16:
             print(f"Listen for speed: {code} {pr}, cue {i+1}, {rate:.2f}x",flush=True)
-        offset = round(1000*(start+.24))
+        offset = round(1000*start)
         audio += ['-i',wave]
         filters.append(f'[{i+2}:a]highpass=f=75,atempo={rate:.6f},loudnorm=I=-18:TP=-3:LRA=7,aresample=48000,pan=stereo|c0=c0|c1=c0,adelay={offset}:all=1[n{i}]')
         joined+=f'[n{i}]'
     filters.append(f'{joined}amix=inputs={1+len(wavs)}:normalize=0:duration=first,alimiter=limit=0.88:level=0:latency=1[a]')
     subprocess.run(FF+['-i',video]+audio+['-filter_complex',';'.join(filters),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac',
-           '-b:a','144k','-ar','48000','-ac','2','-map_metadata','-1','-metadata','title='+row['snippet']['title'],
+           '-b:a','144k','-ar','48000','-ac','2','-map_metadata','-1','-metadata','title='+row['snippet']['title']+(' #Shorts' if vertical else ''),
            '-metadata','artist=WebBrain','-movflags','+faststart','-t','30',tmp],check=True)
     streams=media(tmp)['streams']
     if len(streams)!=2 or [s['codec_name'] for s in streams]!=['h264','aac'] or any(abs(float(s['duration'])-30)>.05 for s in streams):

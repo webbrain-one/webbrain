@@ -2,8 +2,8 @@
   "disclosure": "This demo uses an AI-generated voice, and we’ve shortened some wait times.",
   "videos": {
     "733": {
-      "title": "Which GitHub commit shipped with Requests 2.34.2 on PyPI?",
-      "tags": ["Python packages", "PyPI provenance", "Requests 2.34.2", "GitHub commit", "Python dependency review"],
+      "title": "How to trace a Python package from PyPI to its GitHub commit",
+      "tags": ["Python packages", "PyPI provenance", "Requests 2.34.2", "GitHub commit hash", "PyPI Trusted Publishing", "Python dependency review"],
       "cues": [
         "Which code shipped with Requests? Ask WebBrain to summarize the package.",
         "Check the PyPI domain before granting access just this once.",
@@ -12,8 +12,8 @@
       ]
     },
     "734": {
-      "title": "Turn a Wikipedia article into flashcards and test your memory",
-      "tags": ["Wikipedia flashcards", "active recall", "photosynthesis quiz", "biology revision", "study techniques"],
+      "title": "How to make flashcards from Wikipedia and quiz yourself on photosynthesis",
+      "tags": ["Wikipedia flashcards", "active recall", "photosynthesis quiz", "study biology", "how to make flashcards", "chlorophyll"],
       "cues": [
         "Remember photosynthesis? Turn the Wikipedia article into flashcards with WebBrain.",
         "Cover the answers and read just the left column.",
@@ -22,8 +22,8 @@
       ]
     },
     "735": {
-      "title": "How to check a case summary against Brown v. Board of Education",
-      "tags": ["Brown v. Board of Education", "Supreme Court opinion", "case brief", "legal research", "school segregation"],
+      "title": "Brown v. Board of Education – How to verify a quote in the ruling",
+      "tags": ["Brown v. Board of Education", "Supreme Court opinion", "case brief", "legal research", "school segregation", "Justia"],
       "cues": [
         "Why did the Court rule that way in Brown versus Board of Education?",
         "Use WebBrain to identify the parties and the ruling.",
@@ -32,8 +32,8 @@
       ]
     },
     "736": {
-      "title": "Find Apple’s 2024 net sales on page 29 of its Form 10-K",
-      "tags": ["Apple annual report", "2024 net sales", "SEC EDGAR", "how to read a 10-K", "financial statements"],
+      "title": "How to find Apple’s 2024 net sales in its 10-K on SEC EDGAR",
+      "tags": ["Apple 10-K", "2024 net sales", "SEC EDGAR tutorial", "how to read a 10-K", "financial statements", "Apple annual report"],
       "cues": [
         "What were Apple’s net sales in fiscal year 2024?",
         "Ask WebBrain to summarize the annual filing. Check the year.",
@@ -42,8 +42,8 @@
       ]
     },
     "737": {
-      "title": "Check caffeine’s formula and molecular weight on PubChem",
-      "tags": ["PubChem tutorial", "caffeine formula", "molecular weight", "compound ID", "chemistry notes"],
+      "title": "How to find caffeine’s formula and molecular weight on PubChem",
+      "tags": ["PubChem tutorial", "caffeine molecular formula", "molecular weight", "CID 2519", "chemistry notes", "C8H10N4O2"],
       "cues": [
         "Find caffeine on PubChem. Ask WebBrain to summarize the compound.",
         "Allow this lookup once and compare the record numbers.",
@@ -52,8 +52,8 @@
       ]
     },
     "738": {
-      "title": "How do toy bricks stick together? Read the 1961 patent",
-      "tags": ["patent claims", "toy brick patent", "Google Patents", "industrial design", "patent drawings"],
+      "title": "How to read a patent claim using the 1961 toy brick patent",
+      "tags": ["Patent claims", "toy building brick", "Google Patents tutorial", "industrial design", "patent drawings", "US3005282A"],
       "cues": [
         "How do toy bricks stick together? Open the 1961 patent.",
         "WebBrain summarizes just part of the page here.",
@@ -62,8 +62,8 @@
       ]
     },
     "739": {
-      "title": "One job, two cities. Does the salary range apply to both?",
-      "tags": ["salary range", "hybrid jobs", "Vercel careers", "job description", "pay transparency", "Greenhouse jobs"],
+      "title": "Vercel job posting – Does the salary range apply to both cities?",
+      "tags": ["Salary range", "hybrid jobs", "Vercel careers", "pay transparency", "San Francisco vs New York", "Greenhouse job posting"],
       "cues": [
         "One job, two cities. Is the pay the same?",
         "Ask WebBrain to pull out the hybrid role’s requirements.",
@@ -72,8 +72,8 @@
       ]
     },
     "740": {
-      "title": "Find the annual service charge in a Rightmove property listing",
-      "tags": ["Rightmove", "annual service charge", "buying a flat", "UK property listings", "leasehold costs"],
+      "title": "How to find a flat’s annual service charge on Rightmove",
+      "tags": ["Rightmove listings", "annual service charge", "buying a flat in England", "UK property search", "leasehold costs"],
       "cues": [
         "Beyond the asking price, what’s the annual service charge?",
         "Use WebBrain to check the Rightmove listing for this flat.",
@@ -82,8 +82,8 @@
       ]
     },
     "741": {
-      "title": "Neptune’s rings in the news. What did NASA actually say?",
-      "tags": ["source verification", "Neptune rings", "James Webb Space Telescope", "NASA press release", "fact checking"],
+      "title": "How to fact-check a story about Neptune’s rings using NASA’s own release",
+      "tags": ["Fact-checking", "Neptune’s rings", "James Webb Space Telescope", "NASA press release", "source verification", "The Guardian"],
       "cues": [
         "When did we last see Neptune’s rings this clearly?",
         "Ask WebBrain to trace the story to its source.",
@@ -92,8 +92,8 @@
       ]
     },
     "742": {
-      "title": "Can you cancel for free? Check your room rate on Booking.com",
-      "tags": ["Booking.com cancellation", "free cancellation", "hotel rates", "cancellation deadline", "hotel booking tips"],
+      "title": "How to check free cancellation on Booking.com before you book",
+      "tags": ["Booking.com cancellation", "free cancellation", "hotel room rates", "cancellation deadline", "Six Senses London", "hotel cancellation fees"],
       "cues": [
         "Can you cancel this hotel room for free?",
         "WebBrain checks the listing. We haven’t chosen dates or a rate.",

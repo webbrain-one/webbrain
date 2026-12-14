@@ -2,13 +2,14 @@
   "disclosure": "Demo ini menggunakan suara janaan AI dan beberapa tempoh menunggu telah dipendekkan.",
   "videos": {
     "733": {
-      "title": "Cara menyemak kod asal pakej Requests di PyPI melalui GitHub",
+      "title": "Cara menjejak commit GitHub bagi pakej Python Requests di PyPI",
       "tags": [
         "pakej Python",
-        "Requests di PyPI",
-        "kod sumber",
+        "Requests 2.34.2",
+        "kod sumber PyPI",
         "commit GitHub",
-        "semakan hash"
+        "semakan hash",
+        "pemasangan Python"
       ],
       "cues": [
         "Kod mana yang digunakan dalam keluaran Requests? Minta WebBrain ringkaskan pakejnya.",
@@ -18,13 +19,14 @@
       ]
     },
     "734": {
-      "title": "Cara membuat kad imbas fotosintesis daripada rencana Wikipedia",
+      "title": "Buat kad imbas daripada Wikipedia untuk ulang kaji fotosintesis",
       "tags": [
-        "kad imbas",
-        "belajar fotosintesis",
+        "cara buat kad imbas",
+        "fotosintesis",
         "ulang kaji biologi",
         "rencana Wikipedia",
-        "latihan mengingat"
+        "latihan mengingat",
+        "active recall"
       ],
       "cues": [
         "Masih ingat proses fotosintesis? Minta WebBrain hasilkan kad imbas daripada Wikipedia.",
@@ -34,13 +36,14 @@
       ]
     },
     "735": {
-      "title": "Cara menyemak alasan penghakiman dalam Brown v. Board of Education",
+      "title": "Brown v. Board of Education dan cara menyemak alasan penghakiman",
       "tags": [
         "alasan penghakiman",
         "Brown v. Board of Education",
         "pengasingan kaum di sekolah",
         "ringkasan kes",
-        "Mahkamah Agung AS"
+        "Mahkamah Agung AS",
+        "Justia"
       ],
       "cues": [
         "Mengapa mahkamah memutuskan demikian? Buka kes Brown melawan Board of Education.",
@@ -50,13 +53,14 @@
       ]
     },
     "736": {
-      "title": "Cara menyemak jualan bersih Apple dalam laporan 10-K tahun 2024",
+      "title": "Cara mencari jualan bersih Apple dalam laporan 10-K tahun 2024",
       "tags": [
         "jualan bersih Apple",
-        "laporan tahunan",
+        "laporan 10-K",
         "penyata kewangan",
         "tahun kewangan 2024",
-        "SEC EDGAR"
+        "SEC EDGAR",
+        "unit dalam laporan tahunan"
       ],
       "cues": [
         "Berapakah jumlah jualan bersih Apple bagi tahun kewangan 2024?",
@@ -66,13 +70,14 @@
       ]
     },
     "737": {
-      "title": "Cara menyemak formula molekul dan jisim molar kafein di PubChem",
+      "title": "Cara mencari formula molekul dan jisim molar kafein di PubChem",
       "tags": [
-        "maklumat kafein",
         "carian PubChem",
-        "formula molekul",
+        "formula molekul kafein",
         "jisim molar",
-        "ulang kaji kimia"
+        "CID 2519",
+        "pangkalan data kimia",
+        "nota kimia"
       ],
       "cues": [
         "Cari kafein di PubChem. Minta WebBrain ringkaskan maklumat sebatian itu.",
@@ -82,13 +87,14 @@
       ]
     },
     "738": {
-      "title": "Bagaimana blok mainan bercantum? Teliti paten tahun 1961",
+      "title": "Cara membaca tuntutan paten blok mainan tahun 1961",
       "tags": [
         "cara membaca paten",
         "tuntutan paten",
         "blok mainan",
         "reka bentuk produk",
-        "Google Patents"
+        "Google Patents",
+        "US3005282A"
       ],
       "cues": [
         "Bagaimana dua blok mainan ini bercantum? Buka paten tahun 1961.",
@@ -98,13 +104,14 @@
       ]
     },
     "739": {
-      "title": "Jawatan sama di dua bandar, adakah julat gaji Vercel berbeza?",
+      "title": "Julat gaji dalam iklan kerja Vercel ini terpakai di New York juga?",
       "tags": [
-        "iklan kerja Vercel",
         "julat gaji",
+        "iklan kerja Vercel",
         "kerja hibrid",
-        "gaji di San Francisco",
-        "kerjaya di New York"
+        "gaji asas di San Francisco",
+        "kerjaya di New York",
+        "Greenhouse"
       ],
       "cues": [
         "Jawatan yang sama di dua bandar. Adakah gajinya sama?",
@@ -114,13 +121,13 @@
       ]
     },
     "740": {
-      "title": "Berapakah caj perkhidmatan tahunan pangsapuri ini di Rightmove?",
+      "title": "Cara menyemak caj perkhidmatan tahunan pangsapuri di Rightmove",
       "tags": [
-        "caj perkhidmatan",
+        "caj perkhidmatan pangsapuri",
         "iklan Rightmove",
-        "membeli pangsapuri",
+        "membeli rumah di UK",
         "kos tahunan",
-        "hartanah UK"
+        "service charge"
       ],
       "cues": [
         "Selain harga belian, berapakah kos tahunan untuk pangsapuri ini?",
@@ -130,13 +137,14 @@
       ]
     },
     "741": {
-      "title": "Bilakah kali terakhir gelang Neptun kelihatan sejelas ini?",
+      "title": "Semak berita tentang gelang Neptun dengan kenyataan asal NASA",
       "tags": [
+        "semakan fakta",
         "gelang Neptun",
         "berita astronomi",
         "kenyataan NASA",
-        "semakan fakta",
-        "teleskop James Webb"
+        "teleskop James Webb",
+        "sumber berita asal"
       ],
       "cues": [
         "Bilakah kali terakhir kita melihat gelang Neptun sejelas ini?",
@@ -146,13 +154,14 @@
       ]
     },
     "742": {
-      "title": "Bolehkah tempahan bilik di Booking.com dibatalkan secara percuma?",
+      "title": "Booking.com ada pembatalan percuma? Semak tarikh akhir dan caj",
       "tags": [
         "pembatalan percuma",
-        "tempahan bilik hotel",
+        "tempahan hotel Booking.com",
         "caj pembatalan",
         "polisi hotel",
-        "Booking.com"
+        "tarikh akhir pembatalan",
+        "Six Senses London"
       ],
       "cues": [
         "Bolehkah tempahan bilik hotel ini dibatalkan tanpa sebarang caj?",

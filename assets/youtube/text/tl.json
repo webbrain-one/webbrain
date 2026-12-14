@@ -2,10 +2,11 @@
   "disclosure": "Gawa ng AI ang boses sa demo na ito at pinaikli ang ilang eksenang may paghihintay.",
   "videos": {
     "733": {
-      "title": "Paano matutunton ang pinagmulan ng Requests sa PyPI?",
+      "title": "Paano hanapin ang GitHub commit ng Python package na Requests sa PyPI",
       "tags": [
         "Python package",
-        "Requests sa PyPI",
+        "Requests 2.34.2",
+        "release sa PyPI",
         "GitHub commit",
         "pagsuri ng source code",
         "commit hash"
@@ -18,13 +19,14 @@
       ]
     },
     "734": {
-      "title": "Gawing flashcards ang artikulo sa Wikipedia tungkol sa photosynthesis",
+      "title": "Paano gumawa ng flashcards sa photosynthesis mula sa Wikipedia",
       "tags": [
         "paggawa ng flashcards",
         "pag-aaral ng biology",
         "photosynthesis",
-        "Wikipedia sa Filipino",
-        "active recall"
+        "artikulo sa Wikipedia",
+        "active recall",
+        "pagsusulit sa sarili"
       ],
       "cues": [
         "Naaalala mo ang photosynthesis? Gumawa ng flashcards mula sa Wikipedia.",
@@ -34,13 +36,14 @@
       ]
     },
     "735": {
-      "title": "Paano suriin ang desisyon sa Brown v. Board of Education?",
+      "title": "Brown v. Board of Education at ang batayan ng desisyon ng korte",
       "tags": [
         "pagbasa ng kaso",
         "Brown v. Board of Education",
         "Korte Suprema ng US",
-        "paghihiwalay sa paaralan",
-        "case digest"
+        "segregasyon sa paaralan",
+        "case digest",
+        "Justia"
       ],
       "cues": [
         "Bakit ganoon ang hatol sa Brown laban sa Board of Education?",
@@ -50,13 +53,13 @@
       ]
     },
     "736": {
-      "title": "Magkano ang net sales ng Apple noong 2024? Basahin ang 10-K",
+      "title": "Paano hanapin ang net sales ng Apple sa 10-K para sa 2024",
       "tags": [
-        "ulat ng Apple",
         "net sales ng Apple",
         "pagbasa ng 10-K",
         "SEC EDGAR",
-        "taong piskal 2024"
+        "taong piskal 2024",
+        "taunang ulat ng kumpanya"
       ],
       "cues": [
         "Magkano ang net sales ng Apple noong taong piskal 2024?",
@@ -66,13 +69,14 @@
       ]
     },
     "737": {
-      "title": "Paano tiyakin ang pormula ng caffeine sa PubChem?",
+      "title": "Paano hanapin ang formula at molecular weight ng caffeine sa PubChem",
       "tags": [
-        "caffeine sa PubChem",
-        "pormulang molekular",
+        "paggamit ng PubChem",
+        "caffeine formula",
         "molecular weight",
         "pag-aaral ng kimika",
-        "PubChem CID"
+        "CID 2519",
+        "pormulang molekular"
       ],
       "cues": [
         "Hanapin ang caffeine sa PubChem. Ipabuod sa WebBrain ang datos.",
@@ -82,13 +86,14 @@
       ]
     },
     "738": {
-      "title": "Paano nagkakapit ang mga laruang bloke? Basahin ang patent noong 1961",
+      "title": "Paano basahin ang patent claims ng laruang bloke mula 1961",
       "tags": [
         "pagbasa ng patent",
         "Google Patents",
         "laruang bloke",
         "disenyo ng laruan",
-        "patent claims"
+        "patent claims",
+        "US3005282A"
       ],
       "cues": [
         "Paano nagkakapit ang mga bloke? Buksan ang patent noong 1961.",
@@ -98,11 +103,12 @@
       ]
     },
     "739": {
-      "title": "Iisa ba ang suweldo sa San Francisco at New York para sa trabahong ito?",
+      "title": "Sakop ba ng salary range sa job posting ng Vercel ang New York?",
       "tags": [
+        "salary range",
         "pagbasa ng job posting",
         "suweldo sa San Francisco",
-        "sahod sa New York",
+        "trabaho sa New York",
         "hybrid na trabaho",
         "Vercel"
       ],
@@ -114,12 +120,12 @@
       ]
     },
     "740": {
-      "title": "Magkano ang taunang service charge ng apartment na ito sa Rightmove?",
+      "title": "Paano tingnan ang taunang service charge ng apartment sa Rightmove",
       "tags": [
-        "pagbili ng apartment",
+        "service charge sa apartment",
         "Rightmove UK",
+        "pagbili ng apartment",
         "taunang bayarin",
-        "service charge",
         "gastos sa pabahay"
       ],
       "cues": [
@@ -130,13 +136,14 @@
       ]
     },
     "741": {
-      "title": "Mga singsing ng Neptune, kailan huling nakita nang ganito kalinaw?",
+      "title": "Suriin ang balita sa mga singsing ng Neptune gamit ang ulat ng NASA",
       "tags": [
+        "pagsuri ng balita",
         "mga singsing ng Neptune",
         "balita sa agham",
         "pahayag ng NASA",
-        "pagsuri ng balita",
-        "James Webb"
+        "James Webb",
+        "orihinal na sanggunian"
       ],
       "cues": [
         "Kailan huling nakita nang ganito kalinaw ang mga singsing ng Neptune?",
@@ -146,13 +153,14 @@
       ]
     },
     "742": {
-      "title": "Libre ba ang pagkansela ng kuwarto sa Booking.com?",
+      "title": "May libreng cancellation ba sa Booking.com? Tingnan ang deadline at bayad",
       "tags": [
-        "pagkansela sa hotel",
-        "libreng kanselasyon",
+        "pagkansela ng hotel",
+        "libreng cancellation",
         "Booking.com",
         "bayad sa pagkansela",
-        "pagpapareserba ng kuwarto"
+        "deadline ng cancellation",
+        "Six Senses London"
       ],
       "cues": [
         "Puwede bang kanselahin nang libre ang reserbasyon sa kuwartong ito?",

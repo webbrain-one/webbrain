@@ -2,8 +2,8 @@
   "disclosure": "Nesta demonstração, usamos uma voz gerada por IA e encurtamos alguns tempos de espera.",
   "videos": {
     "733": {
-      "title": "Qual commit do GitHub gerou a versão 2.34.2 do Requests no PyPI?",
-      "tags": ["pacotes Python", "origem do pacote", "PyPI", "Requests 2.34.2", "commit do GitHub"],
+      "title": "Como rastrear um pacote Python do PyPI até o commit no GitHub",
+      "tags": ["Pacotes Python", "origem do pacote", "PyPI", "Requests 2.34.2", "commit do GitHub", "PyPI Trusted Publishing"],
       "cues": [
         "Qual código entrou no Requests? Peça ao WebBrain um resumo do pacote.",
         "Confira o domínio do PyPI e autorize o acesso uma vez.",
@@ -12,8 +12,8 @@
       ]
     },
     "734": {
-      "title": "Transforme um artigo da Wikipédia em flashcards sobre fotossíntese",
-      "tags": ["flashcards", "Wikipédia", "revisão de biologia", "fotossíntese", "recordação ativa", "cartões de estudo"],
+      "title": "Como criar flashcards de fotossíntese com um artigo da Wikipédia",
+      "tags": ["Criar flashcards", "Wikipédia", "revisão de biologia", "fotossíntese", "recordação ativa", "cartões de estudo"],
       "cues": [
         "Lembra da fotossíntese? O WebBrain transforma o artigo da Wikipédia em cartões.",
         "Cubra as respostas e leia só as perguntas.",
@@ -22,8 +22,8 @@
       ]
     },
     "735": {
-      "title": "Como conferir uma citação no caso Brown versus Conselho de Educação",
-      "tags": ["Brown v. Board of Education", "Suprema Corte dos EUA", "resumo de decisão judicial", "segregação escolar", "pesquisa jurídica"],
+      "title": "Brown v. Board of Education – Como conferir uma citação na decisão",
+      "tags": ["Brown v. Board of Education", "Suprema Corte dos EUA", "resumo de decisão judicial", "segregação escolar", "pesquisa jurídica", "Justia"],
       "cues": [
         "O que levou a Suprema Corte a decidir o caso Brown assim?",
         "Use o WebBrain para identificar as partes e a decisão.",
@@ -32,8 +32,8 @@
       ]
     },
     "736": {
-      "title": "Onde encontrar as vendas líquidas da Apple no relatório 10-K de 2024",
-      "tags": ["relatório anual da Apple", "vendas líquidas", "ano fiscal de 2024", "SEC EDGAR", "formulário 10-K"],
+      "title": "Como achar as vendas líquidas da Apple no relatório 10-K de 2024",
+      "tags": ["Relatório anual da Apple", "vendas líquidas", "ano fiscal de 2024", "SEC EDGAR", "formulário 10-K", "análise de demonstrações financeiras"],
       "cues": [
         "Quanto a Apple faturou em vendas líquidas no ano fiscal de 2024?",
         "Resuma o relatório anual com o WebBrain e confirme o ano.",
@@ -42,8 +42,8 @@
       ]
     },
     "737": {
-      "title": "Confira a fórmula e a massa molecular da cafeína no PubChem",
-      "tags": ["como usar o PubChem", "fórmula da cafeína", "massa molecular", "identificador do composto", "estudo de química"],
+      "title": "Como consultar a fórmula e a massa molecular da cafeína no PubChem",
+      "tags": ["Como usar o PubChem", "fórmula da cafeína", "massa molecular", "CID 2519", "estudo de química", "C8H10N4O2"],
       "cues": [
         "Busque cafeína no PubChem e peça um resumo ao WebBrain.",
         "Autorize uma única consulta e compare os números de registro.",
@@ -52,8 +52,8 @@
       ]
     },
     "738": {
-      "title": "Como os blocos de montar se encaixam? Veja a patente de 1961",
-      "tags": ["reivindicações de patente", "blocos de montar", "Google Patents", "desenho industrial", "desenhos de patente"],
+      "title": "Como ler uma reivindicação de patente com blocos de montar",
+      "tags": ["Reivindicações de patente", "blocos de montar", "Google Patents", "desenho industrial", "desenhos de patente", "US3005282A"],
       "cues": [
         "Como esses blocos se encaixam? Abra a patente de 1961.",
         "O WebBrain resume apenas parte da página.",
@@ -62,8 +62,8 @@
       ]
     },
     "739": {
-      "title": "Uma vaga, duas cidades. A faixa salarial vale para as duas?",
-      "tags": ["faixa salarial", "trabalho híbrido", "vagas na Vercel", "descrição de vaga", "transparência salarial"],
+      "title": "A faixa salarial da vaga na Vercel vale para Nova York também?",
+      "tags": ["Faixa salarial", "trabalho híbrido", "vagas na Vercel", "descrição de vaga", "transparência salarial", "São Francisco e Nova York"],
       "cues": [
         "Uma vaga em duas cidades. O salário é igual?",
         "Peça ao WebBrain os requisitos dessa vaga híbrida.",
@@ -73,7 +73,7 @@
     },
     "740": {
       "title": "Como achar a taxa anual de condomínio em um anúncio da Rightmove",
-      "tags": ["Rightmove", "taxa de condomínio", "comprar apartamento na Inglaterra", "anúncio de imóvel", "despesas anuais"],
+      "tags": ["Rightmove", "taxa de condomínio", "comprar apartamento na Inglaterra", "anúncio de imóvel", "despesas anuais", "service charge"],
       "cues": [
         "Além do preço do apartamento, quanto custa o condomínio por ano?",
         "Confira o anúncio da Rightmove com o WebBrain.",
@@ -82,8 +82,8 @@
       ]
     },
     "741": {
-      "title": "Os anéis de Netuno na imprensa. O que a NASA disse?",
-      "tags": ["checagem de fatos", "anéis de Netuno", "telescópio James Webb", "comunicado da NASA", "fonte primária"],
+      "title": "Como checar uma notícia sobre os anéis de Netuno no site da NASA",
+      "tags": ["Checagem de fatos", "anéis de Netuno", "telescópio James Webb", "comunicado da NASA", "fonte primária", "The Guardian"],
       "cues": [
         "Há quanto tempo não víamos os anéis de Netuno tão nítidos?",
         "Peça ao WebBrain para rastrear a origem da notícia.",
@@ -92,8 +92,8 @@
       ]
     },
     "742": {
-      "title": "Cancelamento grátis no Booking.com? Confira a tarifa do quarto",
-      "tags": ["cancelamento grátis", "Booking.com", "reserva de hotel", "prazo de cancelamento", "tarifa de hospedagem"],
+      "title": "Como saber se a tarifa no Booking.com inclui cancelamento grátis",
+      "tags": ["Cancelamento grátis", "Booking.com", "reserva de hotel", "prazo de cancelamento", "tarifa de hospedagem", "Six Senses London"],
       "cues": [
         "Dá para cancelar a reserva deste quarto sem pagar?",
         "O WebBrain confere o anúncio. Ainda faltam as datas e a tarifa.",

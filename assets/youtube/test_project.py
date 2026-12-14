@@ -5,6 +5,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import project as pj
+import render
+import youtube
 from voice import LANGS, cue_path
 
 
@@ -51,6 +53,32 @@ class LocalizedCases(unittest.TestCase):
             self.assertIn(pj.text_for(lang)['disclosure'],s['description'])
             self.assertEqual(s['defaultAudioLanguage'],pj.CATALOG['languages'][lang])
             self.assertLessEqual(len(s['title']),100)
+
+    def test_publication_order(self):
+        rows = pj.manifest()
+        ordered = youtube.rotation(rows+list(pj.portraits(rows)))
+        self.assertEqual(len(ordered),322)
+        self.assertEqual(len({row['key'].split('/')[1] for row in ordered[:10]}),10)
+        for i in range(0,322,23):
+            self.assertEqual({row['key'].split('/')[0] for row in ordered[i:i+23]},set(LANGS))
+
+    def test_search_snippets(self):
+        for row in pj.manifest():
+            info = row['snippet']
+            self.assertFalse(info['description'].startswith('https:'))
+            self.assertEqual(info['defaultLanguage'],info['defaultAudioLanguage'])
+            self.assertIn('WebBrain',info['tags'])
+            self.assertEqual(len(info['tags']),len(set(info['tags'])))
+            self.assertLessEqual(len(info['title'])+8,100)
+
+    def test_narration_timing(self):
+        beats=[0,5,12,20,30]
+        starts=render.speech_schedule([5.4,4,6,8],beats)
+        self.assertGreaterEqual(starts[1][0],starts[0][0]+5.4/starts[0][1]+.2)
+        self.assertTrue(all(1<=rate<=1.24 for t,rate in starts))
+        for durations in ([1,2,3,20], [0,2,3,4], [1,2,3]):
+            with self.assertRaises(ValueError):
+                render.speech_schedule(durations,beats)
 
     def test_audio_cache(self):
         self.assertNotEqual(cue_path('de',734,0,'a'),cue_path('de',734,0,'b'))

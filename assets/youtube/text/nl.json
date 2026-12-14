@@ -2,8 +2,8 @@
   "disclosure": "Deze demo gebruikt een door AI gegenereerde stem. We hebben sommige wachttijden ingekort.",
   "videos": {
     "733": {
-      "title": "Welke code op GitHub hoort bij deze versie van Requests op PyPI?",
-      "tags": ["Python-pakketten", "PyPI", "Requests", "broncode controleren", "GitHub-commit"],
+      "title": "Zo vind je de GitHub-commit van een Python-pakket op PyPI",
+      "tags": ["Python-pakketten", "PyPI", "Requests 2.34.2", "broncode controleren", "GitHub-commit", "PyPI Trusted Publishing"],
       "cues": [
         "Welke code zit in deze versie van Requests? Vraag WebBrain om een samenvatting.",
         "Controleer de domeinnaam voordat je eenmalig toegang geeft.",
@@ -12,8 +12,8 @@
       ]
     },
     "734": {
-      "title": "Maak flitskaarten van Wikipedia en test je kennis van fotosynthese",
-      "tags": ["flitskaarten maken", "Wikipedia", "fotosynthese", "biologie leren", "actief oefenen"],
+      "title": "Flitskaarten maken van een Wikipedia-artikel over fotosynthese",
+      "tags": ["Flitskaarten maken", "Wikipedia", "fotosynthese", "biologie leren", "actief ophalen", "flashcards"],
       "cues": [
         "Kun je fotosynthese uitleggen? Laat WebBrain flitskaarten maken van het Wikipedia-artikel.",
         "Dek de antwoorden af en lees alleen de vragen links.",
@@ -22,8 +22,8 @@
       ]
     },
     "735": {
-      "title": "De motivering van de uitspraak in Brown v. Board of Education vinden",
-      "tags": ["jurisprudentie zoeken", "rechterlijke uitspraak", "Brown v. Board of Education", "Justia", "juridisch onderzoek"],
+      "title": "Brown v. Board of Education – Zo vind je de motivering van de uitspraak",
+      "tags": ["Jurisprudentie zoeken", "rechterlijke uitspraak", "Brown v. Board of Education", "Justia", "juridisch onderzoek", "rassenscheiding op school"],
       "cues": [
         "Waarom oordeelde het hof zo? Open de uitspraak in de zaak Brown.",
         "Zoek met WebBrain de procespartijen en de uitspraak op.",
@@ -32,8 +32,8 @@
       ]
     },
     "736": {
-      "title": "Zo controleer je de netto-omzet van Apple in het jaarverslag van 2024",
-      "tags": ["jaarverslag Apple", "netto-omzet", "10-K lezen", "SEC EDGAR", "jaarcijfers controleren"],
+      "title": "Zo vind je Apples netto-omzet in het 10-K-jaarverslag van 2024",
+      "tags": ["Jaarverslag Apple", "netto-omzet", "10-K lezen", "SEC EDGAR", "jaarcijfers controleren", "boekjaar 2024"],
       "cues": [
         "Hoeveel netto-omzet boekte Apple in het boekjaar 2024?",
         "Laat WebBrain het jaarverslag samenvatten en controleer het boekjaar.",
@@ -42,8 +42,8 @@
       ]
     },
     "737": {
-      "title": "De molecuulformule en molecuulmassa van cafeïne controleren in PubChem",
-      "tags": ["PubChem", "cafeïne", "molecuulformule", "molecuulmassa", "scheikunde leren"],
+      "title": "Cafeïne op PubChem – Zo vind je de molecuulformule en molecuulmassa",
+      "tags": ["PubChem", "molecuulformule van cafeïne", "molecuulmassa", "CID 2519", "scheikunde leren", "C8H10N4O2"],
       "cues": [
         "Zoek cafeïne op in PubChem. Vraag WebBrain om een samenvatting.",
         "Geef eenmalig toegang en vergelijk het nummer met dat op de pagina.",
@@ -52,8 +52,8 @@
       ]
     },
     "738": {
-      "title": "Hoe klikken bouwsteentjes vast? Lees de eerste conclusie van het octrooi",
-      "tags": ["octrooi lezen", "octrooiconclusies", "Google Patents", "technische tekeningen", "bouwsteentjes"],
+      "title": "Een octrooi lezen – Hoe klikken de bouwsteentjes uit 1961 vast?",
+      "tags": ["Octrooi lezen", "octrooiconclusies", "Google Patents", "technische tekeningen", "bouwsteentjes", "US3005282A"],
       "cues": [
         "Hoe blijven deze bouwsteentjes vastzitten? Open het octrooi uit 1961.",
         "WebBrain vat hier een deel van de pagina samen.",
@@ -62,8 +62,8 @@
       ]
     },
     "739": {
-      "title": "Eén vacature in twee steden. Waar geldt het genoemde salaris?",
-      "tags": ["vacature analyseren", "salarisschaal", "hybride werken", "Vercel", "Greenhouse"],
+      "title": "Geldt het salaris in deze vacature van Vercel ook voor New York?",
+      "tags": ["Vacature analyseren", "salarisindicatie", "hybride werken", "Vercel", "Greenhouse", "San Francisco en New York"],
       "cues": [
         "Eén baan, twee steden. Verdien je in beide steden evenveel?",
         "Laat WebBrain de arbeidsvoorwaarden voor deze hybride functie opzoeken.",
@@ -72,8 +72,8 @@
       ]
     },
     "740": {
-      "title": "Zo vind je de jaarlijkse servicekosten van een appartement op Rightmove",
-      "tags": ["Rightmove", "servicekosten", "appartement kopen", "woning in Engeland", "jaarlijkse woonlasten"],
+      "title": "Zo vind je de jaarlijkse servicekosten van een woning op Rightmove",
+      "tags": ["Rightmove", "servicekosten", "appartement kopen", "woning in Engeland", "jaarlijkse woonlasten", "service charge"],
       "cues": [
         "De vraagprijs kennen we. Wat betaal je jaarlijks aan servicekosten?",
         "Bekijk met WebBrain de kosten in de advertentie op Rightmove.",
@@ -82,8 +82,8 @@
       ]
     },
     "741": {
-      "title": "Zo controleer je een nieuwsbericht over de ringen van Neptunus bij NASA",
-      "tags": ["feiten controleren", "nieuwsbron achterhalen", "ringen van Neptunus", "James Webb", "NASA"],
+      "title": "Zo check je een bericht over de ringen van Neptunus bij NASA",
+      "tags": ["Feiten controleren", "nieuwsbron achterhalen", "ringen van Neptunus", "James Webb", "NASA-persbericht", "The Guardian"],
       "cues": [
         "Wanneer zagen we de ringen van Neptunus voor het laatst zo scherp?",
         "Vraag WebBrain om de oorspronkelijke bron van dit nieuwsbericht.",
@@ -92,8 +92,8 @@
       ]
     },
     "742": {
-      "title": "Kun je gratis annuleren? Zo controleer je de voorwaarden op Booking.com",
-      "tags": ["gratis annuleren", "hotel boeken", "Booking.com", "annuleringskosten", "boekingsvoorwaarden"],
+      "title": "Booking.com – Zo controleer je of je gratis kunt annuleren",
+      "tags": ["Gratis annuleren", "hotel boeken", "Booking.com", "annuleringskosten", "boekingsvoorwaarden", "Six Senses London"],
       "cues": [
         "Kun je deze hotelkamer na het boeken gratis annuleren?",
         "WebBrain bekijkt de hotelpagina. De reisdata en het tarief ontbreken nog.",
