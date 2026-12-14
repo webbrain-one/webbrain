@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **jobs/recruiting** vertical: on job postings (Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor job pages) the panel offers **Summarize this job & match to me** (against your saved profile), **Extract salary, requirements & benefits**, and **Draft a tailored application** (text only, never auto-submits); on a board's job list or a search page it offers **Rank these listings for me**; and on company/review pages (LinkedIn company, Glassdoor reviews) it offers **Research this company**. All read-only Ask actions that never apply, submit, follow or message. LinkedIn `/in/` profiles keep the existing **Research this person** action. Issue #335. Chrome and Firefox.
+
 ## [50.10.1] - 2026-12-14
 
 ### Added
