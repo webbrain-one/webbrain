@@ -1,16 +1,17 @@
 // Serialized into the extension's isolated world. This is stricter than the
 // optional model screenshot redactor. An unsupported surface loses the sample.
-export function scanVisualViewport() {
+export function scanVisualViewport(dom = null) {
   const view = window.visualViewport;
   if (!view || view.scale !== 1 || view.offsetLeft || view.offsetTop
       || document.visibilityState !== 'visible' || document.readyState !== 'complete'
-      || document.querySelector('iframe,frame,embed,object,[contenteditable],textarea,'
+      || document.querySelector('iframe,frame,embed,object,[contenteditable],'
         + 'input[type=password],input[type=file],input[type=email],input[type=tel],'
         + '[autocomplete*="password" i],[autocomplete*="cc-" i],[autocomplete*="one-time-code" i]')) return null;
   // A plain div can hide a whole sign-in form in a closed shadow tree.
   // The isolated extension context must be able to detect closed roots.
-  const dom = globalThis.browser?.dom || globalThis.chrome?.dom;
-  if (!dom?.openOrClosedShadowRoot && !('openOrClosedShadowRoot' in Element.prototype)) return null;
+  if (!dom && document.querySelector('textarea')) return null;
+  const shadow = globalThis.browser?.dom || globalThis.chrome?.dom;
+  if (!shadow?.openOrClosedShadowRoot && !('openOrClosedShadowRoot' in Element.prototype)) return null;
   const width = view.width, height = view.height;
   const elements = document.querySelectorAll('*');
   if (elements.length > 4000 || document.getAnimations().some(a => a.playState === 'running' && a.effect?.target?.getClientRects().length)) return null;
@@ -27,13 +28,32 @@ export function scanVisualViewport() {
     if (box) masks.push(box);
     if (masks.length > 1500) throw new Error('Mask limit');
   };
+  // A DOM sample refers to one live element. Resolve the model's target in
+  // the same isolated world as the accessibility tree, never in page code.
+  let target, selected;
+  if (dom && !dom.navigation) {
+    if (dom.ref) target = window.__wb_ax_lookup?.(dom.ref);
+    else if (dom.focused) target = document.activeElement;
+    else if (dom.selector) {
+      const matches = document.querySelectorAll(dom.selector);
+      if (matches.length === 1) target = matches[0];
+    }
+    if (!target?.isConnected || target.ownerDocument !== document) return null;
+  }
   const range = document.createRange();
   for (const el of elements) {
     // Chrome's dom API accepts only HTMLElements. Even a hidden Stop
     // button contains SVG children. Keep inspecting their paint bounds below.
     if (el.shadowRoot || el.openOrClosedShadowRoot || el.localName.includes('-')
-        || (el instanceof HTMLElement && dom?.openOrClosedShadowRoot?.(el))) return null;
-    if (el.matches('input') && !['hidden', 'radio', 'checkbox', 'button', 'submit', 'reset'].includes(el.type)
+        || (el instanceof HTMLElement && shadow?.openOrClosedShadowRoot?.(el))) return null;
+    const field = dom && el.matches('textarea,select,input:not([type]),input[type=text],input[type=search]');
+    if (field) {
+      // Reject sensitive controls even if the current step targets a different element.
+      const hints = [el.id, el.name, el.placeholder, el.getAttribute('aria-label'),
+        ...Array.from(el.labels || [], label => label.textContent)].join(' ');
+      if (sensitive.test(hints) || /email|e-mail|phone|passphrase|passwd|pin\b|card|token|api.?key|address|birth|ssn|parola|şifre|telefon/i.test(hints)
+          || !['', 'on', 'off'].includes(el.autocomplete) || el.hasAttribute('list')) return null;
+    } else if (el.matches('input') && !['hidden', 'radio', 'checkbox', 'button', 'submit', 'reset'].includes(el.type)
         && (el.value || el.type !== 'search')) return null;
     const rect = el.getBoundingClientRect();
     const box = clip(rect);
@@ -51,7 +71,7 @@ export function scanVisualViewport() {
       if (!['none', 'normal', '""'].includes(pseudo.content) || pseudo.backgroundImage !== 'none') return null;
     }
     if (style.backgroundImage !== 'none' || style.listStyleImage !== 'none' || style.borderImageSource !== 'none'
-        || el.matches('img,svg,picture,select,input:not([type=checkbox]):not([type=radio])')) {
+        || el.matches('img,svg,picture,select,textarea,input:not([type=checkbox]):not([type=radio])')) {
       for (const r of el.getClientRects()) mask(r);
     }
     for (const node of el.childNodes) {
@@ -60,22 +80,30 @@ export function scanVisualViewport() {
       for (const r of range.getClientRects()) mask(r);
     }
     if (!box || el.matches(':disabled,[aria-disabled=true]')) continue;
-    const role = el.getAttribute('role') || (el.matches('a[href]') ? 'link'
+    const role = field ? (el.matches('select') ? 'combobox' : 'textbox') : el.getAttribute('role') || (el.matches('a[href]') ? 'link'
       : el.matches('button') ? 'button' : el.matches('input[type=checkbox],input[type=radio]') ? el.type : '');
-    if (!['link', 'button', 'tab', 'checkbox', 'radio', 'switch', 'option', 'menuitem'].includes(role)) continue;
-    const name = (el.getAttribute('aria-label') || el.innerText || '').replace(/\s+/g, ' ').trim();
+    if (!field && !['link', 'button', 'tab', 'checkbox', 'radio', 'switch', 'option', 'menuitem'].includes(role)) continue;
+    const name = field ? '' : (el.getAttribute('aria-label') || el.innerText || '').replace(/\s+/g, ' ').trim();
     if (sensitive.test(name + ' ' + el.id)) return null;
-    if (!name || name.length > 80 || box.w < 6 || box.h < 6 || el.matches('button[type=submit],button:not([type])') && el.form) continue;
+    if ((!dom && !name) || name.length > 80 || box.w < 6 || box.h < 6 || el.matches('button[type=submit],button:not([type])') && el.form) continue;
     const hit = document.elementFromPoint(box.x + box.w / 2, box.y + box.h / 2);
     if (!hit || !el.contains(hit)) continue;
     const state = el.matches('input') ? String(el.checked)
       : el.getAttribute('aria-checked') ?? el.getAttribute('aria-selected') ?? el.getAttribute('aria-expanded');
     // Name and state are local identity checks only. Never serialize this
     // structure into the model request, a trace, storage or an upload.
-    controls.push({ ...box, role, name, state });
+    if (el === target) {
+      const ref = dom.ref || window.__wb_ax_ref?.(el);
+      if (!ref || window.__wb_ax_lookup?.(ref) !== el || el.readOnly || el.multiple) return null;
+      selected = { ref, index: controls.length,
+        state: field ? (el.matches('select') ? el.selectedIndex : Boolean(el.value)) : state,
+        href: el.matches('a[href]') ? el.href : undefined };
+    }
+    controls.push(dom ? { ...box, role } : { ...box, role, name, state });
     if (controls.length > 100) return null;
   }
-  if (!masks.length) return null;
+  if (!masks.length || (target && !selected)) return null;
   return { width, height, left: view.pageLeft, top: view.pageTop, url: location.href,
-    documentStart: performance.timeOrigin, masks, controls };
+    documentStart: performance.timeOrigin, masks, controls,
+    ...(dom ? { selected, dpr: window.devicePixelRatio, innerWidth, innerHeight } : {}) };
 }
