@@ -195,6 +195,45 @@ function legalContext(url = '') {
   return { kind: 'legal' };
 }
 
+// Finance: SEC EDGAR filings and market/quote sites. EDGAR's data.sec.gov JSON
+// needs a User-Agent header with a contact, which the prompts supply.
+const SEC_HOST_RE = /(^|\.)sec\.gov$/i;
+const EDGAR_FILING_RE = /\/Archives\/edgar\/data\/(\d{1,10})\//i;
+const FINANCE_QUOTE_HOST_RE = /(^|\.)(finance\.yahoo\.com|marketwatch\.com|investing\.com|nasdaq\.com|stockanalysis\.com|macrotrends\.net)$/i;
+const FINANCE_NEWS_HOST_RE = /(^|\.)(wsj\.com|bloomberg\.com|reuters\.com|ft\.com)$/i;
+// A quote route must name a specific instrument (…/quote/AAPL, …/stocks/aapl,
+// …/equities/<company>), not a market/news landing page.
+const QUOTE_PATH_RE = /\/(?:quotes?|stocks|equities|etfs|funds|companies)\/[A-Za-z0-9.$_-]{1,48}(?:[\/:?#]|$)/i;
+
+function financeContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  // An SEC filing PDF opens in WebBrain's viewer page (pdf-handler.html?url=…);
+  // classify the underlying sec.gov URL, not the extension page.
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) {
+    try {
+      parsed = new URL(inner);
+    } catch { /* keep the outer URL */ }
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  const full = parsed.href;
+  if (SEC_HOST_RE.test(host)) {
+    const m = EDGAR_FILING_RE.exec(full);
+    if (m) return { kind: 'filing', cik: m[1].padStart(10, '0') };
+    if (/\/(?:cgi-bin\/(?:browse-edgar|viewaction)|edgar\/(?:search|companyinfo|browse)|Archives\/)/i.test(path)) return { kind: 'filing' };
+    return null;
+  }
+  if ((FINANCE_QUOTE_HOST_RE.test(host) || FINANCE_NEWS_HOST_RE.test(host)) && QUOTE_PATH_RE.test(path)) return { kind: 'quote' };
+  if (host === 'google.com' && /^\/finance\/quote\/[A-Za-z0-9.$_:-]{1,20}(?:[\/?#]|$)/i.test(path)) return { kind: 'quote' };
+  return null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -952,6 +991,45 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'package-usage',
       label: 'Find usage examples',
       prompt: `Collect real usage examples for this package. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the README examples, and call fetch_url on ${pkg.api} to find the repository or homepage; then research_url that project's docs or examples page if it has one. Report copy-pasteable import and call snippets for the common tasks, note the version each example targets, and flag anything that looks deprecated. Do not install it or open a terminal.${goNote}`,
+      mode: 'ask',
+    });
+  }
+
+  const finance = financeContext(pageInfo.url || '');
+  if (finance && finance.kind === 'filing') {
+    addUnique(actions, {
+      id: 'summarize-filing',
+      label: 'Summarize this filing',
+      prompt: 'Summarize this SEC filing. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true); a filing PDF redirects to read_pdf. Identify the filer, the form type and period, and summarize the material business and financial developments, the key figures, and any risk factors or material legal proceedings. Quote figures with their section references. This is a summary, not investment advice. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-filing', 'read_page', { includeChrome: false }, 'Read the filing before summarizing it.', ['Call read_page with includeChrome:false; a filing PDF redirects to read_pdf.', 'Continue with continuationArgs while hasMore is true.', 'Summarize the filer, form, period, developments, figures, and risks.']),
+    });
+    addUnique(actions, {
+      id: 'extract-financials',
+      label: 'Key financials & risk factors',
+      prompt: 'Pull the key financials and risk factors from this filing. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List revenue, net income, cash and debt, segment results, and guidance as stated, then summarize the principal risk factors in plain terms. Note the period and units for every figure. This is not investment advice. Do not modify anything.',
+      mode: 'ask',
+    });
+    if (finance.cik) {
+      addUnique(actions, {
+        id: 'compare-filings',
+        label: 'Compare with prior filing',
+        prompt: `Compare this filing with the prior comparable period. This is a read-only Ask run: you cannot navigate or click. Call fetch_url with header {"User-Agent":"WebBrain research contact@example.com"} on https://data.sec.gov/submissions/CIK${finance.cik}.json to find the accession of the same form type for the prior period and build its document URL (https://www.sec.gov/Archives/edgar/data/${finance.cik}/<accession-without-dashes>/). Read the prior document with fetch_url for HTML or read_pdf for a PDF, and use read_page for the current filing. Report the year-over-year changes in the key figures and any new or dropped risk factors. This is not investment advice. Do not modify anything.`,
+        mode: 'ask',
+      });
+    }
+  }
+  if (finance && finance.kind === 'quote') {
+    addUnique(actions, {
+      id: 'summarize-company-financials',
+      label: "Summarize this company's financials",
+      prompt: 'Summarize this company for an investor. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the quote and headline fundamentals, and call fetch_url with header {"User-Agent":"WebBrain research contact@example.com"} on https://www.sec.gov/files/company_tickers.json to map the ticker to a CIK, then https://data.sec.gov/submissions/CIK<cik>.json for the latest filings. Report the business, recent revenue and profit trend, valuation figures shown, and the most recent material filings. This is a summary, not investment advice. Do not trade or modify anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'whats-moving-it',
+      label: 'Recent filings & what is moving it',
+      prompt: 'Explain what is driving this stock right now. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the price move and any news shown, and research_url a recent-news and latest-SEC-filings search for the company. Summarize the catalysts (earnings, guidance, filings, news) with dates and links, and say what you could not confirm. This is not investment advice. Do not trade or modify anything.',
       mode: 'ask',
     });
   }

@@ -26482,6 +26482,47 @@ test('legal pages get case, docket, statute, and bill actions', () => {
   assert.deepEqual(buildRecommendedActionsFx({ url: casePages[0], title: 'case' }), buildRecommendedActionsCh({ url: casePages[0], title: 'case' }));
 });
 
+test('finance pages get filing, financials, and market actions', () => {
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    // An EDGAR filing with a CIK gets the compare action too.
+    const filing = build({ url: 'https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm', title: '10-K' }, { max: 6 });
+    const fIds = filing.map((a) => a.id);
+    for (const id of ['summarize-filing', 'extract-financials', 'compare-filings']) assert.ok(fIds.includes(id), `${label}: ${id} missing for an EDGAR filing`);
+    assert.match(filing.find((a) => a.id === 'compare-filings').prompt, /data\.sec\.gov\/submissions\/CIK0000320193\.json/, `${label}: compare must use the CIK from the filing URL`);
+    assert.match(filing.find((a) => a.id === 'compare-filings').prompt, /fetch_url for HTML or read_pdf for a PDF/, `${label}: compare must read the prior document off-tab`);
+    assert.doesNotMatch(filing.find((a) => a.id === 'compare-filings').prompt, /read both with read_page/, `${label}: compare must not claim read_page reads the prior filing`);
+    assert.match(filing.find((a) => a.id === 'summarize-filing').prompt, /not investment advice/i, `${label}: filing summary must disclaim advice`);
+    assert.match(filing.find((a) => a.id === 'summarize-filing').runOptions?.tool || '', /read_page/, `${label}: filing summary should pre-read`);
+    // A browse-edgar list page has no CIK, so no compare action.
+    const edgarList = build({ url: 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=10-K', title: 'EDGAR' }, { max: 6 });
+    assert.ok(edgarList.some((a) => a.id === 'summarize-filing') && !edgarList.some((a) => a.id === 'compare-filings'), `${label}: EDGAR list mislabeled`);
+    // Quote pages and the finance hub get company actions.
+    for (const u of ['https://finance.yahoo.com/quote/AAPL', 'https://www.nasdaq.com/market-activity/stocks/aapl', 'https://www.google.com/finance/quote/AAPL:NASDAQ']) {
+      const q = build({ url: u, title: 'AAPL' }, { max: 6 }).map((a) => a.id);
+      assert.ok(q.includes('summarize-company-financials') && q.includes('whats-moving-it'), `${label}: quote page ${u} missing company actions`);
+    }
+    // A general news article on a finance-news host is NOT a quote page.
+    assert.equal(build({ url: 'https://www.wsj.com/some-news-article', title: 'Article' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), false, `${label}: WSJ article got quote actions`);
+    assert.ok(build({ url: 'https://www.wsj.com/market-data/quotes/AAPL', title: 'AAPL' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), `${label}: WSJ quote lost quote actions`);
+    // Market/news landing pages have no specific instrument, so no quote actions.
+    for (const land of ['https://www.reuters.com/markets/', 'https://www.ft.com/markets', 'https://finance.yahoo.com/news/', 'https://www.nasdaq.com/market-activity']) {
+      assert.equal(build({ url: land, title: 'Hub' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), false, `${label}: ${land} landing page got quote actions`);
+    }
+    // A company page on Investing.com uses /equities/<slug>, not /quote/.
+    assert.ok(build({ url: 'https://www.investing.com/equities/apple-computer-inc', title: 'AAPL' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), `${label}: Investing.com company page lost quote actions`);
+    // Non-EDGAR SEC pages are not filings.
+    for (const sec of ['https://www.sec.gov/', 'https://www.sec.gov/about']) {
+      assert.equal(build({ url: sec, title: 'SEC' }, { max: 6 }).some((a) => a.id === 'summarize-filing'), false, `${label}: ${sec} got filing actions`);
+    }
+    // Lookalike sec host stays out.
+    assert.equal(build({ url: 'https://sec.gov.evil.test/Archives/edgar/data/1/x', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-filing'), false, `${label}: lookalike sec host got filing actions`);
+    // A filing PDF opened in WebBrain's viewer is classified by the sec.gov URL.
+    const wrappedFiling = build({ url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fwww.sec.gov%2FArchives%2Fedgar%2Fdata%2F320193%2Fx%2Faapl.htm', title: 'filing' }, { max: 6 });
+    assert.ok(wrappedFiling.some((a) => a.id === 'summarize-filing') && wrappedFiling.some((a) => a.id === 'compare-filings'), `${label}: viewer-wrapped filing PDF lost filing actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: 'https://finance.yahoo.com/quote/AAPL', title: 'AAPL' }), buildRecommendedActionsCh({ url: 'https://finance.yahoo.com/quote/AAPL', title: 'AAPL' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };
