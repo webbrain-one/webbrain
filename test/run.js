@@ -26324,6 +26324,16 @@ test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions'
       assert.match(actions.map((a) => a.prompt).join(' '), /Do not install/i, `${label}: package actions must forbid installing for ${p.url}`);
     }
 
+    // An unscoped npm version route resolves to the package, not react/v.
+    const npmVer = build({ url: 'https://www.npmjs.com/package/react/v/18.0.0', title: 'react' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(npmVer.prompt, /registry\.npmjs\.org\/react(?!\/v)/, `${label}: npm version route must resolve to the package, not react/v`);
+    // A scoped npm package keeps its scope.
+    const npmScoped = build({ url: 'https://www.npmjs.com/package/@babel/core', title: 'babel' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(npmScoped.prompt, /registry\.npmjs\.org\/@babel\/core/, `${label}: scoped npm must keep its scope`);
+    // A Go module path must be percent-encoded in the deps.dev API path.
+    const go = build({ url: 'https://pkg.go.dev/github.com/spf13/cobra', title: 'cobra' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(go.prompt, /deps\.dev\/v3alpha\/systems\/go\/packages\/github\.com%2Fspf13%2Fcobra/, `${label}: go module path must be percent-encoded`);
+
     // Q&A threads.
     const so = build({ url: 'https://stackoverflow.com/questions/231767/why-does-x', title: 'Q' });
     assert.equal(so.find((a) => a.id === 'explain-qna')?.mode, 'ask');

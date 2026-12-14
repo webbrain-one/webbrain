@@ -57,7 +57,7 @@ const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 // Programmers: package registries, Q&A sites, CI runs, and stack-trace signals.
 // Each registry has a free, reliable JSON endpoint the prompts name directly.
 const PACKAGE_HOST_RE = /(^|\.)(npmjs\.com|pypi\.org|crates\.io|pkg\.go\.dev|docs\.rs|packagist\.org|rubygems\.org)$/i;
-const NPM_PACKAGE_PATH_RE = /^\/package\/(@?[\w.-]+(?:\/[\w.-]+)?)(?:[/?#]|$)/i;
+const NPM_PACKAGE_PATH_RE = /^\/package\/(@[^/?#]+\/[^/?#]+|[^/?#]+)(?:[/?#]|$)/i;
 const PYPI_PACKAGE_PATH_RE = /^\/project\/([\w][\w.[-]*)(?:[/?#]|$)/i;
 const CRATES_PACKAGE_PATH_RE = /^\/crates\/([\w.-]+)(?:[/?#]|$)/i;
 const PKGGO_MODULE_PATH_RE = /^\/([a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s?#]*?)?)(?:[?#]|$)/i;
@@ -102,7 +102,7 @@ function packageContextFromUrl(url = '') {
   if (host === 'pkg.go.dev') {
     const m = PKGGO_MODULE_PATH_RE.exec(path);
     if (!m) return null;
-    return { kind: 'go', name: m[1], api: `https://api.deps.dev/v3alpha/systems/go/packages/${m[1]}`, page: `https://pkg.go.dev/${m[1]}` };
+    return { kind: 'go', name: m[1], api: `https://api.deps.dev/v3alpha/systems/go/packages/${encodeURIComponent(m[1])}`, page: `https://pkg.go.dev/${m[1]}` };
   }
   if (host === 'rubygems.org') {
     const m = RUBYGEMS_GEM_PATH_RE.exec(path);
