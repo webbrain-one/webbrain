@@ -360,11 +360,16 @@ function desktopUrlFor(locale) {
   return `${SITE_ORIGIN}${desktopPathFor(locale)}`;
 }
 
-// WebBrain for websites is localized into these languages (besides the English
-// default). Locales without a translation keep the English-only /websites/ page.
+// WebBrain for websites is localized into English plus WEBSITES_LANGS; other
+// locales keep linking to the English page (no localized page exists yet).
 const WEBSITES_LANGS = ['tr', 'fr', 'zh'];
 
+function websitesHasLocalizedPage(locale) {
+  return locale.isDefault || WEBSITES_LANGS.includes(locale.code);
+}
+
 function websitesPathFor(locale) {
+  if (!websitesHasLocalizedPage(locale)) return WEBSITES_PATH;
   return locale.isDefault ? WEBSITES_PATH : `${WEBSITES_PATH}${locale.code}/`;
 }
 
@@ -423,7 +428,7 @@ function siteFooterFor(dict, locale, page) {
     : [];
   return siteFooter(dict, {
     browserPath: browserPathFor(locale),
-    websitesPath: WEBSITES_LAUNCHED ? WEBSITES_PATH : null,
+    websitesPath: WEBSITES_LAUNCHED ? websitesPathFor(locale) : null,
     companionPath: companionPathFor(locale),
     // Every page's footer points at the Desktop chooser, in the page's language.
     desktopPath: desktopPathFor(locale),
@@ -813,7 +818,7 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{page_url\}\}/g, pageUrlFor(page, locale))
     .replace(/\{\{browser_path\}\}/g, browserPathFor(locale))
     .replace(/\{\{companion_path\}\}/g, companionPathFor(locale))
-    .replace(/\{\{websites_path\}\}/g, WEBSITES_PATH)
+    .replace(/\{\{websites_path\}\}/g, websitesPathFor(locale))
     .replace(/\{\{sites_dashboard_url\}\}/g, SITES_DASHBOARD_URL)
     .replace(/\{\{sites_demo_site_id\}\}/g, SITES_DEMO_SITE_ID)
     .replace(/\{\{mockup_panel_header\}\}/g, () => MOCKUP_PANEL_HEADER)

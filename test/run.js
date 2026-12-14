@@ -46565,7 +46565,7 @@ test('homepage leads with the browser extension and offers WebBrain for websites
     const page = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.match(page, /<details class="nav-dev is-current" id="nav-dev">\s*<summary>Developers/, `${rel}: the header has the same Developers menu`);
   }
-  if (WEBSITES_LAUNCHED) assert.match(turkish, /href="\/websites\/"/, 'web home: localized homepages link to the English websites page');
+  if (WEBSITES_LAUNCHED) assert.match(turkish, /href="\/websites\/tr\/"/, 'web home: a localized homepage links to its own localized websites page');
   else assert.doesNotMatch(turkish, /href="\/websites\/"/, 'web home: no page links to the websites page before launch');
   assert.match(english, /<link rel="canonical" href="https:\/\/webbrain\.one\/">/);
   assert.match(turkish, /<link rel="canonical" href="https:\/\/webbrain\.one\/tr\/">/);
