@@ -26194,6 +26194,7 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     { url: 'https://www.lens.org/lens/scholar/article/181-440-771-548-406/citations/citing', title: 'Lens paper' },
     { url: 'https://www.clinicaltrials.gov/study/NCT03502551', title: 'Clinical trial' },
     { url: 'https://clinicaltrials.gov/ct2/show/NCT03502551', title: 'Clinical trial (legacy)' },
+    { url: 'https://psycnet.apa.org/record/2024-89928-001', title: 'PsycNet record' },
     { url: 'https://connectedpapers.com/main/0b4c513b66754d5e7c700508629e2d28b1061609', title: 'Connected Papers graph' },
   ];
   for (const [label, build, isDocumentTabUrl, isPdfDocumentUrl] of [
@@ -26235,7 +26236,7 @@ test('scientific paper pages get paper, author, citation and related-work sugges
 
     // Keyword-free publisher roots and non-article routes stay out, while
     // their article and resource routes stay in.
-    for (const rootUrl of ['https://ieeexplore.ieee.org/', 'https://www.mdpi.com/', 'https://www.bmj.com/', 'https://www.clinicaltrials.gov/', 'https://connectedpapers.com/']) {
+    for (const rootUrl of ['https://ieeexplore.ieee.org/', 'https://www.mdpi.com/', 'https://www.bmj.com/', 'https://www.clinicaltrials.gov/', 'https://connectedpapers.com/', 'https://psycnet.apa.org/']) {
       assert.equal(build({ url: rootUrl, title: 'Home' }).some((a) => a.id === 'summarize-paper'), false, `${label}: ${rootUrl} root got paper actions`);
     }
     assert.ok(build({ url: 'https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9876543', title: 'IEEE' }).some((a) => a.id === 'summarize-paper'), `${label}: IEEE stamp route lost paper actions`);

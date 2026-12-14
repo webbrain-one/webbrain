@@ -169,6 +169,10 @@ function paperContextFromUrl(url = '') {
   if (host === 'connectedpapers.com') {
     return /^\/main\/[0-9a-f]{6,}/i.test(path) ? { kind: 'publisher' } : null;
   }
+  if (host === 'psycnet.apa.org') {
+    // APA PsycNet article landing pages use /record/<id>; /doi/ resolves too.
+    return /^\/(?:record|doi)\/[0-9A-Za-z.()\/-]+/i.test(path) ? { kind: 'publisher' } : null;
+  }
   if (isPdf) return { kind: 'pdf' };
   return PUBLISHER_PAPER_PATH_RE.test(path) ? { kind: 'publisher' } : null;
 }
