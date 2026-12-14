@@ -18,6 +18,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           <style>body{margin:0}button{position:absolute;top:80px;left:120px;width:200px;height:60px;
           background:#fff;color:#222}button[aria-checked=true]{background:#19b755}</style>
           <canvas style="display:none"></canvas>
+          <div style="display:none"><button type="button"><svg width="16" height="16"><path d="M0 0L1 1"/></svg></button></div>
           <button role="switch" aria-checked="false" onclick="this.setAttribute('aria-checked','true')">CONFIDENTIAL</button>` });
         if (!/\.m?js$/.test(u.pathname)) return route.abort();
         const file = path.resolve('src', build, 'src', '.' + u.pathname);
@@ -34,7 +35,10 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         const storage = { local: { get: async () => prefs }, onChanged: { addListener(cb) { window.change = cb; } } };
         const tabs = { get: async () => ({ id: 1, incognito: false, url: location.href, status: 'complete' }) };
         const roots = new WeakMap();
-        const api = { storage, tabs, dom: { openOrClosedShadowRoot: el => roots.get(el) } };
+        const api = { storage, tabs, dom: { openOrClosedShadowRoot(el) {
+          if (!(el instanceof HTMLElement)) throw new TypeError('chrome.dom expects an HTMLElement');
+          return roots.get(el);
+        } } };
         if (build === 'firefox') tabs.executeScript = async (_, { code }) => [eval(code)];
         else api.scripting = { executeScript: async ({ func }) => [{ result: func() }] };
         window.browser = api;

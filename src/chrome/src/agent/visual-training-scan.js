@@ -29,7 +29,10 @@ export function scanVisualViewport() {
   };
   const range = document.createRange();
   for (const el of elements) {
-    if (el.shadowRoot || el.openOrClosedShadowRoot || dom?.openOrClosedShadowRoot?.(el) || el.localName.includes('-')) return null;
+    // Chrome's dom API accepts only HTMLElements. Even a hidden Stop
+    // button contains SVG children. Keep inspecting their paint bounds below.
+    if (el.shadowRoot || el.openOrClosedShadowRoot || el.localName.includes('-')
+        || (el instanceof HTMLElement && dom?.openOrClosedShadowRoot?.(el))) return null;
     if (el.matches('input') && !['hidden', 'radio', 'checkbox', 'button', 'submit', 'reset'].includes(el.type)
         && (el.value || el.type !== 'search')) return null;
     const rect = el.getBoundingClientRect();
