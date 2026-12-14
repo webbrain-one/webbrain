@@ -59,7 +59,23 @@ const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 // scientific slice, so it is not repeated here.
 const MEDICAL_HOST_RE = /(^|\.)(dailymed\.nlm\.nih\.gov|pubchem\.ncbi\.nlm\.nih\.gov|medlineplus\.gov|who\.int|cdc\.gov)$/i;
 
-function medicalContext(host = '', path = '/') {
+function medicalContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  // A DailyMed label PDF opens in WebBrain's viewer page (pdf-handler.html?url=…);
+  // classify the underlying host, not the extension page.
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) {
+    try {
+      parsed = new URL(inner);
+    } catch { /* keep the outer URL */ }
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
   if (!MEDICAL_HOST_RE.test(host)) return null;
   if (host === 'dailymed.nlm.nih.gov') return { kind: 'drug' };
   if (host === 'pubchem.ncbi.nlm.nih.gov') return /^\/compound\//i.test(path) ? { kind: 'compound' } : null;
@@ -817,7 +833,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     });
   }
 
-  const medical = medicalContext(host, path);
+  const medical = medicalContext(pageInfo.url || '');
   if (medical && medical.kind === 'drug') {
     addUnique(actions, {
       id: 'summarize-drug-label',

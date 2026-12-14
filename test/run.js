@@ -26316,6 +26316,9 @@ test('medical pages get drug, compound, condition, and guidance actions', () => 
     // Negatives: PubChem root and a lookalike host get no medical actions.
     assert.equal(build({ url: 'https://pubchem.ncbi.nlm.nih.gov/', title: 'PubChem' }, { max: 6 }).some((a) => a.id === 'summarize-compound'), false, `${label}: PubChem root got compound action`);
     assert.equal(build({ url: 'https://medlineplus.gov.evil.test/ency/article/1', title: 'x' }, { max: 6 }).some((a) => a.id === 'explain-condition'), false, `${label}: lookalike MedlinePlus host got condition action`);
+    // A DailyMed label PDF opened in WebBrain's viewer is classified by its host.
+    const wrappedLabel = build({ url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fdailymed.nlm.nih.gov%2Fdailymed%2FdrugInfo.cfm%3Fsetid%3Dabc', title: 'label' }, { max: 6 });
+    assert.ok(wrappedLabel.some((a) => a.id === 'summarize-drug-label'), `${label}: viewer-wrapped label PDF lost drug-label actions`);
   }
   assert.deepEqual(buildRecommendedActionsFx({ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc', title: 'Label' }), buildRecommendedActionsCh({ url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc', title: 'Label' }));
 });
