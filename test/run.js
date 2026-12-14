@@ -26354,6 +26354,15 @@ test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions'
     assert.ok(explain, `${label}: stack-trace page lost Explain this error`);
     assert.equal(explain.runOptions?.autoExecute, true, `${label}: Explain this error should pre-read the page`);
     assert.equal(explain.runOptions?.tool, 'read_page', `${label}: Explain this error first tool must be read_page`);
+    // Go panic, PHP fatal, and Python traceback markers must all match even
+    // though they end in punctuation (no trailing word boundary).
+    for (const trace of [
+      'panic: runtime error: invalid memory address or nil pointer dereference\n[signal SIGSEGV]\ngoroutine 1 [running]:',
+      'Fatal error: Uncaught Error: Call to undefined function foo() in /var/www/index.php:12',
+      'Traceback (most recent call last):\n  File "app.py", line 3, in <module>\nValueError: bad value',
+    ]) {
+      assert.ok(build({ url: 'https://example.com/log', title: 'log', text: trace }).some((a) => a.id === 'explain-error'), `${label}: stack-trace marker not detected: ${trace.slice(0, 24)}`);
+    }
     // A normal prose page must NOT get Explain this error.
     assert.equal(build({ url: 'https://example.com/blog', title: 'Post', text: 'A calm article about gardening with no errors here.' }).some((a) => a.id === 'explain-error'), false, `${label}: non-error page got Explain this error`);
 

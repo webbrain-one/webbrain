@@ -68,7 +68,7 @@ const QNA_HOST_RE = /(^|\.)(stackoverflow\.com|stackexchange\.com|superuser\.com
 const SO_QUESTION_PATH_RE = /^\/q(?:uestions)?\/(\d+)(?:[/?#]|$)/i;
 const GITHUB_ISSUE_PATH_RE = /^\/([\w.-]+)\/([\w.-]+)\/issues\/(\d+)(?:[/?#]|$)/i;
 const GITHUB_ACTIONS_RUN_PATH_RE = /^\/([\w.-]+)\/([\w.-]+)\/actions\/runs\/(\d+)/i;
-const STACKTRACE_RE = /\b(?:TypeError|ReferenceError|SyntaxError|AttributeError|ValueError|NameError|KeyError|IndexError|NullPointer\w*|Segmentation fault|StackOverflowError|panic:|Traceback \(most recent call last\)|Exception in thread|Fatal error:|Uncaught \w+Error)\b|(?:\bat\s+[\w.$<>]+\s+\([^)]*?:\d+:\d+\))|(?:File\s+"[^"]+",\s+line\s+\d+)|(?:\.py", line \d+)|(?:\.js",? line \d+)/i;
+const STACKTRACE_RE = /\b(?:TypeError|ReferenceError|SyntaxError|AttributeError|ValueError|NameError|KeyError|IndexError|NullPointer\w*|StackOverflowError|Exception in thread|Uncaught \w+Error|Segmentation fault)\b|panic:|Fatal error:|Traceback \(most recent call last\)|(?:\bat\s+[\w.$<>]+\s+\([^)]*?:\d+:\d+\))|(?:File\s+"[^"]+",\s+line\s+\d+)|(?:\.py", line \d+)|(?:\.js",? line \d+)/i;
 
 function packageContextFromUrl(url = '') {
   let parsed;
