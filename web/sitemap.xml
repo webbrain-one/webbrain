@@ -1285,6 +1285,17 @@
     </video:video>
   </url>
   <url>
+    <loc>https://webbrain.one/use-cases/check-hotel-cancellation-rules</loc>
+    <video:video>
+      <video:thumbnail_loc>https://webbrain.one/assets/use-cases/check-hotel-cancellation-rules.jpg</video:thumbnail_loc>
+      <video:title>Check cancellation terms on Booking.com</video:title>
+      <video:description>Can I cancel this room for free? Use WebBrain to read a hotel’s house rules on Booking.com and see which details depend on the room and dates you choose.</video:description>
+      <video:content_loc>https://webbrain.one/assets/use-cases/check-hotel-cancellation-rules.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://webbrain.one/research/</loc>
   </url>
   <url>

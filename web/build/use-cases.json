@@ -346,5 +346,44 @@
       }
     ],
     "captions": "How long since Neptune’s rings looked this clear?\nThe Guardian reported “detail not seen in decades” in 2022.\nLook for the original announcement.\nChoose “Trace this story to its source” in WebBrain.\nCheck the request for science.nasa.gov.\nHere we choose “Allow once”.\nWebBrain checks the sources.\nWaits and further permission prompts omitted.\nFollow the primary source link.\nWebBrain points to STScI/NASA release 2022-046.\nCheck the release number and date.\nBoth the story and the release are dated September 21, 2022.\nHow many decades?\nThe release says “more than 30 years”.\nThat supports the claim about the rings.\nwebbrain.one   ·   Trace news sources with WebBrain"
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Check hotel cancellation rules",
+    "description": "Can I cancel this room for free? Use WebBrain to read a hotel’s house rules on Booking.com and see which details depend on the room and dates you choose.",
+    "category": "Travel",
+    "demoTitle": "Check cancellation terms on Booking.com",
+    "steps": [
+      {
+        "title": "Open the hotel listing",
+        "body": "The example uses Six Senses London on Booking.com. No room or dates are selected, so the first place to look is the hotel’s House rules section."
+      },
+      {
+        "title": "Choose “Explain fare & cancellation rules”",
+        "body": "Open the WebBrain side panel and compare its explanation with the listing. The hotel gives a check-in window of 15:00 to 23:30, but says cancellation and prepayment policies vary by accommodation type."
+      },
+      {
+        "title": "Check the rate for your stay",
+        "body": "Enter your dates and read the conditions for the room and rate you want. Look for a free cancellation deadline, the fee after that deadline and any payment due in advance."
+      }
+    ],
+    "transcript": "Can I cancel this room for free? Open Six Senses London on Booking.com. Choose “Explain fare & cancellation rules” in WebBrain. The house rules say cancellation and prepayment vary by accommodation type. Check the terms for your exact room, rate and dates before you book.",
+    "sourceUrl": "https://www.booking.com/hotel/gb/six-senses-london.en-gb.html",
+    "sourceLabel": "Open Six Senses London on Booking.com",
+    "date": "2026-12-14",
+    "duration": 30,
+    "note": "The demo stops at the public listing. It leaves the room and dates open, so free cancellation remains unconfirmed.",
+    "faq": [
+      {
+        "question": "Does the check-in time tell me when free cancellation ends?",
+        "answer": "No. The check-in window tells you when you can arrive. Look for a separate cancellation deadline in the conditions for your rate."
+      },
+      {
+        "question": "Does this action reserve or cancel a room?",
+        "answer": "No. WebBrain reads the open page and explains the terms. It leaves reservations and payments untouched."
+      }
+    ],
+    "captions": "Can I cancel this room for free?\nLet’s check Six Senses London before choosing dates.\nOpen WebBrain on the hotel page.\nChoose “Explain fare & cancellation rules”.\nWebBrain reads the listing.\nReading time shortened for this demo.\nFree cancellation is still unconfirmed.\nWe haven’t picked dates, a room or a rate.\nWhat’s missing?\nThe page doesn’t show a cancellation deadline or fee for this stay.\nThe check-in window is a separate rule.\n15:00 to 23:30 tells you when you can arrive.\nCheck the cancellation terms on Booking.com.\nCancellation and prepayment vary by accommodation type.\nRead the terms for your room, rate and dates.\nwebbrain.one   ·   WebBrain for travel"
   }
 ]
