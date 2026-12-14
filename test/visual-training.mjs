@@ -233,15 +233,26 @@ for (const build of ['chrome', 'firefox']) {
     const context = t.managedVisualRunId(f.agent, 1, f.provider);
     assert.equal(new OpenAICompatibleProvider(f.config)._headers(context)['X-WebBrain-Visual-Run-Id'], managedId);
     assert.equal(new OpenAICompatibleProvider(fixture(false).config)._headers(context)['X-WebBrain-Visual-Run-Id'], undefined);
-    fixture(true);
-    const batches = [];
-    await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'eligible', event: {} }, context);
-    await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'private', event: {} });
-    await outbox.flushCloudRuntimeOutbox({ config: f.config, sendRuntimeEvents: async (_session, events, options) => {
-      batches.push([events.map(e => e.event_id), options?.visualTrainingRunId]);
-      return { ok: true };
-    } });
-    assert.deepEqual(batches, [[['eligible'], managedId], [['private'], undefined]]);
+  });
+
+  test(build + ' managed terminal events preserve the default-on visual header only on their own batch', async () => {
+    for (const [managed, help, expected] of [
+      [true, undefined, managedId], [true, true, managedId], [true, false, undefined],
+      [true, null, undefined], [true, 'true', undefined], [false, true, undefined],
+    ]) {
+      const { config } = fixture(true);
+      const provider = new OpenAICompatibleProvider(config);
+      await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'eligible', event: {} }, { visualTrainingRunId: managedId });
+      await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'private', event: {} });
+      // Recheck live storage at flush time, even when the provider is still enabled.
+      prefs.webbrainCloudManaged = managed;
+      if (help === undefined) delete prefs.helpImproveWebBrain;
+      else prefs.helpImproveWebBrain = help;
+      assert.equal(await outbox.flushCloudRuntimeOutbox(provider), 2);
+      const batches = requests.map(({ body, options }) =>
+        [body.events.map(e => e.event_id), options.headers['X-WebBrain-Visual-Run-Id']]);
+      assert.deepEqual(batches, [[['eligible'], expected], [['private'], undefined]], JSON.stringify({ managed, help }));
+    }
   });
 
   test(build + ' cloud_run forwards an eligible ACT token internally without publishing the token', async () => {

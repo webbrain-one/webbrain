@@ -173,7 +173,9 @@ export async function flushCloudRuntimeOutbox(provider) {
       try {
         if (visualTrainingRunId) {
           const current = await localStorageArea().get(['webbrainCloudManaged', 'helpImproveWebBrain']);
-          if (current.webbrainCloudManaged !== true || current.helpImproveWebBrain !== true) {
+          // Fresh managed profiles omit the default-on Help Improve preference.
+          const enabled = current.helpImproveWebBrain === undefined || current.helpImproveWebBrain === true;
+          if (current.webbrainCloudManaged !== true || !enabled) {
             visualTrainingRunId = undefined;
           }
         }
