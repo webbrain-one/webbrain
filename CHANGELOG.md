@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **legal** vertical: on court opinions and case-law pages (CourtListener, Google Scholar Case Law, Cornell LII, Justia, Justia Supreme Court, supremecourt.gov, uscourts.gov) the panel offers **Summarize this case** (parties and posture, questions, holding and reasoning, dissent, disposition), **Find precedent & similar cases** (case-law search via CourtListener and Scholar), and **Extract key citations**; a CourtListener docket gets **Summarize the docket & deadlines**; statutes and regulations (eCFR, Cornell LII, EUR-Lex, legislation.gov.uk, Legifrance) get **Summarize this statute & current text**; and legislature bills (congress.gov) get **Summarize this bill & status**. All are read-only Ask actions that never file, sign, or change a page, and they carry a "not legal advice" disclaimer. The free CourtListener JSON API now needs a token, so precedent uses the browser's rendered search instead. Issue #335. Chrome and Firefox.
+
 ## [50.9.0] - 2026-12-14
 
 ### Added

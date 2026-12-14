@@ -53,6 +53,26 @@ const PDF_PATH_RE = /\.pdf$/i;
 // WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
 const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 
+// Legal: courts, case-law and statute sites, and legislatures. Actions read the
+// open page and, for precedent, use research_url on a case-law search — the
+// free CourtListener JSON API now needs a token, so it is not relied on.
+const LEGAL_HOST_RE = /(^|\.)(courtlistener\.com|law\.cornell\.edu|ecfr\.gov|eur-lex\.europa\.eu|justia\.com|congress\.gov|legislation\.gov\.uk|legifrance\.gouv\.fr|supremecourt\.gov|uscourts\.gov|casetext\.com|vlex\.com|findacase\.com|justcite\.us|lawresource\.com)$/i;
+
+function legalContext(host = '', path = '/') {
+  if (/^scholar\.google\./i.test(host) && /^\/scholar_case\b/i.test(path)) return { kind: 'case' };
+  if (!LEGAL_HOST_RE.test(host)) return null;
+  if (host === 'courtlistener.com' || host.endsWith('.courtlistener.com')) {
+    return /^\/docket\//i.test(path) ? { kind: 'docket' } : { kind: 'case' };
+  }
+  if (host === 'law.cornell.edu') {
+    return /^\/(?:supremecourt|usct|cases|constitution|wex)\b/i.test(path) ? { kind: 'case' } : { kind: 'statute' };
+  }
+  if (host === 'congress.gov') return /^\/bill\//i.test(path) ? { kind: 'bill' } : { kind: 'legal' };
+  if (host === 'ecfr.gov' || host === 'eur-lex.europa.eu' || host === 'legislation.gov.uk' || host === 'legifrance.gouv.fr') return { kind: 'statute' };
+  if (host === 'justia.com' || host.endsWith('.justia.com')) return /\/(?:supreme-court-opinions|case-law|opinions|court)\b/i.test(path) ? { kind: 'case' } : { kind: 'legal' };
+  return { kind: 'legal' };
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -784,6 +804,53 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'scholar-search',
       label: 'Rank these search results',
       prompt: 'Rank these Google Scholar results. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Group duplicates and preprint/journal versions of the same work, rank the papers by relevance, recency, venue, and citations, and recommend which to read first and why. Do not open any result.',
+      mode: 'ask',
+    });
+  }
+
+  const legal = legalContext(host, path);
+  if (legal && (legal.kind === 'case' || legal.kind === 'legal')) {
+    addUnique(actions, {
+      id: 'summarize-legal-case',
+      label: 'Summarize this case',
+      prompt: 'Summarize this court opinion or legal document. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true); on a PDF opinion it redirects to read_pdf. Report the parties and procedural posture, the legal questions, the holding and the decisive reasoning, any dissent or concurrence, and the disposition. Quote the key passages with page or section references. This is a summary, not legal advice. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-legal-case', 'read_page', { includeChrome: false }, 'Read the opinion before summarizing it.', ['Call read_page with includeChrome:false; a PDF opinion redirects to read_pdf.', 'Continue with continuationArgs while hasMore is true.', 'Summarize posture, questions, holding, reasoning, and disposition.']),
+    });
+    addUnique(actions, {
+      id: 'find-precedent',
+      label: 'Find precedent & similar cases',
+      prompt: 'Find authority relevant to this case. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the case name, citation, and the legal issues, then research_url https://www.courtlistener.com/?q=<issue or citation> and https://scholar.google.com/scholar_case?q=<issue> to surface citing and similar decisions. Group the results by how they bear on the issue (supporting, contrasting, foundational) with citations and links, and note that you could not verify subsequent treatment without a citator. Do not file or cite anything into a document.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'extract-legal-citations',
+      label: 'Extract key citations',
+      prompt: 'List the authorities this document relies on. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Extract the cited cases, statutes, and regulations with their citations and the point each supports, and flag any that look overruled, amended, or repealed if the page says so. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+  if (legal && legal.kind === 'docket') {
+    addUnique(actions, {
+      id: 'summarize-docket',
+      label: 'Summarize the docket & deadlines',
+      prompt: 'Summarize this case docket. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Give a chronological summary of the filings and orders, the current posture, the parties and counsel, and any upcoming deadlines or hearing dates shown. Flag gaps where the docket is not fully loaded. Do not file, sign, or change anything.',
+      mode: 'ask',
+    });
+  }
+  if (legal && legal.kind === 'statute') {
+    addUnique(actions, {
+      id: 'summarize-statute',
+      label: 'Summarize this statute & current text',
+      prompt: 'Summarize this statute or regulation. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). State the jurisdiction and citation, what the provision requires or prohibits, defined terms, exceptions, penalties, and the effective or amendment date shown on the page. Say which version you read and that currency of law was not independently verified. This is a summary, not legal advice. Do not modify anything.',
+      mode: 'ask',
+    });
+  }
+  if (legal && legal.kind === 'bill') {
+    addUnique(actions, {
+      id: 'summarize-bill',
+      label: 'Summarize this bill & status',
+      prompt: 'Summarize this bill and its status. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Report the official title, sponsors, current legislative stage and last action, the main provisions and their practical effect, and any committee referrals or deadlines. Do not take any action on the page.',
       mode: 'ask',
     });
   }

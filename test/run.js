@@ -26297,6 +26297,39 @@ test('scientific paper pages get paper, author, citation and related-work sugges
   assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
+test('legal pages get case, docket, statute, and bill suggestions', () => {
+  const casePages = [
+    'https://www.courtlistener.com/opinion/123/roe-v-wade/',
+    'https://scholar.google.com/scholar_case?case=123',
+    'https://www.law.cornell.edu/supremecourt/text/20-1',
+    'https://supreme.justia.com/cases/federal/us/410/113/',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of casePages) {
+      const ids = build({ url, title: 'case' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-legal-case', 'find-precedent', 'extract-legal-citations']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'case' }, { max: 6 }).find((a) => a.id === 'summarize-legal-case');
+      assert.equal(sum.mode, 'ask', `${label}: case summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /not legal advice/i, `${label}: case summary must disclaim legal advice for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: case summary should pre-read for ${url}`);
+      assert.match(build({ url, title: 'case' }, { max: 6 }).find((a) => a.id === 'find-precedent').prompt, /courtlistener\.com|scholar_case/, `${label}: precedent must search case law for ${url}`);
+    }
+    // Docket, statute, and bill routes get their own single action.
+    const docket = build({ url: 'https://www.courtlistener.com/docket/123/case/', title: 'Docket' }, { max: 6 });
+    assert.ok(docket.some((a) => a.id === 'summarize-docket') && !docket.some((a) => a.id === 'summarize-legal-case'), `${label}: docket route mislabeled`);
+    const statute = build({ url: 'https://www.law.cornell.edu/uscode/text/18/1347', title: 'Statute' }, { max: 6 });
+    assert.ok(statute.some((a) => a.id === 'summarize-statute') && !statute.some((a) => a.id === 'summarize-legal-case'), `${label}: statute route mislabeled`);
+    assert.match(statute.find((a) => a.id === 'summarize-statute').prompt, /effective|amendment date/i, `${label}: statute must cover currency`);
+    const bill = build({ url: 'https://www.congress.gov/bill/118-1234', title: 'Bill' }, { max: 6 });
+    assert.ok(bill.some((a) => a.id === 'summarize-bill') && !bill.some((a) => a.id === 'summarize-legal-case'), `${label}: bill route mislabeled`);
+    // Lookalike hosts stay out.
+    assert.equal(build({ url: 'https://courtlistener.com.evil.test/opinion/1', title: 'x' }).some((a) => a.id === 'summarize-legal-case'), false, `${label}: lookalike court host got case actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: casePages[0], title: 'case' }), buildRecommendedActionsCh({ url: casePages[0], title: 'case' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };
