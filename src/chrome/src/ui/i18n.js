@@ -1,6 +1,6 @@
 import { decisionEnglish, decisionTranslations } from './locales/decision-copy.mjs';
 // Minimal i18n for WebBrain extension pages (sidepanel, settings, traces).
-// Sync reads from localStorage so translations apply before first paint.
+// Reuse the page cache synchronously after the initial language choice.
 // Works identically in Chrome MV3 and Firefox MV2.
 
 import en from './locales/en.js';
@@ -94,36 +94,88 @@ export const LANGUAGES = [
   { code: 'vi', label: 'Tiếng Việt', englishLabel: 'Vietnamese', flagCode: 'vn' },
 ];
 
-function detect() {
+// Chromium shells can expose a partial browser namespace alongside chrome.
+const { browser, chrome } = globalThis;
+const localeWriter = typeof browser?.storage?.local?.set === 'function' ? browser.storage.local : chrome?.storage?.local;
+const localeReader = typeof browser?.storage?.local?.get === 'function' ? browser.storage.local : chrome?.storage?.local;
+const storageChanges = typeof browser?.storage?.onChanged?.addListener === 'function'
+  ? browser.storage.onChanged : chrome?.storage?.onChanged;
+const LOCALE_TIMEOUT_MS = 1500;
+
+function supportedLocale(tag) {
+  const language = String(tag || '').trim().toLowerCase().split(/[-_]/, 1)[0];
+  // Chrome uses "fil" for Filipino. WebBrain's existing dictionary is "tl".
+  const code = language === 'fil' ? 'tl' : language;
+  return Object.hasOwn(DICTS, code) ? code : '';
+}
+
+function cachedLocale() {
   try {
-    const saved = localStorage.getItem(LS_KEY);
-    if (saved && DICTS[saved]) return saved;
+    return supportedLocale(localStorage.getItem(LS_KEY));
+  } catch { return ''; }
+}
+
+async function detect() {
+  try {
+    const i18n = typeof browser?.i18n?.getUILanguage === 'function' ? browser.i18n : chrome?.i18n;
+    const ui = supportedLocale(i18n?.getUILanguage?.());
+    if (ui) return ui;
+  } catch { /* Extension APIs can be unavailable in previews. */ }
+  try {
+    const i18n = typeof browser?.i18n?.getAcceptLanguages === 'function' ? browser.i18n : chrome?.i18n;
+    const preferred = await i18n?.getAcceptLanguages?.();
+    const match = preferred?.map(supportedLocale).find(Boolean);
+    if (match) return match;
+  } catch { /* Fall back to the web platform. */ }
+  return navigatorLocale();
+}
+
+function navigatorLocale() {
+  const nav = globalThis.navigator;
+  return [nav?.language, ...(nav?.languages || [])].map(supportedLocale).find(Boolean) || 'en';
+}
+
+// Keep this part read-only. A late result must never overwrite a manual choice.
+async function readInitialLocale(code) {
+  let stored;
+  try { stored = await localeReader?.get({ wbLocale: '' }); } catch { /* storage denied */ }
+  const saved = supportedLocale(stored?.wbLocale);
+  return { choice: code || saved || await detect(), needsMirror: !!stored && !saved };
+}
+
+async function persistDetectedLocaleIfUnset(code) {
+  let timer;
+  try {
+    const result = await Promise.race([
+      readInitialLocale(code),
+      new Promise(resolve => { timer = setTimeout(() => resolve(null), LOCALE_TIMEOUT_MS); }),
+    ]);
+    // Don't cache a temporary fallback over a preference we couldn't read.
+    if (!result) return cachedLocale() || code || navigatorLocale();
+    const locale = cachedLocale() || result.choice;
+    if (!code) {
+      try { localStorage.setItem(LS_KEY, locale); } catch { /* storage denied */ }
+    }
+    if (result.needsMirror) {
+      // First paint does not depend on the background storage write completing.
+      void writeLocale(locale);
+    }
+    return locale;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function writeLocale(code) {
+  try {
+    await localeWriter?.set?.({ wbLocale: code });
   } catch { /* storage denied */ }
-  const nav = (globalThis.navigator?.language || 'en').slice(0, 2).toLowerCase();
-  return DICTS[nav] ? nav : 'en';
 }
 
-function persistDetectedLocaleIfUnset(code) {
-  if (!code || !DICTS[code]) return;
-  try {
-    const saved = localStorage.getItem(LS_KEY);
-    if (!saved || !DICTS[saved]) localStorage.setItem(LS_KEY, code);
-  } catch { /* ignore */ }
-  try {
-    const api = (typeof browser !== 'undefined' && browser?.storage) ? browser : (typeof chrome !== 'undefined' ? chrome : null);
-    const get = api?.storage?.local?.get;
-    const set = api?.storage?.local?.set;
-    if (typeof get !== 'function' || typeof set !== 'function') return;
-    Promise.resolve(get.call(api.storage.local, { wbLocale: '' })).then((stored) => {
-      const existing = String(stored?.wbLocale || '').trim();
-      if (existing) return;
-      return set.call(api.storage.local, { wbLocale: code });
-    }).catch(() => {});
-  } catch { /* ignore */ }
-}
-
-let currentLocale = detect();
-persistDetectedLocaleIfUnset(currentLocale);
+// Resolve the locale before page modules render dynamic onboarding text.
+let currentLocale = cachedLocale();
+const initialLocale = persistDetectedLocaleIfUnset(currentLocale);
+if (!currentLocale) currentLocale = await initialLocale;
 
 export function getLocale() {
   return currentLocale;
@@ -134,10 +186,7 @@ export async function setLocale(code) {
   currentLocale = code;
   try { localStorage.setItem(LS_KEY, code); } catch { /* ignore */ }
   // Mirror to browser storage so other extension pages pick it up.
-  try {
-    const api = (typeof browser !== 'undefined' && browser?.storage) ? browser : (typeof chrome !== 'undefined' ? chrome : null);
-    await api?.storage?.local?.set?.({ wbLocale: code });
-  } catch { /* ignore */ }
+  await writeLocale(code);
   applyDOMTranslations(document);
   document.dispatchEvent(new CustomEvent('wb-locale-changed', { detail: { code } }));
 }
@@ -185,8 +234,7 @@ export function applyDOMTranslations(root) {
 
 // Cross-page sync: if another page changes the locale, reflect it here too.
 try {
-  const api = (typeof browser !== 'undefined' && browser?.storage) ? browser : (typeof chrome !== 'undefined' ? chrome : null);
-  api?.storage?.onChanged?.addListener?.((changes, area) => {
+  storageChanges?.addListener?.((changes, area) => {
     if (area !== 'local' || !changes.wbLocale) return;
     const code = changes.wbLocale.newValue;
     if (code && DICTS[code] && code !== currentLocale) {

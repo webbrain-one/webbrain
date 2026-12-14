@@ -64,6 +64,16 @@
   box-sizing: border-box;
 }
 
+/* Keep the English HTML fallback out of the first paint while the locale loads.
+   Reveal it even if the module fails to initialize. */
+html:not([dir]) .install-page {
+  animation: wait-for-locale 1.5s step-end;
+}
+@keyframes wait-for-locale {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
 body {
   margin: 0;
   min-width: 320px;
