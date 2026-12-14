@@ -26297,6 +26297,106 @@ test('scientific paper pages get paper, author, citation and related-work sugges
   assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
+test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions', () => {
+  const packagePages = [
+    { url: 'https://www.npmjs.com/package/react', name: 'react', api: 'https://registry.npmjs.org/react', eco: 'npm' },
+    { url: 'https://www.npmjs.com/package/@scope/pkg', name: '@scope/pkg', api: 'https://registry.npmjs.org/@scope/pkg', eco: 'npm' },
+    { url: 'https://pypi.org/project/requests/', name: 'requests', api: 'https://pypi.org/pypi/requests/json', eco: 'pip' },
+    { url: 'https://crates.io/crates/serde', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'rust' },
+    { url: 'https://docs.rs/serde/1.0.0/serde/', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'rust' },
+    { url: 'https://pkg.go.dev/github.com/spf13/cobra', name: 'github.com/spf13/cobra', api: 'https://api.deps.dev/v3alpha/systems/go/packages/github.com%2Fspf13%2Fcobra', eco: 'go' },
+    { url: 'https://rubygems.org/gems/rails', name: 'rails', api: 'https://rubygems.org/api/v1/gems/rails.json', eco: 'rubygems' },
+    { url: 'https://packagist.org/packages/laravel/framework', name: 'laravel/framework', api: 'https://repo.packagist.org/p2/laravel/framework.json', eco: 'composer' },
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const p of packagePages) {
+      const actions = build({ url: p.url, title: 'pkg' }, { max: 6 });
+      const byId = new Map(actions.map((a) => [a.id, a]));
+      for (const id of ['summarize-library', 'package-versions', 'package-usage']) {
+        assert.ok(byId.get(id), `${label}: ${id} missing for ${p.url}`);
+        assert.equal(byId.get(id).mode, 'ask', `${label}: ${id} must stay read-only for ${p.url}`);
+      }
+      assert.match(byId.get('summarize-library').prompt, new RegExp(p.api.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${label}: library summary must name the registry API for ${p.url}`);
+      assert.match(byId.get('package-versions').prompt, /api\.github\.com\/advisories\?ecosystem=/, `${label}: version check must use the GitHub Advisory Database (GET) for ${p.url}`);
+      assert.match(byId.get('package-versions').prompt, new RegExp(`ecosystem=${p.eco}&affects=`), `${label}: advisory lookup must use the right GHSA ecosystem for ${p.url}`);
+      assert.doesNotMatch(byId.get('package-versions').prompt, /method POST|osv\.dev/i, `${label}: version check must stay GET-only for Ask mode for ${p.url}`);
+      assert.match(byId.get('package-versions').prompt, /no advisories for it, not that it is definitely safe/i, `${label}: version check must be honest about coverage for ${p.url}`);
+      assert.match(actions.map((a) => a.prompt).join(' '), /Do not install/i, `${label}: package actions must forbid installing for ${p.url}`);
+    }
+
+    // An unscoped npm version route resolves to the package, not react/v.
+    const npmVer = build({ url: 'https://www.npmjs.com/package/react/v/18.0.0', title: 'react' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(npmVer.prompt, /registry\.npmjs\.org\/react(?!\/v)/, `${label}: npm version route must resolve to the package, not react/v`);
+    // A scoped npm package keeps its scope.
+    const npmScoped = build({ url: 'https://www.npmjs.com/package/@babel/core', title: 'babel' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(npmScoped.prompt, /registry\.npmjs\.org\/@babel\/core/, `${label}: scoped npm must keep its scope`);
+    // A Go module path must be percent-encoded in the deps.dev API path.
+    const go = build({ url: 'https://pkg.go.dev/github.com/spf13/cobra', title: 'cobra' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(go.prompt, /deps\.dev\/v3alpha\/systems\/go\/packages\/github\.com%2Fspf13%2Fcobra/, `${label}: go module path must be percent-encoded`);
+    // A docs.rs crate overview (/crate/<name>/<version>) resolves to the crate,
+    // not the literal "crate" segment.
+    const docsRs = build({ url: 'https://docs.rs/crate/serde/latest', title: 'serde' }, { max: 6 }).find((a) => a.id === 'summarize-library');
+    assert.match(docsRs.prompt, /crates\.io\/api\/v1\/crates\/serde(?!\/)/, `${label}: docs.rs overview must resolve to the crate name`);
+    // A pkg.go.dev version page strips the @version suffix from both lookups.
+    const goVer = build({ url: 'https://pkg.go.dev/github.com/spf13/cobra@v1.8.0', title: 'cobra' }, { max: 6 });
+    assert.match(goVer.find((a) => a.id === 'summarize-library').prompt, /packages\/github\.com%2Fspf13%2Fcobra(?!%40)/, `${label}: go version page must strip the @version suffix`);
+    assert.match(goVer.find((a) => a.id === 'package-versions').prompt, /affects=github\.com\/spf13\/cobra(?![@%40])/, `${label}: go advisory must use the bare module path`);
+    // Localized and meta Stack Overflow sites map to their own API site id.
+    for (const [host, site] of [['ru.stackoverflow.com', 'ru.stackoverflow'], ['meta.stackoverflow.com', 'meta.stackoverflow'], ['unix.stackexchange.com', 'unix.stackexchange']]) {
+      const q = build({ url: `https://${host}/questions/1/x`, title: 'Q' }, { max: 6 }).find((a) => a.id === 'explain-qna');
+      assert.ok(q, `${label}: ${host} lost the Q&A action`);
+      assert.match(q.prompt, new RegExp(`site=${site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}&`), `${label}: ${host} must map to site=${site}`);
+    }
+    // A Go subpackage page must tell the agent to resolve the owning module.
+    const goSub = build({ url: 'https://pkg.go.dev/golang.org/x/crypto/ssh', title: 'ssh' }, { max: 6 });
+    for (const id of ['summarize-library', 'package-versions', 'package-usage']) {
+      assert.match(goSub.find((a) => a.id === id).prompt, /owning module path, not a subpackage/, `${label}: ${id} must resolve the Go module, not the subpackage`);
+    }
+    // Non-Go packages must NOT carry the Go module note.
+    assert.doesNotMatch(build({ url: 'https://www.npmjs.com/package/react', title: 'r' }, { max: 6 }).find((a) => a.id === 'summarize-library').prompt, /owning module path/, `${label}: npm must not carry the Go module note`);
+
+    // Q&A threads.
+    const so = build({ url: 'https://stackoverflow.com/questions/231767/why-does-x', title: 'Q' });
+    assert.equal(so.find((a) => a.id === 'explain-qna')?.mode, 'ask');
+    assert.match(so.find((a) => a.id === 'explain-qna')?.prompt || '', /api\.stackexchange\.com\/2\.3\/questions\/231767\/answers\?site=stackoverflow/, 'SO Q&A must use the Stack Exchange API');
+    assert.match(build({ url: 'https://superuser.com/questions/123/x', title: 'Q' }).find((a) => a.id === 'explain-qna')?.prompt || '', /site=superuser/, 'superuser must map to its site');
+
+    // GitHub issues and Actions runs (extend the existing GitHub context).
+    const issue = build({ url: 'https://github.com/webbrain-one/webbrain/issues/335', title: 'Issue' });
+    assert.match(issue.find((a) => a.id === 'summarize-github-issue')?.prompt || '', /webbrain-one\/webbrain#335/, 'issue summary must name the issue');
+    assert.match(issue.find((a) => a.id === 'summarize-github-issue')?.prompt || '', /api\.github\.com\/repos\/webbrain-one\/webbrain\/issues\/335/, 'issue summary must fetch the issue API');
+    assert.equal(issue.some((a) => a.id === 'review-pull-request'), false, 'an issue is not a pull request');
+    const ci = build({ url: 'https://github.com/o/r/actions/runs/12345', title: 'Run' });
+    assert.match(ci.find((a) => a.id === 'explain-ci-run')?.prompt || '', /o\/r#12345/, 'CI explanation must name the run');
+
+    // A generic page whose text looks like a stack trace gets Explain this error.
+    const crash = build({ url: 'https://example.com/crash', title: 'TypeError', text: 'TypeError: foo is not a function\n    at Bar (app.js:12:3)\n    at Module._compile (node:internal/modules/cjs/loader:1105:14)' });
+    const explain = crash.find((a) => a.id === 'explain-error');
+    assert.ok(explain, `${label}: stack-trace page lost Explain this error`);
+    assert.equal(explain.runOptions?.autoExecute, true, `${label}: Explain this error should pre-read the page`);
+    assert.equal(explain.runOptions?.tool, 'read_page', `${label}: Explain this error first tool must be read_page`);
+    // Go panic, PHP fatal, and Python traceback markers must all match even
+    // though they end in punctuation (no trailing word boundary).
+    for (const trace of [
+      'panic: runtime error: invalid memory address or nil pointer dereference\n[signal SIGSEGV]\ngoroutine 1 [running]:',
+      'Fatal error: Uncaught Error: Call to undefined function foo() in /var/www/index.php:12',
+      'Traceback (most recent call last):\n  File "app.py", line 3, in <module>\nValueError: bad value',
+    ]) {
+      assert.ok(build({ url: 'https://example.com/log', title: 'log', text: trace }).some((a) => a.id === 'explain-error'), `${label}: stack-trace marker not detected: ${trace.slice(0, 24)}`);
+    }
+    // A normal prose page must NOT get Explain this error.
+    assert.equal(build({ url: 'https://example.com/blog', title: 'Post', text: 'A calm article about gardening with no errors here.' }).some((a) => a.id === 'explain-error'), false, `${label}: non-error page got Explain this error`);
+
+    // Lookalike hosts and non-package routes stay out.
+    assert.equal(build({ url: 'https://npmjs.com.evil.test/package/react' }).some((a) => a.id === 'summarize-library'), false, `${label}: lookalike npm host got library actions`);
+    assert.equal(build({ url: 'https://stackoverflow.com.evil.test/questions/1/x' }).some((a) => a.id === 'explain-qna'), false, `${label}: lookalike SO host got Q&A action`);
+    assert.equal(build({ url: 'https://www.npmjs.com/search?q=react', title: 'Search' }).some((a) => a.id === 'summarize-library'), false, `${label}: npm search got library actions`);
+    assert.equal(build({ url: 'https://pkg.go.dev/', title: 'Go' }).some((a) => a.id === 'summarize-library'), false, `${label}: pkg.go.dev root got library actions`);
+  }
+
+  assert.deepEqual(buildRecommendedActionsFx(packagePages[0] && { url: packagePages[0].url, title: 'pkg' }), buildRecommendedActionsCh({ url: packagePages[0].url, title: 'pkg' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };

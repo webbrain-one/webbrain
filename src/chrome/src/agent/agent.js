@@ -14142,6 +14142,12 @@ export class Agent extends LoopDetector {
     'summarize-paper': new Set(['read_page']),
     'paper-authors': new Set(['read_page']),
     'summarize-pdf': new Set(['read_page']),
+    // Programmer page-content reads (issue body, CI log, Q&A thread, stack
+    // trace) all start from the current tab, so read_page is the first tool.
+    'summarize-github-issue': new Set(['read_page']),
+    'explain-ci-run': new Set(['read_page']),
+    'explain-qna': new Set(['read_page']),
+    'explain-error': new Set(['read_page']),
   });
   // Tools that return page or document content. Deliberately excludes
   // screenshot, scroll, waits, and window probes: they observe that something
