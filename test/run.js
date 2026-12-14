@@ -46789,6 +46789,8 @@ test('the Desktop page moves its language options into a top select box', () => 
     assert.doesNotMatch(html, /\.desktop-page \.wb-footer-languages \{ display: flex/, `${rel}: footer language list should not be always visible`);
     assert.match(html, /<noscript>[\s\S]*?\.wb-footer-languages \{ display: flex !important/, `${rel}: no-JS should reveal the footer language list`);
     assert.match(html, /window\.location\.assign\(route\)/, `${rel}: the select should navigate on change`);
+    // The header wraps on narrow viewports so the picker and link fit.
+    assert.match(html, /@media \(max-width: 520px\)[\s\S]*?\.desktop-nav \{ flex-wrap: wrap/, `${rel}: header should wrap on narrow screens`);
   }
 });
 

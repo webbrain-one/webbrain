@@ -215,6 +215,14 @@
       .desktop-options { grid-template-columns: 1fr; gap: 38px; }
       .desktop-option { display: block; grid-row: auto; }
     }
+    /* Narrow viewports: let the header wrap so the language picker and the
+       extension link never get pushed past the viewport. */
+    @media (max-width: 520px) {
+      .desktop-nav { flex-wrap: wrap; row-gap: 12px; }
+      .desktop-nav-actions { flex: 1 1 auto; justify-content: flex-end; gap: 12px; }
+      .desktop-language { min-width: 116px; }
+      .desktop-language select { height: 34px; font-size: 12px; }
+    }
   </style>
   <noscript>
     <style>
