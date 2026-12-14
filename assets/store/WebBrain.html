@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebBrain · Chrome Web Store</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f5f0;color:#152d28;margin:0;font:16px system-ui}
+main{max-width:1120px;margin:auto;padding:3vh 4vw 6vh}
+header,nav,footer,.group,.actions,figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-weight:650;padding-bottom:18px;border-bottom:1px solid #d3dad5}
+header img{width:34px;height:34px;border-radius:10px}
+small,footer,.meta{font-size:14px;color:#54625e}
+h1{font:normal clamp(34px,5vw,54px) Georgia;margin:3vh 0;letter-spacing:-.03em}
+select,button,.primary{font:inherit;border:1px solid #bdc9c3;border-radius:9px;padding:11px 15px;background:white;color:inherit;cursor:pointer;max-width:100%;text-decoration:none}
+a{color:#125546;text-underline-offset:4px}
+button:hover,select:hover{background:#e5efeb}
+.primary{background:#125546;color:white;font-weight:600;border-color:#125546}
+.primary:hover{background:#093d32}
+.switch{background:#e3e8e3;padding:4px;border-radius:11px;gap:0}
+.switch button{background:transparent;padding:8px 13px;border:0;font-size:15px}
+.switch [aria-pressed=true]{background:white;box-shadow:0 1px 4px #14312525}
+textarea{display:block;resize:vertical;width:100%;height:55vh;border:1px solid #cdd6ce;border-radius:12px;padding:clamp(16px,3vw,36px);margin:18px 0;font:17px/1.65 system-ui;color:#192522;background:white}
+#msg{color:#125546}
+button:disabled{opacity:.4;cursor:default}
+.meta{margin:16px 0}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 16px}
+figure{margin:0;grid-column:span 2;min-width:0}
+figure:nth-child(-n+2){grid-column:span 3}
+figure img{display:block;width:100%;aspect-ratio:8/5;border-radius:12px}
+figure button{padding:0;display:block;width:100%;overflow:hidden;cursor:zoom-in;border-color:#d2d9d4;border-radius:12px}
+figure button:hover{box-shadow:0 4px 16px #002a1c20;border-color:#125546}
+figcaption{margin-top:9px;font-weight:600;font-size:14px}
+figcaption a{font-weight:450}
+dialog{background:#f5f5f0;border:none;border-radius:16px;width:min(96vw,1320px);padding:14px;color:inherit}
+dialog::backdrop{background:#09251fbd}
+dialog img{display:block;max-width:100%;max-height:76vh;margin:auto auto 12px;border-radius:9px}
+[hidden]{display:none!important}
+@media(max-width:760px){#grid{display:block}figure{margin-bottom:24px}nav .group:first-child{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}header small{display:none}.switch{margin-left:auto}button,.primary{padding:10px}.actions{width:100%}}
+</style>
+<main>
+<header><div class="group"><img src="../store-icon-128.png" alt="">WebBrain <small>Chrome Web Store</small></div>
+<div class="switch group"><button id="descriptions">Descriptions</button><button id="screenshots">Screenshots</button></div></header>
+<h1 id="title"></h1>
+<nav><div class="group"><select aria-label="Language" id="lang"></select>
+<button id="prev" aria-label="Previous language">←</button><button id="next" aria-label="Next language">→</button></div>
+<div class="actions" id="copyActions"><a href="WebBrain-23-descriptions.zip" download>All 23 texts</a><button id="copy" class="primary">Copy description</button></div>
+<a id="bundle" class="primary" download>Download all 5 PNGs ↓</a></nav>
+<section id="text"><textarea readonly aria-label="Long description" id="body"></textarea>
+<footer><span id="count"></span><strong id="msg" role="status"></strong></footer></section>
+<section id="gallery"><p class="meta" id="meta"></p><div id="grid"></div></section>
+</main>
+<dialog id="preview"><img id="full" alt=""><div class="group"><b id="caption"></b><div class="group">
+<button id="back" aria-label="Previous screenshot">←</button><button id="forward" aria-label="Next screenshot">→</button>
+<a id="save" class="primary" download>Download PNG</a><button id="close">Close</button></div></div></dialog>
+<script src="descriptions.js"></script>
+<script>
+const el=id=>document.getElementById(id),menu=el('lang'),area=el('body'),preview=el('preview');
+const titles=['Flight search','Ask a page','Model selection','Browser workflows','SafeSocial'];
+let slide=0,images=[];
+for(const [code,name,native] of rows)menu.add(new Option(name+(native===name?'':' · '+native)+' ('+code+')',code));
+function show(){
+  const [tab,code]=location.hash.slice(1).split('/');
+  menu.value=rows.some(row=>row[0]===code)?code:'en';
+  const shots=tab!=='descriptions';
+  const [locale,name,,text,files]=rows[menu.selectedIndex];
+  el('title').textContent=shots?'Store screenshots':'Store descriptions';
+  el('screenshots').setAttribute('aria-pressed',shots);
+  el('descriptions').setAttribute('aria-pressed',!shots);
+  el('copyActions').hidden=el('text').hidden=shots;
+  el('gallery').hidden=el('bundle').hidden=!shots;
+  el('prev').disabled=!menu.selectedIndex;
+  el('next').disabled=menu.selectedIndex===rows.length-1;
+  preview.close();
+  if(!shots){
+    area.value=text;
+    area.dir=['he','ar','fa'].includes(locale)?'rtl':'ltr';
+    area.lang=locale.replace('_','-');
+    area.scrollTop=0;
+    area.setSelectionRange(0,0);
+    el('count').textContent=(menu.selectedIndex+1)+' / '+rows.length+' · '+text.length.toLocaleString('en')+' characters';
+    el('msg').textContent='';
+    return;
+  }
+  el('meta').textContent=name+' · 5 PNGs · 1280 × 800 · Select an image to enlarge it';
+  el('bundle').href='screenshots/'+locale+'.zip';
+  el('bundle').download='WebBrain-'+locale+'.zip';
+  images=files.map((file,i)=>({url:'screenshots/'+locale+'/'+file,file:locale+'-'+file,title:(i+1)+'. '+titles[i]}));
+  el('grid').replaceChildren(...images.map(({url,file,title},i)=>{
+    const figure=document.createElement('figure');
+    figure.innerHTML='<button><img></button><figcaption><span></span><a>PNG ↓</a></figcaption>';
+    const [button,img,span,a]=figure.querySelectorAll('button,img,span,a');
+    img.src=a.href=url;
+    img.alt=name+' · '+title;
+    span.textContent=title;
+    a.download=file;
+    a.setAttribute('aria-label','Download '+title);
+    button.onclick=()=>openImage(i);
+    return figure;
+  }));
+}
+function openImage(i){
+  slide=(i+images.length)%images.length;
+  const {url,file,title}=images[slide];
+  el('full').src=el('save').href=url;
+  el('save').download=file;
+  el('full').alt=el('caption').textContent=rows[menu.selectedIndex][1]+' · '+title;
+  if(!preview.open)preview.showModal();
+}
+el('close').onclick=()=>preview.close();
+el('back').onclick=()=>openImage(slide-1);
+el('forward').onclick=()=>openImage(slide+1);
+preview.onkeydown=e=>{
+  if(e.key==='ArrowRight')openImage(slide+1);
+  if(e.key==='ArrowLeft')openImage(slide-1);
+};
+function navigate(tab=el('gallery').hidden?'descriptions':'screenshots'){
+  location.hash=tab+'/'+menu.value;
+}
+for(const id of ['descriptions','screenshots'])el(id).onclick=()=>navigate(id);
+menu.onchange=()=>navigate();
+for(const [id,n] of [['prev',-1],['next',1]])el(id).onclick=()=>{menu.selectedIndex+=n;navigate()};
+el('copy').onclick=async()=>{
+  const [,name,,text]=rows[menu.selectedIndex];
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}
+  catch{area.select();try{ok=document.execCommand('copy')}catch{}}
+  el('msg').textContent=ok?name+' copied':'Text selected. Press ⌘C or Ctrl+C.';
+};
+window.onhashchange=show;
+show();
+</script>
+</html>

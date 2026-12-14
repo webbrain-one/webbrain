@@ -737,4 +737,8 @@ async function renderAll() {
   await browser.close();
 }
 
-renderAll().catch((error) => { console.error(error); process.exit(1); });
+export { actScene, html, dataUri };
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  renderAll().catch((error) => { console.error(error); process.exit(1); });
+}

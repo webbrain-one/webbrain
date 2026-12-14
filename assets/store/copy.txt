@@ -1,0 +1,160 @@
+en
+Find the cheapest flights from Istanbul to San Francisco|Search|Found the flight search form|Entered|Pauses before irreversible actions
+Summarize this article in 3 points|AI systems perform tasks that usually require human intelligence.|Examples include search engines, recommendations and self-driving cars.|These systems use data to make decisions and reach goals.
+100+ providers supported
+Not just chat. Real browser workflows.|Research pages, extract data, fill forms, compare results, capture screenshots and record tabs.|Find the top 3 results and explain why they matter|Research across pages|Fill and verify forms|Extract structured data
+Categories to filter|Luxury & status|Travel & lifestyle|Romance & jealousy
+
+nl
+Zoek de goedkoopste vluchten van Istanbul naar San Francisco|Zoeken|Zoekformulier voor vluchten gevonden|Ingevuld|Pauzeert vóór onomkeerbare acties
+Vat dit artikel samen in 3 punten|AI voert taken uit die doorgaans menselijke intelligentie vereisen.|Denk aan zoekmachines, aanbevelingen en zelfrijdende auto’s.|Deze systemen gebruiken gegevens om beslissingen te nemen en doelen te bereiken.
+Meer dan 100 aanbieders
+Meer dan chatten. Werk in je browser.|Onderzoek pagina’s, verzamel gegevens, vul formulieren in, vergelijk resultaten, maak screenshots en neem tabbladen op.|Zoek de 3 beste resultaten en leg uit waarom ze ertoe doen|Doorzoek meerdere pagina’s|Vul formulieren in en controleer ze|Haal gestructureerde gegevens op
+Categorieën om te filteren|Luxe en status|Reizen en leefstijl|Liefde en jaloezie
+
+tr
+İstanbul’dan San Francisco’ya en ucuz uçuşları bul|Ara|Uçuş arama formu bulundu|Girildi|Geri alınamayan işlemlerden önce durur
+Bu yazıyı 3 maddede özetle|Yapay zekâ, normalde insan zekâsı gerektiren işleri yapar.|Arama motorları, öneri sistemleri ve sürücüsüz araçlar buna örnektir.|Bu sistemler karar almak ve hedeflerine ulaşmak için verileri kullanır.
+100’den fazla sağlayıcı
+Sohbetin ötesine geç. Tarayıcıda işlerini tamamla.|Sayfaları araştır, veri çıkar, form doldur, sonuçları karşılaştır, ekran görüntüsü al ve sekmeleri kaydet.|En iyi 3 sonucu bul ve neden önemli olduklarını açıkla|Birden fazla sayfada araştır|Formları doldur ve kontrol et|Yapılandırılmış verileri çıkar
+Filtrelenecek kategoriler|Lüks ve statü|Seyahat ve yaşam tarzı|Aşk ve kıskançlık
+
+de
+Finden Sie die günstigsten Flüge von Istanbul nach San Francisco|Suchen|Flugsuchformular gefunden|Eingabe|Hält vor unwiderruflichen Aktionen an
+Fassen Sie den Artikel in 3 Punkten zusammen|KI übernimmt Aufgaben, die sonst menschliche Intelligenz erfordern.|Beispiele sind Suchmaschinen, Empfehlungen und selbstfahrende Autos.|Diese Systeme nutzen Daten, um Entscheidungen zu treffen und Ziele zu erreichen.
+Über 100 Anbieter
+Mehr als Chat. Aufgaben im Browser erledigen.|Recherchieren Sie auf Webseiten, extrahieren Sie Daten, füllen Sie Formulare aus, vergleichen Sie Ergebnisse und nehmen Sie Screenshots und Tabs auf.|Finden Sie die 3 besten Treffer und erklären Sie ihre Relevanz|Auf mehreren Seiten recherchieren|Formulare ausfüllen und prüfen|Strukturierte Daten extrahieren
+Kategorien filtern|Luxus und Status|Reisen und Lifestyle|Liebe und Eifersucht
+
+fr
+Trouve les vols les moins chers d’Istanbul à San Francisco|Rechercher|Formulaire de recherche de vols trouvé|Saisie|Pause avant toute action irréversible
+Résume cet article en 3 points|L’IA réalise des tâches qui exigent normalement une intelligence humaine.|Exemples : moteurs de recherche, recommandations et voitures autonomes.|Ces systèmes utilisent des données pour prendre des décisions et atteindre leurs objectifs.
+Plus de 100 fournisseurs
+Au-delà du chat, agissez dans le navigateur.|Explorez des pages, extrayez des données, remplissez des formulaires, comparez des résultats, faites des captures et enregistrez des onglets.|Trouve les 3 meilleurs résultats et explique leur intérêt|Explorer plusieurs pages|Remplir et vérifier des formulaires|Extraire des données structurées
+Catégories à filtrer|Luxe et statut|Voyages et mode de vie|Amour et jalousie
+
+es
+Busca los vuelos más baratos de Estambul a San Francisco|Buscar|Formulario de vuelos encontrado|Se ha introducido|Se detiene antes de acciones irreversibles
+Resume este artículo en 3 puntos|La IA realiza tareas que suelen requerir inteligencia humana.|Algunos ejemplos son los buscadores, las recomendaciones y los coches autónomos.|Estos sistemas usan datos para tomar decisiones y alcanzar objetivos.
+Más de 100 proveedores
+Más que un chat. Tareas en tu navegador.|Investiga páginas, extrae datos, rellena formularios, compara resultados, haz capturas de pantalla y graba pestañas.|Busca los 3 mejores resultados y explica por qué importan|Investigar en varias páginas|Rellenar y comprobar formularios|Extraer datos estructurados
+Categorías para filtrar|Lujo y estatus|Viajes y estilo de vida|Amor y celos
+
+pt_BR
+Encontre os voos mais baratos de Istambul para São Francisco|Pesquisar|Formulário de busca de voos encontrado|Campo preenchido|Pausa antes de ações irreversíveis
+Resuma este artigo em 3 pontos|A IA realiza tarefas que normalmente exigem inteligência humana.|Alguns exemplos são buscadores, recomendações e carros autônomos.|Esses sistemas usam dados para tomar decisões e alcançar objetivos.
+Mais de 100 provedores
+Além do chat. Resolva tarefas no navegador.|Pesquise páginas, extraia dados, preencha formulários, compare resultados, faça capturas de tela e grave abas.|Encontre os 3 melhores resultados e explique por que importam|Pesquisar em várias páginas|Preencher e conferir formulários|Extrair dados estruturados
+Categorias para filtrar|Luxo e status|Viagens e estilo de vida|Romance e ciúmes
+
+zh_CN
+查找从伊斯坦布尔飞往旧金山的最低价航班|搜索|已找到航班搜索表单|已输入|执行不可撤销的操作前会暂停
+用三点概括这篇文章|人工智能可以完成通常需要人类智能的任务。|搜索引擎、推荐系统和自动驾驶汽车都是常见的例子。|这些系统利用数据做出决策，实现目标。
+支持超过 100 家服务商
+不止是聊天，还能在浏览器中完成任务。|查阅网页、提取数据、填写表单、比较结果、截取屏幕并录制标签页。|找出最好的三个结果，并说明它们为什么重要|跨网页调研|填写并核对表单|提取结构化数据
+选择要过滤的类别|奢侈品与地位|旅行与生活方式|恋爱与嫉妒
+
+ja
+イスタンブールからサンフランシスコへの最安便を探して|検索|航空券の検索フォームを検出|入力済み|取り消せない操作の前に一時停止します
+この記事を3つのポイントにまとめて|AI は通常、人間の知能を必要とする作業を行います。|検索エンジン、おすすめ機能、自動運転車などがその例です。|データを活用して判断し、目標を達成します。
+100以上のプロバイダーに対応
+チャットの先へ。ブラウザで作業を完了。|ページの調査、データ抽出、フォーム入力、結果の比較、スクリーンショットの撮影、タブの録画ができます。|上位3件の結果を探して、重要な理由を説明して|複数のページを調査|フォームに入力して確認|構造化データを抽出
+フィルター対象のカテゴリ|ぜいたく品とステータス|旅行とライフスタイル|恋愛と嫉妬
+
+ko
+이스탄불에서 샌프란시스코까지 가장 저렴한 항공편을 찾아 줘|검색|항공편 검색 양식을 찾았습니다|입력 완료|되돌릴 수 없는 작업 전에 일시 중지합니다
+이 글을 세 가지 요점으로 정리해 줘|AI는 보통 사람의 지능이 필요한 작업을 수행합니다.|검색 엔진, 추천 시스템, 자율주행 자동차가 대표적인 예입니다.|이러한 시스템은 데이터를 이용해 의사 결정을 하고 목표를 달성합니다.
+100개 이상의 제공업체 지원
+채팅을 넘어 브라우저에서 작업까지.|웹페이지 조사, 데이터 추출, 양식 작성, 결과 비교, 화면 캡처와 탭 녹화까지 가능합니다.|가장 좋은 결과 3개를 찾고 왜 중요한지 알려 줘|여러 페이지에서 조사하기|양식 작성 및 확인|구조화된 데이터 추출
+필터링할 카테고리|명품과 지위|여행과 라이프스타일|연애와 질투
+
+ru
+Найди самые дешёвые рейсы из Стамбула в Сан-Франциско|Найти|Форма поиска рейсов найдена|Введено|Пауза перед необратимыми действиями
+Изложи статью в трёх пунктах|ИИ выполняет задачи, для которых обычно нужен человеческий интеллект.|Примеры — поисковые системы, рекомендации и беспилотные автомобили.|Такие системы используют данные для принятия решений и достижения целей.
+Более 100 поставщиков
+Больше, чем чат. Задачи в браузере.|Изучайте страницы, извлекайте данные, заполняйте формы, сравнивайте результаты, делайте снимки экрана и записывайте видео вкладок.|Найди 3 лучших результата и объясни их значимость|Исследовать несколько страниц|Заполнить и проверить формы|Извлечь структурированные данные
+Категории для фильтрации|Роскошь и статус|Путешествия и образ жизни|Любовь и ревность
+
+uk
+Знайди найдешевші рейси зі Стамбула до Сан-Франциско|Шукати|Знайдено форму пошуку рейсів|Введено|Пауза перед незворотними діями
+Виклади статтю в трьох пунктах|ШІ виконує завдання, для яких зазвичай потрібен людський інтелект.|Приклади — пошукові системи, рекомендації й безпілотні автомобілі.|Такі системи використовують дані для ухвалення рішень і досягнення цілей.
+Понад 100 постачальників
+Більше ніж чат. Завдання в браузері.|Досліджуйте сторінки, видобувайте дані, заповнюйте форми, порівнюйте результати, робіть знімки екрана й записуйте вкладки.|Знайди 3 найкращі результати й поясни їхню важливість|Дослідити кілька сторінок|Заповнити й перевірити форми|Видобути структуровані дані
+Категорії для фільтрації|Розкіш і статус|Подорожі та стиль життя|Кохання й ревнощі
+
+pl
+Znajdź najtańsze loty ze Stambułu do San Francisco|Szukaj|Znaleziono wyszukiwarkę lotów|Wpisano|Pauza przed nieodwracalnymi działaniami
+Streść artykuł w 3 punktach|AI wykonuje zadania zwykle wymagające ludzkiej inteligencji.|Przykłady to wyszukiwarki, systemy rekomendacji i autonomiczne samochody.|Takie systemy korzystają z danych, aby podejmować decyzje i osiągać cele.
+Ponad 100 dostawców
+Więcej niż czat. Zadania w przeglądarce.|Przeglądaj strony, pobieraj dane, wypełniaj formularze, porównuj wyniki, rób zrzuty ekranu i nagrywaj karty.|Znajdź 3 najlepsze wyniki i wyjaśnij ich znaczenie|Przeszukaj wiele stron|Wypełnij i sprawdź formularze|Wyodrębnij uporządkowane dane
+Kategorie do filtrowania|Luksus i status|Podróże i styl życia|Miłość i zazdrość
+
+id
+Cari penerbangan termurah dari Istanbul ke San Francisco|Cari|Formulir pencarian penerbangan ditemukan|Diisi|Berhenti sebelum tindakan yang tidak bisa dibatalkan
+Ringkas artikel ini dalam 3 poin|AI mengerjakan tugas yang biasanya membutuhkan kecerdasan manusia.|Contohnya mesin pencari, sistem rekomendasi, dan mobil otonom.|Sistem ini memakai data untuk mengambil keputusan dan mencapai tujuan.
+Mendukung lebih dari 100 penyedia
+Lebih dari obrolan. Kerjakan tugas di browser.|Teliti halaman, ambil data, isi formulir, bandingkan hasil, ambil tangkapan layar, dan rekam tab.|Temukan 3 hasil terbaik dan jelaskan mengapa hasil itu penting|Teliti beberapa halaman|Isi dan periksa formulir|Ekstrak data terstruktur
+Kategori untuk difilter|Kemewahan dan status|Perjalanan dan gaya hidup|Asmara dan kecemburuan
+
+ms
+Cari penerbangan termurah dari Istanbul ke San Francisco|Cari|Borang carian penerbangan ditemui|Dimasukkan|Berhenti sebelum tindakan yang tidak boleh dibuat asal
+Ringkaskan artikel ini dalam 3 isi utama|AI melakukan tugas yang biasanya memerlukan kecerdasan manusia.|Contohnya enjin carian, sistem cadangan dan kereta pandu sendiri.|Sistem ini menggunakan data untuk membuat keputusan dan mencapai matlamat.
+Lebih 100 penyedia disokong
+Lebih daripada sembang. Urus tugas dalam pelayar.|Kaji halaman, ekstrak data, isi borang, bandingkan hasil, ambil tangkapan skrin dan rakam tab.|Cari 3 hasil terbaik dan jelaskan kepentingannya|Kaji beberapa halaman|Isi dan semak borang|Ekstrak data berstruktur
+Kategori untuk ditapis|Kemewahan dan status|Perjalanan dan gaya hidup|Percintaan dan cemburu
+
+fil
+Hanapin ang pinakamurang flight mula Istanbul papuntang San Francisco|Hanapin|Nakita ang form para sa paghahanap ng flight|Inilagay|Hihinto bago ang aksyong hindi na mababawi
+Ibuod ang artikulong ito sa 3 punto|Ginagawa ng AI ang mga gawaing karaniwang nangangailangan ng talino ng tao.|Halimbawa nito ang mga search engine, rekomendasyon at sasakyang kusang nagmamaneho.|Gumagamit ang mga ito ng datos para magpasya at makamit ang mga layunin.
+Higit sa 100 provider
+Higit pa sa chat. Tapusin ang gawain sa browser.|Magsaliksik, kumuha ng datos, sagutan ang mga form, ihambing ang mga resulta, kumuha ng screenshot at mag-record ng tab.|Hanapin ang 3 pinakamahusay na resulta at ipaliwanag ang halaga ng mga ito|Magsaliksik sa iba’t ibang pahina|Sagutan at suriin ang mga form|Kumuha ng nakabalangkas na datos
+Mga kategoryang sasalain|Luho at katayuan|Paglalakbay at pamumuhay|Pag-ibig at selos
+
+vi
+Tìm chuyến bay rẻ nhất từ Istanbul đến San Francisco|Tìm kiếm|Đã tìm thấy biểu mẫu tìm chuyến bay|Đã nhập|Tạm dừng trước thao tác không thể hoàn tác
+Tóm tắt bài này thành 3 ý|AI thực hiện những việc thường cần đến trí tuệ con người.|Ví dụ gồm công cụ tìm kiếm, hệ thống đề xuất và xe tự lái.|Các hệ thống này dùng dữ liệu để ra quyết định và đạt mục tiêu.
+Hỗ trợ hơn 100 nhà cung cấp
+Không chỉ trò chuyện. Làm việc trên trình duyệt.|Nghiên cứu trang web, trích xuất dữ liệu, điền biểu mẫu, so sánh kết quả, chụp màn hình và ghi hình thẻ.|Tìm 3 kết quả tốt nhất và giải thích vì sao chúng quan trọng|Nghiên cứu nhiều trang|Điền và kiểm tra biểu mẫu|Trích xuất dữ liệu có cấu trúc
+Danh mục cần lọc|Xa hoa và địa vị|Du lịch và lối sống|Tình yêu và ghen tuông
+
+ar
+ابحث عن أرخص الرحلات من إسطنبول إلى سان فرانسيسكو|بحث|تم العثور على نموذج البحث عن الرحلات|تم إدخال|يتوقف قبل أي إجراء لا يمكن التراجع عنه
+لخّص المقال في ثلاث نقاط|ينفّذ الذكاء الاصطناعي مهام تتطلب عادةً ذكاءً بشريًا.|من الأمثلة محركات البحث وأنظمة التوصية والسيارات ذاتية القيادة.|تستخدم هذه الأنظمة البيانات لاتخاذ القرارات وتحقيق الأهداف.
+دعم أكثر من 100 مزوّد
+أكثر من محادثة. أنجز مهامك في المتصفح.|ابحث في الصفحات واستخرج البيانات واملأ النماذج وقارن النتائج والتقط صور الشاشة وسجّل علامات التبويب.|اعثر على أفضل ثلاث نتائج واشرح أهميتها|البحث في عدة صفحات|ملء النماذج والتحقق منها|استخراج بيانات منظّمة
+فئات للتصفية|الرفاهية والمكانة|السفر ونمط الحياة|الحب والغيرة
+
+he
+מצא את הטיסות הזולות ביותר מאיסטנבול לסן פרנסיסקו|חיפוש|טופס חיפוש הטיסות נמצא|הוזן|עצירה לפני פעולות בלתי הפיכות
+סכם את המאמר בשלוש נקודות|בינה מלאכותית מבצעת משימות שדורשות בדרך כלל תבונה אנושית.|דוגמאות לכך הן מנועי חיפוש, מערכות המלצה ומכוניות אוטונומיות.|מערכות אלה נעזרות בנתונים כדי לקבל החלטות ולהשיג מטרות.
+תמיכה ביותר מ־100 ספקים
+מעבר לצ׳אט. מבצעים משימות בדפדפן.|חקרו דפים, חלצו נתונים, מלאו טפסים, השוו תוצאות, צלמו את המסך והקליטו כרטיסיות.|מצא את שלוש התוצאות הטובות ביותר והסבר את חשיבותן|מחקר בכמה דפים|מילוי ובדיקת טפסים|חילוץ נתונים מובנים
+קטגוריות לסינון|יוקרה ומעמד|טיולים וסגנון חיים|אהבה וקנאה
+
+fa
+ارزان‌ترین پروازهای استانبول به سان‌فرانسیسکو را پیدا کن|جست‌وجو|فرم جست‌وجوی پرواز پیدا شد|وارد شد|پیش از اقدامات برگشت‌ناپذیر مکث می‌کند
+این مقاله را در سه نکته خلاصه کن|هوش مصنوعی کارهایی را انجام می‌دهد که معمولاً به هوش انسان نیاز دارند.|موتورهای جست‌وجو، سامانه‌های پیشنهاددهنده و خودروهای خودران نمونه‌هایی از آن هستند.|این سامانه‌ها از داده‌ها برای تصمیم‌گیری و رسیدن به اهداف استفاده می‌کنند.
+پشتیبانی از بیش از ۱۰۰ ارائه‌دهنده
+فراتر از گفتگو. کارهایتان را در مرورگر انجام دهید.|صفحات را بررسی کنید، داده استخراج کنید، فرم پر کنید، نتایج را مقایسه کنید، عکس صفحه بگیرید و برگه‌ها را ضبط کنید.|سه نتیجهٔ برتر را پیدا کن و اهمیتشان را توضیح بده|پژوهش در چند صفحه|تکمیل و بررسی فرم‌ها|استخراج داده‌های ساختاریافته
+دسته‌های قابل فیلتر|تجمل و جایگاه|سفر و سبک زندگی|عشق و حسادت
+
+hi
+इस्तांबुल से सैन फ़्रांसिस्को की सबसे सस्ती उड़ानें खोजो|खोजें|उड़ान खोजने का फ़ॉर्म मिला|दर्ज किया|जिन कामों को वापस नहीं लिया जा सकता, उनसे पहले रुकता है
+इस लेख का सार 3 बिंदुओं में बताओ|एआई ऐसे काम करता है जिनमें आम तौर पर इंसानी बुद्धि लगती है।|सर्च इंजन, सुझाव देने वाले सिस्टम और अपने आप चलने वाली कारें इसके उदाहरण हैं।|ये सिस्टम फ़ैसले लेने और लक्ष्य पाने के लिए डेटा इस्तेमाल करते हैं।
+100 से ज़्यादा प्रदाताओं का समर्थन
+चैट से आगे बढ़ें। ब्राउज़र में काम पूरे करें।|पेजों पर शोध करें, डेटा निकालें, फ़ॉर्म भरें, नतीजों की तुलना करें, स्क्रीनशॉट लें और टैब रिकॉर्ड करें।|सबसे अच्छे 3 नतीजे खोजो और बताओ कि वे क्यों ज़रूरी हैं|कई पेजों पर शोध करें|फ़ॉर्म भरें और जाँचें|संरचित डेटा निकालें
+फ़िल्टर की श्रेणियाँ|विलासिता और प्रतिष्ठा|यात्रा और जीवनशैली|प्रेम और ईर्ष्या
+
+bn
+ইস্তানবুল থেকে সান ফ্রান্সিসকোর সবচেয়ে সস্তা ফ্লাইট খুঁজে দাও|খুঁজুন|ফ্লাইট খোঁজার ফর্ম পাওয়া গেছে|লেখা হয়েছে|ফেরানো যায় না এমন কাজের আগে থামে
+এই নিবন্ধের সারাংশ ৩টি পয়েন্টে বলো|এআই এমন কাজ করে যার জন্য সাধারণত মানুষের বুদ্ধির প্রয়োজন হয়।|সার্চ ইঞ্জিন, সুপারিশ ব্যবস্থা আর স্বয়ংচালিত গাড়ি এর উদাহরণ।|এই ব্যবস্থাগুলো সিদ্ধান্ত নিতে আর লক্ষ্য পূরণ করতে তথ্য ব্যবহার করে।
+১০০টিরও বেশি পরিষেবা প্রদানকারী
+চ্যাটের বাইরেও ব্রাউজারে কাজ শেষ করুন।|পেজ নিয়ে গবেষণা করুন, তথ্য বের করুন, ফর্ম পূরণ করুন, ফলাফল তুলনা করুন, স্ক্রিনশট নিন এবং ট্যাব রেকর্ড করুন।|সেরা ৩টি ফলাফল খুঁজে তাদের গুরুত্ব বোঝাও|একাধিক পেজে গবেষণা করুন|ফর্ম পূরণ করে যাচাই করুন|কাঠামোবদ্ধ তথ্য বের করুন
+ফিল্টারের বিভাগ|বিলাসিতা ও মর্যাদা|ভ্রমণ ও জীবনধারা|প্রেম ও ঈর্ষা
+
+th
+หาเที่ยวบินที่ถูกที่สุดจากอิสตันบูลไปซานฟรานซิสโก|ค้นหา|พบแบบฟอร์มค้นหาเที่ยวบินแล้ว|กรอกแล้ว|หยุดก่อนดำเนินการที่ย้อนกลับไม่ได้
+สรุปบทความนี้เป็น 3 ข้อ|AI ทำงานที่ปกติต้องใช้สติปัญญาของมนุษย์|ตัวอย่างเช่น เครื่องมือค้นหา ระบบแนะนำ และรถยนต์ไร้คนขับ|ระบบเหล่านี้ใช้ข้อมูลเพื่อตัดสินใจและบรรลุเป้าหมาย
+รองรับผู้ให้บริการกว่า 100 ราย
+ทำได้มากกว่าแชต ทำงานให้เสร็จในเบราว์เซอร์|ค้นคว้าข้อมูลจากเว็บ ดึงข้อมูล กรอกแบบฟอร์ม เปรียบเทียบผลลัพธ์ จับภาพหน้าจอ และบันทึกวิดีโอแท็บ|ค้นหา 3 ผลลัพธ์ที่ดีที่สุดและอธิบายว่าทำไมจึงสำคัญ|ค้นคว้าจากหลายหน้า|กรอกและตรวจสอบแบบฟอร์ม|ดึงข้อมูลที่มีโครงสร้าง
+หมวดหมู่ที่จะกรอง|ความหรูหราและสถานะ|การเดินทางและไลฟ์สไตล์|ความรักและความหึงหวง
