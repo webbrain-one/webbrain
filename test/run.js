@@ -24904,7 +24904,7 @@ test('version 33-and-later licensing boundary is consistent across project metad
   assert.doesNotMatch(rootLicense, /releases before 33\.0\.0 remain available under the MIT License/i);
   assert.match(fs.readFileSync(path.join(ROOT, 'LICENSES/MIT.txt'), 'utf8'), /^MIT License/);
 
-  for (const subproject of ['mcp-server', 'lmstudio-plugin']) {
+  for (const subproject of ['integrations/mcp-server', 'integrations/lmstudio-plugin']) {
     const metadata = JSON.parse(fs.readFileSync(path.join(ROOT, subproject, 'package.json'), 'utf8'));
     assert.equal(metadata.license, 'MIT', `${subproject}: independent package should retain its stated license`);
     assert.match(fs.readFileSync(path.join(ROOT, subproject, 'LICENSE'), 'utf8'), /^MIT License/);
@@ -69287,20 +69287,20 @@ test('MCP bridge settings live under Bridge and keep setup guidance in sync acro
     }
   }
 
-  for (const rel of ['README.md', 'mcp-server/README.md', 'lmstudio-plugin/README.md']) {
+  for (const rel of ['README.md', 'integrations/mcp-server/README.md', 'integrations/lmstudio-plugin/README.md']) {
     const readme = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.match(readme, /Settings → Bridge/, `${rel}: bridge setup path should match the Chromium UI`);
   }
   const rootReadme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  const mcpReadme = fs.readFileSync(path.join(ROOT, 'mcp-server/README.md'), 'utf8');
+  const mcpReadme = fs.readFileSync(path.join(ROOT, 'integrations/mcp-server/README.md'), 'utf8');
   for (const [label, readme] of [['root README', rootReadme], ['MCP README', mcpReadme]]) {
     assert.match(readme, /npx -y @webbrain\/mcp-server/, `${label}: should document how to launch the MCP bridge`);
     assert.match(readme, /Connection error: WebSocket error/, `${label}: should explain the generic listener failure`);
     assert.match(readme, /17373[\s\S]*17374[\s\S]*17375/, `${label}: should distinguish the three bridge destinations`);
   }
-  const mcpBridge = fs.readFileSync(path.join(ROOT, 'mcp-server/src/bridge.ts'), 'utf8');
-  const mcpIndex = fs.readFileSync(path.join(ROOT, 'mcp-server/src/index.ts'), 'utf8');
-  const lmBridge = fs.readFileSync(path.join(ROOT, 'lmstudio-plugin/src/util/bridgeClient.ts'), 'utf8');
+  const mcpBridge = fs.readFileSync(path.join(ROOT, 'integrations/mcp-server/src/bridge.ts'), 'utf8');
+  const mcpIndex = fs.readFileSync(path.join(ROOT, 'integrations/mcp-server/src/index.ts'), 'utf8');
+  const lmBridge = fs.readFileSync(path.join(ROOT, 'integrations/lmstudio-plugin/src/util/bridgeClient.ts'), 'utf8');
   for (const [label, source] of [['MCP error', mcpBridge], ['MCP connection', mcpIndex], ['LM Studio connection', lmBridge]]) {
     assert.match(source, /Settings → Bridge/, `${label}: runtime setup guidance should match the UI`);
   }

@@ -252,8 +252,8 @@ yapılmalıdır.
 src/chrome/     Manifest V3 derlemesi — service worker, chrome.scripting, sidePanel
 src/firefox/    Manifest V2 derlemesi — background page, executeScript, sidebar_action
 docs/           Tasarım ve referans belgeleri (en, zh-CN, fr)
-mcp-server/     MCP sunucusu — Claude Code, Codex ve Cursor'dan tarayıcı görevlerini devralma
-lmstudio-plugin/  Bağımsız LM Studio eklentisi olarak web araçları + tarayıcı görevlerini devralma
+integrations/mcp-server/     MCP sunucusu — Claude Code, Codex ve Cursor'dan tarayıcı görevlerini devralma
+integrations/lmstudio-plugin/  Bağımsız LM Studio eklentisi olarak web araçları + tarayıcı görevlerini devralma
 web/            Tanıtım sitesi ve dokümantasyon sitesi
 test/           Node test paketi, LLM senaryo kıyaslamaları, güvenlik veri setleri
 ```
@@ -308,7 +308,7 @@ Ayarlar kısmında **Connection error: WebSocket error** (Bağlantı hatası: We
 uyarısı alıyorsanız, yapılandırılan URL'yi dinleyen bir süreç (listener) yok demektir.
 MCP sunucusunu başlatın, URL'nin `17374` numaralı portu kullandığından emin olun
 ve sunucu sürecini çalışır durumda bırakın. Dinleyici kontrolü ve diğer köprü portları
-hakkında bilgi için [`mcp-server` sorun giderme kılavuzuna](../../mcp-server/README.md#troubleshooting) bakın.
+hakkında bilgi için [`mcp-server` sorun giderme kılavuzuna](../../integrations/mcp-server/README.md#troubleshooting) bakın.
 
 ```
 webbrain_run(task: "Stripe panosunu aç ve geçen haftaki başarısız
@@ -318,7 +318,7 @@ webbrain_run(task: "Stripe panosunu aç ve geçen haftaki başarısız
 Çağıran tarafın düz metin bir özet yerine öngörülebilir ve yapılandırılmış bir çıktıya
 ihtiyaç duyduğu durumlarda, JSON Şeması (JSON Schema) ile birlikte `webbrain_extract` kullanın. Sunucu görev düzeyinde altı araç sunar: çalıştırma (run), yapılandırılmış veri çıkarma (structured extraction), durum (status), açıklama talebine yanıt (clarification response), iptal (abort) ve bağlantı tanılaması (connection diagnostics).
 
-`mode='ask'` modu salt okunurdur. `mode='act'` modu ise tıklama ve yazma işlemlerini gerçekleştirebilir; ancak bu işlemler, bir insanın karşılaştığı tarayıcı içi onay istemlerine tabidir. Sunucu, yaklaşık 50 adet düşük seviyeli tarayıcı ilkel komutu (primitive) yerine görev devretme (delegation) yeteneği sunar; WebBrain'in izin denetim mekanizması (permission gate) ajan döngüsü içinde yer aldığından, bir soket üzerinden doğrudan ilkel komut erişimi sağlamak bu denetim mekanizmasının altında kalır ve onu devre dışı bırakırdı. Ayrıntılar [`mcp-server/`](../../mcp-server/) dizinindedir.
+`mode='ask'` modu salt okunurdur. `mode='act'` modu ise tıklama ve yazma işlemlerini gerçekleştirebilir; ancak bu işlemler, bir insanın karşılaştığı tarayıcı içi onay istemlerine tabidir. Sunucu, yaklaşık 50 adet düşük seviyeli tarayıcı ilkel komutu (primitive) yerine görev devretme (delegation) yeteneği sunar; WebBrain'in izin denetim mekanizması (permission gate) ajan döngüsü içinde yer aldığından, bir soket üzerinden doğrudan ilkel komut erişimi sağlamak bu denetim mekanizmasının altında kalır ve onu devre dışı bırakırdı. Ayrıntılar [`integrations/mcp-server/`](../../integrations/mcp-server/) dizinindedir.
 
 Eksiksiz istemci kurulumu, araç argümanları, çalıştırma yaşam döngüsü, yapılandırılmış çıktı örnekleri, güvenlik sınırları ve sorun giderme kılavuzu [`web/docs/mcp/`](../../web/docs/mcp/) adresinde yer almaktadır.
 
@@ -337,7 +337,7 @@ lms clone webbrain/web-tools
 
 `fetch_url` ve `research_url` saf Node HTTP kullanır; tarayıcı gerektirmezler ancak çerez, oturum veya JavaScript desteği de sunmazlar. Bir Chromium tarayıcısında uzantı yüklüyken, `browser_task` işlemi gerçek ve oturum açılmış tarayıcınıza bir görev devri ekler; böylece standart HTTP'nin erişemediği, kimlik doğrulaması gerektiren ve istemci tarafında oluşturulan (client-rendered) sayfalara ulaşılabilir. Uzantı bağlı olmadığında işlem yapılabilir bir mesajla geri bildirim verilir ve HTTP araçları Firefox üzerinde çalışmaya devam eder.
 
-Kaynak: [`lmstudio-plugin/`](../../lmstudio-plugin/).
+Kaynak: [`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/).
 
 ## Katkıda Bulunanlar
 

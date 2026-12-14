@@ -200,7 +200,7 @@ Chrome 侧边面板快捷键在 WebBrain 侧边面板获得焦点时生效。
 src/chrome/     Manifest V3 构建 —— service worker、chrome.scripting、sidePanel
 src/firefox/    Manifest V2 构建 —— 背景页、executeScript、sidebar_action
 docs/           设计与参考文档（en、zh-CN、fr）
-lmstudio-plugin/  作为独立 LM Studio 插件的 fetch_url + research_url
+integrations/lmstudio-plugin/  作为独立 LM Studio 插件的 fetch_url + research_url
 web/            官网与文档站点
 test/           Node 测试套件、LLM 场景基准、安全语料
 ```
@@ -240,7 +240,7 @@ LM Studio 聊天中使用网页抓取工具、又不想运行完整浏览器扩�
 lms clone webbrain/web-tools
 ```
 
-源代码：[`lmstudio-plugin/`](../../lmstudio-plugin/)。
+源代码：[`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/)。
 
 
 ## 贡献者

@@ -24,7 +24,7 @@ const ALLOWED_BRIDGE_ACTIONS = new Set([
 // Local bridges (the MCP server and the LM Studio plugin) challenge each new
 // socket with a nonce and only trust it after it returns this HMAC, keyed by
 // the pairing key the user pasted in Settings. The key never crosses the
-// socket. Keep in sync with mcp-server/src/pairing.ts.
+// socket. Keep in sync with integrations/mcp-server/src/pairing.ts.
 const PAIRING_SCHEME = 'hmac-sha256-v1';
 const PAIRING_PROOF_LABEL = 'webbrain-bridge-pairing-v1:';
 const PAIRING_CLOSE_CODE = 4001;

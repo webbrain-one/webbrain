@@ -4,7 +4,7 @@
 // margins, decisions and probabilities. Lossy screenshots (JPEG, WebP) are
 // reported apart: Go's decoders do not reproduce Chrome's pixels exactly.
 //
-//   cd webbrain-systray && go run ./tools/d1check -engine compass -model <bundle dir> \
+//   cd apps/webbrain-systray && go run ./tools/d1check -engine compass -model <bundle dir> \
 //     -ort <onnxruntime library> -cases <fixtures>/cases.json -trace -threads 8 -out go.json
 //   node scripts/models/compass-vld/parity-compare.mjs go.json ref.json <fixtures>/case-images.json
 import fs from 'node:fs';

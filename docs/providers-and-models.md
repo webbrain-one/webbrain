@@ -1329,7 +1329,7 @@ Download the separate desktop app: [Windows installer](https://github.com/webbra
 [macOS universal app](https://github.com/webbrain-one/webbrain/releases/download/systray-v0.2.1/WebBrain-Companion-0.2.1-macos-universal.zip),
 [Linux x64](https://github.com/webbrain-one/webbrain/releases/download/systray-v0.2.1/WebBrain-Companion-0.2.1-linux-x64.tar.gz),
 or [Linux Arm64](https://github.com/webbrain-one/webbrain/releases/download/systray-v0.2.1/WebBrain-Companion-0.2.1-linux-arm64.tar.gz).
-Its [source and full setup guide](../webbrain-systray/README.md)
+Its [source and full setup guide](../apps/webbrain-systray/README.md)
 describe supported accounts, the optional Bonsai local model, and the
 platform-specific install steps. In **Settings → Models → LLM → WebBrain Companion**,
 leave the default `http://127.0.0.1:8327/v1` URL unless the app shows another

@@ -862,13 +862,13 @@ async function main() {
   await syncLanguageFlagAssets();
   await syncProviderIconAssets();
   // Keep the published Companion download page in sync with the standalone app.
-  await cp(path.join(ROOT, '..', 'webbrain-systray', 'web'), path.join(ROOT, 'companion'), {
+  await cp(path.join(ROOT, '..', 'apps', 'webbrain-systray', 'web'), path.join(ROOT, 'companion'), {
     recursive: true,
     force: true,
     filter: (source) => !['build.py', 'README.md', 'tools', 'locales', '__pycache__'].includes(path.basename(source)),
   });
   await mkdir(path.join(ROOT, 'desktop'), { recursive: true });
-  await cp(path.join(ROOT, '..', 'murshid', 'web', 'art', 'screenshot', 'murshid-webbrain-1x.webp'),
+  await cp(path.join(ROOT, '..', 'apps', 'murshid', 'web', 'art', 'screenshot', 'murshid-webbrain-1x.webp'),
     path.join(ROOT, 'desktop', 'murshid.webp'));
 
   // Load English first so others can fall back for missing keys.

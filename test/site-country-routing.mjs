@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import webbrain from '../web/middleware.js';
-import murshid from '../murshid/web/middleware.ts';
+import murshid from '../apps/murshid/web/middleware.ts';
 
 const countries = {
   ar: 'EG', az: 'AZ', bn: 'BD', de: 'DE', el: 'GR', es: 'MX', fa: 'IR', fr: 'FR',
@@ -18,7 +18,7 @@ function request(path, country = 'TR', headers = {}, method = 'GET') {
   } });
 }
 
-for (const [site, handle] of [['web', webbrain], ['murshid/web', murshid]]) {
+for (const [site, handle] of [['web', webbrain], ['apps/murshid/web', murshid]]) {
   const root = new URL('../' + site + '/', import.meta.url);
   test(site + ' preserves direct visits, English selection and explicit locales', () => {
     for (const relation of ['none', 'same-site', 'same-origin', '']) {

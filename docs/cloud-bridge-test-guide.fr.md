@@ -103,7 +103,7 @@ Dans un terminal (le laisser ouvert) :
 
 ```bash
 cd ~/Documents/webbrain
-node examples/cloud-bridge-approval-server.mjs --token dev-token
+node docs/examples/cloud-bridge-approval-server.mjs --token dev-token
 ```
 
 Vous devez voir : `Listening on ws://127.0.0.1:17374/extension`.
@@ -185,7 +185,7 @@ Mettre un autre token dans Settings puis **Save & test connection** : la preuve 
 
 ### F. Mode historique (sans token)
 
-Vider le champ token et sauvegarder : plus aucune approbation n'est exigée, le comportement est celui d'avant la feature (serveur MCP local inchangé). Le serveur de test ne l'acceptera pas (il exige un token) ; ce mode se teste avec le serveur MCP du dépôt (`mcp-server/`). Attention : sans token, n'importe quel programme qui écoute le premier sur le port configuré peut piloter le navigateur.
+Vider le champ token et sauvegarder : plus aucune approbation n'est exigée, le comportement est celui d'avant la feature (serveur MCP local inchangé). Le serveur de test ne l'acceptera pas (il exige un token) ; ce mode se teste avec le serveur MCP du dépôt (`integrations/mcp-server/`). Attention : sans token, n'importe quel programme qui écoute le premier sur le port configuré peut piloter le navigateur.
 
 ### G. Ancien `hello` avec token (déprécié)
 

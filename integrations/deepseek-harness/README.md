@@ -22,9 +22,9 @@ dsh plugin --profile web add @webbrain/dsh-local@0.1.0
 If either package version is unavailable from your registry, start at the WebBrain repository root. Build the server, link it into the bundle, and install the bundle into your Harness profile.
 
 ```sh
-npm --prefix mcp-server ci
+npm --prefix integrations/mcp-server ci
 cd integrations/deepseek-harness
-npm install --no-save --package-lock=false ../../mcp-server
+npm install --no-save --package-lock=false ../mcp-server
 cd ../..
 dsh plugin --profile web add ./integrations/deepseek-harness
 ```
@@ -33,7 +33,7 @@ Keep this checkout available while the plugin is installed. Restart the profile 
 
 ## Pair the browser
 
-1. Once the server starts, open `~/.webbrain/bridge-key` on macOS or Linux, or `%USERPROFILE%\.webbrain\bridge-key` on Windows. You can also print the same key in your own terminal with `npx -y @webbrain/mcp-server@0.1.2 pairing-key`. For a checkout installation, run `node mcp-server/dist/index.js pairing-key` from the repository root. Copy the value directly into the extension.
+1. Once the server starts, open `~/.webbrain/bridge-key` on macOS or Linux, or `%USERPROFILE%\.webbrain\bridge-key` on Windows. You can also print the same key in your own terminal with `npx -y @webbrain/mcp-server@0.1.2 pairing-key`. For a checkout installation, run `node integrations/mcp-server/dist/index.js pairing-key` from the repository root. Copy the value directly into the extension.
 2. In **WebBrain → Settings → Bridge**, choose **DeepSeek Harness**. If your extension does not show that button yet, choose **MCP** or enter `ws://127.0.0.1:17374/extension` manually. Paste the value into **Pairing key** and click **Save & test connection**.
 3. In Harness, ask it to call `mcp__webbrain__webbrain_connection`. A paired browser reports `Connected.`.
 

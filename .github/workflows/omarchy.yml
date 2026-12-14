@@ -5,7 +5,7 @@ on:
     paths:
       - ".github/workflows/omarchy.yml"
       - "integrations/omarchy/**"
-      - "mcp-server/**"
+      - "integrations/mcp-server/**"
       - "docs/omarchy.md"
       - "web/docs/omarchy/**"
   push:
@@ -13,7 +13,7 @@ on:
     paths:
       - ".github/workflows/omarchy.yml"
       - "integrations/omarchy/**"
-      - "mcp-server/**"
+      - "integrations/mcp-server/**"
 
 permissions:
   contents: read
@@ -32,13 +32,13 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: mcp-server/package-lock.json
+          cache-dependency-path: integrations/mcp-server/package-lock.json
       - name: Test setup, configuration preservation, and task handoff
         run: npm run test:omarchy
       - name: Verify the bundled MCP source builds
         run: |
-          npm ci --prefix mcp-server --ignore-scripts --no-audit --no-fund
-          npm run build --prefix mcp-server
+          npm ci --prefix integrations/mcp-server --ignore-scripts --no-audit --no-fund
+          npm run build --prefix integrations/mcp-server
       - name: Read the targeted Omarchy manifest validator
         uses: actions/checkout@v4
         with:

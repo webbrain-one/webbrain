@@ -262,8 +262,8 @@ WebBrain से जुड़ा हर कुछ — मदद, लोकल औ
 src/chrome/     Manifest V3 build — service worker, chrome.scripting, sidePanel
 src/firefox/    Manifest V2 build — background page, executeScript, sidebar_action
 docs/           Design and reference docs (en, zh-CN, fr)
-mcp-server/     MCP server — delegate browser tasks from Claude Code, Codex, Cursor
-lmstudio-plugin/  Web tools + browser delegation as a standalone LM Studio plugin
+integrations/mcp-server/     MCP server — delegate browser tasks from Claude Code, Codex, Cursor
+integrations/lmstudio-plugin/  Web tools + browser delegation as a standalone LM Studio plugin
 web/            Landing site and docs site
 test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
@@ -335,7 +335,7 @@ Firefox इसे बैकग्राउंड पेज में होस�
 यदि Settings में **Connection error: WebSocket error** दिखे, तो कॉन्फ़िगर किए गए
 URL पर आम तौर पर कोई सुन रहा (listen) नहीं होता। MCP सर्वर शुरू करें, पुष्टि करें
 कि URL पोर्ट `17374` उपयोग करता है, और उसकी प्रोसेस चलती रहने दें। देखें
-[`mcp-server` ट्रबलशूटिंग गाइड](../../mcp-server/README.md#troubleshooting) — लिस्टनर
+[`mcp-server` ट्रबलशूटिंग गाइड](../../integrations/mcp-server/README.md#troubleshooting) — लिस्टनर
 जाँच और अन्य bridge पोर्ट्स के लिए।
 
 ```
@@ -352,7 +352,7 @@ connection diagnostics.
 अनुमोदन प्रॉम्प्ट्स के साथ जो एक इंसान को मिलते हैं। सर्वर लगभग 50 निम्न-स्तरीय
 ब्राउज़र प्रिमिटिव्स नहीं, बल्कि टास्क डीलिगेशन देता है: WebBrain का अनुमति गेट
 एजेंट लूप में रहता है, इसलिए सॉकेट पर प्रति-प्रिमिटिव एक्सेस गेट के नीचे बैठकर उसे
-बायपास कर देगी। विवरण [`mcp-server/`](../../mcp-server/) में।
+बायपास कर देगी। विवरण [`integrations/mcp-server/`](../../integrations/mcp-server/) में।
 
 पूरा क्लाइंट सेटअप, टूल आर्ग्युमेंट्स, run लाइफ़साइकल, संरचित-आउटपुट
 उदाहरण, सुरक्षा सीमाएँ और ट्रबलशूटिंग गाइड
@@ -379,7 +379,7 @@ lms clone webbrain/web-tools
 एक कार्रवाई-योग्य संदेश के साथ डिग्रेड हो जाता है, और HTTP टूल्स Firefox पर
 काम करते रहते हैं।
 
-स्रोत: [`lmstudio-plugin/`](../../lmstudio-plugin/)।
+स्रोत: [`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/)।
 
 
 ## कंट्रीब्यूटर्स

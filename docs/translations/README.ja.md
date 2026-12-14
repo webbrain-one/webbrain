@@ -260,8 +260,8 @@ WebBrain に関するあらゆることを、[WebBrain の Discord](https://disc
 src/chrome/     Manifest V3 build — service worker, chrome.scripting, sidePanel
 src/firefox/    Manifest V2 build — background page, executeScript, sidebar_action
 docs/           Design and reference docs (en, zh-CN, fr)
-mcp-server/     MCP server — delegate browser tasks from Claude Code, Codex, Cursor
-lmstudio-plugin/  Web tools + browser delegation as a standalone LM Studio plugin
+integrations/mcp-server/     MCP server — delegate browser tasks from Claude Code, Codex, Cursor
+integrations/lmstudio-plugin/  Web tools + browser delegation as a standalone LM Studio plugin
 web/            Landing site and docs site
 test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
@@ -333,7 +333,7 @@ Firefox では、バックグラウンドページでホストされ、同じ
 何も待ち受けていません。MCP サーバーを起動し、URL が
 ポート `17374` を使っていることを確認して、そのプロセスを実行したままにしてください。
 待ち受けの確認方法とほかのブリッジのポートについては、
-[`mcp-server` のトラブルシューティングガイド](../../mcp-server/README.md#troubleshooting)をご覧ください。
+[`mcp-server` のトラブルシューティングガイド](../../integrations/mcp-server/README.md#troubleshooting)をご覧ください。
 
 ```
 webbrain_run(task: "open the Stripe dashboard and list last week's failed
@@ -349,7 +349,7 @@ JSON Schema とともに `webbrain_extract` を使ってください。サーバ
 ブラウザ内の承認のプロンプトで制御されます。サーバーが公開しているのはタスクの委任であり、
 約 50 の低レベルのブラウザのプリミティブではありません：WebBrain の権限のゲートは
 エージェントのループの中にあるため、ソケット経由でプリミティブ単位にアクセスできるようにすると、
-ゲートの下を通ってそれを迂回してしまうからです。詳細は [`mcp-server/`](../../mcp-server/) をご覧ください。
+ゲートの下を通ってそれを迂回してしまうからです。詳細は [`integrations/mcp-server/`](../../integrations/mcp-server/) をご覧ください。
 
 クライアントの完全なセットアップ、ツールの引数、実行のライフサイクル、構造化された出力の
 例、安全の境界、トラブルシューティングのガイドは、
@@ -375,7 +375,7 @@ Cookie もセッションも JavaScript もありません。Chromium 系のブ�
 拡張機能が接続されていない場合は、対処方法を示すメッセージとともに機能を縮退させ、HTTP の
 ツールは Firefox でも引き続き動作します。
 
-ソース：[`lmstudio-plugin/`](../../lmstudio-plugin/)。
+ソース：[`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/)。
 
 
 ## コントリビューター

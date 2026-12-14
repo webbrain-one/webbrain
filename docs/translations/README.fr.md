@@ -231,7 +231,7 @@ WebBrain a le focus.
 src/chrome/     Build Manifest V3 — service worker, chrome.scripting, sidePanel
 src/firefox/    Build Manifest V2 — page d'arrière-plan, executeScript, sidebar_action
 docs/           Documentation de conception et de référence (en, zh-CN, fr)
-lmstudio-plugin/  fetch_url + research_url en plugin LM Studio autonome
+integrations/lmstudio-plugin/  fetch_url + research_url en plugin LM Studio autonome
 web/            Site vitrine et site de documentation
 test/           Suite de tests Node, benchmarks de scénarios LLM, corpus de sécurité
 ```
@@ -277,7 +277,7 @@ navigateur. Pur Node, sans navigateur sans interface.
 lms clone webbrain/web-tools
 ```
 
-Source : [`lmstudio-plugin/`](../../lmstudio-plugin/).
+Source : [`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/).
 
 
 ## Contributeurs

@@ -14,7 +14,7 @@ Both archives include all 23 languages. Top-level folders use store locale codes
 ## Sources
 
 - [platform-copy.txt](platform-copy.txt) contains a block per language. Each block starts with the locale code, then one line each for the host title, enabled state, setup instructions, settings button and error message. The next six lines contain the Safari subtitle, keywords, introduction, workflow details, privacy disclosure and Firefox screenshot requirements.
-- [platforms.mjs](platforms.mjs) builds the Firefox and Safari archives, platforms.js and the [native string catalog](../../safari/Host/Localizable.xcstrings). Edit the source copy and rebuild. The Safari action disclosure comes from the Firefox UI dictionaries shared with Safari. Firefox uses the shared descriptions with its own full-page capture requirements.
+- [platforms.mjs](platforms.mjs) builds the Firefox and Safari archives, platforms.js and the [native string catalog](../../integrations/safari/Host/Localizable.xcstrings). Edit the source copy and rebuild. The Safari action disclosure comes from the Firefox UI dictionaries shared with Safari. Firefox uses the shared descriptions with its own full-page capture requirements.
 
 - [Long descriptions](../chrome-store-descriptions/) provide the text for the clipboard and the ZIP. The short descriptions live in the [extension locale folders](../../src/chrome/_locales/).
 - [copy.txt](copy.txt) holds one block per Chrome locale. Each block starts with the code, followed by five lines in screenshot order. The fields on each line are separated by vertical bars. The renderer also reads existing translations from the [UI dictionaries](../../src/chrome/src/ui/locales/).

@@ -54,7 +54,7 @@ try{
   }
   await page.click('#screenshots');
   await page.waitForSelector('#bundle');
-  const catalog=JSON.parse(readFileSync(root+'../../safari/Host/Localizable.xcstrings','utf8'));
+  const catalog=JSON.parse(readFileSync(root+'../../integrations/safari/Host/Localizable.xcstrings','utf8'));
   assert.equal(Object.keys(catalog.strings).length,6);
   for(const {localizations} of Object.values(catalog.strings)){
     assert.equal(Object.keys(localizations).length,codes.length);

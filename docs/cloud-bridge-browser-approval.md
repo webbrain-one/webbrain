@@ -54,7 +54,7 @@ Keys in `chrome.storage.local` (the existing mechanism; the URL and enable toggl
 
 All of these except the legacy flag are editable in **Settings → Bridge**: enable toggle, backend URL, token, browser name (`browserId`), the read-only installation ID, and a **Save & test connection** button. The test saves the form, (re)starts the bridge and reports one of: backend unreachable, connected (no approval needed), waiting for approval, approved, or rejected (with the reason).
 
-To try it end to end: run `node examples/cloud-bridge-approval-server.mjs --token dev-token`, enter `dev-token` in the tab, press **Save & test connection** (status: waiting for approval), then type `approve` in the server terminal (status: approved) or `reject`.
+To try it end to end: run `node docs/examples/cloud-bridge-approval-server.mjs --token dev-token`, enter `dev-token` in the tab, press **Save & test connection** (status: waiting for approval), then type `approve` in the server terminal (status: approved) or `reject`.
 
 The older Display → MCP block controls the same enable/URL keys; it is not refreshed live when the new tab changes them (reload Settings).
 
@@ -171,16 +171,16 @@ before trusting its `hello`:
 2. The extension answers `{ "type": "pairing_proof", "scheme": "hmac-sha256-v1", "proof": "…" }`, where `proof` is the hex HMAC-SHA256 of `"webbrain-bridge-pairing-v1:" + nonce`, keyed with the pairing key from `webbrainCloudBridgePairingKey` (**Settings → Bridge → Pairing key**). The key itself is never sent.
 3. Without a key the extension closes the socket. A bridge that refuses the proof closes with code `4001`. Either way `status().approval` becomes `rejected` with the reason in `lastError`, and auto-reconnect stops until the settings change.
 
-Backends that never send `pairing_challenge` (WebBrain Cloud, the example server below) are unaffected. The bridges read the key from `~/.webbrain/bridge-key`, `WEBBRAIN_BRIDGE_KEY_FILE` or `WEBBRAIN_BRIDGE_KEY`; see the [MCP server README](../mcp-server/README.md#pairing).
+Backends that never send `pairing_challenge` (WebBrain Cloud, the example server below) are unaffected. The bridges read the key from `~/.webbrain/bridge-key`, `WEBBRAIN_BRIDGE_KEY_FILE` or `WEBBRAIN_BRIDGE_KEY`; see the [MCP server README](../integrations/mcp-server/README.md#pairing).
 
 ## Local test server
 
-`examples/cloud-bridge-approval-server.mjs` is a dependency-free backend for testing:
+`docs/examples/cloud-bridge-approval-server.mjs` is a dependency-free backend for testing:
 
 ```bash
-node examples/cloud-bridge-approval-server.mjs --token dev-token          # manual approval
-node examples/cloud-bridge-approval-server.mjs --token dev-token --auto-approve
-node examples/cloud-bridge-approval-server.mjs --token dev-token --legacy-bearer   # also accept the deprecated bearer hello
+node docs/examples/cloud-bridge-approval-server.mjs --token dev-token          # manual approval
+node docs/examples/cloud-bridge-approval-server.mjs --token dev-token --auto-approve
+node docs/examples/cloud-bridge-approval-server.mjs --token dev-token --legacy-bearer   # also accept the deprecated bearer hello
 ```
 
 It runs the challenge-response and replies `connection_pending` after a valid `auth_response` (or `connection_rejected` for a bad proof or an unexpected hello). If its token differs from the browser's, the browser drops it first (`Bridge controller failed authentication`). On stdin, type `approve`, `reject`, or `send {"id":"1","action":"cloud_status","payload":{"runId":"run_x"}}`.

@@ -20,7 +20,7 @@ function fixture(t) {
   for (const [name, content] of Object.entries({
     'package.json': JSON.stringify({ name: '@webbrain/mcp-server', version: '0.1.2' }),
     'package-lock.json': '{}', 'tsconfig.json': '{}', 'README.md': 'test', LICENSE: 'MIT', 'src/pairing.ts': 'paired',
-  })) write(path.join(sourceRoot, 'mcp-server', name), content);
+  })) write(path.join(sourceRoot, 'integrations/mcp-server', name), content);
   write(path.join(sourceRoot, 'integrations/omarchy/manifest.json'), '{"id":"webbrain.browser"}');
   write(path.join(sourceRoot, 'integrations/omarchy/BarWidget.qml'), 'Item {}');
   write(path.join(sourceRoot, 'integrations/omarchy/WebBrainPanel.qml'), 'Item {}');
