@@ -1,6 +1,6 @@
 import { decisionEnglish, decisionTranslations } from './locales/decision-copy.mjs';
 // Minimal i18n for WebBrain extension pages (sidepanel, settings, traces).
-// Sync reads from localStorage so translations apply before first paint.
+// Reuse the page cache synchronously after the initial language choice.
 // Works identically in Chrome MV3 and Firefox MV2.
 
 import en from './locales/en.js';
@@ -94,36 +94,57 @@ export const LANGUAGES = [
   { code: 'vi', label: 'Tiếng Việt', englishLabel: 'Vietnamese', flagCode: 'vn' },
 ];
 
-function detect() {
-  try {
-    const saved = localStorage.getItem(LS_KEY);
-    if (saved && DICTS[saved]) return saved;
-  } catch { /* storage denied */ }
-  const nav = (globalThis.navigator?.language || 'en').slice(0, 2).toLowerCase();
-  return DICTS[nav] ? nav : 'en';
+const api = globalThis.browser ?? globalThis.chrome;
+
+function supportedLocale(tag) {
+  const language = String(tag || '').trim().toLowerCase().split(/[-_]/, 1)[0];
+  // Chrome uses "fil" for Filipino. WebBrain's existing dictionary is "tl".
+  const code = language === 'fil' ? 'tl' : language;
+  return Object.hasOwn(DICTS, code) ? code : '';
 }
 
-function persistDetectedLocaleIfUnset(code) {
-  if (!code || !DICTS[code]) return;
+function cachedLocale() {
   try {
-    const saved = localStorage.getItem(LS_KEY);
-    if (!saved || !DICTS[saved]) localStorage.setItem(LS_KEY, code);
-  } catch { /* ignore */ }
-  try {
-    const api = (typeof browser !== 'undefined' && browser?.storage) ? browser : (typeof chrome !== 'undefined' ? chrome : null);
-    const get = api?.storage?.local?.get;
-    const set = api?.storage?.local?.set;
-    if (typeof get !== 'function' || typeof set !== 'function') return;
-    Promise.resolve(get.call(api.storage.local, { wbLocale: '' })).then((stored) => {
-      const existing = String(stored?.wbLocale || '').trim();
-      if (existing) return;
-      return set.call(api.storage.local, { wbLocale: code });
-    }).catch(() => {});
-  } catch { /* ignore */ }
+    return supportedLocale(localStorage.getItem(LS_KEY));
+  } catch { return ''; }
 }
 
-let currentLocale = detect();
-persistDetectedLocaleIfUnset(currentLocale);
+async function detect() {
+  try {
+    const ui = supportedLocale(api?.i18n?.getUILanguage?.());
+    if (ui) return ui;
+  } catch { /* Extension APIs can be unavailable in previews. */ }
+  try {
+    const preferred = await api?.i18n?.getAcceptLanguages?.();
+    const match = preferred?.map(supportedLocale).find(Boolean);
+    if (match) return match;
+  } catch { /* Fall back to the web platform. */ }
+  const nav = globalThis.navigator;
+  return [nav?.language, ...(nav?.languages || [])].map(supportedLocale).find(Boolean) || 'en';
+}
+
+async function persistDetectedLocaleIfUnset(code) {
+  // An imported profile may have an extension preference but no page cache yet.
+  const storage = api?.storage?.local;
+  let stored;
+  try { stored = await storage?.get({ wbLocale: '' }); } catch { /* storage denied */ }
+  const saved = supportedLocale(stored?.wbLocale);
+  const choice = code || saved || await detect();
+  // A second page may have made a selection while the APIs were resolving.
+  const locale = cachedLocale() || choice;
+  if (!code) {
+    try { localStorage.setItem(LS_KEY, locale); } catch { /* storage denied */ }
+  }
+  if (stored && !saved) {
+    try { await storage.set({ wbLocale: locale }); } catch { /* storage denied */ }
+  }
+  return locale;
+}
+
+// Resolve the locale before page modules render dynamic onboarding text.
+let currentLocale = cachedLocale();
+const initialLocale = persistDetectedLocaleIfUnset(currentLocale);
+if (!currentLocale) currentLocale = await initialLocale;
 
 export function getLocale() {
   return currentLocale;
@@ -135,7 +156,6 @@ export async function setLocale(code) {
   try { localStorage.setItem(LS_KEY, code); } catch { /* ignore */ }
   // Mirror to browser storage so other extension pages pick it up.
   try {
-    const api = (typeof browser !== 'undefined' && browser?.storage) ? browser : (typeof chrome !== 'undefined' ? chrome : null);
     await api?.storage?.local?.set?.({ wbLocale: code });
   } catch { /* ignore */ }
   applyDOMTranslations(document);
@@ -185,7 +205,6 @@ export function applyDOMTranslations(root) {
 
 // Cross-page sync: if another page changes the locale, reflect it here too.
 try {
-  const api = (typeof browser !== 'undefined' && browser?.storage) ? browser : (typeof chrome !== 'undefined' ? chrome : null);
   api?.storage?.onChanged?.addListener?.((changes, area) => {
     if (area !== 'local' || !changes.wbLocale) return;
     const code = changes.wbLocale.newValue;

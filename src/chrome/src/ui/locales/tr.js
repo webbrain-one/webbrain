@@ -286,7 +286,7 @@ export default {
 
   // --- Onboarding --------------------------------------------------------
   'ob.step': '{current} / {total}',
-  'ob.welcome.title': 'WebBrain hoş geldiniz',
+  'ob.welcome.title': 'WebBrain’e hoş geldiniz',
   'ob.welcome.body': 'WebBrain, yan panelinizde yaşayan bir yapay zeka tarayıcı aracıdır. Sayfaları okuyabilir, soruları yanıtlayabilir, formları doldurabilir, düğmelere tıklayabilir ve webde çok adımlı görevleri otomatikleştirebilir.',
   'ob.welcome.note': 'Başlamadan önce birkaç şeyi hızlıca gözden geçirelim.',
   'ob.act.title': 'Uygula modundan önce inceleyin',
