@@ -4,12 +4,12 @@ These editions use the ten 30-second recordings in [web/assets/use-cases](../../
 
 ## Preview
 
-The two preview files demonstrate the layout and music. They contain no speech and are excluded from the publishing queue.
+The Turkish pilot uses the OpenAI Marin voice. It was recorded in one take, split by hand at the pauses and synchronized to the four WebBrain cues. All other combinations are listed for batch production.
 
 | Wikipedia flashcards | Frame |
 | --- | --- |
-| [Turkish, full screen recording](previews/flashcards-tr.mp4) | 1440 × 1080 |
-| [Turkish, phone layout](previews/flashcards-tr-portrait.mp4) | 1080 × 1920 |
+| [Turkish, full screen recording](videos/tr/make-flashcards-from-wikipedia.mp4) | 1440 × 1080 |
+| [Turkish, phone layout](shorts/tr/make-flashcards-from-wikipedia.mp4) | 1080 × 1920 |
 
 ## Editorial sources
 
