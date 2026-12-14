@@ -17,15 +17,18 @@ for (const build of ['chrome', 'firefox']) {
       }
     });
 
-    async function load({ ui, preferred = [], cached = '', saved = '', nav = ['en'], denied = false }) {
+    async function load({ ui, preferred = [], cached = '', saved = '', nav = ['en'], denied = false,
+      partial, read, write, timeout = false }) {
       const writes = [];
       const root = {};
-      install('document', { documentElement: root, querySelectorAll: () => [] });
+      install('document', { documentElement: root, querySelectorAll: () => [], dispatchEvent() {} });
+      install(apiName === 'chrome' ? 'browser' : 'chrome', partial);
       install('navigator', { language: nav[0], languages: nav });
       install('localStorage', {
         getItem: () => cached,
         setItem: (key, value) => { if (key === 'wbLocale') cached = value; },
       });
+      let listener;
       install(apiName, {
         i18n: {
           getUILanguage() {
@@ -37,18 +40,19 @@ for (const build of ['chrome', 'firefox']) {
             return preferred;
           },
         },
-        storage: { local: {
+        storage: { onChanged: { addListener(fn) { listener = fn; } }, local: {
           async get() {
             if (denied) throw new Error('Unavailable');
+            if (read) return read();
             return { wbLocale: saved };
           },
-          async set(value) { writes.push(value.wbLocale); },
+          async set(value) { writes.push(value.wbLocale); return write?.(); },
         } },
       });
       const mod = await import(`../src/${build}/src/ui/i18n.js?case=${++run}`);
       assert.equal(root.lang, mod.getLocale());
-      assert.equal(cached, root.lang);
-      return { ...root, writes, t: mod.t };
+      assert.equal(cached, timeout ? '' : root.lang);
+      return { ...root, writes, t: mod.t, mod, listener, cache: () => cached };
     }
 
     const first = await load({ ui: 'tr-TR', preferred: ['de'], nav: ['en-US'] });
@@ -67,5 +71,43 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(restored.lang, 'fr');
     assert.deepEqual(restored.writes, []);
     assert.equal((await load({ cached: 'en', ui: 'tr' })).lang, 'en');
+
+    // Tests use real module initialization so an unbounded await would fail the test.
+    const never = () => new Promise(() => {});
+    const pendingWrite = await load({ ui: 'pt-BR', write: never });
+    assert.equal(pendingWrite.lang, 'pt');
+    assert.deepEqual(pendingWrite.writes, ['pt']);
+
+    for (const operation of ['storage', 'languages']) {
+      let finish;
+      const pending = new Promise(resolve => { finish = resolve; });
+      const result = await load({
+        ui: 'it', nav: ['nl-NL'], timeout: true,
+        ...(operation === 'storage' ? { read: () => pending } : { preferred: pending }),
+      });
+      assert.equal(result.lang, 'nl');
+      await result.mod.setLocale('tr');
+      finish(operation === 'storage' ? { wbLocale: 'es' } : ['de']);
+      await new Promise(resolve => setImmediate(resolve));
+      assert.equal(result.mod.getLocale(), 'tr');
+      assert.equal(result.cache(), 'tr');
+      assert.deepEqual(result.writes, ['tr']);
+    }
+
+    if (build === 'chrome') {
+      const partial = { i18n: {}, storage: { local: {}, onChanged: {} } };
+      const restored = await load({ partial, saved: 'fr', ui: 'tr' });
+      assert.equal(restored.lang, 'fr');
+      assert.equal((await load({ partial, ui: 'fil' })).lang, 'tl');
+      partial.i18n.getUILanguage = () => 'it';
+      partial.storage.local.get = async () => ({ wbLocale: '' });
+      const mixed = await load({ partial, ui: 'en', preferred: ['ar-EG'] });
+      assert.equal(mixed.lang, 'ar');
+      assert.deepEqual(mixed.writes, ['ar']);
+      mixed.listener({ wbLocale: { newValue: 'fr' } }, 'local');
+      assert.equal(mixed.mod.getLocale(), 'fr');
+      await mixed.mod.setLocale('nl');
+      assert.deepEqual(mixed.writes, ['ar', 'nl']);
+    }
   });
 }
