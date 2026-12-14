@@ -46,7 +46,22 @@ tags:
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
-  **Open an arXiv preprint, a PubMed record, or a paper PDF, and the side panel now offers a row of one-click actions built for that exact page:** summarize the paper, research its authors, check whether it has been retracted or corrected, get a citation and BibTeX entry, find related and citing work, and locate the code and datasets. The author action reads the author list off the page or out of the PDF, then pulls h-indexes, citation counts, ORCID and affiliations from the public OpenAlex API and follows up each author's Google Scholar, X, LinkedIn and institutional pages, handing you a per-author summary with links. The status action, modeled on the Asta/Scite retraction badges, flags retractions, corrections and expressions of concern. It is all read-only, it mirrors across Chrome and Firefox, and it keeps working when the paper is nothing but an open PDF with no scrapeable DOM.
+  **PubMed lists two retraction notices for the same paper.** Which one withdrew the entire study? Here’s how to check in WebBrain before you save or cite it.
+html: true
+intro: |
+  <figure class="intro-video">
+    <video controls playsinline preload="none" width="1440" height="1080"
+           aria-label="Check a paper’s retraction status in WebBrain on PubMed" aria-describedby="demo-caption"
+           poster="/assets/pubmed-retraction.jpg">
+      <source type="video/mp4" src="/assets/pubmed-retraction.mp4">
+      <a href="/assets/pubmed-retraction.mp4">Watch the 30-second PubMed demo</a>
+    </video>
+    <figcaption id="demo-caption">30 seconds · English captions · <a href="https://pubmed.ncbi.nlm.nih.gov/9500320/">Open the paper on PubMed</a></figcaption>
+  </figure>
+
+  Open an arXiv preprint, a PubMed record, or a paper PDF. Choose **Check retraction &amp; status** in the WebBrain side panel to look for retractions, corrections, and expressions of concern. Follow the links in the answer to read the notices yourself.
+
+  You can also look up the authors’ ORCID iDs and h-indexes, export a BibTeX citation, summarize the paper, find related work, or look for the code and datasets.
 ---
 
 ## Suggested actions are context, not clutter
@@ -95,6 +110,6 @@ Every paper action runs in Ask mode. Nothing signs in, follows, messages, or mut
 
 ## Availability
 
-Chrome and Firefox, in WebBrain 50.9.0 and later. The scientific slice of #335 landed in stages: the detection and the first paper actions in [PR #728](https://github.com/esokullu/webbrain/pull/728), the OpenAlex-first author research with social and X links in [PR #730](https://github.com/esokullu/webbrain/pull/730), and the retraction/status check with wider publisher coverage in [PR #731](https://github.com/esokullu/webbrain/pull/731). The Stripe slice of #335 is being picked up separately.
+The first paper actions shipped in WebBrain 50.9.0 for Chrome and Firefox. **Check retraction &amp; status** requires 50.10.0 or later. The scientific slice of #335 landed in stages: the detection and the first paper actions in [PR #728](https://github.com/esokullu/webbrain/pull/728), the OpenAlex-first author research with social and X links in [PR #730](https://github.com/esokullu/webbrain/pull/730), and the retraction/status check with wider publisher coverage in [PR #731](https://github.com/esokullu/webbrain/pull/731). The Stripe slice of #335 is being picked up separately.
 
 If you read papers in the browser, the pill row should now feel like it finally read the room.
