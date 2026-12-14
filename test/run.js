@@ -26679,6 +26679,43 @@ test('news articles get source-tracing, funding, and claim-flagging actions', ()
   assert.deepEqual(buildRecommendedActionsFx({ url: articlePages[0], title: 'article' }), buildRecommendedActionsCh({ url: articlePages[0], title: 'article' }));
 });
 
+test('travel pages get option, fare-rule, comparison, and itinerary actions', () => {
+  const offerPages = [
+    'https://www.booking.com/hotel/gr/acropolis.html',
+    'https://www.kayak.com/flight-routes/New-York-JFK/London-LHR',
+    'https://www.expedia.com/Hilton-Orlando-Review.a1234567',
+    'https://www.airbnb.com/rooms/12345678',
+    'https://www.tripadvisor.com/AttractionReview-g187147-d187215-Eiffel_Tower-Paris.html',
+    'https://www.google.com/travel/flights',
+    'https://www.airbnb.co.uk/rooms/12345678',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of offerPages) {
+      const ids = build({ url, title: 'trip' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-offer', 'explain-fare-rules', 'compare-travel']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'trip' }, { max: 6 }).find((a) => a.id === 'summarize-offer');
+      assert.equal(sum.mode, 'ask', `${label}: travel summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /do not book, pay|price may change/i, `${label}: travel summary must not book for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: travel summary should pre-read for ${url}`);
+    }
+    // A confirmation/itinerary page gets itinerary actions, not offer ones.
+    const conf = build({ url: 'https://www.booking.com/confirmation.html?id=123456', title: 'Confirmation' }, { max: 6 });
+    assert.ok(conf.some((a) => a.id === 'summarize-itinerary') && conf.some((a) => a.id === 'trip-deadlines'), `${label}: confirmation missing itinerary actions`);
+    // Portal roots get no travel actions.
+    for (const u of ['https://www.booking.com/', 'https://www.kayak.com/']) {
+      assert.equal(build({ url: u, title: 'Hub' }, { max: 6 }).some((a) => a.id === 'summarize-offer'), false, `${label}: ${u} root got travel actions`);
+    }
+    // Lookalike host stays out.
+    assert.equal(build({ url: 'https://booking.com.evil.test/hotel/x.html', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-offer'), false, `${label}: lookalike travel host got travel actions`);
+    assert.equal(build({ url: 'https://booking.example.com/hotel/x.html', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-offer'), false, `${label}: booking.example.com got travel actions`);
+    // A non-travel page merely containing the word "confirmation" is not an itinerary.
+    assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Confirmation_bias', title: 'Confirmation bias' }, { max: 6 }).some((a) => a.id === 'summarize-itinerary'), false, `${label}: Wikipedia confirmation page got itinerary actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: offerPages[0], title: 'trip' }), buildRecommendedActionsCh({ url: offerPages[0], title: 'trip' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };
