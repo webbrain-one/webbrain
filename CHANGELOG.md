@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **travel** vertical: on flight/hotel/rental options (Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Trivago, Priceline, Agoda, Google Travel) the panel offers **Summarize this option** (price and what it covers, dates, route or location, type, fees), **Explain fare & cancellation rules** (change/cancel deadlines, refundability, baggage, deposits), and **Compare with alternatives** (rendered comparable search); on a confirmation or itinerary page it offers **Summarize this itinerary** and **Key details & deadlines** (check-in/boarding times, cancellation and payment deadlines). All read-only Ask actions that never book, pay, or enter payment, and prices are flagged as subject to change. Issue #335. Chrome and Firefox.
+
 ## [50.10.1] - 2026-12-14
 
 ### Added

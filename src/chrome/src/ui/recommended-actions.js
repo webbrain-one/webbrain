@@ -54,6 +54,21 @@ const PDF_PATH_RE = /\.pdf$/i;
 // WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
 const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 
+// Travel: booking sites and trip pages. Actions read the open page and use
+// research_url to compare options; the sites are bot-gated to a plain fetch,
+// so no JSON API is relied on. It never books, pays, or enters payment.
+const TRAVEL_HOST_RE = /(^|\.)(booking\.com|expedia\.[a-z]+|kayak\.[a-z]+|skyscanner\.[a-z]+|airbnb\.[a-z]+|hotels\.com|tripadvisor\.[a-z]+|trivago\.[a-z]+|priceline\.com|agoda\.com|orbitz\.com|travelocity\.com)$/i;
+const TRAVEL_CONFIRM_RE = /confirmation|itinerary|\/trip\/|\/booking\/|manage-?booking|\/mh\/home/i;
+const TRAVEL_OFFER_RE = /\/(?:hotel|room|rooms|listing|searchresults|search|flights?|flight-routes|activities|attractions?|reviews?|stay|property|destinations?|packages?)(?:[\/?#-]|$)|[-.](?:a)?\d{5,}|\.html?\b/i;
+
+function travelContext(host = '', path = '', url = '') {
+  if (TRAVEL_CONFIRM_RE.test(path + ' ' + url)) return { kind: 'booking' };
+  if (/^google\.com$/i.test(host) && /^\/travel\/(?:flights|hotels)/i.test(path)) return { kind: 'offer' };
+  if (!TRAVEL_HOST_RE.test(host)) return null;
+  if (TRAVEL_OFFER_RE.test(path)) return { kind: 'offer' };
+  return null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -800,6 +815,44 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'scholar-search',
       label: 'Rank these search results',
       prompt: 'Rank these Google Scholar results. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Group duplicates and preprint/journal versions of the same work, rank the papers by relevance, recency, venue, and citations, and recommend which to read first and why. Do not open any result.',
+      mode: 'ask',
+    });
+  }
+
+  const travel = travelContext(host, path, pageInfo.url || '');
+  if (travel && travel.kind === 'offer') {
+    addUnique(actions, {
+      id: 'summarize-offer',
+      label: 'Summarize this option',
+      prompt: 'Summarize this travel option. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Report the price and currency and what it covers, the dates or times, location or route, layovers or check-in details, room or seat type, any review score shown, and included vs paid extras (baggage, taxes, fees). Quote the figures from the page and note the price may change. Do not book, pay, or change anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-offer', 'read_page', { includeChrome: false }, 'Read the travel option before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'Summarize price, dates, location, type, and fees.']),
+    });
+    addUnique(actions, {
+      id: 'explain-fare-rules',
+      label: 'Explain fare & cancellation rules',
+      prompt: 'Explain the fare or booking rules. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Summarize cancellation and change deadlines and fees, refundability, no-show rules, baggage or deposit terms, and check-in times, quoting the exact policy wording and flagging anything non-obvious. Do not book, pay, or change anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'compare-travel',
+      label: 'Compare with alternatives',
+      prompt: 'Compare this with alternatives. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the option\u2019s price, dates and terms, then research_url a search for comparable flights, hotels or rentals for the same dates on this site. Compare a few on total price, timing, location and flexibility, and recommend the best value with the tradeoffs. Prices shown may change. Do not book or pay for anything.',
+      mode: 'ask',
+    });
+  }
+  if (travel && travel.kind === 'booking') {
+    addUnique(actions, {
+      id: 'summarize-itinerary',
+      label: 'Summarize this itinerary',
+      prompt: 'Summarize this booking or itinerary. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List each leg or stay with dates, times, confirmation numbers, locations and traveler names, and the total paid. Flag anything missing or conflicting. Do not change, cancel, or pay for anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-itinerary', 'read_page', { includeChrome: false }, 'Read the itinerary before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'List legs, dates, confirmation numbers and totals.']),
+    });
+    addUnique(actions, {
+      id: 'trip-deadlines',
+      label: 'Key details & deadlines',
+      prompt: 'Pull the important dates and details from this booking. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List check-in and check-out or boarding times, cancellation and change deadlines, payment due dates, and any documents or actions required, each with its date. Do not change, cancel, or pay for anything.',
       mode: 'ask',
     });
   }
