@@ -46769,6 +46769,29 @@ test('every webbrain.one page shares one footer', () => {
   );
 });
 
+test('the Desktop page moves its language options into a top select box', () => {
+  const locales = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/languages.json'), 'utf8'));
+  const desktopPages = ['web/desktop/index.html'].concat(
+    fs.readdirSync(path.join(ROOT, 'web/desktop'), { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .map((e) => `web/desktop/${e.name}/index.html`),
+  );
+  assert.ok(desktopPages.length >= 2, 'the Desktop page exists in several languages');
+  for (const rel of desktopPages) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    // A native language <select> sits in the top navigation.
+    assert.match(html, /<nav class="desktop-nav"[\s\S]*?<select data-desktop-language aria-label=/, `${rel}: top language select missing from the nav`);
+    // One option per site language, each pointing at a Desktop page via the route map.
+    const optionCodes = [...html.matchAll(/<option value="([a-z]{2})"/g)].map((m) => m[1]);
+    assert.deepEqual(optionCodes.sort(), locales.map((l) => l.code).sort(), `${rel}: select should list every language`);
+    assert.match(html, /"tr":\s*"\/desktop\/tr\/"/, `${rel}: language route map should point at the localized Desktop page`);
+    // The footer no longer force-shows the language list; it is a no-JS fallback.
+    assert.doesNotMatch(html, /\.desktop-page \.wb-footer-languages \{ display: flex/, `${rel}: footer language list should not be always visible`);
+    assert.match(html, /<noscript>[\s\S]*?\.wb-footer-languages \{ display: flex !important/, `${rel}: no-JS should reveal the footer language list`);
+    assert.match(html, /window\.location\.assign\(route\)/, `${rel}: the select should navigate on change`);
+  }
+});
+
 test('download FAQ bridge is a single block-level link', () => {
   const template = fs.readFileSync(path.join(ROOT, 'web/build/template.html'), 'utf8');
   const generated = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8');

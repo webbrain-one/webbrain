@@ -99,7 +99,43 @@
       font-weight: 400;
       -webkit-text-fill-color: currentColor;
     }
-    .desktop-nav > a:last-child { color: var(--text-dim); font-size: 14px; text-underline-offset: 3px; }
+    .desktop-nav-actions { display: flex; align-items: center; gap: 16px; }
+    .desktop-nav-actions > a { color: var(--text-dim); font-size: 14px; text-underline-offset: 3px; }
+    .desktop-language { position: relative; display: inline-flex; align-items: center; min-width: 150px; }
+    .desktop-language select {
+      width: 100%;
+      height: 38px;
+      appearance: none;
+      padding: 0 34px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    [dir="rtl"] .desktop-language select { padding: 0 14px 0 34px; }
+    .desktop-language::after {
+      content: "\2304";
+      position: absolute;
+      inset-inline-end: 14px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
     .desktop-main { padding-block: clamp(38px, 5.5vw, 76px) clamp(48px, 7vw, 94px); }
     .desktop-title, .desktop-option h2 {
       font-family: Bricolage Grotesque, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -172,13 +208,20 @@
     .desktop-download:hover { text-decoration: underline; text-underline-offset: 3px; }
     .desktop-details { font-size: 14px; color: var(--text-dim); text-underline-offset: 3px; }
     .desktop-option .desktop-platforms { font-size: 14px; margin: 12px 0 0; }
-    .desktop-page .wb-footer-languages { display: flex; direction: inherit; }
+    /* The top language picker is JS-only; without scripting the shared footer's
+       <a href> language list is revealed (see the <noscript> block in <head>). */
     @media (max-width: 740px) {
       :root { --content-width: calc(100% - 36px); }
       .desktop-options { grid-template-columns: 1fr; gap: 38px; }
       .desktop-option { display: block; grid-row: auto; }
     }
   </style>
+  <noscript>
+    <style>
+      .desktop-language { display: none !important; }
+      .wb-footer-languages { display: flex !important; }
+    </style>
+  </noscript>
     <!-- Site footer styles: start -->
   <style>
     .wb-footer {
@@ -238,7 +281,13 @@
   <header class="desktop-header">
     <nav class="desktop-nav" aria-label="เดสก์ท็อป">
       <a class="desktop-brand" href="/th/" dir="ltr"><img src="/logo-github.png" alt="" aria-hidden="true"><span class="brand-word">WebBrain<span class="brand-domain">.one</span></span></a>
-      <a href="/th/#download">ส่วนขยายเบราว์เซอร์</a>
+      <div class="desktop-nav-actions">
+        <label class="desktop-language">
+          <span class="visually-hidden">เลือกภาษา</span>
+          <select data-desktop-language aria-label="เลือกภาษา"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th" selected>ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        </label>
+        <a href="/th/#download">ส่วนขยายเบราว์เซอร์</a>
+      </div>
     </nav>
   </header>
   <main class="desktop-main">
@@ -334,5 +383,15 @@
   </div>
 </footer>
 <!-- Site footer: end -->
+  <script>
+    (function () {
+      var select = document.querySelector('[data-desktop-language]');
+      var routes = Object.freeze({"en":"/desktop/","hi":"/desktop/hi/","es":"/desktop/es/","fr":"/desktop/fr/","tr":"/desktop/tr/","zh":"/desktop/zh/","ru":"/desktop/ru/","uk":"/desktop/uk/","ar":"/desktop/ar/","ja":"/desktop/ja/","ko":"/desktop/ko/","id":"/desktop/id/","th":"/desktop/th/","ms":"/desktop/ms/","tl":"/desktop/tl/","he":"/desktop/he/","pt":"/desktop/pt/","vi":"/desktop/vi/","bn":"/desktop/bn/","fa":"/desktop/fa/","nl":"/desktop/nl/","de":"/desktop/de/"});
+      if (select) select.addEventListener('change', function () {
+        var route = routes[select.value];
+        if (route) window.location.assign(route);
+      });
+    })();
+  </script>
 </body>
 </html>
