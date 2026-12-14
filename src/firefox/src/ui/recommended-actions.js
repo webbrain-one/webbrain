@@ -319,6 +319,18 @@ function jobContext(host = '', rawPath = '') {
   return null;
 }
 
+// Real estate: listing portals (US/UK/EU/TR). Actions read the open page and
+// use research_url for comparable listings; portals are bot-gated to a plain
+// fetch, so no JSON API is relied on.
+const RE_HOST_RE = /(^|\.)(zillow\.com|realtor\.com|redfin\.com|trulia\.com|homes\.com|movoto\.com|rightmove\.co\.uk|zoopla\.co\.uk|onthehouse\.com|idealista\.com|immobilienscout24\.de|seloger\.com|hepsiemlak\.com|sahibinden\.com|emlakjet\.com|fang\.com|apartments\.com|rent\.com|loopnet\.com)$/i;
+
+function realEstateContext(host = '', path = '') {
+  if (!RE_HOST_RE.test(host)) return null;
+  if (/\/(?:homedetails|inmueble|detalle|expose|ilan)\/|[-/]detail\/|property\.\d|zpid|\/home\/\d|\/\d{6,}(?:\/|\.|$)/i.test(path)) return { kind: 'listing' };
+  if (/^\/(?:search|for[-_](?:sale|rent)|homes?\/for|properties\/for-sale|satilik|kiralik|liste|buy|rent|newhomes)\b|\/(?:search|for[-_]sale|for[-_]rent|homes)\b|[-/]search\b/i.test(path)) return { kind: 'search' };
+  return null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -1115,6 +1127,37 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'research-company',
       label: 'Research this company',
       prompt: 'Research this company for a job seeker. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the profile and reviews, and research_url recent news, funding and Glassdoor-style reviews. Summarize what the company does, size and funding, culture and review sentiment with representative quotes, and anything a candidate should probe in an interview. Label uncertain claims. Do not follow, message, or apply.',
+      mode: 'ask',
+    });
+  }
+
+  const restate = realEstateContext(host, path);
+  if (restate && restate.kind === 'listing') {
+    addUnique(actions, {
+      id: 'summarize-listing',
+      label: 'Summarize this listing',
+      prompt: 'Summarize this property listing. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Report the asking price and currency, property type, beds and baths, floor area and lot size, address or area, year built, key features, listing age and any price changes, and the HOA fees, taxes or other costs shown. Quote the figures from the page. Do not contact an agent, book a tour, or change anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-listing', 'read_page', { includeChrome: false }, 'Read the listing before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'Summarize price, size, features, history and costs.']),
+    });
+    addUnique(actions, {
+      id: 'listing-value-flags',
+      label: 'Estimate value & flag red flags',
+      prompt: 'Assess this listing\u2019s price and risks. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Compare the asking price with the price history and any price-per-area shown, note red flags (long time on market, repeated cuts, occupancy or condition caveats, high fees or special assessments), and list what to verify in person or with records. This is a rough read, not a valuation or financial advice. Do not contact an agent or change anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'compare-listings',
+      label: 'Compare with nearby listings',
+      prompt: 'Find comparable nearby listings. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the address, price, size and type, then research_url a search for similar homes in the same area on this portal. Compare the subject with a few close comparables on price, price-per-area, size and days on market, and say whether the asking price looks high, in line, or low. This is not a formal appraisal. Do not open or contact any listing.',
+      mode: 'ask',
+    });
+  }
+  if (restate && restate.kind === 'search') {
+    addUnique(actions, {
+      id: 'rank-listings',
+      label: 'Rank these listings for me',
+      prompt: 'Rank these property listings for me. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the visible listings. Rank them by fit to my saved criteria (price, size, beds/baths, area and commute where shown), flag stale or duplicate listings, and recommend which to look at first and why. Do not open or contact any listing.',
       mode: 'ask',
     });
   }
