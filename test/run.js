@@ -26302,7 +26302,7 @@ test('support ticket pages get summary, reply-draft, and help-center actions', (
     'https://acme.zendesk.com/agent/tickets/12345',
     'https://app.intercom.com/a/apps/xyz/inbox/conversations/1234567890',
     'https://acme.freshdesk.com/a/tickets/999',
-    'https://app.helpscout.com/app/inbox/conversations/abc123',
+    'https://secure.helpscout.net/conversation/123/89/',
   ];
   for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
     for (const url of ticketPages) {

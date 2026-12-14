@@ -57,8 +57,8 @@ const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 // Support/helpdesk: agent ticketing consoles (Zendesk, Intercom, Freshdesk,
 // Help Scout). Actions read the open ticket; nothing sends, assigns or closes
 // without asking.
-const SUPPORT_HOST_RE = /(^|\.)([\w-]+\.zendesk\.com|app\.intercom\.com|intercom\.com|[\w-]+\.freshdesk\.com|app\.helpscout\.com|helpscout\.com)$/i;
-const SUPPORT_TICKET_RE = /\/agent\/(?:tickets|conversations)\/\d+|\/agent\/[^/]+\/(?:conversations|tickets)\/\d+|\/a\/tickets\/\d+|\/helpdesk\/[^/]+\/tickets\/\d+|\/inbox\/conversations?\/[\w-]+/i;
+const SUPPORT_HOST_RE = /(^|\.)([\w-]+\.zendesk\.com|app\.intercom\.com|intercom\.com|[\w-]+\.freshdesk\.com|app\.helpscout\.com|helpscout\.com|helpscout\.net)$/i;
+const SUPPORT_TICKET_RE = /\/agent\/(?:tickets|conversations)\/\d+|\/agent\/[^/]+\/(?:conversations|tickets)\/\d+|\/a\/tickets\/\d+|\/helpdesk\/[^/]+\/tickets\/\d+|\/inbox\/conversations?\/[\w-]+|\/conversation\/\d+\/\d+/i;
 
 function supportContext(host = '', path = '') {
   if (!SUPPORT_HOST_RE.test(host)) return null;
