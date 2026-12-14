@@ -14,7 +14,7 @@ struct WebBrainApp: App {
 private struct ExtensionSettingsView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var isEnabled: Bool?
-    @State private var settingsError: String?
+    @State private var showSettingsError = false
 
     private var extensionIdentifier: String {
         (Bundle.main.bundleIdentifier ?? "one.webbrain.safari") + ".Extension"
@@ -26,24 +26,24 @@ private struct ExtensionSettingsView: View {
                 .resizable()
                 .frame(width: 72, height: 72)
                 .accessibilityHidden(true)
-            Text("WebBrain for Safari")
+            Text("setup.title")
                 .font(.largeTitle.bold())
             if isEnabled == true {
-                Text("WebBrain is enabled. Open a webpage and choose WebBrain in the Safari toolbar.")
+                Text("setup.enabled")
             } else {
-                Text("In Safari Settings, enable WebBrain under Extensions. Choose which websites it can access, then open WebBrain from the Safari toolbar.")
+                Text("setup.instructions")
             }
-            Text("Ask answers questions about a page. Act can click, fill forms and send messages on sites where you’re signed in. Auto can select Act for you.")
-            Button("Open Safari Extension Settings") {
+            Text("setup.actions")
+            Button("setup.open") {
                 SFSafariApplication.showPreferencesForExtension(withIdentifier: extensionIdentifier) { error in
                     DispatchQueue.main.async {
-                        settingsError = error.map { _ in "Open Safari, choose Settings, then select Extensions." }
+                        showSettingsError = error != nil
                     }
                 }
             }
             .keyboardShortcut(.defaultAction)
-            if let settingsError {
-                Text(settingsError).foregroundStyle(.secondary)
+            if showSettingsError {
+                Text("setup.error").foregroundStyle(.secondary)
             }
         }
         .padding(32)

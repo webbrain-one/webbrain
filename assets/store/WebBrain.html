@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebBrain · Chrome Web Store</title>
+<title>WebBrain · Store assets</title>
 <style>
 *{box-sizing:border-box}
 body{background:#f5f5f0;color:#152d28;margin:0;font:16px system-ui}
@@ -37,15 +37,24 @@ dialog::backdrop{background:#09251fbd}
 dialog img{display:block;max-width:100%;max-height:76vh;margin:auto auto 12px;border-radius:9px}
 [hidden]{display:none!important}
 @media(max-width:760px){#grid{display:block}figure{margin-bottom:24px}nav .group:first-child{width:100%;flex-wrap:nowrap}select{min-width:0;flex:1}header small{display:none}.switch{margin-left:auto}button,.primary{padding:10px}.actions{width:100%}}
+#fields{margin:20px 0 0;display:grid;gap:14px}
+#fields article{background:white;border:1px solid #cdd6ce;border-radius:12px;padding:16px 20px}
+#fields h2{font-size:16px;margin:0}
+#fields p{line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;user-select:all}
+#fields button{padding:7px 14px;font-size:14px}
+#availability{margin-top:20px}
+#availability.reference{color:#80430d;background:#fff1da;border-radius:8px;padding:12px}
+@media(max-width:600px){.switch{display:grid;grid-template-columns:1fr 1fr;width:100%}.switch button{padding:9px 5px;font-size:14px}}
 </style>
 <main>
-<header><div class="group"><img src="../store-icon-128.png" alt="">WebBrain <small>Chrome Web Store</small></div>
-<div class="switch group"><button id="descriptions">Descriptions</button><button id="screenshots">Screenshots</button></div></header>
+<header><div class="group"><img src="../store-icon-128.png" alt="">WebBrain <small>Store assets</small></div>
+<div class="switch group"><button id="descriptions">Chrome</button><button id="firefox">Firefox</button><button id="safari">Safari</button><button id="screenshots">Chrome screenshots</button></div></header>
 <h1 id="title"></h1>
 <nav><div class="group"><select aria-label="Language" id="lang"></select>
 <button id="prev" aria-label="Previous language">←</button><button id="next" aria-label="Next language">→</button></div>
 <div class="actions" id="copyActions"><a href="WebBrain-23-descriptions.zip" download>All 23 texts</a><button id="copy" class="primary">Copy description</button></div>
-<a id="bundle" class="primary" download>Download 5 PNGs (.zip) ↓</a></nav>
+<a id="bundle" class="primary" download>Download 5 PNGs (.zip) ↓</a><a id="platformZip" class="primary" download hidden>Download all 23 languages ↓</a></nav>
+<section id="platform" hidden><div id="availability" role="status"></div><div id="fields"></div></section>
 <section id="text"><textarea readonly aria-label="Long description" id="body"></textarea>
 <footer><span id="count"></span><strong id="msg" role="status"></strong></footer></section>
 <section id="gallery"><p class="meta" id="meta"></p><div id="grid"></div></section>
@@ -54,27 +63,71 @@ dialog img{display:block;max-width:100%;max-height:76vh;margin:auto auto 12px;bo
 <button id="back" aria-label="Previous screenshot">←</button><button id="forward" aria-label="Next screenshot">→</button>
 <a id="save" class="primary" target="_blank" rel="noopener">Open PNG ↗</a><button id="close">Close</button></div></div></dialog>
 <script src="descriptions.js"></script>
+<script src="platforms.js"></script>
 <script>
 const el=id=>document.getElementById(id),menu=el('lang'),area=el('body'),preview=el('preview');
 const titles=['Flight search','Ask a page','Model selection','Browser workflows','SafeSocial'];
 let slide=0,images=[];
 for(const [code,name,native] of rows)menu.add(new Option(name+(native===name?'':' · '+native)+' ('+code+')',code));
+const stores={firefox:'Firefox Add-ons',safari:'Mac App Store'};
+const tabs=['descriptions','screenshots','firefox','safari'];
+let activeTab='screenshots';
+function showListing(store,locale,name){
+  const {fields,locale:target}=listings[locale][store];
+  el('platformZip').href='WebBrain-'+store+'.zip';
+  const status=el('availability');
+  status.classList.toggle('reference',!target);
+  status.textContent=target ? name+' · '+target : name+' · Reference copy. '+(store==='safari'
+    ? 'App Store Connect does not list this language.'
+    : 'Outside Mozilla’s production site language list. Check availability in the developer dashboard.');
+  el('fields').replaceChildren(...Object.entries(fields).map(([key,value])=>{
+    const card=document.createElement('article');
+    card.innerHTML='<div class="group"><h2></h2><small></small><button>Copy</button></div><p></p>';
+    const [title,count,button,paragraph]=card.querySelectorAll('h2,small,button,p');
+    title.textContent=key;
+    count.textContent=key==='Keywords'?new TextEncoder().encode(value).length+' bytes':value.length+' characters';
+    paragraph.lang=locale.replace('_','-');
+    paragraph.dir=key==='Name'?'ltr':area.dir;
+    paragraph.textContent=value;
+    button.setAttribute('aria-label','Copy '+key);
+    button.onclick=async()=>{
+      try{await navigator.clipboard.writeText(value);button.textContent='Copied'}
+      catch{
+        const range=document.createRange();
+        range.selectNodeContents(paragraph);
+        const selection=getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent='Press ⌘C or Ctrl+C';
+      }
+      setTimeout(()=>{button.textContent='Copy'},2200);
+    };
+    return card;
+  }));
+}
 function show(){
   const [tab,code]=location.hash.slice(1).split('/');
   menu.value=rows.some(row=>row[0]===code)?code:'en';
-  const shots=tab!=='descriptions';
+  activeTab=tabs.includes(tab)?tab:'screenshots';
+  const shots=activeTab==='screenshots';
   const [locale,name,,text,files]=rows[menu.selectedIndex];
-  el('title').textContent=shots?'Store screenshots':'Store descriptions';
-  el('screenshots').setAttribute('aria-pressed',shots);
-  el('descriptions').setAttribute('aria-pressed',!shots);
-  el('copyActions').hidden=el('text').hidden=shots;
+  const platform=Object.hasOwn(stores,activeTab);
+  rows.forEach(([code,label,native],index)=>{
+    const target=platform?listings[code][activeTab].locale:code;
+    menu.options[index].text=label+(label===native?'':' · '+native)+(target?' ('+target+')':'');
+  });
+  area.dir=['he','ar','fa'].includes(locale)?'rtl':'ltr';
+  el('title').textContent=platform?stores[activeTab]:shots?'Store screenshots':'Store descriptions';
+  for(const id of tabs)el(id).setAttribute('aria-pressed',activeTab===id);
+  el('copyActions').hidden=el('text').hidden=activeTab!=='descriptions';
   el('gallery').hidden=el('bundle').hidden=!shots;
+  el('platform').hidden=el('platformZip').hidden=!platform;
   el('prev').disabled=!menu.selectedIndex;
   el('next').disabled=menu.selectedIndex===rows.length-1;
   preview.close();
+  if(platform)return showListing(activeTab,locale,name);
   if(!shots){
     area.value=text;
-    area.dir=['he','ar','fa'].includes(locale)?'rtl':'ltr';
     area.lang=locale.replace('_','-');
     area.scrollTop=0;
     area.setSelectionRange(0,0);
@@ -112,10 +165,10 @@ preview.onkeydown=e=>{
   if(e.key==='ArrowRight')openImage(slide+1);
   if(e.key==='ArrowLeft')openImage(slide-1);
 };
-function navigate(tab=el('gallery').hidden?'descriptions':'screenshots'){
+function navigate(tab=activeTab){
   location.hash=tab+'/'+menu.value;
 }
-for(const id of ['descriptions','screenshots'])el(id).onclick=()=>navigate(id);
+for(const id of tabs)el(id).onclick=()=>navigate(id);
 menu.onchange=()=>navigate();
 for(const [id,n] of [['prev',-1],['next',1]])el(id).onclick=()=>{menu.selectedIndex+=n;navigate()};
 el('copy').onclick=async()=>{
