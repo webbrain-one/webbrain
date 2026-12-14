@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "WebBrain",
-  "version": "50.10.0",
-  "description": "Open-source AI browser agent — chat with pages, automate tasks, multi-provider LLM support.",
+  "version": "50.10.1",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "sidePanel",
     "activeTab",

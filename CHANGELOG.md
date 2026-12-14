@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [50.10.1] - 2026-12-14
+
+### Added
+- Chrome and Edge now show the extension description in all 23 languages supported by WebBrain. English remains the fallback. The Chrome Web Store can now recognize each language for separate listing descriptions.
+
 ## [50.10.0] - 2026-12-14
 
 ### Added
