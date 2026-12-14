@@ -26319,9 +26319,13 @@ test('job pages get summary, terms, application, ranking, and company actions', 
       assert.match(build({ url, title: 'job' }, { max: 6 }).find((a) => a.id === 'draft-application').prompt, /do not fill the form|do not .*submit|unless I ask/i, `${label}: application draft must not auto-submit for ${url}`);
     }
     // Board index/search pages rank listings, not a single job.
-    for (const u of ['https://www.indeed.com/search?q=react', 'https://boards.greenhouse.io/stripe', 'https://jobs.lever.co/stripe']) {
+    for (const u of ['https://www.indeed.com/search?q=react', 'https://boards.greenhouse.io/stripe', 'https://jobs.lever.co/stripe', 'https://www.linkedin.com/jobs/', 'https://wellfound.com/jobs', 'https://remoteok.com/', 'https://weworkremotely.com/']) {
       const ids = build({ url: u, title: 'List' }, { max: 6 }).map((a) => a.id);
       assert.ok(ids.includes('rank-jobs') && !ids.includes('summarize-job'), `${label}: ${u} should rank, not summarize a single job`);
+    }
+    // A job detail on the remaining boards still summarizes a single job.
+    for (const u of ['https://wellfound.com/jobs/1234567-senior-engineer', 'https://remoteok.com/remote-dev-job-245678/senior-engineer', 'https://weworkremotely.com/remote-jobs/senior-engineer-5566777']) {
+      assert.ok(build({ url: u, title: 'job' }, { max: 6 }).some((a) => a.id === 'summarize-job'), `${label}: ${u} lost the single-job actions`);
     }
     // Company/review pages research the company; LinkedIn /in stays person research.
     assert.ok(build({ url: 'https://www.linkedin.com/company/stripe', title: 'Stripe' }, { max: 6 }).some((a) => a.id === 'research-company'), `${label}: LinkedIn company missing company research`);

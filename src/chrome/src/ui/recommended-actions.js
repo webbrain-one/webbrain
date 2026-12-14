@@ -59,10 +59,11 @@ const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 // are bot-gated to a plain fetch, so no JSON API is relied on.
 const JOB_HOST_RE = /(^|\.)(indeed\.com|glassdoor\.[a-z]+|greenhouse\.io|lever\.co|myworkdayjobs\.com|wellfound\.com|workatastartup\.com|remoteok\.com|weworkremotely\.com|ziprecruiter\.com|dice\.com|monster\.com|kariyer\.net|jobseeker\.com\.tr)$/i;
 
-function jobContext(host = '', path = '') {
+function jobContext(host = '', rawPath = '') {
+  const path = String(rawPath).replace(/\/+$/, '') || '/';
   if (/^linkedin\.com$/i.test(host) || /\.linkedin\.com$/i.test(host)) {
     if (/^\/jobs\/view\/\d+/i.test(path)) return { kind: 'job' };
-    if (/^\/jobs\/(search|jobs)/i.test(path) || path === '/jobs') return { kind: 'joblist' };
+    if (/^\/jobs(\/(search|jobs))?$/i.test(path)) return { kind: 'joblist' };
     if (/^\/company\/[^/?#]+/i.test(path)) return { kind: 'company' };
     return null;
   }
@@ -73,7 +74,11 @@ function jobContext(host = '', path = '') {
   if (/myworkdayjobs\.com$/i.test(host)) return /\/job\/|\/job-detail|_[A-Za-z0-9]+$/.test(path) ? { kind: 'job' } : { kind: 'joblist' };
   if (/indeed\.com$/i.test(host)) return /\/viewjob/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
   if (/glassdoor/i.test(host)) return /\/(JobListing|job-view)/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
-  return { kind: 'job' };
+  // Remaining boards: a job detail carries an id or a remote-…-job slug; a root,
+  // search or category page is a list; anything else is unrelated.
+  if (/\/(?:jobs?|position|viewjob)\/\d|remote-[\w-]+-job-\d|[-/]\d{5,}(?:\/|$)|\/p\/[\w-]+/i.test(path)) return { kind: 'job' };
+  if (/^\/(?:jobs?|search|remote[\w-]*-jobs)?$/i.test(path)) return { kind: 'joblist' };
+  return null;
 }
 
 function viewerWrappedUrl(parsed) {
