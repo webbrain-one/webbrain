@@ -59,7 +59,9 @@ const SEC_HOST_RE = /(^|\.)sec\.gov$/i;
 const EDGAR_FILING_RE = /\/Archives\/edgar\/data\/(\d{1,10})\//i;
 const FINANCE_QUOTE_HOST_RE = /(^|\.)(finance\.yahoo\.com|marketwatch\.com|investing\.com|nasdaq\.com|stockanalysis\.com|macrotrends\.net)$/i;
 const FINANCE_NEWS_HOST_RE = /(^|\.)(wsj\.com|bloomberg\.com|reuters\.com|ft\.com)$/i;
-const QUOTE_PATH_RE = /\/(?:market-data|markets?|quotes?|instruments?|stock)\b/i;
+// A quote route must name a specific instrument (…/quote/AAPL, …/stocks/aapl),
+// not a market/news landing page.
+const QUOTE_PATH_RE = /\/(?:quotes?|stocks)\/[A-Za-z0-9.$_-]{1,12}(?:[\/:?#]|$)/i;
 
 function financeContext(url = '') {
   let parsed;
@@ -85,9 +87,8 @@ function financeContext(url = '') {
     if (/\/cgi-bin\/(?:browse-edgar|viewaction)/i.test(path)) return { kind: 'filing' };
     return { kind: 'sec' };
   }
-  if (FINANCE_QUOTE_HOST_RE.test(host)) return { kind: 'quote' };
-  if (FINANCE_NEWS_HOST_RE.test(host) && QUOTE_PATH_RE.test(path)) return { kind: 'quote' };
-  if (host === 'google.com' && /^\/finance\b/i.test(path)) return { kind: 'quote' };
+  if ((FINANCE_QUOTE_HOST_RE.test(host) || FINANCE_NEWS_HOST_RE.test(host)) && QUOTE_PATH_RE.test(path)) return { kind: 'quote' };
+  if (host === 'google.com' && /^\/finance\/quote\/[A-Za-z0-9.$_:-]{1,20}(?:[\/?#]|$)/i.test(path)) return { kind: 'quote' };
   return null;
 }
 
