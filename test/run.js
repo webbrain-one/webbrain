@@ -26754,6 +26754,43 @@ test('support ticket pages get summary, reply-draft, and help-center actions', (
   assert.deepEqual(buildRecommendedActionsFx({ url: ticketPages[0], title: 'ticket' }), buildRecommendedActionsCh({ url: ticketPages[0], title: 'ticket' }));
 });
 
+test('Stripe dashboard routes get churn, product, retention, and invoice actions', () => {
+  const expected = {
+    'https://dashboard.stripe.com/': ['stripe-optimize-churn', 'stripe-find-churn', 'stripe-add-product'],
+    'https://dashboard.stripe.com/settings/billing': ['stripe-optimize-churn'],
+    'https://dashboard.stripe.com/products': ['stripe-add-product'],
+    'https://dashboard.stripe.com/products/prod_1': ['stripe-add-coupon', 'stripe-update-price', 'stripe-payment-link'],
+    'https://dashboard.stripe.com/customers/cus_1': ['stripe-draft-dunning', 'stripe-offer-discount', 'stripe-extend-pause'],
+    'https://dashboard.stripe.com/subscriptions/sub_1': ['stripe-draft-dunning'],
+    'https://dashboard.stripe.com/invoices/in_1': ['stripe-follow-up-invoice', 'stripe-void-invoice'],
+  };
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const [url, ids] of Object.entries(expected)) {
+      const got = build({ url, title: 'Stripe' }, { max: 6 }).map((a) => a.id);
+      for (const id of ids) assert.ok(got.includes(id), `${label}: ${id} missing for ${url}`);
+    }
+    // Read/draft flows stay read-only and pre-read the page.
+    const dunning = build({ url: 'https://dashboard.stripe.com/customers/cus_1', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-draft-dunning');
+    assert.equal(dunning.mode, 'ask', `${label}: dunning draft must stay read-only`);
+    assert.match(dunning.prompt, /loose|friendly/i, `${label}: dunning must offer a loose tone`);
+    assert.match(dunning.prompt, /strict|formal/i, `${label}: dunning must offer a strict tone`);
+    assert.match(dunning.runOptions?.tool || '', /read_page/, `${label}: dunning should pre-read the customer`);
+    assert.equal(build({ url: 'https://dashboard.stripe.com/', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-find-churn').mode, 'ask', `${label}: churn scan must stay read-only`);
+    // Guided-change flows are Act runs that always wait for approval before mutating.
+    const churn = build({ url: 'https://dashboard.stripe.com/settings/billing', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-optimize-churn');
+    assert.equal(churn.mode, 'act', `${label}: churn optimization is an act flow`);
+    assert.match(churn.prompt, /until I approve|my approval/i, `${label}: act flows must gate on approval`);
+    assert.match(build({ url: 'https://dashboard.stripe.com/products/prod_1', title: 'Stripe' }, { max: 6 }).find((a) => a.id === 'stripe-update-price').prompt, /immutable|archive/i, `${label}: price update must handle immutable prices`);
+    // Marketing site and lookalike hosts get no Stripe actions.
+    assert.equal(build({ url: 'https://stripe.com/pricing', title: 'Stripe' }, { max: 6 }).some((a) => a.id.startsWith('stripe-')), false, `${label}: stripe.com marketing got Stripe actions`);
+    assert.equal(build({ url: 'https://dashboard.stripe.com.evil.test/', title: 'x' }, { max: 6 }).some((a) => a.id.startsWith('stripe-')), false, `${label}: lookalike Stripe host got Stripe actions`);
+  }
+  assert.deepEqual(
+    buildRecommendedActionsFx({ url: 'https://dashboard.stripe.com/products/prod_1', title: 'Stripe' }),
+    buildRecommendedActionsCh({ url: 'https://dashboard.stripe.com/products/prod_1', title: 'Stripe' }),
+  );
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };
