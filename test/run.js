@@ -26574,6 +26574,47 @@ test('patent pages get summary, prior-art, and claims actions', () => {
   assert.deepEqual(buildRecommendedActionsFx({ url: patentPages[0], title: 'patent' }), buildRecommendedActionsCh({ url: patentPages[0], title: 'patent' }));
 });
 
+test('job pages get summary, terms, application, ranking, and company actions', () => {
+  const jobPages = [
+    'https://www.indeed.com/viewjob?jk=abc',
+    'https://boards.greenhouse.io/openai/jobs/12345',
+    'https://jobs.lever.co/stripe/abcdef01-2345-6789-abcd-ef0123456789',
+    'https://www.linkedin.com/jobs/view/4012345678',
+    'https://stripe.wd1.myworkdayjobs.com/en-US/external/job/Data-Scientist_J123',
+    'https://www.glassdoor.com/job-listing/mechanical-systems-engineer-applied-materials-JV_IC1147439.htm?jl=1010214081423',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of jobPages) {
+      const ids = build({ url, title: 'job' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-job', 'job-details', 'draft-application']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'job' }, { max: 6 }).find((a) => a.id === 'summarize-job');
+      assert.equal(sum.mode, 'ask', `${label}: job summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /saved profile/, `${label}: job summary must compare to my profile for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: job summary should pre-read for ${url}`);
+      assert.match(build({ url, title: 'job' }, { max: 6 }).find((a) => a.id === 'draft-application').prompt, /do not fill the form|do not .*submit|unless I ask/i, `${label}: application draft must not auto-submit for ${url}`);
+    }
+    // Board index/search pages rank listings, not a single job.
+    for (const u of ['https://www.indeed.com/search?q=react', 'https://boards.greenhouse.io/stripe', 'https://jobs.lever.co/stripe', 'https://www.linkedin.com/jobs/', 'https://wellfound.com/jobs', 'https://remoteok.com/', 'https://weworkremotely.com/']) {
+      const ids = build({ url: u, title: 'List' }, { max: 6 }).map((a) => a.id);
+      assert.ok(ids.includes('rank-jobs') && !ids.includes('summarize-job'), `${label}: ${u} should rank, not summarize a single job`);
+    }
+    // A job detail on the remaining boards still summarizes a single job.
+    for (const u of ['https://wellfound.com/jobs/1234567-senior-engineer', 'https://remoteok.com/remote-dev-job-245678/senior-engineer', 'https://weworkremotely.com/remote-jobs/localize-senior-full-stack-product-engineer', 'https://www.dice.com/job-detail/c4deba83-242f-4fd4-93ba-81c1983f4e0b']) {
+      assert.ok(build({ url: u, title: 'job' }, { max: 6 }).some((a) => a.id === 'summarize-job'), `${label}: ${u} lost the single-job actions`);
+    }
+    // Company/review pages research the company; LinkedIn /in stays person research.
+    assert.ok(build({ url: 'https://www.linkedin.com/company/stripe', title: 'Stripe' }, { max: 6 }).some((a) => a.id === 'research-company'), `${label}: LinkedIn company missing company research`);
+    assert.ok(build({ url: 'https://www.glassdoor.com/Reviews/Apple-Reviews-E9160.htm', title: 'Apple' }, { max: 6 }).some((a) => a.id === 'research-company'), `${label}: Glassdoor reviews missing company research`);
+    const liPerson = build({ url: 'https://www.linkedin.com/in/someone', title: 'Person' }, { max: 6 }).map((a) => a.id);
+    assert.ok(liPerson.includes('research-person') && !liPerson.includes('summarize-job'), `${label}: LinkedIn profile should stay person research`);
+    // Lookalike host stays out.
+    assert.equal(build({ url: 'https://indeed.com.evil.test/viewjob', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-job'), false, `${label}: lookalike job host got job actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: jobPages[0], title: 'job' }), buildRecommendedActionsCh({ url: jobPages[0], title: 'job' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };

@@ -293,6 +293,33 @@ function patentContext(url = '') {
   return null;
 }
 
+// Jobs/recruiting: posting boards and company pages. All actions read the open
+// tab (read_page) plus research_url for company context; the boards themselves
+// are bot-gated to a plain fetch, so no JSON API is relied on.
+const JOB_HOST_RE = /(^|\.)(indeed\.com|glassdoor\.[a-z]+|greenhouse\.io|lever\.co|myworkdayjobs\.com|wellfound\.com|workatastartup\.com|remoteok\.com|weworkremotely\.com|ziprecruiter\.com|dice\.com|monster\.com|kariyer\.net|jobseeker\.com\.tr)$/i;
+
+function jobContext(host = '', rawPath = '') {
+  const path = String(rawPath).replace(/\/+$/, '') || '/';
+  if (/^linkedin\.com$/i.test(host) || /\.linkedin\.com$/i.test(host)) {
+    if (/^\/jobs\/view\/\d+/i.test(path)) return { kind: 'job' };
+    if (/^\/jobs(\/(search|jobs))?$/i.test(path)) return { kind: 'joblist' };
+    if (/^\/company\/[^/?#]+/i.test(path)) return { kind: 'company' };
+    return null;
+  }
+  if (!JOB_HOST_RE.test(host)) return null;
+  if (/\/(EmployerReviews|Reviews)\b|\/Profile\b|\/company\/[^/?#]+/i.test(path)) return { kind: 'company' };
+  if (/greenhouse\.io$/i.test(host) || /\.greenhouse\.io$/i.test(host)) return /\/jobs\/\d+/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
+  if (/lever\.co$/i.test(host) || /\.lever\.co$/i.test(host)) return path.split('/').filter(Boolean).length >= 2 ? { kind: 'job' } : { kind: 'joblist' };
+  if (/myworkdayjobs\.com$/i.test(host)) return /\/job\/|\/job-detail|_[A-Za-z0-9]+$/.test(path) ? { kind: 'job' } : { kind: 'joblist' };
+  if (/indeed\.com$/i.test(host)) return /\/viewjob/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
+  if (/glassdoor/i.test(host)) return /\/(JobListing|job-listing|job-view)/i.test(path) ? { kind: 'job' } : { kind: 'joblist' };
+  // Remaining boards: a job detail carries an id or a remote-…-job slug; a root,
+  // search or category page is a list; anything else is unrelated.
+  if (/\/(?:jobs?|position|viewjob)\/\d|remote-[\w-]+-job-\d|[-/]\d{5,}(?:\/|$)|\/p\/[\w-]+|\/job-detail\/[^/?#]+|\/remote-jobs\/[^/?#]+/i.test(path)) return { kind: 'job' };
+  if (/^\/(?:jobs?|search|remote[\w-]*-jobs)?$/i.test(path)) return { kind: 'joblist' };
+  return null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -1065,6 +1092,45 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'package-usage',
       label: 'Find usage examples',
       prompt: `Collect real usage examples for this package. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the README examples, and call fetch_url on ${pkg.api} to find the repository or homepage; then research_url that project's docs or examples page if it has one. Report copy-pasteable import and call snippets for the common tasks, note the version each example targets, and flag anything that looks deprecated. Do not install it or open a terminal.${goNote}`,
+      mode: 'ask',
+    });
+  }
+
+  const job = jobContext(host, path);
+  if (job && job.kind === 'job') {
+    addUnique(actions, {
+      id: 'summarize-job',
+      label: 'Summarize this job & match to me',
+      prompt: 'Summarize this job posting and how it fits me. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). State the role, company, location and work mode, seniority, the must-have and nice-to-have requirements, and then compare against my saved profile, calling out where I match and the gaps. Do not apply or submit anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-job', 'read_page', { includeChrome: false }, 'Read the job posting before summarizing it.', ['Call read_page with includeChrome:false.', 'Continue with continuationArgs while hasMore is true.', 'Summarize the role and requirements and compare to my saved profile.']),
+    });
+    addUnique(actions, {
+      id: 'job-details',
+      label: 'Extract salary, requirements & benefits',
+      prompt: 'Pull the concrete terms from this job posting. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List the salary or pay range and currency (say if it is not stated), the required skills and experience, education, benefits and equity, and any application steps or deadlines. Quote the exact wording for pay and requirements. Do not apply or submit anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'draft-application',
+      label: 'Draft a tailored application',
+      prompt: 'Draft a tailored application for this job. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the posting and compare it with my saved profile, then write a short cover note and 3-5 resume bullets that map my experience to their requirements, using the posting\u2019s own keywords. Present it as text only; do not fill the form, apply, or submit anything unless I ask.',
+      mode: 'ask',
+    });
+  }
+  if (job && job.kind === 'joblist') {
+    addUnique(actions, {
+      id: 'rank-jobs',
+      label: 'Rank these listings for me',
+      prompt: 'Rank these job listings for me. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true) to read the visible listings. Rank them by fit to my saved profile, title match, location/work mode and pay where shown, and flag duplicates or staffing-agency reposts. Recommend which to apply to first and why. Do not open or apply to any listing.',
+      mode: 'ask',
+    });
+  }
+  if (job && job.kind === 'company') {
+    addUnique(actions, {
+      id: 'research-company',
+      label: 'Research this company',
+      prompt: 'Research this company for a job seeker. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the profile and reviews, and research_url recent news, funding and Glassdoor-style reviews. Summarize what the company does, size and funding, culture and review sentiment with representative quotes, and anything a candidate should probe in an interview. Label uncertain claims. Do not follow, message, or apply.',
       mode: 'ask',
     });
   }
