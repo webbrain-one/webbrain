@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Fixed
+- On Microsoft Edge, WebBrain's new tab could leave the tab showing "This page has been blocked by Microsoft Edge" (`ERR_BLOCKED_BY_CLIENT`) instead of a new tab. When the new tab was not opted in, the gate handed the tab to `chrome-search://local-ntp/local-ntp.html`, a privileged scheme Edge refuses to navigate to. Edge has no in-extension way back to its own new tab (that scheme is blocked, and `edge://newtab/` re-triggers the override), so the gate now stops redirecting on Edge and always shows the WebBrain new tab there — the same treatment as Firefox. Edge users change it in `edge://settings/startHome`. Chrome and Edge.
+
 ## [50.10.1] - 2026-12-14
 
 ### Added
