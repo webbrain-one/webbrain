@@ -1,0 +1,298 @@
+en
+WebBrain for Safari
+WebBrain is enabled. Open a webpage and choose WebBrain in the Safari toolbar.
+In Safari Settings, enable WebBrain under Extensions. Choose which websites it can access, then open WebBrain from the Safari toolbar.
+Open Safari Extension Settings
+Open Safari, choose Settings, then select Extensions.
+Read pages and automate tasks
+summary,research,forms,workflow,translation,assistant
+Open WebBrain in the Safari toolbar to summarize articles, explain selected text and automate tasks. WebBrain is an open-source AI assistant for Mac.
+Stop a task from the toolbar popup, save workflows or schedule tasks. Your start page and new tabs stay unchanged. Enable the selection shortcut in WebBrain Settings → General.
+Connect a local model through Ollama or LM Studio, or choose a hosted AI provider. WebBrain asks you to approve the destination. Depending on the task, it may receive prompts, page text, contact names, messages, screenshots, attachments and action results. Revoke access in WebBrain Settings → Advanced → AI data access.
+Full-page screenshots require the optional Firefox trusted automation companion. Visible-tab screenshots work without it.
+
+tr
+Safari için WebBrain
+WebBrain etkin. Bir web sayfası açın ve Safari araç çubuğundan WebBrain’i seçin.
+Safari ayarlarında Uzantılar bölümünden WebBrain’i etkinleştirin. Erişebileceği siteleri seçin, ardından Safari araç çubuğundan WebBrain’i açın.
+Safari uzantı ayarlarını aç
+Safari’yi açın, Ayarlar’a gidin ve Uzantılar’ı seçin.
+Web’de işleri otomatikleştir
+özet,araştırma,form,iş akışı,çeviri,asistan
+Safari araç çubuğundan WebBrain’i açarak yazıları özetleyin, seçili metinleri açıklatın ve işlerinizi otomatikleştirin. WebBrain, Mac için açık kaynaklı bir yapay zekâ asistanıdır.
+Araç çubuğundaki pencereden görevi durdurabilir, iş akışlarını kaydedebilir ve görevleri zamanlayabilirsiniz. Başlangıç sayfanız ve yeni sekmeleriniz değişmez. Metin seçme kısayolunu WebBrain Ayarları → Genel bölümünden açabilirsiniz.
+Ollama veya LM Studio ile yerel bir modele bağlanın ya da bir bulut sağlayıcısı seçin. WebBrain, verilerin gönderileceği hedef için onayınızı ister. Göreve bağlı olarak istekleriniz, sayfa metni, kişi adları, mesajlar, ekran görüntüleri, ekler ve işlem sonuçları bu hedefe iletilebilir. Erişimi WebBrain Ayarları → Gelişmiş → AI data access bölümünden kaldırabilirsiniz.
+Tam sayfa ekran görüntüsü için isteğe bağlı Firefox otomasyon yardımcısı gerekir. Sekmenin görünen kısmını yardımcı olmadan da kaydedebilirsiniz.
+
+nl
+WebBrain voor Safari
+WebBrain is ingeschakeld. Open een webpagina en kies WebBrain in de knoppenbalk van Safari.
+Schakel WebBrain in onder Extensies in de instellingen van Safari. Kies tot welke websites de extensie toegang heeft en open WebBrain via de knoppenbalk.
+Open extensie-instellingen van Safari
+Open Safari, kies Instellingen en klik op Extensies.
+Automatiseer taken op het web
+samenvatten,onderzoek,formulieren,workflow,vertalen,assistent
+Open WebBrain via de knoppenbalk van Safari om artikelen samen te vatten, geselecteerde tekst te laten uitleggen en taken te automatiseren. WebBrain is een opensource AI-assistent voor Mac.
+Stop taken via het venster in de knoppenbalk, bewaar workflows en plan taken. Je startpagina en nieuwe tabbladen blijven ongewijzigd. Schakel de snelkoppeling voor tekstselectie in via WebBrain-instellingen → Algemeen.
+Verbind een lokaal model via Ollama of LM Studio of kies een online AI-dienst. WebBrain vraagt je toestemming voor de bestemming. Afhankelijk van de taak kan die je opdrachten, paginatekst, namen van contactpersonen, berichten, schermafbeeldingen, bijlagen en resultaten ontvangen. Trek de toegang in via WebBrain-instellingen → Geavanceerd → AI data access.
+Voor een schermafbeelding van de hele pagina heb je de optionele automatiseringshulp voor Firefox nodig. Het zichtbare deel van het tabblad kun je ook zonder hulp vastleggen.
+
+de
+WebBrain für Safari
+WebBrain ist aktiviert. Öffne eine Webseite und wähle WebBrain in der Safari-Symbolleiste.
+Aktiviere WebBrain in den Safari-Einstellungen unter „Erweiterungen“. Wähle die erlaubten Websites aus und öffne WebBrain in der Safari-Symbolleiste.
+Safari-Erweiterungen öffnen
+Öffne Safari und wähle „Einstellungen“ und dann „Erweiterungen“.
+Aufgaben im Browser erledigen
+Zusammenfassung,Recherche,Formulare,Abläufe,Übersetzung,Assistent
+Öffne WebBrain in der Safari-Symbolleiste, um Artikel zusammenzufassen, markierten Text zu verstehen und Aufgaben zu automatisieren. WebBrain ist ein quelloffener KI-Assistent für den Mac.
+Stoppe Aufgaben im Fenster der Symbolleiste, speichere Abläufe und plane Aufgaben. Startseite und neue Tabs bleiben unverändert. Den Kurzbefehl für markierten Text aktivierst du in den WebBrain-Einstellungen unter „Allgemein“.
+Verbinde ein lokales Modell über Ollama oder LM Studio oder wähle einen KI-Dienst in der Cloud. WebBrain bittet dich, das Ziel zu bestätigen. Je nach Aufgabe erhält es Anfragen, Seitentext, Kontaktnamen, Nachrichten, Bildschirmfotos, Anhänge und Aktionsergebnisse. Den Zugriff widerrufst du unter WebBrain-Einstellungen → Erweitert → AI data access.
+Für Screenshots ganzer Seiten ist der optionale Automatisierungshelfer für Firefox erforderlich. Den sichtbaren Bereich kannst du auch ohne ihn aufnehmen.
+
+fr
+WebBrain pour Safari
+WebBrain est activé. Ouvrez une page web et choisissez WebBrain dans la barre d’outils de Safari.
+Dans les réglages de Safari, activez WebBrain sous Extensions. Choisissez les sites auxquels il peut accéder, puis ouvrez WebBrain dans la barre d’outils.
+Ouvrir les réglages des extensions de Safari
+Ouvrez Safari, choisissez Réglages, puis Extensions.
+Automatisez vos tâches web
+résumé,recherche,formulaires,traduction,assistant,lecture
+Ouvrez WebBrain dans la barre d’outils de Safari pour résumer des articles, faire expliquer une sélection et automatiser vos tâches. WebBrain est un assistant IA open source pour Mac.
+Arrêtez une tâche depuis la barre d’outils, enregistrez vos procédures ou planifiez des tâches. Votre page de démarrage et vos nouveaux onglets restent inchangés. Activez le raccourci de sélection dans Réglages de WebBrain → Général.
+Connectez un modèle local via Ollama ou LM Studio ou choisissez un service d’IA en ligne. WebBrain vous demande d’approuver la destination. Selon la tâche, elle peut recevoir vos requêtes, le texte de la page, des noms de contacts, des messages, des captures d’écran, des pièces jointes et les résultats des actions. Révoquez l’accès dans Réglages de WebBrain → Avancé → AI data access.
+La capture d’une page entière nécessite le module compagnon d’automatisation facultatif pour Firefox. Vous pouvez capturer la partie visible sans ce module.
+
+es
+WebBrain para Safari
+WebBrain está activado. Abre una página web y selecciona WebBrain en la barra de herramientas de Safari.
+Activa WebBrain en Ajustes de Safari → Extensiones. Elige a qué sitios puede acceder y abre WebBrain desde la barra de herramientas de Safari.
+Abrir ajustes de extensiones de Safari
+Abre Safari, elige Ajustes y selecciona Extensiones.
+Automatiza tareas en la web
+resumen,investigación,formularios,flujos,traducción,asistente
+Abre WebBrain en la barra de herramientas de Safari para resumir artículos, entender el texto seleccionado y automatizar tareas. WebBrain es un asistente de IA de código abierto para Mac.
+Detén una tarea desde la ventana de la barra de herramientas, guarda flujos de trabajo y programa tareas. La página de inicio y las pestañas nuevas no cambian. Activa el atajo de selección en Ajustes de WebBrain → General.
+Conecta un modelo local mediante Ollama o LM Studio o elige un proveedor de IA en la nube. WebBrain te pide que apruebes el destino. Según la tarea, este puede recibir tus instrucciones, texto de la página, nombres de contactos, mensajes, capturas, archivos adjuntos y resultados de acciones. Revoca el acceso en Ajustes de WebBrain → Avanzado → AI data access.
+Para capturar páginas completas necesitas el asistente de automatización opcional de Firefox. Puedes capturar la parte visible sin él.
+
+pt_BR
+WebBrain para Safari
+O WebBrain está ativado. Abra uma página e selecione WebBrain na barra de ferramentas do Safari.
+Nos Ajustes do Safari, ative o WebBrain em Extensões. Escolha os sites que ele pode acessar e abra o WebBrain na barra de ferramentas.
+Abrir ajustes de extensões do Safari
+Abra o Safari, escolha Ajustes e selecione Extensões.
+Automatize tarefas na web
+resumo,pesquisa,formulários,fluxos,tradução,assistente
+Abra o WebBrain na barra de ferramentas do Safari para resumir artigos, entender o texto selecionado e automatizar tarefas. O WebBrain é um assistente de IA de código aberto para Mac.
+Interrompa tarefas na janela da barra de ferramentas, salve fluxos de trabalho e agende tarefas. A página inicial e as novas abas permanecem iguais. Ative o atalho de seleção em Ajustes do WebBrain → Geral.
+Conecte um modelo local pelo Ollama ou LM Studio ou escolha um provedor de IA na nuvem. O WebBrain pede sua aprovação para o destino. Dependendo da tarefa, ele pode receber solicitações, texto da página, nomes de contatos, mensagens, capturas de tela, anexos e resultados de ações. Revogue o acesso em Ajustes do WebBrain → Avançado → AI data access.
+A captura da página inteira requer o aplicativo auxiliar opcional de automação do Firefox. Você pode capturar a parte visível da aba sem ele.
+
+zh_CN
+适用于 Safari 的 WebBrain
+WebBrain 已启用。请打开网页，在 Safari 工具栏中选择 WebBrain。
+在 Safari 设置的“扩展”中启用 WebBrain。选择允许访问的网站，然后从 Safari 工具栏打开 WebBrain。
+打开 Safari 扩展设置
+打开 Safari，选择“设置”，然后选择“扩展”。
+阅读网页，自动完成任务
+摘要,研究,表单,工作流,翻译,助手
+从 Safari 工具栏打开 WebBrain，即可总结文章、解释选中的文字并自动执行任务。WebBrain 是一款适用于 Mac 的开源 AI 助手。
+你可以在工具栏弹窗中停止任务、保存工作流或安排定时任务。起始页和新标签页保持不变。在 WebBrain 设置 → 通用中可开启选中文字时的快捷操作。
+通过 Ollama 或 LM Studio 连接本地模型，或选择云端 AI 服务。WebBrain 会请你确认数据接收方。根据任务需要，接收方可能收到提示词、网页文字、联系人姓名、消息、截屏、附件及操作结果。你可在 WebBrain 设置 → 高级 → AI data access 中撤销授权。
+截取整个网页需要可选的 Firefox 自动化辅助程序。截取标签页的可见区域无需该程序。
+
+ja
+Safari 用 WebBrain
+WebBrain は有効です。ウェブページを開き、Safari のツールバーで WebBrain を選択してください。
+Safari の設定で「機能拡張」を開き、WebBrain を有効にします。アクセスを許可するサイトを選び、Safari のツールバーから WebBrain を開きます。
+Safari の機能拡張設定を開く
+Safari を開き、「設定」から「機能拡張」を選んでください。
+ウェブの閲覧と作業の自動化
+要約,調査,フォーム,ワークフロー,翻訳,アシスタント
+Safari のツールバーから WebBrain を開き、記事の要約、選択した文章の解説、作業の自動化を試せます。WebBrain は Mac 向けのオープンソース AI アシスタントです。
+ツールバーのポップアップで作業を停止できます。手順の保存や実行の予約も可能です。スタートページや新規タブは変更しません。選択時のショートカットは WebBrain の設定 → 一般で有効にできます。
+Ollama や LM Studio でローカルモデルを接続するか、クラウドの AI サービスを選びます。WebBrain はデータの送信先について承認を求めます。作業に応じて、指示、ページの文章、連絡先の名前、メッセージ、スクリーンショット、添付ファイル、操作結果が送信される場合があります。WebBrain の設定 → 詳細 → AI data access で許可を取り消せます。
+ページ全体の撮影には任意の Firefox 自動化用コンパニオンが必要です。タブの表示範囲だけなら追加のアプリは不要です。
+
+ko
+Safari용 WebBrain
+WebBrain이 활성화되었습니다. 웹페이지를 열고 Safari 도구 막대에서 WebBrain을 선택하세요.
+Safari 설정의 확장 프로그램에서 WebBrain을 켜세요. 접근할 수 있는 사이트를 선택하고 Safari 도구 막대에서 WebBrain을 여세요.
+Safari 확장 프로그램 설정 열기
+Safari를 열고 설정에서 확장 프로그램을 선택하세요.
+웹페이지 읽기와 작업 자동화
+요약,조사,양식,워크플로,번역,도우미
+Safari 도구 막대에서 WebBrain을 열어 기사를 요약하고 선택한 텍스트에 대한 설명을 듣고 작업을 자동화하세요. WebBrain은 Mac용 오픈 소스 AI 도우미입니다.
+도구 막대 팝업에서 작업을 중지할 수 있습니다. 워크플로를 저장하거나 작업을 예약하세요. 시작 페이지와 새 탭은 변경되지 않습니다. WebBrain 설정 → 일반에서 텍스트 선택 단축 기능을 켤 수 있습니다.
+Ollama 또는 LM Studio로 로컬 모델에 연결하거나 클라우드 AI 서비스를 선택하세요. WebBrain은 데이터를 보낼 대상에 대한 승인을 요청합니다. 작업에 따라 프롬프트, 페이지 텍스트, 연락처 이름, 메시지, 스크린샷, 첨부 파일, 작업 결과가 전송될 수 있습니다. WebBrain 설정 → 고급 → AI data access에서 접근 권한을 취소하세요.
+전체 페이지 캡처에는 선택 사항인 Firefox 자동화 도우미가 필요합니다. 탭에서 보이는 영역은 도우미 없이도 캡처할 수 있습니다.
+
+ru
+WebBrain для Safari
+WebBrain включён. Откройте веб-страницу и выберите WebBrain на панели инструментов Safari.
+В настройках Safari откройте «Расширения» и включите WebBrain. Выберите сайты, к которым разрешён доступ, и откройте WebBrain на панели инструментов Safari.
+Открыть настройки расширений Safari
+Откройте Safari и выберите «Настройки» → «Расширения».
+Автоматизация задач в браузере
+поиск,обзор,формы,перевод,помощник
+Откройте WebBrain на панели инструментов Safari, чтобы получать краткое содержание статей, разбирать выделенный текст и автоматизировать задачи. WebBrain — ИИ-помощник с открытым кодом для Mac.
+Останавливайте задачи во всплывающем окне, сохраняйте сценарии и планируйте запуск. Стартовая страница и новые вкладки не меняются. Включите кнопку для выделенного текста в настройках WebBrain → Основные.
+Подключите локальную модель через Ollama или LM Studio либо выберите облачный ИИ. WebBrain попросит подтвердить получателя данных. В зависимости от задачи ему могут передаваться запросы, текст страницы, имена контактов, сообщения, снимки экрана, вложения и результаты действий. Отозвать доступ можно в настройках WebBrain → Дополнительно → AI data access.
+Для снимка всей страницы требуется дополнительное приложение автоматизации Firefox. Видимую часть вкладки можно снять и без него.
+
+uk
+WebBrain для Safari
+WebBrain увімкнено. Відкрийте вебсторінку й виберіть WebBrain на панелі інструментів Safari.
+У параметрах Safari відкрийте «Розширення» й увімкніть WebBrain. Виберіть сайти, до яких дозволено доступ, і відкрийте WebBrain на панелі інструментів Safari.
+Відкрити параметри розширень Safari
+Відкрийте Safari, виберіть «Параметри», а потім «Розширення».
+Автоматизація роботи в мережі
+огляд,пошук,форми,переклад,помічник
+Відкрийте WebBrain на панелі інструментів Safari, щоб отримувати стислий виклад статей, пояснення виділеного тексту й автоматизувати завдання. WebBrain — ШІ-помічник із відкритим кодом для Mac.
+Зупиняйте завдання у спливному вікні, зберігайте сценарії та плануйте запуск. Початкова сторінка й нові вкладки не змінюються. Увімкніть кнопку для виділеного тексту в параметрах WebBrain → Загальні.
+Підключіть локальну модель через Ollama чи LM Studio або виберіть хмарний ШІ. WebBrain попросить підтвердити отримувача даних. Залежно від завдання йому можуть передаватися запити, текст сторінки, імена контактів, повідомлення, знімки екрана, вкладення й результати дій. Відкликати доступ можна в параметрах WebBrain → Додатково → AI data access.
+Для знімка всієї сторінки потрібна додаткова програма автоматизації Firefox. Видиму частину вкладки можна зняти й без неї.
+
+pl
+WebBrain dla Safari
+WebBrain jest włączony. Otwórz stronę i wybierz WebBrain na pasku narzędzi Safari.
+W ustawieniach Safari przejdź do rozszerzeń i włącz WebBrain. Wybierz witryny, do których może mieć dostęp, i otwórz WebBrain na pasku narzędzi Safari.
+Otwórz ustawienia rozszerzeń Safari
+Otwórz Safari, wybierz Ustawienia, a następnie Rozszerzenia.
+Automatyzuj zadania w sieci
+streszczenia,badania,formularze,procedury,tłumaczenia,asystent
+Otwórz WebBrain na pasku narzędzi Safari, aby streszczać artykuły, uzyskiwać wyjaśnienia zaznaczonego tekstu i automatyzować zadania. WebBrain to asystent AI o otwartym kodzie dla Maca.
+Zatrzymuj zadania w oknie na pasku narzędzi, zapisuj procedury i planuj zadania. Strona startowa i nowe karty pozostają bez zmian. Włącz skrót dla zaznaczonego tekstu w ustawieniach WebBrain → Ogólne.
+Połącz model lokalny przez Ollama lub LM Studio albo wybierz usługę AI w chmurze. WebBrain poprosi o zatwierdzenie odbiorcy danych. Zależnie od zadania może on otrzymać polecenia, tekst strony, nazwy kontaktów, wiadomości, zrzuty ekranu, załączniki i wyniki działań. Cofnij dostęp w ustawieniach WebBrain → Zaawansowane → AI data access.
+Do zrzutów całych stron potrzebna jest opcjonalna aplikacja pomocnicza do automatyzacji w Firefoksie. Widoczną część karty można przechwycić bez niej.
+
+ar
+‏WebBrain لمتصفح Safari
+تم تفعيل WebBrain. افتح صفحة ويب واختر WebBrain من شريط أدوات Safari.
+في إعدادات Safari، فعّل WebBrain ضمن الملحقات. اختر المواقع التي يمكنه الوصول إليها ثم افتحه من شريط أدوات Safari.
+فتح إعدادات ملحقات Safari
+افتح Safari واختر الإعدادات ثم الملحقات.
+اقرأ الصفحات وأتمت مهامك
+تلخيص,بحث,نماذج,ترجمة,مساعد
+افتح WebBrain من شريط أدوات Safari لتلخيص المقالات وشرح النص المحدد وأتمتة المهام. WebBrain مساعد ذكاء اصطناعي مفتوح المصدر لأجهزة Mac.
+أوقف المهمة من نافذة شريط الأدوات واحفظ مسارات العمل وجدول المهام. تبقى صفحة البداية وعلامات التبويب الجديدة كما هي. يمكنك تفعيل اختصار النص المحدد من القسم العام في إعدادات WebBrain.
+اتصل بنموذج محلي عبر Ollama أو LM Studio أو اختر خدمة ذكاء اصطناعي سحابية. يطلب WebBrain موافقتك على وجهة البيانات. قد تتلقى هذه الوجهة حسب المهمة طلباتك ونص الصفحة وأسماء جهات الاتصال والرسائل ولقطات الشاشة والمرفقات ونتائج الإجراءات. لإلغاء الإذن، افتح الإعدادات المتقدمة في WebBrain واختر AI data access.
+يتطلب تصوير الصفحة كاملةً تطبيق أتمتة Firefox المرافق الاختياري. يمكنك تصوير الجزء الظاهر من علامة التبويب من دونه.
+
+he
+WebBrain עבור Safari
+‏WebBrain מופעל. פתחו דף אינטרנט ובחרו ב-WebBrain בסרגל הכלים של Safari.
+בהגדרות Safari, הפעילו את WebBrain תחת הרחבות. בחרו לאילו אתרים תהיה לו גישה ופתחו את WebBrain מסרגל הכלים של Safari.
+פתיחת הגדרות ההרחבות של Safari
+פתחו את Safari, בחרו בהגדרות ולאחר מכן בהרחבות.
+קריאת דפים ואוטומציה של משימות
+סיכום,מחקר,טפסים,תרגום,עוזר
+פתחו את WebBrain מסרגל הכלים של Safari כדי לסכם מאמרים, לקבל הסברים לטקסט שסימנתם ולהפוך משימות לאוטומטיות. WebBrain הוא עוזר בינה מלאכותית בקוד פתוח ל-Mac.
+אפשר לעצור משימה בחלון הקופץ בסרגל הכלים, לשמור תהליכי עבודה ולתזמן משימות. דף הפתיחה והכרטיסיות החדשות נשארים ללא שינוי. ניתן להפעיל את קיצור הדרך לטקסט מסומן בחלק הכללי של הגדרות WebBrain.
+חברו מודל מקומי דרך Ollama או LM Studio או בחרו ספק בינה מלאכותית בענן. WebBrain מבקש אישור ליעד שליחת הנתונים. בהתאם למשימה, היעד עשוי לקבל הנחיות, טקסט מהדף, שמות אנשי קשר, הודעות, צילומי מסך, קבצים מצורפים ותוצאות פעולות. ניתן לבטל את הגישה בהגדרות המתקדמות של WebBrain תחת AI data access.
+צילום דף שלם דורש את יישום העזר האופציונלי לאוטומציה של Firefox. אפשר לצלם את החלק הגלוי בכרטיסייה גם בלעדיו.
+
+fa
+‏WebBrain برای Safari
+‏WebBrain فعال است. یک صفحهٔ وب باز کنید و از نوار ابزار Safari گزینهٔ WebBrain را انتخاب کنید.
+در تنظیمات Safari، بخش افزونه‌ها را باز و WebBrain را فعال کنید. سایت‌های مجاز را انتخاب کنید و WebBrain را از نوار ابزار Safari باز کنید.
+باز کردن تنظیمات افزونه‌های Safari
+‏Safari را باز کنید، به تنظیمات بروید و افزونه‌ها را انتخاب کنید.
+مطالعه و خودکارسازی کارهای وب
+خلاصه,پژوهش,فرم,ترجمه,دستیار
+از نوار ابزار Safari، ‏WebBrain را باز کنید تا مقاله‌ها را خلاصه کنید، توضیح متن انتخابی را بگیرید و کارها را خودکار کنید. WebBrain دستیار هوش مصنوعی متن‌باز برای Mac است.
+کار را از پنجرهٔ نوار ابزار متوقف کنید، گردش‌کارها را ذخیره کنید و برای اجرای آن‌ها زمان تعیین کنید. صفحهٔ آغاز و برگه‌های جدید تغییری نمی‌کنند. میان‌بر متن انتخابی را در بخش عمومی تنظیمات WebBrain فعال کنید.
+از طریق Ollama یا LM Studio به مدل محلی متصل شوید یا یک سرویس ابری انتخاب کنید. WebBrain برای مقصد داده‌ها از شما تأیید می‌گیرد. بسته به کار، مقصد ممکن است درخواست‌ها، متن صفحه، نام مخاطبان، پیام‌ها، تصاویر صفحه، پیوست‌ها و نتایج عملیات را دریافت کند. دسترسی را از بخش AI data access در تنظیمات پیشرفتهٔ WebBrain لغو کنید.
+برای عکس گرفتن از کل صفحه به برنامهٔ کمکی اختیاری خودکارسازی Firefox نیاز دارید. از بخش نمایان برگه می‌توانید بدون آن عکس بگیرید.
+
+hi
+Safari के लिए WebBrain
+WebBrain चालू है। कोई वेब पेज खोलें और Safari के टूलबार में WebBrain चुनें।
+Safari की सेटिंग में एक्सटेंशन के तहत WebBrain चालू करें। वे साइटें चुनें जिन्हें यह ऐक्सेस कर सकता है। फिर Safari के टूलबार से WebBrain खोलें।
+Safari एक्सटेंशन की सेटिंग खोलें
+Safari खोलें, सेटिंग चुनें और फिर एक्सटेंशन चुनें।
+वेब पर काम ऑटोमेट करें
+सारांश,शोध,फ़ॉर्म,अनुवाद,सहायक
+लेखों का सार जानने, चुने हुए टेक्स्ट को समझने और काम ऑटोमेट करने के लिए Safari के टूलबार से WebBrain खोलें। WebBrain, Mac के लिए ओपन सोर्स एआई सहायक है।
+टूलबार के पॉपअप से काम रोकें, वर्कफ़्लो सहेजें और काम का समय तय करें। शुरुआती पेज और नए टैब नहीं बदलते। चुने हुए टेक्स्ट का शॉर्टकट WebBrain की सामान्य सेटिंग में चालू करें।
+Ollama या LM Studio के ज़रिए स्थानीय मॉडल से जुड़ें या क्लाउड एआई सेवा चुनें। WebBrain डेटा भेजने से पहले गंतव्य के लिए आपकी अनुमति माँगता है। काम के अनुसार वहाँ आपके निर्देश, पेज का टेक्स्ट, संपर्कों के नाम, संदेश, स्क्रीनशॉट, अटैचमेंट और कार्रवाइयों के नतीजे भेजे जा सकते हैं। अनुमति वापस लेने के लिए WebBrain की उन्नत सेटिंग में AI data access खोलें।
+पूरे पेज के स्क्रीनशॉट के लिए Firefox का वैकल्पिक ऑटोमेशन सहायक ऐप चाहिए। टैब के दिख रहे हिस्से का स्क्रीनशॉट इसके बिना भी ले सकते हैं।
+
+bn
+Safari-এর জন্য WebBrain
+WebBrain চালু আছে। একটি ওয়েব পেজ খুলে Safari-এর টুলবার থেকে WebBrain বেছে নিন।
+Safari-এর সেটিংসে এক্সটেনশন বিভাগ থেকে WebBrain চালু করুন। কোন সাইটগুলোতে এটি প্রবেশ করতে পারবে তা বেছে নিন, তারপর Safari-এর টুলবার থেকে WebBrain খুলুন।
+Safari এক্সটেনশনের সেটিংস খুলুন
+Safari খুলে সেটিংস বেছে নিন, তারপর এক্সটেনশন নির্বাচন করুন।
+ওয়েবের কাজ স্বয়ংক্রিয় করুন
+সারাংশ,গবেষণা,ফর্ম,অনুবাদ
+নিবন্ধের সারাংশ পেতে, নির্বাচিত লেখা বুঝতে আর কাজ স্বয়ংক্রিয় করতে Safari-এর টুলবার থেকে WebBrain খুলুন। WebBrain হল Mac-এর জন্য ওপেন সোর্স এআই সহকারী।
+টুলবারের পপআপ থেকে কাজ থামান, ওয়ার্কফ্লো সংরক্ষণ করুন আর কাজের সময় ঠিক করুন। শুরুর পেজ আর নতুন ট্যাব বদলায় না। WebBrain-এর সাধারণ সেটিংসে নির্বাচিত লেখার শর্টকাট চালু করুন।
+Ollama বা LM Studio দিয়ে স্থানীয় মডেলে যুক্ত হন বা ক্লাউড এআই পরিষেবা বেছে নিন। কোথায় তথ্য পাঠানো হবে তার জন্য WebBrain আপনার অনুমতি চায়। কাজ অনুযায়ী সেখানে নির্দেশ, পেজের লেখা, পরিচিতদের নাম, বার্তা, স্ক্রিনশট, সংযুক্ত ফাইল ও কাজের ফলাফল পাঠানো হতে পারে। অনুমতি বাতিল করতে WebBrain-এর উন্নত সেটিংসে AI data access খুলুন।
+পুরো পেজের স্ক্রিনশট নিতে Firefox-এর ঐচ্ছিক অটোমেশন সহযোগী অ্যাপ প্রয়োজন। ট্যাবের দৃশ্যমান অংশের জন্য এটি লাগে না।
+
+id
+WebBrain untuk Safari
+WebBrain aktif. Buka halaman web dan pilih WebBrain di bar alat Safari.
+Di Pengaturan Safari, aktifkan WebBrain di bagian Ekstensi. Pilih situs yang boleh diakses, lalu buka WebBrain dari bar alat Safari.
+Buka pengaturan ekstensi Safari
+Buka Safari, pilih Pengaturan, lalu pilih Ekstensi.
+Baca dan otomatiskan tugas
+ringkasan,riset,formulir,alur kerja,terjemahan,asisten
+Buka WebBrain dari bar alat Safari untuk meringkas artikel, memahami teks pilihan, dan mengotomatiskan tugas. WebBrain adalah asisten AI sumber terbuka untuk Mac.
+Hentikan tugas dari jendela pop-up di bar alat, simpan alur kerja, dan jadwalkan tugas. Halaman awal dan tab baru tetap sama. Aktifkan pintasan teks pilihan di Pengaturan WebBrain → Umum.
+Hubungkan model lokal melalui Ollama atau LM Studio, atau pilih penyedia AI cloud. WebBrain meminta persetujuan Anda atas tujuan pengiriman data. Bergantung pada tugas, penerima dapat memperoleh perintah, teks halaman, nama kontak, pesan, tangkapan layar, lampiran, dan hasil tindakan. Cabut akses melalui Pengaturan WebBrain → Lanjutan → AI data access.
+Tangkapan layar halaman penuh memerlukan aplikasi pendamping otomatisasi Firefox yang opsional. Bagian tab yang terlihat dapat ditangkap tanpa aplikasi itu.
+
+ms
+WebBrain untuk Safari
+WebBrain diaktifkan. Buka halaman web dan pilih WebBrain pada bar alat Safari.
+Dalam Seting Safari, aktifkan WebBrain di bawah Sambungan. Pilih laman yang boleh diakses, kemudian buka WebBrain daripada bar alat Safari.
+Buka seting sambungan Safari
+Buka Safari, pilih Seting dan kemudian Sambungan.
+Baca dan automasikan tugas
+ringkasan,kajian,borang,aliran kerja,terjemahan,pembantu
+Buka WebBrain daripada bar alat Safari untuk meringkaskan artikel, memahami teks yang dipilih dan mengautomasikan tugas. WebBrain ialah pembantu AI sumber terbuka untuk Mac.
+Hentikan tugas daripada tetingkap timbul bar alat, simpan aliran kerja dan jadualkan tugas. Halaman mula dan tab baharu kekal sama. Aktifkan pintasan teks pilihan dalam Tetapan WebBrain → Umum.
+Sambungkan model setempat melalui Ollama atau LM Studio atau pilih penyedia AI awan. WebBrain meminta kelulusan anda untuk destinasi data. Bergantung pada tugas, destinasi itu mungkin menerima arahan, teks halaman, nama kenalan, mesej, tangkapan skrin, lampiran dan hasil tindakan. Batalkan akses dalam Tetapan WebBrain → Lanjutan → AI data access.
+Tangkapan skrin seluruh halaman memerlukan aplikasi pendamping automasi Firefox pilihan. Bahagian tab yang kelihatan boleh ditangkap tanpanya.
+
+fil
+WebBrain para sa Safari
+Naka-on ang WebBrain. Magbukas ng web page at piliin ang WebBrain sa toolbar ng Safari.
+Sa Mga Setting ng Safari, i-on ang WebBrain sa Mga Extension. Piliin ang mga site na puwede nitong buksan, saka buksan ang WebBrain mula sa toolbar ng Safari.
+Buksan ang mga setting ng extension ng Safari
+Buksan ang Safari, piliin ang Mga Setting, saka ang Mga Extension.
+Gawing awtomatiko ang gawain
+buod,pananaliksik,form,daloy ng trabaho,salin,katulong
+Buksan ang WebBrain sa toolbar ng Safari para ibuod ang mga artikulo, ipaliwanag ang napiling teksto at gawing awtomatiko ang mga gawain. Ang WebBrain ay isang open-source na AI assistant para sa Mac.
+Ihinto ang gawain sa popup ng toolbar, mag-save ng mga workflow at mag-iskedyul ng mga gawain. Hindi magbabago ang panimulang pahina at mga bagong tab. I-on ang shortcut para sa napiling teksto sa Mga Setting ng WebBrain → Pangkalahatan.
+Ikonekta ang lokal na modelo sa pamamagitan ng Ollama o LM Studio o pumili ng provider ng AI sa cloud. Hihingi ang WebBrain ng pahintulot mo para sa patutunguhan ng data. Depende sa gawain, maaari itong makatanggap ng mga utos, teksto ng pahina, pangalan ng mga contact, mensahe, screenshot, kalakip at resulta ng mga aksyon. Bawiin ang access sa Mga Setting ng WebBrain → Advanced → AI data access.
+Kailangan ang opsyonal na katuwang na app para sa automation ng Firefox para makunan ang buong pahina. Makukunan ang nakikitang bahagi ng tab kahit wala ito.
+
+th
+WebBrain สำหรับ Safari
+เปิดใช้งาน WebBrain แล้ว เปิดหน้าเว็บแล้วเลือก WebBrain ในแถบเครื่องมือของ Safari
+เปิดใช้งาน WebBrain ในส่วนขยายของการตั้งค่า Safari เลือกเว็บไซต์ที่อนุญาตให้เข้าถึง จากนั้นเปิด WebBrain จากแถบเครื่องมือของ Safari
+เปิดการตั้งค่าส่วนขยาย Safari
+เปิด Safari เลือกการตั้งค่า แล้วเลือกส่วนขยาย
+อ่านเว็บและทำงานอัตโนมัติ
+สรุป,ค้นคว้า,ฟอร์ม,แปล,ผู้ช่วย
+เปิด WebBrain จากแถบเครื่องมือ Safari เพื่อสรุปบทความ อธิบายข้อความที่เลือก และทำงานอัตโนมัติ WebBrain เป็นผู้ช่วย AI แบบโอเพนซอร์สสำหรับ Mac
+หยุดงานจากหน้าต่างที่เปิดจากแถบเครื่องมือ บันทึกขั้นตอนการทำงาน หรือตั้งเวลางาน หน้าเริ่มต้นและแท็บใหม่จะไม่เปลี่ยนแปลง เปิดปุ่มลัดสำหรับข้อความที่เลือกได้ในการตั้งค่า WebBrain → ทั่วไป
+เชื่อมต่อโมเดลในเครื่องผ่าน Ollama หรือ LM Studio หรือเลือกผู้ให้บริการ AI บนคลาวด์ WebBrain จะขออนุมัติปลายทางของข้อมูล ปลายทางอาจได้รับคำสั่ง ข้อความบนหน้าเว็บ ชื่อผู้ติดต่อ ข้อความ ภาพหน้าจอ ไฟล์แนบ และผลการดำเนินการตามลักษณะงาน เพิกถอนสิทธิ์ได้ในการตั้งค่า WebBrain → ขั้นสูง → AI data access
+การจับภาพทั้งหน้าต้องใช้แอปเสริมสำหรับงานอัตโนมัติของ Firefox หากจับเฉพาะส่วนที่มองเห็นในแท็บก็ไม่ต้องใช้แอปนี้
+
+vi
+WebBrain cho Safari
+WebBrain đã bật. Mở một trang web và chọn WebBrain trên thanh công cụ Safari.
+Trong phần Cài đặt của Safari, bật WebBrain trong mục Tiện ích mở rộng. Chọn các trang được phép truy cập rồi mở WebBrain từ thanh công cụ Safari.
+Mở cài đặt tiện ích Safari
+Mở Safari, chọn Cài đặt, rồi chọn Tiện ích mở rộng.
+Đọc web và tự động hóa
+tóm tắt,nghiên cứu,biểu mẫu,quy trình,dịch,trợ lý
+Mở WebBrain trên thanh công cụ Safari để tóm tắt bài viết, giải thích văn bản đã chọn và tự động hóa công việc. WebBrain là trợ lý AI mã nguồn mở cho Mac.
+Dừng tác vụ trong cửa sổ bật lên trên thanh công cụ, lưu quy trình hoặc lên lịch tác vụ. Trang bắt đầu và các thẻ mới vẫn giữ nguyên. Bật phím tắt cho văn bản đã chọn trong Cài đặt WebBrain → Cài đặt chung.
+Kết nối mô hình cục bộ qua Ollama hoặc LM Studio hoặc chọn nhà cung cấp AI đám mây. WebBrain yêu cầu bạn phê duyệt nơi nhận dữ liệu. Tùy tác vụ, nơi này có thể nhận câu lệnh, văn bản trên trang, tên liên hệ, tin nhắn, ảnh chụp màn hình, tệp đính kèm và kết quả thao tác. Thu hồi quyền trong Cài đặt WebBrain → Nâng cao → AI data access.
+Để chụp toàn bộ trang, bạn cần ứng dụng hỗ trợ tự động hóa tùy chọn của Firefox. Bạn có thể chụp phần đang hiển thị của thẻ mà không cần ứng dụng này.

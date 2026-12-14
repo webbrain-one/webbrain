@@ -33,14 +33,16 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         const deviceGuid = '12345678-1234-4123-9123-123456789012';
         const prefs = { visualTrainingEnabled: true, helpImproveWebBrain: true, webbrainDeviceGuid: deviceGuid };
         const storage = { local: { get: async () => prefs }, onChanged: { addListener(cb) { window.change = cb; } } };
-        const tabs = { get: async () => ({ id: 1, incognito: false, url: location.href, status: 'complete' }) };
+        const event = { addListener() {}, removeListener() {} };
+        const tabs = { onActivated: event, onUpdated: event,
+          get: async () => ({ id: 1, windowId: 5, active: true, incognito: false, url: location.href, status: 'complete' }) };
         const roots = new WeakMap();
         const api = { storage, tabs, dom: { openOrClosedShadowRoot(el) {
           if (!(el instanceof HTMLElement)) throw new TypeError('chrome.dom expects an HTMLElement');
           return roots.get(el);
         } } };
         if (build === 'firefox') tabs.executeScript = async (_, { code }) => [eval(code)];
-        else api.scripting = { executeScript: async ({ func }) => [{ result: func() }] };
+        else api.scripting = { executeScript: async ({ func, args = [] }) => [{ result: func(...args) }] };
         window.browser = api;
         const { scanVisualViewport } = await import('/agent/visual-training-scan.js');
         const host = document.body.appendChild(document.createElement('div'));
@@ -76,6 +78,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         svg.remove();
         window.requests = [];
         window.fetch = async (url, options) => {
+          if (url.endsWith('/visual-eligibility')) return Response.json({ eligible: true });
           window.requests.push({ url, headers: options.headers, body: JSON.parse(options.body), redirect: options.redirect });
           return new Response('{}');
         };
@@ -83,6 +86,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           baseUrl: 'https://api.webbrain.one/v1', helpImproveWebBrain: true, deviceGuid } };
         const feedback = { lastUserAt: 0 };
         class Stub {
+          _withIndicatorsHidden(_, fn) { return fn(); }
           _activeProvider() { return provider; }
           _effectiveRunMode() { return 'act'; }
           _checkAbort() { return false; }
@@ -95,11 +99,22 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           visualTrainingManaged: false, visualHelpEnabled: true, _pageFeedbackRuns: new Map([[1, feedback]]),
           conversationIds: new Map([[1, 'conv_1_12345_abcdefghijkl']]) });
         agent._beginVisionRun(1);
-        training.beginVisualRun(agent, 1, {}, 'Toggle the switch');
+        await training.beginVisualRun(agent, 1, {}, 'Toggle the switch');
         const messages = [];
         await agent._visionPushKeyframe(1, messages, null, { state: agent._visionRunState(1) });
         const source = training.modelVisualFrame(agent, 1, messages);
         if (!source) throw new Error('The existing vision frame did not pass both isolated scans');
+        // No tab capture API is wired here. A DOM action can only succeed
+        // by reusing this exact inspected keyframe, masked on a separate canvas.
+        const { beginDomAction } = await import('/agent/visual-training-dom.js');
+        window.__wb_ax_lookup = ref => ref === 'ref_1' && document.querySelector('[role=switch]');
+        const borrow = () => beginDomAction(agent, 1, 'click_ax', { ref_id: 'ref_1' }, 2);
+        const before = await borrow();
+        if (!before || before.canvas === source.frame.canvas) throw Error('Did not borrow and mask the keyframe');
+        const session = agent._visionSessions.get(1);
+        session.screenMoved = true;
+        if (await borrow()) throw Error('Borrowed a stale keyframe');
+        session.screenMoved = false;
         const calls = agent._visionTranslateToolCalls(1, [{ function: { name: 'click_at', arguments: '{"x":220,"y":110}' } }]);
         training.bindVisualClick(agent, 1, source, calls, 3);
         window.finish = async () => {
@@ -119,7 +134,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       await page.evaluate(() => window.finish());
       await page.waitForFunction(() => window.requests.length === 1, null, { timeout: 3000 });
       const [request] = await page.evaluate(() => window.requests);
-      assert.equal(request.url, 'https://api.webbrain.one/v1/improvement/visual-actions');
+      assert.equal(request.url, 'https://webbrain.cloud/api/improvement/visual-actions');
       assert.equal(request.redirect, 'error');
       const action = request.body.action;
       assert.equal(action.intent, 'toggle');

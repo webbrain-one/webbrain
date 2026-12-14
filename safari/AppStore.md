@@ -1,5 +1,7 @@
 # WebBrain for Safari
 
+For localized listing fields, open the [store asset viewer](../assets/store/WebBrain.html) and select Safari. See [store languages and rebuild instructions](../assets/store/README.md).
+
 ## Proposed Mac App Store description
 
 Open WebBrain from the Safari toolbar to ask questions about a page or give the browser a task. WebBrain is an open-source AI assistant for Mac.

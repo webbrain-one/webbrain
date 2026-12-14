@@ -716,20 +716,28 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
    * return any size (device pixels, emulated DPR, zoom); rasterizeFrame
    * resamples to the plan so the coordinate map is exact. `hold` is a screen
    * update's (_visionCaptureSettled), which shows WebBrain's page UI again
-   * after its last capture.
+   * after its last capture. Comparison-only frames are discarded after a
+   * pixel diff and never become model frames or action evidence. Keep their
+   * normal screenshot and redaction checks, but skip training inspections.
    */
-  proto._visionCaptureFrame = async function _visionCaptureFrame(tabId, state, { redactionRetry = true, hold = null } = {}) {
+  proto._visionCaptureFrame = async function _visionCaptureFrame(tabId, state, { redactionRetry = true, hold = null, comparisonOnly = false } = {}) {
     const session = this._visionSessionFor(tabId, state), captureGeneration = session.captureGeneration;
     const probe = await this._visionBounded(tabId, 'viewport measurement', () => this._visionPlatformProbe(tabId));
     if (!probe || !(probe.cssWidth > 0) || !(probe.cssHeight > 0)) throw new Error('The page viewport could not be measured.');
     const profile = VISION_PROFILES[state.profileId] || VISION_PROFILES.default;
     const size = planVisionImageSize({ cssWidth: probe.cssWidth, cssHeight: probe.cssHeight, profile, quality: state.quality });
     // Inspect only while the extension cursor and decorative canvases are hidden.
-    let firstScan, lastScan;
-    const withScan = this.visualTrainingEnabled === true ? async capture => {
+    let firstScan, lastScan, pendingScan;
+    const withScan = !comparisonOnly && this.visualHelpEnabled === true && !this.visualCaptureUnsupported ? async capture => {
       firstScan = await inspectVisualFrame(this, tabId, probe);
       const shot = await capture();
-      lastScan = firstScan && await inspectVisualFrame(this, tabId, probe);
+      if (firstScan) {
+        // During settling the indicators stay hidden across frames, so the
+        // second inspection can run alongside crop, redaction and rasterization.
+        // Otherwise finish it before the platform restores the indicators.
+        if (hold) pendingScan = inspectVisualFrame(this, tabId, probe);
+        else lastScan = await inspectVisualFrame(this, tabId, probe);
+      }
       return shot;
     } : null;
     let dataUrl = await this._visionBounded(tabId, 'screenshot', () => this._visionPlatformCapture(tabId, { probe, outWidth: size.width, outHeight: size.height, hold, withScan }));
@@ -754,14 +762,15 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
       // scan and the image show the same page.
       if (outcome.status === 'scan_unavailable' && redactionRetry && await this._visionTabLoading?.(tabId) === true) {
         await this._visionAwaitRedactionScan(tabId);
-        return this._visionCaptureFrame(tabId, state, { redactionRetry: false, hold });
+        return this._visionCaptureFrame(tabId, state, { redactionRetry: false, hold, comparisonOnly });
       }
       redaction = outcome.status || 'error';
     }
     const raster = await this._visionRasterize(dataUrl, size.width, size.height);
+    if (pendingScan) lastScan = await pendingScan;
     assertCurrentCapture(this, tabId, session, captureGeneration);
     if (probe.url) (this._lastTabUrls ??= new Map()).set(tabId, String(probe.url));
-    registerVisualFrame(raster.canvas, firstScan, lastScan, redaction);
+    if (lastScan) registerVisualFrame(raster.canvas, firstScan, lastScan, redaction);
     return { raster, probe, size, profile, redaction, captureGeneration };
   };
 
@@ -912,7 +921,7 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
     if (!state.active || !session?.keyframe || !session.seenPixels || session.forceKeyframe || session.pendingZooms?.length) return false;
     const captureGeneration = session.captureGeneration;
     let frame;
-    try { frame = await this._visionCaptureFrame(tabId, state); }
+    try { frame = await this._visionCaptureFrame(tabId, state, { comparisonOnly: true }); }
     catch (error) {
       if (isControlFlowError(error)) throw error;
       return false;
@@ -1515,7 +1524,7 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
       error: `Not dispatched: ${reason}. Look at the updated screen WebBrain shows next and choose the ${points.length > 1 ? 'points' : 'point'} again.`,
     });
     let frame;
-    try { frame = await this._visionCaptureFrame(tabId, state); }
+    try { frame = await this._visionCaptureFrame(tabId, state, { comparisonOnly: true }); }
     catch (error) {
       if (isControlFlowError(error)) throw error;
       // The point was chosen before the earlier action; without a fresh
@@ -1645,7 +1654,7 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
       let base = null;
       if (vision?.needsStabilityCheck) {
         try {
-          const frame = await this._visionCaptureFrame(tabId, state);
+          const frame = await this._visionCaptureFrame(tabId, state, { comparisonOnly: true });
           base = { pixels: frame.raster.pixels, width: frame.size.width, height: frame.size.height, url: frame.probe.url };
         } catch (error) {
           if (isControlFlowError(error)) throw error;

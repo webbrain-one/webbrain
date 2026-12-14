@@ -1,0 +1,864 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "setup.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏WebBrain لمتصفح Safari"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari-এর জন্য WebBrain"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "适用于 Safari 的 WebBrain"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain voor Safari"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain for Safari"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain para sa Safari"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain pour Safari"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain für Safari"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain עבור Safari"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari के लिए WebBrain"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain untuk Safari"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 用 WebBrain"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari용 WebBrain"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain untuk Safari"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏WebBrain برای Safari"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain dla Safari"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain para Safari"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain для Safari"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain para Safari"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain สำหรับ Safari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari için WebBrain"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain для Safari"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain cho Safari"
+          }
+        }
+      }
+    },
+    "setup.enabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تفعيل WebBrain. افتح صفحة ويب واختر WebBrain من شريط أدوات Safari."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain চালু আছে। একটি ওয়েব পেজ খুলে Safari-এর টুলবার থেকে WebBrain বেছে নিন।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain 已启用。请打开网页，在 Safari 工具栏中选择 WebBrain。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain is ingeschakeld. Open een webpagina en kies WebBrain in de knoppenbalk van Safari."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain is enabled. Open a webpage and choose WebBrain in the Safari toolbar."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naka-on ang WebBrain. Magbukas ng web page at piliin ang WebBrain sa toolbar ng Safari."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain est activé. Ouvrez une page web et choisissez WebBrain dans la barre d’outils de Safari."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain ist aktiviert. Öffne eine Webseite und wähle WebBrain in der Safari-Symbolleiste."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏WebBrain מופעל. פתחו דף אינטרנט ובחרו ב-WebBrain בסרגל הכלים של Safari."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain चालू है। कोई वेब पेज खोलें और Safari के टूलबार में WebBrain चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain aktif. Buka halaman web dan pilih WebBrain di bar alat Safari."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain は有効です。ウェブページを開き、Safari のツールバーで WebBrain を選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain이 활성화되었습니다. 웹페이지를 열고 Safari 도구 막대에서 WebBrain을 선택하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain diaktifkan. Buka halaman web dan pilih WebBrain pada bar alat Safari."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏WebBrain فعال است. یک صفحهٔ وب باز کنید و از نوار ابزار Safari گزینهٔ WebBrain را انتخاب کنید."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain jest włączony. Otwórz stronę i wybierz WebBrain na pasku narzędzi Safari."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O WebBrain está ativado. Abra uma página e selecione WebBrain na barra de ferramentas do Safari."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain включён. Откройте веб-страницу и выберите WebBrain на панели инструментов Safari."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain está activado. Abre una página web y selecciona WebBrain en la barra de herramientas de Safari."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดใช้งาน WebBrain แล้ว เปิดหน้าเว็บแล้วเลือก WebBrain ในแถบเครื่องมือของ Safari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain etkin. Bir web sayfası açın ve Safari araç çubuğundan WebBrain’i seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain увімкнено. Відкрийте вебсторінку й виберіть WebBrain на панелі інструментів Safari."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebBrain đã bật. Mở một trang web và chọn WebBrain trên thanh công cụ Safari."
+          }
+        }
+      }
+    },
+    "setup.instructions": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في إعدادات Safari، فعّل WebBrain ضمن الملحقات. اختر المواقع التي يمكنه الوصول إليها ثم افتحه من شريط أدوات Safari."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari-এর সেটিংসে এক্সটেনশন বিভাগ থেকে WebBrain চালু করুন। কোন সাইটগুলোতে এটি প্রবেশ করতে পারবে তা বেছে নিন, তারপর Safari-এর টুলবার থেকে WebBrain খুলুন।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Safari 设置的“扩展”中启用 WebBrain。选择允许访问的网站，然后从 Safari 工具栏打开 WebBrain。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schakel WebBrain in onder Extensies in de instellingen van Safari. Kies tot welke websites de extensie toegang heeft en open WebBrain via de knoppenbalk."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Safari Settings, enable WebBrain under Extensions. Choose which websites it can access, then open WebBrain from the Safari toolbar."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sa Mga Setting ng Safari, i-on ang WebBrain sa Mga Extension. Piliin ang mga site na puwede nitong buksan, saka buksan ang WebBrain mula sa toolbar ng Safari."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans les réglages de Safari, activez WebBrain sous Extensions. Choisissez les sites auxquels il peut accéder, puis ouvrez WebBrain dans la barre d’outils."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviere WebBrain in den Safari-Einstellungen unter „Erweiterungen“. Wähle die erlaubten Websites aus und öffne WebBrain in der Safari-Symbolleiste."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בהגדרות Safari, הפעילו את WebBrain תחת הרחבות. בחרו לאילו אתרים תהיה לו גישה ופתחו את WebBrain מסרגל הכלים של Safari."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari की सेटिंग में एक्सटेंशन के तहत WebBrain चालू करें। वे साइटें चुनें जिन्हें यह ऐक्सेस कर सकता है। फिर Safari के टूलबार से WebBrain खोलें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di Pengaturan Safari, aktifkan WebBrain di bagian Ekstensi. Pilih situs yang boleh diakses, lalu buka WebBrain dari bar alat Safari."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari の設定で「機能拡張」を開き、WebBrain を有効にします。アクセスを許可するサイトを選び、Safari のツールバーから WebBrain を開きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 설정의 확장 프로그램에서 WebBrain을 켜세요. 접근할 수 있는 사이트를 선택하고 Safari 도구 막대에서 WebBrain을 여세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalam Seting Safari, aktifkan WebBrain di bawah Sambungan. Pilih laman yang boleh diakses, kemudian buka WebBrain daripada bar alat Safari."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در تنظیمات Safari، بخش افزونه‌ها را باز و WebBrain را فعال کنید. سایت‌های مجاز را انتخاب کنید و WebBrain را از نوار ابزار Safari باز کنید."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W ustawieniach Safari przejdź do rozszerzeń i włącz WebBrain. Wybierz witryny, do których może mieć dostęp, i otwórz WebBrain na pasku narzędzi Safari."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nos Ajustes do Safari, ative o WebBrain em Extensões. Escolha os sites que ele pode acessar e abra o WebBrain na barra de ferramentas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В настройках Safari откройте «Расширения» и включите WebBrain. Выберите сайты, к которым разрешён доступ, и откройте WebBrain на панели инструментов Safari."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa WebBrain en Ajustes de Safari → Extensiones. Elige a qué sitios puede acceder y abre WebBrain desde la barra de herramientas de Safari."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดใช้งาน WebBrain ในส่วนขยายของการตั้งค่า Safari เลือกเว็บไซต์ที่อนุญาตให้เข้าถึง จากนั้นเปิด WebBrain จากแถบเครื่องมือของ Safari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari ayarlarında Uzantılar bölümünden WebBrain’i etkinleştirin. Erişebileceği siteleri seçin, ardından Safari araç çubuğundan WebBrain’i açın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У параметрах Safari відкрийте «Розширення» й увімкніть WebBrain. Виберіть сайти, до яких дозволено доступ, і відкрийте WebBrain на панелі інструментів Safari."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong phần Cài đặt của Safari, bật WebBrain trong mục Tiện ích mở rộng. Chọn các trang được phép truy cập rồi mở WebBrain từ thanh công cụ Safari."
+          }
+        }
+      }
+    },
+    "setup.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح إعدادات ملحقات Safari"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari এক্সটেনশনের সেটিংস খুলুন"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Safari 扩展设置"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open extensie-instellingen van Safari"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Safari Extension Settings"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buksan ang mga setting ng extension ng Safari"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages des extensions de Safari"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari-Erweiterungen öffnen"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת הגדרות ההרחבות של Safari"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari एक्सटेंशन की सेटिंग खोलें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka pengaturan ekstensi Safari"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari の機能拡張設定を開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari 확장 프로그램 설정 열기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka seting sambungan Safari"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باز کردن تنظیمات افزونه‌های Safari"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz ustawienia rozszerzeń Safari"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes de extensões do Safari"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть настройки расширений Safari"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes de extensiones de Safari"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดการตั้งค่าส่วนขยาย Safari"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari uzantı ayarlarını aç"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити параметри розширень Safari"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở cài đặt tiện ích Safari"
+          }
+        }
+      }
+    },
+    "setup.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح Safari واختر الإعدادات ثم الملحقات."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari খুলে সেটিংস বেছে নিন, তারপর এক্সটেনশন নির্বাচন করুন।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Safari，选择“设置”，然后选择“扩展”。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Safari, kies Instellingen en klik op Extensies."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Safari, choose Settings, then select Extensions."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buksan ang Safari, piliin ang Mga Setting, saka ang Mga Extension."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Safari, choisissez Réglages, puis Extensions."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Safari und wähle „Einstellungen“ und dann „Erweiterungen“."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתחו את Safari, בחרו בהגדרות ולאחר מכן בהרחבות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari खोलें, सेटिंग चुनें और फिर एक्सटेंशन चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Safari, pilih Pengaturan, lalu pilih Ekstensi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari を開き、「設定」から「機能拡張」を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari를 열고 설정에서 확장 프로그램을 선택하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Safari, pilih Seting dan kemudian Sambungan."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Safari را باز کنید، به تنظیمات بروید و افزونه‌ها را انتخاب کنید."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz Safari, wybierz Ustawienia, a następnie Rozszerzenia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o Safari, escolha Ajustes e selecione Extensões."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте Safari и выберите «Настройки» → «Расширения»."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Safari, elige Ajustes y selecciona Extensiones."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิด Safari เลือกการตั้งค่า แล้วเลือกส่วนขยาย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari’yi açın, Ayarlar’a gidin ve Uzantılar’ı seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрийте Safari, виберіть «Параметри», а потім «Розширення»."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Safari, chọn Cài đặt, rồi chọn Tiện ích mở rộng."
+          }
+        }
+      }
+    },
+    "setup.actions": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم وضع «سؤال» لمعرفة المزيد عن الصفحة. في وضع «تنفيذ»، يمكنك أن تطلب من WebBrain النقر أو ملء النماذج أو إرسال رسائل من حساباتك على مواقع مثل WhatsApp Web وTelegram Web. وإذا طلبت منه مواصلة محادثة، فيمكنه إرسال ردود لاحقة. يتيح وضع «تطوير» فحص الصفحة. ويختار وضع «تلقائي» الوضع المناسب لكل طلب."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কোনো পৃষ্ঠা সম্পর্কে জানতে «জিজ্ঞাসা করুন» ব্যবহার করুন। «অ্যাক্ট» মোডে আপনি WebBrain-কে ক্লিক করতে, ফর্ম পূরণ করতে বা WhatsApp Web ও Telegram Web-এর মতো সাইটে আপনার অ্যাকাউন্ট থেকে বার্তা পাঠাতে বলতে পারেন। কোনো কথোপকথন চালিয়ে যেতে বললে এটি পরবর্তী বার্তাগুলোরও উত্তর দিতে পারে। «দেব» মোডে পৃষ্ঠা পরিদর্শন করা যায়। «অটো» প্রতিটি অনুরোধের জন্য উপযুক্ত মোড বেছে নেয়।"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用“问”了解页面内容。在“执行”模式下，你可以让 WebBrain 点击页面元素、填写表单，或在 WhatsApp Web 和 Telegram Web 等网站上用你的账号发送消息。如果你要求它继续对话，它还可以回复后续消息。“开发”模式可用于检查页面。“自动”会为每个请求选择合适的模式。"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met Vragen kom je meer te weten over een pagina. In de modus Handelen kun je WebBrain vragen om te klikken, formulieren in te vullen of berichten te versturen via je accounts op sites zoals WhatsApp Web en Telegram Web. Als je vraagt om een gesprek voort te zetten, kan het ook op volgende berichten reageren. Met Ontwikkelaar kun je de pagina inspecteren. Auto kiest voor elk verzoek een modus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Ask to learn about a page. With Act, you can ask WebBrain to click, fill forms or send messages from your accounts on sites like WhatsApp Web and Telegram Web. If you ask it to continue a conversation, it can send follow-up replies. Dev adds page inspection. Auto chooses a mode for each request."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gamitin ang Tanong para malaman ang higit pa tungkol sa isang pahina. Sa Aksyon, puwede mong hilingin sa WebBrain na mag-click, magsagot ng mga form o magpadala ng mensahe mula sa mga account mo sa mga site tulad ng WhatsApp Web at Telegram Web. Kung hihilingin mong ipagpatuloy ang isang pag-uusap, maaari rin itong tumugon sa mga susunod na mensahe. Sa Dev, masusuri mo ang pahina. Ang Auto ang pumipili ng mode para sa bawat kahilingan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez Demander pour en savoir plus sur une page. En mode Agir, vous pouvez demander à WebBrain de cliquer, de remplir des formulaires ou d’envoyer des messages depuis vos comptes sur des sites comme WhatsApp Web et Telegram Web. Si vous lui demandez de poursuivre une conversation, il peut répondre aux messages suivants. Dev permet d’inspecter la page. Auto choisit un mode pour chaque demande."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit „Fragen“ erfährst du mehr über eine Seite. Im Modus „Handeln“ kannst du WebBrain bitten, auf Elemente zu klicken, Formulare auszufüllen oder über deine Konten auf Websites wie WhatsApp Web und Telegram Web Nachrichten zu senden. Wenn du darum bittest, ein Gespräch fortzusetzen, kann es auch auf weitere Nachrichten antworten. Mit „Dev“ kannst du die Seite untersuchen. „Auto“ wählt für jede Anfrage den passenden Modus."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "במצב ״שאל״ אפשר לקבל מידע על הדף. במצב ״פעולה״ אפשר לבקש מ-WebBrain ללחוץ, למלא טפסים או לשלוח הודעות מהחשבונות שלך באתרים כמו WhatsApp Web ו-Telegram Web. אם ביקשת להמשיך שיחה, הוא יכול להשיב גם להודעות הבאות. מצב Dev מאפשר לבדוק את מבנה הדף. מצב ״אוטומטי״ בוחר מצב מתאים לכל בקשה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी पेज के बारे में जानने के लिए “पूछो” का इस्तेमाल करें। “एक्ट” मोड में आप WebBrain से क्लिक करने, फ़ॉर्म भरने या WhatsApp Web और Telegram Web जैसी साइटों पर अपने खातों से संदेश भेजने के लिए कह सकते हैं। अगर आप किसी बातचीत को जारी रखने के लिए कहें, तो यह अगले संदेशों के जवाब भी भेज सकता है। “देव” मोड में आप पेज का निरीक्षण कर सकते हैं। “ऑटो” हर अनुरोध के लिए उपयुक्त मोड चुनता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan Tanya untuk mengetahui lebih lanjut tentang suatu halaman. Dalam mode Aksi, Anda dapat meminta WebBrain untuk mengeklik, mengisi formulir, atau mengirim pesan dari akun Anda di situs seperti WhatsApp Web dan Telegram Web. Jika diminta melanjutkan percakapan, fitur ini juga dapat membalas pesan berikutnya. Dev memungkinkan Anda memeriksa halaman. Otomatis memilih mode untuk setiap permintaan."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「質問」でページについて調べられます。「操作」では、WebBrain にクリックやフォームへの入力を頼んだり、WhatsApp Web や Telegram Web などのサイトで自分のアカウントからメッセージを送るよう依頼したりできます。会話を続けるよう頼むと、その後のメッセージにも返信できます。「開発」ではページを検証できます。「自動」はリクエストごとにモードを選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘질문’으로 페이지에 대해 알아보세요. ‘실행’ 모드에서는 WebBrain에 클릭이나 양식 작성을 요청하거나 WhatsApp Web, Telegram Web 등의 사이트에서 내 계정으로 메시지를 보내 달라고 할 수 있습니다. 대화를 이어 가도록 요청하면 이후 메시지에도 답장할 수 있습니다. ‘개발’ 모드에서는 페이지를 검사할 수 있습니다. ‘자동’은 요청마다 알맞은 모드를 선택합니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan Tanya untuk mengetahui lebih lanjut tentang sesuatu halaman. Dalam mod Lakukan, anda boleh meminta WebBrain mengklik, mengisi borang atau menghantar mesej daripada akaun anda di laman seperti WhatsApp Web dan Telegram Web. Jika diminta meneruskan perbualan, ia boleh membalas mesej seterusnya. Mod Dev membolehkan anda memeriksa halaman. Auto memilih mod bagi setiap permintaan."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برای کسب اطلاعات دربارهٔ یک صفحه از «بپرسید» استفاده کنید. در حالت «عمل کنید» می‌توانید از WebBrain بخواهید کلیک کند، فرم‌ها را پر کند یا از حساب‌های شما در سایت‌هایی مانند WhatsApp Web و Telegram Web پیام بفرستد. اگر از آن بخواهید گفت‌وگویی را ادامه دهد، می‌تواند به پیام‌های بعدی هم پاسخ دهد. حالت «توسعه دهنده» امکان بررسی صفحه را فراهم می‌کند. حالت «خودکار» برای هر درخواست حالت مناسب را انتخاب می‌کند."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj trybu Pytaj, aby dowiedzieć się więcej o stronie. W trybie Działaj możesz poprosić WebBrain o klikanie, wypełnianie formularzy lub wysyłanie wiadomości z Twoich kont w serwisach takich jak WhatsApp Web i Telegram Web. Jeśli poprosisz o kontynuowanie rozmowy, może też odpowiadać na kolejne wiadomości. Tryb Dev pozwala sprawdzić strukturę strony. Tryb Auto dobiera tryb do każdego żądania."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use Pergunte para saber mais sobre uma página. No modo Agir, você pode pedir ao WebBrain que clique, preencha formulários ou envie mensagens das suas contas em sites como WhatsApp Web e Telegram Web. Se você pedir que continue uma conversa, ele poderá responder às próximas mensagens. O modo Desenvolvedor permite inspecionar a página. A opção Auto escolhe um modo para cada solicitação."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В режиме «Спросить» можно узнать больше о странице. В режиме «Действовать» можно попросить WebBrain нажимать кнопки, заполнять формы или отправлять сообщения из ваших аккаунтов на таких сайтах, как WhatsApp Web и Telegram Web. Если попросить его продолжить разговор, он сможет отвечать и на следующие сообщения. В режиме «Разработка» можно исследовать страницу. «Авто» выбирает режим для каждого запроса."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa Preguntar para obtener información sobre una página. En el modo Actuar, puedes pedirle a WebBrain que haga clic, rellene formularios o envíe mensajes desde tus cuentas en sitios como WhatsApp Web y Telegram Web. Si le pides que continúe una conversación, puede responder a los mensajes siguientes. Dev permite inspeccionar la página. Auto elige un modo para cada solicitud."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้โหมด “ถาม” เพื่อดูข้อมูลเกี่ยวกับหน้าเว็บ ในโหมด “ทำ” คุณขอให้ WebBrain คลิก กรอกแบบฟอร์ม หรือส่งข้อความจากบัญชีของคุณในเว็บไซต์อย่าง WhatsApp Web และ Telegram Web ได้ หากคุณขอให้สนทนาต่อ ระบบจะตอบข้อความถัดไปให้ได้ด้วย โหมด “นักพัฒนา” ช่วยให้คุณตรวจสอบหน้าเว็บได้ ส่วนโหมด “อัตโนมัติ” จะเลือกโหมดให้เหมาะกับแต่ละคำขอ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sor ile sayfa hakkında bilgi alabilirsiniz. Uygula ile WebBrain’den tıklamasını, form doldurmasını veya WhatsApp Web ve Telegram Web gibi sitelerde hesabınızdan mesaj göndermesini isteyebilirsiniz. Sohbeti sürdürmesini isterseniz sonraki mesajlara da yanıt verebilir. Dev, sayfa inceleme araçları ekler. Otomatik mod her istek için bir mod seçer."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У режимі «Запитати» можна дізнатися більше про сторінку. У режимі «Діяти» можна попросити WebBrain натискати кнопки, заповнювати форми або надсилати повідомлення з ваших облікових записів на таких сайтах, як WhatsApp Web і Telegram Web. Якщо попросити його продовжити розмову, він зможе відповідати й на наступні повідомлення. Режим «Розробка» дає змогу дослідити сторінку. «Авто» вибирає режим для кожного запиту."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng chế độ Hỏi để tìm hiểu về một trang. Ở chế độ hành động, bạn có thể yêu cầu WebBrain nhấp chuột, điền biểu mẫu hoặc gửi tin nhắn từ tài khoản của bạn trên các trang như WhatsApp Web và Telegram Web. Nếu bạn yêu cầu tiếp tục cuộc trò chuyện, công cụ này có thể trả lời các tin nhắn tiếp theo. Chế độ Nhà phát triển cho phép kiểm tra trang. Chế độ Tự động chọn chế độ phù hợp cho từng yêu cầu."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
