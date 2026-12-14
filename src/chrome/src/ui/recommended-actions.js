@@ -54,6 +54,27 @@ const PDF_PATH_RE = /\.pdf$/i;
 // WebBrain's own MIME-handler viewer page wraps the real PDF URL in ?url=.
 const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 
+// Finance: SEC EDGAR filings and market/quote sites. EDGAR's data.sec.gov JSON
+// needs a User-Agent header with a contact, which the prompts supply.
+const SEC_HOST_RE = /(^|\.)sec\.gov$/i;
+const EDGAR_FILING_RE = /\/Archives\/edgar\/data\/(\d{1,10})\//i;
+const FINANCE_QUOTE_HOST_RE = /(^|\.)(finance\.yahoo\.com|marketwatch\.com|investing\.com|nasdaq\.com|stockanalysis\.com|macrotrends\.net)$/i;
+const FINANCE_NEWS_HOST_RE = /(^|\.)(wsj\.com|bloomberg\.com|reuters\.com|ft\.com)$/i;
+const QUOTE_PATH_RE = /\/(?:market-data|markets?|quotes?|instruments?|stock)\b/i;
+
+function financeContext(host = '', path = '/', url = '') {
+  if (SEC_HOST_RE.test(host)) {
+    const m = EDGAR_FILING_RE.exec(url);
+    if (m) return { kind: 'filing', cik: m[1].padStart(10, '0') };
+    if (/\/cgi-bin\/(?:browse-edgar|viewaction)/i.test(path)) return { kind: 'filing' };
+    return { kind: 'sec' };
+  }
+  if (FINANCE_QUOTE_HOST_RE.test(host)) return { kind: 'quote' };
+  if (FINANCE_NEWS_HOST_RE.test(host) && QUOTE_PATH_RE.test(path)) return { kind: 'quote' };
+  if (host === 'google.com' && /^\/finance\b/i.test(path)) return { kind: 'quote' };
+  return null;
+}
+
 function viewerWrappedUrl(parsed) {
   if (!PDF_VIEWER_PATH_RE.test(parsed.pathname)) return '';
   return parsed.searchParams.get('url') || '';
@@ -800,6 +821,45 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       id: 'scholar-search',
       label: 'Rank these search results',
       prompt: 'Rank these Google Scholar results. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Group duplicates and preprint/journal versions of the same work, rank the papers by relevance, recency, venue, and citations, and recommend which to read first and why. Do not open any result.',
+      mode: 'ask',
+    });
+  }
+
+  const finance = financeContext(host, path, pageInfo.url || '');
+  if (finance && (finance.kind === 'filing' || finance.kind === 'sec')) {
+    addUnique(actions, {
+      id: 'summarize-filing',
+      label: 'Summarize this filing',
+      prompt: 'Summarize this SEC filing. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true); a filing PDF redirects to read_pdf. Identify the filer, the form type and period, and summarize the material business and financial developments, the key figures, and any risk factors or material legal proceedings. Quote figures with their section references. This is a summary, not investment advice. Do not modify anything.',
+      mode: 'ask',
+      runOptions: firstToolRunOptions('summarize-filing', 'read_page', { includeChrome: false }, 'Read the filing before summarizing it.', ['Call read_page with includeChrome:false; a filing PDF redirects to read_pdf.', 'Continue with continuationArgs while hasMore is true.', 'Summarize the filer, form, period, developments, figures, and risks.']),
+    });
+    addUnique(actions, {
+      id: 'extract-financials',
+      label: 'Key financials & risk factors',
+      prompt: 'Pull the key financials and risk factors from this filing. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). List revenue, net income, cash and debt, segment results, and guidance as stated, then summarize the principal risk factors in plain terms. Note the period and units for every figure. This is not investment advice. Do not modify anything.',
+      mode: 'ask',
+    });
+    if (finance.cik) {
+      addUnique(actions, {
+        id: 'compare-filings',
+        label: 'Compare with prior filing',
+        prompt: `Compare this filing with the prior comparable period. This is a read-only Ask run: you cannot navigate or click. Call fetch_url with header {"User-Agent":"WebBrain research contact@example.com"} on https://data.sec.gov/submissions/CIK${finance.cik}.json to find the same form type for the prior period, then read both with read_page (or read_pdf for the documents). Report the year-over-year changes in the key figures and any new or dropped risk factors. This is not investment advice. Do not modify anything.`,
+        mode: 'ask',
+      });
+    }
+  }
+  if (finance && finance.kind === 'quote') {
+    addUnique(actions, {
+      id: 'summarize-company-financials',
+      label: "Summarize this company's financials",
+      prompt: 'Summarize this company for an investor. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the quote and headline fundamentals, and call fetch_url with header {"User-Agent":"WebBrain research contact@example.com"} on https://www.sec.gov/files/company_tickers.json to map the ticker to a CIK, then https://data.sec.gov/submissions/CIK<cik>.json for the latest filings. Report the business, recent revenue and profit trend, valuation figures shown, and the most recent material filings. This is a summary, not investment advice. Do not trade or modify anything.',
+      mode: 'ask',
+    });
+    addUnique(actions, {
+      id: 'whats-moving-it',
+      label: 'Recent filings & what is moving it',
+      prompt: 'Explain what is driving this stock right now. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the price move and any news shown, and research_url a recent-news and latest-SEC-filings search for the company. Summarize the catalysts (earnings, guidance, filings, news) with dates and links, and say what you could not confirm. This is not investment advice. Do not trade or modify anything.',
       mode: 'ask',
     });
   }

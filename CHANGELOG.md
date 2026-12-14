@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **finance** vertical: on SEC EDGAR filings (10-K, 10-Q, 8-K and friends) the panel offers **Summarize this filing**, **Key financials & risk factors**, and — when the filing URL carries a CIK — **Compare with prior filing** (via the free `data.sec.gov` submissions API); on market/quote pages (Yahoo Finance, Nasdaq, MarketWatch, Investing.com, StockAnalysis, Macrotrends, Google Finance, and quote pages on WSJ/Bloomberg/Reuters/FT) it offers **Summarize this company's financials** and **Recent filings & what is moving it**. All are read-only Ask actions that never trade or place an order, and each carries a "not investment advice" disclaimer. General news articles on finance-news hosts are not treated as quote pages. Issue #335. Chrome and Firefox.
+
 ## [50.10.0] - 2026-12-14
 
 ### Added
