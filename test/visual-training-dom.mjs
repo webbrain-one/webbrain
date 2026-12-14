@@ -147,6 +147,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         await window.finish({ success: true, verified: true, dispatched: false, noop: true });
         samples.push(!await attempt());
         const ref = __wb_ax_ref(phrase);
+        phrase.dispatchEvent(new Event('input', { bubbles: true }));
         phrase.replaceWith(phrase.cloneNode());
         await window.finish({ success: true, verified: true, dispatched: true }, ref);
         samples.push(!await attempt());
@@ -157,11 +158,33 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         samples.push(!await attempt());
         agent._pageFeedbackRuns.get(1).lastUserAt = Date.now();
         await window.finish({ success: true, verified: true, dispatched: true }, window.pair.scan.selected.ref);
+        // No AX ref returned by a CDP selector. An apparent success without
+        // the correct event, or a temporarily ambiguous selector, must fail.
+        for (const scenario of ['none', 'other', 'ambiguous']) {
+          samples.push(!await attempt());
+          const clone = document.querySelector('#phrase').cloneNode();
+          if (scenario === 'ambiguous') document.body.appendChild(clone);
+          if (scenario !== 'none') document.querySelector(scenario === 'other' ? '#notes' : '#phrase')
+            .dispatchEvent(new Event('input', { bubbles: true }));
+          clone.remove();
+          await window.finish({ success: true, verified: true, dispatched: true });
+        }
         samples.push(browser.tabs.onActivated.count() !== 0 || browser.tabs.onUpdated.count() !== 0);
         return samples;
       });
       assert.ok(refusals.every(x => !x), JSON.stringify(refusals));
       assert.equal(await page.evaluate(() => window.uploads.length), cases.length);
+      await page.evaluate(() => {
+        document.querySelector('#toggle').setAttribute('aria-checked', 'false');
+      });
+      assert.ok(await page.evaluate(() => window.start('click', { selector: '#toggle' }, 6)));
+      await page.click('#toggle');
+      await page.evaluate(() => window.finish({ success: true, tag: 'BUTTON' }));
+      await page.waitForFunction(n => window.uploads.length === n, cases.length + 1, { timeout: 3000 });
+      assert.deepEqual(await page.evaluate(() => {
+        const { outcome, executed } = window.uploads.at(-1).body.action;
+        return [outcome, executed];
+      }), ['success', { tool: 'click', target_id: 'c5' }]);
     } finally { await browser.close(); }
   });
 }
@@ -205,7 +228,7 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
     const page = await context.newPage();
     await page.goto('https://forms.example.test/demo');
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-    const observed = await worker.evaluate(async () => {
+    await worker.evaluate(async () => {
       await chrome.storage.local.set({ helpImproveWebBrain: true, webbrainDeviceGuid: '12345678-1234-4123-9123-123456789012' });
       const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
       const { id } = tab;
@@ -224,8 +247,14 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
       self.beginVisualRun(agent, id, {}, 'Choose');
       const before = await self.beginDomAction(agent, id, 'type_text', { selector: '#phrase', text: 'TEST' }, 5);
       if (!before || before.scan.selected.ref !== ref) throw Error('Wrong isolated target');
-      await chrome.scripting.executeScript({ target: { tabId: id }, func: () => { document.querySelector('#phrase').value = 'TEST'; } });
-      await self.finishDomAction(agent, id, before, { success: true, dispatched: true, verified: true }, { refId: ref });
+      self.pending = { agent, id, before };
+    });
+    await page.fill('#phrase', 'TEST');
+    const observed = await worker.evaluate(async () => {
+      const { agent, id, before } = self.pending;
+      // Chrome's trusted selector preflight has a CDP backend node id, not an AX ref.
+      await self.finishDomAction(agent, id, before, { success: true, dispatched: true, verified: true },
+        { refId: '', dispatchBinding: { frameId: 0, backendNodeId: 5 } });
       for (let n = 0; !self.sent && n < 60; n++) await new Promise(resolve => setTimeout(resolve, 25));
       return [self.sent?.outcome, self.sent?.executed, self.sent?.candidates[0].role];
     });

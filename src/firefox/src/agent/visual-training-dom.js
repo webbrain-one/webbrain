@@ -21,7 +21,7 @@ function locate(name, args) {
   }
   if (name !== 'click' && name !== 'type_text') return;
   if (args.ref_id || args.index != null || args.x != null || args.y != null || name === 'click' && args.text) return;
-  if (typeof args.selector === 'string' && args.selector && args.selector.length <= 256) return { selector: args.selector };
+  if (typeof args.selector === 'string' && args.selector && args.selector.length <= 256) return { selector: args.selector, typing: name === 'type_text' };
   if (name === 'type_text' && args.selector == null) return { focused: true };
 }
 
@@ -31,13 +31,48 @@ function actionKind(name, role) {
   return role === 'textbox' ? 'type_text' : role === 'combobox' ? 'select_option' : null;
 }
 
-async function scan(tabId, target) {
+async function isolated(tabId, func, args) {
   const browser = api();
-  const result = browser.scripting?.executeScript
-    ? (await browser.scripting.executeScript({ target: { tabId, frameIds: [0] },
-      func: scanVisualViewport, args: [target] }))[0]?.result
+  return browser.scripting?.executeScript
+    ? (await browser.scripting.executeScript({ target: { tabId, frameIds: [0] }, func, args: [args] }))[0]?.result
     : (await browser.tabs.executeScript(tabId, { frameId: 0,
-      code: '(' + scanVisualViewport.toString() + ')(' + JSON.stringify(target) + ')' }))[0];
+      code: '(' + func.toString() + ')(' + JSON.stringify(args) + ')' }))[0];
+}
+
+// CDP selector tools can bind to a backend node without returning an AX ref.
+// Keep one short-lived receipt in the extension's isolated world. A selector
+// match alone isn't dispatch proof. Observe only event targets, never values.
+function selectorReceipt({ token, selector, ref, typing, ttl }) {
+  const key = Symbol.for('webbrain.visual.selectorReceipt');
+  const pending = window[key];
+  if (!selector) return pending?.token === token && pending.consume();
+  const element = window.__wb_ax_lookup?.(ref);
+  const unique = () => {
+    const matches = document.querySelectorAll(selector);
+    return element?.isConnected && matches.length === 1 && matches[0] === element
+      && window.__wb_ax_lookup?.(ref) === element;
+  };
+  if (!unique()) return false;
+  pending?.cancel();
+  const events = typing ? ['input', 'change'] : ['click'];
+  let seen = false, mismatch = false;
+  const observe = event => {
+    if (!unique() || !(event.target === element || (!typing && element.contains(event.target)))) mismatch = true;
+    else seen = true;
+  };
+  const cancel = () => {
+    clearTimeout(timer);
+    for (const name of events) window.removeEventListener(name, observe, true);
+    if (window[key]?.token === token) delete window[key];
+  };
+  const timer = setTimeout(cancel, ttl);
+  for (const name of events) window.addEventListener(name, observe, { capture: true, passive: true });
+  window[key] = { token, cancel, consume() { cancel(); return seen && !mismatch && unique(); } };
+  return true;
+}
+
+async function scan(tabId, target) {
+  const result = await isolated(tabId, scanVisualViewport, target);
   if (!result || !(result.documentStart > 0) || !result.masks?.length
       || ![result.width, result.height, result.dpr, result.innerWidth, result.innerHeight].every(x => Number.isFinite(x) && x > 0)
       || result.width > result.innerWidth + 1 || result.height > result.innerHeight + 1) return null;
@@ -79,6 +114,7 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
   if (expired() || !context || previous && !current(previous.context, context)) return null;
   const tab = await tabs.get(tabId);
   if (expired() || !active(tab, tabId, context.url) || !publicPage(tab.url)) return null;
+  if (previous?.receipt && !await isolated(tabId, selectorReceipt, { token: previous.receipt })) return null;
   if (previous && previous.scan.url !== tab.url) {
     if (previous.kind !== 'click' || previous.scan.selected.href !== tab.url) return null;
     target = { navigation: true };
@@ -105,7 +141,11 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
     const live = !stale && canvas && await getVisualContext(agent, tabId);
     if (!current(context, live) || live.url !== context.url || !await valid()) return null;
     // Only a masked canvas may survive the wait for the tool to return.
-    return { context, canvas: mask(canvas, first), scan: first };
+    const receipt = target.selector ? crypto.randomUUID() : null;
+    if (receipt && !await isolated(tabId, selectorReceipt, {
+      token: receipt, selector: target.selector, typing: target.typing, ref: first.selected.ref, ttl: MAX_AGE_MS,
+    })) return null;
+    return { context, canvas: mask(canvas, first), scan: first, receipt };
   };
   try {
     tabs.onActivated.addListener(activated);
@@ -165,11 +205,10 @@ export async function finishDomAction(agent, tabId, before, result, probe) {
     const { selected, controls, width, height } = before.scan;
     if (probe?.frameId || probe?.dispatchBinding?.frameId || probe?.refScopeUrl && probe.refScopeUrl !== before.scan.url
         || probe?.refId && probe.refId !== selected.ref || result.ref_id && result.ref_id !== selected.ref) return;
-    // AX tools report a stable ref. For focus/selector tools use the actual
-    // dispatch preflight's ref, so a redirected edit can't be mislabelled.
-    if ((result.ref_id || probe?.refId) !== selected.ref) return;
+    // A selector receipt must also be consumed successfully by capture().
+    if (!before.receipt && (result.ref_id || probe?.refId) !== selected.ref) return;
     if (result.dispatched !== true && !(result.success === true && (result.verified === true
-        || result.method === 'click_ax' || before.name === 'click' && result.rect))) return;
+        || result.method === 'click_ax' || before.receipt && before.name === 'click'))) return;
     const after = await frame(agent, tabId, { ref: selected.ref }, before);
     if (!after || before.feedback !== agent._pageFeedbackRuns?.get(tabId)
         || before.feedback.lastUserAt !== before.context.userAt || Date.now() - before.started > MAX_AGE_MS) return;
