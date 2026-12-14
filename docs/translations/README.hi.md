@@ -271,19 +271,12 @@ test/           Node test suite, LLM scenario benchmarks, security corpora
 एजेंट का लगभग सारा कोड दोनों builds में साझा है। वे कहाँ
 अलग होते हैं, इसके लिए [आर्किटेक्चर](../architecture.md#chrome-vs-firefox-key-differences) देखें।
 
-## ज्ञात समस्याएँ
+## ब्राउज़र समानता
 
-**Firefox, Chrome से काफ़ी कमज़ोर है।** Firefox में `chrome.debugger` के ज़रिए Chrome
-DevTools Protocol का कोई समकक्ष नहीं है, इसलिए Firefox build में कोई shadow-DOM
-piercing नहीं, कोई सच्चे trusted mouse events नहीं (कुछ React/Vue हैंडलर्स फ़ायर
-नहीं होंगे), कोई closed-shadow-root traversal नहीं, कोई `resolveSelector` retry
-budget नहीं, कोई SPA-navigation-aware retry नहीं, और कोई CDP स्क्रीनशॉट नहीं।
-यह विूपोर्ट स्क्रीनशॉट्स के लिए — निष्क्रिय run टैब्स सहित — `tabs.captureTab`
-उपयोग करता है, पर Chrome के पिक्सल-परफेक्ट या फुल-पेज CDP कैप्चर नहीं दे सकता।
-साइट एडैप्टर्स, विज़न डिटेक्शन, लूप डिटेक्शन, ऑटो-स्क्रीनशॉट लूप और Compact
-प्रॉम्प्ट/टूल सेट _वाक़ई_ Firefox पर मिरर किए गए हैं। कुछ सिंगल-पेज ऐप्स में
-क्लाइन्ट-साइड नेविगेशन के बाद content-script का दोबारा इंजेक्ट होना भी फेल हो
-सकता है।
+Firefox बिल्ड एजेंट के स्वयं में Chrome से बराबरी पर है; अंतर ब्राउज़र-ट्रांसपोर्ट
+परत में हैं (कोई CDP नहीं). भरोसेमंद (trusted) इनपुट वैकल्पिक
+[Firefox BiDi companion](../../firefox-companion/README.md) से उपलब्ध है। पूरी और
+वर्तमान तुलना: **[Firefox समानता](../firefox-parity.md)**.
 
 ## कंट्रीब्यूट करें
 

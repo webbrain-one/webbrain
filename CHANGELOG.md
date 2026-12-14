@@ -12,6 +12,7 @@ This changelog was generated from the repository Git history and release tags. V
 
 ### Changed
 - The "vs. AI Agent Frameworks" comparison table moved off the homepage and into the detailed FAQ (`/docs/faq/`), under the existing "How does WebBrain compare to OpenClaw, Browser-Use, and other AI agent frameworks?" question. It is built from the same localized `compare.*` copy, so it renders in every FAQ language.
+- Shortened the README (English + the fr/hi/ja/tr/zh-CN translations): the dense "Pick a model" detail, the extra feature bullets, and the MCP/bridge walkthrough are now collapsible, and the long "Known issues" Firefox paragraph is replaced by a short "Browser parity" note. The stale, now-mostly-wrong Firefox text (it predates BiDi) is replaced by a new, accurate **[Firefox parity](docs/firefox-parity.md)** card linked from the Documentation table.
 
 ## [51.0.0] - 2026-12-14
 
