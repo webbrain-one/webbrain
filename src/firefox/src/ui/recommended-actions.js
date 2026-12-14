@@ -58,14 +58,32 @@ const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 // free CourtListener JSON API now needs a token, so it is not relied on.
 const LEGAL_HOST_RE = /(^|\.)(courtlistener\.com|law\.cornell\.edu|ecfr\.gov|eur-lex\.europa\.eu|justia\.com|congress\.gov|legislation\.gov\.uk|legifrance\.gouv\.fr|supremecourt\.gov|uscourts\.gov|casetext\.com|vlex\.com|findacase\.com|justcite\.us|lawresource\.com)$/i;
 
-function legalContext(host = '', path = '/') {
+function legalContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  // A Chrome opinion PDF opens in WebBrain's viewer page (pdf-handler.html?url=…);
+  // classify the underlying court URL, not the extension page.
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) {
+    try {
+      parsed = new URL(inner);
+    } catch { /* keep the outer URL */ }
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
   if (/^scholar\.google\./i.test(host) && /^\/scholar_case\b/i.test(path)) return { kind: 'case' };
   if (!LEGAL_HOST_RE.test(host)) return null;
   if (host === 'courtlistener.com' || host.endsWith('.courtlistener.com')) {
     return /^\/docket\//i.test(path) ? { kind: 'docket' } : { kind: 'case' };
   }
   if (host === 'law.cornell.edu') {
-    return /^\/(?:supremecourt|usct|cases|constitution|wex)\b/i.test(path) ? { kind: 'case' } : { kind: 'statute' };
+    // Only opinion routes are cases; constitutional text, Wex reference and
+    // code/CFR are treated as statutes.
+    return /^\/(?:supremecourt|usct|cases)\b/i.test(path) ? { kind: 'case' } : { kind: 'statute' };
   }
   if (host === 'congress.gov') return /^\/bill\//i.test(path) ? { kind: 'bill' } : { kind: 'legal' };
   if (host === 'ecfr.gov' || host === 'eur-lex.europa.eu' || host === 'legislation.gov.uk' || host === 'legifrance.gouv.fr') return { kind: 'statute' };
@@ -808,7 +826,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     });
   }
 
-  const legal = legalContext(host, path);
+  const legal = legalContext(pageInfo.url || '');
   if (legal && (legal.kind === 'case' || legal.kind === 'legal')) {
     addUnique(actions, {
       id: 'summarize-legal-case',

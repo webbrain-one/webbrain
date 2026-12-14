@@ -26324,6 +26324,13 @@ test('legal pages get case, docket, statute, and bill suggestions', () => {
     assert.match(statute.find((a) => a.id === 'summarize-statute').prompt, /effective|amendment date/i, `${label}: statute must cover currency`);
     const bill = build({ url: 'https://www.congress.gov/bill/118-1234', title: 'Bill' }, { max: 6 });
     assert.ok(bill.some((a) => a.id === 'summarize-bill') && !bill.some((a) => a.id === 'summarize-legal-case'), `${label}: bill route mislabeled`);
+    // Cornell constitutional text and Wex reference are statutes, not opinions.
+    const konst = build({ url: 'https://www.law.cornell.edu/constitution/amendmentxiv', title: 'Amendment' }, { max: 6 });
+    assert.ok(konst.some((a) => a.id === 'summarize-statute') && !konst.some((a) => a.id === 'summarize-legal-case'), `${label}: constitutional text got case actions`);
+    assert.ok(build({ url: 'https://www.law.cornell.edu/wex/contract', title: 'Wex' }, { max: 6 }).some((a) => a.id === 'summarize-statute'), `${label}: Wex reference got case actions`);
+    // An opinion PDF opened in WebBrain's viewer is classified by the court URL.
+    const wrapped = build({ url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fwww.courtlistener.com%2Fopinion%2F123%2Froe-v-wade%2F', title: 'opinion' }, { max: 6 });
+    assert.ok(wrapped.some((a) => a.id === 'summarize-legal-case') && wrapped.some((a) => a.id === 'find-precedent'), `${label}: viewer-wrapped opinion PDF lost case actions`);
     // Lookalike hosts stay out.
     assert.equal(build({ url: 'https://courtlistener.com.evil.test/opinion/1', title: 'x' }).some((a) => a.id === 'summarize-legal-case'), false, `${label}: lookalike court host got case actions`);
   }
