@@ -57,12 +57,12 @@ const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 // Real estate: listing portals (US/UK/EU/TR). Actions read the open page and
 // use research_url for comparable listings; portals are bot-gated to a plain
 // fetch, so no JSON API is relied on.
-const RE_HOST_RE = /(^|\.)(zillow\.com|realtor\.com|redfin\.com|trulia\.com|homes\.com|movoto\.com|rightmove\.co\.uk|zoopla\.co\.uk|onthehouse\.com|idealista\.com|immo\.scout24\.de|seloger\.com|hepsiemlak\.com|sahibinden\.com|emlakjet\.com|fang\.com|apartments\.com|rent\.com|loopnet\.com)$/i;
+const RE_HOST_RE = /(^|\.)(zillow\.com|realtor\.com|redfin\.com|trulia\.com|homes\.com|movoto\.com|rightmove\.co\.uk|zoopla\.co\.uk|onthehouse\.com|idealista\.com|immobilienscout24\.de|seloger\.com|hepsiemlak\.com|sahibinden\.com|emlakjet\.com|fang\.com|apartments\.com|rent\.com|loopnet\.com)$/i;
 
 function realEstateContext(host = '', path = '') {
   if (!RE_HOST_RE.test(host)) return null;
-  if (/\/(?:homedetails|inmueble|detail|detalle|ilan)\/|property\.\d|zpid|\/home\/\d|\/\d{7,}(?:\/|\.|$)/i.test(path)) return { kind: 'listing' };
-  if (/^\/(?:search|for-(?:sale|rent)|properties\/for-sale|satilik|kiralik|liste|buy|rent|newhomes)\b|\/(?:search|for-sale|for-rent)\b|[-/]search\b/i.test(path)) return { kind: 'search' };
+  if (/\/(?:homedetails|inmueble|detalle|expose|ilan)\/|[-/]detail\/|property\.\d|zpid|\/home\/\d|\/\d{6,}(?:\/|\.|$)/i.test(path)) return { kind: 'listing' };
+  if (/^\/(?:search|for[-_](?:sale|rent)|homes?\/for|properties\/for-sale|satilik|kiralik|liste|buy|rent|newhomes)\b|\/(?:search|for[-_]sale|for[-_]rent|homes)\b|[-/]search\b/i.test(path)) return { kind: 'search' };
   return null;
 }
 

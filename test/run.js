@@ -26304,6 +26304,8 @@ test('real estate pages get listing, value, comparison, and ranking actions', ()
     'https://www.rightmove.co.uk/properties/for-sale/property.12345678',
     'https://www.idealista.com/inmueble/12345678/',
     'https://www.sahibinden.com/ilan/satilik-daire-12345678-emlak',
+    'https://www.realtor.com/realestateandhomes-detail/1492-E-57th-St_Brooklyn_NY_11234_M46117-61190',
+    'https://www.immobilienscout24.de/expose/70907513',
   ];
   for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
     for (const url of listingPages) {
@@ -26318,7 +26320,7 @@ test('real estate pages get listing, value, comparison, and ranking actions', ()
       assert.match(build({ url, title: 'listing' }, { max: 6 }).find((a) => a.id === 'listing-value-flags').prompt, /not a valuation|not .*financial advice/i, `${label}: value flag must disclaim advice for ${url}`);
     }
     // Search/list pages rank listings, not a single one.
-    for (const u of ['https://www.zoopla.co.uk/for-sale/property/london/', 'https://www.realtor.com/realestateandhomes-search/CA']) {
+    for (const u of ['https://www.zoopla.co.uk/for-sale/property/london/', 'https://www.realtor.com/realestateandhomes-search/CA', 'https://www.zillow.com/homes/for_sale/']) {
       const ids = build({ url: u, title: 'Search' }, { max: 6 }).map((a) => a.id);
       assert.ok(ids.includes('rank-listings') && !ids.includes('summarize-listing'), `${label}: ${u} should rank, not summarize a single listing`);
     }
