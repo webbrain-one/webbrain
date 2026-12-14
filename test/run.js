@@ -46816,6 +46816,11 @@ test('first install opens a browser-aware panel launcher without fake toolbar co
     assert.equal(installModule.getBrowserGuide('firefox').openKey, 'install.open_sidebar', `${label}: Firefox should use native sidebar wording`);
     assert.equal(installModule.getBrowserGuide('firefox').failureKey, 'install.open_failed_firefox', `${label}: Firefox should receive its native recovery instructions`);
     assert.equal(installModule.getBrowserGuide('vivaldi').failureKey, 'install.open_failed_chromium', `${label}: Chromium browsers should receive shortcut and Extensions-menu recovery`);
+    // isEdgeBrowser is the synchronous check the new-tab UI uses to hide the opt-out on Edge.
+    assert.equal(installModule.isEdgeBrowser({ userAgent: 'Mozilla/5.0 AppleWebKit/537.36 Chrome/141.0 Safari/537.36 Edg/141.0.0.0' }), true, `${label}: Edge UA should be detected`);
+    assert.equal(installModule.isEdgeBrowser({ userAgentData: { brands: [{ brand: 'Chromium' }, { brand: 'Microsoft Edge' }] }, userAgent: 'x' }), true, `${label}: Edge brand should be detected`);
+    assert.equal(installModule.isEdgeBrowser({ userAgent: 'Mozilla/5.0 Chrome/140.0 Safari/537.36' }), false, `${label}: Chrome should not be Edge`);
+    assert.equal(installModule.isEdgeBrowser({ userAgent: 'Mozilla/5.0 Firefox/142.0' }), false, `${label}: Firefox should not be Edge`);
 
     const classSet = new Set();
     const featureTabs = ['ask', 'act', 'model'].map((feature) => ({
@@ -47365,6 +47370,25 @@ test('chrome install page offers the shipped in-browser model with progress inst
     assert.equal(documentLike.nodes['local-model'].dataset.state, 'ready');
     assert.match(documentLike.nodes['local-model-status'].textContent, /^install\.local_model\.ready_detail\b/);
     controller.dispose();
+  }
+});
+
+test('Edge hides the inert new-tab opt-out and never navigates to blocked local-ntp', () => {
+  const settingsJs = fs.readFileSync(path.join(ROOT, 'src/chrome/src/ui/settings.js'), 'utf8');
+  const sidepanelJs = fs.readFileSync(path.join(ROOT, 'src/chrome/src/ui/sidepanel.js'), 'utf8');
+  assert.match(settingsJs, /import \{ isEdgeBrowser \} from '\.\/install\.js'/, 'settings.js should import the Edge check');
+  assert.match(settingsJs, /isEdgeBrowser\(\)[\s\S]{0,120}closest\('\.setting-row'\)\?\.toggleAttribute\('hidden', true\)/, 'settings.js should hide the new-tab row on Edge');
+  assert.match(sidepanelJs, /import \{ isEdgeBrowser \} from '\.\/install\.js'/, 'sidepanel.js should import the Edge check');
+  assert.match(sidepanelJs, /getElementById\('ob-newtab'\)\?\.toggleAttribute\('hidden', true\)/, 'onboarding should hide the new-tab opt-out on Edge');
+  // The shipped new-tab gate must not hand Edge to the blocked chrome-search scheme.
+  const gate = fs.readFileSync(path.join(ROOT, 'newtab/src/lib/gate.js'), 'utf8');
+  assert.doesNotMatch(gate, /EDGE_DEFAULT_NEWTAB/, 'the gate must not keep an Edge handover target');
+  assert.match(gate, /if \(isEdge\(env\)\) return null/, 'the gate must skip the handover on Edge');
+  for (const bundle of ['src/chrome', 'src/firefox']) {
+    const dir = path.join(ROOT, bundle, 'newtab', 'assets');
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.js'))) {
+      assert.doesNotMatch(fs.readFileSync(path.join(dir, file), 'utf8'), /chrome-search:\/\/local-ntp/, `${bundle} new-tab bundle should not reference local-ntp`);
+    }
   }
 });
 

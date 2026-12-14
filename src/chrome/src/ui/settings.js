@@ -103,6 +103,7 @@ import {
   selectPreferredCompanionModel,
 } from '../providers/companion-config.js';
 import { AUTO_GROUP_TABS_KEY } from '../tab-group-preference.js';
+import { isEdgeBrowser } from './install.js';
 
 const VISION_UI_PROVIDER_IDS = new Set(['ollama', ...AUTO_VISION_PROVIDER_IDS]);
 const EASY_CLI_PROXY_GUIDE_URL = 'https://webbrain.one/docs/easy-cli-proxy/';
@@ -718,6 +719,10 @@ async function init() {
   if (autoGroupTabsToggle) autoGroupTabsToggle.checked = stored[AUTO_GROUP_TABS_KEY] !== false;
   if (helpImproveToggle) helpImproveToggle.checked = stored.helpImproveWebBrain !== false; // on by default
   if (newTabToggle) newTabToggle.checked = stored.newTabEnabled === true; // opt-in: off until chosen
+  // On Edge the new tab cannot be handed back to the browser (the local-ntp scheme
+  // is blocked and edge://newtab re-triggers our override), so the gate always shows
+  // the WebBrain page and this opt-out does nothing. Hide it so it cannot mislead.
+  if (newTabToggle && isEdgeBrowser()) newTabToggle.closest('.setting-row')?.toggleAttribute('hidden', true);
   if (maxStepsRange && stepsValueLabel) {
     if (isUnlimitedMaxAgentSteps(stored.maxAgentSteps)) {
       maxStepsRange.value = MAX_AGENT_STEPS_UNLIMITED_SENTINEL;
