@@ -16,8 +16,7 @@ before the app, Mue's stylesheet or any data is loaded, whether to show it:
 - `newTabEnabled === true`: the page loads as described below.
 - anything else (never asked, unticked, an older profile that never saw the onboarding step):
   the tab is sent to the browser's own new tab page. `chrome://newtab` is this very override, so
-  that is `chrome://new-tab-page/` on Chrome and other Chromium browsers, and
-  `chrome-search://local-ntp/local-ntp.html` on Microsoft Edge (which does not serve the former).
+  that is `chrome://new-tab-page/` on Chrome and other Chromium browsers.
 - if anything fails (no extension APIs, unreadable storage, the redirect is refused) the page
   is shown, so the user never gets a blank tab.
 
@@ -27,9 +26,19 @@ override applies whether or not a user opted in. The address bar may not hold fo
 opted-out tab for the instant before the redirect lands.
 
 Checked: Chromium 141 with the real extension loaded (unset / off → `chrome://new-tab-page/`,
-on → the WebBrain page). **Not checked:** Edge's `chrome-search://local-ntp/...` target (taken
-from a report in the Chromium Extensions group) and other Chromium browsers (Brave, Opera,
-Vivaldi may show a different default page).
+on → the WebBrain page). Other Chromium browsers (Brave, Opera, Vivaldi may show a different
+default page).
+
+### Microsoft Edge: always on, changed in Edge's settings
+
+Edge cannot be handed back to its own new tab page from inside the extension. It does not serve
+`chrome://new-tab-page/`; its `chrome-search://local-ntp/local-ntp.html` page is a privileged
+scheme that Edge refuses to navigate to ("This page has been blocked by Microsoft Edge",
+`ERR_BLOCKED_BY_CLIENT` — see the Microsoft Q&A report), and `edge://newtab/` is exactly the URL
+this override replaces, so navigating there re-triggers the override in a loop. So the gate never
+redirects on Edge and the new tab page is always shown there; Edge users change it in Edge's own
+settings (`edge://settings/startHome` → Start, home, and new tabs). This is the same shape as
+Firefox below.
 
 ### Firefox: always on, changed in Firefox's settings
 

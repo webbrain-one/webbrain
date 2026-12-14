@@ -14,8 +14,13 @@
  * shows for it instead:
  *   - Chrome and other Chromium browsers: `chrome://new-tab-page/` (checked on Chromium
  *     with the extension loaded).
- *   - Microsoft Edge: `chrome-search://local-ntp/local-ntp.html`; Edge does not serve
- *     `chrome://new-tab-page/` (reported in the Chromium Extensions group, not checked here).
+ *   - Microsoft Edge: there is no way, like Firefox. Edge does not serve
+ *     `chrome://new-tab-page/`, and its own new tab page cannot be reached from the
+ *     extension: `chrome-search://local-ntp/local-ntp.html` is a privileged scheme Edge
+ *     refuses to navigate to ("This page has been blocked by Microsoft Edge",
+ *     ERR_BLOCKED_BY_CLIENT), and `edge://newtab/` re-triggers this very override (a
+ *     redirect loop). So the gate never redirects on Edge and the page is always shown
+ *     there; Edge users change it in Edge's own settings.
  *   - Firefox: there is no way. `tabs.update` rejects `about:home` and `about:newtab`
  *     ("Illegal URL") and script navigation to them is denied (checked on Firefox 141), so
  *     the page cannot be opted out of from inside the extension and is always shown there;
@@ -23,7 +28,6 @@
  */
 export const NEWTAB_ENABLED_KEY = 'newTabEnabled';
 export const CHROME_DEFAULT_NEWTAB = 'chrome://new-tab-page/';
-export const EDGE_DEFAULT_NEWTAB = 'chrome-search://local-ntp/local-ntp.html';
 
 const isEdge = (env) => {
   const nav = env.navigator;
@@ -35,8 +39,11 @@ const isEdge = (env) => {
 const handoverTarget = (env) => {
   // Firefox (the only host with `browser.sidebarAction`) cannot load any page of its own.
   if (typeof env.browser !== 'undefined' && typeof env.browser?.sidebarAction?.open === 'function') return null;
+  // Edge cannot be handed back to its own new tab: the local-ntp scheme is blocked
+  // (ERR_BLOCKED_BY_CLIENT) and edge://newtab re-triggers this override. Show the page.
+  if (isEdge(env)) return null;
   if (typeof env.chrome === 'undefined' || !env.chrome?.runtime?.id) return null;
-  return { api: env.chrome, url: isEdge(env) ? EDGE_DEFAULT_NEWTAB : CHROME_DEFAULT_NEWTAB };
+  return { api: env.chrome, url: CHROME_DEFAULT_NEWTAB };
 };
 
 /**
