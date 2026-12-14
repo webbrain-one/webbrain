@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **support/helpdesk** vertical: on agent ticket pages (Zendesk, Intercom, Freshdesk, Help Scout) the panel offers **Summarize this ticket & next steps** (issue, environment, what has been tried, status, next action), **Draft a reply** (text only, never sends), and **Search the help center** for the reported error or symptom. Non-ticket console pages (dashboards, inboxes list) and lookalike hosts are excluded. All read-only Ask actions that never send, assign, tag or close a ticket. Issue #335. Chrome and Firefox.
+
 ## [50.10.1] - 2026-12-14
 
 ### Added

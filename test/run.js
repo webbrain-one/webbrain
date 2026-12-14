@@ -26297,6 +26297,31 @@ test('scientific paper pages get paper, author, citation and related-work sugges
   assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
+test('support ticket pages get summary, reply-draft, and help-center actions', () => {
+  const ticketPages = [
+    'https://acme.zendesk.com/agent/tickets/12345',
+    'https://app.intercom.com/a/apps/xyz/inbox',
+    'https://acme.freshdesk.com/a/tickets/999',
+    'https://app.helpscout.com/app/inbox/conversations/abc',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of ticketPages) {
+      const ids = build({ url, title: 'ticket' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-ticket', 'draft-ticket-reply', 'search-help-center']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'ticket' }, { max: 6 }).find((a) => a.id === 'summarize-ticket');
+      assert.equal(sum.mode, 'ask', `${label}: ticket summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /do not reply, assign|do not.*close the ticket/i, `${label}: ticket summary must not act for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: ticket summary should pre-read for ${url}`);
+    }
+    // Non-ticket console pages and lookalike hosts stay out.
+    assert.equal(build({ url: 'https://acme.zendesk.com/agent/dashboard', title: 'Dash' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: zendesk dashboard got ticket actions`);
+    assert.equal(build({ url: 'https://zendesk.com.evil.test/agent/tickets/1', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: lookalike zendesk host got ticket actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: ticketPages[0], title: 'ticket' }), buildRecommendedActionsCh({ url: ticketPages[0], title: 'ticket' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };
