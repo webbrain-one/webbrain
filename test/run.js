@@ -26327,6 +26327,7 @@ test('travel pages get option, fare-rule, comparison, and itinerary actions', ()
     }
     // Lookalike host stays out.
     assert.equal(build({ url: 'https://booking.com.evil.test/hotel/x.html', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-offer'), false, `${label}: lookalike travel host got travel actions`);
+    assert.equal(build({ url: 'https://booking.example.com/hotel/x.html', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-offer'), false, `${label}: booking.example.com got travel actions`);
     // A non-travel page merely containing the word "confirmation" is not an itinerary.
     assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Confirmation_bias', title: 'Confirmation bias' }, { max: 6 }).some((a) => a.id === 'summarize-itinerary'), false, `${label}: Wikipedia confirmation page got itinerary actions`);
   }

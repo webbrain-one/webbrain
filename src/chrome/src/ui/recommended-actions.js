@@ -57,7 +57,7 @@ const PDF_VIEWER_PATH_RE = /\/pdf-handler\.html$/i;
 // Travel: booking sites and trip pages. Actions read the open page and use
 // research_url to compare options; the sites are bot-gated to a plain fetch,
 // so no JSON API is relied on. It never books, pays, or enters payment.
-const TRAVEL_HOST_RE = /(^|\.)(booking|expedia|kayak|skyscanner|airbnb|hotels|tripadvisor|trivago|priceline|agoda|orbitz|travelocity)\.[a-z]{2,}(?:\.[a-z]{2,})?$/i;
+const TRAVEL_HOST_RE = /(^|\.)(booking|expedia|kayak|skyscanner|airbnb|hotels|tripadvisor|trivago|priceline|agoda|orbitz|travelocity)\.(?:com|net|co\.[a-z]{2}|com\.[a-z]{2}|[a-z]{2})$/i;
 const TRAVEL_CONFIRM_RE = /confirmation|itinerary|\/trip\/|\/booking\/|manage-?booking|\/mh\/home/i;
 const TRAVEL_OFFER_RE = /\/(?:hotel|room|rooms|listing|searchresults|search|flights?|flight-routes|activities|attractions?|reviews?|stay|property|destinations?|packages?)(?:[\/?#-]|$)|[-.](?:a)?\d{5,}|\.html?\b/i;
 
