@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Suggested actions now cover a **real estate** vertical: on property listings (Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, Immo Scout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet and more) the panel offers **Summarize this listing** (price, beds/baths, area, features, price history, fees), **Estimate value & flag red flags** (price history, price-per-area, condition and cost caveats — not a valuation), and **Compare with nearby listings** (comparable search via the browser); on a portal's search or category page it offers **Rank these listings for me**. All read-only Ask actions that never contact an agent, book a tour, or change anything, and value readouts disclaim financial advice. Issue #335. Chrome and Firefox.
+
 ## [50.10.1] - 2026-12-14
 
 ### Added

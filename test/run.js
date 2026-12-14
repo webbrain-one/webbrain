@@ -26297,6 +26297,38 @@ test('scientific paper pages get paper, author, citation and related-work sugges
   assert.deepEqual(buildRecommendedActionsFx(paperPages[0]), buildRecommendedActionsCh(paperPages[0]));
 });
 
+test('real estate pages get listing, value, comparison, and ranking actions', () => {
+  const listingPages = [
+    'https://www.zillow.com/homedetails/123-Main-St/12345678_zpid/',
+    'https://www.redfin.com/CA/San-Jose/123-Main-St-95112/home/12345678',
+    'https://www.rightmove.co.uk/properties/for-sale/property.12345678',
+    'https://www.idealista.com/inmueble/12345678/',
+    'https://www.sahibinden.com/ilan/satilik-daire-12345678-emlak',
+  ];
+  for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
+    for (const url of listingPages) {
+      const ids = build({ url, title: 'listing' }, { max: 6 }).map((a) => a.id);
+      for (const id of ['summarize-listing', 'listing-value-flags', 'compare-listings']) {
+        assert.ok(ids.includes(id), `${label}: ${id} missing for ${url}`);
+      }
+      const sum = build({ url, title: 'listing' }, { max: 6 }).find((a) => a.id === 'summarize-listing');
+      assert.equal(sum.mode, 'ask', `${label}: listing summary must stay read-only for ${url}`);
+      assert.match(sum.prompt, /do not contact an agent|do not .*book a tour/i, `${label}: listing summary must not auto-contact for ${url}`);
+      assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: listing summary should pre-read for ${url}`);
+      assert.match(build({ url, title: 'listing' }, { max: 6 }).find((a) => a.id === 'listing-value-flags').prompt, /not a valuation|not .*financial advice/i, `${label}: value flag must disclaim advice for ${url}`);
+    }
+    // Search/list pages rank listings, not a single one.
+    for (const u of ['https://www.zoopla.co.uk/for-sale/property/london/', 'https://www.realtor.com/realestateandhomes-search/CA']) {
+      const ids = build({ url: u, title: 'Search' }, { max: 6 }).map((a) => a.id);
+      assert.ok(ids.includes('rank-listings') && !ids.includes('summarize-listing'), `${label}: ${u} should rank, not summarize a single listing`);
+    }
+    // Roots and lookalike hosts stay out.
+    assert.equal(build({ url: 'https://www.zillow.com/', title: 'Zillow' }, { max: 6 }).some((a) => a.id === 'summarize-listing'), false, `${label}: portal root got listing actions`);
+    assert.equal(build({ url: 'https://zillow.com.evil.test/homedetails/1', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-listing'), false, `${label}: lookalike host got listing actions`);
+  }
+  assert.deepEqual(buildRecommendedActionsFx({ url: listingPages[0], title: 'listing' }), buildRecommendedActionsCh({ url: listingPages[0], title: 'listing' }));
+});
+
 test('WordPress admin pages get drafting and template suggestions', () => {
   const dashboard = { url: 'https://example.com/wp-admin/index.php', title: 'Dashboard - WordPress', text: 'Posts Appearance Themes Settings' };
   const siteEditor = { url: 'https://example.com/wp-admin/site-editor.php', title: 'Editor - WordPress', text: 'Templates' };
