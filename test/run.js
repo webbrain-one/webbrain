@@ -26321,6 +26321,9 @@ test('finance pages get filing, financials, and market actions', () => {
     assert.ok(build({ url: 'https://www.wsj.com/market-data/quotes/AAPL', title: 'AAPL' }, { max: 6 }).some((a) => a.id === 'summarize-company-financials'), `${label}: WSJ quote lost quote actions`);
     // Lookalike sec host stays out.
     assert.equal(build({ url: 'https://sec.gov.evil.test/Archives/edgar/data/1/x', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-filing'), false, `${label}: lookalike sec host got filing actions`);
+    // A filing PDF opened in WebBrain's viewer is classified by the sec.gov URL.
+    const wrappedFiling = build({ url: 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=https%3A%2F%2Fwww.sec.gov%2FArchives%2Fedgar%2Fdata%2F320193%2Fx%2Faapl.htm', title: 'filing' }, { max: 6 });
+    assert.ok(wrappedFiling.some((a) => a.id === 'summarize-filing') && wrappedFiling.some((a) => a.id === 'compare-filings'), `${label}: viewer-wrapped filing PDF lost filing actions`);
   }
   assert.deepEqual(buildRecommendedActionsFx({ url: 'https://finance.yahoo.com/quote/AAPL', title: 'AAPL' }), buildRecommendedActionsCh({ url: 'https://finance.yahoo.com/quote/AAPL', title: 'AAPL' }));
 });

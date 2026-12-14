@@ -62,9 +62,26 @@ const FINANCE_QUOTE_HOST_RE = /(^|\.)(finance\.yahoo\.com|marketwatch\.com|inves
 const FINANCE_NEWS_HOST_RE = /(^|\.)(wsj\.com|bloomberg\.com|reuters\.com|ft\.com)$/i;
 const QUOTE_PATH_RE = /\/(?:market-data|markets?|quotes?|instruments?|stock)\b/i;
 
-function financeContext(host = '', path = '/', url = '') {
+function financeContext(url = '') {
+  let parsed;
+  try {
+    parsed = new URL(String(url));
+  } catch {
+    return null;
+  }
+  // An SEC filing PDF opens in WebBrain's viewer page (pdf-handler.html?url=…);
+  // classify the underlying sec.gov URL, not the extension page.
+  const inner = viewerWrappedUrl(parsed);
+  if (inner) {
+    try {
+      parsed = new URL(inner);
+    } catch { /* keep the outer URL */ }
+  }
+  const host = parsed.hostname.replace(/^www\./i, '');
+  const path = parsed.pathname || '/';
+  const full = parsed.href;
   if (SEC_HOST_RE.test(host)) {
-    const m = EDGAR_FILING_RE.exec(url);
+    const m = EDGAR_FILING_RE.exec(full);
     if (m) return { kind: 'filing', cik: m[1].padStart(10, '0') };
     if (/\/cgi-bin\/(?:browse-edgar|viewaction)/i.test(path)) return { kind: 'filing' };
     return { kind: 'sec' };
@@ -825,7 +842,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     });
   }
 
-  const finance = financeContext(host, path, pageInfo.url || '');
+  const finance = financeContext(pageInfo.url || '');
   if (finance && (finance.kind === 'filing' || finance.kind === 'sec')) {
     addUnique(actions, {
       id: 'summarize-filing',
