@@ -26304,7 +26304,7 @@ test('programmer pages get library, Q&A, issue, CI, and stack-trace suggestions'
     { url: 'https://pypi.org/project/requests/', name: 'requests', api: 'https://pypi.org/pypi/requests/json', eco: 'pip' },
     { url: 'https://crates.io/crates/serde', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'rust' },
     { url: 'https://docs.rs/serde/1.0.0/serde/', name: 'serde', api: 'https://crates.io/api/v1/crates/serde', eco: 'rust' },
-    { url: 'https://pkg.go.dev/github.com/spf13/cobra', name: 'github.com/spf13/cobra', api: 'https://api.deps.dev/v3alpha/systems/go/packages/github.com/spf13/cobra', eco: 'go' },
+    { url: 'https://pkg.go.dev/github.com/spf13/cobra', name: 'github.com/spf13/cobra', api: 'https://api.deps.dev/v3alpha/systems/go/packages/github.com%2Fspf13%2Fcobra', eco: 'go' },
     { url: 'https://rubygems.org/gems/rails', name: 'rails', api: 'https://rubygems.org/api/v1/gems/rails.json', eco: 'rubygems' },
     { url: 'https://packagist.org/packages/laravel/framework', name: 'laravel/framework', api: 'https://repo.packagist.org/p2/laravel/framework.json', eco: 'composer' },
   ];
