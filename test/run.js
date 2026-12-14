@@ -26300,9 +26300,9 @@ test('scientific paper pages get paper, author, citation and related-work sugges
 test('support ticket pages get summary, reply-draft, and help-center actions', () => {
   const ticketPages = [
     'https://acme.zendesk.com/agent/tickets/12345',
-    'https://app.intercom.com/a/apps/xyz/inbox',
+    'https://app.intercom.com/a/apps/xyz/inbox/conversations/1234567890',
     'https://acme.freshdesk.com/a/tickets/999',
-    'https://app.helpscout.com/app/inbox/conversations/abc',
+    'https://app.helpscout.com/app/inbox/conversations/abc123',
   ];
   for (const [label, build] of [['chrome', buildRecommendedActionsCh], ['firefox', buildRecommendedActionsFx]]) {
     for (const url of ticketPages) {
@@ -26317,6 +26317,8 @@ test('support ticket pages get summary, reply-draft, and help-center actions', (
     }
     // Non-ticket console pages and lookalike hosts stay out.
     assert.equal(build({ url: 'https://acme.zendesk.com/agent/dashboard', title: 'Dash' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: zendesk dashboard got ticket actions`);
+    assert.equal(build({ url: 'https://app.intercom.com/a/apps/xyz/inbox', title: 'Inbox' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: intercom inbox list got ticket actions`);
+    assert.equal(build({ url: 'https://app.helpscout.com/app/inbox', title: 'Inbox' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: helpscout inbox list got ticket actions`);
     assert.equal(build({ url: 'https://zendesk.com.evil.test/agent/tickets/1', title: 'x' }, { max: 6 }).some((a) => a.id === 'summarize-ticket'), false, `${label}: lookalike zendesk host got ticket actions`);
   }
   assert.deepEqual(buildRecommendedActionsFx({ url: ticketPages[0], title: 'ticket' }), buildRecommendedActionsCh({ url: ticketPages[0], title: 'ticket' }));
