@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>Wie verhält sich WebBrain zu OpenClaw, Browser-Use und anderen AI-Agent-Frameworks?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>Es sind verschiedene Kategorien von Tools. WebBrain ist eine Browser-Erweiterung — Sie installieren sie in Chrome oder Firefox und chatten in einer Seitenleiste, ohne zu programmieren. Frameworks wie OpenClaw und Browser-Use sind Entwickler-SDKs zum Bauen automatisierter Browser-Pipelines in Python, in der Regel mit Headless-Browsern und CDP. Denken Sie so: WebBrain ist für das tägliche Browsen mit einem KI-Assistenten; Agent-Frameworks sind zum Bauen von Scraping-Bots und Testautomatisierung. Sie können beide nutzen — sie ergänzen sich.</p></div>
+        <div class="faq-answer"><p>Es sind verschiedene Kategorien von Tools. WebBrain ist eine Browser-Erweiterung — Sie installieren sie in Chrome oder Firefox und chatten in einer Seitenleiste, ohne zu programmieren. Frameworks wie OpenClaw und Browser-Use sind Entwickler-SDKs zum Bauen automatisierter Browser-Pipelines in Python, in der Regel mit Headless-Browsern und CDP. Denken Sie so: WebBrain ist für das tägliche Browsen mit einem KI-Assistenten; Agent-Frameworks sind zum Bauen von Scraping-Bots und Testautomatisierung. Sie können beide nutzen — sie ergänzen sich.</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">vs. AI-Agent-Frameworks <span style="font-weight:400; font-size:13px;">(andere Kategorie)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Aspekt</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw / Browser-Use / etc.</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>Was ist es?</td><td class="highlight">Browser-Erweiterung (Endbenutzer-Tool)</td><td>Agent-Framework / SDK (Entwickler-Tool)</td></tr>
+            <tr><td>Zielgruppe</td><td class="highlight">Jeder — kein Coden nötig</td><td>Entwickler, die Automatisierung bauen</td></tr>
+            <tr><td>Installation</td><td class="highlight">Ein-Klick-Browser-Installation</td><td>Python/Docker-Setup erforderlich</td></tr>
+            <tr><td>Benutzeroberfläche</td><td class="highlight">Eingebauter Seitenleisten-Chat</td><td>Keine UI — nur Code oder API</td></tr>
+            <tr><td>Browser-Steuerung</td><td>Content-Script (leichtgewichtig)</td><td>CDP / Playwright (vollständige Kontrolle)</td></tr>
+            <tr><td>Multi-Tab-Workflows</td><td>Tab-bezogene Gespräche</td><td>Programmierbare Multi-Tab-Orchestrierung</td></tr>
+            <tr><td>Headless-Modus</td><td>Nein — läuft in Ihrem Browser</td><td>Ja — headless Automatisierung</td></tr>
+            <tr><td>Ergänzbarkeit</td><td>Eigene LLM-Anbieter hinzufügen</td><td>Vollständiges Python-SDK, eigene Tools</td></tr>
+            <tr><td>Ideal für</td><td class="highlight">Täglicher Browser-KI-Assistent</td><td>Automatisierte Scraping-/Test-Pipelines</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>Kann ich einen WebBrain-Workflow bearbeiten?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
