@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>Чем WebBrain отличается от OpenClaw, Browser-Use и других agent-фреймворков?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>Это разные категории инструментов. WebBrain — браузерное расширение: ставите его в Chrome или Firefox и общаетесь с ним в боковой панели, никакого кода не требуется. OpenClaw, Browser-Use и подобные фреймворки — это SDK для разработчиков, чтобы собирать автоматические браузерные пайплайны на Python, обычно через headless-браузер и CDP. Иначе говоря: WebBrain — для повседневного веб-сёрфинга с AI-помощником; agent-фреймворки — для скрейпинга-ботов и автотестов. Их можно использовать вместе — они хорошо дополняют друг друга.</p></div>
+        <div class="faq-answer"><p>Это разные категории инструментов. WebBrain — браузерное расширение: ставите его в Chrome или Firefox и общаетесь с ним в боковой панели, никакого кода не требуется. OpenClaw, Browser-Use и подобные фреймворки — это SDK для разработчиков, чтобы собирать автоматические браузерные пайплайны на Python, обычно через headless-браузер и CDP. Иначе говоря: WebBrain — для повседневного веб-сёрфинга с AI-помощником; agent-фреймворки — для скрейпинга-ботов и автотестов. Их можно использовать вместе — они хорошо дополняют друг друга.</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">В сравнении с AI-фреймворками для агентов <span style="font-weight:400; font-size:13px;">(другая категория)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Аспект</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw / Browser-Use / и т.п.</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>Что это?</td><td class="highlight">Браузерное расширение (для конечного пользователя)</td><td>Agent-фреймворк / SDK (для разработчиков)</td></tr>
+            <tr><td>Целевой пользователь</td><td class="highlight">Любой — программирование не требуется</td><td>Разработчики, собирающие автоматизации</td></tr>
+            <tr><td>Установка</td><td class="highlight">Установка в браузер в один клик</td><td>Требуется Python/Docker</td></tr>
+            <tr><td>Интерфейс</td><td class="highlight">Встроенный чат в боковой панели</td><td>Без UI — только код или API</td></tr>
+            <tr><td>Управление браузером</td><td>Content script (легковесно)</td><td>CDP / Playwright (полный контроль)</td></tr>
+            <tr><td>Сценарии с несколькими вкладками</td><td>Отдельный чат для каждой вкладки</td><td>Программируемая оркестрация нескольких вкладок</td></tr>
+            <tr><td>Headless-режим</td><td>Нет — работает в вашем браузере</td><td>Да — headless-автоматизация</td></tr>
+            <tr><td>Расширяемость</td><td>Добавление своих LLM-провайдеров</td><td>Полноценный Python SDK, кастомные инструменты</td></tr>
+            <tr><td>Лучше всего для</td><td class="highlight">Ежедневный AI-помощник при сёрфинге</td><td>Автоматический скрейпинг / тест-пайплайны</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>Можно ли редактировать workflow WebBrain?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>

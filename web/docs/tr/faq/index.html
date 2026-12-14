@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>WebBrain; OpenClaw, Browser-Use ve diğer AI ajan çatılarından nasıl farklı?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>Bunlar farklı kategoride araçlar. WebBrain bir tarayıcı uzantısı — Chrome veya Firefox'a kurar ve yan panelde sohbet edersin, kod gerekmez. OpenClaw ve Browser-Use gibi çatılar ise genellikle başlıksız tarayıcılar ve CDP kullanarak Python'da otomatik tarayıcı işlem hatları kuran geliştiriciler için SDK'dır. Kısaca: WebBrain, günlük gezinme için bir AI asistanı; ajan çatıları ise kazıma botları ve test otomasyonu inşa etmek içindir. İkisini de kullanabilirsin — birbirlerini tamamlarlar.</p></div>
+        <div class="faq-answer"><p>Bunlar farklı kategoride araçlar. WebBrain bir tarayıcı uzantısı — Chrome veya Firefox'a kurar ve yan panelde sohbet edersin, kod gerekmez. OpenClaw ve Browser-Use gibi çatılar ise genellikle başlıksız tarayıcılar ve CDP kullanarak Python'da otomatik tarayıcı işlem hatları kuran geliştiriciler için SDK'dır. Kısaca: WebBrain, günlük gezinme için bir AI asistanı; ajan çatıları ise kazıma botları ve test otomasyonu inşa etmek içindir. İkisini de kullanabilirsin — birbirlerini tamamlarlar.</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">AI ajan çatılarına karşı <span style="font-weight:400; font-size:13px;">(farklı kategori)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Boyut</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw / Browser-Use / vb.</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>Nedir?</td><td class="highlight">Tarayıcı uzantısı (son kullanıcı aracı)</td><td>Ajan çatı / SDK (geliştirici aracı)</td></tr>
+            <tr><td>Hedef kullanıcı</td><td class="highlight">Herkes — kod gerekmez</td><td>Otomasyon geliştiren yazılımcılar</td></tr>
+            <tr><td>Kurulum</td><td class="highlight">Tek tıkla tarayıcı kurulumu</td><td>Python/Docker kurulumu gerekir</td></tr>
+            <tr><td>UI</td><td class="highlight">Dahili yan panel sohbeti</td><td>UI yok — yalnızca kod ya da API</td></tr>
+            <tr><td>Tarayıcı kontrolü</td><td>İçerik betiği (hafif)</td><td>CDP / Playwright (tam kontrol)</td></tr>
+            <tr><td>Çoklu sekme iş akışları</td><td>Sekme başına konuşmalar</td><td>Programlanabilir çok sekmeli orkestrasyon</td></tr>
+            <tr><td>Başlıksız kip</td><td>Hayır — tarayıcında çalışır</td><td>Evet — başlıksız otomasyon</td></tr>
+            <tr><td>Genişletilebilirlik</td><td>Özel LLM sağlayıcıları ekle</td><td>Tam Python SDK, özel araçlar</td></tr>
+            <tr><td>En iyisi</td><td class="highlight">Günlük gezinmede AI asistanı</td><td>Otomatik kazıma / test işlem hatları</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>Bir WebBrain iş akışını düzenleyebilir miyim?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>

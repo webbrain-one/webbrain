@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>WebBrain은 OpenClaw, Browser-Use 같은 다른 AI 에이전트 프레임워크와 어떻게 비교되나요?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>서로 다른 범주의 도구입니다. WebBrain은 브라우저 확장입니다 — Chrome이나 Firefox에 설치해 사이드 패널에서 대화하며, 코딩이 필요 없습니다. OpenClaw, Browser-Use 같은 프레임워크는 Python으로 자동 브라우저 파이프라인을 구축하는 개발자용 SDK이며, 보통 헤드리스 브라우저와 CDP를 사용합니다. 한 줄로: WebBrain은 AI 어시스턴트와 함께 일상 브라우징을 하는 용도, 에이전트 프레임워크는 스크래핑 봇과 테스트 자동화를 만드는 용도. 둘을 함께 써도 됩니다 — 서로 보완 관계입니다.</p></div>
+        <div class="faq-answer"><p>서로 다른 범주의 도구입니다. WebBrain은 브라우저 확장입니다 — Chrome이나 Firefox에 설치해 사이드 패널에서 대화하며, 코딩이 필요 없습니다. OpenClaw, Browser-Use 같은 프레임워크는 Python으로 자동 브라우저 파이프라인을 구축하는 개발자용 SDK이며, 보통 헤드리스 브라우저와 CDP를 사용합니다. 한 줄로: WebBrain은 AI 어시스턴트와 함께 일상 브라우징을 하는 용도, 에이전트 프레임워크는 스크래핑 봇과 테스트 자동화를 만드는 용도. 둘을 함께 써도 됩니다 — 서로 보완 관계입니다.</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">vs. AI 에이전트 프레임워크 <span style="font-weight:400; font-size:13px;">(다른 범주)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>측면</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw / Browser-Use / 등</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>그게 무엇인가요?</td><td class="highlight">브라우저 확장 (최종 사용자 도구)</td><td>에이전트 프레임워크 / SDK (개발자 도구)</td></tr>
+            <tr><td>대상 사용자</td><td class="highlight">누구나 — 코딩 필요 없음</td><td>자동화를 만드는 개발자</td></tr>
+            <tr><td>설치</td><td class="highlight">원클릭 브라우저 설치</td><td>Python/Docker 설정 필요</td></tr>
+            <tr><td>UI</td><td class="highlight">내장 사이드 패널 채팅</td><td>UI 없음 — 코드 또는 API만</td></tr>
+            <tr><td>브라우저 제어</td><td>Content script (경량)</td><td>CDP / Playwright (완전 제어)</td></tr>
+            <tr><td>멀티 탭 워크플로</td><td>탭별 대화</td><td>프로그래머블 멀티 탭 오케스트레이션</td></tr>
+            <tr><td>헤드리스 모드</td><td>아니요 — 당신의 브라우저에서 실행</td><td>예 — 헤드리스 자동화</td></tr>
+            <tr><td>확장성</td><td>커스텀 LLM 프로바이더 추가</td><td>완전한 Python SDK, 커스텀 도구</td></tr>
+            <tr><td>가장 적합한 용도</td><td class="highlight">일상 브라우징 AI 어시스턴트</td><td>자동 스크래핑 / 테스트 파이프라인</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>WebBrain 워크플로를 편집할 수 있나요?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
