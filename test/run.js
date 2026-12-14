@@ -16459,7 +16459,7 @@ test('every setting the Settings page writes is exported or deliberately device-
     const written = new Map();
     for (const script of pageScripts) {
       const src = fs.readFileSync(path.join(srcDir, 'ui', script), 'utf8');
-      for (const m of src.matchAll(/storage(?:\?\.|\.)local(?:\?\.|\.)set(?:\?\.)?\(\s*\{/g)) {
+      for (const m of src.matchAll(/(?:storage(?:\?\.|\.)local|\blocaleWriter)(?:\?\.|\.)set(?:\?\.)?\(\s*\{/g)) {
         for (const key of objectLiteralKeys(src, m.index + m[0].length - 1)) {
           const name = key.name ?? resolve(key.computed);
           assert.ok(name, `${label}: ui/${script} writes a computed key the test cannot resolve: [${key.computed}]`);
