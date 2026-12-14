@@ -8,13 +8,13 @@ const session = 'conv_42_12345_abcdefghijkl';
 const managedId = 'e'.repeat(32);
 const webp = Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64');
 const listeners = new Set();
-let prefs, incognito, reads, inspect, requests, format, authorized, checks;
+let prefs, incognito, reads, inspect, requests, format, authorized, checks, liveUrl;
 const api = {
   storage: {
     local: { async get() { reads++; return prefs; }, async set(update) { Object.assign(prefs, update); } },
     onChanged: { addListener(callback) { listeners.add(callback); } },
   },
-  tabs: { get: async () => ({ status: 'complete', incognito, url: probe.url }) },
+  tabs: { get: async () => ({ active: true, status: 'complete', incognito, url: liveUrl }) },
   scripting: { executeScript: async () => [{ result: inspect() }] },
 };
 globalThis.chrome = globalThis.browser = api;
@@ -34,6 +34,7 @@ class Canvas {
 globalThis.OffscreenCanvas = Canvas;
 
 function fixture(managed = false) {
+  liveUrl = probe.url;
   prefs = { webbrainDeviceGuid: guid, helpImproveWebBrain: true, webbrainCloudManaged: managed,
     providers: managed ? { webbrain_cloud: { apiKey: 'fixture-key', baseUrl: 'https://webbrain.cloud/v1' } } : {} };
   authorized = true;
@@ -66,7 +67,7 @@ function fixture(managed = false) {
 }
 
 test('visual modules match and Help Improve remains the only user preference for sharing Compass actions', async () => {
-  for (const name of ['visual-training', 'visual-training-scan', 'visual-training-delivery']) {
+  for (const name of ['visual-training', 'visual-training-dom', 'visual-training-scan', 'visual-training-delivery']) {
     const file = build => fs.readFile('src/' + build + '/src/agent/' + name + '.js', 'utf8');
     assert.equal(await file('chrome'), await file('firefox'));
   }
@@ -95,7 +96,7 @@ for (const build of ['chrome', 'firefox']) {
   async function sample({ managed = false, alter, task = 'Visit the page', mode = 'main' } = {}) {
     const f = fixture(managed);
     const { agent, feedback } = f;
-    t.beginVisualRun(agent, 1, managed ? { cloudRun: true, visualTrainingRunId: managedId } : {}, task);
+    await t.beginVisualRun(agent, 1, managed ? { cloudRun: true, visualTrainingRunId: managedId } : {}, task);
     const first = await t.inspectVisualFrame(agent, 1, probe);
     assert.ok(first);
     const frame = { canvas: new Canvas(), kind: 'keyframe', dataUrl: 'RAW_IMAGE', id: 'f3', epoch: 2 };
@@ -163,14 +164,42 @@ for (const build of ['chrome', 'firefox']) {
       if (off) assert.equal(reads, 0);
     }
     const { agent } = fixture();
-    t.beginVisualRun(agent, 1, {}, 'Open the menu');
+    liveUrl = 'about:blank';
+    await t.beginVisualRun(agent, 1, {}, 'Open the menu');
     for (const url of ['about:blank', 'https://localhost/', 'http://public.site/', 'https://a.site/login', 'https://bank.test/',
       'https://mail.test/', 'https://a.site/?token=private', 'https://a.site/%70ayment']) {
       assert.equal(await t.inspectVisualFrame(agent, 1, { ...probe, url }), null);
     }
     assert.equal(reads, 0);
+    liveUrl = probe.url;
     inspect = () => { throw new Error('renderer missing'); };
     assert.equal(await t.inspectVisualFrame(agent, 1, probe), null);
+  });
+
+  test(build + ' a pending account check never blocks a tool or grants early capture', async () => {
+    const { agent } = fixture();
+    let resolve, count = 0;
+    globalThis.fetch = () => new Promise(done => { resolve = done; count++; });
+    const warming = t.beginVisualRun(agent, 1, {}, 'Open a menu');
+    await tick();
+    let scans = 0;
+    inspect = () => { scans++; return viewport(); };
+    const attempts = Promise.all([t.getVisualContext(agent, 1), t.inspectVisualFrame(agent, 1, probe)]);
+    const result = await Promise.race([attempts, tick().then(() => 'blocked')]);
+    resolve(Response.json({ eligible: true }));
+    await warming;
+    assert.deepEqual(result, [null, null]);
+    assert.equal(scans, 0);
+    assert.ok(await t.inspectVisualFrame(agent, 1, probe));
+    assert.equal(count, 1);
+  });
+
+  test(build + ' masked canvases can be reused only for the original mask geometry', () => {
+    const scan = viewport(), raw = new Canvas(), safe = t.mask(raw, scan);
+    assert.notEqual(raw, safe);
+    assert.equal(safe.covered, true);
+    assert.equal(t.mask(safe, scan), safe);
+    assert.notEqual(t.mask(safe, viewport()), safe);
   });
 
   test(build + ' raw dispatch alone is unknown, only matching navigation confirms a successful click', async () => {
@@ -300,7 +329,7 @@ for (const build of ['chrome', 'firefox']) {
           baseUrl: 'https://model.example.test/v1', deviceGuid: undefined, helpImproveWebBrain: undefined });
         agent._visionRunSnapshots.get(1).setting = 'off';
         const opts = managed ? { cloudRun: true, visualTrainingRunId: managedId } : {};
-        t.beginVisualRun(agent, 1, opts, 'Open a menu');
+        await t.beginVisualRun(agent, 1, opts, 'Open a menu');
         const context = await t.getVisualContext(agent, 1);
         assert.ok(context);
         assert.deepEqual(t.managedVisualRunId(agent, 1, provider), {});

@@ -15,7 +15,7 @@ export function scanVisualViewport(dom = null) {
   const width = view.width, height = view.height;
   const elements = document.querySelectorAll('*');
   if (elements.length > 4000 || document.getAnimations().some(a => a.playState === 'running' && a.effect?.target?.getClientRects().length)) return null;
-  const masks = [], controls = [];
+  const masks = [], controls = [], states = [];
   const sensitive = /password|passcode|secret|authenticator|one.?time.?code|credit.?card|card.?number|cvv|\botp\b|sign.?in|log.?in|payment|checkout|billing|banking|patient|medical|inbox|private.?message|wallet|recovery.?phrase/i;
   if (sensitive.test(document.title)) return null;
   const clip = r => {
@@ -30,9 +30,15 @@ export function scanVisualViewport(dom = null) {
   };
   // A DOM sample refers to one live element. Resolve the model's target in
   // the same isolated world as the accessibility tree, never in page code.
-  let target, selected;
+  let target, selected, fields;
   if (dom && !dom.navigation) {
-    if (dom.ref) target = window.__wb_ax_lookup?.(dom.ref);
+    if (dom.refs) {
+      const nodes = dom.refs.map(ref => window.__wb_ax_lookup?.(ref));
+      target = nodes[0]?.form;
+      if (!target || !nodes.every(el => el?.form === target && target.contains(el))) return null;
+      fields = new Set(nodes);
+      if (fields.size !== dom.refs.length) return null;
+    } else if (dom.ref) target = window.__wb_ax_lookup?.(dom.ref);
     else if (dom.focused) target = document.activeElement;
     else if (dom.selector) {
       const matches = document.querySelectorAll(dom.selector);
@@ -41,6 +47,7 @@ export function scanVisualViewport(dom = null) {
     if (!target?.isConnected || target.ownerDocument !== document) return null;
   }
   const range = document.createRange();
+  let filled = true;
   for (const el of elements) {
     // Chrome's dom API accepts only HTMLElements. Even a hidden Stop
     // button contains SVG children. Keep inspecting their paint bounds below.
@@ -92,18 +99,64 @@ export function scanVisualViewport(dom = null) {
       : el.getAttribute('aria-checked') ?? el.getAttribute('aria-selected') ?? el.getAttribute('aria-expanded');
     // Name and state are local identity checks only. Never serialize this
     // structure into the model request, a trace, storage or an upload.
-    if (el === target) {
+    const status = field ? (el.matches('select') ? el.selectedIndex : Boolean(el.value)) : state;
+    states.push(status);
+    if (fields?.has(el)) {
+      if (!field || el.readOnly || el.multiple) return null;
+      fields.delete(el);
+      if (el.matches('select') ? status < 0 : !status) filled = false;
+    }
+    if (!fields && el === target) {
       const ref = dom.ref || window.__wb_ax_ref?.(el);
       if (!ref || window.__wb_ax_lookup?.(ref) !== el || el.readOnly || el.multiple) return null;
       selected = { ref, index: controls.length,
-        state: field ? (el.matches('select') ? el.selectedIndex : Boolean(el.value)) : state,
+        state: status,
         href: el.matches('a[href]') ? el.href : undefined };
     }
     controls.push(dom ? { ...box, role } : { ...box, role, name, state });
     if (controls.length > 100) return null;
   }
+  if (fields) {
+    // V1 has a single target. Only use a real visible form, never an
+    // invented rectangle spanning unrelated controls.
+    const box = clip(target.getBoundingClientRect());
+    const ref = window.__wb_ax_ref?.(target);
+    if (fields.size || !box || !ref || window.__wb_ax_lookup?.(ref) !== target || controls.length >= 100) return null;
+    selected = { ref, index: controls.length, state: filled };
+    controls.push({ ...box, role: 'other' });
+  }
   if (!masks.length || (target && !selected)) return null;
+  // A single short-lived, isolated-world generation. Never trust a URL
+  // or identical rectangles alone (e.g. a replaced DOM node at the same
+  // position). A change followed by a revert also invalidates the frame.
+  const key = Symbol.for('webbrain.visual.generation');
+  let generation = window[key];
+  if (generation) generation.flush();
+  if (!window[key]) {
+    const controller = new AbortController();
+    const invalidate = () => {
+      observer.disconnect();
+      controller.abort();
+      clearTimeout(timer);
+      if (window[key] === generation) delete window[key];
+    };
+    const changed = records => {
+      for (const record of records) {
+        let node = record.target;
+        while (node && !window.__wbPageMonitorDecorations?.has(node)) node = node.parentNode;
+        if (!node) return invalidate();
+      }
+    };
+    const observer = new MutationObserver(changed);
+    const timer = setTimeout(invalidate, 8000);
+    generation = window[key] = { id: crypto.randomUUID(), flush: () => changed(observer.takeRecords()) };
+    observer.observe(document, { subtree: true, childList: true, characterData: true, attributes: true });
+    for (const type of ['pagehide','visibilitychange','resize','scroll','input','change','focusin','focusout','load','pointerdown','pointermove']) {
+      window.addEventListener(type, invalidate, { capture: true, passive: true, signal: controller.signal });
+    }
+  }
   return { width, height, left: view.pageLeft, top: view.pageTop, url: location.href,
-    documentStart: performance.timeOrigin, masks, controls,
-    ...(dom ? { selected, dpr: window.devicePixelRatio, innerWidth, innerHeight } : {}) };
+    documentStart: performance.timeOrigin, masks, controls, states,
+    generation: generation.id, dpr: window.devicePixelRatio, innerWidth, innerHeight,
+    ...(dom ? { selected } : {}) };
 }

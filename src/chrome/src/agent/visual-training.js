@@ -23,6 +23,13 @@ export function visualIntent(task) {
   return matches.length === 1 ? matches[0][0] : 'other';
 }
 
+// An unresolved eligibility check must never hold up a browser interaction.
+// The first eligible page can appear after the run starts (e.g. navigation).
+function authorize(run) {
+  return run.authorization ??= authorizeRun(run.managed, run.epoch)
+    .catch(() => null).then(device => { run.device = device; });
+}
+
 export function beginVisualRun(agent, tabId, options, task, attachments) {
   const snapshot = agent._visionRunSnapshots?.get(tabId);
   if (agent.visualHelpEnabled !== true || agent.visualCaptureUnsupported
@@ -40,11 +47,11 @@ export function beginVisualRun(agent, tabId, options, task, attachments) {
     runs.set(snapshot, run);
     // Overlap the account check with inference. Never wait on it to run a tool.
     if (!managed && agent._effectiveRunMode(tabId) === 'act') {
-      void (async () => {
+      return (async () => {
         const tab = await (globalThis.browser || globalThis.chrome).tabs.get(tabId);
         if (tab.active === true && tab.incognito === false && tab.status === 'complete' && !tab.pendingUrl
             && publicPage(tab.url) && run.epoch === consentVersion() && agent._visionRunSnapshots.get(tabId) === snapshot)
-          run.authorization ??= authorizeRun(false, run.epoch).catch(() => null);
+          return authorize(run);
       })().catch(() => {});
     }
   } catch { /* No observable consent state, no training. */ }
@@ -82,10 +89,14 @@ export async function getVisualContext(agent, tabId) {
     const sessionId = agent.conversationIds.get(tabId);
     if (!config || run.config !== config || config.helpImproveWebBrain === false
         || typeof sessionId !== 'string' || !/^conv_[0-9]+_[a-z0-9]+_[a-z0-9]{12}$/.test(sessionId)) return null;
+    if (run.authorization && !run.device && !run.managed) return null;
     const tab = await (globalThis.browser || globalThis.chrome).tabs.get(tabId);
     if (tab.incognito !== false || tab.pendingUrl || tab.status !== 'complete' || !publicPage(tab.url)) return null;
-    run.authorization ??= authorizeRun(run.managed, run.epoch).catch(() => null);
-    const deviceGuid = await run.authorization;
+    const checking = authorize(run);
+    // Managed browsers only read local storage. Local browsers may still
+    // be waiting on the network. Skip that sample and try on the next turn.
+    if (run.managed) await checking;
+    const deviceGuid = run.device;
     if (!deviceGuid || run.epoch !== consentVersion() || snapshot !== agent._visionRunSnapshots.get(tabId)
         || sessionId !== agent.conversationIds.get(tabId) || config !== agent._activeProvider(tabId)?.config
         || agent._checkAbort?.(tabId) || agent._hasPendingSteering?.(tabId)) return null;
@@ -130,6 +141,19 @@ export function registerVisualFrame(canvas, first, last, redaction) {
       || ![null, 'redacted', 'no_regions', 'no_regions_in_view'].includes(redaction)
       || JSON.stringify(first.scan) !== JSON.stringify(last.scan)) return;
   scans.set(canvas, first);
+}
+
+// Never retain an extra copy of a Vision screenshot. A DOM action may
+// borrow only the latest inspected, unmodified keyframe of this run.
+export function currentVisualFrame(agent, tabId) {
+  const session = agent._visionSessions?.get(tabId);
+  const frame = session?.latestDecisionFrame;
+  if (frame?.kind !== 'keyframe' || session.latestViewportDecisionFrame !== frame
+      || !session.keyframe || session.keyframe.id !== frame.id || session.keyframe.epoch !== frame.epoch
+      || session.epoch !== frame.epoch || session.pendingZooms?.length
+      || session.observationFailed || session.screenMoved || session.forceKeyframe) return;
+  const context = scans.get(frame.canvas);
+  if (context) return { context, canvas: frame.canvas, scan: context.scan };
 }
 
 export function modelVisualFrame(agent, tabId, messages) {
@@ -206,7 +230,11 @@ function verify(action, after) {
   return { outcome: 'unknown', evidence: 'none' };
 }
 
+// Only an immutable masked copy made here for this exact scan can bypass
+// masking. Vision canvases and unrelated scans always take the full path.
+const masked = new WeakMap();
 export function mask(source, scan) {
+  if (scan?.masks && masked.get(source) === scan.masks) return source;
   if (!source.width || !source.height || source.width > 2048 || source.height > 2048) throw new Error('Invalid frame');
   const canvas = createCanvas(source.width, source.height);
   const ctx = canvas.getContext('2d');
@@ -219,6 +247,7 @@ export function mask(source, scan) {
     ctx.fillRect(Math.floor(x * sx) - 5, Math.floor(y * sy) - 5, Math.ceil(w * sx) + 11, Math.ceil(h * sy) + 11);
   }
   if (ctx.isContextLost?.()) throw new Error('Masking failed');
+  masked.set(canvas, scan.masks);
   return canvas;
 }
 

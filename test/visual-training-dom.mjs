@@ -30,7 +30,8 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         await route.fulfill({ contentType: 'text/javascript', body: await readFile(file) });
       });
       await page.goto('https://forms.example.test/demo');
-      await page.exposeFunction('shot', async () => 'data:image/png;base64,' + (await page.screenshot()).toString('base64'));
+      // Playwright's default caret hiding mutates the page during the capture.
+      await page.exposeFunction('shot', async () => 'data:image/png;base64,' + (await page.screenshot({ caret: 'initial' })).toString('base64'));
       await page.evaluate(async build => {
         await import('/content/accessibility-tree.js');
         const { beginVisualRun } = await import('/agent/visual-training.js');
@@ -71,7 +72,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           window.uploads.push({ url, body: JSON.parse(options.body) });
           return Response.json({});
         };
-        beginVisualRun(agent, 1, {}, 'Select the best option');
+        await beginVisualRun(agent, 1, {}, 'Select the best option');
         Object.assign(window, { tab, agent, prefs, scanVisualViewport,
           start: async (name, args, step = 1) => {
             window.pair = await beginDomAction(agent, 1, name, args, step);
@@ -185,6 +186,90 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         const { outcome, executed } = window.uploads.at(-1).body.action;
         return [outcome, executed];
       }), ['success', { tool: 'click', target_id: 'c5' }]);
+
+      // No extra pre-shot for the same document. A change followed by
+      // a revert must invalidate it even if every rectangle is identical.
+      const cache = await page.evaluate(async () => {
+        const captures = window.captures;
+        const ref = __wb_ax_ref(document.querySelector('#phrase'));
+        if (!await window.start('set_field', { ref_id: ref }, 7)) throw Error('Missing repeated frame');
+        const reused = window.captures - captures;
+        const target = document.querySelector('#phrase');
+        target.value = 'EXAMPLE';
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+        await window.finish({ ref_id: ref, verified: true, success: true, dispatched: true });
+        const now = window.captures;
+        target.setAttribute('data-edit', '1');
+        target.removeAttribute('data-edit');
+        if (!await window.start('set_field', { ref_id: ref }, 8)) throw Error('Missing new frame');
+        return [reused, now - captures, window.captures - now];
+      });
+      assert.deepEqual(cache, [0, 1, 1]);
+      await page.waitForFunction(n => window.uploads.length === n, cases.length + 2);
+
+      // Interleave a new step while the previous post-shot is pending.
+      // Its late result must never describe the subsequent action.
+      const invalidated = await page.evaluate(async () => {
+        const dom = await import('/agent/visual-training-dom.js');
+        const ref = __wb_ax_ref(document.querySelector('#phrase'));
+        const batch = dom.planDomStep(agent, 1, [{ function: { name: 'set_field' } }]);
+        const before = await dom.startDomStep(agent, 1, batch, 0, 'set_field', { ref_id: ref }, 8);
+        let started, resume;
+        const held = new Promise(resolve => { resume = resolve; });
+        const pending = new Promise(resolve => { started = resolve; });
+        const original = window.shot;
+        window.shot = async () => { started(); await held; return original(); };
+        const work = dom.finishDomStep(agent, 1, before, { success: true, dispatched: true, verified: true, ref_id: ref });
+        await Promise.race([pending, new Promise((_, reject) => setTimeout(() => reject(Error('No post-shot')), 2000))]);
+        const status = await Promise.race([work.then(() => 'returned'), new Promise(r => setTimeout(() => r('blocked'), 30))]);
+        const busy = dom.pendingDomCapture(agent, 1);
+        if (!busy || dom.pendingDomCapture(agent, 2)) throw Error('Incorrect capture ownership');
+        if (dom.planDomStep(agent, 1, [{ function: { name: 'click' } }])) throw Error('Overlapping capture');
+        resume();
+        await busy;
+        if (dom.pendingDomCapture(agent, 1)) throw Error('Capture never released');
+        window.shot = original;
+        return status;
+      });
+      assert.equal(invalidated, 'returned');
+      await page.waitForFunction(() => !browser.tabs.onActivated.count());
+      assert.equal(await page.evaluate(() => uploads.length), cases.length + 2);
+
+      const group = async reset => {
+        const dom = await import('/agent/visual-training-dom.js');
+        const fields = ['#phrase', '#notes'].map(s => document.querySelector(s));
+        const form = fields[0].form || document.body.appendChild(document.createElement('form'));
+        form.append(...fields);
+        const args = fields.map(el => ({ ref_id: __wb_ax_ref(el), text: 'PRIVATE-GROUP', submit: false }));
+        const calls = args.map((a, index) => ({ _browserBatch: { parentId: 'x', index, total: 2 },
+          function: { name: 'set_field', arguments: JSON.stringify(a) } }));
+        if (dom.planDomStep(agent, 1, [calls[0], calls[0]]) ||
+            dom.planDomStep(agent, 1, [calls[0], { function: { name: 'click' } }])) throw Error('ambiguous batch');
+        const start = window.captures;
+        const batch = dom.planDomStep(agent, 1, calls);
+        for (let i = 0; i < calls.length; i++) {
+          const before = await dom.startDomStep(agent, 1, batch, i, 'set_field', args[i], reset ? 10 : 9);
+          if (!before) throw Error('Missing group');
+          fields[i].value = args[i].text;
+          fields[i].dispatchEvent(new Event('input', { bubbles: true }));
+          if (reset && i === 1) fields[0].value = 'DIFFERENT NONEMPTY TEXT';
+          await dom.finishDomStep(agent, 1, before, { success: true, verified: true, dispatched: true, ref_id: args[i].ref_id });
+        }
+        await dom.pendingDomCapture(agent, 1);
+        return start;
+      };
+      const grouped = await page.evaluate(group, false);
+      await page.waitForFunction(n => window.uploads.length === n, cases.length + 3, { timeout: 3000 });
+      const last = await page.evaluate(() => [captures, uploads.at(-1).body.action]);
+      assert.equal(last[0] - grouped, 2);
+      assert.equal(last[1].step_id, 9);
+      assert.equal(last[1].executed.tool, 'fill_form');
+      assert.equal(last[1].outcome, 'success');
+      assert.doesNotMatch(JSON.stringify(last[1]), /PRIVATE-GROUP|ref_|digests|salt/);
+      const reset = await page.evaluate(group, true);
+      await page.waitForTimeout(150);
+      assert.equal(await page.evaluate(() => captures), reset + 2);
+      assert.equal(await page.evaluate(() => uploads.length), cases.length + 3);
     } finally { await browser.close(); }
   });
 }
@@ -244,7 +329,7 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
         _effectiveRunMode: () => 'act', _withIndicatorsHidden: (_, fn) => fn(),
         _visionRunSnapshots: new Map([[id, { setting: 'off' }]]), _pageFeedbackRuns: new Map([[id, { lastUserAt: 0 }]]),
         conversationIds: new Map([[id, 'conv_1_12345_abcdefghijkl']]) };
-      self.beginVisualRun(agent, id, {}, 'Choose');
+      await self.beginVisualRun(agent, id, {}, 'Choose');
       const before = await self.beginDomAction(agent, id, 'type_text', { selector: '#phrase', text: 'TEST' }, 5);
       if (!before || before.scan.selected.ref !== ref) throw Error('Wrong isolated target');
       self.pending = { agent, id, before };

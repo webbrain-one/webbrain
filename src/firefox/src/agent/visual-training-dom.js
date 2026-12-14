@@ -1,12 +1,16 @@
 // Isolated DOM actions do not normally have a vision keyframe. Pair only
 // single, unambiguous operations. Never attach the debugger for collection.
 import { createCanvas, decodeImage } from './vision-encoder.js';
-import { getVisualContext, mask, publicPage, queueMaskedPair } from './visual-training.js';
+import { currentVisualFrame, getVisualContext, mask, publicPage, queueMaskedPair } from './visual-training.js';
 import { scanVisualViewport } from './visual-training-scan.js';
 
 const api = () => globalThis.browser || globalThis.chrome;
 const CAPTURE_MS = 350;
 const MAX_AGE_MS = 10000;
+const recent = new WeakMap();
+const batches = new WeakMap();
+const captures = new WeakMap();
+export const pendingDomCapture = (agent, tabId) => captures.get(agent)?.get(tabId);
 const current = (a, b) => !!a && !!b && a.run === b.run && a.sessionId === b.sessionId
   && a.config === b.config && a.deviceGuid === b.deviceGuid && a.userAt === b.userAt;
 const active = (tab, tabId, url) => tab?.id === tabId && tab.active === true && tab.incognito === false
@@ -29,6 +33,92 @@ function actionKind(name, role) {
   if (name === 'click_ax' || name === 'click') return 'click';
   if (name === 'set_checked') return ['checkbox', 'radio'].includes(role) ? 'set_checked' : null;
   return role === 'textbox' ? 'type_text' : role === 'combobox' ? 'select_option' : null;
+}
+
+// One model step can produce at most one record. A new step invalidates
+// unfinished work even when the next tool is not recordable.
+export function planDomStep(agent, tabId, calls) {
+  const feedback = agent._pageFeedbackRuns?.get(tabId);
+  if (!feedback || typeof feedback !== 'object') return;
+  batches.delete(feedback);
+  if (!agent.visualHelpEnabled || !calls?.length || calls.length > 10 || calls.some(c => c?._vision)
+      || pendingDomCapture(agent, tabId)) return;
+  const batch = { feedback, next: 0 };
+  if (calls.length > 1) {
+    const refs = [];
+    for (const call of calls) {
+      if (call?.function?.name !== 'set_field') return;
+      let args;
+      try { args = JSON.parse(call.function.arguments); } catch { return; }
+      if (!locate('set_field', args)?.ref || refs.includes(args.ref_id) || args.clear === false
+          || typeof args.text !== 'string' || !args.text) return;
+      refs.push(args.ref_id);
+    }
+    batch.refs = refs;
+  }
+  batches.set(feedback, batch);
+  return batch;
+}
+
+export async function startDomStep(agent, tabId, batch, index, name, args, step) {
+  if (batch.next !== index || batches.get(batch.feedback) !== batch) return;
+  if (!batch.refs) return beginDomAction(agent, tabId, name, args, step, batch);
+  if (name !== 'set_field' || locate(name, args)?.ref !== batch.refs[index] || args.clear === false
+      || typeof args.text !== 'string' || !args.text) return;
+  if (index === 0) batch.before = await beginDomAction(agent, tabId, name, args, step, batch);
+  if (!batch.before) return;
+  try {
+    // Keep only one-use salted digests locally. A later field may change
+    // an earlier one even though every individual tool reported success.
+    batch.salt ??= crypto.randomUUID();
+    batch.digests ??= [];
+    const bytes = new TextEncoder().encode(batch.salt + args.text);
+    batch.digests[index] = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
+  } catch { return; }
+  return batch.before;
+}
+
+// Executed in the isolated world. Neither field values nor digests are
+// included in the viewport scan or sent to the training service.
+async function formStillMatches({ refs, salt, digests }) {
+  const matches = await Promise.all(refs.map(async (ref, i) => {
+    const el = window.__wb_ax_lookup?.(ref);
+    if (!el?.isConnected || typeof el.value !== 'string' || el.validity?.valid === false) return false;
+    const bytes = new TextEncoder().encode(salt + el.value);
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    return digest.every((b, j) => b === digests[i][j]);
+  }));
+  return matches.every(Boolean);
+}
+
+export async function finishDomStep(agent, tabId, before, result, probe) {
+  const batch = before.batch;
+  if (batch.refs) {
+    const ref = batch.refs[batch.next];
+    batch.before = null;
+    if (result?.success !== true || result.verified !== true || result.ref_id !== ref
+        || result.dispatched === false || result.noDispatch || result.noop || result.skipped || result.submitted
+        || result.outcomeUnknown || result.confirmationRequired || result.credentialConfirmation
+        || result.formValidationFailed || result.frameId || result.frame_id
+        || probe?.frameId || probe?.dispatchBinding?.frameId || probe?.refId && probe.refId !== ref
+        || probe?.refScopeUrl && probe.refScopeUrl !== before.scan.url) return;
+    if (++batch.next < batch.refs.length) {
+      batch.before = before;
+      return;
+    }
+    // Every child was verified. The only aggregate target is its containing form.
+    result = { success: true, verified: true, dispatched: true, ref_id: before.scan.selected.ref };
+    probe = null;
+  }
+  const pending = finishDomAction(agent, tabId, before, result, probe);
+  let active = captures.get(agent);
+  if (!active) captures.set(agent, active = new Map());
+  active.set(tabId, pending);
+  pending.then(() => {
+    if (active.get(tabId) === pending) active.delete(tabId);
+  });
+  // Vision uses the same indicator hide/show cycle and cannot overlap.
+  if (agent._visionRunState?.(tabId)?.active) await pending;
 }
 
 async function isolated(tabId, func, args) {
@@ -98,14 +188,28 @@ async function raster(data, view, cropped) {
 
 // Chromium's captureVisibleTab selects by window, not tab. Invalidate even
 // an away-and-back switch while the screenshot is in flight.
-async function frame(agent, tabId, target, previous) {
+async function frame(agent, tabId, target, previous, batch) {
   let expired = false, timer;
   const deadline = new Promise(resolve => {
     timer = setTimeout(() => { expired = true; resolve(null); }, CAPTURE_MS);
   });
   try {
-    return await Promise.race([capture(agent, tabId, target, previous, () => expired, deadline), deadline]);
+    const stale = () => expired || (batch && batches.get(batch.feedback) !== batch);
+    return await Promise.race([capture(agent, tabId, target, previous, stale, deadline), deadline]);
   } finally { expired = true; clearTimeout(timer); }
+}
+
+// Reuse only across an uninterrupted document generation. Compare the
+// viewport, masks and control states again with the new target resolved.
+function matches(source, context, scan) {
+  if (!source || !current(context, source.context) || !scan.generation) return false;
+  const old = source.scan;
+  return ['generation', 'documentStart', 'url', 'width', 'height', 'left', 'top', 'innerWidth', 'innerHeight', 'dpr']
+    .every(k => old[k] === scan[k])
+    && JSON.stringify(old.masks) === JSON.stringify(scan.masks)
+    && JSON.stringify(old.states) === JSON.stringify(scan.states)
+    && old.controls.length === scan.controls.length && old.controls.every((c, i) =>
+      ['x','y','w','h','role'].every(k => c[k] === scan.controls[i][k]));
 }
 
 async function capture(agent, tabId, target, previous, expired, deadline) {
@@ -127,17 +231,40 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
     return !expired() && !stale && active(live, tabId, context.url) && live.windowId === tab.windowId
       && !agent._checkAbort?.(tabId) && !agent._hasPendingSteering?.(tabId);
   };
-  const take = async () => {
+  const take = async paint => {
     if (expired()) return null;
     const first = await scan(tabId, target);
     if (!first || first.url !== context.url || !await valid()) return null;
-    const cropped = typeof tabs.captureTab === 'function';
-    const data = cropped
-      ? await tabs.captureTab(tabId, { format: 'png', scale: 1,
-        rect: { x: first.left, y: first.top, width: first.width, height: first.height } })
-      : await tabs.captureVisibleTab(tab.windowId, { format: 'png' });
-    if (expired() || !data || stale || JSON.stringify(first) !== JSON.stringify(await scan(tabId, target)) || !await valid()) return null;
-    const canvas = await raster(data, first, cropped);
+    let canvas;
+    if (!previous) {
+      const cached = recent.get(context.run);
+      clearTimeout(cached?.timer);
+      recent.delete(context.run);
+      let source = cached;
+      if (!matches(source, context, first)) {
+        const visual = currentVisualFrame(agent, tabId);
+        source = matches(visual, context, first) ? visual : null;
+      }
+      if (source) {
+        canvas = source.canvas;
+        first.masks = source.scan.masks;
+      }
+    }
+    if (!canvas) {
+      await paint;
+      if (expired() || stale) return null;
+      const cropped = typeof tabs.captureTab === 'function';
+      const data = cropped
+        ? await tabs.captureTab(tabId, { format: 'png', scale: 1,
+          rect: { x: first.left, y: first.top, width: first.width, height: first.height } })
+        : await tabs.captureVisibleTab(tab.windowId, { format: 'png' });
+      if (expired() || !data || stale || JSON.stringify(first) !== JSON.stringify(await scan(tabId, target)) || !await valid()) return null;
+      canvas = await raster(data, first, cropped);
+    }
+    if (previous?.batch?.refs) {
+      const { refs, salt, digests } = previous.batch;
+      if (expired() || stale || !await isolated(tabId, formStillMatches, { refs, salt, digests })) return null;
+    }
     const live = !stale && canvas && await getVisualContext(agent, tabId);
     if (!current(context, live) || live.url !== context.url || !await valid()) return null;
     // Only a masked canvas may survive the wait for the tool to return.
@@ -145,12 +272,13 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
     if (receipt && !await isolated(tabId, selectorReceipt, {
       token: receipt, selector: target.selector, typing: target.typing, ref: first.selected.ref, ttl: MAX_AGE_MS,
     })) return null;
+    if (expired() || stale) return null;
     return { context, canvas: mask(canvas, first), scan: first, receipt };
   };
   try {
     tabs.onActivated.addListener(activated);
     tabs.onUpdated.addListener(updated);
-    return await agent._withIndicatorsHidden(tabId, () => Promise.race([take(), deadline]));
+    return await agent._withIndicatorsHidden(tabId, paint => Promise.race([take(paint), deadline]), { layoutFirst: true });
   } finally {
     stale = true;
     tabs.onActivated.removeListener(activated);
@@ -158,17 +286,17 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
   }
 }
 
-export async function beginDomAction(agent, tabId, name, args, step) {
+export async function beginDomAction(agent, tabId, name, args, step, batch) {
   try {
     const target = locate(name, args);
     const feedback = agent._pageFeedbackRuns?.get(tabId);
     if (!target || !feedback || !Number.isSafeInteger(step) || step < 1) return;
-    const before = await frame(agent, tabId, target);
+    const before = await frame(agent, tabId, batch?.refs ? { refs: batch.refs } : target, null, batch);
     if (!before?.scan.selected) return;
     const control = before.scan.controls[before.scan.selected.index];
-    const kind = actionKind(name, control?.role);
+    const kind = batch?.refs ? 'fill_form' : actionKind(name, control?.role);
     if (!kind || !control) return;
-    return { ...before, step, kind, feedback, name, checked: args.checked, started: Date.now() };
+    return { ...before, step, kind, feedback, name, checked: args.checked, started: Date.now(), batch };
   } catch { /* A failed capture must never block the actual action. */ }
 }
 
@@ -190,7 +318,7 @@ function outcome(before, after, result) {
   const toggled = ['false', 'true'].includes(prev.state) && next.state === String(prev.state === 'false');
   if (result.success === true && (before.kind === 'click' && toggled
       || before.kind === 'set_checked' && toggled && result.checkedAfter === before.checked && next.state === String(before.checked)
-      || before.kind === 'type_text' && result.verified === true && next.state === true
+      || (before.kind === 'type_text' || before.kind === 'fill_form') && result.verified === true && next.state === true
       || before.kind === 'select_option' && result.verified === true && prev.state !== next.state)) {
     return { outcome: 'success', evidence: 'target_state' };
   }
@@ -209,8 +337,10 @@ export async function finishDomAction(agent, tabId, before, result, probe) {
     if (!before.receipt && (result.ref_id || probe?.refId) !== selected.ref) return;
     if (result.dispatched !== true && !(result.success === true && (result.verified === true
         || result.method === 'click_ax' || before.receipt && before.name === 'click'))) return;
-    const after = await frame(agent, tabId, { ref: selected.ref }, before);
+    const refs = before.batch?.refs;
+    const after = await frame(agent, tabId, refs ? { refs } : { ref: selected.ref }, before, before.batch);
     if (!after || before.feedback !== agent._pageFeedbackRuns?.get(tabId)
+        || (before.batch && batches.get(before.feedback) !== before.batch)
         || before.feedback.lastUserAt !== before.context.userAt || Date.now() - before.started > MAX_AGE_MS) return;
     const label = outcome(before, after, result);
     if (!label) return;
@@ -218,6 +348,11 @@ export async function finishDomAction(agent, tabId, before, result, probe) {
       id: 'c' + (i + 1), role, x: x / width, y: y / height, width: w / width, height: h / height,
     }));
     const action = { tool: before.kind, target_id: candidates[selected.index].id };
+    if (after.scan.generation && !refs) {
+      const run = after.context.run;
+      clearTimeout(recent.get(run)?.timer);
+      recent.set(run, { ...after, timer: setTimeout(() => recent.delete(run), 8000) });
+    }
     queueMaskedPair(before.context, { step_id: before.step, proposed: action, executed: action, candidates, ...label },
       before.canvas, before.scan, after.canvas, after.scan);
   } catch { /* Ignore stale controls and encoding failures. */ }
