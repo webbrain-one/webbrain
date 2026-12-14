@@ -841,7 +841,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     addUnique(actions, {
       id: 'find-precedent',
       label: 'Find precedent & similar cases',
-      prompt: 'Find authority relevant to this case. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the case name, citation, and the legal issues, then research_url https://www.courtlistener.com/?q=<issue or citation> and https://scholar.google.com/scholar_case?q=<issue> to surface citing and similar decisions. Group the results by how they bear on the issue (supporting, contrasting, foundational) with citations and links, and note that you could not verify subsequent treatment without a citator. Do not file or cite anything into a document.',
+      prompt: 'Find authority relevant to this case. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab to get the case name, citation, and the legal issues, then research_url https://www.courtlistener.com/?q=<issue or citation> and https://scholar.google.com/scholar?q=<issue>&as_sdt=2006 to surface citing and similar decisions. Group the results by how they bear on the issue (supporting, contrasting, foundational) with citations and links, and note that you could not verify subsequent treatment without a citator. Do not file or cite anything into a document.',
       mode: 'ask',
     });
     addUnique(actions, {

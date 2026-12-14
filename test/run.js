@@ -26314,7 +26314,7 @@ test('legal pages get case, docket, statute, and bill suggestions', () => {
       assert.equal(sum.mode, 'ask', `${label}: case summary must stay read-only for ${url}`);
       assert.match(sum.prompt, /not legal advice/i, `${label}: case summary must disclaim legal advice for ${url}`);
       assert.match(sum.runOptions?.tool || '', /read_page/, `${label}: case summary should pre-read for ${url}`);
-      assert.match(build({ url, title: 'case' }, { max: 6 }).find((a) => a.id === 'find-precedent').prompt, /courtlistener\.com|scholar_case/, `${label}: precedent must search case law for ${url}`);
+      assert.match(build({ url, title: 'case' }, { max: 6 }).find((a) => a.id === 'find-precedent').prompt, /courtlistener\.com\/\?q=|scholar\.google\.com\/scholar\?q=.*as_sdt=2006/, `${label}: precedent must search case law for ${url}`);
     }
     // Docket, statute, and bill routes get their own single action.
     const docket = build({ url: 'https://www.courtlistener.com/docket/123/case/', title: 'Docket' }, { max: 6 });
