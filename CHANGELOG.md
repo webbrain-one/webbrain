@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Changed
+- The "vs. AI Agent Frameworks" comparison table moved off the homepage and into the detailed FAQ (`/docs/faq/`), under the existing "How does WebBrain compare to OpenClaw, Browser-Use, and other AI agent frameworks?" question. It is built from the same localized `compare.*` copy, so it renders in every FAQ language.
+
 ## [51.0.0] - 2026-12-14
 
 ### Changed

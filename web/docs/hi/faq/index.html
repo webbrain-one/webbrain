@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>WebBrain की तुलना OpenClaw, ब्राउज़र-यूज़ और अन्य AI एजेंट फ्रेमवर्क से कैसे की जाती है?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>वे उपकरणों की विभिन्न श्रेणियां हैं। WebBrain एक ब्राउज़र एक्सटेंशन है - आप इसे Chrome या Firefox में इंस्टॉल करें और साइड पैनल में इसके साथ चैट करें, किसी कोडिंग की आवश्यकता नहीं है। ओपनक्लॉ और ब्राउज़र-यूज़ जैसे फ्रेमवर्क, आमतौर पर हेडलेस ब्राउज़र और सीडीपी का उपयोग करके पायथन में स्वचालित ब्राउज़र पाइपलाइन बनाने के लिए डेवलपर एसडीके हैं। इसे इस तरह से सोचें: WebBrain AI सहायक के साथ दैनिक ब्राउज़िंग के लिए है; एजेंट फ्रेमवर्क स्क्रैपिंग बॉट और टेस्ट ऑटोमेशन के निर्माण के लिए हैं। आप दोनों का उपयोग कर सकते हैं - वे एक दूसरे के पूरक हैं।</p></div>
+        <div class="faq-answer"><p>वे उपकरणों की विभिन्न श्रेणियां हैं। WebBrain एक ब्राउज़र एक्सटेंशन है - आप इसे Chrome या Firefox में इंस्टॉल करें और साइड पैनल में इसके साथ चैट करें, किसी कोडिंग की आवश्यकता नहीं है। ओपनक्लॉ और ब्राउज़र-यूज़ जैसे फ्रेमवर्क, आमतौर पर हेडलेस ब्राउज़र और सीडीपी का उपयोग करके पायथन में स्वचालित ब्राउज़र पाइपलाइन बनाने के लिए डेवलपर एसडीके हैं। इसे इस तरह से सोचें: WebBrain AI सहायक के साथ दैनिक ब्राउज़िंग के लिए है; एजेंट फ्रेमवर्क स्क्रैपिंग बॉट और टेस्ट ऑटोमेशन के निर्माण के लिए हैं। आप दोनों का उपयोग कर सकते हैं - वे एक दूसरे के पूरक हैं।</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">बनाम एआई एजेंट फ्रेमवर्क <span style="font-weight:400; font-size:13px;">(विभिन्न श्रेणी)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>पहलू</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>ओपनक्लॉ/ब्राउज़र-उपयोग/आदि।</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>यह क्या है?</td><td class="highlight">ब्राउज़र एक्सटेंशन (अंतिम-उपयोगकर्ता उपकरण)</td><td>एजेंट फ्रेमवर्क/एसडीके (डेवलपर टूल)</td></tr>
+            <tr><td>लक्षित उपयोगकर्ता</td><td class="highlight">कोई भी - कोई कोडिंग की आवश्यकता नहीं है</td><td>डेवलपर्स ऑटोमेशन का निर्माण कर रहे हैं</td></tr>
+            <tr><td>स्थापना</td><td class="highlight">एक-क्लिक ब्राउज़र इंस्टॉल करें</td><td>पायथन/डॉकर सेटअप आवश्यक है</td></tr>
+            <tr><td>यूआई</td><td class="highlight">अंतर्निहित साइड पैनल चैट</td><td>कोई यूआई नहीं - केवल कोड या एपीआई</td></tr>
+            <tr><td>ब्राउज़र नियंत्रण</td><td>सामग्री स्क्रिप्ट (हल्का)</td><td>सीडीपी/नाटककार (पूर्ण नियंत्रण)</td></tr>
+            <tr><td>मल्टी-टैब वर्कफ़्लोज़</td><td>प्रति-टैब वार्तालाप</td><td>प्रोग्रामयोग्य मल्टी-टैब ऑर्केस्ट्रेशन</td></tr>
+            <tr><td>हेडलेस मोड</td><td>नहीं - आपके ब्राउज़र में चलता है</td><td>हाँ - नेतृत्वहीन स्वचालन</td></tr>
+            <tr><td>विस्तारशीलता</td><td>कस्टम एलएलएम प्रदाता जोड़ें</td><td>पूर्ण पायथन एसडीके, कस्टम उपकरण</td></tr>
+            <tr><td>के लिए सर्वोत्तम</td><td class="highlight">दैनिक ब्राउज़िंग एआई सहायक</td><td>स्वचालित स्क्रैपिंग/परीक्षण पाइपलाइन</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>क्या मैं WebBrain वर्कफ़्लो को संपादित कर सकता हूँ?</span><span class="faq-question-mark" aria-hidden="true"></span></summary>

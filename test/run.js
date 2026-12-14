@@ -46646,7 +46646,7 @@ test('homepage MCP section gives a prompt to paste into the coding agent', () =>
   const template = fs.readFileSync(path.join(ROOT, 'web/build/template.html'), 'utf8');
   const english = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8');
   const turkish = fs.readFileSync(path.join(ROOT, 'web/tr/index.html'), 'utf8');
-  const mcp = english.slice(english.indexOf('id="mcp"'), english.indexOf('class="developer-frameworks-wrap"'));
+  const mcp = english.slice(english.indexOf('id="mcp"'), english.indexOf('id="apocalypse"'));
   assert.ok(mcp.length > 0, 'web home: MCP section missing');
   assert.match(mcp, /<code id="mcp-prompt-text">Read https:\/\/webbrain\.one\/docs\/mcp\/ and set up the WebBrain MCP server for me\.<\/code>/);
   assert.match(mcp, /<button class="mcp-copy-btn" type="button" id="mcp-copy" data-copied="Copied"/);
@@ -46655,6 +46655,24 @@ test('homepage MCP section gives a prompt to paste into the coding agent', () =>
   assert.doesNotMatch(template, /mcp-showcase|mcp-tool|mcp-rail/, 'web home: the architecture diagram and tool chips are gone');
   assert.match(turkish, /<code id="mcp-prompt-text">https:\/\/webbrain\.one\/docs\/mcp\/ adresini oku/, 'web home: the prompt is localized and keeps the guide URL');
   assert.match(template, /navigator\.clipboard\.writeText\(value\)\.then\(copied, fallback\)/, 'web home: copy uses the clipboard with a selection fallback');
+});
+
+test('the WebBrain-vs-frameworks comparison table lives in the FAQ, not the home', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8');
+  const faq = fs.readFileSync(path.join(ROOT, 'web/docs/faq/index.html'), 'utf8');
+  // Gone from the homepage (its sub-block and localized cells).
+  assert.doesNotMatch(home, /class="developer-frameworks-wrap"/, 'web home: the frameworks comparison block should be removed');
+  assert.doesNotMatch(home, /vs\. AI Agent Frameworks/, 'web home: the frameworks heading should be gone');
+  assert.doesNotMatch(home, /programmable_multitab|compare\.cell\./, 'web home: the frameworks table cells should be gone');
+  // Present in the FAQ, inside the vs_frameworks answer.
+  assert.match(faq, /id="vs-frameworks"[\s\S]*?<div class="faq-answer">[\s\S]*?<div class="faq-compare">/, 'faq: the comparison table belongs to the vs_frameworks answer');
+  assert.match(faq, /<table class="compare-table">[\s\S]*?<th class="highlight">WebBrain<\/th>[\s\S]*?<\/thead>/, 'faq: the comparison table has the highlighted WebBrain column');
+  assert.match(faq, /faq-compare-heading">vs\. AI Agent Frameworks/, 'faq: the comparison table carries the vs-frameworks heading');
+  assert.ok((faq.match(/<table class="compare-table">/g) || []).length >= 1, 'faq: at least one comparison table');
+  assert.match(faq, /Smart Retries|Python|headless|scraping/i, 'faq: the comparison table carries real cell content');
+  // Localized FAQ carries it too.
+  const faqTr = fs.readFileSync(path.join(ROOT, 'web/docs/tr/faq/index.html'), 'utf8');
+  assert.match(faqTr, /<div class="faq-compare">[\s\S]*?<table class="compare-table">/, 'faq tr: the localized FAQ carries the comparison table');
 });
 
 test('research section renders a mosaic with local pages and external links', () => {

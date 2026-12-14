@@ -442,6 +442,39 @@
       color: var(--faint);
       pointer-events: none;
     }
+    /* WebBrain-vs-frameworks comparison table inside the FAQ answer. */
+    .faq-compare { margin-top: 18px; }
+    .faq-compare-heading { margin: 0 0 12px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+    }
+    .compare-table thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: color-mix(in srgb, var(--panel) 70%, var(--line));
+    }
+    .compare-table thead th.highlight { color: var(--accent); }
+    .compare-table td.highlight { color: var(--ink); font-weight: 600; }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
     .sidebar-link-note {
       float: inline-end;
       color: var(--faint);
@@ -650,7 +683,32 @@
       </details>
       <details class="faq-question" id="vs-frameworks" data-faq-item>
         <summary><span>چگونه WebBrain با OpenClaw، Browser-Use و سایر چارچوب‌های عامل هوش مصنوعی مقایسه می‌شود؟</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>آنها دسته های مختلفی از ابزارها هستند. WebBrain یک افزونه مرورگر است — شما آن را در Chrome یا Firefox نصب می‌کنید و با آن در پانل کناری چت می‌کنید، بدون نیاز به کدنویسی. چارچوب هایی مانند OpenClaw و Browser-Use SDK های توسعه دهنده ای برای ایجاد خطوط لوله مرورگر خودکار در پایتون هستند که معمولاً از مرورگرهای بدون سر و CDP استفاده می کنند. به این فکر کنید: WebBrain برای مرور روزانه با دستیار هوش مصنوعی است. چارچوب های عامل برای ساخت ربات های خراش دهنده و اتوماسیون تست هستند. می توانید از هر دو استفاده کنید - آنها مکمل یکدیگر هستند.</p></div>
+        <div class="faq-answer"><p>آنها دسته های مختلفی از ابزارها هستند. WebBrain یک افزونه مرورگر است — شما آن را در Chrome یا Firefox نصب می‌کنید و با آن در پانل کناری چت می‌کنید، بدون نیاز به کدنویسی. چارچوب هایی مانند OpenClaw و Browser-Use SDK های توسعه دهنده ای برای ایجاد خطوط لوله مرورگر خودکار در پایتون هستند که معمولاً از مرورگرهای بدون سر و CDP استفاده می کنند. به این فکر کنید: WebBrain برای مرور روزانه با دستیار هوش مصنوعی است. چارچوب های عامل برای ساخت ربات های خراش دهنده و اتوماسیون تست هستند. می توانید از هر دو استفاده کنید - آنها مکمل یکدیگر هستند.</p>
+        <div class="faq-compare">
+          <h4 class="faq-compare-heading">در مقابل چارچوب های عامل هوش مصنوعی <span style="font-weight:400; font-size:13px;">(دسته متفاوت)</span></h4>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>جنبه</th>
+                  <th class="highlight">WebBrain</th>
+                  <th>OpenClaw / Browser-Use / و غیره</th>
+                </tr>
+              </thead>
+              <tbody>
+            <tr><td>چیست؟</td><td class="highlight">پسوند مرورگر (ابزار کاربر نهایی)</td><td>چارچوب عامل / SDK (ابزار توسعه دهنده)</td></tr>
+            <tr><td>کاربر هدف</td><td class="highlight">هر کسی - بدون نیاز به کدنویسی</td><td>توسعه دهندگان اتوماسیون ساختمانی</td></tr>
+            <tr><td>نصب و راه اندازی</td><td class="highlight">نصب مرورگر با یک کلیک</td><td>راه اندازی Python/Docker مورد نیاز است</td></tr>
+            <tr><td>UI</td><td class="highlight">چت پانل جانبی داخلی</td><td>بدون رابط کاربری — فقط کد یا API</td></tr>
+            <tr><td>کنترل مرورگر</td><td>اسکریپت محتوا (سبک)</td><td>CDP / نمایشنامه نویس (کنترل کامل)</td></tr>
+            <tr><td>گردش کار چند برگه</td><td>مکالمات هر برگه</td><td>ارکستراسیون چند زبانه قابل برنامه ریزی</td></tr>
+            <tr><td>حالت بدون سر</td><td>خیر - در مرورگر شما اجرا می شود</td><td>بله - اتوماسیون بدون سر</td></tr>
+            <tr><td>توسعه پذیری</td><td>ارائه دهندگان LLM سفارشی را اضافه کنید</td><td>SDK کامل پایتون، ابزارهای سفارشی</td></tr>
+            <tr><td>بهترین برای</td><td class="highlight">دستیار AI مرور روزانه</td><td>خطوط لوله خراش / آزمایش خودکار</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
       </details>
       <details class="faq-question" id="workflow-editor" data-faq-item>
         <summary><span>آیا می‌توانم یک گردش‌کار WebBrain را ویرایش کنم؟</span><span class="faq-question-mark" aria-hidden="true"></span></summary>
