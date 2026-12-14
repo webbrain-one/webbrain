@@ -60,12 +60,12 @@ const NEWS_HOST_RE = /(^|\.)(nytimes\.com|washingtonpost\.com|theguardian\.com|b
 
 function newsContext(host = '', path = '') {
   if (!NEWS_HOST_RE.test(host)) return null;
-  // An article has a slug path of at least two segments; a home or section
-  // landing does not.
-  const segs = path.split('/').filter(Boolean);
-  if (segs.length < 2) return null;
-  if (/^(columns?|sections?|topics?|tags?|authors?|pages?|live|videos?|podcasts?|interactive|newsletters?|about|site-index)$/i.test(segs[0])) return null;
-  return { kind: 'article' };
+  // Section/column/topic/author landings are never articles.
+  if (/^\/(?:about|site-index|topics?|sections?|columns?|authors?|live)\b/i.test(path)) return null;
+  // An article route carries a date, an /articles/ or /story/ segment, a hashed
+  // slug, or a .html/.htm document — not just two path segments.
+  if (/\/\d{4}\/\d{1,2}\/\d{1,2}\/|\d{4}-\d{2}-\d{2}|\/(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\/\d{2}\/|\/(?:articles?|story)\b|\/[a-z0-9-]+-[a-f0-9]{6,}(?:\/|$)|\.html?\b/i.test(path)) return { kind: 'article' };
+  return null;
 }
 
 function viewerWrappedUrl(parsed) {

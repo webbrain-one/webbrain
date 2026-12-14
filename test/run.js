@@ -26316,7 +26316,7 @@ test('news articles get source-tracing, funding, and claim-flagging actions', ()
       assert.match(build({ url, title: 'article' }, { max: 6 }).find((a) => a.id === 'summarize-flag-claims').prompt, /sourced|unsupported|unsourced/i, `${label}: claim flagging must separate sourced claims for ${url}`);
     }
     // Home and section/column/topic landings get no news actions.
-    for (const u of ['https://www.nytimes.com/', 'https://www.nytimes.com/column/tech', 'https://www.theguardian.com/topics/ai']) {
+    for (const u of ['https://www.nytimes.com/', 'https://www.nytimes.com/column/tech', 'https://www.theguardian.com/topics/ai', 'https://www.bbc.com/news/world', 'https://www.theguardian.com/world/europe', 'https://www.reuters.com/world/europe/']) {
       assert.equal(build({ url: u, title: 'Hub' }, { max: 6 }).some((a) => a.id === 'trace-claim-source'), false, `${label}: ${u} landing got news actions`);
     }
     // A non-news host and a lookalike stay out.
