@@ -1,0 +1,174 @@
+{
+  "disclosure": "Bu demoda yapay zekâ ile seslendirme yaptık ve bazı bekleme sürelerini kısalttık.",
+  "videos": {
+    "733": {
+      "title": "PyPI’daki bir Python paketinin kaynak kodu GitHub’da nasıl bulunur?",
+      "tags": [
+        "Python paketleri",
+        "PyPI kaynak doğrulama",
+        "Requests 2.34.2",
+        "GitHub commit kodu",
+        "Python kütüphaneleri",
+        "PyPI Trusted Publishing"
+      ],
+      "cues": [
+        "Requests’in bu sürümünde hangi kod var? WebBrain ile paketi özetleyin.",
+        "Erişim isteğinde alan adını kontrol edin. Ardından tek seferlik izin verin.",
+        "Sürüm bilgileri sizi GitHub’daki kaynak koda kadar götürüyor.",
+        "Kurulumdan önce GitHub’daki tam commit kimliğini PyPI’daki dosya ayrıntılarında yer alan kimlikle karşılaştırın."
+      ]
+    },
+    "734": {
+      "title": "Vikipedi’den çalışma kartları hazırlayıp fotosentezi tekrar edin",
+      "tags": [
+        "Çalışma kartları",
+        "aktif hatırlama",
+        "Vikipedi’den kart hazırlama",
+        "fotosentez testi",
+        "biyoloji konu tekrarı",
+        "flashcard hazırlama"
+      ],
+      "cues": [
+        "Fotosentezi ezberden anlatabilir misiniz? WebBrain ile Vikipedi maddesini çalışma kartlarına dönüştürün.",
+        "Tablonun sağ tarafını kapatın. Şimdilik yalnızca soldaki soruları okuyun.",
+        "Bitkiler neden yeşil görünür? Yanıta bakmadan önce biraz düşünün.",
+        "Klorofil yeşil ışığı yansıtır. Şimdi karttaki yanıtı Vikipedi maddesindeki açıklamayla karşılaştırın."
+      ]
+    },
+    "735": {
+      "title": "Brown v. Board of Education kararında gerekçe nasıl bulunur?",
+      "tags": [
+        "Karar incelemesi",
+        "Brown v. Board of Education",
+        "ABD Yüksek Mahkemesi",
+        "Justia",
+        "karar gerekçesi",
+        "okullarda ırk ayrımcılığı"
+      ],
+      "cues": [
+        "Mahkeme bu kararı neden verdi? Brown davasının karar metnini açalım.",
+        "WebBrain ile davanın taraflarını ve mahkemenin neye hükmettiğini bulalım.",
+        "Okullardaki ırk ayrımını ele alan bölümü 495. sayfada bulabilirsiniz.",
+        "Alıntı yapmadan önce kararın aslına dönün ve ilgili paragrafı baştan sona okuyun."
+      ]
+    },
+    "736": {
+      "title": "Apple’ın 2024 net satışları 10-K raporunda nasıl bulunur?",
+      "tags": [
+        "Apple 10-K raporu",
+        "net satışlar",
+        "2024 faaliyet raporu",
+        "finansal tablo okuma",
+        "SEC EDGAR",
+        "Apple gelir tablosu"
+      ],
+      "cues": [
+        "Apple’ın 2024 mali yılındaki net satışları ne kadardı?",
+        "Yıllık raporu WebBrain ile özetleyin. Önce mali yılı kontrol edin.",
+        "29. sayfadaki tabloya dikkat edin. Tutarlar milyon dolar cinsinden verilmiş.",
+        "Şimdi o yılın toplamına bakın. Apple’ın net satışları 391 milyar doların biraz üzerinde."
+      ]
+    },
+    "737": {
+      "title": "PubChem’de kafeinin molekül formülü ve ağırlığı nasıl bulunur?",
+      "tags": [
+        "PubChem kullanımı",
+        "kafeinin molekül formülü",
+        "molekül ağırlığı",
+        "CID 2519",
+        "kimya ders notları",
+        "C8H10N4O2"
+      ],
+      "cues": [
+        "PubChem’de kafeini bulun ve WebBrain’den bu bileşiği özetlemesini isteyin.",
+        "Sorgu için tek seferlik izin verin. Ardından kayıt numaralarını karşılaştırın.",
+        "Özetteki molekül formülü PubChem’deki kafein kaydıyla eşleşiyor mu?",
+        "Molekül ağırlığını not ederken ölçü birimini ve PubChem kaydının bağlantısını da yanına ekleyin."
+      ]
+    },
+    "738": {
+      "title": "Patent istemi nasıl okunur? 1961 tarihli oyuncak blok patenti",
+      "tags": [
+        "Patent istemleri",
+        "patent okuma",
+        "Google Patents",
+        "oyuncak tasarımı",
+        "patent çizimleri",
+        "US3005282A"
+      ],
+      "cues": [
+        "Bu oyuncak bloklar nasıl kenetleniyor? 1961 tarihli patenti açalım.",
+        "WebBrain bu örnekte sayfanın yalnızca bir bölümünü özetliyor.",
+        "Çıkıntılar tüple iç duvar arasına sıkışıyor. İlk istemle karşılaştıralım.",
+        "Patentin tamamını okuyun. Metnin yalnızca bir bölümünü özetleyerek patentin hukuki kapsamını belirleyemezsiniz."
+      ]
+    },
+    "739": {
+      "title": "Vercel iş ilanındaki maaş aralığı hangi şehir için geçerli?",
+      "tags": [
+        "Maaş aralığı",
+        "iş ilanı inceleme",
+        "hibrit çalışma",
+        "Vercel iş ilanı",
+        "Greenhouse",
+        "San Francisco ve New York"
+      ],
+      "cues": [
+        "Tek ilan, iki şehir. Maaş aralığı ikisi için de geçerli mi?",
+        "WebBrain’den bu hibrit pozisyonun çalışma koşullarını ve ücret bilgilerini çıkarmasını isteyin.",
+        "Vercel’in verdiği maaş aralığı yalnızca San Francisco için geçerli.",
+        "New York’a başvuracaksanız o şehirdeki maaş aralığını ayrıca sorun."
+      ]
+    },
+    "740": {
+      "title": "Rightmove’da satılık dairenin yıllık aidatı nasıl bulunur?",
+      "tags": [
+        "Rightmove ilanları",
+        "İngiltere’de ev almak",
+        "yıllık aidat",
+        "satılık daire masrafları",
+        "service charge"
+      ],
+      "cues": [
+        "Satış fiyatını biliyoruz. Peki bu dairenin yıllık aidatı ne kadar?",
+        "Rightmove’daki ilanı WebBrain ile özetleyip diğer masraflara bakalım.",
+        "Dairenin aidatı yaklaşık üç bin beş yüz sterlin görünüyor.",
+        "İlandaki ifadeyi kontrol edin. Bu rakam bir yıllık aidat için verilmiş bir tahmin."
+      ]
+    },
+    "741": {
+      "title": "Neptün’ün halkalarıyla ilgili haber NASA’dan nasıl doğrulanır?",
+      "tags": [
+        "Haber doğrulama",
+        "kaynak araştırması",
+        "Neptün’ün halkaları",
+        "James Webb Uzay Teleskobu",
+        "NASA açıklaması",
+        "The Guardian"
+      ],
+      "cues": [
+        "Neptün’ün halkalarını en son ne zaman bu kadar net görmüştük?",
+        "WebBrain’den haberdeki bu iddianın ilk kaynağını bulmasını isteyin.",
+        "NASA’nın duyurusunu açın ve yayın tarihini haberin tarihiyle karşılaştırın.",
+        "Duyuruya göre otuz yılı aşkın süre geçmiş. Bu da gazetenin “onlarca yıl” ifadesini doğruluyor."
+      ]
+    },
+    "742": {
+      "title": "Booking.com’da rezervasyon öncesi ücretsiz iptal nasıl kontrol edilir?",
+      "tags": [
+        "Booking.com iptal koşulları",
+        "ücretsiz iptal",
+        "otel rezervasyonu",
+        "son iptal tarihi",
+        "oda tarifeleri",
+        "Six Senses London"
+      ],
+      "cues": [
+        "Bu oda için rezervasyon yaparsam sonradan ücretsiz iptal edebilir miyim?",
+        "WebBrain otel sayfasını inceliyor. Henüz tarih ve tarife seçmedik.",
+        "Buradaki saatler otele giriş için. İptal süresi hâlâ belirsiz.",
+        "Tarihleri, odayı ve tarifeyi seçin. Ardından son iptal tarihini ve olası ücretleri kontrol edin."
+      ]
+    }
+  }
+}

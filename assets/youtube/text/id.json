@@ -1,0 +1,174 @@
+{
+  "disclosure": "Demo ini menggunakan suara buatan AI dan beberapa bagian saat menunggu telah dipersingkat.",
+  "videos": {
+    "733": {
+      "title": "Cara melacak paket Python Requests dari PyPI ke commit GitHub",
+      "tags": [
+        "paket Python",
+        "Requests 2.34.2",
+        "riwayat rilis PyPI",
+        "commit GitHub",
+        "memeriksa kode sumber",
+        "hash commit"
+      ],
+      "cues": [
+        "Commit mana yang dipakai Requests? Minta WebBrain merangkum paketnya di PyPI.",
+        "Periksa nama domain sebelum memberikan izin akses satu kali.",
+        "Telusuri detail rilis untuk menemukan commit sumbernya di GitHub.",
+        "Sebelum memasang paket, cocokkan seluruh hash commit dengan yang tertera di detail berkas PyPI."
+      ]
+    },
+    "734": {
+      "title": "Cara membuat flashcard dari Wikipedia untuk belajar fotosintesis",
+      "tags": [
+        "cara membuat flashcard",
+        "kartu belajar",
+        "artikel Wikipedia",
+        "belajar fotosintesis",
+        "active recall",
+        "biologi tumbuhan"
+      ],
+      "cues": [
+        "Masih ingat fotosintesis? Minta WebBrain membuat kartu belajar dari Wikipedia.",
+        "Baca kolom pertanyaan di sebelah kiri. Tutupi dulu jawabannya.",
+        "Kenapa tumbuhan tampak hijau? Coba jawab sebelum membuka kartu.",
+        "Klorofil memantulkan cahaya hijau. Baca lagi artikelnya untuk melihat penjelasan yang lebih lengkap."
+      ]
+    },
+    "735": {
+      "title": "Brown v. Board of Education dan cara menelusuri dasar putusannya",
+      "tags": [
+        "membaca putusan pengadilan",
+        "Brown v. Board of Education",
+        "segregasi sekolah",
+        "ringkasan perkara",
+        "Mahkamah Agung AS",
+        "Justia"
+      ],
+      "cues": [
+        "Apa alasan putusan ini? Buka perkara Brown melawan Board of Education.",
+        "Gunakan WebBrain untuk mencari para pihak dan inti putusan.",
+        "Temukan pembahasan pemisahan siswa berdasarkan ras di halaman 495.",
+        "Sebelum mengutip satu kalimat, baca dulu seluruh paragrafnya dalam naskah putusan asli."
+      ]
+    },
+    "736": {
+      "title": "Cara membaca laporan 10-K Apple untuk cek penjualan bersih 2024",
+      "tags": [
+        "penjualan bersih Apple",
+        "laporan keuangan 2024",
+        "cara membaca 10-K",
+        "SEC EDGAR",
+        "tahun fiskal",
+        "satuan laporan keuangan"
+      ],
+      "cues": [
+        "Berapa penjualan bersih Apple pada tahun fiskal 2024?",
+        "Minta WebBrain merangkum laporan tahunan Apple, lalu periksa tahunnya.",
+        "Perhatikan halaman 29. Nilai penjualan di sini dinyatakan dalam jutaan dolar.",
+        "Cek total penjualan bersihnya. Nilainya sedikit di atas 391 miliar dolar Amerika."
+      ]
+    },
+    "737": {
+      "title": "Cara mencari rumus molekul dan massa molar kafein di PubChem",
+      "tags": [
+        "cara menggunakan PubChem",
+        "rumus molekul kafein",
+        "massa molar",
+        "CID 2519",
+        "belajar kimia",
+        "basis data senyawa"
+      ],
+      "cues": [
+        "Cari kafein di PubChem, lalu minta WebBrain merangkum data senyawanya.",
+        "Izinkan pencarian sekali saja, lalu cocokkan nomor identifikasi senyawa.",
+        "Bandingkan rumus molekulnya dengan data asli kafein di PubChem.",
+        "Saat mencatat massa molar, sertakan juga satuan dan tautan ke sumber data aslinya."
+      ]
+    },
+    "738": {
+      "title": "Cara membaca klaim paten lewat contoh balok mainan tahun 1961",
+      "tags": [
+        "cara membaca paten",
+        "klaim paten",
+        "balok mainan",
+        "desain produk",
+        "Google Patents",
+        "US3005282A"
+      ],
+      "cues": [
+        "Kenapa balok mainan bisa saling mengunci? Buka paten tahun 1961.",
+        "WebBrain merangkum sebagian halaman ini sebagai panduan awal.",
+        "Tonjolannya terjepit di antara tabung dan dinding dalam. Cek klaim pertama.",
+        "Baca paten selengkapnya. Ringkasan sebagian dokumen belum cukup untuk menentukan cakupan perlindungan hukumnya."
+      ]
+    },
+    "739": {
+      "title": "Kisaran gaji di lowongan Vercel ini berlaku juga untuk New York?",
+      "tags": [
+        "kisaran gaji",
+        "lowongan Vercel",
+        "kerja hibrida",
+        "gaji pokok di San Francisco",
+        "kerja di New York",
+        "Greenhouse"
+      ],
+      "cues": [
+        "Satu posisi tersedia di dua kota. Apakah gajinya sama?",
+        "Minta WebBrain merangkum rincian posisi dengan sistem kerja hibrida ini.",
+        "Vercel mencantumkan kisaran gaji khusus untuk posisi di San Francisco.",
+        "Kalau melamar di New York, tanyakan kisaran gaji di sana. Angkanya bisa berbeda."
+      ]
+    },
+    "740": {
+      "title": "Cara cek biaya layanan tahunan apartemen di Inggris lewat Rightmove",
+      "tags": [
+        "biaya layanan apartemen",
+        "iklan Rightmove",
+        "beli apartemen di Inggris",
+        "biaya tahunan",
+        "service charge"
+      ],
+      "cues": [
+        "Selain harga beli, berapa biaya tahunan untuk apartemen ini?",
+        "Gunakan WebBrain untuk memeriksa rincian iklan apartemen di Rightmove.",
+        "Biaya layanan yang tercantum di sini sekitar 3.500 pound sterling.",
+        "Cek lagi kalimat di iklan aslinya. Angka itu perkiraan biaya untuk satu tahun."
+      ]
+    },
+    "741": {
+      "title": "Cara cek fakta berita cincin Neptunus lewat rilis asli NASA",
+      "tags": [
+        "cek fakta",
+        "cincin Neptunus",
+        "berita astronomi",
+        "rilis NASA",
+        "teleskop James Webb",
+        "sumber berita asli"
+      ],
+      "cues": [
+        "Kapan terakhir kali kita melihat cincin Neptunus sejelas ini?",
+        "Minta WebBrain menelusuri berita ini sampai ke sumber pertamanya.",
+        "Buka siaran pers asli NASA dan bandingkan tanggalnya dengan tanggal berita.",
+        "NASA menyebut lebih dari 30 tahun. Itu mendukung laporan yang menyebut puluhan tahun."
+      ]
+    },
+    "742": {
+      "title": "Booking.com bisa batal gratis? Cek batas waktu dan biaya pembatalan",
+      "tags": [
+        "pembatalan gratis",
+        "kebijakan hotel",
+        "biaya pembatalan",
+        "pesan hotel di Booking.com",
+        "batas waktu pembatalan",
+        "Six Senses London"
+      ],
+      "cues": [
+        "Bisakah kita membatalkan pesanan kamar hotel ini secara gratis?",
+        "WebBrain memeriksa penawaran. Tanggal dan tarifnya belum kita pilih.",
+        "Jam check-in hotel tidak menunjukkan batas waktu pembatalan pesanan.",
+        "Pilih kamar dan tarif, lalu cek biaya serta batas pembatalan untuk tanggal menginapmu."
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "disclosure": "Nesta demonstração, usamos uma voz gerada por IA e encurtamos alguns tempos de espera.",
+  "videos": {
+    "733": {
+      "title": "Como rastrear um pacote Python do PyPI até o commit no GitHub",
+      "tags": ["Pacotes Python", "origem do pacote", "PyPI", "Requests 2.34.2", "commit do GitHub", "PyPI Trusted Publishing"],
+      "cues": [
+        "Qual código entrou no Requests? Peça ao WebBrain um resumo do pacote.",
+        "Confira o domínio do PyPI e autorize o acesso uma vez.",
+        "Nos dados da versão, encontre o commit no GitHub.",
+        "Antes de instalar, compare o hash completo com os detalhes do arquivo no PyPI."
+      ]
+    },
+    "734": {
+      "title": "Como criar flashcards de fotossíntese com um artigo da Wikipédia",
+      "tags": ["Criar flashcards", "Wikipédia", "revisão de biologia", "fotossíntese", "recordação ativa", "cartões de estudo"],
+      "cues": [
+        "Lembra da fotossíntese? O WebBrain transforma o artigo da Wikipédia em cartões.",
+        "Cubra as respostas e leia só as perguntas.",
+        "Por que as plantas parecem verdes? Pare e tente responder.",
+        "A clorofila reflete a luz verde. Volte ao artigo para conferir a explicação."
+      ]
+    },
+    "735": {
+      "title": "Brown v. Board of Education – Como conferir uma citação na decisão",
+      "tags": ["Brown v. Board of Education", "Suprema Corte dos EUA", "resumo de decisão judicial", "segregação escolar", "pesquisa jurídica", "Justia"],
+      "cues": [
+        "O que levou a Suprema Corte a decidir o caso Brown assim?",
+        "Use o WebBrain para identificar as partes e a decisão.",
+        "Na página 495, procure o trecho sobre segregação nas escolas.",
+        "Antes de citar esse trecho, leia o parágrafo inteiro na decisão original."
+      ]
+    },
+    "736": {
+      "title": "Como achar as vendas líquidas da Apple no relatório 10-K de 2024",
+      "tags": ["Relatório anual da Apple", "vendas líquidas", "ano fiscal de 2024", "SEC EDGAR", "formulário 10-K", "análise de demonstrações financeiras"],
+      "cues": [
+        "Quanto a Apple faturou em vendas líquidas no ano fiscal de 2024?",
+        "Resuma o relatório anual com o WebBrain e confirme o ano.",
+        "A página 29 traz os valores em milhões de dólares.",
+        "Confira o total. São pouco mais de 391 bilhões de dólares."
+      ]
+    },
+    "737": {
+      "title": "Como consultar a fórmula e a massa molecular da cafeína no PubChem",
+      "tags": ["Como usar o PubChem", "fórmula da cafeína", "massa molecular", "CID 2519", "estudo de química", "C8H10N4O2"],
+      "cues": [
+        "Busque cafeína no PubChem e peça um resumo ao WebBrain.",
+        "Autorize uma única consulta e compare os números de registro.",
+        "Confira a fórmula na ficha original da cafeína.",
+        "Ao anotar a massa molecular, guarde a unidade e o link da ficha."
+      ]
+    },
+    "738": {
+      "title": "Como ler uma reivindicação de patente com blocos de montar",
+      "tags": ["Reivindicações de patente", "blocos de montar", "Google Patents", "desenho industrial", "desenhos de patente", "US3005282A"],
+      "cues": [
+        "Como esses blocos se encaixam? Abra a patente de 1961.",
+        "O WebBrain resume apenas parte da página.",
+        "Os pinos se encaixam entre tubo e parede. Confira a primeira reivindicação.",
+        "Leia a patente inteira. Um resumo parcial não define o alcance da proteção."
+      ]
+    },
+    "739": {
+      "title": "A faixa salarial da vaga na Vercel vale para Nova York também?",
+      "tags": ["Faixa salarial", "trabalho híbrido", "vagas na Vercel", "descrição de vaga", "transparência salarial", "São Francisco e Nova York"],
+      "cues": [
+        "Uma vaga em duas cidades. O salário é igual?",
+        "Peça ao WebBrain os requisitos dessa vaga híbrida.",
+        "A faixa salarial da Vercel vale para São Francisco.",
+        "Vai trabalhar em Nova York? Pergunte pela faixa local. O salário pode variar."
+      ]
+    },
+    "740": {
+      "title": "Como achar a taxa anual de condomínio em um anúncio da Rightmove",
+      "tags": ["Rightmove", "taxa de condomínio", "comprar apartamento na Inglaterra", "anúncio de imóvel", "despesas anuais", "service charge"],
+      "cues": [
+        "Além do preço do apartamento, quanto custa o condomínio por ano?",
+        "Confira o anúncio da Rightmove com o WebBrain.",
+        "A taxa fica em torno de 3.500 libras.",
+        "Veja como o anúncio descreve o valor. É uma estimativa para o ano inteiro."
+      ]
+    },
+    "741": {
+      "title": "Como checar uma notícia sobre os anéis de Netuno no site da NASA",
+      "tags": ["Checagem de fatos", "anéis de Netuno", "telescópio James Webb", "comunicado da NASA", "fonte primária", "The Guardian"],
+      "cues": [
+        "Há quanto tempo não víamos os anéis de Netuno tão nítidos?",
+        "Peça ao WebBrain para rastrear a origem da notícia.",
+        "Abra o comunicado da NASA e compare as datas.",
+        "Mais de 30 anos. Faz sentido o jornal ter falado em décadas."
+      ]
+    },
+    "742": {
+      "title": "Como saber se a tarifa no Booking.com inclui cancelamento grátis",
+      "tags": ["Cancelamento grátis", "Booking.com", "reserva de hotel", "prazo de cancelamento", "tarifa de hospedagem", "Six Senses London"],
+      "cues": [
+        "Dá para cancelar a reserva deste quarto sem pagar?",
+        "O WebBrain confere o anúncio. Ainda faltam as datas e a tarifa.",
+        "O horário de entrada não indica o prazo de cancelamento.",
+        "Escolha o quarto e a tarifa. Confira as taxas e os prazos para essas datas."
+      ]
+    }
+  }
+}

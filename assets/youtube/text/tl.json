@@ -1,0 +1,173 @@
+{
+  "disclosure": "Gawa ng AI ang boses sa demo na ito at pinaikli ang ilang eksenang may paghihintay.",
+  "videos": {
+    "733": {
+      "title": "Paano hanapin ang GitHub commit ng Python package na Requests sa PyPI",
+      "tags": [
+        "Python package",
+        "Requests 2.34.2",
+        "release sa PyPI",
+        "GitHub commit",
+        "pagsuri ng source code",
+        "commit hash"
+      ],
+      "cues": [
+        "Saang commit galing ang Requests? Ipasuri sa WebBrain ang package.",
+        "Suriin ang domain bago payagan ang isang beses na pag-access.",
+        "Sundan ang detalye ng release hanggang sa GitHub.",
+        "Bago mag-install, itugma ang buong commit hash sa detalye ng file sa PyPI."
+      ]
+    },
+    "734": {
+      "title": "Paano gumawa ng flashcards sa photosynthesis mula sa Wikipedia",
+      "tags": [
+        "paggawa ng flashcards",
+        "pag-aaral ng biology",
+        "photosynthesis",
+        "artikulo sa Wikipedia",
+        "active recall",
+        "pagsusulit sa sarili"
+      ],
+      "cues": [
+        "Naaalala mo ang photosynthesis? Gumawa ng flashcards mula sa Wikipedia.",
+        "Sa WebBrain, basahin muna ang mga tanong. Takpan ang mga sagot.",
+        "Bakit berde ang mga halaman? Mag-isip muna bago sumilip.",
+        "Berdeng liwanag ang ibinabalik ng chlorophyll. Balikan ang artikulo para sa buong paliwanag."
+      ]
+    },
+    "735": {
+      "title": "Brown v. Board of Education at ang batayan ng desisyon ng korte",
+      "tags": [
+        "pagbasa ng kaso",
+        "Brown v. Board of Education",
+        "Korte Suprema ng US",
+        "segregasyon sa paaralan",
+        "case digest",
+        "Justia"
+      ],
+      "cues": [
+        "Bakit ganoon ang hatol sa Brown laban sa Board of Education?",
+        "Alamin sa WebBrain kung sino ang magkalaban at ano ang desisyon.",
+        "Sa pahina 495, hanapin ang talata tungkol sa segregasyon sa paaralan.",
+        "Bago sumipi, basahin muna ang buong talata sa orihinal na desisyon ng korte."
+      ]
+    },
+    "736": {
+      "title": "Paano hanapin ang net sales ng Apple sa 10-K para sa 2024",
+      "tags": [
+        "net sales ng Apple",
+        "pagbasa ng 10-K",
+        "SEC EDGAR",
+        "taong piskal 2024",
+        "taunang ulat ng kumpanya"
+      ],
+      "cues": [
+        "Magkano ang net sales ng Apple noong taong piskal 2024?",
+        "Ipabuod sa WebBrain ang taunang ulat. Tiyakin ang taon.",
+        "Sa pahina 29, ang mga halaga ay nasa milyong dolyar.",
+        "Tingnan ang kabuuang net sales. Bahagya itong lumampas sa 391 bilyong dolyar."
+      ]
+    },
+    "737": {
+      "title": "Paano hanapin ang formula at molecular weight ng caffeine sa PubChem",
+      "tags": [
+        "paggamit ng PubChem",
+        "caffeine formula",
+        "molecular weight",
+        "pag-aaral ng kimika",
+        "CID 2519",
+        "pormulang molekular"
+      ],
+      "cues": [
+        "Hanapin ang caffeine sa PubChem. Ipabuod sa WebBrain ang datos.",
+        "Payagan ito nang minsan lang. Itugma ang numero sa rekord.",
+        "Ihambing ang pormula sa orihinal na tala ng caffeine.",
+        "Isama sa tala mo ang molecular weight, ang yunit nito at ang link sa pinagmulan."
+      ]
+    },
+    "738": {
+      "title": "Paano basahin ang patent claims ng laruang bloke mula 1961",
+      "tags": [
+        "pagbasa ng patent",
+        "Google Patents",
+        "laruang bloke",
+        "disenyo ng laruan",
+        "patent claims",
+        "US3005282A"
+      ],
+      "cues": [
+        "Paano nagkakapit ang mga bloke? Buksan ang patent noong 1961.",
+        "Bahagi lang ng pahina ang ibinuod ng WebBrain.",
+        "Sa unang claim, naiipit ang umbok sa tubo at dingding.",
+        "Basahin ang buong patent. Kulang ang buod para matukoy ang saklaw ng proteksiyon."
+      ]
+    },
+    "739": {
+      "title": "Sakop ba ng salary range sa job posting ng Vercel ang New York?",
+      "tags": [
+        "salary range",
+        "pagbasa ng job posting",
+        "suweldo sa San Francisco",
+        "trabaho sa New York",
+        "hybrid na trabaho",
+        "Vercel"
+      ],
+      "cues": [
+        "Iisang trabaho sa dalawang lungsod. Pareho kaya ang suweldo?",
+        "Ipalista sa WebBrain ang mga detalye ng hybrid na trabaho.",
+        "Para sa San Francisco ang nakasaad na suweldo sa Vercel.",
+        "Sa New York ka magtatrabaho? Itanong ang saklaw ng sahod doon. Baka iba."
+      ]
+    },
+    "740": {
+      "title": "Paano tingnan ang taunang service charge ng apartment sa Rightmove",
+      "tags": [
+        "service charge sa apartment",
+        "Rightmove UK",
+        "pagbili ng apartment",
+        "taunang bayarin",
+        "gastos sa pabahay"
+      ],
+      "cues": [
+        "Bukod sa presyo ng apartment, magkano ang babayaran mo taun-taon?",
+        "Ipasuri sa WebBrain ang anunsiyo ng apartment sa Rightmove.",
+        "Higit-kumulang 3,500 pounds ang singil para sa mga serbisyo.",
+        "Basahin ang eksaktong nakasulat sa anunsiyo. Tantiyang halaga iyan para sa isang taon."
+      ]
+    },
+    "741": {
+      "title": "Suriin ang balita sa mga singsing ng Neptune gamit ang ulat ng NASA",
+      "tags": [
+        "pagsuri ng balita",
+        "mga singsing ng Neptune",
+        "balita sa agham",
+        "pahayag ng NASA",
+        "James Webb",
+        "orihinal na sanggunian"
+      ],
+      "cues": [
+        "Kailan huling nakita nang ganito kalinaw ang mga singsing ng Neptune?",
+        "Ipatunton sa WebBrain ang orihinal na pinagmulan ng balita.",
+        "Buksan ang pahayag ng NASA at ikumpara ang mga petsa.",
+        "Mahigit 30 taon ang sabi ng NASA. Tama ang ulat na ilang dekada na."
+      ]
+    },
+    "742": {
+      "title": "May libreng cancellation ba sa Booking.com? Tingnan ang deadline at bayad",
+      "tags": [
+        "pagkansela ng hotel",
+        "libreng cancellation",
+        "Booking.com",
+        "bayad sa pagkansela",
+        "deadline ng cancellation",
+        "Six Senses London"
+      ],
+      "cues": [
+        "Puwede bang kanselahin nang libre ang reserbasyon sa kuwartong ito?",
+        "Sinuri ng WebBrain ang alok. Wala pang napiling petsa at presyo.",
+        "Magkaiba ang oras ng pagdating at ang deadline sa pagkansela.",
+        "Pumili ng kuwarto at presyo. Suriin ang singil at deadline para sa mga petsang iyon."
+      ]
+    }
+  }
+}

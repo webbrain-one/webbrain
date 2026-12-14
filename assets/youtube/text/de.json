@@ -1,0 +1,105 @@
+{
+  "disclosure": "Für diese Demo haben wir eine KI-Stimme verwendet und einige Wartezeiten gekürzt.",
+  "videos": {
+    "733": {
+      "title": "So findest du den GitHub-Commit eines Python-Pakets auf PyPI",
+      "tags": ["Python-Pakete", "Herkunft von Python-Paketen", "PyPI", "Requests 2.34.2", "GitHub-Commit", "PyPI Trusted Publishing"],
+      "cues": [
+        "Welcher Code steckt in Requests? Lass WebBrain das Paket zusammenfassen.",
+        "Prüfe die PyPI-Domain, bevor du einmalig Zugriff erlaubst.",
+        "Folge den Versionsangaben bis zum Commit auf GitHub.",
+        "Prüfe vor der Installation den ganzen Commit-Hash in den Dateidetails auf PyPI."
+      ]
+    },
+    "734": {
+      "title": "Lernkarten aus Wikipedia erstellen und Fotosynthese wiederholen",
+      "tags": ["Lernkarten erstellen", "Wikipedia", "Fotosynthese", "Biologie lernen", "Active Recall", "Karteikarten"],
+      "cues": [
+        "Wie geht Fotosynthese? WebBrain macht aus dem Wikipedia-Artikel Lernkarten.",
+        "Deck die Antworten ab und lies nur die Fragen.",
+        "Warum wirken Pflanzen grün? Überleg kurz, bevor du nachsiehst.",
+        "Chlorophyll reflektiert grünes Licht. Lies die Erklärung im Artikel nach."
+      ]
+    },
+    "735": {
+      "title": "Brown v. Board of Education – Ein Zitat im Originalurteil prüfen",
+      "tags": ["Brown v. Board of Education", "US Supreme Court", "Urteilsanalyse", "Rassentrennung an Schulen", "juristische Recherche", "Justia"],
+      "cues": [
+        "Warum hat das Gericht im Fall Brown so entschieden?",
+        "Mit WebBrain findest du die Prozessparteien und die Entscheidung.",
+        "Auf Seite 495 steht die Passage zur Rassentrennung an Schulen.",
+        "Lies den ganzen Absatz im Originalurteil, bevor du die Stelle zitierst."
+      ]
+    },
+    "736": {
+      "title": "So findest du Apples Nettoumsatz im 10-K-Bericht für 2024",
+      "tags": ["Apple Geschäftsbericht", "Nettoumsatz", "Geschäftsjahr 2024", "SEC EDGAR", "Formular 10-K", "Finanzberichte lesen"],
+      "cues": [
+        "Wie hoch war Apples Nettoumsatz im Geschäftsjahr 2024?",
+        "Lass WebBrain den Geschäftsbericht zusammenfassen und prüfe das Jahr.",
+        "Auf Seite 29 stehen die Beträge in Millionen Dollar.",
+        "Schau dir die Summe an. Das sind etwas mehr als 391 Milliarden Dollar."
+      ]
+    },
+    "737": {
+      "title": "Koffein auf PubChem – Summenformel und Molekulargewicht finden",
+      "tags": ["PubChem-Anleitung", "Summenformel von Koffein", "Molekulargewicht", "CID 2519", "Chemie lernen", "C8H10N4O2"],
+      "cues": [
+        "Suche auf PubChem nach Koffein. Lass WebBrain den Eintrag zusammenfassen.",
+        "Erlaube diese Abfrage einmalig und vergleiche die Kennnummern.",
+        "Prüfe die Summenformel direkt im Originaleintrag für Koffein.",
+        "Notiere zum Molekulargewicht auch die Einheit und den Link zur Quelle."
+      ]
+    },
+    "738": {
+      "title": "Patentansprüche lesen am Beispiel des Klemmbausteins von 1961",
+      "tags": ["Patentansprüche lesen", "Klemmbausteine", "Google Patents", "Produktdesign", "Patentzeichnungen", "US3005282A"],
+      "cues": [
+        "Wie halten die Bausteine zusammen? Öffne das Patent von 1961.",
+        "WebBrain fasst hier nur einen Teil der Seite zusammen.",
+        "Die Noppen klemmen zwischen Rohr und Innenwand. Prüfe Patentanspruch eins.",
+        "Lies das ganze Patent. Der Auszug allein klärt den Schutzumfang nicht."
+      ]
+    },
+    "739": {
+      "title": "Vercel-Stellenanzeige – Gilt die Gehaltsspanne auch für New York?",
+      "tags": ["Gehaltsspanne", "hybrides Arbeiten", "Vercel Jobs", "Stellenanzeige", "Gehaltstransparenz", "San Francisco und New York"],
+      "cues": [
+        "Ein Job in zwei Städten. Ist das Gehalt gleich?",
+        "Lass WebBrain die Anforderungen für diese hybride Stelle heraussuchen.",
+        "Die Gehaltsspanne bei Vercel bezieht sich auf San Francisco.",
+        "Du bewirbst dich in New York? Frag dort nach. Die Gehaltsspanne kann abweichen."
+      ]
+    },
+    "740": {
+      "title": "So findest du die jährlichen Nebenkosten auf Rightmove",
+      "tags": ["Rightmove", "Service Charge", "Wohnungskauf in England", "Immobilienanzeige", "jährliche Nebenkosten"],
+      "cues": [
+        "Den Kaufpreis kennst du. Wie hoch sind die jährlichen Nebenkosten?",
+        "Sieh dir das Wohnungsinserat auf Rightmove mit WebBrain an.",
+        "Die angegebene Servicegebühr liegt bei etwa 3.500 Pfund.",
+        "Lies im Inserat nach. Der Betrag ist ein Schätzwert für das ganze Jahr."
+      ]
+    },
+    "741": {
+      "title": "Faktencheck zu Neptuns Ringen – Was sagt die NASA dazu?",
+      "tags": ["Quellen prüfen", "Neptunringe", "James-Webb-Weltraumteleskop", "NASA-Pressemitteilung", "Faktencheck", "The Guardian"],
+      "cues": [
+        "Wann haben wir Neptuns Ringe zuletzt so deutlich gesehen?",
+        "Lass WebBrain die Quelle des Zeitungsartikels finden.",
+        "Öffne die Originalmeldung der NASA und vergleiche die Daten.",
+        "Über 30 Jahre ist das her. Die Zeitung spricht also zu Recht von Jahrzehnten."
+      ]
+    },
+    "742": {
+      "title": "Booking.com – So prüfst du, ob du kostenlos stornieren kannst",
+      "tags": ["Kostenlose Stornierung", "Booking.com", "Hotelbuchung", "Stornofrist", "Stornogebühren", "Six Senses London"],
+      "cues": [
+        "Kannst du dieses Hotelzimmer wirklich kostenlos stornieren?",
+        "WebBrain prüft das Angebot. Reisedaten und Tarif fehlen noch.",
+        "Die Anreisezeiten verraten dir nichts über die Stornofrist.",
+        "Wähle Zimmer und Tarif. Prüfe Gebühren und Fristen für deinen Reisezeitraum."
+      ]
+    }
+  }
+}
