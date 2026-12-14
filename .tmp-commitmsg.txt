@@ -1,0 +1,11 @@
+fix(web): #748 review — wrap the Desktop header on narrow screens
+
+Codex P2: the new top language picker made the Desktop header overflow
+horizontally on mobile (at 375px the wordmark + a 150px picker + gap + the
+extension link exceed the 339px nav). Added a max-width: 520px media query that
+lets .desktop-nav wrap (row-gap), lets the actions group flex onto its own line
+justified to the end, and shrinks the picker (min-width 116px, shorter height,
+12px label). Regenerated all 22 localized Desktop pages.
+
+Test: the Desktop-page test now also asserts the header wraps at 520px.
+node test/run.js: 2611 passed, 1 failed (pre-existing wbLocale on main).
