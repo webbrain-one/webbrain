@@ -239,19 +239,13 @@ test/           Suite de tests Node, benchmarks de scénarios LLM, corpus de sé
 La quasi-totalité du code de l'agent est partagée entre les deux builds. Voir
 [architecture](../fr/architecture.md) pour les points de divergence.
 
-## Problèmes connus
+## Parité des navigateurs
 
-**Firefox est nettement plus faible que Chrome.** Firefox n'a pas d'équivalent au
-Chrome DevTools Protocol via `chrome.debugger` : le build Firefox n'a donc pas de
-traversée du shadow DOM, pas de véritables événements de souris approuvés
-(certains gestionnaires React/Vue ne se déclenchent pas), pas de traversée de
-shadow root fermé, pas de budget de réessai `resolveSelector`, pas de réessai
-conscient de la navigation SPA, et pas de captures d'écran CDP (repli sur
-`tabs.captureVisibleTab`, onglets actifs uniquement). Les adaptateurs de sites,
-la détection par vision, la détection de boucle, la boucle de capture
-automatique et l'ensemble prompt/outils Compact *sont* reflétés sur Firefox.
-Certaines applications monopages peuvent aussi ne pas déclencher la réinjection
-du content-script après une navigation côté client.
+Le build Firefox est à parité avec Chrome pour l'agent lui-même ; les
+différences portent sur la couche de transport du navigateur (pas de CDP). La
+saisie approuvée (trusted) est disponible via le
+[compagnon BiDi Firefox](../../firefox-companion/README.md) facultatif.
+Comparaison complète et à jour : **[parité Firefox](../firefox-parity.md)**.
 
 ## Contribuer
 
