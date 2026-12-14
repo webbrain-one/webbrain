@@ -1,6 +1,6 @@
 # WebBrain store assets
 
-Open [WebBrain.html](WebBrain.html) from a local checkout. It works offline with the neighboring files. Choose the dashboard language once and switch between Screenshots and Descriptions. Click a preview to enlarge it. Use the arrow keys to browse and Escape to close. Unzip the language bundle before uploading the numbered PNGs.
+Open [WebBrain.html](WebBrain.html) from a local checkout. It works offline with the neighboring files. Choose the dashboard language once and switch between Screenshots and Descriptions. Click a preview to enlarge it. Use the arrow keys to browse and Escape to close. Open a PNG in its own tab to save it individually. Unzip the language bundle before uploading the numbered PNGs.
 
 The five images follow the public Chrome Web Store gallery order on 2026-12-14, excluding the video. They cover flight search, page questions, model selection, workflows and SafeSocial. These are localized adaptations. The workflow illustration retains the original embedded search page, and the SafeSocial card retains the blurred feed. The base English artwork and extension onboarding images remain separate.
 

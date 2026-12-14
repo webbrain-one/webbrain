@@ -45,14 +45,14 @@ dialog img{display:block;max-width:100%;max-height:76vh;margin:auto auto 12px;bo
 <nav><div class="group"><select aria-label="Language" id="lang"></select>
 <button id="prev" aria-label="Previous language">←</button><button id="next" aria-label="Next language">→</button></div>
 <div class="actions" id="copyActions"><a href="WebBrain-23-descriptions.zip" download>All 23 texts</a><button id="copy" class="primary">Copy description</button></div>
-<a id="bundle" class="primary" download>Download all 5 PNGs ↓</a></nav>
+<a id="bundle" class="primary" download>Download 5 PNGs (.zip) ↓</a></nav>
 <section id="text"><textarea readonly aria-label="Long description" id="body"></textarea>
 <footer><span id="count"></span><strong id="msg" role="status"></strong></footer></section>
 <section id="gallery"><p class="meta" id="meta"></p><div id="grid"></div></section>
 </main>
 <dialog id="preview"><img id="full" alt=""><div class="group"><b id="caption"></b><div class="group">
 <button id="back" aria-label="Previous screenshot">←</button><button id="forward" aria-label="Next screenshot">→</button>
-<a id="save" class="primary" download>Download PNG</a><button id="close">Close</button></div></div></dialog>
+<a id="save" class="primary" target="_blank" rel="noopener">Open PNG ↗</a><button id="close">Close</button></div></div></dialog>
 <script src="descriptions.js"></script>
 <script>
 const el=id=>document.getElementById(id),menu=el('lang'),area=el('body'),preview=el('preview');
@@ -85,25 +85,23 @@ function show(){
   el('meta').textContent=name+' · 5 PNGs · 1280 × 800 · Select an image to enlarge it';
   el('bundle').href='screenshots/'+locale+'.zip';
   el('bundle').download='WebBrain-'+locale+'.zip';
-  images=files.map((file,i)=>({url:'screenshots/'+locale+'/'+file,file:locale+'-'+file,title:(i+1)+'. '+titles[i]}));
-  el('grid').replaceChildren(...images.map(({url,file,title},i)=>{
+  images=files.map((file,i)=>({url:'screenshots/'+locale+'/'+file,title:(i+1)+'. '+titles[i]}));
+  el('grid').replaceChildren(...images.map(({url,title},i)=>{
     const figure=document.createElement('figure');
-    figure.innerHTML='<button><img></button><figcaption><span></span><a>PNG ↓</a></figcaption>';
+    figure.innerHTML='<button><img></button><figcaption><span></span><a target="_blank" rel="noopener">PNG ↗</a></figcaption>';
     const [button,img,span,a]=figure.querySelectorAll('button,img,span,a');
     img.src=a.href=url;
     img.alt=name+' · '+title;
     span.textContent=title;
-    a.download=file;
-    a.setAttribute('aria-label','Download '+title);
+    a.setAttribute('aria-label','Open '+title);
     button.onclick=()=>openImage(i);
     return figure;
   }));
 }
 function openImage(i){
   slide=(i+images.length)%images.length;
-  const {url,file,title}=images[slide];
+  const {url,title}=images[slide];
   el('full').src=el('save').href=url;
-  el('save').download=file;
   el('full').alt=el('caption').textContent=rows[menu.selectedIndex][1]+' · '+title;
   if(!preview.open)preview.showModal();
 }

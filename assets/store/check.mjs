@@ -39,6 +39,21 @@ try{
     await page.click('#screenshots');
     await page.waitForSelector('#bundle');
   }
+  const [tab]=await Promise.all([
+    page.context().waitForEvent('page'),
+    page.locator('figure a').first().click()
+  ]);
+  await tab.waitForLoadState();
+  assert.ok(tab.url().endsWith('/01-flights.png'));
+  await tab.close();
+  for(const button of ['#bundle','#copyActions a']){
+    if(button==='#copyActions a')await page.click('#descriptions');
+    const [download]=await Promise.all([page.waitForEvent('download'),page.click(button)]);
+    const href=await page.getAttribute(button,'href');
+    assert.ok(readFileSync(await download.path()).equals(readFileSync(root+href)));
+  }
+  await page.click('#screenshots');
+  await page.waitForSelector('#bundle');
   for(const width of [390,1180]){
     await page.setViewportSize({width,height:900});
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
