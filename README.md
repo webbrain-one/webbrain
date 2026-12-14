@@ -16,11 +16,11 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="README.hi.md">हिन्दी</a> ·
-  <a href="README.zh-CN.md">中文</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.tr.md">Türkçe</a> ·
+  <a href="docs/translations/README.hi.md">हिन्दी</a> ·
+  <a href="docs/translations/README.zh-CN.md">中文</a> ·
+  <a href="docs/translations/README.fr.md">Français</a> ·
+  <a href="docs/translations/README.ja.md">日本語</a> ·
+  <a href="docs/translations/README.tr.md">Türkçe</a> ·
   <a href="docs/">Docs</a> ·
   <a href="https://webbrain.one">Website</a> ·
   <a href="https://discord.gg/cgC325ssfw">Discord</a> ·
@@ -293,7 +293,7 @@ content-script re-injection after client-side navigation.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). To add a tool, follow the checklist in
+See [CONTRIBUTING.md](docs/CONTRIBUTING.md). To add a tool, follow the checklist in
 [adding a tool](docs/adding-a-tool.md). To add a provider, subclass
 `BaseLLMProvider`, implement `chat()` (and optionally `chatStream()`), and
 register it in `providers/manager.js` — mirroring both changes to
@@ -302,6 +302,9 @@ register it in `providers/manager.js` — mirroring both changes to
 [providers and models](docs/providers-and-models.md#adding-a-provider).
 
 Recent changes are in [CHANGELOG.md](CHANGELOG.md).
+
+[Open tasks](docs/TODOs.md) · [Code of conduct](docs/CODE_OF_CONDUCT.md) ·
+[Governance](docs/GOVERNANCE.md) · [Report a vulnerability](docs/SECURITY.md)
 
 ## MCP server
 

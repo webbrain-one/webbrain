@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo-mark.png" alt="WebBrain 标志" width="92">
+  <img src="../../assets/logo-mark.png" alt="WebBrain 标志" width="92">
 </p>
 
 <h1 align="center">WebBrain</h1>
@@ -15,18 +15,18 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> ·
+  <a href="../../README.md">English</a> ·
   <a href="README.hi.md">हिन्दी</a> ·
   <a href="README.zh-CN.md">中文</a> ·
   <a href="README.fr.md">Français</a> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.tr.md">Türkçe</a> ·
-  <a href="docs/zh-CN/">文档</a> ·
+  <a href="../zh-CN/">文档</a> ·
   <a href="https://webbrain.one">官网</a> ·
-  <a href="LICENSE">GPL-3.0-or-later</a>
+  <a href="../../LICENSE">GPL-3.0-or-later</a>
 </p>
 
-![WebBrain 阅读页面、填写表单并下载文件](assets/webbrain-demo.gif)
+![WebBrain 阅读页面、填写表单并下载文件](../../assets/webbrain-demo.gif)
 
 WebBrain 是一个浏览器扩展，在标签页旁的侧边栏中放入一个 AI 智能体。你可以就当前页面
 向它提问，也可以交给它一项任务，让它自己点击、输入、导航完成。它运行在你选择的模型
@@ -78,7 +78,7 @@ git clone https://github.com/webbrain-one/webbrain.git
 [下载 Windows、macOS 或 Linux 版本](https://github.com/webbrain-one/webbrain/releases/tag/systray-v0.4.0)，
 然后在“设置 → 模型 → LLM”中选择 **WebBrain Companion**。默认本地地址为
 `http://127.0.0.1:8327/v1`；同一台电脑上的扩展不需要 API 密钥。点击
-**Load Models** 选择模型，再测试连接。详情参阅[配置指南](docs/providers-and-models.md#webbrain-companion)。
+**Load Models** 选择模型，再测试连接。详情参阅[配置指南](../providers-and-models.md#webbrain-companion)。
 
 **WebBrain Compass 1.0** 是默认选项，无需 API 密钥或本地配置。
 
@@ -96,18 +96,18 @@ LM Studio（`:1234/v1`）、Jan（`:1337/v1`）、LocalAI（`:8080/v1`）和 GPT
 请根据所选层级的系统提示、工具 schema、页面与对话历史以及所需输出，设置实际加载的上下文窗口。
 **16k 是配置回退值，并非保证足够的最低容量；Compact 也不保证能放入 8k。**
 Mid 和 Full 在历史积累之前就可能超过 16k；压缩历史无法缩小固定提示或工具 schema。
-字符估算不等于模型的精确 tokenizer 计数；请参阅[上下文指南](docs/providers-and-models.md#local-providers)。
+字符估算不等于模型的精确 tokenizer 计数；请参阅[上下文指南](../providers-and-models.md#local-providers)。
 WebBrain 会为 llama.cpp、Ollama 和 LM Studio 自动检测真实窗口，
 并在对话接近上限时自动压缩。此外还有预览版的
 `ollama launch webbrain --model <model>` 交接。详见
-[提供商与模型](docs/zh-CN/providers-and-models.md#本地提供商)。
+[提供商与模型](../zh-CN/providers-and-models.md#本地提供商)。
 
 **云端 API** —— OpenAI、Anthropic Claude、Google Gemini、Azure OpenAI、AWS Bedrock、
 Mistral、DeepSeek、xAI Grok、MiniMax、Kimi、通义千问、z.ai GLM、Groq、Together、
 Cloudflare、Nvidia NIM、Hugging Face、Fireworks、OpenRouter 等。设置中内置
 **Chromium 上有 106 张提供商卡片**（Firefox 上有 105 张），其中包括无需端点的
 本地 WebGPU 选项 —— 参见
-[完整目录](docs/zh-CN/providers-and-models.md#扩展提供商目录)。
+[完整目录](../zh-CN/providers-and-models.md#扩展提供商目录)。
 
 ## 功能特性
 
@@ -136,7 +136,7 @@ WebBrain 将**层级**与**模式**分开。层级（`compact`、`mid`、`full`�
 frames 和 shadow DOM。模式（`ask`、`act`、`dev`）控制用户允许的任务类型。
 
 完整的「工具 × 层级」矩阵、WebMCP 说明和 Dev 模式诊断见
-[智能体工具](docs/zh-CN/agent-tools.md)。
+[智能体工具](../zh-CN/agent-tools.md)。
 
 ## 斜杠命令
 
@@ -160,7 +160,7 @@ frames 和 shadow DOM。模式（`ask`、`act`、`dev`）控制用户允许的�
 并抑制同一稳定事件键的重复提示音。
 
 完整参考（包括 `/dangerously-skip-permissions` 和运行捕获后缀）见
-[斜杠命令](docs/zh-CN/slash-commands.md)。
+[斜杠命令](../zh-CN/slash-commands.md)。
 
 ## 键盘快捷键
 
@@ -179,20 +179,20 @@ Chrome 侧边面板快捷键在 WebBrain 侧边面板获得焦点时生效。
 
 | | |
 |---|---|
-| [架构](docs/zh-CN/architecture.md) | 系统概览、轮次流程、子系统 |
-| [智能体工具](docs/zh-CN/agent-tools.md) | 层级、模式与完整工具矩阵 |
-| [斜杠命令](docs/zh-CN/slash-commands.md) | 所有命令与参数 |
-| [提供商与模型](docs/zh-CN/providers-and-models.md) | Chromium 106 张、Firefox 105 张提供商卡片，本地配置、层级 |
-| [技能](docs/zh-CN/skills.md) | 内置技能、导入、技能工具 |
-| [安全模型](docs/zh-CN/security-model.md) | 权限、凭证、信任边界 |
-| [提示注入防御](docs/zh-CN/prompt-injection-defense.md) | 防御层级与已知缺口 |
-| [隐私与数据流](docs/zh-CN/privacy-and-data-flow.md) | 什么会离开浏览器，什么不会 |
-| [可访问性树与引用](docs/zh-CN/accessibility-tree-and-refs.md) | 页面如何被读取和定位 |
-| [站点适配器](docs/zh-CN/site-adapters.md) | 按站点的引导 |
-| [导出与工作流格式](docs/export-and-workflow-formats.md) | `webbrain-config/1`、`webbrain-workflow/1`（英文） |
-| [添加工具](docs/zh-CN/adding-a-tool.md) · [本地化](docs/zh-CN/localization.md) · [测试场景](docs/zh-CN/test-scenarios.md) | 贡献者指南 |
+| [架构](../zh-CN/architecture.md) | 系统概览、轮次流程、子系统 |
+| [智能体工具](../zh-CN/agent-tools.md) | 层级、模式与完整工具矩阵 |
+| [斜杠命令](../zh-CN/slash-commands.md) | 所有命令与参数 |
+| [提供商与模型](../zh-CN/providers-and-models.md) | Chromium 106 张、Firefox 105 张提供商卡片，本地配置、层级 |
+| [技能](../zh-CN/skills.md) | 内置技能、导入、技能工具 |
+| [安全模型](../zh-CN/security-model.md) | 权限、凭证、信任边界 |
+| [提示注入防御](../zh-CN/prompt-injection-defense.md) | 防御层级与已知缺口 |
+| [隐私与数据流](../zh-CN/privacy-and-data-flow.md) | 什么会离开浏览器，什么不会 |
+| [可访问性树与引用](../zh-CN/accessibility-tree-and-refs.md) | 页面如何被读取和定位 |
+| [站点适配器](../zh-CN/site-adapters.md) | 按站点的引导 |
+| [导出与工作流格式](../export-and-workflow-formats.md) | `webbrain-config/1`、`webbrain-workflow/1`（英文） |
+| [添加工具](../zh-CN/adding-a-tool.md) · [本地化](../zh-CN/localization.md) · [测试场景](../zh-CN/test-scenarios.md) | 贡献者指南 |
 
-也提供 [English](docs/) 和 [Français](docs/fr/) 版本。
+也提供 [English](../) 和 [Français](../fr/) 版本。
 
 ## 仓库结构
 
@@ -206,7 +206,7 @@ test/           Node 测试套件、LLM 场景基准、安全语料
 ```
 
 两个构建之间几乎所有智能体代码都是共享的。差异之处见
-[架构](docs/zh-CN/architecture.md)。
+[架构](../zh-CN/architecture.md)。
 
 ## 已知问题
 
@@ -220,14 +220,14 @@ DevTools Protocol 等价物，因此 Firefox 构建没有 shadow-DOM 穿透、�
 
 ## 贡献
 
-请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。添加工具请遵循
-[添加工具](docs/zh-CN/adding-a-tool.md) 中的检查清单。添加提供商请继承
+请参阅 [CONTRIBUTING.md](../CONTRIBUTING.md)。添加工具请遵循
+[添加工具](../zh-CN/adding-a-tool.md) 中的检查清单。添加提供商请继承
 `BaseLLMProvider`，实现 `chat()`（可选实现 `chatStream()`），并在
 `providers/manager.js` 中注册 —— 两处改动都需要同时镜像到 `src/chrome/` 和
 `src/firefox/`。所有提供商都归一化为 `{ content, toolCalls, usage }`；详见
-[提供商与模型](docs/zh-CN/providers-and-models.md#添加一个提供商)。
+[提供商与模型](../zh-CN/providers-and-models.md#添加一个提供商)。
 
-近期变更见 [CHANGELOG.md](CHANGELOG.md)。
+近期变更见 [CHANGELOG.md](../../CHANGELOG.md)。
 
 ## LM Studio 插件
 
@@ -240,7 +240,7 @@ LM Studio 聊天中使用网页抓取工具、又不想运行完整浏览器扩�
 lms clone webbrain/web-tools
 ```
 
-源代码：[`lmstudio-plugin/`](lmstudio-plugin/)。
+源代码：[`lmstudio-plugin/`](../../lmstudio-plugin/)。
 
 
 ## 贡献者
@@ -263,7 +263,7 @@ lms clone webbrain/web-tools
 
 ## 许可证
 
-WebBrain 33.0.0 及更高版本采用 [GPL-3.0-or-later](LICENSE) 许可证，因为发布的
+WebBrain 33.0.0 及更高版本采用 [GPL-3.0-or-later](../../LICENSE) 许可证，因为发布的
 浏览器扩展捆绑并集成了采用 GPL 许可证的 Xapian/libzim WebAssembly 运行时。
 
 由 [Emre Sokullu](https://emresokullu.com) 和[开源贡献者](https://github.com/webbrain-one/webbrain/graphs/contributors)用 ❤️ 构建。

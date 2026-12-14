@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo-mark.png" alt="WebBrain लोगो" width="92">
+  <img src="../../assets/logo-mark.png" alt="WebBrain लोगो" width="92">
 </p>
 
 <h1 align="center">WebBrain</h1>
@@ -15,19 +15,19 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> ·
+  <a href="../../README.md">English</a> ·
   <a href="README.hi.md">हिन्दी</a> ·
   <a href="README.zh-CN.md">中文</a> ·
   <a href="README.fr.md">Français</a> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.tr.md">Türkçe</a> ·
-  <a href="docs/">दस्तावेज़</a> ·
+  <a href="../">दस्तावेज़</a> ·
   <a href="https://webbrain.one">वेबसाइट</a> ·
   <a href="https://discord.gg/cgC325ssfw">Discord</a> ·
-  <a href="LICENSE">GPL-3.0-or-later</a>
+  <a href="../../LICENSE">GPL-3.0-or-later</a>
 </p>
 
-![पेज पढ़ते हुए, फ़ॉर्म भरते हुए और फ़ाइल लाते हुए WebBrain](assets/webbrain-demo.gif)
+![पेज पढ़ते हुए, फ़ॉर्म भरते हुए और फ़ाइल लाते हुए WebBrain](../../assets/webbrain-demo.gif)
 
 WebBrain एक वेब ब्राउज़र एक्सटेंशन है जो आपकी टैब्स के बगल में एक साइड पैनल में AI एजेंट रखता है।
 जिस पेज पर आप हैं उसके बारे में उससे पूछें, या उसे कोई सौंपें और वह क्लिक, टाइप और नेविगेट करते हुए उसे पूरा करे।
@@ -102,20 +102,20 @@ Windows, macOS या Linux के लिए डाउनलोड करें]
 फिर **WebBrain Companion** प्रोवाइडर कार्ड चुनें, **Load Models** पर क्लिक करें,
 एक मॉडल चुनें, और कनेक्शन जाँचें। लोकल एंडपॉइंट डिफ़ॉल्ट रूप से
 `http://127.0.0.1:8327/v1` है और इस कंप्यूटर पर API key नहीं माँगता। देखें
-[Companion सेटअप](docs/providers-and-models.md#webbrain-companion)।
+[Companion सेटअप](../providers-and-models.md#webbrain-companion)।
 अन्य OpenAI-compatible गेटवेज़ के लिए एक सामान्य **Local OpenAI-compatible Proxy**
 कार्ड उपलब्ध रहता है।
 **Unsloth Studio (Local)** उसी OpenAI-compatible पथ का उपयोग करता है, बस Studio
 पोर्ट और उपयोगकर्ता द्वारा कॉन्फ़िगर किया गया `sk-unsloth-` API key; देखें
-[Unsloth Studio सेटअप](docs/providers-and-models.md#unsloth-studio)।
+[Unsloth Studio सेटअप](../providers-and-models.md#unsloth-studio)।
 **Osaurus (Local)** मैक के Osaurus सर्वर से मॉडल खोज, स्ट्रीमिंग और टूल कॉल्स के साथ
-कनेक्ट होता है; देखें [Osaurus सेटअप](docs/providers-and-models.md#osaurus)।
+कनेक्ट होता है; देखें [Osaurus सेटअप](../providers-and-models.md#osaurus)।
 चुनी गई टियर के सिस्टम प्रॉम्प्ट और टूल स्कीमा, पेज/हिस्ट्री और माँगे गए आउटपुट के
 लिए लोड किए गए कॉन्टेक्स्ट विंडो का आकार तय करें। **16k एक कॉन्फ़िगरेशन फ़ॉलबैक है,
 गारंटीड न्यूनतम नहीं; Compact के 8k में फ़िट होने की गारंटी नहीं है।**
 Mid और Full हिस्ट्री जमा होने से पहले भी 16k पार कर सकते हैं, और compaction
 स्थिर निर्देशों या स्कीमा को छोटा नहीं कर सकती। आकार का अनुमान मॉडल का सटीक
-टोकनाइज़र नहीं है; देखें [कॉन्टेक्स्ट मार्गदर्शन](docs/providers-and-models.md#local-providers)।
+टोकनाइज़र नहीं है; देखें [कॉन्टेक्स्ट मार्गदर्शन](../providers-and-models.md#local-providers)।
 WebBrain llama.cpp, Ollama और LM
 Studio के लिए वास्तविक विंडो अपने आप पहचानता है, और बातचीत भरने पर उसे अपने आप
 संपीडित (compact) करता है। Ollama, llama.cpp, LM Studio और LocalAI के लिए,
@@ -124,7 +124,7 @@ Auto, Force on और Off ओवरराइड्स उपलब्ध है�
 तो हर उपयोगकर्ता टर्न पर लोडेड-मॉडल की क्षमता दोबारा जाँची जाती है, जिससे सर्वर-साइड
 हॉट स्वैप असर दिखाए। एक प्रीव्यू `ollama launch webbrain --model <model>`
 हैंडऑफ़ भी है। विवरण:
-[प्रोवाइडर्स और मॉडल्स](docs/providers-and-models.md#local-providers)।
+[प्रोवाइडर्स और मॉडल्स](../providers-and-models.md#local-providers)।
 
 **क्लाउड APIs** — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS
 Bedrock, Mistral, DeepSeek, xAI Grok, MiniMax, Kimi, Qwen, z.ai GLM, Groq,
@@ -132,7 +132,7 @@ Together, Cloudflare, Nvidia NIM, Hugging Face, Fireworks, OpenRouter और भ
 Settings → Models → LLM में **Chromium पर 119 बिल्ट-इन प्रोवाइडर कार्ड्स** (Firefox पर 118)
 शामिल हैं, जिनमें एंडपॉइंट-मुक्त लोकल WebGPU विकल्प भी है — परीक्षित LFM2.5 2.6B
 प्रीसेट और एक प्रायोगिक कस्टम Hugging Face ONNX रिपॉज़िटरी विकल्प के साथ —
-देखें [पूरी कैटलॉग](docs/providers-and-models.md#extended-provider-catalog)।
+देखें [पूरी कैटलॉग](../providers-and-models.md#extended-provider-catalog)।
 
 लोकल या bring-your-own प्रोवाइडर के लिए, प्रति-प्रोवाइडर **Share queries for
 research** स्विच डिफ़ॉल्ट रूप से बंद ही रहता है। सक्षम करने पर, यह उस प्रोवाइडर के
@@ -153,7 +153,7 @@ research** स्विच डिफ़ॉल्ट रूप से बंद �
 - **Vision मोड** (उर्फ़ "Tesla" मोड) — सिर्फ़ दृष्टि, कैमरों पर चलती Tesla की तरह: इमेज
   लेने वाले मॉडल के साथ, Act पेज को स्क्रीनशॉट्स के रूप में देखता है और निर्देशांकों पर
   क्लिक, टाइप और स्क्रॉल करता है; हर कार्रवाई के बाद केवल स्क्रीन का बदला हुआ हिस्सा
-  भेजा जाता है, और retina डिस्प्ले व ब्राउज़र ज़ूम संभाले जाते हैं ([विवरण](docs/vision-mode.md))
+  भेजा जाता है, और retina डिस्प्ले व ब्राउज़र ज़ूम संभाले जाते हैं ([विवरण](../vision-mode.md))
 - **Act से पहले योजना** — Act और Dev एक संरचित योजना बना सकते हैं, उसे मंज़ूरी के लिए
   दिखा सकते हैं, और किसी टूल के चलने से पहले मंज़ूर की गई योजना scratchpad पर पिन कर सकते हैं
 - **मल्टी-स्टेप एजेंट** — स्वचालित टूल-यूज़ लूप, 195 चरणों तक कॉन्फ़िगर करने योग्य
@@ -168,7 +168,7 @@ research** स्विच डिफ़ॉल्ट रूप से बंद �
 - **प्रति-टैब बातचीत** — हर टैब अपना इतिहास रखता है; बताई गई प्राथमिकताओं के लिए
   वैकल्पिक लोकल यूज़र मेमोरी
 - **वैकल्पिक क्रॉस-डिवाइस रिकॉल** — लोकल मेमोरी डिफ़ॉल्ट रहते हुए OAuth से MemCode
-  जोड़कर रीड-ओनली लुकअप पाएँ ([सेटअप और प्राइवेसी](docs/memcode-recall.md))
+  जोड़कर रीड-ओनली लुकअप पाएँ ([सेटअप और प्राइवेसी](../memcode-recall.md))
 - **पढ़ने-को-प्राथमिकता देने वाला साइड पैनल** — स्ट्रीमिंग Ask रिप्लाइज़, तैरते हुए
   कंट्रोल्स जो जवाब बढ़ने पर आपका सवाल नज़र में रखते हैं, कॉपी बटन, पेज-निरीक्षण
   बैनर, और रन के बीच में भी काम करने वाला स्टॉप बटन
@@ -184,7 +184,7 @@ WebBrain **टियर** को **मोड** से अलग रखता ह
 (`ask`, `act`, `dev`) यह नियंत्रित करता है कि उपयोगकर्ता क्या अनुमति दे रहा है।
 
 टूल-वार-टियर पूरी मैट्रिक्स, WebMCP नोट्स और Dev-मोड डायग्नोस्टिक्स
-[एजेंट टूल्स](docs/agent-tools.md) में हैं।
+[एजेंट टूल्स](../agent-tools.md) में हैं।
 
 ## स्लैश कमांड्स
 
@@ -210,7 +210,7 @@ WebBrain **टियर** को **मोड** से अलग रखता ह
 स्थिर इवेंट की के लिए बार-बार अलर्ट दबाता है।
 
 पूरा संदर्भ, `/dangerously-skip-permissions` और run-capture सफ़िक्स सहित:
-[स्लैश कमांड्स](docs/slash-commands.md)।
+[स्लैश कमांड्स](../slash-commands.md)।
 
 ## कीबोर्ड शॉर्टकट्स
 
@@ -229,30 +229,30 @@ Chrome साइड पैनल शॉर्टकट्स तब काम �
 
 |                                                                                                                          |                                                          |
 | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| [आर्किटेक्चर](docs/architecture.md)                                                                                      | सिस्टम ओवरव्यू, टर्न फ़्लो, सबसिस्टम्स                    |
-| [एजेंट टूल्स](docs/agent-tools.md)                                                                                       | टियर्स, मोड्स और पूरी टूल मैट्रिक्स                      |
-| [स्लैश कमांड्स](docs/slash-commands.md)                                                                                 | हर कमांड और फ़्लैग                                        |
-| [प्रोवाइडर्स और मॉडल्स](docs/providers-and-models.md)                                                                   | सभी प्रोवाइडर कार्ड्स, लोकल सेटअप, टियर्स               |
-| [Skills](docs/skills.md)                                                                                                 | बंडल्ड skills, इम्पोर्टिंग, skill टूल्स                  |
-| [सिक्योरिटी मॉडल](docs/security-model.md)                                                                                | अनुमतियाँ, क्रेडेंशियल्स, ट्रस्ट बाउंड्रीज़              |
-| [Cloud Bridge अनुमोदन](docs/cloud-bridge-browser-approval.md)                                                            | बैकएन्ड्स के लिए ऑप्ट-इन ब्राउज़र रजिस्ट्रेशन और अनुमोदन  |
-| [प्रॉम्प्ट-इंजेक्शन डिफेंस](docs/prompt-injection-defense.md)                                                            | डिफेंस लेयर्स और ज्ञात कमियाँ                            |
-| [प्राइवेसी और डेटा फ़्लो](docs/privacy-and-data-flow.md)                                                                 | ब्राउज़र से क्या बाहर जाता है, और क्या नहीं               |
-| [Accessibility tree और refs](docs/accessibility-tree-and-refs.md)                                                       | पेज कैसे पढ़े और टारगेट किए जाते हैं                     |
-| [साइट एडैप्टर्स](docs/site-adapters.md)                                                                                 | साइट-वार मार्गदर्शन और वर्ज़न्ड वर्कफ़्लो कॉन्ट्रैक्ट्स    |
-| [एक्सपोर्ट और वर्कफ़्लो फ़ॉर्मैट्स](docs/export-and-workflow-formats.md)                                                  | `webbrain-config/1`, `webbrain-workflow/1`               |
-| [टूल जोड़ें](docs/adding-a-tool.md) · [स्थानीयकरण](docs/localization.md) · [टेस्ट परिदृश्य](docs/test-scenarios.md) | कंट्रीब्यूटर गाइड्स                                      |
-| [कम्युनिटी](docs/community.md)                                                                                          | Discord सर्वर गाइड: चैनल्स, रोल्स, नियम, एस्केलेशन       |
+| [आर्किटेक्चर](../architecture.md)                                                                                      | सिस्टम ओवरव्यू, टर्न फ़्लो, सबसिस्टम्स                    |
+| [एजेंट टूल्स](../agent-tools.md)                                                                                       | टियर्स, मोड्स और पूरी टूल मैट्रिक्स                      |
+| [स्लैश कमांड्स](../slash-commands.md)                                                                                 | हर कमांड और फ़्लैग                                        |
+| [प्रोवाइडर्स और मॉडल्स](../providers-and-models.md)                                                                   | सभी प्रोवाइडर कार्ड्स, लोकल सेटअप, टियर्स               |
+| [Skills](../skills.md)                                                                                                 | बंडल्ड skills, इम्पोर्टिंग, skill टूल्स                  |
+| [सिक्योरिटी मॉडल](../security-model.md)                                                                                | अनुमतियाँ, क्रेडेंशियल्स, ट्रस्ट बाउंड्रीज़              |
+| [Cloud Bridge अनुमोदन](../cloud-bridge-browser-approval.md)                                                            | बैकएन्ड्स के लिए ऑप्ट-इन ब्राउज़र रजिस्ट्रेशन और अनुमोदन  |
+| [प्रॉम्प्ट-इंजेक्शन डिफेंस](../prompt-injection-defense.md)                                                            | डिफेंस लेयर्स और ज्ञात कमियाँ                            |
+| [प्राइवेसी और डेटा फ़्लो](../privacy-and-data-flow.md)                                                                 | ब्राउज़र से क्या बाहर जाता है, और क्या नहीं               |
+| [Accessibility tree और refs](../accessibility-tree-and-refs.md)                                                       | पेज कैसे पढ़े और टारगेट किए जाते हैं                     |
+| [साइट एडैप्टर्स](../site-adapters.md)                                                                                 | साइट-वार मार्गदर्शन और वर्ज़न्ड वर्कफ़्लो कॉन्ट्रैक्ट्स    |
+| [एक्सपोर्ट और वर्कफ़्लो फ़ॉर्मैट्स](../export-and-workflow-formats.md)                                                  | `webbrain-config/1`, `webbrain-workflow/1`               |
+| [टूल जोड़ें](../adding-a-tool.md) · [स्थानीयकरण](../localization.md) · [टेस्ट परिदृश्य](../test-scenarios.md) | कंट्रीब्यूटर गाइड्स                                      |
+| [कम्युनिटी](../community.md)                                                                                          | Discord सर्वर गाइड: चैनल्स, रोल्स, नियम, एस्केलेशन       |
 
-[中文](docs/zh-CN/) और [Français](docs/fr/) में भी उपलब्ध।
+[中文](../zh-CN/) और [Français](../fr/) में भी उपलब्ध।
 
 ## कम्युनिटी
 
 WebBrain से जुड़ा हर कुछ — मदद, लोकल और क्लाउड मॉडल सेटअप, साइट
 एडैप्टर्स, show-and-tell, और कंट्रीब्यूटर समन्वय —
 [WebBrain Discord](https://discord.gg/cgC325ssfw) पर चर्चा करें। सर्वर कैसे
-संगठित है इसके लिए [कम्युनिटी](docs/community.md) देखें, और चैनल, रोल्स व
-वेलकम-स्क्रीन कॉन्फ़िगरेशन के लिए [discord-setup](docs/discord-setup.md) देखें।
+संगठित है इसके लिए [कम्युनिटी](../community.md) देखें, और चैनल, रोल्स व
+वेलकम-स्क्रीन कॉन्फ़िगरेशन के लिए [discord-setup](../discord-setup.md) देखें।
 बग रिपोर्ट और फ़ीचर अनुरोध Discord नहीं, बल्कि
 [GitHub issues](https://github.com/webbrain-one/webbrain/issues) में भेजें।
 
@@ -269,7 +269,7 @@ test/           Node test suite, LLM scenario benchmarks, security corpora
 ```
 
 एजेंट का लगभग सारा कोड दोनों builds में साझा है। वे कहाँ
-अलग होते हैं, इसके लिए [आर्किटेक्चर](docs/architecture.md#chrome-vs-firefox-key-differences) देखें।
+अलग होते हैं, इसके लिए [आर्किटेक्चर](../architecture.md#chrome-vs-firefox-key-differences) देखें।
 
 ## ज्ञात समस्याएँ
 
@@ -287,15 +287,15 @@ budget नहीं, कोई SPA-navigation-aware retry नहीं, और �
 
 ## कंट्रीब्यूट करें
 
-देखें [CONTRIBUTING.md](CONTRIBUTING.md)। टूल जोड़ने के लिए
-[टूल जोड़ें](docs/adding-a-tool.md) की चेकलिस्ट फ़ॉलो करें। प्रोवाइडर जोड़ने के लिए
+देखें [CONTRIBUTING.md](../CONTRIBUTING.md)। टूल जोड़ने के लिए
+[टूल जोड़ें](../adding-a-tool.md) की चेकलिस्ट फ़ॉलो करें। प्रोवाइडर जोड़ने के लिए
 `BaseLLMProvider` को subclass करें, `chat()` (और वैकल्पिक रूप से `chatStream()`)
 इम्प्लीमेंट करें, और उसे `providers/manager.js` में रजिस्टर करें —
 `src/chrome/` और `src/firefox/` दोनों में बदलाव मिरर करें। सभी प्रोवाइडर्स
 `{ content, toolCalls, usage }` में नॉर्मलाइज़ होते हैं; विवरण
-[प्रोवाइडर्स और मॉडल्स](docs/providers-and-models.md#adding-a-provider) में।
+[प्रोवाइडर्स और मॉडल्स](../providers-and-models.md#adding-a-provider) में।
 
-हाल के बदलाव [CHANGELOG.md](CHANGELOG.md) में हैं।
+हाल के बदलाव [CHANGELOG.md](../../CHANGELOG.md) में हैं।
 
 ## MCP सर्वर
 
@@ -329,13 +329,13 @@ Chromium ब्राउज़र्स पर bridge एक्सटेंश�
 Firefox इसे बैकग्राउंड पेज में होस्ट करता है और उसी **Settings → Bridge** टैब के
 अंतर्गत कॉन्फ़िगर होता है (असली Firefox इंस्टॉल पर MCP सर्वर के साथ अभी सत्यापित
 नहीं हुआ)। एक बैकएन्ड जिसे कमांड भेजने से पहले हर ब्राउज़र को मंज़ूर देना होता है,
-वह [Cloud Bridge ब्राउज़र अनुमोदन](docs/cloud-bridge-browser-approval.md) में वर्णित
+वह [Cloud Bridge ब्राउज़र अनुमोदन](../cloud-bridge-browser-approval.md) में वर्णित
 ऑप्ट-इन टोकन हैंडशेक इस्तेमाल कर सकता है।
 
 यदि Settings में **Connection error: WebSocket error** दिखे, तो कॉन्फ़िगर किए गए
 URL पर आम तौर पर कोई सुन रहा (listen) नहीं होता। MCP सर्वर शुरू करें, पुष्टि करें
 कि URL पोर्ट `17374` उपयोग करता है, और उसकी प्रोसेस चलती रहने दें। देखें
-[`mcp-server` ट्रबलशूटिंग गाइड](mcp-server/README.md#troubleshooting) — लिस्टनर
+[`mcp-server` ट्रबलशूटिंग गाइड](../../mcp-server/README.md#troubleshooting) — लिस्टनर
 जाँच और अन्य bridge पोर्ट्स के लिए।
 
 ```
@@ -352,11 +352,11 @@ connection diagnostics.
 अनुमोदन प्रॉम्प्ट्स के साथ जो एक इंसान को मिलते हैं। सर्वर लगभग 50 निम्न-स्तरीय
 ब्राउज़र प्रिमिटिव्स नहीं, बल्कि टास्क डीलिगेशन देता है: WebBrain का अनुमति गेट
 एजेंट लूप में रहता है, इसलिए सॉकेट पर प्रति-प्रिमिटिव एक्सेस गेट के नीचे बैठकर उसे
-बायपास कर देगी। विवरण [`mcp-server/`](mcp-server/) में।
+बायपास कर देगी। विवरण [`mcp-server/`](../../mcp-server/) में।
 
 पूरा क्लाइंट सेटअप, टूल आर्ग्युमेंट्स, run लाइफ़साइकल, संरचित-आउटपुट
 उदाहरण, सुरक्षा सीमाएँ और ट्रबलशूटिंग गाइड
-[`web/docs/mcp/`](web/docs/mcp/) पर हैं।
+[`web/docs/mcp/`](../../web/docs/mcp/) पर हैं।
 
 > एक्सटेंशन एक समय में **एक** bridge सॉकेट थामे रखता है — WebBrain Cloud (17373),
 > MCP सर्वर (17374), या LM Studio plugin (17375)। **Settings → Bridge** में URL
@@ -379,7 +379,7 @@ lms clone webbrain/web-tools
 एक कार्रवाई-योग्य संदेश के साथ डिग्रेड हो जाता है, और HTTP टूल्स Firefox पर
 काम करते रहते हैं।
 
-स्रोत: [`lmstudio-plugin/`](lmstudio-plugin/)।
+स्रोत: [`lmstudio-plugin/`](../../lmstudio-plugin/)।
 
 
 ## कंट्रीब्यूटर्स
@@ -402,7 +402,7 @@ lms clone webbrain/web-tools
 
 ## लाइसेंस
 
-WebBrain [GPL-3.0-or-later](LICENSE) के अंतर्गत लाइसेंस्ड है, क्योंकि वितरित
+WebBrain [GPL-3.0-or-later](../../LICENSE) के अंतर्गत लाइसेंस्ड है, क्योंकि वितरित
 ब्राउज़र एक्सटेंशन GPL-लाइसेंस्ड Xapian/libzim WebAssembly रनटाइम को बंडल और
 इंटीग्रेट करता है।
 

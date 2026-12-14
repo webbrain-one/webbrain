@@ -12,9 +12,9 @@ Chrome and Firefox as an explicit per-provider opt-in. The remaining question is
 prompt quality and model-tier selection, not browser parity or dead code.
 
 **Where the code lives:**
-- Compact prompt bodies — [`src/chrome/src/agent/tools.js`](src/chrome/src/agent/tools.js) and [`src/firefox/src/agent/tools.js`](src/firefox/src/agent/tools.js) `SYSTEM_PROMPT_ACT_COMPACT`
+- Compact prompt bodies — [`src/chrome/src/agent/tools.js`](../src/chrome/src/agent/tools.js) and [`src/firefox/src/agent/tools.js`](../src/firefox/src/agent/tools.js) `SYSTEM_PROMPT_ACT_COMPACT`
 - Full ACT prompt bodies — same files, `SYSTEM_PROMPT_ACT`
-- Dispatch — [`src/chrome/src/agent/agent.js`](src/chrome/src/agent/agent.js) and [`src/firefox/src/agent/agent.js`](src/firefox/src/agent/agent.js) `_getActPrompt()` route Act mode to compact prompts when the active provider has `useCompactPrompt`.
+- Dispatch — [`src/chrome/src/agent/agent.js`](../src/chrome/src/agent/agent.js) and [`src/firefox/src/agent/agent.js`](../src/firefox/src/agent/agent.js) `_getActPrompt()` route Act mode to compact prompts when the active provider has `useCompactPrompt`.
 - Provider opt-in — `BaseLLMProvider.useCompactPrompt` getter + per-provider config (`openai.js`, `llamacpp.js`, inherited by compatible OpenAI-style local providers).
 
 **The actual contradiction:**

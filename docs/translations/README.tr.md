@@ -1,5 +1,5 @@
 <p align="center">
-<img src="assets/logo-mark.png" alt="WebBrain logosu" width="92">
+<img src="../../assets/logo-mark.png" alt="WebBrain logosu" width="92">
 </p>
 
 <h1 align="center">WebBrain</h1>
@@ -15,19 +15,19 @@ Sayfalarla sohbet etmenizi, görevleri otomatikleştirmenizi ve seçtiğiniz bir
 </p>
 
 <p align="center">
-<a href="README.md">İngilizce</a> ·
+<a href="../../README.md">İngilizce</a> ·
 <a href="README.hi.md">Hindçe</a> ·
 <a href="README.zh-CN.md">Çince</a> ·
 <a href="README.fr.md">Fransızca</a> ·
 <a href="README.ja.md">Japonca</a> ·
 <a href="README.tr.md">Türkçe</a> ·
-<a href="docs/">Belgeler</a> ·
+<a href="../">Belgeler</a> ·
 <a href="https://webbrain.one">Web Sitesi</a> ·
 <a href="https://discord.gg/cgC325ssfw">Discord</a> ·
-<a href="LICENSE">GPL-3.0-or-later</a>
+<a href="../../LICENSE">GPL-3.0-or-later</a>
 </p>
 
-![WebBrain bir sayfayı okuyor, bir formu dolduruyor ve bir dosya getiriyor](assets/webbrain-demo.gif)
+![WebBrain bir sayfayı okuyor, bir formu dolduruyor ve bir dosya getiriyor](../../assets/webbrain-demo.gif)
 
 WebBrain, sekmelerinizin yanındaki panelde bir yapay zekâ ajanı sunan tarayıcı uzantısıdır.
 Üzerinde bulunduğunuz sayfa hakkında ona sorular sorun ya da bir görev verip
@@ -90,7 +90,7 @@ masaüstü uygulamamızdır. [Windows, macOS veya Linux için indirin](https://g
 ardından Ayarlar → Modeller → LLM bölümündeki **WebBrain Companion** kartını seçin.
 Varsayılan yerel adres `http://127.0.0.1:8327/v1`; aynı bilgisayardaki
 eklenti için API anahtarı gerekmez. **Load Models** ile model seçip bağlantıyı
-test edin. Ayrıntılar için [kurulum kılavuzuna](docs/providers-and-models.md#webbrain-companion)
+test edin. Ayrıntılar için [kurulum kılavuzuna](../providers-and-models.md#webbrain-companion)
 bakın.
 
 **WebBrain Compass 1.0** varsayılan modeldir; herhangi bir API anahtarı veya yerel kurulum gerektirmez.
@@ -109,16 +109,16 @@ LM Studio (`:1234/v1`), Osaurus (`:1337/v1`), Jan (`:1337/v1`), LocalAI (`:8080/
 (`:4891/v1`) aynı şekilde çalışır. Genel **Yerel OpenAI uyumlu Proxy** kartı
 diğer uyumlu ağ geçitleri için kullanılabilir. **Unsloth Studio (Yerel)**,
 kullanıcı tarafından yapılandırılan Studio portu ve `sk-unsloth-` API anahtarı ile OpenAI uyumlu yolu kullanır; bkz.
-[Unsloth Studio kurulumu](docs/providers-and-models.md#unsloth-studio).
+[Unsloth Studio kurulumu](../providers-and-models.md#unsloth-studio).
 **Osaurus (Yerel)**; model keşfi, akış (streaming) ve araç çağrıları (tool calls) özellikleri aracılığıyla Mac üzerindeki Osaurus sunucusuna bağlanır; bkz.
-[Osaurus kurulumu](docs/providers-and-models.md#osaurus).
+[Osaurus kurulumu](../providers-and-models.md#osaurus).
 Yüklü modelin bağlam penceresini seçilen seviyenin sistem istemi ve araç şemaları,
 sayfa ve konuşma geçmişi ile istenen çıktı için boyutlandırın. **16k bir varsayılan
 ayar değeridir, yeterli olacağı garanti edilen bir alt sınır değildir; Compact
 seviyesinin 8k'ya sığacağı da garanti edilmez.** Mid ve Full, geçmiş birikmeden
 bile 16k'yı aşabilir; sıkıştırma sabit istem ve şemaları küçültemez. Boyut
 tahmini modelin gerçek tokenizer hesabı değildir; bkz.
-[bağlam rehberi](docs/providers-and-models.md#local-providers).
+[bağlam rehberi](../providers-and-models.md#local-providers).
 WebBrain; llama.cpp, Ollama ve LM Studio için ilgili pencereyi otomatik olarak algılar
 ve alan doldukça konuşma içeriğini otomatik olarak sıkıştırır. Ollama,
 llama.cpp, LM Studio ve LocalAI için, ekran görüntüleri eklenmeden önce
@@ -128,7 +128,7 @@ yüklü modelin durumu her kullanıcı etkileşiminde yeniden kontrol edilir;
 böylece sunucu tarafındaki anlık model değişimi (hot swap) geçerli olur. Ayrıca
 `ollama launch webbrain --model <model>` şeklinde bir önizleme başlatma
 imkanı da mevcuttur. Ayrıntılar:
-[sağlayıcılar ve modeller](docs/providers-and-models.md#local-providers).
+[sağlayıcılar ve modeller](../providers-and-models.md#local-providers).
 
 **Bulut API'leri** — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS
 Bedrock, Mistral, DeepSeek, xAI Grok, MiniMax, Kimi, Qwen, z.ai GLM, Groq,
@@ -136,7 +136,7 @@ Together, Cloudflare, Nvidia NIM, Hugging Face, Fireworks, OpenRouter ve daha fa
 Ayarlar; test edilmiş LFM2.5 2.6B ön ayarını kullanan, uç nokta (endpoint) gerektirmeyen
 yerel WebGPU seçeneği ve deneysel özel Hugging Face ONNX deposu seçeneği dahil olmak üzere
 Chromium'da **121 yerleşik sağlayıcı kartı** (Firefox'ta 120) ile gelir;
-[tam kataloğa](docs/providers-and-models.md#extended-provider-catalog) bakınız.
+[tam kataloğa](../providers-and-models.md#extended-provider-catalog) bakınız.
 
 Yerel veya kendi sağladığınız (BYO) bir sağlayıcı için, sağlayıcı bazlı
 **Araştırma amacıyla sorguları paylaş** anahtarı varsayılan olarak kapalıdır.
@@ -153,7 +153,7 @@ tanılama kaydına dahil edilir. İkinci bir paylaşım anahtarına gerek yoktur
 
 - **Her türlü sayfayı okur** — Kırılgan seçiciler (selectors) yerine erişilebilirlik ağacı (accessibility tree) aracılığıyla metin, bağlantı, form, tablo, PDF ve etkileşimli öğeleri okur.
 - **İşlem yapar** — Tıklama, yazma, kaydırma, gezinme, yükleme, indirme ve form doğrulama gibi işlemleri gerçekleştirir; kritik eylemlerden önce site bazlı izin istemleri sunar.
-- **Görsel mod** ("Tesla" modu) — Görsel destekli bir modelle Act çalıştırmaları sayfayı ekran görüntüleriyle görür ve koordinatlarla tıklar, yazar ve kaydırır. Her işlemden sonra yalnızca ekranın değişen bölümü gönderilir; retina ekranlar ve tarayıcı yakınlaştırması desteklenir ([ayrıntılar](docs/vision-mode.md)).
+- **Görsel mod** ("Tesla" modu) — Görsel destekli bir modelle Act çalıştırmaları sayfayı ekran görüntüleriyle görür ve koordinatlarla tıklar, yazar ve kaydırır. Her işlemden sonra yalnızca ekranın değişen bölümü gönderilir; retina ekranlar ve tarayıcı yakınlaştırması desteklenir ([ayrıntılar](../vision-mode.md)).
 - **Eylemden önce planlama** — Herhangi bir araç çalıştırılmadan önce, yapılandırılmış bir plan oluşturulabilir, onay için görüntülenebilir ve onaylanan plan çalışma alanına (scratchpad) sabitlenebilir.
 - **Çok adımlı ajan** — 195 adıma kadar yapılandırılabilen (varsayılan 130) otonom araç kullanım döngüsü; sınıra ulaşıldığında "Devam Et" butonu sunar.
 - **Kaydedilmiş iş akışları** — Başarılı bir çalıştırma işlemini; yeniden çalıştırabileceğiniz, dışa aktarabileceğiniz ve paylaşabileceğiniz, yeniden kullanılabilir ve parametrelerden bağımsız bir iş akışına dönüştürün.
@@ -161,7 +161,7 @@ tanılama kaydına dahil edilir. İkinci bir paylaşım anahtarına gerek yoktur
 - **Yetenekler** — Yalnızca ilgili olduğunda yüklenen güvenilir talimatlar ve araçlar.
 - **Akıllı bağlam yönetimi** — Token duyarlı otomatik sıkıştırma, araç sonucu sınırları ve acil durum taşma (overflow) kurtarma mekanizması.
 - **Sekme bazlı görüşmeler** — Her sekme kendi geçmişini tutar; belirtilen tercihler için isteğe bağlı yerel kullanıcı belleği.
-- **İsteğe bağlı cihazlar arası geri çağırma** — Yerel bellek varsayılan olarak kalırken, salt okunur sorgulamalar için MemCode'u OAuth ile bağlayın ([kurulum ve gizlilik](docs/memcode-recall.md)).
+- **İsteğe bağlı cihazlar arası geri çağırma** — Yerel bellek varsayılan olarak kalırken, salt okunur sorgulamalar için MemCode'u OAuth ile bağlayın ([kurulum ve gizlilik](../memcode-recall.md)).
 - **Okuma odaklı yan panel** — Akış halindeki "Ask" (Soru) yanıtları, yanıtlar uzadıkça sorunuzu görünür kılan kayan kontroller, kopyalama butonları, sayfa inceleme başlığı ve işlem sırasında çalışan durdurma butonu.
 - **Varsayılan olarak deterministik** — Tarayıcı kontrol kararları için `0.15`, "Ask" (Soru) için `0.3`, görsel ekran görüntüsü açıklamaları için `0` sıcaklık (temperature) değeri.
 
@@ -173,7 +173,7 @@ ve sağlayıcı bazında ayarlanan bir parametredir; `Compact` küçük yerel mo
 Mod (`ask`, `act`, `dev`) ise kullanıcının hangi işlemlere izin verdiğini kontrol eder.
 
 Seviyeye göre araç matrisinin tamamı, WebMCP notları ve Dev-modu tanılamaları
-[agent tools](docs/agent-tools.md) dosyasında yer almaktadır.
+[agent tools](../agent-tools.md) dosyasında yer almaktadır.
 
 ## Eğik çizgi (Slash) komutları
 
@@ -199,7 +199,7 @@ ilk kontrolde bir temel durum (baseline) oluşturur; `--keep` izleme işlemini s
 aynı kararlı olay anahtarı için tekrarlanan uyarıları bastırır.
 
 `/dangerously-skip-permissions` ve çalıştırma-yakalama (run-capture)
-sonekleri dahil olmak üzere tam referans: [slash komutları](docs/slash-commands.md).
+sonekleri dahil olmak üzere tam referans: [slash komutları](../slash-commands.md).
 
 ## Klavye Kısayolları
 
@@ -218,30 +218,30 @@ Chrome yan panel kısayolları, WebBrain yan paneli odaklanmış durumdayken ça
 
 | | |
 | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| [Mimari](docs/architecture.md)                                                                                           | Sistem genel bakışı, işlem akışı, alt sistemler          |
-| [Ajan araçları](docs/agent-tools.md)                                                                                     | Katmanlar, modlar ve tam araç matrisi                    |
-| [Eğik çizgi komutları](docs/slash-commands.md)                                                                           | Tüm komutlar ve parametreler                             |
-| [Sağlayıcılar ve modeller](docs/providers-and-models.md)                                                                  | Tüm sağlayıcı kartları, yerel kurulum, katmanlar         |
-| [Yetenekler](docs/skills.md)                                                                                             | Dahili yetenekler, içe aktarma, yetenek araçları         |
-| [Güvenlik modeli](docs/security-model.md)                                                                                | İzinler, kimlik bilgileri, güven sınırları               |
-| [Cloud Bridge onayı](docs/cloud-bridge-browser-approval.md)                                                               | Tarayıcı kaydı ve arka uçlar için onay süreci            |
-| [Prompt enjeksiyonuna karşı savunma](docs/prompt-injection-defense.md)                                                    | Savunma katmanları ve bilinen açıklar                    |
-| [Gizlilik ve veri akışı](docs/privacy-and-data-flow.md)                                                                   | Tarayıcıdan çıkan ve çıkmayan veriler                    |
-| [Erişilebilirlik ağacı ve referanslar](docs/accessibility-tree-and-refs.md)                                               | Sayfaların okunma ve hedeflenme biçimi                   |
-| [Site bağdaştırıcıları](docs/site-adapters.md)| Site bazlı rehberlik ve sürümlü iş akışı sözleşmeleri       |
-| [Dışa aktarma ve iş akışı formatları](docs/export-and-workflow-formats.md)                                                       | `webbrain-config/1`, `webbrain-workflow/1`               |
-| [Araç ekleme](docs/adding-a-tool.md) · [Yerelleştirme](docs/localization.md) · [Test senaryoları](docs/test-scenarios.md) | Katkıda bulunanlar için rehberler                                       |
-| [Topluluk](docs/community.md)                                                                                           | Discord sunucusu rehberi: kanallar, roller, kurallar, sorun tırmandırma |
+| [Mimari](../architecture.md)                                                                                           | Sistem genel bakışı, işlem akışı, alt sistemler          |
+| [Ajan araçları](../agent-tools.md)                                                                                     | Katmanlar, modlar ve tam araç matrisi                    |
+| [Eğik çizgi komutları](../slash-commands.md)                                                                           | Tüm komutlar ve parametreler                             |
+| [Sağlayıcılar ve modeller](../providers-and-models.md)                                                                  | Tüm sağlayıcı kartları, yerel kurulum, katmanlar         |
+| [Yetenekler](../skills.md)                                                                                             | Dahili yetenekler, içe aktarma, yetenek araçları         |
+| [Güvenlik modeli](../security-model.md)                                                                                | İzinler, kimlik bilgileri, güven sınırları               |
+| [Cloud Bridge onayı](../cloud-bridge-browser-approval.md)                                                               | Tarayıcı kaydı ve arka uçlar için onay süreci            |
+| [Prompt enjeksiyonuna karşı savunma](../prompt-injection-defense.md)                                                    | Savunma katmanları ve bilinen açıklar                    |
+| [Gizlilik ve veri akışı](../privacy-and-data-flow.md)                                                                   | Tarayıcıdan çıkan ve çıkmayan veriler                    |
+| [Erişilebilirlik ağacı ve referanslar](../accessibility-tree-and-refs.md)                                               | Sayfaların okunma ve hedeflenme biçimi                   |
+| [Site bağdaştırıcıları](../site-adapters.md)| Site bazlı rehberlik ve sürümlü iş akışı sözleşmeleri       |
+| [Dışa aktarma ve iş akışı formatları](../export-and-workflow-formats.md)                                                       | `webbrain-config/1`, `webbrain-workflow/1`               |
+| [Araç ekleme](../adding-a-tool.md) · [Yerelleştirme](../localization.md) · [Test senaryoları](../test-scenarios.md) | Katkıda bulunanlar için rehberler                                       |
+| [Topluluk](../community.md)                                                                                           | Discord sunucusu rehberi: kanallar, roller, kurallar, sorun tırmandırma |
 
-Ayrıca [中文](docs/zh-CN/) ve [Français](docs/fr/) dillerinde de mevcuttur.
+Ayrıca [中文](../zh-CN/) ve [Français](../fr/) dillerinde de mevcuttur.
 
 ## Topluluk
 
 WebBrain ile ilgili her konuda —yardım, yerel ve bulut model kurulumları, site
 adaptörleri, paylaşımlar ve katkıda bulunanların koordinasyonu—
 [WebBrain Discord](https://discord.gg/cgC325ssfw) sunucusunda sohbet edin.
-Sunucu yapısı için [topluluk](docs/community.md) sayfasına; kanal, rol ve
-karşılama ekranı yapılandırması içinse [discord-setup](docs/discord-setup.md)
+Sunucu yapısı için [topluluk](../community.md) sayfasına; kanal, rol ve
+karşılama ekranı yapılandırması içinse [discord-setup](../discord-setup.md)
 sayfasına bakın. Hata bildirimleri ve özellik istekleri Discord'da değil,
 [GitHub issues](https://github.com/webbrain-one/webbrain/issues) kısmında
 yapılmalıdır.
@@ -259,7 +259,7 @@ test/           Node test paketi, LLM senaryo kıyaslamaları, güvenlik veri se
 ```
 
 Ajan kodunun neredeyse tamamı her iki derleme arasında ortaktır.
-Farklılaştıkları noktalar için [mimari](docs/architecture.md#chrome-vs-firefox-key-differences)
+Farklılaştıkları noktalar için [mimari](../architecture.md#chrome-vs-firefox-key-differences)
 bölümüne bakın.
 
 ## Bilinen sorunlar
@@ -268,9 +268,9 @@ bölümüne bakın.
 
 ## Katkıda bulunma
 
-[CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bakın. Bir araç eklemek için [adding a tool](docs/adding-a-tool.md) bölümündeki kontrol listesini izleyin. Bir sağlayıcı (provider) eklemek için `BaseLLMProvider` sınıfından türetme yapın, `chat()` (ve isteğe bağlı olarak `chatStream()`) metodunu uygulayın ve bunu `providers/manager.js` içinde kaydedin; bu değişiklikleri hem `src/chrome/` hem de `src/firefox/` dizinlerine yansıtmayı unutmayın. Tüm sağlayıcılar `{ content, toolCalls, usage }` yapısına göre normalleştirilir; ayrıntılar için [providers and models](docs/providers-and-models.md#adding-a-provider) bölümüne bakabilirsiniz.
+[CONTRIBUTING.md](../CONTRIBUTING.md) dosyasına bakın. Bir araç eklemek için [adding a tool](../adding-a-tool.md) bölümündeki kontrol listesini izleyin. Bir sağlayıcı (provider) eklemek için `BaseLLMProvider` sınıfından türetme yapın, `chat()` (ve isteğe bağlı olarak `chatStream()`) metodunu uygulayın ve bunu `providers/manager.js` içinde kaydedin; bu değişiklikleri hem `src/chrome/` hem de `src/firefox/` dizinlerine yansıtmayı unutmayın. Tüm sağlayıcılar `{ content, toolCalls, usage }` yapısına göre normalleştirilir; ayrıntılar için [providers and models](../providers-and-models.md#adding-a-provider) bölümüne bakabilirsiniz.
 
-Yakın zamandaki değişiklikler [CHANGELOG.md](CHANGELOG.md) dosyasında yer almaktadır.
+Yakın zamandaki değişiklikler [CHANGELOG.md](../../CHANGELOG.md) dosyasında yer almaktadır.
 
 ## MCP sunucusu
 
@@ -301,14 +301,14 @@ Chromium tabanlı tarayıcılarda köprü, uzantının ekran dışı belgesi (of
 Firefox ise bunu arka plan sayfasında barındırır ve yapılandırma yine aynı
 **Settings → Bridge** sekmesi altından yapılır (gerçek bir Firefox kurulumunda
 MCP sunucusu ile henüz doğrulanmamıştır). Komut göndermeden önce her bir tarayıcıyı
-onaylaması gereken bir arka uç (backend), [Cloud Bridge tarayıcı onayı](docs/cloud-bridge-browser-approval.md)
+onaylaması gereken bir arka uç (backend), [Cloud Bridge tarayıcı onayı](../cloud-bridge-browser-approval.md)
 bölümünde açıklanan "opt-in" (kullanıcı onaylı) token el sıkışma yöntemini kullanabilir.
 
 Ayarlar kısmında **Connection error: WebSocket error** (Bağlantı hatası: WebSocket hatası)
 uyarısı alıyorsanız, yapılandırılan URL'yi dinleyen bir süreç (listener) yok demektir.
 MCP sunucusunu başlatın, URL'nin `17374` numaralı portu kullandığından emin olun
 ve sunucu sürecini çalışır durumda bırakın. Dinleyici kontrolü ve diğer köprü portları
-hakkında bilgi için [`mcp-server` sorun giderme kılavuzuna](mcp-server/README.md#troubleshooting) bakın.
+hakkında bilgi için [`mcp-server` sorun giderme kılavuzuna](../../mcp-server/README.md#troubleshooting) bakın.
 
 ```
 webbrain_run(task: "Stripe panosunu aç ve geçen haftaki başarısız
@@ -318,9 +318,9 @@ webbrain_run(task: "Stripe panosunu aç ve geçen haftaki başarısız
 Çağıran tarafın düz metin bir özet yerine öngörülebilir ve yapılandırılmış bir çıktıya
 ihtiyaç duyduğu durumlarda, JSON Şeması (JSON Schema) ile birlikte `webbrain_extract` kullanın. Sunucu görev düzeyinde altı araç sunar: çalıştırma (run), yapılandırılmış veri çıkarma (structured extraction), durum (status), açıklama talebine yanıt (clarification response), iptal (abort) ve bağlantı tanılaması (connection diagnostics).
 
-`mode='ask'` modu salt okunurdur. `mode='act'` modu ise tıklama ve yazma işlemlerini gerçekleştirebilir; ancak bu işlemler, bir insanın karşılaştığı tarayıcı içi onay istemlerine tabidir. Sunucu, yaklaşık 50 adet düşük seviyeli tarayıcı ilkel komutu (primitive) yerine görev devretme (delegation) yeteneği sunar; WebBrain'in izin denetim mekanizması (permission gate) ajan döngüsü içinde yer aldığından, bir soket üzerinden doğrudan ilkel komut erişimi sağlamak bu denetim mekanizmasının altında kalır ve onu devre dışı bırakırdı. Ayrıntılar [`mcp-server/`](mcp-server/) dizinindedir.
+`mode='ask'` modu salt okunurdur. `mode='act'` modu ise tıklama ve yazma işlemlerini gerçekleştirebilir; ancak bu işlemler, bir insanın karşılaştığı tarayıcı içi onay istemlerine tabidir. Sunucu, yaklaşık 50 adet düşük seviyeli tarayıcı ilkel komutu (primitive) yerine görev devretme (delegation) yeteneği sunar; WebBrain'in izin denetim mekanizması (permission gate) ajan döngüsü içinde yer aldığından, bir soket üzerinden doğrudan ilkel komut erişimi sağlamak bu denetim mekanizmasının altında kalır ve onu devre dışı bırakırdı. Ayrıntılar [`mcp-server/`](../../mcp-server/) dizinindedir.
 
-Eksiksiz istemci kurulumu, araç argümanları, çalıştırma yaşam döngüsü, yapılandırılmış çıktı örnekleri, güvenlik sınırları ve sorun giderme kılavuzu [`web/docs/mcp/`](web/docs/mcp/) adresinde yer almaktadır.
+Eksiksiz istemci kurulumu, araç argümanları, çalıştırma yaşam döngüsü, yapılandırılmış çıktı örnekleri, güvenlik sınırları ve sorun giderme kılavuzu [`web/docs/mcp/`](../../web/docs/mcp/) adresinde yer almaktadır.
 
 > Uzantı, aynı anda **tek bir** köprü soketi (bridge socket) tutar: WebBrain Cloud (17373),
 > MCP sunucusu (17374) veya LM Studio eklentisi (17375). Hedefi **Ayarlar → Köprü**
@@ -337,7 +337,7 @@ lms clone webbrain/web-tools
 
 `fetch_url` ve `research_url` saf Node HTTP kullanır; tarayıcı gerektirmezler ancak çerez, oturum veya JavaScript desteği de sunmazlar. Bir Chromium tarayıcısında uzantı yüklüyken, `browser_task` işlemi gerçek ve oturum açılmış tarayıcınıza bir görev devri ekler; böylece standart HTTP'nin erişemediği, kimlik doğrulaması gerektiren ve istemci tarafında oluşturulan (client-rendered) sayfalara ulaşılabilir. Uzantı bağlı olmadığında işlem yapılabilir bir mesajla geri bildirim verilir ve HTTP araçları Firefox üzerinde çalışmaya devam eder.
 
-Kaynak: [`lmstudio-plugin/`](lmstudio-plugin/).
+Kaynak: [`lmstudio-plugin/`](../../lmstudio-plugin/).
 
 ## Katkıda Bulunanlar
 
@@ -359,7 +359,7 @@ url = {https://github.com/webbrain-one/webbrain}
 
 ## Lisans
 
-WebBrain, [GPL-3.0-or-later](LICENSE) lisansı altındadır;
+WebBrain, [GPL-3.0-or-later](../../LICENSE) lisansı altındadır;
 çünkü dağıtılan tarayıcı uzantısı, GPL lisanslı Xapian/libzim WebAssembly çalışma zamanını
 bünyesinde barındırır ve entegre eder.
 

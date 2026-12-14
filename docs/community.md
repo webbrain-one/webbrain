@@ -7,7 +7,7 @@ coordination between contributors.
 
 - **Invite:** https://discord.gg/cgC325ssfw
 - **Server setup and copy-paste content:** [`discord-setup.md`](discord-setup.md)
-- **Rules:** the project [Code of Conduct](../CODE_OF_CONDUCT.md) applies in full.
+- **Rules:** the project [Code of Conduct](CODE_OF_CONDUCT.md) applies in full.
 
 Discord is a _support and discussion_ channel. Bug reports, feature requests,
 and contributions still belong on
@@ -45,7 +45,7 @@ PR, move it to a GitHub issue so it does not get lost in chat.
 | `Moderator`   | Appointed by maintainers                                   | Enforces the Code of Conduct, moves/cleans channels         |
 
 `Contributor`, `Maintainer`, and `Moderator` are granted by maintainers, matching
-the roles in [`GOVERNANCE.md`](../GOVERNANCE.md). Being a Discord `Contributor`
+the roles in [`GOVERNANCE.md`](GOVERNANCE.md). Being a Discord `Contributor`
 does not grant repository rights; merge rights are a separate, GitHub-only
 decision.
 

@@ -6,7 +6,7 @@
  *
  * Or via npm: npm run build:chrome | build:firefox | build:all
  *
- * Why this exists (TODOs.md #5): the release path (`npm run build:zip`) builds
+ * Why this exists (docs/TODOs.md #5): the release path (`npm run build:zip`) builds
  * store-submission zips from the HEAD commit, which is correct for releases but
  * awkward for day-to-day development. Developers iterating on a dirty working
  * tree need a deterministic unpacked directory they can point

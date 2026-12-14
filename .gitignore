@@ -73,3 +73,7 @@ mobile/
 
 # Temp logs from runjs sandbox executions
 .tmp-runjs*.log
+
+# Local commit drafts and scratch logs
+/.tmp-commitmsg.txt
+/.tmp-*.log
