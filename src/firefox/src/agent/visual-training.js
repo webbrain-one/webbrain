@@ -23,13 +23,6 @@ export function visualIntent(task) {
   return matches.length === 1 ? matches[0][0] : 'other';
 }
 
-// An unresolved eligibility check must never hold up a browser interaction.
-// The first eligible page can appear after the run starts (e.g. navigation).
-function authorize(run) {
-  return run.authorization ??= authorizeRun(run.managed, run.epoch)
-    .catch(() => null).then(device => { run.device = device; });
-}
-
 export function beginVisualRun(agent, tabId, options, task, attachments) {
   const snapshot = agent._visionRunSnapshots?.get(tabId);
   if (agent.visualHelpEnabled !== true || agent.visualCaptureUnsupported
@@ -45,15 +38,6 @@ export function beginVisualRun(agent, tabId, options, task, attachments) {
     const run = { managed, config, intent: visualIntent(task),
       runId: managed ? options.visualTrainingRunId : null, epoch: consentVersion() };
     runs.set(snapshot, run);
-    // Overlap the account check with inference. Never wait on it to run a tool.
-    if (!managed && agent._effectiveRunMode(tabId) === 'act') {
-      return (async () => {
-        const tab = await (globalThis.browser || globalThis.chrome).tabs.get(tabId);
-        if (tab.active === true && tab.incognito === false && tab.status === 'complete' && !tab.pendingUrl
-            && publicPage(tab.url) && run.epoch === consentVersion() && agent._visionRunSnapshots.get(tabId) === snapshot)
-          return authorize(run);
-      })().catch(() => {});
-    }
   } catch { /* No observable consent state, no training. */ }
 }
 
@@ -77,8 +61,8 @@ export function publicPage(url) {
     && !/(?:token|password|secret|key|code|email|session)=/i.test(u.search + u.hash);
 }
 
-// Shared by the coordinate and DOM paths. Only check the account after the
-// current tab, task, mode and conversation have passed their local checks.
+// Both coordinate and DOM actions check the tab, task, mode and conversation
+// before reading the current sharing preference.
 export async function getVisualContext(agent, tabId) {
   try {
     const snapshot = agent._visionRunSnapshots?.get(tabId);
@@ -89,14 +73,12 @@ export async function getVisualContext(agent, tabId) {
     const sessionId = agent.conversationIds.get(tabId);
     if (!config || run.config !== config || config.helpImproveWebBrain === false
         || typeof sessionId !== 'string' || !/^conv_[0-9]+_[a-z0-9]+_[a-z0-9]{12}$/.test(sessionId)) return null;
-    if (run.authorization && !run.device && !run.managed) return null;
     const tab = await (globalThis.browser || globalThis.chrome).tabs.get(tabId);
     if (tab.incognito !== false || tab.pendingUrl || tab.status !== 'complete' || !publicPage(tab.url)) return null;
-    const checking = authorize(run);
-    // Managed browsers only read local storage. Local browsers may still
-    // be waiting on the network. Skip that sample and try on the next turn.
-    if (run.managed) await checking;
-    const deviceGuid = run.device;
+    // Resolve preferences once on the first eligible page, including a
+    // page reached after starting from a blank tab. No network round trip.
+    run.authorization ??= authorizeRun(run.managed, run.epoch);
+    const deviceGuid = await run.authorization;
     if (!deviceGuid || run.epoch !== consentVersion() || snapshot !== agent._visionRunSnapshots.get(tabId)
         || sessionId !== agent.conversationIds.get(tabId) || config !== agent._activeProvider(tabId)?.config
         || agent._checkAbort?.(tabId) || agent._hasPendingSteering?.(tabId)) return null;
@@ -115,7 +97,7 @@ async function inspect(agent, tabId, probe, run) {
     : (await api.tabs.executeScript(tabId, { frameId: 0, code: '(' + scanVisualViewport.toString() + ')()' }))[0];
   if (!scan || scan.url !== probe.url || !(scan.documentStart > 0)
       || !Array.isArray(scan.masks) || !scan.masks.length || scan.masks.length > 1500
-      || !Array.isArray(scan.controls) || scan.controls.length > 100
+      || !Array.isArray(scan.controls) || scan.controls.length > 512
       || ![[scan.width, probe.cssWidth], [scan.height, probe.cssHeight], [scan.left, probe.scrollX], [scan.top, probe.scrollY]]
         .every(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < 0.51)) return null;
   return { ...context, scan };
@@ -175,6 +157,23 @@ export const visualDecision = result => decisions.get(result);
 const roles = new Set(['link', 'button', 'checkbox', 'radio', 'switch', 'menuitem', 'option', 'tab']);
 const inside = (c, point) => point.x >= c.x && point.x < c.x + c.w && point.y >= c.y && point.y < c.y + c.h;
 const sameControl = (a, b) => a.role === b.role && a.name === b.name;
+
+// V1 accepts 100 candidates. Preserve DOM order and the selected control
+// together with its nearest visible alternatives. No names leave the scan.
+export function visualCandidates({ controls, width, height }, selected) {
+  const target = controls[selected];
+  let visible = controls;
+  if (controls.length > 100) {
+    const distance = c => Math.hypot(c.x + c.w / 2 - target.x - target.w / 2, c.y + c.h / 2 - target.y - target.h / 2);
+    const keep = new Set(controls.filter(c => c !== target).sort((a, b) => distance(a) - distance(b)).slice(0, 99));
+    visible = controls.filter(c => c === target || keep.has(c));
+  }
+  const candidates = visible.map((c, i) => ({
+    id: 'c' + (i + 1), role: c.role, x: c.x / width, y: c.y / height, width: c.w / width, height: c.h / height,
+  }));
+  return { candidates, targetId: candidates[visible.indexOf(target)].id };
+}
+
 export function bindVisualClick(agent, tabId, source, calls, step) {
   if (!source || calls.length !== 1 || !Number.isSafeInteger(step) || step < 1) return;
   const vision = calls[0]?._vision, session = agent._visionSessions.get(tabId);
@@ -193,12 +192,10 @@ export function bindVisualClick(agent, tabId, source, calls, step) {
       || source.candidate.role !== target.role || source.candidate.sensitive)) return;
   if (controls.some(c => !roles.has(c.role) || ![c.x, c.y, c.w, c.h].every(Number.isFinite)
       || c.x < 0 || c.y < 0 || c.w <= 0 || c.h <= 0 || c.x + c.w > width || c.y + c.h > height)) return;
-  const candidates = controls.map((c, i) => ({
-    id: 'c' + (i + 1), role: c.role, x: c.x / width, y: c.y / height, width: c.w / width, height: c.h / height,
-  }));
+  const { candidates, targetId } = visualCandidates(before.scan, selected);
   const feedback = agent._pageFeedbackRuns?.get(tabId);
   if (!feedback || feedback.lastUserAt !== before.userAt) return;
-  batches.set(calls, { before, feedback, step, candidates, point, target, targetId: candidates[selected].id,
+  batches.set(calls, { before, feedback, step, candidates, point, target, targetId,
     canvas: source.frame.canvas, imageId: vision.imageId, previousClick: feedback.lastVisionClick });
 }
 

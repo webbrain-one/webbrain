@@ -1,6 +1,6 @@
 // Visual uploads have their own fixed routes. The selected model and its API
 // key never determine where a screenshot goes or authenticate an upload.
-const LOCAL = 'https://webbrain.cloud/api/improvement';
+const LOCAL = 'https://webbrain.cloud/api/improvement/extension-visual-actions';
 const MANAGED = 'https://webbrain.cloud/v1';
 const PREFS = ['helpImproveWebBrain', 'webbrainCloudManaged', 'strictSecretMode', 'webbrainDeviceGuid'];
 const api = () => globalThis.browser || globalThis.chrome;
@@ -45,16 +45,12 @@ function preferenceChanged(changes, area) {
   }
 }
 
-function requestOptions(deviceGuid, managed, sharingEnabled, signal) {
-  return {
-    signal, credentials: managed ? 'omit' : 'include', redirect: 'error',
-    cache: 'no-store', referrerPolicy: 'no-referrer',
-    headers: {
-      'X-WebBrain-Device-Id': deviceGuid, 'X-WebBrain-Client': 'extension',
-      'X-WebBrain-Help-Improve': sharingEnabled ? '1' : '0',
-      'X-WebBrain-Visual-Training': sharingEnabled ? '1' : '0',
-    },
-  };
+// Scope this pseudonym to visual delivery. It is neither a login credential
+// nor a new preference. The same profile must be able to withdraw its examples.
+async function visualProfile(guid) {
+  const bytes = new TextEncoder().encode('webbrain-extension-visual-v1\0' + guid.toLowerCase());
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
 async function routeFor(managed, epoch, revoke = false) {
@@ -68,21 +64,11 @@ async function routeFor(managed, epoch, revoke = false) {
   return { managed, deviceGuid, apiKey: managed ? cloud.apiKey : null };
 }
 
-// Probe once per run. A local browser needs an authorized webbrain.cloud
-// login. This GET carries no page, prompt, provider or action information.
+// Both paths only read extension storage. Local capture never depends on
+// browser cookies, a Platform account, an eligibility request or a model key.
 export async function authorizeRun(managed, epoch) {
   const route = await routeFor(managed, epoch);
-  if (!route) return null;
-  if (!managed) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
-    try {
-      const res = await fetch(LOCAL + '/visual-eligibility',
-        requestOptions(route.deviceGuid, false, true, controller.signal));
-      if (!res.ok || (await res.json())?.eligible !== true) return null;
-    } finally { clearTimeout(timeout); }
-  }
-  return epoch === version ? route.deviceGuid : null;
+  return route && epoch === version ? route.deviceGuid : null;
 }
 
 async function revokeSession(sessionId, { managed, deviceGuid }) {
@@ -93,11 +79,18 @@ async function revokeSession(sessionId, { managed, deviceGuid }) {
 async function post({ managed, deviceGuid, apiKey }, sessionId, action, controller) {
   const timeout = setTimeout(() => controller.abort(), 4500);
   try {
-    const options = requestOptions(deviceGuid, managed, !!action, controller.signal);
-    await fetch((managed ? MANAGED + '/improvement' : LOCAL) + '/visual-actions', {
-      ...options, method: 'POST',
-      headers: { ...options.headers, 'Content-Type': 'application/json',
-        ...(managed ? { Authorization: 'Bearer ' + apiKey } : {}) },
+    const identity = managed
+      ? { 'X-WebBrain-Device-Id': deviceGuid, Authorization: 'Bearer ' + apiKey }
+      : { 'X-WebBrain-Visual-Profile': await visualProfile(deviceGuid) };
+    if (controller.signal.aborted) return;
+    const enabled = action ? '1' : '0';
+    await fetch(managed ? MANAGED + '/improvement/visual-actions' : LOCAL, {
+      signal: controller.signal, method: 'POST', credentials: 'omit', redirect: 'error',
+      cache: 'no-store', referrerPolicy: 'no-referrer',
+      headers: {
+        ...identity, 'Content-Type': 'application/json', 'X-WebBrain-Client': 'extension',
+        'X-WebBrain-Help-Improve': enabled, 'X-WebBrain-Visual-Training': enabled,
+      },
       body: JSON.stringify({ session_id: sessionId, visual_consent: !!action, ...(action ? { action } : {}) }),
     });
   } finally { clearTimeout(timeout); }
