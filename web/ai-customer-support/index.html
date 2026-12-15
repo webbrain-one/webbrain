@@ -434,6 +434,31 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .media-gallery { display: grid; gap: 16px; }
 .media-gallery .media-frame img { aspect-ratio: auto; }
 
+.landing-hero + .feature-tools { margin-block: 0 40px; }
+.guide-spotlight {
+  position: relative; isolation: isolate; display: flex; align-items: center;
+  margin: 0 0 44px; min-height: 228px; padding: 34px 4%;
+  overflow: hidden; border-radius: 16px; background: #08090e; color: #fff;
+}
+.guide-spotlight img {
+  position: absolute; z-index: -1; height: 100%; width: 76%; right: 0;
+  object-fit: cover; object-position: 72% 43%;
+  mask-image: linear-gradient(to right, transparent, black 48%);
+}
+.spotlight-copy { display: grid; gap: 18px; width: 50%; text-shadow: 0 1px 14px #000; }
+.spotlight-copy strong { font-size: clamp(24px, 3vw, 38px); letter-spacing: -.03em; text-wrap: balance; line-height: 1.1; }
+.spotlight-copy > span { font-size: 15px; font-weight: 600; }
+.spotlight-copy > span span { margin-left: 6px; }
+.guide-spotlight:hover { text-decoration: none; }
+.guide-spotlight:hover .spotlight-copy > span { text-decoration: underline; text-underline-offset: 5px; }
+.more-guides { border-block: 1px solid var(--border); padding: 8px 0; }
+.more-guides summary { font-size: 18px; font-weight: 650; cursor: pointer; padding: 12px 0; }
+.more-guides .related-grid { margin-block: 12px; }
+@media (max-width: 640px) {
+  .guide-spotlight { padding: 36vw 22px 24px; }
+  .guide-spotlight img { width: 100%; height: 48vw; top: 0; object-position: 81% 40%; mask-image: linear-gradient(black 40%, transparent); }
+  .spotlight-copy { width: 100%; gap: 12px; }
+}
 .landing-section { padding: 44px 0; border-top: 1px solid var(--border); }
 .landing-section > h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.01em; margin-bottom: 8px; }
 .landing-section .section-lede { color: var(--text-dim); max-width: 64ch; margin-bottom: 28px; }
@@ -567,6 +592,35 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     .wb-footer-copy { margin: 0; }
     .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
     .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
     .wb-footer-social { display: flex; align-items: center; gap: 8px; }
     .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
     .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
@@ -778,8 +832,8 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </div>
   </section>
 
-  <section class="landing-section" aria-labelledby="related-title">
-    <h2 id="related-title">More ways to use WebBrain</h2>
+  <details class="more-guides">
+    <summary>More ways to use WebBrain</summary>
     <div class="related-grid">
       <a class="related-card" href="/ai-browser-agent/">
         <strong>An AI browser agent that works where you already work</strong>
@@ -788,6 +842,10 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <a class="related-card" href="/automate-chrome-with-ai/">
         <strong>Automate Chrome with AI — no code, no Selenium</strong>
         <span>Browser automation</span>
+      </a>
+      <a class="related-card" href="/apocalypse-mode/">
+        <strong>Apocalypse Mode</strong>
+        <span>Offline AI and Wikipedia</span>
       </a>
       <a class="related-card" href="/local-ai-browser/">
         <strong>Run an AI agent locally — pages never leave your machine</strong>
@@ -813,9 +871,21 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <strong>Open-source browser automation you can actually read</strong>
         <span>Open-source browser automation</span>
       </a>
+      <a class="related-card" href="/video-downloader/">
+        <strong>Save a public video as an MP4</strong>
+        <span>Video downloader</span>
+      </a>
+      <a class="related-card" href="/full-page-screenshot/">
+        <strong>Capture a whole page in one PNG</strong>
+        <span>Full-page screenshot</span>
+      </a>
+      <a class="related-card" href="/screen-recorder/">
+        <strong>Record a tab, a window or your whole screen</strong>
+        <span>Chrome screen recorder</span>
+      </a>
       <a class="related-card" href="/ai-form-filler/">
-        <strong>An AI agent that fills out forms without breaking them</strong>
-        <span>AI agent that fills out forms</span>
+        <strong>Fill out forms with your saved details</strong>
+        <span>AI form filler</span>
       </a>
       <a class="related-card" href="/ai-web-scraping-extension/">
         <strong>An AI web scraping extension that reads pages, not just HTML</strong>
@@ -874,7 +944,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <span>AI for travel</span>
       </a>
     </div>
-  </section>
+  </details>
 </main>
 
 <!-- Site footer: start -->
@@ -887,6 +957,21 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="wb-footer-row">
       <div class="wb-footer-links">
         <a href="/">Browser extension</a>
+      <details class="wb-footer-usecases">
+        <summary>Use cases<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+        </div>
+      </details>
         <a href="/websites/">For websites</a>
         <a href="/desktop/">Desktop</a>
         <a href="/research/">Research</a>
@@ -914,6 +999,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 <script>
   // Match the homepage's Firefox and Windows-only Edge install destinations.
   (function () {
+    if (document.querySelector('[data-chrome-only]')) return;
     const agent = navigator.userAgent;
     const platform = navigator.userAgentData?.platform || navigator.platform;
     let href, label;

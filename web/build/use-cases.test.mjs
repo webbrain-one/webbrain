@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { applyTemplate, serializeScriptJson } from './build.mjs';
 import { renderLandingPages } from './landing.mjs';
@@ -11,6 +11,12 @@ const css = read('./use-cases.css');
 const en = JSON.parse(read('./locales/en.json'));
 const locale = { code: 'en', bcp47: 'en-US', dir: 'ltr', isDefault: true };
 const origin = 'https://webbrain.one';
+const featureTools = [
+  ['/video-downloader/', 'features.video_download'],
+  ['/full-page-screenshot/', 'features.full_screenshot'],
+  ['/screen-recorder/', 'features.screen_recording'],
+  ['/ai-form-filler/', 'features.form_filler'],
+];
 const pages = (items) => renderUseCases(template, items, css, { origin, serializeScriptJson });
 const entry = {
   slug: 'test-demo', pr: 733, title: 'Test title', category: 'Programming',
@@ -21,6 +27,67 @@ const entry = {
 test('missing or empty use cases produce no output', () => {
   assert.deepEqual(pages(undefined), []);
   assert.deepEqual(pages([]), []);
+});
+
+test('every locale pairs featured covers with playable demos and keeps the full catalog in the footer', () => {
+  const catalog = JSON.parse(read('./use-cases.json'));
+  const home = read('./template.html').match(/<section [^>]*id="use-cases"[\s\S]*?<\/section>/)[0];
+  for (const language of JSON.parse(read('./languages.json'))) {
+    const dict = JSON.parse(read(`./locales/${language.code}.json`));
+    const { html, missing } = applyTemplate(home + '{{site_footer}}', dict, language);
+    assert.deepEqual([...missing], [], language.code);
+    const [carousel, footer] = html.split('</section>');
+    assert.doesNotMatch(carousel, /class="section-subtitle"/, language.code);
+    const slides = [...carousel.matchAll(/<article [^>]*id="([^"]+)"([^>]*)>([\s\S]*?)<\/article>/g)];
+    const picks = [...carousel.matchAll(/class="case-pick"[^>]*aria-controls="([^"]+)"[^>]*aria-current="(true|false)"/g)];
+    assert.equal(slides.length, 4);
+    assert.deepEqual(picks.map(p => p[1]), slides.map(s => s[1]));
+    for (const [index, [, id, attrs, body]] of slides.entries()) {
+      assert.equal(attrs.includes(' inert'), index !== 0, id);
+      assert.equal(picks[index][2], String(index === 0), id);
+      const slug = body.match(/href="\/use-cases\/([^/]+)\/"/)[1];
+      assert.ok(catalog.some(item => item.slug === slug), slug);
+      assert.ok(body.includes(`src="/assets/use-cases/${slug}.webp"`));
+      assert.ok(body.includes(`href="/assets/use-cases/${slug}.mp4"`));
+    }
+    for (const { slug } of catalog) assert.ok(footer.includes(`href="/use-cases/${slug}/"`));
+  }
+});
+
+test('each homepage shows four localized tools before the six expandable features', () => {
+  for (const { code, isDefault } of JSON.parse(read('./languages.json'))) {
+    const dict = JSON.parse(read(`./locales/${code}.json`));
+    const home = read(isDefault ? '../index.html' : `../${code}/index.html`);
+    const features = home.match(/<section [^>]*id="features"[\s\S]*?<\/section>/)[0];
+    const [visible, more] = features.split('<details class="features-more">');
+    const tools = visible.match(/<ul class="feature-tools">([\s\S]*?)<\/ul>/)?.[1] || '';
+    const links = [...tools.matchAll(/<a [^>]*href="([^"]+)"[^>]*>(?:\s*<svg\b[^>]*>[\s\S]*?<\/svg>\s*)?([\s\S]*?)<\/a>/g)];
+    assert.deepEqual(links.map(([, path, label]) => [path, label.trim()]),
+      featureTools.map(([path, key]) => [path, dict[key]]), code);
+    assert.match(more, /<summary>[\s\S]*?<\/summary>/, code);
+    assert.equal(more.split('</details>')[0].match(/<h3>/g)?.length, 6, code);
+  }
+});
+
+test('homepage tool pages have matching canonical URLs, sitemap entries, media and browser support', () => {
+  const sitemap = read('../sitemap.xml');
+  for (const [path] of featureTools) {
+    const html = read(`..${path}index.html`);
+    const url = origin + path;
+    assert.ok(html.includes(`rel="canonical" href="${url}"`), path);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), path);
+    const model = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const app = model['@graph'].find(item => item['@type'] === 'SoftwareApplication');
+    assert.equal(app.url, url);
+    const chromeOnly = path === '/screen-recorder/';
+    assert.equal(/<section\b[^>]* data-chrome-only\b/.test(html), chromeOnly, path);
+    assert.equal(app.operatingSystem === 'Chrome', chromeOnly, path);
+    const media = html.match(/class="hero-media[^"]*">([\s\S]*?)<\/section>/)?.[1] || '';
+    assert.match(media, /<(?:video|img)\b[^>]* src="\//, path);
+    for (const [, asset] of media.matchAll(/(?:src|poster)="(\/[^"]+)"/g)) {
+      assert.ok(statSync(new URL(`..${asset}`, import.meta.url)).size > 0, asset);
+    }
+  }
 });
 
 test('use case page and sitemap share the same media, metadata and route', () => {
@@ -46,6 +113,42 @@ test('use case page and sitemap share the same media, metadata and route', () =>
   assert.ok(html.includes(`property="og:image" content="${result.video.thumbnailUrl}"`));
 });
 
+test('search pages pair relevant walkthroughs with their own cover and keep the shared tool links', () => {
+  const { pages } = JSON.parse(read('./landing.json'));
+  for (const page of pages) {
+    const html = read(`../${page.slug}/index.html`);
+    const links = html.match(/<ul class="feature-tools">([\s\S]*?)<\/ul>/)?.[1];
+    assert.equal(Boolean(links), Boolean(page.featureTools), page.slug);
+    if (links) {
+      assert.deepEqual([...links.matchAll(/href="([^"]+)"/g)].map(match => match[1]), featureTools.map(([path]) => path), page.slug);
+    }
+    if (!page.featuredGuide && !page.offlineGuide) continue;
+    const path = page.offlineGuide ? '/apocalypse-mode/' : `/use-cases/${page.featuredGuide}`;
+    const spotlight = html.match(/<a class="guide-spotlight" href="([^"]+)">\s*<img src="([^"]+)"/);
+    assert.equal(spotlight?.[1], path, page.slug);
+    const target = read(`..${path.replace(/\/$/, '')}/index.html`);
+    assert.ok(target.includes(`rel="canonical" href="${origin}${path}"`), path);
+    assert.ok(statSync(new URL(`..${spotlight[2]}`, import.meta.url)).size > 0);
+  }
+});
+
+test('Apocalypse Mode has a dedicated guide, opt-in film and setup links distinct from the docs', () => {
+  const html = read('../apocalypse-mode/index.html');
+  assert.ok(html.includes(`rel="canonical" href="${origin}/apocalypse-mode/"`));
+  assert.match(html, /<h1 [^>]*>Apocalypse Mode<\/h1>/);
+  assert.match(html, /href="\/assets\/apocalypse-mode.mp4"/);
+  assert.doesNotMatch(html, /<video[^>]*\b(?:src|autoplay)=?/);
+  assert.match(html, /href="\/docs\/apocalypse-mode\/"/);
+  assert.match(html, /href="\/blog\/why-we-built-apocalypse-mode\/"/);
+  assert.equal(html.match(/class="prepared"/g)?.length, 4);
+  assert.equal(html.match(/class="disconnected"/g)?.length, 4);
+  for (const { code, isDefault } of JSON.parse(read('./languages.json'))) {
+    const home = read(isDefault ? '../index.html' : `../${code}/index.html`);
+    assert.match(home, /<a class="apocalypse-compact-kicker" href="\/apocalypse-mode\/"/, code);
+    assert.match(home, /href="\/docs\/apocalypse-mode\/"/, code);
+  }
+});
+
 test('transcript and page content remain plain text through both template passes', () => {
   const text = '$& </script><script>bad()</script> {{site_footer}} & "quotes"';
   const [result] = pages([{ ...entry, title: text, captions: text, released: true }, { ...entry, slug: 'next' }]);
@@ -65,7 +168,10 @@ test('search pages and guides share the narrated player, credits and homepage en
     transcript: videos[pr].cues.join('\n'), disclosure,
   }]));
   const useCasePages = renderUseCases(template, guides, css, { origin, serializeScriptJson, narrations });
-  const landingPages = renderLandingPages(template, data, read('./landing.css'), { origin, useCasePages });
+  const landingPages = renderLandingPages(template, data, read('./landing.css'), {
+    origin, useCasePages,
+    apocalypse: { content: read('./apocalypse.html'), styles: read('./apocalypse.css') },
+  });
   for (const { slug, html: source } of [...landingPages, ...useCasePages]) {
     const { html, missing } = applyTemplate(source, en, locale, 'landing');
     assert.equal(missing.size, 0, slug);

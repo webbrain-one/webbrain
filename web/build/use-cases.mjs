@@ -172,18 +172,17 @@ export function renderUseCases(template, pages, styles, { origin, serializeScrip
     ].filter(Boolean).join('\n\n');
     const values = {
       landing_title: esc(title), landing_description: esc(page.description),
+      landing_og_image: esc(video.thumbnailUrl), landing_twitter_image: esc(video.thumbnailUrl), landing_image_size: '',
       landing_jsonld: serializeScriptJson(schema, 2).replace(/\{\{/g, '\\u007b\\u007b'),
       landing_styles: styles, landing_nav_current: '', page_url: esc(url), landing_main: main,
     };
     // The shared template's default sharing images have a different aspect ratio.
     const html = template
-      .replace(/  <meta property="og:image:(?:width|height)"[^>]+>\n/g, '')
-      .replace(/https:\/\/webbrain\.one\/(?:og|twitter)-image\.png/g, () => esc(video.thumbnailUrl))
       .replace('<meta name="robots" content="index, follow">', () =>
         `<meta property="og:image:alt" content="${esc(page.demoTitle)}">
   <meta name="twitter:image:alt" content="${esc(page.demoTitle)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">`)
       .replace(/\{\{(landing_\w+|page_url)\}\}/g, (_, key) => values[key]);
-    return { slug: page.slug, path, html, video, recording, narrated };
+    return { slug: page.slug, title: page.title, duration: page.duration, path, html, video, recording, narrated };
   });
 }

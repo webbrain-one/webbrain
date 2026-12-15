@@ -2452,183 +2452,313 @@
       font-size: 16px;
     }
 
-    .features-grid {
+    /* Use cases. Stack the slides in one grid cell so the tallest translation
+       sets the height once. The art extends under the filmstrip on wide screens. */
+    .use-cases-section { scroll-margin-top: 68px; }
+    .use-cases-section .section-intro {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+    .use-cases-section svg { flex: none; }
+    .case-arrows:not([hidden]), .case-picks:not([hidden]) { display: flex; gap: 10px; }
+    .case-arrows button {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--tint-stronger);
+      border-radius: 50%;
+      cursor: pointer;
     }
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      transition: all 0.25s;
-    }
-    .feature-card:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(108,99,255,0.2);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px var(--shadow-card);
-    }
-    /* Cave-wall plates: pigments on limestone in light theme, torchlit dark
-       stone with chalk/bone & glowing ochre pigments in dark theme. */
-    :root {
-      --cv-rock-bg: #1e1916;
-      --cv-red: #d45534;
-      --cv-ink: #e8d5b5;
-      --cv-ochre: #e2a442;
-      --cv-bone: #1f1915;
-      --cv-bison-fill: #c44a2a;
-      --cv-bison-leg-far: #6d2817;
-      --cv-bison-leg-near: #963820;
-      --cv-bison-shade: #4c1a0e;
-      --cv-bison-hi: #df6c37;
-      --cv-bison-outline: #1d110c;
-    }
-    :root[data-theme="light"] {
-      --cv-rock-bg: #d9b783;
-      --cv-red: #8e3118;
-      --cv-ink: #2a1b14;
-      --cv-ochre: #c98a2c;
-      --cv-bone: #e8cf9c;
-      --cv-bison-fill: #8e3118;
-      --cv-bison-leg-far: #4a1c0f;
-      --cv-bison-leg-near: #6e2412;
-      --cv-bison-shade: #3a140b;
-      --cv-bison-hi: #b2471f;
-      --cv-bison-outline: #1d110c;
-    }
-    .feature-card { position: relative; overflow: hidden; }
-    .feature-plate {
+    .case-arrows button:hover { background: var(--tint-medium); }
+    .case-stage {
       position: relative;
-      height: 168px;
-      margin: -28px -28px 22px;
-      border-bottom: 1px solid var(--border);
-      background: var(--cv-rock-bg);
+      isolation: isolate;
       overflow: hidden;
+      touch-action: pan-y pinch-zoom;
+      background: #030813;
+      color: #fff;
+      border-radius: 24px;
+      box-shadow: 0 14px 36px -18px var(--shadow-strong);
     }
-    :root:not([data-theme="light"]) .feature-plate::after {
+    .case-slides { display: grid; }
+    .case-slide {
+      --shade: #030813;
+      position: relative;
+      grid-area: 1 / 1;
+      min-height: clamp(420px, 38vw, 510px);
+      display: flex;
+      align-items: center;
+      background: var(--shade);
+    }
+    .case-slide[inert] { visibility: hidden; opacity: 0; }
+    .case-hotel { --shade: #110807; }
+    .case-study { --shade: #05130a; }
+    .case-patent { --shade: #020b1a; }
+    .case-cover {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      width: 71%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 64% center;
+      mask-image: linear-gradient(to right, transparent, #000 34%);
+      pointer-events: none;
+    }
+    .case-slide::after {
       content: "";
       position: absolute;
       inset: 0;
-      pointer-events: none;
-      background: radial-gradient(85% 95% at 50% 42%, rgba(255,176,94,0.11), rgba(10,8,6,0.42) 85%);
+      background: linear-gradient(to right, var(--shade) 5%, transparent 66%),
+                  linear-gradient(to top, rgb(0 0 0 / 55%), transparent 30%);
     }
-    .feature-plate svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .feature-plate .cv-rock-d { display: block; }
-    .feature-plate .cv-rock-l { display: none; }
-    :root[data-theme="light"] .feature-plate .cv-rock-d { display: none; }
-    :root[data-theme="light"] .feature-plate .cv-rock-l { display: block; }
-    .cave-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-    .feature-card h3 {
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: 8px;
+    [dir="rtl"] .case-slide::after,
+    [dir="rtl"] :is(.case-cover, .case-arrows svg, .case-steps svg) { transform: scaleX(-1); }
+    .case-copy {
+      position: relative;
+      z-index: 1;
+      width: 49%;
+      padding: 48px 0;
+      padding-inline-start: clamp(34px, 5vw, 72px);
+      overflow-wrap: anywhere;
     }
-    .feature-card p {
-      color: var(--text-dim);
-      font-size: 14px;
-      line-height: 1.6;
+    .case-source {
+      display: inline-block;
+      color: #fff;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
     }
-    /* Inline consent/permission note on powerful-capability cards, so the
-       "is this opt-in / confirmed per-action?" answer sits with the feature
-       instead of only in the security section further down. */
-    .feature-card .feature-note {
+    .case-news .case-source, .case-study .case-source { font: bold 24px/1.2 Georgia, serif; }
+    .case-study .case-source { font-variant: small-caps; letter-spacing: 0.02em; font-weight: 500; }
+    .case-copy h3 {
+      max-width: 18ch;
+      font-size: clamp(36px, 4.25vw, 60px);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.032em;
+      text-wrap: balance;
+      margin: 22px 0 16px;
+    }
+    .case-copy h3:lang(ar), .case-copy h3:lang(fa), .case-copy h3:lang(hi),
+    .case-copy h3:lang(bn), .case-copy h3:lang(th) { line-height: 1.3; letter-spacing: normal; }
+    .case-copy p {
+      max-width: 44ch;
+      color: #e1e5ee;
+      font-size: clamp(16px, 1.35vw, 18px);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+    .case-actions {
       display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--text-dim);
-    }
-    .feature-card .feature-note::before {
-      content: '🔒';
-      flex: 0 0 auto;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-    /* Progressive enhancement: the grid ships fully expanded, and JS collapses
-       it to the six headline capabilities. Without JS all twelve stay visible
-       and the toggle never renders. */
-    .features-grid[data-collapsed="true"] .feature-card[data-extra] {
-      display: none;
-    }
-    .features-more {
-      display: none;
-      justify-content: center;
-      margin-top: 28px;
-    }
-    .features-grid[data-collapsed] + .features-more {
-      display: flex;
-    }
-    .features-more-btn {
-      display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      color: var(--text);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font: inherit;
-      font-size: 14px;
+      gap: 8px 26px;
+      margin-top: 32px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .case-actions a { display: inline-flex; align-items: center; min-height: 48px; line-height: 1.3; }
+    .case-play {
+      padding: 12px 22px;
+      gap: 9px;
+      color: #0b1020;
+      background: #fff;
+      border-radius: 30px;
+    }
+    .case-play:hover { background: #e5eaff; text-decoration: none; }
+    .case-play span {
+      font-size: 13px;
       font-weight: 600;
+      color: #535966;
+      padding-inline-start: 11px;
+      margin-inline-start: 2px;
+      border-inline-start: 1px solid #c8cbd2;
+    }
+    .case-steps { color: #fff; gap: 4px; text-underline-offset: 4px; }
+    .case-picks {
+      position: absolute;
+      inset-inline-end: 32px;
+      bottom: 32px;
+      z-index: 1;
+    }
+    .case-pick {
+      width: clamp(64px, 6.8vw, 92px);
+      aspect-ratio: 1.55;
+      border: 0;
+      border-radius: 9px;
+      background: #000;
+      box-shadow: 0 0 0 1px rgb(255 255 255 / 32%), 0 4px 10px rgb(0 0 0 / 25%);
       cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, transform 0.2s;
     }
-    .features-more-btn:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .features-more-btn:focus-visible {
-      outline: 2px solid var(--accent-glow);
-      outline-offset: 2px;
-    }
-    .features-more-btn svg {
-      width: 14px;
-      height: 14px;
-      color: var(--text-dim);
-      transition: transform 0.2s;
-    }
-    .features-more-btn[aria-expanded="true"] svg {
-      transform: rotate(180deg);
-    }
-    .features-guide-note {
-      margin: 18px 0 0;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .features-guide-icons {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      vertical-align: -3px;
-      margin-inline-end: 8px;
-    }
-    .features-guide-icon {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      object-fit: contain;
+    .case-pick img {
       display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      opacity: 0.76;
+      pointer-events: none;
     }
-    .features-guide-note a {
-      color: var(--accent2);
-      text-decoration: underline;
+    .case-pick[aria-current="true"] { outline: 2px solid #fff; outline-offset: 2px; }
+    .case-pick:hover img, .case-pick[aria-current="true"] img { opacity: 1; }
+    .case-stage :focus-visible { outline: 3px solid #c7bdff; outline-offset: 5px; }
+    .case-arrows button:focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Reveal immediately so a keyboard user can focus the incoming link. */
+      .case-slide { transition: opacity .38s ease; }
+      .case-slide[inert] { transition: opacity .38s ease, visibility 0s .38s; }
+      .case-pick { transition: transform .2s ease; }
+      @media (hover: hover) {
+        .case-pick:hover { transform: translateY(-3px); }
+      }
+    }
+    @media (max-width: 1050px) {
+      .case-copy { width: 53%; }
+      .case-actions { font-size: 14px; column-gap: 16px; }
+      .case-play { padding-inline: 16px; }
+      .case-picks { inset-inline-end: 22px; bottom: 22px; }
+    }
+    @media (max-width: 760px) {
+      .use-cases-section { padding: 48px 16px; }
+      .use-cases-section .section-intro { margin-bottom: 18px; }
+      .use-cases-section .section-title { font-size: clamp(22px, 6.5vw, 30px); }
+      .case-arrows:not([hidden]) { gap: 6px; }
+      .case-arrows button { width: 40px; height: 40px; }
+      .case-stage { border-radius: 18px; }
+      .case-slide {
+        --art-height: clamp(204px, 58vw, 310px);
+        padding-top: calc(var(--art-height) - 40px);
+        align-items: flex-start;
+      }
+      .case-cover {
+        width: 100%;
+        height: var(--art-height);
+        mask-image: linear-gradient(black 57%, transparent);
+      }
+      .case-slide::after { display: none; }
+      .case-copy { width: 100%; padding: 0 20px 102px; }
+      .case-source, .case-news .case-source, .case-study .case-source { font-size: 18px; }
+      .case-copy h3 { font-size: clamp(29px, 7vw, 40px); margin: 12px 0; line-height: 1.12; }
+      .case-copy p { font-size: 15px; }
+      .case-actions { margin-top: 20px; gap: 4px 14px; }
+      .case-actions a { min-height: 44px; }
+      .case-play { padding: 11px 14px; gap: 6px; }
+      .case-play span { padding-inline-start: 8px; }
+      .case-picks { inset-inline: 20px; }
+      .case-pick { flex: 1 1 0; min-width: 0; max-width: 96px; height: clamp(44px, 12vw, 54px); }
+    }
+    /* One continuous frieze, with the three captions aligned to the paintings. */
+    #features { padding-block: 48px; scroll-margin-top: 68px; }
+    #features .section-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+    .features-guide-note, .features-guide-icons { display: flex; align-items: center; }
+    .features-guide-icons { gap: 4px; }
+    .features-guide-note { gap: 10px; font-size: 14px; font-weight: 550; }
+    .features-guide-note a { color: var(--text); text-underline-offset: 4px; }
+    .features-guide-note a::after { content: " ↗"; }
+    .features-cave {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 1;
+      object-fit: cover;
+    }
+    .features-core, .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 36px;
+      overflow-wrap: anywhere;
+    }
+    .features-core { margin-top: 18px; text-align: center; }
+    .features-core h3 { font-size: clamp(20px, 1.75vw, 24px); line-height: 1.25; letter-spacing: -0.02em; }
+    .features-core h3:is(:lang(ar), :lang(fa), :lang(hi), :lang(bn), :lang(th)) { letter-spacing: normal; line-height: 1.4; }
+    .features-core p {
+      max-width: 40ch;
+      margin: 8px auto 0;
+      line-height: 1.5;
+      text-wrap: balance;
+      color: color-mix(in srgb, var(--text-dim), var(--text) 35%);
+    }
+    .feature-tools {
+      margin: 28px 0 0;
+      padding: 10px 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px 16px;
+      list-style: none;
+      border-block: 1px solid var(--tint-strong, var(--border));
+    }
+    .feature-tools a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 100%;
+      min-height: 44px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-decoration: none;
       text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
     }
-    .features-guide-note a:hover { color: var(--text); }
-    .features-guide-note a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
-    @media (prefers-reduced-motion: reduce) {
-      .features-more-btn,
-      .features-more-btn svg { transition: none; }
-      .features-more-btn:hover { transform: none; }
+    .feature-tools svg { flex: none; color: #edb574; }
+    [data-theme="light"] .feature-tools svg { color: #99541b; }
+    .feature-tools a:hover, .feature-tools a:focus-visible { text-decoration: underline; }
+    @media (max-width: 760px) {
+      .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+      .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
+    }
+    .features-more { margin-top: 20px; }
+    .features-more summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      margin-inline: auto;
+      padding: 10px 20px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      list-style: none;
+      border-radius: 24px;
+      border: 1px solid var(--tint-stronger);
+      cursor: pointer;
+    }
+    .features-more summary::-webkit-details-marker,
+    .features-more:not([open]) summary span:last-of-type,
+    .features-more[open] summary span:first-of-type { display: none; }
+    .features-more[open] summary svg { transform: rotate(180deg); }
+    .features-more summary:hover { background: var(--tint-soft); }
+    #features :focus-visible { outline: 2px solid var(--accent2); outline-offset: 4px; }
+    .features-grid { margin-top: 24px; }
+    .features-grid > div { border-top: 1px solid var(--tint-strong); padding-top: 18px; }
+    .features-grid h3 { font-size: 17px; line-height: 1.35; }
+    .features-grid p { margin-top: 8px; font-size: 14px; color: var(--text-dim); }
+    .features-grid .feature-note { border-inline-start: 2px solid var(--tint-stronger); padding-inline-start: 12px; }
+    @media (max-width: 760px) {
+      #features { display: flex; flex-direction: column; padding: 32px 16px; }
+      #features .section-intro { display: contents; }
+      #features .section-title { margin-bottom: 14px; }
+      .features-guide-note { order: 1; align-self: center; margin-top: 24px; font-size: 13px; }
+      .features-core { grid-template-columns: 1fr; gap: 18px; text-align: start; }
+      .features-core h3 { font-size: 18px; }
+      .features-core p { font-size: 15px; max-width: none; margin-top: 3px; text-wrap: pretty; }
     }
 
     /* ================================================================
@@ -3001,25 +3131,30 @@
     .apocalypse-compact-card {
       position: relative;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
+      isolation: isolate;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
       padding: 24px 30px;
-      background: #11100e;
+      padding-inline-end: 38%;
+      background: #090807;
       color: #f5f2e9;
       border: 1px solid #34302a;
       border-radius: 18px;
       box-shadow: 0 16px 40px rgba(9, 8, 6, .24);
       overflow: hidden;
     }
-    .apocalypse-compact-card::before {
-      content: '';
+    .apocalypse-landscape {
       position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
-      width: 4px;
-      background: #f0a72f;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: 62%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 83% 48%;
+      mask-image: linear-gradient(to right, transparent, #0005 31%, black 52%);
     }
+    [dir="rtl"] .apocalypse-landscape { inset-inline-start: auto; inset-inline-end: 0; transform: scaleX(-1); }
     .apocalypse-compact-info {
       min-width: 0;
       display: flex;
@@ -3034,7 +3169,12 @@
       font: 750 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       text-transform: uppercase;
       letter-spacing: .14em;
+      width: fit-content;
+      text-decoration: none;
     }
+    .apocalypse-compact-kicker:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .apocalypse-compact-kicker::after { content: ""; position: absolute; inset: 0; }
+    .apocalypse-compact-kicker:focus-visible::after { outline: 2px solid #f7bd5f; outline-offset: -4px; border-radius: 16px; }
     .apocalypse-compact-kicker .apocalypse-kicker-mark {
       font-size: 16px;
     }
@@ -3051,11 +3191,11 @@
       font-size: 14px;
       line-height: 1.5;
     }
-    .apocalypse-compact-lead strong {
-      color: #f5f2e9;
-    }
+    .apocalypse-compact-lead strong { display: block; color: #f5f2e9; }
     .apocalypse-compact-actions {
+      position: relative;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 14px;
       flex-shrink: 0;
@@ -3094,13 +3234,11 @@
     .apocalypse-docs-link:hover {
       color: #ffd590;
     }
-    @media (max-width: 820px) {
+    @media (max-width: 700px) {
       .apocalypse-compact-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 22px 20px;
-        gap: 18px;
+        padding: min(30vw, 155px) 20px 22px;
       }
+      .apocalypse-landscape { width: 100%; height: min(41vw, 204px); object-position: 90% 43%; mask-image: linear-gradient(black 49%, transparent); }
       .apocalypse-compact-actions {
         width: 100%;
         justify-content: flex-start;
@@ -4041,10 +4179,8 @@
     .compare-note { max-width: 640px; margin-top: 20px; color: var(--text-dim); font-size: 13px; }
     .compare-table-wrap { max-width: none; margin: 0; }
     .voices-section { max-width: var(--max-w); }
-    .features-more,
     .faq-inline-cta-wrap,
     .share-row { justify-content: flex-start; }
-    .features-guide-note { text-align: start; }
     .faq-inline-section { max-width: var(--max-w); }
     .faq-inline-grid { max-width: 860px; }
     .faq-bridge { margin-inline: 0; }
@@ -4381,6 +4517,8 @@
     .video-dialog-close:hover { background: var(--tint-soft); }
     .video-dialog-close svg { width: 16px; height: 16px; }
     .video-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 110px); background: #000; }
+    .video-dialog.case-video { width: min(900px, calc(100vw - 24px), (100dvh - 110px) * 4 / 3); }
+    .video-dialog.case-video video { aspect-ratio: 4 / 3; }
 
     @keyframes home-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     .hero-copy { animation: home-rise 0.5s ease-out both; }
@@ -4499,7 +4637,6 @@
     .section-aside > .download-companion { grid-column: 1; grid-row: 2; margin-top: 24px; }
     .faq-inline-section { max-width: var(--max-w); }
 
-    .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .apocalypse-banner-section { max-width: var(--max-w); padding-inline: 24px; }
 
     /* Share banner: the words on the left, the buttons on the right. */
@@ -4653,6 +4790,35 @@
     .wb-footer-copy { margin: 0; }
     .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
     .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
     .wb-footer-social { display: flex; align-items: center; gap: 8px; }
     .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
     .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
@@ -5574,132 +5740,203 @@
   </div>
 </section>
 
-<!-- 5. FEATURES (Core cards first, trimmed) -->
+<!-- 4b. USE CASES -->
+<section class="section use-cases-section" id="use-cases" aria-labelledby="use-cases-title">
+  <header class="section-intro">
+    <h2 class="section-title" id="use-cases-title">看看 WebBrain 如何工作</h2>
+    <div class="case-arrows" hidden>
+      <button type="button" aria-label="上一个演示场景">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <button type="button" aria-label="下一个演示场景">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="case-stage"><div class="case-slides" aria-live="polite">
+      <article class="case-slide case-news" id="case-news" aria-labelledby="case-news-title">
+        <img class="case-cover" loading="lazy" src="/assets/use-cases/trace-news-sources.webp" alt="">
+        <div class="case-copy">
+          <span class="case-source" lang="en" dir="ltr">The Guardian</span>
+          <h3 id="case-news-title">追溯新闻来源</h3>
+          <p>从一篇关于海王星光环的报道追溯到 NASA 的原文，核实望远镜究竟拍到了什么。</p>
+          <div class="case-actions">
+            <a class="case-play" href="/assets/use-cases/trace-news-sources.mp4" aria-haspopup="dialog" aria-controls="home-video-dialog">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 4 16.5z"/></svg>
+              观看演示 <span>0:30</span>
+            </a>
+            <a class="case-steps" href="/use-cases/trace-news-sources/" hreflang="en">
+              查看步骤
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="case-slide case-hotel" id="case-hotel" aria-labelledby="case-hotel-title" inert>
+        <img class="case-cover" loading="lazy" src="/assets/use-cases/check-hotel-cancellation-rules.webp" alt="">
+        <div class="case-copy">
+          <span class="case-source" lang="en" dir="ltr">Booking.com</span>
+          <h3 id="case-hotel-title">可以免费取消吗？</h3>
+          <p>预订伦敦的酒店前，查清哪些取消条款会随房型和入住日期而变化。</p>
+          <div class="case-actions">
+            <a class="case-play" href="/assets/use-cases/check-hotel-cancellation-rules.mp4" aria-haspopup="dialog" aria-controls="home-video-dialog">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 4 16.5z"/></svg>
+              观看演示 <span>0:30</span>
+            </a>
+            <a class="case-steps" href="/use-cases/check-hotel-cancellation-rules/" hreflang="en">
+              查看步骤
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="case-slide case-study" id="case-study" aria-labelledby="case-study-title" inert>
+        <img class="case-cover" loading="lazy" src="/assets/use-cases/make-flashcards-from-wikipedia.webp" alt="">
+        <div class="case-copy">
+          <span class="case-source" lang="en" dir="ltr">Wikipedia</span>
+          <h3 id="case-study-title">把文章变成记忆卡片</h3>
+          <p>用维基百科文章生成的问答题，测测自己对光合作用了解多少。</p>
+          <div class="case-actions">
+            <a class="case-play" href="/assets/use-cases/make-flashcards-from-wikipedia.mp4" aria-haspopup="dialog" aria-controls="home-video-dialog">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 4 16.5z"/></svg>
+              观看演示 <span>0:30</span>
+            </a>
+            <a class="case-steps" href="/use-cases/make-flashcards-from-wikipedia/" hreflang="en">
+              查看步骤
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="case-slide case-patent" id="case-patent" aria-labelledby="case-patent-title" inert>
+        <img class="case-cover" loading="lazy" src="/assets/use-cases/read-patent-claims.webp" alt="">
+        <div class="case-copy">
+          <span class="case-source" lang="en" dir="ltr">Google Patents</span>
+          <h3 id="case-patent-title">这些积木是怎么扣在一起的？</h3>
+          <p>对照这份 1961 年玩具专利的第一项权利要求和附图，看看积木是如何咬合的。</p>
+          <div class="case-actions">
+            <a class="case-play" href="/assets/use-cases/read-patent-claims.mp4" aria-haspopup="dialog" aria-controls="home-video-dialog">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 4 16.5z"/></svg>
+              观看演示 <span>0:30</span>
+            </a>
+            <a class="case-steps" href="/use-cases/read-patent-claims/" hreflang="en">
+              查看步骤
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="case-picks" role="group" aria-label="切换演示场景" hidden>
+      <button class="case-pick" type="button" aria-controls="case-news" aria-label="追溯新闻来源" aria-current="true">
+        <img loading="lazy" src="/assets/use-cases/trace-news-sources.webp" alt="">
+      </button>
+      <button class="case-pick" type="button" aria-controls="case-hotel" aria-label="可以免费取消吗？" aria-current="false">
+        <img loading="lazy" src="/assets/use-cases/check-hotel-cancellation-rules.webp" alt="">
+      </button>
+      <button class="case-pick" type="button" aria-controls="case-study" aria-label="把文章变成记忆卡片" aria-current="false">
+        <img loading="lazy" src="/assets/use-cases/make-flashcards-from-wikipedia.webp" alt="">
+      </button>
+      <button class="case-pick" type="button" aria-controls="case-patent" aria-label="这些积木是怎么扣在一起的？" aria-current="false">
+        <img loading="lazy" src="/assets/use-cases/read-patent-claims.webp" alt="">
+      </button>
+    </div></div>
+</section>
+
+<!-- 5. FEATURES -->
 <section class="section" id="features">
   <header class="section-intro">
-    <div class="section-intro-head">
-      <div class="section-label">功能</div>
-      <h2 class="section-title">浏览器 AI 所需的一切</h2>
-    </div>
-    <p class="section-subtitle">一个功能齐全的 AI 代理,驻扎在浏览器侧边栏,能理解任何网页。</p>
+    <h2 class="section-title">WebBrain 能做什么？</h2>
+    <p class="features-guide-note">
+      <span class="features-guide-icons" aria-hidden="true">
+        <img src="/assets/google-docs.svg" alt="" width="16" height="16" loading="lazy">
+        <img src="/assets/google-sheets.svg" alt="" width="16" height="16" loading="lazy">
+        <img src="/assets/google-slides.svg" alt="" width="16" height="16" loading="lazy">
+        <img src="/assets/google-forms.svg" alt="" width="16" height="16" loading="lazy">
+        <img src="/assets/google-drive.svg" alt="" width="16" height="16" loading="lazy">
+      </span>
+      <a href="/docs/google-workspace/">Google Workspace 指南</a>
+    </p>
   </header>
-
-  <div class="features-grid" id="features-grid">
-    <svg class="cave-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-      <filter id="cv-rock" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="5" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="2.4" diffuseConstant="1.05" lighting-color="#e2bd83"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting></filter>
-      <filter id="cv-rock-dark" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="5" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="2.8" diffuseConstant="1.15" lighting-color="#403329"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting></filter>
-      <filter id="cv-pig" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="11" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.8" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
-      <filter id="cv-spray" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 9 -3.6" result="gm"/><feComposite in="b" in2="gm" operator="in"/></filter>
-      <filter id="cv-soft"><feGaussianBlur stdDeviation="9"/></filter>
-      <g id="cv-hs" fill="#000" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M-26 -6C-29 12 -25 32 -17 50L-14 72L16 72L19 50C27 34 31 14 28 -8Z" stroke-width="4"/>
-        <g fill="none"><path d="M-19 -6C-22 -26 -25 -44 -27 -62" stroke-width="12"/><path d="M-5 -10C-5 -34 -4 -58 -3 -78" stroke-width="13"/><path d="M10 -10C12 -30 15 -50 18 -68" stroke-width="12"/><path d="M23 -2C28 -16 33 -30 38 -44" stroke-width="10"/><path d="M-26 24C-40 22 -52 10 -58 -12" stroke-width="14"/></g>
-      </g>
-      <mask id="cv-hm" maskUnits="userSpaceOnUse" x="-110" y="-130" width="220" height="260"><rect x="-110" y="-130" width="220" height="260" fill="#fff"/><use href="#cv-hs"/></mask>
-      <path id="cv-bison-body" d="M26 118C24 104 34 90 50 82C60 76 66 60 84 40C100 20 128 6 156 12C176 16 188 34 206 46C226 58 250 62 262 70C272 78 268 94 262 104C256 114 246 118 232 118C208 120 186 120 160 120C136 120 116 128 102 134C88 146 66 146 54 140C42 136 30 130 26 118Z"/>
-      <clipPath id="cv-bc"><use href="#cv-bison-body"/></clipPath>
-      <g id="cv-bison">
-        <path d="M110 124C112 140 112 156 114 168L125 168C124 152 126 138 128 124Z" fill="var(--cv-bison-leg-far)"/>
-        <path d="M246 112C250 134 252 152 252 166L263 166C264 150 266 130 266 108Z" fill="var(--cv-bison-leg-far)"/>
-        <use href="#cv-bison-body" fill="var(--cv-bison-fill)"/>
-        <g clip-path="url(#cv-bc)"><path filter="url(#cv-soft)" d="M10 20H130C160 40 168 90 150 150H10Z" fill="var(--cv-bison-shade)" opacity=".8"/><path filter="url(#cv-soft)" d="M160 10C210 40 240 60 290 62V100C240 100 200 90 170 70Z" fill="var(--cv-bison-hi)" opacity=".5"/></g>
-        <use href="#cv-bison-body" fill="none" stroke="#1d110c" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M92 126C94 142 92 156 90 168L101 168C104 152 108 140 112 128Z" fill="#6e2412" stroke="#1d110c" stroke-width="2.5"/>
-        <path d="M226 112C226 134 220 152 218 168L230 168C236 152 244 134 250 112Z" fill="#6e2412" stroke="#1d110c" stroke-width="2.5"/>
-        <g fill="none" stroke="#1d110c" stroke-linecap="round"><path d="M52 80C42 66 46 52 60 52" stroke-width="6"/><path d="M268 84C284 92 288 112 280 132" stroke-width="4"/><path d="M280 132l-5 10M280 132l2 11M280 132l8 8" stroke-width="3"/><path d="M70 136C78 146 90 148 98 140M64 130C70 136 78 138 86 134" stroke-width="2.5"/></g>
-        <g fill="none" stroke="#e8cf9c" stroke-width="1.8" stroke-linecap="round" opacity=".7"><path d="M92 52C104 64 104 80 98 94M110 38C124 52 126 74 118 92M132 28C146 44 148 68 140 88"/></g>
-        <circle cx="55" cy="92" r="3.2" fill="#e8cf9c"/>
-      </g>
-      <path id="cv-horse-body" d="M52 84C70 68 110 68 140 72C160 74 178 70 192 56C204 44 214 32 226 26L232 16L237 30C248 36 262 50 274 66C280 72 278 80 270 82C262 84 254 78 248 70C238 80 230 92 224 104C220 114 214 124 206 130C180 142 120 142 92 128C70 124 52 112 48 96C46 90 48 86 52 84Z"/>
-      <g id="cv-horse">
-        <path d="M170 134L158 184L169 187L186 138Z" fill="currentColor"/>
-        <path d="M92 120C84 140 94 154 90 188L101 188C108 152 106 136 112 122Z" fill="currentColor"/>
-        <use href="#cv-horse-body" fill="currentColor"/>
-        <path d="M186 130L181 190L192 190L204 130Z" fill="currentColor"/>
-        <path d="M60 110C54 136 70 150 63 190L75 190C84 150 84 136 92 120Z" fill="currentColor"/>
-        <g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M50 88C32 96 28 122 36 148" stroke-width="6"/><path d="M36 148l-5 9M36 148l3 10M36 148l8 7" stroke-width="3"/><path d="M198 52L192 38M206 44L202 28M214 36L214 20M221 30L224 14" stroke-width="4"/></g>
-        <g fill="none" stroke="#e8cf9c" stroke-width="1.8" stroke-linecap="round" opacity=".6"><path d="M110 82C124 92 128 110 122 128M140 84C154 94 156 112 150 130"/></g>
-        <circle cx="251" cy="48" r="2.8" fill="#e8cf9c"/>
-      </g>
-    </defs></svg>
-    <!-- 6 core cards shown first -->
-    <div class="feature-card">
-      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round"><g fill="var(--cv-red)"><circle cx="58" cy="54" r="4.5"/><circle cx="80" cy="54" r="4.5"/><circle cx="102" cy="54" r="4.5"/><circle cx="124" cy="54" r="4.5"/><circle cx="146" cy="54" r="4.5"/><circle cx="168" cy="54" r="4.5"/><circle cx="58" cy="76" r="4.5"/><circle cx="80" cy="76" r="4.5"/><circle cx="102" cy="76" r="4.5"/><circle cx="124" cy="76" r="4.5"/><circle cx="146" cy="76" r="4.5"/><circle cx="168" cy="76" r="4.5"/><circle cx="58" cy="98" r="4.5"/><circle cx="80" cy="98" r="4.5"/><circle cx="102" cy="98" r="4.5"/><circle cx="124" cy="98" r="4.5"/><circle cx="146" cy="98" r="4.5"/><circle cx="168" cy="98" r="4.5"/></g><g stroke="var(--cv-red)" stroke-width="7"><path d="M258 46V122M276 46V122M294 46V122M312 46V122"/></g><g stroke="var(--cv-ink)" stroke-width="6" fill="none"><path d="M54 160H152M152 148V172M152 148q18 12 0 24"/><path d="M232 142H340V182H232zM268 142V182M304 142V182M232 162H340" stroke-width="4"/></g></g></svg></div>
-      <h3>页面理解</h3>
-      <p>读懂任何网页 —— 文章、文档、仪表板、表单。对当前页面内容提问并立即获得答案。</p>
+  <img class="features-cave" src="/assets/features-cave.webp" width="2172" height="724" alt="" loading="lazy" decoding="async">
+  <div class="features-core">
+    <div>
+      <h3>就页面内容提问</h3>
+      <p>从你正在阅读的文章、文档或仪表板中获取答案。</p>
     </div>
-    <div class="feature-card">
-      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g transform="translate(112 112) rotate(-10) scale(1.0) "><g filter="url(#cv-spray)" mask="url(#cv-hm)"><ellipse cx="-6" cy="-6" rx="80" ry="94" fill="var(--cv-red)"/></g></g><g transform="translate(206 102) rotate(6) scale(1.0) scale(-1 1) "><g filter="url(#cv-spray)" mask="url(#cv-hm)"><ellipse cx="-6" cy="-6" rx="80" ry="94" fill="var(--cv-ink)"/></g></g><g transform="translate(296 122) rotate(16) scale(0.86) "><g filter="url(#cv-spray)" mask="url(#cv-hm)"><ellipse cx="-6" cy="-6" rx="80" ry="94" fill="var(--cv-ochre)"/></g></g></svg></div>
-      <h3>完整浏览器代理</h3>
-      <p>代你点击、输入、滚动、导航,并与页面交互。用自然语言指令自动化重复性任务。</p>
-      <p class="feature-note">执行重要操作前会先询问；默认使用只读的询问模式。</p>
+    <div>
+      <h3>委派任务</h3>
+      <p>WebBrain 可以浏览网页、填写表单。执行重要操作前会先征求你的同意。</p>
     </div>
-    <div class="feature-card">
-      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round" stroke-linejoin="round"><g fill="var(--cv-red)"><circle cx="54" cy="52" r="4.5"/><circle cx="80" cy="52" r="4.5"/><circle cx="106" cy="52" r="4.5"/><circle cx="132" cy="52" r="4.5"/><circle cx="158" cy="52" r="4.5"/><circle cx="54" cy="80" r="4.5"/><circle cx="80" cy="80" r="4.5"/><circle cx="106" cy="80" r="4.5"/><circle cx="132" cy="80" r="4.5"/><circle cx="158" cy="80" r="4.5"/><circle cx="54" cy="108" r="4.5"/><circle cx="80" cy="108" r="4.5"/><circle cx="106" cy="108" r="4.5"/><circle cx="132" cy="108" r="4.5"/><circle cx="158" cy="108" r="4.5"/><circle cx="54" cy="136" r="4.5"/><circle cx="80" cy="136" r="4.5"/><circle cx="106" cy="136" r="4.5"/><circle cx="132" cy="136" r="4.5"/><circle cx="158" cy="136" r="4.5"/></g><g stroke="var(--cv-ink)" stroke-width="6" fill="none"><path d="M40 108H318"/><path d="M296 90L322 108L296 126"/></g><g stroke="var(--cv-red)" stroke-width="6" fill="none"><path d="M340 52V84M350 52V84M360 52V84M370 52V84M334 78L376 58"/><path d="M340 120V152M350 120V152M360 120V152M370 120V152M334 146L376 126"/></g></g></svg></div>
-      <h3>数据提取</h3>
-      <p>从任何页面提取结构化数据 —— 表格、列表、链接、表单。导出产品目录、搜索结果或任何页面内容。支持 PDF。</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)"><use href="#cv-bison" transform="translate(54 14)"/></g></svg></div>
-      <h3>节省 token</h3>
-      <p>截图在离开你的机器之前会先按比例缩放并迭代 JPEG 压缩,让图像 token 保持很小。智能上下文裁剪和工具输出上限让云端费用可预测 —— 长会话不会出现意外支出。</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)"><use href="#cv-horse" transform="translate(14 62) scale(.68)" color="var(--cv-ochre)" opacity=".92"/><use href="#cv-horse" transform="translate(104 34) scale(.68)" color="var(--cv-red)" opacity=".9"/><use href="#cv-horse" transform="translate(196 58) scale(.68)" color="var(--cv-ink)" opacity=".95"/></g></svg></div>
-      <h3>智能上下文</h3>
-      <p>自动上下文管理防止 token 溢出。智能裁剪对话历史并限制工具输出,让会话顺畅不中断。</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round" transform="translate(200 108) scale(.86) translate(-200 -94)"><g stroke="var(--cv-red)" stroke-width="6"><path d="M200 36L90 22"/><path d="M200 36L130 10"/><path d="M200 36L170 4"/><path d="M200 36L230 4"/><path d="M200 36L270 10"/><path d="M200 36L310 22"/></g><path d="M92 108C140 52 260 52 308 108C260 164 140 164 92 108Z" fill="var(--cv-red)" stroke="var(--cv-ink)" stroke-width="7" stroke-linejoin="round"/><circle cx="200" cy="108" r="32" fill="var(--cv-ink)"/><circle cx="188" cy="98" r="8" fill="var(--cv-bone)"/><g fill="var(--cv-ink)"><circle cx="60" cy="150" r="4"/><circle cx="80" cy="166" r="4"/><circle cx="104" cy="176" r="4"/><circle cx="296" cy="176" r="4"/><circle cx="320" cy="166" r="4"/><circle cx="340" cy="150" r="4"/></g></g></svg></div>
-      <h3>专用视觉模型</h3>
-      <p>用一个快速的纯文本模型做规划,再配一个专门的视觉模型读取截图。比用一个庞大的多模态模型做所有事情更便宜也更快。</p>
-    </div>
-
-    <!-- Extra cards behind "show more" -->
-    <div class="feature-card" data-extra>
-      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round" stroke-linejoin="round"><path d="M132 46C166 42 192 64 190 100C188 134 166 158 132 156C98 154 78 130 78 98C78 68 98 50 132 46Z" fill="var(--cv-ochre)" opacity=".9"/><path d="M132 46C166 42 192 64 190 100C188 134 166 158 132 156C98 154 78 130 78 98C78 68 98 50 132 46Z" fill="none" stroke="var(--cv-ink)" stroke-width="5"/><g fill="var(--cv-ink)"><circle cx="114" cy="78" r="5"/><circle cx="148" cy="72" r="4.5"/><circle cx="162" cy="108" r="5"/><circle cx="122" cy="116" r="5.5"/><circle cx="100" cy="100" r="4"/><circle cx="144" cy="136" r="4.5"/></g><path d="M84 150C118 118 152 84 184 54" stroke="var(--cv-red)" stroke-width="11"/><path d="M242 162V96C242 62 268 46 296 46C324 46 346 64 346 96V162" fill="none" stroke="var(--cv-ink)" stroke-width="7"/><path d="M262 162V100C262 78 278 66 295 66C312 66 326 78 326 100V162" fill="var(--cv-red)" opacity=".28"/><g stroke="var(--cv-red)" stroke-width="6"><path d="M254 96H334"/><path d="M254 122H334"/><path d="M254 148H334"/></g><g fill="var(--cv-red)"><circle cx="54" cy="64" r="3.5"/><circle cx="62" cy="134" r="3.5"/><circle cx="364" cy="74" r="3.5"/><circle cx="368" cy="138" r="3.5"/></g></g></svg></div>
-      <h3>识别 Cookie 与付费墙</h3>
-      <p>在推理页面之前关闭常见框架的同意横幅(OneTrust、Cookiebot、Didomi、Quantcast)。检测到付费墙会如实告知,而不是编造文章内容或尝试绕过。</p>
-    </div>
-    <div class="feature-card" data-extra>
-      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" stroke-linecap="round" stroke-linejoin="round"><g fill="var(--cv-ochre)" opacity=".92"><circle cx="118" cy="54" r="11"/><path d="M108 68C118 66 130 70 128 84C126 100 120 112 114 124L98 118C104 102 104 86 108 68Z"/><path d="M124 76L154 62M106 78L80 96M118 120L138 164M104 120L82 158" fill="none" stroke="var(--cv-ochre)" stroke-width="8"/></g><g fill="var(--cv-ink)"><circle cx="196" cy="48" r="12"/><path d="M184 62C198 60 212 66 210 84C208 102 200 116 192 128L176 122C182 104 180 82 184 62Z"/><path d="M206 74L236 82M184 74L158 64M196 124L214 168M182 124L162 166" fill="none" stroke="var(--cv-ink)" stroke-width="8.5"/></g><rect x="260" y="54" width="90" height="96" rx="6" fill="none" stroke="var(--cv-red)" stroke-width="6"/><g stroke="var(--cv-red)" stroke-width="6"><path d="M276 78H332"/><path d="M276 102H320"/><path d="M276 126H306"/></g><g fill="var(--cv-ochre)"><circle cx="246" cy="78" r="4"/><circle cx="246" cy="102" r="4"/><circle cx="246" cy="126" r="4"/></g></g></svg></div>
-      <h3>个人资料自动填写</h3>
-      <p>姓名、工作邮箱等可选资料可帮助填写表单。</p>
-      <p class="feature-note">默认关闭。开启后，资料文本以未加密形式保存在浏览器中，并作为上下文包含在发送给所选模型提供商的请求里；若选择托管的 WebBrain Compass，亦是如此。请勿输入真实、重复使用的密码或其他秘密信息。</p>
-    </div>
-    <div class="feature-card" data-extra>
-      <div class="feature-plate" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="cv-rock-l" width="400" height="200" filter="url(#cv-rock)"/><rect class="cv-rock-d" width="400" height="200" filter="url(#cv-rock-dark)"/><g filter="url(#cv-pig)" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--cv-ochre)" stroke-width="5" opacity=".75"><path d="M40 156L62 132L84 156L106 132"/><path d="M294 68L316 44L338 68L360 44"/></g><path d="M200 100C200 84 218 80 226 92C236 108 220 130 198 128C170 126 156 96 168 72C182 46 222 40 246 62C272 86 266 136 232 154C194 174 142 156 128 112" stroke="var(--cv-ink)" stroke-width="7"/><path d="M62 100H194" stroke="var(--cv-red)" stroke-width="7"/><path d="M178 86L196 100L178 114" stroke="var(--cv-red)" stroke-width="6"/><circle cx="200" cy="100" r="8" fill="var(--cv-red)"/><g fill="var(--cv-ink)" stroke="none"><circle cx="298" cy="112" r="4"/><circle cx="316" cy="112" r="4"/><circle cx="334" cy="112" r="4"/><circle cx="307" cy="134" r="4"/><circle cx="325" cy="134" r="4"/><circle cx="343" cy="134" r="4"/></g></g></svg></div>
-      <h3>Optional CAPTCHA Solver</h3>
-      <p>使用自己的 API 密钥启用 CAPTCHA 服务，并按权重依次尝试。hCaptcha 使用 NopeCHA 或 NoneCap；其他类型的支持因提供商而异。<a href="/docs/captcha/" style="color:var(--accent);text-decoration:none;">查看支持范围和设置指南（英文）</a>。</p>
-      <p class="feature-note">默认关闭。自带密钥——除非你启用，否则不会联系任何验证码服务。</p>
+    <div>
+      <h3>提取数据</h3>
+      <p>从网页和 PDF 中导出表格、列表和链接。</p>
     </div>
   </div>
-  <div class="features-more">
-    <button
-      class="features-more-btn"
-      id="features-more-btn"
-      type="button"
-      aria-expanded="false"
-      aria-controls="features-grid"
-      data-label-more="显示更多功能"
-      data-label-less="收起"
-    >
-      <span id="features-more-label">显示更多功能</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="6 9 12 15 18 9"/>
+  <ul class="feature-tools">
+    <li><a href="/video-downloader/" hreflang="en">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
       </svg>
-    </button>
-  </div>
-  <p class="features-guide-note">
-    <span class="features-guide-icons" aria-hidden="true">
-      <img class="features-guide-icon" src="/assets/google-docs.svg" alt="" width="16" height="16" decoding="async" loading="lazy" draggable="false">
-      <img class="features-guide-icon" src="/assets/google-sheets.svg" alt="" width="16" height="16" decoding="async" loading="lazy" draggable="false">
-      <img class="features-guide-icon" src="/assets/google-slides.svg" alt="" width="16" height="16" decoding="async" loading="lazy" draggable="false">
-      <img class="features-guide-icon" src="/assets/google-forms.svg" alt="" width="16" height="16" decoding="async" loading="lazy" draggable="false">
-      <img class="features-guide-icon" src="/assets/google-drive.svg" alt="" width="16" height="16" decoding="async" loading="lazy" draggable="false">
-    </span>
-    正在使用 Google 文档、表格、幻灯片、表单或云端硬盘？ <a href="/docs/google-workspace/">了解 WebBrain 如何在 Google Workspace 中工作 →</a>
-  </p>
+      视频下载
+    </a></li>
+    <li><a href="/full-page-screenshot/" hreflang="en">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7V4a1 1 0 0 1 1-1h3m10 0h3a1 1 0 0 1 1 1v3M3 17v3a1 1 0 0 0 1 1h3m10 0h3a1 1 0 0 0 1-1v-3"/>
+        <rect x="8" y="5.5" width="8" height="13" rx="1"/>
+      </svg>
+      整页截图
+    </a></li>
+    <li><a href="/screen-recorder/" hreflang="en">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="15" rx="3"/><circle cx="12" cy="10.5" r="3.25" fill="currentColor" stroke="none"/><path d="M8 21h8"/>
+      </svg>
+      屏幕录制
+    </a></li>
+    <li><a href="/ai-form-filler/" hreflang="en">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h5m-5 4h2m4-1 1.5 1.5L18 13"/>
+      </svg>
+      表单自动填充
+    </a></li>
+  </ul>
+  <details class="features-more">
+    <summary>
+      <span>技术特性</span>
+      <span>收起</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"/>
+      </svg>
+    </summary>
+    <div class="features-grid">
+      <div>
+        <h3>节省 token</h3>
+        <p>截图在离开你的机器之前会先按比例缩放并迭代 JPEG 压缩,让图像 token 保持很小。智能上下文裁剪和工具输出上限让云端费用可预测 —— 长会话不会出现意外支出。</p>
+      </div>
+      <div>
+        <h3>智能上下文</h3>
+        <p>自动上下文管理防止 token 溢出。智能裁剪对话历史并限制工具输出,让会话顺畅不中断。</p>
+      </div>
+      <div>
+        <h3>专用视觉模型</h3>
+        <p>用一个快速的纯文本模型做规划,再配一个专门的视觉模型读取截图。比用一个庞大的多模态模型做所有事情更便宜也更快。</p>
+      </div>
+      <div>
+        <h3>识别 Cookie 与付费墙</h3>
+        <p>在推理页面之前关闭常见框架的同意横幅(OneTrust、Cookiebot、Didomi、Quantcast)。检测到付费墙会如实告知,而不是编造文章内容或尝试绕过。</p>
+      </div>
+      <div>
+        <h3>个人资料自动填写</h3>
+        <p>姓名、工作邮箱等可选资料可帮助填写表单。</p>
+        <p class="feature-note">默认关闭。开启后，资料文本以未加密形式保存在浏览器中，并作为上下文包含在发送给所选模型提供商的请求里；若选择托管的 WebBrain Compass，亦是如此。请勿输入真实、重复使用的密码或其他秘密信息。</p>
+      </div>
+      <div>
+        <h3>Optional CAPTCHA Solver</h3>
+        <p>使用自己的 API 密钥启用 CAPTCHA 服务，并按权重依次尝试。hCaptcha 使用 NopeCHA 或 NoneCap；其他类型的支持因提供商而异。<a href="/docs/captcha/" style="color:var(--accent);text-decoration:none;">查看支持范围和设置指南（英文）</a>。</p>
+        <p class="feature-note">默认关闭。自带密钥——除非你启用，否则不会联系任何验证码服务。</p>
+      </div>
+    </div>
+  </details>
 </section>
 
 <!-- 6. COMPARE: VS CLAUDE IN CHROME (Table only) -->
@@ -5997,11 +6234,12 @@
 <!-- 10. APOCALYPSE MODE (Compact Banner) -->
 <section class="section apocalypse-banner-section" id="apocalypse" aria-labelledby="apocalypse-banner-title">
   <div class="apocalypse-compact-card">
+    <img class="apocalypse-landscape" src="/assets/landing/apocalypse-mode.webp" alt="" width="1942" height="809" loading="lazy">
     <div class="apocalypse-compact-info">
-      <div class="apocalypse-compact-kicker">
+      <a class="apocalypse-compact-kicker" href="/apocalypse-mode/" hreflang="en">
         <span class="apocalypse-kicker-mark" aria-hidden="true">☢</span>
-        <span>末日模式</span>
-      </div>
+        <span>末日模式</span> <span aria-hidden="true">↗</span>
+      </a>
       <h3 id="apocalypse-banner-title" class="apocalypse-compact-title">没有网络时，WebBrain 也准备就绪。</h3>
       <p class="apocalypse-compact-lead"><strong>由您掌控的离线知识</strong> 设置私人本地聊天所需的四项核心内容：文本模型、视觉模型、一个离线维基百科版本和应急箱。</p>
     </div>
@@ -6091,6 +6329,21 @@
     <div class="wb-footer-row">
       <div class="wb-footer-links">
         <a href="/zh/">浏览器扩展</a>
+      <details class="wb-footer-usecases">
+        <summary>使用场景<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+        </div>
+      </details>
         <a href="/websites/zh/">面向网站</a>
         <a href="/desktop/zh/">桌面版</a>
         <a href="/research/">研究</a>
@@ -6281,8 +6534,60 @@
   })();
 </script>
 
-<!-- "Watch it in action": play the product video in a dialog. Without
-     JavaScript the link opens the video file. -->
+<script>
+  (function () {
+    const section = document.getElementById('use-cases');
+    const stage = section.querySelector('.case-stage');
+    const slides = stage.querySelectorAll('.case-slide');
+    const picks = stage.querySelectorAll('.case-pick');
+    const arrows = section.querySelector('.case-arrows');
+    const direction = document.documentElement.dir === 'rtl' ? -1 : 1;
+    let current = 0;
+
+    function show(index) {
+      const next = (index + slides.length) % slides.length;
+      if (next === current) return;
+      const focused = document.activeElement;
+      const linkIndex = [...slides[current].querySelectorAll('a')].indexOf(focused);
+      slides[current].inert = true;
+      picks[current].setAttribute('aria-current', 'false');
+      current = next;
+      slides[current].inert = false;
+      picks[current].setAttribute('aria-current', 'true');
+      // Keep focus on the same action when its old slide becomes inert.
+      if (linkIndex !== -1) slides[current].querySelectorAll('a')[linkIndex].focus({ preventScroll: true });
+      if (focused.matches('.case-pick')) picks[current].focus({ preventScroll: true });
+    }
+
+    arrows.hidden = false;
+    stage.querySelector('.case-picks').hidden = false;
+    const [prev, next] = arrows.querySelectorAll('button');
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    picks.forEach((pick, index) => pick.addEventListener('click', () => show(index)));
+    section.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(current + direction * (event.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    let start;
+    stage.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.5)) show(current - direction * Math.sign(dx));
+    }, { passive: true });
+  })();
+</script>
+
+<!-- Product video and use cases share one dialog. Without JavaScript the
+     links open the video files directly. -->
 <script>
   (function () {
     var trigger = document.getElementById('home-video-open');
@@ -6292,22 +6597,33 @@
     if (!trigger || !dialog || !closeButton || !video || typeof dialog.showModal !== 'function') return;
     var portrait = window.matchMedia('(max-width: 768px)');
     var previousOverflow = '';
+    var title = document.getElementById('home-video-title');
+    var productTitle = title.textContent;
+    var opener;
 
-    function chooseSource() {
-      var src = portrait.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
-      var poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
-      if (poster && video.getAttribute('poster') !== poster) video.setAttribute('poster', poster);
-      if (video.getAttribute('src') !== src) video.setAttribute('src', src);
-    }
-
-    trigger.addEventListener('click', function (event) {
+    function openVideo(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      chooseSource();
+      opener = event.currentTarget;
+      var slide = opener.closest('.case-slide');
+      dialog.classList.toggle('case-video', !!slide);
+      title.textContent = slide ? slide.querySelector('h3').textContent : productTitle;
+      if (slide) {
+        video.removeAttribute('poster');
+        video.src = opener.href;
+      } else {
+        video.poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
+        video.src = portrait.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+      }
       previousOverflow = document.documentElement.style.overflow;
       document.documentElement.style.overflow = 'hidden';
       dialog.showModal();
       var playback = video.play();
       if (playback && typeof playback.catch === 'function') playback.catch(function () {});
+    }
+    trigger.addEventListener('click', openVideo);
+    document.querySelectorAll('.case-play').forEach(function (link) {
+      link.addEventListener('click', openVideo);
     });
     closeButton.addEventListener('click', function () { dialog.close(); });
     dialog.addEventListener('click', function (event) {
@@ -6315,8 +6631,10 @@
     });
     dialog.addEventListener('close', function () {
       video.pause();
+      video.removeAttribute('src');
+      video.load();
       document.documentElement.style.overflow = previousOverflow;
-      trigger.focus();
+      opener.focus({ preventScroll: true });
     });
   })();
 </script>
@@ -6666,40 +6984,6 @@
         } catch (_) { /* storage full or disabled */ }
       })
       .catch(function () { /* offline / blocked — leave whatever we had */ });
-  })();
-</script>
-
-<!-- Feature grid collapse. The markup ships expanded so the no-JS and crawler
-     view keeps all twelve cards; this only runs to shorten the default view. -->
-<script>
-  (function () {
-    const grid = document.getElementById('features-grid');
-    const button = document.getElementById('features-more-btn');
-    const label = document.getElementById('features-more-label');
-    if (!grid || !button || !label) return;
-    if (!grid.querySelector('.feature-card[data-extra]')) return;
-
-    const moreLabel = button.dataset.labelMore || label.textContent;
-    const lessLabel = button.dataset.labelLess || moreLabel;
-
-    function setExpanded(expanded) {
-      grid.dataset.collapsed = expanded ? 'false' : 'true';
-      button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      label.textContent = expanded ? lessLabel : moreLabel;
-    }
-
-    setExpanded(false);
-
-    button.addEventListener('click', function () {
-      const expanded = button.getAttribute('aria-expanded') === 'true';
-      setExpanded(!expanded);
-      if (expanded) {
-        // Collapsing can strand the viewport below the grid; pull it back to
-        // the toggle so the page does not appear to jump to a later section.
-        const top = button.getBoundingClientRect().top;
-        if (top < 0) button.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      }
-    });
   })();
 </script>
 
