@@ -2107,6 +2107,9 @@
     <loc>https://webbrain.one/docs/ollama/</loc>
   </url>
   <url>
+    <loc>https://webbrain.one/docs/shortcuts/</loc>
+  </url>
+  <url>
     <loc>https://webbrain.one/docs/zh/</loc>
   </url>
   <url>
@@ -2147,6 +2150,9 @@
   </url>
   <url>
     <loc>https://webbrain.one/docs/zh/ollama/</loc>
+  </url>
+  <url>
+    <loc>https://webbrain.one/docs/zh/shortcuts/</loc>
   </url>
   <url>
     <loc>https://webbrain.one/docs/hi/</loc>
@@ -2191,6 +2197,9 @@
     <loc>https://webbrain.one/docs/hi/ollama/</loc>
   </url>
   <url>
+    <loc>https://webbrain.one/docs/hi/shortcuts/</loc>
+  </url>
+  <url>
     <loc>https://webbrain.one/docs/fr/</loc>
   </url>
   <url>
@@ -2231,6 +2240,9 @@
   </url>
   <url>
     <loc>https://webbrain.one/docs/fr/ollama/</loc>
+  </url>
+  <url>
+    <loc>https://webbrain.one/docs/fr/shortcuts/</loc>
   </url>
   <url>
     <loc>https://webbrain.one/docs/es/</loc>
@@ -2275,6 +2287,9 @@
     <loc>https://webbrain.one/docs/es/ollama/</loc>
   </url>
   <url>
+    <loc>https://webbrain.one/docs/es/shortcuts/</loc>
+  </url>
+  <url>
     <loc>https://webbrain.one/docs/de/</loc>
   </url>
   <url>
@@ -2315,6 +2330,9 @@
   </url>
   <url>
     <loc>https://webbrain.one/docs/de/ollama/</loc>
+  </url>
+  <url>
+    <loc>https://webbrain.one/docs/de/shortcuts/</loc>
   </url>
   <url>
     <loc>https://webbrain.one/docs/ar/</loc>
@@ -2359,6 +2377,9 @@
     <loc>https://webbrain.one/docs/ar/ollama/</loc>
   </url>
   <url>
+    <loc>https://webbrain.one/docs/ar/shortcuts/</loc>
+  </url>
+  <url>
     <loc>https://webbrain.one/docs/tr/</loc>
   </url>
   <url>
@@ -2399,6 +2420,9 @@
   </url>
   <url>
     <loc>https://webbrain.one/docs/tr/ollama/</loc>
+  </url>
+  <url>
+    <loc>https://webbrain.one/docs/tr/shortcuts/</loc>
   </url>
   <url>
     <loc>https://webbrain.one/docs/nl/</loc>
@@ -2443,6 +2467,9 @@
     <loc>https://webbrain.one/docs/nl/ollama/</loc>
   </url>
   <url>
+    <loc>https://webbrain.one/docs/nl/shortcuts/</loc>
+  </url>
+  <url>
     <loc>https://webbrain.one/docs/id/</loc>
   </url>
   <url>
@@ -2485,6 +2512,9 @@
     <loc>https://webbrain.one/docs/id/ollama/</loc>
   </url>
   <url>
+    <loc>https://webbrain.one/docs/id/shortcuts/</loc>
+  </url>
+  <url>
     <loc>https://webbrain.one/docs/tl/</loc>
   </url>
   <url>
@@ -2525,5 +2555,8 @@
   </url>
   <url>
     <loc>https://webbrain.one/docs/tl/ollama/</loc>
+  </url>
+  <url>
+    <loc>https://webbrain.one/docs/tl/shortcuts/</loc>
   </url>
 </urlset>
