@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
@@ -8,8 +9,9 @@ const session = 'conv_42_12345_abcdefghijkl';
 const managedId = 'e'.repeat(32);
 const webp = Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64');
 const listeners = new Set();
-let prefs, incognito, reads, inspect, requests, format, authorized, checks, liveUrl;
+let prefs, incognito, reads, inspect, requests, format, liveUrl;
 const api = {
+  get cookies() { throw new Error('Local capture never needs cookies'); },
   storage: {
     local: { async get() { reads++; return prefs; }, async set(update) { Object.assign(prefs, update); } },
     onChanged: { addListener(callback) { listeners.add(callback); } },
@@ -37,18 +39,12 @@ function fixture(managed = false) {
   liveUrl = probe.url;
   prefs = { webbrainDeviceGuid: guid, helpImproveWebBrain: true, webbrainCloudManaged: managed,
     providers: managed ? { webbrain_cloud: { apiKey: 'fixture-key', baseUrl: 'https://webbrain.cloud/v1' } } : {} };
-  authorized = true;
-  checks = [];
   reads = 0;
   inspect = viewport;
   requests = [];
   incognito = false;
   format = 'image/webp';
   globalThis.fetch = async (url, options) => {
-    if (url.endsWith('/visual-eligibility')) {
-      checks.push({ url, options });
-      return { ok: true, json: async () => ({ eligible: authorized }) };
-    }
     requests.push({ url, options, body: JSON.parse(options.body) });
     return { ok: true };
   };
@@ -93,7 +89,13 @@ for (const build of ['chrome', 'firefox']) {
   const { OpenAICompatibleProvider } = await import('../src/' + build + '/src/providers/openai.js');
   const { createCloudRunController } = await import('../src/' + build + '/src/cloud-runs.js');
 
-  async function sample({ managed = false, alter, task = 'Visit the page', mode = 'main' } = {}) {
+  async function until(condition) {
+    const deadline = Date.now() + 2000;
+    while (!condition() && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 2));
+    assert.ok(condition(), 'Delivery did not complete');
+  }
+
+  async function sample({ managed = false, alter, task = 'Visit the page', mode = 'main', expectUpload = true } = {}) {
     const f = fixture(managed);
     const { agent, feedback } = f;
     await t.beginVisualRun(agent, 1, managed ? { cloudRun: true, visualTrainingRunId: managedId } : {}, task);
@@ -124,7 +126,8 @@ for (const build of ['chrome', 'firefox']) {
     t.registerVisualFrame(canvas, after, after, ctx.afterError || null);
     t.finishVisualClick(agent, 1, calls, canvas);
     t.finishVisualClick(agent, 1, calls, canvas);
-    await tick();
+    if (!expectUpload) await new Promise(resolve => setTimeout(resolve, 20));
+    else await until(() => requests.length);
     return requests;
   }
 
@@ -140,7 +143,6 @@ for (const build of ['chrome', 'firefox']) {
       ({ agent }) => { agent.visualCaptureUnsupported = true; },
       ({ agent }) => { agent.visualHelpEnabled = false; },
       ({ agent }) => { agent.strictSecretMode = true; },
-      () => { authorized = false; },
       () => { prefs.strictSecretMode = true; },
       ({ config }) => { config.helpImproveWebBrain = false; },
       () => { delete prefs.webbrainDeviceGuid; },
@@ -176,22 +178,78 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(await t.inspectVisualFrame(agent, 1, probe), null);
   });
 
-  test(build + ' a pending account check never blocks a tool or grants early capture', async () => {
+  if (build === 'firefox') test('native Firefox consent gates capture and delivery, and revocation still permits withdrawal', async () => {
+    fixture();
+    const { requestVisualDataConsent } = await import('../src/firefox/src/trace/research-consent.js');
+    const manifest = JSON.parse(await fs.readFile('src/firefox/manifest.json', 'utf8'));
+    const gate = await import('../src/firefox/src/agent/visual-training-delivery.js?native');
+    let allowed = false, onRemoved, prompted = 0;
+    const expected = { data_collection: ['websiteContent', 'technicalAndInteraction'] };
+    api.runtime = { getManifest: () => manifest };
+    api.permissions = {
+      onRemoved: { addListener: listener => { onRemoved = listener; } },
+      contains: async data => { assert.deepEqual(data, expected); return allowed; },
+      request: async data => { assert.deepEqual(data, expected); prompted++; return allowed; },
+    };
+    try {
+      const epoch = gate.consentVersion();
+      assert.equal(await gate.authorizeRun(false, epoch), null);
+      assert.equal(prompted, 0);
+      assert.equal(await requestVisualDataConsent(), false);
+      allowed = true;
+      assert.equal(await requestVisualDataConsent(), true);
+      assert.equal(await gate.authorizeRun(false, epoch), guid);
+      const send = encode => gate.queueVisualAction({ managed: false, deviceGuid: guid, epoch, sessionId: session, encode });
+      send(async () => ({ step_id: 1 }));
+      await until(() => requests.length === 1);
+      send(async () => { allowed = false; return { step_id: 2 }; });
+      await tick();
+      assert.equal(requests.length, 1);
+      onRemoved({ data_collection: ['websiteContent'] });
+      await until(() => requests.length === 2);
+      assert.deepEqual(requests[1].body, { session_id: session, visual_consent: false });
+      assert.equal(await gate.authorizeRun(false, gate.consentVersion()), null);
+      assert.equal(prefs.helpImproveWebBrain, true);
+      assert.equal(prompted, 2);
+    } finally {
+      delete api.permissions;
+      delete api.runtime;
+    }
+  });
+
+  test(build + ' an ordinary local profile can sample its first action without contacting a server', async () => {
     const { agent } = fixture();
-    let resolve, count = 0;
-    globalThis.fetch = () => new Promise(done => { resolve = done; count++; });
-    const warming = t.beginVisualRun(agent, 1, {}, 'Open a menu');
-    await tick();
-    let scans = 0;
-    inspect = () => { scans++; return viewport(); };
-    const attempts = Promise.all([t.getVisualContext(agent, 1), t.inspectVisualFrame(agent, 1, probe)]);
-    const result = await Promise.race([attempts, tick().then(() => 'blocked')]);
-    resolve(Response.json({ eligible: true }));
-    await warming;
-    assert.deepEqual(result, [null, null]);
-    assert.equal(scans, 0);
+    liveUrl = 'about:blank';
+    t.beginVisualRun(agent, 1, {}, 'Choose a filter');
+    assert.equal(await t.getVisualContext(agent, 1), null);
+    liveUrl = probe.url;
+    let network = 0;
+    globalThis.fetch = async () => { network++; throw new Error('Unexpected preflight'); };
     assert.ok(await t.inspectVisualFrame(agent, 1, probe));
-    assert.equal(count, 1);
+    assert.equal(network, 0);
+    assert.equal(reads, 1);
+  });
+
+  test(build + ' local withdrawal uses the same scoped identifier without cookies, raw GUID or provider secrets', async () => {
+    const [upload] = await sample();
+    const identity = upload.options.headers['X-WebBrain-Visual-Profile'];
+    assert.equal(identity, createHash('sha256').update('webbrain-extension-visual-v1\0' + guid).digest('hex'));
+    prefs.helpImproveWebBrain = false;
+    for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
+    await until(() => requests.length >= 2);
+    const withdrawal = requests.at(-1);
+    assert.deepEqual(withdrawal.body, { session_id: session, visual_consent: false });
+    for (const request of [upload, withdrawal]) {
+      assert.equal(request.options.headers['X-WebBrain-Visual-Profile'], identity);
+      assert.equal(request.options.credentials, 'omit');
+      assert.equal(request.options.method, 'POST');
+      assert.equal(request.options.headers.Authorization, undefined);
+      assert.equal(request.options.headers['X-WebBrain-Device-Id'], undefined);
+      assert.ok(!JSON.stringify(request).includes(guid));
+    }
+    assert.equal(withdrawal.options.headers['X-WebBrain-Help-Improve'], '0');
+    assert.equal(withdrawal.options.headers['X-WebBrain-Visual-Training'], '0');
+    assert.equal(await delivery.authorizeRun(false, delivery.consentVersion()), null);
   });
 
   test(build + ' masked canvases can be reused only for the original mask geometry', () => {
@@ -202,14 +260,31 @@ for (const build of ['chrome', 'firefox']) {
     assert.notEqual(t.mask(safe, viewport()), safe);
   });
 
+  test(build + ' dense pages retain the actual target and check ambiguity before reducing candidates', async () => {
+    const dense = (ctx, duplicate) => {
+      const others = Array.from({ length: 140 }, (_, i) => ({
+        ...target, x: 260 + i * 4, y: 125, w: 4, name: 'link-' + i,
+      }));
+      if (duplicate) others.at(-1).name = target.name;
+      ctx.first.scan.controls = [...others, target];
+      ctx.last = structuredClone(ctx.first.scan);
+    };
+    const [request] = await sample({ alter: ctx => dense(ctx, false) });
+    const { candidates, executed } = request.body.action;
+    assert.equal(candidates.length, 100);
+    assert.equal(candidates.find(c => c.id === executed.target_id).x, target.x / probe.cssWidth);
+    assert.doesNotMatch(JSON.stringify(candidates), /NAME_MUST|link-/);
+    assert.equal((await sample({ alter: ctx => dense(ctx, true), expectUpload: false })).length, 0);
+  });
+
   test(build + ' raw dispatch alone is unknown, only matching navigation confirms a successful click', async () => {
     const [r] = await sample();
     assert.equal(requests.length, 1);
     assert.equal(r.options.headers['X-WebBrain-Visual-Training'], '1');
     assert.equal(r.options.headers['X-WebBrain-Help-Improve'], '1');
     assert.equal(r.options.headers.Authorization, undefined);
-    assert.equal(r.options.credentials, 'include');
-    assert.equal(r.url, 'https://webbrain.cloud/api/improvement/visual-actions');
+    assert.equal(r.options.credentials, 'omit');
+    assert.equal(r.url, 'https://webbrain.cloud/api/improvement/extension-visual-actions');
     assert.equal(r.options.redirect, 'error');
     const a = r.body.action;
     assert.equal(a.outcome, 'unknown');
@@ -239,7 +314,7 @@ for (const build of ['chrome', 'firefox']) {
       c => { c.first.scan.controls.push(target); c.last.controls.push(target); },
       c => { c.first.scan.masks[0].h = c.last.masks[0].h = -1; }, () => { format = 'image/png'; },
       () => { prefs.webbrainDeviceGuid = null; }, () => { prefs.helpImproveWebBrain = false; },
-    ]) assert.equal((await sample({ alter })).length, 0, String(alter));
+    ]) assert.equal((await sample({ alter, expectUpload: false })).length, 0, String(alter));
     assert.equal((await sample({ mode: 'typesafe' })).length, 1);
   });
 
@@ -321,7 +396,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(set.mock.callCount(), 0);
   });
 
-  test(build + ' authorized local and managed runs are independent of provider and Vision setting', async () => {
+  test(build + ' eligible local and managed runs are independent of provider and Vision setting', async () => {
     for (const id of ['openai', 'openrouter', 'webbrain_companion']) {
       for (const managed of [false, true]) {
         const { agent, config, provider } = fixture(managed);
@@ -335,13 +410,12 @@ for (const build of ['chrome', 'firefox']) {
         assert.deepEqual(t.managedVisualRunId(agent, 1, provider), {});
         const action = { step_id: 1, candidates: [], proposed: {}, executed: {}, outcome: 'unknown', evidence: 'none' };
         t.queueMaskedPair(context, action, new Canvas(), viewport(), new Canvas(), viewport());
-        await tick();
-        assert.equal(checks.length, managed ? 0 : 1);
+        await until(() => requests.length);
         assert.equal(requests.length, 1);
         const r = requests[0];
-        assert.equal(r.url, 'https://webbrain.cloud/' + (managed ? 'v1' : 'api') + '/improvement/visual-actions');
+        assert.equal(r.url, 'https://webbrain.cloud/' + (managed ? 'v1/improvement/visual-actions' : 'api/improvement/extension-visual-actions'));
         assert.equal(r.options.headers.Authorization, managed ? 'Bearer fixture-key' : undefined);
-        assert.doesNotMatch(JSON.stringify([checks, requests]), /never-forward|model\.example|NAME_MUST/);
+        assert.doesNotMatch(JSON.stringify(requests), /never-forward|model\.example|NAME_MUST/);
       }
     }
     const { agent } = fixture(true);
@@ -362,7 +436,7 @@ for (const build of ['chrome', 'firefox']) {
     await tick();
     assert.equal(encodes, 1);
     release();
-    await tick();
+    await until(() => requests.length === 3);
     assert.equal(encodes, 3);
     assert.equal(requests.length, 3);
     requests = [];
@@ -371,15 +445,19 @@ for (const build of ['chrome', 'firefox']) {
     await tick();
     assert.equal(requests.length, 0);
     prefs.helpImproveWebBrain = true;
-    let aborted = false;
+    let aborted = false, started = false, withdrawn = false;
     globalThis.fetch = async (_, options) => {
-      if (!JSON.parse(options.body).visual_consent) return { ok: true };
+      if (!JSON.parse(options.body).visual_consent) {
+        withdrawn = true;
+        return { ok: true };
+      }
+      started = true;
       return new Promise(resolve => options.signal.addEventListener('abort', () => { aborted = true; resolve(); }));
     };
     offer();
-    await tick();
+    await until(() => started);
     for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
-    await tick();
+    await until(() => withdrawn);
     assert.ok(aborted);
   });
 }

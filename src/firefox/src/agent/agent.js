@@ -20925,27 +20925,41 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     try {
       return await this._withIndicatorsHidden(tabId, async () => {
         let before;
+        const scan = () => this.captureScreenshotRedactionSnapshotForUser(tabId, { coordinateSpace: 'page' });
         const capture = await firefoxBidi.captureFullPage(tabId, async () => {
-          before = await this.captureScreenshotRedactionSnapshotForUser(tabId, { coordinateSpace: 'page' });
+          before = await scan();
+        }, async (page, capturePanels, assertCurrent) => {
+          const after = await scan();
+          const stable = before?.ok === true && after?.ok === true
+            && JSON.stringify(before.snapshot) === JSON.stringify(after.snapshot)
+            && before.snapshot.viewport.width === page.captureBounds?.width
+            && before.snapshot.viewport.height === page.captureBounds?.height;
+          const base = { ...page, snapshot: stable ? before.snapshot : null };
+          if (!capturePanels || hasPageAgentDispatchOwner(tabId)) return base;
+          return capturePanels(base, {
+            captureRect: (rect, scale) => {
+              assertCurrent();
+              return browser.tabs.captureTab(tabId, { format: 'png', rect, scale });
+            },
+            scan: async () => (await scan()).snapshot,
+            maxRegions: STAGED_SCREENSHOT_REDACTION_MAX_REGIONS,
+          });
         });
         if (!capture?.dataUrl) return { ok: false, error: 'Full-page screenshot returned no image data' };
-        const after = await this.captureScreenshotRedactionSnapshotForUser(tabId, { coordinateSpace: 'page' });
-        const stableSnapshot = before?.ok === true && after?.ok === true
-          && JSON.stringify(before.snapshot) === JSON.stringify(after.snapshot)
-          && before.snapshot.viewport.width === capture.captureBounds?.width
-          && before.snapshot.viewport.height === capture.captureBounds?.height;
         // Retain the local preview/save path if redaction cannot be prepared,
         // but never stage an unscanned or moving document for a model request.
-        const redactionUnavailable = this.screenshotRedaction === true && !stableSnapshot;
+        const redactionUnavailable = this.screenshotRedaction === true && !capture.snapshot;
+        const redactionWarning = redactionUnavailable
+          ? 'Screenshot redaction could not verify a stable page. You can save this image locally, but it cannot be attached to a message. Capture again after the page settles.'
+          : '';
+        const warning = [capture.warning, redactionWarning].filter(Boolean).join(' ');
         return {
           ok: true,
           dataUrl: capture.dataUrl,
           captureBounds: capture.captureBounds,
-          ...(stableSnapshot ? { redactionSnapshotReady: true, redactionSnapshot: before.snapshot } : {}),
-          ...(redactionUnavailable ? {
-            redactionUnavailable: true,
-            warning: 'Screenshot redaction could not verify a stable page. You can save this image locally, but it cannot be attached to a message. Capture again after the page settles.',
-          } : {}),
+          ...(capture.snapshot ? { redactionSnapshotReady: true, redactionSnapshot: capture.snapshot } : {}),
+          ...(redactionUnavailable ? { redactionUnavailable: true } : {}),
+          ...(warning ? { warning } : {}),
         };
       });
     } catch (error) {

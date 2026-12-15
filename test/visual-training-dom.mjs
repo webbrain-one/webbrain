@@ -68,7 +68,6 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         window.captures = 0;
         window.uploads = [];
         window.fetch = async (url, options) => {
-          if (url === 'https://webbrain.cloud/api/improvement/visual-eligibility') return Response.json({ eligible: true });
           window.uploads.push({ url, body: JSON.parse(options.body) });
           return Response.json({});
         };
@@ -96,7 +95,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           ref_id: args.ref_id, checkedAfter: args.checked, method: name }, refs[i]]);
         await page.waitForFunction(n => window.uploads.length === n, i + 1, { timeout: 3000 });
         const { url, body } = await page.evaluate(() => window.uploads.at(-1));
-        assert.equal(url, 'https://webbrain.cloud/api/improvement/visual-actions');
+        assert.equal(url, 'https://webbrain.cloud/api/improvement/extension-visual-actions');
         const { action } = body;
         assert.equal(action.step_id, i + 1);
         assert.equal(action.outcome, 'success');
@@ -298,7 +297,7 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
       Object.assign(self, { beginVisualRun, beginDomAction, finishDomAction });
       self.fetch = async (url, opts) => {
         if (opts.method === 'POST') self.sent = JSON.parse(opts.body).action;
-        return Response.json({ eligible: true });
+        return Response.json({ accepted: 1, stored: 1, discarded: 0 });
       };`);
     context = await chromium.launchPersistentContext('', {
       channel: 'chromium', headless: true, viewport: null, args: [

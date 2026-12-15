@@ -4,12 +4,11 @@ export function scanVisualViewport(dom = null) {
   const view = window.visualViewport;
   if (!view || view.scale !== 1 || view.offsetLeft || view.offsetTop
       || document.visibilityState !== 'visible' || document.readyState !== 'complete'
-      || document.querySelector('iframe,frame,embed,object,[contenteditable],'
-        + 'input[type=password],input[type=file],input[type=email],input[type=tel],'
+      || document.designMode === 'on'
+      || document.querySelector('input[type=password],input[type=file],input[type=email],input[type=tel],'
         + '[autocomplete*="password" i],[autocomplete*="cc-" i],[autocomplete*="one-time-code" i]')) return null;
   // A plain div can hide a whole sign-in form in a closed shadow tree.
   // The isolated extension context must be able to detect closed roots.
-  if (!dom && document.querySelector('textarea')) return null;
   const shadow = globalThis.browser?.dom || globalThis.chrome?.dom;
   if (!shadow?.openOrClosedShadowRoot && !('openOrClosedShadowRoot' in Element.prototype)) return null;
   const width = view.width, height = view.height;
@@ -47,29 +46,43 @@ export function scanVisualViewport(dom = null) {
     if (!target?.isConnected || target.ownerDocument !== document) return null;
   }
   const range = document.createRange();
+  // querySelectorAll returns parents before their children. An empty rect
+  // alone proves nothing (display:contents, overflow or an offscreen host).
+  const hidden = new WeakSet();
   let filled = true;
   for (const el of elements) {
     // Chrome's dom API accepts only HTMLElements. Even a hidden Stop
     // button contains SVG children. Keep inspecting their paint bounds below.
-    if (el.shadowRoot || el.openOrClosedShadowRoot || el.localName.includes('-')
+    if (el.shadowRoot || el.openOrClosedShadowRoot
         || (el instanceof HTMLElement && shadow?.openOrClosedShadowRoot?.(el))) return null;
-    const field = dom && el.matches('textarea,select,input:not([type]),input[type=text],input[type=search]');
+    // Vision and DOM captures use the same sensitive-field checks and mask
+    // the entire native control. Never send field values or placeholder text.
+    const field = el.matches('textarea,select,input:not([type]),input[type=text],input[type=search]');
     if (field) {
       // Reject sensitive controls even if the current step targets a different element.
-      const hints = [el.id, el.name, el.placeholder, el.getAttribute('aria-label'),
+      const labelRefs = el.getAttribute('aria-labelledby')?.trim().split(/\s+/) || [];
+      if (labelRefs.length > 12) return null;
+      const hints = [el.id, el.name, el.title, el.placeholder, el.getAttribute('aria-label'),
+        ...labelRefs.map(id => document.getElementById(id)?.textContent),
         ...Array.from(el.labels || [], label => label.textContent)].join(' ');
       if (sensitive.test(hints) || /email|e-mail|phone|passphrase|passwd|pin\b|card|token|api.?key|address|birth|ssn|parola|şifre|telefon/i.test(hints)
           || !['', 'on', 'off'].includes(el.autocomplete) || el.hasAttribute('list')) return null;
     } else if (el.matches('input') && !['hidden', 'radio', 'checkbox', 'button', 'submit', 'reset'].includes(el.type)
         && (el.value || el.type !== 'search')) return null;
-    const rect = el.getBoundingClientRect();
-    const box = clip(rect);
     const style = getComputedStyle(el);
+    if (style.display === 'none' || hidden.has(el.parentElement)) {
+      hidden.add(el);
+      if (!el.getClientRects().length) continue;
+      return null;
+    }
+    if (el.localName.includes('-') || el.matches('iframe,frame,embed,object,[contenteditable]:not([contenteditable="false" i])')
+        || (field && style.display === 'contents')) return null;
+    const box = clip(el.getBoundingClientRect());
     // SVG descendants can paint beyond even a zero-sized viewport. Only
     // trust the viewport mask when the SVG clips its content on both axes.
-    if (el.matches('svg') && style.display !== 'none' && (style.display === 'contents'
+    if (el.matches('svg') && (style.display === 'contents'
         || style.overflowX !== 'hidden' || style.overflowY !== 'hidden')) return null;
-    if (style.display === 'none' || (!el.getClientRects().length && style.display !== 'contents')) continue;
+    if (!el.getClientRects().length && style.display !== 'contents') continue;
     if (el.matches('canvas,video') || !['none', 'normal'].includes(style.content)) return null;
     if (style.textShadow !== 'none' || style.filter !== 'none' || style.transform !== 'none') return null;
     // Reject generated text and images which can paint outside the host.
@@ -91,7 +104,17 @@ export function scanVisualViewport(dom = null) {
       : el.matches('button') ? 'button' : el.matches('input[type=checkbox],input[type=radio]') ? el.type : '');
     if (!field && !['link', 'button', 'tab', 'checkbox', 'radio', 'switch', 'option', 'menuitem'].includes(role)) continue;
     const name = field ? '' : (el.getAttribute('aria-label') || el.innerText || '').replace(/\s+/g, ' ').trim();
-    if (sensitive.test(name + ' ' + el.id)) return null;
+    if (sensitive.test(name + ' ' + el.id)) {
+      // A public index can link to a separate sign-in page. Only ignore a
+      // plain navigation link, never a form, dialog, or the requested target.
+      if (el !== target && role === 'link' && el.matches('a[href]') && el.protocol === 'https:'
+          && !el.childElementCount && !el.closest('form,dialog,[role=dialog],[role=alertdialog]')
+          && /^(?:sign|log)[ -]?in$/i.test(name) && (!el.id || /^(?:sign|log)[-_]?in$/i.test(el.id))) {
+        for (const rect of el.getClientRects()) mask(rect);
+        continue;
+      }
+      return null;
+    }
     if ((!dom && !name) || name.length > 80 || box.w < 6 || box.h < 6 || el.matches('button[type=submit],button:not([type])') && el.form) continue;
     const hit = document.elementFromPoint(box.x + box.w / 2, box.y + box.h / 2);
     if (!hit || !el.contains(hit)) continue;
@@ -114,14 +137,16 @@ export function scanVisualViewport(dom = null) {
         href: el.matches('a[href]') ? el.href : undefined };
     }
     controls.push(dom ? { ...box, role } : { ...box, role, name, state });
-    if (controls.length > 100) return null;
+    // Keep all controls for local overlap and identity checks. Reduce the
+    // wire payload only after verifying an unambiguous action.
+    if (controls.length > 512) return null;
   }
   if (fields) {
     // V1 has a single target. Only use a real visible form, never an
     // invented rectangle spanning unrelated controls.
     const box = clip(target.getBoundingClientRect());
     const ref = window.__wb_ax_ref?.(target);
-    if (fields.size || !box || !ref || window.__wb_ax_lookup?.(ref) !== target || controls.length >= 100) return null;
+    if (fields.size || !box || !ref || window.__wb_ax_lookup?.(ref) !== target || controls.length >= 512) return null;
     selected = { ref, index: controls.length, state: filled };
     controls.push({ ...box, role: 'other' });
   }

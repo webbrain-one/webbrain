@@ -7,3 +7,12 @@ export const RESEARCH_DATA_COLLECTION = [
   'websiteContent',
   'technicalAndInteraction',
 ];
+
+// Call directly from the existing Help Improve switch's user gesture.
+export async function requestVisualDataConsent() {
+  try {
+    return await browser.permissions.request({ data_collection: ['websiteContent', 'technicalAndInteraction'] });
+  } catch {
+    return false;
+  }
+}

@@ -52,6 +52,20 @@ const server = createServer(async (_req, res) => {
       </script>`);
     return;
   }
+  if (_req.url === '/scroll-chat') {
+    res.setHeader('Content-Type', 'text/html');
+    res.end(`<!doctype html><body style="margin:0">
+      <header style="height:40px">Chat</header>
+      <main style="overflow:auto;height:calc(100vh - 88px);margin:0 20px">
+        <div style="height:48px;background:rgb(21,71,111)">First message</div>
+        <div style="height:200vh"></div>
+        <input value="private fixture" style="display:block;box-sizing:border-box;height:32px">
+        <div style="height:48px;background:rgb(151,91,31)">Last message</div>
+      </main>
+      <footer style="height:48px;background:rgb(11,121,61)">Composer</footer>
+      <script>document.querySelector('main').scrollTop = 128;</script>`);
+    return;
+  }
   res.setHeader('Content-Type', 'text/html');
   res.end(`<button id="click">Click</button><input id="text"><input id="file" type="file"><script>
     window.events=[]; document.addEventListener('click',e=>events.push(['click',e.isTrusted]));
@@ -220,11 +234,14 @@ try {
     ctx.putImageData(pixels,0,0); document.body.append(canvas);
     document.body.insertAdjacentHTML('beforeend','<input id="capture-private" value="private fixture value" style="position:absolute;top:2750px;left:20px;width:200px"><div id="capture-footer" style="position:absolute;top:2900px;left:20px;width:200px;height:50px;background:rgb(17,119,51)">FULL PAGE FOOTER</div>');
   })()`);
+  const paneUrl = url + 'scroll-chat';
+  const paneTab = await session.send('browsingContext.create', { type: 'tab' });
+  await session.send('browsingContext.navigate', { context: paneTab.context, url: paneUrl, wait: 'complete' });
   const fullPage = JSON.parse((await extensionEval(`(async () => {
     const {firefoxBidi} = await import(${JSON.stringify(extensionOrigin + '/src/bidi/client.js')});
     const {Agent} = await import(${JSON.stringify(extensionOrigin + '/src/agent/agent.js')});
     let transferredChunks=0;
-    firefoxBidi.apiOverride = { tabs:browser.tabs, storage:browser.storage, runtime:{ connectNative() {
+    firefoxBidi.apiOverride = { tabs:browser.tabs, scripting:browser.scripting, storage:browser.storage, runtime:{ connectNative() {
       let receive;
       return { onMessage:{addListener(fn){receive=fn}}, onDisconnect:{addListener(){}}, disconnect(){},
         postMessage(message) { fetch(${JSON.stringify(url + 'native-capture')},{method:'POST',body:JSON.stringify(message)}).then(r=>r.json()).then(messages=>{transferredChunks+=messages.filter(m=>typeof m.chunk==='string').length;messages.forEach(receive)}); }
@@ -245,7 +262,18 @@ try {
     if(download.state!=='complete')throw new Error('Screenshot download did not complete');
     await browser.downloads.removeFile(downloadId); await browser.downloads.erase({id:downloadId});
     const result={...capture,width:image.width,height:image.height,footerPixel,transferredChunks,redacted:redacted!==capture.dataUrl,saved:download.filename.endsWith('webbrain-bidi-test.png')};
-    image.close(); firefoxBidi.disconnect(); firefoxBidi.apiOverride=undefined;
+    image.close();
+    const tab = (await browser.tabs.query({})).find(item => item.url === ${JSON.stringify(paneUrl)});
+    const pane = await agent.captureFullPageScreenshotForUser(tab.id);
+    if (!pane.ok) throw new Error(pane.error);
+    const bitmap = await createImageBitmap(await (await fetch(pane.dataUrl)).blob());
+    const pixels = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    pixels.drawImage(bitmap, 0, 0);
+    const sample = y => [...pixels.getImageData(Math.floor(bitmap.width / 2), Math.round(y * bitmap.height / pane.captureBounds.height), 1, 1).data];
+    result.pane = { bounds: pane.captureBounds, snapshot: pane.redactionSnapshot, height: bitmap.height,
+      first: sample(64), last: sample(pane.captureBounds.height - 72), composer: sample(pane.captureBounds.height - 24) };
+    bitmap.close();
+    firefoxBidi.disconnect(); firefoxBidi.apiOverride=undefined;
     await browser.storage.local.set({firefoxBidiEnabled:false});
     return JSON.stringify(result);
   })()`)).value);
@@ -261,6 +289,24 @@ try {
   assert.equal(session.runs.has(runId), true, 'standalone capture preserves active automation');
   console.log(`PASS: full-page PNG ${fullPage.width}x${fullPage.height}, ${fullPage.transferredChunks} native chunks, footer pixels, below-fold privacy and local save`);
   await writeFile(join(artifacts, 'webbrain3-firefox-full-page.png'), Buffer.from(fullPage.dataUrl.split(',')[1], 'base64'));
+  const pane = fullPage.pane;
+  const paneState = JSON.parse((await session.send('script.evaluate', { target: { context: paneTab.context },
+    expression: `JSON.stringify({ width: innerWidth, dpr: devicePixelRatio,
+      top: document.querySelector('main').scrollTop, messagesHeight: document.querySelector('main').scrollHeight })`,
+    awaitPromise: true })).result.value);
+  const height = 40 + paneState.messagesHeight + 48;
+  assert.equal(paneState.top, 128, 'the original chat scroll position is restored');
+  assert.deepEqual(pane.bounds, { x: 0, y: 0, width: paneState.width, height });
+  assert.ok(Math.abs(pane.height - height * paneState.dpr) <= 2, 'stitched PNG height matches the CSS bounds at native scale');
+  assert.deepEqual(pane.first, [21,71,111,255]);
+  assert.deepEqual(pane.last, [151,91,31,255]);
+  assert.deepEqual(pane.composer, [11,121,61,255]);
+  assert.deepEqual(pane.snapshot.viewport, { width: paneState.width, height });
+  const fieldCenter = height - 48 - 48 - 16;
+  assert.ok(pane.snapshot.regions.some(({ rect }) => rect.y <= fieldCenter && rect.y + rect.h >= fieldCenter),
+    'the below-fold private input maps to its position in the stitched image');
+  await session.send('browsingContext.close', { context: paneTab.context });
+  console.log('PASS: Firefox overflow chat, first and last messages, composer, scroll restoration and privacy coordinates');
   await evaluate(`document.querySelector('#capture-noise').remove();document.querySelector('#capture-private').remove();document.querySelector('#capture-footer').remove();`);
   await evaluate(`document.activeElement.blur()`);
   assert.equal((await session.perform(runId, 'key', { ...await mark('body'), key: 'Escape' })).success, true);

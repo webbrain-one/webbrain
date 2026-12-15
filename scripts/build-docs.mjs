@@ -50,6 +50,14 @@ function guideLanguageFor(normalizedPath) {
   return match && GUIDE_LANGUAGES[match[1]] ? match[1] : 'en';
 }
 
+// Localized "Keyboard shortcuts" sidebar label, matching the /docs/.../shortcuts/
+// pages. Inserted after the Settings link in every guide page.
+const SHORTCUT_NAV_LABELS = {
+  en: 'Keyboard shortcuts', tr: 'Klavye kısayolları', fr: 'Raccourcis clavier',
+  es: 'Atajos de teclado', de: 'Tastenkürzel', zh: '键盘快捷键', hi: 'कीबोर्ड शॉर्टकट',
+  ar: 'اختصارات لوحة المفاتيح', nl: 'Sneltoetsen', id: 'Pintasan keyboard', tl: 'Mga keyboard shortcut',
+};
+
 function withGuideNavigation(html, file) {
   const normalized = file.replace(/\\/g, '/');
   // FAQ pages have a page-specific topic rail instead of the guide index.
@@ -67,6 +75,17 @@ function withGuideNavigation(html, file) {
       throw new Error(`${path.relative(REPO_ROOT, file)} is missing the docs overview navigation anchor`);
     }
     generated = withFaq;
+  }
+
+  // Keyboard shortcuts: reachable from every guide page's sidebar.
+  const shortcutsHref = `${overviewHref}shortcuts/`;
+  if (!generated.includes(`href="${shortcutsHref}"`)) {
+    const settingsLink = new RegExp(`(<a href="${overviewHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}settings/"[^>]*>[^<]*<\\/a>)`);
+    const withShortcuts = generated.replace(settingsLink, `$1<a href="${shortcutsHref}">${SHORTCUT_NAV_LABELS[lang]}</a>`);
+    if (withShortcuts === generated) {
+      throw new Error(`${path.relative(REPO_ROOT, file)} is missing the settings guide navigation anchor for the shortcuts link`);
+    }
+    generated = withShortcuts;
   }
 
   const hasApocalypseModeNavigation = /<a href="\/docs\/apocalypse-mode\/"[^>]*>Apocalypse Mode<\/a>/.test(generated);

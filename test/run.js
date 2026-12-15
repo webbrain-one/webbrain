@@ -48536,6 +48536,23 @@ test('chrome /record --full-screen shows the recording banner unless explicitly 
   assert.match(firefoxPanel, /showComposerToast\(t\('sp\.slash\.unsupported'/, 'firefox: unsupported recording should show a local error');
 });
 
+test('/screenshot --full-screen is a typed alias for --full-page in both browsers', () => {
+  for (const browser of ['chrome', 'firefox']) {
+    const slash = loadSlashAutocompleteRuntime(`src/${browser}/src/ui/sidepanel.js`);
+    const fullPage = slash.parseSlashInvocation('/screenshot --full-page');
+    const alias = slash.parseSlashInvocation('/screenshot --full-screen');
+    assert.equal(fullPage.action, 'full-page');
+    assert.deepEqual(alias, fullPage);
+    assert.equal(slash.slashInvocationIsOutOfBand(alias), false);
+    assert.equal(slash.parseSlashInvocation('/screenshot').action, 'viewport');
+    assert.deepEqual(slash.parseSlashInvocation('  /Screenshot --FULL-SCREEN  '), fullPage);
+    assert.deepEqual(slash.getMatches(slash.getContext('/screenshot --full-screen ')).map(row => row.kind), ['base-action']);
+    for (const flags of ['--full-screen --full-page', '--full-page --full-screen', '--full-screen --full-screen', '--full-screen extra']) {
+      assert.equal(slash.parseSlashInvocation(`/screenshot ${flags}`).error, 'invalid-usage', `${browser}: ${flags}`);
+    }
+  }
+});
+
 test('canonical slash parser handles flags, values, casing, termination, and hard-cutover errors', () => {
   const chrome = loadSlashCommandRuntime('src/chrome/src/ui/sidepanel.js');
   const firefox = loadSlashCommandRuntime('src/firefox/src/ui/sidepanel.js');
@@ -121488,7 +121505,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
 
   const privacyPolicy = fs.readFileSync(path.join(ROOT, 'web/privacy.html'), 'utf8');
   const privacyDataFlow = fs.readFileSync(path.join(ROOT, 'docs/privacy-and-data-flow.md'), 'utf8');
-  assert.match(privacyPolicy, /Last updated: July 16, 2026/, 'privacy policy date should cover legacy default-on Cloud capture');
+  assert.match(privacyPolicy, /Last updated: December 15, 2026/, 'privacy policy should cover local visual capture without a Cloud login');
   assert.match(privacyPolicy, /Local models and bring-your-own API:[\s\S]*never collected by WebBrain/i, 'privacy TL;DR should exclude local and BYO requests');
   assert.match(privacyPolicy, /WebBrain Compass:[\s\S]*evaluation, improvement, fine-tuning, and training/i, 'privacy TL;DR should disclose Cloud improvement use');
   assert.match(privacyPolicy, /Help Improve WebBrain[\s\S]*on by default/i, 'privacy policy should disclose the default-on setting');

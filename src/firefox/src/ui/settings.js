@@ -18,7 +18,7 @@ import { getLocale, t, translationsForKey } from './i18n.js';
 import { escapeHtml } from './utils.js';
 import { formatQuotaUsd } from './compass-quota.js';
 import { MEDIA_PROVIDERS, FAL_SELF_HOST_EXAMPLE, mediaProvider, validateMediaConfig, falVideoResolution } from '../agent/media-config.js';
-import { RESEARCH_DATA_COLLECTION } from '../trace/research-consent.js';
+import { RESEARCH_DATA_COLLECTION, requestVisualDataConsent } from '../trace/research-consent.js';
 import { THEME_MODES, applyMode, loadMode, watch } from './theme.js';
 import { renderSkillMarkdown } from './skill-markdown.js';
 import { CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY } from '../agent/permission-gate.js';
@@ -97,7 +97,7 @@ const SUBSCRIPTION_GUIDE_PRODUCTS = Object.freeze({
 
 // Version shown in the subtitle. Kept here so it only needs one update per
 // release; the subtitle string itself is translated.
-const EXT_VERSION = '51.0.0';
+const EXT_VERSION = '51.1.0';
 
 const providersContainer = document.getElementById('providers');
 const generalSearchInput = document.getElementById('input-general-search');
@@ -1455,6 +1455,15 @@ helpImproveToggle?.addEventListener('change', async () => {
       helpImproveToggle.checked = safariResearchEnabled();
     }
     return;
+  }
+  if (helpImproveToggle.checked) {
+    helpImproveToggle.disabled = true;
+    const granted = await requestVisualDataConsent();
+    helpImproveToggle.disabled = false;
+    if (!granted) {
+      helpImproveToggle.checked = false;
+      return;
+    }
   }
   await browser.storage.local.set({ helpImproveWebBrain: helpImproveToggle.checked }).catch(() => {});
 });

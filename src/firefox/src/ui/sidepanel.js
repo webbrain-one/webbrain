@@ -1,3 +1,4 @@
+import { requestVisualDataConsent } from '../trace/research-consent.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
 import { historyRecoveryMetadata } from '../chat-history-recovery.js';
 import { renderPageFeedbackNote } from './page-feedback-ui.js';
@@ -227,6 +228,10 @@ if (globalThis.browser?.storage?.onChanged) {
     const requestedValue = helpImproveCheckbox.checked;
     helpImproveCheckbox.disabled = true;
     try {
+      if (requestedValue && !isSafariWebExtension() && !await requestVisualDataConsent()) {
+        helpImproveCheckbox.checked = persistedHelpImprove;
+        return true;
+      }
       await sendToBackground('set_help_improve_preference', { enabled: requestedValue });
       persistedHelpImprove = requestedValue;
       if (cloudReady && !dismissed) showCloudReady();
@@ -869,6 +874,7 @@ const SLASH_COMMANDS = [
     descriptionKey: 'sp.slash.screenshot',
     action: 'viewport',
     outOfBand: true,
+    optionAliases: { '--full-screen': '--full-page' },
     options: [
       { value: '--full-page', descriptionKey: 'sp.slash.full_page_screenshot', action: 'full-page', outOfBand: false, disallowPayload: true },
     ],
@@ -987,7 +993,8 @@ function parseSlashInvocation(value) {
       break;
     }
 
-    const optionValue = optionToken.toLowerCase();
+    const flag = optionToken.toLowerCase();
+    const optionValue = command.optionAliases?.[flag] || flag;
     const option = slashCommandOptions(command).find((candidate) => candidate.value === optionValue);
     if (!option || selectedValues.has(optionValue)) {
       return { error: 'invalid-usage', command, commandToken };
@@ -9070,7 +9077,9 @@ function getSlashAutocompleteContext() {
   const selectedGroups = new Set();
   for (const token of tokens) {
     if (!token.startsWith('--') || token === '--') return null;
-    const option = slashCommandOptions(command).find((candidate) => candidate.value === token.toLowerCase());
+    const flag = token.toLowerCase();
+    const optionValue = command.optionAliases?.[flag] || flag;
+    const option = slashCommandOptions(command).find((candidate) => candidate.value === optionValue);
     if (!option || !slashOptionIsAvailable(option, selected, selectedGroups) || option.takesRemainder) return null;
     selected.add(option.value);
     if (option.exclusiveGroup) selectedGroups.add(option.exclusiveGroup);

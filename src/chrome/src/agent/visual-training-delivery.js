@@ -1,10 +1,16 @@
 // Visual uploads have their own fixed routes. The selected model and its API
 // key never determine where a screenshot goes or authenticate an upload.
-const LOCAL = 'https://webbrain.cloud/api/improvement';
+const LOCAL = 'https://webbrain.cloud/api/improvement/extension-visual-actions';
 const MANAGED = 'https://webbrain.cloud/v1';
 const PREFS = ['helpImproveWebBrain', 'webbrainCloudManaged', 'strictSecretMode', 'webbrainDeviceGuid'];
 const api = () => globalThis.browser || globalThis.chrome;
 const sharing = value => value === true || value === undefined;
+const visualData = ['websiteContent', 'technicalAndInteraction'];
+// Only Firefox declares optional data permissions. Revoking one in the
+// add-ons manager must stop local sharing without changing the saved setting.
+function nativeConsentRequired() {
+  return !!api().runtime?.getManifest?.().browser_specific_settings?.gecko?.data_collection_permissions;
+}
 const validDevice = value => typeof value === 'string'
   && /^[a-f\d]{8}-[a-f\d]{4}-[1-5][a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(value);
 
@@ -28,6 +34,11 @@ const sent = new Map();
 export function consentVersion() {
   if (!watching) {
     api().storage.onChanged.addListener(preferenceChanged);
+    if (nativeConsentRequired()) {
+      api().permissions.onRemoved.addListener(removed => {
+        if (removed.data_collection?.some(type => visualData.includes(type))) invalidateSharing(true);
+      });
+    }
     watching = true;
   }
   return version;
@@ -36,25 +47,25 @@ export function consentVersion() {
 function preferenceChanged(changes, area) {
   if (area !== 'local' || ![...PREFS, 'activeProvider', 'providers'].some(k =>
     changes[k] && changes[k].oldValue !== changes[k].newValue)) return;
+  invalidateSharing(changes.helpImproveWebBrain?.newValue === false);
+}
+
+function invalidateSharing(withdraw) {
   version++;
   pending.length = 0;
   sending?.abort();
-  if (changes.helpImproveWebBrain?.newValue === false) {
+  if (withdraw) {
     for (const [sessionId, route] of sent) void revokeSession(sessionId, route).catch(() => {});
     sent.clear();
   }
 }
 
-function requestOptions(deviceGuid, managed, sharingEnabled, signal) {
-  return {
-    signal, credentials: managed ? 'omit' : 'include', redirect: 'error',
-    cache: 'no-store', referrerPolicy: 'no-referrer',
-    headers: {
-      'X-WebBrain-Device-Id': deviceGuid, 'X-WebBrain-Client': 'extension',
-      'X-WebBrain-Help-Improve': sharingEnabled ? '1' : '0',
-      'X-WebBrain-Visual-Training': sharingEnabled ? '1' : '0',
-    },
-  };
+// Scope this pseudonym to visual delivery. It is neither a login credential
+// nor a new preference. The same profile must be able to withdraw its examples.
+async function visualProfile(guid) {
+  const bytes = new TextEncoder().encode('webbrain-extension-visual-v1\0' + guid.toLowerCase());
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
 async function routeFor(managed, epoch, revoke = false) {
@@ -63,26 +74,18 @@ async function routeFor(managed, epoch, revoke = false) {
   if (!validDevice(deviceGuid) || (prefs.webbrainCloudManaged === true) !== managed) return null;
   if (!revoke && (epoch !== version || !sharing(prefs.helpImproveWebBrain)
       || (!managed && prefs.strictSecretMode === true))) return null;
+  if (!revoke && nativeConsentRequired()
+      && (!await api().permissions.contains({ data_collection: visualData }) || epoch !== version)) return null;
   const cloud = prefs.providers?.webbrain_cloud;
   if (managed && (cloud?.baseUrl !== MANAGED || !cloud.apiKey)) return null;
   return { managed, deviceGuid, apiKey: managed ? cloud.apiKey : null };
 }
 
-// Probe once per run. A local browser needs an authorized webbrain.cloud
-// login. This GET carries no page, prompt, provider or action information.
+// Both paths only read local state. Local capture never depends on
+// browser cookies, a Platform account, an eligibility request or a model key.
 export async function authorizeRun(managed, epoch) {
   const route = await routeFor(managed, epoch);
-  if (!route) return null;
-  if (!managed) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
-    try {
-      const res = await fetch(LOCAL + '/visual-eligibility',
-        requestOptions(route.deviceGuid, false, true, controller.signal));
-      if (!res.ok || (await res.json())?.eligible !== true) return null;
-    } finally { clearTimeout(timeout); }
-  }
-  return epoch === version ? route.deviceGuid : null;
+  return route && epoch === version ? route.deviceGuid : null;
 }
 
 async function revokeSession(sessionId, { managed, deviceGuid }) {
@@ -93,11 +96,18 @@ async function revokeSession(sessionId, { managed, deviceGuid }) {
 async function post({ managed, deviceGuid, apiKey }, sessionId, action, controller) {
   const timeout = setTimeout(() => controller.abort(), 4500);
   try {
-    const options = requestOptions(deviceGuid, managed, !!action, controller.signal);
-    await fetch((managed ? MANAGED + '/improvement' : LOCAL) + '/visual-actions', {
-      ...options, method: 'POST',
-      headers: { ...options.headers, 'Content-Type': 'application/json',
-        ...(managed ? { Authorization: 'Bearer ' + apiKey } : {}) },
+    const identity = managed
+      ? { 'X-WebBrain-Device-Id': deviceGuid, Authorization: 'Bearer ' + apiKey }
+      : { 'X-WebBrain-Visual-Profile': await visualProfile(deviceGuid) };
+    if (controller.signal.aborted) return;
+    const enabled = action ? '1' : '0';
+    await fetch(managed ? MANAGED + '/improvement/visual-actions' : LOCAL, {
+      signal: controller.signal, method: 'POST', credentials: 'omit', redirect: 'error',
+      cache: 'no-store', referrerPolicy: 'no-referrer',
+      headers: {
+        ...identity, 'Content-Type': 'application/json', 'X-WebBrain-Client': 'extension',
+        'X-WebBrain-Help-Improve': enabled, 'X-WebBrain-Visual-Training': enabled,
+      },
       body: JSON.stringify({ session_id: sessionId, visual_consent: !!action, ...(action ? { action } : {}) }),
     });
   } finally { clearTimeout(timeout); }

@@ -1,7 +1,7 @@
 // Isolated DOM actions do not normally have a vision keyframe. Pair only
 // single, unambiguous operations. Never attach the debugger for collection.
 import { createCanvas, decodeImage } from './vision-encoder.js';
-import { currentVisualFrame, getVisualContext, mask, publicPage, queueMaskedPair } from './visual-training.js';
+import { currentVisualFrame, getVisualContext, mask, publicPage, queueMaskedPair, visualCandidates } from './visual-training.js';
 import { scanVisualViewport } from './visual-training-scan.js';
 
 const api = () => globalThis.browser || globalThis.chrome;
@@ -330,7 +330,7 @@ export async function finishDomAction(agent, tabId, before, result, probe) {
     if (!before || !result || result.noDispatch || result.noop || result.dispatched === false || result.outcomeUnknown
         || result.skipped || result.submitted || result.confirmationRequired || result.credentialConfirmation
         || result.frameId || result.frame_id || Date.now() - before.started > MAX_AGE_MS) return;
-    const { selected, controls, width, height } = before.scan;
+    const { selected } = before.scan;
     if (probe?.frameId || probe?.dispatchBinding?.frameId || probe?.refScopeUrl && probe.refScopeUrl !== before.scan.url
         || probe?.refId && probe.refId !== selected.ref || result.ref_id && result.ref_id !== selected.ref) return;
     // A selector receipt must also be consumed successfully by capture().
@@ -344,10 +344,8 @@ export async function finishDomAction(agent, tabId, before, result, probe) {
         || before.feedback.lastUserAt !== before.context.userAt || Date.now() - before.started > MAX_AGE_MS) return;
     const label = outcome(before, after, result);
     if (!label) return;
-    const candidates = controls.map(({ x, y, w, h, role }, i) => ({
-      id: 'c' + (i + 1), role, x: x / width, y: y / height, width: w / width, height: h / height,
-    }));
-    const action = { tool: before.kind, target_id: candidates[selected.index].id };
+    const { candidates, targetId } = visualCandidates(before.scan, selected.index);
+    const action = { tool: before.kind, target_id: targetId };
     if (after.scan.generation && !refs) {
       const run = after.context.run;
       clearTimeout(recent.get(run)?.timer);
