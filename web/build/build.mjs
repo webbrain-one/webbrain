@@ -400,7 +400,7 @@ function faqUrlFor(locale) {
 const TRANSLATED_DOCS_LANGS = ['zh', 'hi', 'fr', 'es', 'de', 'ar', 'tr', 'nl', 'id', 'tl'];
 const TRANSLATED_DOCS = Object.fromEntries(TRANSLATED_DOCS_LANGS.map((code) => [code, `/docs/${code}/`]));
 // Guide pages that exist in every translated set.
-const TRANSLATED_DOCS_PAGES = ['', 'settings/', 'providers/', 'easy-cli-proxy/', 'safety/', 'apocalypse-mode/', 'formats/', 'mcp/', 'lm-studio/', 'ollama/'];
+const TRANSLATED_DOCS_PAGES = ['', 'settings/', 'providers/', 'easy-cli-proxy/', 'safety/', 'apocalypse-mode/', 'formats/', 'mcp/', 'lm-studio/', 'ollama/', 'shortcuts/'];
 
 function docsPathFor(locale) {
   return TRANSLATED_DOCS[locale.code] || '/docs/';
@@ -1079,6 +1079,7 @@ async function main() {
     { loc: `${SITE_ORIGIN}/docs/omarchy/` },
     { loc: `${SITE_ORIGIN}/docs/lm-studio/` },
     { loc: `${SITE_ORIGIN}/docs/ollama/` },
+    { loc: `${SITE_ORIGIN}/docs/shortcuts/` },
     // Every translated guide set: the same page list under /docs/<code>/.
     ...TRANSLATED_DOCS_LANGS.flatMap((code) => TRANSLATED_DOCS_PAGES.map((page) => ({
       loc: `${SITE_ORIGIN}/docs/${code}/${page}`,
