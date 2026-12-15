@@ -1,6 +1,6 @@
 # WebBrain Chrome/Edge Extension — Architecture
 
-> Version 51.0.0 · Manifest V3 · Service Worker background
+> Version 51.1.0 · Manifest V3 · Service Worker background
 
 ## High-Level Overview
 

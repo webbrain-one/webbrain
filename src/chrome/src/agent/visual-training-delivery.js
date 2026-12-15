@@ -5,6 +5,12 @@ const MANAGED = 'https://webbrain.cloud/v1';
 const PREFS = ['helpImproveWebBrain', 'webbrainCloudManaged', 'strictSecretMode', 'webbrainDeviceGuid'];
 const api = () => globalThis.browser || globalThis.chrome;
 const sharing = value => value === true || value === undefined;
+const visualData = ['websiteContent', 'technicalAndInteraction'];
+// Only Firefox declares optional data permissions. Revoking one in the
+// add-ons manager must stop local sharing without changing the saved setting.
+function nativeConsentRequired() {
+  return !!api().runtime?.getManifest?.().browser_specific_settings?.gecko?.data_collection_permissions;
+}
 const validDevice = value => typeof value === 'string'
   && /^[a-f\d]{8}-[a-f\d]{4}-[1-5][a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(value);
 
@@ -28,6 +34,11 @@ const sent = new Map();
 export function consentVersion() {
   if (!watching) {
     api().storage.onChanged.addListener(preferenceChanged);
+    if (nativeConsentRequired()) {
+      api().permissions.onRemoved.addListener(removed => {
+        if (removed.data_collection?.some(type => visualData.includes(type))) invalidateSharing(true);
+      });
+    }
     watching = true;
   }
   return version;
@@ -36,10 +47,14 @@ export function consentVersion() {
 function preferenceChanged(changes, area) {
   if (area !== 'local' || ![...PREFS, 'activeProvider', 'providers'].some(k =>
     changes[k] && changes[k].oldValue !== changes[k].newValue)) return;
+  invalidateSharing(changes.helpImproveWebBrain?.newValue === false);
+}
+
+function invalidateSharing(withdraw) {
   version++;
   pending.length = 0;
   sending?.abort();
-  if (changes.helpImproveWebBrain?.newValue === false) {
+  if (withdraw) {
     for (const [sessionId, route] of sent) void revokeSession(sessionId, route).catch(() => {});
     sent.clear();
   }
@@ -59,12 +74,14 @@ async function routeFor(managed, epoch, revoke = false) {
   if (!validDevice(deviceGuid) || (prefs.webbrainCloudManaged === true) !== managed) return null;
   if (!revoke && (epoch !== version || !sharing(prefs.helpImproveWebBrain)
       || (!managed && prefs.strictSecretMode === true))) return null;
+  if (!revoke && nativeConsentRequired()
+      && (!await api().permissions.contains({ data_collection: visualData }) || epoch !== version)) return null;
   const cloud = prefs.providers?.webbrain_cloud;
   if (managed && (cloud?.baseUrl !== MANAGED || !cloud.apiKey)) return null;
   return { managed, deviceGuid, apiKey: managed ? cloud.apiKey : null };
 }
 
-// Both paths only read extension storage. Local capture never depends on
+// Both paths only read local state. Local capture never depends on
 // browser cookies, a Platform account, an eligibility request or a model key.
 export async function authorizeRun(managed, epoch) {
   const route = await routeFor(managed, epoch);

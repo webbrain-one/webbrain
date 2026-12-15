@@ -1,3 +1,4 @@
+import { requestVisualDataConsent } from '../trace/research-consent.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
 import { historyRecoveryMetadata } from '../chat-history-recovery.js';
 import { renderPageFeedbackNote } from './page-feedback-ui.js';
@@ -227,6 +228,10 @@ if (globalThis.browser?.storage?.onChanged) {
     const requestedValue = helpImproveCheckbox.checked;
     helpImproveCheckbox.disabled = true;
     try {
+      if (requestedValue && !isSafariWebExtension() && !await requestVisualDataConsent()) {
+        helpImproveCheckbox.checked = persistedHelpImprove;
+        return true;
+      }
       await sendToBackground('set_help_improve_preference', { enabled: requestedValue });
       persistedHelpImprove = requestedValue;
       if (cloudReady && !dismissed) showCloudReady();
