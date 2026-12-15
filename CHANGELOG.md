@@ -4,14 +4,18 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
-## [Unreleased]
+## [51.1.0] - 2026-12-15
 
 ### Added
+- Stripe dashboard suggestions now cover coupons, pricing, payment recovery, and customer retention. Suggestions account for the selected Stripe account and test mode.
 - The **WebBrain for websites** page (`/websites/`) is now localized. Its copy moved from inline English into `websites.*` locale keys, and the page is generated per language with hreflang alternates, sitemap entries, and Vercel rewrites. Full translations ship for Turkish, French, Simplified Chinese, Hindi, Portuguese (and Vietnamese, Bengali, Persian for the headline copy); the remaining locales fall back to English until translated.
 - Added an opt-in Kunavo card under Settings → Models → LLM in Chrome and Firefox. It defaults to Claude Haiku 4.5 and offers Claude Sonnet 4.6 by its full model ID.
 - New provider card in Settings → Models → LLM: **NotHoly** (`https://api.notholy.com/v1`), an OpenAI-compatible API for abliterated open-weight models, listed under **Private** and **Uncensored**. It defaults to `notholy-wisp` with 1,048,576 tokens of context, a 131,072 output cap, vision on and the default model's token rates for cost tracking. Settings → Models → LLM now lists 159 built-in providers on Chromium and 158 on Firefox. Chrome and Firefox.
 
 ### Changed
+- With **Help Improve WebBrain** on, local browsers can share masked screenshots from selected agent actions across model providers without a webbrain.cloud login. Existing settings are preserved. Firefox also checks its optional data permissions. Masking may miss personal details.
+- The agent keeps the selected control on dense pages and masks ordinary form fields. Sensitive pages, private tabs, and ordinary browsing remain excluded from visual sharing.
+- Store submission scripts now build Chrome, Edge, and Firefox packages from the committed source and include a matching Firefox review archive.
 - The "vs. AI Agent Frameworks" comparison table moved off the homepage and into the detailed FAQ (`/docs/faq/`), under the existing "How does WebBrain compare to OpenClaw, Browser-Use, and other AI agent frameworks?" question. It is built from the same localized `compare.*` copy, so it renders in every FAQ language.
 - Shortened the README (English + the fr/hi/ja/tr/zh-CN translations): the dense "Pick a model" detail, the extra feature bullets, and the MCP/bridge walkthrough are now collapsible, and the long "Known issues" Firefox paragraph is replaced by a short "Browser parity" note. The stale, now-mostly-wrong Firefox text (it predates BiDi) is replaced by a new, accurate **[Firefox parity](docs/firefox-parity.md)** card linked from the Documentation table.
 
