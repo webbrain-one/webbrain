@@ -1,10 +1,5 @@
 /**
- * Dedicated search-intent landing pages: /ai-browser-agent/,
- * /automate-chrome-with-ai/, /local-ai-browser/, /ollama-browser-agent/,
- * /ai-web-research/, /web-data-extraction/, /ai-page-summarizer/,
- * /open-source-browser-automation/, /ai-form-filler/,
- * /ai-web-scraping-extension/, /browser-agent-existing-tabs/,
- * /no-code-browser-automation/.
+ * Dedicated search-intent landing pages and audience-specific walkthroughs.
  *
  * Content lives in web/build/landing.json; this module turns it into the
  * {{landing_*}} placeholders that web/build/landing-template.html expects.
@@ -35,13 +30,18 @@ export function landingPathFor(slug) {
   return `/${slug}/`;
 }
 
-function renderMedia(media) {
+function renderMedia(media, recordings) {
   if (!media) return '';
+  if (media.type === 'use-case') {
+    const recording = recordings.get(media.slug);
+    if (!recording) throw new Error(`Unknown landing page recording: ${media.slug}`);
+    return recording;
+  }
   if (media.type === 'video') {
-    return `<div class="hero-media">
-        <div class="media-frame"><video controls preload="none" playsinline poster="${esc(media.poster)}" src="${esc(media.src)}"></video></div>
-        ${media.caption ? `<p class="media-caption">${inline(media.caption)}</p>` : ''}
-      </div>`;
+    return `<figure class="hero-media">
+        <div class="media-frame"><video controls preload="none" playsinline poster="${esc(media.poster)}" src="${esc(media.src)}"${media.caption ? ' aria-labelledby="video-caption"' : ''}></video></div>
+        ${media.caption ? `<figcaption id="video-caption" class="media-caption">${inline(media.caption)}</figcaption>` : ''}
+      </figure>`;
   }
   if (media.type === 'gallery') {
     const items = (media.items || []).map((item) => `<figure class="media-frame">
@@ -55,18 +55,19 @@ function renderMedia(media) {
   return '';
 }
 
-function renderHero(page) {
+function renderHero(page, recordings) {
   return `  <section class="landing-hero" aria-labelledby="landing-title">
     <div>
       <p class="kicker">${esc(page.intent)}</p>
       <h1 id="landing-title">${esc(page.title)}</h1>
       <p class="lede">${inline(page.lede)}</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="${CHROME_STORE_URL}" target="_blank" rel="noopener noreferrer">Add to Chrome — free</a>
+        <a class="btn btn-primary" data-install href="${CHROME_STORE_URL}" target="_blank" rel="noopener noreferrer">{{t:hero.cta.install}}</a>
         <a class="btn btn-secondary" href="${GITHUB_URL}" target="_blank" rel="noopener">Star on GitHub</a>
       </div>
+{{hero_proof}}
     </div>
-    ${renderMedia(page.media)}
+    ${renderMedia(page.media, recordings)}
   </section>`;
 }
 
@@ -139,7 +140,7 @@ function renderClosing(closing) {
     <h2 id="cta-title">${esc(closing.title)}</h2>
     <p>${inline(closing.body)}</p>
     <div class="hero-ctas">
-      <a class="btn btn-primary" href="${CHROME_STORE_URL}" target="_blank" rel="noopener noreferrer">${esc(closing.cta)}</a>
+      <a class="btn btn-primary" data-install href="${CHROME_STORE_URL}" target="_blank" rel="noopener noreferrer">${esc(closing.cta)}</a>
       <a class="btn btn-secondary" href="${GITHUB_URL}" target="_blank" rel="noopener">${esc(closing.github)}</a>
     </div>
   </section>`;
@@ -185,18 +186,20 @@ function renderJsonLd(page, url) {
  * Every landing page, ready for applyTemplate(): [{ slug, path, html }].
  * `origin` is the site origin used for canonical URLs.
  */
-export function renderLandingPages(template, data, styles, { origin }) {
+export function renderLandingPages(template, data, styles, { origin, useCasePages = [] }) {
+  const recordings = new Map(useCasePages.map(({ slug, recording }) => [slug, recording]));
   return data.pages.map((page) => {
     const url = `${origin}${landingPathFor(page.slug)}`;
     const main = [
-      renderHero(page),
+      renderHero(page, recordings),
+      '{{voices}}',
       renderSteps(page),
       renderCards(page, 'capabilities', 'What it does'),
       renderCards(page, 'useCases', 'What people use it for'),
       renderTutorial(page),
       renderFaq(page),
-      renderRelated(page, data.pages, data.relatedTitle),
       renderClosing(data.closing),
+      renderRelated(page, data.pages, data.relatedTitle),
     ].filter(Boolean).join('\n\n');
     const html = template
       .replace(/\{\{landing_title\}\}/g, () => esc(page.metaTitle))

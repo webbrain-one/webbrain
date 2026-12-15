@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { applyTemplate, serializeScriptJson } from './build.mjs';
+import { renderLandingPages } from './landing.mjs';
 import { renderUseCases } from './use-cases.mjs';
 
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -54,6 +55,37 @@ test('transcript and page content remain plain text through both template passes
   assert.match(html, /Video transcript/);
   const model = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(model.mainEntity.transcript, text);
+});
+
+test('search pages and guides share the narrated player, credits and homepage endorsements', () => {
+  const data = JSON.parse(read('./landing.json'));
+  const guides = JSON.parse(read('./use-cases.json'));
+  const { videos, disclosure } = JSON.parse(read('../../assets/youtube/text/en.json'));
+  const narrations = new Map(guides.map(({ slug, pr }) => [slug, {
+    transcript: videos[pr].cues.join('\n'), disclosure,
+  }]));
+  const useCasePages = renderUseCases(template, guides, css, { origin, serializeScriptJson, narrations });
+  const landingPages = renderLandingPages(template, data, read('./landing.css'), { origin, useCasePages });
+  for (const { slug, html: source } of [...landingPages, ...useCasePages]) {
+    const { html, missing } = applyTemplate(source, en, locale, 'landing');
+    assert.equal(missing.size, 0, slug);
+    assert.doesNotMatch(html, /\{\{|silent demo|<video[^>]*\b(?:muted|autoplay)\b/i, slug);
+    assert.match(html, /data-install[^>]+>Add to Chrome — free<\/a>[\s\S]*?class="hero-proof"/, slug);
+    assert.match(html, /Featured in Chrome[\s\S]*?Featured in Firefox[\s\S]*?Product Hunt/, slug);
+    assert.match(html, /Chris Messina[\s\S]*?Robert Scoble[\s\S]*?Scott DeVaney/, slug);
+  }
+  for (const { slug, recording, video } of useCasePages) {
+    assert.equal(video.contentUrl, `${origin}/assets/use-cases/en/${slug}.mp4`);
+    assert.equal(video.transcript, narrations.get(slug).transcript);
+    assert.ok(recording.includes(`src="/assets/use-cases/en/${slug}.mp4"`));
+    assert.match(recording, /English narration &amp; captions[\s\S]*?CC BY-SA 4.0/);
+    assert.ok(recording.includes(disclosure));
+  }
+  for (const { slug, media } of data.pages.filter(page => page.media?.type === 'use-case')) {
+    const guide = useCasePages.find(item => item.slug === media.slug);
+    const landing = landingPages.find(item => item.slug === slug);
+    assert.ok(landing.html.includes(guide.recording), slug);
+  }
 });
 
 test('rejects broken metadata, unsafe links and ambiguous output paths', () => {

@@ -12,6 +12,7 @@ import { fixtureControlEffectReading, fixtureFollowStateReading, fixtureHomeInst
 import { strict as assert } from 'node:assert';
 // The site's WebBrain for websites switch: the web tests check whichever side the build keeps.
 import { WEBSITES_LAUNCHED } from '../web/build/site-footer.mjs';
+import { withSocialProof } from '../web/build/social-proof.mjs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -45571,7 +45572,7 @@ test('web provider constellation reuses the Settings brand icon set', () => {
 });
 
 test('web hero social proof uses recognizable brand icons', () => {
-  const template = fs.readFileSync(path.join(ROOT, 'web/build/template.html'), 'utf8');
+  const template = withSocialProof(fs.readFileSync(path.join(ROOT, 'web/build/template.html'), 'utf8'));
   const generated = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8');
 
   for (const [label, html] of [['landing template', template], ['generated landing page', generated]]) {
@@ -46465,7 +46466,7 @@ test('generated landing pages stay in sync with the web build template', () => {
 });
 
 test('homepage leads with the browser extension and offers WebBrain for websites below it', () => {
-  const template = fs.readFileSync(path.join(ROOT, 'web/build/template.html'), 'utf8');
+  const template = withSocialProof(fs.readFileSync(path.join(ROOT, 'web/build/template.html'), 'utf8'));
   const build = fs.readFileSync(path.join(ROOT, 'web/build/build.mjs'), 'utf8');
   const english = fs.readFileSync(path.join(ROOT, 'web/index.html'), 'utf8');
   const turkish = fs.readFileSync(path.join(ROOT, 'web/tr/index.html'), 'utf8');

@@ -295,6 +295,97 @@
       .theme-toggle { display: none; }
     }
 
+    /* The feature badges link to their original sources even when the install
+       action is tailored to another browser. */
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 18px; }
+    .hero-proof-cell { display: flex; color: var(--text-dim); font-size: 13px; font-weight: 550; }
+    .hero-proof-cell:hover { color: var(--text); text-underline-offset: 3px; }
+    .hero-proof-label { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; }
+    .hero-proof-icon { width: 16px; height: 16px; }
+
+    .voices-section { padding-bottom: clamp(28px, 3vw, 46px); scroll-margin-top: 80px; }
+    .voices-section h2 {
+      display: flex; align-items: center; gap: 18px;
+      margin: 0 0 22px; color: var(--text-dim);
+      font-size: 14px; font-weight: 600; letter-spacing: .02em;
+    }
+    .voices-section h2::before, .voices-section h2::after {
+      content: ''; flex: 1; height: 1px; background: var(--border-strong);
+    }
+    .voices-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; }
+    .voice {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      align-items: center; align-content: center;
+      gap: 8px 16px; padding: 6px clamp(12px, 1.6vw, 24px);
+    }
+    .voice + .voice { border-inline-start: 1px solid var(--border-strong); }
+    .voice-portrait {
+      grid-row: span 2; width: clamp(56px, 6vw, 76px); height: auto;
+      border-radius: 50%; background: #fff;
+    }
+    :root[data-theme="dark"] .voice-portrait { filter: brightness(.9); }
+    .voice blockquote { font: 16px/1.4 Georgia, 'Times New Roman', serif; text-wrap: pretty; }
+    .voice-featured blockquote { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.25; }
+    .voice-featured .voice-portrait { width: clamp(64px, 7vw, 90px); }
+    .voice figcaption { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 13px; }
+    .voice-name { font-weight: 700; }
+    .voice-source { text-decoration: underline; text-underline-offset: 3px; }
+
+    .recording { container-type: inline-size; min-width: 0; }
+    .recording video {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* Keep native playback controls below the captions in the 4:3 recording. */
+      height: calc(75cqw + 62px);
+      object-fit: contain;
+      object-position: center top;
+      border-radius: 14px;
+      background: #0e1826;
+      box-shadow: 0 0 0 1px var(--border-strong), 0 20px 48px -20px var(--shadow-card);
+    }
+    .recording video:fullscreen { height: 100%; object-position: center; }
+    .recording video:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
+    .recording figcaption {
+      margin-top: 14px;
+      display: grid;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+    .recording-title { color: var(--text); font-weight: 600; }
+    .recording .preview a { text-decoration: underline; text-underline-offset: .18em; }
+    .recording-notes summary {
+      display: flex; flex-wrap: wrap; gap: 4px 16px;
+      min-height: 24px; cursor: pointer; list-style: none;
+    }
+    .recording-notes summary::-webkit-details-marker { display: none; }
+    .recording-notes summary span:last-child { color: var(--accent-text); }
+    .recording-notes summary span:last-child::before { content: '▸ '; }
+    .recording-notes[open] summary span:last-child::before { content: '▾ '; }
+    .recording-notes summary:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .recording-notes p { margin-top: 8px; }
+    .recording-notes .transcript { white-space: pre-line; color: var(--text); line-height: 1.65; }
+    @media (max-width: 920px) {
+      .voices-grid { grid-template-columns: minmax(0, 1fr); }
+      .voices-section h2 { margin-bottom: 8px; }
+      .voice { padding: 20px 0; grid-template-columns: 74px minmax(0, 1fr); }
+      .voice + .voice { border-inline-start: none; border-top: 1px solid var(--border); }
+      .voice .voice-portrait { justify-self: center; width: 66px; }
+      .voice-featured .voice-portrait { width: 74px; }
+    }
+    @media (max-width: 500px) {
+      .recording video { border-radius: 9px; }
+      .hero-proof { gap: 2px 14px; margin-top: 12px; }
+      .hero-proof-cell { font-size: 12px; }
+    }
+    @media (max-width: 420px) {
+      .hero-proof { display: grid; grid-template-columns: 1.15fr 1.1fr .8fr; gap: 4px; }
+      .hero-proof-cell { justify-content: center; }
+      .hero-proof-label { flex-direction: column; gap: 5px; text-align: center; text-wrap: balance; }
+      .hero-proof-icon { width: 18px; height: 18px; }
+    }
+
 /* ----- Landing pages: hero, steps, capability grid, FAQ, related, CTA ----- */
 main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 
@@ -308,12 +399,12 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .landing-hero {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 48px; align-items: center;
-  padding: 72px 0 56px;
+  padding: clamp(40px, 4vw, 64px) 0;
 }
 .landing-hero h1 {
   font-size: clamp(30px, 4.2vw, 46px);
   line-height: 1.12; letter-spacing: -0.02em;
-  margin: 14px 0 18px;
+  margin: 14px 0 18px; text-wrap: balance;
 }
 .landing-hero .lede { color: var(--text-dim); font-size: 17px; max-width: 56ch; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
@@ -322,8 +413,8 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   padding: 12px 20px; border-radius: 10px;
   font-size: 15px; font-weight: 700; white-space: nowrap;
 }
-.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 28px var(--accent-glow); }
-.btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+.btn-primary { background: #5b52e8; color: #fff; box-shadow: 0 10px 28px var(--accent-glow); }
+.btn-primary:hover { background: #4940ce; text-decoration: none; }
 .btn-secondary { background: var(--tint-soft-2); color: var(--text); border: 1px solid var(--border); }
 .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
 
@@ -336,6 +427,8 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   overflow: hidden;
 }
 .media-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.media-frame video:focus-visible { outline: 3px solid var(--accent-text); outline-offset: -4px; }
+.media-frame video:fullscreen { height: 100%; }
 .media-frame img { display: block; width: 100%; height: auto; }
 .media-caption { margin-top: 10px; color: var(--text-dim); font-size: 13.5px; text-align: center; }
 .media-gallery { display: grid; gap: 16px; }
@@ -417,7 +510,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .related-card span { color: var(--text-dim); font-size: 13px; }
 
 .cta-band {
-  margin-top: 48px; padding: 44px 36px;
+  margin-bottom: 44px; padding: 44px 36px;
   text-align: center;
   background: linear-gradient(160deg, var(--bg-card), var(--surface));
   border: 1px solid var(--border-strong);
@@ -427,10 +520,19 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .cta-band p { color: var(--text-dim); max-width: 60ch; margin: 0 auto 22px; }
 .cta-band .hero-ctas { justify-content: center; }
 
-@media (max-width: 900px) {
-  .landing-hero { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; }
+@media (max-width: 920px) {
+  main { max-width: 700px; }
+  .landing-hero { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 32px; }
   .steps { grid-template-columns: 1fr; }
 }
+@media (max-width: 500px) {
+  main { width: calc(100% - 36px); }
+  .landing-hero .lede { font-size: 16px; }
+  .hero-ctas { margin-top: 18px; gap: 8px; }
+  .btn { flex-grow: 1; justify-content: center; padding: 11px 12px; font-size: 14px; }
+  .cta-band { padding: 32px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   </style>
 
@@ -521,7 +623,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <a class="nav-cta" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Download</a>
+      <a class="nav-cta" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Download</a>
     </div>
   </div>
 </header>
@@ -533,15 +635,98 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <h1 id="landing-title">An AI browser agent for reading and searching patents</h1>
       <p class="lede">WebBrain reads the densest documents of all: patents. It summarizes the identifiers, parties, dates and independent claims, finds prior art and similar patents, and lists the claims and the legal status the page shows — read-only, and not a legal opinion on scope or validity.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Add to Chrome — free</a>
+        <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Add to Chrome — free</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Star on GitHub</a>
       </div>
+    <div class="hero-proof">
+      <a class="hero-proof-cell" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-featured">
+          <img class="hero-proof-icon" src="/assets/browser-chrome.svg" alt="" aria-hidden="true" width="15" height="15" decoding="async" draggable="false">
+          Featured in Chrome
+        </span>
+      </a>
+      <a class="hero-proof-cell" href="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-featured">
+          <img class="hero-proof-icon" src="/assets/browser-firefox.svg" alt="" aria-hidden="true" width="15" height="15" decoding="async" draggable="false">
+          Featured in Firefox
+        </span>
+      </a>
+      <a class="hero-proof-cell" href="https://www.producthunt.com/products/webbrain" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-hunt">
+          <svg class="hero-proof-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#da552f"/><path fill="#fff" d="M9 6.5h4.5a4 4 0 1 1 0 8H12v3H9v-11Zm3 3v2h1.5a1 1 0 1 0 0-2H12Z"/></svg>
+          Product Hunt
+        </span>
+      </a>
+      <a class="hero-proof-cell" style="display: none" href="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-press">
+          <img class="hero-proof-icon" src="/assets/marktechpost.svg" alt="" aria-hidden="true" width="15" height="15" decoding="async" draggable="false">
+          MarkTechPost
+        </span>
+      </a>
     </div>
-    <div class="hero-media">
-        <div class="media-frame"><video controls preload="none" playsinline poster="/assets/use-cases/read-patent-claims.jpg" src="/assets/use-cases/read-patent-claims.mp4"></video></div>
-        <p class="media-caption">WebBrain summarizing a patent — identifiers, field, the problem, and a plain-language read of the independent claims.</p>
-      </div>
+    </div>
+    <figure class="recording">
+      <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="/assets/use-cases/read-patent-claims.jpg"
+             aria-label="Read the toy building brick patent" aria-describedby="video-caption">
+        <source src="/assets/use-cases/en/read-patent-claims.mp4" type="video/mp4">
+        <a href="/assets/use-cases/en/read-patent-claims.mp4">Open the video</a>
+      </video>
+      <figcaption>
+        <span class="recording-title">Read the toy building brick patent</span>
+        <details class="recording-notes">
+          <summary><span id="video-caption">30 sec · English narration &amp; captions</span><span>Transcript &amp; credits</span></summary>
+          <p class="transcript">How do toy bricks stick together? Open the 1961 patent.
+WebBrain summarizes just part of the page here.
+The studs grip a tube and an inner wall. Check claim one.
+Read the full patent. A partial summary can’t tell you its legal scope.</p>
+          <p>This demo uses an AI-generated voice, and we’ve shortened some wait times. Music by WebBrain, trimmed and mixed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
+        </details>
+        <p class="preview">This demo uses a <a href="https://github.com/esokullu/webbrain/pull/738">preview build</a>. Your version may differ.</p>
+      </figcaption>
+    </figure>
   </section>
+
+<section class="section voices-section" id="voices" lang="en" dir="ltr" aria-labelledby="voices-title">
+  <h2 id="voices-title">Word on the web</h2>
+  <div class="voices-grid">
+    <figure class="voice">
+      <img class="voice-portrait" src="/assets/voices/chris-messina.png" alt="Illustrated portrait of Chris Messina" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://www.producthunt.com/products/webbrain">“The power of this approach is that the assistant has access to your sessions, cookies, and context — <em>intact</em>.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Chris Messina</span>
+        <a class="voice-source" href="https://www.producthunt.com/products/webbrain" target="_blank" rel="noopener noreferrer">Product Hunt</a>
+      </figcaption>
+    </figure>
+    <figure class="voice voice-featured">
+      <img class="voice-portrait" src="/assets/voices/robert-scoble.png" alt="Illustrated portrait of Robert Scoble" width="90" height="90" loading="lazy" decoding="async">
+      <blockquote cite="https://x.com/Scobleizer/status/2098481418687123967">“Makes Google Chrome a lot more useful.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Robert Scoble</span>
+        <a class="voice-source" href="https://x.com/Scobleizer/status/2098481418687123967" target="_blank" rel="noopener noreferrer">X / Scobleizer</a>
+      </figcaption>
+    </figure>
+    <figure class="voice">
+      <img class="voice-portrait" src="/assets/voices/scott-devaney.png" alt="Illustrated portrait of Scott DeVaney" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/">“WebBrain offers an impressively robust free tier of usage.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Scott DeVaney</span>
+        <a class="voice-source" href="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/" target="_blank" rel="noopener noreferrer">Mozilla</a>
+      </figcaption>
+    </figure>
+    <!-- Held back for now: the MarkTechPost quote and Asif Razzaq's portrait
+         stay in the markup, display:none, so they are one attribute away from
+         coming back. Out of the visible order so no grid column or divider is
+         spent on them. -->
+    <figure class="voice" style="display: none">
+      <img class="voice-portrait" src="/assets/voices/asif-razzaq.png" alt="Illustrated portrait of Asif Razzaq" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/">“Run the agent against a local model, and no page data leaves your machine.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Asif Razzaq</span>
+        <a class="voice-source" href="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/" target="_blank" rel="noopener noreferrer">MarkTechPost</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">How it works</h2>
@@ -576,8 +761,8 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="tutorial-title">Go deeper</h2>
     <a class="tutorial-card" href="/use-cases/read-patent-claims">
       <span class="tutorial-kicker">Tutorial &amp; integration</span>
-      <strong>Watch: read patent claims</strong>
-      <p>A silent demo of WebBrain summarizing a patent and its claims.</p>
+      <strong>Read the first claim of a toy brick patent</strong>
+      <p>Compare the summary with the original claim to see how the studs hold the bricks together.</p>
     </a>
   </section>
 
@@ -596,6 +781,15 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <summary>Which sites does it read?</summary>
         <div class="faq-a">Google Patents, Espacenet, FreePatentsOnline and the USPTO.</div>
       </details>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <h2 id="cta-title">Free, open-source, in your browser in under a minute</h2>
+    <p>WebBrain is GPL-3.0-or-later licensed, works in Chrome, Edge, and Firefox, and needs no account. Bring any model you like — including a local one.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Add to Chrome — free</a>
+      <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Star on GitHub</a>
     </div>
   </section>
 
@@ -696,15 +890,6 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       </a>
     </div>
   </section>
-
-  <section class="cta-band" aria-labelledby="cta-title">
-    <h2 id="cta-title">Free, open-source, in your browser in under a minute</h2>
-    <p>WebBrain is GPL-3.0-or-later licensed, works in Chrome, Edge, and Firefox, and needs no account. Bring any model you like — including a local one.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Add to Chrome — free</a>
-      <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Star on GitHub</a>
-    </div>
-  </section>
 </main>
 
 <!-- Site footer: start -->
@@ -740,6 +925,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   </div>
 </footer>
 <!-- Site footer: end -->
+
+<script>
+  // Match the homepage's Firefox and Windows-only Edge install destinations.
+  (function () {
+    const agent = navigator.userAgent;
+    const platform = navigator.userAgentData?.platform || navigator.platform;
+    let href, label;
+    if (/Firefox\//.test(agent)) {
+      href = 'https://addons.mozilla.org/en-US/firefox/addon/webbrain/';
+      label = 'Add to Firefox — free';
+    } else if (/Edg\//.test(agent)) {
+      const windows = /^Win/i.test(platform);
+      href = windows ? 'https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo' : '/#download';
+      label = windows ? 'Add to Edge — free' : 'See download options';
+    } else {
+      return;
+    }
+    document.querySelectorAll('[data-install]').forEach(link => {
+      link.href = href;
+      if (!link.classList.contains('nav-cta')) link.textContent = label;
+    });
+  })();
+</script>
 
 <script>
   (function () {
