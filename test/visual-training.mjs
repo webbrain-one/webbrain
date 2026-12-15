@@ -8,8 +8,22 @@ const session = 'conv_42_12345_abcdefghijkl';
 const managedId = 'e'.repeat(32);
 const webp = Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64');
 const listeners = new Set();
+const loginListeners = new Set();
+const cookie = { name: 'wbp_session', domain: 'webbrain.cloud', path: '/', hostOnly: true, httpOnly: true, storeId: '0',
+  get value() { throw new Error('Training must not inspect a session secret'); } };
+let login;
 let prefs, incognito, reads, inspect, requests, format, authorized, checks, liveUrl;
 const api = {
+  cookies: {
+    get: async details => {
+      assert.deepEqual(details, { url: 'https://webbrain.cloud/api/improvement/', name: 'wbp_session' });
+      return login;
+    },
+    onChanged: {
+      addListener(cb) { loginListeners.add(cb); },
+      removeListener(cb) { loginListeners.delete(cb); },
+    },
+  },
   storage: {
     local: { async get() { reads++; return prefs; }, async set(update) { Object.assign(prefs, update); } },
     onChanged: { addListener(callback) { listeners.add(callback); } },
@@ -34,6 +48,7 @@ class Canvas {
 globalThis.OffscreenCanvas = Canvas;
 
 function fixture(managed = false) {
+  login = cookie;
   liveUrl = probe.url;
   prefs = { webbrainDeviceGuid: guid, helpImproveWebBrain: true, webbrainCloudManaged: managed,
     providers: managed ? { webbrain_cloud: { apiKey: 'fixture-key', baseUrl: 'https://webbrain.cloud/v1' } } : {} };
@@ -194,12 +209,102 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(count, 1);
   });
 
+  test(build + ' local login presence never authorizes by itself and a changed login invalidates queued pixels', async () => {
+    const { agent } = fixture();
+    const epoch = () => delivery.consentVersion();
+    for (login of [null, { httpOnly: false, hostOnly: true, path: '/' }, { httpOnly: true, hostOnly: false, path: '/' }]) {
+      assert.equal(await delivery.authorizeRun(false, epoch()), null);
+    }
+    assert.equal(checks.length, 0);
+    login = cookie;
+    const ok = globalThis.fetch;
+    let attempts = 0;
+    globalThis.fetch = async () => { attempts++; return new Response(null, { status: 401 }); };
+    assert.equal(await delivery.authorizeRun(false, epoch()), null);
+    assert.equal(await delivery.authorizeRun(false, epoch()), null);
+    assert.equal(attempts, 1);
+    const change = cookie => { for (const listener of loginListeners) listener({ cookie }); };
+    change({ name: 'other' });
+    assert.equal(await delivery.authorizeRun(false, epoch()), null);
+    assert.equal(attempts, 1);
+    change(cookie);
+    globalThis.fetch = ok;
+    await t.beginVisualRun(agent, 1, {}, 'Open a menu');
+    assert.ok(await t.getVisualContext(agent, 1));
+    const encoding = Promise.withResolvers();
+    delivery.queueVisualAction({ deviceGuid: guid, sessionId: session, managed: false, epoch: epoch(),
+      encode: () => encoding.promise });
+    await tick();
+    change(cookie);
+    encoding.resolve({ schema_version: 1 });
+    await tick();
+    assert.equal(requests.length, 0);
+    assert.equal(await t.getVisualContext(agent, 1), null);
+    fixture(true);
+    login = null;
+    assert.equal(await delivery.authorizeRun(true, epoch()), guid);
+  });
+
+  test(build + ' an upload rejected by the server stops the queue and respects a new login', async () => {
+    fixture();
+    const epoch = delivery.consentVersion();
+    assert.equal(await delivery.authorizeRun(false, epoch), guid);
+    const ok = globalThis.fetch;
+    let posts = 0;
+    globalThis.fetch = async () => { posts++; return new Response(null, { status: 401 }); };
+    for (let i = 0; i < 3; i++) delivery.queueVisualAction({ managed: false, epoch, deviceGuid: guid,
+      sessionId: session, encode: async () => ({ schema_version: 1 }) });
+    await tick();
+    assert.equal(posts, 1);
+    assert.equal(await delivery.authorizeRun(false, delivery.consentVersion()), null);
+    assert.equal(posts, 1);
+    globalThis.fetch = ok;
+    for (const listener of loginListeners) listener({ cookie });
+    assert.equal(await delivery.authorizeRun(false, delivery.consentVersion()), guid);
+  });
+
+  test(build + ' switching accounts during a withdrawal never uses the next login', async () => {
+    for (const switchAccounts of [false, true]) {
+      await sample();
+      assert.equal(requests.length, 1);
+      const originalGet = api.storage.local.get;
+      const read = Promise.withResolvers();
+      try {
+        api.storage.local.get = () => read.promise;
+        prefs.helpImproveWebBrain = false;
+        for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
+        if (switchAccounts) for (const listener of loginListeners) listener({ cookie });
+        read.resolve(prefs);
+        await tick();
+        const withdrawals = requests.filter(r => !r.body.visual_consent);
+        assert.equal(withdrawals.length, switchAccounts ? 0 : 1);
+      } finally { api.storage.local.get = originalGet; }
+    }
+  });
+
   test(build + ' masked canvases can be reused only for the original mask geometry', () => {
     const scan = viewport(), raw = new Canvas(), safe = t.mask(raw, scan);
     assert.notEqual(raw, safe);
     assert.equal(safe.covered, true);
     assert.equal(t.mask(safe, scan), safe);
     assert.notEqual(t.mask(safe, viewport()), safe);
+  });
+
+  test(build + ' dense pages retain the actual target and check ambiguity before reducing candidates', async () => {
+    const dense = (ctx, duplicate) => {
+      const others = Array.from({ length: 140 }, (_, i) => ({
+        ...target, x: 260 + i * 4, y: 125, w: 4, name: 'link-' + i,
+      }));
+      if (duplicate) others.at(-1).name = target.name;
+      ctx.first.scan.controls = [...others, target];
+      ctx.last = structuredClone(ctx.first.scan);
+    };
+    const [request] = await sample({ alter: ctx => dense(ctx, false) });
+    const { candidates, executed } = request.body.action;
+    assert.equal(candidates.length, 100);
+    assert.equal(candidates.find(c => c.id === executed.target_id).x, target.x / probe.cssWidth);
+    assert.doesNotMatch(JSON.stringify(candidates), /NAME_MUST|link-/);
+    assert.equal((await sample({ alter: ctx => dense(ctx, true) })).length, 0);
   });
 
   test(build + ' raw dispatch alone is unknown, only matching navigation confirms a successful click', async () => {

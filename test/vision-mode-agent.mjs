@@ -466,6 +466,9 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
         return { id, url: PAGE, status: 'complete', incognito: false, active: true };
       });
       t.mock.method(area, 'get', async () => ({ webbrainDeviceGuid: deviceGuid, visualTrainingEnabled: true, helpImproveWebBrain: true }));
+      const originalCookies = api.cookies;
+      api.cookies = { get: async () => ({ hostOnly: true, httpOnly: true, path: '/' }), onChanged: { addListener() {} } };
+      t.after(() => { api.cookies = originalCookies; });
       t.mock.method(api.scripting, 'executeScript', async ({ func }) => [{ result: func?.name === 'scanVisualViewport' ? {
         width: scene.cssWidth, height: scene.cssHeight, left: 0, top: 0, url: PAGE, documentStart: 1234,
         masks: [{ x: 110, y: 105, w: 250, h: 40 }], controls: [{ role: 'button', name: 'Local only', x: 100, y: 100, w: 300, h: 60 }],

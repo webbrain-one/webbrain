@@ -264,7 +264,9 @@ other providers. Masking can miss personal details.
 
 Only selected Act operations qualify. Vision reuses a model frame and the
 follow-up screen. A single DOM click, text entry, option selection or checkbox
-change can instead capture the active tab before and after the action. Mixed
+change can instead capture the active tab before and after the action. Several
+verified edits in one visible form can share a pair if every value still
+matches at the end. That comparison stays on the device. Mixed
 batches, ambiguous targets, ordinary browsing, private tabs, sensitive tasks
 and pages, private results, task memory and local Strict Secret Mode are
 excluded. Managed browsers keep Strict Secret Mode and require a platform
@@ -282,10 +284,17 @@ A dispatch alone has unknown outcome. Confirmed navigation tied to the click
 or a matching control state transition can establish click success. This does
 not verify task completion.
 
-Local profiles check the signed-in webbrain.cloud account before collecting
-and submit to its `/api/improvement/visual-actions` route. Managed browsers use
+Local profiles first check for the webbrain.cloud session cookie in the
+browser's default cookie store. The extension checks its presence without
+copying its value into headers, logs or storage. When the cookie is absent,
+it skips the network check and collects no images. The server must confirm
+account eligibility before collection. A rejected login pauses further
+checks for five minutes or until the login changes. Switching accounts
+discards pending images and cancels transfers for the previous login.
+Local uploads use `/api/improvement/visual-actions`. Managed browsers use
 the platform session credential and `/v1/improvement/visual-actions`. The model
-provider never receives this upload or its authorization headers. It checks consent again before upload. Only masked copies
+provider never receives this upload or its authorization headers. The extension
+checks consent again before upload. Only masked copies
 enter the in-memory queue, limited to two waiting and one active. There is no
 image retry or persistent training outbox. Managed chat and terminal requests
 can carry the platform-issued run ID to distinguish authorized runs.

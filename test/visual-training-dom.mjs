@@ -45,7 +45,8 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         const tab = { id: 1, windowId: 5, active: true, incognito: false, status: 'complete', url: location.href };
         const prefs = { helpImproveWebBrain: true, webbrainDeviceGuid: '12345678-1234-4123-9123-123456789012' };
         const tabs = { get: async () => ({ ...tab }), onActivated: event(), onUpdated: event() };
-        const api = { tabs, storage: { local: { get: async () => prefs }, onChanged: event() },
+        const cookies = { get: async () => ({ hostOnly: true, httpOnly: true, path: '/' }), onChanged: event() };
+        const api = { tabs, cookies, storage: { local: { get: async () => prefs }, onChanged: event() },
           dom: { openOrClosedShadowRoot: el => el.shadowRoot } };
         const capture = async () => {
           window.captures++;
@@ -288,7 +289,7 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
     const matches = ['https://forms.example.test/*'];
     await writeFile(path.join(extension, 'manifest.json'), JSON.stringify({
       manifest_version: 3, name: 'Local DOM test', version: '1',
-      permissions: ['storage', 'scripting', 'tabs'], host_permissions: ['<all_urls>'],
+      permissions: ['cookies', 'storage', 'scripting', 'tabs'], host_permissions: ['<all_urls>'],
       background: { service_worker: 'background.js', type: 'module' },
       content_scripts: [{ matches, js: ['ax.js'], run_at: 'document_start' }],
     }));
@@ -306,6 +307,7 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
       ],
     });
     const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
+    await context.addCookies([{ name: 'wbp_session', value: 'fixture', url: 'https://webbrain.cloud/', httpOnly: true }]);
     await context.route('**/*', route => route.request().url() === 'https://forms.example.test/demo'
       ? route.fulfill({ contentType: 'text/html', body: `<!doctype html><title>Test</title>
           <script>window.__wb_ax_lookup = () => document.querySelector('button');</script>
