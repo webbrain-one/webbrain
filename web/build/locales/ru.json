@@ -533,5 +533,10 @@
   "websites.closing_h": "Give every visitor a guide to your site.",
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
-  "websites.closing_soon": "Coming soon"
+  "websites.closing_soon": "Coming soon",
+  "footer.link_use_cases": "Сценарии",
+  "home.usecases.label": "Сценарии",
+  "home.usecases.title": "Посмотрите, что на самом деле можно с ним делать",
+  "home.usecases.subtitle": "Настоящие субтитрованные записи экрана — выберите одну и смотрите, как WebBrain работает на живой странице, без монтажа.",
+  "home.usecases.watch": "Смотреть"
 }

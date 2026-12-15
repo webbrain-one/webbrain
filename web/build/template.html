@@ -2125,6 +2125,45 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 40px var(--shadow-card);
     }
+    /* Use cases: real, captioned screen recordings grouped by what you can do. */
+    .use-cases-section { scroll-margin-top: 80px; }
+    .use-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .use-case-card {
+      display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .use-case-card:hover, .use-case-card:focus-visible {
+      transform: translateY(-4px); border-color: rgba(108,99,255,0.35);
+      box-shadow: 0 14px 40px var(--shadow-card);
+    }
+    .use-case-thumb { position: relative; aspect-ratio: 4 / 3; background: var(--surface); }
+    .use-case-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .use-case-play {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.35));
+    }
+    .use-case-play span {
+      width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(108,99,255,0.92); color: #fff; font-size: 15px; padding-inline-start: 3px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+    .use-case-duration {
+      position: absolute; bottom: 8px; inset-inline-end: 8px; font-size: 11px; font-weight: 700;
+      color: #fff; background: rgba(0,0,0,0.62); padding: 2px 7px; border-radius: 999px;
+    }
+    .use-case-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; }
+    .use-case-category {
+      align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--accent-text);
+    }
+    .use-case-title { font-size: 16px; font-weight: 700; line-height: 1.3; margin: 0; }
+    .use-case-desc { margin: 0; color: var(--text-dim); font-size: 13.5px; line-height: 1.5; }
+    .use-case-cta { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--accent-text); }
     /* Cave-wall plates: pigments on limestone in light theme, torchlit dark
        stone with chalk/bone & glowing ochre pigments in dark theme. */
     :root {
@@ -5000,6 +5039,18 @@
       <div class="pn-label">Mistral</div>
     </a>
   </div>
+</section>
+
+<!-- 4b. USE CASES (real demos, before the feature grid) -->
+<section class="section use-cases-section" id="use-cases" aria-labelledby="use-cases-title">
+  <header class="section-intro">
+    <div class="section-intro-head">
+      <div class="section-label">{{t:home.usecases.label}}</div>
+      <h2 class="section-title" id="use-cases-title">{{t:home.usecases.title}}</h2>
+    </div>
+    <p class="section-subtitle">{{t:home.usecases.subtitle}}</p>
+  </header>
+  <div class="use-cases-grid">{{use_cases_section}}</div>
 </section>
 
 <!-- 5. FEATURES (Core cards first, trimmed) -->

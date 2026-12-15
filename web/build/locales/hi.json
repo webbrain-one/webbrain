@@ -533,5 +533,10 @@
   "websites.closing_h": "हर आगंतुक को अपनी साइट का गाइड दें।",
   "websites.closing_btn": "अपना script पाएँ",
   "websites.closing_demo": "लाइव डेमो आज़माएँ",
-  "websites.closing_soon": "जल्द"
+  "websites.closing_soon": "जल्द",
+  "footer.link_use_cases": "यूज़ केस",
+  "home.usecases.label": "यूज़ केस",
+  "home.usecases.title": "देखें कि आप इससे वास्तव में क्या कर सकते हैं",
+  "home.usecases.subtitle": "असली, कैप्शन वाले स्क्रीन रिकॉर्डिंग — एक चुनें और देखें WebBrain लाइव पेज पर बिना एडिट काम करता है।",
+  "home.usecases.watch": "देखें"
 }

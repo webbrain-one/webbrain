@@ -57,7 +57,7 @@
  */
 
 import { copyFile, cp, readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PLAUSIBLE_ANALYTICS } from './plausible.mjs';
@@ -799,6 +799,37 @@ function applyLaunchBlocks(html, launched = WEBSITES_LAUNCHED) {
   return html.replace(WEBSITES_BLOCK_RE, (_, on, off = '') => (launched ? on : off));
 }
 
+let _useCasesCache;
+function useCasesData() {
+  if (_useCasesCache === undefined) {
+    _useCasesCache = existsSync(USE_CASES_DATA_PATH)
+      ? JSON.parse(readFileSync(USE_CASES_DATA_PATH, 'utf8'))
+      : [];
+  }
+  return _useCasesCache;
+}
+
+// The homepage "Use cases" grid: one card per published demo, linking to its
+// page. Titles/descriptions are English (the use-case pages are English-only);
+// the "Watch" label follows the page language.
+function buildUseCasesSection(dict) {
+  const watch = escHtml(dict['home.usecases.watch'] || 'Watch');
+  return useCasesData().map((u) => `
+    <a class="use-case-card" href="/use-cases/${escHtml(u.slug)}/">
+      <div class="use-case-thumb">
+        <img src="/assets/use-cases/${escHtml(u.slug)}.jpg" alt="" loading="lazy" width="1440" height="1080">
+        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
+        <span class="use-case-duration">${escHtml(String(u.duration))}s</span>
+      </div>
+      <div class="use-case-body">
+        <span class="use-case-category">${escHtml(u.category)}</span>
+        <h3 class="use-case-title">${escHtml(u.title)}</h3>
+        <p class="use-case-desc">${escHtml(u.description)}</p>
+        <span class="use-case-cta">${watch} &#8594;</span>
+      </div>
+    </a>`).join('');
+}
+
 function applyTemplate(template, dict, locale, page = 'home') {
   const canonical = homeUrlFor(locale);
   const docsUrl = docsPathFor(locale);
@@ -824,6 +855,7 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{mockup_panel_header\}\}/g, () => MOCKUP_PANEL_HEADER)
     .replace(/\{\{mockup_panel_composer(?::(\/[a-z -]+))?\}\}/g, (_, command) => mockupPanelComposer(command))
     .replace(/\{\{home_title_size\}\}/g, homeTitleSize(dict))
+    .replace(/\{\{use_cases_section\}\}/g, () => buildUseCasesSection(dict))
     .replace(/\{\{docs_url\}\}/g, docsUrl)
     .replace(/\{\{docs_language_label\}\}/g, TRANSLATED_DOCS[locale.code]
       ? (LOCALES.find((l) => l.code === locale.code)?.label || locale.code.toUpperCase())

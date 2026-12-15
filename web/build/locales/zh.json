@@ -533,5 +533,10 @@
   "websites.closing_h": "给每位访客一个你网站的向导。",
   "websites.closing_btn": "获取你的脚本",
   "websites.closing_demo": "试用在线演示",
-  "websites.closing_soon": "即将推出"
+  "websites.closing_soon": "即将推出",
+  "footer.link_use_cases": "使用案例",
+  "home.usecases.label": "使用案例",
+  "home.usecases.title": "看看你实际上能用它做什么",
+  "home.usecases.subtitle": "真实、带字幕的屏幕录制——选择一个，观看 WebBrain 在实时页面上工作，未经剪辑。",
+  "home.usecases.watch": "观看"
 }

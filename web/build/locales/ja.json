@@ -533,5 +533,10 @@
   "websites.closing_h": "Give every visitor a guide to your site.",
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
-  "websites.closing_soon": "Coming soon"
+  "websites.closing_soon": "Coming soon",
+  "footer.link_use_cases": "ユースケース",
+  "home.usecases.label": "ユースケース",
+  "home.usecases.title": "実際に何ができるのかを見てみましょう",
+  "home.usecases.subtitle": "実物の字幕付きスクリーン録画——一つ選んで、WebBrain がライブページで動くのを編集なしで観察できます。",
+  "home.usecases.watch": "見る"
 }

@@ -533,5 +533,10 @@
   "websites.closing_h": "প্রতিটি দর্শককে আপনার সাইটের একজন গাইড দিন।",
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
-  "websites.closing_soon": "Coming soon"
+  "websites.closing_soon": "Coming soon",
+  "footer.link_use_cases": "ইউজ কেস",
+  "home.usecases.label": "Use cases",
+  "home.usecases.title": "See what you can actually do with it",
+  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
+  "home.usecases.watch": "Watch"
 }

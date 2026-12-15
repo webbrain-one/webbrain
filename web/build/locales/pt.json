@@ -533,5 +533,10 @@
   "websites.closing_h": "Dê a cada visitante um guia do seu site.",
   "websites.closing_btn": "Obtenha seu script",
   "websites.closing_demo": "Experimente a demonstração ao vivo",
-  "websites.closing_soon": "Em breve"
+  "websites.closing_soon": "Em breve",
+  "footer.link_use_cases": "Casos de uso",
+  "home.usecases.label": "Casos de uso",
+  "home.usecases.title": "Veja o que você realmente pode fazer com ele",
+  "home.usecases.subtitle": "Gravações de tela reais e legendadas — escolha uma e assista o WebBrain agir em uma página ao vivo, sem edições.",
+  "home.usecases.watch": "Assistir"
 }

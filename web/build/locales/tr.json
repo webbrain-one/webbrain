@@ -533,5 +533,10 @@
   "websites.closing_h": "Her ziyaretçiye siteniz için bir rehber verin.",
   "websites.closing_btn": "Scriptinizi alın",
   "websites.closing_demo": "Canlı demoyu deneyin",
-  "websites.closing_soon": "Yakında"
+  "websites.closing_soon": "Yakında",
+  "footer.link_use_cases": "Kullanım senaryoları",
+  "home.usecases.label": "Kullanım senaryoları",
+  "home.usecases.title": "Onunla gerçekte ne yapabileceğinizi görün",
+  "home.usecases.subtitle": "Gerçek, altyazılı ekran kayıtları — birini seçin ve WebBrain’in canlı bir sayfada nasıl çalıştığını kesintisiz izleyin.",
+  "home.usecases.watch": "İzle"
 }
