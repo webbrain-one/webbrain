@@ -44,7 +44,28 @@ function validate(page, slugs) {
   }
 }
 
-function hero(page, media) {
+// Keep the player, on-page transcript and structured data on the same edition.
+function renderRecording(page, src, poster, narration) {
+  const caption = `<span id="video-caption">${page.duration} sec · English ${narration ? 'narration &amp; ' : ''}captions</span>`;
+  return `<figure class="recording">
+      <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="${poster}"
+             aria-label="${esc(page.demoTitle)}" aria-describedby="video-caption">
+        <source src="${src}" type="video/mp4">
+        <a href="${src}">Open the video</a>
+      </video>
+      <figcaption>
+        <span class="recording-title">${esc(page.demoTitle)}</span>
+        ${narration ? `<details class="recording-notes">
+          <summary>${caption}<span>Transcript &amp; credits</span></summary>
+          <p class="transcript">${esc(narration.transcript)}</p>
+          <p>${esc(narration.disclosure)} Music by WebBrain, trimmed and mixed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
+        </details>` : caption}${page.released === true ? '' : `
+        <p class="preview">This demo uses a <a href="https://github.com/esokullu/webbrain/pull/${page.pr}">preview build</a>. Your version may differ.</p>`}
+      </figcaption>
+    </figure>`;
+}
+
+function hero(page, recording) {
   const preview = page.released !== true;
   return `<section class="demo" aria-labelledby="demo-title">
     <div class="intro">
@@ -52,19 +73,12 @@ function hero(page, media) {
       <h1 id="demo-title">${esc(page.title)}</h1>
       <p class="description">${esc(page.description)}</p>
       <div class="actions">
-        <a class="install" href="${CHROME_STORE_URL}" target="_blank" rel="noopener noreferrer">Get WebBrain for Chrome</a>
+        <a class="install" data-install href="${CHROME_STORE_URL}" target="_blank" rel="noopener noreferrer">{{t:hero.cta.install}}</a>
         <a href="/docs/">Read the docs</a>
-      </div>${preview ? `
-      <p class="preview">This demo uses <a href="https://github.com/esokullu/webbrain/pull/${page.pr}">a preview build</a>. The actions in your installed version may differ.</p>` : ''}
+      </div>
+{{hero_proof}}
     </div>
-    <figure>
-      <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="${media}.jpg"
-             aria-label="${esc(page.demoTitle)}" aria-describedby="video-caption">
-        <source src="${media}.mp4" type="video/mp4">
-        <a href="${media}.mp4">Open the video</a>
-      </video>
-      <figcaption id="video-caption"><span>${esc(page.demoTitle)}</span><span>${page.duration} sec · English captions</span></figcaption>
-    </figure>
+    ${recording}
   </section>`;
 }
 
@@ -89,18 +103,19 @@ function instructions(page) {
   </section>`;
 }
 
-function details(page) {
+function details(page, narrated) {
+  if (narrated && !page.faq?.length) return '';
   const questions = (page.faq || []).map(({ question, answer }) => `<details>
         <summary>${esc(question)}</summary>
         <p>${esc(answer)}</p>
       </details>`).join('\n      ');
   return `<section class="guide" aria-labelledby="details-title">
     <h2 id="details-title">Demo details</h2>
-    <div>
+    <div>${narrated ? '' : `
       <details>
         <summary>${page.captions ? 'Video transcript' : 'What the video shows'}</summary>
         <p class="transcript">${esc(page.captions || page.transcript)}</p>
-      </details>
+      </details>`}
       ${questions}
     </div>
   </section>`;
@@ -117,24 +132,29 @@ function related(pages, index) {
 }
 
 /** Returns the same {slug, path, html} format as landing.mjs, plus sitemap video data. */
-export function renderUseCases(template, pages, styles, { origin, serializeScriptJson }) {
+export function renderUseCases(template, pages, styles, { origin, serializeScriptJson, narrations }) {
   if (pages == null) return [];
   if (!Array.isArray(pages)) throw new Error('use-cases.json must be an array');
   const slugs = new Set();
   for (const page of pages) validate(page, slugs);
 
   return pages.map((page, index) => {
+    const narration = narrations?.get(page.slug);
+    const narrated = Boolean(narration);
+    const transcript = narration?.transcript ?? page.captions;
     const path = pathFor(page.slug);
     const url = origin + path;
-    const media = `/assets/use-cases/${page.slug}`;
+    const poster = `/assets/use-cases/${page.slug}.jpg`;
+    const src = `/assets/use-cases/${narrated ? 'en/' : ''}${page.slug}.mp4`;
     const title = `${page.title} | WebBrain`;
     const video = {
       '@type': 'VideoObject', '@id': url + '#video',
       name: page.demoTitle, description: page.description,
-      thumbnailUrl: origin + media + '.jpg', contentUrl: origin + media + '.mp4',
+      thumbnailUrl: origin + poster, contentUrl: origin + src,
       duration: `PT${page.duration}S`, uploadDate: page.date,
-      inLanguage: 'en', abstract: page.transcript,
-      ...(page.captions ? { transcript: page.captions } : {}),
+      inLanguage: 'en',
+      ...(!narrated ? { abstract: page.transcript } : {}),
+      ...(transcript ? { transcript } : {}),
       publisher: { '@type': 'Organization', name: 'WebBrain', url: origin + '/' },
     };
     const schema = {
@@ -142,7 +162,14 @@ export function renderUseCases(template, pages, styles, { origin, serializeScrip
       name: title, description: page.description, inLanguage: 'en',
       mainEntity: video,
     };
-    const main = [hero(page, media), instructions(page), details(page), related(pages, index)].join('\n\n');
+    const recording = renderRecording(page, src, poster, narration);
+    const main = [
+      hero(page, recording),
+      '{{voices}}',
+      instructions(page),
+      details(page, narrated),
+      related(pages, index),
+    ].filter(Boolean).join('\n\n');
     const values = {
       landing_title: esc(title), landing_description: esc(page.description),
       landing_jsonld: serializeScriptJson(schema, 2).replace(/\{\{/g, '\\u007b\\u007b'),
@@ -157,6 +184,6 @@ export function renderUseCases(template, pages, styles, { origin, serializeScrip
   <meta name="twitter:image:alt" content="${esc(page.demoTitle)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">`)
       .replace(/\{\{(landing_\w+|page_url)\}\}/g, (_, key) => values[key]);
-    return { slug: page.slug, path, html, video };
+    return { slug: page.slug, path, html, video, recording, narrated };
   });
 }

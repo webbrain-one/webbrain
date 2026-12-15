@@ -242,6 +242,97 @@
       .theme-toggle { display: none; }
     }
 
+    /* The feature badges link to their original sources even when the install
+       action is tailored to another browser. */
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 18px; }
+    .hero-proof-cell { display: flex; color: var(--text-dim); font-size: 13px; font-weight: 550; }
+    .hero-proof-cell:hover { color: var(--text); text-underline-offset: 3px; }
+    .hero-proof-label { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; }
+    .hero-proof-icon { width: 16px; height: 16px; }
+
+    .voices-section { padding-bottom: clamp(28px, 3vw, 46px); scroll-margin-top: 80px; }
+    .voices-section h2 {
+      display: flex; align-items: center; gap: 18px;
+      margin: 0 0 22px; color: var(--text-dim);
+      font-size: 14px; font-weight: 600; letter-spacing: .02em;
+    }
+    .voices-section h2::before, .voices-section h2::after {
+      content: ''; flex: 1; height: 1px; background: var(--border-strong);
+    }
+    .voices-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; }
+    .voice {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      align-items: center; align-content: center;
+      gap: 8px 16px; padding: 6px clamp(12px, 1.6vw, 24px);
+    }
+    .voice + .voice { border-inline-start: 1px solid var(--border-strong); }
+    .voice-portrait {
+      grid-row: span 2; width: clamp(56px, 6vw, 76px); height: auto;
+      border-radius: 50%; background: #fff;
+    }
+    :root[data-theme="dark"] .voice-portrait { filter: brightness(.9); }
+    .voice blockquote { font: 16px/1.4 Georgia, 'Times New Roman', serif; text-wrap: pretty; }
+    .voice-featured blockquote { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.25; }
+    .voice-featured .voice-portrait { width: clamp(64px, 7vw, 90px); }
+    .voice figcaption { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 13px; }
+    .voice-name { font-weight: 700; }
+    .voice-source { text-decoration: underline; text-underline-offset: 3px; }
+
+    .recording { container-type: inline-size; min-width: 0; }
+    .recording video {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* Keep native playback controls below the captions in the 4:3 recording. */
+      height: calc(75cqw + 62px);
+      object-fit: contain;
+      object-position: center top;
+      border-radius: 14px;
+      background: #0e1826;
+      box-shadow: 0 0 0 1px var(--border-strong), 0 20px 48px -20px var(--shadow-card);
+    }
+    .recording video:fullscreen { height: 100%; object-position: center; }
+    .recording video:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
+    .recording figcaption {
+      margin-top: 14px;
+      display: grid;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+    .recording-title { color: var(--text); font-weight: 600; }
+    .recording .preview a { text-decoration: underline; text-underline-offset: .18em; }
+    .recording-notes summary {
+      display: flex; flex-wrap: wrap; gap: 4px 16px;
+      min-height: 24px; cursor: pointer; list-style: none;
+    }
+    .recording-notes summary::-webkit-details-marker { display: none; }
+    .recording-notes summary span:last-child { color: var(--accent-text); }
+    .recording-notes summary span:last-child::before { content: '▸ '; }
+    .recording-notes[open] summary span:last-child::before { content: '▾ '; }
+    .recording-notes summary:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .recording-notes p { margin-top: 8px; }
+    .recording-notes .transcript { white-space: pre-line; color: var(--text); line-height: 1.65; }
+    @media (max-width: 920px) {
+      .voices-grid { grid-template-columns: minmax(0, 1fr); }
+      .voices-section h2 { margin-bottom: 8px; }
+      .voice { padding: 20px 0; grid-template-columns: 74px minmax(0, 1fr); }
+      .voice + .voice { border-inline-start: none; border-top: 1px solid var(--border); }
+      .voice .voice-portrait { justify-self: center; width: 66px; }
+      .voice-featured .voice-portrait { width: 74px; }
+    }
+    @media (max-width: 500px) {
+      .recording video { border-radius: 9px; }
+      .hero-proof { gap: 2px 14px; margin-top: 12px; }
+      .hero-proof-cell { font-size: 12px; }
+    }
+    @media (max-width: 420px) {
+      .hero-proof { display: grid; grid-template-columns: 1.15fr 1.1fr .8fr; gap: 4px; }
+      .hero-proof-cell { justify-content: center; }
+      .hero-proof-label { flex-direction: column; gap: 5px; text-align: center; text-wrap: balance; }
+      .hero-proof-icon { width: 18px; height: 18px; }
+    }
+
 {{landing_styles}}
   </style>
 
@@ -280,7 +371,7 @@
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <a class="nav-cta" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">{{t:nav.download}}</a>
+      <a class="nav-cta" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">{{t:nav.download}}</a>
     </div>
   </div>
 </header>
@@ -290,6 +381,29 @@
 </main>
 
 {{site_footer}}
+
+<script>
+  // Match the homepage's Firefox and Windows-only Edge install destinations.
+  (function () {
+    const agent = navigator.userAgent;
+    const platform = navigator.userAgentData?.platform || navigator.platform;
+    let href, label;
+    if (/Firefox\//.test(agent)) {
+      href = 'https://addons.mozilla.org/en-US/firefox/addon/webbrain/';
+      label = 'Add to Firefox — free';
+    } else if (/Edg\//.test(agent)) {
+      const windows = /^Win/i.test(platform);
+      href = windows ? 'https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo' : '/#download';
+      label = windows ? 'Add to Edge — free' : 'See download options';
+    } else {
+      return;
+    }
+    document.querySelectorAll('[data-install]').forEach(link => {
+      link.href = href;
+      if (!link.classList.contains('nav-cta')) link.textContent = label;
+    });
+  })();
+</script>
 
 <script>
   (function () {
