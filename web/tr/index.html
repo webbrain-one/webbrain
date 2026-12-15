@@ -2456,16 +2456,10 @@
        sets the height once. The art extends under the filmstrip on wide screens. */
     .use-cases-section { scroll-margin-top: 68px; }
     .use-cases-section .section-intro {
-      grid-template-columns: 1fr auto auto;
-      gap: 12px 30px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
       align-items: center;
       margin-bottom: 26px;
-    }
-    .use-cases-section .section-subtitle {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
     }
     .use-cases-section svg { flex: none; }
     .case-arrows:not([hidden]), .case-picks:not([hidden]) { display: flex; gap: 10px; }
@@ -2626,9 +2620,6 @@
       }
     }
     @media (max-width: 1050px) {
-      .use-cases-section .section-intro { grid-template-columns: 1fr auto; gap: 6px 12px; }
-      .use-cases-section .section-subtitle { grid-row: 2; }
-      .case-arrows { grid-column: 2; grid-row: 1 / 3; }
       .case-copy { width: 53%; }
       .case-actions { font-size: 14px; column-gap: 16px; }
       .case-play { padding-inline: 16px; }
@@ -2638,8 +2629,6 @@
       .use-cases-section { padding: 48px 16px; }
       .use-cases-section .section-intro { margin-bottom: 18px; }
       .use-cases-section .section-title { font-size: clamp(22px, 6.5vw, 30px); }
-      .use-cases-section .section-subtitle { grid-column: 1 / -1; font-size: 13px; }
-      .case-arrows { grid-row: 1; }
       .case-arrows:not([hidden]) { gap: 6px; }
       .case-arrows button { width: 40px; height: 40px; }
       .case-stage { border-radius: 18px; }
@@ -5745,10 +5734,6 @@
 <section class="section use-cases-section" id="use-cases" aria-labelledby="use-cases-title">
   <header class="section-intro">
     <h2 class="section-title" id="use-cases-title">WebBrain iş başında</h2>
-    <p class="section-subtitle">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5.5 12h3m3 0h7m-13 3h7m3 0h3"/></svg>
-      İngilizce altyazılı önizlemeler
-    </p>
     <div class="case-arrows" hidden>
       <button type="button" aria-label="Önceki tanıtım senaryosu">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>

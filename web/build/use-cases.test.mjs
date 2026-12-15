@@ -37,6 +37,7 @@ test('every locale pairs featured covers with playable demos and keeps the full 
     const { html, missing } = applyTemplate(home + '{{site_footer}}', dict, language);
     assert.deepEqual([...missing], [], language.code);
     const [carousel, footer] = html.split('</section>');
+    assert.doesNotMatch(carousel, /class="section-subtitle"/, language.code);
     const slides = [...carousel.matchAll(/<article [^>]*id="([^"]+)"([^>]*)>([\s\S]*?)<\/article>/g)];
     const picks = [...carousel.matchAll(/class="case-pick"[^>]*aria-controls="([^"]+)"[^>]*aria-current="(true|false)"/g)];
     assert.equal(slides.length, 4);
