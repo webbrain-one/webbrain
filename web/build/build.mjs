@@ -799,6 +799,26 @@ function applyLaunchBlocks(html, launched = WEBSITES_LAUNCHED) {
   return html.replace(WEBSITES_BLOCK_RE, (_, on, off = '') => (launched ? on : off));
 }
 
+// The /websites/ page language switcher: a dropdown listing only the languages
+// that have a localized websites page (English plus WEBSITES_LANGS).
+const WEBSITES_LANG_LABELS = { en: 'English', tr: 'Türkçe', fr: 'Français', zh: '中文' };
+function buildWebsitesLangSwitch(locale) {
+  const langs = LOCALES.filter((l) => websitesHasLocalizedPage(l));
+  if (langs.length < 2) return '';
+  const current = langs.find((l) => l.code === locale.code) || langs[0];
+  const items = langs
+    .map((l) => `<a href="${websitesPathFor(l)}" lang="${l.code}"${l.code === current.code ? ' aria-current="true"' : ''}>${escHtml(WEBSITES_LANG_LABELS[l.code] || l.code)}</a>`)
+    .join('');
+  return `<details class="wb-lang-switch">
+      <summary class="wb-lang-switch-btn" aria-label="{{t:nav.language_aria}}" title="{{t:nav.language_aria}}">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
+        <span>${escHtml((current.code || 'en').toUpperCase())}</span>
+        <svg class="wb-lang-switch-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="wb-lang-switch-menu">${items}</div>
+    </details>`;
+}
+
 function applyTemplate(template, dict, locale, page = 'home') {
   const canonical = homeUrlFor(locale);
   const docsUrl = docsPathFor(locale);
@@ -824,6 +844,7 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{mockup_panel_header\}\}/g, () => MOCKUP_PANEL_HEADER)
     .replace(/\{\{mockup_panel_composer(?::(\/[a-z -]+))?\}\}/g, (_, command) => mockupPanelComposer(command))
     .replace(/\{\{home_title_size\}\}/g, homeTitleSize(dict))
+    .replace(/\{\{websites_lang_switch\}\}/g, () => buildWebsitesLangSwitch(locale))
     .replace(/\{\{docs_url\}\}/g, docsUrl)
     .replace(/\{\{docs_language_label\}\}/g, TRANSLATED_DOCS[locale.code]
       ? (LOCALES.find((l) => l.code === locale.code)?.label || locale.code.toUpperCase())
