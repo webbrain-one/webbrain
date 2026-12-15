@@ -2699,7 +2699,7 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px 16px;
       list-style: none;
-      border-block: 1px solid var(--tint-strong);
+      border-block: 1px solid var(--tint-strong, var(--border));
     }
     .feature-tools a {
       display: flex;
@@ -2720,6 +2720,10 @@
     .feature-tools svg { flex: none; color: #edb574; }
     [data-theme="light"] .feature-tools svg { color: #99541b; }
     .feature-tools a:hover, .feature-tools a:focus-visible { text-decoration: underline; }
+    @media (max-width: 760px) {
+      .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+      .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
+    }
     .features-more { margin-top: 20px; }
     .features-more summary {
       display: flex;
@@ -2755,8 +2759,6 @@
       .features-core { grid-template-columns: 1fr; gap: 18px; text-align: start; }
       .features-core h3 { font-size: 18px; }
       .features-core p { font-size: 15px; max-width: none; margin-top: 3px; text-wrap: pretty; }
-      .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
-      .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
 
     /* ================================================================
@@ -3129,25 +3131,30 @@
     .apocalypse-compact-card {
       position: relative;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
+      isolation: isolate;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
       padding: 24px 30px;
-      background: #11100e;
+      padding-inline-end: 38%;
+      background: #090807;
       color: #f5f2e9;
       border: 1px solid #34302a;
       border-radius: 18px;
       box-shadow: 0 16px 40px rgba(9, 8, 6, .24);
       overflow: hidden;
     }
-    .apocalypse-compact-card::before {
-      content: '';
+    .apocalypse-landscape {
       position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
-      width: 4px;
-      background: #f0a72f;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: 62%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 83% 48%;
+      mask-image: linear-gradient(to right, transparent, #0005 31%, black 52%);
     }
+    [dir="rtl"] .apocalypse-landscape { inset-inline-start: auto; inset-inline-end: 0; transform: scaleX(-1); }
     .apocalypse-compact-info {
       min-width: 0;
       display: flex;
@@ -3162,7 +3169,12 @@
       font: 750 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       text-transform: uppercase;
       letter-spacing: .14em;
+      width: fit-content;
+      text-decoration: none;
     }
+    .apocalypse-compact-kicker:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .apocalypse-compact-kicker::after { content: ""; position: absolute; inset: 0; }
+    .apocalypse-compact-kicker:focus-visible::after { outline: 2px solid #f7bd5f; outline-offset: -4px; border-radius: 16px; }
     .apocalypse-compact-kicker .apocalypse-kicker-mark {
       font-size: 16px;
     }
@@ -3179,11 +3191,11 @@
       font-size: 14px;
       line-height: 1.5;
     }
-    .apocalypse-compact-lead strong {
-      color: #f5f2e9;
-    }
+    .apocalypse-compact-lead strong { display: block; color: #f5f2e9; }
     .apocalypse-compact-actions {
+      position: relative;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 14px;
       flex-shrink: 0;
@@ -3222,13 +3234,11 @@
     .apocalypse-docs-link:hover {
       color: #ffd590;
     }
-    @media (max-width: 820px) {
+    @media (max-width: 700px) {
       .apocalypse-compact-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 22px 20px;
-        gap: 18px;
+        padding: min(30vw, 155px) 20px 22px;
       }
+      .apocalypse-landscape { width: 100%; height: min(41vw, 204px); object-position: 90% 43%; mask-image: linear-gradient(black 49%, transparent); }
       .apocalypse-compact-actions {
         width: 100%;
         justify-content: flex-start;
@@ -6224,11 +6234,12 @@
 <!-- 10. APOCALYPSE MODE (Compact Banner) -->
 <section class="section apocalypse-banner-section" id="apocalypse" aria-labelledby="apocalypse-banner-title">
   <div class="apocalypse-compact-card">
+    <img class="apocalypse-landscape" src="/assets/landing/apocalypse-mode.webp" alt="" width="1942" height="809" loading="lazy">
     <div class="apocalypse-compact-info">
-      <div class="apocalypse-compact-kicker">
+      <a class="apocalypse-compact-kicker" href="/apocalypse-mode/" hreflang="en">
         <span class="apocalypse-kicker-mark" aria-hidden="true">☢</span>
-        <span>Apocalypse Mode</span>
-      </div>
+        <span>Apocalypse Mode</span> <span aria-hidden="true">↗</span>
+      </a>
       <h3 id="apocalypse-banner-title" class="apocalypse-compact-title">WebBrain, ready when the internet isn’t.</h3>
       <p class="apocalypse-compact-lead"><strong>Offline knowledge, under your control</strong> Set up the four essentials for private local chat: a Text Model, a Vision Model, one offline Wikipedia edition, and the Emergency Box.</p>
     </div>

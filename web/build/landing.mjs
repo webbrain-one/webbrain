@@ -124,6 +124,22 @@ function renderFaq(page) {
   </section>`;
 }
 
+function renderSpotlight(page, guides) {
+  if (!page.featuredGuide && !page.offlineGuide) return '';
+  const guide = guides.find(item => item.slug === page.featuredGuide);
+  if (page.featuredGuide && (!guide || guide.slug === page.media?.slug)) {
+    throw new Error(`Missing or repeated guide on ${page.slug}: ${page.featuredGuide}`);
+  }
+  const src = guide ? `/assets/use-cases/${guide.slug}.webp` : '/assets/landing/apocalypse-mode.webp';
+  return `  <a class="guide-spotlight" href="${guide ? guide.path : '/apocalypse-mode/'}">
+    <img src="${src}" alt="" loading="lazy">
+    <span class="spotlight-copy">
+      <strong>${guide ? esc(guide.title) : 'Apocalypse Mode'}</strong>
+      <span>${guide ? `Watch the ${guide.duration}-second walkthrough` : 'Explore the offline kit'} <span aria-hidden="true">→</span></span>
+    </span>
+  </a>`;
+}
+
 function renderRelated(page, pages, relatedTitle) {
   const others = pages.filter((other) => other.slug !== page.slug &&
     (!page.relatedGroup || other.relatedGroup === page.relatedGroup));
@@ -131,6 +147,14 @@ function renderRelated(page, pages, relatedTitle) {
         <strong>${esc(other.title)}</strong>
         <span>${esc(other.intent)}</span>
       </a>`).join('\n      ');
+  if (others.length > 4) {
+    return `  <details class="more-guides">
+    <summary>${esc(relatedTitle)}</summary>
+    <div class="related-grid">
+      ${cards}
+    </div>
+  </details>`;
+  }
   return `  <section class="landing-section" aria-labelledby="related-title">
     <h2 id="related-title">${esc(relatedTitle)}</h2>
     <div class="related-grid">
@@ -154,7 +178,7 @@ function jsonLd(value) {
   return JSON.stringify(value, null, 2).replace(/</g, '\\u003c');
 }
 
-function renderJsonLd(page, url) {
+function renderJsonLd(page, url, image) {
   const graph = [
     {
       '@context': 'https://schema.org',
@@ -169,7 +193,7 @@ function renderJsonLd(page, url) {
       downloadUrl: CHROME_STORE_URL,
       license: 'https://www.gnu.org/licenses/gpl-3.0.html',
       isAccessibleForFree: true,
-      image: 'https://webbrain.one/og-image.png',
+      image,
     },
   ];
   if (page.faq?.length) {
@@ -190,27 +214,47 @@ function renderJsonLd(page, url) {
  * Every landing page, ready for applyTemplate(): [{ slug, path, html }].
  * `origin` is the site origin used for canonical URLs.
  */
-export function renderLandingPages(template, data, styles, { origin, useCasePages = [] }) {
+export function renderLandingPages(template, data, styles, { origin, useCasePages = [], apocalypse }) {
   const recordings = new Map(useCasePages.map(({ slug, recording }) => [slug, recording]));
   return data.pages.map((page) => {
     const url = `${origin}${landingPathFor(page.slug)}`;
-    const main = [
+    const offline = page.slug === 'apocalypse-mode';
+    const ogImage = origin + (offline ? '/assets/landing/apocalypse-mode.webp' : '/og-image.png');
+    const pageStyles = [styles, offline && apocalypse.styles, page.featureTools && '{{feature_tools_styles}}'].filter(Boolean).join('\n');
+    const closing = renderClosing({ ...data.closing, ...page.closing });
+    const main = (offline ? [
+      apocalypse.content
+        .replace('{{kit_title}}', esc(page.title))
+        .replace('{{kit_lede}}', inline(page.lede))
+        .replace('{{kit_store}}', CHROME_STORE_URL),
+      renderFaq(page),
+      '{{voices}}',
+      closing,
+      '{{hero_proof}}',
+    ] : [
       renderHero(page, recordings),
+      page.featureTools && '{{feature_tools}}',
       '{{voices}}',
       renderSteps(page),
+      renderSpotlight(page, useCasePages),
       renderCards(page, 'capabilities', 'What it does'),
       renderCards(page, 'useCases', 'What people use it for'),
       renderTutorial(page),
       renderFaq(page),
-      renderClosing({ ...data.closing, ...page.closing }),
+      closing,
       renderRelated(page, data.pages, data.relatedTitle),
-    ].filter(Boolean).join('\n\n');
+    ]).filter(Boolean).join('\n\n');
     const html = template
       .replace(/\{\{landing_title\}\}/g, () => esc(page.metaTitle))
       .replace(/\{\{landing_description\}\}/g, () => esc(page.metaDescription))
-      .replace(/\{\{landing_jsonld\}\}/g, () => renderJsonLd(page, url))
-      .replace(/\{\{landing_styles\}\}/g, () => styles)
-      .replace(/\{\{landing_nav_current\}\}/g, () => ' aria-current="page"')
+      .replace('{{landing_og_image}}', ogImage)
+      .replace('{{landing_twitter_image}}', offline ? ogImage : origin + '/twitter-image.png')
+      .replace('{{landing_image_size}}', `
+  <meta property="og:image:width" content="${offline ? 1942 : 1200}">
+  <meta property="og:image:height" content="${offline ? 809 : 630}">`)
+      .replace(/\{\{landing_jsonld\}\}/g, () => renderJsonLd(page, url, ogImage))
+      .replace(/\{\{landing_styles\}\}/g, () => pageStyles)
+      .replace(/\{\{landing_nav_current\}\}/g, () => offline ? '' : ' aria-current="page"')
       .replace(/\{\{page_url\}\}/g, () => url)
       .replace(/\{\{landing_main\}\}/g, () => main);
     return { slug: page.slug, path: landingPathFor(page.slug), html };
