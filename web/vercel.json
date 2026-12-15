@@ -27,6 +27,8 @@
     { "source": "/ai-browser-agent/", "destination": "/ai-browser-agent/index.html" },
     { "source": "/automate-chrome-with-ai", "destination": "/automate-chrome-with-ai/index.html" },
     { "source": "/automate-chrome-with-ai/", "destination": "/automate-chrome-with-ai/index.html" },
+    { "source": "/apocalypse-mode", "destination": "/apocalypse-mode/index.html" },
+    { "source": "/apocalypse-mode/", "destination": "/apocalypse-mode/index.html" },
     { "source": "/local-ai-browser", "destination": "/local-ai-browser/index.html" },
     { "source": "/local-ai-browser/", "destination": "/local-ai-browser/index.html" },
     { "source": "/ollama-browser-agent", "destination": "/ollama-browser-agent/index.html" },

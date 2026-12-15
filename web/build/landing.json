@@ -9,6 +9,8 @@
   "pages": [
     {
       "slug": "ai-browser-agent",
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
       "intent": "AI browser agent",
       "title": "An AI browser agent that works where you already work",
       "metaTitle": "AI Browser Agent — Free, Open-Source for Chrome, Edge & Firefox | WebBrain",
@@ -100,6 +102,7 @@
     },
     {
       "slug": "automate-chrome-with-ai",
+      "featureTools": true,
       "intent": "Browser automation",
       "title": "Automate Chrome with AI — no code, no Selenium",
       "metaTitle": "Automate Chrome with AI — Free, Open-Source Browser Automation | WebBrain",
@@ -190,7 +193,42 @@
       }
     },
     {
+      "slug": "apocalypse-mode",
+      "intent": "Offline AI and Wikipedia",
+      "title": "Apocalypse Mode",
+      "metaTitle": "Apocalypse Mode — Offline Wikipedia and Local AI | WebBrain",
+      "metaDescription": "Prepare WebBrain for an internet outage. Download Wikipedia, set up local chat and vision, and keep reference books available offline in your browser.",
+      "lede": "Download Wikipedia and a local AI model while you’re connected. Keep reading and asking questions when the signal disappears.",
+      "faq": [
+        {
+          "q": "What should I do before losing internet access?",
+          "a": "Enable Apocalypse Mode while online. Finish the downloads you need, then turn off Wi-Fi and try opening an article and asking a question. You’ll still need power for your device."
+        },
+        {
+          "q": "Can I use it without an AI model?",
+          "a": "Yes. You can search and read a downloaded Wikipedia archive without a model. Generating an answer offline requires a working local model. Live sites, cloud models and new downloads still require internet access."
+        },
+        {
+          "q": "How much space will I need?",
+          "a": "Check the sizes shown before confirming each download. A model can take several gigabytes. Wikipedia editions vary by language and whether they include images. You can also import a compatible .zim file you already have."
+        },
+        {
+          "q": "Does Apocalypse Mode work in Firefox?",
+          "a": "Firefox supports the offline library. The built-in WebGPU models require a supported Chromium browser and compatible hardware. For offline chat in Firefox, connect a [local model provider](/local-ai-browser/)."
+        },
+        {
+          "q": "Why build an offline browser tool?",
+          "a": "An internet outage cuts off both search and cloud AI. [Read the story behind Apocalypse Mode](/blog/why-we-built-apocalypse-mode/) and how the offline library came together."
+        }
+      ],
+      "closing": {
+        "title": "Try it before the signal drops.",
+        "body": "Open Settings → Offline in WebBrain to get started."
+      }
+    },
+    {
       "slug": "local-ai-browser",
+      "offlineGuide": true,
       "intent": "Local AI browser",
       "title": "Run an AI agent locally — pages never leave your machine",
       "metaTitle": "Run an AI Browser Agent Locally — Private, Offline, Free | WebBrain",
@@ -231,7 +269,7 @@
         },
         {
           "title": "Apocalypse Mode",
-          "body": "Offline Wikipedia, an Emergency Box, local chat and vision — WebBrain ready when the internet isn't. [Watch it work](/docs/apocalypse-mode/)."
+          "body": "Keep Wikipedia, local chat and selected reference books available during an outage. [Read the setup guide](/docs/apocalypse-mode/)."
         }
       ],
       "useCases": [
@@ -282,6 +320,7 @@
     },
     {
       "slug": "ollama-browser-agent",
+      "offlineGuide": true,
       "intent": "Ollama browser agent",
       "title": "WebBrain + Ollama: a browser agent on your local models",
       "metaTitle": "WebBrain + Ollama — AI Browser Agent on Local Models | WebBrain",
@@ -373,6 +412,7 @@
     },
     {
       "slug": "ai-web-research",
+      "featuredGuide": "trace-news-sources",
       "intent": "AI web research",
       "title": "Research websites with AI — from the sources themselves",
       "metaTitle": "Research Websites with AI — Sourced Answers in Your Browser | WebBrain",
@@ -555,6 +595,7 @@
     },
     {
       "slug": "ai-page-summarizer",
+      "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI page summarizer",
       "title": "Summarize any webpage — articles, reports, PDFs",
       "metaTitle": "Summarize Any Webpage with AI — Free, Open-Source | WebBrain",
@@ -646,6 +687,7 @@
     },
     {
       "slug": "open-source-browser-automation",
+      "featureTools": true,
       "intent": "Open-source browser automation",
       "title": "Open-source browser automation you can actually read",
       "metaTitle": "Open-Source Browser Automation for Chrome & Firefox | WebBrain",
@@ -1037,6 +1079,7 @@
     },
     {
       "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
       "intent": "Browser agent for your existing tabs",
       "title": "A browser agent that works with the tabs you already have open",
       "metaTitle": "AI Agent for Your Existing Browser Tabs | WebBrain",
@@ -1128,6 +1171,7 @@
     },
     {
       "slug": "no-code-browser-automation",
+      "featureTools": true,
       "intent": "Browser automation without coding",
       "title": "Browser automation without writing a line of code",
       "metaTitle": "Browser Automation Without Coding — Describe It, Done | WebBrain",
@@ -1251,6 +1295,7 @@
     },
     {
       "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
       "intent": "AI for lawyers",
       "title": "An AI browser agent for case law, dockets, statutes and bills",
       "metaTitle": "AI for Lawyers — Read Court Opinions, Statutes & Bills in the Browser | WebBrain",
@@ -1315,6 +1360,7 @@
     },
     {
       "slug": "ai-research-assistant",
+      "featuredGuide": "trace-news-sources",
       "intent": "AI research assistant",
       "title": "An AI research assistant for papers, preprints and PDFs",
       "metaTitle": "AI Research Assistant — Read Papers, Check Retractions, Find Related Work | WebBrain",

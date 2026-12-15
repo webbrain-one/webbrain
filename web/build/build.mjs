@@ -44,6 +44,7 @@
  *   {{faq_language_routes}} safe locale-to-FAQ route map for the selector
  *   {{faq_jsonld}}       FAQPage schema block generated from faq.* keys
  *   {{plausible_analytics}} shared privacy-friendly analytics partial
+ *   {{feature_tools_styles}} / {{feature_tools}} shared browser tool links
  *   {{site_footer_styles}} / {{site_footer}} the footer every page shares
  *                        (web/build/site-footer.mjs)
  *   {{sites_demo_site_id}} the site the homepage's live demo loads
@@ -61,6 +62,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PLAUSIBLE_ANALYTICS } from './plausible.mjs';
+import { FEATURE_TOOLS, FEATURE_TOOLS_STYLES } from './feature-tools.mjs';
 import { withSocialProof } from './social-proof.mjs';
 import {
   BLUESKY_PROFILE_URL,
@@ -895,6 +897,8 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{mockup_panel_composer(?::(\/[a-z -]+))?\}\}/g, (_, command) => mockupPanelComposer(command))
     .replace(/\{\{home_title_size\}\}/g, homeTitleSize(dict))
     .replace(/\{\{use_cases_section\}\}/g, buildUseCasesSection)
+    .replace(/\{\{feature_tools_styles\}\}/g, () => FEATURE_TOOLS_STYLES)
+    .replace(/\{\{feature_tools\}\}/g, () => FEATURE_TOOLS)
     .replace(/\{\{websites_lang_switch\}\}/g, () => buildWebsitesLangSwitch(locale))
     .replace(/\{\{docs_url\}\}/g, docsUrl)
     .replace(/\{\{docs_language_label\}\}/g, TRANSLATED_DOCS[locale.code]
@@ -1011,6 +1015,10 @@ async function main() {
   const landingPages = renderLandingPages(landingTemplate, landingData, landingStyles, {
     origin: SITE_ORIGIN,
     useCasePages,
+    apocalypse: {
+      content: await readFile(path.join(BUILD_DIR, 'apocalypse.html'), 'utf8'),
+      styles: await readFile(path.join(BUILD_DIR, 'apocalypse.css'), 'utf8'),
+    },
   });
   const ambassadorsTemplate = await readFile(AMBASSADORS_TEMPLATE_PATH, 'utf8');
   validateFaqRegistry();

@@ -113,6 +113,42 @@ test('use case page and sitemap share the same media, metadata and route', () =>
   assert.ok(html.includes(`property="og:image" content="${result.video.thumbnailUrl}"`));
 });
 
+test('search pages pair relevant walkthroughs with their own cover and keep the shared tool links', () => {
+  const { pages } = JSON.parse(read('./landing.json'));
+  for (const page of pages) {
+    const html = read(`../${page.slug}/index.html`);
+    const links = html.match(/<ul class="feature-tools">([\s\S]*?)<\/ul>/)?.[1];
+    assert.equal(Boolean(links), Boolean(page.featureTools), page.slug);
+    if (links) {
+      assert.deepEqual([...links.matchAll(/href="([^"]+)"/g)].map(match => match[1]), featureTools.map(([path]) => path), page.slug);
+    }
+    if (!page.featuredGuide && !page.offlineGuide) continue;
+    const path = page.offlineGuide ? '/apocalypse-mode/' : `/use-cases/${page.featuredGuide}`;
+    const spotlight = html.match(/<a class="guide-spotlight" href="([^"]+)">\s*<img src="([^"]+)"/);
+    assert.equal(spotlight?.[1], path, page.slug);
+    const target = read(`..${path.replace(/\/$/, '')}/index.html`);
+    assert.ok(target.includes(`rel="canonical" href="${origin}${path}"`), path);
+    assert.ok(statSync(new URL(`..${spotlight[2]}`, import.meta.url)).size > 0);
+  }
+});
+
+test('Apocalypse Mode has a dedicated guide, opt-in film and setup links distinct from the docs', () => {
+  const html = read('../apocalypse-mode/index.html');
+  assert.ok(html.includes(`rel="canonical" href="${origin}/apocalypse-mode/"`));
+  assert.match(html, /<h1 [^>]*>Apocalypse Mode<\/h1>/);
+  assert.match(html, /href="\/assets\/apocalypse-mode.mp4"/);
+  assert.doesNotMatch(html, /<video[^>]*\b(?:src|autoplay)=?/);
+  assert.match(html, /href="\/docs\/apocalypse-mode\/"/);
+  assert.match(html, /href="\/blog\/why-we-built-apocalypse-mode\/"/);
+  assert.equal(html.match(/class="prepared"/g)?.length, 4);
+  assert.equal(html.match(/class="disconnected"/g)?.length, 4);
+  for (const { code, isDefault } of JSON.parse(read('./languages.json'))) {
+    const home = read(isDefault ? '../index.html' : `../${code}/index.html`);
+    assert.match(home, /<a class="apocalypse-compact-kicker" href="\/apocalypse-mode\/"/, code);
+    assert.match(home, /href="\/docs\/apocalypse-mode\/"/, code);
+  }
+});
+
 test('transcript and page content remain plain text through both template passes', () => {
   const text = '$& </script><script>bad()</script> {{site_footer}} & "quotes"';
   const [result] = pages([{ ...entry, title: text, captions: text, released: true }, { ...entry, slug: 'next' }]);
@@ -132,7 +168,10 @@ test('search pages and guides share the narrated player, credits and homepage en
     transcript: videos[pr].cues.join('\n'), disclosure,
   }]));
   const useCasePages = renderUseCases(template, guides, css, { origin, serializeScriptJson, narrations });
-  const landingPages = renderLandingPages(template, data, read('./landing.css'), { origin, useCasePages });
+  const landingPages = renderLandingPages(template, data, read('./landing.css'), {
+    origin, useCasePages,
+    apocalypse: { content: read('./apocalypse.html'), styles: read('./apocalypse.css') },
+  });
   for (const { slug, html: source } of [...landingPages, ...useCasePages]) {
     const { html, missing } = applyTemplate(source, en, locale, 'landing');
     assert.equal(missing.size, 0, slug);
