@@ -178,6 +178,45 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(await t.inspectVisualFrame(agent, 1, probe), null);
   });
 
+  if (build === 'firefox') test('native Firefox consent gates capture and delivery, and revocation still permits withdrawal', async () => {
+    fixture();
+    const { requestVisualDataConsent } = await import('../src/firefox/src/trace/research-consent.js');
+    const manifest = JSON.parse(await fs.readFile('src/firefox/manifest.json', 'utf8'));
+    const gate = await import('../src/firefox/src/agent/visual-training-delivery.js?native');
+    let allowed = false, onRemoved, prompted = 0;
+    const expected = { data_collection: ['websiteContent', 'technicalAndInteraction'] };
+    api.runtime = { getManifest: () => manifest };
+    api.permissions = {
+      onRemoved: { addListener: listener => { onRemoved = listener; } },
+      contains: async data => { assert.deepEqual(data, expected); return allowed; },
+      request: async data => { assert.deepEqual(data, expected); prompted++; return allowed; },
+    };
+    try {
+      const epoch = gate.consentVersion();
+      assert.equal(await gate.authorizeRun(false, epoch), null);
+      assert.equal(prompted, 0);
+      assert.equal(await requestVisualDataConsent(), false);
+      allowed = true;
+      assert.equal(await requestVisualDataConsent(), true);
+      assert.equal(await gate.authorizeRun(false, epoch), guid);
+      const send = encode => gate.queueVisualAction({ managed: false, deviceGuid: guid, epoch, sessionId: session, encode });
+      send(async () => ({ step_id: 1 }));
+      await until(() => requests.length === 1);
+      send(async () => { allowed = false; return { step_id: 2 }; });
+      await tick();
+      assert.equal(requests.length, 1);
+      onRemoved({ data_collection: ['websiteContent'] });
+      await until(() => requests.length === 2);
+      assert.deepEqual(requests[1].body, { session_id: session, visual_consent: false });
+      assert.equal(await gate.authorizeRun(false, gate.consentVersion()), null);
+      assert.equal(prefs.helpImproveWebBrain, true);
+      assert.equal(prompted, 2);
+    } finally {
+      delete api.permissions;
+      delete api.runtime;
+    }
+  });
+
   test(build + ' an ordinary local profile can sample its first action without contacting a server', async () => {
     const { agent } = fixture();
     liveUrl = 'about:blank';
