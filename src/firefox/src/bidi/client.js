@@ -1,5 +1,6 @@
 /** Optional native-messaging transport. No raw BiDi commands are exposed to pages. */
 import { beforePageAgentDispatch, validateNativePageDispatch } from '../agent/page-feedback.js';
+import { prepareScrollPanels } from '../agent/scroll-panels.js';
 // Failures raised before a native request could reach the companion (run
 // binding, the page-feedback fence, the caller's last check, an unavailable
 // port). Nothing was sent; any later failure may follow delivered input.
@@ -160,7 +161,7 @@ export class FirefoxBidiClient {
     for (const entry of this.pending.values()) entry.reject(new Error('Firefox companion disconnected'));
     this.pending.clear(); port?.disconnect();
   }
-  async captureFullPage(tabId, beforeCapture = async () => {}) {
+  async captureFullPage(tabId, beforeCapture = async () => {}, processCapture = null) {
     const epoch = this.connectionEpoch;
     const settings = await this.api.storage.local.get('firefoxBidiEnabled');
     if (!settings.firefoxBidiEnabled) throw new Error('Full-page screenshots require Firefox trusted automation. Install the local companion and enable it in Settings → Advanced.');
@@ -179,13 +180,19 @@ export class FirefoxBidiClient {
       const [binding] = await this.api.tabs.executeScript(tabId, { frameId: 0, file: '/src/bidi/bind.js' });
       assertCurrent();
       if (binding?.url !== tab.url) throw new Error('Page changed before screenshot capture; capture again');
+      const capturePanels = processCapture && await prepareScrollPanels(this.api.scripting, tabId);
       await beforeCapture();
       assertCurrent();
       const result = await this.request('captureFullPage', binding);
       assertCurrent();
       if ((await this.api.tabs.get(tabId)).url !== binding.url) throw new Error('Page changed during screenshot capture; capture again');
       assertCurrent();
-      return result;
+      if (!processCapture) return result;
+      // Retain the per-tab lock and connection binding until the final panel
+      // and its privacy geometry have been captured.
+      const processed = await processCapture(result, capturePanels, assertCurrent);
+      assertCurrent();
+      return processed;
     } finally {
       if (this.captures.get(tabId) === owner) this.captures.delete(tabId);
     }

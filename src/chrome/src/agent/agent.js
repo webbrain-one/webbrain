@@ -101,6 +101,7 @@ import { analyzeMastodonPage, isMastodonPageUrl, mastodonHandoffInstruction, mas
 import { PROGRESS_ACTIONS, isProgressActionAllowed, isProgressIntentActive, normalizeProgressAction, normalizeProgressIntent } from './progress-intent.js';
 import { classifyCompletionForm, completionDoneBlock, completionPlainFinalBlock, completionPlainFinalPartial, consumeCompletionObservation, consumeCompletionObservationResult, changedRunTab, createCompletionInvariantState, didCompletionActionExecute, hasUnconsumedCompletionObservation, hasUnconsumedCompletionObservationResult, isCompletionActionTool, publicationDetailResource, publicationReplyParent, publicationResourceRecordRoot, recordCompletionToolResult } from './completion-invariant.js';
 import { cdpClient, isCdpCommandNotSentError, NATIVE_DATE_INPUT_TYPES } from '../cdp/cdp-client.js';
+import { prepareScrollPanels } from './scroll-panels.js';
 import { findLastGmailResultPage, getActiveAdapter, getAdapterWorkflowRouting, getCarouselNavigationPolicy, getCarouselNavigationTarget, getFullPageCapturePolicy, getGmailResultCountPolicy, getGmailResultPageUrl, getMessageRecipientGuardPolicy, isGmailChatRoute, parseCarouselSlideCount, parseGmailPaginationRange, resolveAdapterWorkflowJob, UNIVERSAL_PREAMBLE } from './adapters.js';
 import { formatAdapterWorkflowExecutionPolicy } from './adapter-workflow.js';
 import {
@@ -9302,31 +9303,45 @@ export class Agent extends LoopDetector {
     }
   }
 
-  async _captureFullPageWithBlankRetry(tabId, capturePolicy, { captureRedactionSnapshot = false } = {}) {
+  async _captureFullPageWithBlankRetry(tabId, capturePolicy, { forUser = false } = {}) {
     const probe = await this._captureViewportProbe(tabId);
-    const captureOnce = async () => {
-      const { capture, redactionSnapshotResult } = await this._withIndicatorsHidden(tabId, async () => {
-        const completedCapture = await cdpClient.captureFullPageScreenshot(tabId, capturePolicy);
-        // Full-page capture performs a discovery scroll and may load more DOM
-        // before retaining its tiles. Snapshot privacy geometry only after
-        // that work so lazy-loaded sensitive content cannot appear in the
-        // staged pixels without a corresponding redaction region.
-        const completedRedactionSnapshot = captureRedactionSnapshot
-          ? await this.captureScreenshotRedactionSnapshotForUser(tabId, { coordinateSpace: 'page' })
-          : { ok: false };
-        return {
-          capture: completedCapture,
-          redactionSnapshotResult: completedRedactionSnapshot,
-        };
-      });
+    const captureOnce = () => this._withIndicatorsHidden(tabId, async () => {
+      // The agent tool needs live document coordinates. Only the user's
+      // slash command can insert extra rows into the image.
+      const capturePanels = forUser && !hasPageAgentDispatchOwner(tabId)
+        ? await prepareScrollPanels(globalThis.chrome?.scripting, tabId) : null;
+      const capture = await cdpClient.captureFullPageScreenshot(tabId, capturePolicy);
       const imageData = typeof capture === 'string' ? capture : capture?.data;
       if (!imageData) return null;
+      const dataUrl = `data:image/png;base64,${imageData}`;
+      if (!forUser) return { dataUrl, capture };
+
+      // Scan after the discovery scroll so lazy-loaded fields are included.
+      const scan = () => this.captureScreenshotRedactionSnapshotForUser(tabId, { coordinateSpace: 'page' });
+      const redactionSnapshotResult = await scan();
+      if (!capturePanels || !capture.captureBounds) return { dataUrl, capture, redactionSnapshotResult };
+      const result = await capturePanels({
+        dataUrl, captureBounds: capture.captureBounds,
+        snapshot: redactionSnapshotResult.ok ? redactionSnapshotResult.snapshot : null,
+      }, {
+        captureRect: async rect => {
+          const shot = await cdpClient.sendCommand(tabId, 'Page.captureScreenshot', {
+            format: 'png', fromSurface: true, captureBeyondViewport: true, clip: { ...rect, scale: 1 },
+          });
+          return `data:image/png;base64,${shot.data}`;
+        },
+        scan: async () => (await scan()).snapshot,
+        maxRegions: STAGED_SCREENSHOT_REDACTION_MAX_REGIONS,
+      });
       return {
-        dataUrl: `data:image/png;base64,${imageData}`,
-        capture,
-        redactionSnapshotResult,
+        dataUrl: result.dataUrl,
+        capture: {
+          captureBounds: result.captureBounds,
+          warning: [capture.warning, result.warning].filter(Boolean).join(' ') || null,
+        },
+        redactionSnapshotResult: { ok: !!result.snapshot, snapshot: result.snapshot },
       };
-    };
+    });
     return this._retryBlankScreenshotCapture(
       await captureOnce(),
       captureOnce,
@@ -9346,9 +9361,7 @@ export class Agent extends LoopDetector {
       const capturePolicy = await this._getFullPageCapturePolicy(tabId);
       await cdpClient.attach(tabId);
       await this._preparePageForCapture(tabId);
-      const captured = await this._captureFullPageWithBlankRetry(tabId, capturePolicy, {
-        captureRedactionSnapshot: true,
-      });
+      const captured = await this._captureFullPageWithBlankRetry(tabId, capturePolicy, { forUser: true });
       const redactionSnapshotResult = captured?.redactionSnapshotResult || { ok: false };
       const capture = captured?.capture;
       const warning = typeof capture === 'object' ? capture?.warning || null : null;
