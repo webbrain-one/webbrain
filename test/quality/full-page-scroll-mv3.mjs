@@ -9,6 +9,9 @@ const dpr = Number(process.argv.find(arg => arg.startsWith('--dpr='))?.slice(6) 
 const mixed = process.argv.includes('--mixed');
 const late = process.argv.includes('--late-prepend');
 const scaled = process.argv.includes('--scaled');
+const sticky = process.argv.includes('--sticky');
+// Scaled and sticky panels stay with the ordinary capture, unexpanded.
+const unexpanded = scaled || sticky;
 const rows = Array.from({ length: 37 }, (_, i) => ({ red: 30 + 5 * i, height: 76 }));
 const header = { red: 230, height: 64 };
 const footer = { red: 250, height: 84 };
@@ -31,6 +34,7 @@ const fixture = `<!doctype html><meta charset="utf-8"><title>Chat</title>
   <header style="${bandStyle(header)}">Chat</header>
   <main>
     <div id="messages" role="log" style="overscroll-behavior: contain">
+      ${sticky ? '<div style="position: sticky; top: 0; height: 40px; background: rgb(200, 85, 130)">Pinned</div>' : ''}
       ${messages.slice(late ? 4 : 2).join('')}
     </div>
     <footer style="${bandStyle(footer)}">Composer</footer>
@@ -95,7 +99,7 @@ try {
   }, url);
   assert.equal(result.ok, true, result.error);
   const after = await state();
-  assert.equal(after.maxY, before.maxY + (scaled ? 0 : late ? 304 : 152), 'scrolling loaded the older messages');
+  assert.equal(after.maxY, before.maxY + (unexpanded ? 0 : late ? 304 : 152), 'scrolling loaded the older messages');
   assert.ok(Math.abs(after.listY - after.maxY) < 1, 'the user remains at the end of the conversation');
   assert.deepEqual(after, { ...before, listY: after.listY, maxY: after.maxY }, 'capture restores the page and styles');
   assert.match(result.dataUrl, /^data:image\/png;base64,/);
@@ -118,10 +122,11 @@ try {
     return { width, height, runs };
   }, result.dataUrl);
   const height = bands.reduce((sum, band) => sum + band.height, 0);
-  if (scaled) {
-    // A scaled panel mixes transformed and layout coordinates, so it is
-    // left to the ordinary capture instead of being stitched.
-    assert.equal(image.height, Math.round(before.height * dpr), 'scaled panel is not expanded');
+  if (unexpanded) {
+    // A scaled panel mixes transformed and layout coordinates, and a
+    // sticky child would repeat in every tile. Both stay with the
+    // ordinary capture instead of being stitched.
+    assert.equal(image.height, Math.round(before.height * dpr), 'unsupported panel is not expanded');
     assert.deepEqual(result.captureBounds, { x: 0, y: 0, width: before.width, height: before.height });
     assert.deepEqual(image.runs[0], { red: header.red, height: header.height * dpr });
     assert.ok(image.runs.some(run => run.red === footer.red), 'footer survives the ordinary capture');
@@ -133,8 +138,8 @@ try {
   }
 
   // A capture failure must also release the session and put the user back.
-  // Scaled panels never open a session, so there is nothing to release.
-  if (!scaled) {
+  // Unsupported panels never open a session, so there is nothing to release.
+  if (!unexpanded) {
     await page.evaluate(() => { document.getElementById('messages').scrollTop = 320; });
     const middle = await state();
     const error = await harness.evaluate(async ({ url, width, height }) => {
@@ -150,7 +155,7 @@ try {
     assert.equal(error, 'fixture capture failed');
     assert.deepEqual(await state(), middle);
   }
-  console.log(JSON.stringify({ passed: true, dpr, late, scaled, rows: rows.length, width: image.width, height: image.height }));
+  console.log(JSON.stringify({ passed: true, dpr, late, scaled, sticky, rows: rows.length, width: image.width, height: image.height }));
 } finally {
   await context?.close();
   await new Promise(resolve => server.close(resolve));

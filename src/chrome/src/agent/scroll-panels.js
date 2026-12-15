@@ -46,6 +46,12 @@ async function panelStep(action, token, origin, bounds, index, offset) {
       const cx = x + width / 2 - scrollX, cy = y + height / 2 - scrollY;
       if (cx >= 0 && cy >= 0 && cx < innerWidth && cy < innerHeight
           && !el.contains(document.elementFromPoint(cx, cy))) continue;
+      // A sticky child (such as a header pinned to the top of the pane) is
+      // repainted at the same edge of every tile. Stitching tiles by scroll
+      // offset would repeat it and cover the content underneath it at each
+      // seam, so leave such panels to the ordinary capture.
+      if (Array.from(el.querySelectorAll('*')).some(node => node.offsetHeight > 0
+          && getComputedStyle(node).position === 'sticky')) continue;
       const reverse = style.flexDirection === 'column-reverse';
       const atBottom = !reverse && Math.abs(el.scrollTop + height - el.scrollHeight) <= 1;
       candidates.push({ el, rect, top: el.scrollTop, atBottom, reverse });

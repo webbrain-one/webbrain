@@ -85,7 +85,7 @@
     "test:rich-text-dom": "node test/ui-content-lifecycle.mjs --dom",
     "test:firefox-bidi": "node --test test/firefox-bidi.mjs test/firefox-full-page-screenshot.mjs",
     "test:firefox-bidi:e2e": "node test/firefox-bidi-e2e.mjs",
-    "test:full-page-screenshot": "node --test test/scroll-panel-image.mjs && node test/quality/full-page-scroll-mv3.mjs && node test/quality/full-page-scroll-mv3.mjs --dpr=1.25 && node test/quality/full-page-scroll-mv3.mjs --dpr=1.5 --mixed && node test/quality/full-page-scroll-mv3.mjs --late-prepend && node test/quality/full-page-scroll-mv3.mjs --scaled",
+    "test:full-page-screenshot": "node --test test/scroll-panel-image.mjs && node test/quality/full-page-scroll-mv3.mjs && node test/quality/full-page-scroll-mv3.mjs --dpr=1.25 && node test/quality/full-page-scroll-mv3.mjs --dpr=1.5 --mixed && node test/quality/full-page-scroll-mv3.mjs --late-prepend && node test/quality/full-page-scroll-mv3.mjs --scaled && node test/quality/full-page-scroll-mv3.mjs --sticky",
     "test:firefox-vision:e2e": "node test/firefox-vision-e2e.mjs",
     "test:systemone": "node --test test/decision-mode.mjs test/systemone.mjs test/completion-verifier.mjs test/completion-result.mjs test/completion-document.mjs test/d1-decision.mjs test/d1-settings-ui.mjs test/webgpu-decisions.mjs test/compass-vld-runtime.mjs test/compass-vld-v6-runtime.mjs",
     "test:d1": "node --test test/d1-decision.mjs test/d1-settings-ui.mjs",
