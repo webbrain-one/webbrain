@@ -173,7 +173,10 @@ test('full-page captures stage only stable, complete privacy geometry', async ()
   const snapshot = { coordinateSpace: 'page', viewport: { width: 800, height: 3000 }, regions: [{ kind: 'input', rect: { x: 1, y: 2400, w: 50, h: 20 } }] };
   for (const after of [{ ok: true, snapshot }, { ok: false }, { ok: true, snapshot: { ...snapshot, regions: [] } }]) {
     const method = Function('firefoxBidi', `return ({${captureMethod}}).captureFullPageScreenshotForUser` )({
-      captureFullPage: async (_tab, prepare) => { await prepare(); return { dataUrl: 'original', captureBounds: { x: 0, y: 0, width: 800, height: 3000 } }; },
+      captureFullPage: async (_tab, prepare, processCapture) => {
+        await prepare();
+        return processCapture({ dataUrl: 'original', captureBounds: { x: 0, y: 0, width: 800, height: 3000 } });
+      },
     });
     let scans = 0;
     const result = await method.call({ screenshotRedaction: true, _withIndicatorsHidden: (_tab, fn) => fn(), captureScreenshotRedactionSnapshotForUser: async () => ++scans === 1 ? { ok: true, snapshot } : after }, 7);
