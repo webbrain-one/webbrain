@@ -38,36 +38,8 @@ h1 {
 .actions a { display: inline-flex; align-items: center; min-height: 46px; font-size: 15px; font-weight: 660; }
 .install { padding: 10px 20px; border-radius: 10px; background: #5b52e8; color: #fff; }
 .install:hover { background: #4940ce; text-decoration: none; }
-.preview { margin-top: 16px; color: var(--text-dim); font-size: 14px; max-width: 47ch; }
-.preview a, .source { text-decoration: underline; text-underline-offset: .18em; }
-.preview a:hover, .source:hover { color: var(--text); }
-.demo figure { container-type: inline-size; min-width: 0; }
-.demo video {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* Keep native playback controls below the captions in the 4:3 recording. */
-  height: calc(75cqw + 62px);
-  object-fit: contain;
-  object-position: center top;
-  border-radius: 14px;
-  background: #0e1826;
-  box-shadow: 0 0 0 1px var(--border-strong), 0 20px 48px -20px var(--shadow-card);
-}
-.demo video:fullscreen { height: 100%; object-position: center; }
-.demo video:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
-figcaption {
-  margin-top: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  align-items: baseline;
-  justify-content: space-between;
-  font-size: 14px;
-  color: var(--text-dim);
-}
-figcaption span:first-child { color: var(--text); font-weight: 570; }
-figcaption span:last-child { font-variant-numeric: tabular-nums; }
+.source { text-decoration: underline; text-underline-offset: .18em; }
+.source:hover { color: var(--text); }
 .guide { padding: clamp(36px, 4.5vw, 64px) 0; border-top: 1px solid var(--border); }
 h2 { font-size: clamp(25px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -.025em; }
 .source { display: inline-block; margin-top: 14px; font-weight: 570; }
@@ -105,11 +77,9 @@ h3 { font-size: 20px; line-height: 1.45; letter-spacing: -.01em; }
   .demo { padding-top: 32px; }
   h1 { font-size: clamp(32px, 6vw, 46px); margin: 10px 0 14px; }
   .actions { margin-top: 18px; }
-  .preview { max-width: none; margin-top: 10px; }
 }
 @media (max-width: 500px) {
   main { width: calc(100% - 36px); }
-  .demo video { border-radius: 9px; }
   .actions { gap: 6px 16px; }
   .actions a { font-size: 14px; }
   .install { padding: 10px 14px; }

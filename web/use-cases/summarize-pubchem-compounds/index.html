@@ -35,12 +35,11 @@
     "name": "Look up caffeine in PubChem",
     "description": "Which record did that formula come from? See how WebBrain brings caffeine’s PubChem ID, molecular formula and weight together in the side panel.",
     "thumbnailUrl": "https://webbrain.one/assets/use-cases/summarize-pubchem-compounds.jpg",
-    "contentUrl": "https://webbrain.one/assets/use-cases/summarize-pubchem-compounds.mp4",
+    "contentUrl": "https://webbrain.one/assets/use-cases/en/summarize-pubchem-compounds.mp4",
     "duration": "PT30S",
     "uploadDate": "2026-12-14",
     "inLanguage": "en",
-    "abstract": "Open the caffeine record on PubChem and select “Summarize this compound” in WebBrain. Choose “Allow once” for the PubChem request. The summary shows CID 2519, molecular formula C₈H₁₀N₄O₂ and molecular weight 194.19 g/mol. Keep the source link with those values.",
-    "transcript": "Which record did that formula come from?\nStart with caffeine on PubChem.\nChoose “Summarize this compound” in WebBrain.\nReview the request to contact PubChem.\nChoose “Allow once” for this lookup.\nWebBrain fetches the compound data.\nReading time shortened for this demo.\nMatch the compound ID to the open record.\nPubChem lists caffeine as CID 2519.\nFind the molecular formula.\nFor caffeine, it’s C8H10N4O2.\nKeep the unit with the molecular weight.\nCaffeine’s molecular weight is 194.19 g/mol.\nSave the record link with your notes.\nwebbrain.one   ·   Study with WebBrain",
+    "transcript": "Find caffeine on PubChem. Ask WebBrain to summarize the compound.\nAllow this lookup once and compare the record numbers.\nCheck the formula against the original entry for caffeine.\nWhen you save the molecular weight, include the unit and the source link.",
     "publisher": {
       "@type": "Organization",
       "name": "WebBrain",
@@ -267,6 +266,97 @@
       .theme-toggle { display: none; }
     }
 
+    /* The feature badges link to their original sources even when the install
+       action is tailored to another browser. */
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 18px; }
+    .hero-proof-cell { display: flex; color: var(--text-dim); font-size: 13px; font-weight: 550; }
+    .hero-proof-cell:hover { color: var(--text); text-underline-offset: 3px; }
+    .hero-proof-label { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; }
+    .hero-proof-icon { width: 16px; height: 16px; }
+
+    .voices-section { padding-bottom: clamp(28px, 3vw, 46px); scroll-margin-top: 80px; }
+    .voices-section h2 {
+      display: flex; align-items: center; gap: 18px;
+      margin: 0 0 22px; color: var(--text-dim);
+      font-size: 14px; font-weight: 600; letter-spacing: .02em;
+    }
+    .voices-section h2::before, .voices-section h2::after {
+      content: ''; flex: 1; height: 1px; background: var(--border-strong);
+    }
+    .voices-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; }
+    .voice {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      align-items: center; align-content: center;
+      gap: 8px 16px; padding: 6px clamp(12px, 1.6vw, 24px);
+    }
+    .voice + .voice { border-inline-start: 1px solid var(--border-strong); }
+    .voice-portrait {
+      grid-row: span 2; width: clamp(56px, 6vw, 76px); height: auto;
+      border-radius: 50%; background: #fff;
+    }
+    :root[data-theme="dark"] .voice-portrait { filter: brightness(.9); }
+    .voice blockquote { font: 16px/1.4 Georgia, 'Times New Roman', serif; text-wrap: pretty; }
+    .voice-featured blockquote { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.25; }
+    .voice-featured .voice-portrait { width: clamp(64px, 7vw, 90px); }
+    .voice figcaption { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 13px; }
+    .voice-name { font-weight: 700; }
+    .voice-source { text-decoration: underline; text-underline-offset: 3px; }
+
+    .recording { container-type: inline-size; min-width: 0; }
+    .recording video {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* Keep native playback controls below the captions in the 4:3 recording. */
+      height: calc(75cqw + 62px);
+      object-fit: contain;
+      object-position: center top;
+      border-radius: 14px;
+      background: #0e1826;
+      box-shadow: 0 0 0 1px var(--border-strong), 0 20px 48px -20px var(--shadow-card);
+    }
+    .recording video:fullscreen { height: 100%; object-position: center; }
+    .recording video:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
+    .recording figcaption {
+      margin-top: 14px;
+      display: grid;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+    .recording-title { color: var(--text); font-weight: 600; }
+    .recording .preview a { text-decoration: underline; text-underline-offset: .18em; }
+    .recording-notes summary {
+      display: flex; flex-wrap: wrap; gap: 4px 16px;
+      min-height: 24px; cursor: pointer; list-style: none;
+    }
+    .recording-notes summary::-webkit-details-marker { display: none; }
+    .recording-notes summary span:last-child { color: var(--accent-text); }
+    .recording-notes summary span:last-child::before { content: '▸ '; }
+    .recording-notes[open] summary span:last-child::before { content: '▾ '; }
+    .recording-notes summary:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+    .recording-notes p { margin-top: 8px; }
+    .recording-notes .transcript { white-space: pre-line; color: var(--text); line-height: 1.65; }
+    @media (max-width: 920px) {
+      .voices-grid { grid-template-columns: minmax(0, 1fr); }
+      .voices-section h2 { margin-bottom: 8px; }
+      .voice { padding: 20px 0; grid-template-columns: 74px minmax(0, 1fr); }
+      .voice + .voice { border-inline-start: none; border-top: 1px solid var(--border); }
+      .voice .voice-portrait { justify-self: center; width: 66px; }
+      .voice-featured .voice-portrait { width: 74px; }
+    }
+    @media (max-width: 500px) {
+      .recording video { border-radius: 9px; }
+      .hero-proof { gap: 2px 14px; margin-top: 12px; }
+      .hero-proof-cell { font-size: 12px; }
+    }
+    @media (max-width: 420px) {
+      .hero-proof { display: grid; grid-template-columns: 1.15fr 1.1fr .8fr; gap: 4px; }
+      .hero-proof-cell { justify-content: center; }
+      .hero-proof-label { flex-direction: column; gap: 5px; text-align: center; text-wrap: balance; }
+      .hero-proof-icon { width: 18px; height: 18px; }
+    }
+
 /* The real recording gets the largest share of the page. */
 main {
   width: var(--site-width);
@@ -307,36 +397,8 @@ h1 {
 .actions a { display: inline-flex; align-items: center; min-height: 46px; font-size: 15px; font-weight: 660; }
 .install { padding: 10px 20px; border-radius: 10px; background: #5b52e8; color: #fff; }
 .install:hover { background: #4940ce; text-decoration: none; }
-.preview { margin-top: 16px; color: var(--text-dim); font-size: 14px; max-width: 47ch; }
-.preview a, .source { text-decoration: underline; text-underline-offset: .18em; }
-.preview a:hover, .source:hover { color: var(--text); }
-.demo figure { container-type: inline-size; min-width: 0; }
-.demo video {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* Keep native playback controls below the captions in the 4:3 recording. */
-  height: calc(75cqw + 62px);
-  object-fit: contain;
-  object-position: center top;
-  border-radius: 14px;
-  background: #0e1826;
-  box-shadow: 0 0 0 1px var(--border-strong), 0 20px 48px -20px var(--shadow-card);
-}
-.demo video:fullscreen { height: 100%; object-position: center; }
-.demo video:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 4px; }
-figcaption {
-  margin-top: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  align-items: baseline;
-  justify-content: space-between;
-  font-size: 14px;
-  color: var(--text-dim);
-}
-figcaption span:first-child { color: var(--text); font-weight: 570; }
-figcaption span:last-child { font-variant-numeric: tabular-nums; }
+.source { text-decoration: underline; text-underline-offset: .18em; }
+.source:hover { color: var(--text); }
 .guide { padding: clamp(36px, 4.5vw, 64px) 0; border-top: 1px solid var(--border); }
 h2 { font-size: clamp(25px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -.025em; }
 .source { display: inline-block; margin-top: 14px; font-weight: 570; }
@@ -374,11 +436,9 @@ h3 { font-size: 20px; line-height: 1.45; letter-spacing: -.01em; }
   .demo { padding-top: 32px; }
   h1 { font-size: clamp(32px, 6vw, 46px); margin: 10px 0 14px; }
   .actions { margin-top: 18px; }
-  .preview { max-width: none; margin-top: 10px; }
 }
 @media (max-width: 500px) {
   main { width: calc(100% - 36px); }
-  .demo video { border-radius: 9px; }
   .actions { gap: 6px 16px; }
   .actions a { font-size: 14px; }
   .install { padding: 10px 14px; }
@@ -504,7 +564,7 @@ h3 { font-size: 20px; line-height: 1.45; letter-spacing: -.01em; }
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
       </button>
-      <a class="nav-cta" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Download</a>
+      <a class="nav-cta" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Download</a>
     </div>
   </div>
 </header>
@@ -516,20 +576,98 @@ h3 { font-size: 20px; line-height: 1.45; letter-spacing: -.01em; }
       <h1 id="demo-title">Summarize a PubChem compound</h1>
       <p class="description">Which record did that formula come from? See how WebBrain brings caffeine’s PubChem ID, molecular formula and weight together in the side panel.</p>
       <div class="actions">
-        <a class="install" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Get WebBrain for Chrome</a>
+        <a class="install" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Add to Chrome — free</a>
         <a href="/docs/">Read the docs</a>
       </div>
-      <p class="preview">This demo uses <a href="https://github.com/esokullu/webbrain/pull/737">a preview build</a>. The actions in your installed version may differ.</p>
+    <div class="hero-proof">
+      <a class="hero-proof-cell" href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-featured">
+          <img class="hero-proof-icon" src="/assets/browser-chrome.svg" alt="" aria-hidden="true" width="15" height="15" decoding="async" draggable="false">
+          Featured in Chrome
+        </span>
+      </a>
+      <a class="hero-proof-cell" href="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-featured">
+          <img class="hero-proof-icon" src="/assets/browser-firefox.svg" alt="" aria-hidden="true" width="15" height="15" decoding="async" draggable="false">
+          Featured in Firefox
+        </span>
+      </a>
+      <a class="hero-proof-cell" href="https://www.producthunt.com/products/webbrain" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-hunt">
+          <svg class="hero-proof-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#da552f"/><path fill="#fff" d="M9 6.5h4.5a4 4 0 1 1 0 8H12v3H9v-11Zm3 3v2h1.5a1 1 0 1 0 0-2H12Z"/></svg>
+          Product Hunt
+        </span>
+      </a>
+      <a class="hero-proof-cell" style="display: none" href="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/" target="_blank" rel="noopener noreferrer">
+        <span class="hero-proof-label hero-proof-press">
+          <img class="hero-proof-icon" src="/assets/marktechpost.svg" alt="" aria-hidden="true" width="15" height="15" decoding="async" draggable="false">
+          MarkTechPost
+        </span>
+      </a>
     </div>
-    <figure>
+    </div>
+    <figure class="recording">
       <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="/assets/use-cases/summarize-pubchem-compounds.jpg"
              aria-label="Look up caffeine in PubChem" aria-describedby="video-caption">
-        <source src="/assets/use-cases/summarize-pubchem-compounds.mp4" type="video/mp4">
-        <a href="/assets/use-cases/summarize-pubchem-compounds.mp4">Open the video</a>
+        <source src="/assets/use-cases/en/summarize-pubchem-compounds.mp4" type="video/mp4">
+        <a href="/assets/use-cases/en/summarize-pubchem-compounds.mp4">Open the video</a>
       </video>
-      <figcaption id="video-caption"><span>Look up caffeine in PubChem</span><span>30 sec · English captions</span></figcaption>
+      <figcaption>
+        <span class="recording-title">Look up caffeine in PubChem</span>
+        <details class="recording-notes">
+          <summary><span id="video-caption">30 sec · English narration &amp; captions</span><span>Transcript &amp; credits</span></summary>
+          <p class="transcript">Find caffeine on PubChem. Ask WebBrain to summarize the compound.
+Allow this lookup once and compare the record numbers.
+Check the formula against the original entry for caffeine.
+When you save the molecular weight, include the unit and the source link.</p>
+          <p>This demo uses an AI-generated voice, and we’ve shortened some wait times. Music by WebBrain, trimmed and mixed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
+        </details>
+        <p class="preview">This demo uses a <a href="https://github.com/esokullu/webbrain/pull/737">preview build</a>. Your version may differ.</p>
+      </figcaption>
     </figure>
   </section>
+
+<section class="section voices-section" id="voices" lang="en" dir="ltr" aria-labelledby="voices-title">
+  <h2 id="voices-title">Word on the web</h2>
+  <div class="voices-grid">
+    <figure class="voice">
+      <img class="voice-portrait" src="/assets/voices/chris-messina.png" alt="Illustrated portrait of Chris Messina" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://www.producthunt.com/products/webbrain">“The power of this approach is that the assistant has access to your sessions, cookies, and context — <em>intact</em>.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Chris Messina</span>
+        <a class="voice-source" href="https://www.producthunt.com/products/webbrain" target="_blank" rel="noopener noreferrer">Product Hunt</a>
+      </figcaption>
+    </figure>
+    <figure class="voice voice-featured">
+      <img class="voice-portrait" src="/assets/voices/robert-scoble.png" alt="Illustrated portrait of Robert Scoble" width="90" height="90" loading="lazy" decoding="async">
+      <blockquote cite="https://x.com/Scobleizer/status/2098481418687123967">“Makes Google Chrome a lot more useful.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Robert Scoble</span>
+        <a class="voice-source" href="https://x.com/Scobleizer/status/2098481418687123967" target="_blank" rel="noopener noreferrer">X / Scobleizer</a>
+      </figcaption>
+    </figure>
+    <figure class="voice">
+      <img class="voice-portrait" src="/assets/voices/scott-devaney.png" alt="Illustrated portrait of Scott DeVaney" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/">“WebBrain offers an impressively robust free tier of usage.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Scott DeVaney</span>
+        <a class="voice-source" href="https://blog.mozilla.org/addons/2026/11/20/developer-spotlight-webbrain/" target="_blank" rel="noopener noreferrer">Mozilla</a>
+      </figcaption>
+    </figure>
+    <!-- Held back for now: the MarkTechPost quote and Asif Razzaq's portrait
+         stay in the markup, display:none, so they are one attribute away from
+         coming back. Out of the visible order so no grid column or divider is
+         spent on them. -->
+    <figure class="voice" style="display: none">
+      <img class="voice-portrait" src="/assets/voices/asif-razzaq.png" alt="Illustrated portrait of Asif Razzaq" width="76" height="76" loading="lazy" decoding="async">
+      <blockquote cite="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/">“Run the agent against a local model, and no page data leaves your machine.”</blockquote>
+      <figcaption>
+        <span class="voice-name">Asif Razzaq</span>
+        <a class="voice-source" href="https://www.marktechpost.com/2026/07/02/meet-webbrain-an-open-source-local-first-ai-browser-agent-that-reads-pages-and-automates-tasks-in-chrome-and-firefox/" target="_blank" rel="noopener noreferrer">MarkTechPost</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
 <section class="guide" aria-labelledby="steps-title">
     <div>
@@ -559,24 +697,6 @@ h3 { font-size: 20px; line-height: 1.45; letter-spacing: -.01em; }
 <section class="guide" aria-labelledby="details-title">
     <h2 id="details-title">Demo details</h2>
     <div>
-      <details>
-        <summary>Video transcript</summary>
-        <p class="transcript">Which record did that formula come from?
-Start with caffeine on PubChem.
-Choose “Summarize this compound” in WebBrain.
-Review the request to contact PubChem.
-Choose “Allow once” for this lookup.
-WebBrain fetches the compound data.
-Reading time shortened for this demo.
-Match the compound ID to the open record.
-PubChem lists caffeine as CID 2519.
-Find the molecular formula.
-For caffeine, it’s C8H10N4O2.
-Keep the unit with the molecular weight.
-Caffeine’s molecular weight is 194.19 g/mol.
-Save the record link with your notes.
-webbrain.one   ·   Study with WebBrain</p>
-      </details>
       <details>
         <summary>Why don’t I see the action on PubChem’s home page?</summary>
         <p>WebBrain looks for an individual compound record. Open a result with /compound/ in its address, then check the side panel.</p>
@@ -644,6 +764,29 @@ webbrain.one   ·   Study with WebBrain</p>
   </div>
 </footer>
 <!-- Site footer: end -->
+
+<script>
+  // Match the homepage's Firefox and Windows-only Edge install destinations.
+  (function () {
+    const agent = navigator.userAgent;
+    const platform = navigator.userAgentData?.platform || navigator.platform;
+    let href, label;
+    if (/Firefox\//.test(agent)) {
+      href = 'https://addons.mozilla.org/en-US/firefox/addon/webbrain/';
+      label = 'Add to Firefox — free';
+    } else if (/Edg\//.test(agent)) {
+      const windows = /^Win/i.test(platform);
+      href = windows ? 'https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo' : '/#download';
+      label = windows ? 'Add to Edge — free' : 'See download options';
+    } else {
+      return;
+    }
+    document.querySelectorAll('[data-install]').forEach(link => {
+      link.href = href;
+      if (!link.classList.contains('nav-cta')) link.textContent = label;
+    });
+  })();
+</script>
 
 <script>
   (function () {
