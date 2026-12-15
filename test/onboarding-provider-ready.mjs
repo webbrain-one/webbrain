@@ -63,6 +63,12 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
               },
               onChanged: { addListener(fn) { listeners.add(fn); }, removeListener(fn) { listeners.delete(fn); } },
             },
+            permissions: {
+              async request({ data_collection }) {
+                calls.push({ type: 'request_visual_data', data_collection });
+                return !hold.denyVisualConsent;
+              },
+            },
             tabs: { create(value) { opened.push(value); } },
             runtime: { getURL(path) { return `https://owned-onboarding.invalid/${path}`; }, openOptionsPage() { opened.push({ options: true }); } },
           };
@@ -118,6 +124,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         await page.addScriptTag({ type: 'module', content: `
           import {t, applyDOMTranslations} from '/src/${build}/src/ui/i18n.js';
           import {providerIconUrl} from '/src/${build}/src/ui/provider-icons.js';
+          ${build === 'chrome' ? "import {isEdgeBrowser} from '/src/chrome/src/ui/install.js';"
+            : "import {requestVisualDataConsent} from '/src/firefox/src/trace/research-consent.js';"}
           ${build === 'firefox' ? "import {isSafariWebExtension, safariResearchEnabled} from '/src/firefox/src/safari-ai-consent.js';" : ''}
           const pinCoachmarkDismissed = Promise.resolve();
           const inputEl = document.getElementById('user-input');
@@ -267,6 +275,21 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         assert.equal((await snapshot()).storage.onboardingComplete, true);
         assert.equal(await page.locator('#user-input').evaluate(el => el === document.activeElement), true);
       }, { snapshot: unconfigured(), models: ['local-model'], hold: { persist_onboarding: true } });
+    });
+
+    if (build === 'firefox') test('declining native consent leaves the saved Help Improve choice off', async () => {
+      const cloud = { active: 'webbrain_cloud', providers: { webbrain_cloud: { enabled: true, label: 'WebBrain Compass' } } };
+      await fixture(async ({ page, enter, waitCalls, snapshot }) => {
+        await enter();
+        await page.waitForFunction(() => document.querySelector('#ob-open-settings').textContent === 'Start');
+        const checkbox = page.locator('#ob-help-improve-checkbox');
+        await checkbox.click();
+        await waitCalls('request_visual_data');
+        assert.equal(await checkbox.isChecked(), false);
+        const { storage, calls } = await snapshot();
+        assert.equal(storage.helpImproveWebBrain, false);
+        assert.ok(!calls.some(c => c.type === 'set_help_improve_preference'));
+      }, { snapshot: cloud, hold: { denyVisualConsent: true } });
     });
 
     test('Compass Start waits for explicit preference persistence and keeps that choice', async () => {
