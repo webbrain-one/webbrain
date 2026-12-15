@@ -1,5 +1,5 @@
 // Installed extension background, real cookie jar and an isolated browser profile.
-// The first-party tab and eligibility endpoint share one loopback-only origin.
+// Only the fixture and a temporary copy of the delivery module see loopback.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
@@ -12,38 +12,56 @@ import { chromium } from 'playwright';
 import { BidiSession } from '../firefox-companion/session.mjs';
 import { firefoxBinary } from './firefox-binary.mjs';
 
-// This function runs inside the MV3 worker or the Firefox background page.
-// Login and logout happen only through navigation and Set-Cookie.
-async function exercise(origin, authorizeRun, consentVersion) {
+// Run the production queue inside an MV3 worker or Firefox background page.
+// The fixture's credentialed status probe proves that a first-party login
+// would send its HttpOnly cookie if the upload forgot credentials: 'omit'.
+async function exercise(origin, { authorizeRun, consentVersion, queueVisualAction }, guid) {
   const api = globalThis.browser || globalThis.chrome;
-  const guid = '12345678-1234-4123-9123-123456789012';
-  const results = {};
-  const eligible = async () => {
-    const result = await authorizeRun(false, consentVersion());
-    return result === guid ? true : result === null ? false : 'unexpected';
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const status = async () => (await fetch(origin + '/status', { credentials: 'include' })).json();
+  const until = async (check, label) => {
+    const deadline = Date.now() + 4000;
+    while (!await check()) {
+      if (Date.now() > deadline) throw Error('Timed out waiting for ' + label);
+      await sleep(25);
+    }
   };
+  const post = async index => {
+    const epoch = consentVersion();
+    const deviceGuid = await authorizeRun(false, epoch);
+    if (deviceGuid !== guid) throw Error('Help Improve should be sufficient for local upload');
+    const frame = { masked: true, width: 1, height: 1, webp: 'UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=' };
+    const action = {
+      schema_version: 1, run_id: String(index).repeat(32), step_id: 1, action_id: crypto.randomUUID().replaceAll('-', ''),
+      intent: 'toggle', candidates: [{ id: 'c1', role: 'switch', x: 0, y: 0, width: 1, height: 1 }],
+      proposed: { tool: 'click', target_id: 'c1' }, executed: { tool: 'click', target_id: 'c1' },
+      outcome: 'success', evidence: 'target_state', before: frame, after: frame,
+    };
+    queueVisualAction({ managed: false, deviceGuid, epoch, sessionId: 'conv_' + index + '_12345_abcdefghijkl',
+      encode: async () => action });
+    await until(async () => (await status()).posts >= index, 'upload ' + index);
+  };
+  const result = {};
   try {
     await api.storage.local.set({ webbrainDeviceGuid: guid, helpImproveWebBrain: true });
-    for (const stage of ['anonymous', 'login', 'denied', 'expired', 'relogin', 'logout']) {
-      const url = origin + '/' + stage;
-      const { id } = await api.tabs.create({ url });
-      const deadline = Date.now() + 5000;
-      for (;;) {
-        const tab = await api.tabs.get(id);
-        if (tab.status === 'complete' && tab.url === url) break;
-        if (Date.now() > deadline) throw Error('Navigation timeout in ' + stage);
-        await new Promise(resolve => setTimeout(resolve, 20));
-      }
-      results[stage] = await eligible();
-      // A new run with the same stale cookie must not repeat the 401.
-      // Replacing it through login must permit an immediate fresh check.
-      if (stage === 'expired') results.expiredAgain = await eligible();
-      await api.tabs.remove(id);
-    }
+    result.initialLogin = (await status()).signedIn;
+    await post(1);
+    const { id } = await api.tabs.create({ url: origin + '/login' });
+    await until(async () => (await status()).signedIn, 'first-party login');
+    await post(2);
+    await api.storage.local.set({ helpImproveWebBrain: false });
+    await until(async () => (await status()).posts >= 4, 'both withdrawals');
+    result.disabled = await authorizeRun(false, consentVersion()) === null;
+    // Even a caller bypassing authorizeRun must not be able to queue pixels.
+    result.encoded = false;
+    queueVisualAction({ managed: false, deviceGuid: guid, epoch: consentVersion(),
+      sessionId: 'conv_3_12345_abcdefghijkl', encode: async () => { result.encoded = true; return {}; } });
+    await sleep(100);
+    await api.tabs.remove(id);
   } catch (err) {
-    results.error = String(err.message);
+    result.error = String(err.message);
   }
-  await fetch(origin + '/done', { method: 'POST', body: JSON.stringify(results) });
+  await fetch(origin + '/done', { method: 'POST', body: JSON.stringify(result) });
 }
 
 async function launchFirefox(t, profile, extension) {
@@ -89,40 +107,33 @@ async function launchFirefox(t, profile, extension) {
 }
 
 for (const build of ['chrome', 'firefox']) {
-  test(build + ' local visual eligibility follows the first-party Platform login', { timeout: 45000 }, async t => {
+  test(build + ' local visual uploads and withdrawals use Help Improve independently of login', { timeout: 45000 }, async t => {
     const base = await realpath(tmpdir());
     const root = await mkdtemp(join(base, 'webbrain-session-'));
     const extension = join(root, 'extension'), profile = join(root, 'profile');
+    const guid = '12345678-1234-4123-9123-123456789012';
     const requests = [];
-    let report, stage;
+    let report;
     const server = createServer(async (req, res) => {
       res.setHeader('Cache-Control', 'no-store');
-      if (req.url === '/api/improvement/visual-eligibility') {
-        const validHeaders = req.method === 'GET' && !req.headers.authorization
-          && req.headers['x-webbrain-help-improve'] === '1'
-          && req.headers['x-webbrain-visual-training'] === '1'
-          && req.headers['x-webbrain-client'] === 'extension'
-          && req.headers['x-webbrain-device-id'] === '12345678-1234-4123-9123-123456789012';
-        const status = !validHeaders ? 403 : req.headers.cookie === 'wbp_session=fresh' ? 200 : 401;
-        requests.push([stage, status]);
-        res.writeHead(status, { 'Content-Type': 'application/json' });
-        return res.end(JSON.stringify({ eligible: status === 200 && stage !== 'denied' }));
+      if (req.url === '/login') {
+        res.setHeader('Set-Cookie', 'wbp_session=fresh; Path=/; HttpOnly; SameSite=Lax');
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        return res.end('<!doctype html><title>Session fixture</title>');
       }
+      if (req.url === '/status') {
+        return res.end(JSON.stringify({ signedIn: req.headers.cookie === 'wbp_session=fresh', posts: requests.length }));
+      }
+      if (req.url === '/favicon.ico') return res.writeHead(204).end();
+      let body = '';
+      for await (const chunk of req) body += chunk;
       if (req.url === '/done') {
-        let body = '';
-        for await (const chunk of req) body += chunk;
         report = JSON.parse(body);
         return res.end();
       }
-      if (!/^\/(anonymous|login|denied|expired|logout|relogin)$/.test(req.url)) return res.writeHead(404).end();
-      stage = req.url.slice(1);
-      if (stage !== 'anonymous' && stage !== 'denied') {
-        // An expired server-side session may still have a matching browser cookie.
-        const cookie = stage === 'logout' ? '; Max-Age=0' : stage === 'expired' ? 'expired' : 'fresh';
-        res.setHeader('Set-Cookie', 'wbp_session=' + cookie + '; Path=/; HttpOnly; SameSite=Lax');
-      }
-      res.writeHead(200, { 'Content-Type': 'text/html' });
-      res.end('<!doctype html><title>Session fixture</title>');
+      requests.push({ method: req.method, path: req.url, headers: req.headers, body });
+      res.writeHead(202, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ accepted: 1, stored: 1, discarded: 0 }));
     });
     try {
       await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
@@ -138,8 +149,8 @@ for (const build of ['chrome', 'firefox']) {
       await writeFile(join(extension, 'manifest.json'), JSON.stringify(manifest));
       await writeFile(join(extension, 'test.html'), '<script type="module" src="test.js"></script>');
       await writeFile(join(extension, 'delivery.js'), delivery.replaceAll('https://webbrain.cloud', origin));
-      await writeFile(join(extension, 'test.js'), `import { authorizeRun, consentVersion } from './delivery.js';
-        (${exercise})(${JSON.stringify(origin)}, authorizeRun, consentVersion);`);
+      await writeFile(join(extension, 'test.js'), `import * as delivery from './delivery.js';
+        (${exercise})(${JSON.stringify(origin)}, delivery, ${JSON.stringify(guid)});`);
       if (build === 'chrome') {
         const ctx = await chromium.launchPersistentContext(profile, {
           headless: true, channel: 'chromium', args: ['--proxy-server=http://127.0.0.1:9',
@@ -149,10 +160,35 @@ for (const build of ['chrome', 'firefox']) {
       } else await launchFirefox(t, profile, extension);
       const deadline = Date.now() + 16000;
       while (!report && Date.now() < deadline) await delay(50);
-      assert.deepEqual(report, {
-        anonymous: false, login: true, denied: false, expired: false, expiredAgain: false, relogin: true, logout: false,
-      }, JSON.stringify({ report, requests }));
-      assert.deepEqual(requests, [['login', 200], ['denied', 200], ['expired', 401], ['relogin', 200]]);
+      assert.deepEqual(report, { initialLogin: false, disabled: true, encoded: false });
+      assert.equal(requests.length, 4);
+      const first = requests[0].headers;
+      const profileHash = first['x-webbrain-visual-profile'];
+      assert.match(profileHash, /^[a-f0-9]{64}$/);
+      const originPattern = build === 'chrome' ? /^chrome-extension:\/\/[a-p]{32}$/ : /^moz-extension:\/\/[a-f0-9-]{36}$/;
+      assert.match(first.origin, originPattern);
+      t.diagnostic('Origin ' + new URL(first.origin).protocol + ' Sec-Fetch-Site ' + first['sec-fetch-site']);
+      for (const [index, { method, path, headers, body }] of requests.entries()) {
+        const enabled = index < 2;
+        assert.equal(method, 'POST');
+        assert.equal(path, '/api/improvement/extension-visual-actions');
+        assert.equal(headers.origin, first.origin);
+        assert.equal(headers.cookie, undefined);
+        assert.equal(headers.authorization, undefined);
+        assert.equal(headers['x-webbrain-device-id'], undefined);
+        assert.ok(!JSON.stringify({ headers, body }).includes(guid));
+        assert.equal(headers['x-webbrain-visual-profile'], profileHash);
+        assert.equal(headers['x-webbrain-client'], 'extension');
+        assert.equal(headers['x-webbrain-help-improve'], enabled ? '1' : '0');
+        assert.equal(headers['x-webbrain-visual-training'], enabled ? '1' : '0');
+        const payload = JSON.parse(body);
+        assert.equal(payload.visual_consent, enabled);
+        assert.equal(!!payload.action, enabled);
+      }
+      const sessions = rows => rows.map(r => JSON.parse(r.body).session_id).sort();
+      const expected = ['conv_1_12345_abcdefghijkl', 'conv_2_12345_abcdefghijkl'];
+      assert.deepEqual(sessions(requests.slice(0, 2)), expected);
+      assert.deepEqual(sessions(requests.slice(2)), expected);
     } finally {
       server.close();
       server.closeAllConnections();

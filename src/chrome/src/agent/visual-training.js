@@ -23,13 +23,6 @@ export function visualIntent(task) {
   return matches.length === 1 ? matches[0][0] : 'other';
 }
 
-// An unresolved eligibility check must never hold up a browser interaction.
-// The first eligible page can appear after the run starts (e.g. navigation).
-function authorize(run) {
-  return run.authorization ??= authorizeRun(run.managed, run.epoch)
-    .catch(() => null).then(device => { run.device = device; });
-}
-
 export function beginVisualRun(agent, tabId, options, task, attachments) {
   const snapshot = agent._visionRunSnapshots?.get(tabId);
   if (agent.visualHelpEnabled !== true || agent.visualCaptureUnsupported
@@ -45,15 +38,6 @@ export function beginVisualRun(agent, tabId, options, task, attachments) {
     const run = { managed, config, intent: visualIntent(task),
       runId: managed ? options.visualTrainingRunId : null, epoch: consentVersion() };
     runs.set(snapshot, run);
-    // Overlap the account check with inference. Never wait on it to run a tool.
-    if (!managed && agent._effectiveRunMode(tabId) === 'act') {
-      return (async () => {
-        const tab = await (globalThis.browser || globalThis.chrome).tabs.get(tabId);
-        if (tab.active === true && tab.incognito === false && tab.status === 'complete' && !tab.pendingUrl
-            && publicPage(tab.url) && run.epoch === consentVersion() && agent._visionRunSnapshots.get(tabId) === snapshot)
-          return authorize(run);
-      })().catch(() => {});
-    }
   } catch { /* No observable consent state, no training. */ }
 }
 
@@ -77,8 +61,8 @@ export function publicPage(url) {
     && !/(?:token|password|secret|key|code|email|session)=/i.test(u.search + u.hash);
 }
 
-// Shared by the coordinate and DOM paths. Only check the account after the
-// current tab, task, mode and conversation have passed their local checks.
+// Both coordinate and DOM actions check the tab, task, mode and conversation
+// before reading the current sharing preference.
 export async function getVisualContext(agent, tabId) {
   try {
     const snapshot = agent._visionRunSnapshots?.get(tabId);
@@ -89,14 +73,12 @@ export async function getVisualContext(agent, tabId) {
     const sessionId = agent.conversationIds.get(tabId);
     if (!config || run.config !== config || config.helpImproveWebBrain === false
         || typeof sessionId !== 'string' || !/^conv_[0-9]+_[a-z0-9]+_[a-z0-9]{12}$/.test(sessionId)) return null;
-    if (run.authorization && !run.device && !run.managed) return null;
     const tab = await (globalThis.browser || globalThis.chrome).tabs.get(tabId);
     if (tab.incognito !== false || tab.pendingUrl || tab.status !== 'complete' || !publicPage(tab.url)) return null;
-    const checking = authorize(run);
-    // Managed browsers only read local storage. Local browsers may still
-    // be waiting on the network. Skip that sample and try on the next turn.
-    if (run.managed) await checking;
-    const deviceGuid = run.device;
+    // Resolve preferences once on the first eligible page, including a
+    // page reached after starting from a blank tab. No network round trip.
+    run.authorization ??= authorizeRun(run.managed, run.epoch);
+    const deviceGuid = await run.authorization;
     if (!deviceGuid || run.epoch !== consentVersion() || snapshot !== agent._visionRunSnapshots.get(tabId)
         || sessionId !== agent.conversationIds.get(tabId) || config !== agent._activeProvider(tabId)?.config
         || agent._checkAbort?.(tabId) || agent._hasPendingSteering?.(tabId)) return null;

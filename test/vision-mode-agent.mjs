@@ -466,16 +466,12 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
         return { id, url: PAGE, status: 'complete', incognito: false, active: true };
       });
       t.mock.method(area, 'get', async () => ({ webbrainDeviceGuid: deviceGuid, visualTrainingEnabled: true, helpImproveWebBrain: true }));
-      const originalCookies = api.cookies;
-      api.cookies = { get: async () => ({ hostOnly: true, httpOnly: true, path: '/' }), onChanged: { addListener() {} } };
-      t.after(() => { api.cookies = originalCookies; });
       t.mock.method(api.scripting, 'executeScript', async ({ func }) => [{ result: func?.name === 'scanVisualViewport' ? {
         width: scene.cssWidth, height: scene.cssHeight, left: 0, top: 0, url: PAGE, documentStart: 1234,
         masks: [{ x: 110, y: 105, w: 250, h: 40 }], controls: [{ role: 'button', name: 'Local only', x: 100, y: 100, w: 300, h: 60 }],
       } : null }]);
       t.mock.method(globalThis, 'fetch', async (url, options) => {
-        if (url.endsWith('/visual-eligibility')) return Response.json({ eligible: true });
-        if (url.endsWith('/visual-actions')) uploads.push(JSON.parse(options.body));
+        if (url.endsWith('/extension-visual-actions')) uploads.push(JSON.parse(options.body));
         return new Response('{}');
       });
       const canvas = globalThis.OffscreenCanvas;
@@ -488,7 +484,9 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
         }
       };
       await runLoop(agent, tab, streaming, 'Open the menu.');
-      await new Promise(resolve => setImmediate(resolve));
+      // Hashing the local profile runs asynchronously after encoding.
+      const deadline = Date.now() + 2000;
+      while (!uploads.length && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 5));
       assert.ok(heldCaptures >= 2);
       assert.equal(uploads.length, 1, JSON.stringify(ctx.dispatched));
       assert.equal(uploads[0].action.intent, 'open');

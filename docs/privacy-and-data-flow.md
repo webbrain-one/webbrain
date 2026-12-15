@@ -257,7 +257,7 @@ those collection fields to local or bring-your-own providers.
 #### Masked screenshots for training
 
 In Chrome and Firefox, the existing **Help Improve WebBrain** preference
-covers paired, masked screenshots on authorized WebBrain accounts. Upgrading
+covers paired, masked screenshots even when signed out of WebBrain Cloud. Upgrading
 does not write a new setting. The selected model can be Compass, Companion,
 OpenRouter, OpenAI or another provider. This does not enable text sharing for
 other providers. Masking can miss personal details.
@@ -284,14 +284,14 @@ A dispatch alone has unknown outcome. Confirmed navigation tied to the click
 or a matching control state transition can establish click success. This does
 not verify task completion.
 
-Local profiles first check for the webbrain.cloud session cookie in the
-browser's default cookie store. The extension checks its presence without
-copying its value into headers, logs or storage. When the cookie is absent,
-it skips the network check and collects no images. The server must confirm
-account eligibility before collection. A rejected login pauses further
-checks for five minutes or until the login changes. Switching accounts
-discards pending images and cancels transfers for the previous login.
-Local uploads use `/api/improvement/visual-actions`. Managed browsers use
+Local Chrome and Firefox profiles send selected examples to
+`https://webbrain.cloud/api/improvement/extension-visual-actions` without
+checking a Cloud account or sending cookies, bearer tokens or model keys.
+For rate limits and withdrawal, the extension sends a pseudonymous hash
+derived from its existing device identifier, scoped to visual collection.
+This can link examples from the same profile across runs and login changes.
+The server validates each action and signs the request to Compass.
+Managed browsers use
 the platform session credential and `/v1/improvement/visual-actions`. The model
 provider never receives this upload or its authorization headers. The extension
 checks consent again before upload. Only masked copies

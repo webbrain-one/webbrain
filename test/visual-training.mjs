@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
@@ -8,22 +9,9 @@ const session = 'conv_42_12345_abcdefghijkl';
 const managedId = 'e'.repeat(32);
 const webp = Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64');
 const listeners = new Set();
-const loginListeners = new Set();
-const cookie = { name: 'wbp_session', domain: 'webbrain.cloud', path: '/', hostOnly: true, httpOnly: true, storeId: '0',
-  get value() { throw new Error('Training must not inspect a session secret'); } };
-let login;
-let prefs, incognito, reads, inspect, requests, format, authorized, checks, liveUrl;
+let prefs, incognito, reads, inspect, requests, format, liveUrl;
 const api = {
-  cookies: {
-    get: async details => {
-      assert.deepEqual(details, { url: 'https://webbrain.cloud/api/improvement/', name: 'wbp_session' });
-      return login;
-    },
-    onChanged: {
-      addListener(cb) { loginListeners.add(cb); },
-      removeListener(cb) { loginListeners.delete(cb); },
-    },
-  },
+  get cookies() { throw new Error('Local capture never needs cookies'); },
   storage: {
     local: { async get() { reads++; return prefs; }, async set(update) { Object.assign(prefs, update); } },
     onChanged: { addListener(callback) { listeners.add(callback); } },
@@ -48,22 +36,15 @@ class Canvas {
 globalThis.OffscreenCanvas = Canvas;
 
 function fixture(managed = false) {
-  login = cookie;
   liveUrl = probe.url;
   prefs = { webbrainDeviceGuid: guid, helpImproveWebBrain: true, webbrainCloudManaged: managed,
     providers: managed ? { webbrain_cloud: { apiKey: 'fixture-key', baseUrl: 'https://webbrain.cloud/v1' } } : {} };
-  authorized = true;
-  checks = [];
   reads = 0;
   inspect = viewport;
   requests = [];
   incognito = false;
   format = 'image/webp';
   globalThis.fetch = async (url, options) => {
-    if (url.endsWith('/visual-eligibility')) {
-      checks.push({ url, options });
-      return { ok: true, json: async () => ({ eligible: authorized }) };
-    }
     requests.push({ url, options, body: JSON.parse(options.body) });
     return { ok: true };
   };
@@ -108,7 +89,13 @@ for (const build of ['chrome', 'firefox']) {
   const { OpenAICompatibleProvider } = await import('../src/' + build + '/src/providers/openai.js');
   const { createCloudRunController } = await import('../src/' + build + '/src/cloud-runs.js');
 
-  async function sample({ managed = false, alter, task = 'Visit the page', mode = 'main' } = {}) {
+  async function until(condition) {
+    const deadline = Date.now() + 2000;
+    while (!condition() && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 2));
+    assert.ok(condition(), 'Delivery did not complete');
+  }
+
+  async function sample({ managed = false, alter, task = 'Visit the page', mode = 'main', expectUpload = true } = {}) {
     const f = fixture(managed);
     const { agent, feedback } = f;
     await t.beginVisualRun(agent, 1, managed ? { cloudRun: true, visualTrainingRunId: managedId } : {}, task);
@@ -139,7 +126,8 @@ for (const build of ['chrome', 'firefox']) {
     t.registerVisualFrame(canvas, after, after, ctx.afterError || null);
     t.finishVisualClick(agent, 1, calls, canvas);
     t.finishVisualClick(agent, 1, calls, canvas);
-    await tick();
+    if (!expectUpload) await new Promise(resolve => setTimeout(resolve, 20));
+    else await until(() => requests.length);
     return requests;
   }
 
@@ -155,7 +143,6 @@ for (const build of ['chrome', 'firefox']) {
       ({ agent }) => { agent.visualCaptureUnsupported = true; },
       ({ agent }) => { agent.visualHelpEnabled = false; },
       ({ agent }) => { agent.strictSecretMode = true; },
-      () => { authorized = false; },
       () => { prefs.strictSecretMode = true; },
       ({ config }) => { config.helpImproveWebBrain = false; },
       () => { delete prefs.webbrainDeviceGuid; },
@@ -191,95 +178,39 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(await t.inspectVisualFrame(agent, 1, probe), null);
   });
 
-  test(build + ' a pending account check never blocks a tool or grants early capture', async () => {
+  test(build + ' an ordinary local profile can sample its first action without contacting a server', async () => {
     const { agent } = fixture();
-    let resolve, count = 0;
-    globalThis.fetch = () => new Promise(done => { resolve = done; count++; });
-    const warming = t.beginVisualRun(agent, 1, {}, 'Open a menu');
-    await tick();
-    let scans = 0;
-    inspect = () => { scans++; return viewport(); };
-    const attempts = Promise.all([t.getVisualContext(agent, 1), t.inspectVisualFrame(agent, 1, probe)]);
-    const result = await Promise.race([attempts, tick().then(() => 'blocked')]);
-    resolve(Response.json({ eligible: true }));
-    await warming;
-    assert.deepEqual(result, [null, null]);
-    assert.equal(scans, 0);
-    assert.ok(await t.inspectVisualFrame(agent, 1, probe));
-    assert.equal(count, 1);
-  });
-
-  test(build + ' local login presence never authorizes by itself and a changed login invalidates queued pixels', async () => {
-    const { agent } = fixture();
-    const epoch = () => delivery.consentVersion();
-    for (login of [null, { httpOnly: false, hostOnly: true, path: '/' }, { httpOnly: true, hostOnly: false, path: '/' }]) {
-      assert.equal(await delivery.authorizeRun(false, epoch()), null);
-    }
-    assert.equal(checks.length, 0);
-    login = cookie;
-    const ok = globalThis.fetch;
-    let attempts = 0;
-    globalThis.fetch = async () => { attempts++; return new Response(null, { status: 401 }); };
-    assert.equal(await delivery.authorizeRun(false, epoch()), null);
-    assert.equal(await delivery.authorizeRun(false, epoch()), null);
-    assert.equal(attempts, 1);
-    const change = cookie => { for (const listener of loginListeners) listener({ cookie }); };
-    change({ name: 'other' });
-    assert.equal(await delivery.authorizeRun(false, epoch()), null);
-    assert.equal(attempts, 1);
-    change(cookie);
-    globalThis.fetch = ok;
-    await t.beginVisualRun(agent, 1, {}, 'Open a menu');
-    assert.ok(await t.getVisualContext(agent, 1));
-    const encoding = Promise.withResolvers();
-    delivery.queueVisualAction({ deviceGuid: guid, sessionId: session, managed: false, epoch: epoch(),
-      encode: () => encoding.promise });
-    await tick();
-    change(cookie);
-    encoding.resolve({ schema_version: 1 });
-    await tick();
-    assert.equal(requests.length, 0);
+    liveUrl = 'about:blank';
+    t.beginVisualRun(agent, 1, {}, 'Choose a filter');
     assert.equal(await t.getVisualContext(agent, 1), null);
-    fixture(true);
-    login = null;
-    assert.equal(await delivery.authorizeRun(true, epoch()), guid);
+    liveUrl = probe.url;
+    let network = 0;
+    globalThis.fetch = async () => { network++; throw new Error('Unexpected preflight'); };
+    assert.ok(await t.inspectVisualFrame(agent, 1, probe));
+    assert.equal(network, 0);
+    assert.equal(reads, 1);
   });
 
-  test(build + ' an upload rejected by the server stops the queue and respects a new login', async () => {
-    fixture();
-    const epoch = delivery.consentVersion();
-    assert.equal(await delivery.authorizeRun(false, epoch), guid);
-    const ok = globalThis.fetch;
-    let posts = 0;
-    globalThis.fetch = async () => { posts++; return new Response(null, { status: 401 }); };
-    for (let i = 0; i < 3; i++) delivery.queueVisualAction({ managed: false, epoch, deviceGuid: guid,
-      sessionId: session, encode: async () => ({ schema_version: 1 }) });
-    await tick();
-    assert.equal(posts, 1);
-    assert.equal(await delivery.authorizeRun(false, delivery.consentVersion()), null);
-    assert.equal(posts, 1);
-    globalThis.fetch = ok;
-    for (const listener of loginListeners) listener({ cookie });
-    assert.equal(await delivery.authorizeRun(false, delivery.consentVersion()), guid);
-  });
-
-  test(build + ' switching accounts during a withdrawal never uses the next login', async () => {
-    for (const switchAccounts of [false, true]) {
-      await sample();
-      assert.equal(requests.length, 1);
-      const originalGet = api.storage.local.get;
-      const read = Promise.withResolvers();
-      try {
-        api.storage.local.get = () => read.promise;
-        prefs.helpImproveWebBrain = false;
-        for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
-        if (switchAccounts) for (const listener of loginListeners) listener({ cookie });
-        read.resolve(prefs);
-        await tick();
-        const withdrawals = requests.filter(r => !r.body.visual_consent);
-        assert.equal(withdrawals.length, switchAccounts ? 0 : 1);
-      } finally { api.storage.local.get = originalGet; }
+  test(build + ' local withdrawal uses the same scoped identifier without cookies, raw GUID or provider secrets', async () => {
+    const [upload] = await sample();
+    const identity = upload.options.headers['X-WebBrain-Visual-Profile'];
+    assert.equal(identity, createHash('sha256').update('webbrain-extension-visual-v1\0' + guid).digest('hex'));
+    prefs.helpImproveWebBrain = false;
+    for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
+    await until(() => requests.length >= 2);
+    const withdrawal = requests.at(-1);
+    assert.deepEqual(withdrawal.body, { session_id: session, visual_consent: false });
+    for (const request of [upload, withdrawal]) {
+      assert.equal(request.options.headers['X-WebBrain-Visual-Profile'], identity);
+      assert.equal(request.options.credentials, 'omit');
+      assert.equal(request.options.method, 'POST');
+      assert.equal(request.options.headers.Authorization, undefined);
+      assert.equal(request.options.headers['X-WebBrain-Device-Id'], undefined);
+      assert.ok(!JSON.stringify(request).includes(guid));
     }
+    assert.equal(withdrawal.options.headers['X-WebBrain-Help-Improve'], '0');
+    assert.equal(withdrawal.options.headers['X-WebBrain-Visual-Training'], '0');
+    assert.equal(await delivery.authorizeRun(false, delivery.consentVersion()), null);
   });
 
   test(build + ' masked canvases can be reused only for the original mask geometry', () => {
@@ -304,7 +235,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(candidates.length, 100);
     assert.equal(candidates.find(c => c.id === executed.target_id).x, target.x / probe.cssWidth);
     assert.doesNotMatch(JSON.stringify(candidates), /NAME_MUST|link-/);
-    assert.equal((await sample({ alter: ctx => dense(ctx, true) })).length, 0);
+    assert.equal((await sample({ alter: ctx => dense(ctx, true), expectUpload: false })).length, 0);
   });
 
   test(build + ' raw dispatch alone is unknown, only matching navigation confirms a successful click', async () => {
@@ -313,8 +244,8 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(r.options.headers['X-WebBrain-Visual-Training'], '1');
     assert.equal(r.options.headers['X-WebBrain-Help-Improve'], '1');
     assert.equal(r.options.headers.Authorization, undefined);
-    assert.equal(r.options.credentials, 'include');
-    assert.equal(r.url, 'https://webbrain.cloud/api/improvement/visual-actions');
+    assert.equal(r.options.credentials, 'omit');
+    assert.equal(r.url, 'https://webbrain.cloud/api/improvement/extension-visual-actions');
     assert.equal(r.options.redirect, 'error');
     const a = r.body.action;
     assert.equal(a.outcome, 'unknown');
@@ -344,7 +275,7 @@ for (const build of ['chrome', 'firefox']) {
       c => { c.first.scan.controls.push(target); c.last.controls.push(target); },
       c => { c.first.scan.masks[0].h = c.last.masks[0].h = -1; }, () => { format = 'image/png'; },
       () => { prefs.webbrainDeviceGuid = null; }, () => { prefs.helpImproveWebBrain = false; },
-    ]) assert.equal((await sample({ alter })).length, 0, String(alter));
+    ]) assert.equal((await sample({ alter, expectUpload: false })).length, 0, String(alter));
     assert.equal((await sample({ mode: 'typesafe' })).length, 1);
   });
 
@@ -426,7 +357,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(set.mock.callCount(), 0);
   });
 
-  test(build + ' authorized local and managed runs are independent of provider and Vision setting', async () => {
+  test(build + ' eligible local and managed runs are independent of provider and Vision setting', async () => {
     for (const id of ['openai', 'openrouter', 'webbrain_companion']) {
       for (const managed of [false, true]) {
         const { agent, config, provider } = fixture(managed);
@@ -440,13 +371,12 @@ for (const build of ['chrome', 'firefox']) {
         assert.deepEqual(t.managedVisualRunId(agent, 1, provider), {});
         const action = { step_id: 1, candidates: [], proposed: {}, executed: {}, outcome: 'unknown', evidence: 'none' };
         t.queueMaskedPair(context, action, new Canvas(), viewport(), new Canvas(), viewport());
-        await tick();
-        assert.equal(checks.length, managed ? 0 : 1);
+        await until(() => requests.length);
         assert.equal(requests.length, 1);
         const r = requests[0];
-        assert.equal(r.url, 'https://webbrain.cloud/' + (managed ? 'v1' : 'api') + '/improvement/visual-actions');
+        assert.equal(r.url, 'https://webbrain.cloud/' + (managed ? 'v1/improvement/visual-actions' : 'api/improvement/extension-visual-actions'));
         assert.equal(r.options.headers.Authorization, managed ? 'Bearer fixture-key' : undefined);
-        assert.doesNotMatch(JSON.stringify([checks, requests]), /never-forward|model\.example|NAME_MUST/);
+        assert.doesNotMatch(JSON.stringify(requests), /never-forward|model\.example|NAME_MUST/);
       }
     }
     const { agent } = fixture(true);
@@ -467,7 +397,7 @@ for (const build of ['chrome', 'firefox']) {
     await tick();
     assert.equal(encodes, 1);
     release();
-    await tick();
+    await until(() => requests.length === 3);
     assert.equal(encodes, 3);
     assert.equal(requests.length, 3);
     requests = [];
@@ -476,15 +406,19 @@ for (const build of ['chrome', 'firefox']) {
     await tick();
     assert.equal(requests.length, 0);
     prefs.helpImproveWebBrain = true;
-    let aborted = false;
+    let aborted = false, started = false, withdrawn = false;
     globalThis.fetch = async (_, options) => {
-      if (!JSON.parse(options.body).visual_consent) return { ok: true };
+      if (!JSON.parse(options.body).visual_consent) {
+        withdrawn = true;
+        return { ok: true };
+      }
+      started = true;
       return new Promise(resolve => options.signal.addEventListener('abort', () => { aborted = true; resolve(); }));
     };
     offer();
-    await tick();
+    await until(() => started);
     for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
-    await tick();
+    await until(() => withdrawn);
     assert.ok(aborted);
   });
 }

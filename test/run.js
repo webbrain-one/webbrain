@@ -121487,7 +121487,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
 
   const privacyPolicy = fs.readFileSync(path.join(ROOT, 'web/privacy.html'), 'utf8');
   const privacyDataFlow = fs.readFileSync(path.join(ROOT, 'docs/privacy-and-data-flow.md'), 'utf8');
-  assert.match(privacyPolicy, /Last updated: July 16, 2026/, 'privacy policy date should cover legacy default-on Cloud capture');
+  assert.match(privacyPolicy, /Last updated: December 15, 2026/, 'privacy policy should cover local visual capture without a Cloud login');
   assert.match(privacyPolicy, /Local models and bring-your-own API:[\s\S]*never collected by WebBrain/i, 'privacy TL;DR should exclude local and BYO requests');
   assert.match(privacyPolicy, /WebBrain Compass:[\s\S]*evaluation, improvement, fine-tuning, and training/i, 'privacy TL;DR should disclose Cloud improvement use');
   assert.match(privacyPolicy, /Help Improve WebBrain[\s\S]*on by default/i, 'privacy policy should disclose the default-on setting');

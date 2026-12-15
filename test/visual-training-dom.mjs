@@ -45,8 +45,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         const tab = { id: 1, windowId: 5, active: true, incognito: false, status: 'complete', url: location.href };
         const prefs = { helpImproveWebBrain: true, webbrainDeviceGuid: '12345678-1234-4123-9123-123456789012' };
         const tabs = { get: async () => ({ ...tab }), onActivated: event(), onUpdated: event() };
-        const cookies = { get: async () => ({ hostOnly: true, httpOnly: true, path: '/' }), onChanged: event() };
-        const api = { tabs, cookies, storage: { local: { get: async () => prefs }, onChanged: event() },
+        const api = { tabs, storage: { local: { get: async () => prefs }, onChanged: event() },
           dom: { openOrClosedShadowRoot: el => el.shadowRoot } };
         const capture = async () => {
           window.captures++;
@@ -69,7 +68,6 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         window.captures = 0;
         window.uploads = [];
         window.fetch = async (url, options) => {
-          if (url === 'https://webbrain.cloud/api/improvement/visual-eligibility') return Response.json({ eligible: true });
           window.uploads.push({ url, body: JSON.parse(options.body) });
           return Response.json({});
         };
@@ -97,7 +95,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           ref_id: args.ref_id, checkedAfter: args.checked, method: name }, refs[i]]);
         await page.waitForFunction(n => window.uploads.length === n, i + 1, { timeout: 3000 });
         const { url, body } = await page.evaluate(() => window.uploads.at(-1));
-        assert.equal(url, 'https://webbrain.cloud/api/improvement/visual-actions');
+        assert.equal(url, 'https://webbrain.cloud/api/improvement/extension-visual-actions');
         const { action } = body;
         assert.equal(action.step_id, i + 1);
         assert.equal(action.outcome, 'success');
@@ -289,7 +287,7 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
     const matches = ['https://forms.example.test/*'];
     await writeFile(path.join(extension, 'manifest.json'), JSON.stringify({
       manifest_version: 3, name: 'Local DOM test', version: '1',
-      permissions: ['cookies', 'storage', 'scripting', 'tabs'], host_permissions: ['<all_urls>'],
+      permissions: ['storage', 'scripting', 'tabs'], host_permissions: ['<all_urls>'],
       background: { service_worker: 'background.js', type: 'module' },
       content_scripts: [{ matches, js: ['ax.js'], run_at: 'document_start' }],
     }));
@@ -299,7 +297,7 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
       Object.assign(self, { beginVisualRun, beginDomAction, finishDomAction });
       self.fetch = async (url, opts) => {
         if (opts.method === 'POST') self.sent = JSON.parse(opts.body).action;
-        return Response.json({ eligible: true });
+        return Response.json({ accepted: 1, stored: 1, discarded: 0 });
       };`);
     context = await chromium.launchPersistentContext('', {
       channel: 'chromium', headless: true, viewport: null, args: [
@@ -307,7 +305,6 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
       ],
     });
     const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
-    await context.addCookies([{ name: 'wbp_session', value: 'fixture', url: 'https://webbrain.cloud/', httpOnly: true }]);
     await context.route('**/*', route => route.request().url() === 'https://forms.example.test/demo'
       ? route.fulfill({ contentType: 'text/html', body: `<!doctype html><title>Test</title>
           <script>window.__wb_ax_lookup = () => document.querySelector('button');</script>
