@@ -41,7 +41,7 @@ for its available flags.
 | `/verbose` | Toggle verbose/compact tool display |
 | `/reset` | Clear the conversation and all per-conversation flags |
 | `/print` | Open the current page's native print dialog |
-| `/screenshot [--full-page]` | Capture the visible tab, or the full scrollable page with `--full-page` (Firefox requires the optional trusted-automation companion) |
+| `/screenshot [--full-page]` | Capture the visible tab. Use `--full-page` or `--full-screen` for the whole page, including scrollable panels. Firefox requires the optional trusted-automation companion for full-page capture. |
 | `/record [--full-screen] [--hide-recording-indicator] [--transcribe]` | Record the current tab, or a selected screen/window with `--full-screen` (Chrome only); add `--hide-recording-indicator` to hide the banner or `--transcribe` to save a transcript after stop |
 | `/export [--traces [--full] \| --config]` | Download version-stamped conversation Markdown, export the version-stamped tool chain with `--traces`, add `--full` for the complete stored session JSON including screenshots, or export a Settings snapshot with `--config` |
 | `/import [--replace] <json>` | Merge a Settings snapshot pasted inline into your current Settings: only the settings in the snapshot change. Add `--replace` to restore it as a full snapshot instead |
@@ -49,9 +49,15 @@ for its available flags.
 | `/profile` | Toggle profile auto-fill on/off without opening Settings |
 | `/vision` | Toggle vision mode (screenshot understanding) on the active provider |
 
-## Full-page screenshots on Firefox
+## Full-page screenshots
 
-Install the [local companion](../firefox-companion/README.md) and enable Firefox trusted automation in Settings → Bridge before using `/screenshot --full-page`. The capture stays local until you attach it to a message, and Save as exports a PNG. It captures the currently loaded document, including content outside the viewport; it does not scroll to load an infinite feed. Very large pages return an explicit size error. If the privacy scan cannot verify stable sensitive-field geometry, the preview remains saveable but is not attached to the composer. Ordinary `/screenshot` needs no companion.
+`/screenshot --full-screen` and `/screenshot --full-page` produce one PNG. WebBrain scrolls independent vertical panels such as chat histories, combines their contents with the surrounding page, and restores the scroll positions. Leave the tab unchanged during capture. A warning appears if the content keeps growing or the capture reaches its limit. Very long conversations may be scaled down to fit one image.
+
+### Firefox
+
+Install the [local companion](../firefox-companion/README.md) and enable Firefox trusted automation in Settings → Bridge before using either full-page option. Firefox captures the loaded document, including content outside the viewport. WebBrain then scrolls the panels inside it. Very large documents can exceed the companion's size limit.
+
+The capture stays local until you attach it to a message. If the privacy scan cannot verify sensitive-field positions, you can still save the PNG locally. Ordinary `/screenshot` needs no companion.
 
 ## `/watch`
 
