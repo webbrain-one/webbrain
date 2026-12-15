@@ -269,6 +269,57 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       await page.waitForTimeout(150);
       assert.equal(await page.evaluate(() => captures), reset + 2);
       assert.equal(await page.evaluate(() => uploads.length), cases.length + 3);
+
+      // A native popover may be wired up entirely in JS. It does not set
+      // aria-expanded or need an id on the associated panel.
+      const ref = await page.evaluate(() => {
+        const button = document.body.appendChild(document.createElement('button'));
+        button.id = 'show-help';
+        button.textContent = 'Toggle help';
+        const panel = document.body.appendChild(document.createElement('div'));
+        panel.textContent = 'Help contents';
+        panel.popover = 'auto';
+        button.popoverTargetElement = panel;
+        return __wb_ax_ref(button);
+      });
+      const click = async (step, outcome) => {
+        const count = await page.evaluate(() => uploads.length);
+        assert.ok(await page.evaluate(([ref, step]) => window.start('click_ax', { ref_id: ref }, step), [ref, step]));
+        await page.click('#show-help');
+        await page.evaluate(ref => window.finish({ success: true, dispatched: true, ref_id: ref }, ref), ref);
+        await page.waitForFunction(n => uploads.length === n + 1, count, { timeout: 3000 });
+        const record = await page.evaluate(() => uploads.at(-1).body.action);
+        assert.equal(record.outcome, outcome);
+        assert.equal(record.evidence, outcome === 'success' ? 'target_state' : 'none');
+        assert.doesNotMatch(JSON.stringify(record), /show-help|Toggle help|Help contents|"control"|"active"/);
+      };
+      await click(11, 'success');
+      await click(12, 'success');
+      await page.evaluate(() => {
+        const button = document.querySelector('#show-help');
+        button.onclick = e => {
+          e.preventDefault();
+          const original = button.popoverTargetElement;
+          const replacement = original.cloneNode(true);
+          original.replaceWith(replacement);
+          button.popoverTargetElement = replacement;
+          replacement.showPopover();
+        };
+      });
+      await click(13, 'unknown');
+      await page.evaluate(() => {
+        const button = document.querySelector('#show-help');
+        button.popoverTargetElement.remove();
+        button.popoverTargetElement = null;
+        button.setAttribute('aria-pressed', 'false');
+        button.onclick = () => document.querySelector('#toggle').setAttribute('aria-checked', 'false');
+      });
+      await click(14, 'unknown');
+      await page.evaluate(() => {
+        const button = document.querySelector('#show-help');
+        button.onclick = () => button.setAttribute('aria-pressed', 'true');
+      });
+      await click(15, 'success');
     } finally { await browser.close(); }
   });
 }

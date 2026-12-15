@@ -1,7 +1,7 @@
 // Isolated DOM actions do not normally have a vision keyframe. Pair only
 // single, unambiguous operations. Never attach the debugger for collection.
 import { createCanvas, decodeImage } from './vision-encoder.js';
-import { currentVisualFrame, getVisualContext, mask, publicPage, queueMaskedPair, visualCandidates } from './visual-training.js';
+import { currentVisualFrame, getVisualContext, mask, publicPage, queueMaskedPair, visualCandidates, visualClickChanged } from './visual-training.js';
 import { scanVisualViewport } from './visual-training-scan.js';
 
 const api = () => globalThis.browser || globalThis.chrome;
@@ -315,7 +315,7 @@ function outcome(before, after, result) {
       || after.scan.controls[next.index]?.role !== role) return;
   if (result.formValidationFailed) return { outcome: 'failure', evidence: 'rejected' };
   if (result.success === false && result.dispatched === true) return { outcome: 'failure', evidence: 'error' };
-  const toggled = ['false', 'true'].includes(prev.state) && next.state === String(prev.state === 'false');
+  const toggled = visualClickChanged(prev.state, next.state);
   if (result.success === true && (before.kind === 'click' && toggled
       || before.kind === 'set_checked' && toggled && result.checkedAfter === before.checked && next.state === String(before.checked)
       || (before.kind === 'type_text' || before.kind === 'fill_form') && result.verified === true && next.state === true

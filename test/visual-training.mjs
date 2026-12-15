@@ -303,6 +303,30 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal((await sample({ alter: c => { c.result.success = false; } }))[0].body.action.outcome, 'failure');
   });
 
+  test(build + ' vision clicks require a transition on the same invoker and popover in the intended direction', async () => {
+    const binding = { control: 'LOCAL_BUTTON', target: 'LOCAL_PANEL', action: 'toggle', active: false };
+    for (const [before, after, expected] of [
+      [{}, { active: true }, 'success'],
+      [{ action: 'hide', active: true }, { active: false }, 'success'],
+      [{ action: 'show' }, { active: true }, 'success'],
+      [{ action: 'show', active: true }, { active: false }, 'unknown'],
+      [{}, { active: true, control: 'replacement' }, 'unknown'],
+      [{}, { active: true, target: 'other' }, 'unknown'],
+      [{}, { active: true, action: 'show' }, 'unknown'],
+      [{}, {}, 'unknown'],
+    ]) {
+      const [upload] = await sample({ alter: c => {
+        const control = { ...target, role: 'button', state: { ...binding, ...before } };
+        c.first.scan.controls = c.last.controls = [control];
+        c.result.control.role = control.role;
+        inspect = () => ({ ...viewport(), controls: [{ ...control, state: { ...control.state, ...after } }] });
+      } });
+      assert.equal(upload.body.action.outcome, expected);
+      assert.equal(upload.body.action.evidence, expected === 'success' ? 'target_state' : 'none');
+      assert.doesNotMatch(upload.options.body, /LOCAL_BUTTON|LOCAL_PANEL/);
+    }
+  });
+
   test(build + ' no upload on ambiguous, stale, skipped or mismatched clicks, changed scans or WebP fallback', async () => {
     for (const alter of [
       c => { c.redaction = 'scan_unavailable'; }, c => { c.afterError = 'pixelate_failed'; },
