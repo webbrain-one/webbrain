@@ -7,6 +7,8 @@ import { chromium } from 'playwright';
 
 const dpr = Number(process.argv.find(arg => arg.startsWith('--dpr='))?.slice(6) || 1);
 const mixed = process.argv.includes('--mixed');
+const late = process.argv.includes('--late-prepend');
+const scaled = process.argv.includes('--scaled');
 const rows = Array.from({ length: 37 }, (_, i) => ({ red: 30 + 5 * i, height: 76 }));
 const header = { red: 230, height: 64 };
 const footer = { red: 250, height: 84 };
@@ -23,12 +25,13 @@ const fixture = `<!doctype html><meta charset="utf-8"><title>Chat</title>
   main { flex: 1; min-height: 0; overflow: hidden; }
   header, footer { flex: none; }
   #messages { min-height: 0; flex: 1; overflow-y: auto; }
+  ${scaled ? '#messages { transform: scale(0.5); }' : ''}
 </style>
 <div id="app">
   <header style="${bandStyle(header)}">Chat</header>
   <main>
     <div id="messages" role="log" style="overscroll-behavior: contain">
-      ${messages.slice(2).join('')}
+      ${messages.slice(late ? 4 : 2).join('')}
     </div>
     <footer style="${bandStyle(footer)}">Composer</footer>
   </main>
@@ -37,13 +40,23 @@ ${mixed ? `<div style="${bandStyle(tail)}"></div>` : ''}
 <script>
   const list = document.getElementById('messages');
   list.scrollTop = 1e6;
+  let sawTop = false;
   // Prepend history once, anchoring the user to the previously visible row.
   list.addEventListener('scroll', function older() {
     if (list.scrollTop > 0) return;
+    sawTop = true;
     list.removeEventListener('scroll', older);
-    list.insertAdjacentHTML('afterbegin', ${JSON.stringify(messages.slice(0, 2).join(''))});
+    list.insertAdjacentHTML('afterbegin', ${JSON.stringify(messages.slice(late ? 2 : 0, late ? 4 : 2).join(''))});
     list.scrollTop = 152;
   });
+  ${late ? `// Prepend the remaining history after the capture has retained tiles,
+  // without anchoring the scroll position to the same content.
+  let lateDone = false;
+  list.addEventListener('scroll', () => {
+    if (lateDone || !sawTop || list.scrollTop < 1400) return;
+    lateDone = true;
+    setTimeout(() => list.insertAdjacentHTML('afterbegin', ${JSON.stringify(messages.slice(0, 2).join(''))}), 30);
+  });` : ''}
 </script>`;
 
 const server = http.createServer((_request, response) => {
@@ -82,7 +95,7 @@ try {
   }, url);
   assert.equal(result.ok, true, result.error);
   const after = await state();
-  assert.equal(after.maxY, before.maxY + 152, 'scrolling loaded the older messages');
+  assert.equal(after.maxY, before.maxY + (scaled ? 0 : late ? 304 : 152), 'scrolling loaded the older messages');
   assert.ok(Math.abs(after.listY - after.maxY) < 1, 'the user remains at the end of the conversation');
   assert.deepEqual(after, { ...before, listY: after.listY, maxY: after.maxY }, 'capture restores the page and styles');
   assert.match(result.dataUrl, /^data:image\/png;base64,/);
@@ -105,27 +118,39 @@ try {
     return { width, height, runs };
   }, result.dataUrl);
   const height = bands.reduce((sum, band) => sum + band.height, 0);
-  assert.equal(image.height, Math.round(height * dpr), 'PNG includes the entire inner scroll range');
-  assert.equal(image.width, Math.round(before.width * dpr));
-  assert.deepEqual(image.runs, bands.map(band => ({ red: band.red, height: band.height * dpr })));
-  assert.deepEqual(result.captureBounds, { x: 0, y: 0, width: before.width, height });
+  if (scaled) {
+    // A scaled panel mixes transformed and layout coordinates, so it is
+    // left to the ordinary capture instead of being stitched.
+    assert.equal(image.height, Math.round(before.height * dpr), 'scaled panel is not expanded');
+    assert.deepEqual(result.captureBounds, { x: 0, y: 0, width: before.width, height: before.height });
+    assert.deepEqual(image.runs[0], { red: header.red, height: header.height * dpr });
+    assert.ok(image.runs.some(run => run.red === footer.red), 'footer survives the ordinary capture');
+  } else {
+    assert.equal(image.height, Math.round(height * dpr), 'PNG includes the entire inner scroll range');
+    assert.equal(image.width, Math.round(before.width * dpr));
+    assert.deepEqual(image.runs, bands.map(band => ({ red: band.red, height: band.height * dpr })));
+    assert.deepEqual(result.captureBounds, { x: 0, y: 0, width: before.width, height });
+  }
 
   // A capture failure must also release the session and put the user back.
-  await page.evaluate(() => { document.getElementById('messages').scrollTop = 320; });
-  const middle = await state();
-  const error = await harness.evaluate(async ({ url, width, height }) => {
-    const [tab] = await chrome.tabs.query({ url });
-    const { prepareScrollPanels } = await import(chrome.runtime.getURL('src/agent/scroll-panels.js'));
-    const capture = await prepareScrollPanels(chrome.scripting, tab.id);
-    try {
-      await capture({ dataUrl: 'fixture', captureBounds: { x: 0, y: 0, width, height } }, {
-        captureRect: async () => { throw new Error('fixture capture failed'); },
-      });
-    } catch (e) { return e.message; }
-  }, { url, width: before.width, height: before.height });
-  assert.equal(error, 'fixture capture failed');
-  assert.deepEqual(await state(), middle);
-  console.log(JSON.stringify({ passed: true, dpr, rows: rows.length, width: image.width, height: image.height }));
+  // Scaled panels never open a session, so there is nothing to release.
+  if (!scaled) {
+    await page.evaluate(() => { document.getElementById('messages').scrollTop = 320; });
+    const middle = await state();
+    const error = await harness.evaluate(async ({ url, width, height }) => {
+      const [tab] = await chrome.tabs.query({ url });
+      const { prepareScrollPanels } = await import(chrome.runtime.getURL('src/agent/scroll-panels.js'));
+      const capture = await prepareScrollPanels(chrome.scripting, tab.id);
+      try {
+        await capture({ dataUrl: 'fixture', captureBounds: { x: 0, y: 0, width, height } }, {
+          captureRect: async () => { throw new Error('fixture capture failed'); },
+        });
+      } catch (e) { return e.message; }
+    }, { url, width: before.width, height: before.height });
+    assert.equal(error, 'fixture capture failed');
+    assert.deepEqual(await state(), middle);
+  }
+  console.log(JSON.stringify({ passed: true, dpr, late, scaled, rows: rows.length, width: image.width, height: image.height }));
 } finally {
   await context?.close();
   await new Promise(resolve => server.close(resolve));

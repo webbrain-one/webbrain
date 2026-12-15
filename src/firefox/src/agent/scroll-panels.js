@@ -10,6 +10,13 @@ async function panelStep(action, token, origin, bounds, index, offset) {
   const key = '__webbrainScreenshotPanels';
   const rectOf = el => {
     const rect = el.getBoundingClientRect();
+    // The border box is in transformed visual coordinates, while
+    // clientWidth/clientHeight and the scroll offsets are untransformed
+    // layout sizes. A scaled or rotated panel (on itself or an ancestor)
+    // would mix the two spaces and stitch tiles at wrong offsets, so
+    // return null and leave that panel to the ordinary capture. Allow a
+    // fractional pixel of rounding between the two sizes.
+    if (Math.abs(rect.width - el.offsetWidth) > 1 || Math.abs(rect.height - el.offsetHeight) > 1) return null;
     return {
       x: Math.round(rect.left + scrollX + el.clientLeft),
       y: Math.round(rect.top + scrollY + el.clientTop),
@@ -31,6 +38,7 @@ async function panelStep(action, token, origin, bounds, index, offset) {
       if (!['scroll', 'auto', 'overlay'].includes(style.overflowY)
           || style.visibility !== 'visible' || el.checkVisibility?.({ checkOpacity: true }) === false) continue;
       const rect = rectOf(el);
+      if (!rect) continue;
       const { x, y, width, height } = rect;
       if (x < bounds.x || y < bounds.y || x + width > bounds.x + bounds.width
           || y + height > bounds.y + bounds.height) continue;
@@ -103,7 +111,7 @@ async function panelStep(action, token, origin, bounds, index, offset) {
   }
   if (!el.isConnected || globalThis[key] !== state) return null;
   const now = rectOf(el);
-  if (Object.keys(rect).some(k => rect[k] !== now[k])) return null;
+  if (!now || Object.keys(rect).some(k => rect[k] !== now[k])) return null;
   const end = el.scrollHeight - el.clientHeight;
   // scrollTop is fractional at non-integral display scales, while the two
   // heights are independently rounded. Don't request the final pixel twice.
@@ -140,35 +148,50 @@ export async function prepareScrollPanels(scripting, tabId) {
     try {
       for (const [index, rect] of panels.entries()) {
         const tiles = [];
-        let next = 0, lastEnd = null, growths = 0, retries = 0;
-        let limit = Infinity;
+        let next = 0, lastEnd = null, restarts = 0, retries = 0;
+        // Content that grows or shrinks after a tile is retained (for
+        // example older history prepended by a late request) shifts the
+        // content every retained tile represents. Discard them and
+        // restart from the top, a bounded number of times; afterwards
+        // keep the valid prefix and warn rather than stitch tiles that
+        // no longer line up. Discarded tiles keep their share of the
+        // tile budget, so restarts cannot extend the capture without end.
+        const restart = end => {
+          tiles.length = 0;
+          next = 0;
+          lastEnd = end;
+          retries = 0;
+        };
         while (remaining > 0) {
           const { offset, end } = await step('scroll', null, index, next);
           // Loading older messages can move the browser's scroll anchor
           // away from zero. Return to the new start before retaining pixels.
-          if (!tiles.length && offset > 0 && retries++ < MAX_GROWTHS) continue;
+          if (!tiles.length && offset > 0 && retries++ < MAX_GROWTHS) { lastEnd = end; continue; }
+          if (tiles.length && lastEnd !== null && end !== lastEnd) {
+            if (restarts++ < MAX_GROWTHS) { restart(end); continue; }
+            partial = true;
+            break;
+          }
           const previous = tiles.at(-1)?.offset;
           if (tiles.length ? offset <= previous || offset > previous + rect.height : offset !== 0) {
             partial = true;
             break;
-          }
-          if (lastEnd !== null && end > lastEnd && ++growths === MAX_GROWTHS) {
-            limit = end;
-            partial = true;
           }
           lastEnd = end;
           const before = base.snapshot && await scan();
           const dataUrl = await captureRect(rect, dpr);
           const after = before && await scan();
           const check = await step('check', null, index);
-          if (check.offset !== offset) {
+          if (check.offset !== offset || check.end !== end) {
+            if (tiles.length && restarts++ < MAX_GROWTHS) { restart(check.end); continue; }
+            if (tiles.length) { partial = true; break; }
             if (retries++ < MAX_GROWTHS) continue;
             throw new Error('A scroll area changed during screenshot capture. Capture again.');
           }
           const snapshot = before && JSON.stringify(before) === JSON.stringify(after) ? before : null;
           tiles.push({ dataUrl, offset, snapshot });
           remaining--;
-          if (offset >= Math.min(check.end, limit)) break;
+          if (offset >= check.end) break;
           if (!remaining) partial = true;
           // Leave an overlap for fractional scroll rounding. The compositor
           // places each tile at its actual (possibly clamped) offset.
