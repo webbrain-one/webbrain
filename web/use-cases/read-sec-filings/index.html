@@ -769,6 +769,7 @@ Look at the total. That comes to just over 391 billion dollars.</p>
 <script>
   // Match the homepage's Firefox and Windows-only Edge install destinations.
   (function () {
+    if (document.querySelector('[data-chrome-only]')) return;
     const agent = navigator.userAgent;
     const platform = navigator.userAgentData?.platform || navigator.platform;
     let href, label;

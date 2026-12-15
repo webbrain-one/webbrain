@@ -857,9 +857,21 @@ When you save the molecular weight, include the unit and the source link.</p>
         <strong>Open-source browser automation you can actually read</strong>
         <span>Open-source browser automation</span>
       </a>
+      <a class="related-card" href="/video-downloader/">
+        <strong>Save a public video as an MP4</strong>
+        <span>Video downloader</span>
+      </a>
+      <a class="related-card" href="/full-page-screenshot/">
+        <strong>Capture a whole page in one PNG</strong>
+        <span>Full-page screenshot</span>
+      </a>
+      <a class="related-card" href="/screen-recorder/">
+        <strong>Record a tab, a window or your whole screen</strong>
+        <span>Chrome screen recorder</span>
+      </a>
       <a class="related-card" href="/ai-form-filler/">
-        <strong>An AI agent that fills out forms without breaking them</strong>
-        <span>AI agent that fills out forms</span>
+        <strong>Fill out forms with your saved details</strong>
+        <span>AI form filler</span>
       </a>
       <a class="related-card" href="/ai-web-scraping-extension/">
         <strong>An AI web scraping extension that reads pages, not just HTML</strong>
@@ -973,6 +985,7 @@ When you save the molecular weight, include the unit and the source link.</p>
 <script>
   // Match the homepage's Firefox and Windows-only Edge install destinations.
   (function () {
+    if (document.querySelector('[data-chrome-only]')) return;
     const agent = navigator.userAgent;
     const platform = navigator.userAgentData?.platform || navigator.platform;
     let href, label;

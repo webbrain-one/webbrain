@@ -769,6 +769,7 @@ Choose a room and rate, then check fees and deadlines for your dates.</p>
 <script>
   // Match the homepage's Firefox and Windows-only Edge install destinations.
   (function () {
+    if (document.querySelector('[data-chrome-only]')) return;
     const agent = navigator.userAgent;
     const platform = navigator.userAgentData?.platform || navigator.platform;
     let href, label;

@@ -736,95 +736,213 @@
       }
     },
     {
-      "slug": "ai-form-filler",
-      "intent": "AI agent that fills out forms",
-      "title": "An AI agent that fills out forms without breaking them",
-      "metaTitle": "AI Form Filler for Chrome — Free & Open Source | WebBrain",
-      "metaDescription": "WebBrain is an AI form filler for Chrome, Edge, and Firefox: it reads labels, sets fields, handles dropdowns and checkboxes, pauses at captchas, and waits for your approval before submitting. Free, open source, works with your logins.",
-      "lede": "Forms are where browser automation usually dies — hidden required fields, cascading dropdowns, captchas, and one wrong click that wipes the page. WebBrain reads the real form (labels, types, validation state), fills it step by step, and stops for your OK before anything is submitted.",
+      "slug": "video-downloader",
+      "relatedGroup": "browser-tools",
+      "intent": "Video downloader",
+      "title": "Save a public video as an MP4",
+      "metaTitle": "Video Downloader for Chrome, Edge and Firefox | WebBrain",
+      "metaDescription": "Download a video from a supported public post as one MP4 with audio. Learn how to use WebBrain’s FreeSkillz.xyz integration and what it shares.",
+      "lede": "Open a public post and ask WebBrain to **download this video**. On supported sites, you’ll get one MP4 with the picture and sound together.",
       "media": {
-        "type": "video",
-        "src": "/assets/landing/ai-form-filler.mp4",
-        "poster": "/assets/landing/ai-form-filler-poster.jpg",
-        "caption": "Filling a sign-up form from saved profile information — and pausing to ask before clicking Sign up."
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Example of a sunset video saved as london-sunset.mp4 in Downloads."
+          }
+        ]
       },
       "steps": [
         {
-          "title": "Describe the data",
-          "body": "\"Use my profile details\", \"random harmless test data\", or spell out each field. WebBrain maps your words onto the actual form controls."
+          "title": "Open the post",
+          "body": "Open the individual post or video in its own tab. Choose a video you own or have permission to download."
         },
         {
-          "title": "It reads the form first",
-          "body": "Not the HTML source — the rendered form: labels, required marks, dropdown options, validation errors, even fields inside iframes and shadow DOM."
+          "title": "Ask WebBrain to save it",
+          "body": "In the side panel, select **Act** and type “Download this video.” Allow downloads when prompted."
         },
         {
-          "title": "You approve the submit",
-          "body": "Submitting is a consequential action: the run shows what was filled and waits for your OK. After it goes through, it verifies the confirmation page."
-        }
-      ],
-      "capabilities": [
-        {
-          "title": "Real form mechanics",
-          "body": "Text fields, selects, radio groups, checkboxes, date pickers, and autocomplete — set through the browser, not by faking keystrokes."
-        },
-        {
-          "title": "Captcha-aware",
-          "body": "Solves the supported challenges automatically and pauses to ask you for the rest instead of flailing."
-        },
-        {
-          "title": "Fills from memory",
-          "body": "Repeated personal fields — name, address, EIN — come from your WebBrain profile instead of retyping."
-        },
-        {
-          "title": "One-shot discipline",
-          "body": "Submits exactly once and checks the visible confirmation before calling the job done."
-        }
-      ],
-      "useCases": [
-        {
-          "title": "Back-office repetition",
-          "body": "The same entry every day: expense forms, ticket fields, CMS records, internal tools."
-        },
-        {
-          "title": "Signups and applications",
-          "body": "Long registration flows where every field is the same three answers rephrased."
-        },
-        {
-          "title": "Testing without scripts",
-          "body": "Fill a form with random harmless data to smoke-test a flow, no Selenium needed."
-        },
-        {
-          "title": "Accessibility help",
-          "body": "For people who find dense forms exhausting — describe the answers once."
+          "title": "Find the MP4",
+          "body": "Once FreeSkillz.xyz finishes preparing the file, open your browser’s Downloads list to play it or find it on disk."
         }
       ],
       "faq": [
         {
-          "q": "Will it submit a form without asking?",
-          "a": "No. Submitting is guarded: you see the filled form and approve the submission, or you can stop the run before it gets there."
+          "q": "Which sites work?",
+          "a": "WebBrain can try public video posts on sites including Instagram, TikTok, Reddit, X and Bluesky. Availability depends on the individual post and the format the site provides."
         },
         {
-          "q": "Does it work on Google Forms and Microsoft Forms?",
-          "a": "Yes — the demo above is a Google Form. Any standard web form works, including ones inside iframes."
+          "q": "Can I download a private video if I’m signed in?",
+          "a": "No. The download service can only access public links. It cannot use your signed-in session or download protected streams."
         },
         {
-          "q": "What about captchas?",
-          "a": "WebBrain recognizes and solves the supported ones and hands the rest back to you with the form already filled — see the [captcha docs](/docs/captcha/)."
+          "q": "What does FreeSkillz.xyz receive?",
+          "a": "WebBrain sends the video URL and download options to FreeSkillz.xyz, a service we run. It does not send your browser cookies or login details. After saving the file, WebBrain asks the service to delete the temporary job. [Read the privacy policy](/privacy)."
         },
         {
-          "q": "Can it use my saved details?",
-          "a": "Yes — the profile and memory features fill recurring personal fields so you are not retyping your address."
+          "q": "Why is the download tool missing?",
+          "a": "Check that FreeSkillz.xyz is enabled under Settings → Skills and that you’re using Act mode. The download tool is unavailable with Compact-tier providers."
+        }
+      ]
+    },
+    {
+      "slug": "full-page-screenshot",
+      "relatedGroup": "browser-tools",
+      "intent": "Full-page screenshot",
+      "title": "Capture a whole page in one PNG",
+      "metaTitle": "Full-Page Screenshot Extension for Chrome | WebBrain",
+      "metaDescription": "Save a whole web page as one PNG, including content below the fold and supported scrolling panels. Preview the screenshot before you save or share it.",
+      "lede": "Keep the entire article, receipt or chat in one image. WebBrain scrolls the page for you, including supported panels that scroll on their own.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Illustration of a long article captured from the heading to the last paragraph in a single PNG."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Load the page",
+          "body": "Open the page and expand any sections you want to keep. Wait for images and other content to load."
         },
         {
-          "q": "Does it work on forms that need a login?",
-          "a": "It runs inside your signed-in browser, so authenticated internal forms work with no extra configuration."
+          "title": "Capture the full length",
+          "body": "Type `/screenshot --full-page` in WebBrain. Leave the tab still while WebBrain scrolls and restores your position."
+        },
+        {
+          "title": "Check the preview",
+          "body": "Choose **Save as…** to keep the PNG. If you send a message with the image attached, check it for private details first."
         }
       ],
-      "tutorial": {
-        "title": "Captcha handling",
-        "href": "/docs/captcha/",
-        "body": "How WebBrain recognizes, solves, or hands off form challenges."
+      "faq": [
+        {
+          "q": "How do I capture just what’s on screen?",
+          "a": "Use /screenshot on its own to capture the visible part of the tab. Use /screenshot --full-page for content that extends below the window."
+        },
+        {
+          "q": "What happens on very long pages?",
+          "a": "WebBrain may shrink a very tall image to fit one PNG. A page that keeps loading new content can reach the capture limit. Check for a warning and inspect the bottom of the preview."
+        },
+        {
+          "q": "Can I use it on Firefox?",
+          "a": "Yes. For full-page capture, install the local companion and enable Firefox trusted automation under [Settings → Bridge](/docs/settings/#bridge). Visible-area screenshots work without the companion."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Chrome screen recorder",
+      "title": "Record a tab, a window or your whole screen",
+      "metaTitle": "Screen Recorder for Chrome With Audio | WebBrain",
+      "metaDescription": "Record a Chrome tab, window or screen to a WebM file with WebBrain. Learn how to capture audio, stop a recording and request an optional transcript.",
+      "lede": "Show a teammate how to reproduce a bug or walk them through a new feature. Start in Chrome and save the recording as a WebM file.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Example of a Chrome tab recording in progress with a timer and an audio waveform."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Choose what to share",
+          "body": "Type `/record` in WebBrain to record the current Chrome tab. Use `/record --full-screen` to pick a window or an entire screen."
+        },
+        {
+          "title": "Check your audio",
+          "body": "Tab audio and microphone input depend on your source and permissions. Make a short test clip first. Get permission from anyone you plan to record."
+        },
+        {
+          "title": "Stop and save",
+          "body": "Click **Stop** or press Escape twice. Wait for the WebM file to appear in Chrome’s Downloads list."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I record a single tab without showing other tabs?",
+          "a": "Yes. Start with /record in the tab you want to show. Use a window or screen capture only when you need to show more than one tab."
+        },
+        {
+          "q": "How long can I record?",
+          "a": "A recording stops automatically after two hours. Check that you have enough free space for the video before starting a long session."
+        },
+        {
+          "q": "Can I get a transcript?",
+          "a": "Start with /record --transcribe. After you stop, WebBrain sends the audio to your configured transcription provider and saves the transcript as a text file. This requires a compatible provider."
+        },
+        {
+          "q": "Does recording work in Firefox?",
+          "a": "Screen recording is currently available only in Chrome. For a still image, you can [take a screenshot](/full-page-screenshot/) in Firefox."
+        }
+      ],
+      "closing": {
+        "title": "Make your first recording in Chrome",
+        "body": "Install WebBrain, open the tab you want to share and type `/record` in the side panel."
       }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "AI form filler",
+      "title": "Fill out forms with your saved details",
+      "metaTitle": "AI Form Filler for Chrome — Free & Open Source | WebBrain",
+      "metaDescription": "Use WebBrain to fill form fields from a prompt or an optional saved profile in Chrome, Edge and Firefox. Learn how to review the answers and manage your data.",
+      "lede": "Give WebBrain the details for one form, or save the answers you use every week. Ask it to fill in the fields and leave the form open for review.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Example of a registration form filled with fictional contact details, ready to review."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Choose your details",
+          "body": "Type the answers directly in your request, or open **Settings → Memory → Profile auto-fill**. Save a short profile and enable it if you want to reuse it."
+        },
+        {
+          "title": "Ask it to fill the form",
+          "body": "Open the form, choose **Act** and try “Fill this form with my saved profile. Leave anything you’re unsure about blank. Ask before submitting.”"
+        },
+        {
+          "title": "Review each answer",
+          "body": "Check the fields, dropdowns and checkboxes. Correct any mistakes and read the terms before you submit."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need a saved profile?",
+          "a": "No. Profile auto-fill is off by default. You can include one-time answers directly in your request."
+        },
+        {
+          "q": "Who can see my saved information?",
+          "a": "WebBrain stores profile text unencrypted in your browser. While enabled, the profile is included in ordinary requests to your selected model provider, even when you’re not filling a form. Keep passwords and other secrets out of it."
+        },
+        {
+          "q": "How do I turn off profile auto-fill?",
+          "a": "Use /profile to toggle it, or open [Settings → Memory](/docs/settings/#memory). Turning it off keeps your saved text. Choose Clear to remove it."
+        },
+        {
+          "q": "Can WebBrain fill a form behind a login?",
+          "a": "Yes, if you’re already signed in and WebBrain can access the page. Some custom fields or verification steps may need your help."
+        }
+      ]
     },
     {
       "slug": "ai-web-scraping-extension",

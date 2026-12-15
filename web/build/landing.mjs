@@ -44,10 +44,13 @@ function renderMedia(media, recordings) {
       </figure>`;
   }
   if (media.type === 'gallery') {
-    const items = (media.items || []).map((item) => `<figure class="media-frame">
-          <img src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy">
-          ${item.caption ? `<figcaption class="media-caption">${inline(item.caption)}</figcaption>` : ''}
-        </figure>`).join('\n        ');
+    const items = (media.items || []).map((item, index) => {
+      const size = item.width && item.height ? ` width="${esc(item.width)}" height="${esc(item.height)}"` : '';
+      const caption = item.caption ? `<figcaption class="media-caption">${inline(item.caption)}</figcaption>` : '';
+      return `<figure class="media-frame">
+          <img src="${esc(item.src)}" alt="${esc(item.alt)}"${size} loading="${index ? 'lazy' : 'eager'}">${caption}
+        </figure>`;
+    }).join('\n        ');
     return `<div class="hero-media"><div class="media-gallery">
         ${items}
       </div></div>`;
@@ -56,7 +59,7 @@ function renderMedia(media, recordings) {
 }
 
 function renderHero(page, recordings) {
-  return `  <section class="landing-hero" aria-labelledby="landing-title">
+  return `  <section class="landing-hero" aria-labelledby="landing-title"${page.chromeOnly ? ' data-chrome-only' : ''}>
     <div>
       <p class="kicker">${esc(page.intent)}</p>
       <h1 id="landing-title">${esc(page.title)}</h1>
@@ -122,7 +125,8 @@ function renderFaq(page) {
 }
 
 function renderRelated(page, pages, relatedTitle) {
-  const others = pages.filter((other) => other.slug !== page.slug);
+  const others = pages.filter((other) => other.slug !== page.slug &&
+    (!page.relatedGroup || other.relatedGroup === page.relatedGroup));
   const cards = others.map((other) => `<a class="related-card" href="${landingPathFor(other.slug)}">
         <strong>${esc(other.title)}</strong>
         <span>${esc(other.intent)}</span>
@@ -157,7 +161,7 @@ function renderJsonLd(page, url) {
       '@type': 'SoftwareApplication',
       name: 'WebBrain',
       applicationCategory: 'BrowserApplication',
-      operatingSystem: 'Chrome, Edge, Firefox',
+      operatingSystem: page.chromeOnly ? 'Chrome' : 'Chrome, Edge, Firefox',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       description: page.metaDescription,
       url,
@@ -198,7 +202,7 @@ export function renderLandingPages(template, data, styles, { origin, useCasePage
       renderCards(page, 'useCases', 'What people use it for'),
       renderTutorial(page),
       renderFaq(page),
-      renderClosing(data.closing),
+      renderClosing({ ...data.closing, ...page.closing }),
       renderRelated(page, data.pages, data.relatedTitle),
     ].filter(Boolean).join('\n\n');
     const html = template
