@@ -62,7 +62,7 @@ test('each homepage shows four localized tools before the six expandable feature
     const [visible, more] = features.split('<details class="features-more">');
     const tools = visible.match(/<ul class="feature-tools">([\s\S]*?)<\/ul>/)?.[1] || '';
     const links = [...tools.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-    assert.deepEqual(links.map(([, path, body]) => [path, body.replace(/<[^>]+>/g, '').trim()]),
+    assert.deepEqual(links.map(([, path, body]) => [path, body.replace(/[<>]/g, '').trim()]),
       featureTools.map(([path, key]) => [path, dict[key]]), code);
     assert.match(more, /<summary>[\s\S]*?<\/summary>/, code);
     assert.equal(more.split('</details>')[0].match(/<h3>/g)?.length, 6, code);
