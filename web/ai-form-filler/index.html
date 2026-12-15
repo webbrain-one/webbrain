@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Form Filler for Chrome — Free &amp; Open Source | WebBrain</title>
-  <meta name="description" content="WebBrain is an AI form filler for Chrome, Edge, and Firefox: it reads labels, sets fields, handles dropdowns and checkboxes, pauses at captchas, and waits for your approval before submitting. Free, open source, works with your logins.">
+  <meta name="description" content="Use WebBrain to fill form fields from a prompt or an optional saved profile in Chrome, Edge and Firefox. Learn how to review the answers and manage your data.">
   <meta property="og:title" content="AI Form Filler for Chrome — Free &amp; Open Source | WebBrain">
-  <meta property="og:description" content="WebBrain is an AI form filler for Chrome, Edge, and Firefox: it reads labels, sets fields, handles dropdowns and checkboxes, pauses at captchas, and waits for your approval before submitting. Free, open source, works with your logins.">
+  <meta property="og:description" content="Use WebBrain to fill form fields from a prompt or an optional saved profile in Chrome, Edge and Firefox. Learn how to review the answers and manage your data.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-form-filler/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI Form Filler for Chrome — Free &amp; Open Source | WebBrain">
-  <meta name="twitter:description" content="WebBrain is an AI form filler for Chrome, Edge, and Firefox: it reads labels, sets fields, handles dropdowns and checkboxes, pauses at captchas, and waits for your approval before submitting. Free, open source, works with your logins.">
+  <meta name="twitter:description" content="Use WebBrain to fill form fields from a prompt or an optional saved profile in Chrome, Edge and Firefox. Learn how to review the answers and manage your data.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -36,7 +36,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain is an AI form filler for Chrome, Edge, and Firefox: it reads labels, sets fields, handles dropdowns and checkboxes, pauses at captchas, and waits for your approval before submitting. Free, open source, works with your logins.",
+      "description": "Use WebBrain to fill form fields from a prompt or an optional saved profile in Chrome, Edge and Firefox. Learn how to review the answers and manage your data.",
       "url": "https://webbrain.one/ai-form-filler/",
       "inLanguage": "en-US",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -50,42 +50,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Will it submit a form without asking?",
+          "name": "Do I need a saved profile?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Submitting is guarded: you see the filled form and approve the submission, or you can stop the run before it gets there."
+            "text": "No. Profile auto-fill is off by default. You can include one-time answers directly in your request."
           }
         },
         {
           "@type": "Question",
-          "name": "Does it work on Google Forms and Microsoft Forms?",
+          "name": "Who can see my saved information?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — the demo above is a Google Form. Any standard web form works, including ones inside iframes."
+            "text": "WebBrain stores profile text unencrypted in your browser. While enabled, the profile is included in ordinary requests to your selected model provider, even when you’re not filling a form. Keep passwords and other secrets out of it."
           }
         },
         {
           "@type": "Question",
-          "name": "What about captchas?",
+          "name": "How do I turn off profile auto-fill?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "WebBrain recognizes and solves the supported ones and hands the rest back to you with the form already filled — see the captcha docs."
+            "text": "Use /profile to toggle it, or open Settings → Memory. Turning it off keeps your saved text. Choose Clear to remove it."
           }
         },
         {
           "@type": "Question",
-          "name": "Can it use my saved details?",
+          "name": "Can WebBrain fill a form behind a login?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — the profile and memory features fill recurring personal fields so you are not retyping your address."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does it work on forms that need a login?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It runs inside your signed-in browser, so authenticated internal forms work with no extra configuration."
+            "text": "Yes, if you’re already signed in and WebBrain can access the page. Some custom fields or verification steps may need your help."
           }
         }
       ]
@@ -450,6 +442,31 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .media-gallery { display: grid; gap: 16px; }
 .media-gallery .media-frame img { aspect-ratio: auto; }
 
+.landing-hero + .feature-tools { margin-block: 0 40px; }
+.guide-spotlight {
+  position: relative; isolation: isolate; display: flex; align-items: center;
+  margin: 0 0 44px; min-height: 228px; padding: 34px 4%;
+  overflow: hidden; border-radius: 16px; background: #08090e; color: #fff;
+}
+.guide-spotlight img {
+  position: absolute; z-index: -1; height: 100%; width: 76%; right: 0;
+  object-fit: cover; object-position: 72% 43%;
+  mask-image: linear-gradient(to right, transparent, black 48%);
+}
+.spotlight-copy { display: grid; gap: 18px; width: 50%; text-shadow: 0 1px 14px #000; }
+.spotlight-copy strong { font-size: clamp(24px, 3vw, 38px); letter-spacing: -.03em; text-wrap: balance; line-height: 1.1; }
+.spotlight-copy > span { font-size: 15px; font-weight: 600; }
+.spotlight-copy > span span { margin-left: 6px; }
+.guide-spotlight:hover { text-decoration: none; }
+.guide-spotlight:hover .spotlight-copy > span { text-decoration: underline; text-underline-offset: 5px; }
+.more-guides { border-block: 1px solid var(--border); padding: 8px 0; }
+.more-guides summary { font-size: 18px; font-weight: 650; cursor: pointer; padding: 12px 0; }
+.more-guides .related-grid { margin-block: 12px; }
+@media (max-width: 640px) {
+  .guide-spotlight { padding: 36vw 22px 24px; }
+  .guide-spotlight img { width: 100%; height: 48vw; top: 0; object-position: 81% 40%; mask-image: linear-gradient(black 40%, transparent); }
+  .spotlight-copy { width: 100%; gap: 12px; }
+}
 .landing-section { padding: 44px 0; border-top: 1px solid var(--border); }
 .landing-section > h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.01em; margin-bottom: 8px; }
 .landing-section .section-lede { color: var(--text-dim); max-width: 64ch; margin-bottom: 28px; }
@@ -583,6 +600,35 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     .wb-footer-copy { margin: 0; }
     .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
     .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
     .wb-footer-social { display: flex; align-items: center; gap: 8px; }
     .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
     .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
@@ -647,9 +693,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 <main>
   <section class="landing-hero" aria-labelledby="landing-title">
     <div>
-      <p class="kicker">AI agent that fills out forms</p>
-      <h1 id="landing-title">An AI agent that fills out forms without breaking them</h1>
-      <p class="lede">Forms are where browser automation usually dies — hidden required fields, cascading dropdowns, captchas, and one wrong click that wipes the page. WebBrain reads the real form (labels, types, validation state), fills it step by step, and stops for your OK before anything is submitted.</p>
+      <p class="kicker">AI form filler</p>
+      <h1 id="landing-title">Fill out forms with your saved details</h1>
+      <p class="lede">Give WebBrain the details for one form, or save the answers you use every week. Ask it to fill in the fields and leave the form open for review.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Add to Chrome — free</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Star on GitHub</a>
@@ -681,10 +727,11 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       </a>
     </div>
     </div>
-    <figure class="hero-media">
-        <div class="media-frame"><video controls preload="none" playsinline poster="/assets/landing/ai-form-filler-poster.jpg" src="/assets/landing/ai-form-filler.mp4" aria-labelledby="video-caption"></video></div>
-        <figcaption id="video-caption" class="media-caption">Filling a sign-up form from saved profile information — and pausing to ask before clicking Sign up.</figcaption>
-      </figure>
+    <div class="hero-media"><div class="media-gallery">
+        <figure class="media-frame">
+          <img src="/assets/landing/ai-form-filler.webp" alt="Example of a registration form filled with fictional contact details, ready to review." width="1152" height="800" loading="eager">
+        </figure>
+      </div></div>
   </section>
 
 <section class="section voices-section" id="voices" lang="en" dir="ltr" aria-labelledby="voices-title">
@@ -732,63 +779,30 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">How it works</h2>
     <div class="steps">
-      <div class="step-card"><h3>Describe the data</h3><p>&quot;Use my profile details&quot;, &quot;random harmless test data&quot;, or spell out each field. WebBrain maps your words onto the actual form controls.</p></div>
-      <div class="step-card"><h3>It reads the form first</h3><p>Not the HTML source — the rendered form: labels, required marks, dropdown options, validation errors, even fields inside iframes and shadow DOM.</p></div>
-      <div class="step-card"><h3>You approve the submit</h3><p>Submitting is a consequential action: the run shows what was filled and waits for your OK. After it goes through, it verifies the confirmation page.</p></div>
+      <div class="step-card"><h3>Choose your details</h3><p>Type the answers directly in your request, or open <strong>Settings → Memory → Profile auto-fill</strong>. Save a short profile and enable it if you want to reuse it.</p></div>
+      <div class="step-card"><h3>Ask it to fill the form</h3><p>Open the form, choose <strong>Act</strong> and try “Fill this form with my saved profile. Leave anything you’re unsure about blank. Ask before submitting.”</p></div>
+      <div class="step-card"><h3>Review each answer</h3><p>Check the fields, dropdowns and checkboxes. Correct any mistakes and read the terms before you submit.</p></div>
     </div>
-  </section>
-
-  <section class="landing-section" aria-labelledby="capabilities-title">
-    <h2 id="capabilities-title">What it does</h2>
-    <div class="card-grid">
-      <div class="feature-card"><h3>Real form mechanics</h3><p>Text fields, selects, radio groups, checkboxes, date pickers, and autocomplete — set through the browser, not by faking keystrokes.</p></div>
-      <div class="feature-card"><h3>Captcha-aware</h3><p>Solves the supported challenges automatically and pauses to ask you for the rest instead of flailing.</p></div>
-      <div class="feature-card"><h3>Fills from memory</h3><p>Repeated personal fields — name, address, EIN — come from your WebBrain profile instead of retyping.</p></div>
-      <div class="feature-card"><h3>One-shot discipline</h3><p>Submits exactly once and checks the visible confirmation before calling the job done.</p></div>
-    </div>
-  </section>
-
-  <section class="landing-section" aria-labelledby="useCases-title">
-    <h2 id="useCases-title">What people use it for</h2>
-    <div class="card-grid">
-      <div class="feature-card"><h3>Back-office repetition</h3><p>The same entry every day: expense forms, ticket fields, CMS records, internal tools.</p></div>
-      <div class="feature-card"><h3>Signups and applications</h3><p>Long registration flows where every field is the same three answers rephrased.</p></div>
-      <div class="feature-card"><h3>Testing without scripts</h3><p>Fill a form with random harmless data to smoke-test a flow, no Selenium needed.</p></div>
-      <div class="feature-card"><h3>Accessibility help</h3><p>For people who find dense forms exhausting — describe the answers once.</p></div>
-    </div>
-  </section>
-
-  <section class="landing-section" aria-labelledby="tutorial-title">
-    <h2 id="tutorial-title">Go deeper</h2>
-    <a class="tutorial-card" href="/docs/captcha/">
-      <span class="tutorial-kicker">Tutorial &amp; integration</span>
-      <strong>Captcha handling</strong>
-      <p>How WebBrain recognizes, solves, or hands off form challenges.</p>
-    </a>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Questions, answered</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>Will it submit a form without asking?</summary>
-        <div class="faq-a">No. Submitting is guarded: you see the filled form and approve the submission, or you can stop the run before it gets there.</div>
+        <summary>Do I need a saved profile?</summary>
+        <div class="faq-a">No. Profile auto-fill is off by default. You can include one-time answers directly in your request.</div>
       </details>
       <details class="faq-item">
-        <summary>Does it work on Google Forms and Microsoft Forms?</summary>
-        <div class="faq-a">Yes — the demo above is a Google Form. Any standard web form works, including ones inside iframes.</div>
+        <summary>Who can see my saved information?</summary>
+        <div class="faq-a">WebBrain stores profile text unencrypted in your browser. While enabled, the profile is included in ordinary requests to your selected model provider, even when you’re not filling a form. Keep passwords and other secrets out of it.</div>
       </details>
       <details class="faq-item">
-        <summary>What about captchas?</summary>
-        <div class="faq-a">WebBrain recognizes and solves the supported ones and hands the rest back to you with the form already filled — see the <a href="/docs/captcha/">captcha docs</a>.</div>
+        <summary>How do I turn off profile auto-fill?</summary>
+        <div class="faq-a">Use /profile to toggle it, or open <a href="/docs/settings/#memory">Settings → Memory</a>. Turning it off keeps your saved text. Choose Clear to remove it.</div>
       </details>
       <details class="faq-item">
-        <summary>Can it use my saved details?</summary>
-        <div class="faq-a">Yes — the profile and memory features fill recurring personal fields so you are not retyping your address.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Does it work on forms that need a login?</summary>
-        <div class="faq-a">It runs inside your signed-in browser, so authenticated internal forms work with no extra configuration.</div>
+        <summary>Can WebBrain fill a form behind a login?</summary>
+        <div class="faq-a">Yes, if you’re already signed in and WebBrain can access the page. Some custom fields or verification steps may need your help.</div>
       </details>
     </div>
   </section>
@@ -805,97 +819,17 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="related-title">
     <h2 id="related-title">More ways to use WebBrain</h2>
     <div class="related-grid">
-      <a class="related-card" href="/ai-browser-agent/">
-        <strong>An AI browser agent that works where you already work</strong>
-        <span>AI browser agent</span>
+      <a class="related-card" href="/video-downloader/">
+        <strong>Save a public video as an MP4</strong>
+        <span>Video downloader</span>
       </a>
-      <a class="related-card" href="/automate-chrome-with-ai/">
-        <strong>Automate Chrome with AI — no code, no Selenium</strong>
-        <span>Browser automation</span>
+      <a class="related-card" href="/full-page-screenshot/">
+        <strong>Capture a whole page in one PNG</strong>
+        <span>Full-page screenshot</span>
       </a>
-      <a class="related-card" href="/local-ai-browser/">
-        <strong>Run an AI agent locally — pages never leave your machine</strong>
-        <span>Local AI browser</span>
-      </a>
-      <a class="related-card" href="/ollama-browser-agent/">
-        <strong>WebBrain + Ollama: a browser agent on your local models</strong>
-        <span>Ollama browser agent</span>
-      </a>
-      <a class="related-card" href="/ai-web-research/">
-        <strong>Research websites with AI — from the sources themselves</strong>
-        <span>AI web research</span>
-      </a>
-      <a class="related-card" href="/web-data-extraction/">
-        <strong>Extract data from any website — tables, lists, catalogs</strong>
-        <span>Web data extraction</span>
-      </a>
-      <a class="related-card" href="/ai-page-summarizer/">
-        <strong>Summarize any webpage — articles, reports, PDFs</strong>
-        <span>AI page summarizer</span>
-      </a>
-      <a class="related-card" href="/open-source-browser-automation/">
-        <strong>Open-source browser automation you can actually read</strong>
-        <span>Open-source browser automation</span>
-      </a>
-      <a class="related-card" href="/ai-web-scraping-extension/">
-        <strong>An AI web scraping extension that reads pages, not just HTML</strong>
-        <span>AI web scraping extension</span>
-      </a>
-      <a class="related-card" href="/browser-agent-existing-tabs/">
-        <strong>A browser agent that works with the tabs you already have open</strong>
-        <span>Browser agent for your existing tabs</span>
-      </a>
-      <a class="related-card" href="/no-code-browser-automation/">
-        <strong>Browser automation without writing a line of code</strong>
-        <span>Browser automation without coding</span>
-      </a>
-      <a class="related-card" href="/ai-for-developers/">
-        <strong>An AI browser agent for developers, docs, and dependencies</strong>
-        <span>AI for developers</span>
-      </a>
-      <a class="related-card" href="/ai-for-lawyers/">
-        <strong>An AI browser agent for case law, dockets, statutes and bills</strong>
-        <span>AI for lawyers</span>
-      </a>
-      <a class="related-card" href="/ai-for-students/">
-        <strong>A free AI study assistant: explain, flashcards, and self-quizzes</strong>
-        <span>AI for students</span>
-      </a>
-      <a class="related-card" href="/ai-research-assistant/">
-        <strong>An AI research assistant for papers, preprints and PDFs</strong>
-        <span>AI research assistant</span>
-      </a>
-      <a class="related-card" href="/ai-for-investors/">
-        <strong>An AI browser agent for SEC filings and market pages</strong>
-        <span>AI for investors</span>
-      </a>
-      <a class="related-card" href="/ai-for-doctors/">
-        <strong>An AI browser agent for drug labels, compounds and health pages</strong>
-        <span>AI for clinicians</span>
-      </a>
-      <a class="related-card" href="/ai-patent-search/">
-        <strong>An AI browser agent for reading and searching patents</strong>
-        <span>AI for patents</span>
-      </a>
-      <a class="related-card" href="/ai-job-search/">
-        <strong>An AI browser agent for job postings, listings and companies</strong>
-        <span>AI for job seekers</span>
-      </a>
-      <a class="related-card" href="/ai-real-estate/">
-        <strong>An AI browser agent for property listings and portals</strong>
-        <span>AI for real estate</span>
-      </a>
-      <a class="related-card" href="/ai-news-digest/">
-        <strong>An AI browser agent for reading news critically</strong>
-        <span>AI for reading news</span>
-      </a>
-      <a class="related-card" href="/ai-travel-planning/">
-        <strong>An AI browser agent for flights, hotels and itineraries</strong>
-        <span>AI for travel</span>
-      </a>
-      <a class="related-card" href="/ai-customer-support/">
-        <strong>An AI browser agent for the support ticket queue</strong>
-        <span>AI for support teams</span>
+      <a class="related-card" href="/screen-recorder/">
+        <strong>Record a tab, a window or your whole screen</strong>
+        <span>Chrome screen recorder</span>
       </a>
     </div>
   </section>
@@ -911,6 +845,21 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="wb-footer-row">
       <div class="wb-footer-links">
         <a href="/">Browser extension</a>
+      <details class="wb-footer-usecases">
+        <summary>Use cases<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+        </div>
+      </details>
         <a href="/websites/">For websites</a>
         <a href="/desktop/">Desktop</a>
         <a href="/research/">Research</a>
@@ -938,6 +887,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 <script>
   // Match the homepage's Firefox and Windows-only Edge install destinations.
   (function () {
+    if (document.querySelector('[data-chrome-only]')) return;
     const agent = navigator.userAgent;
     const platform = navigator.userAgentData?.platform || navigator.platform;
     let href, label;

@@ -28,6 +28,7 @@ before(async () => {
   // An accidental main() call fails there before importing the real builder.
   sandbox = await mkdtemp(path.join(os.tmpdir(), 'webbrain-build-import-'));
   await copyFile(new URL('./build.mjs', import.meta.url), path.join(sandbox, 'build.mjs'));
+  await copyFile(new URL('./feature-tools.mjs', import.meta.url), path.join(sandbox, 'feature-tools.mjs'));
   await copyFile(new URL('./plausible.mjs', import.meta.url), path.join(sandbox, 'plausible.mjs'));
   await copyFile(new URL('./site-footer.mjs', import.meta.url), path.join(sandbox, 'site-footer.mjs'));
   await copyFile(new URL('./social-proof.mjs', import.meta.url), path.join(sandbox, 'social-proof.mjs'));
@@ -43,7 +44,7 @@ before(async () => {
   assert.equal(result.stderr, '');
   isolatedExports = JSON.parse(result.stdout);
   assert.deepEqual(isolatedExports, exportNames);
-  assert.deepEqual((await readdir(sandbox)).sort(), ['build.mjs', 'landing.mjs', 'languages.json', 'plausible.mjs', 'research.mjs', 'site-footer.mjs', 'social-proof.mjs']);
+  assert.deepEqual((await readdir(sandbox)).sort(), ['build.mjs', 'feature-tools.mjs', 'landing.mjs', 'languages.json', 'plausible.mjs', 'research.mjs', 'site-footer.mjs', 'social-proof.mjs']);
   builder = await import('./build.mjs');
 });
 

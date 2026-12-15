@@ -4,6 +4,13 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- [Apocalypse Mode](https://webbrain.one/apocalypse-mode/) now has a dedicated page showing what to download before going offline and how to use the saved resources. Selected landing pages also link to relevant demos and everyday browser tools.
+- Explore four featured WebBrain demos in a homepage carousel. Swipe, use the arrow keys or select a cover to switch demos. Watch each recording on the homepage or open the step-by-step guide. The footer’s **Use cases** menu links to all the guides.
+- The homepage now groups three core features under a panoramic cave painting. Open the video downloader, full-page screenshot, screen recorder and form autofill guides directly, or expand the technical details.
+
 ## [51.1.0] - 2026-12-15
 
 ### Added

@@ -46485,6 +46485,7 @@ test('homepage leads with the browser extension and offers WebBrain for websites
     'id="voices"',
     '<section class="path path-websites"',
     '<section class="section" id="providers"',
+    '<section class="section use-cases-section" id="use-cases"',
     '<section class="section" id="features"',
     'id="faq"',
     'id="download"',
@@ -46497,7 +46498,7 @@ test('homepage leads with the browser extension and offers WebBrain for websites
   // Like webbrain.cloud: the pitch beside the extension, intros beside their
   // titles, and the FAQ and install cards beside their intros.
   assert.match(template, /<div class="hero-split">\s*<div class="hero-copy"[\s\S]*?id="hero-install-cta"[\s\S]*?<section class="path path-browser"/);
-  assert.equal((template.match(/<header class="section-intro">/g) || []).length, 6, 'web home: every section intro is split');
+  assert.equal((template.match(/<header class="section-intro">/g) || []).length, 7, 'web home: every section intro is split');
   assert.match(template, /class="section faq-inline-section section-aside" id="faq"/);
   assert.match(template, /class="section download-section section-aside" id="download"/);
   // The carousel names its scenes as tabs.

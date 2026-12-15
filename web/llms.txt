@@ -1,0 +1,30 @@
+# WebBrain
+
+> WebBrain is an open-source AI browser extension. Its local Model Context Protocol (MCP) server lets agents such as Codex and Claude Code work in the user's signed-in tabs without copying cookies.
+
+For example, an agent can ask WebBrain to read an open CI dashboard, then compare the failing jobs with a local code change.
+
+## Connect an MCP client
+
+Run the client and browser on the same computer with Node.js 20 or newer. The client launches `npx -y @webbrain/mcp-server` over stdio. The extension connects to `ws://127.0.0.1:17374/extension`. Keep the port local and the pairing key private.
+
+- [MCP setup guide](https://webbrain.one/docs/mcp/)
+- [Install WebBrain in Chrome or another Chromium browser](https://webbrain.one/#download)
+- [Configure a model provider in the extension](https://webbrain.one/docs/providers/)
+- [Register the server with Codex, Claude Code, Cursor, OpenCode, Hermes Agent, OpenClaw, or DeepSeek Harness](https://webbrain.one/docs/mcp/#register)
+- [Pair the extension in Settings → Bridge and verify with `webbrain_connection`](https://webbrain.one/docs/mcp/#browser)
+- [Troubleshoot connection and pairing errors](https://webbrain.one/docs/mcp/#troubleshooting)
+
+## Use the MCP tools
+
+Pass a complete task to `webbrain_run`. The default `ask` mode is read-only. Use `act` only when the user requests browser interaction. WebBrain checks permissions in the browser. For structured data, `webbrain_extract` always runs in read-only mode and takes a JSON Schema in `output_schema`.
+
+- [MCP tool reference and arguments](https://webbrain.one/docs/mcp/#tools)
+- [Structured extraction example](https://webbrain.one/docs/mcp/#structured)
+- [Track a run with `webbrain_status`, relay the user's answer with `webbrain_respond`, or stop with `webbrain_abort`](https://webbrain.one/docs/mcp/#lifecycle)
+- [Browser permissions and data privacy](https://webbrain.one/docs/safety/)
+
+## Optional
+
+- [MCP server README with configuration and examples](https://raw.githubusercontent.com/webbrain-one/webbrain/main/integrations/mcp-server/README.md)
+- [MCP server source code](https://github.com/webbrain-one/webbrain/tree/main/integrations/mcp-server)
