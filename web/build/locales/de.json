@@ -535,8 +535,16 @@
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
   "footer.link_use_cases": "Anwendungsfälle",
-  "home.usecases.label": "Anwendungsfälle",
-  "home.usecases.title": "Sieh, was du damit wirklich tun kannst",
-  "home.usecases.subtitle": "Echte, untertitelte Bildschirmaufnahmen — wähle eine und sieh WebBrain auf einer Live-Seite arbeiten, ohne Schnitte.",
-  "home.usecases.watch": "Ansehen"
+  "home.usecases.title": "WebBrain in Aktion",
+  "home.usecases.subtitle": "Funktionsvorschau mit englischen Untertiteln",
+  "home.usecases.watch": "Demo ansehen",
+  "home.usecases.steps": "Schritte anzeigen",
+  "home.usecases.news.title": "Die Quelle einer Meldung finden",
+  "home.usecases.news.desc": "Vergleichen Sie die Meldung zu Neptuns Ringen mit den Teleskopaufnahmen der NASA.",
+  "home.usecases.hotel.title": "Kann ich kostenlos stornieren?",
+  "home.usecases.hotel.desc": "Prüfen Sie vor der Buchung in London, wie die Stornoregeln von Zimmer und Reisedaten abhängen.",
+  "home.usecases.study.title": "Aus einem Artikel werden Lernkarten",
+  "home.usecases.study.desc": "Testen Sie Ihr Wissen zur Fotosynthese mit Fragen und Antworten aus Wikipedia.",
+  "home.usecases.patent.title": "Wie halten die Bausteine zusammen?",
+  "home.usecases.patent.desc": "Vergleichen Sie Anspruch 1 im Spielzeugpatent von 1961 mit der Zeichnung der Steckverbindung."
 }

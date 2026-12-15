@@ -534,9 +534,17 @@
   "websites.closing_btn": "获取你的脚本",
   "websites.closing_demo": "试用在线演示",
   "websites.closing_soon": "即将推出",
-  "footer.link_use_cases": "使用案例",
-  "home.usecases.label": "使用案例",
-  "home.usecases.title": "看看你实际上能用它做什么",
-  "home.usecases.subtitle": "真实、带字幕的屏幕录制——选择一个，观看 WebBrain 在实时页面上工作，未经剪辑。",
-  "home.usecases.watch": "观看"
+  "footer.link_use_cases": "使用场景",
+  "home.usecases.title": "看看 WebBrain 如何工作",
+  "home.usecases.subtitle": "功能预览，配有英文字幕",
+  "home.usecases.watch": "观看演示",
+  "home.usecases.steps": "查看步骤",
+  "home.usecases.news.title": "追溯新闻来源",
+  "home.usecases.news.desc": "从一篇关于海王星光环的报道追溯到 NASA 的原文，核实望远镜究竟拍到了什么。",
+  "home.usecases.hotel.title": "可以免费取消吗？",
+  "home.usecases.hotel.desc": "预订伦敦的酒店前，查清哪些取消条款会随房型和入住日期而变化。",
+  "home.usecases.study.title": "把文章变成记忆卡片",
+  "home.usecases.study.desc": "用维基百科文章生成的问答题，测测自己对光合作用了解多少。",
+  "home.usecases.patent.title": "这些积木是怎么扣在一起的？",
+  "home.usecases.patent.desc": "对照这份 1961 年玩具专利的第一项权利要求和附图，看看积木是如何咬合的。"
 }

@@ -535,8 +535,16 @@
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
   "footer.link_use_cases": "Use cases",
-  "home.usecases.label": "Use cases",
-  "home.usecases.title": "See what you can actually do with it",
-  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
-  "home.usecases.watch": "Watch"
+  "home.usecases.title": "WebBrain in action",
+  "home.usecases.subtitle": "Feature previews with English captions",
+  "home.usecases.watch": "Watch demo",
+  "home.usecases.steps": "View steps",
+  "home.usecases.news.title": "Trace a story to its source",
+  "home.usecases.news.desc": "Follow a report on Neptune’s rings back to NASA and check what the telescope actually saw.",
+  "home.usecases.hotel.title": "Can I cancel for free?",
+  "home.usecases.hotel.desc": "Check which cancellation rules depend on your room and dates before booking a London hotel.",
+  "home.usecases.study.title": "Turn an article into flashcards",
+  "home.usecases.study.desc": "Test yourself on photosynthesis with questions and answers drawn from Wikipedia.",
+  "home.usecases.patent.title": "How do these bricks fit together?",
+  "home.usecases.patent.desc": "Match the first claim in a 1961 toy patent to the drawing that explains how the bricks lock together."
 }

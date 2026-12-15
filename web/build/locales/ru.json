@@ -534,9 +534,17 @@
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
-  "footer.link_use_cases": "Сценарии",
-  "home.usecases.label": "Сценарии",
-  "home.usecases.title": "Посмотрите, что на самом деле можно с ним делать",
-  "home.usecases.subtitle": "Настоящие субтитрованные записи экрана — выберите одну и смотрите, как WebBrain работает на живой странице, без монтажа.",
-  "home.usecases.watch": "Смотреть"
+  "footer.link_use_cases": "Примеры использования",
+  "home.usecases.title": "WebBrain в действии",
+  "home.usecases.subtitle": "Обзор новых функций с английскими субтитрами",
+  "home.usecases.watch": "Смотреть демо",
+  "home.usecases.steps": "Показать шаги",
+  "home.usecases.news.title": "Найдите первоисточник новости",
+  "home.usecases.news.desc": "Сверьте новость с данными NASA и узнайте, что телескоп показал на снимках колец Нептуна.",
+  "home.usecases.hotel.title": "Можно ли отменить бронь бесплатно?",
+  "home.usecases.hotel.desc": "Перед бронированием отеля в Лондоне проверьте, как условия отмены зависят от номера и дат.",
+  "home.usecases.study.title": "Превратите статью в карточки",
+  "home.usecases.study.desc": "Проверьте свои знания о фотосинтезе с помощью вопросов и ответов по статье из Википедии.",
+  "home.usecases.patent.title": "Как скрепляются эти кубики?",
+  "home.usecases.patent.desc": "Сопоставьте первый пункт формулы изобретения в патенте 1961 года с чертежом крепления."
 }

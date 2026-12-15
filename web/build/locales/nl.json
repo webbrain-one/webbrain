@@ -534,9 +534,17 @@
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
-  "footer.link_use_cases": "Gebruiksscenario's",
-  "home.usecases.label": "Use cases",
-  "home.usecases.title": "See what you can actually do with it",
-  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
-  "home.usecases.watch": "Watch"
+  "footer.link_use_cases": "Praktijkvoorbeelden",
+  "home.usecases.title": "WebBrain in actie",
+  "home.usecases.subtitle": "Nieuwe functies in beeld met Engelse ondertiteling",
+  "home.usecases.watch": "Demo bekijken",
+  "home.usecases.steps": "Stappen bekijken",
+  "home.usecases.news.title": "Vind de bron van een nieuwsbericht",
+  "home.usecases.news.desc": "Check bij NASA of het bericht over de ringen van Neptunus klopt met de telescoopbeelden.",
+  "home.usecases.hotel.title": "Kan ik gratis annuleren?",
+  "home.usecases.hotel.desc": "Bekijk vóór je een hotel in Londen boekt welke annuleringsregels afhangen van je kamer en reisdata.",
+  "home.usecases.study.title": "Maak leerkaartjes van een artikel",
+  "home.usecases.study.desc": "Test je kennis van fotosynthese met vragen en antwoorden uit Wikipedia.",
+  "home.usecases.patent.title": "Hoe klikken deze blokjes vast?",
+  "home.usecases.patent.desc": "Vergelijk de eerste conclusie van het octrooi uit 1961 met de tekening van de klikverbinding."
 }

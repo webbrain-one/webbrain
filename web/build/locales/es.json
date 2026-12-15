@@ -535,8 +535,16 @@
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
   "footer.link_use_cases": "Casos de uso",
-  "home.usecases.label": "Casos de uso",
-  "home.usecases.title": "Mira lo que puedes hacer realmente con él",
-  "home.usecases.subtitle": "Grabaciones de pantalla reales y subtituladas — elige una y observa a WebBrain trabajar en una página en vivo, sin ediciones.",
-  "home.usecases.watch": "Ver"
+  "home.usecases.title": "WebBrain en acción",
+  "home.usecases.subtitle": "Avances de funciones con subtítulos en inglés",
+  "home.usecases.watch": "Ver demo",
+  "home.usecases.steps": "Ver pasos",
+  "home.usecases.news.title": "Rastrea el origen de una noticia",
+  "home.usecases.news.desc": "Ve al informe de la NASA y comprueba qué vio el telescopio en los anillos de Neptuno.",
+  "home.usecases.hotel.title": "¿Puedo cancelar gratis?",
+  "home.usecases.hotel.desc": "Antes de reservar en Londres, revisa qué reglas de cancelación varían según la habitación y las fechas.",
+  "home.usecases.study.title": "Convierte un artículo en fichas",
+  "home.usecases.study.desc": "Repasa la fotosíntesis con preguntas y respuestas basadas en Wikipedia.",
+  "home.usecases.patent.title": "¿Cómo encajan estos bloques?",
+  "home.usecases.patent.desc": "Compara la primera reivindicación de una patente de 1961 con el dibujo que muestra cómo encajan."
 }

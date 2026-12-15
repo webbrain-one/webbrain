@@ -534,9 +534,17 @@
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
-  "footer.link_use_cases": "Trường hợp sử dụng",
-  "home.usecases.label": "Use cases",
-  "home.usecases.title": "See what you can actually do with it",
-  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
-  "home.usecases.watch": "Watch"
+  "footer.link_use_cases": "Tình huống sử dụng",
+  "home.usecases.title": "Xem WebBrain hoạt động",
+  "home.usecases.subtitle": "Xem trước tính năng với phụ đề tiếng Anh",
+  "home.usecases.watch": "Xem demo",
+  "home.usecases.steps": "Xem các bước",
+  "home.usecases.news.title": "Truy tìm nguồn tin gốc",
+  "home.usecases.news.desc": "Từ bản tin về vành đai Sao Hải Vương, tìm bài gốc của NASA để xem kính thiên văn đã ghi lại điều gì.",
+  "home.usecases.hotel.title": "Tôi có thể hủy miễn phí không?",
+  "home.usecases.hotel.desc": "Trước khi đặt khách sạn ở London, xem điều kiện hủy nào tùy thuộc vào loại phòng và ngày ở.",
+  "home.usecases.study.title": "Biến bài viết thành thẻ ghi nhớ",
+  "home.usecases.study.desc": "Tự kiểm tra kiến thức về quang hợp bằng các câu hỏi và câu trả lời từ Wikipedia.",
+  "home.usecases.patent.title": "Các khối này khớp nhau thế nào?",
+  "home.usecases.patent.desc": "Đối chiếu điểm 1 trong yêu cầu bảo hộ sáng chế đồ chơi năm 1961 với hình vẽ cách các khối khớp nhau."
 }

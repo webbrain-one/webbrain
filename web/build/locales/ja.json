@@ -534,9 +534,17 @@
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
-  "footer.link_use_cases": "ユースケース",
-  "home.usecases.label": "ユースケース",
-  "home.usecases.title": "実際に何ができるのかを見てみましょう",
-  "home.usecases.subtitle": "実物の字幕付きスクリーン録画——一つ選んで、WebBrain がライブページで動くのを編集なしで観察できます。",
-  "home.usecases.watch": "見る"
+  "footer.link_use_cases": "活用例",
+  "home.usecases.title": "WebBrain の活用シーン",
+  "home.usecases.subtitle": "英語字幕付きの機能プレビュー",
+  "home.usecases.watch": "デモを見る",
+  "home.usecases.steps": "手順を見る",
+  "home.usecases.news.title": "ニュースの出典をたどる",
+  "home.usecases.news.desc": "海王星の環に関する記事から NASA の発表をたどり、望遠鏡が実際に何を捉えたのか確かめます。",
+  "home.usecases.hotel.title": "キャンセルは無料？",
+  "home.usecases.hotel.desc": "ロンドンのホテルを予約する前に、部屋や宿泊日によって変わるキャンセル条件を調べます。",
+  "home.usecases.study.title": "記事を暗記カードに変える",
+  "home.usecases.study.desc": "ウィキペディアの記事をもとにした一問一答で、光合成の理解度をチェック。",
+  "home.usecases.patent.title": "ブロックがかみ合う仕組みは？",
+  "home.usecases.patent.desc": "1961 年のおもちゃの特許で、請求項 1 とブロックのかみ合わせを示す図面を照らし合わせます。"
 }

@@ -535,8 +535,16 @@
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
   "footer.link_use_cases": "موارد استفاده",
-  "home.usecases.label": "Use cases",
-  "home.usecases.title": "See what you can actually do with it",
-  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
-  "home.usecases.watch": "Watch"
+  "home.usecases.title": "WebBrain در عمل",
+  "home.usecases.subtitle": "پیش‌نمایش قابلیت‌ها با زیرنویس انگلیسی",
+  "home.usecases.watch": "تماشای دمو",
+  "home.usecases.steps": "مشاهدهٔ مراحل",
+  "home.usecases.news.title": "منبع اصلی خبر را پیدا کنید",
+  "home.usecases.news.desc": "خبر حلقه‌های نپتون را با گزارش اصلی ناسا مقایسه کنید و ببینید تلسکوپ واقعاً چه دیده است.",
+  "home.usecases.hotel.title": "می‌توانم بدون هزینه لغو کنم؟",
+  "home.usecases.hotel.desc": "پیش از رزرو هتل در لندن، ببینید کدام شرایط لغو به نوع اتاق و تاریخ اقامت بستگی دارد.",
+  "home.usecases.study.title": "از مقاله فلش‌کارت بسازید",
+  "home.usecases.study.desc": "با پرسش و پاسخ‌های برگرفته از ویکی‌پدیا، دانسته‌هایتان دربارهٔ فتوسنتز را بسنجید.",
+  "home.usecases.patent.title": "این قطعه‌ها چطور در هم چفت می‌شوند؟",
+  "home.usecases.patent.desc": "اولین ادعای ثبت اختراع یک اسباب‌بازی در سال ۱۹۶۱ را با نقشهٔ نحوهٔ اتصال قطعات تطبیق دهید."
 }

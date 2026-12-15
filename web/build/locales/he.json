@@ -534,9 +534,17 @@
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
-  "footer.link_use_cases": "מקרי שימוש",
-  "home.usecases.label": "Use cases",
-  "home.usecases.title": "See what you can actually do with it",
-  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
-  "home.usecases.watch": "Watch"
+  "footer.link_use_cases": "דוגמאות לשימוש",
+  "home.usecases.title": "WebBrain בפעולה",
+  "home.usecases.subtitle": "הצצה לתכונות עם כתוביות באנגלית",
+  "home.usecases.watch": "לצפייה בהדגמה",
+  "home.usecases.steps": "להצגת השלבים",
+  "home.usecases.news.title": "מה המקור של הכתבה?",
+  "home.usecases.news.desc": "חוזרים מהכתבה על טבעות נפטון לפרסום המקורי של נאס״א ובודקים מה באמת קלט הטלסקופ.",
+  "home.usecases.hotel.title": "אפשר לבטל בחינם?",
+  "home.usecases.hotel.desc": "לפני שמזמינים מלון בלונדון, בודקים אילו תנאי ביטול תלויים בסוג החדר ובתאריכי השהייה.",
+  "home.usecases.study.title": "הופכים ערך לכרטיסיות לימוד",
+  "home.usecases.study.desc": "בודקים את הידע על פוטוסינתזה בעזרת שאלות ותשובות מתוך ויקיפדיה.",
+  "home.usecases.patent.title": "איך הקוביות מתחברות זו לזו?",
+  "home.usecases.patent.desc": "משווים את התביעה הראשונה בפטנט על צעצוע משנת 1961 לשרטוט שמראה איך הקוביות מתחברות."
 }

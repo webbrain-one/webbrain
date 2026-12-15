@@ -22,6 +22,30 @@ test('missing or empty use cases produce no output', () => {
   assert.deepEqual(pages([]), []);
 });
 
+test('every locale pairs featured covers with playable demos and keeps the full catalog in the footer', () => {
+  const catalog = JSON.parse(read('./use-cases.json'));
+  const home = read('./template.html').match(/<section [^>]*id="use-cases"[\s\S]*?<\/section>/)[0];
+  for (const language of JSON.parse(read('./languages.json'))) {
+    const dict = JSON.parse(read(`./locales/${language.code}.json`));
+    const { html, missing } = applyTemplate(home + '{{site_footer}}', dict, language);
+    assert.deepEqual([...missing], [], language.code);
+    const [carousel, footer] = html.split('</section>');
+    const slides = [...carousel.matchAll(/<article [^>]*id="([^"]+)"([^>]*)>([\s\S]*?)<\/article>/g)];
+    const picks = [...carousel.matchAll(/class="case-pick"[^>]*aria-controls="([^"]+)"[^>]*aria-current="(true|false)"/g)];
+    assert.equal(slides.length, 4);
+    assert.deepEqual(picks.map(p => p[1]), slides.map(s => s[1]));
+    for (const [index, [, id, attrs, body]] of slides.entries()) {
+      assert.equal(attrs.includes(' inert'), index !== 0, id);
+      assert.equal(picks[index][2], String(index === 0), id);
+      const slug = body.match(/href="\/use-cases\/([^/]+)\/"/)[1];
+      assert.ok(catalog.some(item => item.slug === slug), slug);
+      assert.ok(body.includes(`src="/assets/use-cases/${slug}.webp"`));
+      assert.ok(body.includes(`href="/assets/use-cases/${slug}.mp4"`));
+    }
+    for (const { slug } of catalog) assert.ok(footer.includes(`href="/use-cases/${slug}/"`));
+  }
+});
+
 test('use case page and sitemap share the same media, metadata and route', () => {
   const [result] = pages([entry]);
   const { html, missing } = applyTemplate(result.html, en, locale, 'landing');

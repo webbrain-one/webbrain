@@ -264,7 +264,7 @@
     /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
     .wb-footer-usecases { position: relative; }
     .wb-footer-usecases > summary {
-      list-style: none; cursor: pointer; color: var(--wb-footer-dim);
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
@@ -272,9 +272,9 @@
     .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
     .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
     .wb-footer-usecases-list {
-      position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 20;
-      display: flex; flex-direction: column; gap: 4px; min-width: 260px; max-width: 76vw;
-      padding: 10px 12px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
       background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
     }
     /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
@@ -282,10 +282,13 @@
     :root[data-theme="light"] .wb-footer-usecases-list {
       background: var(--wb-footer-bg, var(--bg-card, #ffffff));
     }
-    .wb-footer-usecases-list a { color: var(--wb-footer-dim); text-decoration: none; font-size: 13px; }
-    .wb-footer-usecases-list a:hover { color: var(--wb-footer-text); }
-    @media (max-width: 560px) {
-      .wb-footer-usecases-list { position: static; margin-top: 8px; width: 100%; min-width: 0; }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
     }
     .wb-footer-social { display: flex; align-items: center; gap: 8px; }
     .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
@@ -369,6 +372,21 @@
     <div class="wb-footer-row">
       <div class="wb-footer-links">
         <a href="/uk/">Розширення для браузера</a>
+      <details class="wb-footer-usecases">
+        <summary>Приклади використання<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+        </div>
+      </details>
         <a href="/websites/">Для сайтів</a>
         <a href="/desktop/uk/">Для комп’ютера</a>
         <a href="/research/">Дослідження</a>
@@ -381,21 +399,6 @@
         <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">Ліцензія GPL-3.0</a>
         <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Преса</a>
         <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Підписка Compass</a>
-      <details class="wb-footer-usecases">
-        <summary>Сценарії<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
-        <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/">Check hotel cancellation rules</a>
-        </div>
-      </details>
       </div>
       <div class="wb-footer-social">
         <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain у Mastodon" title="WebBrain у Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>

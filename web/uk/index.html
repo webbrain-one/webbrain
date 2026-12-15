@@ -2470,45 +2470,219 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 40px var(--shadow-card);
     }
-    /* Use cases: real, captioned screen recordings grouped by what you can do. */
-    .use-cases-section { scroll-margin-top: 80px; }
-    .use-cases-grid {
+    /* Use cases. Stack the slides in one grid cell so the tallest translation
+       sets the height once. The art extends under the filmstrip on wide screens. */
+    .use-cases-section { scroll-margin-top: 68px; }
+    .use-cases-section .section-intro {
+      grid-template-columns: 1fr auto auto;
+      gap: 12px 30px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+    .use-cases-section .section-subtitle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .use-cases-section svg { flex: none; }
+    .case-arrows:not([hidden]), .case-picks:not([hidden]) { display: flex; gap: 10px; }
+    .case-arrows button {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--tint-stronger);
+      border-radius: 50%;
+      cursor: pointer;
     }
-    .use-case-card {
-      display: flex; flex-direction: column; text-decoration: none; color: inherit;
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      overflow: hidden; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    .case-arrows button:hover { background: var(--tint-medium); }
+    .case-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      touch-action: pan-y pinch-zoom;
+      background: #030813;
+      color: #fff;
+      border-radius: 24px;
+      box-shadow: 0 14px 36px -18px var(--shadow-strong);
     }
-    .use-case-card:hover, .use-case-card:focus-visible {
-      transform: translateY(-4px); border-color: rgba(108,99,255,0.35);
-      box-shadow: 0 14px 40px var(--shadow-card);
+    .case-slides { display: grid; }
+    .case-slide {
+      --shade: #030813;
+      position: relative;
+      grid-area: 1 / 1;
+      min-height: clamp(420px, 38vw, 510px);
+      display: flex;
+      align-items: center;
+      background: var(--shade);
     }
-    .use-case-thumb { position: relative; aspect-ratio: 4 / 3; background: var(--surface); }
-    .use-case-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .use-case-play {
-      position: absolute; inset: 0; display: grid; place-items: center;
-      background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.35));
+    .case-slide[inert] { visibility: hidden; opacity: 0; }
+    .case-hotel { --shade: #110807; }
+    .case-study { --shade: #05130a; }
+    .case-patent { --shade: #020b1a; }
+    .case-cover {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      width: 71%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 64% center;
+      mask-image: linear-gradient(to right, transparent, #000 34%);
+      pointer-events: none;
     }
-    .use-case-play span {
-      width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
-      background: rgba(108,99,255,0.92); color: #fff; font-size: 15px; padding-inline-start: 3px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    .case-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--shade) 5%, transparent 66%),
+                  linear-gradient(to top, rgb(0 0 0 / 55%), transparent 30%);
     }
-    .use-case-duration {
-      position: absolute; bottom: 8px; inset-inline-end: 8px; font-size: 11px; font-weight: 700;
-      color: #fff; background: rgba(0,0,0,0.62); padding: 2px 7px; border-radius: 999px;
+    [dir="rtl"] .case-slide::after,
+    [dir="rtl"] :is(.case-cover, .case-arrows svg, .case-steps svg) { transform: scaleX(-1); }
+    .case-copy {
+      position: relative;
+      z-index: 1;
+      width: 49%;
+      padding: 48px 0;
+      padding-inline-start: clamp(34px, 5vw, 72px);
+      overflow-wrap: anywhere;
     }
-    .use-case-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; }
-    .use-case-category {
-      align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
-      text-transform: uppercase; color: var(--accent-text);
+    .case-source {
+      display: inline-block;
+      color: #fff;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
     }
-    .use-case-title { font-size: 16px; font-weight: 700; line-height: 1.3; margin: 0; }
-    .use-case-desc { margin: 0; color: var(--text-dim); font-size: 13.5px; line-height: 1.5; }
-    .use-case-cta { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--accent-text); }
+    .case-news .case-source, .case-study .case-source { font: bold 24px/1.2 Georgia, serif; }
+    .case-study .case-source { font-variant: small-caps; letter-spacing: 0.02em; font-weight: 500; }
+    .case-copy h3 {
+      max-width: 18ch;
+      font-size: clamp(36px, 4.25vw, 60px);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.032em;
+      text-wrap: balance;
+      margin: 22px 0 16px;
+    }
+    .case-copy h3:lang(ar), .case-copy h3:lang(fa), .case-copy h3:lang(hi),
+    .case-copy h3:lang(bn), .case-copy h3:lang(th) { line-height: 1.3; letter-spacing: normal; }
+    .case-copy p {
+      max-width: 44ch;
+      color: #e1e5ee;
+      font-size: clamp(16px, 1.35vw, 18px);
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+    .case-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 26px;
+      margin-top: 32px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .case-actions a { display: inline-flex; align-items: center; min-height: 48px; line-height: 1.3; }
+    .case-play {
+      padding: 12px 22px;
+      gap: 9px;
+      color: #0b1020;
+      background: #fff;
+      border-radius: 30px;
+    }
+    .case-play:hover { background: #e5eaff; text-decoration: none; }
+    .case-play span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #535966;
+      padding-inline-start: 11px;
+      margin-inline-start: 2px;
+      border-inline-start: 1px solid #c8cbd2;
+    }
+    .case-steps { color: #fff; gap: 4px; text-underline-offset: 4px; }
+    .case-picks {
+      position: absolute;
+      inset-inline-end: 32px;
+      bottom: 32px;
+      z-index: 1;
+    }
+    .case-pick {
+      width: clamp(64px, 6.8vw, 92px);
+      aspect-ratio: 1.55;
+      border: 0;
+      border-radius: 9px;
+      background: #000;
+      box-shadow: 0 0 0 1px rgb(255 255 255 / 32%), 0 4px 10px rgb(0 0 0 / 25%);
+      cursor: pointer;
+    }
+    .case-pick img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      opacity: 0.76;
+      pointer-events: none;
+    }
+    .case-pick[aria-current="true"] { outline: 2px solid #fff; outline-offset: 2px; }
+    .case-pick:hover img, .case-pick[aria-current="true"] img { opacity: 1; }
+    .case-stage :focus-visible { outline: 3px solid #c7bdff; outline-offset: 5px; }
+    .case-arrows button:focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Reveal immediately so a keyboard user can focus the incoming link. */
+      .case-slide { transition: opacity .38s ease; }
+      .case-slide[inert] { transition: opacity .38s ease, visibility 0s .38s; }
+      .case-pick { transition: transform .2s ease; }
+      @media (hover: hover) {
+        .case-pick:hover { transform: translateY(-3px); }
+      }
+    }
+    @media (max-width: 1050px) {
+      .use-cases-section .section-intro { grid-template-columns: 1fr auto; gap: 6px 12px; }
+      .use-cases-section .section-subtitle { grid-row: 2; }
+      .case-arrows { grid-column: 2; grid-row: 1 / 3; }
+      .case-copy { width: 53%; }
+      .case-actions { font-size: 14px; column-gap: 16px; }
+      .case-play { padding-inline: 16px; }
+      .case-picks { inset-inline-end: 22px; bottom: 22px; }
+    }
+    @media (max-width: 760px) {
+      .use-cases-section { padding: 48px 16px; }
+      .use-cases-section .section-intro { margin-bottom: 18px; }
+      .use-cases-section .section-title { font-size: clamp(22px, 6.5vw, 30px); }
+      .use-cases-section .section-subtitle { grid-column: 1 / -1; font-size: 13px; }
+      .case-arrows { grid-row: 1; }
+      .case-arrows:not([hidden]) { gap: 6px; }
+      .case-arrows button { width: 40px; height: 40px; }
+      .case-stage { border-radius: 18px; }
+      .case-slide {
+        --art-height: clamp(204px, 58vw, 310px);
+        padding-top: calc(var(--art-height) - 40px);
+        align-items: flex-start;
+      }
+      .case-cover {
+        width: 100%;
+        height: var(--art-height);
+        mask-image: linear-gradient(black 57%, transparent);
+      }
+      .case-slide::after { display: none; }
+      .case-copy { width: 100%; padding: 0 20px 102px; }
+      .case-source, .case-news .case-source, .case-study .case-source { font-size: 18px; }
+      .case-copy h3 { font-size: clamp(29px, 7vw, 40px); margin: 12px 0; line-height: 1.12; }
+      .case-copy p { font-size: 15px; }
+      .case-actions { margin-top: 20px; gap: 4px 14px; }
+      .case-actions a { min-height: 44px; }
+      .case-play { padding: 11px 14px; gap: 6px; }
+      .case-play span { padding-inline-start: 8px; }
+      .case-picks { inset-inline: 20px; }
+      .case-pick { flex: 1 1 0; min-width: 0; max-width: 96px; height: clamp(44px, 12vw, 54px); }
+    }
     /* Cave-wall plates: pigments on limestone in light theme, torchlit dark
        stone with chalk/bone & glowing ochre pigments in dark theme. */
     :root {
@@ -4420,6 +4594,8 @@
     .video-dialog-close:hover { background: var(--tint-soft); }
     .video-dialog-close svg { width: 16px; height: 16px; }
     .video-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 110px); background: #000; }
+    .video-dialog.case-video { width: min(900px, calc(100vw - 24px), (100dvh - 110px) * 4 / 3); }
+    .video-dialog.case-video video { aspect-ratio: 4 / 3; }
 
     @keyframes home-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     .hero-copy { animation: home-rise 0.5s ease-out both; }
@@ -4695,7 +4871,7 @@
     /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
     .wb-footer-usecases { position: relative; }
     .wb-footer-usecases > summary {
-      list-style: none; cursor: pointer; color: var(--wb-footer-dim);
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
@@ -4703,9 +4879,9 @@
     .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
     .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
     .wb-footer-usecases-list {
-      position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 20;
-      display: flex; flex-direction: column; gap: 4px; min-width: 260px; max-width: 76vw;
-      padding: 10px 12px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
       background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
     }
     /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
@@ -4713,10 +4889,13 @@
     :root[data-theme="light"] .wb-footer-usecases-list {
       background: var(--wb-footer-bg, var(--bg-card, #ffffff));
     }
-    .wb-footer-usecases-list a { color: var(--wb-footer-dim); text-decoration: none; font-size: 13px; }
-    .wb-footer-usecases-list a:hover { color: var(--wb-footer-text); }
-    @media (max-width: 560px) {
-      .wb-footer-usecases-list { position: static; margin-top: 8px; width: 100%; min-width: 0; }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
     }
     .wb-footer-social { display: flex; align-items: center; gap: 8px; }
     .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
@@ -5639,146 +5818,111 @@
   </div>
 </section>
 
-<!-- 4b. USE CASES (real demos, before the feature grid) -->
+<!-- 4b. USE CASES -->
 <section class="section use-cases-section" id="use-cases" aria-labelledby="use-cases-title">
   <header class="section-intro">
-    <div class="section-intro-head">
-      <div class="section-label">Use cases</div>
-      <h2 class="section-title" id="use-cases-title">See what you can actually do with it</h2>
+    <h2 class="section-title" id="use-cases-title">WebBrain у дії</h2>
+    <p class="section-subtitle">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5.5 12h3m3 0h7m-13 3h7m3 0h3"/></svg>
+      Огляд нових функцій з англійськими субтитрами
+    </p>
+    <div class="case-arrows" hidden>
+      <button type="button" aria-label="Попередній демо-сценарій">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <button type="button" aria-label="Наступний демо-сценарій">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
     </div>
-    <p class="section-subtitle">Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.</p>
   </header>
-  <div class="use-cases-grid">
-    <a class="use-case-card" href="/use-cases/summarize-python-packages/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/summarize-python-packages.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">Programming</span>
-        <h3 class="use-case-title">Summarize a Python package on PyPI</h3>
-        <p class="use-case-desc">Which GitHub commit produced Requests 2.34.2? See how to trace a Python package to its source from the PyPI page before installing it.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a>
-    <a class="use-case-card" href="/use-cases/make-flashcards-from-wikipedia/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/make-flashcards-from-wikipedia.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">Studying</span>
-        <h3 class="use-case-title">Make flashcards from a Wikipedia article</h3>
-        <p class="use-case-desc">Could you explain photosynthesis from memory? Turn a Wikipedia article into practice questions, then check your answers alongside the source.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a>
-    <a class="use-case-card" href="/use-cases/summarize-court-opinions/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/summarize-court-opinions.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">Legal research</span>
-        <h3 class="use-case-title">Summarize a court opinion on Justia</h3>
-        <p class="use-case-desc">What did the court decide, and why? Use Brown v. Board of Education to separate the holding from the reasoning while you read the opinion.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a>
-    <a class="use-case-card" href="/use-cases/read-sec-filings/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/read-sec-filings.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">Financial research</span>
-        <h3 class="use-case-title">Check net sales in a 10-K filing on SEC EDGAR</h3>
-        <p class="use-case-desc">What were Apple’s net sales in fiscal 2024? Summarize its Form 10-K with WebBrain, then check the reporting period, units and total on SEC EDGAR.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a>
-    <a class="use-case-card" href="/use-cases/summarize-pubchem-compounds/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/summarize-pubchem-compounds.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">Chemistry</span>
-        <h3 class="use-case-title">Summarize a PubChem compound</h3>
-        <p class="use-case-desc">Which record did that formula come from? See how WebBrain brings caffeine’s PubChem ID, molecular formula and weight together in the side panel.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a>
-    <a class="use-case-card" href="/use-cases/read-patent-claims/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/read-patent-claims.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">Patent research</span>
-        <h3 class="use-case-title">Read patent claims in plain English</h3>
-        <p class="use-case-desc">How do two toy bricks hold together? Follow WebBrain’s explanation of a 1961 patent back to the numbered claim and the drawing.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a>
-    <a class="use-case-card" href="/use-cases/extract-job-requirements/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/extract-job-requirements.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">Job search</span>
-        <h3 class="use-case-title">Extract salary and job requirements</h3>
-        <p class="use-case-desc">Two cities, one salary range. See how to check which location the posted pay covers and pull the role’s requirements and benefits into one view.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a>
-    <a class="use-case-card" href="/use-cases/summarize-property-listings/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/summarize-property-listings.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">Real estate</span>
-        <h3 class="use-case-title">Summarize a property listing</h3>
-        <p class="use-case-desc">The asking price is easy to spot. What about recurring fees? Use WebBrain to find the charges listed alongside a home’s price, floor area and features.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a>
-    <a class="use-case-card" href="/use-cases/trace-news-sources/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/trace-news-sources.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">News research</span>
-        <h3 class="use-case-title">Trace a news story to its source</h3>
-        <p class="use-case-desc">How many years make up “decades”? Follow a claim about Neptune’s rings from The Guardian to the original Webb telescope announcement and compare the wording.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a>
-    <a class="use-case-card" href="/use-cases/check-hotel-cancellation-rules/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/check-hotel-cancellation-rules.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">30s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">Travel</span>
-        <h3 class="use-case-title">Check hotel cancellation rules</h3>
-        <p class="use-case-desc">Can I cancel this room for free? Use WebBrain to read a hotel’s house rules on Booking.com and see which details depend on the room and dates you choose.</p>
-        <span class="use-case-cta">Watch &#8594;</span>
-      </div>
-    </a></div>
+  <div class="case-stage"><div class="case-slides" aria-live="polite">
+      <article class="case-slide case-news" id="case-news" aria-labelledby="case-news-title">
+        <img class="case-cover" loading="lazy" src="/assets/use-cases/trace-news-sources.webp" alt="">
+        <div class="case-copy">
+          <span class="case-source" lang="en" dir="ltr">The Guardian</span>
+          <h3 id="case-news-title">Знайдіть першоджерело новини</h3>
+          <p>Звірте новину з даними NASA й дізнайтеся, що телескоп зафіксував на знімках кілець Нептуна.</p>
+          <div class="case-actions">
+            <a class="case-play" href="/assets/use-cases/trace-news-sources.mp4" aria-haspopup="dialog" aria-controls="home-video-dialog">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 4 16.5z"/></svg>
+              Дивитися демо <span>0:30</span>
+            </a>
+            <a class="case-steps" href="/use-cases/trace-news-sources/" hreflang="en">
+              Переглянути кроки
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="case-slide case-hotel" id="case-hotel" aria-labelledby="case-hotel-title" inert>
+        <img class="case-cover" loading="lazy" src="/assets/use-cases/check-hotel-cancellation-rules.webp" alt="">
+        <div class="case-copy">
+          <span class="case-source" lang="en" dir="ltr">Booking.com</span>
+          <h3 id="case-hotel-title">Чи можна скасувати бронювання безплатно?</h3>
+          <p>Перш ніж бронювати готель у Лондоні, перевірте, як умови скасування залежать від номера й дат.</p>
+          <div class="case-actions">
+            <a class="case-play" href="/assets/use-cases/check-hotel-cancellation-rules.mp4" aria-haspopup="dialog" aria-controls="home-video-dialog">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 4 16.5z"/></svg>
+              Дивитися демо <span>0:30</span>
+            </a>
+            <a class="case-steps" href="/use-cases/check-hotel-cancellation-rules/" hreflang="en">
+              Переглянути кроки
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="case-slide case-study" id="case-study" aria-labelledby="case-study-title" inert>
+        <img class="case-cover" loading="lazy" src="/assets/use-cases/make-flashcards-from-wikipedia.webp" alt="">
+        <div class="case-copy">
+          <span class="case-source" lang="en" dir="ltr">Wikipedia</span>
+          <h3 id="case-study-title">Перетворіть статтю на картки</h3>
+          <p>Перевірте свої знання про фотосинтез за допомогою запитань і відповідей зі статті у Вікіпедії.</p>
+          <div class="case-actions">
+            <a class="case-play" href="/assets/use-cases/make-flashcards-from-wikipedia.mp4" aria-haspopup="dialog" aria-controls="home-video-dialog">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 4 16.5z"/></svg>
+              Дивитися демо <span>0:30</span>
+            </a>
+            <a class="case-steps" href="/use-cases/make-flashcards-from-wikipedia/" hreflang="en">
+              Переглянути кроки
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="case-slide case-patent" id="case-patent" aria-labelledby="case-patent-title" inert>
+        <img class="case-cover" loading="lazy" src="/assets/use-cases/read-patent-claims.webp" alt="">
+        <div class="case-copy">
+          <span class="case-source" lang="en" dir="ltr">Google Patents</span>
+          <h3 id="case-patent-title">Як з’єднуються ці кубики?</h3>
+          <p>Зіставте перший пункт формули винаходу в патенті 1961 року з кресленням кріплення.</p>
+          <div class="case-actions">
+            <a class="case-play" href="/assets/use-cases/read-patent-claims.mp4" aria-haspopup="dialog" aria-controls="home-video-dialog">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 4 16.5z"/></svg>
+              Дивитися демо <span>0:30</span>
+            </a>
+            <a class="case-steps" href="/use-cases/read-patent-claims/" hreflang="en">
+              Переглянути кроки
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="case-picks" role="group" aria-label="Перемкнути демо-сценарій" hidden>
+      <button class="case-pick" type="button" aria-controls="case-news" aria-label="Знайдіть першоджерело новини" aria-current="true">
+        <img loading="lazy" src="/assets/use-cases/trace-news-sources.webp" alt="">
+      </button>
+      <button class="case-pick" type="button" aria-controls="case-hotel" aria-label="Чи можна скасувати бронювання безплатно?" aria-current="false">
+        <img loading="lazy" src="/assets/use-cases/check-hotel-cancellation-rules.webp" alt="">
+      </button>
+      <button class="case-pick" type="button" aria-controls="case-study" aria-label="Перетворіть статтю на картки" aria-current="false">
+        <img loading="lazy" src="/assets/use-cases/make-flashcards-from-wikipedia.webp" alt="">
+      </button>
+      <button class="case-pick" type="button" aria-controls="case-patent" aria-label="Як з’єднуються ці кубики?" aria-current="false">
+        <img loading="lazy" src="/assets/use-cases/read-patent-claims.webp" alt="">
+      </button>
+    </div></div>
 </section>
 
 <!-- 5. FEATURES (Core cards first, trimmed) -->
@@ -6298,6 +6442,21 @@
     <div class="wb-footer-row">
       <div class="wb-footer-links">
         <a href="/uk/">Розширення для браузера</a>
+      <details class="wb-footer-usecases">
+        <summary>Приклади використання<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/" lang="en" dir="ltr">Summarize a Python package on PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/" lang="en" dir="ltr">Make flashcards from a Wikipedia article</a>
+          <a href="/use-cases/summarize-court-opinions/" lang="en" dir="ltr">Summarize a court opinion on Justia</a>
+          <a href="/use-cases/read-sec-filings/" lang="en" dir="ltr">Check net sales in a 10-K filing on SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/" lang="en" dir="ltr">Summarize a PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/" lang="en" dir="ltr">Read patent claims in plain English</a>
+          <a href="/use-cases/extract-job-requirements/" lang="en" dir="ltr">Extract salary and job requirements</a>
+          <a href="/use-cases/summarize-property-listings/" lang="en" dir="ltr">Summarize a property listing</a>
+          <a href="/use-cases/trace-news-sources/" lang="en" dir="ltr">Trace a news story to its source</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/" lang="en" dir="ltr">Check hotel cancellation rules</a>
+        </div>
+      </details>
         <a href="/websites/">Для сайтів</a>
         <a href="/desktop/uk/">Для комп’ютера</a>
         <a href="/research/">Дослідження</a>
@@ -6310,21 +6469,6 @@
         <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">Ліцензія GPL-3.0</a>
         <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Преса</a>
         <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Підписка Compass</a>
-      <details class="wb-footer-usecases">
-        <summary>Сценарії<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
-        <div class="wb-footer-usecases-list">
-          <a href="/use-cases/summarize-python-packages/">Summarize a Python package on PyPI</a>
-          <a href="/use-cases/make-flashcards-from-wikipedia/">Make flashcards from a Wikipedia article</a>
-          <a href="/use-cases/summarize-court-opinions/">Summarize a court opinion on Justia</a>
-          <a href="/use-cases/read-sec-filings/">Check net sales in a 10-K filing on SEC EDGAR</a>
-          <a href="/use-cases/summarize-pubchem-compounds/">Summarize a PubChem compound</a>
-          <a href="/use-cases/read-patent-claims/">Read patent claims in plain English</a>
-          <a href="/use-cases/extract-job-requirements/">Extract salary and job requirements</a>
-          <a href="/use-cases/summarize-property-listings/">Summarize a property listing</a>
-          <a href="/use-cases/trace-news-sources/">Trace a news story to its source</a>
-          <a href="/use-cases/check-hotel-cancellation-rules/">Check hotel cancellation rules</a>
-        </div>
-      </details>
       </div>
       <div class="wb-footer-social">
         <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain у Mastodon" title="WebBrain у Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
@@ -6503,8 +6647,60 @@
   })();
 </script>
 
-<!-- "Watch it in action": play the product video in a dialog. Without
-     JavaScript the link opens the video file. -->
+<script>
+  (function () {
+    const section = document.getElementById('use-cases');
+    const stage = section.querySelector('.case-stage');
+    const slides = stage.querySelectorAll('.case-slide');
+    const picks = stage.querySelectorAll('.case-pick');
+    const arrows = section.querySelector('.case-arrows');
+    const direction = document.documentElement.dir === 'rtl' ? -1 : 1;
+    let current = 0;
+
+    function show(index) {
+      const next = (index + slides.length) % slides.length;
+      if (next === current) return;
+      const focused = document.activeElement;
+      const linkIndex = [...slides[current].querySelectorAll('a')].indexOf(focused);
+      slides[current].inert = true;
+      picks[current].setAttribute('aria-current', 'false');
+      current = next;
+      slides[current].inert = false;
+      picks[current].setAttribute('aria-current', 'true');
+      // Keep focus on the same action when its old slide becomes inert.
+      if (linkIndex !== -1) slides[current].querySelectorAll('a')[linkIndex].focus({ preventScroll: true });
+      if (focused.matches('.case-pick')) picks[current].focus({ preventScroll: true });
+    }
+
+    arrows.hidden = false;
+    stage.querySelector('.case-picks').hidden = false;
+    const [prev, next] = arrows.querySelectorAll('button');
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    picks.forEach((pick, index) => pick.addEventListener('click', () => show(index)));
+    section.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(current + direction * (event.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    let start;
+    stage.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.5)) show(current - direction * Math.sign(dx));
+    }, { passive: true });
+  })();
+</script>
+
+<!-- Product video and use cases share one dialog. Without JavaScript the
+     links open the video files directly. -->
 <script>
   (function () {
     var trigger = document.getElementById('home-video-open');
@@ -6514,22 +6710,33 @@
     if (!trigger || !dialog || !closeButton || !video || typeof dialog.showModal !== 'function') return;
     var portrait = window.matchMedia('(max-width: 768px)');
     var previousOverflow = '';
+    var title = document.getElementById('home-video-title');
+    var productTitle = title.textContent;
+    var opener;
 
-    function chooseSource() {
-      var src = portrait.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
-      var poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
-      if (poster && video.getAttribute('poster') !== poster) video.setAttribute('poster', poster);
-      if (video.getAttribute('src') !== src) video.setAttribute('src', src);
-    }
-
-    trigger.addEventListener('click', function (event) {
+    function openVideo(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      chooseSource();
+      opener = event.currentTarget;
+      var slide = opener.closest('.case-slide');
+      dialog.classList.toggle('case-video', !!slide);
+      title.textContent = slide ? slide.querySelector('h3').textContent : productTitle;
+      if (slide) {
+        video.removeAttribute('poster');
+        video.src = opener.href;
+      } else {
+        video.poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
+        video.src = portrait.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+      }
       previousOverflow = document.documentElement.style.overflow;
       document.documentElement.style.overflow = 'hidden';
       dialog.showModal();
       var playback = video.play();
       if (playback && typeof playback.catch === 'function') playback.catch(function () {});
+    }
+    trigger.addEventListener('click', openVideo);
+    document.querySelectorAll('.case-play').forEach(function (link) {
+      link.addEventListener('click', openVideo);
     });
     closeButton.addEventListener('click', function () { dialog.close(); });
     dialog.addEventListener('click', function (event) {
@@ -6537,8 +6744,10 @@
     });
     dialog.addEventListener('close', function () {
       video.pause();
+      video.removeAttribute('src');
+      video.load();
       document.documentElement.style.overflow = previousOverflow;
-      trigger.focus();
+      opener.focus({ preventScroll: true });
     });
   })();
 </script>

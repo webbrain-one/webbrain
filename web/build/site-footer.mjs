@@ -15,17 +15,12 @@
  * give it a solid background with --wb-footer-bg.
  */
 
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
 
-// The published use-case pages, read from the shared build data so every page's
-// footer can offer the same "Use cases" drop-up. Titles stay English (the
-// use-case pages are English-only), which keeps every footer byte-identical per
-// locale.
-const USE_CASES = JSON.parse(
-  readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'use-cases.json'), 'utf8'),
-);
+// Share one catalog with the homepage and guide builders. The standalone
+// template tests import the builder without any content or assets.
+const catalog = new URL('./use-cases.json', import.meta.url);
+export const USE_CASES = existsSync(catalog) ? JSON.parse(readFileSync(catalog, 'utf8')) : [];
 
 // Whether the site shows WebBrain for websites: the homepage's "On your
 // website" block, the For websites links, and the /websites/ actions that lead
@@ -82,7 +77,7 @@ export const SITE_FOOTER_STYLES = `  <!-- Site footer styles: start -->
     /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
     .wb-footer-usecases { position: relative; }
     .wb-footer-usecases > summary {
-      list-style: none; cursor: pointer; color: var(--wb-footer-dim);
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
@@ -90,9 +85,9 @@ export const SITE_FOOTER_STYLES = `  <!-- Site footer styles: start -->
     .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
     .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
     .wb-footer-usecases-list {
-      position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 20;
-      display: flex; flex-direction: column; gap: 4px; min-width: 260px; max-width: 76vw;
-      padding: 10px 12px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
       background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
     }
     /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
@@ -100,10 +95,13 @@ export const SITE_FOOTER_STYLES = `  <!-- Site footer styles: start -->
     :root[data-theme="light"] .wb-footer-usecases-list {
       background: var(--wb-footer-bg, var(--bg-card, #ffffff));
     }
-    .wb-footer-usecases-list a { color: var(--wb-footer-dim); text-decoration: none; font-size: 13px; }
-    .wb-footer-usecases-list a:hover { color: var(--wb-footer-text); }
-    @media (max-width: 560px) {
-      .wb-footer-usecases-list { position: static; margin-top: 8px; width: 100%; min-width: 0; }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
     }
     .wb-footer-social { display: flex; align-items: center; gap: 8px; }
     .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
@@ -169,7 +167,7 @@ ${languages.map((l) => `      <a href="${esc(l.href)}" hreflang="${esc(l.code)}"
       <details class="wb-footer-usecases">
         <summary>${t('footer.link_use_cases')}<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-${USE_CASES.map((u) => `          <a href="/use-cases/${esc(u.slug)}/">${esc(u.title)}</a>`).join('\n')}
+${USE_CASES.map((u) => `          <a href="/use-cases/${esc(u.slug)}/" lang="en" dir="ltr">${esc(u.title)}</a>`).join('\n')}
         </div>
       </details>`
     : '';
@@ -182,7 +180,7 @@ ${USE_CASES.map((u) => `          <a href="/use-cases/${esc(u.slug)}/">${esc(u.t
     </div>
     <div class="wb-footer-row">
       <div class="wb-footer-links">
-        <a href="${esc(browserPath)}">${t('nav.browser_extension')}</a>
+        <a href="${esc(browserPath)}">${t('nav.browser_extension')}</a>${useCasesDropup}
 ${websitesPath ? `        <a href="${esc(websitesPath)}">${t('nav.for_websites')}</a>
 ` : ''}        <a href="${esc(desktopPath || companionPath)}">${desktopLabel}</a>
         <a href="${esc(researchPath)}">${t('nav.research')}</a>
@@ -194,7 +192,7 @@ ${websitesPath ? `        <a href="${esc(websitesPath)}">${t('nav.for_websites')
         <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">${t('footer.link_report_bug')}</a>
         <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">${t('footer.link_license')}</a>
         <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">${t('footer.link_press_releases')}</a>
-        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">${t('footer.link_compass_subscription')}</a>${useCasesDropup}
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">${t('footer.link_compass_subscription')}</a>
       </div>
       <div class="wb-footer-social">
         ${socialLink(MASTODON_PROFILE_URL, t('social.mastodon_label'), ICONS.mastodon)}

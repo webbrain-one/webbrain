@@ -535,8 +535,16 @@
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
   "footer.link_use_cases": "Contoh penggunaan",
-  "home.usecases.label": "Use cases",
-  "home.usecases.title": "See what you can actually do with it",
-  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
-  "home.usecases.watch": "Watch"
+  "home.usecases.title": "Lihat cara kerja WebBrain",
+  "home.usecases.subtitle": "Pratinjau fitur dengan subtitel bahasa Inggris",
+  "home.usecases.watch": "Tonton demo",
+  "home.usecases.steps": "Lihat langkah",
+  "home.usecases.news.title": "Telusuri sumber berita",
+  "home.usecases.news.desc": "Telusuri berita cincin Neptunus hingga ke laporan NASA dan cek apa yang terekam oleh teleskop.",
+  "home.usecases.hotel.title": "Bisa batal gratis?",
+  "home.usecases.hotel.desc": "Sebelum memesan hotel di London, cek aturan pembatalan yang bergantung pada kamar dan tanggal inap.",
+  "home.usecases.study.title": "Ubah artikel jadi kartu belajar",
+  "home.usecases.study.desc": "Uji pemahaman tentang fotosintesis lewat tanya jawab dari artikel Wikipedia.",
+  "home.usecases.patent.title": "Bagaimana balok ini saling mengunci?",
+  "home.usecases.patent.desc": "Cocokkan klaim pertama paten mainan tahun 1961 dengan gambar cara balok saling mengunci."
 }

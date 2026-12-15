@@ -57,7 +57,7 @@
  */
 
 import { copyFile, cp, readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PLAUSIBLE_ANALYTICS } from './plausible.mjs';
@@ -66,6 +66,7 @@ import {
   HUGGINGFACE_PROFILE_URL,
   MASTODON_PROFILE_URL,
   SITE_FOOTER_STYLES,
+  USE_CASES,
   WEBSITES_LAUNCHED,
   siteFooter,
   withSiteFooter,
@@ -91,7 +92,6 @@ const RESEARCH_STYLES_PATH = path.join(BUILD_DIR, 'research.css');
 const LANDING_TEMPLATE_PATH = path.join(BUILD_DIR, 'landing-template.html');
 const LANDING_DATA_PATH = path.join(BUILD_DIR, 'landing.json');
 const LANDING_STYLES_PATH = path.join(BUILD_DIR, 'landing.css');
-const USE_CASES_DATA_PATH = path.join(BUILD_DIR, 'use-cases.json');
 const USE_CASES_STYLES_PATH = path.join(BUILD_DIR, 'use-cases.css');
 // The ambassador program page is English-only; unlike the landing pages it
 // carries its own copy and markup, and just reuses the shared chrome.
@@ -799,35 +799,53 @@ function applyLaunchBlocks(html, launched = WEBSITES_LAUNCHED) {
   return html.replace(WEBSITES_BLOCK_RE, (_, on, off = '') => (launched ? on : off));
 }
 
-let _useCasesCache;
-function useCasesData() {
-  if (_useCasesCache === undefined) {
-    _useCasesCache = existsSync(USE_CASES_DATA_PATH)
-      ? JSON.parse(readFileSync(USE_CASES_DATA_PATH, 'utf8'))
-      : [];
-  }
-  return _useCasesCache;
-}
+// The footer lists every guide. Only these demos have localized homepage
+// copy and a wide cover illustration in addition to the video poster.
+const FEATURED_CASES = [
+  { key: 'news', slug: 'trace-news-sources', site: 'The Guardian' },
+  { key: 'hotel', slug: 'check-hotel-cancellation-rules', site: 'Booking.com' },
+  { key: 'study', slug: 'make-flashcards-from-wikipedia', site: 'Wikipedia' },
+  { key: 'patent', slug: 'read-patent-claims', site: 'Google Patents' },
+];
 
-// The homepage "Use cases" grid: one card per published demo, linking to its
-// page. Titles/descriptions are English (the use-case pages are English-only);
-// the "Watch" label follows the page language.
-function buildUseCasesSection(dict) {
-  const watch = escHtml(dict['home.usecases.watch'] || 'Watch');
-  return useCasesData().map((u) => `
-    <a class="use-case-card" href="/use-cases/${escHtml(u.slug)}/">
-      <div class="use-case-thumb">
-        <img src="/assets/use-cases/${escHtml(u.slug)}.jpg" alt="" loading="lazy" width="1440" height="1080">
-        <span class="use-case-play" aria-hidden="true"><span>&#9654;</span></span>
-        <span class="use-case-duration">${escHtml(String(u.duration))}s</span>
-      </div>
-      <div class="use-case-body">
-        <span class="use-case-category">${escHtml(u.category)}</span>
-        <h3 class="use-case-title">${escHtml(u.title)}</h3>
-        <p class="use-case-desc">${escHtml(u.description)}</p>
-        <span class="use-case-cta">${watch} &#8594;</span>
-      </div>
-    </a>`).join('');
+function buildUseCasesSection() {
+  const slides = [];
+  const picks = [];
+  for (const { key, slug, site } of FEATURED_CASES) {
+    const demo = USE_CASES.find(item => item.slug === slug);
+    if (!demo) throw new Error(`Missing featured use case: ${slug}`);
+    const duration = `${Math.floor(demo.duration / 60)}:${String(demo.duration % 60).padStart(2, '0')}`;
+    const title = `{{t:home.usecases.${key}.title}}`;
+    const asset = `/assets/use-cases/${slug}`;
+    const current = slides.length === 0;
+    slides.push(`
+      <article class="case-slide case-${key}" id="case-${key}" aria-labelledby="case-${key}-title"${current ? '' : ' inert'}>
+        <img class="case-cover" loading="lazy" src="${asset}.webp" alt="">
+        <div class="case-copy">
+          <span class="case-source" lang="en" dir="ltr">${escHtml(site)}</span>
+          <h3 id="case-${key}-title">${title}</h3>
+          <p>{{t:home.usecases.${key}.desc}}</p>
+          <div class="case-actions">
+            <a class="case-play" href="${asset}.mp4" aria-haspopup="dialog" aria-controls="home-video-dialog">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 4 16.5z"/></svg>
+              {{t:home.usecases.watch}} <span>${duration}</span>
+            </a>
+            <a class="case-steps" href="/use-cases/${slug}/" hreflang="en">
+              {{t:home.usecases.steps}}
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>`);
+    picks.push(`
+      <button class="case-pick" type="button" aria-controls="case-${key}" aria-label="${title}" aria-current="${current}">
+        <img loading="lazy" src="${asset}.webp" alt="">
+      </button>`);
+  }
+  return `<div class="case-slides" aria-live="polite">${slides.join('')}
+    </div>
+    <div class="case-picks" role="group" aria-label="{{t:hero.mockup.scene_nav_aria}}" hidden>${picks.join('')}
+    </div>`;
 }
 
 // The /websites/ page language switcher: a dropdown listing only the languages
@@ -875,7 +893,7 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{mockup_panel_header\}\}/g, () => MOCKUP_PANEL_HEADER)
     .replace(/\{\{mockup_panel_composer(?::(\/[a-z -]+))?\}\}/g, (_, command) => mockupPanelComposer(command))
     .replace(/\{\{home_title_size\}\}/g, homeTitleSize(dict))
-    .replace(/\{\{use_cases_section\}\}/g, () => buildUseCasesSection(dict))
+    .replace(/\{\{use_cases_section\}\}/g, buildUseCasesSection)
     .replace(/\{\{websites_lang_switch\}\}/g, () => buildWebsitesLangSwitch(locale))
     .replace(/\{\{docs_url\}\}/g, docsUrl)
     .replace(/\{\{docs_language_label\}\}/g, TRANSLATED_DOCS[locale.code]
@@ -927,13 +945,13 @@ function applyTemplate(template, dict, locale, page = 'home') {
 }
 
 async function loadUseCasePages(template) {
-  if (!existsSync(USE_CASES_DATA_PATH)) return [];
+  if (!USE_CASES.length) return [];
   const { renderUseCases } = await import('./use-cases.mjs');
-  const data = JSON.parse(await readFile(USE_CASES_DATA_PATH, 'utf8'));
   const styles = await readFile(USE_CASES_STYLES_PATH, 'utf8');
-  const pages = renderUseCases(template, data, styles, { origin: SITE_ORIGIN, serializeScriptJson });
+  const pages = renderUseCases(template, USE_CASES, styles, { origin: SITE_ORIGIN, serializeScriptJson });
   for (const { slug } of pages) {
-    for (const ext of ['mp4', 'jpg']) {
+    const featured = FEATURED_CASES.some(item => item.slug === slug);
+    for (const ext of featured ? ['mp4', 'jpg', 'webp'] : ['mp4', 'jpg']) {
       const file = path.join(ROOT, 'assets', 'use-cases', `${slug}.${ext}`);
       if (!existsSync(file)) throw new Error(`Missing use case asset: ${file}`);
     }

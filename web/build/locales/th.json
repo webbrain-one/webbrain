@@ -534,9 +534,17 @@
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
-  "footer.link_use_cases": "กรณีใช้งาน",
-  "home.usecases.label": "Use cases",
-  "home.usecases.title": "See what you can actually do with it",
-  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
-  "home.usecases.watch": "Watch"
+  "footer.link_use_cases": "ตัวอย่างการใช้งาน",
+  "home.usecases.title": "ดูการทำงานของ WebBrain",
+  "home.usecases.subtitle": "ตัวอย่างฟีเจอร์พร้อมคำบรรยายภาษาอังกฤษ",
+  "home.usecases.watch": "ดูเดโม",
+  "home.usecases.steps": "ดูขั้นตอน",
+  "home.usecases.news.title": "ตามหาต้นตอของข่าว",
+  "home.usecases.news.desc": "ย้อนจากข่าววงแหวนดาวเนปจูนไปดูรายงานต้นฉบับของ NASA ว่ากล้องโทรทรรศน์จับภาพอะไรได้จริง",
+  "home.usecases.hotel.title": "ยกเลิกฟรีได้ไหม?",
+  "home.usecases.hotel.desc": "ก่อนจองโรงแรมในลอนดอน ลองเช็กว่าเงื่อนไขการยกเลิกข้อไหนขึ้นอยู่กับห้องและวันที่เข้าพัก",
+  "home.usecases.study.title": "เปลี่ยนบทความเป็นบัตรคำ",
+  "home.usecases.study.desc": "ลองตอบคำถามจากวิกิพีเดียเรื่องการสังเคราะห์ด้วยแสง แล้วตรวจคำตอบของคุณ",
+  "home.usecases.patent.title": "ตัวต่อเหล่านี้ล็อกกันได้อย่างไร?",
+  "home.usecases.patent.desc": "เทียบข้อถือสิทธิข้อแรกในสิทธิบัตรของเล่นปี 1961 กับภาพที่แสดงวิธีที่ตัวต่อล็อกเข้าด้วยกัน"
 }

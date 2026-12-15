@@ -535,8 +535,16 @@
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
   "footer.link_use_cases": "حالات الاستخدام",
-  "home.usecases.label": "Use cases",
-  "home.usecases.title": "See what you can actually do with it",
-  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
-  "home.usecases.watch": "Watch"
+  "home.usecases.title": "شاهد WebBrain أثناء العمل",
+  "home.usecases.subtitle": "معاينات للميزات مع ترجمة نصية بالإنجليزية",
+  "home.usecases.watch": "شاهد العرض",
+  "home.usecases.steps": "اعرض الخطوات",
+  "home.usecases.news.title": "تتبّع الخبر حتى مصدره",
+  "home.usecases.news.desc": "ارجع إلى تقرير ناسا الأصلي عن حلقات نبتون وتحقّق مما رصده التلسكوب بالفعل.",
+  "home.usecases.hotel.title": "هل يمكنني الإلغاء مجانًا؟",
+  "home.usecases.hotel.desc": "قبل حجز فندق في لندن، اعرف كيف تختلف شروط الإلغاء حسب الغرفة وتواريخ الإقامة.",
+  "home.usecases.study.title": "حوّل مقالًا إلى بطاقات مراجعة",
+  "home.usecases.study.desc": "اختبر معلوماتك عن البناء الضوئي بأسئلة وأجوبة من ويكيبيديا.",
+  "home.usecases.patent.title": "كيف تتشابك هذه القطع؟",
+  "home.usecases.patent.desc": "طابق المطالبة الأولى في براءة اختراع لعبة من عام 1961 مع الرسم الذي يوضّح كيف تتشابك القطع."
 }

@@ -534,9 +534,17 @@
   "websites.closing_btn": "Obtenez votre script",
   "websites.closing_demo": "Essayer la démo en direct",
   "websites.closing_soon": "Bientôt",
-  "footer.link_use_cases": "Cas d'usage",
-  "home.usecases.label": "Cas d'usage",
-  "home.usecases.title": "Voyez ce que vous pouvez réellement en faire",
-  "home.usecases.subtitle": "Des captures d’écran réelles et sous-titrées — choisissez-en une et regardez WebBrain agir sur une page en direct, sans montage.",
-  "home.usecases.watch": "Regarder"
+  "footer.link_use_cases": "Cas d’usage",
+  "home.usecases.title": "WebBrain en action",
+  "home.usecases.subtitle": "Aperçu des fonctionnalités avec sous-titres en anglais",
+  "home.usecases.watch": "Voir la démo",
+  "home.usecases.steps": "Voir les étapes",
+  "home.usecases.news.title": "Remontez à la source d’un article",
+  "home.usecases.news.desc": "Comparez l’article aux images des anneaux de Neptune publiées par la NASA.",
+  "home.usecases.hotel.title": "Puis-je annuler sans frais ?",
+  "home.usecases.hotel.desc": "Avant de réserver à Londres, vérifiez les conditions d’annulation selon la chambre et les dates.",
+  "home.usecases.study.title": "Créez des fiches à partir d’un article",
+  "home.usecases.study.desc": "Révisez la photosynthèse avec des questions et réponses tirées de Wikipédia.",
+  "home.usecases.patent.title": "Comment ces briques s’emboîtent-elles ?",
+  "home.usecases.patent.desc": "Comparez la première revendication du brevet de 1961 au dessin qui illustre l’emboîtement."
 }

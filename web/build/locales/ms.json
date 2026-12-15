@@ -534,9 +534,17 @@
   "websites.closing_btn": "Get your script",
   "websites.closing_demo": "Try the live demo",
   "websites.closing_soon": "Coming soon",
-  "footer.link_use_cases": "Kes penggunaan",
-  "home.usecases.label": "Use cases",
-  "home.usecases.title": "See what you can actually do with it",
-  "home.usecases.subtitle": "Real, captioned screen recordings — pick one and watch WebBrain work on a live page, no edits.",
-  "home.usecases.watch": "Watch"
+  "footer.link_use_cases": "Contoh penggunaan",
+  "home.usecases.title": "Lihat cara WebBrain berfungsi",
+  "home.usecases.subtitle": "Pratonton ciri dengan sari kata bahasa Inggeris",
+  "home.usecases.watch": "Tonton demo",
+  "home.usecases.steps": "Lihat langkah",
+  "home.usecases.news.title": "Jejaki sumber asal berita",
+  "home.usecases.news.desc": "Rujuk laporan asal NASA tentang gelang Neptun untuk menyemak apa yang dirakam oleh teleskop.",
+  "home.usecases.hotel.title": "Boleh batal tanpa caj?",
+  "home.usecases.hotel.desc": "Sebelum menempah hotel di London, semak syarat pembatalan mengikut bilik dan tarikh penginapan.",
+  "home.usecases.study.title": "Tukar artikel kepada kad imbas",
+  "home.usecases.study.desc": "Uji pemahaman anda tentang fotosintesis dengan soalan dan jawapan daripada Wikipedia.",
+  "home.usecases.patent.title": "Bagaimana blok ini bercantum?",
+  "home.usecases.patent.desc": "Padankan tuntutan pertama paten mainan tahun 1961 dengan rajah yang menunjukkan cara blok bercantum."
 }

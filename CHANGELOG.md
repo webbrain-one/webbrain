@@ -7,7 +7,7 @@ This changelog was generated from the repository Git history and release tags. V
 ## [Unreleased]
 
 ### Added
-- The homepage now has a **Use cases** section just above Features: a responsive grid of cards, one per published demo (poster thumbnail, category, title, short description, duration, and a localized Watch link), built from `web/build/use-cases.json`. The shared site footer also gained a **Use cases** drop-up that lists every use-case page, so they are reachable from any page. Section header copy is localized across all 22 site languages.
+- Explore four featured WebBrain demos in a homepage carousel. Swipe, use the arrow keys or select a cover to switch demos. Watch each recording on the homepage or open the step-by-step guide. The footer’s **Use cases** menu links to all the guides.
 
 ## [51.1.0] - 2026-12-15
 

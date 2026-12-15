@@ -535,8 +535,16 @@
   "websites.closing_demo": "Canlı demoyu deneyin",
   "websites.closing_soon": "Yakında",
   "footer.link_use_cases": "Kullanım senaryoları",
-  "home.usecases.label": "Kullanım senaryoları",
-  "home.usecases.title": "Onunla gerçekte ne yapabileceğinizi görün",
-  "home.usecases.subtitle": "Gerçek, altyazılı ekran kayıtları — birini seçin ve WebBrain’in canlı bir sayfada nasıl çalıştığını kesintisiz izleyin.",
-  "home.usecases.watch": "İzle"
+  "home.usecases.title": "WebBrain iş başında",
+  "home.usecases.subtitle": "İngilizce altyazılı önizlemeler",
+  "home.usecases.watch": "Demoyu izle",
+  "home.usecases.steps": "Adımları gör",
+  "home.usecases.news.title": "Bir haberin kaynağını bulun",
+  "home.usecases.news.desc": "Neptün’ün halkalarıyla ilgili haberi NASA’nın açıklamasıyla karşılaştırın.",
+  "home.usecases.hotel.title": "Ücretsiz iptal edebilir miyim?",
+  "home.usecases.hotel.desc": "Londra’da otel seçerken iptal koşullarının odaya ve tarihe göre nasıl değiştiğini görün.",
+  "home.usecases.study.title": "Bir makaleden çalışma kartları hazırlayın",
+  "home.usecases.study.desc": "Vikipedi’nin fotosentez maddesinden hazırlanan sorularla kendinizi sınayın.",
+  "home.usecases.patent.title": "Bu parçalar nasıl kenetleniyor?",
+  "home.usecases.patent.desc": "1961 tarihli oyuncak patentini sade bir dille okuyun ve parçaların nasıl birleştiğini çizimde görün."
 }
