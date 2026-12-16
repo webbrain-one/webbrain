@@ -122,6 +122,21 @@ export function scanVisualViewport(dom = null, labels = []) {
       : (/^rgba?|^hsla?/.test(value) && fn.split(',').length === 4 ? fn.split(',').at(-1).trim() : null);
     return alpha !== null && parseFloat(alpha) === 0;
   };
+  // Layout bounds ignore clipping. A range can report its full size while
+  // clip-path, a mask or an overflow edge hides part of the text.
+  const clippedLabel = (el, rect) => {
+    for (let node = el; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.clipPath !== 'none' || style.maskImage !== 'none' || style.clip !== 'auto'
+          || !['', 'none'].includes(style.getPropertyValue('-webkit-mask-image'))) return true;
+      const box = node.getBoundingClientRect();
+      const left = box.left + (node.clientLeft || 0), top = box.top + (node.clientTop || 0);
+      const right = left + (node.clientWidth ?? box.width), bottom = top + (node.clientHeight ?? box.height);
+      if ((style.overflowX !== 'visible' && (rect.left < left - 1 || rect.right > right + 1))
+          || (style.overflowY !== 'visible' && (rect.top < top - 1 || rect.bottom > bottom + 1))) return true;
+    }
+    return false;
+  };
   // The mask remains mandatory. At most one static caption can decorate a
   // fully visible, single-line control or heading. Never match substrings.
   const markLabel = (el, node, rect, box, style) => {
@@ -130,7 +145,7 @@ export function scanVisualViewport(dom = null, labels = []) {
     if (caption === undefined || !el.matches('a[href],button,h1,h2,h3,h4,h5,h6')
         || style.visibility !== 'visible' || style.opacity !== '1' || hiddenAncestor(el)
         || transparentPaint(style.color)
-        || transparentPaint(style.getPropertyValue('-webkit-text-fill-color'))
+        || transparentPaint(style.getPropertyValue('-webkit-text-fill-color')) || clippedLabel(el, rect)
         || style.writingMode !== 'horizontal-tb' || style.textTransform !== 'none'
         || rect.left < 0 || rect.top < 0 || rect.right > width || rect.bottom > height
         || rect.height < 10 || rect.height > 64 || rect.width < 12

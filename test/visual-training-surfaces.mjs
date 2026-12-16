@@ -59,7 +59,11 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         <button type="button" style="display:inline-block;margin:0;color:transparent">Search</button>
         <h2 style="display:inline-block;margin:0;-webkit-text-fill-color:transparent">Help</h2>
         <a href="/next" style="display:inline-block;margin:0;color:rgba(0,0,0,0)">Next</a>
-        <button type="button" style="display:inline-block;margin:0;-webkit-text-fill-color:rgba(0,0,0,0)">Cancel</button>`);
+        <button type="button" style="display:inline-block;margin:0;-webkit-text-fill-color:rgba(0,0,0,0)">Cancel</button>
+        <button type="button" style="display:inline-block;margin:0;clip-path:circle(1px at 50% 50%)">Search</button>
+        <h2 style="display:inline-block;margin:0;overflow:hidden;width:36px;white-space:nowrap">Help</h2>
+        <span style="display:inline-block;clip-path:inset(0 90% 0 0)"><button type="button" style="display:inline-block;margin:0">Cancel</button></span>
+        <span style="display:inline-block;overflow:hidden;width:30px"><a href="/next" style="display:inline-block;margin:0">Next</a></span>`);
       await page.evaluate(() => {
         window.browser = { dom: { openOrClosedShadowRoot: () => null } };
         window.__wb_ax_lookup = ref => ref === 'ref_1' && document.querySelector('button');
