@@ -225,7 +225,8 @@ export function scanVisualViewport(dom = null, labels = []) {
       for (const part of ['::before', '::after']) {
         const pseudo = getComputedStyle(other, part);
         const generates = pseudo.display !== 'none' && !['none', 'normal'].includes(pseudo.content);
-        const painted = generates && ((!transparentPaint(pseudo.color) && pseudo.content !== '""')
+        const painted = generates && pseudo.visibility === 'visible' && pseudo.opacity !== '0'
+          && ((!transparentPaint(pseudo.color) && pseudo.content !== '""')
             || !transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none'
             || pseudo.boxShadow !== 'none');
         if (painted && pseudoAbove(other, part, pseudo, el)

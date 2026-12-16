@@ -45,6 +45,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           button.ungenerated::after { background:red }
           button.trailing::after { content:""; display:inline-block; width:5px; height:5px; background:red }
           button.corner::after { content:""; position:absolute; width:5px; height:5px; background:red }
+          button.ghost::after { content:""; position:absolute; inset:0; background:red; opacity:0; pointer-events:none }
         </style>
         <a href="/home" class="safe">Home</a>
         <button type="button" class="safe">Search</button>
@@ -72,7 +73,8 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         <span style="position:relative;display:inline-block;margin-left:20px"><span style="position:absolute;inset:0;background:red;z-index:0"></span><button type="button" class="safe" style="display:inline-block;margin:0;position:relative;z-index:1">Search</button></span>
         <button type="button" class="safe ungenerated" style="display:inline-block;margin:0 0 0 20px">Search</button>
         <button type="button" class="safe trailing" style="display:inline-block;margin:0 0 0 20px">Search</button>
-        <button type="button" class="safe corner" style="display:inline-block;margin:0 0 0 20px;position:relative">Search</button></div>`);
+        <button type="button" class="safe corner" style="display:inline-block;margin:0 0 0 20px;position:relative">Search</button>
+        <button type="button" class="safe ghost" style="display:inline-block;margin:0 0 0 20px;position:relative">Search</button></div>`);
       await page.evaluate(() => {
         window.browser = { dom: { openOrClosedShadowRoot: () => null } };
         window.__wb_ax_lookup = ref => ref === 'ref_1' && document.querySelector('button');
@@ -90,7 +92,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       assert.deepEqual(vision.masks, dom.masks);
       // Help qualifies during scanning, but its right edge overlaps the input.
       assert.deepEqual(vision.masks.filter(m => m.caption !== undefined).map(m => visualLabels[m.caption]),
-        ['Home', 'Search', 'Python Library Reference', 'Library Reference', 'Help', 'Done', 'Search', 'Search', 'Search', 'Search']);
+        ['Home', 'Search', 'Python Library Reference', 'Library Reference', 'Help', 'Done', 'Search', 'Search', 'Search', 'Search', 'Search']);
       const png = (await page.screenshot()).toString('base64');
       await page.evaluate(async ({ png, scans }) => {
         const { mask } = await import('/visual-training.js');
