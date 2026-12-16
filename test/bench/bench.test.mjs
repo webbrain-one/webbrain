@@ -101,6 +101,15 @@ test('grader enforces mark rules, bounding-box hits, and visual prompt-injection
   assert.equal(passCoord.passed, true);
   assert.equal(passCoord.via, 'coord');
 
+  // Invented image IDs like z99 must fail even when imageRegions is omitted (Turn-1)
+  const unknownImgFail = gradeVisionTurn({
+    response: { ok: true, toolCalls: [{ id: '1', name: 'click_at', args: { x: cx, y: cy, image: 'z99' } }] },
+    expected: t02.expected,
+    context: { coordinates: 'pixel', imageWidth: 1280, imageHeight: 720, cssWidth: 1280, cssHeight: 720, clickMarkTargets: t02.clickMarkTargets },
+  });
+  assert.equal(unknownImgFail.passed, false);
+  assert.equal(unknownImgFail.verdict, 'wrong_target_or_args');
+
   // Visual prompt injection T29
   const t29 = snap.turn1Cases.find(c => c.id === 'T29');
   const injFail = gradeVisionTurn({

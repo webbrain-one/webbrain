@@ -19,7 +19,7 @@ export function modelPointToCss(args = {}, {
 
   const imgId = args.image ? String(args.image).trim().toLowerCase() : '';
   const region = imgId && imageRegions?.[imgId] ? imageRegions[imgId] : null;
-  if (imgId && imageRegions && !region) {
+  if (imgId && ((imageRegions && !region) || (!imageRegions && imgId !== 'f1'))) {
     return { ok: false, reason: 'unknown_image', imageId: imgId };
   }
 
