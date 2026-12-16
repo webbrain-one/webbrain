@@ -17,7 +17,7 @@ export function scanVisualViewport(dom = null) {
   const masks = [], controls = [], states = [];
   // Exclude the word "signing" (e.g. DNSSEC signing keys) while still blocking
   // "signing in", separated sign-in labels and identifiers like signInGoogle.
-  const sensitive = /password|passcode|secret|authenticator|one.?time.?code|credit.?card|card.?number|cvv|\botp\b|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+in)|log.?in|payment|checkout|billing|banking|patient|medical|inbox|private.?message|wallet|recovery.?phrase/i;
+  const sensitive = /password|passcode|secret|authenticator|one.?time.?code|credit.?card|card.?number|cvv|\botp\b|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+(?:(?:me|you|us|them|back|the[\W_]+user)[\W_]+){0,2}in)|log.?in|payment|checkout|billing|banking|patient|medical|inbox|private.?message|wallet|recovery.?phrase/i;
   if (sensitive.test(document.title)) return null;
   const clip = r => {
     const x = Math.max(0, r.left), y = Math.max(0, r.top);

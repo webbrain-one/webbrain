@@ -8,7 +8,7 @@ const runs = new WeakMap(), scans = new WeakMap(), decisions = new WeakMap(), ba
 const id = () => crypto.randomUUID().replaceAll('-', '');
 // Exclude the word "signing" (e.g. DNSSEC signing keys) while still blocking
 // "signing in", separated sign-in labels and identifiers like signInGoogle.
-const sensitive = /log.?in|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+in)|password|passwd|passcode|one.?time.?code|otp|credential|secret|api.?key|authenticat|checkout|payment|bank|credit.?card|billing|wallet|medical|patient|inbox|private.?message|oauth|captcha|parola|giriş|oturum/i;
+const sensitive = /log.?in|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+(?:(?:me|you|us|them|back|the[\W_]+user)[\W_]+){0,2}in)|password|passwd|passcode|one.?time.?code|otp|credential|secret|api.?key|authenticat|checkout|payment|bank|credit.?card|billing|wallet|medical|patient|inbox|private.?message|oauth|captcha|parola|giriş|oturum/i;
 
 // Only retain an unambiguous action verb, never a prompt fragment.
 export function visualIntent(task) {

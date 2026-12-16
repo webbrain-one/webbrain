@@ -197,6 +197,7 @@ for (const build of ['chrome', 'firefox']) {
       ['Root Key Signing Key (DNSSEC)', true], ['code-signing', true], ['signing-keys', true],
       ['Sign In', false], ['sign-in', false], ['sign_in', false], ['SignInGoogle', false],
       ['Signing in', false], ['signing-in', false], ['Signing Key - Sign in', false],
+      ['Signing you in', false], ['Signing me back in', false], ['Signing the user in', false],
       ['login', false], ['LogInForm', false], ['log-in', false], ['log_in', false],
     ]) {
       assert.equal(t.publicPage('https://catalog.example.test/' + encodeURIComponent(label)), eligible, label);

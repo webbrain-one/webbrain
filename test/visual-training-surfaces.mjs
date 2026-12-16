@@ -115,6 +115,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           signin: '<button>Sign in</button>',
           signInId: '<button id="signInGoogle">Continue</button>',
           signingIn: '<button>Signing in</button>',
+          signingBackIn: '<button>Signing you back in</button>',
           signInField: '<input name="sign_in">',
           signingKey: '<label>Signing key<textarea></textarea></label>',
           mixed: '<a href="/session"><span>Signing Key</span> Sign in</a>',
