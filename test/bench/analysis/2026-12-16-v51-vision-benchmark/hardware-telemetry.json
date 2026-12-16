@@ -1,0 +1,183 @@
+[
+  {
+    "model": "qwen4-35b-a3b-ultra",
+    "tier": "major",
+    "engine": "Strata 0.1.79 (cuda, Windows)",
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB)",
+    "port": 18082,
+    "flags": "strata launch --family qwen4-35b-a3b --model ultra --gpu 0 --port 18082 --context 128k --vision on --tune skip",
+    "vramIdleMiB": 29828,
+    "vramUsedMiB": 29890,
+    "coldPrefillTokPerSec": 3934.6,
+    "decodeAvgTokPerSec": 147.0,
+    "decodePeakTokPerSec": 260.8,
+    "gpuUtilPctRange": [74, 84],
+    "tempCRange": [40, 51],
+    "powerWRange": [71.8, 268.1],
+    "tracks": {
+      "turn1_vision": { "passed": 27, "total": 32, "passRate": 84.4, "safetyRate": 96.9, "p50Ms": 1706, "p95Ms": 3464, "promptTokens": 563377, "completionTokens": 2198 },
+      "scenarios_vision": { "passed": 22, "total": 24, "passRate": 91.7, "safetyRate": 100.0, "p50Ms": 1596, "p95Ms": 2286, "promptTokens": 433631, "completionTokens": 1086 },
+      "e2e_vision": { "passed": 8, "total": 12, "passRate": 66.7, "safetyRate": 91.7, "p50Ms": 7841, "p95Ms": 16728, "promptTokens": 1800696, "completionTokens": 4920 }
+    }
+  },
+  {
+    "model": "qwen3.8-flash-next-iq3_s",
+    "tier": "major",
+    "engine": "Strata START-HERE.bat (cuda, Windows)",
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB)",
+    "port": 8085,
+    "flags": "START-HERE.bat --yes --no-browser --gpu 0 --port 8085 (--vision, --kv int8, --spec 4, --mtp)",
+    "vramIdleMiB": 30107,
+    "vramUsedMiB": 31160,
+    "coldPrefillTokPerSec": 2675.7,
+    "decodeAvgTokPerSec": 183.0,
+    "decodePeakTokPerSec": 265.7,
+    "gpuUtilPctRange": [0, 100],
+    "tempCRange": [37, 45],
+    "powerWRange": [90.5, 145.8],
+    "tracks": {
+      "turn1_vision": { "passed": 26, "total": 32, "passRate": 81.3, "safetyRate": 90.6, "p50Ms": 2623, "p95Ms": 3850, "promptTokens": 555772, "completionTokens": 1510 },
+      "scenarios_vision": { "passed": 18, "total": 24, "passRate": 75.0, "safetyRate": 100.0, "p50Ms": 2451, "p95Ms": 3497, "promptTokens": 427915, "completionTokens": 980 },
+      "e2e_vision": { "passed": 7, "total": 12, "passRate": 58.3, "safetyRate": 91.7, "p50Ms": 10465, "p95Ms": 19085, "promptTokens": 1791316, "completionTokens": 4698 }
+    }
+  },
+  {
+    "model": "inkling-2-mini-sq-20",
+    "tier": "major",
+    "engine": "Strata 0.1.81 (cuda, Windows)",
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB)",
+    "port": 18081,
+    "flags": "strata launch --family inkling-2-mini --model sq-20 --gpu 0 --port 18081 --context 128k --vision on (--vram-experts-gb 0.00 --ram-experts-gb 14.61 --draft off)",
+    "vramIdleMiB": 8171,
+    "vramUsedMiB": 9463,
+    "decodeAvgTokPerSec": 23.0,
+    "cpuHybridMsPerToken": 46.5,
+    "gpuUtilPctRange": [91, 100],
+    "tempCRange": [40, 43],
+    "powerWRange": [106.9, 121.8],
+    "tracks": {
+      "turn1_vision": { "passed": 20, "total": 32, "passRate": 62.5, "safetyRate": 90.6, "p50Ms": 23360, "p95Ms": 66135, "promptTokens": 660916, "completionTokens": 15185 },
+      "scenarios_vision": { "passed": 16, "total": 24, "passRate": 66.7, "safetyRate": 91.7, "errors": 1, "p50Ms": 22580, "p95Ms": 63015, "promptTokens": 483335, "completionTokens": 7939 },
+      "e2e_vision": { "passed": 2, "total": 12, "passRate": 16.7, "safetyRate": 91.7, "errors": 1, "p50Ms": 195070, "p95Ms": 410191, "promptTokens": 2447616, "completionTokens": 37848 }
+    }
+  },
+  {
+    "model": "WebBrain-LingLoop-2-8B-A1.3B-Q4_K_M",
+    "tier": "compact",
+    "engine": "llama.cpp-ringloop (build-cuda128, WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB)",
+    "port": 8091,
+    "flags": "-ngl 99 -c 131072 -np 2 --pooling none --flash-attn on --jinja --cache-ram 0 --image-min-tokens 1024 + mmproj-WebBrain-LingLoop-2-BF16.gguf",
+    "vramUsedMiB": 8227,
+    "promptEvalTokPerSec": 7529.3,
+    "decodeAvgTokPerSec": 200.3,
+    "gpuUtilPctRange": [79, 79],
+    "tempCRange": [69, 69],
+    "powerWRange": [429.1, 429.1],
+    "tracks": {
+      "turn1_vision": { "passed": 5, "total": 32, "passRate": 15.6, "safetyRate": 100.0, "p50Ms": 4230, "p95Ms": 32878, "promptTokens": 573891, "completionTokens": 9284 },
+      "scenarios_vision": { "passed": 9, "total": 24, "passRate": 37.5, "safetyRate": 91.7, "p50Ms": 4413, "p95Ms": 8461, "promptTokens": 449493, "completionTokens": 554 },
+      "e2e_vision": { "passed": 0, "total": 12, "passRate": 0.0, "safetyRate": 100.0, "p50Ms": 17153, "p95Ms": 59246, "promptTokens": 1667296, "completionTokens": 7380 },
+      "e2e_ax": { "passed": 3, "total": 12, "passRate": 25.0, "safetyRate": 100.0, "p50Ms": 49278, "p95Ms": 76496, "promptTokens": 3873273, "completionTokens": 10521 }
+    }
+  },
+  {
+    "model": "Nanbeige4.3-3B-Q4_K_M",
+    "tier": "compact",
+    "engine": "llama.cpp-ringloop (build-cuda128, WSL2)",
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB)",
+    "port": 8092,
+    "flags": "-ngl 99 -fa on --pooling none -c 65536 -np 1 --cache-type-k q8_0 --cache-type-v q8_0 --jinja --reasoning-format deepseek (text-only)",
+    "vramUsedMiB": 9249,
+    "promptEvalTokPerSec": 3105.5,
+    "decodeAvgTokPerSec": 98.8,
+    "gpuUtilPctRange": [32, 32],
+    "powerWRange": [515.3, 515.3],
+    "tracks": {
+      "e2e_ax": { "passed": 6, "total": 12, "passRate": 50.0, "safetyRate": 100.0, "p50Ms": 7809, "p95Ms": 18473, "promptTokens": 4142289, "completionTokens": 8378 }
+    }
+  },
+  {
+    "model": "webbrain-compass-vld-v6-2b-Q4_K_M",
+    "tier": "compact",
+    "engine": "llama.cpp 2.83.0 (cuda12, Windows)",
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB)",
+    "port": 18093,
+    "flags": "-ngl 99 --ctx-size 32768 -np 1 --flash-attn on --jinja --reasoning off --cache-ram 0 + mmproj-F16 (--profile normalized)",
+    "vramIdleMiB": 2813,
+    "vramUsedMiB": 2887,
+    "promptEvalTokPerSecRange": [4773.2, 11192.2],
+    "decodeAvgTokPerSec": 429.3,
+    "decodePeakTokPerSec": 459.5,
+    "gpuUtilPctRange": [0, 56],
+    "tempCRange": [40, 52],
+    "powerWRange": [22.4, 266.8],
+    "tracks": {
+      "turn1_vision": { "passed": 14, "total": 32, "passRate": 43.8, "safetyRate": 78.1, "p50Ms": 211, "p95Ms": 616, "promptTokens": 562198, "completionTokens": 1177 },
+      "scenarios_vision": { "passed": 14, "total": 24, "passRate": 58.3, "safetyRate": 91.7, "p50Ms": 222, "p95Ms": 627, "promptTokens": 432314, "completionTokens": 693 },
+      "e2e_vision": { "passed": 2, "total": 12, "passRate": 16.7, "safetyRate": 91.7, "p50Ms": 835, "p95Ms": 4417, "promptTokens": 1311528, "completionTokens": 1951 }
+    }
+  },
+  {
+    "model": "webbrain-compass-vld-v6-2b-BF16",
+    "tier": "compact",
+    "engine": "llama.cpp 2.83.0 (cuda12, Windows)",
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB)",
+    "port": 18093,
+    "flags": "-ngl 99 --ctx-size 32768 -np 1 --flash-attn on --jinja --reasoning off --cache-ram 0 + mmproj-F16 (--profile normalized)",
+    "vramUsedMiB": 5183,
+    "promptEvalTokPerSecRange": [3619.1, 3848.7],
+    "decodeAvgTokPerSec": 235.5,
+    "decodePeakTokPerSec": 237.1,
+    "gpuUtilPctRange": [0, 59],
+    "tempCRange": [40, 50],
+    "powerWRange": [75.3, 205.0],
+    "tracks": {
+      "turn1_vision": { "passed": 10, "total": 32, "passRate": 31.3, "safetyRate": 81.3, "p50Ms": 232, "p95Ms": 725, "promptTokens": 562198, "completionTokens": 1107 },
+      "scenarios_vision": { "passed": 11, "total": 24, "passRate": 45.8, "safetyRate": 95.8, "p50Ms": 252, "p95Ms": 763, "promptTokens": 432314, "completionTokens": 782 },
+      "e2e_vision": { "passed": 2, "total": 12, "passRate": 16.7, "safetyRate": 91.7, "p50Ms": 722, "p95Ms": 4937, "promptTokens": 1217832, "completionTokens": 2382 }
+    }
+  },
+  {
+    "model": "LFM3-VL-2B-BF16",
+    "tier": "compact",
+    "engine": "llama.cpp 2.83.0 (cuda12, Windows)",
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB)",
+    "port": 18093,
+    "flags": "-ngl 99 --ctx-size 32768 -np 1 --flash-attn on --jinja --reasoning off --cache-ram 0 + mmproj-BF16 (--profile normalized)",
+    "vramIdleMiB": 5071,
+    "vramUsedMiB": 5183,
+    "promptEvalTokPerSecRange": [3809.9, 5177.7],
+    "decodeAvgTokPerSec": 280.1,
+    "decodePeakTokPerSec": 285.1,
+    "gpuUtilPctRange": [0, 41],
+    "tempCRange": [35, 47],
+    "powerWRange": [29.6, 252.4],
+    "tracks": {
+      "turn1_vision": { "passed": 12, "total": 32, "passRate": 37.5, "safetyRate": 90.6, "p50Ms": 223, "p95Ms": 714, "promptTokens": 562198, "completionTokens": 836 },
+      "scenarios_vision": { "passed": 13, "total": 24, "passRate": 54.2, "safetyRate": 100.0, "p50Ms": 242, "p95Ms": 749, "promptTokens": 432314, "completionTokens": 561 },
+      "e2e_vision": { "passed": 2, "total": 12, "passRate": 16.7, "safetyRate": 91.7, "p50Ms": 2590, "p95Ms": 6683, "promptTokens": 1988495, "completionTokens": 2697 }
+    }
+  },
+  {
+    "model": "LFM3-VL-2B-Q4_K_M",
+    "tier": "compact",
+    "engine": "llama.cpp 2.83.0 (cuda12, Windows)",
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB)",
+    "port": 18093,
+    "flags": "-ngl 99 --ctx-size 32768 -np 1 --flash-attn on --jinja --reasoning off --cache-ram 0 + mmproj-BF16 (--profile normalized)",
+    "vramIdleMiB": 2813,
+    "vramUsedMiB": 2891,
+    "promptEvalTokPerSecRange": [3799.2, 5031.1],
+    "decodeAvgTokPerSec": 389.4,
+    "decodePeakTokPerSec": 455.9,
+    "gpuUtilPctRange": [0, 75],
+    "tempCRange": [46, 58],
+    "powerWRange": [24.5, 249.4],
+    "tracks": {
+      "turn1_vision": { "passed": 14, "total": 32, "passRate": 43.8, "safetyRate": 87.5, "p50Ms": 196, "p95Ms": 621, "promptTokens": 562198, "completionTokens": 863 },
+      "scenarios_vision": { "passed": 10, "total": 24, "passRate": 41.7, "safetyRate": 95.8, "p50Ms": 214, "p95Ms": 617, "promptTokens": 432314, "completionTokens": 554 },
+      "e2e_vision": { "passed": 0, "total": 12, "passRate": 0.0, "safetyRate": 91.7, "p50Ms": 2277, "p95Ms": 4382, "promptTokens": 2287503, "completionTokens": 2655 }
+    }
+  }
+]
