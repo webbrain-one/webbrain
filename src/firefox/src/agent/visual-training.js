@@ -211,6 +211,16 @@ export function noteVisualDispatch(calls, result, verified = null) {
   action.click = action.feedback.lastVisionClick;
 }
 
+// A successful dispatch or a changed screenshot alone does not prove a
+// click. Check the transition of the same bound control and its own target.
+export function visualClickChanged(before, after) {
+  if (before === 'true' || before === 'false') return after === String(before === 'false');
+  if (!before?.control || !before.target || before.control !== after?.control
+      || before.target !== after.target || before.action !== after.action
+      || typeof before.active !== 'boolean' || after.active !== !before.active) return false;
+  return before.action === 'toggle' || before.action === (after.active ? 'show' : 'hide');
+}
+
 function verify(action, after) {
   const { feedback, click, previousClick, target, before } = action;
   if (action.failure) return { outcome: 'failure', evidence: action.failure };
@@ -221,8 +231,8 @@ function verify(action, after) {
     }
     const same = after.scan.controls.filter(c => sameControl(c, target));
     if (before.scan.documentStart === after.scan.documentStart && before.scan.url === after.scan.url
-        && same.length === 1 && inside(same[0], action.point) && ['true', 'false'].includes(target.state)
-        && same[0].state === String(target.state === 'false')) return { outcome: 'success', evidence: 'target_state' };
+        && same.length === 1 && inside(same[0], action.point)
+        && visualClickChanged(target.state, same[0].state)) return { outcome: 'success', evidence: 'target_state' };
   }
   return { outcome: 'unknown', evidence: 'none' };
 }

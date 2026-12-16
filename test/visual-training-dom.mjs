@@ -269,6 +269,100 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       await page.waitForTimeout(150);
       assert.equal(await page.evaluate(() => captures), reset + 2);
       assert.equal(await page.evaluate(() => uploads.length), cases.length + 3);
+
+      // A native popover may be wired up entirely in JS. It does not set
+      // aria-expanded or need an id on the associated panel.
+      const ref = await page.evaluate(() => {
+        const button = document.body.appendChild(document.createElement('button'));
+        button.id = 'show-help';
+        button.textContent = 'Toggle help';
+        const panel = document.body.appendChild(document.createElement('div'));
+        panel.textContent = 'Help contents';
+        panel.popover = 'auto';
+        button.popoverTargetElement = panel;
+        return __wb_ax_ref(button);
+      });
+      const click = async (step, outcome) => {
+        const count = await page.evaluate(() => uploads.length);
+        assert.ok(await page.evaluate(([ref, step]) => window.start('click_ax', { ref_id: ref }, step), [ref, step]));
+        await page.click('#show-help');
+        await page.evaluate(ref => window.finish({ success: true, dispatched: true, ref_id: ref }, ref), ref);
+        await page.waitForFunction(n => uploads.length === n + 1, count, { timeout: 3000 });
+        const record = await page.evaluate(() => uploads.at(-1).body.action);
+        assert.equal(record.outcome, outcome);
+        assert.equal(record.evidence, outcome === 'success' ? 'target_state' : 'none');
+        assert.doesNotMatch(JSON.stringify(record), /show-help|Toggle help|Help contents|"control"|"active"/);
+      };
+      await click(11, 'success');
+      await click(12, 'success');
+      await page.evaluate(() => {
+        const button = document.querySelector('#show-help');
+        button.onclick = e => {
+          e.preventDefault();
+          const original = button.popoverTargetElement;
+          const replacement = original.cloneNode(true);
+          original.replaceWith(replacement);
+          button.popoverTargetElement = replacement;
+          replacement.showPopover();
+        };
+      });
+      await click(13, 'unknown');
+      await page.evaluate(() => {
+        const button = document.querySelector('#show-help');
+        button.popoverTargetElement.remove();
+        button.popoverTargetElement = null;
+        button.setAttribute('aria-pressed', 'false');
+        button.onclick = () => document.querySelector('#toggle').setAttribute('aria-checked', 'false');
+      });
+      await click(14, 'unknown');
+      await page.evaluate(() => {
+        const button = document.querySelector('#show-help');
+        button.onclick = () => button.setAttribute('aria-pressed', 'true');
+      });
+      await click(15, 'success');
+
+      // Simulate a slow surface read on a managed browser. Both the pre-shot
+      // and post-shot can be in flight at the old 350 ms timeout.
+      const count = await page.evaluate(() => {
+        const original = window.shot;
+        const field = document.querySelector('#phrase');
+        field.value = '';
+        field.focus();
+        window.shot = async () => {
+          const image = await original();
+          await new Promise(resolve => setTimeout(resolve, 365));
+          return image;
+        };
+        return uploads.length;
+      });
+      const startEdit = () => page.evaluate(() => window.start('type_text', { text: 'slow edit' }, 16));
+      assert.ok(await startEdit(), 'the focused pre-shot should survive a slow capture');
+      await page.keyboard.insertText('slow edit');
+      await page.evaluate(() => window.finish({ method: 'cdp-insert-focused', success: true, verified: true }));
+      await page.waitForFunction(n => uploads.length === n + 1, count, { timeout: 3000 });
+      assert.equal(await page.evaluate(() => uploads.at(-1).body.action.evidence), 'target_state');
+      await page.evaluate(() => {
+        const field = document.querySelector('#phrase');
+        field.value = '';
+        field.focus();
+        const slow = window.shot;
+        window.shot = async () => {
+          const data = await slow();
+          field.style.margin = '20px';
+          return data;
+        };
+      });
+      assert.equal(await startEdit(), false, 'layout changes still invalidate slow frames');
+      const bounded = await page.evaluate(async () => {
+        window.shot = () => new Promise(() => {});
+        const result = await Promise.race([
+          window.start('type_text', { text: 'slow edit' }, 17),
+          new Promise(resolve => setTimeout(() => resolve('unbounded'), 1600)),
+        ]);
+        return [result, browser.tabs.onActivated.count(), browser.tabs.onUpdated.count()];
+      });
+      assert.deepEqual(bounded, [false, 0, 0]);
+      assert.equal(await page.evaluate(() => uploads.length), count + 1);
     } finally { await browser.close(); }
   });
 }
