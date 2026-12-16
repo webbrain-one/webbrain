@@ -1,10 +1,38 @@
 # WebBrain
 
-> WebBrain is an open-source AI browser extension. Its local Model Context Protocol (MCP) server lets agents such as Codex and Claude Code work in the user's signed-in tabs without copying cookies.
+> WebBrain is a free, open-source AI browser agent for Chrome, Firefox, and Edge (GPL-3.0-or-later). It lives in a browser side panel next to your tabs: ask questions about the open page, summarize or extract from it, or let it click, type, and navigate to complete multi-step tasks. It runs on the model you choose — WebBrain Compass by default with no API key or local setup, a cloud API, or a local OpenAI-compatible server such as llama.cpp, Ollama, or LM Studio. Its local Model Context Protocol (MCP) server also lets coding agents such as Codex and Claude Code work in the user's signed-in tabs without copying cookies.
+
+Three modes control what the agent may do in the browser. Ask is read-only: it reads the page, answers, and fetches URLs. Act can click, type, navigate, upload, download, and fill forms. Dev adds page source, styles, console, network, and reversible page edits. The user guide is also available in multiple languages from the docs index.
+
+## Install and first use
+
+- [Install WebBrain in Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb)
+- [Install WebBrain in Firefox from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/webbrain/)
+- [Install WebBrain in Edge from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo)
+- [All download options, including loading from source](https://webbrain.one/#download)
+- [Your first 10 minutes: open the panel and run a first task](https://webbrain.one/docs/#first-run)
+- [WebBrain user guide overview](https://webbrain.one/docs/)
+- [Frequently asked questions](https://webbrain.one/docs/faq/)
+
+## Use WebBrain
+
+- [Pick the mode before the prompt: Ask, Act, or Dev](https://webbrain.one/docs/#modes)
+- [Settings, explained section by section](https://webbrain.one/docs/settings/)
+- [Keyboard shortcuts, including starting a message with /ask, /act, or /dev](https://webbrain.one/docs/shortcuts/)
+- [Providers and models: Compass, cloud APIs, routers, and local models](https://webbrain.one/docs/providers/)
+- [Run WebBrain with a local Ollama server](https://webbrain.one/docs/ollama/)
+- [Add web tools to LM Studio with the LM Studio plugin](https://webbrain.one/docs/lm-studio/)
+- [WebBrain Companion, the desktop app for local models and supported account subscriptions](https://webbrain.one/companion/)
+- [Modes, safety, permissions, and privacy](https://webbrain.one/docs/safety/)
+- [Exports and saved workflows, and what is sensitive in each file](https://webbrain.one/docs/formats/)
+- [Use WebBrain in Google Workspace: Docs, Sheets, Slides, Forms, and Drive](https://webbrain.one/docs/google-workspace/)
+- [Apocalypse Mode: offline local models and reference material in the browser](https://webbrain.one/docs/apocalypse-mode/)
+
+## For coding agents (MCP)
 
 For example, an agent can ask WebBrain to read an open CI dashboard, then compare the failing jobs with a local code change.
 
-## Connect an MCP client
+### Connect an MCP client
 
 Run the client and browser on the same computer with Node.js 20 or newer. The client launches `npx -y @webbrain/mcp-server` over stdio. The extension connects to `ws://127.0.0.1:17374/extension`. Keep the port local and the pairing key private.
 
@@ -15,7 +43,7 @@ Run the client and browser on the same computer with Node.js 20 or newer. The cl
 - [Pair the extension in Settings → Bridge and verify with `webbrain_connection`](https://webbrain.one/docs/mcp/#browser)
 - [Troubleshoot connection and pairing errors](https://webbrain.one/docs/mcp/#troubleshooting)
 
-## Use the MCP tools
+### Use the MCP tools
 
 Pass a complete task to `webbrain_run`. The default `ask` mode is read-only. Use `act` only when the user requests browser interaction. WebBrain checks permissions in the browser. For structured data, `webbrain_extract` always runs in read-only mode and takes a JSON Schema in `output_schema`.
 
@@ -26,5 +54,10 @@ Pass a complete task to `webbrain_run`. The default `ask` mode is read-only. Use
 
 ## Optional
 
+- [Coding agents guide: use Compass from an editor or CLI](https://webbrain.one/docs/coding-agents/)
+- [WebBrain for websites: add an AI guide to your own site](https://webbrain.one/websites/)
+- [WebBrain blog](https://webbrain.one/blog/)
+- [WebBrain source code and README on GitHub](https://github.com/webbrain-one/webbrain)
+- [Technical contributor docs: architecture, tools, security model, and data flow](https://github.com/webbrain-one/webbrain/tree/main/docs)
 - [MCP server README with configuration and examples](https://raw.githubusercontent.com/webbrain-one/webbrain/main/integrations/mcp-server/README.md)
 - [MCP server source code](https://github.com/webbrain-one/webbrain/tree/main/integrations/mcp-server)
