@@ -107,6 +107,18 @@ export function scanVisualViewport(dom = null, labels = []) {
     }
     return false;
   };
+  // Transparent paint can leave visibility and opacity untouched while the
+  // glyphs never reach the screenshot.
+  const transparentPaint = value => {
+    if (!value) return false;
+    if (value === 'transparent') return true;
+    const fn = value.match(/^[a-z]+\((.+)\)$/)?.[1];
+    if (!fn) return false;
+    const slash = fn.indexOf('/');
+    const alpha = slash >= 0 ? fn.slice(slash + 1).trim()
+      : (/^rgba?|^hsla?/.test(value) && fn.split(',').length === 4 ? fn.split(',').at(-1).trim() : null);
+    return alpha !== null && parseFloat(alpha) === 0;
+  };
   // The mask remains mandatory. At most one static caption can decorate a
   // fully visible, single-line control or heading. Never match substrings.
   const markLabel = (el, node, rect, box, style) => {
@@ -114,6 +126,8 @@ export function scanVisualViewport(dom = null, labels = []) {
     const caption = labels.indexOf(node.data.trim());
     if (caption < 0 || !el.matches('a[href],button,h1,h2,h3,h4,h5,h6')
         || style.visibility !== 'visible' || style.opacity !== '1' || hiddenAncestor(el)
+        || transparentPaint(style.color)
+        || transparentPaint(style.getPropertyValue('-webkit-text-fill-color'))
         || style.writingMode !== 'horizontal-tb' || style.textTransform !== 'none'
         || rect.left < 0 || rect.top < 0 || rect.right > width || rect.bottom > height
         || rect.height < 10 || rect.height > 64 || rect.width < 12
