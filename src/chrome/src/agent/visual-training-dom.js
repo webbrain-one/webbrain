@@ -252,17 +252,30 @@ function matches(source, context, scan) {
       ['x','y','w','h','role'].every(k => c[k] === scan.controls[i][k]));
 }
 
+function committedSelectorLink(before, url) {
+  const { feedback, selectorOperation, started, scan } = before;
+  const marker = feedback.agentDocument;
+  return !!selectorOperation && marker?.operationId === selectorOperation && marker.at >= started
+    && marker.url === url && feedback.url === url && scan.selected.href === url
+    && scan.controls[scan.selected.index].role === 'link'
+    && !(feedback.traversedAt >= started) && !feedback.traversalAttribution;
+}
+
 async function capture(agent, tabId, target, previous, expired, deadline, reading) {
   const { tabs } = api();
   const context = await getVisualContext(agent, tabId);
   if (expired() || !context || previous && !current(previous.context, context)) return null;
   const tab = await tabs.get(tabId);
   if (expired() || !active(tab, tabId, context.url) || !publicPage(tab.url)) return null;
-  if (previous?.receipt && !previous.edit && !await isolated(tabId, dispatchReceipt, { token: previous.receipt })) return null;
   if (previous && previous.scan.url !== tab.url) {
     if (previous.kind !== 'click' || previous.scan.selected.href !== tab.url) return null;
     target = { navigation: true };
   }
+  // A committed link destroyed the previous document's isolated listener.
+  // Only its own AX-bound dispatch can substitute for the missing receipt.
+  const committed = target.navigation && previous.receipt && committedSelectorLink(previous, tab.url);
+  if (previous?.receipt && !previous.edit && !committed
+      && !await isolated(tabId, dispatchReceipt, { token: previous.receipt })) return null;
   let stale = false;
   const activated = event => { if (event.windowId === tab.windowId) stale = true; };
   const updated = (id, info) => { if (id === tabId && (info.url || info.status === 'loading')) stale = true; };
@@ -275,6 +288,7 @@ async function capture(agent, tabId, target, previous, expired, deadline, readin
     if (expired()) return null;
     const first = await scan(tabId, target);
     if (!first || first.url !== context.url || !await valid()) return null;
+    if (committed && first.documentStart === previous.scan.documentStart) return null;
     const focused = target.focused && first.controls[first.selected.index]?.role === 'textbox'
       && (!first.selected.state || target.clear);
     if (target.point && !focused) return null;
@@ -367,6 +381,8 @@ function outcome(before, after, result) {
   const prev = before.scan.selected, next = after.scan.selected;
   const role = before.scan.controls[prev.index].role;
   if (before.scan.url !== after.scan.url) {
+    if (before.receipt && before.scan.documentStart !== after.scan.documentStart
+        && !committedSelectorLink(before, after.scan.url)) return;
     if (result.success === true && before.kind === 'click' && role === 'link' && prev.href === after.scan.url
         && [before.feedback.agentRoute, before.feedback.agentDocument].some(m =>
           m?.operationId && m.at >= before.started && m.url === after.scan.url)) {
@@ -399,6 +415,10 @@ export async function finishDomAction(agent, tabId, before, result, probe) {
     // A ref-less edit needs both native dispatch proof and exact local readback.
     const bound = (result.ref_id || probe?.refId) === selected.ref;
     if (!before.receipt && !bound) return;
+    if (bound && before.receipt && before.name === 'click' && selected.href) {
+      const selectorOperation = agent._pageFeedbackSelectorOperation?.(before.feedback, result, selected.ref, before.scan.url);
+      if (selectorOperation) before = { ...before, selectorOperation };
+    }
     if (before.edit) {
       if (result.success !== true || result.verified !== true || result.error || result.formValidationFailed) return;
       before.requireTrusted = !bound || result.method === 'cdp-insert-focused';

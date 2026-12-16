@@ -6,10 +6,19 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [51.2.0] - 2026-12-16
+
 ### Added
+- Turn a page into interactive flashcards and switch between the deck and a table without losing your place.
 - [Apocalypse Mode](https://webbrain.one/apocalypse-mode/) now has a dedicated page showing what to download before going offline and how to use the saved resources. Selected landing pages also link to relevant demos and everyday browser tools.
 - Explore four featured WebBrain demos in a homepage carousel. Swipe, use the arrow keys or select a cover to switch demos. Watch each recording on the homepage or open the step-by-step guide. The footer’s **Use cases** menu links to all the guides.
 - The homepage now groups three core features under a panoramic cave painting. Open the video downloader, full-page screenshot, screen recorder and form autofill guides directly, or expand the technical details.
+
+### Fixed
+- Full-page screenshots now capture scrollable chat panels and restart a tile when content moves during capture.
+- With **Help Improve WebBrain** enabled, the extension can verify more masked examples of typing after a coordinate click and following a link after a partial screen update. It checks the selected control and the resulting page before recording a successful navigation.
+- Public documentation that mentions “Signing Key” no longer triggers the sign-in filter. Sign-in controls and fields that ask for signing keys remain excluded.
+- Existing sharing preferences are preserved. Visual examples still require an eligible agent action and the browser's applicable permissions.
 
 ## [51.1.0] - 2026-12-15
 
