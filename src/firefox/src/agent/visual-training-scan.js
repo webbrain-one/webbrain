@@ -138,8 +138,49 @@ export function scanVisualViewport(dom = null, labels = []) {
     return false;
   };
   // Hit testing skips pointer-events:none overlays, so elementsFromPoint
-  // cannot prove a label is visible. Any painted element covering the
-  // centre of the range disqualifies the caption.
+  // cannot prove a label is visible. A painted element covering the centre
+  // of the range disqualifies the caption only when it paints above el:
+  // a background layer behind a positioned label is not an occluder.
+  const paintLayer = style => {
+    const z = style.zIndex === 'auto' ? 0 : parseInt(style.zIndex, 10) || 0;
+    if (style.position !== 'static') {
+      if (style.zIndex !== 'auto' && z < 0) return { layer: 0, z };
+      if (style.zIndex !== 'auto' && z > 0) return { layer: 5, z };
+      return { layer: 4, z: 0 };
+    }
+    if (style.float !== 'none') return { layer: 2, z: 0 };
+    return { layer: style.display.startsWith('inline') ? 3 : 1, z: 0 };
+  };
+  const paintsAbove = (other, el) => {
+    const elPath = [], otherPath = [];
+    for (let node = el; node; node = node.parentElement) elPath.push(node);
+    for (let node = other; node; node = node.parentElement) otherPath.push(node);
+    const otherSet = new Set(otherPath);
+    const common = elPath.find(node => otherSet.has(node));
+    if (!common) return true;
+    const elChild = elPath[elPath.indexOf(common) - 1];
+    const otherChild = otherPath[otherPath.indexOf(common) - 1];
+    if (!elChild || !otherChild || elChild === otherChild) return false;
+    const above = paintLayer(getComputedStyle(otherChild)), below = paintLayer(getComputedStyle(elChild));
+    if (above.layer !== below.layer) return above.layer > below.layer;
+    if ((above.layer === 0 || above.layer === 5) && above.z !== below.z) return above.z > below.z;
+    return !!(otherChild.compareDocumentPosition(elChild) & Node.DOCUMENT_POSITION_PRECEDING);
+  };
+  const pseudoAbove = (other, part, pseudo, el) => {
+    if (pseudo.position === 'static') return other === el ? part === '::after' : paintsAbove(other, el);
+    const z = pseudo.zIndex === 'auto' ? 0 : parseInt(pseudo.zIndex, 10) || 0;
+    if (other === el) return z >= 0;
+    if (other.contains(el)) {
+      let child = el;
+      while (child.parentElement !== other) child = child.parentElement;
+      const pseudoLayer = paintLayer(pseudo), childLayer = paintLayer(getComputedStyle(child));
+      if (pseudoLayer.layer !== childLayer.layer) return pseudoLayer.layer > childLayer.layer;
+      if ((pseudoLayer.layer === 0 || pseudoLayer.layer === 5) && pseudoLayer.z !== childLayer.z)
+        return pseudoLayer.z > childLayer.z;
+      return part === '::after';
+    }
+    return z >= 0 && paintsAbove(other, el);
+  };
   const occludedLabel = (el, rect) => {
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
     for (const other of elements) {
@@ -147,19 +188,21 @@ export function scanVisualViewport(dom = null, labels = []) {
       if (x < box.left || x > box.right || y < box.top || y > box.bottom) continue;
       for (const part of ['::before', '::after']) {
         const pseudo = getComputedStyle(other, part);
-        if (!transparentPaint(pseudo.color) && !['none', 'normal', '""'].includes(pseudo.content)) return true;
-        if (!transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none'
-            || pseudo.boxShadow !== 'none') return true;
+        const painted = (!transparentPaint(pseudo.color) && !['none', 'normal', '""'].includes(pseudo.content))
+            || !transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none'
+            || pseudo.boxShadow !== 'none';
+        if (painted && pseudoAbove(other, part, pseudo, el)) return true;
       }
       if (other === el || el.contains(other) || other.contains(el)) continue;
       const style = getComputedStyle(other);
       if (style.visibility !== 'visible' || style.opacity === '0') continue;
-      if (!transparentPaint(style.backgroundColor) || style.backgroundImage !== 'none'
+      const painted = !transparentPaint(style.backgroundColor) || style.backgroundImage !== 'none'
           || style.boxShadow !== 'none'
-          || other.matches('img,picture,video,canvas,svg,iframe,input,textarea,select,embed,object')) return true;
-      if (!transparentPaint(style.color)
-          && !transparentPaint(style.getPropertyValue('-webkit-text-fill-color'))
-          && [...other.childNodes].some(node => node.nodeType === 3 && node.textContent.trim())) return true;
+          || other.matches('img,picture,video,canvas,svg,iframe,input,textarea,select,embed,object')
+          || (!transparentPaint(style.color)
+            && !transparentPaint(style.getPropertyValue('-webkit-text-fill-color'))
+            && [...other.childNodes].some(node => node.nodeType === 3 && node.textContent.trim()));
+      if (painted && paintsAbove(other, el)) return true;
     }
     return false;
   };
