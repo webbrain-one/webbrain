@@ -302,9 +302,39 @@ export function scanVisualViewport(dom = null, labels = []) {
     }
     return false;
   };
+  const shadowCoversPoint = (value, box, x, y, transparentSurface) => {
+    if (!value || value === 'none') return false;
+    const parts = [];
+    let depth = 0, current = '';
+    for (const ch of value) {
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) { parts.push(current); current = ''; } else current += ch;
+    }
+    parts.push(current);
+    for (const part of parts) {
+      if (part.includes('transparent')) continue;
+      const color = part.match(/rgba\(([^)]*)\)/);
+      if (color && parseFloat(color[1].split(',').at(-1)) === 0) continue;
+      const lengths = part.match(/-?\d+(?:\.\d+)?px/g)?.map(v => parseFloat(v)) || [];
+      const [ox = 0, oy = 0, blur = 0, spread = 0] = lengths;
+      if (part.includes('inset')) {
+        const hole = { left: box.left + spread + ox - blur, right: box.right - spread + ox + blur,
+          top: box.top + spread + oy - blur, bottom: box.bottom - spread + oy + blur };
+        if (x < hole.left || x > hole.right || y < hole.top || y > hole.bottom) return true;
+      } else {
+        const rect = { left: box.left + ox - spread - blur, right: box.right + ox + spread + blur,
+          top: box.top + oy - spread - blur, bottom: box.bottom + oy + spread + blur };
+        const insideRect = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+        const insideBox = x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+        if (insideRect && (!insideBox || transparentSurface)) return true;
+      }
+    }
+    return false;
+  };
   const pseudoCoversCenter = (other, part, pseudo, el, rect, x, y) => {
     // In-flow pseudo boxes lay out outside the label text range.
-    if (pseudo.position === 'static') return false;
+    if (pseudo.position === 'static') return null;
     let cbNode = null;
     if (pseudo.position === 'absolute') {
       for (let node = other; node; node = node.parentElement) {
@@ -336,9 +366,10 @@ export function scanVisualViewport(dom = null, labels = []) {
       part === '::before' ? hostLeft : (other === el ? rect.right : hostRight - (width || 0)));
     const [y1, y2] = resolve(px(pseudo.top), px(pseudo.bottom), height, cbTop, cbHeight,
       part === '::before' ? hostTop : (other === el ? rect.bottom : hostBottom - (height || 0)));
-    if (x < x1 || x > x2 || y < y1 || y > y2) return false;
-    return pseudo.clipPath === 'none'
-      || clipContainsPoint(pseudo.clipPath, { left: x1, top: y1, width: x2 - x1, height: y2 - y1 }, x, y) !== false;
+    if (x < x1 || x > x2 || y < y1 || y > y2) return null;
+    if (pseudo.clipPath !== 'none'
+        && clipContainsPoint(pseudo.clipPath, { left: x1, top: y1, width: x2 - x1, height: y2 - y1 }, x, y) === false) return null;
+    return [x1, y1, x2, y2];
   };
   const occludedLabel = (el, rect) => {
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
@@ -351,16 +382,21 @@ export function scanVisualViewport(dom = null, labels = []) {
         const painted = generates && pseudo.visibility === 'visible' && pseudo.opacity !== '0'
           && !effectivelyInvisible(other)
           && ((!transparentPaint(pseudo.color) && pseudo.content !== '""')
-            || !transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none'
-            || pseudo.boxShadow !== 'none');
-        if (painted && pseudoAbove(other, part, pseudo, el) && !occluderClipped(other, x, y)
-            && pseudoCoversCenter(other, part, pseudo, el, rect, x, y)) return true;
+            || !transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none');
+        const interval = pseudoCoversCenter(other, part, pseudo, el, rect, x, y);
+        if (interval && pseudoAbove(other, part, pseudo, el) && !occluderClipped(other, x, y)) {
+          const intervalBox = { left: interval[0], top: interval[1], right: interval[2], bottom: interval[3] };
+          const shadowPainted = generates && pseudo.visibility === 'visible' && pseudo.opacity !== '0'
+            && !effectivelyInvisible(other)
+            && shadowCoversPoint(pseudo.boxShadow, intervalBox, x, y,
+              transparentPaint(pseudo.backgroundColor) && pseudo.backgroundImage === 'none');
+          if (painted || shadowPainted) return true;
+        }
       }
       if (other === el || el.contains(other) || other.contains(el)) continue;
       const style = getComputedStyle(other);
       if (style.visibility !== 'visible' || effectivelyInvisible(other)) continue;
       const surfacePainted = !transparentPaint(style.backgroundColor) || style.backgroundImage !== 'none'
-          || style.boxShadow !== 'none'
           || other.matches('img,picture,video,canvas,svg,iframe,input,textarea,select,embed,object');
       let textPainted = false;
       if (!surfacePainted && !transparentPaint(style.color)
@@ -375,7 +411,9 @@ export function scanVisualViewport(dom = null, labels = []) {
           }
         }
       }
-      const painted = surfacePainted || textPainted;
+      const shadowPainted = shadowCoversPoint(style.boxShadow, box, x, y,
+        transparentPaint(style.backgroundColor) && style.backgroundImage === 'none');
+      const painted = surfacePainted || textPainted || shadowPainted;
       if (painted && paintsAbove(other, el) && !occluderClipped(other, x, y)) return true;
     }
     return false;
