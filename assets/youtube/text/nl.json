@@ -5,21 +5,22 @@
       "title": "Zo vind je de GitHub-commit van een Python-pakket op PyPI",
       "tags": ["Python-pakketten", "PyPI", "Requests 2.34.2", "broncode controleren", "GitHub-commit", "PyPI Trusted Publishing"],
       "cues": [
-        "Welke code zit in deze versie van Requests? Vraag WebBrain om een samenvatting.",
-        "Controleer de domeinnaam voordat je eenmalig toegang geeft.",
-        "Volg de link in de versiegegevens naar GitHub.",
-        "Vergelijk vóór installatie de volledige hash van de commit met de bestandsgegevens op PyPI."
+        "Welke commit hoort bij Requests 2.34.2?",
+        "Kies op PyPI voor ‘Vat deze bibliotheek samen’.",
+        "WebBrain vond de repository en de commit voor beide bestanden van deze versie.",
+        "Vergelijk de hash met die van de publicatie op PyPI. Alle 40 tekens komen overeen."
       ]
     },
     "734": {
       "title": "Flitskaarten maken van een Wikipedia-artikel over fotosynthese",
       "tags": ["Flitskaarten maken", "Wikipedia", "fotosynthese", "biologie leren", "actief ophalen", "flashcards"],
       "cues": [
-        "Kun je fotosynthese uitleggen? Laat WebBrain flitskaarten maken van het Wikipedia-artikel.",
-        "Dek de antwoorden af en lees alleen de vragen links.",
-        "Waarom zien planten er groen uit? Bedenk eerst zelf een antwoord.",
-        "Bladgroen kaatst groen licht terug. Vergelijk het antwoord met de uitleg in het artikel."
-      ]
+        "Maak flitskaarten van het Wikipedia-artikel over fotosynthese.",
+        "Waarom zien planten er groen uit? Denk even na en bekijk het antwoord.",
+        "Bladgroen kaatst groen licht terug. Ga voor de volgende vraag één kaart verder.",
+        "Schakel over naar de tabel om van elke kaart de vraag en het antwoord te zien."
+      ],
+      "note": "In deze preview zie je een voorbeeldset in de flitskaartenweergave van WebBrain."
     },
     "735": {
       "title": "Brown v. Board of Education – Zo vind je de motivering van de uitspraak",
@@ -45,10 +46,10 @@
       "title": "Cafeïne op PubChem – Zo vind je de molecuulformule en molecuulmassa",
       "tags": ["PubChem", "molecuulformule van cafeïne", "molecuulmassa", "CID 2519", "scheikunde leren", "C8H10N4O2"],
       "cues": [
-        "Zoek cafeïne op in PubChem. Vraag WebBrain om een samenvatting.",
-        "Geef eenmalig toegang en vergelijk het nummer met dat op de pagina.",
-        "Komt de formule overeen met de oorspronkelijke vermelding van cafeïne?",
-        "Schrijf bij de molecuulmassa ook de eenheid en de link naar de bron."
+        "Wat is de molecuulmassa van cafeïne? Open de pagina op PubChem.",
+        "Kies ‘Vat deze stof samen’ en vergelijk de registratienummers.",
+        "WebBrain toont de formule en een massa van 194,19 gram per mol.",
+        "Vergelijk beide met de bron. Noteer bij het getal ook de eenheid."
       ]
     },
     "738": {
@@ -56,19 +57,19 @@
       "tags": ["Octrooi lezen", "octrooiconclusies", "Google Patents", "technische tekeningen", "bouwsteentjes", "US3005282A"],
       "cues": [
         "Hoe blijven deze bouwsteentjes vastzitten? Open het octrooi uit 1961.",
-        "WebBrain vat hier een deel van de pagina samen.",
-        "De nopjes klemmen tussen buis en binnenwand. Controleer de eerste conclusie.",
-        "Lees het hele octrooi. Met deze samenvatting alleen kun je de beschermingsomvang niet bepalen."
+        "Vraag WebBrain om een samenvatting. Zoek de eerste octrooiconclusie.",
+        "Die beschrijft hoe een nop vastklemt tussen een buisje en een zijwand.",
+        "Kijk naar figuur twee. Telkens vier noppen klemmen een buisje in het midden vast."
       ]
     },
     "739": {
-      "title": "Geldt het salaris in deze vacature van Vercel ook voor New York?",
-      "tags": ["Vacature analyseren", "salarisindicatie", "hybride werken", "Vercel", "Greenhouse", "San Francisco en New York"],
+      "title": "Wat verdient een softwareontwikkelaar bij Vercel in San Francisco?",
+      "tags": ["salaris softwareontwikkelaar", "vacature Vercel", "werken in San Francisco", "hybride werken", "arbeidsvoorwaarden", "Greenhouse"],
       "cues": [
-        "Eén baan, twee steden. Verdien je in beide steden evenveel?",
-        "Laat WebBrain de arbeidsvoorwaarden voor deze hybride functie opzoeken.",
-        "Vercel noemt hier alleen de salarissen voor San Francisco.",
-        "Solliciteer je in New York? Vraag wat je daar kunt verdienen. Het salaris kan verschillen."
+        "Wat verdient een softwareontwikkelaar in deze baan in San Francisco?",
+        "Laat WebBrain de salarisschaal, eisen en extra’s opzoeken.",
+        "Je werkt hybride en bent drie dagen per week op kantoor.",
+        "De vacature noemt voor San Francisco een basissalaris van 196.000 tot 294.000 dollar."
       ]
     },
     "740": {
@@ -92,14 +93,15 @@
       ]
     },
     "742": {
-      "title": "Booking.com – Zo controleer je of je gratis kunt annuleren",
-      "tags": ["Gratis annuleren", "hotel boeken", "Booking.com", "annuleringskosten", "boekingsvoorwaarden", "Six Senses London"],
+      "title": "Betaalt Travelodge ook ontbijt en wifi terug bij annulering?",
+      "tags": ["hotel annuleren", "Travelodge", "terugbetaling", "vooruitbetaald ontbijt", "betaalde wifi", "boekingsvoorwaarden"],
       "cues": [
-        "Kun je deze hotelkamer na het boeken gratis annuleren?",
-        "WebBrain bekijkt de hotelpagina. De reisdata en het tarief ontbreken nog.",
-        "Je ziet de inchecktijden. De deadline voor annulering blijft onduidelijk.",
-        "Kies je reisdata, kamer en tarief. Controleer daarna de annuleringskosten en de uiterste annuleringsdatum."
-      ]
+        "Travelodge belooft het hele bedrag terug. Ook voor ontbijt en wifi?",
+        "Laat WebBrain de regels voor terugbetaling in de voorwaarden opzoeken.",
+        "Annuleer vóór twaalf uur op de aankomstdag voor restitutie van kamer en vooruitbetaald ontbijt.",
+        "Betaalde wifi valt erbuiten. Die uitzondering staat bij de extra diensten."
+      ],
+      "note": "Deze bewerkte video toont een begeleide WebBrain-sessie op de openbare website van Travelodge. Een lokaal model koos de link naar de voorwaarden en baseerde het antwoord op de gevonden bepalingen."
     }
   }
 }

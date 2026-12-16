@@ -12,10 +12,10 @@
         "PyPI Trusted Publishing"
       ],
       "cues": [
-        "¿Qué código lleva Requests? Pide a WebBrain un resumen del paquete.",
-        "Verifica el dominio de PyPI y autoriza un único acceso.",
-        "Sigue los datos de la versión hasta el commit en GitHub.",
-        "Antes de instalar, contrasta el hash completo con la ficha del archivo en PyPI."
+        "¿De qué commit procede Requests 2.34.2?",
+        "En PyPI, selecciona «Resumir esta biblioteca».",
+        "WebBrain ha encontrado el repositorio y el commit del que proceden ambos archivos.",
+        "Compara el identificador con el del commit publicado en PyPI. Coinciden los 40 caracteres."
       ]
     },
     "734": {
@@ -30,10 +30,11 @@
       ],
       "cues": [
         "¿Recuerdas la fotosíntesis? WebBrain convierte el artículo de Wikipedia en tarjetas.",
-        "Tapa las respuestas y lee solo las preguntas.",
-        "¿Por qué vemos verdes las plantas?",
-        "La clorofila refleja la luz verde. Comprueba la explicación en el artículo."
-      ]
+        "¿Por qué las plantas se ven verdes? Piénsalo y luego muestra la respuesta.",
+        "La clorofila refleja la luz verde. Pasa a la siguiente tarjeta para probar con otra pregunta.",
+        "Cambia a la tabla para ver las dos caras de todas las tarjetas."
+      ],
+      "note": "Esta vista previa muestra un conjunto de tarjetas de ejemplo en la interfaz de estudio de WebBrain."
     },
     "735": {
       "title": "Brown v. Board of Education – Cómo verificar una cita de la sentencia",
@@ -80,10 +81,10 @@
         "C8H10N4O2"
       ],
       "cues": [
-        "Busca cafeína en PubChem y pide un resumen a WebBrain.",
-        "Autoriza una sola consulta y compara los números de registro.",
-        "Comprueba la fórmula en la ficha original de la cafeína.",
-        "Al anotar el peso molecular, incluye la unidad y el enlace a la ficha."
+        "¿Cuál es la masa molar de la cafeína? Abre su ficha en PubChem.",
+        "Elige «Resumir este compuesto» y comprueba que coincidan los identificadores.",
+        "WebBrain muestra la fórmula y una masa molar de 194,19 gramos por mol.",
+        "Compara ambos datos con la ficha original. Anota la cifra con su unidad."
       ]
     },
     "738": {
@@ -98,26 +99,26 @@
       ],
       "cues": [
         "¿Cómo encajan estos bloques? Abre la patente de 1961.",
-        "WebBrain solo resume una parte de esta página.",
-        "Los salientes encajan entre tubo y pared. Revisa la primera reivindicación.",
-        "Lee la patente completa. Un resumen parcial no determina su alcance legal."
+        "Pide un resumen a WebBrain y busca la explicación de la primera reivindicación.",
+        "Describe cómo queda sujeto un saliente entre un tubo y una pared lateral.",
+        "Fíjate en la figura 2. Cada grupo de cuatro salientes sujeta un tubo en el centro."
       ]
     },
     "739": {
-      "title": "¿En qué ciudad se aplica el rango salarial de esta oferta de Vercel?",
+      "title": "¿Qué sueldo ofrece Vercel en San Francisco en ingeniería de software?",
       "tags": [
-        "Rango salarial",
-        "oferta de empleo",
+        "Salario base",
+        "oferta de Vercel",
+        "San Francisco",
+        "ingeniería de software",
         "trabajo híbrido",
-        "empleo en Vercel",
-        "transparencia salarial",
-        "San Francisco y Nueva York"
+        "Greenhouse"
       ],
       "cues": [
-        "Un puesto en dos ciudades. ¿Se cobra lo mismo?",
-        "Pide a WebBrain los requisitos de este puesto híbrido.",
-        "La banda salarial que publica Vercel corresponde a San Francisco.",
-        "¿Te interesa Nueva York? Pregunta por la banda de allí. El sueldo puede variar."
+        "¿Cuánto se cobra en este puesto de ingeniería de software en San Francisco?",
+        "Pide a WebBrain el rango salarial, los requisitos y las prestaciones.",
+        "El puesto es híbrido. Hay que ir a la oficina tres días a la semana.",
+        "En San Francisco, la oferta indica un salario base anual de 196.000 a 294.000 dólares."
       ]
     },
     "740": {
@@ -155,21 +156,22 @@
       ]
     },
     "742": {
-      "title": "Cómo comprobar si tu tarifa de Booking.com incluye cancelación gratuita",
+      "title": "¿Travelodge reembolsa el desayuno y el wifi si cancelas?",
       "tags": [
-        "Cancelación gratuita",
-        "Booking.com",
-        "reservas de hotel",
-        "plazo de cancelación",
-        "tarifas de hotel",
-        "Six Senses London"
+        "Reembolso del hotel",
+        "Travelodge",
+        "cancelar una reserva",
+        "desayuno de prepago",
+        "wifi de pago",
+        "servicios adicionales"
       ],
       "cues": [
-        "¿Puedes cancelar la reserva de esta habitación sin pagar?",
-        "WebBrain revisa el anuncio. Aún faltan las fechas y la tarifa.",
-        "El horario de entrada no indica el plazo de cancelación.",
-        "Elige habitación y tarifa. Comprueba los gastos y los plazos para esas fechas."
-      ]
+        "¿El reembolso íntegro de Travelodge incluye el desayuno y el wifi?",
+        "Pide a WebBrain que busque las cláusulas de reembolso en las condiciones de reserva.",
+        "Si cancelas antes del mediodía del día de llegada, recuperas el importe de la habitación y del desayuno prepagado.",
+        "El wifi de pago queda excluido. La excepción figura en el apartado de servicios adicionales."
+      ],
+      "note": "Esta demostración editada muestra una sesión guiada de WebBrain en el sitio público de Travelodge. Un modelo local seleccionó el enlace a las condiciones y respondió a partir de las cláusulas consultadas."
     }
   }
 }
