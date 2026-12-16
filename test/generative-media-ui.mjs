@@ -77,7 +77,7 @@ try {
         await resolution.selectOption('480p');
         await page.locator('#btn-save-image-gen').click();
         await page.waitForFunction(() => testStore.imageGenModel?.videoResolution === '480p');
-        assert.deepEqual(await provider.locator('option').evaluateAll(options => options.map(option => option.value)), ['fal', 'openrouter', 'comfyrouter', 'atlascloud', 'comfyui']);
+        assert.deepEqual(await provider.locator('option').evaluateAll(options => options.map(option => option.value)), ['fal', 'openrouter', 'comfyrouter', 'yir', 'atlascloud', 'comfyui']);
         // The Fal provider comes prefilled with fal.ai's queue and can be
         // pointed at a fal-style server of your own, which needs no key.
         const baseUrl = page.locator('#image-gen-base-url');
@@ -149,7 +149,7 @@ try {
         await page.locator('#btn-clear-image-gen').click();
         await page.waitForFunction(() => testStore.imageGenModel == null);
         assert.equal(await page.locator('#image-gen-workflow').inputValue(), '');
-        for (const value of ['fal', 'openrouter', 'comfyrouter', 'atlascloud', 'comfyui']) {
+        for (const value of ['fal', 'openrouter', 'comfyrouter', 'yir', 'atlascloud', 'comfyui']) {
           await provider.selectOption(value);
           assert.equal(await page.locator('#image-gen-api-key').inputValue(), '');
           if (value === 'fal') assert.equal(await page.locator('#image-gen-video-resolution').inputValue(), '480p', 'Clear returns to the default');

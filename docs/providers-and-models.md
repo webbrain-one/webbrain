@@ -281,6 +281,7 @@ Configure **Settings → Models → Generative** for the
 | fal.ai | API key; image and video model IDs (optional) | `fal-ai/flux/schnell` / `xai/grok-imagine-video/v1.5/lite/text-to-video` | fal.ai queue API; existing saved fal.ai settings remain compatible |
 | OpenRouter | API key; image and video model IDs (optional) | `google/gemini-2.5-flash-image` / `x-ai/grok-imagine-video-1.5-lite` | [Dedicated Image API](https://openrouter.ai/docs/guides/overview/multimodal/image-generation) and video API; inline media appears in chat with a save link |
 | Comfy Router | Comfy API key; image and video `provider/model` IDs (optional), each with optional input JSON | `bfl/flux-2-pro` / `xai/grok-imagine-video-1.5-lite` | [Queued requests](https://docs.comfy.org/development/comfy-router/queued-delivery); hosted or inline media |
+| [Yir](https://yir.ai/?utm_source=github&utm_medium=integration&utm_campaign=webbrain) | Gateway API key and optional model IDs | `alibaba/z-image-turbo` / `google/veo-3.1-lite-generate-001` | Quotes each job, sets the quoted amount as its spending cap, then polls for a temporary media URL. Save results before the link expires. |
 | Atlas Cloud | API key; image and video model IDs (optional) | `black-forest-labs/flux-3/text-to-image` / `xai/grok-imagine-video-v1.5-lite/text-to-video` | Async `generateImage` / `generateVideo` tasks polled at `/api/v1/model/prediction/{id}`; hosted media; video inputs read from the model's public schema |
 | ComfyUI (localhost) | Local server URL (default `http://127.0.0.1:8188`); image workflow JSON in API format, optional video workflow | — | Local `/prompt`, `/history/{prompt_id}`, and `/view` endpoints; no API key |
 
@@ -335,7 +336,7 @@ can charge for a partner generation already in flight. Inline media is limited t
 as media assets, so their previews and save links survive panel reopening without
 putting base64 bytes in the run journal or model context.
 
-With a fal.ai, OpenRouter, Comfy Router or Atlas Cloud video model, a video can be longer
+With a fal.ai, OpenRouter, Comfy Router, Yir or Atlas Cloud video model, a video can be longer
 than one clip. The model estimates how long the requested video should run
 (`estimated_duration`). A single clip can set `duration`, `aspect_ratio` and
 `resolution`, which are checked against what the video model accepts before

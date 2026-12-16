@@ -859,6 +859,54 @@ async function comfyRouterJob({ model, apiKey, body, fetchImpl, signal, timeoutM
   } finally { operation.dispose(); }
 }
 
+// One submission per clip. Only status reads can be retried after a job is accepted.
+async function yirJob({ kind, model, apiKey, prompt, parameters, fetchImpl, signal, timeoutMs, pollMs }) {
+  const operation = operationSignal(signal, timeoutMs);
+  const request = (path, init = {}) => {
+    operation.signal.throwIfAborted();
+    return fetchImpl('https://gateway.yir.ai/v1/' + path, {
+      ...init, headers: { Authorization: `Bearer ${apiKey}`, ...init.headers },
+      signal: operation.signal, redirect: 'error', credentials: 'omit',
+    });
+  };
+  const post = async (action, body, headers) => jsonResponse(await request(`${kind}s/${action}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body),
+  }), 'Yir ' + action);
+  try {
+    const body = { model, input: { type: 'text', prompt }, parameters };
+    const quote = await post('quotes', body);
+    const amount = quote.primary?.amount;
+    if (!quote.supply?.available || !Number.isFinite(Number(amount)) || !(Number(amount) > 0)) {
+      throw new Error('Yir cannot quote this model and configuration.');
+    }
+    const { id } = await post('generations', { ...body, max_cost: amount }, { 'Idempotency-Key': crypto.randomUUID() });
+    if (!/^[A-Za-z0-9_-]+$/.test(id || '')) throw new Error('Yir returned an invalid job ID.');
+    let failures = 0;
+    while (true) {
+      await delay(pollMs, operation.signal);
+      let job;
+      try {
+        const response = await request('jobs/' + id);
+        job = response.ok ? await response.json() : await jsonResponse(response, 'Yir status');
+      } catch (error) {
+        operation.signal.throwIfAborted();
+        const transient = error instanceof TypeError || error.status === 429 || error.status >= 500;
+        if (!transient || ++failures > 3) throw error;
+        continue;
+      }
+      failures = 0;
+      if (['queued', 'running', 'delivering'].includes(job.status)) continue;
+      if (job.status !== 'succeeded') throw new Error('Yir generation failed: ' + (job.error?.code || job.status));
+      const file = job.result?.files?.[0];
+      const url = safeMediaUrl(file?.url);
+      if (job.result?.availability !== 'available' || !url.startsWith('https:') || !file?.media_type?.startsWith(kind + '/')) {
+        throw new Error('Yir returned no available ' + kind + ' URL.');
+      }
+      return url;
+    }
+  } finally { operation.dispose(); }
+}
+
 // What an Atlas Cloud video model accepts. Atlas Cloud publishes each model's
 // OpenAPI document on its public static host, named after the model ID with
 // "/" written as "-". With no published schema the capabilities fall back to
@@ -968,6 +1016,25 @@ export async function runMediaGeneration({ prompt, config, media = null, video =
       single: async (clip, shape) => ({ url: await job(clip.prompt, { ...clipLength(entry, clip), ...shape }, signal) }),
       clip: async (clip, shape, groupSignal) => downloadClip(await job(clip.prompt, { ...clipLength(entry, clip), ...shape }, groupSignal),
         { fetchImpl, signal: groupSignal, timeoutMs, label: 'Comfy Router', retryMs: pollMs }),
+    });
+  }
+  if (provider === 'yir') {
+    const job = (prompt, parameters, jobSignal) => yirJob({ kind: kind || 'image', model, apiKey: config.apiKey, prompt, parameters, fetchImpl, signal: jobSignal, timeoutMs, pollMs });
+    if (kind !== 'video') return { url: await job(text, {}, signal), model };
+    const entry = model === MEDIA_PROVIDERS.yir.videoModel ? { supported_durations: [4, 6, 8] } : {};
+    const generate = (clip, shape, jobSignal) => job(clip.prompt, { ...clipLength(entry, clip), ...shape }, jobSignal);
+    return runVideo({
+      ...videoRun, entry,
+      single: async (clip, shape) => ({ url: await generate(clip, shape, signal) }),
+      clip: async (clip, shape, groupSignal) => {
+        try {
+          return await downloadClip(await generate(clip, shape, groupSignal),
+            { fetchImpl, signal: groupSignal, timeoutMs, label: 'Yir', retryMs: pollMs });
+        } catch (error) {
+          // A failed download must not cause another paid submission.
+          throw Object.assign(error, { retry: false });
+        }
+      },
     });
   }
   if (provider === 'atlascloud') {
@@ -1196,6 +1263,8 @@ export async function testImageGenProvider(fetchImpl = fetchProviderMetadata) {
       const catalog = openRouterCatalogs(headers, request);
       imageModel = (await openRouterTarget(config, 'image', catalog)).model;
       videoModel = (await openRouterTarget(config, 'video', catalog)).model;
+    } else if (provider === 'yir') {
+      await probe('https://gateway.yir.ai/v1/models', { Authorization: `Bearer ${config.apiKey}` });
     } else if (provider === 'atlascloud') {
       // Test Connection uses the authenticated /v1/models list; the public
       // model catalog is served at /api/v1/models.

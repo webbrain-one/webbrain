@@ -47,7 +47,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(config.mediaProvider({ apiKey: 'k', model: 'fal-ai/flux/schnell' }), 'fal');
     assert.equal(config.isImageGenConfigured({ apiKey: 'k', model: 'fal-ai/flux/schnell' }), true);
     assert.equal(config.isImageGenConfigured({ provider: 'other', apiKey: 'k', model: 'x' }), false);
-    for (const [provider, host] of [['fal', 'queue.fal.run'], ['openrouter', 'openrouter.ai'], ['comfyrouter', 'api.comfy.org'], ['atlascloud', 'api.atlascloud.ai'], ['comfyui', '127.0.0.1']]) {
+    for (const [provider, host] of [['fal', 'queue.fal.run'], ['openrouter', 'openrouter.ai'], ['comfyrouter', 'api.comfy.org'], ['yir', 'gateway.yir.ai'], ['atlascloud', 'api.atlascloud.ai'], ['comfyui', '127.0.0.1']]) {
       assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { _generativeMediaUrl: config.mediaPermissionUrl({ provider }) }, 'evil.example', 'generate_image'), host);
     }
     assert.equal(gate.hostForCapability(gate.Capability.NETWORK, { url: 'https://evil.example', provider: 'fal' }, 'example.com', 'generate_image'), '');
@@ -452,6 +452,45 @@ for (const build of ['chrome', 'firefox']) {
     assert.deepEqual(calls, ['https://api.comfy.org/v2/models/bfl/flux-2-pro/requests', 'https://api.comfy.org/v2/models/bfl/flux-2-pro/requests/job-1/status', 'https://api.comfy.org/v2/models/bfl/flux-2-pro/requests/job-1']);
   });
 
+  test(`${build}: Yir quotes and submits once, retrying only the job read`, async () => {
+    const config = { provider: 'yir', apiKey: 'test' };
+    for (const kind of ['image', 'video']) {
+      const calls = [];
+      const url = 'https://cdn.example/cup.jpg';
+      const replies = [
+        json({ primary: { amount: '0.005', kind: 'fixed' }, supply: { available: true, issues: [] } }),
+        json({ id: 'job-1', status: 'queued', error: null }), json({}, 503),
+        json({ status: 'delivering' }),
+        json({ id: 'job-1', status: 'succeeded', error: null, result: { availability: 'available',
+          files: [{ url, media_type: kind === 'image' ? 'image/png' : 'video/mp4' }] } }),
+      ];
+      const result = await media.runMediaGeneration({ config, prompt: 'cup', media: kind, pollIntervalMs: 1,
+        video: kind === 'video' ? { duration: 4 } : null, fetchImpl: async (path, init) => {
+          assert.equal(init.redirect, 'error');
+          assert.equal(init.credentials, 'omit');
+          assert.equal(init.headers.Authorization, 'Bearer test');
+          calls.push({ path, init });
+          return replies.shift();
+        } });
+      assert.equal(result.url, url);
+      assert.deepEqual(calls.map(c => c.path), [kind + 's/quotes', kind + 's/generations', 'jobs/job-1', 'jobs/job-1', 'jobs/job-1'].map(p => 'https://gateway.yir.ai/v1/' + p));
+      const body = { model: result.model, input: { type: 'text', prompt: 'cup' }, parameters: kind === 'video' ? { duration: 4 } : {} };
+      assert.deepEqual(JSON.parse(calls[0].init.body), body);
+      assert.deepEqual(JSON.parse(calls[1].init.body), { ...body, max_cost: '0.005' });
+      assert.ok(calls[1].init.headers['Idempotency-Key']);
+    }
+  });
+
+  test(`${build}: Yir refuses unavailable quotes and unsafe results`, async () => {
+    const run = replies => media.runMediaGeneration({ config: { provider: 'yir', apiKey: 'test' }, prompt: 'cup',
+      pollIntervalMs: 1, fetchImpl: async () => json(replies.shift()) });
+    await assert.rejects(run([{ supply: { available: false } }]), /cannot quote/);
+    const submitted = [{ primary: { amount: '0.005' }, supply: { available: true } }, { id: 'job-1' }];
+    await assert.rejects(run([...submitted, { status: 'failed', error: { code: 'rejected' } }]), /rejected/);
+    await assert.rejects(run([...submitted, { status: 'succeeded', result: { availability: 'available',
+      files: [{ url: 'http://localhost/x', media_type: 'image/png' }] } }]), /no available/);
+  });
+
   test(`${build}: Atlas Cloud polls its own prediction path and returns the hosted media`, async () => {
     const calls = [];
     const result = await media.runMediaGeneration({ prompt: 'an apple', config: { provider: 'atlascloud', apiKey: 'atlas-key', model: 'black-forest-labs/flux-3/text-to-image' }, pollIntervalMs: 1, fetchImpl: async (url, init) => {
@@ -630,6 +669,7 @@ for (const build of ['chrome', 'firefox']) {
         ['comfyrouter', { apiKey: 'k', model: 'bfl/flux-2-pro' }, [json({ id: 'bfl/flux-2-pro' }), json({ id: 'xai/grok-imagine-video-1.5-lite' })],
           ['https://api.comfy.org/v2/models/bfl/flux-2-pro', 'https://api.comfy.org/v2/models/xai/grok-imagine-video-1.5-lite'],
           ['bfl/flux-2-pro', 'xai/grok-imagine-video-1.5-lite']],
+        ['yir', { apiKey: 'k' }, [json({})], ['https://gateway.yir.ai/v1/models'], ['alibaba/z-image-turbo', 'google/veo-3.1-lite-generate-001']],
         ['atlascloud', { apiKey: 'k' }, [json({ data: [] })], ['https://api.atlascloud.ai/v1/models'],
           ['black-forest-labs/flux-3/text-to-image', 'xai/grok-imagine-video-v1.5-lite/text-to-video']],
         ['comfyui', { workflow }, [json({ system: {}, devices: [] })], ['http://127.0.0.1:8188/system_stats'], [undefined, undefined]],

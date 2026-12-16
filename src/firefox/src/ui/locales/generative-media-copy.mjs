@@ -14,6 +14,7 @@ const english = {
   "st.imagegen.hint.fal": "Enter your fal.ai key. A model left empty uses the one shown. Test Connection checks the server without generating media. To use your own fal-style server (an openfal server on this machine, for example), change its URL — http://127.0.0.1:8008/queue — leave the key empty unless the server was started with one, and name its models: it has no default.",
   "st.imagegen.hint.openrouter": "Enter an OpenRouter key. A model left empty uses the one shown. Test Connection checks the key and both models in OpenRouter’s catalog without generating media.",
   "st.imagegen.hint.comfyrouter": "Enter a Comfy API key. A model left empty uses the one shown. For models with other prompt fields, paste their input JSON using {{prompt}} where the text belongs. Test Connection reads both models’ metadata.",
+  "st.imagegen.hint.yir": "Enter a Yir gateway API key. Leave model IDs empty for the defaults. Test Connection lists models without generating media.",
   "st.imagegen.hint.atlascloud": "Enter an Atlas Cloud API key. A model left empty uses the one shown. Test Connection checks the key without generating media.",
   "st.imagegen.hint.comfyui": "Start ComfyUI locally, export each workflow in API format, and replace its positive prompt text with {{prompt}}. Include a Save Image or media output node. Without a video workflow, video requests use the image workflow. No API key is needed. Test Connection checks the local server; workflows run only when you request generation.",
   "st.imagegen.output": "Generated media",
