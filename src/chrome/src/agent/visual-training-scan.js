@@ -187,6 +187,121 @@ export function scanVisualViewport(dom = null, labels = []) {
     }
     return z >= 0 && paintsAbove(other, el);
   };
+  // Returns true/false when the clip shape can be evaluated at the point,
+  // or null when the shape is not resolvable here (assume it still covers).
+  const clipContainsPoint = (value, box, x, y) => {
+    const match = typeof value === 'string' && value.match(/^([a-z]+)\((.*)\)$/i);
+    if (!match) return null;
+    const shape = match[1].toLowerCase();
+    const length = (token, basis) => {
+      if (token == null) return null;
+      if (token.endsWith('%')) return parseFloat(token) / 100 * basis;
+      const parsed = parseFloat(token);
+      return Number.isNaN(parsed) ? null : parsed;
+    };
+    const position = tokens => {
+      let pxPos = box.left + box.width / 2, pyPos = box.top + box.height / 2;
+      let xSet = false, ySet = false;
+      const offsets = { left: [box.left, 1], right: [box.right, -1], top: [box.top, 1], bottom: [box.bottom, -1] };
+      for (let i = 0; i < tokens.length; i++) {
+        const token = tokens[i], next = tokens[i + 1];
+        const apply = (axis, base, sign) => {
+          const offset = next && !['left', 'right', 'top', 'bottom', 'center'].includes(next)
+            ? length(next, axis === 'x' ? box.width : box.height) : 0;
+          if (offset !== null) i++;
+          if (axis === 'x') { pxPos = base + sign * (offset || 0); xSet = true; }
+          else { pyPos = base + sign * (offset || 0); ySet = true; }
+        };
+        if (token === 'left') apply('x', box.left, 1);
+        else if (token === 'right') apply('x', box.right, -1);
+        else if (token === 'top') apply('y', box.top, 1);
+        else if (token === 'bottom') apply('y', box.bottom, -1);
+        else if (token === 'center') { if (!xSet) { pxPos = box.left + box.width / 2; xSet = true; } else { pyPos = box.top + box.height / 2; ySet = true; } }
+        else if (!xSet) { const parsed = length(token, box.width); if (parsed === null) return null; pxPos = box.left + parsed; xSet = true; }
+        else if (!ySet) { const parsed = length(token, box.height); if (parsed === null) return null; pyPos = box.top + parsed; ySet = true; }
+        else return null;
+      }
+      return [pxPos, pyPos];
+    };
+    const [main, at] = match[2].split(/\s+at\s+/);
+    if (shape === 'inset') {
+      const tokens = main.trim().split(/\s+/).filter(token => token !== 'round');
+      const roundAt = tokens.indexOf('round');
+      // Shorthand order is top, right, bottom, left; percentages for top/bottom
+      // resolve against height, for left/right against width.
+      const raw = (roundAt >= 0 ? tokens.slice(0, roundAt) : tokens).slice(0, 4);
+      const top = length(raw[0], box.height), right = length(raw[1] ?? raw[0], box.width);
+      const bottom = length(raw[2] ?? raw[0], box.height), left = length(raw[3] ?? raw[1] ?? raw[0], box.width);
+      if ([top, right, bottom, left].includes(null)) return null;
+      return x >= box.left + left && x <= box.right - right && y >= box.top + top && y <= box.bottom - bottom;
+    }
+    if (shape === 'circle' || shape === 'ellipse') {
+      const center = at ? position(at.trim().split(/\s+/)) : [box.left + box.width / 2, box.top + box.height / 2];
+      if (!center) return null;
+      const [cx, cy] = center;
+      const tokens = main.trim().split(/\s+/);
+      const side = (which, axis) => {
+        const distances = axis === 'x' ? [cx - box.left, box.right - cx] : [cy - box.top, box.bottom - cy];
+        return which === 'closest-side' ? Math.min(...distances) : Math.max(...distances);
+      };
+      let rx, ry;
+      if (shape === 'circle') {
+        const token = tokens[0];
+        if (token === 'closest-side' || token === 'farthest-side') {
+          const dx = side(token, 'x'), dy = side(token, 'y');
+          rx = ry = token === 'closest-side' ? Math.min(dx, dy) : Math.max(dx, dy);
+        } else {
+          rx = ry = length(token, Math.sqrt((box.width ** 2 + box.height ** 2) / 2));
+        }
+      } else {
+        rx = tokens[0] === 'closest-side' || tokens[0] === 'farthest-side' ? side(tokens[0], 'x') : length(tokens[0], box.width);
+        ry = tokens[1] === 'closest-side' || tokens[1] === 'farthest-side' ? side(tokens[1], 'y') : length(tokens[1], box.height);
+      }
+      if (rx === null || ry === null || (rx || 0) === 0 || (ry || 0) === 0)
+        return (rx === null || ry === null) ? null : ((x - cx) ** 2 + (y - cy) ** 2) === 0;
+      return ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
+    }
+    if (shape === 'polygon') {
+      const points = main.split(',').map(point => point.trim().split(/\s+/))
+        .filter(tokens => tokens.length === 2 && !['evenodd', 'nonzero'].includes(tokens[0]));
+      const coords = points.map(([tx, ty]) => [length(tx, box.width), length(ty, box.height)]);
+      if (!coords.length || coords.some(([pxPos, pyPos]) => pxPos === null || pyPos === null)) return null;
+      const abs = coords.map(([pxPos, pyPos]) => [box.left + pxPos, box.top + pyPos]);
+      let inside = false;
+      for (let i = 0, j = abs.length - 1; i < abs.length; j = i++) {
+        const [xi, yi] = abs[i], [xj, yj] = abs[j];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    }
+    if (shape === 'rect' || shape === 'xywh') {
+      const tokens = main.trim().split(/\s+/).filter(token => token !== 'round');
+      if (shape === 'rect') {
+        const [top, right, bottom, left] = tokens.map((token, i) => length(token, i < 2 ? box.height : box.width));
+        if ([top, right, bottom, left].includes(undefined) || [top, right, bottom, left].includes(null)) return null;
+        return x >= box.left + left && x <= box.left + right && y >= box.top + top && y <= box.top + bottom;
+      }
+      const [pxPos, pyPos, w, h] = tokens.map((token, i) => length(token, i % 2 ? box.height : box.width));
+      if ([pxPos, pyPos, w, h].includes(null)) return null;
+      return x >= box.left + pxPos && x <= box.left + pxPos + w && y >= box.top + pyPos && y <= box.top + pyPos + h;
+    }
+    return null;
+  };
+  const occluderClipped = (other, x, y) => {
+    for (let node = other; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (node !== other) {
+        const box = node.getBoundingClientRect();
+        const left = box.left + (node.clientLeft || 0), top = box.top + (node.clientTop || 0);
+        const right = left + (node.clientWidth ?? box.width), bottom = top + (node.clientHeight ?? box.height);
+        if ((style.overflowX !== 'visible' && (x < left || x > right))
+            || (style.overflowY !== 'visible' && (y < top || y > bottom))) return true;
+      }
+      if (style.clipPath !== 'none'
+          && clipContainsPoint(style.clipPath, node.getBoundingClientRect(), x, y) === false) return true;
+    }
+    return false;
+  };
   const pseudoCoversCenter = (other, part, pseudo, el, rect, x, y) => {
     // In-flow pseudo boxes lay out outside the label text range.
     if (pseudo.position === 'static') return false;
@@ -221,7 +336,9 @@ export function scanVisualViewport(dom = null, labels = []) {
       part === '::before' ? hostLeft : (other === el ? rect.right : hostRight - (width || 0)));
     const [y1, y2] = resolve(px(pseudo.top), px(pseudo.bottom), height, cbTop, cbHeight,
       part === '::before' ? hostTop : (other === el ? rect.bottom : hostBottom - (height || 0)));
-    return x >= x1 && x <= x2 && y >= y1 && y <= y2;
+    if (x < x1 || x > x2 || y < y1 || y > y2) return false;
+    return pseudo.clipPath === 'none'
+      || clipContainsPoint(pseudo.clipPath, { left: x1, top: y1, width: x2 - x1, height: y2 - y1 }, x, y) !== false;
   };
   const occludedLabel = (el, rect) => {
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
@@ -236,7 +353,7 @@ export function scanVisualViewport(dom = null, labels = []) {
           && ((!transparentPaint(pseudo.color) && pseudo.content !== '""')
             || !transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none'
             || pseudo.boxShadow !== 'none');
-        if (painted && pseudoAbove(other, part, pseudo, el)
+        if (painted && pseudoAbove(other, part, pseudo, el) && !occluderClipped(other, x, y)
             && pseudoCoversCenter(other, part, pseudo, el, rect, x, y)) return true;
       }
       if (other === el || el.contains(other) || other.contains(el)) continue;
@@ -248,7 +365,7 @@ export function scanVisualViewport(dom = null, labels = []) {
           || (!transparentPaint(style.color)
             && !transparentPaint(style.getPropertyValue('-webkit-text-fill-color'))
             && [...other.childNodes].some(node => node.nodeType === 3 && node.textContent.trim()));
-      if (painted && paintsAbove(other, el)) return true;
+      if (painted && paintsAbove(other, el) && !occluderClipped(other, x, y)) return true;
     }
     return false;
   };
