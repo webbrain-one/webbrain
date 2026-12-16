@@ -3,37 +3,24 @@
   "videos": {
     "733": {
       "title": "Cara menjejak commit GitHub bagi pakej Python Requests di PyPI",
-      "tags": [
-        "pakej Python",
-        "Requests 2.34.2",
-        "kod sumber PyPI",
-        "commit GitHub",
-        "semakan hash",
-        "pemasangan Python"
-      ],
+      "tags": ["pakej Python", "Requests 2.34.2", "kod sumber PyPI", "commit GitHub", "semakan hash", "pemasangan Python"],
       "cues": [
-        "Kod mana yang digunakan dalam keluaran Requests? Minta WebBrain ringkaskan pakejnya.",
-        "Semak nama domain dahulu sebelum membenarkan akses sekali sahaja.",
-        "Ikut pautan dalam butiran keluaran untuk mencari commit di GitHub.",
-        "Sebelum memasang pakej, padankan keseluruhan hash commit dengan butiran fail di PyPI."
+        "Commit mana yang digunakan untuk Requests 2.34.2?",
+        "Di PyPI, pilih “Ringkaskan pustaka ini”.",
+        "WebBrain menemui repositori dan commit yang sama bagi kedua-dua fail keluaran.",
+        "Bandingkan dengan hash commit penerbitan di PyPI. Kesemua 40 aksara sepadan."
       ]
     },
     "734": {
       "title": "Buat kad imbas daripada Wikipedia untuk ulang kaji fotosintesis",
-      "tags": [
-        "cara buat kad imbas",
-        "fotosintesis",
-        "ulang kaji biologi",
-        "rencana Wikipedia",
-        "latihan mengingat",
-        "active recall"
-      ],
+      "tags": ["cara buat kad imbas", "fotosintesis", "ulang kaji biologi", "rencana Wikipedia", "latihan mengingat", "active recall"],
       "cues": [
-        "Masih ingat proses fotosintesis? Minta WebBrain hasilkan kad imbas daripada Wikipedia.",
-        "Baca soalan di lajur kiri sahaja. Tutup jawapannya dahulu.",
+        "Tukar rencana Wikipedia tentang fotosintesis menjadi kad imbas.",
         "Mengapa tumbuhan kelihatan hijau? Cuba jawab sebelum melihat jawapannya.",
-        "Klorofil memantulkan cahaya hijau. Rujuk semula rencana tadi untuk membaca penerangan yang lengkap."
-      ]
+        "Klorofil memantulkan cahaya hijau. Cuba soalan pada kad seterusnya.",
+        "Tukar ke paparan jadual untuk melihat soalan dan jawapan pada setiap kad."
+      ],
+      "note": "Pratonton ini memaparkan satu set kad contoh dalam antara muka kad imbas WebBrain."
     },
     "735": {
       "title": "Brown v. Board of Education dan cara menyemak alasan penghakiman",
@@ -71,53 +58,32 @@
     },
     "737": {
       "title": "Cara mencari formula molekul dan jisim molar kafein di PubChem",
-      "tags": [
-        "carian PubChem",
-        "formula molekul kafein",
-        "jisim molar",
-        "CID 2519",
-        "pangkalan data kimia",
-        "nota kimia"
-      ],
+      "tags": ["carian PubChem", "formula molekul kafein", "jisim molar", "CID 2519", "pangkalan data kimia", "nota kimia"],
       "cues": [
-        "Cari kafein di PubChem. Minta WebBrain ringkaskan maklumat sebatian itu.",
-        "Benarkan carian sekali sahaja, kemudian padankan nombor rekod sebatian.",
-        "Semak formula molekul kafein dengan merujuk kepada rekod asal.",
-        "Apabila mencatat jisim molar, sertakan sekali unit ukuran dan pautan ke rekod asal."
+        "Berapakah jisim molekul kafein? Buka rekodnya di PubChem.",
+        "Pilih “Ringkaskan sebatian ini” dan padankan nombor rekod.",
+        "WebBrain memaparkan formula dan jisim molar 194.19 gram per mol.",
+        "Semak kedua-duanya dengan rekod asal. Catat unit bersama angkanya."
       ]
     },
     "738": {
       "title": "Cara membaca tuntutan paten blok mainan tahun 1961",
-      "tags": [
-        "cara membaca paten",
-        "tuntutan paten",
-        "blok mainan",
-        "reka bentuk produk",
-        "Google Patents",
-        "US3005282A"
-      ],
+      "tags": ["cara membaca paten", "tuntutan paten", "blok mainan", "reka bentuk produk", "Google Patents", "US3005282A"],
       "cues": [
         "Bagaimana dua blok mainan ini bercantum? Buka paten tahun 1961.",
-        "WebBrain meringkaskan sebahagian daripada halaman ini sebagai panduan bacaan.",
-        "Bonjolan tersepit antara tiub dengan dinding dalam. Semak tuntutan pertama.",
-        "Baca keseluruhan paten. Ringkasan sebahagian dokumen sahaja tidak memadai untuk menentukan skop perlindungan paten."
+        "Minta WebBrain ringkaskan paten. Cari tuntutan pertama.",
+        "Tuntutan itu menerangkan cara bonjolan diapit oleh tiub dan dinding sisi.",
+        "Lihat rajah kedua. Setiap kumpulan empat bonjolan mencengkam tiub di tengah."
       ]
     },
     "739": {
-      "title": "Julat gaji dalam iklan kerja Vercel ini terpakai di New York juga?",
-      "tags": [
-        "julat gaji",
-        "iklan kerja Vercel",
-        "kerja hibrid",
-        "gaji asas di San Francisco",
-        "kerjaya di New York",
-        "Greenhouse"
-      ],
+      "title": "Berapakah gaji jurutera perisian Vercel di San Francisco?",
+      "tags": ["gaji jurutera perisian", "jawatan kosong Vercel", "kerja di San Francisco", "kerja hibrid", "faedah pekerjaan", "Greenhouse"],
       "cues": [
-        "Jawatan yang sama di dua bandar. Adakah gajinya sama?",
-        "Minta WebBrain senaraikan butiran jawatan yang menawarkan aturan kerja hibrid ini.",
-        "Julat gaji yang Vercel nyatakan khusus untuk San Francisco.",
-        "Kalau memohon di New York, tanyakan julat gaji di sana kerana kadarnya mungkin berbeza."
+        "Berapakah gaji jurutera perisian ini di San Francisco?",
+        "Minta WebBrain senaraikan julat gaji, syarat dan faedah.",
+        "Kerjanya secara hibrid, tiga hari seminggu di pejabat.",
+        "Iklan itu menyatakan gaji asas di San Francisco antara 196,000 hingga 294,000 dolar."
       ]
     },
     "740": {
@@ -154,21 +120,15 @@
       ]
     },
     "742": {
-      "title": "Booking.com ada pembatalan percuma? Semak tarikh akhir dan caj",
-      "tags": [
-        "pembatalan percuma",
-        "tempahan hotel Booking.com",
-        "caj pembatalan",
-        "polisi hotel",
-        "tarikh akhir pembatalan",
-        "Six Senses London"
-      ],
+      "title": "Travelodge pulangkan bayaran sarapan dan Wi-Fi jika tempahan dibatalkan?",
+      "tags": ["pembatalan tempahan", "Travelodge", "bayaran balik", "sarapan prabayar", "Wi-Fi berbayar"],
       "cues": [
-        "Bolehkah tempahan bilik hotel ini dibatalkan tanpa sebarang caj?",
-        "WebBrain menyemak tawaran. Kita belum memilih tarikh dan kadar bilik.",
-        "Masa daftar masuk tidak menunjukkan had masa untuk pembatalan.",
-        "Pilih bilik dan kadar dahulu. Semak caj serta tempoh pembatalan bagi tarikh penginapan itu."
-      ]
+        "Travelodge menjanjikan bayaran balik penuh. Termasuk sarapan dan Wi-Fi?",
+        "Minta WebBrain cari klausa bayaran balik dalam syarat tempahan.",
+        "Batalkan sebelum tengah hari pada hari ketibaan untuk bayaran balik bilik dan sarapan prabayar.",
+        "Caj Wi-Fi tidak dikembalikan. Pengecualian ini tertera di bahagian perkhidmatan tambahan."
+      ],
+      "note": "Video yang disunting ini menunjukkan sesi WebBrain berpandu di laman web awam Travelodge. Model yang berjalan pada peranti memilih pautan syarat tempahan dan menjawab berdasarkan klausa yang ditemui."
     }
   }
 }

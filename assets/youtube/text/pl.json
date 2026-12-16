@@ -5,21 +5,22 @@
       "title": "Jak znaleźć commit pakietu Pythona z PyPI na GitHubie?",
       "tags": ["Pakiety Pythona", "biblioteka Requests 2.34.2", "PyPI", "kod źródłowy", "commit na GitHubie", "PyPI Trusted Publishing"],
       "cues": [
-        "Jaki kod zawiera ta wersja Requests? Poproś WebBrain o opis pakietu.",
-        "Sprawdź nazwę domeny, zanim zezwolisz na jednorazowy dostęp.",
-        "W szczegółach wydania znajdziesz odnośnik do repozytorium na GitHubie.",
-        "Przed instalacją porównaj pełny identyfikator commitu z danymi pliku w serwisie PyPI."
+        "Z którego commitu powstała wersja Requests 2.34.2?",
+        "Na stronie PyPI wybierz „Streść tę bibliotekę”.",
+        "WebBrain znalazł repozytorium i wspólny commit obu plików wydania.",
+        "Porównaj hash z danymi publikacji na PyPI. Zgadza się każdy z 40 znaków."
       ]
     },
     "734": {
       "title": "Jak zrobić fiszki z artykułu o fotosyntezie w Wikipedii?",
       "tags": ["Tworzenie fiszek", "Wikipedia", "fotosynteza", "powtórka z biologii", "aktywne przypominanie", "nauka z fiszkami"],
       "cues": [
-        "Wyjaśnisz fotosyntezę z pamięci? WebBrain zamieni artykuł z Wikipedii w fiszki.",
-        "Zasłoń odpowiedzi i przeczytaj tylko pytania z lewej kolumny.",
+        "Zamień artykuł z Wikipedii o fotosyntezie w fiszki.",
         "Dlaczego rośliny są zielone? Zastanów się, zanim odsłonisz odpowiedź.",
-        "Chlorofil odbija zielone światło. Teraz porównaj odpowiedź na fiszce z wyjaśnieniem w artykule."
-      ]
+        "Chlorofil odbija zielone światło. Przejdź do kolejnej fiszki i spróbuj ponownie.",
+        "Włącz widok tabeli, żeby zobaczyć pytania i odpowiedzi ze wszystkich fiszek."
+      ],
+      "note": "W podglądzie widać przykładowy zestaw fiszek w interfejsie WebBrain."
     },
     "735": {
       "title": "Jak znaleźć uzasadnienie wyroku w sprawie Brown v. Board of Education?",
@@ -45,10 +46,10 @@
       "title": "Jak sprawdzić wzór sumaryczny i masę cząsteczkową kofeiny w PubChem?",
       "tags": ["PubChem", "wzór sumaryczny kofeiny", "masa cząsteczkowa", "CID 2519", "notatki z chemii", "C8H10N4O2"],
       "cues": [
-        "Znajdź kofeinę w PubChem i poproś WebBrain o krótki opis związku.",
-        "Zezwól na jednorazowy dostęp i porównaj numer wpisu z oryginałem.",
-        "Czy wzór sumaryczny zgadza się z tym na stronie kofeiny?",
-        "Kiedy zapisujesz masę cząsteczkową, dodaj też jednostkę i odnośnik do wpisu w bazie."
+        "Jaka jest masa cząsteczkowa kofeiny? Otwórz jej wpis w PubChem.",
+        "Wybierz „Streść opis związku” i porównaj numery wpisów.",
+        "WebBrain podaje wzór i masę molową równą 194,19 grama na mol.",
+        "Porównaj obie wartości z oryginałem. Przy liczbie zapisz też jednostkę."
       ]
     },
     "738": {
@@ -56,19 +57,19 @@
       "tags": ["Zastrzeżenia patentowe", "rysunek techniczny", "Google Patents", "budowa klocków", "analiza patentu", "US3005282A"],
       "cues": [
         "Jak te klocki trzymają się razem? Otwórzmy patent z 1961 roku.",
-        "WebBrain streszcza tu tylko część tekstu na stronie.",
-        "Wypustki klinują się między rurką a wewnętrzną ścianką. Sprawdź pierwsze zastrzeżenie.",
-        "Przeczytaj cały patent. Samo streszczenie fragmentu nie wystarczy do ustalenia zakresu ochrony."
+        "Poproś WebBrain o streszczenie. Znajdź pierwsze zastrzeżenie patentowe.",
+        "Opisuje ono wypustkę, która klinuje się między rurką a boczną ścianką.",
+        "Spójrz na rysunek drugi. Każda grupa czterech wypustek przytrzymuje rurkę pośrodku."
       ]
     },
     "739": {
-      "title": "Czy widełki płacowe z oferty pracy w Vercel dotyczą też Nowego Jorku?",
-      "tags": ["Widełki płacowe", "analiza oferty pracy", "praca hybrydowa", "Vercel", "Greenhouse", "San Francisco i Nowy Jork"],
+      "title": "Ile zarabia programista w Vercel w San Francisco?",
+      "tags": ["widełki płacowe", "oferta pracy Vercel", "praca w San Francisco", "zarobki programisty", "praca hybrydowa", "Greenhouse"],
       "cues": [
-        "Jedno stanowisko, dwa miasta. Czy w obu zarobisz tyle samo?",
-        "Poproś WebBrain o wyszukanie warunków płacowych i zasad pracy hybrydowej.",
-        "Widełki płacowe w ogłoszeniu firmy Vercel dotyczą tylko San Francisco.",
-        "Chcesz pracować w Nowym Jorku? Zapytaj o widełki dla tego miasta. Stawki mogą się różnić."
+        "Ile płacą programiście na tym stanowisku w San Francisco?",
+        "Poproś WebBrain o widełki płacowe, wymagania i benefity.",
+        "To praca hybrydowa. Trzy dni w tygodniu spędzasz w biurze.",
+        "Według oferty pensja podstawowa w San Francisco to od 196 do 294 tysięcy dolarów."
       ]
     },
     "740": {
@@ -92,14 +93,15 @@
       ]
     },
     "742": {
-      "title": "Booking.com – Jak sprawdzić, czy rezerwację można odwołać bezpłatnie?",
-      "tags": ["Bezpłatne odwołanie rezerwacji", "Booking.com", "rezerwacja hotelu", "opłata za anulowanie", "warunki rezerwacji", "Six Senses London"],
+      "title": "Czy po anulowaniu rezerwacji Travelodge zwraca też za śniadanie i Wi-Fi?",
+      "tags": ["anulowanie rezerwacji", "Travelodge", "warunki zwrotu", "opłacone śniadanie", "płatne Wi-Fi"],
       "cues": [
-        "Czy rezerwację tego pokoju można odwołać bez żadnych opłat?",
-        "WebBrain sprawdza ofertę hotelu. Brakuje jeszcze dat pobytu i taryfy.",
-        "Widzimy godziny zameldowania. Terminu bezpłatnego odwołania rezerwacji nadal nie znamy.",
-        "Wybierz daty, pokój i taryfę. Potem sprawdź termin odwołania rezerwacji i ewentualne opłaty."
-      ]
+        "Travelodge obiecuje pełny zwrot. Czy obejmuje też śniadanie i Wi-Fi?",
+        "Poproś WebBrain o znalezienie zasad zwrotu w warunkach rezerwacji.",
+        "Odwołaj pobyt przed południem w dniu przyjazdu, by odzyskać przedpłatę za pokój i śniadanie.",
+        "Za płatne Wi-Fi nie ma zwrotu. Ten wyjątek opisano w sekcji o usługach dodatkowych."
+      ],
+      "note": "Film to zmontowany zapis sesji WebBrain przeprowadzonej ze wskazówkami na publicznej stronie Travelodge. Lokalny model wybrał link do warunków rezerwacji i odpowiedział na podstawie znalezionych zapisów."
     }
   }
 }

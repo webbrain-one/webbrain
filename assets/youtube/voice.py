@@ -34,6 +34,14 @@ def script(lang, pr):
     return json.loads((ROOT/'text'/f'{lang}.json').read_text(encoding='utf-8'))['videos'][str(pr)]
 
 
+def spoken_lines(lang, pr):
+    # Spell out only the readings that needed correction during review.
+    # Keep the user-facing digits in the captions and description.
+    cues = script(lang, pr)['cues']
+    readings = json.loads((ROOT/'pronunciations.json').read_text(encoding='utf-8'))
+    return [readings.get(f'{lang}/{pr}/{n}', text) for n, text in enumerate(cues)]
+
+
 def validate_audio(data):
     with wave.open(io.BytesIO(data)) as w:
         frames = w.readframes(w.getframerate()*30)
@@ -101,7 +109,7 @@ def batch(languages, cases, key):
                 data = script(lang, pr)
                 if len(data['cues']) != 4:
                     raise ValueError('Expected exactly four cues')
-                jobs = [pool.submit(utterance, lang, pr, i, line, key) for i, line in enumerate(data['cues'])]
+                jobs = [pool.submit(utterance, lang, pr, i, line, key) for i, line in enumerate(spoken_lines(lang, pr))]
                 for task in jobs:
                     failure = task.result()
                     if failure:
@@ -118,7 +126,9 @@ def batch(languages, cases, key):
 def main():
     os.umask(0o077)
     (ROOT/'private').mkdir(exist_ok=True)
-    languages = sys.argv[1:] or list(LANGS)
+    languages = sys.argv[1:] or [lang for lang in LANGS if lang != 'en']
+    if 'en' in languages:
+        raise SystemExit('English narration is already mixed in recordings/.')
     if set(languages) - set(LANGS):
         raise SystemExit('Unknown locale')
     print('WebBrain • OpenAI speech • '+str(len(languages)*10)+' videos, 4 cues per video')
@@ -131,7 +141,7 @@ def main():
     try:
         # Authenticate on one short sentence before starting concurrent jobs.
         first = languages[0]
-        utterance(first,734,0,script(first,734)['cues'][0],key)
+        utterance(first,734,0,spoken_lines(first,734)[0],key)
         status.write_text('First cue ready')
         until = time.monotonic()+900
         while not all((ROOT/'text'/f'{lang}.json').is_file() for lang in languages):

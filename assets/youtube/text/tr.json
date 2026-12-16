@@ -12,10 +12,10 @@
         "PyPI Trusted Publishing"
       ],
       "cues": [
-        "Requests’in bu sürümünde hangi kod var? WebBrain ile paketi özetleyin.",
-        "Erişim isteğinde alan adını kontrol edin. Ardından tek seferlik izin verin.",
-        "Sürüm bilgileri sizi GitHub’daki kaynak koda kadar götürüyor.",
-        "Kurulumdan önce GitHub’daki tam commit kimliğini PyPI’daki dosya ayrıntılarında yer alan kimlikle karşılaştırın."
+        "Requests 2.34.2 hangi commit’ten oluşturuldu?",
+        "PyPI’da “Bu kütüphaneyi özetle” seçeneğini seçin.",
+        "WebBrain, kod deposunu ve her iki dosyanın da dayandığı commit’i buldu.",
+        "Commit kimliğini PyPI’daki yayın kaydıyla karşılaştırın. 40 karakter de aynı."
       ]
     },
     "734": {
@@ -30,10 +30,11 @@
       ],
       "cues": [
         "Fotosentezi ezberden anlatabilir misiniz? WebBrain ile Vikipedi maddesini çalışma kartlarına dönüştürün.",
-        "Tablonun sağ tarafını kapatın. Şimdilik yalnızca soldaki soruları okuyun.",
-        "Bitkiler neden yeşil görünür? Yanıta bakmadan önce biraz düşünün.",
-        "Klorofil yeşil ışığı yansıtır. Şimdi karttaki yanıtı Vikipedi maddesindeki açıklamayla karşılaştırın."
-      ]
+        "Bitkiler neden yeşil görünür? Önce düşünün, sonra yanıtı açın.",
+        "Klorofil yeşil ışığı yansıtır. Yeni bir soru için sonraki karta geçin.",
+        "Tüm kartların ön ve arka yüzünü birlikte görmek için tabloya geçin."
+      ],
+      "note": "Bu önizlemede WebBrain’in çalışma kartı arayüzünde örnek bir kart destesi gösteriliyor."
     },
     "735": {
       "title": "Brown v. Board of Education kararında gerekçe nasıl bulunur?",
@@ -80,10 +81,10 @@
         "C8H10N4O2"
       ],
       "cues": [
-        "PubChem’de kafeini bulun ve WebBrain’den bu bileşiği özetlemesini isteyin.",
-        "Sorgu için tek seferlik izin verin. Ardından kayıt numaralarını karşılaştırın.",
-        "Özetteki molekül formülü PubChem’deki kafein kaydıyla eşleşiyor mu?",
-        "Molekül ağırlığını not ederken ölçü birimini ve PubChem kaydının bağlantısını da yanına ekleyin."
+        "Kafeinin molekül ağırlığı nedir? PubChem’deki kaydını açın.",
+        "“Bu bileşiği özetle”yi seçin. Kayıt numaraları aynı mı?",
+        "WebBrain formülü gösteriyor. Molekül ağırlığı mol başına 194,19 gram.",
+        "İki bilgiyi de asıl kayıtla karşılaştırın. Değeri birimiyle birlikte yazın."
       ]
     },
     "738": {
@@ -98,26 +99,26 @@
       ],
       "cues": [
         "Bu oyuncak bloklar nasıl kenetleniyor? 1961 tarihli patenti açalım.",
-        "WebBrain bu örnekte sayfanın yalnızca bir bölümünü özetliyor.",
-        "Çıkıntılar tüple iç duvar arasına sıkışıyor. İlk istemle karşılaştıralım.",
-        "Patentin tamamını okuyun. Metnin yalnızca bir bölümünü özetleyerek patentin hukuki kapsamını belirleyemezsiniz."
+        "WebBrain’den özet isteyin. İlk istemin açıklamasını bulun.",
+        "İsteme göre çıkıntı, tüple yan duvar arasına sıkışıyor.",
+        "İkinci şekle bakın. Dört çıkıntı ortadaki tüpü kavrıyor."
       ]
     },
     "739": {
-      "title": "Vercel iş ilanındaki maaş aralığı hangi şehir için geçerli?",
+      "title": "Vercel’in San Francisco ilanında yazılım mühendisi maaşı ne kadar?",
       "tags": [
         "Maaş aralığı",
-        "iş ilanı inceleme",
-        "hibrit çalışma",
         "Vercel iş ilanı",
-        "Greenhouse",
-        "San Francisco ve New York"
+        "San Francisco",
+        "hibrit çalışma",
+        "yazılım mühendisliği",
+        "Greenhouse"
       ],
       "cues": [
-        "Tek ilan, iki şehir. Maaş aralığı ikisi için de geçerli mi?",
-        "WebBrain’den bu hibrit pozisyonun çalışma koşullarını ve ücret bilgilerini çıkarmasını isteyin.",
-        "Vercel’in verdiği maaş aralığı yalnızca San Francisco için geçerli.",
-        "New York’a başvuracaksanız o şehirdeki maaş aralığını ayrıca sorun."
+        "Bu yazılım mühendisliği işi San Francisco’da ne kadar kazandırıyor?",
+        "WebBrain’den maaş aralığını, aranan nitelikleri ve yan hakları listelemesini isteyin.",
+        "Çalışma düzeni hibrit. Haftada üç gün ofise gitmek gerekiyor.",
+        "İlana göre San Francisco’da yıllık taban maaş 196 bin ile 294 bin dolar arasında."
       ]
     },
     "740": {
@@ -154,21 +155,22 @@
       ]
     },
     "742": {
-      "title": "Booking.com’da rezervasyon öncesi ücretsiz iptal nasıl kontrol edilir?",
+      "title": "Travelodge’da iptal edince kahvaltanın ve Wi-Fi’ın ücreti iade edilir mi?",
       "tags": [
-        "Booking.com iptal koşulları",
-        "ücretsiz iptal",
-        "otel rezervasyonu",
-        "son iptal tarihi",
-        "oda tarifeleri",
-        "Six Senses London"
+        "Otel ücreti iadesi",
+        "Travelodge",
+        "rezervasyon iptali",
+        "kahvaltı ücreti",
+        "ücretli Wi-Fi",
+        "ek hizmetler"
       ],
       "cues": [
-        "Bu oda için rezervasyon yaparsam sonradan ücretsiz iptal edebilir miyim?",
-        "WebBrain otel sayfasını inceliyor. Henüz tarih ve tarife seçmedik.",
-        "Buradaki saatler otele giriş için. İptal süresi hâlâ belirsiz.",
-        "Tarihleri, odayı ve tarifeyi seçin. Ardından son iptal tarihini ve olası ücretleri kontrol edin."
-      ]
+        "Travelodge’da tam iadeye kahvaltı ve Wi-Fi da dahil mi?",
+        "WebBrain’den rezervasyon koşullarındaki iade maddelerini bulmasını isteyin.",
+        "Varış günü öğleden önce iptal ederseniz oda ve peşin ödediğiniz kahvaltı ücreti iade edilir.",
+        "Ücretli Wi-Fi kapsam dışı. Bu istisna ek hizmetler bölümünde yazıyor."
+      ],
+      "note": "Bu düzenlenmiş gösterim, Travelodge’un herkese açık sitesinde yönlendirmeli bir WebBrain oturumuyla hazırlandı. Yerel bir model, koşulların bağlantısını seçip açılan metindeki maddelere dayanarak yanıt verdi."
     }
   }
 }

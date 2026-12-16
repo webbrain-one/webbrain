@@ -5,10 +5,10 @@
       "title": "So findest du den GitHub-Commit eines Python-Pakets auf PyPI",
       "tags": ["Python-Pakete", "Herkunft von Python-Paketen", "PyPI", "Requests 2.34.2", "GitHub-Commit", "PyPI Trusted Publishing"],
       "cues": [
-        "Welcher Code steckt in Requests? Lass WebBrain das Paket zusammenfassen.",
-        "Prüfe die PyPI-Domain, bevor du einmalig Zugriff erlaubst.",
-        "Folge den Versionsangaben bis zum Commit auf GitHub.",
-        "Prüfe vor der Installation den ganzen Commit-Hash in den Dateidetails auf PyPI."
+        "Welcher Commit steckt in Requests 2.34.2?",
+        "Wähle auf PyPI „Diese Bibliothek zusammenfassen“.",
+        "WebBrain hat das Repository und den gemeinsamen Commit für beide Dateien gefunden.",
+        "Vergleiche den Hash mit dem auf PyPI hinterlegten Commit. Alle 40 Zeichen stimmen überein."
       ]
     },
     "734": {
@@ -16,10 +16,11 @@
       "tags": ["Lernkarten erstellen", "Wikipedia", "Fotosynthese", "Biologie lernen", "Active Recall", "Karteikarten"],
       "cues": [
         "Wie geht Fotosynthese? WebBrain macht aus dem Wikipedia-Artikel Lernkarten.",
-        "Deck die Antworten ab und lies nur die Fragen.",
-        "Warum wirken Pflanzen grün? Überleg kurz, bevor du nachsiehst.",
-        "Chlorophyll reflektiert grünes Licht. Lies die Erklärung im Artikel nach."
-      ]
+        "Warum sehen Pflanzen grün aus? Überleg kurz und decke dann die Antwort auf.",
+        "Chlorophyll reflektiert grünes Licht. Auf der nächsten Karte wartet eine neue Frage.",
+        "Wechsle zur Tabelle, um Vorder- und Rückseite aller Karten zusammen zu sehen."
+      ],
+      "note": "Diese Vorschau zeigt einen Beispielsatz von Lernkarten in WebBrain."
     },
     "735": {
       "title": "Brown v. Board of Education – Ein Zitat im Originalurteil prüfen",
@@ -45,10 +46,10 @@
       "title": "Koffein auf PubChem – Summenformel und Molekulargewicht finden",
       "tags": ["PubChem-Anleitung", "Summenformel von Koffein", "Molekulargewicht", "CID 2519", "Chemie lernen", "C8H10N4O2"],
       "cues": [
-        "Suche auf PubChem nach Koffein. Lass WebBrain den Eintrag zusammenfassen.",
-        "Erlaube diese Abfrage einmalig und vergleiche die Kennnummern.",
-        "Prüfe die Summenformel direkt im Originaleintrag für Koffein.",
-        "Notiere zum Molekulargewicht auch die Einheit und den Link zur Quelle."
+        "Welche molare Masse hat Koffein? Öffne den Eintrag auf PubChem.",
+        "Wähle „Diese Verbindung zusammenfassen“ und vergleiche die Kennnummern.",
+        "WebBrain nennt die Summenformel und eine molare Masse von 194,19 Gramm pro Mol.",
+        "Vergleiche beide Angaben mit dem Original. Schreib die Einheit zur Zahl dazu."
       ]
     },
     "738": {
@@ -56,19 +57,19 @@
       "tags": ["Patentansprüche lesen", "Klemmbausteine", "Google Patents", "Produktdesign", "Patentzeichnungen", "US3005282A"],
       "cues": [
         "Wie halten die Bausteine zusammen? Öffne das Patent von 1961.",
-        "WebBrain fasst hier nur einen Teil der Seite zusammen.",
-        "Die Noppen klemmen zwischen Rohr und Innenwand. Prüfe Patentanspruch eins.",
-        "Lies das ganze Patent. Der Auszug allein klärt den Schutzumfang nicht."
+        "Lass WebBrain das Patent zusammenfassen und suche die Erklärung zu Anspruch eins.",
+        "Der Anspruch beschreibt, wie eine Noppe zwischen Rohr und Seitenwand klemmt.",
+        "Sieh dir Abbildung 2 an. Je vier Noppen halten ein Rohr in ihrer Mitte fest."
       ]
     },
     "739": {
-      "title": "Vercel-Stellenanzeige – Gilt die Gehaltsspanne auch für New York?",
-      "tags": ["Gehaltsspanne", "hybrides Arbeiten", "Vercel Jobs", "Stellenanzeige", "Gehaltstransparenz", "San Francisco und New York"],
+      "title": "Was zahlt Vercel für Softwareentwicklung in San Francisco?",
+      "tags": ["Grundgehalt", "Vercel Stellenanzeige", "San Francisco", "Softwareentwicklung", "hybrides Arbeiten", "Greenhouse"],
       "cues": [
-        "Ein Job in zwei Städten. Ist das Gehalt gleich?",
-        "Lass WebBrain die Anforderungen für diese hybride Stelle heraussuchen.",
-        "Die Gehaltsspanne bei Vercel bezieht sich auf San Francisco.",
-        "Du bewirbst dich in New York? Frag dort nach. Die Gehaltsspanne kann abweichen."
+        "Was verdient man in dieser Entwicklerstelle in San Francisco?",
+        "Lass WebBrain Gehaltsspanne, Anforderungen und Zusatzleistungen heraussuchen.",
+        "Das Arbeitsmodell ist hybrid. Du bist drei Tage pro Woche im Büro.",
+        "Für San Francisco nennt die Anzeige ein Grundgehalt von 196.000 bis 294.000 Dollar im Jahr."
       ]
     },
     "740": {
@@ -92,14 +93,15 @@
       ]
     },
     "742": {
-      "title": "Booking.com – So prüfst du, ob du kostenlos stornieren kannst",
-      "tags": ["Kostenlose Stornierung", "Booking.com", "Hotelbuchung", "Stornofrist", "Stornogebühren", "Six Senses London"],
+      "title": "Erstattet Travelodge bei einer Stornierung auch Frühstück und WLAN?",
+      "tags": ["Hotelerstattung", "Travelodge", "Hotelstornierung", "vorausbezahltes Frühstück", "kostenpflichtiges WLAN", "Zusatzleistungen"],
       "cues": [
-        "Kannst du dieses Hotelzimmer wirklich kostenlos stornieren?",
-        "WebBrain prüft das Angebot. Reisedaten und Tarif fehlen noch.",
-        "Die Anreisezeiten verraten dir nichts über die Stornofrist.",
-        "Wähle Zimmer und Tarif. Prüfe Gebühren und Fristen für deinen Reisezeitraum."
-      ]
+        "Gilt die volle Erstattung bei Travelodge auch für Frühstück und WLAN?",
+        "Lass WebBrain die Erstattungsregeln in den Buchungsbedingungen suchen.",
+        "Stornierst du am Anreisetag vor 12 Uhr, bekommst du Zimmer und vorausbezahltes Frühstück erstattet.",
+        "Kostenpflichtiges WLAN ist ausgenommen. Das steht im Abschnitt zu Zusatzleistungen."
+      ],
+      "note": "Diese gekürzte Vorführung zeigt eine geführte WebBrain-Sitzung auf der öffentlichen Website von Travelodge. Ein lokales Modell wählte den Link zu den Buchungsbedingungen und antwortete anhand der abgerufenen Klauseln."
     }
   }
 }
