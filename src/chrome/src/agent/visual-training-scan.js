@@ -188,9 +188,10 @@ export function scanVisualViewport(dom = null, labels = []) {
       if (x < box.left || x > box.right || y < box.top || y > box.bottom) continue;
       for (const part of ['::before', '::after']) {
         const pseudo = getComputedStyle(other, part);
-        const painted = (!transparentPaint(pseudo.color) && !['none', 'normal', '""'].includes(pseudo.content))
+        const generates = pseudo.display !== 'none' && !['none', 'normal'].includes(pseudo.content);
+        const painted = generates && ((!transparentPaint(pseudo.color) && pseudo.content !== '""')
             || !transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none'
-            || pseudo.boxShadow !== 'none';
+            || pseudo.boxShadow !== 'none');
         if (painted && pseudoAbove(other, part, pseudo, el)) return true;
       }
       if (other === el || el.contains(other) || other.contains(el)) continue;
