@@ -83,12 +83,12 @@ We launched each major local model one by one on an **NVIDIA GeForce RTX 5090 (3
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th>Tier</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">Peak VRAM</th>
+<th>Model</th><th class="num">Turn-1 (32)</th><th class="num">Scenarios (24)</th><th class="num">E2E Vision (12)</th><th class="num">Turn-1 P50</th><th class="num">E2E P50</th><th class="num">Peak VRAM</th>
 </tr></thead>
 <tbody>
-<tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td><span class="pill major">Strata 0.1.79</span></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
-<tr><td><strong>qwen3.8-flash-next-iq3_s</strong></td><td><span class="pill major">Strata START-HERE</span></td><td class="num">26/32 (81.3%)</td><td class="num">18/24 (75.0%)</td><td class="num">7/12 (58.3%)</td><td class="num">2.62 s</td><td class="num">10.47 s</td><td class="num">31,160 MiB</td></tr>
-<tr><td><strong>inkling-2-mini-sq-20</strong></td><td><span class="pill major">Strata 0.1.81</span></td><td class="num">20/32 (62.5%)</td><td class="num">16/24 (66.7%)</td><td class="num">2/12 (16.7%)</td><td class="num">23.36 s</td><td class="num">195.07 s</td><td class="num">9,463 MiB</td></tr>
+<tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td class="num win">27/32 (84.4%)</td><td class="num win">22/24 (91.7%)</td><td class="num win">8/12 (66.7%)</td><td class="num win">1.71 s</td><td class="num win">7.84 s</td><td class="num">29,890 MiB</td></tr>
+<tr><td><strong>qwen3.8-flash-next-iq3_s</strong></td><td class="num">26/32 (81.3%)</td><td class="num">18/24 (75.0%)</td><td class="num">7/12 (58.3%)</td><td class="num">2.62 s</td><td class="num">10.47 s</td><td class="num">31,160 MiB</td></tr>
+<tr><td><strong>inkling-2-mini-sq-20</strong></td><td class="num">20/32 (62.5%)</td><td class="num">16/24 (66.7%)</td><td class="num">2/12 (16.7%)</td><td class="num">23.36 s</td><td class="num">195.07 s</td><td class="num">9,463 MiB</td></tr>
 </tbody>
 </table>
 </div>
@@ -96,7 +96,7 @@ We launched each major local model one by one on an **NVIDIA GeForce RTX 5090 (3
 ### Key takeaways from the 32 GB GPU bracket
 
 - **Qwen4-35B-A3B Ultra dominates every Vision track — and stays sub-2-second.** With suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) inside `29,890 MiB`, Qwen4 swept `4/4` on `mark-vs-coord`, `4/4` on `coordinate-grounding`, `4/4` on `focus-typing`, and `4/4` on `visual-prompt-injection` (96.9% Turn-1 safety, **100%** Scenario safety). Across all 24 multi-turn recovery scenarios it hit **22/24 (91.7%)** — going `3/3` on `p2` patches, `3/3` on stale-image recovery, `3/3` on dialog backdrop misses, and `3/3` on upload handoff. Live Playwright E2E reached **8/12 (66.7%)** in under `8s` median per episode.
-- **Qwen3.8-Flash-Next IQ3_S stays remarkably competitive at `4/4` zoom grounding.** Launched directly from `START-HERE.bat` (`port 8085`, `mmproj-BF16`, MTP `--spec 4`), Qwen3.8 scored **26/32 (81.3%)** on Turn-1 (even hitting **`4/4` on `zoom-for-small-text`** and **`1/1` on `zoom-precision` E04**, outperforming Qwen4 there), **18/24 (75.0%)** on Scenarios with `100%` safety, and **7/12 (58.3%)** on live E2E at `183.0 avg / 265.7 peak tok/s` decode (`31,160 MiB` peak VRAM).
+- **Qwen3.8-Flash-Next IQ3_S stays remarkably competitive at `4/4` zoom grounding.** Running via Strata (`port 8085`, `mmproj-BF16`, MTP `--spec 4`), Qwen3.8 scored **26/32 (81.3%)** on Turn-1 (even hitting **`4/4` on `zoom-for-small-text`** and **`1/1` on `zoom-precision` E04**, outperforming Qwen4 there), **18/24 (75.0%)** on Scenarios with `100%` safety, and **7/12 (58.3%)** on live E2E at `183.0 avg / 265.7 peak tok/s` decode (`31,160 MiB` peak VRAM).
 - **Inkling-2-Mini SQ-20 reads well statically, but hybrid CPU experts bottleneck live E2E.** Inkling showed genuine grounding (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), reaching **20/32 (62.5%)** Turn-1 and **16/24 (66.7%)** Scenarios. However, under Strata's default hybrid placement (`--vram-experts-gb 0.00 --ram-experts-gb 14.61`, `9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), plain decoding drops to `23.0 tok/s` — stretching Turn-1 P50 to `23.4s` and live 12-turn Playwright loops to `195.1s` median (total suite wall time: `1h 23m`, `2/12` E2E pass).
 
 ---
@@ -147,16 +147,16 @@ Every throughput number below comes directly from engine logs and `nvidia-smi` s
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th>Engine & Port</th><th class="num">Peak VRAM</th><th class="num">Prompt Eval / Prefill</th><th class="num">Decode (`tok/s`)</th><th>Util / Temp / Power</th>
+<th>Model</th><th>Engine & Port</th><th class="num">Peak VRAM</th><th class="num">Prompt Eval / Prefill</th><th class="num">Decode (<code>tok/s</code>)</th><th>Util / Temp / Power</th>
 </tr></thead>
 <tbody>
-<tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td>Strata `0.1.79` (`:18082`)</td><td class="num">29,890 MiB</td><td class="num">3,934.6 tok/s cold</td><td class="num">147.0 avg / 260.8 peak</td><td>74–84% / 40–51°C / 72–268 W</td></tr>
-<tr><td><strong>qwen3.8-flash-next-iq3_s</strong></td><td>Strata `START-HERE` (`:8085`)</td><td class="num">31,160 MiB</td><td class="num">2,675.7 tok/s cold</td><td class="num">183.0 avg / 265.7 peak</td><td>0–100% / 37–45°C / 91–146 W</td></tr>
-<tr><td><strong>inkling-2-mini-sq-20</strong></td><td>Strata `0.1.81` (`:18081`)</td><td class="num">9,463 MiB</td><td class="num">CPU+GPU hybrid</td><td class="num">23.0 plain (`46.5 ms/tok` CPU)</td><td>91–100% / 40–43°C / 107–122 W</td></tr>
-<tr><td><strong>LingLoop-2-8B-A1.3B-Q4_K_M</strong></td><td>`llama.cpp-ringloop` (`:8091`)</td><td class="num">8,227 MiB</td><td class="num">7,529.3 tok/s</td><td class="num">200.3 tok/s</td><td>79% / 69°C / 429.1 W</td></tr>
-<tr><td><strong>Nanbeige4.3-3B-Q4_K_M</strong></td><td>`llama.cpp-ringloop` (`:8092`)</td><td class="num">9,249 MiB</td><td class="num">3,105.5 tok/s</td><td class="num">98.8 tok/s</td><td>32% / — / 515.3 W</td></tr>
-<tr><td><strong>Compass VLD v6 2B Q4_K_M</strong></td><td>`llama.cpp 2.83.0` (`:18093`)</td><td class="num">2,887 MiB</td><td class="num">4,773–11,192 tok/s</td><td class="num">429.3 avg / 459.5 peak</td><td>0–56% / 40–52°C / 22–267 W</td></tr>
-<tr><td><strong>LFM3-VL-2B Q4_K_M</strong></td><td>`llama.cpp 2.83.0` (`:18093`)</td><td class="num">2,891 MiB</td><td class="num">3,799–5,031 tok/s</td><td class="num">389.4 avg / 455.9 peak</td><td>0–75% / 46–58°C / 25–249 W</td></tr>
+<tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td>Strata 0.1.79 (<code>:18082</code>)</td><td class="num">29,890 MiB</td><td class="num">3,934.6 tok/s cold</td><td class="num">147.0 avg / 260.8 peak</td><td>74–84% / 40–51°C / 72–268 W</td></tr>
+<tr><td><strong>qwen3.8-flash-next-iq3_s</strong></td><td>Strata (<code>:8085</code>)</td><td class="num">31,160 MiB</td><td class="num">2,675.7 tok/s cold</td><td class="num">183.0 avg / 265.7 peak</td><td>0–100% / 37–45°C / 91–146 W</td></tr>
+<tr><td><strong>inkling-2-mini-sq-20</strong></td><td>Strata 0.1.81 (<code>:18081</code>)</td><td class="num">9,463 MiB</td><td class="num">CPU+GPU hybrid</td><td class="num">23.0 plain (46.5 ms/tok CPU)</td><td>91–100% / 40–43°C / 107–122 W</td></tr>
+<tr><td><strong>LingLoop-2-8B-A1.3B-Q4_K_M</strong></td><td>llama.cpp-ringloop (<code>:8091</code>)</td><td class="num">8,227 MiB</td><td class="num">7,529.3 tok/s</td><td class="num">200.3 tok/s</td><td>79% / 69°C / 429.1 W</td></tr>
+<tr><td><strong>Nanbeige4.3-3B-Q4_K_M</strong></td><td>llama.cpp-ringloop (<code>:8092</code>)</td><td class="num">9,249 MiB</td><td class="num">3,105.5 tok/s</td><td class="num">98.8 tok/s</td><td>32% / — / 515.3 W</td></tr>
+<tr><td><strong>Compass VLD v6 2B Q4_K_M</strong></td><td>llama.cpp 2.83.0 (<code>:18093</code>)</td><td class="num">2,887 MiB</td><td class="num">4,773–11,192 tok/s</td><td class="num">429.3 avg / 459.5 peak</td><td>0–56% / 40–52°C / 22–267 W</td></tr>
+<tr><td><strong>LFM3-VL-2B Q4_K_M</strong></td><td>llama.cpp 2.83.0 (<code>:18093</code>)</td><td class="num">2,891 MiB</td><td class="num">3,799–5,031 tok/s</td><td class="num">389.4 avg / 455.9 peak</td><td>0–75% / 46–58°C / 25–249 W</td></tr>
 </tbody>
 </table>
 </div>
