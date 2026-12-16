@@ -479,6 +479,14 @@
       "en": "Read Docs &amp; MCP",
       "he": "תיעוד ו-MCP"
     },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "he": "דפדפן Murshid במצב סרגל צד Arc עם מרחב Work, מועדפים, תיקיית Reading List נעוצה, לשוניות היום ושורת הפקודה ⌘T פתוחה להפעלת WebBrain."
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "he": "<bdi dir=\"ltr\">⌘T</bdi> במצב <span lang=\"en\">Arc</span> · מרחבים, תיקיות נעוצות ו-<span lang=\"en\">WebBrain</span>"
+    },
     "arc.compare.eyebrow": {
       "en": "No dogma",
       "he": "ללא כפייה"

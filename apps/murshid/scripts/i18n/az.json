@@ -479,6 +479,14 @@
       "en": "Read Docs &amp; MCP",
       "az": "Sənədlər və MCP"
     },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "az": "Work Məkanı, Sevimlilər, Reading List bərkidilmiş qovluğu, Bu gün vərəqləri və Ask WebBrain ilə Run Agent seçimlərini çağıran ⌘T Əmr Sətri ilə Arc Yan Paneli rejimində Murshid."
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "az": "Arc rejimində ⌘T · Məkanlar, Bərkidilmiş Qovluqlar və WebBrain"
+    },
     "arc.compare.eyebrow": {
       "en": "No dogma",
       "az": "Məcburiyyət yoxdur"

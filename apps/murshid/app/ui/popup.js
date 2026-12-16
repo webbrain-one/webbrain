@@ -151,8 +151,8 @@ function rowFor(item, index, terms) {
       break;
     case 'webbrain':
       main.textContent = item.prompt;
-      sub = el('span', 'sub note', t('popup.askWebBrain'));
-      badge = item.badge || 'WebBrain';
+      sub = el('span', 'sub note', 'WebBrain');
+      badge = item.badge || t('popup.askWebBrain');
       break;
     default:
       main.textContent = item.fill || '';

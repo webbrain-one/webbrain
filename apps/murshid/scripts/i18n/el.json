@@ -479,6 +479,14 @@
       "en": "Read Docs &amp; MCP",
       "el": "Τεκμηρίωση &amp; MCP"
     },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "el": "Ο Murshid σε λειτουργία Πλαϊνής μπάρας Arc με Χώρο Work, Αγαπημένα, φάκελο Reading List, καρτέλες Σήμερα και ανοιχτή γραμμή εντολών ⌘T για κλήση WebBrain."
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "el": "⌘T σε λειτουργία Arc · Χώροι, Καρφιτσωμένοι φάκελοι &amp; WebBrain"
+    },
     "arc.compare.eyebrow": {
       "en": "No dogma",
       "el": "Χωρίς δόγμα"

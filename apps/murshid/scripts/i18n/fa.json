@@ -480,6 +480,14 @@
       "en": "Read Docs &amp; MCP",
       "fa": "مستندات و <span lang=\"en\">MCP</span>"
     },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "fa": "مرورگر Murshid در حالت نوار کناری Arc با فضای Work، برگزیده‌ها، پوشه سنجاق‌شده Reading List، زبانه‌های امروز و نوار فرمان ⌘T باز برای فراخوانی WebBrain."
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "fa": "<bdi dir=\"ltr\">⌘T</bdi> در حالت <span lang=\"en\">Arc</span> · فضاها، پوشه‌های سنجاق‌شده و <span lang=\"en\">WebBrain</span>"
+    },
     "arc.compare.eyebrow": {
       "en": "No dogma",
       "fa": "بدون تعصب"

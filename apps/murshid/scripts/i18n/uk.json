@@ -479,6 +479,14 @@
       "en": "Read Docs &amp; MCP",
       "uk": "Документація та MCP"
     },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "uk": "Murshid у режимі бічної панелі Arc із простором Work, Улюбленим, закріпленою текою Reading List, вкладками Сьогодні та відкритим командним рядком ⌘T із WebBrain."
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "uk": "⌘T у режимі Arc · Простори, теки та Ask WebBrain"
+    },
     "arc.compare.eyebrow": {
       "en": "No dogma",
       "uk": "Без примусу"

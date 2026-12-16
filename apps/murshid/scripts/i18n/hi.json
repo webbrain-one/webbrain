@@ -479,6 +479,14 @@
       "en": "Read Docs &amp; MCP",
       "hi": "दस्तावेज़ और MCP"
     },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "hi": "Work Space, पसंदीदा, पिन Reading List फ़ोल्डर, Today टैब और Ask WebBrain व Run Agent दिखाते हुए खुले ⌘T कमांड बार के साथ Arc साइडबार मोड में Murshid।"
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "hi": "Arc मोड में ⌘T · Spaces, पिन फ़ोल्डर और Ask WebBrain"
+    },
     "arc.compare.eyebrow": {
       "en": "No dogma",
       "hi": "कोई ज़बरदस्ती नहीं"
