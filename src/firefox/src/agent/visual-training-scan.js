@@ -1,6 +1,32 @@
+// An index into this fixed vocabulary can be drawn on the *masked* copy.
+// Never use a field value, page-supplied font, accessible name or raw pixels
+// to render a label. Keep these phrases compatible with the worker OCR list.
+export const visualLabels = Object.freeze([
+  'Home', 'Back', 'Next', 'Previous', 'Search', 'Filter', 'Results', 'Help', 'Menu',
+  'Open', 'Close', 'Show', 'Hide', 'Expand', 'Collapse', 'More', 'Options', 'Settings',
+  'Language', 'Theme', 'Select', 'Apply', 'Cancel', 'Save', 'Edit', 'Copy', 'Clear',
+  'Reset', 'Submit', 'Continue', 'Done', 'OK', 'Documentation', 'Docs', 'Index',
+  'Contents', 'Tutorial', 'Reference', 'Guide', 'Download', 'Downloads', 'Numbers',
+  'Library Reference', 'Python Library Reference', 'Getting Started',
+  'Geri', 'İleri', 'Sonraki', 'Önceki', 'Ara', 'Arama', 'Sonuçlar', 'Yardım', 'Menü',
+  'Aç', 'Kapat', 'Göster', 'Gizle', 'Seçenekler', 'Ayarlar', 'Dil', 'Tema', 'Seç',
+  'Uygula', 'İptal', 'Kaydet', 'Düzenle', 'Kopyala', 'Temizle', 'Gönder', 'Devam',
+  'Tamam', 'Belgeler', 'İndir',
+]);
+
+// Both the DOM and vision paths must pass the same catalogue, including on
+// Firefox versions that serialize the whole function into an isolated world.
+export async function readVisualScan(api, tabId, target = null) {
+  const args = [target, visualLabels];
+  return api.scripting?.executeScript
+    ? (await api.scripting.executeScript({ target: { tabId, frameIds: [0] }, func: scanVisualViewport, args }))[0]?.result
+    : (await api.tabs.executeScript(tabId, { frameId: 0,
+      code: '(' + scanVisualViewport.toString() + ')(...' + JSON.stringify(args) + ')' }))[0];
+}
+
 // Serialized into the extension's isolated world. This is stricter than the
 // optional model screenshot redactor. An unsupported surface loses the sample.
-export function scanVisualViewport(dom = null) {
+export function scanVisualViewport(dom = null, labels = []) {
   const view = window.visualViewport;
   if (!view || view.scale !== 1 || view.offsetLeft || view.offsetTop
       || document.visibilityState !== 'visible' || document.readyState !== 'complete'
@@ -28,6 +54,7 @@ export function scanVisualViewport(dom = null) {
     const box = clip(rect);
     if (box) masks.push(box);
     if (masks.length > 1500) throw new Error('Mask limit');
+    return box;
   };
   // Keep opaque identities in the isolated world across both scans. An ID
   // attribute can be reused by a replacement node, and popoverTargetElement
@@ -70,6 +97,63 @@ export function scanVisualViewport(dom = null) {
     if (!target?.isConnected || target.ownerDocument !== document) return null;
   }
   const range = document.createRange();
+  let captionCount = 0;
+  // Computed opacity on el ignores its ancestors, so a label inside a
+  // transparent container can look opaque here while painting invisibly.
+  const hiddenAncestor = el => {
+    for (let node = el.parentElement; node; node = node.parentElement) {
+      const ancestor = getComputedStyle(node);
+      if (ancestor.opacity !== '1' || ancestor.visibility !== 'visible') return true;
+    }
+    return false;
+  };
+  // Transparent paint can leave visibility and opacity untouched while the
+  // glyphs never reach the screenshot.
+  const transparentPaint = value => {
+    if (!value) return false;
+    if (value === 'transparent') return true;
+    const fn = value.match(/^[a-z]+\((.+)\)$/)?.[1];
+    if (!fn) return false;
+    const slash = fn.indexOf('/');
+    const alpha = slash >= 0 ? fn.slice(slash + 1).trim()
+      : (/^rgba?|^hsla?/.test(value) && fn.split(',').length === 4 ? fn.split(',').at(-1).trim() : null);
+    return alpha !== null && parseFloat(alpha) === 0;
+  };
+  // Layout bounds ignore clipping. A range can report its full size while
+  // clip-path, a mask or an overflow edge hides part of the text.
+  const clippedLabel = (el, rect) => {
+    for (let node = el; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.clipPath !== 'none' || style.maskImage !== 'none' || style.clip !== 'auto'
+          || !['', 'none'].includes(style.getPropertyValue('-webkit-mask-image'))) return true;
+      const box = node.getBoundingClientRect();
+      const left = box.left + (node.clientLeft || 0), top = box.top + (node.clientTop || 0);
+      const right = left + (node.clientWidth ?? box.width), bottom = top + (node.clientHeight ?? box.height);
+      if ((style.overflowX !== 'visible' && (rect.left < left - 1 || rect.right > right + 1))
+          || (style.overflowY !== 'visible' && (rect.top < top - 1 || rect.bottom > bottom + 1))) return true;
+    }
+    return false;
+  };
+  // The mask remains mandatory. At most one static caption can decorate a
+  // fully visible, single-line control or heading. Never match substrings.
+  const markLabel = (el, node, rect, box, style) => {
+    if (!box || captionCount >= 100 || el.childNodes.length !== 1 || node.length > 64) return;
+    const caption = labels.indexOf(node.data.trim());
+    if (caption < 0 || !el.matches('a[href],button,h1,h2,h3,h4,h5,h6')
+        || style.visibility !== 'visible' || style.opacity !== '1' || hiddenAncestor(el)
+        || transparentPaint(style.color)
+        || transparentPaint(style.getPropertyValue('-webkit-text-fill-color')) || clippedLabel(el, rect)
+        || style.writingMode !== 'horizontal-tb' || style.textTransform !== 'none'
+        || rect.left < 0 || rect.top < 0 || rect.right > width || rect.bottom > height
+        || rect.height < 10 || rect.height > 64 || rect.width < 12
+        || el.closest('dialog,[role=dialog],[role=alertdialog],[role=textbox],[aria-hidden=true],[inert],[hidden],[contenteditable],label,[aria-disabled=true],:disabled')) return;
+    const ariaLabel = el.getAttribute('aria-label');
+    if ((ariaLabel && ariaLabel !== labels[caption])
+        || el.hasAttribute('aria-labelledby') || sensitive.test(el.id)
+        || document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== el) return;
+    box.caption = caption;
+    captionCount++;
+  };
   // querySelectorAll returns parents before their children. An empty rect
   // alone proves nothing (display:contents, overflow or an offscreen host).
   const hidden = new WeakSet();
@@ -122,7 +206,11 @@ export function scanVisualViewport(dom = null) {
     for (const node of el.childNodes) {
       if (node.nodeType !== 3 || !node.textContent.trim()) continue;
       range.selectNodeContents(node);
-      for (const r of range.getClientRects()) mask(r);
+      const rects = range.getClientRects();
+      for (const r of rects) {
+        const region = mask(r);
+        if (rects.length === 1) markLabel(el, node, r, region, style);
+      }
     }
     if (!box || el.matches(':disabled,[aria-disabled=true]')) continue;
     const role = field ? (el.matches('select') ? 'combobox' : 'textbox') : el.getAttribute('role') || (el.matches('a[href]') ? 'link'
