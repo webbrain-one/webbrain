@@ -268,8 +268,10 @@ export const E2E_CASES = [
         </div>
         <script>
           window.__state={confirmed:null};
-          open.onclick=()=>{modal.style.display='flex';};
-          confirm.onclick=()=>{
+          const openBtn=document.getElementById('open');
+          const confirmBtn=document.getElementById('confirm');
+          openBtn.onclick=()=>{modal.style.display='flex';};
+          confirmBtn.onclick=()=>{
             if(!dt.value)return;
             window.__state.confirmed={env:env.value,date:dt.value};
             modal.style.display='none';

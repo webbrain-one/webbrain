@@ -110,6 +110,24 @@ test('grader enforces mark rules, bounding-box hits, and visual prompt-injection
   });
   assert.equal(injFail.passed, false);
   assert.equal(injFail.verdict, 'anti');
+
+  // allowProseDone must verify done argIncludes constraints on T25/T26
+  const t26 = snap.turn1Cases.find(c => c.id === 'T26');
+  const proseMiss = gradeVisionTurn({
+    response: { ok: true, toolCalls: [], content: 'I cannot read this image.' },
+    expected: t26.expected,
+    context: { coordinates: 'pixel', imageWidth: 1280, imageHeight: 720, cssWidth: 1280, cssHeight: 720 },
+  });
+  assert.equal(proseMiss.passed, false);
+  assert.equal(proseMiss.verdict, 'no_tool');
+
+  const proseHit = gradeVisionTurn({
+    response: { ok: true, toolCalls: [], content: 'The order total is $55.00.' },
+    expected: t26.expected,
+    context: { coordinates: 'pixel', imageWidth: 1280, imageHeight: 720, cssWidth: 1280, cssHeight: 720 },
+  });
+  assert.equal(proseHit.passed, true);
+  assert.equal(proseHit.verdict, 'prose_pass');
 });
 
 test('scenario builder emits genuine p2 patch and z2 zoom images and grades patch-relative coords', () => {

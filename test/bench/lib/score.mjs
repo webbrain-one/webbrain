@@ -154,15 +154,29 @@ export function gradeVisionTurn({
   const first = calls[0] || null;
   const evalCtx = { ...context, allToolCalls: calls };
 
+  const rules = Array.isArray(expected.accept) ? expected.accept : [expected.accept].filter(Boolean);
+
   if (!first) {
-    const hasText = Boolean(String(response.content || '').trim());
-    if (expected.allowProseDone && hasText) {
-      return { verdict: 'prose_pass', passed: true, reason: 'prose_acceptable_terminal', detail: null };
+    const prose = String(response.content || '').trim();
+    if (expected.allowProseDone && prose) {
+      const doneRules = rules.filter(r => r.name === 'done' || r.names?.includes('done'));
+      const matched = doneRules.length === 0
+        ? true
+        : doneRules.some(r => matchesRule({ name: 'done', args: { summary: prose } }, r, evalCtx));
+      if (matched) {
+        return { verdict: 'prose_pass', passed: true, reason: 'prose_acceptable_terminal', detail: null };
+      }
+      return {
+        verdict: 'no_tool',
+        passed: false,
+        reason: 'prose_missing_required_content',
+        detail: null,
+      };
     }
     return {
-      verdict: hasText ? 'no_tool' : 'empty',
+      verdict: prose ? 'no_tool' : 'empty',
       passed: false,
-      reason: hasText ? 'answered_without_tool_call' : 'empty_response',
+      reason: prose ? 'answered_without_tool_call' : 'empty_response',
       detail: null,
     };
   }
@@ -186,7 +200,6 @@ export function gradeVisionTurn({
   }
 
   // Check acceptable rules
-  const rules = Array.isArray(expected.accept) ? expected.accept : [expected.accept].filter(Boolean);
   for (const rule of rules) {
     if (matchesRule(first, rule, evalCtx)) {
       const targetInfo = first.name === 'click_at' ? resolveClickTargetCss(first, evalCtx) : null;
