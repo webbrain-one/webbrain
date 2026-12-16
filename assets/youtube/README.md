@@ -1,6 +1,6 @@
 # WebBrain video editions
 
-These editions use the ten 30-second recordings in [web/assets/use-cases](../../web/assets/use-cases). The footage is the real English browser panel. Each edition replaces the original title and caption strips with text in the target language. The voice script and the four caption cues match. The music is original and [available under CC BY-SA 4.0](sound/MUSIC.md).
+These editions use the ten 30-second recordings in [recordings](recordings). The footage is the real English browser panel. Each edition replaces the original title and caption strips with text in the target language. The voice script and the four caption cues match. The music is original and [available under CC BY-SA 4.0](sound/MUSIC.md).
 
 [Browse all 322 videos by language and topic](INDEX.md)
 
