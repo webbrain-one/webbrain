@@ -167,4 +167,77 @@
       io.observe(el);
     });
   }
+
+  // Click-to-enlarge modal lightbox for hero & comparison screenshots (uses highest-res WebP source).
+  const shotFrames = [...document.querySelectorAll('.subhero-frame, .compare-shot, .shot figure')];
+  if (shotFrames.length && typeof HTMLDialogElement === 'function') {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const svgEl = (paths) => {
+      const s = document.createElementNS(SVG_NS, 'svg');
+      s.setAttribute('viewBox', '0 0 24 24');
+      for (const d of paths) {
+        const p = document.createElementNS(SVG_NS, 'path');
+        p.setAttribute('d', d);
+        s.append(p);
+      }
+      return s;
+    };
+
+    const dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    const box = document.createElement('figure');
+    box.className = 'lightbox-box';
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'lightbox-close';
+    closeBtn.setAttribute('aria-label', 'Close');
+    closeBtn.append(svgEl(['M6 6l12 12', 'M18 6L6 18']));
+    const fullImg = document.createElement('img');
+    const fullCap = document.createElement('figcaption');
+    fullCap.className = 'lightbox-caption';
+    box.append(fullImg, fullCap);
+    dlg.append(closeBtn, box);
+    document.body.append(dlg);
+
+    closeBtn.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (event) => {
+      if (event.target === dlg) dlg.close();
+    });
+
+    const bestSrcFor = (pic, img) => {
+      const source = pic?.querySelector('source[type="image/webp"], source[srcset]');
+      if (source?.srcset) {
+        const entries = source.srcset.split(',').map((s) => s.trim().split(/\s+/)[0]).filter(Boolean);
+        if (entries.length) return new URL(entries[entries.length - 1], document.baseURI).href;
+      }
+      return img.currentSrc || img.src;
+    };
+
+    for (const frame of shotFrames) {
+      const pic = frame.querySelector('picture');
+      const img = pic?.querySelector('img') || frame.querySelector('img');
+      if (!pic || !img) continue;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'zoom-btn';
+      btn.setAttribute('aria-label', img.alt || 'Screenshot');
+      const badge = document.createElement('span');
+      badge.className = 'zoom-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.append(svgEl(['M15 3h6v6', 'M9 21H3v-6', 'M21 3l-7 7', 'M3 21l7-7']));
+      pic.replaceWith(btn);
+      btn.append(pic, badge);
+
+      btn.addEventListener('click', () => {
+        const figure = frame.closest('figure') || frame;
+        const caption = figure.querySelector('figcaption')?.textContent?.trim() || img.alt || '';
+        fullImg.src = bestSrcFor(pic, img);
+        fullImg.alt = img.alt || '';
+        fullCap.textContent = caption;
+        fullCap.hidden = !caption;
+        dlg.showModal();
+      });
+    }
+  }
 })();
