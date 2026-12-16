@@ -1262,7 +1262,7 @@ export default {
   "st.display.help_improve.label": "帮助改进 WebBrain",
   "st.display.newtab.label": "将 WebBrain 用作新标签页",
   "st.display.newtab.desc": "新标签页将打开 WebBrain 页面，其中有可用于提问、执行或搜索的输入框。关闭后将保留浏览器自带的新标签页；你可以随时在“设置 → 常规”中更改。",
-  "st.display.help_improve.desc_html": "允许保留选定的 WebBrain Compass 交互，并将其用于评估、改进、微调和训练。为训练模型，WebBrain 还可能保留部分点击和表单操作前后经过遮盖处理的屏幕截图，以及操作详情和结果。按钮和链接文字等部分常见界面文本可能不会被遮盖。无论使用哪家提供商的模型，即使未登录 WebBrain，浏览器也可能将这些截图发送给 WebBrain。部分个人信息可能仍然可见。日常浏览不在此范围内。此选项默认开启。关闭后，未来的 Compass 交互将不会用于这些用途。<u>WebBrain 仅会收集您开启了“共享查询以用于研究”的服务商的本地模型和自备 API 请求。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">隐私政策 →</a>",
+  "st.display.help_improve.desc_html": "允许保留选定的 WebBrain Compass 交互，并将其用于评估、改进、微调和训练。开启此设置后，WebBrain 将在部分点击和表单操作前后保存未经任何遮盖的屏幕截图，并保存相应的操作详情和结果，用于训练模型。屏幕上显示的任何内容都可能被保存，包括个人信息和消息。无论使用哪家提供商的模型，即使未登录 WebBrain，浏览器也可能将这些截图发送给 WebBrain。日常浏览不在此范围内。此选项默认开启。关闭后，未来的 Compass 交互将不会用于这些用途。<u>WebBrain 仅会收集您开启了“共享查询以用于研究”的服务商的本地模型和自备 API 请求。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">隐私政策 →</a>",
   "st.providers.compass_plan": "由 WebBrain 托管的云端模型。每周提供免费使用额度，订阅每月 5 美元的方案可获得更高额度。",
   "st.providers.compass_plan_details": "方案详情",
   "st.providers.compass_free_credit": "每周免费使用额度：{amount}。",
