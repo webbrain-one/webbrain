@@ -9,6 +9,9 @@ This changelog was generated from the repository Git history and release tags. V
 ### Added
 - Generate images and videos with Yir in Chrome and Firefox. WebBrain requests a quote from gateway.yir.ai before generation and caps the cost at the quoted amount.
 
+### Changed
+- The **NotHoly** provider card now defaults to `notholy-vector-1214`. `notholy-vector` and `notholy-wisp` are deprecated in NotHoly's model list and are no longer suggested. A saved model selection is not changed. Chrome and Firefox.
+
 ## [51.2.0] - 2026-12-16
 
 ### Added
