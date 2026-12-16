@@ -175,11 +175,14 @@ export function scanVisualViewport(dom = null, labels = []) {
   // no ancestor up to the common ancestor creates one. A plain static
   // wrapper does not hide a positioned descendant's z-index.
   const stackingParticipant = (node, common) => {
-    let participant = node, stacking = false;
+    let participant = node, stacking = false, positioned = null;
     for (let current = node; current && current !== common; current = current.parentElement) {
       if (createsStackingContext(current)) { participant = current; stacking = true; }
+      else if (getComputedStyle(current).position !== 'static') positioned = current;
     }
-    return { node: participant, stacking };
+    // A positioned z-index:auto ancestor groups its in-flow descendants at
+    // its own paint layer even though it creates no stacking context.
+    return positioned && !stacking ? { node: positioned, stacking: false } : { node: participant, stacking };
   };
   const paintsAbove = (other, el) => {
     const elPath = [], otherPath = [];
