@@ -49,6 +49,7 @@ import {
   repairChatHistoryRecordMessages,
   saveChatHistoryRecord,
 } from './chat-history-store.js';
+import { enhanceFlashcards } from './flashcards.js';
 import { historyTextFromElement } from './history-text.js';
 import { claimRunError } from './run-error-dedupe.js';
 import { createFailureRecoveryCard, syncFailureRecoveryMessages } from './failure-recovery.js';
@@ -8429,6 +8430,7 @@ function rebindFailureRecoveryCards() {
 }
 
 function rebindRestoredMessageControls() {
+  enhanceFlashcards(messagesEl);
   void restoreGeneratedMedia(messagesEl, t);
   restoreStagedScreenshotAttachments();
   rebindCopyButtons();
@@ -15187,6 +15189,10 @@ function formatMarkdown(text, options = {}) {
 
   // Schedule KaTeX rendering of any math expressions in the messages area.
   if (enhance) scheduleMathRender();
+  // Mount after the caller has assigned the HTML, once per completed deck.
+  if (enhance && text.includes(' data-flashcards>')) {
+    queueMicrotask(() => enhanceFlashcards(messagesEl));
+  }
 
   // Store raw code for copy buttons to use
   if (enhance && codeBlocks.length > 0) {
@@ -15257,7 +15263,9 @@ function getMessageCopyText(btn) {
   if (btn.classList.contains('scratchpad-copy-btn')) {
     return content.querySelector('pre.scratchpad-dump')?.textContent || '';
   }
-  return content.querySelector('.message-text')?.innerText || null;
+  const textEl = content.querySelector('.message-text');
+  if (textEl?.querySelector('.flashcard-deck')) return historyTextFromElement(textEl).trim();
+  return textEl?.innerText || null;
 }
 
 function bindMessageCopyButton(btn) {

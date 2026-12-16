@@ -1270,7 +1270,7 @@
       <video:description>Which GitHub commit produced Requests 2.34.2? See how to trace a Python package to its source from the PyPI page before installing it.</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/summarize-python-packages.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -1281,7 +1281,7 @@
       <video:description>Could you explain photosynthesis from memory? Turn a Wikipedia article into practice questions, then check your answers alongside the source.</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/make-flashcards-from-wikipedia.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -1292,7 +1292,7 @@
       <video:description>What did the court decide, and why? Use Brown v. Board of Education to separate the holding from the reasoning while you read the opinion.</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/summarize-court-opinions.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -1303,7 +1303,7 @@
       <video:description>What were Apple’s net sales in fiscal 2024? Summarize its Form 10-K with WebBrain, then check the reporting period, units and total on SEC EDGAR.</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/read-sec-filings.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -1314,7 +1314,7 @@
       <video:description>Which record did that formula come from? See how WebBrain brings caffeine’s PubChem ID, molecular formula and weight together in the side panel.</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/summarize-pubchem-compounds.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -1325,7 +1325,7 @@
       <video:description>How do two toy bricks hold together? Follow WebBrain’s explanation of a 1961 patent back to the numbered claim and the drawing.</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/read-patent-claims.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -1333,10 +1333,10 @@
     <video:video>
       <video:thumbnail_loc>https://webbrain.one/assets/use-cases/extract-job-requirements.jpg</video:thumbnail_loc>
       <video:title>Check the pay range on a Greenhouse listing</video:title>
-      <video:description>Two cities, one salary range. See how to check which location the posted pay covers and pull the role’s requirements and benefits into one view.</video:description>
+      <video:description>What does this hybrid engineering role pay in San Francisco? Find the salary range, office schedule and benefits in a Greenhouse listing.</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/extract-job-requirements.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -1347,7 +1347,7 @@
       <video:description>The asking price is easy to spot. What about recurring fees? Use WebBrain to find the charges listed alongside a home’s price, floor area and features.</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/summarize-property-listings.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -1358,18 +1358,18 @@
       <video:description>How many years make up “decades”? Follow a claim about Neptune’s rings from The Guardian to the original Webb telescope announcement and compare the wording.</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/trace-news-sources.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://webbrain.one/use-cases/check-hotel-cancellation-rules</loc>
     <video:video>
       <video:thumbnail_loc>https://webbrain.one/assets/use-cases/check-hotel-cancellation-rules.jpg</video:thumbnail_loc>
-      <video:title>Check cancellation terms on Booking.com</video:title>
-      <video:description>Can I cancel this room for free? Use WebBrain to read a hotel’s house rules on Booking.com and see which details depend on the room and dates you choose.</video:description>
+      <video:title>Check which hotel extras are refundable</video:title>
+      <video:description>A London hotel lists a fully refundable rate. If you cancel in time, will you get the money you paid for breakfast and Wi-Fi back too?</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/check-hotel-cancellation-rules.mp4</video:content_loc>
       <video:duration>30</video:duration>
-      <video:publication_date>2026-12-14</video:publication_date>
+      <video:publication_date>2026-12-16</video:publication_date>
     </video:video>
   </url>
   <url>

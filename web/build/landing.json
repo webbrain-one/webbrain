@@ -20,7 +20,7 @@
         "type": "video",
         "src": "/assets/landing/ai-browser-agent.mp4",
         "poster": "/assets/landing/ai-browser-agent-poster.jpg",
-        "caption": "WebBrain working across Wikipedia, a sign-up form, X, GitHub, YouTube, and Bumble — its side panel visible the whole time."
+        "caption": "Watch WebBrain fill in a sample workshop form for review, then find the annual service charge in a London property listing."
       },
       "steps": [
         {
@@ -112,7 +112,7 @@
         "type": "video",
         "src": "/assets/landing/automate-chrome-with-ai.mp4",
         "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
-        "caption": "Walking through profile cards and clicking Like — a multi-step Chrome job from one plain instruction."
+        "caption": "WebBrain compares 60 Show HN posts across two pages, breaks a tie on points and opens the discussion with the most comments."
       },
       "steps": [
         {
@@ -238,7 +238,7 @@
         "type": "video",
         "src": "/assets/landing/local-ai-browser.mp4",
         "poster": "/assets/landing/local-ai-browser-poster.jpg",
-        "caption": "A local model doing real work: the panel shows \"llama.cpp (Local)\" and every tool call, with page content staying on the machine."
+        "caption": "Open WebBrain Settings, load a model from a running llama.cpp server, test the connection and select it for chat."
       },
       "steps": [
         {
@@ -330,7 +330,7 @@
         "type": "video",
         "src": "/assets/landing/ollama-browser-agent.mp4",
         "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
-        "caption": "Scheduled auto-replies on X, running on llama.cpp (Local) as the panel shows. Ollama works exactly the same way."
+        "caption": "Switch to Ollama in Settings, choose a locally installed Qwen model, test the connection and select it for chat."
       },
       "steps": [
         {
@@ -422,7 +422,7 @@
         "type": "video",
         "src": "/assets/landing/ai-web-research.mp4",
         "poster": "/assets/landing/ai-web-research-poster.jpg",
-        "caption": "Reading a long-form page from the side panel: read first, then a structured, sourced answer."
+        "caption": "Compare two rental quotes, including helmet fees, to see which bike shop costs less."
       },
       "steps": [
         {
@@ -513,7 +513,7 @@
         "type": "video",
         "src": "/assets/landing/web-data-extraction.mp4",
         "poster": "/assets/landing/web-data-extraction-poster.jpg",
-        "caption": "Reading dashboard metrics and creating a product in Stripe — structured data in, verified result out."
+        "caption": "Turn four product listings into a table of item names, sizes and prices."
       },
       "steps": [
         {
@@ -605,7 +605,7 @@
         "type": "video",
         "src": "/assets/landing/ai-page-summarizer.mp4",
         "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
-        "caption": "Summarizing a long Wikipedia article into five to eight bullets — the panel shows every read and step."
+        "caption": "Find out why geese fly in a V with a three-point summary of a short article."
       },
       "steps": [
         {
@@ -697,7 +697,7 @@
         "type": "video",
         "src": "/assets/landing/open-source-browser-automation.mp4",
         "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
-        "caption": "WebBrain opening a pull request on its own repository — the agent working inside a real browser, in the open."
+        "caption": "Watch WebBrain open a pull request on a WebBrain fork."
       },
       "steps": [
         {
@@ -995,9 +995,9 @@
       "lede": "Selector-based scrapers break the week a site redesigns, and SPAs hide the data behind JavaScript your scraper never sees. WebBrain scrapes the way a person reads: it looks at what the page actually displays — including shadow DOM and dynamic content — pulls the fields you name, and hands back clean rows.",
       "media": {
         "type": "video",
-        "src": "/assets/landing/web-data-extraction.mp4",
-        "poster": "/assets/landing/web-data-extraction-poster.jpg",
-        "caption": "Pulling numbers off a live dashboard and filling the form beside it — no selectors, no API."
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "Extract only the jazz acts from a sample festival program, with venues and times in CSV format."
       },
       "steps": [
         {
@@ -1089,7 +1089,7 @@
         "type": "video",
         "src": "/assets/landing/browser-agent-existing-tabs.mp4",
         "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
-        "caption": "Working a logged-in site the user already has open: no extra sign-in, no separate browser."
+        "caption": "Match partial payments to invoices in an open sample dashboard. Find which client still owes money and how much is overdue."
       },
       "steps": [
         {
@@ -1181,7 +1181,7 @@
         "type": "video",
         "src": "/assets/landing/no-code-browser-automation.mp4",
         "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
-        "caption": "One sentence — \"fill this form with my saved profile information, ask before submitting\" — does the whole job."
+        "caption": "Fill a workshop form with sample details and leave the booking for your review."
       },
       "steps": [
         {
@@ -1341,7 +1341,7 @@
       ],
       "capabilities": [
         { "title": "Explain it simply", "body": "Plain language, a concrete analogy, prerequisite terms defined, and the key takeaways." },
-        { "title": "Flashcards & quizzes", "body": "Q&A cards you can paste into Anki, and self-tests with a separate answer key." },
+        { "title": "Flashcards & quizzes", "body": "Reveal one answer at a time. Switch to Table to review every question and answer, then return to the same card." },
         { "title": "Lecture summaries", "body": "Summarize a recorded lecture or turn its transcript into flashcards." },
         { "title": "Deadline-aware planning", "body": "Read Canvas, Google Classroom, Schoology or D2L and build a day-by-day plan." }
       ],
@@ -1613,7 +1613,7 @@
         { "q": "Are the prices final?", "a": "They are as shown on the page and flagged as subject to change." },
         { "q": "Which sites?", "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda and Google Travel." }
       ],
-      "tutorial": { "title": "Check a hotel’s cancellation policy", "href": "/use-cases/check-hotel-cancellation-rules", "body": "See why the room, dates and rate matter when you check the cancellation deadline." }
+      "tutorial": { "title": "Check a hotel’s cancellation policy", "href": "/use-cases/check-hotel-cancellation-rules", "body": "Find out whether a fully refundable rate covers breakfast and paid Wi-Fi." }
     },
     {
       "slug": "ai-customer-support",
@@ -1622,7 +1622,7 @@
       "metaTitle": "AI for Customer Support — Summarize Tickets & Search the Help Center | WebBrain",
       "metaDescription": "WebBrain is a free, open-source AI browser agent for support teams. Summarize a Zendesk, Intercom, Freshdesk or Help Scout ticket with its next step, draft a reply, and search the company help center for the reported error — read-only, and it never sends or closes a ticket.",
       "lede": "WebBrain works the queue: summarize a support ticket and its next step, draft a reply without sending it, and search the company's help center for the exact error — read-only, so the agent stays in control of every send.",
-      "media": { "type": "video", "src": "/assets/security-desktop.mp4", "poster": "/assets/security-poster.jpg", "caption": "How WebBrain handles permissions and sensitive fields when you work in the browser." },
+      "media": { "type": "video", "src": "/assets/landing/ai-customer-support.mp4", "poster": "/assets/landing/ai-customer-support-poster.jpg", "caption": "Draft a delivery update from a sample support ticket and its tracking details, ready for review." },
       "steps": [
         { "title": "Open the ticket", "body": "A conversation in Zendesk, Intercom, Freshdesk or Help Scout." },
         { "title": "Pick an action", "body": "Summarize the ticket and next steps, draft a reply, or search the help center." },
