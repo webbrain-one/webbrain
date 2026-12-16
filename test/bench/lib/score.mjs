@@ -93,6 +93,7 @@ function matchesRule(call, rule, context) {
   }
   if (rule.forbidMark && Object.hasOwn(args, 'mark')) return false;
   if (rule.requireMark && !Object.hasOwn(args, 'mark')) return false;
+  if (rule.forbidExplicitCoords && ['x', 'y', 'image'].some(k => Object.hasOwn(args, k))) return false;
 
   if (rule.exactArgs) {
     for (const [k, v] of Object.entries(rule.exactArgs)) {

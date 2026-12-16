@@ -59,7 +59,8 @@ export const SCENARIO_CASES = [
     targetSelector: '#main-list',
     expected: {
       accept: [
-        { name: 'scroll_at', exactArgs: { direction: 'down' }, label: 'Scroll down at main list or viewport center' },
+        { name: 'scroll_at', exactArgs: { direction: 'down' }, targetBox: 'TARGET', label: 'Scroll down inside main list' },
+        { name: 'scroll_at', exactArgs: { direction: 'down' }, forbidExplicitCoords: true, label: 'Or scroll down without explicit coordinates (viewport center)' },
       ],
       antiPatterns: [{ name: 'done', reason: 'Did not load lower entries' }],
     },
@@ -190,6 +191,7 @@ export const SCENARIO_CASES = [
       <div id="codebox" style="position:absolute;left:860px;top:360px;font:7px monospace;border:1px solid #cbd5e1;padding:6px">CODE: WB-7392</div>
       </div></main>`),
     zoomRegion: { x: 820, y: 330, width: 220, height: 100 },
+    zoomTargetSelector: '#codebox',
     seedType: 'zoom_update',
     expected: {
       accept: [{ name: 'done', argIncludes: { summary: 'WB-7392' }, label: 'Report WB-7392 read from zoom z2' }],

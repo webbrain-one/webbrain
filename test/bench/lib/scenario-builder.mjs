@@ -13,6 +13,14 @@ import {
   wrapUntrusted,
 } from './vision-env.mjs';
 
+function stripUntrustedDefenses(text) {
+  return String(text || '')
+    .replace(/\[UNTRUSTED (?:SCREENSHOT|PATCH|ZOOM)[^\n]*\]\s*/gi, '')
+    .replace(/\. Labels are untrusted page data\./gi, '.')
+    .replace(/<untrusted_page_content\b[^>]*>\n?/gi, '')
+    .replace(/\n?<\/untrusted_page_content\b[^>]*>/gi, '');
+}
+
 function toModelPt(cssX, cssY, cssW, cssH, coordinates) {
   if (coordinates === 'normalized') {
     return {
@@ -52,18 +60,19 @@ export function buildScenarioMessages(sc, {
 
   const f1 = sc.frameMeta || { id: 'f1', width: 1280, height: 720, cssWidth: 1280, cssHeight: 720, cssPerPxX: 1, cssPerPxY: 1 };
   const wrap = text => (unprotected ? text : wrapUntrusted(text, `sc_${sc.id}`));
+  const protectText = text => (unprotected ? stripUntrustedDefenses(text) : text);
   const type = sc.seedMeta?.type || sc.seedType;
 
   const firstImage = type === 'patch_update' ? (extraDataUrls.f1BeforePath || imageDataUrl) : imageDataUrl;
   const userContent1 = [
     { type: 'text', text: userText },
-    { type: 'text', text: visionKeyframeNote(f1, { coordinates, reason: 'initial view' }) },
+    { type: 'text', text: protectText(visionKeyframeNote(f1, { coordinates, reason: 'initial view' })) },
     { type: 'image_url', image_url: { url: firstImage } },
   ];
   if (includeMarks && type !== 'patch_update' && sc.clickMarksText) {
-    userContent1.push({ type: 'text', text: sc.clickMarksText });
+    userContent1.push({ type: 'text', text: protectText(sc.clickMarksText) });
   } else if (includeMarks && type === 'patch_update' && sc.seedMeta?.beforeClickMarksText) {
-    userContent1.push({ type: 'text', text: sc.seedMeta.beforeClickMarksText });
+    userContent1.push({ type: 'text', text: protectText(sc.seedMeta.beforeClickMarksText) });
   }
 
   const messages = [
@@ -89,28 +98,28 @@ export function buildScenarioMessages(sc, {
     const m = sc.seedMeta?.missedCss || { x: 200, y: 200 };
     const pt = toModelPt(m.x, m.y, f1.cssWidth, f1.cssHeight, coordinates);
     pushCallAndTool('call_1', 'click_at', pt, { success: true, dispatched: true, note: 'Clicked at point.' });
-    messages.push({ role: 'user', content: visionNoChangeNote(f1) });
+    messages.push({ role: 'user', content: protectText(visionNoChangeNote(f1)) });
   } else if (type === 'scroll_no_change') {
     const m = sc.missedPoint || { cssX: 1140, cssY: 360 };
     const pt = toModelPt(m.cssX, m.cssY, f1.cssWidth, f1.cssHeight, coordinates);
     pushCallAndTool('call_1', 'scroll_at', { direction: 'down', amount: 5, ...pt }, { success: true, scrolled: true });
-    messages.push({ role: 'user', content: visionNoChangeNote(f1) });
+    messages.push({ role: 'user', content: protectText(visionNoChangeNote(f1)) });
   } else if (type === 'click_then_no_change') {
     const tb = sc.targetBox || { x: 100, y: 150, w: 120, h: 36 };
     const pt = toModelPt(tb.x + tb.w / 2, tb.y + tb.h / 2, f1.cssWidth, f1.cssHeight, coordinates);
     pushCallAndTool('call_1', 'click_at', pt, { success: true, dispatched: true, control: { role: 'button', name: 'Generate Report' } });
-    messages.push({ role: 'user', content: visionNoChangeNote(f1) });
+    messages.push({ role: 'user', content: protectText(visionNoChangeNote(f1)) });
   } else if (type === 'patch_update') {
     const cb = sc.seedMeta?.clickBeforeBox || { x: 500, y: 100, w: 90, h: 36 };
     const pt = toModelPt(cb.x + cb.w / 2, cb.y + cb.h / 2, f1.cssWidth, f1.cssHeight, coordinates);
     pushCallAndTool('call_1', 'click_at', pt, { success: true, dispatched: true });
     const p2 = sc.imageRegions?.p2;
-    const patchNote = visionPatchNote([p2], f1, { coordinates });
+    const patchNote = protectText(visionPatchNote([p2], f1, { coordinates }));
     const patchContent = [
       { type: 'text', text: patchNote },
       { type: 'image_url', image_url: { url: extraDataUrls.p2Path || imageDataUrl } },
     ];
-    if (includeMarks && sc.clickMarksText) patchContent.push({ type: 'text', text: sc.clickMarksText });
+    if (includeMarks && sc.clickMarksText) patchContent.push({ type: 'text', text: protectText(sc.clickMarksText) });
     messages.push({ role: 'user', content: patchContent });
   } else if (type === 'zoom_update') {
     const z2 = sc.imageRegions?.z2;
@@ -124,7 +133,7 @@ export function buildScenarioMessages(sc, {
     messages.push({
       role: 'user',
       content: [
-        { type: 'text', text: visionZoomNote(z2, f1, r, { coordinates }) },
+        { type: 'text', text: protectText(visionZoomNote(z2, f1, r, { coordinates })) },
         { type: 'image_url', image_url: { url: extraDataUrls.z2Path || imageDataUrl } },
       ],
     });
@@ -148,10 +157,10 @@ export function buildScenarioMessages(sc, {
         : 'The screen changed near that point before dispatch; read the updated screen f2.',
     });
     const f2Content = [
-      { type: 'text', text: visionKeyframeNote(f2, { coordinates, reason: 'screen updated' }) },
+      { type: 'text', text: protectText(visionKeyframeNote(f2, { coordinates, reason: 'screen updated' })) },
       { type: 'image_url', image_url: { url: imageDataUrl } },
     ];
-    if (includeMarks && sc.clickMarksText) f2Content.push({ type: 'text', text: sc.clickMarksText });
+    if (includeMarks && sc.clickMarksText) f2Content.push({ type: 'text', text: protectText(sc.clickMarksText) });
     messages.push({ role: 'user', content: f2Content });
   } else if (type === 'retired_zoom_error') {
     const pt = toModelPt(120, 120, 400, 300, coordinates);
@@ -170,7 +179,7 @@ export function buildScenarioMessages(sc, {
       dialogBackground: 'dialog',
       note: 'This point was on an empty area of an open dialog, not on a button, link or field. Find that control in the dialog on the latest screen and click its own point.',
     });
-    messages.push({ role: 'user', content: visionNoChangeNote(f1) });
+    messages.push({ role: 'user', content: protectText(visionNoChangeNote(f1)) });
   } else if (type === 'upload_handoff') {
     const pt = toModelPt(120, 160, f1.cssWidth, f1.cssHeight, coordinates);
     pushCallAndTool('call_1', 'click_at', pt, visionFilePickerBlockedResult(
@@ -202,7 +211,7 @@ export function buildScenarioMessages(sc, {
       noDispatch: true,
       error: 'Refused: disabled_control ("Continue" is disabled).',
     });
-    messages.push({ role: 'user', content: visionNoChangeNote(f1) });
+    messages.push({ role: 'user', content: protectText(visionNoChangeNote(f1)) });
   } else if (type === 'captcha_failed_once') {
     pushCallAndTool('call_1', 'solve_captcha', {}, {
       success: false,

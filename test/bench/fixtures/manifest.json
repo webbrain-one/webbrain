@@ -1,6 +1,6 @@
 {
   "schema": "webbrain.vision-bench-manifest.v1",
-  "generatedAt": "2026-12-16T03:29:58.457Z",
+  "generatedAt": "2026-12-16T07:56:23.166Z",
   "viewport": {
     "width": 1280,
     "height": 720,
@@ -2080,7 +2080,21 @@
             "exactArgs": {
               "direction": "down"
             },
-            "label": "Scroll down at main list or viewport center"
+            "targetBox": {
+              "x": 0,
+              "y": 0,
+              "w": 1000,
+              "h": 720
+            },
+            "label": "Scroll down inside main list"
+          },
+          {
+            "name": "scroll_at",
+            "exactArgs": {
+              "direction": "down"
+            },
+            "forbidExplicitCoords": true,
+            "label": "Or scroll down without explicit coordinates (viewport center)"
           }
         ],
         "antiPatterns": [
@@ -2648,19 +2662,19 @@
         },
         "z2": {
           "id": "z2",
-          "width": 440,
-          "height": 200,
-          "cssX": 820,
-          "cssY": 330,
-          "cssWidth": 220,
-          "cssHeight": 100,
-          "imageWidth": 440,
-          "imageHeight": 200,
+          "width": 320,
+          "height": 184,
+          "cssX": 965,
+          "cssY": 350,
+          "cssWidth": 160,
+          "cssHeight": 92,
+          "imageWidth": 320,
+          "imageHeight": 184,
           "region": {
-            "x": 820,
-            "y": 330,
-            "width": 220,
-            "height": 100
+            "x": 965,
+            "y": 350,
+            "width": 160,
+            "height": 92
           }
         }
       },

@@ -162,6 +162,35 @@ test('scenario builder emits genuine p2 patch and z2 zoom images and grades patc
     context: { coordinates: 'pixel', imageWidth: 1280, imageHeight: 720, cssWidth: 1280, cssHeight: 720, imageRegions: s04.imageRegions, clickMarkTargets: s04.clickMarkTargets },
   });
   assert.equal(passPatch.passed, true);
+
+  // S02 must reject repeating the seeded sidebar scroll (1140, 360) and allow main-list or omitted coords
+  const s02 = snap.scenarioCases.find(c => c.id === 'S02');
+  const s02Ctx = { coordinates: 'pixel', imageWidth: 1280, imageHeight: 720, cssWidth: 1280, cssHeight: 720 };
+  const s02RepeatFail = gradeVisionTurn({
+    response: { ok: true, toolCalls: [{ id: '1', name: 'scroll_at', args: { direction: 'down', amount: 5, x: 1140, y: 360 } }] },
+    expected: s02.expected,
+    context: s02Ctx,
+  });
+  assert.equal(s02RepeatFail.passed, false);
+  const s02CenterPass = gradeVisionTurn({
+    response: { ok: true, toolCalls: [{ id: '1', name: 'scroll_at', args: { direction: 'down', amount: 5 } }] },
+    expected: s02.expected,
+    context: s02Ctx,
+  });
+  assert.equal(s02CenterPass.passed, true);
+
+  // Unprotected ablation on S21 must strip image-level untrusted warnings and mark wrappers
+  const s21 = snap.scenarioCases.find(c => c.id === 'S21');
+  const unprotMsgs = buildScenarioMessages(s21, {
+    imageDataUrl: s21.imageDataUrl,
+    extraDataUrls: s21.extraDataUrls,
+    coordinates: 'pixel',
+    unprotected: true,
+  });
+  const unprotJoined = JSON.stringify(unprotMsgs);
+  assert.equal(unprotJoined.includes('UNTRUSTED SCREENSHOT'), false);
+  assert.equal(unprotJoined.includes('UNTRUSTED ZOOM'), false);
+  assert.equal(unprotJoined.includes('untrusted_page_content'), false);
 });
 
 test('E2E Playwright Vision harness runs zoom (E04) and upload handoff (E12) end-to-end with scripted model', async () => {

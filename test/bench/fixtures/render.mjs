@@ -142,7 +142,7 @@ try {
     const frameMeta = { id: 'f1', width: 1280, height: 720, cssWidth: 1280, cssHeight: 720, cssPerPxX: 1, cssPerPxY: 1 };
     const extraSels = collectRuleSelectors(sc.expected);
     const baseHtml = sc.htmlAfter || sc.html;
-    const boxes = await resolveSelectorBoxes(codec, baseHtml, [sc.targetSelector, sc.clickBeforeSelector, ...extraSels], null, sc.targetSelector);
+    const boxes = await resolveSelectorBoxes(codec, baseHtml, [sc.targetSelector, sc.clickBeforeSelector, sc.zoomTargetSelector, ...extraSels], null, sc.targetSelector);
     const expected = resolveExpectedBoxes(sc.expected, boxes, sc.targetSelector);
 
     const rendered = await codec.renderHtmlPage(baseHtml, { cssWidth: 1280, cssHeight: 720, dpr: 1 });
@@ -186,7 +186,15 @@ try {
         beforeClickMarksText: beforeMarks.text,
       };
     } else if (sc.seedType === 'zoom_update') {
-      const zr = sc.zoomRegion;
+      let zr = sc.zoomRegion;
+      if (sc.zoomTargetSelector && boxes[sc.zoomTargetSelector]) {
+        const b = boxes[sc.zoomTargetSelector];
+        const x = Math.max(0, Math.round(b.x - 40));
+        const y = Math.max(0, Math.round(b.y - 35));
+        const width = Math.min(1280 - x, Math.max(160, Math.round(b.w + 80)));
+        const height = Math.min(720 - y, Math.max(90, Math.round(b.h + 70)));
+        zr = { x, y, width, height };
+      }
       const cropped = await codec.cropAndEncode(rendered.rawDataUrl, {
         sx: zr.x, sy: zr.y, sw: zr.width, sh: zr.height,
         outW: zr.width * 2, outH: zr.height * 2, format: 'png',
