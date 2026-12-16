@@ -6,6 +6,7 @@ import { scanVisualViewport } from './visual-training-scan.js';
 
 const api = () => globalThis.browser || globalThis.chrome;
 const CAPTURE_MS = 350;
+const EDIT_GRACE_MS = 300;
 const MAX_AGE_MS = 10000;
 const recent = new WeakMap();
 const batches = new WeakMap();
@@ -220,13 +221,21 @@ async function raster(data, view, cropped) {
 // Chromium's captureVisibleTab selects by window, not tab. Invalidate even
 // an away-and-back switch while the screenshot is in flight.
 async function frame(agent, tabId, target, previous, batch) {
-  let expired = false, timer;
+  let expired = false, timer, readingEdit = false;
   const deadline = new Promise(resolve => {
-    timer = setTimeout(() => { expired = true; resolve(null); }, CAPTURE_MS);
+    const expire = () => { expired = true; resolve(null); };
+    timer = setTimeout(() => {
+      // Slow Chrome surfaces can still be encoding the PNG when the first
+      // budget expires. Allow one bounded extension only for a focused edit
+      // whose initial scan passed and whose pixel read has already started.
+      if (readingEdit) timer = setTimeout(expire, EDIT_GRACE_MS);
+      else expire();
+    }, CAPTURE_MS);
   });
   try {
     const stale = () => expired || (batch && batches.get(batch.feedback) !== batch);
-    return await Promise.race([capture(agent, tabId, target, previous, stale, deadline), deadline]);
+    const reading = () => { readingEdit = true; };
+    return await Promise.race([capture(agent, tabId, target, previous, stale, deadline, reading), deadline]);
   } finally { expired = true; clearTimeout(timer); }
 }
 
@@ -243,7 +252,7 @@ function matches(source, context, scan) {
       ['x','y','w','h','role'].every(k => c[k] === scan.controls[i][k]));
 }
 
-async function capture(agent, tabId, target, previous, expired, deadline) {
+async function capture(agent, tabId, target, previous, expired, deadline, reading) {
   const { tabs } = api();
   const context = await getVisualContext(agent, tabId);
   if (expired() || !context || previous && !current(previous.context, context)) return null;
@@ -266,6 +275,9 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
     if (expired()) return null;
     const first = await scan(tabId, target);
     if (!first || first.url !== context.url || !await valid()) return null;
+    const focused = target.focused && first.controls[first.selected.index]?.role === 'textbox'
+      && (!first.selected.state || target.clear);
+    if (target.point && !focused) return null;
     let canvas;
     if (!previous) {
       const cached = recent.get(context.run);
@@ -285,12 +297,17 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
       await paint;
       if (expired() || stale) return null;
       const cropped = typeof tabs.captureTab === 'function';
+      if (focused || previous?.edit) reading();
       const data = cropped
         ? await tabs.captureTab(tabId, { format: 'png', scale: 1,
           rect: { x: first.left, y: first.top, width: first.width, height: first.height } })
         : await tabs.captureVisibleTab(tab.windowId, { format: 'png' });
-      if (expired() || !data || stale || JSON.stringify(first) !== JSON.stringify(await scan(tabId, target)) || !await valid()) return null;
-      canvas = await raster(data, first, cropped);
+      if (expired() || !data || stale) return null;
+      // Start the second scan immediately. Decoding is independent of the DOM.
+      // Neither result can be used if the tab or the masking geometry changed.
+      const [last, decoded] = await Promise.all([scan(tabId, target), raster(data, first, cropped)]);
+      if (!decoded || expired() || stale || JSON.stringify(first) !== JSON.stringify(last) || !await valid()) return null;
+      canvas = decoded;
     }
     if (previous?.edit && !await isolated(tabId, dispatchReceipt, {
       token: previous.receipt, requireTrusted: previous.requireTrusted,
@@ -302,9 +319,6 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
     const live = !stale && canvas && await getVisualContext(agent, tabId);
     if (!current(context, live) || live.url !== context.url || !await valid()) return null;
     // Only a masked canvas may survive the wait for the tool to return.
-    const focused = target.focused && first.controls[first.selected.index]?.role === 'textbox'
-      && (!first.selected.state || target.clear);
-    if (target.point && !focused) return null;
     const receipt = target.selector || focused ? crypto.randomUUID() : null;
     if (receipt && !await isolated(tabId, dispatchReceipt, {
       token: receipt, selector: target.selector, typing: target.typing || focused, focused, point: target.point,

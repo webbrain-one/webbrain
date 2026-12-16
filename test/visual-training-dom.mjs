@@ -320,6 +320,49 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         button.onclick = () => button.setAttribute('aria-pressed', 'true');
       });
       await click(15, 'success');
+
+      // Simulate a slow surface read on a managed browser. Both the pre-shot
+      // and post-shot can be in flight at the old 350 ms timeout.
+      const count = await page.evaluate(() => {
+        const original = window.shot;
+        const field = document.querySelector('#phrase');
+        field.value = '';
+        field.focus();
+        window.shot = async () => {
+          const image = await original();
+          await new Promise(resolve => setTimeout(resolve, 365));
+          return image;
+        };
+        return uploads.length;
+      });
+      const startEdit = () => page.evaluate(() => window.start('type_text', { text: 'slow edit' }, 16));
+      assert.ok(await startEdit(), 'the focused pre-shot should survive a slow capture');
+      await page.keyboard.insertText('slow edit');
+      await page.evaluate(() => window.finish({ method: 'cdp-insert-focused', success: true, verified: true }));
+      await page.waitForFunction(n => uploads.length === n + 1, count, { timeout: 3000 });
+      assert.equal(await page.evaluate(() => uploads.at(-1).body.action.evidence), 'target_state');
+      await page.evaluate(() => {
+        const field = document.querySelector('#phrase');
+        field.value = '';
+        field.focus();
+        const slow = window.shot;
+        window.shot = async () => {
+          const data = await slow();
+          field.style.margin = '20px';
+          return data;
+        };
+      });
+      assert.equal(await startEdit(), false, 'layout changes still invalidate slow frames');
+      const bounded = await page.evaluate(async () => {
+        window.shot = () => new Promise(() => {});
+        const result = await Promise.race([
+          window.start('type_text', { text: 'slow edit' }, 17),
+          new Promise(resolve => setTimeout(() => resolve('unbounded'), 1600)),
+        ]);
+        return [result, browser.tabs.onActivated.count(), browser.tabs.onUpdated.count()];
+      });
+      assert.deepEqual(bounded, [false, 0, 0]);
+      assert.equal(await page.evaluate(() => uploads.length), count + 1);
     } finally { await browser.close(); }
   });
 }
