@@ -112,7 +112,7 @@
         "type": "video",
         "src": "/assets/landing/automate-chrome-with-ai.mp4",
         "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
-        "caption": "Filter a sample shop to notebooks, then sort by price. The $8 pocket sketchbook comes first."
+        "caption": "WebBrain compares 60 Show HN posts across two pages, breaks a tie on points and opens the discussion with the most comments."
       },
       "steps": [
         {
@@ -238,7 +238,7 @@
         "type": "video",
         "src": "/assets/landing/local-ai-browser.mp4",
         "poster": "/assets/landing/local-ai-browser-poster.jpg",
-        "caption": "Turn sample launch notes into a three-day task list with a local model running in llama.cpp."
+        "caption": "Open WebBrain Settings, load a model from a running llama.cpp server, test the connection and select it for chat."
       },
       "steps": [
         {
@@ -330,7 +330,7 @@
         "type": "video",
         "src": "/assets/landing/ollama-browser-agent.mp4",
         "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
-        "caption": "Compare three sample room rates with Ollama and find the cheapest one that includes breakfast."
+        "caption": "Switch to Ollama in Settings, choose a locally installed Qwen model, test the connection and select it for chat."
       },
       "steps": [
         {
@@ -1089,7 +1089,7 @@
         "type": "video",
         "src": "/assets/landing/browser-agent-existing-tabs.mp4",
         "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
-        "caption": "Find the overdue invoice, client and amount in a sample dashboard that’s already open."
+        "caption": "Match partial payments to invoices in an open sample dashboard. Find which client still owes money and how much is overdue."
       },
       "steps": [
         {
@@ -1613,7 +1613,7 @@
         { "q": "Are the prices final?", "a": "They are as shown on the page and flagged as subject to change." },
         { "q": "Which sites?", "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda and Google Travel." }
       ],
-      "tutorial": { "title": "Check a hotel’s cancellation policy", "href": "/use-cases/check-hotel-cancellation-rules", "body": "See why the room, dates and rate matter when you check the cancellation deadline." }
+      "tutorial": { "title": "Check a hotel’s cancellation policy", "href": "/use-cases/check-hotel-cancellation-rules", "body": "Find out whether a fully refundable rate covers breakfast and paid Wi-Fi." }
     },
     {
       "slug": "ai-customer-support",

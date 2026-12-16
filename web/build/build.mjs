@@ -806,7 +806,7 @@ function applyLaunchBlocks(html, launched = WEBSITES_LAUNCHED) {
 // copy and a wide cover illustration in addition to the video poster.
 const FEATURED_CASES = [
   { key: 'news', slug: 'trace-news-sources', site: 'The Guardian' },
-  { key: 'hotel', slug: 'check-hotel-cancellation-rules', site: 'London' },
+  { key: 'hotel', slug: 'check-hotel-cancellation-rules', site: 'Travelodge' },
   { key: 'study', slug: 'make-flashcards-from-wikipedia', site: 'Wikipedia' },
   { key: 'patent', slug: 'read-patent-claims', site: 'Google Patents' },
 ];

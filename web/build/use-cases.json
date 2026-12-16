@@ -344,34 +344,34 @@
     "pr": 742,
     "slug": "check-hotel-cancellation-rules",
     "title": "Check hotel cancellation rules",
-    "description": "Can I cancel this room for free? Check the deadline and the fee for a sample London stay with the dates, room and rate already selected.",
+    "description": "A London hotel lists a fully refundable rate. If you cancel in time, will you get the money you paid for breakfast and Wi-Fi back too?",
     "category": "Travel",
-    "demoTitle": "Check a London hotel’s cancellation deadline",
-    "productionNote": "The side panel replays a local model’s answer based on the fictional reservation shown here.",
+    "demoTitle": "Check which hotel extras are refundable",
+    "productionNote": "This edited walkthrough uses a guided WebBrain session on Travelodge’s public site. A local model selected the terms link and answered from the retrieved clauses.",
     "steps": [
       {
-        "title": "Open the sample stay",
-        "body": "The London stay runs from May 14 to May 16, 2027. The selected flexible rate for a double room is £180 a night."
+        "title": "Start with a room and rate",
+        "body": "At Travelodge London Covent Garden, the Standard Room for April 15–16, 2027 had a Flexible Rate marked “fully refundable”. The room page left out which extras qualify."
       },
       {
-        "title": "Ask about the cancellation policy",
-        "body": "Open WebBrain and ask “When can I cancel for free and what would I pay after that?” Include the hotel’s local time in your question if you are in a different time zone."
+        "title": "Ask about the extras",
+        "body": "Ask WebBrain “Does the Flexible Rate refund breakfast and paid WiFi? Find the refund clauses in the Booking T&Cs.” Review the request to read the hotel’s terms."
       },
       {
-        "title": "Compare the answer with the rate terms",
-        "body": "Cancellation is free before 6 p.m. London time on May 12, 2027. From that point the fee is one night, or £180."
+        "title": "Check the two clauses",
+        "body": "Section C covers the room and prepaid food and drink if you cancel before noon on the day of arrival, before checking in. Section F excludes paid Wi-Fi."
       }
     ],
-    "transcript": "Can I cancel this London stay for free? Here’s a sample reservation.\nThe room, dates and rate are set. Ask WebBrain to explain the cancellation rules.\nCancel before 6 p.m. London time on May 12 and you pay nothing.\nAfter that, the hotel charges one night. That’s £180 for this room.",
-    "sourceUrl": "https://webbrain.one/assets/use-cases/sample-stay.html",
-    "sourceLabel": "Open the sample London stay",
+    "transcript": "Travelodge says “fully refundable.” Does that include breakfast and Wi-Fi?\nAsk WebBrain to find the refund clauses in the booking terms.\nCancel before noon on arrival day and you get the room and prepaid breakfast back.\nPaid Wi-Fi is excluded. That exception is in the section on extras.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Read the Travelodge booking terms",
     "date": "2026-12-16",
     "duration": 30,
-    "note": "This fictional reservation lets you try the example without making a booking. For a real stay, check the terms of your selected rate before you book.",
+    "note": "This example uses the terms shown on December 16, 2026. The recording skips loading time and permission prompts. Check the terms for your own rate and booking date.",
     "faq": [
       {
-        "question": "Does the check-in time tell me when free cancellation ends?",
-        "answer": "No. The check-in window tells you when you can arrive. Look for a separate cancellation deadline in the conditions for your rate."
+        "question": "Does this also apply to the Semi-Flex rate?",
+        "answer": "No. The Travelodge terms shown in the video exclude refunds for Semi-Flex bookings. Check the name of your rate before relying on a cancellation deadline."
       },
       {
         "question": "Does this action reserve or cancel a room?",

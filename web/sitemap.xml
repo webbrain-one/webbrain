@@ -1365,8 +1365,8 @@
     <loc>https://webbrain.one/use-cases/check-hotel-cancellation-rules</loc>
     <video:video>
       <video:thumbnail_loc>https://webbrain.one/assets/use-cases/check-hotel-cancellation-rules.jpg</video:thumbnail_loc>
-      <video:title>Check a London hotel’s cancellation deadline</video:title>
-      <video:description>Can I cancel this room for free? Check the deadline and the fee for a sample London stay with the dates, room and rate already selected.</video:description>
+      <video:title>Check which hotel extras are refundable</video:title>
+      <video:description>A London hotel lists a fully refundable rate. If you cancel in time, will you get the money you paid for breakfast and Wi-Fi back too?</video:description>
       <video:content_loc>https://webbrain.one/assets/use-cases/en/check-hotel-cancellation-rules.mp4</video:content_loc>
       <video:duration>30</video:duration>
       <video:publication_date>2026-12-16</video:publication_date>
