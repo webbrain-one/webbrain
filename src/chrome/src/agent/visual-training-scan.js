@@ -27,6 +27,28 @@ export function scanVisualViewport(dom = null) {
     if (box) masks.push(box);
     if (masks.length > 1500) throw new Error('Mask limit');
   };
+  // Keep opaque identities in the isolated world across both scans. An ID
+  // attribute can be reused by a replacement node, and popoverTargetElement
+  // can be set directly without a popovertarget attribute.
+  const identity = node => {
+    const ids = window[Symbol.for('webbrain.visual.nodes')] ??= new WeakMap();
+    if (!ids.has(node)) ids.set(node, crypto.randomUUID());
+    return ids.get(node);
+  };
+  const clickState = (el, role) => {
+    const panel = role === 'button' && el.popoverTargetElement;
+    if (panel?.isConnected && panel.ownerDocument === document && panel.hasAttribute('popover')) {
+      // Firefox reports the default toggle action as an empty string.
+      return { control: identity(el), target: identity(panel), action: el.popoverTargetAction || 'toggle',
+        active: panel.matches(':popover-open') };
+    }
+    const pressed = role === 'button' && el.getAttribute('aria-pressed');
+    if (pressed === 'true' || pressed === 'false') {
+      return { control: identity(el), target: identity(el), action: 'toggle', active: pressed === 'true' };
+    }
+    return el.matches('input') ? String(el.checked)
+      : el.getAttribute('aria-checked') ?? el.getAttribute('aria-selected') ?? el.getAttribute('aria-expanded');
+  };
   // A DOM sample refers to one live element. Resolve the model's target in
   // the same isolated world as the accessibility tree, never in page code.
   let target, selected, fields;
@@ -118,11 +140,9 @@ export function scanVisualViewport(dom = null) {
     if ((!dom && !name) || name.length > 80 || box.w < 6 || box.h < 6 || el.matches('button[type=submit],button:not([type])') && el.form) continue;
     const hit = document.elementFromPoint(box.x + box.w / 2, box.y + box.h / 2);
     if (!hit || !el.contains(hit)) continue;
-    const state = el.matches('input') ? String(el.checked)
-      : el.getAttribute('aria-checked') ?? el.getAttribute('aria-selected') ?? el.getAttribute('aria-expanded');
     // Name and state are local identity checks only. Never serialize this
     // structure into the model request, a trace, storage or an upload.
-    const status = field ? (el.matches('select') ? el.selectedIndex : Boolean(el.value)) : state;
+    const status = field ? (el.matches('select') ? el.selectedIndex : Boolean(el.value)) : clickState(el, role);
     states.push(status);
     if (fields?.has(el)) {
       if (!field || el.readOnly || el.multiple) return null;
@@ -136,7 +156,7 @@ export function scanVisualViewport(dom = null) {
         state: status,
         href: el.matches('a[href]') ? el.href : undefined };
     }
-    controls.push(dom ? { ...box, role } : { ...box, role, name, state });
+    controls.push(dom ? { ...box, role } : { ...box, role, name, state: status });
     // Keep all controls for local overlap and identity checks. Reduce the
     // wire payload only after verifying an unambiguous action.
     if (controls.length > 512) return null;
