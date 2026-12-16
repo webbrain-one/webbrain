@@ -9,7 +9,7 @@ from voice import LANGS, ROOT
 
 PRIVATE = ROOT/'private'
 REPO = Path(os.environ.get('WEBBRAIN_ROOT', ROOT.parent.parent))
-RECORDINGS = REPO/'web'/'assets'/'use-cases'
+RECORDINGS = ROOT/'recordings'
 ICON = REPO/'src'/'chrome'/'icons'/'icon128.png'
 CATALOG = json.loads((ROOT/'catalog.json').read_text(encoding='utf-8'))
 DEMOS = {m['id']: m for m in CATALOG['demos']}

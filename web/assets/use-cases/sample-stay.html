@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>London hotel reservation · WebBrain sample</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #eff5f3; color: #1b322f; font: 18px/1.45 system-ui, sans-serif }
+    main { width: min(840px, 94%); margin: 4vh auto; background: #fff; border: 1px solid #cbdbd6; border-radius: 18px; overflow: hidden }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 14px 4%; background: #164d48; color: white; font-size: 16px; font-weight: 600 }
+    header span { letter-spacing: .1em; text-transform: uppercase; font-size: 13px; color: #c1eee0 }
+    section { padding: 3% 4% 4% }
+    h1 { margin: 0; font: 500 clamp(26px, 4.8vw, 40px)/1.2 Georgia, serif }
+    h2 { margin: 0 0 6px; font-size: 21px }
+    p { margin: 6px 0 }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(144px, 1fr)); gap: 16px; margin: 22px 0 }
+    dt { font-size: 15px; color: #536b66 }
+    dd { font-size: 19px; font-weight: 600; margin: 3px 0 0 }
+    aside { background: #eaf6ec; border-radius: 12px; padding: 18px; color: #164533 }
+    footer { padding: 0 4% 3%; font-size: 15px; color: #536b66 }
+  </style>
+</head>
+<body>
+  <main>
+    <header>London, United Kingdom <span>Sample reservation</span></header>
+    <section>
+      <h1>Courtyard double room</h1>
+      <p>Flexible rate · 2 adults · 2 nights</p>
+      <dl>
+        <div><dt>Check-in</dt><dd>14 May 2027</dd></div>
+        <div><dt>Check-out</dt><dd>16 May 2027</dd></div>
+        <div><dt>Per night</dt><dd>£180</dd></div>
+        <div><dt>Total</dt><dd>£360</dd></div>
+      </dl>
+      <aside>
+        <h2>Cancellation policy</h2>
+        <p>Free cancellation <strong>before 6 p.m. London time on 12 May 2027</strong>.</p>
+        <p>From that time, the cancellation fee is <strong>one night’s stay</strong>.</p>
+      </aside>
+    </section>
+    <footer>This fictional stay is a WebBrain example. No room has been booked.</footer>
+  </main>
+</body>
+</html>

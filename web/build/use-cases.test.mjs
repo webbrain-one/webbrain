@@ -113,6 +113,12 @@ test('use case page and sitemap share the same media, metadata and route', () =>
   assert.ok(html.includes(`property="og:image" content="${result.video.thumbnailUrl}"`));
 });
 
+test('a custom preview identifies the feature without linking to a different build', () => {
+  const [{ recording }] = pages([{ ...entry, previewNote: 'Preview <cards> & tables' }]);
+  assert.match(recording, /Preview &lt;cards&gt; &amp; tables/);
+  assert.doesNotMatch(recording, /github\.com\/esokullu\/webbrain\/pull/);
+});
+
 test('search pages pair relevant walkthroughs with their own cover and keep the shared tool links', () => {
   const { pages } = JSON.parse(read('./landing.json'));
   for (const page of pages) {
@@ -163,9 +169,9 @@ test('transcript and page content remain plain text through both template passes
 test('search pages and guides share the narrated player, credits and homepage endorsements', () => {
   const data = JSON.parse(read('./landing.json'));
   const guides = JSON.parse(read('./use-cases.json'));
-  const { videos, disclosure } = JSON.parse(read('../../assets/youtube/text/en.json'));
-  const narrations = new Map(guides.map(({ slug, pr }) => [slug, {
-    transcript: videos[pr].cues.join('\n'), disclosure,
+  const disclosure = 'This edited walkthrough uses an AI-generated voice.';
+  const narrations = new Map(guides.map(({ slug, transcript }) => [slug, {
+    transcript, disclosure,
   }]));
   const useCasePages = renderUseCases(template, guides, css, { origin, serializeScriptJson, narrations });
   const landingPages = renderLandingPages(template, data, read('./landing.css'), {
@@ -183,6 +189,11 @@ test('search pages and guides share the narrated player, credits and homepage en
   for (const { slug, recording, video } of useCasePages) {
     assert.equal(video.contentUrl, `${origin}/assets/use-cases/en/${slug}.mp4`);
     assert.equal(video.transcript, narrations.get(slug).transcript);
+    assert.ok(statSync(new URL(`../assets/use-cases/en/${slug}.mp4`, import.meta.url)).size > 0, slug);
+    const published = read(`../use-cases/${slug}/index.html`);
+    const schema = JSON.parse(published.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.deepEqual(schema.mainEntity, video);
+    assert.ok(published.includes(recording), `Outdated recording or credits for ${slug}`);
     assert.ok(recording.includes(`src="/assets/use-cases/en/${slug}.mp4"`));
     assert.match(recording, /English narration &amp; captions[\s\S]*?CC BY-SA 4.0/);
     assert.ok(recording.includes(disclosure));

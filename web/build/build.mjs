@@ -806,7 +806,7 @@ function applyLaunchBlocks(html, launched = WEBSITES_LAUNCHED) {
 // copy and a wide cover illustration in addition to the video poster.
 const FEATURED_CASES = [
   { key: 'news', slug: 'trace-news-sources', site: 'The Guardian' },
-  { key: 'hotel', slug: 'check-hotel-cancellation-rules', site: 'Booking.com' },
+  { key: 'hotel', slug: 'check-hotel-cancellation-rules', site: 'London' },
   { key: 'study', slug: 'make-flashcards-from-wikipedia', site: 'Wikipedia' },
   { key: 'patent', slug: 'read-patent-claims', site: 'Google Patents' },
 ];
@@ -953,24 +953,18 @@ async function loadUseCasePages(template) {
   if (!USE_CASES.length) return [];
   const { renderUseCases } = await import('./use-cases.mjs');
   const styles = await readFile(USE_CASES_STYLES_PATH, 'utf8');
-  const editions = path.join(ROOT, '..', 'assets', 'youtube');
-  const { demos } = JSON.parse(await readFile(path.join(editions, 'catalog.json'), 'utf8'));
-  const { videos, disclosure } = JSON.parse(await readFile(path.join(editions, 'text', 'en.json'), 'utf8'));
-  const narrations = new Map(demos.map(({ slug, id }) => [slug, {
-    transcript: videos[id].cues.join('\n'), disclosure,
+  // The web edits and their spoken transcripts are independent of the YouTube archive.
+  const narrations = new Map(USE_CASES.map(({ slug, transcript }) => [slug, {
+    transcript, disclosure: 'This edited walkthrough uses an AI-generated voice.',
   }]));
   const pages = renderUseCases(template, USE_CASES, styles, { origin: SITE_ORIGIN, serializeScriptJson, narrations });
-  // The silent originals are hash-pinned inputs to the video renderer. Publish
-  // the English editions separately under the site's static asset root.
   const assets = path.join(ROOT, 'assets', 'use-cases');
-  await mkdir(path.join(assets, 'en'), { recursive: true });
-  for (const { slug, narrated } of pages) {
-    if (narrated) {
-      await copyFile(path.join(editions, 'videos', 'en', `${slug}.mp4`), path.join(assets, 'en', `${slug}.mp4`));
-    }
+  for (const { slug } of pages) {
     const featured = FEATURED_CASES.some(item => item.slug === slug);
-    for (const ext of featured ? ['mp4', 'jpg', 'webp'] : ['mp4', 'jpg']) {
-      const file = path.join(assets, `${slug}.${ext}`);
+    const files = [`en/${slug}.mp4`, `${slug}.jpg`];
+    if (featured) files.push(`${slug}.mp4`, `${slug}.webp`);
+    for (const name of files) {
+      const file = path.join(assets, name);
       if (!existsSync(file)) throw new Error(`Missing use case asset: ${file}`);
     }
   }
