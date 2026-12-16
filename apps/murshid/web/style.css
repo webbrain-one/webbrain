@@ -851,64 +851,17 @@ section { position: relative; }
 .compare-card.accent { border-top-color: var(--gold-deep); box-shadow: 0 24px 48px -36px rgba(108, 15, 29, .45); }
 .compare-card h3 { margin: 0; font: 500 30px/1.05 var(--display); color: var(--crimson-ink); }
 .compare-card p { margin: 0; color: #4f3a2e; font-size: 15.5px; }
-.wireframe {
-  border: 1px solid rgba(74, 9, 18, .22);
+.compare-shot {
+  margin: auto 0 0;
+}
+.compare-shot picture { display: block; }
+.compare-shot img {
+  width: 100%;
+  height: auto;
   border-radius: 6px;
-  background: var(--night);
-  color: var(--parchment);
-  padding: 10px;
-  display: grid;
-  gap: 8px;
-  min-height: 170px;
-  font: 500 11px/1.2 var(--mono);
-}
-.wf-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border-radius: 4px;
-  background: rgba(244, 234, 214, .08);
-}
-.wf-pill {
-  padding: 3px 8px;
-  border-radius: 3px;
-  background: rgba(244, 234, 214, .12);
-  color: rgba(244, 234, 214, .88);
-}
-.wf-pill.on { background: var(--crimson); color: var(--parchment); }
-.wf-pill.gold { background: rgba(217, 174, 85, .24); color: var(--gold-hi); border: 1px solid rgba(217, 174, 85, .5); }
-.wf-arc { display: grid; grid-template-columns: 112px 1fr; gap: 8px; flex: 1; }
-.wf-rail {
-  border-radius: 4px;
-  background: rgba(244, 234, 214, .06);
-  border: 1px solid rgba(217, 174, 85, .25);
-  padding: 7px;
-  display: grid;
-  align-content: start;
-  gap: 5px;
-}
-.wf-favs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.wf-fav { height: 14px; border-radius: 3px; background: rgba(217, 174, 85, .28); }
-.wf-item { padding: 4px 6px; border-radius: 3px; background: rgba(244, 234, 214, .08); font-size: 10px; }
-.wf-item.on { background: var(--crimson); color: var(--parchment); }
-.wf-page {
-  border-radius: 4px;
-  background: rgba(244, 234, 214, .92);
-  color: var(--crimson-ink);
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.wf-command {
-  align-self: center;
-  padding: 5px 10px;
-  border-radius: 4px;
-  background: var(--crimson-ink);
-  color: var(--gold-hi);
-  border: 1px solid var(--gold);
-  font-size: 10.5px;
+  border: 1px solid rgba(74, 9, 18, .18);
+  box-shadow: 0 22px 44px -26px rgba(74, 9, 18, .5), 0 8px 18px -12px rgba(27, 18, 16, .25);
+  background: var(--parchment-2);
 }
 
 /* dark / parchment table & notes (/arc/, /docs/) */

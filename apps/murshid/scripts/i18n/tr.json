@@ -499,9 +499,9 @@
       "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
       "tr": "Sürüklemeli tanıdık yatay sekme şeridi, renkli sekme grupları, sessize alma/sabitleme ve web siteleri için maksimum dikey alan."
     },
-    "arc.compare.wfPage": {
-      "en": "Full-width Chromium viewport · WebBrain docked beside it",
-      "tr": "Tam genişlikte Chromium görünümü · Yanında sabitlenmiş WebBrain"
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "tr": "Yatay sekmeler, renkli Docs sekme grubu, adres çubuğu simgeleri, WebBrain düğmesi ve belge görünümüyle Klasik Chrome modunda çalışan Murshid."
     },
     "arc.compare.arc.title": {
       "en": "Arc Sidebar",
@@ -511,9 +511,9 @@
       "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
       "tr": "Alanlar, Favoriler, Sabit URL'ler ve Klasörler, 24 saat otomatik arşivli Bugün sekmeleri ve <code>⌘T</code> komut çubuğu barındıran boyutlandırılabilir sol (veya RTL sağ) kenar çubuğu."
     },
-    "arc.compare.wfArcPage": {
-      "en": "Spaces + Archive + Boosts + Easels — all local",
-      "tr": "Alanlar + Arşiv + Boost'lar + Şövaleler — hepsi yerel"
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "tr": "Work, Personal ve Research Alanlarını, Favoriler ızgarasını, Reading List sabit klasörünü, Bugün sekme grubunu ve Arşiv düğmesini gösteren Arc Kenar Çubuğu modunda Murshid."
     },
     "arc.features.eyebrow": {
       "en": "What moves over",

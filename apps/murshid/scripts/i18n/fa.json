@@ -500,9 +500,9 @@
       "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
       "fa": "نوار زبانه افقی آشنا با کشیدن و چیدمان، گروه‌های رنگی، بی‌صت/سنجاق و بیشترین ارتفاع عمودی برای سایت‌ها."
     },
-    "arc.compare.wfPage": {
-      "en": "Full-width Chromium viewport · WebBrain docked beside it",
-      "fa": "نمای تمام‌عرض کرومیوم · پنل WebBrain در کنار آن"
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "fa": "مرورگر Murshid در حالت کلاسیک کروم با زبانه‌های افقی، گروه زبانه رنگی Docs، آیکون‌های نوار نشانی، دکمه WebBrain و نمای مستندات."
     },
     "arc.compare.arc.title": {
       "en": "Arc Sidebar",
@@ -512,9 +512,9 @@
       "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
       "fa": "ستون کناری قابل تغییر اندازه شامل فضاها، برگزیده‌ها، پوشه‌های سنجاق‌شده، زبانه‌های امروز با بایگانی ۲۴ ساعته و نوار فرمان <code>⌘T</code>."
     },
-    "arc.compare.wfArcPage": {
-      "en": "Spaces + Archive + Boosts + Easels — all local",
-      "fa": "فضاها + بایگانی + Boosts + Easels — همه محلی"
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "fa": "مرورگر Murshid در حالت نوار کناری Arc با نمایش فضاهای Work و Personal و Research، شبکه برگزیده‌ها، پوشه سنجاق‌شده Reading List، گروه زبانه‌های امروز و دکمه بایگانی."
     },
     "arc.features.eyebrow": {
       "en": "What moves over",

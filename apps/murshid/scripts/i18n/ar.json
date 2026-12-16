@@ -500,9 +500,9 @@
       "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
       "ar": "شريط تبويبات أفقي مألوف مع السحب والترتيب، ومجموعات ملونة، وكتم/تثبيت، وأقصى ارتفاع عمودي للصفحات."
     },
-    "arc.compare.wfPage": {
-      "en": "Full-width Chromium viewport · WebBrain docked beside it",
-      "ar": "منفذ Chromium بعرض كامل · لوحة WebBrain بجانبه"
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "ar": "متصفح Murshid يعمل بوضع Chrome الكلاسيكي مع تبويبات أفقية ومجموعة تبويب Docs وأيقونات شريط العنوان وزر WebBrain وصفحة التوثيق."
     },
     "arc.compare.arc.title": {
       "en": "Arc Sidebar",
@@ -512,9 +512,9 @@
       "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
       "ar": "شريط جانبي قابل لتغيير الحجم يضم المساحات والمفضلة والروابط المثبتة والمجلدات، وتبويبات اليوم مع أرشفة بعد ‏24 ساعة، وشريط الأوامر <code>⌘T</code>."
     },
-    "arc.compare.wfArcPage": {
-      "en": "Spaces + Archive + Boosts + Easels — all local",
-      "ar": "المساحات + الأرشيف + Boosts + Easels — محلي بالكامل"
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "ar": "متصفح Murshid يعمل بوضع شريط Arc الجانبي ويظهر مساحات Work و Personal و Research وشبكة المفضلة ومجلد Reading List المثبت ومجموعة تبويبات اليوم وزر الأرشيف."
     },
     "arc.features.eyebrow": {
       "en": "What moves over",

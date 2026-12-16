@@ -499,9 +499,9 @@
       "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
       "el": "Γνώριμη οριζόντια μπάρα καρτελών με σύρσιμο, έγχρωμες ομάδες, σίγαση/καρφίτσωμα και μέγιστο ύψος για ιστότοπους."
     },
-    "arc.compare.wfPage": {
-      "en": "Full-width Chromium viewport · WebBrain docked beside it",
-      "el": "Πλήρες πλάτος Chromium · WebBrain δίπλα του"
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "el": "Ο Murshid σε λειτουργία Κλασικού Chrome με οριζόντιες καρτέλες, έγχρωμη ομάδα Docs, εικονίδια γραμμής διευθύνσεων, κουμπί WebBrain και προβολή τεκμηρίωσης."
     },
     "arc.compare.arc.title": {
       "en": "Arc Sidebar",
@@ -511,9 +511,9 @@
       "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
       "el": "Ρυθμιζόμενη πλαϊνή στήλη με Χώρους, Αγαπημένα, Καρφιτσωμένα URL &amp; Φακέλους, καρτέλες Σήμερα με αρχειοθέτηση 24ω και γραμμή <code>⌘T</code>."
     },
-    "arc.compare.wfArcPage": {
-      "en": "Spaces + Archive + Boosts + Easels — all local",
-      "el": "Χώροι + Αρχείο + Boosts + Easels — όλα τοπικά"
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "el": "Ο Murshid σε λειτουργία Πλαϊνής μπάρας Arc που δείχνει Χώρους Work, Personal και Research, Αγαπημένα, φάκελο Reading List, ομάδα Σήμερα και κουμπί Αρχείου."
     },
     "arc.features.eyebrow": {
       "en": "What moves over",

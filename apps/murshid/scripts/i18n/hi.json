@@ -499,9 +499,9 @@
       "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
       "hi": "ड्रैग पुनर्व्यवस्था, रंगीन टैब समूह, म्यूट/पिन और वेबसाइटों के लिए अधिकतम वर्टिकल स्थान के साथ परिचित क्षैतिज टैब पट्टी।"
     },
-    "arc.compare.wfPage": {
-      "en": "Full-width Chromium viewport · WebBrain docked beside it",
-      "hi": "पूर्ण-चौड़ाई Chromium व्यू · बगल में डॉक किया हुआ WebBrain"
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "hi": "क्षैतिज टैब, रंगीन Docs टैब समूह, ओम्निबॉक्स आइकन, WebBrain बटन और दस्तावेज़ दृश्य के साथ क्लासिक Chrome मोड में चलता हुआ Murshid।"
     },
     "arc.compare.arc.title": {
       "en": "Arc Sidebar",
@@ -511,9 +511,9 @@
       "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
       "hi": "आकार बदलने योग्य साइडबार जिसमें Spaces, पसंदीदा, पिन URL और फ़ोल्डर, 24 घंटे ऑटो-आर्काइव वाले Today टैब और <code>⌘T</code> कमांड बार हैं।"
     },
-    "arc.compare.wfArcPage": {
-      "en": "Spaces + Archive + Boosts + Easels — all local",
-      "hi": "Spaces + आर्काइव + Boosts + Easels — सब कुछ स्थानीय"
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "hi": "Work, Personal और Research Spaces, पसंदीदा ग्रिड, Reading List पिन फ़ोल्डर, Today टैब समूह और आर्काइव बटन दिखाता हुआ Arc साइडबार मोड में Murshid।"
     },
     "arc.features.eyebrow": {
       "en": "What moves over",

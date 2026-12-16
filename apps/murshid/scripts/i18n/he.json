@@ -499,9 +499,9 @@
       "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
       "he": "שורת לשוניות אופקית מוכרת עם גרירה, קבוצות צבעוניות, השתקה/נעיצה וגובה מקסימלי לאתרים."
     },
-    "arc.compare.wfPage": {
-      "en": "Full-width Chromium viewport · WebBrain docked beside it",
-      "he": "חלון Chromium מלא · פאנל WebBrain בצד"
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "he": "דפדפן Murshid במצב Chrome קלאסי עם לשוניות אופקיות, קבוצת לשוניות Docs צבעונית, סמלי שורת כתובת, כפתור WebBrain ותצוגת תיעוד."
     },
     "arc.compare.arc.title": {
       "en": "Arc Sidebar",
@@ -511,9 +511,9 @@
       "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
       "he": "סרגל צד גמיש עם מרחבים, מועדפים, תיקיות נעוצות, לשוניות היום עם ארכיון 24 שעות ושורת פקודה ב-<code>⌘T</code>."
     },
-    "arc.compare.wfArcPage": {
-      "en": "Spaces + Archive + Boosts + Easels — all local",
-      "he": "מרחבים + ארכיון + Boosts + Easels — מקומי לחלוטין"
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "he": "דפדפן Murshid במצב סרגל צד Arc המציג מרחבי Work, Personal ו-Research, רשת מועדפים, תיקייה נעוצה, קבוצת לשוניות היום וכפתור הארכיון."
     },
     "arc.features.eyebrow": {
       "en": "What moves over",
