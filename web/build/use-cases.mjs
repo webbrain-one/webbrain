@@ -60,7 +60,7 @@ function renderRecording(page, src, poster, narration) {
         ${narration ? `<details class="recording-notes">
           <summary>${caption}<span>Transcript &amp; credits</span></summary>
           <p class="transcript">${esc(narration.transcript)}</p>
-          <p>${page.productionNote ? esc(page.productionNote) + ' ' : ''}${esc(narration.disclosure)} Music by WebBrain, trimmed and mixed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
+          <p>${page.productionNote ? esc(page.productionNote) + ' ' : ''}${esc(narration.disclosure)} Music “Switch” by WebBrain, trimmed and mixed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
         </details>` : caption}${page.released === true ? '' : `
         <p class="preview">${preview}</p>`}
       </figcaption>

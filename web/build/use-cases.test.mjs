@@ -195,7 +195,7 @@ test('search pages and guides share the narrated player, credits and homepage en
     assert.deepEqual(schema.mainEntity, video);
     assert.ok(published.includes(recording), `Outdated recording or credits for ${slug}`);
     assert.ok(recording.includes(`src="/assets/use-cases/en/${slug}.mp4"`));
-    assert.match(recording, /English narration &amp; captions[\s\S]*?CC BY-SA 4.0/);
+    assert.match(recording, /English narration &amp; captions[\s\S]*?Music “Switch” by WebBrain[\s\S]*?CC BY-SA 4\.0/);
     assert.ok(recording.includes(disclosure));
   }
   for (const { slug, media } of data.pages.filter(page => page.media?.type === 'use-case')) {
