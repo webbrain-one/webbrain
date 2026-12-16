@@ -301,16 +301,21 @@ export function mask(source, scan) {
     ctx.fillRect(left, top, width, height);
     boxes.push({ left, top, width, height, caption });
   }
-  // No original pixels are ever put back. Repaint only a known caption,
-  // and never draw over another mask (including padding around field values).
+  // No original pixels are ever put back. An overlap in padding alone is
+  // common on adjacent lines. Limit the replacement to the inner box there.
+  // Keep at least two pixels between text regions, allowing for rounding.
   for (const box of boxes) {
     const { left, top, width, height, caption } = box;
     if (!Number.isInteger(caption) || caption < 0 || caption >= visualLabels.length) continue;
-    if (boxes.some(b => b !== box && b.left < left + width && b.top < top + height
-        && b.left + b.width > left && b.top + b.height > top)) continue;
+    const overlaps = margin => boxes.some(b => b !== box
+      && b.left + margin < left + width && b.top + margin < top + height
+      && b.left + b.width > left + margin && b.top + b.height > top + margin);
+    // Each pair has 5 + 6 pixels of padding. A shared 9 leaves a gap of 2.
+    if (overlaps(9)) continue;
+    const inset = overlaps(0) ? 4 : 0;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(left, top, width, height);
+    ctx.rect(left + inset, top + inset, width - 2 * inset, height - 2 * inset);
     ctx.clip();
     ctx.fillStyle = '#fff';
     ctx.fillRect(left, top, width, height);
