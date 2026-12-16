@@ -79,7 +79,9 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;opacity:0;pointer-events:none"><span style="position:absolute;inset:0;background:red"></span></span></span>
         <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span class="ghosthost" style="position:absolute;inset:0;opacity:0;pointer-events:none"></span></span>
         <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;background:red;clip-path:circle(1px at 0 0);pointer-events:none"></span></span>
-        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;background:red;clip-path:circle(60px at 50% 50%);pointer-events:none"></span></span></div>`);
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;background:red;clip-path:circle(60px at 50% 50%);pointer-events:none"></span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">Status</span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:fixed;inset:0;pointer-events:none">Status</span></span></div>`);
       await page.evaluate(() => {
         window.browser = { dom: { openOrClosedShadowRoot: () => null } };
         window.__wb_ax_lookup = ref => ref === 'ref_1' && document.querySelector('button');
@@ -97,7 +99,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       assert.deepEqual(vision.masks, dom.masks);
       // Help qualifies during scanning, but its right edge overlaps the input.
       assert.deepEqual(vision.masks.filter(m => m.caption !== undefined).map(m => visualLabels[m.caption]),
-        ['Home', 'Search', 'Python Library Reference', 'Library Reference', 'Help', 'Done', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search']);
+        ['Home', 'Search', 'Python Library Reference', 'Library Reference', 'Help', 'Done', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search']);
       const png = (await page.screenshot()).toString('base64');
       await page.evaluate(async ({ png, scans }) => {
         const { mask } = await import('/visual-training.js');

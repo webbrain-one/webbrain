@@ -359,12 +359,23 @@ export function scanVisualViewport(dom = null, labels = []) {
       if (other === el || el.contains(other) || other.contains(el)) continue;
       const style = getComputedStyle(other);
       if (style.visibility !== 'visible' || effectivelyInvisible(other)) continue;
-      const painted = !transparentPaint(style.backgroundColor) || style.backgroundImage !== 'none'
+      const surfacePainted = !transparentPaint(style.backgroundColor) || style.backgroundImage !== 'none'
           || style.boxShadow !== 'none'
-          || other.matches('img,picture,video,canvas,svg,iframe,input,textarea,select,embed,object')
-          || (!transparentPaint(style.color)
-            && !transparentPaint(style.getPropertyValue('-webkit-text-fill-color'))
-            && [...other.childNodes].some(node => node.nodeType === 3 && node.textContent.trim()));
+          || other.matches('img,picture,video,canvas,svg,iframe,input,textarea,select,embed,object');
+      let textPainted = false;
+      if (!surfacePainted && !transparentPaint(style.color)
+          && !transparentPaint(style.getPropertyValue('-webkit-text-fill-color'))) {
+        for (const node of other.childNodes) {
+          if (node.nodeType !== 3 || !node.textContent.trim()) continue;
+          const textRange = document.createRange();
+          textRange.selectNodeContents(node);
+          for (const textRect of textRange.getClientRects()) {
+            if (x >= textRect.left - 1 && x <= textRect.right + 1
+                && y >= textRect.top - 1 && y <= textRect.bottom + 1) textPainted = true;
+          }
+        }
+      }
+      const painted = surfacePainted || textPainted;
       if (painted && paintsAbove(other, el) && !occluderClipped(other, x, y)) return true;
     }
     return false;
