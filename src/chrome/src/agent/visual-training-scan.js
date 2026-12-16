@@ -137,6 +137,32 @@ export function scanVisualViewport(dom = null, labels = []) {
     }
     return false;
   };
+  // Hit testing skips pointer-events:none overlays, so elementsFromPoint
+  // cannot prove a label is visible. Any painted element covering the
+  // centre of the range disqualifies the caption.
+  const occludedLabel = (el, rect) => {
+    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+    for (const other of elements) {
+      const box = other.getBoundingClientRect();
+      if (x < box.left || x > box.right || y < box.top || y > box.bottom) continue;
+      for (const part of ['::before', '::after']) {
+        const pseudo = getComputedStyle(other, part);
+        if (!transparentPaint(pseudo.color) && !['none', 'normal', '""'].includes(pseudo.content)) return true;
+        if (!transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none'
+            || pseudo.boxShadow !== 'none') return true;
+      }
+      if (other === el || el.contains(other) || other.contains(el)) continue;
+      const style = getComputedStyle(other);
+      if (style.visibility !== 'visible' || style.opacity === '0') continue;
+      if (!transparentPaint(style.backgroundColor) || style.backgroundImage !== 'none'
+          || style.boxShadow !== 'none'
+          || other.matches('img,picture,video,canvas,svg,iframe,input,textarea,select,embed,object')) return true;
+      if (!transparentPaint(style.color)
+          && !transparentPaint(style.getPropertyValue('-webkit-text-fill-color'))
+          && [...other.childNodes].some(node => node.nodeType === 3 && node.textContent.trim())) return true;
+    }
+    return false;
+  };
   // The mask remains mandatory. At most one static caption can decorate a
   // fully visible, single-line control or heading. Never match substrings.
   const markLabel = (el, node, rect, box, style) => {
@@ -146,6 +172,7 @@ export function scanVisualViewport(dom = null, labels = []) {
         || style.visibility !== 'visible' || style.opacity !== '1' || hiddenAncestor(el)
         || transparentPaint(style.color)
         || transparentPaint(style.getPropertyValue('-webkit-text-fill-color')) || clippedLabel(el, rect)
+        || occludedLabel(el, rect)
         || style.writingMode !== 'horizontal-tb' || style.textTransform !== 'none'
         || rect.left < 0 || rect.top < 0 || rect.right > width || rect.bottom > height
         || rect.height < 10 || rect.height > 64 || rect.width < 12
