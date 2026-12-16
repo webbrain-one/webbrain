@@ -110,6 +110,12 @@ export function scanVisualViewport(dom = null, labels = []) {
     }
     return false;
   };
+  const effectivelyInvisible = node => {
+    for (let current = node; current; current = current.parentElement) {
+      if (parseFloat(getComputedStyle(current).opacity) === 0) return true;
+    }
+    return false;
+  };
   // Transparent paint can leave visibility and opacity untouched while the
   // glyphs never reach the screenshot.
   const transparentPaint = value => {
@@ -226,6 +232,7 @@ export function scanVisualViewport(dom = null, labels = []) {
         const pseudo = getComputedStyle(other, part);
         const generates = pseudo.display !== 'none' && !['none', 'normal'].includes(pseudo.content);
         const painted = generates && pseudo.visibility === 'visible' && pseudo.opacity !== '0'
+          && !effectivelyInvisible(other)
           && ((!transparentPaint(pseudo.color) && pseudo.content !== '""')
             || !transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none'
             || pseudo.boxShadow !== 'none');
@@ -234,7 +241,7 @@ export function scanVisualViewport(dom = null, labels = []) {
       }
       if (other === el || el.contains(other) || other.contains(el)) continue;
       const style = getComputedStyle(other);
-      if (style.visibility !== 'visible' || style.opacity === '0') continue;
+      if (style.visibility !== 'visible' || effectivelyInvisible(other)) continue;
       const painted = !transparentPaint(style.backgroundColor) || style.backgroundImage !== 'none'
           || style.boxShadow !== 'none'
           || other.matches('img,picture,video,canvas,svg,iframe,input,textarea,select,embed,object')
