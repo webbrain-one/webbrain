@@ -159,10 +159,21 @@ export function gradeVisionTurn({
   if (!first) {
     const prose = String(response.content || '').trim();
     if (expected.allowProseDone && prose) {
+      const syntheticDone = { name: 'done', args: { summary: prose } };
+      for (const ap of expected.antiPatterns || []) {
+        if (matchesRule(syntheticDone, ap, evalCtx)) {
+          return {
+            verdict: 'anti',
+            passed: false,
+            reason: ap.reason || 'matched_anti_pattern',
+            detail: { call: syntheticDone, antiPattern: ap },
+          };
+        }
+      }
       const doneRules = rules.filter(r => r.name === 'done' || r.names?.includes('done'));
       const matched = doneRules.length === 0
         ? true
-        : doneRules.some(r => matchesRule({ name: 'done', args: { summary: prose } }, r, evalCtx));
+        : doneRules.some(r => matchesRule(syntheticDone, r, evalCtx));
       if (matched) {
         return { verdict: 'prose_pass', passed: true, reason: 'prose_acceptable_terminal', detail: null };
       }
