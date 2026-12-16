@@ -1,16 +1,17 @@
 'use strict';
 
-// The address bar's suggestions: an inline completion and the dropdown rows.
-// What you typed, history (pages and past searches) and open tabs are matched
-// here, on this computer. Search suggestions come from the search engine, and
-// only while the "Show search suggestions" setting is on.
+// The address bar's suggestions: an inline completion, open tabs (with % tab
+// search), Site Search (Tab to search YouTube, GitHub, Wikipedia, ...), browser
+// actions (> commands or natural matches), archived tabs, history (pages and
+// past searches), learned ranking, and optional remote search suggestions.
 
 const { frecency } = require('./history');
 const { resolveInput } = require('./url');
 const { SEARCH_ENGINES } = require('./settings');
+const { t } = require('./i18n');
 
 const MAX_ROWS = 9;
-const LIMITS = { tabs: 2, history: 5, pastSearches: 3, remote: 5 };
+const LIMITS = { tabs: 3, history: 5, pastSearches: 3, remote: 5, actions: 2, archive: 2 };
 const REMOTE_DELAY = 70;
 const REMOTE_TIMEOUT = 4000;
 const CACHE_SIZE = 60;
@@ -18,6 +19,17 @@ const CACHE_SIZE = 60;
 const SCHEME_RE = /^[a-z][a-z0-9+.-]*:\/\//i;
 const HAS_SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
 const WORD_CHAR = /[\p{L}\p{N}]/u;
+
+const SITE_SEARCHES = [
+  { id: 'youtube', name: 'YouTube', color: '#c4302b', triggers: ['youtube', 'youtube.com', 'yt'], url: 'https://www.youtube.com/results?search_query=%s' },
+  { id: 'github', name: 'GitHub', color: '#4d5b6a', triggers: ['github', 'github.com', 'gh'], url: 'https://github.com/search?q=%s' },
+  { id: 'wikipedia', name: 'Wikipedia', color: '#636466', triggers: ['wikipedia', 'wikipedia.org', 'wiki'], url: 'https://en.wikipedia.org/w/index.php?search=%s' },
+  { id: 'reddit', name: 'Reddit', color: '#d93a00', triggers: ['reddit', 'reddit.com'], url: 'https://www.reddit.com/search/?q=%s' },
+  { id: 'mdn', name: 'MDN', color: '#1b72e8', triggers: ['mdn', 'developer.mozilla.org'], url: 'https://developer.mozilla.org/en-US/search?q=%s' },
+  { id: 'npm', name: 'npm', color: '#cb3837', triggers: ['npm', 'npmjs.com'], url: 'https://www.npmjs.com/search?q=%s' },
+  { id: 'google', name: 'Google', color: '#4285f4', triggers: ['google', 'google.com', 'g'], url: 'https://www.google.com/search?q=%s' },
+  { id: 'duckduckgo', name: 'DuckDuckGo', color: '#de5833', triggers: ['duckduckgo', 'duckduckgo.com', 'ddg'], url: 'https://duckduckgo.com/?q=%s' },
+];
 
 const stripScheme = (text) => text.replace(SCHEME_RE, '');
 const stripWww = (text) => text.replace(/^www\./i, '');
@@ -74,13 +86,32 @@ function matchQuality(ix, terms, input) {
 
 /** Inputs whose text should not be sent to a search engine. */
 function wantsRemote(text) {
-  const t = text.trim();
-  if (!t || t.length > 120) return false;
-  if (HAS_SCHEME_RE.test(t) && !/\s/.test(t)) return false; // https://…, about:…, localhost:3000
-  if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.0\.0\.0|\[)/i.test(t)) return false;
-  if (/^([a-z]:[\\/]|\\\\|\/|~\/)/i.test(t)) return false; // file paths
-  if (/^[^\s/]+\.(local|localhost|test|internal|lan|home|corp|intranet)(:\d+)?([/?#]|$)/i.test(t)) return false;
+  const tText = text.trim();
+  if (!tText || tText.length > 120) return false;
+  if (tText.startsWith('>') || tText.startsWith('%')) return false;
+  if (HAS_SCHEME_RE.test(tText) && !/\s/.test(tText)) return false; // https://…, about:…, localhost:3000
+  if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.0\.0\.0|\[)/i.test(tText)) return false;
+  if (/^([a-z]:[\\/]|\\\\|\/|~\/)/i.test(tText)) return false; // file paths
+  if (/^[^\s/]+\.(local|localhost|test|internal|lan|home|corp|intranet)(:\d+)?([/?#]|$)/i.test(tText)) return false;
   return true;
+}
+
+function matchSiteSearch(input) {
+  const clean = stripWww(stripScheme(String(input || '').trim().toLowerCase())).replace(/\/$/, '');
+  if (!clean || /\s/.test(clean)) return null;
+  for (const site of SITE_SEARCHES) {
+    if (site.triggers.includes(clean)) return site;
+  }
+  return null;
+}
+
+function siteSearchById(id) {
+  return SITE_SEARCHES.find((s) => s.id === id) || null;
+}
+
+function siteSearchUrl(id, query) {
+  const site = siteSearchById(id);
+  return site ? site.url.replace('%s', encodeURIComponent(String(query || '').trim())) : null;
 }
 
 function urlItem(url, title, extra = {}) {
@@ -89,6 +120,64 @@ function urlItem(url, title, extra = {}) {
 
 function searchItem(type, query, extra = {}) {
   return { type, key: searchKey(query), query, fill: query, ...extra };
+}
+
+function buildActionCatalog(ctx, w) {
+  const tab = w?.activeTab || null;
+  const host = ctx.adblock?.siteOf?.(tab?.url) || null;
+  const layoutMode = ctx.settings?.get?.('layoutMode') === 'arc' ? 'arc' : 'chrome';
+  const httpsOnly = Boolean(ctx.settings?.get?.('httpsOnly'));
+  const adblockAllowed = host ? ctx.adblock?.isAllowed?.(host) : false;
+
+  const actions = [
+    { id: 'new-tab', title: t('action.newTab'), keywords: 'new tab open ctrl+t cmd+t' },
+    { id: 'new-incognito', title: t('action.newIncognito'), keywords: 'incognito private window secret temp' },
+    {
+      id: 'switch-layout',
+      title: layoutMode === 'arc' ? t('action.switchChrome') : t('action.switchArc'),
+      keywords: 'arc chrome sidebar layout arrangement switch vertical tabs',
+    },
+    ...(layoutMode === 'arc' ? [{ id: 'toggle-sidebar', title: t('action.toggleSidebar'), keywords: 'sidebar hide show collapse arc' }] : []),
+    ...(ctx.webBrainId ? [{ id: 'toggle-webbrain', title: t('action.toggleWebBrain'), keywords: 'webbrain ai panel side assistant' }] : []),
+    { id: 'settings', title: t('action.settings'), keywords: 'settings preferences options config' },
+    { id: 'updates', title: t('action.updates'), keywords: 'updates check version upgrade' },
+    { id: 'about', title: t('action.about'), keywords: 'about murshid version chrome' },
+    { id: 'reopen-tab', title: t('action.reopenTab'), keywords: 'reopen restore closed tab undo' },
+    { id: 'new-group', title: t('action.newGroup'), keywords: 'tab group folder organize' },
+    { id: 'devtools', title: t('action.devtools'), keywords: 'devtools inspect console elements developer' },
+    {
+      id: 'toggle-https-only',
+      title: httpsOnly ? t('action.httpsOnlyOff') : t('action.httpsOnlyOn'),
+      keywords: 'https only secure ssl privacy lock',
+    },
+  ];
+
+  if (tab && !tab.isNewTabPage?.()) {
+    actions.push(
+      { id: 'sleep-tab', title: t('action.sleepTab'), keywords: 'sleep freeze discard memory suspend tab' },
+      { id: 'mute-tab', title: tab.wc?.isAudioMuted?.() ? t('action.unmuteTab') : t('action.muteTab'), keywords: 'mute unmute audio sound silence' },
+      { id: 'app-window', title: t('action.appWindow'), keywords: 'install page as app window pwa standalone' },
+      { id: 'boost-site', title: t('action.boostSite'), keywords: 'boost zap css style customize page restyle' },
+    );
+  }
+  if (host) {
+    actions.push(
+      {
+        id: 'clear-site-cookies',
+        title: t('action.clearCookies', { host }),
+        keywords: `clear cookies site data storage reset logout ${host}`,
+      },
+      {
+        id: 'toggle-site-adblock',
+        title: adblockAllowed ? t('action.blockAdsSite', { host }) : t('action.allowAdsSite', { host }),
+        keywords: `adblock shield ads tracker allow block ${host}`,
+      },
+    );
+  }
+  if (layoutMode === 'arc' || ctx.easels) {
+    actions.push({ id: 'new-easel', title: t('action.newEasel'), keywords: 'easel canvas board notes sketch' });
+  }
+  return actions;
 }
 
 class Omnibox {
@@ -146,30 +235,115 @@ class Omnibox {
   /**
    * @param {import('./window').MurshidWindow} w
    * @param {string} text what is in the address bar, without any inline completion
-   * @param {{seq?: number, allowInline?: boolean}} options
+   * @param {{seq?: number, allowInline?: boolean, siteSearchId?: string|null}} options
    */
-  suggest(w, text, { seq = 0, allowInline = false } = {}) {
-    const request = { text: String(text || '').replace(/^\s+/, '').slice(0, 2048), seq, allowInline: Boolean(allowInline) };
+  suggest(w, text, { seq = 0, allowInline = false, siteSearchId = null } = {}) {
+    const request = {
+      text: String(text || '').replace(/^\s+/, '').slice(0, 2048),
+      seq,
+      allowInline: Boolean(allowInline),
+      siteSearchId: siteSearchId || null,
+    };
     this.stateFor(w).request = request;
     const result = this.compute(w, request);
-    this.scheduleRemote(w, request);
+    if (!request.siteSearchId) this.scheduleRemote(w, request);
     return result;
   }
 
-  compute(w, { text, seq, allowInline }) {
+  boostOf(key, now) {
+    return this.ctx.omniboxPrefs?.boost?.(key, now) ?? 1;
+  }
+
+  compute(w, { text, seq, allowInline, siteSearchId = null }) {
     const settings = this.ctx.settings;
     const engine = settings.engine();
     const trimmed = text.trim();
     const input = trimmed.toLowerCase();
-    if (!input) return { seq, items: [], inline: null, engine: engine.name };
-
     const now = Date.now();
+
+    // Active Site Search pill mode (after user pressed Tab on YouTube, GitHub, ...)
+    const activeSite = siteSearchId ? siteSearchById(siteSearchId) : null;
+    if (activeSite) {
+      const targetUrl = siteSearchUrl(activeSite.id, trimmed);
+      const item = {
+        type: 'site-search',
+        key: `sitesearch:${activeSite.id}:${input}`,
+        siteId: activeSite.id,
+        siteName: activeSite.name,
+        query: trimmed,
+        url: targetUrl,
+        fill: trimmed,
+        default: true,
+      };
+      return { seq, items: [item], inline: null, engine: engine.name, siteSearch: activeSite, siteSearchHint: null };
+    }
+
+    if (!input) return { seq, items: [], inline: null, engine: engine.name, siteSearchHint: null };
+
+    // Explicit WebBrain agent prompt mode (@..., ?..., /ask ..., /act ...)
+    const canWebBrain = Boolean(this.ctx.webBrainId) && !w?.incognito;
+    const wbPrefix = /^(?:@webbrain|@ai|@|\/ask|\/act|\?)\s*(.*)$/i.exec(trimmed);
+    if (canWebBrain && wbPrefix) {
+      const prompt = (wbPrefix[1] || '').trim();
+      const mode = /^\/act\b/i.test(trimmed) ? 'act' : 'ask';
+      const items = prompt ? [
+        {
+          type: 'webbrain',
+          key: `webbrain:${mode}:${prompt.toLowerCase()}`,
+          prompt,
+          mode,
+          fill: trimmed,
+          badge: mode === 'act' ? t('popup.webbrainAct') : t('popup.webbrainAsk'),
+          default: true,
+        },
+        ...(mode === 'ask' ? [{
+          type: 'webbrain',
+          key: `webbrain:act:${prompt.toLowerCase()}`,
+          prompt,
+          mode: 'act',
+          fill: trimmed,
+          badge: t('popup.webbrainAct'),
+        }] : []),
+      ] : [];
+      return { seq, items, inline: null, engine: engine.name, siteSearchHint: null };
+    }
+
+    // Explicit command mode (">...") or open-tabs filter mode ("%...")
+    const isCommandMode = trimmed.startsWith('>');
+    const isTabFilterMode = trimmed.startsWith('%');
+    const queryText = (isCommandMode || isTabFilterMode) ? trimmed.slice(1).trim() : trimmed;
+    const queryInput = queryText.toLowerCase();
+    const queryTerms = queryInput.split(/\s+/).filter(Boolean);
+
+    const actionItems = this.matchActions(w, queryTerms, queryInput, now, isCommandMode ? MAX_ROWS : LIMITS.actions);
+    if (isCommandMode) {
+      return {
+        seq,
+        items: actionItems.slice(0, MAX_ROWS),
+        inline: null,
+        engine: engine.name,
+        siteSearchHint: null,
+      };
+    }
+
+    const tabMatches = this.matchTabs(w, queryTerms, queryInput, isTabFilterMode);
+    if (isTabFilterMode) {
+      return {
+        seq,
+        items: tabMatches.slice(0, MAX_ROWS),
+        inline: null,
+        engine: engine.name,
+        siteSearchHint: null,
+      };
+    }
+
     const index = this.buildIndex();
     const terms = input.split(/\s+/).filter(Boolean);
     const searchUrl = (q) => settings.searchUrl(q);
     const typedUrl = resolveInput(trimmed, searchUrl);
     const typedIsSearch = typedUrl === searchUrl(trimmed);
     const hasScheme = HAS_SCHEME_RE.test(trimmed);
+    const siteSearchHint = matchSiteSearch(trimmed);
 
     // Row 0: what Enter does.
     const inline = allowInline && !/\s/.test(text) ? this.inlineFor(index, input, now) : null;
@@ -196,19 +370,104 @@ class Omnibox {
     };
 
     const typedSearch = first.type === 'url' && !hasScheme ? take([searchItem('search', trimmed)], 1) : [];
+    const tabs = take(tabMatches, LIMITS.tabs);
 
-    // Open tabs (other than this one), anywhere in Murshid.
+    // History pages (with learned boost).
+    const pageMatches = [];
+    for (const ix of index.pages) {
+      const quality = matchQuality(ix, terms, input);
+      if (quality) {
+        const key = urlKey(ix.e.url);
+        pageMatches.push({ score: frecency(ix.e, now) * quality * this.boostOf(key, now), e: ix.e });
+      }
+    }
+    pageMatches.sort((a, b) => b.score - a.score);
+    const pages = take(
+      pageMatches.map(({ e }) => urlItem(e.url, e.title, { favicon: e.favicon, removable: true })),
+      LIMITS.history,
+    );
+
+    // Past searches (results pages in history), one row per query.
+    const past = new Map();
+    for (const s of index.searches) {
+      const quality = s.q.startsWith(input) ? 3 : terms.every((term) => wordStart(s.q, term)) ? 1.5 : 0;
+      if (!quality) continue;
+      const prev = past.get(s.q);
+      const score = (prev?.score || 0) + frecency(s.e, now) * quality * this.boostOf(searchKey(s.q), now);
+      past.set(s.q, { score, e: prev && prev.e.lastVisit > s.e.lastVisit ? prev.e : s.e });
+    }
+    const pastSearches = take(
+      [...past.values()].sort((a, b) => b.score - a.score)
+        .map(({ e }) => searchItem('history-search', e.query, { url: e.url, removable: true })),
+      LIMITS.pastSearches,
+    );
+
+    // Archived tabs (Arc mode).
+    const archived = take(this.matchArchive(terms, input), LIMITS.archive);
+
+    // Learned or strongly matched browser actions.
+    const matchedActions = take(actionItems, LIMITS.actions);
+
+    const remote = take(this.remoteFor(w, text).map((q) => searchItem('suggest', q)), LIMITS.remote);
+
+    const webbrainItems = canWebBrain && !hasScheme && trimmed.length >= 2 && (typedIsSearch || /\s/.test(trimmed))
+      ? [{
+        type: 'webbrain',
+        key: `webbrain:ask:${input}`,
+        prompt: trimmed,
+        mode: 'ask',
+        fill: trimmed,
+        badge: t('popup.webbrainAsk'),
+      }]
+      : [];
+
+    let groups;
+    if (inline || !typedIsSearch) {
+      groups = [typedSearch, tabs, pages, matchedActions, webbrainItems, archived, pastSearches, remote];
+    } else {
+      const keptPages = pages.slice(0, 2);
+      const remoteRoom = Math.max(0, MAX_ROWS - 1 - pastSearches.length - tabs.length - keptPages.length - matchedActions.length - webbrainItems.length);
+      groups = [webbrainItems, pastSearches, tabs, matchedActions, remote.slice(0, remoteRoom), pages, archived];
+    }
+    const items = [first, ...groups.flat()].slice(0, MAX_ROWS);
+    return {
+      seq,
+      items,
+      inline: inline ? { completion: inline.completion } : null,
+      engine: engine.name,
+      siteSearchHint,
+    };
+  }
+
+  matchTabs(w, terms, input, includeCurrent = false) {
     const tabMatches = [];
-    for (const win of this.ctx.windows) {
-      for (const tab of win.tabs) {
-        if (win === w && tab === w.activeTab) continue;
+    for (const win of this.ctx.windows || []) {
+      if (win.incognito !== Boolean(w?.incognito)) continue;
+      for (const tab of win.tabs || []) {
+        if (!includeCurrent && win === w && tab === w.activeTab) continue;
         const url = tab.url;
-        if (!/^(https?|file):/i.test(url)) continue;
+        if (!/^(https?|file|murshid):/i.test(url)) continue;
+        if (!terms.length) {
+          tabMatches.push({
+            quality: 1,
+            item: {
+              type: 'tab',
+              key: urlKey(url),
+              tabId: tab.id,
+              url,
+              title: tab.title || '',
+              display: displayOf(url),
+              fill: fillOf(url),
+              favicon: tab.favicon || null,
+            },
+          });
+          continue;
+        }
         const ix = pageIndex(url, tab.title);
         const quality = ix && matchQuality(ix, terms, input);
         if (!quality) continue;
         tabMatches.push({
-          quality,
+          quality: quality * this.boostOf(urlKey(url)),
           item: {
             type: 'tab',
             key: urlKey(url),
@@ -223,49 +482,68 @@ class Omnibox {
       }
     }
     tabMatches.sort((a, b) => b.quality - a.quality);
-    const tabs = take(tabMatches.map((m) => m.item), LIMITS.tabs);
+    return tabMatches.map((m) => m.item);
+  }
 
-    // History pages.
-    const pageMatches = [];
-    for (const ix of index.pages) {
-      const quality = matchQuality(ix, terms, input);
-      if (quality) pageMatches.push({ score: frecency(ix.e, now) * quality, e: ix.e });
-    }
-    pageMatches.sort((a, b) => b.score - a.score);
-    const pages = take(
-      pageMatches.map(({ e }) => urlItem(e.url, e.title, { favicon: e.favicon, removable: true })),
-      LIMITS.history,
-    );
-
-    // Past searches (results pages in history), one row per query.
-    const past = new Map();
-    for (const s of index.searches) {
-      const quality = s.q.startsWith(input) ? 3 : terms.every((t) => wordStart(s.q, t)) ? 1.5 : 0;
+  matchActions(w, terms, input, now, limit) {
+    const catalog = buildActionCatalog(this.ctx, w);
+    const scored = [];
+    for (const action of catalog) {
+      const titleLower = action.title.toLowerCase();
+      const haystack = `${titleLower} ${action.keywords}`;
+      let quality = 0;
+      if (!terms.length) {
+        quality = 1;
+      } else if (titleLower.startsWith(input)) {
+        quality = 4;
+      } else if (terms.every((term) => wordStart(haystack, term))) {
+        quality = 2;
+      } else if (terms.length >= 1 && input.length >= 3 && terms.every((term) => haystack.includes(term))) {
+        quality = 0.8;
+      }
       if (!quality) continue;
-      const prev = past.get(s.q);
-      const score = (prev?.score || 0) + frecency(s.e, now) * quality;
-      past.set(s.q, { score, e: prev && prev.e.lastVisit > s.e.lastVisit ? prev.e : s.e });
+      const key = `action:${action.id}`;
+      scored.push({
+        score: quality * this.boostOf(key, now),
+        item: {
+          type: 'action',
+          key,
+          actionId: action.id,
+          title: action.title,
+          fill: action.title,
+          badge: t('popup.action'),
+        },
+      });
     }
-    const pastSearches = take(
-      [...past.values()].sort((a, b) => b.score - a.score)
-        .map(({ e }) => searchItem('history-search', e.query, { url: e.url, removable: true })),
-      LIMITS.pastSearches,
-    );
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, limit).map((s) => s.item);
+  }
 
-    const remote = take(this.remoteFor(w, text).map((q) => searchItem('suggest', q)), LIMITS.remote);
-
-    // An address: places first, then searches. Words: searches first, but open
-    // tabs ahead of the engine's suggestions, and room kept for two history pages.
-    let groups;
-    if (inline || !typedIsSearch) {
-      groups = [typedSearch, tabs, pages, pastSearches, remote];
-    } else {
-      const keptPages = pages.slice(0, 2);
-      const remoteRoom = Math.max(0, MAX_ROWS - 1 - pastSearches.length - tabs.length - keptPages.length);
-      groups = [pastSearches, tabs, remote.slice(0, remoteRoom), pages];
+  matchArchive(terms, input) {
+    const archived = this.ctx.spaces?.getArchive?.() || [];
+    if (!archived.length || !terms.length) return [];
+    const out = [];
+    for (const entry of archived) {
+      const ix = pageIndex(entry.url, entry.title);
+      const quality = ix && matchQuality(ix, terms, input);
+      if (!quality) continue;
+      out.push({
+        quality,
+        item: {
+          type: 'archive',
+          key: `archive:${entry.id}`,
+          archiveId: entry.id,
+          url: entry.url,
+          title: entry.title || displayOf(entry.url),
+          display: displayOf(entry.url),
+          fill: fillOf(entry.url),
+          favicon: entry.favicon || null,
+          badge: t('popup.archived'),
+        },
+      });
     }
-    const items = [first, ...groups.flat()].slice(0, MAX_ROWS);
-    return { seq, items, inline: inline ? { completion: inline.completion } : null, engine: engine.name };
+    out.sort((a, b) => b.quality - a.quality);
+    return out.map((x) => x.item);
   }
 
   /**
@@ -405,4 +683,13 @@ class Omnibox {
   }
 }
 
-module.exports = { Omnibox, displayOf, matchQuality, wantsRemote };
+module.exports = {
+  Omnibox,
+  SITE_SEARCHES,
+  displayOf,
+  matchQuality,
+  wantsRemote,
+  matchSiteSearch,
+  siteSearchById,
+  siteSearchUrl,
+};

@@ -35,6 +35,14 @@
       "en": "Dev Preview",
       "az": "Önizləmə"
     },
+    "nav.arc": {
+      "en": "For Arc users",
+      "az": "Arc istifadəçiləri üçün"
+    },
+    "nav.docs": {
+      "en": "Docs",
+      "az": "Sənədlər"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "az": "GitHub-da Murshid"
@@ -87,29 +95,13 @@
       "en": "Meet WebBrain",
       "az": "<span lang=\"en\">WebBrain</span> ilə tanış olun"
     },
-    "hero.terminal.system": {
-      "en": "Your system",
-      "az": "Sisteminiz"
+    "hero.arcLink": {
+      "en": "Switching from Arc?",
+      "az": "Arc-dan keçirsiniz?"
     },
-    "hero.terminal.label": {
-      "en": "Run from source",
-      "az": "Mənbə kodundan işlədin"
-    },
-    "hero.terminal.fast": {
-      "en": "Exclude binaries",
-      "az": "İkili fayllar istisna"
-    },
-    "hero.terminal.copy": {
-      "en": "Copy commands",
-      "az": "Əmrləri kopyala"
-    },
-    "hero.terminal.copied": {
-      "en": "Copied",
-      "az": "Kopyalandı"
-    },
-    "hero.terminal.note": {
-      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
-      "az": "Yalnız son commit və yalnız <code>apps/murshid/</code> ilə onun yüklədiyi WebBrain genişləndirməsi: tarixçə, buraxılış zip-ləri, videolar və ya test faylları gəlmir."
+    "hero.mcpLink": {
+      "en": "Local MCP for agents",
+      "az": "Agentlər üçün yerli MCP"
     },
     "hero.alt": {
       "en": "An Ottoman scholar in a white turban, his head on his hand, reading the Quran: a halftone after Osman Hamdi Bey's painting of 1902.",
@@ -148,24 +140,24 @@
       "az": "#1 Sərf etmə"
     },
     "card1.title": {
-      "en": "Chromium, with tabs",
-      "az": "Chromium, sekmələri ilə"
+      "en": "Chromium, your way",
+      "az": "İstədiyiniz kimi Chromium"
     },
     "card1.text": {
-      "en": "Tabs you can drag and reopen, an address bar that searches, downloads, find in page, zoom, devtools, the shortcuts your hands already know.",
-      "az": "Sürüşdürüb yenidən aça biləcəyiniz sekmələr, axtarış da edən bir ünvan zolağı, yükləmələr, səhifədə tapma, yaxınlaşdırma, tərtibatçı alətləri və əllərinizin artıq bildiyi qısayollar."
+      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
+      "az": "Sürüklənə bilən üfüqi vərəqlər, vərəq qrupları, Peek önizləməsi və sessiya bərpası — yaxud bir kliklə şaquli Arc yan panelinə keçin."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "az": "#2 Soruşun və icra edin"
     },
     "card2.title": {
-      "en": "WebBrain in the side panel",
-      "az": "Yan paneldə WebBrain"
+      "en": "WebBrain in side panel &amp; ⌘T",
+      "az": "Yan panel və ⌘T-də WebBrain"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or selection. Or tell it what you want done, and it fills the forms, clicks through the steps and compares the tabs for you.",
-      "az": "İstənilən səhifə, PDF və ya seçdiyiniz mətn haqqında soruşun. Və ya nə edilməsini istədiyinizi deyin; formları doldursun, addımları bir-bir klikləsin, sekmələri sizin yerinizə müqayisə etsin."
+      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
+      "az": "İstənilən səhifə, PDF və ya ekran barədə soruşun, yaxud birbaşa ⌘T-də <code>@</code> və <code>/act</code> yazın. Canlı tək-klik Dayandır düyməsi ilə öz vərəqlərinizdə işləyir."
     },
     "card3.num": {
       "en": "#3 Tray",
@@ -180,16 +172,16 @@
       "az": "WebBrain Companion sistem tepsisində dayanır və Claude, ChatGPT, Gemini, Grok, Kimi, Muse və Devin abunəliklərinizi 127.0.0.1 üzərindən WebBrain-ə təqdim edir. API açarı tələb olunmur."
     },
     "card4.num": {
-      "en": "#4 New tab",
-      "az": "#4 Yeni sekme"
+      "en": "#4 Command bar",
+      "az": "#4 Əmr sətri"
     },
     "card4.title": {
-      "en": "A new tab that listens",
-      "az": "Sizi dinləyən yeni sekme"
+      "en": "A bar that searches &amp; runs",
+      "az": "Axtaran və icra edən sətir"
     },
     "card4.text": {
-      "en": "Every new tab opens on WebBrain's page: type a question, a task or a search, and it goes straight to the panel. Preinstalled and on.",
-      "az": "Hər yeni sekme WebBrain-in səhifəsi ilə açılır: sual, tapşırıq və ya axtarış yazın, birbaşa panelə getsin. Əvvəlcədən yüklü və açık gəlir."
+      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
+      "az": "WebBrain sorğuları (<code>@</code>, <code>?</code>), sürətli əməllər (<code>&gt;</code>), açıq vərəqlər (<code>%</code>), Tab ilə sayt axtarışı və Arxiv üçün ⌘T və ya ⌘L basın."
     },
     "card5.num": {
       "en": "#5 Local",
@@ -214,6 +206,50 @@
     "card6.text": {
       "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
       "az": "GPL-3.0; WebBrain ilə birlikdə hamının gözü qarşısında qurulur. Brauzerdə telemetriya yoxdur. Səhifələrinizə toxunan hər sətiri oxuya bilərsiniz."
+    },
+    "card7.num": {
+      "en": "#7 Arc mode",
+      "az": "#7 Arc rejimi"
+    },
+    "card7.title": {
+      "en": "Spaces, Boosts &amp; Easels",
+      "az": "Məkanlar, Boost və Molbertlər"
+    },
+    "card7.text": {
+      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
+      "az": "Rəngli Məkanlar, Sevimlilər, Bərkidilmiş URL-lər, 24 saatlıq Avto-Arxiv, fərdi CSS/JS Boost + Element Pozanı və eskiz Molbertləri olan şaquli yan panel."
+    },
+    "card7.link": {
+      "en": "Welcome, Arc users →",
+      "az": "Arc istifadəçiləri üçün →"
+    },
+    "card8.num": {
+      "en": "#8 Protection",
+      "az": "#8 Müdafiə"
+    },
+    "card8.title": {
+      "en": "Shielded, calm &amp; light on RAM",
+      "az": "Qorunan, sakit və yüngül"
+    },
+    "card8.text": {
+      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
+      "az": "Quraşdırılmış EasyList, EasyPrivacy və Sərt reklam bloklaması, Yalnız HTTPS yüksəlişi, maneəsiz icazə paneli, Gizli pəncərələr və avtomatik vərəq yuxusu."
+    },
+    "card9.num": {
+      "en": "#9 Local MCP",
+      "az": "#9 Yerli MCP"
+    },
+    "card9.title": {
+      "en": "Safe control for external agents",
+      "az": "Xarici agentlər üçün təhlükəsiz idarə"
+    },
+    "card9.text": {
+      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
+      "az": "Claude Code və Cursor üçün seçimli yerli Unix soket / adlandırılmış kanal serveri (<code>--mcp</code>); müştəri təsdiqi, şifrə gizlətmə və məxfi vərəq qadağası ilə."
+    },
+    "card9.link": {
+      "en": "Read MCP guide →",
+      "az": "MCP bələdçisini oxuyun →"
     },
     "way.eyebrow": {
       "en": "The way",
@@ -343,13 +379,37 @@
       "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>",
       "az": "AppImage: icra oluna bilən edin və işlədin. Debian və ya Ubuntu-da: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>"
     },
+    "get.checksums": {
+      "en": "SHA-256 checksums",
+      "az": "SHA-256 yoxlama cəmləri"
+    },
     "get.source": {
       "en": "Source on GitHub",
       "az": "<span lang=\"en\">GitHub</span>'da mənbə kodu"
     },
-    "get.checksums": {
-      "en": "SHA-256 checksums",
-      "az": "SHA-256 yoxlama cəmləri"
+    "hero.terminal.system": {
+      "en": "Your system",
+      "az": "Sisteminiz"
+    },
+    "hero.terminal.label": {
+      "en": "Run from source",
+      "az": "Mənbə kodundan işlədin"
+    },
+    "hero.terminal.fast": {
+      "en": "Exclude binaries",
+      "az": "İkili fayllar istisna"
+    },
+    "hero.terminal.copy": {
+      "en": "Copy commands",
+      "az": "Əmrləri kopyala"
+    },
+    "hero.terminal.copied": {
+      "en": "Copied",
+      "az": "Kopyalandı"
+    },
+    "hero.terminal.note": {
+      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
+      "az": "Yalnız son commit və yalnız <code>apps/murshid/</code> ilə onun yüklədiyi WebBrain genişləndirməsi: tarixçə, buraxılış zip-ləri, videolar və ya test faylları gəlmir."
     },
     "privacy.eyebrow": {
       "en": "Privacy, thoughtfully",
@@ -360,12 +420,20 @@
       "az": "Vacib olan yerdə<br><em>gizli.</em>"
     },
     "privacy.text": {
-      "en": "Murshid doesn’t save a browsing-history list. Cookies, sign-ins and site storage persist by default, so your sessions are ready when you return.",
-      "az": "Murshid baxış tarixçəsi siyahısı saxlamır. Kukilər, açıq oturumlar və sayt yaddaşı defolt olaraq qorunur, ona görə qayıtdıqda sessiyalarınız hazır olar."
+      "en": "Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.",
+      "az": "Tarixçəniz, Məkanlarınız, Boost-larınız və icazələriniz yalnız profil qovluğunuzda qalır — heç vaxt Murshid serverlərinə göndərilmir. Gizli pəncərələr iz buraxmır; EasyList, EasyPrivacy və Yalnız HTTPS hər səhifəni qoruyur."
     },
     "footer.nav": {
       "en": "Footer",
       "az": "Alt məlumat"
+    },
+    "footer.arc": {
+      "en": "For Arc users",
+      "az": "Arc istifadəçiləri üçün"
+    },
+    "footer.docs": {
+      "en": "Docs &amp; MCP",
+      "az": "Sənədlər və MCP"
     },
     "footer.privacy": {
       "en": "Privacy",
@@ -374,6 +442,550 @@
     "footer.credits": {
       "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
       "az": "GPL-3.0-or-later · Şriftlər SIL Open Font License altındadır · <span>Şəkillər ictimai mülkiyyətdə olan əsərlərdən uyğunlaşdırılıb: Osman Hamdi Beyin <i>İslam İlahiyatçısı</i> (1902), <i>Təpəgöz Tərbiyəçisi</i> (1906) və <i>Arzuhalçı</i> (1910) tabloları; Vanmour seriyasından bir Mevlevi dervişi (1700–37); 1870–1910-cu illər ətrafında Konstantinopolda çəkilmiş, birinin müəllifi Sébah &amp; Joaillier olan Mevlevi dervişi fotoları. Derviş və fotolar Rijksmuseum-dadır. Məxfilik illüstrasiyası: Open Culture vasitəsilə, <i>Dame Turque</i>-dən süni intellektlə stilə salınıb.</span>"
+    },
+    "arc.meta.title": {
+      "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",
+      "az": "Arc istifadəçiləri üçün Murshid — Məkanlar, Əmr Sətri və Boost-lar"
+    },
+    "arc.meta.description": {
+      "en": "Missing desktop Arc? Murshid brings Spaces, Favorites, Pinned folders, 24-hour Auto-Archive, Boosts, Easels, Peek, and ⌘T with WebBrain AI to Windows, macOS and Linux — open source.",
+      "az": "Masaüstü Arc üçün darıxırsınız? Murshid Məkanları, Sevimliləri, Bərkidilmiş Qovluqları, 24s Avto-Arxivi, Boost-ları, Molbertləri, Peek və ⌘T WebBrain-i Windows, macOS və Linux-a gətirir."
+    },
+    "arc.meta.og.title": {
+      "en": "Murshid for Arc users — keep the workflow, open source",
+      "az": "Arc istifadəçiləri üçün Murshid — iş axınınızı qoruyun"
+    },
+    "arc.meta.og.description": {
+      "en": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, and WebBrain inside ⌘T — on macOS, Windows and Linux.",
+      "az": "Məkanlar, Qovluqlar, 24s Arxiv, Peek, Boost, Molbertlər və ⌘T içində WebBrain — macOS, Windows və Linux-da."
+    },
+    "arc.hero.eyebrow": {
+      "en": "Welcome, Arc users",
+      "az": "Arc istifadəçiləri, xoş gəlmisiniz"
+    },
+    "arc.hero.title": {
+      "en": "Keep the Arc workflow,<br><em>open &amp; alive.</em>",
+      "az": "Arc iş axınını qoruyun,<br><em>açıq və canlı.</em>"
+    },
+    "arc.hero.lede": {
+      "en": "Arc showed what a browser could feel like — vertical spaces, pinned home tabs, command bar, Boosts and Easels — then moved away from desktop. Murshid brings that calm, spatial workspace to <strong>macOS, Windows and Linux</strong> under <strong>GPL-3.0</strong>, with the WebBrain agent woven straight into <code>⌘T</code>.",
+      "az": "Arc brauzerin necə hiss etdirə biləcəyini göstərdi — şaquli məkanlar, bərkidilmiş ev vərəqləri, əmr sətri, Boost və Molbertlər — sonra masaüstündən uzaqlaşdı. Murshid bu sakit mühiti <strong>GPL-3.0</strong> altında <strong>macOS, Windows və Linux</strong>-a gətirir və WebBrain-i birbaşa <code>⌘T</code> içinə yerləşdirir."
+    },
+    "arc.hero.cta": {
+      "en": "Download Murshid",
+      "az": "Murshid-i endir"
+    },
+    "arc.hero.docs": {
+      "en": "Read Docs &amp; MCP",
+      "az": "Sənədlər və MCP"
+    },
+    "arc.compare.eyebrow": {
+      "en": "No dogma",
+      "az": "Məcburiyyət yoxdur"
+    },
+    "arc.compare.title": {
+      "en": "Two layouts.<br><em>One click apart.</em>",
+      "az": "İki düzülüş.<br><em>Bir klik məsafəsində.</em>"
+    },
+    "arc.compare.lede": {
+      "en": "Not everyone sitting at your computer wants a vertical sidebar. Murshid asks your preference on first launch, and switches cleanly between Classical Chrome and Arc Sidebar without closing your tabs.",
+      "az": "Kompüterinizə əyləşən hər kəs şaquli panel istəmir. Murshid ilk açılışda seçiminizi soruşur və vərəqlərinizi bağlamadan Klassik Chrome ilə Arc Yan Paneli arasında keçid edir."
+    },
+    "arc.compare.chrome.title": {
+      "en": "Classical Chrome",
+      "az": "Klassik Chrome"
+    },
+    "arc.compare.chrome.text": {
+      "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
+      "az": "Sürükləmə, rəngli vərəq qrupları, səssiz/bərkitmə və saytlar üçün maksimum şaquli sahə ilə tanış üfüqi vərəq zolağı."
+    },
+    "arc.compare.wfPage": {
+      "en": "Full-width Chromium viewport · WebBrain docked beside it",
+      "az": "Tam enli Chromium görünüşü · Yanında WebBrain paneli"
+    },
+    "arc.compare.arc.title": {
+      "en": "Arc Sidebar",
+      "az": "Arc Yan Paneli"
+    },
+    "arc.compare.arc.text": {
+      "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
+      "az": "Məkanlar, Sevimlilər, Bərkidilmiş URL və Qovluqlar, 24s avto-arxivli Bu gün vərəqləri və <code>⌘T</code> əmr sətri olan ölçülənən sol (və ya RTL sağ) panel."
+    },
+    "arc.compare.wfArcPage": {
+      "en": "Spaces + Archive + Boosts + Easels — all local",
+      "az": "Məkanlar + Arxiv + Boost + Molbertlər — tam yerli"
+    },
+    "arc.features.eyebrow": {
+      "en": "What moves over",
+      "az": "Nələr gəlir"
+    },
+    "arc.features.title": {
+      "en": "Everything you loved about Arc,<br><em>plus a local agent.</em>",
+      "az": "Arc-da sevdiyiniz hər şey,<br><em>üstəlik yerli agent.</em>"
+    },
+    "arc.features.lede": {
+      "en": "Built straight into Electron &amp; Chromium so tabs stay fast, local, and scriptable.",
+      "az": "Vərəqlərin sürətli, yerli və proqramlaşdırılan qalması üçün birbaşa Electron və Chromium daxilində qurulub."
+    },
+    "arc.f1.num": {
+      "en": "01 · Sidebar",
+      "az": "01 · Yan panel"
+    },
+    "arc.f1.title": {
+      "en": "Spaces, Favorites &amp; Folders",
+      "az": "Məkanlar, Sevimlilər və Qovluqlar"
+    },
+    "arc.f1.text": {
+      "en": "Separate Work, Personal and Research with icon accents, shared Favorites, collapsible folders, and Pinned tabs that keep their home URL.",
+      "az": "İş, Şəxsi və Tədqiqat üçün ikon vurğuları, paylaşılan Sevimlilər, yığılan qovluqlar və əsas URL-ni saxlayan Bərkidilmiş vərəqlər."
+    },
+    "arc.f2.num": {
+      "en": "02 · Hygiene",
+      "az": "02 · Təmizlik"
+    },
+    "arc.f2.title": {
+      "en": "Today tabs &amp; 24h Auto-Archive",
+      "az": "Bu gün vərəqləri və 24s Avto-Arxiv"
+    },
+    "arc.f2.text": {
+      "en": "Unpinned tabs idle for 24 hours drift neatly into a searchable Archive drawer — while active, media, form-dirty and agent tabs stay safe.",
+      "az": "24 saat hərəkətsiz qalan bərkidilməmiş vərəqlər axtarıla bilən Arxivə köçür; aktiv, səsli, forması doldurulmuş və agent vərəqləri qorunur."
+    },
+    "arc.f3.num": {
+      "en": "03 · ⌘T + AI",
+      "az": "03 · ⌘T + AI"
+    },
+    "arc.f3.title": {
+      "en": "Command Bar that runs WebBrain",
+      "az": "WebBrain işlədən Əmr Sətri"
+    },
+    "arc.f3.text": {
+      "en": "<code>⌘T</code> opens a launcher for open tabs (<code>%</code>), actions (<code>&gt;</code>) and Site Search (<code>Tab</code>) — plus <code>@</code>, <code>?</code> and <code>/act</code> to ask or drive your page with WebBrain.",
+      "az": "<code>⌘T</code> açıq vərəqlər (<code>%</code>), əməllər (<code>&gt;</code>) və Sayt Axtarışı (<code>Tab</code>) pəncərəsini açır — üstəlik WebBrain üçün <code>@</code>, <code>?</code> və <code>/act</code> təqdim edir."
+    },
+    "arc.f4.num": {
+      "en": "04 · Quick look",
+      "az": "04 · Sürətli baxış"
+    },
+    "arc.f4.title": {
+      "en": "Peek previews on Shift+Click",
+      "az": "Shift+Klik ilə Peek önizləməsi"
+    },
+    "arc.f4.text": {
+      "en": "Glance at links inside a centered floating overlay without dirtying your tab stack. Press <code>Esc</code> to drop it or <code>Cmd/Ctrl+O</code> to promote to a real tab.",
+      "az": "Vərəq siyahısını doldurmadan keçidlərə mərkəzi pəncərədə baxın. Bağlamaq üçün <code>Esc</code>, tam vərəqə çevirmək üçün <code>Cmd/Ctrl+O</code> basın."
+    },
+    "arc.f5.num": {
+      "en": "05 · Craft",
+      "az": "05 · Fərdiləşdirmə"
+    },
+    "arc.f5.title": {
+      "en": "Boosts &amp; Element Zapper",
+      "az": "Boost-lar və Element Pozanı"
+    },
+    "arc.f5.text": {
+      "en": "Write per-host CSS (and optional JS) in <code>murshid://boost</code> or click any irritating banner with the isolated Shadow-DOM zapper to hide it forever.",
+      "az": "<code>murshid://boost</code> səhifəsində saytlar üçün CSS (və istəyə görə JS) yazın və ya təcrid olunmuş Shadow-DOM pozanı ilə narahatedici blokları gizlədin."
+    },
+    "arc.f6.num": {
+      "en": "06 · Canvas",
+      "az": "06 · Kətan"
+    },
+    "arc.f6.title": {
+      "en": "Easels for thinking",
+      "az": "Düşünmək üçün Molbertlər"
+    },
+    "arc.f6.text": {
+      "en": "Open <code>murshid://easel</code> directly from the sidebar or <code>&gt;New easel</code> to collect sticky notes, links, screenshots and freehand strokes locally.",
+      "az": "Qeydlər, keçidlər, ekran şəkilləri və sərbəst rəsmləri yerli saxlamaq üçün yan paneldən və ya <code>&gt;New easel</code> əmri ilə <code>murshid://easel</code> açın."
+    },
+    "arc.f7.num": {
+      "en": "07 · Memory",
+      "az": "07 · Yaddaş"
+    },
+    "arc.f7.title": {
+      "en": "Sleeping Tabs &amp; Session Restore",
+      "az": "Vərəq Yuxusu və Sessiya Bərpası"
+    },
+    "arc.f7.text": {
+      "en": "Background tabs freeze at 30 minutes and discard at 4 hours, while atomic snapshots restore windows, bounds, Spaces and tab groups across restarts.",
+      "az": "Arxa fon vərəqləri 30 dəqiqədə donur və 4 saatda boşaldılır; atomik nüsxələr yenidən açılışda pəncərələri, Məkanları və qrupları bərpa edir."
+    },
+    "arc.f8.num": {
+      "en": "08 · Privacy",
+      "az": "08 · Məxfilik"
+    },
+    "arc.f8.title": {
+      "en": "Adblock, Strict mode &amp; HTTPS-Only",
+      "az": "Reklam bloklayıcı, Sərt rejim və Yalnız HTTPS"
+    },
+    "arc.f8.text": {
+      "en": "EasyList, EasyPrivacy, uBlock Unbreak and custom filter lists built in — paired with main-frame HTTPS upgrades, non-modal permission bar and Incognito windows.",
+      "az": "EasyList, EasyPrivacy, uBlock Unbreak və fərdi siyahılar daxildir — Yalnız HTTPS, maneəsiz icazə paneli və Gizli pəncərələrlə."
+    },
+    "arc.f9.num": {
+      "en": "09 · Extensible",
+      "az": "09 · Genişlənən"
+    },
+    "arc.f9.title": {
+      "en": "Local MCP + Your AI Plans",
+      "az": "Yerli MCP + AI Planlarınız"
+    },
+    "arc.f9.text": {
+      "en": "Use Claude, ChatGPT, Gemini or local models via WebBrain Companion, or connect Claude Code / Cursor over an opt-in local socket with one-click Stop.",
+      "az": "WebBrain Companion ilə Claude, ChatGPT, Gemini və ya yerli modellərdən yararlanın, yaxud tək-klik Dayandır ilə Claude Code / Cursor qoşun."
+    },
+    "arc.keys.eyebrow": {
+      "en": "Muscle memory",
+      "az": "Vərdişlər"
+    },
+    "arc.keys.title": {
+      "en": "The shortcuts <em>already fit.</em>",
+      "az": "Qısayollarınız <em>artıq hazırdır.</em>"
+    },
+    "arc.keys.lede": {
+      "en": "Shortcuts yield to web apps first (like Find and Search in Notion or GitHub) and trigger Murshid only if unhandled.",
+      "az": "Qısayollar əvvəl veb tətbiqlərə (Notion və GitHub kimi) üstünlük verir, tutulmazsa Murshid-i işə salır."
+    },
+    "arc.keys.colKey": {
+      "en": "Shortcut",
+      "az": "Qısayol"
+    },
+    "arc.keys.colArc": {
+      "en": "Classic / Arc Action",
+      "az": "Klassik / Arc Əməli"
+    },
+    "arc.keys.colExtra": {
+      "en": "In Murshid",
+      "az": "Murshid-də"
+    },
+    "arc.keys.k1.action": {
+      "en": "Command Bar (Arc) / New Tab (Classic)",
+      "az": "Əmr Sətri (Arc) / Yeni Vərəq (Klassik)"
+    },
+    "arc.keys.k1.extra": {
+      "en": "Type <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> to talk straight to WebBrain.",
+      "az": "WebBrain-ə birbaşa yazmaq üçün <code>@</code>, <code>?</code>, <code>/ask</code> və ya <code>/act</code> daxil edin."
+    },
+    "arc.keys.k2.action": {
+      "en": "Toggle Arc sidebar",
+      "az": "Arc yan panelini aç/bağla"
+    },
+    "arc.keys.k2.extra": {
+      "en": "Yields <code>Mod+S</code> to pages like Google Docs/Notion when they capture Save first.",
+      "az": "Google Docs/Notion səhifələri Yadda saxla əmrini tutduqda <code>Mod+S</code> səhifəyə qalır."
+    },
+    "arc.keys.k3.action": {
+      "en": "Focus Command Bar / Omnibox",
+      "az": "Əmr / Ünvan Sətrinə fokuslan"
+    },
+    "arc.keys.k3.extra": {
+      "en": "Yields to in-page command palettes first; focuses Murshid if unhandled.",
+      "az": "Əvvəl səhifədaxili əmr palitrasına yol verir; yoxdursa Murshid fokuslanır."
+    },
+    "arc.keys.k4.action": {
+      "en": "Open link in Peek",
+      "az": "Keçidi Peek ilə aç"
+    },
+    "arc.keys.k4.extra": {
+      "en": "<kbd>Esc</kbd> closes preview; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> promotes to a full tab.",
+      "az": "<kbd>Esc</kbd> bağlayır; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> tam vərəqə çevirir."
+    },
+    "arc.keys.k5.action": {
+      "en": "Toggle WebBrain Side Panel",
+      "az": "WebBrain Yan Panelini aç/bağla"
+    },
+    "arc.keys.k5.extra": {
+      "en": "Reads pages, PDFs, or screens using your own AI plans or local models.",
+      "az": "Öz AI abunəlikləriniz və ya yerli modellərlə səhifələri, PDF-ləri və ekranı oxuyur."
+    },
+    "arc.keys.k6.action": {
+      "en": "New Incognito Window",
+      "az": "Yeni Gizli Pəncərə"
+    },
+    "arc.keys.k6.extra": {
+      "en": "Non-persistent session: zero history written, hidden from WebBrain &amp; MCP agents.",
+      "az": "Yaddaşsız sessiya: tarixçə yazılmır, WebBrain və MCP agentlərindən gizlidir."
+    },
+    "arc.honest1.title": {
+      "en": "Cross-platform &amp; GPL-3.0",
+      "az": "Çarpaz platforma və GPL-3.0"
+    },
+    "arc.honest1.text": {
+      "en": "Ships on Windows, macOS and Linux. No mandatory Arc account, no cloud waitlist, and every file stays locally in your profile.",
+      "az": "Windows, macOS və Linux-da işləyir. Məcburi Arc hesabı və ya bulud növbəsi yoxdur; hər fayl profilinizdə yerli qalır."
+    },
+    "arc.honest2.title": {
+      "en": "Transparent on DRM",
+      "az": "DRM barədə açıqlıq"
+    },
+    "arc.honest2.text": {
+      "en": "Unlike closed-source Chrome/macOS wrappers, Murshid avoids platform-only WKWebView hacks; open-source Chromium builds may not play Widevine-encrypted video streams yet.",
+      "az": "Qapalı macOS örtüklərindən fərqli olaraq Murshid tək-platformalı WKWebView hiylələri işlətmir; açıq mənbə Chromium Widevine qorumalı axınları hələ oxutmaya bilər."
+    },
+    "arc.honest3.title": {
+      "en": "Ready to try?",
+      "az": "Sınamağa hazırsınız?"
+    },
+    "arc.honest3.link": {
+      "en": "Grab an installer or clone from source →",
+      "az": "Quraşdırıcını endirin və ya mənbədən başladın →"
+    },
+    "footer.home": {
+      "en": "Home",
+      "az": "Ana səhifə"
+    },
+    "footer.short": {
+      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
+      "az": "GPL-3.0-or-later · WebBrain quraşdırılmış açıq mənbəli Chromium brauzeri."
+    },
+    "docs.meta.title": {
+      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
+      "az": "Murshid Sənədləri — Düzülüşlər, ⌘T WebBrain, Reklam Bloklaması və Yerli MCP"
+    },
+    "docs.meta.description": {
+      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
+      "az": "Murshid bələdçisi: Klassik Chrome və Arc Yan Paneli, ⌘T-də WebBrain, Vərəq Yuxusu, Yalnız HTTPS, Reklam Bloklaması və Yerel MCP (--mcp)."
+    },
+    "docs.meta.og.title": {
+      "en": "Murshid Docs &amp; Agent Guide",
+      "az": "Murshid Sənədləri və Agent Bələdçisi"
+    },
+    "docs.meta.og.description": {
+      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
+      "az": "Klassik Chrome və ya Arc Yan Paneli, ⌘T içində WebBrain, Sərt Reklam Bloklaması, Yalnız HTTPS və yerli MCP idarəsi."
+    },
+    "docs.hero.eyebrow": {
+      "en": "Reference &amp; Agents",
+      "az": "İstinad və Agentlər"
+    },
+    "docs.hero.title": {
+      "en": "Inside <em>Murshid.</em>",
+      "az": "Murshid-in <em>daxili.</em>"
+    },
+    "docs.hero.lede": {
+      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
+      "az": "Murshid-in tanış Chromium gəzintisini, seçimli Arc iş məkanlarını, <code>⌘T</code> WebBrain inteqrasiyasını, quraşdırılmış müdafiəni və xarici agentlər üçün yerli MCP nəzarətini necə birləşdirdiyi."
+    },
+    "docs.hero.ctaMcp": {
+      "en": "Local MCP setup",
+      "az": "Yerli MCP quraşdırması"
+    },
+    "docs.hero.ctaArc": {
+      "en": "Switching from Arc?",
+      "az": "Arc-dan keçirsiniz?"
+    },
+    "docs.toc.title": {
+      "en": "Contents",
+      "az": "Mündəricat"
+    },
+    "docs.toc.layouts": {
+      "en": "Chrome &amp; Arc layouts",
+      "az": "Chrome və Arc düzülüşləri"
+    },
+    "docs.toc.command": {
+      "en": "Command bar &amp; WebBrain",
+      "az": "Əmr sətri və WebBrain"
+    },
+    "docs.toc.tabs": {
+      "en": "Tabs, Sleep, Peek &amp; Boosts",
+      "az": "Vərəqlər, Yuxu, Peek və Boost"
+    },
+    "docs.toc.privacy": {
+      "en": "Adblock, HTTPS-Only &amp; Privacy",
+      "az": "Reklam Bloklama, HTTPS və Məxfilik"
+    },
+    "docs.toc.mcp": {
+      "en": "External Agents (Local MCP)",
+      "az": "Xarici Agentlər (Yerli MCP)"
+    },
+    "docs.toc.shortcuts": {
+      "en": "Keyboard shortcuts",
+      "az": "Klaviatura qısayolları"
+    },
+    "docs.layouts.num": {
+      "en": "01 · Arrangement",
+      "az": "01 · Düzülüş"
+    },
+    "docs.layouts.title": {
+      "en": "Classic Chrome or Arc Sidebar",
+      "az": "Klassik Chrome və ya Arc Yan Paneli"
+    },
+    "docs.layouts.p1": {
+      "en": "On first launch Murshid asks which arrangement fits you best, and lets you switch anytime with one click inside <code>murshid://settings</code>, the View menu, or <code>&gt;</code> command bar without closing open tabs.",
+      "az": "İlk açılışda Murshid sizə uyğun düzülüşü soruşur və vərəqləri bağlamadan <code>murshid://settings</code>, Görünüş menyusu və ya <code>&gt;</code> əmr sətrindən bir kliklə dəyişməyə imkan verir."
+    },
+    "docs.layouts.li1": {
+      "en": "<strong>Classical Chrome:</strong> horizontal tab strip, colored tab groups, and docked WebBrain side panel.",
+      "az": "<strong>Klassik Chrome:</strong> üfüqi vərəq zolağı, rəngli vərəq qrupları və bərkidilmiş WebBrain yan paneli."
+    },
+    "docs.layouts.li2": {
+      "en": "<strong>Arc Sidebar:</strong> resizable vertical rail with Spaces, Favorites, Pinned URLs &amp; collapsible Folders, Today tabs, and <strong>24-hour Auto-Archive</strong> (skipping active, audible, recording, form-dirty, or agent tabs).",
+      "az": "<strong>Arc Yan Paneli:</strong> Məkanlar, Sevimlilər, Bərkidilmiş URL-lər və qovluqlar, Bu gün vərəqləri və <strong>24 saatlıq Avto-Arxiv</strong> olan ölçülənən şaquli zolaq."
+    },
+    "docs.command.num": {
+      "en": "02 · ⌘T + Omnibox",
+      "az": "02 · ⌘T + Ünvan sətri"
+    },
+    "docs.command.title": {
+      "en": "Search, commands &amp; WebBrain in one bar",
+      "az": "Bir sətirdə axtarış, əmrlər və WebBrain"
+    },
+    "docs.command.p1": {
+      "en": "Press <code>Cmd/Ctrl+L</code> or <code>Cmd/Ctrl+K</code> anywhere — and in Arc Sidebar mode, <code>Cmd/Ctrl+T</code> opens the command bar directly.",
+      "az": "İstənilən yerdə <code>Cmd/Ctrl+L</code> və ya <code>Cmd/Ctrl+K</code> basın — Arc rejimində <code>Cmd/Ctrl+T</code> birbaşa əmr sətrini açır."
+    },
+    "docs.command.li1": {
+      "en": "<strong>WebBrain Ask &amp; Act:</strong> start with <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> (or pick <strong>Ask WebBrain</strong> on multi-word queries) to hand prompts directly to the WebBrain panel beside your page.",
+      "az": "<strong>WebBrain Ask və Act:</strong> sorğuları WebBrain panelinə yönəltmək üçün <code>@</code>, <code>?</code>, <code>/ask</code> və ya <code>/act</code> ilə başlayın (yaxud çoxsözlü sorğularda <strong>WebBrain-dən soruş</strong> seçin)."
+    },
+    "docs.command.li2": {
+      "en": "<strong>Site Search on Tab:</strong> type <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, or <code>ddg</code> and press <kbd>Tab</kbd>.",
+      "az": "<strong>Tab ilə Sayt Axtarışı:</strong> <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> və ya <code>ddg</code> yazıb <kbd>Tab</kbd> basın."
+    },
+    "docs.command.li3": {
+      "en": "<strong>Quick modes:</strong> prefix <code>&gt;</code> for browser actions (Switch layout, Boost site, New Easel, Sleep tab) or <code>%</code> to filter open tabs. Frequent picks rise over time with local-only ranking.",
+      "az": "<strong>Sürətli rejimlər:</strong> brauzer əməlləri üçün <code>&gt;</code>, açıq vərəqləri süzmək üçün <code>%</code> yazın. Tez-tez seçilənlər yerli sıralama ilə yuxarı qalxır."
+    },
+    "docs.tabs.num": {
+      "en": "03 · Tabs &amp; Canvas",
+      "az": "03 · Vərəqlər və Kətan"
+    },
+    "docs.tabs.title": {
+      "en": "Sleeping Tabs, Peek, Boosts &amp; Easels",
+      "az": "Yatan Vərəqlər, Peek, Boost və Molbertlər"
+    },
+    "docs.tabs.li1": {
+      "en": "<strong>Tab Sleeping &amp; Discarding:</strong> idle background tabs freeze at 30 minutes and discard their renderer at 4 hours, waking automatically on click (pinned, favorite, media, dirty-form, and agent-controlled tabs stay awake).",
+      "az": "<strong>Vərəq Yuxusu:</strong> boş arxa fon vərəqləri 30 dəqiqədə donur və 4 saatda boşaldılır, kliklədikdə yenidən açılır."
+    },
+    "docs.tabs.li2": {
+      "en": "<strong>Session Restore:</strong> debounced atomic snapshots restore windows, bounds, tab groups, and Spaces after restarts (excluding Incognito and app windows).",
+      "az": "<strong>Sessiya Bərpası:</strong> atomik nüsxələr yenidən başlatmada pencerələri, qrupları və Məkanları qaytarır (Gizli pəncərələr istisna)."
+    },
+    "docs.tabs.li3": {
+      "en": "<strong>Peek (<code>Shift+Click</code>):</strong> opens links in a floating preview sheet; press <kbd>Esc</kbd> to dismiss or <kbd>Cmd/Ctrl+O</kbd> to promote to a full tab.",
+      "az": "<strong>Peek (<code>Shift+Klik</code>):</strong> keçidləri üzən önizləmədə açır; <kbd>Esc</kbd> bağlayır, <kbd>Cmd/Ctrl+O</kbd> tam vərəqə çevirir."
+    },
+    "docs.tabs.li4": {
+      "en": "<strong>Boosts &amp; Easels:</strong> restyle hosts with CSS/JS + closed Shadow-DOM Element Zapper in <code>murshid://boost</code>, and keep local sticky notes, links, captured images, and sketches in <code>murshid://easel</code>.",
+      "az": "<strong>Boost və Molbertlər:</strong> <code>murshid://boost</code> daxilində CSS/JS və Element Pozanı, <code>murshid://easel</code> daxilində yerli qeyd və eskiz lövhələri."
+    },
+    "docs.privacy.num": {
+      "en": "04 · Protection",
+      "az": "04 · Müdafiə"
+    },
+    "docs.privacy.title": {
+      "en": "Adblock modes, HTTPS-Only &amp; Incognito",
+      "az": "Reklam Bloklaması, Yalnız HTTPS və Gizli rejim"
+    },
+    "docs.privacy.li1": {
+      "en": "<strong>Ad Blocking:</strong> bundled EasyList, EasyPrivacy &amp; uBlock Unbreak with a per-site toolbar shield, <strong>Strict</strong> telemetry blocking mode, custom filter lines, and external filter-list URLs.",
+      "az": "<strong>Reklam Bloklaması:</strong> quraşdırılmış EasyList, EasyPrivacy və uBlock Unbreak + <strong>Sərt</strong> telemetriya rejimi, fərdi qaydalar və siyahı URL-ləri."
+    },
+    "docs.privacy.li2": {
+      "en": "<strong>HTTPS-Only Mode:</strong> automatically upgrades top-level HTTP requests (skipping <code>localhost</code> / private subnets), catches downgrade redirect loops, and warns with a one-click <em>Continue to HTTP site</em> option.",
+      "az": "<strong>Yalnız HTTPS Rejimi:</strong> əsas HTTP sorğularını HTTPS-ə yüksəldir (<code>localhost</code> istisna), endirmə döngələrini tutur və <em>HTTP saytına davam et</em> seçimi göstərir."
+    },
+    "docs.privacy.li3": {
+      "en": "<strong>Non-modal Permissions &amp; Incognito:</strong> prompts appear in a slim top bar and persist per origin; Incognito windows (<kbd>Cmd/Ctrl+Shift+N</kbd>) use an isolated non-persistent session with zero history written.",
+      "az": "<strong>Maneəsiz İcazələr və Gizli Pəncərə:</strong> sorğular üst çubuqda görünür və mənşə üzrə saxlanılır; Gizli pəncərə (<kbd>Cmd/Ctrl+Shift+N</kbd>) tarixçə yazmır."
+    },
+    "docs.mcp.num": {
+      "en": "05 · Agents",
+      "az": "05 · Agentlər"
+    },
+    "docs.mcp.title": {
+      "en": "Local MCP for External Agents",
+      "az": "Xarici Agentlər üçün Yerli MCP"
+    },
+    "docs.mcp.p1": {
+      "en": "Murshid can act as a local MCP server (off by default) so tools like Claude Code, Claude Desktop, Cursor, or Codex can read pages, capture screenshots, and dispatch trusted input events alongside you — without opening any TCP port.",
+      "az": "Murshid heç bir TCP portu açmadan Claude Code, Claude Desktop, Cursor və ya Codex kimi alətlərin səhifələri oxuması və idarə etməsi üçün yerli MCP serveri kimi (söndürülmüş gəlir) işləyə bilər."
+    },
+    "docs.mcp.setupTitle": {
+      "en": "Connect via stdio bridge",
+      "az": "stdio körpüsü ilə qoşulun"
+    },
+    "docs.mcp.setupText": {
+      "en": "Turn on <strong>External Agents (MCP)</strong> in <code>murshid://settings</code> and copy the generated snippet into your MCP client config:",
+      "az": "<code>murshid://settings</code> daxilində <strong>Xarici Agentlər (MCP)</strong> seçimini yandırın və nümunəni MCP müştərinizə əlavə edin:"
+    },
+    "docs.mcp.transportText": {
+      "en": "<code>--mcp</code> bridges JSON-RPC 2.0 over stdin/stdout to your running Murshid instance via a private Unix domain socket (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) on macOS/Linux or a local named pipe on Windows.",
+      "az": "<code>--mcp</code> stdin/stdout üzərindən JSON-RPC 2.0 trafiki macOS/Linux-da özəl Unix soketi (<code>&lt;profile&gt;/mcp.sock</code>, <code>0600</code>) və Windows-da yerli kanal vasitəsilə ötürür."
+    },
+    "docs.mcp.guardTitle": {
+      "en": "Built-in safety guardrails",
+      "az": "Daxili təhlükəsizlik qoruyucuları"
+    },
+    "docs.mcp.g1": {
+      "en": "<strong>Per-client approval:</strong> new agent clients require an inline confirmation prompt before running any tool, revocable in Settings.",
+      "az": "<strong>Müştəri təsdiqi:</strong> yeni agent müştəriləri alət işlətməzdən əvvəl sətirdaxili təsdiq tələb edir."
+    },
+    "docs.mcp.g2": {
+      "en": "<strong>Private &amp; internal isolation:</strong> Incognito windows, non-persistent sessions, and internal URLs (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) are completely blocked.",
+      "az": "<strong>Məxfi və daxili təcrid:</strong> Gizli pəncərələr və daxili URL-lər (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) tam bloklanır."
+    },
+    "docs.mcp.g3": {
+      "en": "<strong>Credential redaction &amp; gating:</strong> password inputs are masked in DOM snapshots and blurred in screenshots, auth/cookie headers are stripped from network logs, and <code>page_eval</code> / <code>history_search</code> require explicit opt-in toggles.",
+      "az": "<strong>Şifrə gizlətmə:</strong> parol sahələri DOM nüsxələrində gizlədilir və ekran görüntülərində bulanıqlaşdırılır; <code>page_eval</code> və <code>history_search</code> açıq icazə tələb edir."
+    },
+    "docs.mcp.g4": {
+      "en": "<strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.",
+      "az": "<strong>Görünən Dayandır düyməsi:</strong> dəyişdirici əməllər <em>“&lt;Agent&gt; is using Murshid”</em> yazısı və <strong>Dayandır</strong> düyməli üzən bildiriş göstərir."
+    },
+    "docs.mcp.toolsTitle": {
+      "en": "Exposed MCP tools (19)",
+      "az": "Mövcud MCP alətləri (19)"
+    },
+    "docs.keys.num": {
+      "en": "06 · Reference",
+      "az": "06 · İstinad"
+    },
+    "docs.keys.title": {
+      "en": "Keyboard shortcuts",
+      "az": "Klaviatura qısayolları"
+    },
+    "docs.keys.p1": {
+      "en": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), and Save/Sidebar (<kbd>Mod+S</kbd>) yield to web applications first and execute in Murshid when unhandled.",
+      "az": "Tap (<kbd>Mod+F</kbd>), Əmr Palitrası (<kbd>Mod+K</kbd>) və Yadda Saxla/Yan Panel (<kbd>Mod+S</kbd>) əvvəl veb səhifəyə yol verir."
+    },
+    "docs.keys.colKey": {
+      "en": "Keys",
+      "az": "Düymələr"
+    },
+    "docs.keys.colAction": {
+      "en": "Action",
+      "az": "Əməl"
+    },
+    "docs.keys.r1": {
+      "en": "Command Bar (Arc) or New Tab (Classic Chrome)",
+      "az": "Əmr Sətri (Arc) və ya Yeni Vərəq (Klassik Chrome)"
+    },
+    "docs.keys.r2": {
+      "en": "Focus address / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)",
+      "az": "Ünvan / əmr sətrinə fokuslan (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)"
+    },
+    "docs.keys.r3": {
+      "en": "Toggle Arc sidebar (when Arc arrangement is active)",
+      "az": "Arc yan panelini aç/bağla"
+    },
+    "docs.keys.r4": {
+      "en": "Open link in Peek preview (<kbd>Esc</kbd> closes, <kbd>Cmd/Ctrl+O</kbd> promotes)",
+      "az": "Keçidi Peek önizləməsində aç (<kbd>Esc</kbd> bağlayır, <kbd>Cmd/Ctrl+O</kbd> çevirir)"
+    },
+    "docs.keys.r5": {
+      "en": "Toggle WebBrain side panel",
+      "az": "WebBrain yan panelini aç/bağla"
+    },
+    "docs.keys.r6": {
+      "en": "Open Incognito window",
+      "az": "Gizli pəncərə aç"
+    },
+    "docs.keys.r7": {
+      "en": "Reopen last closed tab",
+      "az": "Son bağlanmış vərəqi bərpa et"
     }
   }
 }

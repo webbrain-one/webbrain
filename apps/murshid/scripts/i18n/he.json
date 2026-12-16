@@ -35,6 +35,14 @@
       "en": "Dev Preview",
       "he": "תצוגה מקדימה"
     },
+    "nav.arc": {
+      "en": "For Arc users",
+      "he": "למשתמשי Arc"
+    },
+    "nav.docs": {
+      "en": "Docs",
+      "he": "תיעוד"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "he": "Murshid ב־GitHub"
@@ -87,29 +95,13 @@
       "en": "Meet WebBrain",
       "he": "הכר את WebBrain"
     },
-    "hero.terminal.system": {
-      "en": "Your system",
-      "he": "המערכת שלך"
+    "hero.arcLink": {
+      "en": "Switching from Arc?",
+      "he": "עוברים מ-<span lang=\"en\">Arc</span>?"
     },
-    "hero.terminal.label": {
-      "en": "Run from source",
-      "he": "הרץ מהמקור"
-    },
-    "hero.terminal.fast": {
-      "en": "Exclude binaries",
-      "he": "החרג קבצים בינריים"
-    },
-    "hero.terminal.copy": {
-      "en": "Copy commands",
-      "he": "העתק פקודות"
-    },
-    "hero.terminal.copied": {
-      "en": "Copied",
-      "he": "הועתק"
-    },
-    "hero.terminal.note": {
-      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
-      "he": "ההעלאה העדכנית בלבד, ורק <code>apps/murshid/</code> והרחבת WebBrain שהיא טוענת: בלי היסטוריית גיטה, בלי קבצי zip של גרסאות, בלי סרטונים ובלי קובצי עזר לבדיקות."
+    "hero.mcpLink": {
+      "en": "Local MCP for agents",
+      "he": "<span lang=\"en\">MCP</span> מקומי לסוכנים"
     },
     "hero.alt": {
       "en": "An Ottoman scholar in a white turban, his head on his hand, reading the Quran: a halftone after Osman Hamdi Bey's painting of 1902.",
@@ -148,24 +140,24 @@
       "he": "#1 גלישה"
     },
     "card1.title": {
-      "en": "Chromium, with tabs",
-      "he": "Chromium, עם לשוניות"
+      "en": "Chromium, your way",
+      "he": "<span lang=\"en\">Chromium</span>, בדרך שלך"
     },
     "card1.text": {
-      "en": "Tabs you can drag and reopen, an address bar that searches, downloads, find in page, zoom, devtools, the shortcuts your hands already know.",
-      "he": "לשוניות שאפשר לגרור ולפתוח מחדש, שורת כתובות שיודעת גם לחפש, הורדות, חיפוש בדף, תקריב, כלי מפתחים וקיצורי המקשים שידיך כבר מכירות."
+      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
+      "he": "לשוניות אופקיות עם גרירה, קבוצות לשוניות, תצוגת Peek ושחזור הפעלה — או מעבר בקליק אחד לסרגל צד בסגנון Arc."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "he": "#2 שאל ופעל"
     },
     "card2.title": {
-      "en": "WebBrain in the side panel",
-      "he": "WebBrain בפאנל הצדדי"
+      "en": "WebBrain in side panel &amp; ⌘T",
+      "he": "WebBrain בפאנל הצד וב-⌘T"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or selection. Or tell it what you want done, and it fills the forms, clicks through the steps and compares the tabs for you.",
-      "he": "שאל על כל דף, PDF או קטע מסומן. או אמור לו מה אתה רוצה שייעשה, והוא ימלא טפסים, ילחץ צעד אחר צעד וישווה בין הלשוניות במקומך."
+      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
+      "he": "שאלו על כל דף, PDF או מסך, או הקלידו <code>@</code> ו-<code>/act</code> ישירות ב-⌘T. פועל בלשוניות שלכם לצד כפתור עצירה מיידי."
     },
     "card3.num": {
       "en": "#3 Tray",
@@ -180,16 +172,16 @@
       "he": "WebBrain Companion יושב במגש המערכת ומגיש ל־WebBrain, הכתובת 127.0.0.1, את מנויי Claude, ChatGPT, Gemini, Grok, Kimi, Muse ו־Devin שלך. בלי מפתחות API."
     },
     "card4.num": {
-      "en": "#4 New tab",
-      "he": "#4 לשונית חדשה"
+      "en": "#4 Command bar",
+      "he": "#4 שורת הפקודה"
     },
     "card4.title": {
-      "en": "A new tab that listens",
-      "he": "לשונית חדשה שמקשיבה"
+      "en": "A bar that searches &amp; runs",
+      "he": "שורה שמחפשת ומבצעת"
     },
     "card4.text": {
-      "en": "Every new tab opens on WebBrain's page: type a question, a task or a search, and it goes straight to the panel. Preinstalled and on.",
-      "he": "כל לשונית חדשה נפתחת בדף של WebBrain: הקלד שאלה, משימה או חיפוש, והוא עובר היישר לפאנל. מותקן מראש ופועל."
+      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
+      "he": "לחצו <bdi dir=\"ltr\">⌘T</bdi> או <bdi dir=\"ltr\">⌘L</bdi> עבור פרומפטים של WebBrain (<code>@</code>, <code>?</code>), פעולות (<code>&gt;</code>), לשוניות פתוחות (<code>%</code>), חיפוש באתר ב-Tab והארכיון."
     },
     "card5.num": {
       "en": "#5 Local",
@@ -214,6 +206,50 @@
     "card6.text": {
       "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
       "he": "ברישיון <bdi>GPL-3.0</bdi>, ונבנה לעיני כל יחד עם WebBrain. בלי טלמטריה בדפדפן. קרא כל שורה שנוגעת בדפים שלך."
+    },
+    "card7.num": {
+      "en": "#7 Arc mode",
+      "he": "#7 מצב Arc"
+    },
+    "card7.title": {
+      "en": "Spaces, Boosts &amp; Easels",
+      "he": "מרחבים, Boosts ו-Easels"
+    },
+    "card7.text": {
+      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
+      "he": "סרגל צד אופציונלי עם מרחבים צבעוניים, מועדפים, סימניות נעוצות, ארכיון אוטומטי תוך 24 שעות, התאמות CSS/JS ומחק רכיבים ולוחות ציור."
+    },
+    "card7.link": {
+      "en": "Welcome, Arc users →",
+      "he": "ברוכים הבאים, משתמשי Arc ←"
+    },
+    "card8.num": {
+      "en": "#8 Protection",
+      "he": "#8 הגנה"
+    },
+    "card8.title": {
+      "en": "Shielded, calm &amp; light on RAM",
+      "he": "מוגן, רגוע וקל על הזיכרון"
+    },
+    "card8.text": {
+      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
+      "he": "חסימת EasyList, EasyPrivacy ומצב מחמיר מובנה, שדרוג HTTPS-Only, סרגל הרשאות לא חוסם, חלונות גלישה בסתר והרדמת לשוניות."
+    },
+    "card9.num": {
+      "en": "#9 Local MCP",
+      "he": "#9 MCP מקומי"
+    },
+    "card9.title": {
+      "en": "Safe control for external agents",
+      "he": "שליטה בטוחה לסוכנים חיצוניים"
+    },
+    "card9.text": {
+      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
+      "he": "שרת Unix socket / named pipe מקומי (<code>--mcp</code>) ל-<bdi>Claude Code</bdi> ו-<bdi>Cursor</bdi>, עם אישור לכל לקוח, הסתרת סיסמאות וחסימת לשוניות פרטיות."
+    },
+    "card9.link": {
+      "en": "Read MCP guide →",
+      "he": "קראו את מדריך ה-MCP ←"
     },
     "way.eyebrow": {
       "en": "The way",
@@ -343,13 +379,37 @@
       "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>",
       "he": "AppImage: הפוך אותו לקובץ הרצה והרץ אותו. ב־Debian או Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>"
     },
+    "get.checksums": {
+      "en": "SHA-256 checksums",
+      "he": "סיכומי בדיקה <bdi>SHA-256</bdi>"
+    },
     "get.source": {
       "en": "Source on GitHub",
       "he": "הקוד המקורי ב־GitHub"
     },
-    "get.checksums": {
-      "en": "SHA-256 checksums",
-      "he": "סיכומי בדיקה <bdi>SHA-256</bdi>"
+    "hero.terminal.system": {
+      "en": "Your system",
+      "he": "המערכת שלך"
+    },
+    "hero.terminal.label": {
+      "en": "Run from source",
+      "he": "הרץ מהמקור"
+    },
+    "hero.terminal.fast": {
+      "en": "Exclude binaries",
+      "he": "החרג קבצים בינריים"
+    },
+    "hero.terminal.copy": {
+      "en": "Copy commands",
+      "he": "העתק פקודות"
+    },
+    "hero.terminal.copied": {
+      "en": "Copied",
+      "he": "הועתק"
+    },
+    "hero.terminal.note": {
+      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
+      "he": "ההעלאה העדכנית בלבד, ורק <code>apps/murshid/</code> והרחבת WebBrain שהיא טוענת: בלי היסטוריית גיטה, בלי קבצי zip של גרסאות, בלי סרטונים ובלי קובצי עזר לבדיקות."
     },
     "privacy.eyebrow": {
       "en": "Privacy, thoughtfully",
@@ -360,12 +420,20 @@
       "he": "פרטיות<br><em>בדברים שחשובים.</em>"
     },
     "privacy.text": {
-      "en": "Murshid doesn’t save a browsing-history list. Cookies, sign-ins and site storage persist by default, so your sessions are ready when you return.",
-      "he": "Murshid לא שומר רשימת היסטוריית גלישה. עוגיות, כניסות ונתוני אתרים נשמרים כברירת מחדל, כך שישיבת הגלישה שלך מוכנה כשאתה חוזר."
+      "en": "Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.",
+      "he": "ההיסטוריה, המרחבים, ה-Boosts וההרשאות נשמרים אך ורק בתיקיית הפרופיל המקומית שלכם — ולעולם אינם נשלחים לשרתי Murshid. חלונות בסתר אינם משאירים עקבות, וחוסם הפרסומות ו-HTTPS-Only מגנים בכל ביקור."
     },
     "footer.nav": {
       "en": "Footer",
       "he": "כותרת תחתונה"
+    },
+    "footer.arc": {
+      "en": "For Arc users",
+      "he": "למשתמשי Arc"
+    },
+    "footer.docs": {
+      "en": "Docs &amp; MCP",
+      "he": "תיעוד ו-MCP"
     },
     "footer.privacy": {
       "en": "Privacy",
@@ -374,6 +442,550 @@
     "footer.credits": {
       "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
       "he": "<bdi>GPL-3.0-or-later</bdi> · הגופנים ברישיון SIL Open Font License · <span>התמונות לקוחות מיצירות בנחלת הכלל: ציוריו של Osman Hamdi Bey — <i>תאולוג מוסלמי</i> (1902), <i>מאלף הצבים</i> (1906) ו־<i>הסופר הציבורי</i> (1910); דרוויש מולווי מסדרת ואנמור (1700–1737); ותצלומים של דרווישים מולווים בקונסטנטינופול, בערך בין 1870 ל־1910, אחד מהם של Sébah &amp; Joaillier. הדרוויש והתצלומים שמורים במוזיאון רייקס. איור הפרטיות: עובד בסגנון AI לפי <i>Dame Turque</i>, דרך Open Culture.</span>"
+    },
+    "arc.meta.title": {
+      "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",
+      "he": "Murshid למשתמשי Arc — מרחבים, שורת פקודה ו-Boosts בקוד פתוח"
+    },
+    "arc.meta.description": {
+      "en": "Missing desktop Arc? Murshid brings Spaces, Favorites, Pinned folders, 24-hour Auto-Archive, Boosts, Easels, Peek, and ⌘T with WebBrain AI to Windows, macOS and Linux — open source.",
+      "he": "מתגעגעים ל-Arc במחשב? Murshid מביא מרחבים, תיקיות נעוצות, ארכיון 24 שעות, Boosts, Easels, Peek ו-WebBrain בתוך ⌘T ל-Windows, macOS ו-Linux."
+    },
+    "arc.meta.og.title": {
+      "en": "Murshid for Arc users — keep the workflow, open source",
+      "he": "Murshid למשתמשי Arc — שמרו על זרימת העבודה"
+    },
+    "arc.meta.og.description": {
+      "en": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, and WebBrain inside ⌘T — on macOS, Windows and Linux.",
+      "he": "מרחבים, תיקיות, ארכיון 24 שעות, Peek, Boosts, Easels ו-WebBrain בתוך ⌘T ב-macOS, Windows ו-Linux."
+    },
+    "arc.hero.eyebrow": {
+      "en": "Welcome, Arc users",
+      "he": "ברוכים הבאים, משתמשי Arc"
+    },
+    "arc.hero.title": {
+      "en": "Keep the Arc workflow,<br><em>open &amp; alive.</em>",
+      "he": "שמרו על סביבת <span lang=\"en\">Arc</span>,<br><em>פתוחה וחיה.</em>"
+    },
+    "arc.hero.lede": {
+      "en": "Arc showed what a browser could feel like — vertical spaces, pinned home tabs, command bar, Boosts and Easels — then moved away from desktop. Murshid brings that calm, spatial workspace to <strong>macOS, Windows and Linux</strong> under <strong>GPL-3.0</strong>, with the WebBrain agent woven straight into <code>⌘T</code>.",
+      "he": "Arc הראה איך דפדפן יכול להרגיש — מרחבים אנכיים, לשוניות נעוצות, שורת פקודה, Boosts ו-Easels — ואז עצר את פיתוח הדסקטופ. Murshid מביא את המרחב הזה ל-<strong>macOS, Windows ו-Linux</strong> תחת <strong>GPL-3.0</strong>, עם WebBrain שלוב ישירות ב-<code>⌘T</code>."
+    },
+    "arc.hero.cta": {
+      "en": "Download Murshid",
+      "he": "הורידו את Murshid"
+    },
+    "arc.hero.docs": {
+      "en": "Read Docs &amp; MCP",
+      "he": "תיעוד ו-MCP"
+    },
+    "arc.compare.eyebrow": {
+      "en": "No dogma",
+      "he": "ללא כפייה"
+    },
+    "arc.compare.title": {
+      "en": "Two layouts.<br><em>One click apart.</em>",
+      "he": "שני סידורים.<br><em>במרחק לחיצה.</em>"
+    },
+    "arc.compare.lede": {
+      "en": "Not everyone sitting at your computer wants a vertical sidebar. Murshid asks your preference on first launch, and switches cleanly between Classical Chrome and Arc Sidebar without closing your tabs.",
+      "he": "לא כל מי שיושב מול המחשב רוצה סרגל צד אנכי. Murshid שואל אתכם בהפעלה הראשונה ומחליף בקלות בין Chrome קלאסי ל-Arc בלי לסגור לשוניות."
+    },
+    "arc.compare.chrome.title": {
+      "en": "Classical Chrome",
+      "he": "Chrome קלאסי"
+    },
+    "arc.compare.chrome.text": {
+      "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
+      "he": "שורת לשוניות אופקית מוכרת עם גרירה, קבוצות צבעוניות, השתקה/נעיצה וגובה מקסימלי לאתרים."
+    },
+    "arc.compare.wfPage": {
+      "en": "Full-width Chromium viewport · WebBrain docked beside it",
+      "he": "חלון Chromium מלא · פאנל WebBrain בצד"
+    },
+    "arc.compare.arc.title": {
+      "en": "Arc Sidebar",
+      "he": "סרגל צד Arc"
+    },
+    "arc.compare.arc.text": {
+      "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
+      "he": "סרגל צד גמיש עם מרחבים, מועדפים, תיקיות נעוצות, לשוניות היום עם ארכיון 24 שעות ושורת פקודה ב-<code>⌘T</code>."
+    },
+    "arc.compare.wfArcPage": {
+      "en": "Spaces + Archive + Boosts + Easels — all local",
+      "he": "מרחבים + ארכיון + Boosts + Easels — מקומי לחלוטין"
+    },
+    "arc.features.eyebrow": {
+      "en": "What moves over",
+      "he": "מה עובר אתכם"
+    },
+    "arc.features.title": {
+      "en": "Everything you loved about Arc,<br><em>plus a local agent.</em>",
+      "he": "כל מה שאהבתם ב-Arc,<br><em>ועוד סוכן מקומי.</em>"
+    },
+    "arc.features.lede": {
+      "en": "Built straight into Electron &amp; Chromium so tabs stay fast, local, and scriptable.",
+      "he": "בנוי ישירות בתוך Electron ו-Chromium כדי שהלשוניות יישארו מהירות, מקומיות וניתנות לשליטה."
+    },
+    "arc.f1.num": {
+      "en": "01 · Sidebar",
+      "he": "01 · סרגל צד"
+    },
+    "arc.f1.title": {
+      "en": "Spaces, Favorites &amp; Folders",
+      "he": "מרחבים, מועדפים ותיקיות"
+    },
+    "arc.f1.text": {
+      "en": "Separate Work, Personal and Research with icon accents, shared Favorites, collapsible folders, and Pinned tabs that keep their home URL.",
+      "he": "הפרידו בין עבודה, אישי ומחקר עם אייקונים וצבעים, מועדפים משותפים, תיקיות מתקפלות ולשוניות נעוצות שזוכרות את כתובת הבית."
+    },
+    "arc.f2.num": {
+      "en": "02 · Hygiene",
+      "he": "02 · סדר"
+    },
+    "arc.f2.title": {
+      "en": "Today tabs &amp; 24h Auto-Archive",
+      "he": "לשוניות היום וארכיון 24 שעות"
+    },
+    "arc.f2.text": {
+      "en": "Unpinned tabs idle for 24 hours drift neatly into a searchable Archive drawer — while active, media, form-dirty and agent tabs stay safe.",
+      "he": "לשוניות לא נעוצות ללא פעילות במשך 24 שעות עוברות לארכיון ניתן לחיפוש — בעוד לשוניות פעילות, מדיה, טפסים וסוכנים מוגנים."
+    },
+    "arc.f3.num": {
+      "en": "03 · ⌘T + AI",
+      "he": "03 · ⌘T + בינה"
+    },
+    "arc.f3.title": {
+      "en": "Command Bar that runs WebBrain",
+      "he": "שורת פקודה שמריצה את WebBrain"
+    },
+    "arc.f3.text": {
+      "en": "<code>⌘T</code> opens a launcher for open tabs (<code>%</code>), actions (<code>&gt;</code>) and Site Search (<code>Tab</code>) — plus <code>@</code>, <code>?</code> and <code>/act</code> to ask or drive your page with WebBrain.",
+      "he": "<code>⌘T</code> פותח משגר ללשוניות פתוחות (<code>%</code>), פעולות (<code>&gt;</code>) וחיפוש אתר (<code>Tab</code>) — יחד עם <code>@</code>, <code>?</code> ו-<code>/act</code> להפעלת WebBrain."
+    },
+    "arc.f4.num": {
+      "en": "04 · Quick look",
+      "he": "04 · הצצה"
+    },
+    "arc.f4.title": {
+      "en": "Peek previews on Shift+Click",
+      "he": "תצוגת Peek ב-Shift+קליק"
+    },
+    "arc.f4.text": {
+      "en": "Glance at links inside a centered floating overlay without dirtying your tab stack. Press <code>Esc</code> to drop it or <code>Cmd/Ctrl+O</code> to promote to a real tab.",
+      "he": "הציצו בקישורים בחלון צף מבלי לבלגן את הלשוניות. לחצו <code>Esc</code> לסגירה או <code>Cmd/Ctrl+O</code> להפיכה ללשונית מלאה."
+    },
+    "arc.f5.num": {
+      "en": "05 · Craft",
+      "he": "05 · עיצוב"
+    },
+    "arc.f5.title": {
+      "en": "Boosts &amp; Element Zapper",
+      "he": "Boosts ומחק רכיבים"
+    },
+    "arc.f5.text": {
+      "en": "Write per-host CSS (and optional JS) in <code>murshid://boost</code> or click any irritating banner with the isolated Shadow-DOM zapper to hide it forever.",
+      "he": "כתבו CSS (או JS) לכל אתר ב-<code>murshid://boost</code> או הסירו באנרים מטרידים לצמיתות בעזרת מחק Shadow-DOM מבודד."
+    },
+    "arc.f6.num": {
+      "en": "06 · Canvas",
+      "he": "06 · קנבס"
+    },
+    "arc.f6.title": {
+      "en": "Easels for thinking",
+      "he": "לוחות Easels לחשיבה"
+    },
+    "arc.f6.text": {
+      "en": "Open <code>murshid://easel</code> directly from the sidebar or <code>&gt;New easel</code> to collect sticky notes, links, screenshots and freehand strokes locally.",
+      "he": "פתחו את <code>murshid://easel</code> ישירות מהסרגל או דרך <code>&gt;New easel</code> לאיסוף פתקים, קישורים, צילומי מסך ושרבוטים מקומית."
+    },
+    "arc.f7.num": {
+      "en": "07 · Memory",
+      "he": "07 · זיכרון"
+    },
+    "arc.f7.title": {
+      "en": "Sleeping Tabs &amp; Session Restore",
+      "he": "הרדמת לשוניות ושחזור הפעלה"
+    },
+    "arc.f7.text": {
+      "en": "Background tabs freeze at 30 minutes and discard at 4 hours, while atomic snapshots restore windows, bounds, Spaces and tab groups across restarts.",
+      "he": "לשוניות רקע קופאות לאחר 30 דקות ומתפנות לאחר 4 שעות, בעוד צילומי מצב אטומיים משחזרים חלונות, מרחבים וקבוצות."
+    },
+    "arc.f8.num": {
+      "en": "08 · Privacy",
+      "he": "08 · פרטיות"
+    },
+    "arc.f8.title": {
+      "en": "Adblock, Strict mode &amp; HTTPS-Only",
+      "he": "חוסם פרסומות, מצב מחמיר ו-HTTPS-Only"
+    },
+    "arc.f8.text": {
+      "en": "EasyList, EasyPrivacy, uBlock Unbreak and custom filter lists built in — paired with main-frame HTTPS upgrades, non-modal permission bar and Incognito windows.",
+      "he": "EasyList, EasyPrivacy, uBlock Unbreak ורשימות מותאמות — לצד שדרוגי HTTPS אוטומטיים, שורת הרשאות רגועה וחלונות בסתר."
+    },
+    "arc.f9.num": {
+      "en": "09 · Extensible",
+      "he": "09 · הרחבה"
+    },
+    "arc.f9.title": {
+      "en": "Local MCP + Your AI Plans",
+      "he": "MCP מקומי + המנויים שלכם"
+    },
+    "arc.f9.text": {
+      "en": "Use Claude, ChatGPT, Gemini or local models via WebBrain Companion, or connect Claude Code / Cursor over an opt-in local socket with one-click Stop.",
+      "he": "הפעילו Claude, ChatGPT, Gemini או מודלים מקומיים דרך Companion, או חברו Claude Code ו-Cursor עם כפתור עצירה מיידי."
+    },
+    "arc.keys.eyebrow": {
+      "en": "Muscle memory",
+      "he": "זיכרון שריר"
+    },
+    "arc.keys.title": {
+      "en": "The shortcuts <em>already fit.</em>",
+      "he": "קיצורי הדרך <em>כבר מתאימים.</em>"
+    },
+    "arc.keys.lede": {
+      "en": "Shortcuts yield to web apps first (like Find and Search in Notion or GitHub) and trigger Murshid only if unhandled.",
+      "he": "הקיצורים נותנים עדיפות ליישומי ווב תחילה (כמו Notion ו-GitHub) ומופעלים ב-Murshid רק אם הדף לא תפס אותם."
+    },
+    "arc.keys.colKey": {
+      "en": "Shortcut",
+      "he": "קיצור"
+    },
+    "arc.keys.colArc": {
+      "en": "Classic / Arc Action",
+      "he": "פעולה (קלאסי / Arc)"
+    },
+    "arc.keys.colExtra": {
+      "en": "In Murshid",
+      "he": "ב-Murshid"
+    },
+    "arc.keys.k1.action": {
+      "en": "Command Bar (Arc) / New Tab (Classic)",
+      "he": "שורת פקודה (Arc) / לשונית חדשה (קלאסי)"
+    },
+    "arc.keys.k1.extra": {
+      "en": "Type <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> to talk straight to WebBrain.",
+      "he": "הקלידו <code>@</code>, <code>?</code>, <code>/ask</code> או <code>/act</code> כדי לדבר ישירות עם WebBrain."
+    },
+    "arc.keys.k2.action": {
+      "en": "Toggle Arc sidebar",
+      "he": "הצג/הסתר סרגל Arc"
+    },
+    "arc.keys.k2.extra": {
+      "en": "Yields <code>Mod+S</code> to pages like Google Docs/Notion when they capture Save first.",
+      "he": "משאיר את <code>Mod+S</code> לאתרים כמו Google Docs או Notion כשהם לוכדים שמירה."
+    },
+    "arc.keys.k3.action": {
+      "en": "Focus Command Bar / Omnibox",
+      "he": "התמקד בשורת הפקודה / כתובת"
+    },
+    "arc.keys.k3.extra": {
+      "en": "Yields to in-page command palettes first; focuses Murshid if unhandled.",
+      "he": "נותן קדימות לפקודות הדף קודם; אם אינו תפוס, מתמקד ב-Murshid."
+    },
+    "arc.keys.k4.action": {
+      "en": "Open link in Peek",
+      "he": "פתח קישור ב-Peek"
+    },
+    "arc.keys.k4.extra": {
+      "en": "<kbd>Esc</kbd> closes preview; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> promotes to a full tab.",
+      "he": "<kbd>Esc</kbd> סוגר; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> הופך ללשונית מלאה."
+    },
+    "arc.keys.k5.action": {
+      "en": "Toggle WebBrain Side Panel",
+      "he": "הצג/הסתר פאנל WebBrain"
+    },
+    "arc.keys.k5.extra": {
+      "en": "Reads pages, PDFs, or screens using your own AI plans or local models.",
+      "he": "קורא דפים, PDF או מסך בעזרת המנויים שלכם או מודלים מקומיים."
+    },
+    "arc.keys.k6.action": {
+      "en": "New Incognito Window",
+      "he": "חלון גלישה בסתר חדש"
+    },
+    "arc.keys.k6.extra": {
+      "en": "Non-persistent session: zero history written, hidden from WebBrain &amp; MCP agents.",
+      "he": "הפעלה ללא שמירה: אין רישום היסטוריה ומוסתר מ-WebBrain ומסוכני MCP."
+    },
+    "arc.honest1.title": {
+      "en": "Cross-platform &amp; GPL-3.0",
+      "he": "חוצה פלטפורמות ו-GPL-3.0"
+    },
+    "arc.honest1.text": {
+      "en": "Ships on Windows, macOS and Linux. No mandatory Arc account, no cloud waitlist, and every file stays locally in your profile.",
+      "he": "זמין ל-Windows, macOS ו-Linux. ללא חשבון Arc חובה, ללא רשימת המתנה, והכל נשאר מקומית."
+    },
+    "arc.honest2.title": {
+      "en": "Transparent on DRM",
+      "he": "שקיפות לגבי DRM"
+    },
+    "arc.honest2.text": {
+      "en": "Unlike closed-source Chrome/macOS wrappers, Murshid avoids platform-only WKWebView hacks; open-source Chromium builds may not play Widevine-encrypted video streams yet.",
+      "he": "בניגוד למעטפות סגורות, Murshid נמנע מטריקים ייחודיים ל-macOS (WKWebView); גרסאות Chromium פתוחות עשויות שלא לנגן שידורי Widevine."
+    },
+    "arc.honest3.title": {
+      "en": "Ready to try?",
+      "he": "מוכנים לנסות?"
+    },
+    "arc.honest3.link": {
+      "en": "Grab an installer or clone from source →",
+      "he": "הורידו מתקין או הריצו מהמקור ←"
+    },
+    "footer.home": {
+      "en": "Home",
+      "he": "דף הבית"
+    },
+    "footer.short": {
+      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
+      "he": "<bdi>GPL-3.0-or-later</bdi> · דפדפן <bdi>Chromium</bdi> בקוד פתוח עם <bdi>WebBrain</bdi> מובנה."
+    },
+    "docs.meta.title": {
+      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
+      "he": "תיעוד Murshid — פריסות, ⌘T WebBrain, חסימת פרסומות ו-MCP מקומי"
+    },
+    "docs.meta.description": {
+      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
+      "he": "מדריך Murshid המלא: מעבר בין Chrome קלאסי לסרגל Arc, WebBrain ב-⌘T, הרדמת לשוניות, HTTPS-Only, חסימה ו-MCP מקומי (--mcp)."
+    },
+    "docs.meta.og.title": {
+      "en": "Murshid Docs &amp; Agent Guide",
+      "he": "תיעוד Murshid ומדריך סוכנים"
+    },
+    "docs.meta.og.description": {
+      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
+      "he": "Chrome או Arc, WebBrain בתוך ⌘T, חסימה מחמירה, HTTPS-Only ושליטת MCP מקומית."
+    },
+    "docs.hero.eyebrow": {
+      "en": "Reference &amp; Agents",
+      "he": "מדריך וסוכנים"
+    },
+    "docs.hero.title": {
+      "en": "Inside <em>Murshid.</em>",
+      "he": "בתוך <em>Murshid.</em>"
+    },
+    "docs.hero.lede": {
+      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
+      "he": "כיצד Murshid משלב גלישת Chromium מוכרת, מרחבי Arc אופציונליים, שילוב WebBrain ב-<code>⌘T</code>, הגנה מובנית ושליטת MCP מקומית."
+    },
+    "docs.hero.ctaMcp": {
+      "en": "Local MCP setup",
+      "he": "הגדרת MCP מקומי"
+    },
+    "docs.hero.ctaArc": {
+      "en": "Switching from Arc?",
+      "he": "עוברים מ-Arc?"
+    },
+    "docs.toc.title": {
+      "en": "Contents",
+      "he": "תוכן העניינים"
+    },
+    "docs.toc.layouts": {
+      "en": "Chrome &amp; Arc layouts",
+      "he": "פריסות Chrome ו-Arc"
+    },
+    "docs.toc.command": {
+      "en": "Command bar &amp; WebBrain",
+      "he": "שורת הפקודה ו-WebBrain"
+    },
+    "docs.toc.tabs": {
+      "en": "Tabs, Sleep, Peek &amp; Boosts",
+      "he": "לשוניות, שינה, Peek ו-Boosts"
+    },
+    "docs.toc.privacy": {
+      "en": "Adblock, HTTPS-Only &amp; Privacy",
+      "he": "חסימת פרסומות, HTTPS ופרטיות"
+    },
+    "docs.toc.mcp": {
+      "en": "External Agents (Local MCP)",
+      "he": "סוכנים חיצוניים (MCP מקומי)"
+    },
+    "docs.toc.shortcuts": {
+      "en": "Keyboard shortcuts",
+      "he": "קיצורי מקלדת"
+    },
+    "docs.layouts.num": {
+      "en": "01 · Arrangement",
+      "he": "01 · סידור"
+    },
+    "docs.layouts.title": {
+      "en": "Classic Chrome or Arc Sidebar",
+      "he": "Chrome קלאסי או סרגל צד Arc"
+    },
+    "docs.layouts.p1": {
+      "en": "On first launch Murshid asks which arrangement fits you best, and lets you switch anytime with one click inside <code>murshid://settings</code>, the View menu, or <code>&gt;</code> command bar without closing open tabs.",
+      "he": "בהפעלה הראשונה Murshid שואל מה מתאים לכם, ומאפשר מעבר בקליק אחד מ-<code>murshid://settings</code>, תפריט התצוגה או שורת <code>&gt;</code> בלי לסגור לשוניות."
+    },
+    "docs.layouts.li1": {
+      "en": "<strong>Classical Chrome:</strong> horizontal tab strip, colored tab groups, and docked WebBrain side panel.",
+      "he": "<strong>Chrome קלאסי:</strong> שורת לשוניות אופקית, קבוצות צבעוניות ופאנל WebBrain בצד."
+    },
+    "docs.layouts.li2": {
+      "en": "<strong>Arc Sidebar:</strong> resizable vertical rail with Spaces, Favorites, Pinned URLs &amp; collapsible Folders, Today tabs, and <strong>24-hour Auto-Archive</strong> (skipping active, audible, recording, form-dirty, or agent tabs).",
+      "he": "<strong>סרגל Arc:</strong> סרגל אנכי גמיש עם מרחבים, מועדפים, תיקיות נעוצות, לשוניות היום ו<strong>ארכיון אוטומטי ל-24 שעות</strong>."
+    },
+    "docs.command.num": {
+      "en": "02 · ⌘T + Omnibox",
+      "he": "02 · ⌘T + כתובת"
+    },
+    "docs.command.title": {
+      "en": "Search, commands &amp; WebBrain in one bar",
+      "he": "חיפוש, פקודות ו-WebBrain בשורה אחת"
+    },
+    "docs.command.p1": {
+      "en": "Press <code>Cmd/Ctrl+L</code> or <code>Cmd/Ctrl+K</code> anywhere — and in Arc Sidebar mode, <code>Cmd/Ctrl+T</code> opens the command bar directly.",
+      "he": "לחצו <code>Cmd/Ctrl+L</code> או <code>Cmd/Ctrl+K</code> בכל מקום — ובפריסת Arc גם <code>Cmd/Ctrl+T</code> פותח ישירות את שורת הפקודה."
+    },
+    "docs.command.li1": {
+      "en": "<strong>WebBrain Ask &amp; Act:</strong> start with <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> (or pick <strong>Ask WebBrain</strong> on multi-word queries) to hand prompts directly to the WebBrain panel beside your page.",
+      "he": "<strong>WebBrain Ask ו-Act:</strong> התחילו ב-<code>@</code>, <code>?</code>, <code>/ask</code> או <code>/act</code> (או בחרו <strong>שאלו את WebBrain</strong>) כדי להעביר הנחיות ישירות לפאנל WebBrain."
+    },
+    "docs.command.li2": {
+      "en": "<strong>Site Search on Tab:</strong> type <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, or <code>ddg</code> and press <kbd>Tab</kbd>.",
+      "he": "<strong>חיפוש באתר עם Tab:</strong> הקלידו <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> או <code>ddg</code> ולחצו <kbd>Tab</kbd>."
+    },
+    "docs.command.li3": {
+      "en": "<strong>Quick modes:</strong> prefix <code>&gt;</code> for browser actions (Switch layout, Boost site, New Easel, Sleep tab) or <code>%</code> to filter open tabs. Frequent picks rise over time with local-only ranking.",
+      "he": "<strong>מצבים מהירים:</strong> הקידומת <code>&gt;</code> לפעולות הדפדפן ו-<code>%</code> לסינון לשוניות פתוחות, עם דירוג נלמד מקומי."
+    },
+    "docs.tabs.num": {
+      "en": "03 · Tabs &amp; Canvas",
+      "he": "03 · לשוניות וקנבס"
+    },
+    "docs.tabs.title": {
+      "en": "Sleeping Tabs, Peek, Boosts &amp; Easels",
+      "he": "הרדמת לשוניות, Peek, Boosts ו-Easels"
+    },
+    "docs.tabs.li1": {
+      "en": "<strong>Tab Sleeping &amp; Discarding:</strong> idle background tabs freeze at 30 minutes and discard their renderer at 4 hours, waking automatically on click (pinned, favorite, media, dirty-form, and agent-controlled tabs stay awake).",
+      "he": "<strong>הרדמה ופריקה:</strong> לשוניות רקע קופאות לאחר 30 דקות ומתפנות לאחר 4 שעות, ומתעוררות בלחיצה."
+    },
+    "docs.tabs.li2": {
+      "en": "<strong>Session Restore:</strong> debounced atomic snapshots restore windows, bounds, tab groups, and Spaces after restarts (excluding Incognito and app windows).",
+      "he": "<strong>שחזור הפעלה:</strong> צילומי מצב אטומיים משחזרים חלונות, מיקומים, קבוצות ומרחבים (למעט גלישה בסתר)."
+    },
+    "docs.tabs.li3": {
+      "en": "<strong>Peek (<code>Shift+Click</code>):</strong> opens links in a floating preview sheet; press <kbd>Esc</kbd> to dismiss or <kbd>Cmd/Ctrl+O</kbd> to promote to a full tab.",
+      "he": "<strong>Peek (<code>Shift+קליק</code>):</strong> פותח קישורים בחלון צף; <kbd>Esc</kbd> סוגר ו-<kbd>Cmd/Ctrl+O</kbd> הופך ללשונית."
+    },
+    "docs.tabs.li4": {
+      "en": "<strong>Boosts &amp; Easels:</strong> restyle hosts with CSS/JS + closed Shadow-DOM Element Zapper in <code>murshid://boost</code>, and keep local sticky notes, links, captured images, and sketches in <code>murshid://easel</code>.",
+      "he": "<strong>Boosts ו-Easels:</strong> התאמת אתרים עם CSS/JS ומחק רכיבים ב-<code>murshid://boost</code>, ולוחות פתקים ב-<code>murshid://easel</code>."
+    },
+    "docs.privacy.num": {
+      "en": "04 · Protection",
+      "he": "04 · הגנה"
+    },
+    "docs.privacy.title": {
+      "en": "Adblock modes, HTTPS-Only &amp; Incognito",
+      "he": "מצבי חסימה, HTTPS-Only וגלישה בסתר"
+    },
+    "docs.privacy.li1": {
+      "en": "<strong>Ad Blocking:</strong> bundled EasyList, EasyPrivacy &amp; uBlock Unbreak with a per-site toolbar shield, <strong>Strict</strong> telemetry blocking mode, custom filter lines, and external filter-list URLs.",
+      "he": "<strong>חסימת פרסומות:</strong> EasyList, EasyPrivacy ו-uBlock Unbreak עם מגן לכל אתר, מצב <strong>מחמיר</strong> וכללים מותאמים."
+    },
+    "docs.privacy.li2": {
+      "en": "<strong>HTTPS-Only Mode:</strong> automatically upgrades top-level HTTP requests (skipping <code>localhost</code> / private subnets), catches downgrade redirect loops, and warns with a one-click <em>Continue to HTTP site</em> option.",
+      "he": "<strong>מצב HTTPS-Only:</strong> משדרג בקשות HTTP ראשיות (מדלג על <code>localhost</code> ורשתות מקומיות), מזהה לולאות שנמוך ומציע מעבר ידני ל-<em>HTTP</em>."
+    },
+    "docs.privacy.li3": {
+      "en": "<strong>Non-modal Permissions &amp; Incognito:</strong> prompts appear in a slim top bar and persist per origin; Incognito windows (<kbd>Cmd/Ctrl+Shift+N</kbd>) use an isolated non-persistent session with zero history written.",
+      "he": "<strong>הרשאות לא חוסמות וגלישה בסתר:</strong> בקשות מופיעות בסרגל עליון דק ונשמרות לפי אתר; גלישה בסתר (<kbd>Cmd/Ctrl+Shift+N</kbd>) ללא שמירת היסטוריה."
+    },
+    "docs.mcp.num": {
+      "en": "05 · Agents",
+      "he": "05 · סוכנים"
+    },
+    "docs.mcp.title": {
+      "en": "Local MCP for External Agents",
+      "he": "שרת MCP מקומי לסוכנים חיצוניים"
+    },
+    "docs.mcp.p1": {
+      "en": "Murshid can act as a local MCP server (off by default) so tools like Claude Code, Claude Desktop, Cursor, or Codex can read pages, capture screenshots, and dispatch trusted input events alongside you — without opening any TCP port.",
+      "he": "Murshid יכול לשמש שרת MCP מקומי (כבוי כברירת מחדל) עבור Claude Code, Cursor או Codex לקריאת דפים וביצוע פעולות לצדכם — בלי לפתוח אף פורט TCP."
+    },
+    "docs.mcp.setupTitle": {
+      "en": "Connect via stdio bridge",
+      "he": "חיבור דרך גשר stdio"
+    },
+    "docs.mcp.setupText": {
+      "en": "Turn on <strong>External Agents (MCP)</strong> in <code>murshid://settings</code> and copy the generated snippet into your MCP client config:",
+      "he": "הפעילו <strong>External Agents (MCP)</strong> ב-<code>murshid://settings</code> והעתיקו את ההגדרה ללקוח ה-MCP:"
+    },
+    "docs.mcp.transportText": {
+      "en": "<code>--mcp</code> bridges JSON-RPC 2.0 over stdin/stdout to your running Murshid instance via a private Unix domain socket (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) on macOS/Linux or a local named pipe on Windows.",
+      "he": "<code>--mcp</code> מגשר תעבורת JSON-RPC 2.0 מעל stdin/stdout דרך Unix socket פרטי (<code>&lt;profile&gt;/mcp.sock</code>, הרשאה <code>0600</code>) או named pipe ב-Windows."
+    },
+    "docs.mcp.guardTitle": {
+      "en": "Built-in safety guardrails",
+      "he": "מנגנוני אבטחה מובנים"
+    },
+    "docs.mcp.g1": {
+      "en": "<strong>Per-client approval:</strong> new agent clients require an inline confirmation prompt before running any tool, revocable in Settings.",
+      "he": "<strong>אישור לכל לקוח:</strong> כל לקוח סוכן חדש דורש אישור מיידי בסרגל לפני שימוש בכלי כלשהו."
+    },
+    "docs.mcp.g2": {
+      "en": "<strong>Private &amp; internal isolation:</strong> Incognito windows, non-persistent sessions, and internal URLs (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) are completely blocked.",
+      "he": "<strong>בידוד פרטי ופנימי:</strong> חלונות גלישה בסתר וכתובות פנימיות (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) חסומים לחלוטין."
+    },
+    "docs.mcp.g3": {
+      "en": "<strong>Credential redaction &amp; gating:</strong> password inputs are masked in DOM snapshots and blurred in screenshots, auth/cookie headers are stripped from network logs, and <code>page_eval</code> / <code>history_search</code> require explicit opt-in toggles.",
+      "he": "<strong>טשטוש סיסמאות והפרדה:</strong> שדות סיסמה מוסתרים ב-DOM ומטושטשים בצילומים, כותרות אימות מוסרות, ו-<code>page_eval</code>/<code>history_search</code> דורשים הפעלה מפורשת."
+    },
+    "docs.mcp.g4": {
+      "en": "<strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.",
+      "he": "<strong>כפתור עצירה גלוי:</strong> פעולות משנות מציגות קפסולה צפה <em>“&lt;Agent&gt; is using Murshid”</em> עם כפתור <strong>עצור</strong> מיידי."
+    },
+    "docs.mcp.toolsTitle": {
+      "en": "Exposed MCP tools (19)",
+      "he": "כלי MCP זמינים (19)"
+    },
+    "docs.keys.num": {
+      "en": "06 · Reference",
+      "he": "06 · מדריך"
+    },
+    "docs.keys.title": {
+      "en": "Keyboard shortcuts",
+      "he": "קיצורי מקלדת"
+    },
+    "docs.keys.p1": {
+      "en": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), and Save/Sidebar (<kbd>Mod+S</kbd>) yield to web applications first and execute in Murshid when unhandled.",
+      "he": "חיפוש (<kbd>Mod+F</kbd>), פקודות (<kbd>Mod+K</kbd>) ושמירה/סרגל (<kbd>Mod+S</kbd>) מועברים לאתר תחילה ופועלים ב-Murshid רק אם לא נתפסו."
+    },
+    "docs.keys.colKey": {
+      "en": "Keys",
+      "he": "מקשים"
+    },
+    "docs.keys.colAction": {
+      "en": "Action",
+      "he": "פעולה"
+    },
+    "docs.keys.r1": {
+      "en": "Command Bar (Arc) or New Tab (Classic Chrome)",
+      "he": "שורת פקודה (Arc) או לשונית חדשה (Chrome קלאסי)"
+    },
+    "docs.keys.r2": {
+      "en": "Focus address / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)",
+      "he": "מיקוד בשורת כתובת / פקודה (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)"
+    },
+    "docs.keys.r3": {
+      "en": "Toggle Arc sidebar (when Arc arrangement is active)",
+      "he": "הצג/הסתר סרגל צד Arc"
+    },
+    "docs.keys.r4": {
+      "en": "Open link in Peek preview (<kbd>Esc</kbd> closes, <kbd>Cmd/Ctrl+O</kbd> promotes)",
+      "he": "פתח קישור ב-Peek (<kbd>Esc</kbd> סוגר, <kbd>Cmd/Ctrl+O</kbd> הופך ללשונית)"
+    },
+    "docs.keys.r5": {
+      "en": "Toggle WebBrain side panel",
+      "he": "הצג/הסתר פאנל WebBrain"
+    },
+    "docs.keys.r6": {
+      "en": "Open Incognito window",
+      "he": "פתח חלון גלישה בסתר"
+    },
+    "docs.keys.r7": {
+      "en": "Reopen last closed tab",
+      "he": "פתח מחדש את הלשונית האחרונה שנסגרה"
     }
   }
 }

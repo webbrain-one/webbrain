@@ -68,16 +68,19 @@
   // picture so the colours and the picture change together.
   const hue = document.querySelector('[data-hue]');
   const photo = document.querySelector('.arch .photo');
-  if (hue && photo) {
+  if (hue) {
     const root = document.documentElement;
     const meta = document.querySelector('meta[name="theme-color"]');
     const THEME = { yellow: '#e2aa3a', red: '#9e1b2b' };
     const ready = {};
-    const load = (name) => ready[name] ||= new Promise((resolve) => {
-      const img = new Image();
-      img.src = photo.dataset[name];
-      img.decode().then(resolve, resolve);
-    });
+    const load = (name) => {
+      if (!photo) return Promise.resolve();
+      return ready[name] ||= new Promise((resolve) => {
+        const img = new Image();
+        img.src = photo.dataset[name];
+        img.decode().then(resolve, resolve);
+      });
+    };
     const current = () => (root.dataset.hero === 'red' ? 'red' : 'yellow');
     const sync = () => {
       const red = current() === 'red';
@@ -85,16 +88,18 @@
       hue.title = red ? hue.dataset.toYellow : hue.dataset.toRed;
     };
     sync();
-    const prefetch = () => setTimeout(() => load(current() === 'red' ? 'yellow' : 'red'), 400);
-    if (document.readyState === 'complete') prefetch();
-    else addEventListener('load', prefetch, { once: true });
+    if (photo) {
+      const prefetch = () => setTimeout(() => load(current() === 'red' ? 'yellow' : 'red'), 400);
+      if (document.readyState === 'complete') prefetch();
+      else addEventListener('load', prefetch, { once: true });
+    }
 
     hue.addEventListener('click', async () => {
       const next = current() === 'red' ? 'yellow' : 'red';
       await load(next);
       const apply = () => {
         root.dataset.hero = next;
-        photo.src = photo.dataset[next];
+        if (photo) photo.src = photo.dataset[next];
         meta?.setAttribute('content', THEME[next]);
         sync();
       };
@@ -146,7 +151,7 @@
     });
   }
 
-  const targets = document.querySelectorAll('.card, .steps li, .platform, .section-head, .tray-inner > *');
+  const targets = document.querySelectorAll('.card, .steps li, .platform, .section-head, .tray-inner > *, .compare-card, .doc-card');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {

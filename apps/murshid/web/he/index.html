@@ -86,6 +86,8 @@
     <span class="badge" title="Murshid הוא תצוגה מקדימה לפיתוח">תצוגה מקדימה</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/">למשתמשי Arc</a>
+    <a class="nav-link" href="docs/">תיעוד</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid ב־GitHub"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span>הורד את Murshid</span></a>
     <details class="lang" data-lang>
@@ -97,7 +99,7 @@
         <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
         <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
         <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
-        <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he" aria-current="page">עברית</a></li>
+        <li><a href="./" hreflang="he" lang="he" dir="rtl" data-lang-link="he" aria-current="page">עברית</a></li>
         <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
         <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
         <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
@@ -121,6 +123,9 @@
       <a class="button" href="#get" data-get data-win="הורד עבור Windows" data-mac="הורד עבור macOS" data-linux="הורד עבור Linux"><span>הורד את Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one">הכר את WebBrain</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/">עוברים מ-<span lang="en">Arc</span>?</a> · <a href="docs/#mcp"><span lang="en">MCP</span> מקומי לסוכנים</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -166,8 +171,8 @@
         <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#1 גלישה</p>
-      <h3>Chromium, עם לשוניות</h3>
-      <p>לשוניות שאפשר לגרור ולפתוח מחדש, שורת כתובות שיודעת גם לחפש, הורדות, חיפוש בדף, תקריב, כלי מפתחים וקיצורי המקשים שידיך כבר מכירות.</p>
+      <h3><span lang="en">Chromium</span>, בדרך שלך</h3>
+      <p>לשוניות אופקיות עם גרירה, קבוצות לשוניות, תצוגת Peek ושחזור הפעלה — או מעבר בקליק אחד לסרגל צד בסגנון Arc.</p>
     </article>
 
     <article class="card">
@@ -175,8 +180,8 @@
         <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#2 שאל ופעל</p>
-      <h3>WebBrain בפאנל הצדדי</h3>
-      <p>שאל על כל דף, PDF או קטע מסומן. או אמור לו מה אתה רוצה שייעשה, והוא ימלא טפסים, ילחץ צעד אחר צעד וישווה בין הלשוניות במקומך.</p>
+      <h3>WebBrain בפאנל הצד וב-⌘T</h3>
+      <p>שאלו על כל דף, PDF או מסך, או הקלידו <code>@</code> ו-<code>/act</code> ישירות ב-⌘T. פועל בלשוניות שלכם לצד כפתור עצירה מיידי.</p>
     </article>
 
     <article class="card">
@@ -192,9 +197,9 @@
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#4 לשונית חדשה</p>
-      <h3>לשונית חדשה שמקשיבה</h3>
-      <p>כל לשונית חדשה נפתחת בדף של WebBrain: הקלד שאלה, משימה או חיפוש, והוא עובר היישר לפאנל. מותקן מראש ופועל.</p>
+      <p class="num">#4 שורת הפקודה</p>
+      <h3>שורה שמחפשת ומבצעת</h3>
+      <p>לחצו <bdi dir="ltr">⌘T</bdi> או <bdi dir="ltr">⌘L</bdi> עבור פרומפטים של WebBrain (<code>@</code>, <code>?</code>), פעולות (<code>&gt;</code>), לשוניות פתוחות (<code>%</code>), חיפוש באתר ב-Tab והארכיון.</p>
     </article>
 
     <article class="card">
@@ -213,6 +218,57 @@
       <p class="num">#6 פתוח</p>
       <h3>פתוח, עד השורה האחרונה</h3>
       <p>ברישיון <bdi>GPL-3.0</bdi>, ונבנה לעיני כל יחד עם WebBrain. בלי טלמטריה בדפדפן. קרא כל שורה שנוגעת בדפים שלך.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <rect x="14" y="10" width="92" height="55" rx="3"/>
+          <line x1="42" y1="10" x2="42" y2="65"/>
+          <rect x="20" y="17" width="16" height="6" rx="1"/>
+          <rect x="20" y="28" width="16" height="5" rx="1"/>
+          <rect x="20" y="37" width="16" height="5" rx="1"/>
+          <rect x="20" y="46" width="12" height="5" rx="1"/>
+          <path d="M54 44 L66 25 L80 44 L94 31"/>
+          <circle cx="94" cy="21" r="4"/>
+        </svg>
+      </div>
+      <p class="num">#7 מצב Arc</p>
+      <h3>מרחבים, Boosts ו-Easels</h3>
+      <p class="card-text">סרגל צד אופציונלי עם מרחבים צבעוניים, מועדפים, סימניות נעוצות, ארכיון אוטומטי תוך 24 שעות, התאמות CSS/JS ומחק רכיבים ולוחות ציור.</p>
+      <a class="card-link" href="arc/">ברוכים הבאים, משתמשי Arc ←</a>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <path d="M60 11 L86 21 V39 C86 52 75 61 60 66 C45 61 34 52 34 39 V21 Z"/>
+          <path d="M51 38 L57 44 L71 30"/>
+        </svg>
+      </div>
+      <p class="num">#8 הגנה</p>
+      <h3>מוגן, רגוע וקל על הזיכרון</h3>
+      <p class="card-text">חסימת EasyList, EasyPrivacy ומצב מחמיר מובנה, שדרוג HTTPS-Only, סרגל הרשאות לא חוסם, חלונות גלישה בסתר והרדמת לשוניות.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <circle cx="60" cy="37.5" r="9"/>
+          <circle cx="30" cy="21" r="5"/>
+          <circle cx="90" cy="21" r="5"/>
+          <circle cx="30" cy="54" r="5"/>
+          <circle cx="90" cy="54" r="5"/>
+          <line x1="35" y1="24" x2="52" y2="33"/>
+          <line x1="85" y1="24" x2="68" y2="33"/>
+          <line x1="35" y1="51" x2="52" y2="42"/>
+          <line x1="85" y1="51" x2="68" y2="42"/>
+        </svg>
+      </div>
+      <p class="num">#9 MCP מקומי</p>
+      <h3>שליטה בטוחה לסוכנים חיצוניים</h3>
+      <p class="card-text">שרת Unix socket / named pipe מקומי (<code>--mcp</code>) ל-<bdi>Claude Code</bdi> ו-<bdi>Cursor</bdi>, עם אישור לכל לקוח, הסתרת סיסמאות וחסימת לשוניות פרטיות.</p>
+      <a class="card-link" href="docs/#mcp">קראו את מדריך ה-MCP ←</a>
     </article>
   </div>
 </section>
@@ -335,7 +391,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold">פרטיות, מחשבה תחילה</p>
       <h2 id="privacy-title">פרטיות<br><em>בדברים שחשובים.</em></h2>
-      <p>Murshid לא שומר רשימת היסטוריית גלישה. עוגיות, כניסות ונתוני אתרים נשמרים כברירת מחדל, כך שישיבת הגלישה שלך מוכנה כשאתה חוזר.</p>
+      <p>ההיסטוריה, המרחבים, ה-Boosts וההרשאות נשמרים אך ורק בתיקיית הפרופיל המקומית שלכם — ולעולם אינם נשלחים לשרתי Murshid. חלונות בסתר אינם משאירים עקבות, וחוסם הפרסומות ו-HTTPS-Only מגנים בכל ביקור.</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -350,6 +406,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="כותרת תחתונה">
+      <a href="arc/">למשתמשי Arc</a>
+      <a href="docs/">תיעוד ו-MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

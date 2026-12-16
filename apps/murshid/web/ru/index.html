@@ -86,6 +86,8 @@
     <span class="badge" title="Murshid — это предварительная версия">Предпросмотр</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/">Для пользователей Arc</a>
+    <a class="nav-link" href="docs/">Документация</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid на GitHub"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span>Скачать Murshid</span></a>
     <details class="lang" data-lang>
@@ -99,7 +101,7 @@
         <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
         <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
         <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
-        <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru" aria-current="page">Русский</a></li>
+        <li><a href="./" hreflang="ru" lang="ru" data-lang-link="ru" aria-current="page">Русский</a></li>
         <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
       </ul>
     </details>
@@ -121,6 +123,9 @@
       <a class="button" href="#get" data-get data-win="Скачать для Windows" data-mac="Скачать для macOS" data-linux="Скачать для Linux"><span>Скачать Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one">Познакомьтесь с WebBrain</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/">Переходите с Arc?</a> · <a href="docs/#mcp">Локальный MCP для агентов</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -166,8 +171,8 @@
         <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#1 Просмотр</p>
-      <h3>Chromium со вкладками</h3>
-      <p>Вкладки, которые можно перетаскивать и восстанавливать, адресная строка, которая ищет, загрузки, поиск на странице, масштаб, инструменты разработчика и сочетания клавиш, которые ваши руки уже знают.</p>
+      <h3>Chromium по вашим правилам</h3>
+      <p>Горизонтальные вкладки с перетаскиванием, группы вкладок, предпросмотр Peek и восстановление сессии — или переключитесь в один клик на вертикальную панель Arc.</p>
     </article>
 
     <article class="card">
@@ -175,8 +180,8 @@
         <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#2 Спроси и действуй</p>
-      <h3>WebBrain в боковой панели</h3>
-      <p>Спросите о любой странице, PDF или выделенном фрагменте. Или скажите, что нужно сделать, — он заполнит формы, прокликает шаги и сравнит вкладки за вас.</p>
+      <h3>WebBrain в боковой панели и ⌘T</h3>
+      <p>Спрашивайте о любой странице, PDF или экране, либо вводите <code>@</code> и <code>/act</code> прямо в ⌘T. Работает в ваших вкладках с кнопкой мгновенной остановки.</p>
     </article>
 
     <article class="card">
@@ -192,9 +197,9 @@
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#4 Новая вкладка</p>
-      <h3>Новая вкладка, которая слушает</h3>
-      <p>Каждая новая вкладка открывается на странице WebBrain: напишите вопрос, задачу или поисковый запрос — и всё попадёт прямо в панель. Предустановлено и включено.</p>
+      <p class="num">#4 Командная строка</p>
+      <h3>Строка, которая ищет и действует</h3>
+      <p>Нажмите ⌘T или ⌘L для запросов WebBrain (<code>@</code>, <code>?</code>), быстрых действий (<code>&gt;</code>), открытых вкладок (<code>%</code>), поиска по сайту через Tab или Архива.</p>
     </article>
 
     <article class="card">
@@ -213,6 +218,57 @@
       <p class="num">#6 Открытость</p>
       <h3>Открыт насквозь</h3>
       <p>GPL-3.0, открытая разработка вместе с WebBrain. Никакой телеметрии в браузере. Читайте каждую строку, что касается ваших страниц.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <rect x="14" y="10" width="92" height="55" rx="3"/>
+          <line x1="42" y1="10" x2="42" y2="65"/>
+          <rect x="20" y="17" width="16" height="6" rx="1"/>
+          <rect x="20" y="28" width="16" height="5" rx="1"/>
+          <rect x="20" y="37" width="16" height="5" rx="1"/>
+          <rect x="20" y="46" width="12" height="5" rx="1"/>
+          <path d="M54 44 L66 25 L80 44 L94 31"/>
+          <circle cx="94" cy="21" r="4"/>
+        </svg>
+      </div>
+      <p class="num">#7 Режим Arc</p>
+      <h3>Пространства, Boost и Холсты</h3>
+      <p class="card-text">Опциональная боковая панель с цветными Пространствами, Избранным, Закреплёнными папками, автоархивом за 24 ч, CSS/JS Boost + удалением элементов и Холстами.</p>
+      <a class="card-link" href="arc/">Добро пожаловать, пользователи Arc →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <path d="M60 11 L86 21 V39 C86 52 75 61 60 66 C45 61 34 52 34 39 V21 Z"/>
+          <path d="M51 38 L57 44 L71 30"/>
+        </svg>
+      </div>
+      <p class="num">#8 Защита</p>
+      <h3>Щит, покой и лёгкость для памяти</h3>
+      <p class="card-text">Встроенные EasyList, EasyPrivacy и Строгий режим блокировки, HTTPS-Only, неблокирующая панель разрешений, режим Инкогнито и сон вкладок.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <circle cx="60" cy="37.5" r="9"/>
+          <circle cx="30" cy="21" r="5"/>
+          <circle cx="90" cy="21" r="5"/>
+          <circle cx="30" cy="54" r="5"/>
+          <circle cx="90" cy="54" r="5"/>
+          <line x1="35" y1="24" x2="52" y2="33"/>
+          <line x1="85" y1="24" x2="68" y2="33"/>
+          <line x1="35" y1="51" x2="52" y2="42"/>
+          <line x1="85" y1="51" x2="68" y2="42"/>
+        </svg>
+      </div>
+      <p class="num">#9 Локальный MCP</p>
+      <h3>Безопасное управление для агентов</h3>
+      <p class="card-text">Локальный Unix-сокет / именованный канал (<code>--mcp</code>) для Claude Code и Cursor — с подтверждением клиента, скрытием паролей и изоляцией приватных вкладок.</p>
+      <a class="card-link" href="docs/#mcp">Читать руководство по MCP →</a>
     </article>
   </div>
 </section>
@@ -335,7 +391,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold">Приватность, продуманно</p>
       <h2 id="privacy-title">Приватно<br><em>там, где это важно.</em></h2>
-      <p>Murshid не хранит список истории просмотров. Файлы cookie, входы в аккаунты и хранилища сайтов сохраняются по умолчанию, так что к вашему возвращению сеансы будут готовы.</p>
+      <p>История, Пространства, Boost и разрешения хранятся исключительно в вашей папке профиля и никогда не покидают компьютер. Окна Инкогнито не оставляют следов, а EasyList и HTTPS-Only защищают каждый переход.</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -350,6 +406,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="Подвал">
+      <a href="arc/">Для пользователей Arc</a>
+      <a href="docs/">Документация и MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

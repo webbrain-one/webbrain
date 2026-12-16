@@ -1,15 +1,41 @@
-# Murshid
+<p align="center">
+  <img src="assets/icons/murshid-256.png" alt="Murshid logo" width="92">
+</p>
 
-*Mürşid* (Ottoman Turkish, from Arabic مرشد): one who shows the way.
+<h1 align="center">Murshid</h1>
+
+<p align="center">
+  <em>Mürşid</em> (Ottoman Turkish, from Arabic مرشد): one who shows the way.<br>
+  An open-source Chromium browser, built on Electron, with WebBrain built in.
+</p>
+
+<p align="center">
+  <a href="https://murshid.one">Website</a> ·
+  <a href="https://murshid.one/arc/">For Arc users</a> ·
+  <a href="docs/agents.md">Agents &amp; Local MCP</a> ·
+  <a href="https://webbrain.one">WebBrain</a> ·
+  <a href="../../LICENSE">GPL-3.0-or-later</a>
+</p>
 
 Murshid is a Chromium browser, built on Electron, with WebBrain built in:
 
-- **Tabs, like Chrome.** Tab strip with drag to reorder, reopen closed tab, an
-  address bar that searches, downloads, find in page, zoom, print, devtools and
-  the usual keyboard shortcuts.
+- **Classic Chrome or Arc Sidebar, your choice.** Pick **Classical Chrome** or
+  **Arc Sidebar** on first launch, or flip anytime with one click in
+  `murshid://settings` or the View menu. Arc mode adds a resizable vertical
+  sidebar with color-coded Spaces, Favorites, Pinned URLs & Folders, Today
+  tabs with 24-hour Auto-Archive, Boosts, and Easels (`app/spaces.js`,
+  `app/boosts.js`, `app/easels.js`).
+- **Tabs, groups, sleeping & Peek.** Horizontal or vertical tabs with drag to
+  reorder, `chrome.tabGroups` colored tab groups, reopen closed tabs,
+  session capture/restore across restarts (`app/session-store.js`), automatic
+  tab sleeping after 30 minutes and discarding after 4 hours (`app/tab-sleep.js`),
+  `Shift+Click` Peek previews (`app/peek.js`), isolated Incognito windows
+  (`Cmd/Ctrl+Shift+N`), and standalone app windows.
 - **WebBrain preinstalled.** The extension in `../../src/chrome` is loaded into
-  every profile. The toolbar's WebBrain button opens its side panel, docked in
-  the window and resizable; per-tab panels follow the tab you are on.
+  every non-incognito profile. The toolbar's WebBrain button opens its docked,
+  resizable side panel, or you can invoke WebBrain right from `⌘T` / `⌘L` using
+  `@`, `?`, `/ask`, or `/act` (and see a floating Agent Toast with one-click
+  **Stop** whenever an agent mutates a page).
 - **WebBrain's new tab page preinstalled**, and switched on for new profiles.
 - **WebBrain Companion, embedded.** The installers ship the companion
   (`../webbrain-systray`) inside Murshid: one install, no separate download.
@@ -20,36 +46,97 @@ Murshid is a Chromium browser, built on Electron, with WebBrain built in:
   window across the subscriptions the companion serves and WebBrain Compass
   (our own cloud service), and its menu lists each with its windows and
   reset times, plus Compass sign-up and billing.
-- **Ad and tracker blocking**, on by default, with EasyList, EasyPrivacy and
-  uBlock's Unbreak list (see below).
+- **Ad blocking, HTTPS-Only & non-modal permissions.** Built-in EasyList,
+  EasyPrivacy and uBlock Unbreak blocking with optional **Strict** rules,
+  custom lists and rules (`app/adblock/`), opt-in **HTTPS-Only** upgrades
+  (`app/https-only.js`), and an inline non-blocking permission bar saved per
+  origin (`app/permissions.js`).
+- **Opt-in Local MCP Server.** Local Unix socket / Windows named pipe JSON-RPC
+  server (`--mcp` stdio bridge) for external coding agents, with per-client
+  approval and strict privacy guardrails (see [`docs/agents.md`](docs/agents.md)).
 
-The homepage is in `web/`.
+The homepage (`web/`), Arc landing page (`web/arc/`), and online Docs & Agents
+guide (`web/docs/`) are static pages served from `apps/murshid/web/`.
 
-## The address bar
+## The address bar & Command Bar
 
-The address bar completes as you type, like Chrome's:
+In Classic Chrome mode `Cmd/Ctrl+L` (or `Cmd/Ctrl+K`) focuses the address bar; in
+Arc Sidebar mode `Cmd/Ctrl+T` also opens it as a command bar. It completes as you type:
 
 - **Inline completion.** Type the start of a site you have typed before, or
   visited at least twice, and the rest of its address is filled in and
   selected. Keep typing to replace it, Backspace to drop it, or Enter to go.
   After a `/` it completes whole pages.
-- **Suggestions.** The list under the address bar holds what Enter will do,
-  then open tabs ("Switch to this tab"), pages from your history, your past
-  searches and the search engine's suggestions. Up/Down and Tab move through
-  it; Esc closes it and puts back what you typed; Shift+Delete removes the
-  highlighted history entry; Alt+Enter opens in a new tab; Ctrl+Enter turns
+- **Ask or act with WebBrain.** Start with `@`, `@webbrain`, `?`, `/ask`, or
+  `/act` to send a prompt straight to WebBrain (`askWebBrainPrompt` in
+  `app/crx/bridge.js`), or pick the **Ask WebBrain** suggestion shown on
+  multi-word queries (hidden in Incognito windows).
+- **Site Search (`Tab`), Commands (`>`), Tabs (`%`) & Archive.** Type a built-in
+  keyword (`yt`, `gh`, `wiki`, `mdn`, `npm`, `reddit`, `ddg`, `g`) and press
+  `Tab` to search that site directly; prefix `>` for browser actions (switch
+  Chrome/Arc layout, create easel, boost site, sleep tab, settings, HTTPS-Only);
+  prefix `%` to filter open tabs; or match 24-hour archived Today tabs.
+- **Suggestions & learned ranking.** Matches open tabs, history pages, past
+  searches, and optional search engine suggestions, boosted dynamically by
+  previous picks (`<profile>/murshid-omnibox-prefs.json`). Up/Down and Tab move
+  through the list; Esc closes it and puts back what you typed; Shift+Delete
+  removes a history entry; Alt+Enter opens in a new tab; Ctrl+Enter turns
   `example` into `www.example.com`.
 
 History is kept in `<profile>/murshid-history.json` (up to 5,000 pages, the
-least used dropped first) and never leaves the computer. Search suggestions
-send what you type to the chosen search engine, without cookies; skipped for
-addresses with a scheme, local and private hosts and file paths, and switched
-off entirely with *Show search suggestions* in Settings, where history can be
-cleared too.
+least used dropped first; never written in Incognito windows) and never leaves
+the computer. Search suggestions send what you type to the chosen search
+engine, without cookies; skipped for `@`/`?`/`>`/`%` modes, addresses with a
+scheme, local and private hosts and file paths, and switched off entirely with
+*Show search suggestions* in Settings.
 
 The list is its own small view (`app/omnibox-popup.js`, `app/ui/popup.*`)
-because the tab views are drawn above the browser chrome; matching and
-ranking are in `app/omnibox.js`, the history store in `app/history.js`.
+because the tab views are drawn above the browser chrome; matching and ranking
+are in `app/omnibox.js`, the history store in `app/history.js`.
+
+## Arrangements: Classic Chrome & Arc Sidebar
+
+On first run, `#layout-banner` asks whether you prefer **Classical Chrome** or
+**Arc Sidebar**. You can switch anytime from `murshid://settings`, the View
+menu, or `>Switch to Arc Sidebar` / `>Switch to Classic Chrome` in the command bar:
+
+- **Spaces & Favorites (`<profile>/murshid-spaces.json`).** Color- and
+  icon-themed workspaces (`Personal`, plus any you create), a top Favorites
+  strip, collapsible folders, and Pinned tabs that remember their `homeUrl`.
+- **24-hour Auto-Archive.** Unpinned Today tabs inactive for 24 hours move
+  automatically into a searchable Archive (`collectExpiredTodayTabs`), skipping
+  active tabs, audio/recording tabs, loading tabs, form-dirty tabs, pinned tabs,
+  and agent-attached tabs.
+- **Boosts & Element Zapper (`<profile>/murshid-boosts.json`, `murshid://boost`).**
+  Per-host CSS (and optional JS) plus a click-to-zap inspector inside a closed
+  Shadow DOM (`ZAPPER_SCRIPT`) to hide page elements permanently.
+- **Easels (`<profile>/murshid-easels.json`, `murshid://easel`).** Local
+  freeform boards for sticky notes, link cards, captured images, and sketches.
+
+## Tabs, Sleeping, Sessions, Peek & Security
+
+- **Tab Sleeping (`app/tab-sleep.js`).** When enabled in Settings, background
+  tabs freeze after 30 minutes and discard their renderer after 4 hours,
+  reloading automatically on click. Active, audible, recording, form-dirty,
+  agent-controlled, pinned, favorite, and `murshid://` tabs stay awake.
+- **Session Capture & Restore (`app/session-store.js`).** Debounced atomic
+  snapshots in `<profile>/murshid-session.json` restore windows, bounds, Space
+  IDs, pins, and tab groups on launch. Incognito and app-mode windows are never
+  captured.
+- **Peek (`app/peek.js`) & Page-First Shortcuts (`app/commands-preload.js`).**
+  `Shift+Click` (or *Peek link* in the context menu) opens a centered card view;
+  `Esc` dismisses it and `Cmd/Ctrl+O` promotes it to a tab. `Mod+F`, `Mod+K`,
+  and `Mod+S` let the active web page handle `keydown` first and invoke Murshid
+  only when unhandled.
+- **HTTPS-Only Mode (`app/https-only.js`).** Upgrades top-level `http://`
+  navigations to `https://` (skipping `localhost`, single-label/private hosts,
+  and per-session user exceptions), detects immediate downgrade redirects, and
+  presents `murshid://error?mode=https` with an explicit *Continue to HTTP site*
+  button.
+- **Inline Persistent Permissions (`app/permissions.js`).** Prompts queue in a
+  non-blocking `#permission-bar` below the toolbar, persist per origin in
+  `<profile>/murshid-permissions.json`, and can be inspected or reset per origin
+  in `murshid://settings`.
 
 ## Ad and tracker blocking
 
@@ -99,12 +186,15 @@ library's engine format, under the GPL-3.0.
   `@ghostery/adblocker`, since a stored engine loads only with the library
   version that wrote it (`npm test` checks), and before releases, so new
   installs start with recent lists.
-- **Tests:** `test/adblock.test.cjs` (in `npm test`) runs the real
-  webRequest listeners against a small engine. `npm run test:adblock` starts
-  Murshid with a fresh profile and checks, against real ad and tracker host
-  names pointed at a local server: blocking, element hiding, what WebBrain's
-  `chrome.webRequest` sees, its side panel, the ⋮ menu item and the Settings
-  switch. With `MURSHID_TEST_ADBLOCK_REFRESH=1` it also downloads the lists.
+- **Standard vs. Strict & Custom Filters:** `Settings → Ad blocking` offers
+  **Standard** (bundled lists) and **Strict** (`STRICT_RULES` blocking common
+  third-party telemetry/analytics/ping patterns), plus custom EasyList filter
+  lines and external filter-list URLs cached in `<profile>/adblock/custom-lists.json`.
+  `Adblock.attachSession(ses)` extends blocking and element hiding to extra
+  sessions such as Incognito windows without duplicating IPC registration.
+- **Tests:** `test/adblock.test.cjs` and `test/workspace-features.test.cjs` (in
+  `npm test`) check standard, strict, custom rules, and extra sessions;
+  `npm run test:adblock` tests live blocking end to end in Electron.
 
 Ghostery's Electron wrapper, `@ghostery/adblocker-electron`, is not a
 dependency: Murshid would use nothing of it but its preload, which is a
@@ -183,7 +273,7 @@ adds `tabs`, `windows`, `action`, `contextMenus`, `cookies`, `notifications`,
 | `chrome.tabs.captureVisibleTab` | `webContents.capturePage()`, PNG or JPEG. |
 | `chrome.offscreen` | A hidden window in the same session. |
 | `chrome.downloads` | The session's real downloads (`download`, `search`, `pause`/`resume`/`cancel`, `erase`, `open`, `show`, events). |
-| `chrome.tabGroups`, `chrome.tabs.group` | Group ids are kept so callers work; there is no group UI yet. |
+| `chrome.tabGroups`, `chrome.tabs.group` | Full group state, colors, titles, collapse state, and chrome UI chips in both the horizontal strip and Arc sidebar. |
 | `chrome.identity.launchWebAuthFlow` | A sign-in window that stops at `https://<id>.chromiumapp.org/`. |
 | `chrome.search.query` | Murshid's search engine setting. |
 | `chrome.runtime.getContexts`, `runtime.lastError` | Answers for side panels and offscreen documents; `lastError` set for Murshid's own callback APIs. |
@@ -195,46 +285,67 @@ WebBrain's service worker alive, so a run waiting on a model reply is not cut
 off by the 30-second idle timeout.
 
 Not there yet: `chrome.tabCapture`, `chrome.identity.getAuthToken`,
-`contextMenus.update` (a no-op in electron-chrome-extensions), a tab-group UI,
+`contextMenus.update` (a no-op in electron-chrome-extensions),
 the PDF viewer's MIME handler, and Chrome Web Store installs.
+
+For controlling Murshid from external coding agents via the built-in local MCP
+server (`--mcp`), see [External Agents & Local MCP](docs/agents.md).
 
 ## Layout
 
 ```
 app/
-  main.js          startup, session, extension loading, IPC for the chrome UI
-  window.js        one browser window: tabs, side panel, layout
-  tab.js           one tab (a WebContentsView)
-  crx/             extension API bridge (see above)
-  ui/              the browser chrome: tab strip, toolbar, panel header
-  pages/           murshid://newtab, settings, about, error
-  commands.js      shortcuts (before-input-event on Windows/Linux, app menu on macOS)
-  menu.js          app menu, ⋮ menu, tab menu
-  downloads.js     download tracking shared by the toolbar and chrome.downloads
-  companion.js     find and start WebBrain Companion; read subscription quotas
-                   from its panel API for the toolbar's quota button
-  permissions.js   site permission prompts
-  identity.js      user agent and client hints; owns the session's webRequest listeners
-  adblock/         ad and tracker blocking: lists, engine, bundled engine (see above)
-  i18n.js          interface language, strings, right-to-left layout
-  locales/         en, tr, ar, fa: Murshid's own strings
+  main.js             startup, sessions, incognito/app windows, IPC, MCP wiring
+  window.js           browser window: horizontal strip / Arc sidebar, tabs, panel
+  tab.js              one tab (WebContentsView), sleep/discard, Boost injection
+  tab-sleep.js        30m freeze / 4h discard policy and keep-awake guards
+  session-store.js    debounced atomic session capture/restore (murshid-session.json)
+  spaces.js           Arc Spaces, Favorites, Pinned tabs, Folders, 24h Auto-Archive
+  boosts.js           per-host CSS/JS customization and Shadow DOM Element Zapper
+  easels.js           local sticky/link/image/sketch canvas boards
+  peek.js             floating Shift+Click link preview card and tab promotion
+  agent-toast.js      floating "<Agent> is using Murshid" pill with Stop button
+  https-only.js       main-frame HTTP->HTTPS upgrade & downgrade loop guard
+  omnibox.js          command bar: WebBrain (@/?), > actions, % tabs, Site Search
+  omnibox-prefs.js    time-decayed learned omnibox pick preferences
+  history.js          local history & frecency scoring
+  crx/                extension API bridge (sidePanel, debugger, tabGroups, ...)
+  mcp/                opt-in local socket/pipe JSON-RPC MCP server & stdio bridge
+  ui/                 browser chrome (index.html), popup.html, peek.html, toast.html
+  pages/              murshid://newtab, settings, boost, easel, about, error, updates
+  commands.js         shortcuts + PAGE_YIELDABLE page-first key routing
+  commands-preload.js frame preload for Shift+Click Peek, yieldable keys & dirty forms
+  menu.js             app menu, ⋮ menu, tab/group/site context menus
+  downloads.js        download tracking shared by the toolbar and chrome.downloads
+  companion.js        find/start WebBrain Companion & quota pill summary
+  permissions.js      inline non-blocking permission queue & per-origin store
+  identity.js         user agent, client hints, HTTPS-Only & MCP network hooks
+  adblock/            Standard/Strict/custom filter lists, engine & multi-session IPC
+  i18n.js             interface language, strings, right-to-left layout
+  locales/            en, tr, ar, fa, hi, az, he, el, ru, uk strings
+docs/
+  agents.md           WebBrain prompt integration & local MCP setup guide
 assets/
-  icons/           app icon, .ico, PNGs, macOS template images
+  icons/              app icon, .ico, PNGs, macOS template images
 packaging/
-  murshid.nsh      NSIS hook: stop the Companion before uninstalling
+  murshid.nsh         NSIS hook: stop the Companion before uninstalling
 scripts/
-  art/halftone.py  print the homepage pictures as gold halftone
-  art/halftone.mjs run halftone.py with a Python that has OpenCV
-  art/sources/     those pictures, with where they came from
-  art/icon.mjs     draw the icon SVGs (the fez)
-  build-icons.mjs  rasterize the icon (PNG, ICO, template images, favicons)
-  copy-art.mjs     copy the icon into web/ and render the PNG social preview
-  copy-fonts.mjs   copy the self-hosted fonts into web/fonts
-  serve.mjs        static server for web/ and assets/
-  build-adblock.mjs  rebuild app/adblock/engine.bin.gz from the filter lists
-  fetch-companion.mjs  download the Companion release into vendor/companion
-vendor/companion/  WebBrain Companion builds to bundle (not committed)
-web/               the Murshid homepage
+  art/halftone.py     print the homepage pictures as gold halftone
+  art/halftone.mjs    run halftone.py with a Python that has OpenCV
+  art/sources/        those pictures, with where they came from
+  art/icon.mjs        draw the icon SVGs (the fez)
+  build-icons.mjs     rasterize the icon (PNG, ICO, template images, favicons)
+  copy-art.mjs        copy the icon into web/ and render the PNG social preview
+  copy-fonts.mjs      copy the self-hosted fonts into web/fonts
+  i18n/build.mjs      generate localized pages under web/<code>/ and verify markup
+  serve.mjs           static server for web/ and assets/
+  build-adblock.mjs   rebuild app/adblock/engine.bin.gz from the filter lists
+  fetch-companion.mjs download the Companion release into vendor/companion
+test/
+  workspace-features.test.cjs  unit tests for sleep, session, HTTPS-Only, Arc, MCP, etc.
+  workspace-smoke.cjs  Electron integration smoke checks for layout, Peek, HTTPS & MCP/toast
+vendor/companion/     WebBrain Companion builds to bundle (not committed)
+web/                  static site: /, /arc/, /docs/, and 9 translated language trees
 ```
 
 ## Languages
@@ -362,7 +473,9 @@ under the SIL Open Font License (`web/fonts/LICENSE.txt`).
 ### Publishing the homepage
 
 The Murshid Vercel project serves `apps/murshid/web/` from the repository
-root. The separate WebBrain website lives in the top-level `web/` directory.
+root (`/` homepage, `/arc/` Arc migration welcome page, `/docs/` Docs & Agents
+guide, and localized `/<code>/` mirrors). The separate WebBrain website lives
+in the top-level `web/` directory.
 
 1. From `apps/murshid/`, run `npm run web:i18n` after editing the English
    homepage or translations. Check the output with `npm run web:i18n -- --check`.

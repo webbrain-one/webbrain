@@ -1,13 +1,16 @@
 'use strict';
 
 // A Murshid browser window. The window's own webContents is the browser chrome
-// (tab strip, toolbar, side panel header), drawn by app/ui. Tabs and the side
-// panel are WebContentsViews laid over it.
+// (tab strip / Arc sidebar, toolbar, permission bar, side panel header), drawn
+// by app/ui. Tabs, the side panel, the omnibox list, Peek and the agent toast
+// are WebContentsViews laid over it.
 
 const { BrowserWindow, WebContentsView, nativeTheme, screen } = require('electron');
 const path = require('node:path');
 const { Tab } = require('./tab');
 const { OmniboxPopup } = require('./omnibox-popup');
+const { PeekOverlay } = require('./peek');
+const { AgentToast } = require('./agent-toast');
 const { displayUrl } = require('./url');
 const i18n = require('./i18n');
 const { initialWindowBounds, displayWorkAreas } = require('./window-bounds');
@@ -17,6 +20,8 @@ const PANEL_HEADER_HEIGHT = 40;
 const SPLITTER_WIDTH = 5;
 const PANEL_MIN = 320;
 const PANEL_MAX_FRACTION = 0.6;
+const SIDEBAR_MIN = 200;
+const SIDEBAR_MAX_FRACTION = 0.4;
 
 const THEME = {
   dark: { strip: '#140f0d', symbol: '#f1e6d0' },
@@ -30,10 +35,16 @@ function themeColors() {
 class MurshidWindow {
   /**
    * @param {object} ctx shared app context (session, extensions, settings, ...)
-   * @param {{bounds?: Electron.Rectangle}} [options]
+   * @param {{bounds?: Electron.Rectangle, incognito?: boolean, appMode?: boolean, spaceId?: string}} [options]
    */
-  constructor(ctx, { bounds } = {}) {
+  constructor(ctx, { bounds, incognito = false, appMode = false, spaceId = null } = {}) {
     this.ctx = ctx;
+    this.incognito = Boolean(incognito);
+    this.appMode = Boolean(appMode);
+    this.activeSpaceId = spaceId || ctx.spaces?.data?.activeSpaceId || 'default';
+    this.windowSession = this.incognito && typeof ctx.createIncognitoSession === 'function'
+      ? ctx.createIncognitoSession()
+      : null;
     this.tabs = [];
     this.activeTab = null;
     this.chromeHeight = DEFAULT_CHROME_HEIGHT;
@@ -43,7 +54,12 @@ class MurshidWindow {
     this.closedTabs = [];
     this.stateTimer = null;
     this.uiReady = false;
+    this.syntheticTabSeq = 1_000_000;
+    this.permissionQueue = [];
+    this.currentPermission = null;
     this.omniPopup = new OmniboxPopup(this);
+    this.peek = new PeekOverlay(this);
+    this.agentToast = new AgentToast(this);
 
     const isMac = process.platform === 'darwin';
     const colors = themeColors();
@@ -54,7 +70,7 @@ class MurshidWindow {
       minWidth: 520,
       minHeight: 380,
       show: false,
-      title: 'Murshid',
+      title: this.incognito ? 'Murshid (Private)' : 'Murshid',
       icon: ctx.icon,
       backgroundColor: colors.strip,
       titleBarStyle: isMac ? 'hiddenInset' : 'hidden',
@@ -73,7 +89,11 @@ class MurshidWindow {
     this.id = this.win.id;
     this.ui = this.win.webContents;
     this.ui.loadFile(path.join(__dirname, 'ui', 'index.html'), {
-      query: { platform: process.platform },
+      query: {
+        platform: process.platform,
+        ...(this.incognito ? { incognito: '1' } : {}),
+        ...(this.appMode ? { appMode: '1' } : {}),
+      },
     });
     this.ui.on('before-input-event', (event, input) => this.ctx.commands.handleInput(event, input, this));
     this.ui.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -86,7 +106,9 @@ class MurshidWindow {
     this.win.on('enter-full-screen', () => { this.layout(); this.scheduleState(); });
     this.win.on('leave-full-screen', () => { this.htmlFullscreen = false; this.layout(); this.scheduleState(); });
     this.win.on('focus', () => {
-      if (this.activeTab) this.ctx.extensions.selectTab(this.activeTab.wc);
+      if (this.activeTab && !this.incognito && !this.activeTab.discarded) {
+        this.ctx.extensions.selectTab(this.activeTab.wc);
+      }
       this.ctx.onWindowFocused?.(this);
     });
     this.win.on('close', (event) => {
@@ -122,20 +144,54 @@ class MurshidWindow {
     nativeTheme.on('updated', this.onTheme);
   }
 
+  session() {
+    return this.windowSession || this.ctx.ses;
+  }
+
+  sesIsPersistent() {
+    if (this.incognito) return false;
+    try { return this.session()?.isPersistent?.() !== false; } catch { return true; }
+  }
+
+  nextSyntheticTabId() {
+    this.syntheticTabSeq += 1;
+    return this.syntheticTabSeq;
+  }
+
   // ---------------------------------------------------------------- tabs
 
   /**
    * @param {{url?: string, active?: boolean, after?: Tab, index?: number,
-   *          webContents?: Electron.WebContents, webPreferences?: object}} options
+   *          webContents?: Electron.WebContents, webPreferences?: object,
+   *          spaceId?: string, discarded?: boolean, title?: string}} options
    */
-  addTab({ url, active = true, after, index, webContents, webPreferences } = {}) {
-    const tab = new Tab(this, { url: webContents ? undefined : (url || 'murshid://newtab'), webContents, webPreferences });
+  addTab({ url, active = true, after, index, webContents, webPreferences, spaceId, discarded = false, title = '' } = {}) {
+    const tab = new Tab(this, {
+      url: webContents ? undefined : (url || 'murshid://newtab'),
+      webContents,
+      webPreferences,
+      spaceId: spaceId || this.activeSpaceId,
+      discarded,
+      title,
+    });
     let at = this.tabs.length;
     if (Number.isInteger(index)) at = Math.max(0, Math.min(index, this.tabs.length));
     else if (after && this.tabs.includes(after)) at = this.tabs.indexOf(after) + 1;
     this.tabs.splice(at, 0, tab);
-    this.ctx.extensions.addTab(tab.wc, this.win);
+    if (!this.incognito && !tab.discarded) {
+      this.ctx.extensions.addTab(tab.wc, this.win);
+    }
+    this.attachTabDestroy(tab);
+    if (active || !this.activeTab) this.selectTab(tab);
+    else this.scheduleState();
+    this.ctx.scheduleSessionSave?.();
+    return tab;
+  }
+
+  attachTabDestroy(tab) {
+    if (!tab.wc || typeof tab.wc.once !== 'function') return;
     tab.wc.once('destroyed', () => {
+      if (tab._discarding) return;
       const entry = tab.pendingClose;
       if (entry && entry.url) {
         this.closedTabs.push({ url: entry.url, index: entry.index });
@@ -145,9 +201,6 @@ class MurshidWindow {
       entry?.resolve(true);
       if (entry && !this.tabs.length && !this.closingWindow && !this.win.isDestroyed()) this.win.close();
     });
-    if (active || !this.activeTab) this.selectTab(tab);
-    else this.scheduleState();
-    return tab;
   }
 
   getTab(id) {
@@ -157,28 +210,57 @@ class MurshidWindow {
   selectTab(tab) {
     if (!tab || !this.tabs.includes(tab)) return;
     const previous = this.activeTab;
-    if (previous !== tab) this.closeOmnibox();
+    if (previous !== tab) {
+      this.closeOmnibox();
+      if (previous && !previous.discarded) previous.lastActiveAt = Date.now();
+    }
+    if (tab.discarded || tab.sleeping) tab.wake();
+    tab.lastActiveAt = Date.now();
+    if (tab.spaceId && tab.spaceId !== this.activeSpaceId && this.ctx.settings?.get?.('layoutMode') === 'arc') {
+      this.activeSpaceId = tab.spaceId;
+      this.ctx.spaces?.selectSpace?.(tab.spaceId);
+    }
     this.activeTab = tab;
-    if (previous && previous !== tab && !previous.wc.isDestroyed()) {
+    if (previous && previous !== tab && previous.view && !previous.wc?.isDestroyed?.()) {
       try { this.win.contentView.removeChildView(previous.view); } catch {}
     }
-    this.win.contentView.addChildView(tab.view);
-    this.ctx.extensions.selectTab(tab.wc);
+    if (tab.view) this.win.contentView.addChildView(tab.view);
+    if (!this.incognito && !tab.discarded) {
+      this.ctx.extensions.selectTab(tab.wc);
+    }
     this.syncPanel();
     this.layout();
+    this.omniPopup.raise();
+    this.peek.raise();
+    this.agentToast.raise();
     this.pushState();
     if (tab.isNewTabPage()) this.focusOmnibox();
-    else tab.wc.focus();
+    else if (!tab.discarded) tab.wc.focus();
   }
 
   closeTab(tab) {
-    if (!tab || !this.tabs.includes(tab) || tab.wc.isDestroyed()) return Promise.resolve(false);
+    if (!tab || !this.tabs.includes(tab)) return Promise.resolve(false);
+    if (tab.discarded || tab.wc.isDestroyed?.()) {
+      const idx = this.tabs.indexOf(tab);
+      if (!tab.isNewTabPage() && tab.url) {
+        this.closedTabs.push({ url: tab.url, index: idx });
+        if (this.closedTabs.length > 25) this.closedTabs.shift();
+        if (!this.incognito) this.ctx.spaces?.archiveTab?.({ url: tab.url, title: tab.title, favicon: tab.favicon, spaceId: tab.spaceId });
+      }
+      this.forgetTab(tab);
+      if (!this.tabs.length && !this.closingWindow && !this.win.isDestroyed()) this.win.close();
+      return Promise.resolve(true);
+    }
     if (tab.pendingClose) return tab.pendingClose.promise;
     let resolve;
     const promise = new Promise((done) => { resolve = done; });
-    tab.pendingClose = { url: tab.isNewTabPage() ? '' : tab.url, index: this.tabs.indexOf(tab), promise, resolve };
+    const closingUrl = tab.isNewTabPage() ? '' : tab.url;
+    if (!this.incognito && closingUrl && !this.closingWindow) {
+      this.ctx.spaces?.archiveTab?.({ url: closingUrl, title: tab.title, favicon: tab.favicon, spaceId: tab.spaceId });
+    }
+    tab.pendingClose = { url: closingUrl, index: this.tabs.indexOf(tab), promise, resolve };
     try { tab.wc.close({ waitForBeforeUnload: true }); }
-    catch (error) { tab.pendingClose = null; resolve(false); }
+    catch { tab.pendingClose = null; resolve(false); }
     return promise;
   }
 
@@ -186,9 +268,14 @@ class MurshidWindow {
     const idx = this.tabs.indexOf(tab);
     if (idx === -1) return;
     this.tabs.splice(idx, 1);
-    try { this.win.contentView.removeChildView(tab.view); } catch {}
-    try { if (!tab.wc.isDestroyed()) this.ctx.extensions.removeTab(tab.wc); } catch {}
-    this.ctx.crx?.onTabRemoved(tab.id);
+    if (tab.view) {
+      try { this.win.contentView.removeChildView(tab.view); } catch {}
+    }
+    if (!this.incognito) {
+      try { if (!tab.wc.isDestroyed()) this.ctx.extensions.removeTab(tab.wc); } catch {}
+      this.ctx.crx?.onTabRemoved(tab.id);
+      this.ctx.mcp?.forgetTab?.(tab.id);
+    }
     this.destroyPanel(`tab:${tab.id}`);
     if (this.activeTab === tab) {
       this.activeTab = null;
@@ -196,6 +283,7 @@ class MurshidWindow {
       if (next) this.selectTab(next);
     }
     this.scheduleState();
+    this.ctx.scheduleSessionSave?.();
   }
 
   reopenClosedTab() {
@@ -209,6 +297,7 @@ class MurshidWindow {
     this.tabs.splice(from, 1);
     this.tabs.splice(Math.max(0, Math.min(toIndex, this.tabs.length)), 0, tab);
     this.scheduleState();
+    this.ctx.scheduleSessionSave?.();
   }
 
   cycleTab(delta) {
@@ -222,10 +311,56 @@ class MurshidWindow {
     if (tab) this.selectTab(tab);
   }
 
+  // ------------------------------------------------------- overlays & prompts
+
+  openPeek(url) {
+    this.peek.show(url);
+  }
+
+  showAgentToast({ agentName, action } = {}) {
+    this.agentToast.show({ agentName, action });
+    this.omniPopup.raise();
+    this.peek.raise();
+  }
+
+  hideAgentToast() {
+    this.agentToast.hide();
+  }
+
+  showPermissionPrompt(prompt) {
+    return new Promise((resolve) => {
+      this.permissionQueue.push({ kind: 'permission', prompt, resolve });
+      this.advancePermissionQueue();
+    });
+  }
+
+  showScreenSharePrompt(prompt) {
+    return new Promise((resolve) => {
+      this.permissionQueue.push({ kind: 'screen', prompt, resolve });
+      this.advancePermissionQueue();
+    });
+  }
+
+  advancePermissionQueue() {
+    if (this.currentPermission || !this.permissionQueue.length) return;
+    this.currentPermission = this.permissionQueue.shift();
+    this.scheduleState();
+  }
+
+  resolvePermissionPrompt(id, answer) {
+    const cur = this.currentPermission;
+    if (!cur || cur.prompt.id !== id) return false;
+    this.currentPermission = null;
+    try { cur.resolve(answer); } catch {}
+    this.scheduleState();
+    this.advancePermissionQueue();
+    return true;
+  }
+
   // -------------------------------------------------------------- layout
 
   setChromeHeight(height) {
-    const value = Math.max(0, Math.min(200, Math.round(height)));
+    const value = Math.max(0, Math.min(360, Math.round(height)));
     if (value === this.chromeHeight) return;
     this.chromeHeight = value;
     this.layout();
@@ -238,6 +373,22 @@ class MurshidWindow {
     this.scheduleState();
   }
 
+  arcSidebarWidth(totalWidth) {
+    const max = Math.max(SIDEBAR_MIN, Math.floor(totalWidth * SIDEBAR_MAX_FRACTION));
+    const saved = this.ctx.settings?.get?.('sidebarWidth') || 260;
+    return Math.max(SIDEBAR_MIN, Math.min(max, saved));
+  }
+
+  resizeSidebar(clientX) {
+    const { width } = this.win.getContentBounds();
+    const rtl = i18n.dir() === 'rtl';
+    const next = Math.round(rtl ? width - clientX - SPLITTER_WIDTH / 2 : clientX - SPLITTER_WIDTH / 2);
+    const max = Math.max(SIDEBAR_MIN, Math.floor(width * SIDEBAR_MAX_FRACTION));
+    this.ctx.settings?.set?.('sidebarWidth', Math.max(SIDEBAR_MIN, Math.min(max, next)));
+    this.layout();
+    this.scheduleState();
+  }
+
   panelWidth(totalWidth) {
     const max = Math.max(PANEL_MIN, Math.floor(totalWidth * PANEL_MAX_FRACTION));
     return Math.max(PANEL_MIN, Math.min(max, this.ctx.settings.get('sidePanelWidth') || 420));
@@ -246,23 +397,32 @@ class MurshidWindow {
   layout() {
     if (this.win.isDestroyed()) return;
     const { width, height } = this.win.getContentBounds();
-    const panel = this.visiblePanelKey ? this.panelViews.get(this.visiblePanelKey) : null;
+    const panel = !this.incognito && this.visiblePanelKey ? this.panelViews.get(this.visiblePanelKey) : null;
     if (this.htmlFullscreen) {
-      this.activeTab?.view.setBounds({ x: 0, y: 0, width, height });
+      this.activeTab?.view?.setBounds({ x: 0, y: 0, width, height });
       if (panel) panel.view.setVisible(false);
+      this.peek.layout();
+      this.agentToast.layout();
       return;
     }
     const top = this.chromeHeight;
-    const panelW = panel ? this.panelWidth(width) : 0;
-    const contentW = panel ? width - panelW - SPLITTER_WIDTH : width;
-    // The side panel sits at the end of the line: on the right, or on the left
-    // when the interface reads right to left (Arabic, Persian). Positions below
-    // are where things appear on screen; when Chromium's own locale is right to
-    // left it mirrors child views, so they are flipped back first.
+    const isArc = !this.appMode && this.ctx.settings?.get?.('layoutMode') === 'arc';
+    const sidebarCollapsed = Boolean(this.ctx.settings?.get?.('sidebarCollapsed'));
+    const sidebarW = isArc && !sidebarCollapsed ? this.arcSidebarWidth(width) : 0;
+    const sidebarTotal = sidebarW ? sidebarW + SPLITTER_WIDTH : 0;
+    const panelW = panel ? this.panelWidth(Math.max(PANEL_MIN, width - sidebarTotal)) : 0;
+    const panelTotal = panel ? panelW + SPLITTER_WIDTH : 0;
+    const contentW = Math.max(0, width - sidebarTotal - panelTotal);
     const rtl = i18n.dir() === 'rtl';
     const onScreen = (x, w) => (i18n.frameDir() === 'rtl' ? width - x - w : x);
-    const contentX = panel && rtl ? panelW + SPLITTER_WIDTH : 0;
-    this.activeTab?.view.setBounds({ x: onScreen(contentX, Math.max(0, contentW)), y: top, width: Math.max(0, contentW), height: Math.max(0, height - top) });
+    const contentX = rtl ? panelTotal : sidebarTotal;
+
+    this.activeTab?.view?.setBounds({
+      x: onScreen(contentX, contentW),
+      y: top,
+      width: contentW,
+      height: Math.max(0, height - top),
+    });
     if (panel) {
       panel.view.setVisible(true);
       panel.view.setBounds({
@@ -273,12 +433,19 @@ class MurshidWindow {
       });
     }
     this.panelGeometry = panel ? { width: panelW, splitter: SPLITTER_WIDTH, header: PANEL_HEADER_HEIGHT } : null;
+    this.sidebarGeometry = sidebarW ? { width: sidebarW, splitter: SPLITTER_WIDTH } : null;
+    this.peek.layout();
+    this.agentToast.layout();
   }
 
   // ----------------------------------------------------------- side panel
 
   /** Show whichever panel the side panel state says belongs to the active tab. */
   syncPanel() {
+    if (this.incognito) {
+      this.hidePanel();
+      return;
+    }
     const want = this.ctx.crx?.panelFor(this) || null; // { key, url } | null
     if (!want) {
       this.hidePanel();
@@ -319,6 +486,8 @@ class MurshidWindow {
       this.win.contentView.addChildView(entry.view);
       this.visiblePanelKey = want.key;
       this.omniPopup.raise();
+      this.peek.raise();
+      this.agentToast.raise();
     }
     this.layout();
     this.scheduleState();
@@ -364,13 +533,13 @@ class MurshidWindow {
     if (this.uiReady) this.ui.send('murshid:omnibox-close');
   }
 
-  focusOmnibox() {
+  focusOmnibox({ commandBar = false } = {}) {
     if (!this.uiReady) {
       this.focusOmniboxWhenReady = true;
       return;
     }
     this.ui.focus();
-    this.ui.send('murshid:focus-omnibox');
+    this.ui.send('murshid:focus-omnibox', { commandBar });
   }
 
   sendFindResult(tab, result) {
@@ -388,42 +557,73 @@ class MurshidWindow {
   pushState() {
     if (this.win.isDestroyed() || !this.uiReady) return;
     const newTabUrls = this.ctx.newTabUrls();
-    const panelEntry = this.visiblePanelKey && this.panelViews.get(this.visiblePanelKey);
+    const panelEntry = !this.incognito && this.visiblePanelKey && this.panelViews.get(this.visiblePanelKey);
     let panelTitle = 'WebBrain';
     try { panelTitle = panelEntry?.view.webContents.getTitle() || 'WebBrain'; } catch {}
+    const isArc = !this.appMode && this.ctx.settings?.get?.('layoutMode') === 'arc';
+    const curPerm = this.currentPermission
+      ? { kind: this.currentPermission.kind, ...this.currentPermission.prompt }
+      : null;
+
     this.ui.send('murshid:state', {
       platform: process.platform,
+      incognito: this.incognito,
+      appMode: this.appMode,
       maximized: this.win.isMaximized(),
       fullscreen: this.win.isFullScreen(),
       htmlFullscreen: this.htmlFullscreen,
       activeId: this.activeTab?.id ?? null,
+      layoutMode: isArc ? 'arc' : 'chrome',
+      layoutChosen: this.ctx.settings?.get?.('layoutChosen') !== false,
+      sidebarCollapsed: Boolean(this.ctx.settings?.get?.('sidebarCollapsed')),
+      sidebar: this.sidebarGeometry || (isArc && !this.ctx.settings?.get?.('sidebarCollapsed')
+        ? { width: this.arcSidebarWidth(this.win.getContentBounds().width), splitter: SPLITTER_WIDTH }
+        : null),
+      activeSpaceId: this.activeSpaceId,
+      spaces: !this.incognito ? (this.ctx.spaces?.snapshot?.() || null) : null,
+      groups: !this.incognito ? (this.ctx.crx?.groupsForWindow?.(this.id) || []) : [],
+      boost: !this.incognito && this.activeTab ? (this.ctx.boosts?.getForUrl?.(this.activeTab.url) || null) : null,
+      httpsOnly: Boolean(this.ctx.settings?.get?.('httpsOnly')),
+      permissionPrompt: curPerm,
       tabs: this.tabs.map((tab) => {
         const s = tab.state();
         return { ...s, displayUrl: displayUrl(s.url, newTabUrls) };
       }),
       panel: this.panelGeometry ? { ...this.panelGeometry, title: /^chrome-extension:/.test(panelTitle) ? 'WebBrain' : panelTitle } : null,
-      webBrain: this.ctx.webBrainInfo(),
+      webBrain: this.incognito ? { loaded: false, version: null, icon: null } : this.ctx.webBrainInfo(),
       downloads: this.ctx.downloads?.summary() || null,
       updates: this.ctx.updates?.snapshot() || null,
       adblock: this.ctx.adblockSite?.(this.activeTab) || null,
-      companion: this.ctx.companion?.uiState() || null,
+      companion: this.incognito ? null : (this.ctx.companion?.uiState() || null),
     });
   }
 
   rememberBounds() {
     if (this.win.isDestroyed() || this.win.isFullScreen() || this.win.isMinimized()) return;
-    if (!this.win.isMaximized()) this.ctx.settings.set('windowBounds', this.win.getBounds());
+    if (!this.win.isMaximized() && !this.incognito && !this.appMode) {
+      this.ctx.settings.set('windowBounds', this.win.getBounds());
+    }
     this.ctx.rememberSession?.(this);
   }
 
   onClosed() {
     nativeTheme.off('updated', this.onTheme);
+    while (this.permissionQueue.length) {
+      const item = this.permissionQueue.shift();
+      try { item.resolve(null); } catch {}
+    }
+    if (this.currentPermission) {
+      try { this.currentPermission.resolve(null); } catch {}
+      this.currentPermission = null;
+    }
     for (const tab of [...this.tabs]) {
-      this.ctx.crx?.onTabRemoved(tab.id);
+      if (!this.incognito) this.ctx.crx?.onTabRemoved(tab.id);
       tab.destroy();
     }
     for (const key of [...this.panelViews.keys()]) this.destroyPanel(key);
     this.omniPopup.destroy();
+    this.peek.destroy();
+    this.agentToast.destroy();
     this.tabs = [];
     this.ctx.onWindowClosed(this);
   }

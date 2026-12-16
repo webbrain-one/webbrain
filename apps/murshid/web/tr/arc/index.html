@@ -1,0 +1,313 @@
+<!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/arc/index.html and scripts/i18n/tr.json: edit those, then run npm run web:i18n. -->
+<html lang="tr" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc kullanıcıları için Murshid — Alanlar, Komut Çubuğu ve Boost'lar, açık kaynak</title>
+<meta name="description" content="Masaüstü Arc'ı mı özlüyorsunuz? Murshid; Alanlar, Favoriler, Sabit Klasörler, 24 saat Otomatik Arşiv, Boost'lar, Şövaleler, Peek ve WebBrain'li ⌘T'yi Windows, macOS ve Linux'a getiriyor — açık kaynak.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Arc kullanıcıları için Murshid — iş akışını koruyun, açık kaynak">
+<meta property="og:description" content="Alanlar, Sabit Klasörler, 24s Otomatik Arşiv, Peek, Boost'lar, Şövaleler ve ⌘T içinde WebBrain — macOS, Windows ve Linux'ta.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/tr/arc/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/tr/arc/">
+<link rel="alternate" hreflang="en" href="https://murshid.one/arc/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/arc/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/arc/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/arc/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/arc/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/arc/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/arc/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/arc/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/arc/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/arc/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/arc/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Murshid ana sayfa">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid bir geliştirme önizlemesidir">Önizleme</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="./" aria-current="page">Arc kullanıcıları için</a>
+    <a class="nav-link" href="../docs/">Belgeler</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub'da Murshid"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span><span lang="en">Murshid</span>'i indirin</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Dil: Türkçe"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>TR</span></summary>
+      <ul>
+        <li><a href="../../arc/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="./" hreflang="tr" lang="tr" data-lang-link="tr" aria-current="page">Türkçe</a></li>
+        <li><a href="../../ar/arc/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../../fa/arc/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../../hi/arc/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../../az/arc/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../../he/arc/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../../el/arc/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../../ru/arc/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../../uk/arc/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Üst kısmı kırmızı göster" title="Üst kısmı kırmızı yap" data-to-red="Üst kısmı kırmızı yap" data-to-yellow="Üst kısmı sarı yap"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero" aria-labelledby="arc-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow"><span lang="en">Arc</span> kullanıcılarına hoş geldiniz</p>
+    <h1 id="arc-hero-title"><span lang="en">Arc</span> iş akışını koruyun,<br><em>açık ve canlı.</em></h1>
+    <p class="lede">Arc bir tarayıcının nasıl hissettirebileceğini gösterdi — dikey alanlar, sabit ev sekmeleri, komut çubuğu, Boost ve Şövaleler — sonra masaüstünden uzaklaştı. Murshid bu sakin çalışma alanını <strong>GPL-3.0</strong> ile <strong>macOS, Windows ve Linux</strong>'a getiriyor; WebBrain ajanını da doğrudan <code>⌘T</code> içine örüyor.</p>
+    <div class="cta">
+      <a class="button" href="../#get"><span><span lang="en">Murshid</span>'i indirin</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="../docs/">Belgeler ve <span lang="en">MCP</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<section class="compare-section" aria-labelledby="compare-title">
+  <header class="section-head">
+    <p class="eyebrow">Dayatma yok</p>
+    <h2 id="compare-title">İki düzen.<br><em>Tek tık uzağınızda.</em></h2>
+    <p>Bilgisayarınıza oturan herkes dikey kenar çubuğu istemez. Murshid ilk açılışta tercihinizi sorar ve sekmelerinizi kapatmadan Klasik Chrome ile Arc Kenar Çubuğu arasında pürüzsüzce geçiş yapar.</p>
+  </header>
+
+  <div class="compare-grid">
+    <article class="compare-card">
+      <h3>Klasik Chrome</h3>
+      <p>Sürüklemeli tanıdık yatay sekme şeridi, renkli sekme grupları, sessize alma/sabitleme ve web siteleri için maksimum dikey alan.</p>
+      <div class="wireframe" aria-hidden="true">
+        <div class="wf-bar">
+          <span class="wf-pill on">Inbox</span>
+          <span class="wf-pill gold">Docs · 3</span>
+          <span class="wf-pill">PR #412</span>
+        </div>
+        <div class="wf-bar">
+          <span class="wf-pill">←</span>
+          <span class="wf-pill">↻</span>
+          <span class="wf-pill" style="flex:1">https://github.com/webbrain-one/webbrain</span>
+          <span class="wf-pill gold">WebBrain</span>
+        </div>
+        <div class="wf-page">
+          <span>Tam genişlikte Chromium görünümü · Yanında sabitlenmiş WebBrain</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="compare-card accent">
+      <h3>Arc Kenar Çubuğu</h3>
+      <p>Alanlar, Favoriler, Sabit URL'ler ve Klasörler, 24 saat otomatik arşivli Bugün sekmeleri ve <code>⌘T</code> komut çubuğu barındıran boyutlandırılabilir sol (veya RTL sağ) kenar çubuğu.</p>
+      <div class="wireframe" aria-hidden="true">
+        <div class="wf-arc">
+          <div class="wf-rail">
+            <div class="wf-favs"><span class="wf-fav"></span><span class="wf-fav"></span><span class="wf-fav"></span></div>
+            <div class="wf-item on">✦ Personal</div>
+            <div class="wf-item">▸ Pinned Folder</div>
+            <div class="wf-item">Today · Docs</div>
+            <div class="wf-item">Archive (24h)</div>
+          </div>
+          <div class="wf-page">
+            <span class="wf-command">⌘T · @ask WebBrain · &gt; · %</span>
+            <span>Alanlar + Arşiv + Boost'lar + Şövaleler — hepsi yerel</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="carries" aria-labelledby="transfer-title">
+  <header class="section-head">
+    <p class="eyebrow">Neler taşınıyor</p>
+    <h2 id="transfer-title"><span lang="en">Arc</span>'ta sevdiğiniz her şey,<br><em>ve yerel bir ajan.</em></h2>
+    <p>Sekmelerin hızlı, yerel ve programlanabilir kalması için doğrudan Electron ve Chromium içine inşa edildi.</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <p class="num">01 · Kenar çubuğu</p>
+      <h3>Alanlar, Favoriler ve Klasörler</h3>
+      <p class="card-text">İş, Kişisel ve Araştırma için simge vurguları, paylaşılan Favoriler, daraltılabilir klasörler ve ana URL'sini hatırlayan Sabit sekmeler.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">02 · Düzen</p>
+      <h3>Bugün sekmeleri ve 24s Oto-Arşiv</h3>
+      <p class="card-text">24 saat boşta kalan sabitlenmemiş sekmeler aranabilir Arşiv çekmecesine taşınır; etkin, medya oynatan, form dolu ve ajan sekmeleri güvende kalır.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">03 · ⌘T + YZ</p>
+      <h3>WebBrain çalıştıran Komut Çubuğu</h3>
+      <p class="card-text"><code>⌘T</code>; açık sekmeler (<code>%</code>), eylemler (<code>&gt;</code>) ve Site Araması (<code>Tab</code>) başlatıcısını açar — ayrıca sayfanızda WebBrain'e sormak veya iş vermek için <code>@</code>, <code>?</code> ve <code>/act</code> sunar.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">04 · Hızlı bakış</p>
+      <h3>Shift+Tıklama ile Peek önizlemesi</h3>
+      <p class="card-text">Sekme yığınınızı kirletmeden bağlantılara ortalanmış yüzer pencerede göz atın. Kapatmak için <code>Esc</code>, gerçek sekmeye dönüştürmek için <code>Cmd/Ctrl+O</code> tuşuna basın.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">05 · Tasarım</p>
+      <h3>Boost'lar ve Öğe Silgisi</h3>
+      <p class="card-text"><code>murshid://boost</code> adresinde site başına özel CSS (ve isteğe bağlı JS) yazın ya da can sıkıcı afişleri yalıtılmış Shadow-DOM silgisiyle sonsuza dek gizleyin.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">06 · Tuval</p>
+      <h3>Düşünmek için Şövaleler</h3>
+      <p class="card-text">Notlar, bağlantılar, ekran görüntüleri ve serbest çizimleri yerel olarak toplamak için kenar çubuğundan veya <code>&gt;New easel</code> ile <code>murshid://easel</code>'i açın.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">07 · Bellek</p>
+      <h3>Sekme Uyutma ve Oturum Kurtarma</h3>
+      <p class="card-text">Arka plan sekmeleri 30 dakikada donar ve 4 saatte bellekten bırakılır; atomik anlık görüntüler yeniden başlatmada pencereleri, Alanları ve grupları geri yükler.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">08 · Gizlilik</p>
+      <h3>Reklam engelleyici, Katı mod ve Yalnızca HTTPS</h3>
+      <p class="card-text">EasyList, EasyPrivacy, uBlock Unbreak ve özel listeler yerleşiktir — Yalnızca HTTPS yükseltmeleri, engellemeyen izin çubuğu ve Gizli pencerelerle eşleşir.</p>
+    </article>
+
+    <article class="card">
+      <p class="num">09 · Genişletilebilir</p>
+      <h3>Yerel MCP + Yapay Zekâ Planlarınız</h3>
+      <p class="card-text">WebBrain Companion üzerinden Claude, ChatGPT, Gemini veya yerel modelleri kullanın ya da tek tıkla Durdur ile yerel soketten Claude Code / Cursor bağlayın.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band-dark" aria-labelledby="keys-title">
+  <header class="section-head">
+    <p class="eyebrow gold">Kas hafızası</p>
+    <h2 id="keys-title">Kısayollarınız <em>zaten hazır.</em></h2>
+    <p>Kısayollar önce web uygulamalarına öncelik verir (Notion veya GitHub'da Bul/Ara gibi) ve yalnızca işlenmezse Murshid'i tetikler.</p>
+  </header>
+
+  <div class="shortcut-wrap">
+    <table class="kv-table">
+      <thead>
+        <tr>
+          <th>Kısayol</th>
+          <th>Klasik / Arc Eylemi</th>
+          <th>Murshid'de</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>T</kbd></td>
+          <td>Komut Çubuğu (Arc) / Yeni Sekme (Klasik)</td>
+          <td>Doğrudan WebBrain ile konuşmak için <code>@</code>, <code>?</code>, <code>/ask</code> veya <code>/act</code> yazın.</td>
+        </tr>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd> / <kbd>\</kbd></td>
+          <td>Arc kenar çubuğunu aç/kapat</td>
+          <td>Google Docs/Notion gibi sayfalar Kaydet'i yakaladığında <code>Mod+S</code> önceliğini sayfaya bırakır.</td>
+        </tr>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>K</kbd></td>
+          <td>Komut Çubuğuna / Adres Çubuğuna odaklan</td>
+          <td>Önce sayfa içi komut paletlerine öncelik verir; işlenmezse Murshid'e odaklanır.</td>
+        </tr>
+        <tr>
+          <td><kbd>Shift</kbd> + Click</td>
+          <td>Bağlantıyı Peek ile aç</td>
+          <td><kbd>Esc</kbd> önizlemeyi kapatır; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> tam sekmeye çevirir.</td>
+        </tr>
+        <tr>
+          <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td>
+          <td>WebBrain Yan Panelini Aç/Kapat</td>
+          <td>Kendi yapay zekâ abonelikleriniz veya yerel modellerinizle sayfa, PDF ya da ekran okur.</td>
+        </tr>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td>
+          <td>Yeni Gizli Pencere</td>
+          <td>Kalıcı olmayan oturum: geçmiş yazılmaz, WebBrain ve MCP ajanlarından gizlidir.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="honest-grid" aria-label="Honest differences">
+  <article class="honest-box">
+    <h3>Çoklu platform ve GPL-3.0</h3>
+    <p>Windows, macOS ve Linux'ta çalışır. Zorunlu Arc hesabı veya bulut bekleme listesi yok; tüm veriler profilinizde yerel kalır.</p>
+  </article>
+  <article class="honest-box">
+    <h3>DRM konusunda şeffaf</h3>
+    <p>Kapalı kaynaklı macOS sarmalayıcılarının aksine Murshid yalnızca macOS'a özel WKWebView hileleri kullanmaz; açık kaynak Chromium yapıları Widevine şifreli videoları henüz oynatmayabilir.</p>
+  </article>
+  <article class="honest-box">
+    <h3>Denemeye hazır mısınız?</h3>
+    <p><a href="../#get">Kurucuyu indirin veya kaynaktan çalıştırın →</a></p>
+  </article>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Alt bilgi">
+      <a href="../">Ana Sayfa</a>
+      <a href="../docs/">Belgeler ve <span lang="en">MCP</span></a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">Gizlilik</a>
+    </nav>
+    <p>GPL-3.0-or-later · WebBrain yerleşik açık kaynaklı Chromium tarayıcısı.</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

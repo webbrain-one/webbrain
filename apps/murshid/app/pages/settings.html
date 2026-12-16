@@ -11,6 +11,33 @@
   <div class="mark"><img src="murshid://assets/icons/murshid.svg" alt=""><span lang="en" dir="ltr">Murshid</span></div>
   <h1>{{rich:page.settings.heading}}</h1>
   <p class="lede">{{t:page.settings.lede}}</p>
+
+  <h2 class="section-heading">{{t:page.settings.arrangementHeading}}</h2>
+  <div class="panel">
+    <div class="row column">
+      <div class="k">{{t:page.settings.layoutMode}}<small>{{t:page.settings.layoutModeHelp}}</small></div>
+      <div class="choice-grid">
+        <button class="choice-card" id="layout-chrome" type="button">
+          <strong>{{t:welcome.chromeTitle}}</strong>
+          <small>{{t:welcome.chromeDesc}}</small>
+        </button>
+        <button class="choice-card" id="layout-arc" type="button">
+          <strong>{{t:welcome.arcTitle}}</strong>
+          <small>{{t:welcome.arcDesc}}</small>
+        </button>
+      </div>
+    </div>
+    <div class="row">
+      <label for="tab-sleep">{{t:page.settings.tabSleep}}<small>{{t:page.settings.tabSleepHelp}}</small></label>
+      <input id="tab-sleep" type="checkbox">
+    </div>
+    <div class="row">
+      <label for="restore-session">{{t:page.settings.restoreSession}}<small>{{t:page.settings.restoreSessionHelp}}</small></label>
+      <input id="restore-session" type="checkbox">
+    </div>
+  </div>
+
+  <h2 class="section-heading">{{t:page.settings.generalHeading}}</h2>
   <div class="panel">
     <div class="row">
       <label for="language">{{t:page.settings.language}}<small>{{t:page.settings.languageHelp}}</small></label>
@@ -33,10 +60,6 @@
       <input id="companion" type="checkbox">
     </div>
     <div class="row">
-      <label for="adblock">{{t:page.settings.adblock}}<small>{{t:page.settings.adblockHelp}}</small></label>
-      <input id="adblock" type="checkbox">
-    </div>
-    <div class="row">
       <label for="as-chrome">{{t:page.settings.asChrome}}<small>{{t:page.settings.asChromeHelp}}</small></label>
       <input id="as-chrome" type="checkbox">
     </div>
@@ -45,12 +68,71 @@
       <input id="persist-session" type="checkbox">
     </div>
   </div>
+
+  <h2 class="section-heading">{{t:page.settings.privacyHeading}}</h2>
+  <div class="panel">
+    <div class="row">
+      <label for="https-only">{{t:page.settings.httpsOnly}}<small>{{t:page.settings.httpsOnlyHelp}}</small></label>
+      <input id="https-only" type="checkbox">
+    </div>
+    <div class="row">
+      <label for="adblock">{{t:page.settings.adblock}}<small>{{t:page.settings.adblockHelp}}</small></label>
+      <input id="adblock" type="checkbox">
+    </div>
+    <div class="row">
+      <label for="adblock-mode">{{t:page.settings.adblockMode}}<small>{{t:page.settings.adblockModeHelp}}</small></label>
+      <select id="adblock-mode">
+        <option value="standard">{{t:page.settings.adblockStandard}}</option>
+        <option value="strict">{{t:page.settings.adblockStrict}}</option>
+      </select>
+    </div>
+    <div class="row column">
+      <div class="k">{{t:page.settings.customLists}}<small>{{t:page.settings.customListsHelp}}</small></div>
+      <div class="inline-form">
+        <input id="custom-list-url" type="url" dir="ltr" placeholder="https://example.com/filters.txt">
+        <button class="button" id="custom-list-add" type="button">{{t:page.settings.addList}}</button>
+      </div>
+      <div id="custom-lists-items" class="sub-list"></div>
+    </div>
+    <div class="row column">
+      <label for="custom-rules">{{t:page.settings.customRules}}<small>{{t:page.settings.customRulesHelp}}</small></label>
+      <textarea id="custom-rules" dir="ltr" rows="4" placeholder="||ads.example.com^&#10;example.com##.banner"></textarea>
+    </div>
+  </div>
+
+  <h2 class="section-heading">{{t:page.settings.mcpHeading}}</h2>
+  <div class="panel">
+    <div class="row">
+      <label for="mcp-enabled">{{t:page.settings.mcpEnabled}}<small>{{t:page.settings.mcpEnabledHelp}}</small></label>
+      <input id="mcp-enabled" type="checkbox">
+    </div>
+    <div class="row">
+      <label for="mcp-js">{{t:page.settings.mcpAllowJs}}<small>{{t:page.settings.mcpAllowJsHelp}}</small></label>
+      <input id="mcp-js" type="checkbox">
+    </div>
+    <div class="row">
+      <label for="mcp-history">{{t:page.settings.mcpAllowHistory}}<small>{{t:page.settings.mcpAllowHistoryHelp}}</small></label>
+      <input id="mcp-history" type="checkbox">
+    </div>
+    <div class="row column">
+      <div class="k">{{t:page.settings.mcpSetup}}<small id="mcp-socket" dir="ltr"></small></div>
+      <div class="actions compact">
+        <button class="button" id="mcp-copy-cli" type="button">{{t:page.settings.mcpCopyCli}}</button>
+        <button class="button" id="mcp-copy-json" type="button">{{t:page.settings.mcpCopyJson}}</button>
+        <button class="button" id="mcp-clear-clients" type="button">{{t:page.settings.mcpClearClients}}</button>
+      </div>
+      <div id="mcp-clients-list" class="sub-list"></div>
+    </div>
+  </div>
+
   <div class="panel">
     <div class="row"><label for="check-updates">{{t:page.updates.automatic}}</label><input id="check-updates" type="checkbox"></div>
   </div>
   <div class="actions">
     <button class="button" id="webbrain" type="button">{{t:page.openWebBrain}}</button>
     <button class="button" id="open-companion" type="button">{{t:page.companion}}</button>
+    <a class="button" href="murshid://boost">{{t:arc.boosts}}</a>
+    <a class="button" href="murshid://easel">{{t:arc.easels}}</a>
     <a class="button" href="murshid://about">{{t:page.aboutMurshid}}</a>
   </div>
 </main>

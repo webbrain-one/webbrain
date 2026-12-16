@@ -1,0 +1,313 @@
+<!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/arc/index.html and scripts/i18n/hi.json: edit those, then run npm run web:i18n. -->
+<html lang="hi" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc उपयोगकर्ताओं के लिए Murshid — Spaces, कमांड बार और Boosts, ओपन सोर्स</title>
+<meta name="description" content="डेस्कटॉप Arc की याद आ रही है? Murshid Spaces, पिन फ़ोल्डर, 24 घंटे ऑटो-आर्काइव, Boosts, Easels, Peek और ⌘T में WebBrain को Windows, macOS और Linux पर लाता है।">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Arc उपयोगकर्ताओं के लिए Murshid — अपना वर्कफ़्लो खुला रखें">
+<meta property="og:description" content="Spaces, पिन फ़ोल्डर, 24h ऑटो-आर्काइव, Peek, Boosts, Easels और ⌘T में WebBrain — macOS, Windows और Linux पर।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/hi/arc/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/hi/arc/">
+<link rel="alternate" hreflang="en" href="https://murshid.one/arc/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/arc/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/arc/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/arc/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/arc/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/arc/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/arc/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/arc/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/arc/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/arc/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/arc/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">सामग्री पर जाएँ</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Murshid होम">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid एक डेवलपमेंट प्रीव्यू है">प्रीव्यू</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="./" aria-current="page">Arc उपयोगकर्ताओं के लिए</a>
+    <a class="nav-link" href="../docs/">दस्तावेज़</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub पर Murshid"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span>Murshid पाएँ</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="भाषा: हिन्दी"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>HI</span></summary>
+      <ul>
+        <li><a href="../../arc/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../../tr/arc/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../../ar/arc/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../../fa/arc/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="./" hreflang="hi" lang="hi" data-lang-link="hi" aria-current="page">हिन्दी</a></li>
+        <li><a href="../../az/arc/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../../he/arc/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../../el/arc/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../../ru/arc/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../../uk/arc/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="शीर्ष लाल दिखाएँ" title="शीर्ष लाल करें" data-to-red="शीर्ष लाल करें" data-to-yellow="शीर्ष पीला करें"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero" aria-labelledby="arc-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">Arc उपयोगकर्ताओं का स्वागत है</p>
+    <h1 id="arc-hero-title">Arc का अनुभव पाएं,<br><em>खुला और जीवंत।</em></h1>
+    <p class="lede">Arc ने दिखाया कि ब्राउज़र कितना शांत और तेज़ हो सकता है — वर्टिकल स्पेस, पिन किए गए होम टैब, कमांड बार, Boosts और Easels — और फिर डेस्कटॉप से पीछे हट गया। Murshid उसी कार्यक्षेत्र को <strong>GPL-3.0</strong> के तहत <strong>macOS, Windows और Linux</strong> पर लाता है, और <code>⌘T</code> में WebBrain को जोड़ता है।</p>
+    <div class="cta">
+      <a class="button" href="../#get"><span>Murshid डाउनलोड करें</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="../docs/">दस्तावेज़ और MCP</a>
+    </div>
+  </div>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<section class="compare-section" aria-labelledby="compare-title">
+  <header class="section-head">
+    <p class="eyebrow">कोई ज़बरदस्ती नहीं</p>
+    <h2 id="compare-title">दो लेआउट।<br><em>एक क्लिक की दूरी पर।</em></h2>
+    <p>आपके कंप्यूटर का उपयोग करने वाला हर व्यक्ति वर्टिकल साइडबार नहीं चाहता। Murshid पहली बार खुलने पर आपकी पसंद पूछता है और बिना टैब बंद किए क्लासिक Chrome और Arc साइडबार के बीच स्विच करता है।</p>
+  </header>
+
+  <div class="compare-grid">
+    <article class="compare-card">
+      <h3>क्लासिक Chrome</h3>
+      <p>ड्रैग पुनर्व्यवस्था, रंगीन टैब समूह, म्यूट/पिन और वेबसाइटों के लिए अधिकतम वर्टिकल स्थान के साथ परिचित क्षैतिज टैब पट्टी।</p>
+      <div class="wireframe" aria-hidden="true">
+        <div class="wf-bar">
+          <span class="wf-pill on">Inbox</span>
+          <span class="wf-pill gold">Docs · 3</span>
+          <span class="wf-pill">PR #412</span>
+        </div>
+        <div class="wf-bar">
+          <span class="wf-pill">←</span>
+          <span class="wf-pill">↻</span>
+          <span class="wf-pill" style="flex:1">https://github.com/webbrain-one/webbrain</span>
+          <span class="wf-pill gold">WebBrain</span>
+        </div>
+        <div class="wf-page">
+          <span>पूर्ण-चौड़ाई Chromium व्यू · बगल में डॉक किया हुआ WebBrain</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="compare-card accent">
+      <h3>Arc साइडबार</h3>
+      <p>आकार बदलने योग्य साइडबार जिसमें Spaces, पसंदीदा, पिन URL और फ़ोल्डर, 24 घंटे ऑटो-आर्काइव वाले Today टैब और <code>⌘T</code> कमांड बार हैं।</p>
+      <div class="wireframe" aria-hidden="true">
+        <div class="wf-arc">
+          <div class="wf-rail">
+            <div class="wf-favs"><span class="wf-fav"></span><span class="wf-fav"></span><span class="wf-fav"></span></div>
+            <div class="wf-item on">✦ Personal</div>
+            <div class="wf-item">▸ Pinned Folder</div>
+            <div class="wf-item">Today · Docs</div>
+            <div class="wf-item">Archive (24h)</div>
+          </div>
+          <div class="wf-page">
+            <span class="wf-command">⌘T · @ask WebBrain · &gt; · %</span>
+            <span>Spaces + आर्काइव + Boosts + Easels — सब कुछ स्थानीय</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="carries" aria-labelledby="transfer-title">
+  <header class="section-head">
+    <p class="eyebrow">क्या-क्या मिलता है</p>
+    <h2 id="transfer-title">Arc में जो कुछ आपको पसंद था,<br><em>और एक स्थानीय एजेंट।</em></h2>
+    <p>सीधे Electron और Chromium में निर्मित ताकि टैब तेज़, स्थानीय और स्क्रिप्ट-योग्य रहें।</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <p class="num">01 · साइडबार</p>
+      <h3>Spaces, पसंदीदा और फ़ोल्डर</h3>
+      <p class="card-text">कार्य, व्यक्तिगत और शोध को अलग रखें; साझा पसंदीदा, फ़ोल्डर और ऐसे पिन टैब जो अपना मूल URL याद रखते हैं।</p>
+    </article>
+
+    <article class="card">
+      <p class="num">02 · स्वच्छता</p>
+      <h3>Today टैब और 24h ऑटो-आर्काइव</h3>
+      <p class="card-text">24 घंटे निष्क्रिय रहने वाले अनपिन टैब खोजने योग्य आर्काइव में चले जाते हैं — जबकि सक्रिय, ऑडियो, फ़ॉर्म और एजेंट टैब सुरक्षित रहते हैं।</p>
+    </article>
+
+    <article class="card">
+      <p class="num">03 · ⌘T + AI</p>
+      <h3>WebBrain चलाने वाला कमांड बार</h3>
+      <p class="card-text"><code>⌘T</code> खुले टैब (<code>%</code>), कार्रवाइयाँ (<code>&gt;</code>) और साइट खोज (<code>Tab</code>) खोलता है — साथ ही WebBrain के लिए <code>@</code>, <code>?</code> और <code>/act</code>।</p>
+    </article>
+
+    <article class="card">
+      <p class="num">04 · त्वरित झलक</p>
+      <h3>Shift+क्लिक पर Peek प्रीव्यू</h3>
+      <p class="card-text">बिना टैब बढ़ाए फ़्लोटिंग विंडो में लिंक देखें। बंद करने के लिए <code>Esc</code> या पूर्ण टैब बनाने के लिए <code>Cmd/Ctrl+O</code> दबाएँ।</p>
+    </article>
+
+    <article class="card">
+      <p class="num">05 · कस्टम</p>
+      <h3>Boosts और एलिमेंट ज़ैपर</h3>
+      <p class="card-text"><code>murshid://boost</code> में प्रति-साइट CSS (और वैकल्पिक JS) लिखें या Shadow-DOM ज़ैपर से अनचाहे बैनर एक क्लिक में छिपाएँ।</p>
+    </article>
+
+    <article class="card">
+      <p class="num">06 · कैनवास</p>
+      <h3>सोचने के लिए Easels</h3>
+      <p class="card-text">साइडबार या <code>&gt;New easel</code> से <code>murshid://easel</code> खोलें और नोट्स, लिंक, स्क्रीनशॉट व रेखाचित्र स्थानीय रूप से सहेजें।</p>
+    </article>
+
+    <article class="card">
+      <p class="num">07 · मेमोरी</p>
+      <h3>स्लीपिंग टैब और सेशन रीस्टोर</h3>
+      <p class="card-text">पृष्ठभूमि टैब 30 मिनट में फ़्रीज़ और 4 घंटे में डिस्कार्ड हो जाते हैं, जबकि स्नैपशॉट रीस्टार्ट के बाद विंडो, समूह और Spaces बहाल करते हैं।</p>
+    </article>
+
+    <article class="card">
+      <p class="num">08 · गोपनीयता</p>
+      <h3>विज्ञापन अवरोध, Strict मोड और HTTPS-Only</h3>
+      <p class="card-text">EasyList, EasyPrivacy, uBlock Unbreak और कस्टम सूचियाँ — साथ में मुख्य HTTPS अपग्रेड, इनलाइन अनुमति पट्टी और गुप्त विंडो।</p>
+    </article>
+
+    <article class="card">
+      <p class="num">09 · विस्तार योग्य</p>
+      <h3>स्थानीय MCP + आपके AI प्लान</h3>
+      <p class="card-text">Companion के ज़रिए Claude, ChatGPT, Gemini या स्थानीय मॉडल चलाएँ, या एक-क्लिक Stop के साथ Claude Code / Cursor जोड़ें।</p>
+    </article>
+  </div>
+</section>
+
+<section class="band-dark" aria-labelledby="keys-title">
+  <header class="section-head">
+    <p class="eyebrow gold">अभ्यास</p>
+    <h2 id="keys-title">शॉर्टकट <em>पहले से परिचित हैं।</em></h2>
+    <p>शॉर्टकट पहले वेब ऐप (जैसे Notion या GitHub) को प्राथमिकता देते हैं और न पकड़े जाने पर ही Murshid चलाते हैं।</p>
+  </header>
+
+  <div class="shortcut-wrap">
+    <table class="kv-table">
+      <thead>
+        <tr>
+          <th>शॉर्टकट</th>
+          <th>क्लासिक / Arc कार्य</th>
+          <th>Murshid में</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>T</kbd></td>
+          <td>कमांड बार (Arc) / नया टैब (क्लासिक)</td>
+          <td>सीधे WebBrain से बात करने के लिए <code>@</code>, <code>?</code>, <code>/ask</code> या <code>/act</code> लिखें।</td>
+        </tr>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd> / <kbd>\</kbd></td>
+          <td>Arc साइडबार टॉगल करें</td>
+          <td>Google Docs/Notion द्वारा Save पकड़ने पर <code>Mod+S</code> पहले पेज को मिलता है।</td>
+        </tr>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>K</kbd></td>
+          <td>कमांड / एड्रेस बार फ़ोकस</td>
+          <td>पहले पेज-आधारित कमांड पैलेट को मौका देता है; फिर Murshid फ़ोकस होता है।</td>
+        </tr>
+        <tr>
+          <td><kbd>Shift</kbd> + Click</td>
+          <td>Peek में लिंक खोलें</td>
+          <td><kbd>Esc</kbd> बंद करता है; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> पूरा टैब बनाता है।</td>
+        </tr>
+        <tr>
+          <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td>
+          <td>WebBrain साइड पैनल टॉगल करें</td>
+          <td>आपके अपने AI प्लान या स्थानीय मॉडल से पेज, PDF या स्क्रीन पढ़ता है।</td>
+        </tr>
+        <tr>
+          <td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td>
+          <td>नई गुप्त विंडो</td>
+          <td>अस्थायी सेशन: कोई इतिहास नहीं लिखा जाता, WebBrain व MCP एजेंट से छिपा रहता है।</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="honest-grid" aria-label="Honest differences">
+  <article class="honest-box">
+    <h3>क्रॉस-प्लेटफ़ॉर्म और GPL-3.0</h3>
+    <p>Windows, macOS और Linux पर चलता है। कोई अनिवार्य Arc खाता या क्लाउड प्रतीक्षा नहीं, हर फ़ाइल आपके प्रोफ़ाइल में स्थानीय रहती है।</p>
+  </article>
+  <article class="honest-box">
+    <h3>DRM पर पारदर्शिता</h3>
+    <p>बंद-स्रोत macOS रैपर्स के विपरीत Murshid WKWebView हैक्स से बचता है; ओपन-सोर्स Chromium बिल्ड अभी Widevine स्ट्रीम नहीं चला सकते।</p>
+  </article>
+  <article class="honest-box">
+    <h3>आज़माने को तैयार?</h3>
+    <p><a href="../#get">इंस्टॉलर डाउनलोड करें या सोर्स से चलाएँ →</a></p>
+  </article>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="फ़ुटर">
+      <a href="../">होम</a>
+      <a href="../docs/">दस्तावेज़ और MCP</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">गोपनीयता</a>
+    </nav>
+    <p>GPL-3.0-or-later · WebBrain अंतर्निहित ओपन-सोर्स Chromium ब्राउज़र।</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

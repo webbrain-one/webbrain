@@ -85,6 +85,8 @@
     <span class="badge" title="Murshid is a development preview" data-i18n-title="nav.badge.title" data-i18n="nav.badge">Dev Preview</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/" data-i18n="nav.arc">For Arc users</a>
+    <a class="nav-link" href="docs/" data-i18n="nav.docs">Docs</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid on GitHub" data-i18n-aria-label="nav.github"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span data-i18n="nav.get">Get Murshid</span></a>
     <details class="lang" data-lang>
@@ -120,6 +122,9 @@
       <a class="button" href="#get" data-get data-win="Download for Windows" data-i18n-data-win="hero.get.win" data-mac="Download for macOS" data-i18n-data-mac="hero.get.mac" data-linux="Download for Linux" data-i18n-data-linux="hero.get.linux"><span data-i18n="hero.get">Get Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one" data-i18n="hero.meet">Meet WebBrain</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/" data-i18n="hero.arcLink">Switching from Arc?</a> · <a href="docs/#mcp" data-i18n="hero.mcpLink">Local MCP for agents</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -165,8 +170,8 @@
         <img class="photo" src="art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num" data-i18n="card1.num">#1 Browse</p>
-      <h3 data-i18n="card1.title">Chromium, with tabs</h3>
-      <p data-i18n="card1.text">Tabs you can drag and reopen, an address bar that searches, downloads, find in page, zoom, devtools, the shortcuts your hands already know.</p>
+      <h3 data-i18n="card1.title">Chromium, your way</h3>
+      <p data-i18n="card1.text">Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.</p>
     </article>
 
     <article class="card">
@@ -174,8 +179,8 @@
         <img class="photo" src="art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num" data-i18n="card2.num">#2 Ask &amp; act</p>
-      <h3 data-i18n="card2.title">WebBrain in the side panel</h3>
-      <p data-i18n="card2.text">Ask about any page, PDF or selection. Or tell it what you want done, and it fills the forms, clicks through the steps and compares the tabs for you.</p>
+      <h3 data-i18n="card2.title">WebBrain in side panel &amp; ⌘T</h3>
+      <p data-i18n="card2.text">Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.</p>
     </article>
 
     <article class="card">
@@ -191,9 +196,9 @@
       <div class="plate" aria-hidden="true">
         <img class="photo" src="art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num" data-i18n="card4.num">#4 New tab</p>
-      <h3 data-i18n="card4.title">A new tab that listens</h3>
-      <p data-i18n="card4.text">Every new tab opens on WebBrain's page: type a question, a task or a search, and it goes straight to the panel. Preinstalled and on.</p>
+      <p class="num" data-i18n="card4.num">#4 Command bar</p>
+      <h3 data-i18n="card4.title">A bar that searches &amp; runs</h3>
+      <p data-i18n="card4.text">Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.</p>
     </article>
 
     <article class="card">
@@ -212,6 +217,57 @@
       <p class="num" data-i18n="card6.num">#6 Open</p>
       <h3 data-i18n="card6.title">Open, all the way down</h3>
       <p data-i18n="card6.text">GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <rect x="14" y="10" width="92" height="55" rx="3"/>
+          <line x1="42" y1="10" x2="42" y2="65"/>
+          <rect x="20" y="17" width="16" height="6" rx="1"/>
+          <rect x="20" y="28" width="16" height="5" rx="1"/>
+          <rect x="20" y="37" width="16" height="5" rx="1"/>
+          <rect x="20" y="46" width="12" height="5" rx="1"/>
+          <path d="M54 44 L66 25 L80 44 L94 31"/>
+          <circle cx="94" cy="21" r="4"/>
+        </svg>
+      </div>
+      <p class="num" data-i18n="card7.num">#7 Arc mode</p>
+      <h3 data-i18n="card7.title">Spaces, Boosts &amp; Easels</h3>
+      <p class="card-text" data-i18n="card7.text">Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.</p>
+      <a class="card-link" href="arc/" data-i18n="card7.link">Welcome, Arc users →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <path d="M60 11 L86 21 V39 C86 52 75 61 60 66 C45 61 34 52 34 39 V21 Z"/>
+          <path d="M51 38 L57 44 L71 30"/>
+        </svg>
+      </div>
+      <p class="num" data-i18n="card8.num">#8 Protection</p>
+      <h3 data-i18n="card8.title">Shielded, calm &amp; light on RAM</h3>
+      <p class="card-text" data-i18n="card8.text">Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <circle cx="60" cy="37.5" r="9"/>
+          <circle cx="30" cy="21" r="5"/>
+          <circle cx="90" cy="21" r="5"/>
+          <circle cx="30" cy="54" r="5"/>
+          <circle cx="90" cy="54" r="5"/>
+          <line x1="35" y1="24" x2="52" y2="33"/>
+          <line x1="85" y1="24" x2="68" y2="33"/>
+          <line x1="35" y1="51" x2="52" y2="42"/>
+          <line x1="85" y1="51" x2="68" y2="42"/>
+        </svg>
+      </div>
+      <p class="num" data-i18n="card9.num">#9 Local MCP</p>
+      <h3 data-i18n="card9.title">Safe control for external agents</h3>
+      <p class="card-text" data-i18n="card9.text">Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.</p>
+      <a class="card-link" href="docs/#mcp" data-i18n="card9.link">Read MCP guide →</a>
     </article>
   </div>
 </section>
@@ -334,7 +390,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold" data-i18n="privacy.eyebrow">Privacy, thoughtfully</p>
       <h2 id="privacy-title" data-i18n="privacy.title">Private<br><em>where it matters.</em></h2>
-      <p data-i18n="privacy.text">Murshid doesn’t save a browsing-history list. Cookies, sign-ins and site storage persist by default, so your sessions are ready when you return.</p>
+      <p data-i18n="privacy.text">Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -349,6 +405,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="Footer" data-i18n-aria-label="footer.nav">
+      <a href="arc/" data-i18n="footer.arc">For Arc users</a>
+      <a href="docs/" data-i18n="footer.docs">Docs &amp; MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
