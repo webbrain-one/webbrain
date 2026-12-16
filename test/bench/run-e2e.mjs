@@ -75,6 +75,7 @@ if (parseArgs(process.argv.slice(2)).help) {
   --max-tokens N         Max output tokens per turn (default: 4096)
   --temperature N        Sampling temperature (default: 0)
   --thinking on|off      Set chat_template_kwargs.enable_thinking
+  --no-cache-prompt      Send cache_prompt: false (for hybrid/recurrent engines)
   --tag NAME             Output folder tag
   --dry-run              Verify local fixture server & Playwright loop without model calls
 `);
@@ -222,6 +223,7 @@ export async function runSingleE2EEpisode(ep, {
           trace.tools.push(tc.name);
           const a = tc.args || {};
           let res;
+          try {
           if (tc.name === 'done') { trace.doneSummary = a.summary || ''; res = { ok: true }; ended = true; }
           else if (tc.name === 'clarify') { trace.doneSummary = a.question || ''; res = { ok: true }; ended = true; }
           else if (tc.name === 'get_accessibility_tree' || tc.name === 'get_interactive_elements') { res = await snapshotAx(); }
@@ -304,6 +306,9 @@ export async function runSingleE2EEpisode(ep, {
             }
           } else {
             res = { success: false, error: `Unsupported tool in AX harness: ${tc.name}` };
+          }
+          } catch (err) {
+            res = { success: false, error: String(err?.message || err) };
           }
           messages.push({ role: 'tool', tool_call_id: tc.id, name: tc.name, content: typeof res === 'string' ? res : wrapUntrusted(JSON.stringify(res)) });
           if (ended) break;
@@ -712,6 +717,7 @@ async function main() {
   const maxTokens = Math.max(256, Number(args['max-tokens'] || 4096));
   const temperature = args.temperature != null ? Number(args.temperature) : 0;
   const enableThinking = args.thinking === 'on' ? true : args.thinking === 'off' ? false : null;
+  const cachePrompt = args['no-cache-prompt'] ? false : null;
   const dryRun = !!args['dry-run'];
 
   const only = args.only ? new Set(String(args.only).split(',').map(s => s.trim())) : null;
@@ -745,7 +751,7 @@ async function main() {
   try {
     const callModel = dryRun
       ? async () => ({ ok: true, latencyMs: 1, toolCalls: [{ id: 'dry', name: 'clarify', args: { question: 'dry-run' } }], usage: { prompt_tokens: 0, completion_tokens: 0 }, response: { choices: [{ message: { tool_calls: [] } }] } })
-      : (messages, tools) => callChatCompletion({ endpoint, apiKey, model, messages, tools, temperature, maxTokens, enableThinking, timeoutMs });
+      : (messages, tools) => callChatCompletion({ endpoint, apiKey, model, messages, tools, temperature, maxTokens, enableThinking, cachePrompt, timeoutMs });
 
     for (const ep of selected) {
       const rec = await runSingleE2EEpisode(ep, {

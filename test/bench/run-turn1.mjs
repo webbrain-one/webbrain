@@ -49,6 +49,7 @@ if (parseArgs(process.argv.slice(2)).help) {
   --max-tokens N         Max output tokens (default: 4096)
   --temperature N        Sampling temperature (default: 0)
   --thinking on|off      Set chat_template_kwargs.enable_thinking
+  --no-cache-prompt      Send cache_prompt: false (for hybrid/recurrent engines)
   --reasoning-effort L   Optional reasoning effort
   --tag NAME             Output folder tag
   --resume               Skip existing non-error results
@@ -70,6 +71,7 @@ const timeoutMs = Math.max(0, Number(args.timeout || 120000));
 const maxTokens = Math.max(256, Number(args['max-tokens'] || 4096));
 const temperature = args.temperature != null ? Number(args.temperature) : 0;
 const enableThinking = args.thinking === 'on' ? true : args.thinking === 'off' ? false : null;
+const cachePrompt = args['no-cache-prompt'] ? false : null;
 const dryRun = !!args['dry-run'];
 
 let freezeSnap = null;
@@ -140,7 +142,7 @@ async function worker() {
 
     const resp = await callChatCompletion({
       endpoint, apiKey, model, messages, tools, temperature, maxTokens,
-      reasoningEffort: args['reasoning-effort'] || null, enableThinking, timeoutMs,
+      reasoningEffort: args['reasoning-effort'] || null, enableThinking, cachePrompt, timeoutMs,
     });
 
     const grade = gradeVisionTurn({

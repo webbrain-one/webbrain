@@ -61,6 +61,7 @@ export async function callChatCompletion({
   maxTokens = 4096,
   reasoningEffort = null,
   enableThinking = null,
+  cachePrompt = null,
   timeoutMs = 120000,
   retryStatuses = [429, 500, 502, 503],
   retryMax = 2,
@@ -77,6 +78,7 @@ export async function callChatCompletion({
     max_tokens: maxTokens,
     ...(reasoningEffort ? { reasoning: { effort: reasoningEffort } } : {}),
     ...(enableThinking !== null ? { chat_template_kwargs: { enable_thinking: enableThinking } } : {}),
+    ...(cachePrompt !== null ? { cache_prompt: cachePrompt } : {}),
     ...(extraBody && typeof extraBody === 'object' ? extraBody : {}),
   };
 
