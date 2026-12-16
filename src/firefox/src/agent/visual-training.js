@@ -1,6 +1,6 @@
 import { createCanvas, encodeCanvasRegion } from './vision-encoder.js';
 import { managedCompass, authorizeRun, consentVersion, queueVisualAction } from './visual-training-delivery.js';
-import { scanVisualViewport } from './visual-training-scan.js';
+import { readVisualScan, visualLabels } from './visual-training-scan.js';
 
 // Keep training metadata off conversations, provider requests, traces and
 // serialized tool calls. Keys are the exact objects used by the vision loop.
@@ -94,9 +94,7 @@ async function inspect(agent, tabId, probe, run) {
   const context = await getVisualContext(agent, tabId);
   if (!context || context.run !== run || context.url !== probe.url) return null;
   const api = globalThis.browser || globalThis.chrome;
-  const scan = api.scripting?.executeScript
-    ? (await api.scripting.executeScript({ target: { tabId, frameIds: [0] }, func: scanVisualViewport }))[0]?.result
-    : (await api.tabs.executeScript(tabId, { frameId: 0, code: '(' + scanVisualViewport.toString() + ')()' }))[0];
+  const scan = await readVisualScan(api, tabId);
   if (!scan || scan.url !== probe.url || !(scan.documentStart > 0)
       || !Array.isArray(scan.masks) || !scan.masks.length || scan.masks.length > 1500
       || !Array.isArray(scan.controls) || scan.controls.length > 512
@@ -294,10 +292,34 @@ export function mask(source, scan) {
   ctx.drawImage(source, 0, 0);
   ctx.fillStyle = '#808080';
   const sx = canvas.width / scan.width, sy = canvas.height / scan.height;
-  for (const { x, y, w, h } of scan.masks) {
+  const boxes = [];
+  for (const { x, y, w, h, caption } of scan.masks) {
     if (![x, y, w, h].every(Number.isFinite) || x < 0 || y < 0 || w <= 0 || h <= 0
         || x + w > scan.width || y + h > scan.height) throw new Error('Incomplete mask');
-    ctx.fillRect(Math.floor(x * sx) - 5, Math.floor(y * sy) - 5, Math.ceil(w * sx) + 11, Math.ceil(h * sy) + 11);
+    const left = Math.floor(x * sx) - 5, top = Math.floor(y * sy) - 5;
+    const width = Math.ceil(w * sx) + 11, height = Math.ceil(h * sy) + 11;
+    ctx.fillRect(left, top, width, height);
+    boxes.push({ left, top, width, height, caption });
+  }
+  // No original pixels are ever put back. Repaint only a known caption,
+  // and never draw over another mask (including padding around field values).
+  for (const box of boxes) {
+    const { left, top, width, height, caption } = box;
+    if (!Number.isInteger(caption) || caption < 0 || caption >= visualLabels.length) continue;
+    if (boxes.some(b => b !== box && b.left < left + width && b.top < top + height
+        && b.left + b.width > left && b.top + b.height > top)) continue;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, top, width, height);
+    ctx.clip();
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(left, top, width, height);
+    ctx.fillStyle = '#143668';
+    ctx.font = Math.max(1, Math.round((height - 11) * 0.86)) + 'px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(visualLabels[caption], left + width / 2, top + height / 2, width - 10);
+    ctx.restore();
   }
   if (ctx.isContextLost?.()) throw new Error('Masking failed');
   masked.set(canvas, scan.masks);

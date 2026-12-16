@@ -17,19 +17,101 @@ const fixture = `<!doctype html><title>Public reading list</title>
     <div style="transform:translateX(50%)">PRIVATE-CAPTION</div>
   </aside><section></section>`;
 
+async function articlePage(browser, build, body) {
+  const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
+  await page.route('**/*', async route => {
+    const { origin, pathname } = new URL(route.request().url());
+    if (origin !== 'https://article.example.test') return route.abort();
+    if (pathname === '/') return route.fulfill({ contentType: 'text/html', body });
+    if (!/^\/[-a-z0-9]+\.js$/.test(pathname)) return route.abort();
+    return route.fulfill({ contentType: 'text/javascript', body: await readFile('src/' + build + '/src/agent' + pathname) });
+  });
+  await page.goto('https://article.example.test/');
+  return page;
+}
+
 for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]]) {
+  test(build + ' repaints only exact, unobstructed catalogue labels on both masked copies', async () => {
+    const browser = await browserType.launch();
+    try {
+      const page = await articlePage(browser, build, `<!doctype html><title>Documentation</title>
+        <style>
+          body { margin:24px }
+          a, button, h1, h2, p, input { display:block; width:max-content; margin:0 0 22px;
+            font:22px/30px Arial; color:red; padding:0; border:0 }
+          input { width:250px; background:red }
+          section { position:relative; width:max-content }
+          section input { position:absolute; top:0; left:calc(100% - 4px) }
+        </style>
+        <a href="/home" class="safe">Home</a>
+        <button type="button" class="safe">Search</button>
+        <h1 class="safe">Python Library Reference</h1>
+        <a href="/custom">Home PRIVATE-NAME</a>
+        <button type="button" aria-label="Search">PRIVATE-QUERY</button>
+        <a href="/mixed" aria-label="Custom">Next</a>
+        <p>Home</p>
+        <input value="Search">
+        <section><h2>Help</h2><input value="PRIVATE-VALUE"></section>`);
+      await page.evaluate(() => {
+        window.browser = { dom: { openOrClosedShadowRoot: () => null } };
+        window.__wb_ax_lookup = ref => ref === 'ref_1' && document.querySelector('button');
+      });
+      // Execute the serialized scanner in the browser without its module scope.
+      const { readVisualScan, visualLabels } = await import('../src/' + build + '/src/agent/visual-training-scan.js');
+      const api = build === 'firefox'
+        ? { tabs: { executeScript: async (_, { code }) => [await page.evaluate(code)] } }
+        : { scripting: { executeScript: async ({ func, args }) => [
+          { result: await page.evaluate('(' + func.toString() + ')(...' + JSON.stringify(args) + ')') },
+        ] } };
+      const vision = await readVisualScan(api, 1);
+      const dom = await readVisualScan(api, 1, { ref: 'ref_1' });
+      assert.equal(dom.selected.ref, 'ref_1');
+      assert.deepEqual(vision.masks, dom.masks);
+      // Help qualifies during scanning, but its right edge overlaps the input.
+      assert.deepEqual(vision.masks.filter(m => m.caption !== undefined).map(m => visualLabels[m.caption]),
+        ['Home', 'Search', 'Python Library Reference', 'Help']);
+      const png = (await page.screenshot()).toString('base64');
+      await page.evaluate(async ({ png, scans }) => {
+        const { mask } = await import('/visual-training.js');
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + png;
+        await image.decode();
+        const source = document.createElement('canvas');
+        source.width = image.width;
+        source.height = image.height;
+        source.getContext('2d').drawImage(image, 0, 0);
+        const original = source.toDataURL();
+        for (const scan of scans) {
+          const copy = mask(source, scan).getContext('2d');
+          for (const el of document.querySelectorAll('a,button,h1,h2,p,input')) {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const r = el.matches('input') ? el.getBoundingClientRect() : range.getBoundingClientRect();
+            const pixels = copy.getImageData(r.x, r.y, r.width, r.height).data;
+            if (el.matches('.safe')) {
+              // The page text is red. Require new dark ink and a white background.
+              let ink = 0, paper = 0;
+              for (let i = 0; i < pixels.length; i += 4) {
+                const [red, green, blue] = pixels.subarray(i, i + 3);
+                if (red > blue) throw Error('Original text survived masking');
+                if (red < 100 && blue > red) ink++;
+                if (red === 255 && green === 255 && blue === 255) paper++;
+              }
+              if (ink < 20 || paper < 20) throw Error('Unreadable label ' + el.textContent);
+            } else if (!pixels.every((v, i) => v === (i % 4 === 3 ? 255 : 128))) {
+              throw Error('Uncovered private or overlapping pixels in ' + el.outerHTML);
+            }
+          }
+          if (source.toDataURL() !== original) throw Error('Modified source canvas');
+        }
+      }, { png, scans: [vision, dom] });
+    } finally { await browser.close(); }
+  });
+
   test(build + ' masks plain fields in both scans, ignores only unpainted widgets and rejects unsafe surfaces', async () => {
     const browser = await browserType.launch();
     try {
-      const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
-      await page.route('**/*', async route => {
-        const { origin, pathname } = new URL(route.request().url());
-        if (origin !== 'https://article.example.test') return route.abort();
-        if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: fixture });
-        if (!/^\/[-a-z0-9]+\.js$/.test(pathname)) return route.abort();
-        return route.fulfill({ contentType: 'text/javascript', body: await readFile('src/' + build + '/src/agent' + pathname) });
-      });
-      await page.goto('https://article.example.test/');
+      const page = await articlePage(browser, build, fixture);
       await page.evaluate(async () => {
         const { scanVisualViewport } = await import('/visual-training-scan.js');
         const { mask } = await import('/visual-training.js');

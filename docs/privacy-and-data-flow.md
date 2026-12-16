@@ -273,13 +273,18 @@ excluded. Managed browsers keep Strict Secret Mode and require a platform
 run binding.
 
 Two isolated checks around each capture must agree on the document, viewport,
-controls and masks. Visible text, images and form field contents are covered
-on a copy. Inaccessible frames, unsupported surfaces, scan errors and unsupported
-image encoders drop the sample. The original image stays on the normal vision
-path. The training request contains two masked WebP files, an opaque run and
+controls and masks. The extension covers visible text, images and form field
+contents on a copy. For single-line headings, links and buttons, it can then
+draw a matching phrase from a fixed interface vocabulary over its own mask.
+This uses only a local index, a standard font and opaque colors. It never
+restores the page pixels. Unknown phrases and overlapping masks stay covered.
+The server screens the result again and may mask additional text. Inaccessible
+frames, unsupported surfaces, scan errors and unsupported image encoders drop
+the sample. The original image stays on the normal vision path. The training request contains two masked WebP files, an opaque run and
 action ID, step number, a broad intent category, control roles and normalized
-bounds, proposed and executed targets and the observed outcome. Labels, URLs,
-typed values, prompts and raw tool results are excluded from this request.
+bounds, proposed and executed targets and the observed outcome. The metadata
+excludes labels and vocabulary indices. URLs, typed values, prompts and raw
+tool results are excluded from this request.
 A dispatch alone has unknown outcome. Confirmed navigation tied to the click
 or a matching control state transition can establish click success. This does
 not verify task completion.
