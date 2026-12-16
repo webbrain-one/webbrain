@@ -57,6 +57,16 @@ class Limit(Stop):
         super().__init__(f"YouTube quota or upload limit reached ({kind}). Resume after the limit resets.")
 
 
+class Transient(Stop, OSError):
+    """Transient API failure after immediate retries, or one that cannot
+    be scheduled within them.
+
+    A Stop so interactive runs print the safe message, and an OSError so
+    release.tick() takes its NETWORK branch and schedules a retry instead
+    of the permanent stopped state.
+    """
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -129,7 +139,15 @@ def check(status, raw, *, operation="upload"):
     except (ValueError, TypeError, KeyError, AttributeError):
         pass
     details = f" ({', '.join(dict.fromkeys(info))})" if info else ""
-    raise Stop(f"Google returned HTTP {status} during {operation}{details}.")
+    message = f"Google returned HTTP {status} during {operation}{details}."
+    # Limits handled above keep their cooldown. A transient status reaching
+    # here has exhausted immediate retries (api_request) or cannot be
+    # scheduled within them, so stay retryable for the release scheduler
+    # instead of becoming a permanent Stop. The visibility mutation never
+    # calls check() for transient codes; it reconciles by reading back.
+    if status in TRANSIENT:
+        raise Transient(message)
+    raise Stop(message)
 
 
 def retry_delay(status, meta, raw, attempt):
@@ -160,6 +178,9 @@ def api_request(method, url, body=None, headers=None, *, operation):
             raise Stop(f"Unexpected redirect during {operation}.")
         delay = retry_delay(status, meta, raw, attempt)
         if delay is None or attempt == 3:
+            # check() raises Limit for limits and Transient for transient
+            # statuses (including the synthesized 503 above), so exhausting
+            # these retries stays recoverable by the scheduler.
             check(status, raw, operation=operation)
         time.sleep(delay)
 
@@ -373,7 +394,10 @@ def transfer(session, data, auth, resume):
             break
         if delay:
             time.sleep(delay)
-    raise Stop("Upload interrupted. Session retained. Retry later with the same options.")
+    # Only an incomplete or transient transfer reaches here (other statuses
+    # return or raise in check() above), and the session is retained, so
+    # let the scheduler resume it instead of stopping permanently.
+    raise Transient("Upload interrupted. Session retained. Retry later with the same options.")
 
 
 def _validate_snippet(key, snippet):

@@ -221,6 +221,45 @@ class Upload(unittest.TestCase):
         self.assertEqual(query["part"], ["snippet,status"])
         self.assertEqual(query["id"], [",".join(ids[50:])])
 
+    def test_transient_http_exhaustion_is_retryable(self):
+        raw = json.dumps({"error": {"errors": [{"reason": "backendError"}],
+                                     "message": "Private text https://example.org/?token=hidden"}}).encode()
+        calls = self.api(*[(503, {}, raw)] * 4)
+        with self.assertRaises(yt.Transient) as caught:
+            yt.video_statuses(AUTH, [NEW["id"]])
+        self.assertIsInstance(caught.exception, yt.Stop)
+        self.assertIsInstance(caught.exception, OSError)
+        self.assertIn("HTTP 503 during videos.list (backendError)", str(caught.exception))
+        self.assertNotIn("hidden", str(caught.exception))
+        self.assertEqual(calls.call_count, 4)
+
+    def test_network_exhaustion_is_retryable(self):
+        calls = self.api(*[OSError("down") for _ in range(4)])
+        with self.assertRaisesRegex(yt.Transient, "HTTP 503 during videos.list"):
+            yt.video_statuses(AUTH, [NEW["id"]])
+        self.assertEqual(calls.call_count, 4)
+
+    def test_transient_with_unusable_retry_after_is_retryable(self):
+        calls = self.api((503, {"retry-after": "999"}, b""))
+        with self.assertRaises(yt.Transient):
+            yt.video_statuses(AUTH, [NEW["id"]])
+        self.assertEqual(calls.call_count, 1)
+
+    def test_rate_limit_exhaustion_still_raises_limit(self):
+        calls = self.api(*[(429, {}, b"")] * 4)
+        with self.assertRaises(yt.Limit) as caught:
+            yt.video_statuses(AUTH, [NEW["id"]])
+        self.assertEqual(caught.exception.kind, "rate")
+        self.assertNotIsInstance(caught.exception, OSError)
+        self.assertEqual(calls.call_count, 4)
+
+    def test_exhausted_transfer_is_retryable_and_retains_session(self):
+        calls = self.api(START, *[(503, {}, b"")] * 8)
+        with self.assertRaisesRegex(yt.Transient, "Session retained"):
+            self.upload()
+        self.assertEqual(calls.call_count, 9)
+        self.assertTrue((self.p / "session.json").exists())
+
     def test_live_verification_requires_public_processed_owner(self):
         self.api(listed(), listed(resource(NEW, uploadStatus="uploaded")),
                  listed(resource(NEW, privacyStatus="unlisted")), listed(resource(NEW)),

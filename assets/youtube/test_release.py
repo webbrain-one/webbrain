@@ -89,6 +89,19 @@ class Replacement(TestCase):
         self.assertEqual(self.tick(),'processing en/734')
         self.unlist.assert_not_called()
 
+    def test_transient_verification_retries_later_and_recovers(self):
+        statuses = self.sent()
+        statuses.side_effect = yt.Transient('Google returned HTTP 503 during videos.list.')
+        self.assertEqual(self.tick(), 'network retry')
+        saved = yt.read(self.state/'release-status.json')
+        self.assertGreater(saved['next'], release.time.time()+800)
+        self.assertEqual(self.tick(), 'network retry')
+        self.assertEqual(statuses.call_count, 1)
+        statuses.side_effect = None
+        yt.save(self.state/'release-status.json', dict(saved, next=0))
+        self.assertEqual(self.tick(), 'complete')
+        self.unlist.assert_called_once_with({}, self.channel, self.old, self.fresh)
+
     def test_persisted_limit(self):
         self.mock('youtube.verify_public',return_value=True)
         self.submit.side_effect=yt.Limit('channel')
