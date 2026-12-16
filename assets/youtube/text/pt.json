@@ -5,10 +5,10 @@
       "title": "Como rastrear um pacote Python do PyPI até o commit no GitHub",
       "tags": ["Pacotes Python", "origem do pacote", "PyPI", "Requests 2.34.2", "commit do GitHub", "PyPI Trusted Publishing"],
       "cues": [
-        "Qual código entrou no Requests? Peça ao WebBrain um resumo do pacote.",
-        "Confira o domínio do PyPI e autorize o acesso uma vez.",
-        "Nos dados da versão, encontre o commit no GitHub.",
-        "Antes de instalar, compare o hash completo com os detalhes do arquivo no PyPI."
+        "Qual commit deu origem à versão 2.34.2 do Requests?",
+        "No PyPI, selecione “Resumir esta biblioteca”.",
+        "O WebBrain encontrou o repositório e o commit usado nos dois arquivos da versão.",
+        "Compare o código com o do commit de publicação no PyPI. Os 40 caracteres são iguais."
       ]
     },
     "734": {
@@ -16,10 +16,11 @@
       "tags": ["Criar flashcards", "Wikipédia", "revisão de biologia", "fotossíntese", "recordação ativa", "cartões de estudo"],
       "cues": [
         "Lembra da fotossíntese? O WebBrain transforma o artigo da Wikipédia em cartões.",
-        "Cubra as respostas e leia só as perguntas.",
-        "Por que as plantas parecem verdes? Pare e tente responder.",
-        "A clorofila reflete a luz verde. Volte ao artigo para conferir a explicação."
-      ]
+        "Por que as plantas parecem verdes? Pense um pouco e revele a resposta.",
+        "A clorofila reflete a luz verde. Passe para o próximo cartão e tente outra pergunta.",
+        "Mude para a tabela para rever a frente e o verso de todos os cartões."
+      ],
+      "note": "Esta prévia mostra um conjunto de cartões de exemplo na interface de estudo do WebBrain."
     },
     "735": {
       "title": "Brown v. Board of Education – Como conferir uma citação na decisão",
@@ -45,10 +46,10 @@
       "title": "Como consultar a fórmula e a massa molecular da cafeína no PubChem",
       "tags": ["Como usar o PubChem", "fórmula da cafeína", "massa molecular", "CID 2519", "estudo de química", "C8H10N4O2"],
       "cues": [
-        "Busque cafeína no PubChem e peça um resumo ao WebBrain.",
-        "Autorize uma única consulta e compare os números de registro.",
-        "Confira a fórmula na ficha original da cafeína.",
-        "Ao anotar a massa molecular, guarde a unidade e o link da ficha."
+        "Qual é a massa molar da cafeína? Abra a ficha dela no PubChem.",
+        "Selecione “Resumir este composto” e confira se os números de registro coincidem.",
+        "O WebBrain mostra a fórmula e a massa molar de 194,19 gramas por mol.",
+        "Compare os dois dados com a ficha original. Anote o número junto com a unidade."
       ]
     },
     "738": {
@@ -56,19 +57,19 @@
       "tags": ["Reivindicações de patente", "blocos de montar", "Google Patents", "desenho industrial", "desenhos de patente", "US3005282A"],
       "cues": [
         "Como esses blocos se encaixam? Abra a patente de 1961.",
-        "O WebBrain resume apenas parte da página.",
-        "Os pinos se encaixam entre tubo e parede. Confira a primeira reivindicação.",
-        "Leia a patente inteira. Um resumo parcial não define o alcance da proteção."
+        "Peça um resumo ao WebBrain. Procure a explicação da primeira reivindicação.",
+        "Ela descreve como um pino fica preso entre um tubo e uma parede lateral.",
+        "Veja a figura 2. Cada grupo de quatro pinos segura um tubo no centro."
       ]
     },
     "739": {
-      "title": "A faixa salarial da vaga na Vercel vale para Nova York também?",
-      "tags": ["Faixa salarial", "trabalho híbrido", "vagas na Vercel", "descrição de vaga", "transparência salarial", "São Francisco e Nova York"],
+      "title": "Quanto a Vercel paga em São Francisco na área de engenharia de software?",
+      "tags": ["Salário-base", "vaga na Vercel", "São Francisco", "engenharia de software", "trabalho híbrido", "Greenhouse"],
       "cues": [
-        "Uma vaga em duas cidades. O salário é igual?",
-        "Peça ao WebBrain os requisitos dessa vaga híbrida.",
-        "A faixa salarial da Vercel vale para São Francisco.",
-        "Vai trabalhar em Nova York? Pergunte pela faixa local. O salário pode variar."
+        "Quanto paga esta vaga de engenharia de software em São Francisco?",
+        "Peça ao WebBrain a faixa salarial, os requisitos e os benefícios.",
+        "O trabalho é híbrido, com três dias por semana no escritório.",
+        "Para São Francisco, a vaga informa um salário-base anual de 196 mil a 294 mil dólares."
       ]
     },
     "740": {
@@ -92,14 +93,15 @@
       ]
     },
     "742": {
-      "title": "Como saber se a tarifa no Booking.com inclui cancelamento grátis",
-      "tags": ["Cancelamento grátis", "Booking.com", "reserva de hotel", "prazo de cancelamento", "tarifa de hospedagem", "Six Senses London"],
+      "title": "A Travelodge reembolsa o café da manhã e o Wi-Fi se você cancelar?",
+      "tags": ["Reembolso de hotel", "Travelodge", "cancelamento de reserva", "café da manhã pré-pago", "Wi-Fi pago", "serviços extras"],
       "cues": [
-        "Dá para cancelar a reserva deste quarto sem pagar?",
-        "O WebBrain confere o anúncio. Ainda faltam as datas e a tarifa.",
-        "O horário de entrada não indica o prazo de cancelamento.",
-        "Escolha o quarto e a tarifa. Confira as taxas e os prazos para essas datas."
-      ]
+        "O reembolso integral da Travelodge inclui o café da manhã e o Wi-Fi?",
+        "Peça ao WebBrain para localizar as cláusulas de reembolso nas condições da reserva.",
+        "Cancele antes do meio-dia da data de chegada para receber de volta o valor do quarto e do café da manhã pré-pago.",
+        "O Wi-Fi pago fica de fora. Essa exceção aparece na seção de serviços extras."
+      ],
+      "note": "Esta demonstração editada mostra uma sessão guiada do WebBrain no site público da Travelodge. Um modelo local selecionou o link para as condições e respondeu com base nas cláusulas consultadas."
     }
   }
 }

@@ -12,10 +12,10 @@
         "hash commit"
       ],
       "cues": [
-        "Commit mana yang dipakai Requests? Minta WebBrain merangkum paketnya di PyPI.",
-        "Periksa nama domain sebelum memberikan izin akses satu kali.",
-        "Telusuri detail rilis untuk menemukan commit sumbernya di GitHub.",
-        "Sebelum memasang paket, cocokkan seluruh hash commit dengan yang tertera di detail berkas PyPI."
+        "Commit mana yang dipakai untuk merilis Requests 2.34.2?",
+        "Di PyPI, pilih “Ringkas pustaka ini”.",
+        "WebBrain menemukan repositori dan commit yang menjadi sumber kedua berkas rilis.",
+        "Bandingkan hash itu dengan hash commit di catatan rilis PyPI. Semua 40 karakternya cocok."
       ]
     },
     "734": {
@@ -30,10 +30,11 @@
       ],
       "cues": [
         "Masih ingat fotosintesis? Minta WebBrain membuat kartu belajar dari Wikipedia.",
-        "Baca kolom pertanyaan di sebelah kiri. Tutupi dulu jawabannya.",
-        "Kenapa tumbuhan tampak hijau? Coba jawab sebelum membuka kartu.",
-        "Klorofil memantulkan cahaya hijau. Baca lagi artikelnya untuk melihat penjelasan yang lebih lengkap."
-      ]
+        "Mengapa tanaman tampak hijau? Pikirkan dulu, lalu buka jawabannya.",
+        "Klorofil memantulkan cahaya hijau. Buka kartu berikutnya untuk mencoba soal lain.",
+        "Beralih ke tabel untuk meninjau kedua sisi setiap kartu sekaligus."
+      ],
+      "note": "Pratinjau ini menampilkan contoh satu set kartu di antarmuka kartu belajar WebBrain."
     },
     "735": {
       "title": "Brown v. Board of Education dan cara menelusuri dasar putusannya",
@@ -80,10 +81,10 @@
         "basis data senyawa"
       ],
       "cues": [
-        "Cari kafein di PubChem, lalu minta WebBrain merangkum data senyawanya.",
-        "Izinkan pencarian sekali saja, lalu cocokkan nomor identifikasi senyawa.",
-        "Bandingkan rumus molekulnya dengan data asli kafein di PubChem.",
-        "Saat mencatat massa molar, sertakan juga satuan dan tautan ke sumber data aslinya."
+        "Berapa massa molar kafein? Buka data kafein di PubChem.",
+        "Pilih “Ringkas senyawa ini” dan cocokkan kedua nomor identifikasi.",
+        "WebBrain menampilkan rumus molekul dan massa molar sebesar 194,19 gram per mol.",
+        "Cocokkan kedua data itu dengan sumber aslinya. Catat angka beserta satuannya."
       ]
     },
     "738": {
@@ -98,26 +99,26 @@
       ],
       "cues": [
         "Kenapa balok mainan bisa saling mengunci? Buka paten tahun 1961.",
-        "WebBrain merangkum sebagian halaman ini sebagai panduan awal.",
-        "Tonjolannya terjepit di antara tabung dan dinding dalam. Cek klaim pertama.",
-        "Baca paten selengkapnya. Ringkasan sebagian dokumen belum cukup untuk menentukan cakupan perlindungan hukumnya."
+        "Minta WebBrain merangkum paten itu. Cari penjelasan klaim pertama.",
+        "Klaim itu menjelaskan cara tonjolan terjepit di antara tabung dan dinding samping.",
+        "Lihat gambar 2. Tiap kelompok empat tonjolan menjepit satu tabung di tengah."
       ]
     },
     "739": {
-      "title": "Kisaran gaji di lowongan Vercel ini berlaku juga untuk New York?",
+      "title": "Berapa gaji teknisi perangkat lunak Vercel di San Francisco?",
       "tags": [
-        "kisaran gaji",
+        "Gaji pokok",
         "lowongan Vercel",
+        "San Francisco",
+        "rekayasa perangkat lunak",
         "kerja hibrida",
-        "gaji pokok di San Francisco",
-        "kerja di New York",
         "Greenhouse"
       ],
       "cues": [
-        "Satu posisi tersedia di dua kota. Apakah gajinya sama?",
-        "Minta WebBrain merangkum rincian posisi dengan sistem kerja hibrida ini.",
-        "Vercel mencantumkan kisaran gaji khusus untuk posisi di San Francisco.",
-        "Kalau melamar di New York, tanyakan kisaran gaji di sana. Angkanya bisa berbeda."
+        "Berapa gaji untuk posisi pengembang perangkat lunak ini di San Francisco?",
+        "Minta WebBrain mencari kisaran gaji, persyaratan, dan tunjangan.",
+        "Sistem kerjanya hibrida. Karyawan masuk kantor tiga hari seminggu.",
+        "Menurut iklan ini, gaji pokok di San Francisco berkisar 196 ribu hingga 294 ribu dolar AS per tahun."
       ]
     },
     "740": {
@@ -154,21 +155,22 @@
       ]
     },
     "742": {
-      "title": "Booking.com bisa batal gratis? Cek batas waktu dan biaya pembatalan",
+      "title": "Apakah Travelodge mengembalikan biaya sarapan dan Wi-Fi?",
       "tags": [
-        "pembatalan gratis",
-        "kebijakan hotel",
-        "biaya pembatalan",
-        "pesan hotel di Booking.com",
-        "batas waktu pembatalan",
-        "Six Senses London"
+        "Pengembalian dana hotel",
+        "Travelodge",
+        "pembatalan reservasi",
+        "sarapan prabayar",
+        "Wi-Fi berbayar",
+        "layanan tambahan"
       ],
       "cues": [
-        "Bisakah kita membatalkan pesanan kamar hotel ini secara gratis?",
-        "WebBrain memeriksa penawaran. Tanggal dan tarifnya belum kita pilih.",
-        "Jam check-in hotel tidak menunjukkan batas waktu pembatalan pesanan.",
-        "Pilih kamar dan tarif, lalu cek biaya serta batas pembatalan untuk tanggal menginapmu."
-      ]
+        "Apakah pengembalian dana penuh di Travelodge mencakup sarapan dan Wi-Fi?",
+        "Minta WebBrain mencari ketentuan pengembalian dana dalam syarat pemesanan.",
+        "Batalkan sebelum tengah hari pada tanggal kedatangan agar biaya kamar dan sarapan prabayar kembali.",
+        "Biaya Wi-Fi berbayar tidak dikembalikan. Pengecualian ini ada di bagian layanan tambahan."
+      ],
+      "note": "Demo yang telah disunting ini menampilkan sesi WebBrain terpandu di situs publik Travelodge. Model lokal memilih tautan ke syarat pemesanan dan menjawab berdasarkan ketentuan yang ditemukan."
     }
   }
 }

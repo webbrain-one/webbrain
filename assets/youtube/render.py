@@ -6,8 +6,8 @@ import json
 import os
 import subprocess
 from pathlib import Path
-from project import PORTRAIT_CASES, PRIVATE, ROOT, DEMOS, RECORDINGS, digest, manifest, plates, text_for, track_for
-from voice import cue_path
+from project import PORTRAIT_CASES, PRIVATE, ROOT, DEMOS, RECORDINGS, digest, manifest, plates, TRACK
+from voice import cue_path, spoken_lines
 
 FF = ['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-filter_complex_threads','2']
 def media(file):
@@ -15,7 +15,7 @@ def media(file):
 
 def voice_paths(row):
     code, pr = row['key'].split('/')
-    return [cue_path(code,pr,i,c) for i,c in enumerate(text_for(code)['videos'][pr]['cues'])]
+    return [cue_path(code,pr,i,c) for i,c in enumerate(spoken_lines(code, pr))]
 
 def render_image(row, vertical):
     code, pr = row['key'].split('/')
@@ -75,15 +75,23 @@ def speech_schedule(durations, beats):
 def mix(row, video, vertical, proof):
     code, pr = row['key'].split('/')
     d = DEMOS[int(pr)]
-    track = ROOT/'sound'/f'lounge-{1+track_for(int(pr))}.wav'
+    track = ROOT/'sound'/'switch-30s.wav'
     dest = (PRIVATE/'proofs' if proof else ROOT)/row['file']
     if vertical:
         dest=dest.parent.parent.parent/'shorts'/code/dest.name
     dest.parent.mkdir(parents=True,exist_ok=True)
     tmp=dest.with_suffix('.part.mp4')
+    # The English recordings already contain the approved website mix.
+    if code == 'en' and not proof:
+        source = RECORDINGS / (d['slug']+'.mp4')
+        subprocess.run(FF+['-i',video,'-i',source,'-map','0:v','-map','1:a','-map_metadata','1',
+                           '-metadata','title='+row['snippet']['title']+(' #Shorts' if vertical else ''),
+                           '-c','copy','-movflags','+faststart',tmp],check=True)
+        tmp.replace(dest)
+        return dest
     wavs = [] if proof else voice_paths(row)
     audio = ['-i',track]
-    filters = [f'[1:a]aresample=48000,atrim=duration=30,volume={-6 if proof else -16}dB,afade=t=in:d=0.35,afade=t=out:st=28.4:d=1.6[bed]']
+    filters = [f'[1:a]aresample=48000,atrim=duration=30,volume={-.5 if proof else -12.5}dB[bed]']
     joined = '[bed]'
     durations = [float(media(w)['format']['duration']) for w in wavs]
     timing = speech_schedule(durations,d['beats']) if durations else []
@@ -93,12 +101,12 @@ def mix(row, video, vertical, proof):
             print(f"Listen for speed: {code} {pr}, cue {i+1}, {rate:.2f}x",flush=True)
         offset = round(1000*start)
         audio += ['-i',wave]
-        filters.append(f'[{i+2}:a]highpass=f=75,atempo={rate:.6f},loudnorm=I=-18:TP=-3:LRA=7,aresample=48000,pan=stereo|c0=c0|c1=c0,adelay={offset}:all=1[n{i}]')
+        filters.append(f'[{i+2}:a]highpass=f=75,atempo={rate:.6f},loudnorm=I=-18:TP=-3:LRA=7,aresample=48000,pan=stereo|c0=c0|c1=c0,volume=-0.6dB,adelay={offset}:all=1[n{i}]')
         joined+=f'[n{i}]'
     filters.append(f'{joined}amix=inputs={1+len(wavs)}:normalize=0:duration=first,alimiter=limit=0.88:level=0:latency=1[a]')
     subprocess.run(FF+['-i',video]+audio+['-filter_complex',';'.join(filters),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac',
-           '-b:a','144k','-ar','48000','-ac','2','-map_metadata','-1','-metadata','title='+row['snippet']['title']+(' #Shorts' if vertical else ''),
-           '-metadata','artist=WebBrain','-movflags','+faststart','-t','30',tmp],check=True)
+           '-b:a','256k','-ar','48000','-ac','2','-map_metadata','-1','-metadata','title='+row['snippet']['title']+(' #Shorts' if vertical else ''),
+           '-metadata','artist=WebBrain','-metadata',f'comment=Music “{TRACK}” by WebBrain · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Trimmed and mixed','-movflags','+faststart','-t','30',tmp],check=True)
     streams=media(tmp)['streams']
     if len(streams)!=2 or [s['codec_name'] for s in streams]!=['h264','aac'] or any(abs(float(s['duration'])-30)>.05 for s in streams):
         raise RuntimeError('Duration or codec check failed')
@@ -118,7 +126,7 @@ def main():
     if not rows or (args.only and len(rows)!=len(set(args.only))):
         p.error('Unknown video')
     if args.mode == 'final':
-        missing = [v['key'] for v in rows if not all(w.exists() for w in voice_paths(v))]
+        missing = [v['key'] for v in rows if not v['key'].startswith('en/') and not all(w.exists() for w in voice_paths(v))]
         if missing:
             p.error('Missing audio. Run voice.py for ' + ', '.join(missing))
     plates(rows,args.portrait)
