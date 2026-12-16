@@ -101,13 +101,22 @@ export function scanVisualViewport(dom = null, labels = []) {
   // uses sentence case or capitals.
   const labelIndex = new Map(labels.map((text, i) => [text.toLowerCase(), i]));
   let captionCount = 0;
+  // Computed opacity on el ignores its ancestors, so a label inside a
+  // transparent container can look opaque here while painting invisibly.
+  const hiddenAncestor = el => {
+    for (let node = el.parentElement; node; node = node.parentElement) {
+      const ancestor = getComputedStyle(node);
+      if (ancestor.opacity !== '1' || ancestor.visibility !== 'visible') return true;
+    }
+    return false;
+  };
   // The mask remains mandatory. At most one static caption can decorate a
   // fully visible, single-line control or heading. Never match substrings.
   const markLabel = (el, node, rect, box, style) => {
     if (!box || captionCount >= 100 || el.childNodes.length !== 1 || node.length > 64) return;
     const caption = labelIndex.get(node.data.trim().toLowerCase());
     if (caption === undefined || !el.matches('a[href],button,h1,h2,h3,h4,h5,h6')
-        || style.visibility !== 'visible' || style.opacity !== '1'
+        || style.visibility !== 'visible' || style.opacity !== '1' || hiddenAncestor(el)
         || style.writingMode !== 'horizontal-tb' || style.textTransform !== 'none'
         || rect.left < 0 || rect.top < 0 || rect.right > width || rect.bottom > height
         || rect.height < 10 || rect.height > 64 || rect.width < 12
