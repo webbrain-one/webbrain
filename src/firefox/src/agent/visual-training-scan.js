@@ -181,6 +181,42 @@ export function scanVisualViewport(dom = null, labels = []) {
     }
     return z >= 0 && paintsAbove(other, el);
   };
+  const pseudoCoversCenter = (other, part, pseudo, el, rect, x, y) => {
+    // In-flow pseudo boxes lay out outside the label text range.
+    if (pseudo.position === 'static') return false;
+    let cbNode = null;
+    if (pseudo.position === 'absolute') {
+      for (let node = other; node; node = node.parentElement) {
+        if (getComputedStyle(node).position !== 'static') { cbNode = node; break; }
+      }
+    }
+    const cbBox = cbNode ? cbNode.getBoundingClientRect() : { width: innerWidth, height: innerHeight };
+    const cbLeft = cbNode ? cbBox.left + (cbNode.clientLeft || 0) : 0;
+    const cbTop = cbNode ? cbBox.top + (cbNode.clientTop || 0) : 0;
+    const cbWidth = cbNode ? (cbNode.clientWidth ?? cbBox.width) : innerWidth;
+    const cbHeight = cbNode ? (cbNode.clientHeight ?? cbBox.height) : innerHeight;
+    const px = value => typeof value === 'string' && value.endsWith('px') ? parseFloat(value) : null;
+    const hostBox = other.getBoundingClientRect(), hostStyle = getComputedStyle(other);
+    const hostLeft = hostBox.left + (other.clientLeft || 0) + (parseFloat(hostStyle.paddingLeft) || 0);
+    const hostRight = hostBox.right - ((other.clientWidth != null ? hostBox.width - other.clientWidth : 0))
+      - (parseFloat(hostStyle.paddingRight) || 0);
+    const hostTop = hostBox.top + (other.clientTop || 0) + (parseFloat(hostStyle.paddingTop) || 0);
+    const hostBottom = hostBox.bottom - ((other.clientHeight != null ? hostBox.height - other.clientHeight : 0))
+      - (parseFloat(hostStyle.paddingBottom) || 0);
+    const resolve = (start, end, size, cbStart, cbSize, fallback) => {
+      if (start !== null && size !== null) return [cbStart + start, cbStart + start + size];
+      if (start !== null && end !== null) return [cbStart + start, cbStart + cbSize - end];
+      if (end !== null && size !== null) return [cbStart + cbSize - end - size, cbStart + cbSize - end];
+      if (size !== null) return [fallback, fallback + size];
+      return [cbStart, cbStart + cbSize];
+    };
+    const width = px(pseudo.width), height = px(pseudo.height);
+    const [x1, x2] = resolve(px(pseudo.left), px(pseudo.right), width, cbLeft, cbWidth,
+      part === '::before' ? hostLeft : (other === el ? rect.right : hostRight - (width || 0)));
+    const [y1, y2] = resolve(px(pseudo.top), px(pseudo.bottom), height, cbTop, cbHeight,
+      part === '::before' ? hostTop : (other === el ? rect.bottom : hostBottom - (height || 0)));
+    return x >= x1 && x <= x2 && y >= y1 && y <= y2;
+  };
   const occludedLabel = (el, rect) => {
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
     for (const other of elements) {
@@ -192,7 +228,8 @@ export function scanVisualViewport(dom = null, labels = []) {
         const painted = generates && ((!transparentPaint(pseudo.color) && pseudo.content !== '""')
             || !transparentPaint(pseudo.backgroundColor) || pseudo.backgroundImage !== 'none'
             || pseudo.boxShadow !== 'none');
-        if (painted && pseudoAbove(other, part, pseudo, el)) return true;
+        if (painted && pseudoAbove(other, part, pseudo, el)
+            && pseudoCoversCenter(other, part, pseudo, el, rect, x, y)) return true;
       }
       if (other === el || el.contains(other) || other.contains(el)) continue;
       const style = getComputedStyle(other);
