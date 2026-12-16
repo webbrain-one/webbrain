@@ -18,7 +18,7 @@ const fixture = `<!doctype html><title>Public reading list</title>
   </aside><section></section>`;
 
 async function articlePage(browser, build, body) {
-  const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
+  const page = await browser.newPage({ viewport: { width: 800, height: 900 } });
   await page.route('**/*', async route => {
     const { origin, pathname } = new URL(route.request().url());
     if (origin !== 'https://article.example.test') return route.abort();
@@ -42,10 +42,16 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           input { width:250px; background:red }
           section { position:relative; width:max-content }
           section input { position:absolute; top:0; left:calc(100% - 4px) }
+          button.ungenerated::after { background:red }
+          button.trailing::after { content:""; display:inline-block; width:5px; height:5px; background:red }
+          button.corner::after { content:""; position:absolute; width:5px; height:5px; background:red }
+          button.ghost::after { content:""; position:absolute; inset:0; background:red; opacity:0; pointer-events:none }
+          span.ghosthost::after { content:""; position:absolute; inset:0; background:red }
         </style>
         <a href="/home" class="safe">Home</a>
         <button type="button" class="safe">Search</button>
-        <h1 class="safe">Python Library Reference</h1>
+        <h1 class="safe" style="margin-bottom:0">Python Library Reference</h1>
+        <a href="/library" class="safe" style="margin-bottom:0">Library reference</a>
         <a href="/custom">Home PRIVATE-NAME</a>
         <button type="button" aria-label="Search">PRIVATE-QUERY</button>
         <a href="/mixed" aria-label="Custom">Next</a>
@@ -62,7 +68,26 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         <button type="button" style="display:inline-block;margin:0;clip-path:circle(1px at 50% 50%)">Search</button>
         <h2 style="display:inline-block;margin:0;overflow:hidden;width:36px;white-space:nowrap">Help</h2>
         <span style="display:inline-block;clip-path:inset(0 90% 0 0)"><button type="button" style="display:inline-block;margin:0">Cancel</button></span>
-        <span style="display:inline-block;overflow:hidden;width:30px"><a href="/next" style="display:inline-block;margin:0">Next</a></span>`);
+        <span style="display:inline-block;overflow:hidden;width:30px"><a href="/next" style="display:inline-block;margin:0">Next</a></span>
+        <div style="margin-top:22px"><span style="position:relative;display:inline-block"><button type="button" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;background:red;pointer-events:none"></span></span>
+        <span style="background:red;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Done</button></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><span style="position:absolute;inset:0;background:red;z-index:0"></span><button type="button" class="safe" style="display:inline-block;margin:0;position:relative;z-index:1">Search</button></span>
+        <button type="button" class="safe ungenerated" style="display:inline-block;margin:0 0 0 20px">Search</button>
+        <button type="button" class="safe trailing" style="display:inline-block;margin:0 0 0 20px">Search</button>
+        <button type="button" class="safe corner" style="display:inline-block;margin:0 0 0 20px;position:relative">Search</button>
+        <button type="button" class="safe ghost" style="display:inline-block;margin:0 0 0 20px;position:relative">Search</button>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;opacity:0;pointer-events:none"><span style="position:absolute;inset:0;background:red"></span></span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span class="ghosthost" style="position:absolute;inset:0;opacity:0;pointer-events:none"></span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;background:red;clip-path:circle(1px at 0 0);pointer-events:none"></span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;background:red;clip-path:circle(60px at 50% 50%);pointer-events:none"></span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">Status</span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:fixed;inset:0;pointer-events:none">Status</span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;box-shadow:inset 0 0 0 60px red;pointer-events:none"></span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:fixed;inset:0;box-shadow:inset 0 0 0 1px red;pointer-events:none"></span></span></div>
+        <div style="margin-top:22px"><span style="position:relative;display:inline-block"><div><button type="button" class="safe" style="display:inline-block;margin:0;position:relative;z-index:2">Search</button></div><span style="position:absolute;inset:0;background:red;z-index:1;pointer-events:none"></span></span>
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:fixed;inset:0;box-shadow:0 0 0 1px red;pointer-events:none"></span></span></div>
+        <div style="margin-top:22px;position:relative;display:flex"><button type="button" class="safe" style="z-index:2">Search</button><span style="position:absolute;inset:0;background:red;z-index:1;pointer-events:none"></span></div>
+        <div style="margin-top:22px"><span style="position:relative;display:inline-block"><h2 class="safe" style="display:inline-block;margin:0">Help</h2></span><span style="display:inline-block;background:red;margin-left:-30px;width:80px;height:30px"></span></div>`);
       await page.evaluate(() => {
         window.browser = { dom: { openOrClosedShadowRoot: () => null } };
         window.__wb_ax_lookup = ref => ref === 'ref_1' && document.querySelector('button');
@@ -80,7 +105,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       assert.deepEqual(vision.masks, dom.masks);
       // Help qualifies during scanning, but its right edge overlaps the input.
       assert.deepEqual(vision.masks.filter(m => m.caption !== undefined).map(m => visualLabels[m.caption]),
-        ['Home', 'Search', 'Python Library Reference', 'Help']);
+        ['Home', 'Search', 'Python Library Reference', 'Library Reference', 'Help', 'Done', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Help']);
       const png = (await page.screenshot()).toString('base64');
       await page.evaluate(async ({ png, scans }) => {
         const { mask } = await import('/visual-training.js');
