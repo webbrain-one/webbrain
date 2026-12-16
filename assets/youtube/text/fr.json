@@ -5,10 +5,10 @@
       "title": "Retrouver le commit GitHub d’un paquet Python publié sur PyPI",
       "tags": ["Paquets Python", "provenance du code", "PyPI", "Requests 2.34.2", "commit GitHub", "PyPI Trusted Publishing"],
       "cues": [
-        "Quel code se cache derrière Requests ? Demandez un résumé à WebBrain.",
-        "Vérifiez le domaine de PyPI avant d’autoriser un accès ponctuel.",
-        "Remontez de cette version au commit sur GitHub.",
-        "Avant d’installer, vérifiez le hash complet du commit dans la fiche du fichier sur PyPI."
+        "Quel commit correspond à Requests 2.34.2 ?",
+        "Sur PyPI, choisissez « Résumer cette bibliothèque ».",
+        "WebBrain a trouvé le dépôt et le commit commun aux deux fichiers de la version.",
+        "Comparez l’identifiant à celui du commit de publication sur PyPI. Les 40 caractères concordent."
       ]
     },
     "734": {
@@ -16,10 +16,11 @@
       "tags": ["Flashcards", "Wikipédia", "photosynthèse", "réviser la biologie", "rappel actif", "fiches de révision"],
       "cues": [
         "La photosynthèse ? Créez des fiches avec WebBrain à partir de Wikipédia.",
-        "Cachez les réponses et lisez seulement les questions.",
-        "Pourquoi les plantes semblent-elles vertes ? Prenez le temps de répondre.",
-        "La chlorophylle réfléchit la lumière verte. Vérifiez dans l’article."
-      ]
+        "Pourquoi les plantes sont-elles vertes ? Réfléchissez, puis affichez la réponse.",
+        "La chlorophylle réfléchit la lumière verte. Passez à la fiche suivante pour une autre question.",
+        "Passez au tableau pour revoir le recto et le verso de chaque fiche."
+      ],
+      "note": "Cet aperçu présente un jeu de fiches d’exemple dans l’interface de révision de WebBrain."
     },
     "735": {
       "title": "Brown v. Board of Education – Comment vérifier une citation de l’arrêt",
@@ -45,10 +46,10 @@
       "title": "Trouver la formule et la masse moléculaire de la caféine sur PubChem",
       "tags": ["Tutoriel PubChem", "formule de la caféine", "masse moléculaire", "CID 2519", "fiches de chimie", "C8H10N4O2"],
       "cues": [
-        "Sur PubChem, demandez à WebBrain de résumer la fiche de la caféine.",
-        "Autorisez cette seule consultation et comparez les identifiants.",
-        "Vérifiez la formule sur la fiche originale de la caféine.",
-        "Avec la masse moléculaire, notez aussi l’unité et le lien vers la fiche."
+        "Quelle est la masse molaire de la caféine ? Ouvrez sa fiche sur PubChem.",
+        "Choisissez « Résumer ce composé » et vérifiez que les identifiants concordent.",
+        "WebBrain affiche la formule et une masse molaire de 194,19 grammes par mole.",
+        "Comparez ces deux données à la fiche d’origine. Notez la valeur avec son unité."
       ]
     },
     "738": {
@@ -56,19 +57,19 @@
       "tags": ["Revendications de brevet", "briques de construction", "Google Patents", "design industriel", "dessins de brevet", "US3005282A"],
       "cues": [
         "Comment ces briques s’emboîtent-elles ? Ouvrez le brevet de 1961.",
-        "WebBrain résume ici une partie de la page.",
-        "Les tenons se calent entre tube et paroi. Vérifiez la première revendication.",
-        "Lisez le brevet entier. Un résumé partiel ne détermine pas sa portée juridique."
+        "Demandez un résumé à WebBrain. Repérez la première revendication.",
+        "Elle décrit un tenon coincé entre un tube et une paroi latérale.",
+        "Sur la figure 2, chaque groupe de quatre tenons serre un tube au centre."
       ]
     },
     "739": {
-      "title": "Offre d’emploi Vercel – Le salaire indiqué vaut-il aussi pour New York ?",
-      "tags": ["Fourchette de salaire", "travail hybride", "recrutement Vercel", "offre d’emploi", "transparence salariale", "San Francisco et New York"],
+      "title": "Quel salaire propose Vercel à San Francisco en ingénierie logicielle ?",
+      "tags": ["Salaire de base", "offre d’emploi Vercel", "San Francisco", "travail hybride", "ingénierie logicielle", "Greenhouse"],
       "cues": [
-        "Un poste dans deux villes. Le salaire est-il le même ?",
-        "Demandez à WebBrain les conditions de ce poste hybride.",
-        "La fourchette de salaire publiée par Vercel concerne San Francisco.",
-        "Vous postulez à New York ? Demandez la fourchette locale. Le salaire peut varier."
+        "Quel est le salaire de ce poste en ingénierie logicielle à San Francisco ?",
+        "Demandez à WebBrain la fourchette de salaire, les critères et les avantages.",
+        "Le travail est hybride, avec trois jours par semaine au bureau.",
+        "À San Francisco, l’offre indique un salaire de base de 196 000 à 294 000 dollars par an."
       ]
     },
     "740": {
@@ -92,14 +93,15 @@
       ]
     },
     "742": {
-      "title": "Booking.com – Comment vérifier si l’annulation est gratuite ?",
-      "tags": ["Annulation gratuite", "Booking.com", "réservation d’hôtel", "délai d’annulation", "frais d’annulation", "Six Senses London"],
+      "title": "Travelodge rembourse-t-il le petit déjeuner et le Wi-Fi ?",
+      "tags": ["Remboursement à l’hôtel", "Travelodge", "annulation de réservation", "petit déjeuner prépayé", "Wi-Fi payant", "suppléments"],
       "cues": [
-        "Peut-on annuler la réservation de cette chambre sans frais ?",
-        "WebBrain consulte l’annonce. Il manque les dates et le tarif.",
-        "Les horaires d’arrivée ne précisent pas le délai d’annulation.",
-        "Choisissez la chambre et le tarif. Vérifiez les frais et délais pour ces dates."
-      ]
+        "Chez Travelodge, le remboursement intégral inclut-il le petit déjeuner et le Wi-Fi ?",
+        "Demandez à WebBrain de trouver les clauses de remboursement dans les conditions.",
+        "Annulez avant midi le jour de l’arrivée. La chambre et le petit déjeuner prépayé sont remboursés.",
+        "Le Wi-Fi payant est exclu. Cette exception figure dans la rubrique des suppléments."
+      ],
+      "note": "Cette démonstration montée présente une session guidée de WebBrain sur le site public de Travelodge. Un modèle local a choisi le lien vers les conditions et a répondu à partir des clauses consultées."
     }
   }
 }

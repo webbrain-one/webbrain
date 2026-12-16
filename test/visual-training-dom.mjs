@@ -8,6 +8,50 @@ import path from 'node:path';
 import { chromium, firefox } from 'playwright';
 
 for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]]) {
+  test(build + ' selector navigation proof belongs to the dispatched result and AX target', async () => {
+    const { installPageFeedback } = await import('../src/' + build + '/src/agent/page-feedback.js');
+    const from = 'https://forms.example.test/demo';
+    let operation;
+    const prior = globalThis.browser;
+    globalThis.browser = { tabs: {
+      get: async () => ({ url: from }),
+      sendMessage: async (_, msg) => {
+        if (msg.action === 'page_monitor_prepare') operation = msg.params.operationId;
+        return {};
+      },
+    } };
+    class Agent {
+      static STATE_CHANGE_TOOLS = new Set(['click']);
+      visualHelpEnabled = true;
+      async executeTool() { return { success: true, dispatched: true, ...this.reply }; }
+    }
+    installPageFeedback(Agent);
+    const agent = new Agent();
+    try {
+      await agent._beginPageFeedbackRun(1, 'chat');
+      const run = agent._pageFeedbackRuns.get(1);
+      const result = await agent.executeTool(1, 'click', { selector: '#next' }, null, { typingTargetRef: 'ref_9' });
+      assert.ok(operation);
+      assert.equal(agent._pageFeedbackSelectorOperation(run, result, 'ref_9', from), operation);
+      assert.equal(agent._pageFeedbackSelectorOperation(run, { ...result }, 'ref_9', from), undefined);
+      assert.equal(agent._pageFeedbackSelectorOperation(run, result, 'ref_8', from), undefined);
+      assert.equal(agent._pageFeedbackSelectorOperation(run, result, 'ref_9', from + '/other'), undefined);
+      const unbound = await agent.executeTool(1, 'click', { selector: '#next' });
+      assert.equal(agent._pageFeedbackSelectorOperation(run, unbound, 'ref_9', from), undefined);
+      for (const reply of [{ dispatched: false }, { outcomeUnknown: true }, { redirectedFromNewTab: true }]) {
+        agent.reply = reply;
+        const rejected = await agent.executeTool(1, 'click', { selector: '#next' }, null, { typingTargetRef: 'ref_9' });
+        assert.equal(agent._pageFeedbackSelectorOperation(run, rejected, 'ref_9', from), undefined);
+      }
+      run.lastUserAt = Date.now();
+      assert.equal(agent._pageFeedbackSelectorOperation(run, result, 'ref_9', from), undefined);
+    } finally {
+      agent._finishPageFeedbackRun(1);
+      if (prior) globalThis.browser = prior;
+      else delete globalThis.browser;
+    }
+  });
+
   test(build + ' DOM writing and clicking bind masked pairs to the original control', async () => {
     const browser = await browserType.launch();
     try {
@@ -174,8 +218,12 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       });
       assert.ok(refusals.every(x => !x), JSON.stringify(refusals));
       assert.equal(await page.evaluate(() => window.uploads.length), cases.length);
-      await page.evaluate(() => {
+      await page.evaluate(async () => {
         document.querySelector('#toggle').setAttribute('aria-checked', 'false');
+        if (!await window.start('click', { selector: '#toggle' }, 6)) throw Error('Missing selector before frame');
+        const captures = window.captures;
+        await window.finish({ success: true, dispatched: true }, window.pair.scan.selected.ref);
+        if (window.captures !== captures) throw Error('Same-document click requires its original receipt');
       });
       assert.ok(await page.evaluate(() => window.start('click', { selector: '#toggle' }, 6)));
       await page.click('#toggle');
@@ -269,6 +317,100 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       await page.waitForTimeout(150);
       assert.equal(await page.evaluate(() => captures), reset + 2);
       assert.equal(await page.evaluate(() => uploads.length), cases.length + 3);
+
+      // A native popover may be wired up entirely in JS. It does not set
+      // aria-expanded or need an id on the associated panel.
+      const ref = await page.evaluate(() => {
+        const button = document.body.appendChild(document.createElement('button'));
+        button.id = 'show-help';
+        button.textContent = 'Toggle help';
+        const panel = document.body.appendChild(document.createElement('div'));
+        panel.textContent = 'Help contents';
+        panel.popover = 'auto';
+        button.popoverTargetElement = panel;
+        return __wb_ax_ref(button);
+      });
+      const click = async (step, outcome) => {
+        const count = await page.evaluate(() => uploads.length);
+        assert.ok(await page.evaluate(([ref, step]) => window.start('click_ax', { ref_id: ref }, step), [ref, step]));
+        await page.click('#show-help');
+        await page.evaluate(ref => window.finish({ success: true, dispatched: true, ref_id: ref }, ref), ref);
+        await page.waitForFunction(n => uploads.length === n + 1, count, { timeout: 3000 });
+        const record = await page.evaluate(() => uploads.at(-1).body.action);
+        assert.equal(record.outcome, outcome);
+        assert.equal(record.evidence, outcome === 'success' ? 'target_state' : 'none');
+        assert.doesNotMatch(JSON.stringify(record), /show-help|Toggle help|Help contents|"control"|"active"/);
+      };
+      await click(11, 'success');
+      await click(12, 'success');
+      await page.evaluate(() => {
+        const button = document.querySelector('#show-help');
+        button.onclick = e => {
+          e.preventDefault();
+          const original = button.popoverTargetElement;
+          const replacement = original.cloneNode(true);
+          original.replaceWith(replacement);
+          button.popoverTargetElement = replacement;
+          replacement.showPopover();
+        };
+      });
+      await click(13, 'unknown');
+      await page.evaluate(() => {
+        const button = document.querySelector('#show-help');
+        button.popoverTargetElement.remove();
+        button.popoverTargetElement = null;
+        button.setAttribute('aria-pressed', 'false');
+        button.onclick = () => document.querySelector('#toggle').setAttribute('aria-checked', 'false');
+      });
+      await click(14, 'unknown');
+      await page.evaluate(() => {
+        const button = document.querySelector('#show-help');
+        button.onclick = () => button.setAttribute('aria-pressed', 'true');
+      });
+      await click(15, 'success');
+
+      // Simulate a slow surface read on a managed browser. Both the pre-shot
+      // and post-shot can be in flight at the old 350 ms timeout.
+      const count = await page.evaluate(() => {
+        const original = window.shot;
+        const field = document.querySelector('#phrase');
+        field.value = '';
+        field.focus();
+        window.shot = async () => {
+          const image = await original();
+          await new Promise(resolve => setTimeout(resolve, 365));
+          return image;
+        };
+        return uploads.length;
+      });
+      const startEdit = () => page.evaluate(() => window.start('type_text', { text: 'slow edit' }, 16));
+      assert.ok(await startEdit(), 'the focused pre-shot should survive a slow capture');
+      await page.keyboard.insertText('slow edit');
+      await page.evaluate(() => window.finish({ method: 'cdp-insert-focused', success: true, verified: true }));
+      await page.waitForFunction(n => uploads.length === n + 1, count, { timeout: 3000 });
+      assert.equal(await page.evaluate(() => uploads.at(-1).body.action.evidence), 'target_state');
+      await page.evaluate(() => {
+        const field = document.querySelector('#phrase');
+        field.value = '';
+        field.focus();
+        const slow = window.shot;
+        window.shot = async () => {
+          const data = await slow();
+          field.style.margin = '20px';
+          return data;
+        };
+      });
+      assert.equal(await startEdit(), false, 'layout changes still invalidate slow frames');
+      const bounded = await page.evaluate(async () => {
+        window.shot = () => new Promise(() => {});
+        const result = await Promise.race([
+          window.start('type_text', { text: 'slow edit' }, 17),
+          new Promise(resolve => setTimeout(() => resolve('unbounded'), 1600)),
+        ]);
+        return [result, browser.tabs.onActivated.count(), browser.tabs.onUpdated.count()];
+      });
+      assert.deepEqual(bounded, [false, 0, 0]);
+      assert.equal(await page.evaluate(() => uploads.length), count + 1);
     } finally { await browser.close(); }
   });
 }
@@ -308,7 +450,10 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
     await context.route('**/*', route => route.request().url() === 'https://forms.example.test/demo'
       ? route.fulfill({ contentType: 'text/html', body: `<!doctype html><title>Test</title>
           <script>window.__wb_ax_lookup = () => document.querySelector('button');</script>
-          <input type="text" id="phrase"><button>Other target</button>` }) : route.abort());
+          <input type="text" id="phrase"><button>Other target</button><a id="next" href="/next">Next page</a>` })
+      : route.request().url() === 'https://forms.example.test/next'
+        ? route.fulfill({ contentType: 'text/html', body: '<!doctype html><p>Next document</p>' })
+        : route.abort());
     const page = await context.newPage();
     await page.goto('https://forms.example.test/demo');
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
@@ -343,6 +488,47 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
       return [self.sent?.outcome, self.sent?.executed, self.sent?.candidates[0].role];
     });
     assert.deepEqual(observed, ['success', { tool: 'type_text', target_id: 'c1' }, 'textbox']);
+
+    // A real commit destroys the first document's isolated click listener.
+    // Allow a fresh capture budget (Chrome limits calls to two per second).
+    await page.waitForTimeout(1100);
+    await worker.evaluate(async () => {
+      const { agent, id } = self.pending;
+      self.sent = null;
+      const before = await self.beginDomAction(agent, id, 'click', { selector: '#next' }, 6);
+      if (!before?.receipt) throw Error('Missing original selector receipt');
+      self.pending.before = before;
+    });
+    await page.click('#next');
+    await page.waitForURL('https://forms.example.test/next');
+    const navigation = await worker.evaluate(async () => {
+      const { agent, id, before } = self.pending;
+      const { ref, href } = before.scan.selected;
+      const result = { success: true, dispatched: true };
+      agent._pageFeedbackSelectorOperation = (_, raw, refId) => raw === result && refId === ref ? 'dispatch' : undefined;
+      const feedback = before.feedback;
+      feedback.url = href;
+      const marker = { operationId: 'dispatch', at: Date.now(), url: href };
+      const finish = (raw, refId) => self.finishDomAction(agent, id, before, raw, { refId });
+      feedback.agentDocument = { ...marker, at: before.started - 1 };
+      await finish(result, ref);
+      feedback.agentDocument = { ...marker, operationId: 'other' };
+      await finish(result, ref);
+      feedback.agentDocument = { ...marker, url: href + '/redirect' };
+      await finish(result, ref);
+      feedback.agentDocument = marker;
+      await finish(result, '');
+      await finish(result, 'ref_9999');
+      await finish({ ...result }, ref);
+      feedback.traversedAt = marker.at;
+      await finish(result, ref);
+      delete feedback.traversedAt;
+      if (self.sent) throw Error('Invalid selector evidence accepted');
+      await finish(result, ref);
+      for (let n = 0; !self.sent && n < 60; n++) await new Promise(resolve => setTimeout(resolve, 25));
+      return [self.sent?.step_id, self.sent?.outcome, self.sent?.evidence, self.sent?.executed.tool];
+    });
+    assert.deepEqual(navigation, [6, 'success', 'navigation', 'click']);
   } finally {
     await context?.close();
     await rm(extension, { recursive: true, force: true });

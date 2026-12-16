@@ -32,11 +32,11 @@
       "beats": [
         0,
         6.6,
-        12.8,
-        20.2,
+        13.2,
+        21.28,
         30.0
       ],
-      "sha256": "2ee80b60a427a09af3665235c82ef07403baf13625b55cf51e1af02d003e019e"
+      "sha256": "c1654bf924479e865d6b55d1d0af666ee7e6d980928c8480957b45e7914fd9ca"
     },
     {
       "slug": "make-flashcards-from-wikipedia",
@@ -44,12 +44,12 @@
       "id": 734,
       "beats": [
         0,
-        6.4,
-        13.4,
-        21.2,
+        6.6,
+        13.2,
+        21.28,
         30.0
       ],
-      "sha256": "72bf1f42ced907f0b400610474628f5dfe484acbfa491d2b1a37b11fa0e59e59"
+      "sha256": "cf5d1c78ef44b15f24508dd825ebed3e681fac0922ea192014dabfc5b43375db"
     },
     {
       "slug": "summarize-court-opinions",
@@ -62,7 +62,7 @@
         21.6,
         30.0
       ],
-      "sha256": "674cc125f15e47b5583dee49c1eb76d0c794ea6e55ad4411c7e26effbd72818b"
+      "sha256": "e820d2954b0d043c4a083b31223bac361b951f4e85341669b3c49d4924cee6f8"
     },
     {
       "slug": "read-sec-filings",
@@ -75,7 +75,7 @@
         21.4,
         30.0
       ],
-      "sha256": "e8c76f70d3cd1a875f94d4bfcfec47044358459ca5b96f39bb3692c271110531"
+      "sha256": "6f122fe5dd58fbba7f537a89d62c1053f7beffb526ca72712adee930e8648130"
     },
     {
       "slug": "summarize-pubchem-compounds",
@@ -83,12 +83,12 @@
       "id": 737,
       "beats": [
         0,
-        6.5,
+        6.6,
         13.2,
-        20.8,
+        21.28,
         30.0
       ],
-      "sha256": "1639b5b40d677ed75b11ae4fceb9b80b4944e621b9c2648d49c30e46a378e6f7"
+      "sha256": "38a45ca04df5223bb9933a4e3774ca79bf4d014f6777420aa6af6597b7e075b3"
     },
     {
       "slug": "read-patent-claims",
@@ -96,12 +96,12 @@
       "id": 738,
       "beats": [
         0,
-        6.3,
+        6.6,
         13.2,
-        21.7,
+        21.28,
         30.0
       ],
-      "sha256": "318ee469be741cab5f078415816a4a0af2623f75ff28711cdb41dc01d118b9c1"
+      "sha256": "46bdd87802a43f40207913ef8638063db41eb69941038319dfb1f9875b21f775"
     },
     {
       "slug": "extract-job-requirements",
@@ -110,11 +110,11 @@
       "beats": [
         0,
         6.6,
-        13.0,
-        20.9,
+        13.2,
+        21.28,
         30.0
       ],
-      "sha256": "2e46d3c727fd277b83aac84c6b303f135d8aad996292d57dd3976b0492be4fc4"
+      "sha256": "a6666945a8884a0f2dd47699586c52f562fce161340ff66dc62a7edf39ba8f9d"
     },
     {
       "slug": "summarize-property-listings",
@@ -127,7 +127,7 @@
         22.2,
         30.0
       ],
-      "sha256": "2fdcea69add3f850bd2fbcb1b571be32c642e46ebe999d936771611cb65c47a8"
+      "sha256": "78a4bcbc62db1c2945e95e3181a0dfb9b543c021ef43348c2d6633981f29d22b"
     },
     {
       "slug": "trace-news-sources",
@@ -140,20 +140,20 @@
         21.5,
         30.0
       ],
-      "sha256": "ac4ce5b68c28d72a8171e3453934e4382c403f35ff3344c87b62d1d9f5bd380f"
+      "sha256": "eab16362a4175ca642ab13bf93022ca46e641ef3ccd8cf8c9931b347b565d85c"
     },
     {
       "slug": "check-hotel-cancellation-rules",
-      "source": "https://www.booking.com/hotel/gb/six-senses-london.en-gb.html",
+      "source": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
       "id": 742,
       "beats": [
         0,
         6.6,
         13.2,
-        22.2,
+        21.28,
         30.0
       ],
-      "sha256": "79792dd11ecb350c11d2e3c4a3a6c964dec27cd199a9771b0d4f9567a5bb6e4c"
+      "sha256": "7c693bfb4a816a8a74630ec8f31eb6fa87763ae61d89bdf40ec0bb13ee94476e"
     }
   ]
 }

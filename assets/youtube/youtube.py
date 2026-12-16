@@ -4,6 +4,7 @@
 Save Google's Desktop OAuth JSON as private/client.json. Never commit private/.
 python3 youtube.py --whoami
 python3 youtube.py --channel @handle --visibility private --limit 1 --lang en --case 733
+python3 youtube.py --whoami --manage --reauthorize  # optional, separate visibility-management consent
 
 Reuse this directory across runs. private/uploads.json contains completed links.
 If interrupted, rerun with the same settings to resume private/session.json.
@@ -11,6 +12,7 @@ Do not remove an unresolved session until you have reconciled it in Studio.
 """
 import argparse
 import base64
+from email.utils import parsedate_to_datetime
 import fcntl
 import hashlib
 import http.client
@@ -30,12 +32,19 @@ import webbrowser
 ROOT = Path(__file__).resolve().parent
 SCOPES = ("https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube.readonly")
+MANAGE_SCOPES = ("https://www.googleapis.com/auth/youtube.force-ssl",)
 API = "https://youtube.googleapis.com"
 INSERT = API + "/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,id&notifySubscribers=false"
 TOKEN = "https://oauth2.googleapis.com/token"
 CHANNEL = API + "/youtube/v3/channels?part=snippet&mine=true"
-TRANSIENT = {500, 502, 503, 504}
+VIDEOS = API + "/youtube/v3/videos"
+UPDATE_STATUS = VIDEOS + "?part=status"
+TRANSIENT = {408, 500, 502, 503, 504}
 NETWORK = (OSError, http.client.HTTPException)
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+# YouTube names these languages differently from our voice renderer. Change
+# only the outgoing metadata, never the source manifest or approved video.
+LANGUAGE_CODES = {"he-IL": "iw", "he": "iw", "fil-PH": "fil", "tl": "fil"}
 
 
 class Stop(Exception):
@@ -46,6 +55,16 @@ class Limit(Stop):
     def __init__(self, kind):
         self.kind = kind
         super().__init__(f"YouTube quota or upload limit reached ({kind}). Resume after the limit resets.")
+
+
+class Transient(Stop, OSError):
+    """Transient API failure after immediate retries, or one that cannot
+    be scheduled within them.
+
+    A Stop so interactive runs print the safe message, and an OSError so
+    release.tick() takes its NETWORK branch and schedules a retry instead
+    of the permanent stopped state.
+    """
 
 
 def read(path):
@@ -65,7 +84,8 @@ def request(method, url, body=None, headers=None):
     u = urlsplit(url)
     if u.scheme != "https" or u.netloc not in {
         "oauth2.googleapis.com", "youtube.googleapis.com", "www.googleapis.com"
-    } or (method == "PUT" and (u.path != "/upload/youtube/v3/videos"
+    } or method not in {"GET", "POST", "PUT"} or (method == "PUT" and url != UPDATE_STATUS
+                               and (u.path != "/upload/youtube/v3/videos"
                                or u.netloc == "oauth2.googleapis.com"
                                or not parse_qs(u.query).get("upload_id"))):
         raise Stop("Refusing an unexpected API or upload URL.")
@@ -78,30 +98,94 @@ def request(method, url, body=None, headers=None):
         conn.close()
 
 
-def check(status, raw):
+def limit_kind(status, raw):
+    if status < 400:
+        return None
+    if (b"uploadLimitExceeded" in raw or b"exceeded the number of videos" in raw.lower()
+            or b"upload limit" in raw.lower()):
+        return "channel"
+    if b"quotaExceeded" in raw or b"dailyLimitExceeded" in raw:
+        return "daily"
+    if status == 429 or b"ratelimitexceeded" in raw.lower():
+        return "rate"
+    return None
+
+
+def check(status, raw, *, operation="upload"):
     if status in (200, 201):
         return
-    if status == 429 or any(t in raw for t in (b"quotaExceeded", b"dailyLimitExceeded",
-                                               b"uploadLimitExceeded", b"rateLimitExceeded")):
-        if b"uploadLimitExceeded" in raw:
-            raise Limit("channel")
-        if b"quotaExceeded" in raw or b"dailyLimitExceeded" in raw:
-            raise Limit("daily")
-        raise Limit("rate")
-    if status in (404, 410):
+    kind = limit_kind(status, raw)
+    if kind:
+        raise Limit(kind)
+    if status in (404, 410) and operation == "upload":
         raise Stop("Session unavailable. Check Studio before attempting any new upload.")
     if status == 401 or b"invalid_grant" in raw:
-        raise Stop("Authorization expired. Run --whoami --reauthorize.")
+        flag = " --manage" if operation in ("management login", "videos.update") else ""
+        raise Stop(f"Authorization expired. Run --whoami{flag} --reauthorize.")
+    # Google can include request contents, signed URLs and OAuth details in
+    # messages. Surface only machine-readable reason codes and known fields.
+    info = []
     try:
-        reason = json.loads(raw)["error"]["errors"][0]["reason"]
-        if re.fullmatch(r"[A-Za-z]{1,48}", reason):
-            raise Stop(f"Google returned HTTP {status} ({reason}). Check project, permissions and metadata.")
-    except (ValueError, TypeError, KeyError, IndexError):
+        error = json.loads(raw)["error"]
+        for item in [error, *error.get("errors", []), *error.get("details", [])]:
+            for code in (item.get("reason"), item.get("status")):
+                if isinstance(code, str) and re.fullmatch(r"[A-Za-z][A-Za-z_]{1,63}", code):
+                    info.append(code)
+        message = json.dumps(error).lower()
+        for field in ("defaultAudioLanguage", "defaultLanguage", "categoryId", "privacyStatus",
+                      "title", "description", "tags", "containsSyntheticMedia"):
+            if field.lower() in message:
+                info.append(field)
+    except (ValueError, TypeError, KeyError, AttributeError):
         pass
-    raise Stop(f"Google returned HTTP {status}. Check the project, permissions and video metadata.")
+    details = f" ({', '.join(dict.fromkeys(info))})" if info else ""
+    message = f"Google returned HTTP {status} during {operation}{details}."
+    # Limits handled above keep their cooldown. A transient status reaching
+    # here has exhausted immediate retries (api_request) or cannot be
+    # scheduled within them, so stay retryable for the release scheduler
+    # instead of becoming a permanent Stop. The visibility mutation never
+    # calls check() for transient codes; it reconciles by reading back.
+    if status in TRANSIENT:
+        raise Transient(message)
+    raise Stop(message)
 
 
-def consent(client_id):
+def retry_delay(status, meta, raw, attempt):
+    kind = limit_kind(status, raw)
+    if kind in ("channel", "daily") or (status != 308 and status not in TRANSIENT and kind != "rate"):
+        return None
+    retry = meta.get("retry-after", "0")
+    try:
+        seconds = int(retry) if retry.isdecimal() else parsedate_to_datetime(retry).timestamp() - time.time()
+    except (ValueError, OverflowError, TypeError):
+        return None
+    minimum = 0 if status == 308 else 2 ** attempt
+    return max(minimum, seconds) if seconds <= 120 else None
+
+
+def api_request(method, url, body=None, headers=None, *, operation):
+    """Retry reads and session initialization, never a visibility mutation."""
+    if method != "GET" and (method != "POST" or url != INSERT):
+        raise Stop("Unexpected method for retryable API call.")
+    for attempt in range(4):
+        try:
+            status, meta, raw = request(method, url, body, headers)
+        except NETWORK:
+            status, meta, raw = 503, {}, b""
+        if status in (200, 201):
+            return meta, json.loads(raw) if raw else {}
+        if status == 308:
+            raise Stop(f"Unexpected redirect during {operation}.")
+        delay = retry_delay(status, meta, raw, attempt)
+        if delay is None or attempt == 3:
+            # check() raises Limit for limits and Transient for transient
+            # statuses (including the synthesized 503 above), so exhausting
+            # these retries stays recoverable by the scheduler.
+            check(status, raw, operation=operation)
+        time.sleep(delay)
+
+
+def consent(client_id, scopes=SCOPES):
     state = secrets.token_urlsafe(32)
     nonce = secrets.token_urlsafe(64)
     digest = hashlib.sha256(nonce.encode()).digest()
@@ -127,7 +211,7 @@ def consent(client_id):
 
     with http.server.HTTPServer(("127.0.0.1", 0), Callback) as server:
         redirect = f"http://127.0.0.1:{server.server_port}/"
-        query = urlencode(dict(client_id=client_id, response_type="code", scope=" ".join(SCOPES),
+        query = urlencode(dict(client_id=client_id, response_type="code", scope=" ".join(scopes),
                                state=state, redirect_uri=redirect, code_challenge=challenge,
                                code_challenge_method="S256", access_type="offline",
                                prompt="select_account consent"))
@@ -143,7 +227,7 @@ def consent(client_id):
                 code_verifier=nonce, redirect_uri=redirect)
 
 
-def login(private, reauthorize=False):
+def login(private, reauthorize=False, *, manage=False):
     path = private / "client.json"
     if not path.is_file() or path.is_symlink():
         raise Stop("Place Google's Desktop app credentials in private/client.json.")
@@ -151,29 +235,34 @@ def login(private, reauthorize=False):
     if not client.get("client_id"):
         raise Stop("Expected a Desktop OAuth client, not a web client or API key.")
     form = {k: client[k] for k in ("client_id", "client_secret") if k in client}
-    cache = private / "token.json"
+    cache = private / ("manage-token.json" if manage else "token.json")
+    command = "--whoami --manage --reauthorize" if manage else "--whoami --reauthorize"
+    scopes = MANAGE_SCOPES if manage else SCOPES
+    operation = "management login" if manage else "login"
+    if cache.is_symlink():
+        raise Stop("Expected a local OAuth token file.")
     if cache.exists() and not reauthorize:
         saved = read(cache)
         if saved["client_id"] != form["client_id"]:
-            raise Stop("OAuth client changed. Run --whoami --reauthorize.")
+            raise Stop(f"OAuth client changed. Run {command}.")
         form.update(grant_type="refresh_token", refresh_token=saved["refresh_token"])
+    elif manage and not reauthorize:
+        raise Stop(f"Management access is not configured. Run {command}.")
     else:
-        form.update(consent(form["client_id"]))
+        form.update(consent(form["client_id"], scopes))
     code, _, raw = request("POST", TOKEN, urlencode(form).encode(),
                            {"Content-Type": "application/x-www-form-urlencoded"})
-    check(code, raw)
+    check(code, raw, operation=operation)
     token = json.loads(raw)
-    if not set(SCOPES).issubset(token.get("scope", "").split()):
-        raise Stop("Both YouTube scopes are required. Run --whoami --reauthorize.")
+    if not set(scopes).issubset(token.get("scope", "").split()):
+        raise Stop(f"Missing required YouTube permissions. Run {command}.")
     refresh = token.get("refresh_token") or form.get("refresh_token")
     if refresh:
         save(cache, dict(client_id=form["client_id"], refresh_token=refresh))
     auth = {"Authorization": "Bearer " + token["access_token"]}
-    code, _, raw = request("GET", CHANNEL, headers=auth)
-    check(code, raw)
-    page = json.loads(raw)
+    _, page = api_request("GET", CHANNEL, headers=auth, operation=operation)
     if len(page.get("items", [])) != 1 or page.get("nextPageToken"):
-        raise Stop("Choose exactly one channel with --whoami --reauthorize.")
+        raise Stop(f"Choose exactly one channel with {command}.")
     channel = page["items"][0]
     return auth, channel, time.time() + int(token["expires_in"]) - 90
 
@@ -189,8 +278,89 @@ def identify(channel, expected):
     return cid
 
 
+def video_statuses(auth, ids):
+    """Return video resources by exact ID. Inaccessible IDs are absent."""
+    ids = list(dict.fromkeys(ids))
+    if any(not isinstance(v, str) or not VIDEO_ID.fullmatch(v) for v in ids):
+        raise Stop("Invalid YouTube video ID.")
+    resources = {}
+    for i in range(0, len(ids), 50):
+        batch = ids[i:i + 50]
+        query = urlencode({"part": "snippet,status", "id": ",".join(batch)})
+        _, page = api_request("GET", VIDEOS + "?" + query, headers=auth, operation="videos.list")
+        for item in page.get("items", []):
+            video_id = item.get("id")
+            if video_id not in batch or video_id in resources:
+                raise Stop("Unexpected video ID in videos.list response.")
+            resources[video_id] = item
+    return resources
+
+
+def _public(item, channel_id):
+    if not item:
+        return False
+    if not channel_id or item.get("snippet", {}).get("channelId") != channel_id:
+        raise Stop("Wrong channel in videos.list response.")
+    status = item.get("status", {})
+    upload = status.get("uploadStatus")
+    if upload in {"failed", "rejected", "deleted"}:
+        raise Stop(f"Video {item['id']} has upload status {upload}. Check Studio.")
+    return upload == "processed" and status.get("privacyStatus") == "public"
+
+
+def verify_public(auth, channel_id, video_id):
+    """One live check. Missing, private, unlisted or still processing returns False."""
+    return _public(video_statuses(auth, [video_id]).get(video_id), channel_id)
+
+
+def unlist_replaced(auth, channel_id, original, replacement):
+    """Only retire an exact-key original after checking both IDs live on the same channel."""
+    key = original.get("key")
+    old, new = original.get("id"), replacement.get("id")
+    if (not key or key != replacement.get("key") or not old or not new or old == new
+            or not channel_id or original.get("channelId") != channel_id
+            or replacement.get("channelId") != channel_id):
+        raise Stop("Expected distinct video IDs with matching receipt keys and channel.")
+    videos = video_statuses(auth, [old, new])
+    if not _public(videos.get(new), channel_id):
+        raise Stop("Replacement is not public and processed. Original unchanged.")
+    before = videos.get(old)
+    if not _public(before, channel_id):
+        if before and before.get("status", {}).get("privacyStatus") == "unlisted":
+            return "unlisted"
+        raise Stop("Original is missing or not public and processed. No visibility change.")
+
+    # videos.update replaces writable fields of each supplied part. Keep the
+    # original's license and playback settings, and never submit the snippet.
+    current = before["status"]
+    fields = ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids",
+              "containsSyntheticMedia")
+    status = {k: current[k] for k in fields if k in current}
+    status["privacyStatus"] = "unlisted"
+    body = json.dumps({"id": old, "status": status}).encode()
+    headers = {**auth, "Content-Type": "application/json; charset=UTF-8"}
+    if before.get("etag"):
+        etag = before["etag"]
+        headers["If-Match"] = etag if etag.startswith(('"', 'W/"')) else f'"{etag}"'
+    # If a write may have succeeded, always reconcile via a fresh read.
+    # A later retry must start from another live check of the replacement.
+    try:
+        code, _, raw = request("PUT", UPDATE_STATUS, body, headers)
+    except NETWORK:
+        code = None
+    if code is not None and code not in TRANSIENT:
+        check(code, raw, operation="videos.update")
+    after = video_statuses(auth, [old]).get(old, {})
+    if (after.get("snippet", {}).get("channelId") != channel_id
+            or after.get("status", {}).get("privacyStatus") != "unlisted"):
+        raise Stop("Could not verify the visibility change. Check the original in Studio.")
+    return "unlisted"
+
+
 def transfer(session, data, auth, resume):
     # A status probe after every uncertain PUT handles a lost final response.
+    if session == UPDATE_STATUS:
+        raise Stop("Refusing an unexpected upload URL.")
     total = len(data)
     offset = 0
     for attempt in range(8):
@@ -200,11 +370,11 @@ def transfer(session, data, auth, resume):
         try:
             status, meta, raw = request("PUT", session, b"" if resume else data[offset:], headers)
         except NETWORK:
-            status, meta = 503, {}
-        if status in TRANSIENT:
-            resume = True
-            delay = 2 ** attempt
-        elif status == 308:
+            status, meta, raw = 503, {}, b""
+        delay = retry_delay(status, meta, raw, attempt)
+        if status == 308:
+            if delay is None:
+                break
             reported = meta.get("range")
             match = re.fullmatch(r"bytes=0-(\d+)", reported or "")
             if reported is not None and not match:
@@ -213,15 +383,39 @@ def transfer(session, data, auth, resume):
             if not offset <= next_byte < total:
                 raise Stop("Uncertain server offset. Check Studio before continuing.")
             offset, resume = next_byte, False
-            delay = 0
+        elif delay is not None:
+            resume = True
         else:
             check(status, raw)
             return json.loads(raw)
-        retry = meta.get("retry-after", "0")
-        if not retry.isdecimal() or int(retry) > 120 or attempt == 7:
+        if attempt == 7:
+            if limit_kind(status, raw):
+                check(status, raw)
             break
-        time.sleep(max(int(retry), delay))
-    raise Stop("Upload interrupted. Session retained. Retry later with the same options.")
+        if delay:
+            time.sleep(delay)
+    # Only an incomplete or transient transfer reaches here (other statuses
+    # return or raise in check() above), and the session is retained, so
+    # let the scheduler resume it instead of stopping permanently.
+    raise Transient("Upload interrupted. Session retained. Retry later with the same options.")
+
+
+def _validate_snippet(key, snippet):
+    title, description, tags = (snippet[k] for k in ("title", "description", "tags"))
+    if not isinstance(title, str) or not title.strip() or len(title) > 100 or re.search(r"[<>]", title):
+        raise Stop(f"Invalid title for {key}.")
+    if (not isinstance(description, str) or len(description.encode()) > 5000
+            or re.search(r"[<>]", description)):
+        raise Stop(f"Invalid description for {key}.")
+    if (not isinstance(tags, list) or any(not isinstance(t, str) or not t.strip()
+                                           or len(t) > 100 for t in tags)
+            or sum(len(t) + 2 * (" " in t) for t in tags) + len(tags) - 1 > 500):
+        raise Stop(f"Invalid tags for {key}.")
+    for field in ("defaultLanguage", "defaultAudioLanguage"):
+        value = snippet[field]
+        if not isinstance(value, str) or not re.fullmatch(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*", value):
+            raise Stop(f"Invalid {field} for {key}.")
+        snippet[field] = LANGUAGE_CODES.get(value, value)
 
 
 def candidate(root, row, ready, visibility):
@@ -242,9 +436,7 @@ def candidate(root, row, ready, visibility):
     disclosure = read(text)["disclosure"] if text.is_file() else "This video uses AI-generated narration."
     if disclosure not in snippet["description"]:
         snippet["description"] += "\n\n" + disclosure
-    if (not snippet["title"].strip() or len(snippet["title"]) > 100
-            or len(snippet["description"].encode()) > 5000):
-        raise Stop(f"Invalid title or description length for {key}.")
+    _validate_snippet(key, snippet)
     body = json.dumps(dict(snippet=snippet, status=dict(privacyStatus=visibility,
                       containsSyntheticMedia=True)), sort_keys=True, ensure_ascii=False).encode()
     return data, body, dict(key=key, file=name, sha256=sha, metadata=hashlib.sha256(body).hexdigest())
@@ -255,18 +447,29 @@ def publish(private, auth, receipt, data, body, uploaded):
     if path.exists():
         saved = read(path)
         if saved["receipt"] != receipt:
-            raise Stop("An unfinished session belongs to a different upload. Resume it first.")
+            # The server already holds the metadata of a pending session. A
+            # locale alias is safe only if the prior payload hash matches exactly.
+            previous = {"he": "he-IL", "tl": "fil-PH"}.get(receipt["key"].split("/")[0])
+            payload = json.loads(body)
+            if previous and all(payload["snippet"][k] == LANGUAGE_CODES[previous]
+                                for k in ("defaultLanguage", "defaultAudioLanguage")):
+                payload["snippet"].update(defaultLanguage=previous, defaultAudioLanguage=previous)
+                legacy = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
+                receipt = dict(receipt, metadata=hashlib.sha256(legacy).hexdigest())
+            if saved["receipt"] != receipt:
+                raise Stop("An unfinished session belongs to a different upload. Resume it first.")
         url, resume = saved["url"], True
     else:
         headers = {**auth, "Content-Type": "application/json; charset=UTF-8",
                    "X-Upload-Content-Length": str(len(data)), "X-Upload-Content-Type": "video/mp4"}
-        code, meta, raw = request("POST", INSERT, body, headers)
-        check(code, raw)
+        meta, _ = api_request("POST", INSERT, body, headers, operation=f"videos.insert for {receipt['key']}")
+        if not meta.get("location"):
+            raise Stop("Missing resumable upload URL in videos.insert response.")
         url, resume = meta["location"], False
         save(path, dict(receipt=receipt, url=url))
     result = transfer(url, data, auth, resume)
     video = result.get("id", "")
-    if not re.fullmatch(r"[\w-]{11}", video, re.ASCII):
+    if not VIDEO_ID.fullmatch(video):
         raise Stop("YouTube returned no valid video ID. Check Studio. Session retained.")
     status = result.get("status", {})
     actual = status.get("privacyStatus")
@@ -304,7 +507,7 @@ def run(root, args):
         except BlockingIOError:
             raise Stop("Another uploader is running.") from None
         if args.whoami:
-            identify(login(private, args.reauthorize)[1], None)
+            identify(login(private, args.reauthorize, manage=getattr(args, "manage", False))[1], None)
             return
         ready = read(private / "ready.json")
         ledger = private / "uploads.json"
@@ -353,6 +556,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--whoami", action="store_true")
     parser.add_argument("--reauthorize", action="store_true")
+    parser.add_argument("--manage", action="store_true",
+                        help="Check separate management access with --whoami. Add --reauthorize for consent.")
     parser.add_argument("--channel", help="Exact YouTube channel ID or @handle")
     parser.add_argument("--visibility", choices=["private", "unlisted", "public"])
     parser.add_argument("--limit", type=int, default=1)
@@ -361,7 +566,7 @@ def main():
     parser.add_argument("--lang")
     parser.add_argument("--case")
     args = parser.parse_args()
-    if not args.whoami and (args.reauthorize or not args.channel or not args.visibility or args.limit < 1):
+    if not args.whoami and (args.reauthorize or args.manage or not args.channel or not args.visibility or args.limit < 1):
         parser.error("Use --whoami [--reauthorize] or --channel ID --visibility LEVEL [--limit N].")
     try:
         run(ROOT, args)

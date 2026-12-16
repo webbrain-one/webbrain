@@ -3,37 +3,24 @@
   "videos": {
     "733": {
       "title": "Cách tìm commit GitHub của gói Python Requests trên PyPI",
-      "tags": [
-        "gói Python",
-        "Requests 2.34.2",
-        "tra cứu PyPI",
-        "commit GitHub",
-        "kiểm tra mã nguồn",
-        "mã băm commit"
-      ],
+      "tags": ["gói Python", "Requests 2.34.2", "tra cứu PyPI", "commit GitHub", "kiểm tra mã nguồn", "mã băm commit"],
       "cues": [
-        "Bản Requests này từ commit nào? Nhờ WebBrain tóm tắt gói.",
-        "Xem tên miền trước khi cấp quyền truy cập một lần.",
-        "Theo thông tin phát hành, tìm commit trên GitHub.",
-        "Trước khi cài, so mã băm đầy đủ với chi tiết tệp trên PyPI."
+        "Bản Requests 2.34.2 được tạo từ commit nào?",
+        "Trên PyPI, chọn “Tóm tắt thư viện này”.",
+        "WebBrain tìm ra kho mã và commit dùng để tạo cả hai tệp phát hành.",
+        "So với mã commit phát hành trên PyPI. Cả 40 ký tự đều khớp."
       ]
     },
     "734": {
       "title": "Cách tạo flashcard từ Wikipedia để ôn bài quang hợp",
-      "tags": [
-        "tạo flashcard",
-        "thẻ ghi nhớ",
-        "ôn tập sinh học",
-        "quang hợp",
-        "học với Wikipedia",
-        "gợi nhớ chủ động"
-      ],
+      "tags": ["tạo flashcard", "thẻ ghi nhớ", "ôn tập sinh học", "quang hợp", "học với Wikipedia", "gợi nhớ chủ động"],
       "cues": [
-        "Còn nhớ quang hợp không? Nhờ WebBrain tạo thẻ từ Wikipedia.",
-        "Che đáp án, chỉ đọc cột câu hỏi bên trái.",
-        "Vì sao lá có màu xanh? Thử trả lời trước nhé.",
-        "Diệp lục phản xạ ánh sáng xanh lục. Đọc lại bài để hiểu thêm."
-      ]
+        "Tạo thẻ ôn tập từ bài viết về quang hợp trên Wikipedia.",
+        "Vì sao cây có màu xanh? Thử trả lời rồi xem đáp án.",
+        "Diệp lục phản xạ ánh sáng xanh lục. Sang thẻ tiếp theo để thử câu khác.",
+        "Chuyển sang dạng bảng để xem cả câu hỏi và đáp án của từng thẻ."
+      ],
+      "note": "Bản xem trước hiển thị một bộ thẻ mẫu trong giao diện thẻ ôn tập của WebBrain."
     },
     "735": {
       "title": "Cách đọc phán quyết Brown v. Board of Education và tra cứu bản gốc",
@@ -71,53 +58,32 @@
     },
     "737": {
       "title": "Cách tra công thức phân tử và khối lượng mol của caffeine trên PubChem",
-      "tags": [
-        "cách dùng PubChem",
-        "công thức phân tử caffeine",
-        "khối lượng mol",
-        "tra cứu hóa học",
-        "CID 2519",
-        "cơ sở dữ liệu hóa chất"
-      ],
+      "tags": ["cách dùng PubChem", "công thức phân tử caffeine", "khối lượng mol", "tra cứu hóa học", "CID 2519", "cơ sở dữ liệu hóa chất"],
       "cues": [
-        "Tìm caffeine trên PubChem. Nhờ WebBrain tóm tắt thông tin.",
-        "Cho phép tra cứu một lần rồi đối chiếu mã số.",
-        "So công thức phân tử với dữ liệu gốc của caffeine.",
-        "Ghi cả đơn vị và nguồn khi lưu khối lượng mol của caffeine."
+        "Phân tử khối của caffeine là bao nhiêu? Mở PubChem để tra.",
+        "Chọn “Tóm tắt hợp chất này” rồi đối chiếu mã số.",
+        "WebBrain cho biết công thức và khối lượng mol là 194,19 gam mỗi mol.",
+        "Đối chiếu cả hai với dữ liệu gốc. Nhớ ghi cả số và đơn vị."
       ]
     },
     "738": {
       "title": "Cách đọc yêu cầu bảo hộ trong bằng sáng chế khối lắp ghép năm 1961",
-      "tags": [
-        "đọc bằng sáng chế",
-        "yêu cầu bảo hộ",
-        "thiết kế đồ chơi",
-        "khối lắp ghép",
-        "Google Patents",
-        "US3005282A"
-      ],
+      "tags": ["đọc bằng sáng chế", "yêu cầu bảo hộ", "thiết kế đồ chơi", "khối lắp ghép", "Google Patents", "US3005282A"],
       "cues": [
-        "Sao chúng khớp nhau? Xem bằng sáng chế năm 1961.",
-        "WebBrain chỉ tóm tắt một phần của trang này.",
-        "Xem yêu cầu đầu tiên. Chốt kẹp giữa ống và thành.",
-        "Đọc toàn văn. Bản tóm tắt chưa đủ để xác định phạm vi bảo hộ."
+        "Hai khối đồ chơi khớp nhau thế nào? Mở bằng sáng chế gốc.",
+        "Nhờ WebBrain tóm tắt. Tìm yêu cầu bảo hộ đầu tiên.",
+        "Yêu cầu này mô tả một chốt được kẹp giữa ống và thành bên.",
+        "Nhìn hình hai. Cứ bốn chốt lại giữ chặt một ống ở giữa."
       ]
     },
     "739": {
-      "title": "Mức lương trong tin tuyển dụng của Vercel có áp dụng ở New York?",
-      "tags": [
-        "mức lương theo địa điểm",
-        "tin tuyển dụng Vercel",
-        "lương cơ bản tại San Francisco",
-        "việc làm tại New York",
-        "làm việc kết hợp",
-        "Greenhouse"
-      ],
+      "title": "Vercel trả lương bao nhiêu cho kỹ sư phần mềm ở San Francisco?",
+      "tags": ["lương kỹ sư phần mềm", "Vercel tuyển dụng", "việc làm tại San Francisco", "làm việc kết hợp", "Greenhouse"],
       "cues": [
-        "Cùng vị trí ở hai thành phố, lương có giống nhau?",
-        "Nhờ WebBrain lọc chi tiết về vị trí làm việc hybrid.",
-        "Vercel chỉ ghi khoảng lương dành cho San Francisco.",
-        "Ứng tuyển ở New York? Hãy hỏi mức lương tại đó vì có thể khác."
+        "Lương kỹ sư phần mềm ở San Francisco là bao nhiêu?",
+        "Nhờ WebBrain tìm khoảng lương, yêu cầu và phúc lợi.",
+        "Công việc kết hợp làm từ xa với ba ngày mỗi tuần tại văn phòng.",
+        "Ở San Francisco, lương cơ bản là từ 196 đến 294 nghìn đô la."
       ]
     },
     "740": {
@@ -155,21 +121,15 @@
       ]
     },
     "742": {
-      "title": "Booking.com có cho hủy miễn phí? Cách xem thời hạn và phí hủy phòng",
-      "tags": [
-        "hủy phòng miễn phí",
-        "chính sách khách sạn",
-        "đặt phòng Booking.com",
-        "phí hủy phòng",
-        "hạn hủy đặt phòng",
-        "Six Senses London"
-      ],
+      "title": "Hủy phòng Travelodge có được hoàn tiền ăn sáng và Wi-Fi không?",
+      "tags": ["hủy phòng khách sạn", "Travelodge", "điều kiện hoàn tiền", "bữa sáng trả trước", "Wi-Fi trả phí"],
       "cues": [
-        "Đặt phòng này có được hủy miễn phí không?",
-        "WebBrain kiểm tra khi ta chưa chọn ngày và mức giá.",
-        "Giờ nhận phòng không cho biết hạn hủy phòng.",
-        "Chọn phòng và mức giá rồi xem phí và hạn hủy cho ngày đã chọn."
-      ]
+        "Travelodge hoàn tiền toàn bộ. Có cả tiền ăn sáng và Wi-Fi không?",
+        "Nhờ WebBrain tìm quy định hoàn tiền trong điều khoản đặt phòng.",
+        "Hủy trước trưa ngày đến, bạn được hoàn tiền phòng và bữa sáng trả trước.",
+        "Wi-Fi trả phí không được hoàn tiền. Ngoại lệ này nằm ở mục dịch vụ bổ sung."
+      ],
+      "note": "Video đã qua biên tập này ghi lại một phiên WebBrain có hướng dẫn trên trang công khai của Travelodge. Mô hình chạy trên máy đã chọn liên kết đến các điều khoản và trả lời dựa trên các điều khoản tìm được."
     }
   }
 }

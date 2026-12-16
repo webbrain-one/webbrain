@@ -1244,7 +1244,7 @@ export default {
   "sp.export_traces.partial": "도구 체인을 내보냈지만 일부 턴 이벤트를 읽지 못했습니다.",
   "sp.export_traces.truncated": "도구 체인을 내보냈습니다. 이 대화에 트레이스가 많으면 이전 턴이 빠질 수 있습니다.",
   "st.display.help_improve.label": "WebBrain 개선에 참여",
-  "st.display.help_improve.desc_html": "선택된 WebBrain Compass 상호작용을 보관하고 평가, 개선, 미세 조정 및 학습에 사용하도록 허용합니다. WebBrain은 모델 학습을 위해 일부 클릭 및 양식 작업 전후에 정보를 가린 스크린샷을 작업 내용 및 결과와 함께 저장할 수도 있습니다. 어떤 모델 제공업체를 사용하든 WebBrain에 로그인하지 않은 상태에서도 브라우저가 이 스크린샷을 WebBrain에 전송할 수 있습니다. 일부 개인 정보가 여전히 보일 수 있습니다. 일반적인 웹 탐색은 제외됩니다. 기본적으로 켜져 있습니다. 향후 Compass 상호작용이 이러한 목적으로 사용되지 않도록 하려면 끄세요. <u>로컬 모델 및 자체 API 요청은 “연구를 위해 쿼리 공유”를 켜 제공업체에 한해 WebBrain이 수집합니다.</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">개인정보 처리방침 →</a>",
+  "st.display.help_improve.desc_html": "선택된 WebBrain Compass 상호작용을 보관하고 평가, 개선, 미세 조정 및 학습에 사용하도록 허용합니다. 이 설정이 켜져 있으면 WebBrain은 모델 학습을 위해 일부 클릭 및 양식 작업 전후의 스크린샷을 아무것도 가리지 않고 각 작업의 내용과 결과와 함께 저장합니다. 개인 정보와 메시지를 포함해 화면에 보이는 모든 내용이 저장될 수 있습니다. 어떤 모델 제공업체를 사용하든 WebBrain에 로그인하지 않은 상태에서도 브라우저가 이 스크린샷을 WebBrain에 전송할 수 있습니다. 일반적인 웹 탐색은 제외됩니다. 기본적으로 켜져 있습니다. 향후 Compass 상호작용이 이러한 목적으로 사용되지 않도록 하려면 끄세요. <u>로컬 모델 및 자체 API 요청은 “연구를 위해 쿼리 공유”를 켜 제공업체에 한해 WebBrain이 수집합니다.</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">개인정보 처리방침 →</a>",
   'st.providers.compass_plan': 'WebBrain에서 호스팅하는 클라우드 모델입니다. 매주 무료 사용량이 제공되며, 더 많은 사용량은 월 5달러(USD)에 이용할 수 있습니다.',
   'st.providers.compass_plan_details': '요금제 자세히 보기',
   'st.providers.compass_free_credit': '주간 무료 사용 크레딧: {amount}.',

@@ -1,12 +1,14 @@
 import { createCanvas, encodeCanvasRegion } from './vision-encoder.js';
 import { managedCompass, authorizeRun, consentVersion, queueVisualAction } from './visual-training-delivery.js';
-import { scanVisualViewport } from './visual-training-scan.js';
+import { readVisualScan, visualLabels } from './visual-training-scan.js';
 
 // Keep training metadata off conversations, provider requests, traces and
 // serialized tool calls. Keys are the exact objects used by the vision loop.
 const runs = new WeakMap(), scans = new WeakMap(), decisions = new WeakMap(), batches = new WeakMap();
 const id = () => crypto.randomUUID().replaceAll('-', '');
-const sensitive = /log.?in|sign.?in|password|passwd|passcode|one.?time.?code|otp|credential|secret|api.?key|authenticat|checkout|payment|bank|credit.?card|billing|wallet|medical|patient|inbox|private.?message|oauth|captcha|parola|giriş|oturum/i;
+// Exclude the word "signing" (e.g. DNSSEC signing keys) while still blocking
+// "signing in", separated sign-in labels and identifiers like signInGoogle.
+const sensitive = /log.?in|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+(?:(?:me|you|us|them|back|the[\W_]+user)[\W_]+){0,2}in)|password|passwd|passcode|one.?time.?code|otp|credential|secret|api.?key|authenticat|checkout|payment|bank|credit.?card|billing|wallet|medical|patient|inbox|private.?message|oauth|captcha|parola|giriş|oturum/i;
 
 // Only retain an unambiguous action verb, never a prompt fragment.
 export function visualIntent(task) {
@@ -92,9 +94,7 @@ async function inspect(agent, tabId, probe, run) {
   const context = await getVisualContext(agent, tabId);
   if (!context || context.run !== run || context.url !== probe.url) return null;
   const api = globalThis.browser || globalThis.chrome;
-  const scan = api.scripting?.executeScript
-    ? (await api.scripting.executeScript({ target: { tabId, frameIds: [0] }, func: scanVisualViewport }))[0]?.result
-    : (await api.tabs.executeScript(tabId, { frameId: 0, code: '(' + scanVisualViewport.toString() + ')()' }))[0];
+  const scan = await readVisualScan(api, tabId);
   if (!scan || scan.url !== probe.url || !(scan.documentStart > 0)
       || !Array.isArray(scan.masks) || !scan.masks.length || scan.masks.length > 1500
       || !Array.isArray(scan.controls) || scan.controls.length > 512
@@ -138,8 +138,45 @@ export function currentVisualFrame(agent, tabId) {
   if (context) return { context, canvas: frame.canvas, scan: context.scan };
 }
 
+// A patch updates the model's existing view. Its full, separately inspected
+// raster is already available. Keep only references to the encoded images in
+// this short chain, never the old canvases or a newly reconstructed screenshot.
+const patchHistory = new WeakMap();
+export function registerVisualPatch(session, previous, images) {
+  const frame = session.latestViewportDecisionFrame;
+  const current = scans.get(frame?.canvas), prior = scans.get(previous?.canvas);
+  if (!current || !prior || current.run !== prior.run || current.sessionId !== prior.sessionId
+      || current.userAt !== prior.userAt || current.scan.documentStart !== prior.scan.documentStart
+      || current.scan.url !== prior.scan.url || frame.kind !== 'patch_composite'
+      || previous.epoch !== session.epoch || frame.epoch !== session.epoch || !images.length) return;
+  const history = previous.kind === 'keyframe'
+    ? [[{ id: previous.id, dataUrl: previous.dataUrl }]] : patchHistory.get(previous);
+  if (!history || history.length !== session.patchChainLength || history[0][0].id !== session.keyframe?.id) return;
+  patchHistory.set(frame, [...history, images.map(({ id, dataUrl }) => ({ id, dataUrl }))]);
+}
+
+function patchSource(session, frame, messages) {
+  const history = patchHistory.get(frame);
+  if (!history || session.latestViewportDecisionFrame !== frame || session.epoch !== frame.epoch
+      || session.keyframe?.id !== history[0][0].id || history.length !== session.patchChainLength + 1
+      || session.pendingZooms?.length) return null;
+  let index = 0;
+  for (const message of messages) {
+    const tag = message?.webbrainVisionFrame;
+    if (tag?.epoch !== frame.epoch || !['key', 'patch'].includes(tag.kind)) continue;
+    if (index >= history.length || tag.kind !== (index ? 'patch' : 'key') || !Array.isArray(message.content)) return null;
+    const images = message.content.filter(block => block?.type === 'image_url');
+    if (!history[index].every(({ id, dataUrl }, i) => dataUrl && tag.ids?.[i] === id
+        && images[i]?.image_url?.url === dataUrl)) return null;
+    index++;
+  }
+  return index === history.length ? { frame } : null;
+}
+
 export function modelVisualFrame(agent, tabId, messages) {
-  const frame = agent._visionSessions?.get(tabId)?.latestDecisionFrame;
+  const session = agent._visionSessions?.get(tabId);
+  const frame = session?.latestDecisionFrame;
+  if (frame?.kind === 'patch_composite') return patchSource(session, frame, messages);
   if (frame?.kind !== 'keyframe' || !scans.has(frame.canvas)) return null;
   const present = messages.some(m => m?.webbrainVisionFrame?.ids?.includes(frame.id)
     && Array.isArray(m.content) && m.content.some(b => b?.image_url?.url === frame.dataUrl));
@@ -180,7 +217,14 @@ export function bindVisualClick(agent, tabId, source, calls, step) {
   if (vision?.tool !== 'click_at' || vision.internalName !== 'click' || vision.clickCount !== 1
       || vision.button !== 'left' || vision.needsStabilityCheck || session?.latestDecisionFrame !== source.frame
       || session.observationFailed || session.screenMoved || session.forceKeyframe
-      || vision.imageId !== session.keyframe?.id || source.frame.epoch !== session.epoch) return;
+      || vision.error || !vision.cssPoint || source.frame.epoch !== session.epoch) return;
+  if (vision.imageId !== session.keyframe?.id) {
+    // resolvePoint has already mapped the patch point into viewport coordinates.
+    const image = session.images?.get(vision.imageId);
+    if (source.frame.kind !== 'patch_composite' || source.frame !== session.latestViewportDecisionFrame
+        || image?.kind !== 'patch' || image.epoch !== session.epoch || vision.keyframeId !== session.keyframe?.id
+        || !patchHistory.get(source.frame)?.at(-1).some(item => item.id === vision.imageId)) return;
+  }
   const before = scans.get(source.frame.canvas);
   if (!before || before.run.epoch !== consentVersion()) return;
   const point = vision.cssPoint;
@@ -211,6 +255,16 @@ export function noteVisualDispatch(calls, result, verified = null) {
   action.click = action.feedback.lastVisionClick;
 }
 
+// A successful dispatch or a changed screenshot alone does not prove a
+// click. Check the transition of the same bound control and its own target.
+export function visualClickChanged(before, after) {
+  if (before === 'true' || before === 'false') return after === String(before === 'false');
+  if (!before?.control || !before.target || before.control !== after?.control
+      || before.target !== after.target || before.action !== after.action
+      || typeof before.active !== 'boolean' || after.active !== !before.active) return false;
+  return before.action === 'toggle' || before.action === (after.active ? 'show' : 'hide');
+}
+
 function verify(action, after) {
   const { feedback, click, previousClick, target, before } = action;
   if (action.failure) return { outcome: 'failure', evidence: action.failure };
@@ -221,8 +275,8 @@ function verify(action, after) {
     }
     const same = after.scan.controls.filter(c => sameControl(c, target));
     if (before.scan.documentStart === after.scan.documentStart && before.scan.url === after.scan.url
-        && same.length === 1 && inside(same[0], action.point) && ['true', 'false'].includes(target.state)
-        && same[0].state === String(target.state === 'false')) return { outcome: 'success', evidence: 'target_state' };
+        && same.length === 1 && inside(same[0], action.point)
+        && visualClickChanged(target.state, same[0].state)) return { outcome: 'success', evidence: 'target_state' };
   }
   return { outcome: 'unknown', evidence: 'none' };
 }
@@ -238,10 +292,34 @@ export function mask(source, scan) {
   ctx.drawImage(source, 0, 0);
   ctx.fillStyle = '#808080';
   const sx = canvas.width / scan.width, sy = canvas.height / scan.height;
-  for (const { x, y, w, h } of scan.masks) {
+  const boxes = [];
+  for (const { x, y, w, h, caption } of scan.masks) {
     if (![x, y, w, h].every(Number.isFinite) || x < 0 || y < 0 || w <= 0 || h <= 0
         || x + w > scan.width || y + h > scan.height) throw new Error('Incomplete mask');
-    ctx.fillRect(Math.floor(x * sx) - 5, Math.floor(y * sy) - 5, Math.ceil(w * sx) + 11, Math.ceil(h * sy) + 11);
+    const left = Math.floor(x * sx) - 5, top = Math.floor(y * sy) - 5;
+    const width = Math.ceil(w * sx) + 11, height = Math.ceil(h * sy) + 11;
+    ctx.fillRect(left, top, width, height);
+    boxes.push({ left, top, width, height, caption });
+  }
+  // No original pixels are ever put back. Repaint only a known caption,
+  // and never draw over another mask (including padding around field values).
+  for (const box of boxes) {
+    const { left, top, width, height, caption } = box;
+    if (!Number.isInteger(caption) || caption < 0 || caption >= visualLabels.length) continue;
+    if (boxes.some(b => b !== box && b.left < left + width && b.top < top + height
+        && b.left + b.width > left && b.top + b.height > top)) continue;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left, top, width, height);
+    ctx.clip();
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(left, top, width, height);
+    ctx.fillStyle = '#143668';
+    ctx.font = Math.max(1, Math.round((height - 11) * 0.86)) + 'px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(visualLabels[caption], left + width / 2, top + height / 2, width - 10);
+    ctx.restore();
   }
   if (ctx.isContextLost?.()) throw new Error('Masking failed');
   masked.set(canvas, scan.masks);

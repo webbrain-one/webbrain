@@ -1022,6 +1022,14 @@ function renderMarkdownTableRow(cells, tag) {
   return `<tr>${cells.map((cell) => `<${tag}>${cell}</${tag}>`).join('')}</tr>`;
 }
 
+// Both the skill and the suggested actions request these exact headers.
+// Some models emphasize headers. Do not turn generic Q&A tables into decks.
+export function isFlashcardHeader(cells) {
+  if (cells.length !== 2) return false;
+  const [front, back] = cells.map(cell => cell.trim().replace(/^(\*{1,2})([^*]+)\1$/, '$2'));
+  return /^front(?:\s*\(question\))?$/i.test(front) && /^back(?:\s*\(answer\))?$/i.test(back);
+}
+
 /** Convert GitHub-style pipe tables after the caller has escaped source HTML. */
 export function renderMarkdownTables(text) {
   const lines = String(text == null ? '' : text).split(/\r?\n/);
@@ -1052,7 +1060,8 @@ export function renderMarkdownTables(text) {
 
     const headerRow = renderMarkdownTableRow(header, 'th');
     const bodyRows = body.map((row) => renderMarkdownTableRow(row, 'td'));
-    rendered.push(`<div class="markdown-table-wrapper"><table><thead>${headerRow}</thead><tbody>${bodyRows.join('')}</tbody></table></div>`);
+    const cards = isFlashcardHeader(header);
+    rendered.push(`<div class="markdown-table-wrapper"${cards ? ' data-flashcards' : ''}><table><thead>${headerRow}</thead><tbody>${bodyRows.join('')}</tbody></table></div>`);
     index = next;
   }
 

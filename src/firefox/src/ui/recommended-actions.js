@@ -1453,7 +1453,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     addUnique(actions, {
       id: 'make-flashcards',
       label: 'Make flashcards',
-      prompt: 'Turn this page into study flashcards. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Produce 10-15 question-and-answer pairs as a two-column list (front, then back), each testing one fact or concept from the material, ordered from basics to harder. Do not change the page.',
+      prompt: 'Turn this page into study flashcards. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab (continuing with read_page continuationArgs while hasMore is true). Produce 10-15 question-and-answer pairs in a Markdown table with exactly the headers | Front | Back |, one brief question and concise answer per row, each testing one fact or concept from the material, ordered from basics to harder. Start directly with the table, without an introduction or card count. Do not change the page.',
       mode: 'ask',
       runOptions: firstToolRunOptions('make-flashcards', 'read_page', { includeChrome: false }, 'Read the page before making flashcards.', ['Call read_page with includeChrome:false.', 'Continue with read_page continuationArgs while hasMore is true.', 'Write the Q&A flashcards from the material.']),
     });
@@ -1864,7 +1864,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       addUnique(actions, {
         id: 'lecture-flashcards',
         label: 'Flashcards from this lecture',
-        prompt: 'Make study flashcards from this lecture video. Use read_youtube_transcript for the current video first, omitting url so it uses the active tab. If there is no transcript, say so and use only the visible page context. Then produce 10-15 question-and-answer pairs (front, then back) testing the key concepts from the lecture, ordered basics to harder. Do not post or change anything.',
+        prompt: 'Make study flashcards from this lecture video. Use read_youtube_transcript for the current video first, omitting url so it uses the active tab. If there is no transcript, say so and use only the visible page context. Then produce 10-15 question-and-answer pairs in a Markdown table with exactly the headers | Front | Back |, one brief question and concise answer per row, testing the key concepts from the lecture, ordered basics to harder. Start directly with the table, without an introduction or card count. Do not post or change anything.',
         mode: 'ask',
         runOptions: firstToolRunOptions(
           'lecture-flashcards',

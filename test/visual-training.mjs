@@ -131,10 +131,79 @@ for (const build of ['chrome', 'firefox']) {
     return requests;
   }
 
+  test(build + ' a retry after patch updates uses the full current scan only with complete image history', async () => {
+    const { agent, feedback } = fixture();
+    t.beginVisualRun(agent, 1, {}, 'Open a link');
+    const first = await t.inspectVisualFrame(agent, 1, probe);
+    const initial = { canvas: new Canvas(), id: 'f1', dataUrl: 'original', kind: 'keyframe', epoch: 4 };
+    t.registerVisualFrame(initial.canvas, first, first, null);
+    const state = { keyframe: initial, epoch: 4, latestDecisionFrame: initial, latestViewportDecisionFrame: initial };
+    agent._visionSessions.set(1, state);
+    const message = (kind, id, url) => ({
+      webbrainVisionFrame: { kind, ids: [id], epoch: 4 },
+      content: [{ type: 'image_url', image_url: { url } }],
+    });
+    const history = [message('key', 'f1', 'original')];
+    const invalid = [{ _vision: { tool: 'click_at', error: { noDispatch: true } } }];
+    t.bindVisualClick(agent, 1, t.modelVisualFrame(agent, 1, history), invalid, 1);
+    t.finishVisualClick(agent, 1, invalid, initial.canvas);
+    for (const id of ['p2', 'p3']) {
+      const previous = state.latestViewportDecisionFrame;
+      const frame = { kind: 'patch_composite', canvas: new Canvas(), epoch: 4 };
+      const next = { ...first, scan: { ...first.scan, controls: [{ ...target, x: 300 }] } };
+      t.registerVisualFrame(frame.canvas, next, next, null);
+      state.latestDecisionFrame = state.latestViewportDecisionFrame = frame;
+      state.patchChainLength = history.length;
+      t.registerVisualPatch(state, previous, [{ id, dataUrl: 'pixels-' + id }]);
+      history.push(message('patch', id, 'pixels-' + id));
+    }
+    for (const incomplete of [history.slice(1), history.slice(0, -1), [history[0], history[2]],
+      [history[0], history[2], history[1]], [history[0], message('patch', 'p2', 'other'), history[2]]]) {
+      assert.equal(t.modelVisualFrame(agent, 1, incomplete), null);
+    }
+    const stale = structuredClone(history);
+    stale[2].webbrainVisionFrame.epoch = 3;
+    assert.equal(t.modelVisualFrame(agent, 1, stale), null);
+    const source = t.modelVisualFrame(agent, 1, history);
+    assert.equal(source.frame, state.latestViewportDecisionFrame);
+    const calls = [{ _vision: { tool: 'click_at', internalName: 'click', clickCount: 1, button: 'left',
+      cssPoint: { x: 340, y: 40 }, imageId: 'f1', keyframeId: 'f1' } }];
+    t.bindVisualClick(agent, 1, source, calls, 2);
+    feedback.lastVisionClick = { operationId: 'retry', userAt: 0 };
+    t.noteVisualDispatch(calls, { method: 'cdp-vision-pointer', x: 340, y: 40, success: true,
+      dispatched: true, control: { role: target.role, name: target.name }, image: 'f1' });
+    const after = await t.inspectVisualFrame(agent, 1, probe);
+    after.scan.url += '/next';
+    feedback.agentDocument = { operationId: 'retry', url: after.scan.url };
+    const canvas = new Canvas();
+    t.registerVisualFrame(canvas, after, after, null);
+    t.finishVisualClick(agent, 1, calls, canvas);
+    await until(() => requests.length === 1);
+    const action = requests[0].body.action;
+    assert.equal(action.candidates[0].x, 0.3);
+    assert.equal(action.evidence, 'navigation');
+    assert.doesNotMatch(JSON.stringify(action), /pixels-|original|NAME_MUST/);
+  });
+
   test(build + ' intent only uses an unambiguous allowlisted verb', () => {
     for (const [task, expected] of [['Close the menu', 'dismiss'], ['Menüyü aç', 'open'], ['Gönder', 'submit'],
       ['Seçin', 'select'], ['Do not open', 'other'], ['Open and submit', 'other'], ['full raw URL', 'other']]) {
       assert.equal(t.visualIntent(task), expected);
+    }
+  });
+
+  test(build + ' permits public signing documentation and blocks sign-in prompts and URLs', async () => {
+    for (const [label, eligible] of [
+      ['Root Key Signing Key (DNSSEC)', true], ['code-signing', true], ['signing-keys', true],
+      ['Sign In', false], ['sign-in', false], ['sign_in', false], ['SignInGoogle', false],
+      ['Signing in', false], ['signing-in', false], ['Signing Key - Sign in', false],
+      ['Signing you in', false], ['Signing me back in', false], ['Signing the user in', false],
+      ['login', false], ['LogInForm', false], ['log-in', false], ['log_in', false],
+    ]) {
+      assert.equal(t.publicPage('https://catalog.example.test/' + encodeURIComponent(label)), eligible, label);
+      const { agent } = fixture();
+      t.beginVisualRun(agent, 1, {}, 'Open ' + label);
+      assert.equal(!!await t.getVisualContext(agent, 1), eligible, label);
     }
   });
 
@@ -301,6 +370,30 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(confirmed.body.action.evidence, 'navigation');
     assert.equal((await sample({ alter: c => { c.verified = { formValidationFailed: true }; } }))[0].body.action.evidence, 'rejected');
     assert.equal((await sample({ alter: c => { c.result.success = false; } }))[0].body.action.outcome, 'failure');
+  });
+
+  test(build + ' vision clicks require a transition on the same invoker and popover in the intended direction', async () => {
+    const binding = { control: 'LOCAL_BUTTON', target: 'LOCAL_PANEL', action: 'toggle', active: false };
+    for (const [before, after, expected] of [
+      [{}, { active: true }, 'success'],
+      [{ action: 'hide', active: true }, { active: false }, 'success'],
+      [{ action: 'show' }, { active: true }, 'success'],
+      [{ action: 'show', active: true }, { active: false }, 'unknown'],
+      [{}, { active: true, control: 'replacement' }, 'unknown'],
+      [{}, { active: true, target: 'other' }, 'unknown'],
+      [{}, { active: true, action: 'show' }, 'unknown'],
+      [{}, {}, 'unknown'],
+    ]) {
+      const [upload] = await sample({ alter: c => {
+        const control = { ...target, role: 'button', state: { ...binding, ...before } };
+        c.first.scan.controls = c.last.controls = [control];
+        c.result.control.role = control.role;
+        inspect = () => ({ ...viewport(), controls: [{ ...control, state: { ...control.state, ...after } }] });
+      } });
+      assert.equal(upload.body.action.outcome, expected);
+      assert.equal(upload.body.action.evidence, expected === 'success' ? 'target_state' : 'none');
+      assert.doesNotMatch(upload.options.body, /LOCAL_BUTTON|LOCAL_PANEL/);
+    }
   });
 
   test(build + ' no upload on ambiguous, stale, skipped or mismatched clicks, changed scans or WebP fallback', async () => {

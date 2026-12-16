@@ -9,19 +9,17 @@ from voice import LANGS, ROOT
 
 PRIVATE = ROOT/'private'
 REPO = Path(os.environ.get('WEBBRAIN_ROOT', ROOT.parent.parent))
-RECORDINGS = REPO/'web'/'assets'/'use-cases'
+RECORDINGS = ROOT/'recordings'
 ICON = REPO/'src'/'chrome'/'icons'/'icon128.png'
 CATALOG = json.loads((ROOT/'catalog.json').read_text(encoding='utf-8'))
 DEMOS = {m['id']: m for m in CATALOG['demos']}
-TRACKS = ['Window Seat','A Quiet Corner','Last Ferry']
+TRACK = 'Switch'
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def text_for(code):
     return json.loads((ROOT/'text'/f'{code}.json').read_text(encoding='utf-8'))
 
-def track_for(pr):
-    return (pr-733)%len(TRACKS)
 
 def manifest():
     rows = []
@@ -40,8 +38,8 @@ def manifest():
             if len(cues)!=4 or not all(c.strip() for c in cues) or len(set(v['tags']))<4:
                 raise ValueError((code,pr))
             url = 'https://www.webbrain.one/use-cases/'+demo['slug']
-            attribution = f'♫ {TRACKS[track_for(pr)]} · WebBrain · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Trimmed & mixed'
-            description = '\n\n'.join([' '.join(cues[:2]),url,' '.join(cues[2:]),demo['source'],locale['disclosure'],attribution])
+            attribution = f'♫ {TRACK} · WebBrain · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · Trimmed & mixed'
+            description = '\n\n'.join([' '.join(cues[:2]),url,' '.join(cues[2:]),demo['source'],*([v['note']] if v.get('note') else []),locale['disclosure'],attribution])
             title = v['title']+' | WebBrain'
             tags = list(dict.fromkeys(v['tags']+['WebBrain','Chrome','Firefox']))
             if len(title)>100 or len(description.encode())>5000 or len(','.join(tags))>450 or any(x in title+description for x in '<>'):

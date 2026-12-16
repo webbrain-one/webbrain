@@ -887,6 +887,93 @@ for (const build of ['chrome', 'firefox']) {
     }
   });
 
+  test(`${build}: only a two-column Front / Back table opts into flashcards`, () => {
+    for (const pair of ['Front | Back', 'Front (Question) | Back (Answer)', '**Front** | **Back**']) {
+      assert.match(helpers.renderMarkdownTables(`| ${pair} |\n|---|---|\n| Q | A |`), /data-flashcards/);
+    }
+    assert.doesNotMatch(helpers.renderMarkdownTables('| Question | Answer |\n|---|---|\n| Q | A |'), /data-flashcards/);
+    assert.doesNotMatch(helpers.renderMarkdownTables('| Front | Back | Side |\n|---|---|---|\n| a | b | c |'), /data-flashcards/);
+  });
+
+  if (process.env.WEBBRAIN_MARKDOWN_DOM === '1') test(`${build}: flashcards reveal answers, switch views and preserve the source`, async () => {
+    const { chromium, firefox } = await import('playwright');
+    const browser = await (build === 'chrome' ? chromium : firefox).launch({ headless: true });
+    try {
+      const page = await browser.newPage({ viewport: { width: 320, height: 680 }, locale: 'en-US' });
+      await page.route('http://markdown.test/**', async route => {
+        const name = new URL(route.request().url()).pathname.slice(1);
+        if (/^(?:locales\/)?[\w-]+\.m?js$/.test(name)) {
+          await route.fulfill({ contentType: 'text/javascript', body: readUi(build, name) });
+        } else {
+          await route.fulfill({ contentType: 'text/html', body: '<!doctype html><div id="messages"><div class="message assistant"><div class="message-content"><div class="message-text"></div><button class="msg-copy-btn"></button></div></div></div>' });
+        }
+      });
+      await page.goto('http://markdown.test/');
+      await page.addStyleTag({ content: fs.readFileSync(new URL(`../src/${build}/styles/sidepanel.css`, import.meta.url), 'utf8') });
+      const source = '| Front | Back |\n|---|---|\n| Why green? | Reflects **green** light. |\n| Where? | In chloroplasts. |';
+      await page.evaluate(async ({ formatter, copy, source }) => {
+        const helpers = await import('/markdown-render.js');
+        const { sanitizeMarkdownLinks, linkifyPlainUrls } = await import('/markdown-link.js');
+        const { escapeHtml } = await import('/utils.js');
+        const { historyTextFromElement } = await import('/history-text.js');
+        const { enhanceFlashcards } = await import('/flashcards.js');
+        const { t } = await import('/i18n.js');
+        const messagesEl = document.querySelector('#messages');
+        const dependencies = { ...helpers, sanitizeMarkdownLinks, linkifyPlainUrls, escapeHtml, enhanceFlashcards, messagesEl, t, scheduleMathRender() {} };
+        const format = new Function(...Object.keys(dependencies), `return (${formatter})`)(...Object.values(dependencies));
+        const getCopy = new Function('historyTextFromElement', `return (${copy})`)(historyTextFromElement);
+        const message = document.querySelector('.message-text');
+        window.copyText = () => getCopy(document.querySelector('.msg-copy-btn'));
+        window.restoreLegacy = () => {
+          const legacy = format(source, { enhance: false }).replace(' data-flashcards', '');
+          message.innerHTML = legacy + legacy;
+          enhanceFlashcards(messagesEl);
+        };
+        window.restore = () => {
+          message.innerHTML = message.innerHTML;
+          enhanceFlashcards(messagesEl);
+          enhanceFlashcards(messagesEl);
+        };
+        message.dataset.streamedAssistantActive = 'true';
+        message.innerHTML = format(source, { enhance: false });
+        window.finish = () => {
+          delete message.dataset.streamedAssistantActive;
+          message.innerHTML = format(source);
+        };
+      }, { formatter: panelFormatter(build), copy: panelFunction(build, 'getMessageCopyText'), source });
+      const deck = page.locator('[data-flashcards]');
+      assert.doesNotMatch(await deck.innerText(), /Reflects|chloroplasts/);
+      await page.evaluate(() => window.finish());
+      assert.match(await deck.innerText(), /Why green\?/);
+      assert.doesNotMatch(await deck.innerText(), /Reflects|Where/);
+      assert.equal(await deck.locator('.flashcard-prev').isDisabled(), true);
+      assert.equal(await page.evaluate(() => window.copyText()), source);
+      await deck.getByRole('button', { name: 'Show answer' }).press('Enter');
+      assert.match(await deck.innerText(), /Reflects green/);
+      await deck.getByRole('button', { name: 'Next card' }).click();
+      assert.match(await deck.innerText(), /Where\?/);
+      assert.doesNotMatch(await deck.innerText(), /chloroplasts|Reflects/);
+      assert.equal(await deck.locator('.flashcard-next').isDisabled(), true);
+      await deck.locator('.flashcard-reveal').click();
+      await deck.locator('.flashcard-table').click();
+      assert.match(await deck.innerText(), /Front[\s\S]*Back[\s\S]*green[\s\S]*chloroplasts/);
+      await page.evaluate(() => window.restore());
+      await deck.locator('.flashcard-cards').click();
+      assert.match(await deck.innerText(), /2 \/ 2[\s\S]*chloroplasts/);
+      await deck.locator('.flashcard-prev').click();
+      assert.doesNotMatch(await deck.innerText(), /Reflects|chloroplasts/);
+      assert.equal(await page.evaluate(() => window.copyText()), source);
+      await page.evaluate(() => window.restoreLegacy());
+      const restored = page.locator('.flashcard-deck');
+      assert.equal(await restored.count(), 2);
+      await restored.first().locator('.flashcard-reveal').click();
+      assert.match(await restored.first().innerText(), /Reflects green/);
+      assert.doesNotMatch(await restored.last().innerText(), /Reflects|chloroplasts/);
+    } finally {
+      await browser.close();
+    }
+  });
+
   // Opt-in native DOM checks: WEBBRAIN_MARKDOWN_DOM=1 npm run test:markdown.
   if (process.env.WEBBRAIN_MARKDOWN_DOM === '1') test(`${build}: browser render, Copy and history round trip`, async () => {
     const { chromium, firefox } = await import('playwright');

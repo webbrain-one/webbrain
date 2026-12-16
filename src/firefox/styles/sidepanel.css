@@ -4277,6 +4277,142 @@ html[data-ui-scale="175"] .composer-toolbar {
   overflow-x: auto;
 }
 
+/* Avoid showing answers as the table streams in, before controls mount. */
+.message-text[data-streamed-assistant-active] [data-flashcards] :is(thead, tr:not(:first-child), td + td) {
+  display: none;
+}
+
+/* Keep the table itself as the source of both the study and raw views. */
+.flashcard-deck {
+  margin: 2px 0;
+}
+
+.flashcard-deck [hidden] {
+  display: none !important;
+}
+
+.flashcard-header,
+.flashcard-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flashcard-header {
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.flashcard-header progress {
+  flex: 1;
+  min-width: 0;
+  height: 5px;
+  margin: 0 6px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+  color: var(--accent);
+  overflow: hidden;
+}
+
+.flashcard-header progress::-webkit-progress-bar { background: var(--bg-tertiary); }
+.flashcard-header progress::-webkit-progress-value { background: var(--accent); }
+.flashcard-header progress::-moz-progress-bar { background: var(--accent); }
+
+.flashcard-count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.flashcard-deck button {
+  cursor: pointer;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 10px;
+}
+
+.flashcard-deck button:hover:not(:disabled) {
+  background: var(--tint-medium);
+}
+
+.flashcard-deck button[aria-pressed="true"] {
+  color: var(--text-primary);
+  background: var(--accent-dim);
+}
+
+.flashcard-deck button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.flashcard-deck:not([data-view="table"]) table {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 114px;
+  padding: 14px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-sm);
+}
+
+.flashcard-deck:not([data-view="table"]) :is(tbody, tr, td) {
+  display: block;
+  min-width: 0;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  padding: 0;
+  border: none;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.flashcard-deck:not([data-view="table"]) td + td {
+  margin-top: 9px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 450;
+}
+
+.flashcard-nav {
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.flashcard-nav button {
+  min-height: 36px;
+  background: var(--tint-soft);
+  color: var(--text-primary);
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.flashcard-nav button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.flashcard-nav .flashcard-reveal {
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  padding: 7px 16px;
+}
+
+.flashcard-nav .flashcard-reveal:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.flashcard-nav:dir(rtl) :is(.flashcard-prev, .flashcard-next) {
+  transform: scaleX(-1);
+}
+
 .message-content table {
   width: 100%;
   border-collapse: collapse;

@@ -1,11 +1,12 @@
 // Isolated DOM actions do not normally have a vision keyframe. Pair only
 // single, unambiguous operations. Never attach the debugger for collection.
 import { createCanvas, decodeImage } from './vision-encoder.js';
-import { currentVisualFrame, getVisualContext, mask, publicPage, queueMaskedPair, visualCandidates } from './visual-training.js';
-import { scanVisualViewport } from './visual-training-scan.js';
+import { currentVisualFrame, getVisualContext, mask, publicPage, queueMaskedPair, visualCandidates, visualClickChanged } from './visual-training.js';
+import { readVisualScan } from './visual-training-scan.js';
 
 const api = () => globalThis.browser || globalThis.chrome;
 const CAPTURE_MS = 350;
+const EDIT_GRACE_MS = 300;
 const MAX_AGE_MS = 10000;
 const recent = new WeakMap();
 const batches = new WeakMap();
@@ -41,10 +42,22 @@ export function planDomStep(agent, tabId, calls) {
   const feedback = agent._pageFeedbackRuns?.get(tabId);
   if (!feedback || typeof feedback !== 'object') return;
   batches.delete(feedback);
-  if (!agent.visualHelpEnabled || !calls?.length || calls.length > 10 || calls.some(c => c?._vision)
-      || pendingDomCapture(agent, tabId)) return;
+  if (!agent.visualHelpEnabled || !calls?.length || calls.length > 10 || pendingDomCapture(agent, tabId)) return;
   const batch = { feedback, next: 0 };
-  if (calls.length > 1) {
+  if (calls.some(c => c?._vision)) {
+    // A translated click_at + type_text is a single edit. Sample only the
+    // typing step, after the pointer actually focused its intended control.
+    const click = calls[0]?._vision, edit = calls[1]?._vision;
+    const point = click?.cssPoint;
+    if (calls.length !== 2 || calls[0]?.function?.name !== 'click' || calls[1]?.function?.name !== 'type_text'
+        || click?.tool !== 'click_at' || click.internalName !== 'click' || click.button !== 'left'
+        || click.clickCount !== 1 || click.error || edit?.tool !== 'type_text' || edit.error
+        || !Number.isFinite(point?.x) || !Number.isFinite(point?.y)
+        || edit.focusFollowUp?.x !== point.x || edit.focusFollowUp.y !== point.y) return;
+    batch.next = 1;
+    batch.point = { x: point.x, y: point.y };
+    batch.previousClick = feedback.lastVisionClick;
+  } else if (calls.length > 1) {
     const refs = [];
     for (const call of calls) {
       if (call?.function?.name !== 'set_field') return;
@@ -62,6 +75,13 @@ export function planDomStep(agent, tabId, calls) {
 
 export async function startDomStep(agent, tabId, batch, index, name, args, step) {
   if (batch.next !== index || batches.get(batch.feedback) !== batch) return;
+  if (batch.point) {
+    const { feedback } = batch, click = feedback.lastVisionClick;
+    if (name !== 'type_text' || !locate(name, args)?.focused || !click?.operationId
+        || click === batch.previousClick || click.userAt !== feedback.lastUserAt
+        || !click.documentToken || click.documentToken !== feedback.frames?.get(0)?.token
+        || !Number.isFinite(click.at) || Math.abs(Date.now() - click.at) > MAX_AGE_MS) return;
+  }
   if (!batch.refs) return beginDomAction(agent, tabId, name, args, step, batch);
   if (name !== 'set_field' || locate(name, args)?.ref !== batch.refs[index] || args.clear === false
       || typeof args.text !== 'string' || !args.text) return;
@@ -72,10 +92,14 @@ export async function startDomStep(agent, tabId, batch, index, name, args, step)
     // an earlier one even though every individual tool reported success.
     batch.salt ??= crypto.randomUUID();
     batch.digests ??= [];
-    const bytes = new TextEncoder().encode(batch.salt + args.text);
-    batch.digests[index] = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
+    batch.digests[index] = await valueDigest(batch.salt, args.text);
   } catch { return; }
   return batch.before;
+}
+
+async function valueDigest(salt, text) {
+  const bytes = new TextEncoder().encode(salt + text);
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)));
 }
 
 // Executed in the isolated world. Neither field values nor digests are
@@ -129,26 +153,31 @@ async function isolated(tabId, func, args) {
       code: '(' + func.toString() + ')(' + JSON.stringify(args) + ')' }))[0];
 }
 
-// CDP selector tools can bind to a backend node without returning an AX ref.
-// Keep one short-lived receipt in the extension's isolated world. A selector
-// match alone isn't dispatch proof. Observe only event targets, never values.
-function selectorReceipt({ token, selector, ref, typing, ttl }) {
+// CDP can bind to a backend node without returning an AX ref. Keep one
+// short-lived receipt in the isolated world. Never read or store event data.
+function dispatchReceipt({ token, selector, ref, typing, focused, point, ttl, requireTrusted }) {
   const key = Symbol.for('webbrain.visual.selectorReceipt');
   const pending = window[key];
-  if (!selector) return pending?.token === token && pending.consume();
+  if (!ref) return pending?.token === token && pending.consume(requireTrusted);
   const element = window.__wb_ax_lookup?.(ref);
   const unique = () => {
+    if (!element?.isConnected || window.__wb_ax_lookup?.(ref) !== element) return false;
+    if (focused) return document.activeElement === element
+      && (!point || document.elementFromPoint(point.x, point.y) === element);
     const matches = document.querySelectorAll(selector);
-    return element?.isConnected && matches.length === 1 && matches[0] === element
-      && window.__wb_ax_lookup?.(ref) === element;
+    return matches.length === 1 && matches[0] === element;
   };
   if (!unique()) return false;
   pending?.cancel();
-  const events = typing ? ['input', 'change'] : ['click'];
-  let seen = false, mismatch = false;
+  const events = focused ? ['input', 'focusout'] : typing ? ['input', 'change'] : ['click'];
+  let seen = false, trusted = false, mismatch = false;
   const observe = event => {
-    if (!unique() || !(event.target === element || (!typing && element.contains(event.target)))) mismatch = true;
-    else seen = true;
+    if (event.type === 'focusout' || !unique()
+        || !(event.target === element || (!typing && element.contains(event.target)))) mismatch = true;
+    else {
+      seen = true;
+      if (event.isTrusted) trusted = true;
+    }
   };
   const cancel = () => {
     clearTimeout(timer);
@@ -157,12 +186,15 @@ function selectorReceipt({ token, selector, ref, typing, ttl }) {
   };
   const timer = setTimeout(cancel, ttl);
   for (const name of events) window.addEventListener(name, observe, { capture: true, passive: true });
-  window[key] = { token, cancel, consume() { cancel(); return seen && !mismatch && unique(); } };
+  window[key] = { token, cancel, consume(requireTrusted) {
+    cancel();
+    return seen && (!requireTrusted || trusted) && !mismatch && unique();
+  } };
   return true;
 }
 
 async function scan(tabId, target) {
-  const result = await isolated(tabId, scanVisualViewport, target);
+  const result = await readVisualScan(api(), tabId, target);
   if (!result || !(result.documentStart > 0) || !result.masks?.length
       || ![result.width, result.height, result.dpr, result.innerWidth, result.innerHeight].every(x => Number.isFinite(x) && x > 0)
       || result.width > result.innerWidth + 1 || result.height > result.innerHeight + 1) return null;
@@ -189,13 +221,21 @@ async function raster(data, view, cropped) {
 // Chromium's captureVisibleTab selects by window, not tab. Invalidate even
 // an away-and-back switch while the screenshot is in flight.
 async function frame(agent, tabId, target, previous, batch) {
-  let expired = false, timer;
+  let expired = false, timer, readingEdit = false;
   const deadline = new Promise(resolve => {
-    timer = setTimeout(() => { expired = true; resolve(null); }, CAPTURE_MS);
+    const expire = () => { expired = true; resolve(null); };
+    timer = setTimeout(() => {
+      // Slow Chrome surfaces can still be encoding the PNG when the first
+      // budget expires. Allow one bounded extension only for a focused edit
+      // whose initial scan passed and whose pixel read has already started.
+      if (readingEdit) timer = setTimeout(expire, EDIT_GRACE_MS);
+      else expire();
+    }, CAPTURE_MS);
   });
   try {
     const stale = () => expired || (batch && batches.get(batch.feedback) !== batch);
-    return await Promise.race([capture(agent, tabId, target, previous, stale, deadline), deadline]);
+    const reading = () => { readingEdit = true; };
+    return await Promise.race([capture(agent, tabId, target, previous, stale, deadline, reading), deadline]);
   } finally { expired = true; clearTimeout(timer); }
 }
 
@@ -212,17 +252,30 @@ function matches(source, context, scan) {
       ['x','y','w','h','role'].every(k => c[k] === scan.controls[i][k]));
 }
 
-async function capture(agent, tabId, target, previous, expired, deadline) {
+function committedSelectorLink(before, url) {
+  const { feedback, selectorOperation, started, scan } = before;
+  const marker = feedback.agentDocument;
+  return !!selectorOperation && marker?.operationId === selectorOperation && marker.at >= started
+    && marker.url === url && feedback.url === url && scan.selected.href === url
+    && scan.controls[scan.selected.index].role === 'link'
+    && !(feedback.traversedAt >= started) && !feedback.traversalAttribution;
+}
+
+async function capture(agent, tabId, target, previous, expired, deadline, reading) {
   const { tabs } = api();
   const context = await getVisualContext(agent, tabId);
   if (expired() || !context || previous && !current(previous.context, context)) return null;
   const tab = await tabs.get(tabId);
   if (expired() || !active(tab, tabId, context.url) || !publicPage(tab.url)) return null;
-  if (previous?.receipt && !await isolated(tabId, selectorReceipt, { token: previous.receipt })) return null;
   if (previous && previous.scan.url !== tab.url) {
     if (previous.kind !== 'click' || previous.scan.selected.href !== tab.url) return null;
     target = { navigation: true };
   }
+  // A committed link destroyed the previous document's isolated listener.
+  // Only its own AX-bound dispatch can substitute for the missing receipt.
+  const committed = target.navigation && previous.receipt && committedSelectorLink(previous, tab.url);
+  if (previous?.receipt && !previous.edit && !committed
+      && !await isolated(tabId, dispatchReceipt, { token: previous.receipt })) return null;
   let stale = false;
   const activated = event => { if (event.windowId === tab.windowId) stale = true; };
   const updated = (id, info) => { if (id === tabId && (info.url || info.status === 'loading')) stale = true; };
@@ -235,6 +288,10 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
     if (expired()) return null;
     const first = await scan(tabId, target);
     if (!first || first.url !== context.url || !await valid()) return null;
+    if (committed && first.documentStart === previous.scan.documentStart) return null;
+    const focused = target.focused && first.controls[first.selected.index]?.role === 'textbox'
+      && (!first.selected.state || target.clear);
+    if (target.point && !focused) return null;
     let canvas;
     if (!previous) {
       const cached = recent.get(context.run);
@@ -254,23 +311,32 @@ async function capture(agent, tabId, target, previous, expired, deadline) {
       await paint;
       if (expired() || stale) return null;
       const cropped = typeof tabs.captureTab === 'function';
+      if (focused || previous?.edit) reading();
       const data = cropped
         ? await tabs.captureTab(tabId, { format: 'png', scale: 1,
           rect: { x: first.left, y: first.top, width: first.width, height: first.height } })
         : await tabs.captureVisibleTab(tab.windowId, { format: 'png' });
-      if (expired() || !data || stale || JSON.stringify(first) !== JSON.stringify(await scan(tabId, target)) || !await valid()) return null;
-      canvas = await raster(data, first, cropped);
+      if (expired() || !data || stale) return null;
+      // Start the second scan immediately. Decoding is independent of the DOM.
+      // Neither result can be used if the tab or the masking geometry changed.
+      const [last, decoded] = await Promise.all([scan(tabId, target), raster(data, first, cropped)]);
+      if (!decoded || expired() || stale || JSON.stringify(first) !== JSON.stringify(last) || !await valid()) return null;
+      canvas = decoded;
     }
-    if (previous?.batch?.refs) {
-      const { refs, salt, digests } = previous.batch;
+    if (previous?.edit && !await isolated(tabId, dispatchReceipt, {
+      token: previous.receipt, requireTrusted: previous.requireTrusted,
+    })) return null;
+    if (previous?.edit || previous?.batch?.refs) {
+      const { refs, salt, digests } = previous.edit || previous.batch;
       if (expired() || stale || !await isolated(tabId, formStillMatches, { refs, salt, digests })) return null;
     }
     const live = !stale && canvas && await getVisualContext(agent, tabId);
     if (!current(context, live) || live.url !== context.url || !await valid()) return null;
     // Only a masked canvas may survive the wait for the tool to return.
-    const receipt = target.selector ? crypto.randomUUID() : null;
-    if (receipt && !await isolated(tabId, selectorReceipt, {
-      token: receipt, selector: target.selector, typing: target.typing, ref: first.selected.ref, ttl: MAX_AGE_MS,
+    const receipt = target.selector || focused ? crypto.randomUUID() : null;
+    if (receipt && !await isolated(tabId, dispatchReceipt, {
+      token: receipt, selector: target.selector, typing: target.typing || focused, focused, point: target.point,
+      ref: first.selected.ref, ttl: MAX_AGE_MS,
     })) return null;
     if (expired() || stale) return null;
     return { context, canvas: mask(canvas, first), scan: first, receipt };
@@ -291,12 +357,23 @@ export async function beginDomAction(agent, tabId, name, args, step, batch) {
     const target = locate(name, args);
     const feedback = agent._pageFeedbackRuns?.get(tabId);
     if (!target || !feedback || !Number.isSafeInteger(step) || step < 1) return;
+    if (target.focused) {
+      if (typeof args.text !== 'string' || !args.text) return;
+      target.point = batch?.point;
+      target.clear = args.clear === true;
+    }
     const before = await frame(agent, tabId, batch?.refs ? { refs: batch.refs } : target, null, batch);
     if (!before?.scan.selected) return;
     const control = before.scan.controls[before.scan.selected.index];
     const kind = batch?.refs ? 'fill_form' : actionKind(name, control?.role);
     if (!kind || !control) return;
-    return { ...before, step, kind, feedback, name, checked: args.checked, started: Date.now(), batch };
+    let edit;
+    if (target.focused && before.receipt) {
+      const salt = crypto.randomUUID();
+      const text = args.text.replace(/\r\n?/g, '\n');
+      edit = { refs: [before.scan.selected.ref], salt, digests: [await valueDigest(salt, text)] };
+    }
+    return { ...before, step, kind, feedback, name, checked: args.checked, started: Date.now(), batch, edit };
   } catch { /* A failed capture must never block the actual action. */ }
 }
 
@@ -304,6 +381,8 @@ function outcome(before, after, result) {
   const prev = before.scan.selected, next = after.scan.selected;
   const role = before.scan.controls[prev.index].role;
   if (before.scan.url !== after.scan.url) {
+    if (before.receipt && before.scan.documentStart !== after.scan.documentStart
+        && !committedSelectorLink(before, after.scan.url)) return;
     if (result.success === true && before.kind === 'click' && role === 'link' && prev.href === after.scan.url
         && [before.feedback.agentRoute, before.feedback.agentDocument].some(m =>
           m?.operationId && m.at >= before.started && m.url === after.scan.url)) {
@@ -315,7 +394,7 @@ function outcome(before, after, result) {
       || after.scan.controls[next.index]?.role !== role) return;
   if (result.formValidationFailed) return { outcome: 'failure', evidence: 'rejected' };
   if (result.success === false && result.dispatched === true) return { outcome: 'failure', evidence: 'error' };
-  const toggled = ['false', 'true'].includes(prev.state) && next.state === String(prev.state === 'false');
+  const toggled = visualClickChanged(prev.state, next.state);
   if (result.success === true && (before.kind === 'click' && toggled
       || before.kind === 'set_checked' && toggled && result.checkedAfter === before.checked && next.state === String(before.checked)
       || (before.kind === 'type_text' || before.kind === 'fill_form') && result.verified === true && next.state === true
@@ -333,8 +412,17 @@ export async function finishDomAction(agent, tabId, before, result, probe) {
     const { selected } = before.scan;
     if (probe?.frameId || probe?.dispatchBinding?.frameId || probe?.refScopeUrl && probe.refScopeUrl !== before.scan.url
         || probe?.refId && probe.refId !== selected.ref || result.ref_id && result.ref_id !== selected.ref) return;
-    // A selector receipt must also be consumed successfully by capture().
-    if (!before.receipt && (result.ref_id || probe?.refId) !== selected.ref) return;
+    // A ref-less edit needs both native dispatch proof and exact local readback.
+    const bound = (result.ref_id || probe?.refId) === selected.ref;
+    if (!before.receipt && !bound) return;
+    if (bound && before.receipt && before.name === 'click' && selected.href) {
+      const selectorOperation = agent._pageFeedbackSelectorOperation?.(before.feedback, result, selected.ref, before.scan.url);
+      if (selectorOperation) before = { ...before, selectorOperation };
+    }
+    if (before.edit) {
+      if (result.success !== true || result.verified !== true || result.error || result.formValidationFailed) return;
+      before.requireTrusted = !bound || result.method === 'cdp-insert-focused';
+    }
     if (result.dispatched !== true && !(result.success === true && (result.verified === true
         || result.method === 'click_ax' || before.receipt && before.name === 'click'))) return;
     const refs = before.batch?.refs;

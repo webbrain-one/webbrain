@@ -7,6 +7,7 @@ These compositions and recordings were created for the WebBrain tutorials with a
 | lounge-1.wav | Window Seat | 76 BPM |
 | lounge-2.wav | A Quiet Corner | 78 BPM |
 | lounge-3.wav | Last Ferry | 74 BPM |
+| switch.wav | Switch | 120 BPM |
 
 ## License
 
@@ -21,3 +22,5 @@ Suggested credit for an edited recording, replacing TITLE with the track name.
 ## Render
 
 Run `python3 score.py` with Python 3.10 or later, NumPy and SciPy. To render just one piece, run `python3 score.py 2`. The script writes 48 kHz stereo 16-bit PCM WAV files beside itself. Each arrangement uses a fixed random seed.
+
+Run `python3 switch.py` with the same dependencies to render the 44-second website theme and six shorter edits at 44.1 kHz. The edits cut between bars and retain the ending. Match each edit to −17.8 LUFS for music-only videos. For narrated guides, lower the matched 30-second edit by 12 dB before mixing. The refreshed YouTube tutorials use this same 30-second arrangement.
