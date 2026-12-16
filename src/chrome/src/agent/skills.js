@@ -126,6 +126,11 @@ export const PACKAGED_SKILL_SOURCES = Object.freeze([
     name: 'Video scenes',
     path: 'skills/video-scenes.md',
   }),
+  Object.freeze({
+    id: 'flashcards',
+    name: 'Flashcards',
+    path: 'skills/flashcards.md',
+  }),
 ]);
 export const DEFAULT_SKILL_SOURCES = Object.freeze(
   PACKAGED_SKILL_SOURCES.filter((source) => [
@@ -143,6 +148,7 @@ export const DEFAULT_SKILL_SOURCES = Object.freeze(
     'cms-contentful',
     'cms-sanity',
     'video-scenes',
+    'flashcards',
   ].includes(source.id))
 );
 

@@ -33,11 +33,15 @@ async function loadLocaleWithComposerCopy(localeDir, language) {
   const { permissionSkipTranslations } = await import(
     pathToFileURL(path.join(localeDir, 'permission-skip-copy.mjs')).href
   );
+  const { flashcardTranslations } = await import(
+    pathToFileURL(path.join(localeDir, 'flashcards-copy.mjs')).href
+  );
   // i18n.js applies these translated overlays to the base dictionaries.
   return {
     ...base,
     ...(composerDeliveryTranslations[language] || {}),
     ...(permissionSkipTranslations[language] || {}),
+    ...(flashcardTranslations[language] || {}),
   };
 }
 
@@ -26428,6 +26432,9 @@ test('student pages get explain, flashcard, quiz, LMS, and lecture actions', () 
       for (const id of ['explain-concept', 'make-flashcards', 'quiz-me']) {
         assert.ok(ids.includes(id), `${label}: ${id} missing for ${pageInfo.url}`);
       }
+      const cards = build(pageInfo, { max: 6 }).find((a) => a.id === 'make-flashcards');
+      assert.equal(cards.mode, 'ask');
+      assert.match(cards.prompt, /\| Front \| Back \|/);
       const explain = build(pageInfo, { max: 6 }).find((a) => a.id === 'explain-concept');
       assert.equal(explain.mode, 'ask', `${label}: explain must stay read-only for ${pageInfo.url}`);
       assert.match(explain.prompt, /analogy|plain language/i, `${label}: explain should ask for plain language for ${pageInfo.url}`);
@@ -26442,6 +26449,7 @@ test('student pages get explain, flashcard, quiz, LMS, and lecture actions', () 
     // A YouTube lecture gets flashcards from the transcript.
     const yt = build({ url: 'https://www.youtube.com/watch?v=abc123', title: 'Lecture' }, { max: 6 }).find((a) => a.id === 'lecture-flashcards');
     assert.equal(yt?.runOptions?.tool, 'read_youtube_transcript', `${label}: lecture flashcards must use the transcript`);
+    assert.match(yt.prompt, /\| Front \| Back \|/);
     // Negatives: Wikipedia non-article namespaces and lookalike hosts.
     assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Main_Page', title: 'Wikipedia' }).some((a) => a.id === 'explain-concept'), false, `${label}: Wikipedia main page got lesson actions`);
     assert.equal(build({ url: 'https://en.wikipedia.org/wiki/Help:Contents', title: 'Help' }).some((a) => a.id === 'explain-concept'), false, `${label}: Wikipedia help page got lesson actions`);
@@ -34560,6 +34568,7 @@ test('every bundled skill declares its canonical semantic intents', () => {
     'humanizer': ['email_reply', 'draft_message', 'compose_prose', 'rewrite_text', 'humanize_writing', 'reply_to_thread'],
     'phonr-calls': ['outbound_phone_call', 'phone_inquiry', 'phone_call_status', 'phone_call_result', 'phone_call_recording', 'stop_phone_call'],
     'wordpress-rest-api': ['wordpress_content', 'wordpress_publish', 'wordpress_draft', 'wordpress_taxonomy'],
+    'flashcards': ['make_flashcards', 'study_cards', 'lecture_flashcards'],
     'video-scenes': ['generate_video', 'explainer_video', 'video_story', 'how_to_video'],
     ...Object.fromEntries(['ghost', 'drupal', 'joomla', 'webflow', 'shopify', 'wix', 'strapi', 'contentful', 'sanity']
       .map(cms => [`cms-${cms}`, ['cms_content_management', `${cms}_content`]])),
@@ -34622,6 +34631,29 @@ test('WordPress skill loads on demand in Act/Dev Mid/Full and cannot restore its
     }
   }
   assert.equal(contents[0], contents[1]);
+});
+
+test('Flashcards is a default, on-demand skill for reading and studying without additional tools', () => {
+  for (const [label, AgentClass, defaults] of [
+    ['chrome', AgentCh, DEFAULT_SKILL_SOURCES_CH],
+    ['firefox', AgentFx, DEFAULT_SKILL_SOURCES_FX],
+  ]) {
+    const source = defaults.find(s => s.id === 'flashcards');
+    assert.ok(source, `${label}: missing Flashcards default`);
+    const content = fs.readFileSync(path.join(ROOT, 'src', label, source.path), 'utf8');
+    for (const mode of ['ask', 'act']) {
+      const agent = new AgentClass({ getActive: () => ({ promptTier: 'full' }) });
+      const tabId = 37;
+      agent.setCustomSkills([{ ...source, content, sourceType: 'built-in', sourceUrl: source.path }]);
+      agent.conversationModes.set(tabId, mode);
+      agent.conversations.set(tabId, [{ role: 'system', content: agent._buildSystemPrompt(mode, tabId) }]);
+      assert.doesNotMatch(agent.conversations.get(tabId)[0].content, /\| Front \| Back \|/);
+      assert.match(agent._skillLoaderDefinition(mode, 'full').function.description, /flashcards — Flashcards/);
+      assert.equal(agent._loadSkillForRun(tabId, { skill_id: 'flashcards' }).success, true);
+      assert.match(agent.conversations.get(tabId)[0].content, /\| Front \| Back \|/);
+      assert.deepEqual(agent._skillToolDefinitions(tabId, mode, 'full'), []);
+    }
+  }
 });
 
 test('Video scenes skill is a default that loads only when a video needs it', () => {
@@ -121442,6 +121474,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
     'cms-contentful',
     'cms-sanity',
     'video-scenes',
+    'flashcards',
   ]);
   assert.deepEqual(PACKAGED_SKILL_SOURCES_FX.map((skill) => skill.id), [
     'freeskillz-xyz',
@@ -121466,6 +121499,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
     'cms-contentful',
     'cms-sanity',
     'video-scenes',
+    'flashcards',
   ]);
   assert.deepEqual(DEFAULT_SKILL_SOURCES_CH.map((skill) => skill.id), [
     'freeskillz-xyz',
@@ -121482,6 +121516,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
     'cms-contentful',
     'cms-sanity',
     'video-scenes',
+    'flashcards',
   ]);
   assert.deepEqual(DEFAULT_SKILL_SOURCES_FX.map((skill) => skill.id), [
     'freeskillz-xyz',
@@ -121498,6 +121533,7 @@ test('settings exposes custom skills tab and packaged skills resource directory'
     'cms-contentful',
     'cms-sanity',
     'video-scenes',
+    'flashcards',
   ]);
   assert.equal(DEFAULT_SKILL_SOURCES_CH.some((skill) => skill.id === 'turkish-deasciifier'), false, 'chrome: Turkish deasciifier must remain opt-in');
   assert.equal(DEFAULT_SKILL_SOURCES_FX.some((skill) => skill.id === 'turkish-deasciifier'), false, 'firefox: Turkish deasciifier must remain opt-in');
