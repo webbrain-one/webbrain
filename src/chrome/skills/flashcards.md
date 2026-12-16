@@ -18,4 +18,4 @@ WebBrain turns a Markdown table into interactive cards. Use exactly these two he
 | --- | --- |
 | Question | Answer |
 
-Replace the example row with the real study material. Do not include the answers outside the table.
+Replace the example row with the real study material. Start directly with the table and omit introductory text, card counts and closing remarks. The interface counts the rows. Only add a brief note if you need to flag a source limitation.
