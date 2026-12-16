@@ -8,6 +8,50 @@ import path from 'node:path';
 import { chromium, firefox } from 'playwright';
 
 for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]]) {
+  test(build + ' selector navigation proof belongs to the dispatched result and AX target', async () => {
+    const { installPageFeedback } = await import('../src/' + build + '/src/agent/page-feedback.js');
+    const from = 'https://forms.example.test/demo';
+    let operation;
+    const prior = globalThis.browser;
+    globalThis.browser = { tabs: {
+      get: async () => ({ url: from }),
+      sendMessage: async (_, msg) => {
+        if (msg.action === 'page_monitor_prepare') operation = msg.params.operationId;
+        return {};
+      },
+    } };
+    class Agent {
+      static STATE_CHANGE_TOOLS = new Set(['click']);
+      visualHelpEnabled = true;
+      async executeTool() { return { success: true, dispatched: true, ...this.reply }; }
+    }
+    installPageFeedback(Agent);
+    const agent = new Agent();
+    try {
+      await agent._beginPageFeedbackRun(1, 'chat');
+      const run = agent._pageFeedbackRuns.get(1);
+      const result = await agent.executeTool(1, 'click', { selector: '#next' }, null, { typingTargetRef: 'ref_9' });
+      assert.ok(operation);
+      assert.equal(agent._pageFeedbackSelectorOperation(run, result, 'ref_9', from), operation);
+      assert.equal(agent._pageFeedbackSelectorOperation(run, { ...result }, 'ref_9', from), undefined);
+      assert.equal(agent._pageFeedbackSelectorOperation(run, result, 'ref_8', from), undefined);
+      assert.equal(agent._pageFeedbackSelectorOperation(run, result, 'ref_9', from + '/other'), undefined);
+      const unbound = await agent.executeTool(1, 'click', { selector: '#next' });
+      assert.equal(agent._pageFeedbackSelectorOperation(run, unbound, 'ref_9', from), undefined);
+      for (const reply of [{ dispatched: false }, { outcomeUnknown: true }, { redirectedFromNewTab: true }]) {
+        agent.reply = reply;
+        const rejected = await agent.executeTool(1, 'click', { selector: '#next' }, null, { typingTargetRef: 'ref_9' });
+        assert.equal(agent._pageFeedbackSelectorOperation(run, rejected, 'ref_9', from), undefined);
+      }
+      run.lastUserAt = Date.now();
+      assert.equal(agent._pageFeedbackSelectorOperation(run, result, 'ref_9', from), undefined);
+    } finally {
+      agent._finishPageFeedbackRun(1);
+      if (prior) globalThis.browser = prior;
+      else delete globalThis.browser;
+    }
+  });
+
   test(build + ' DOM writing and clicking bind masked pairs to the original control', async () => {
     const browser = await browserType.launch();
     try {
@@ -174,8 +218,12 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       });
       assert.ok(refusals.every(x => !x), JSON.stringify(refusals));
       assert.equal(await page.evaluate(() => window.uploads.length), cases.length);
-      await page.evaluate(() => {
+      await page.evaluate(async () => {
         document.querySelector('#toggle').setAttribute('aria-checked', 'false');
+        if (!await window.start('click', { selector: '#toggle' }, 6)) throw Error('Missing selector before frame');
+        const captures = window.captures;
+        await window.finish({ success: true, dispatched: true }, window.pair.scan.selected.ref);
+        if (window.captures !== captures) throw Error('Same-document click requires its original receipt');
       });
       assert.ok(await page.evaluate(() => window.start('click', { selector: '#toggle' }, 6)));
       await page.click('#toggle');
@@ -402,7 +450,10 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
     await context.route('**/*', route => route.request().url() === 'https://forms.example.test/demo'
       ? route.fulfill({ contentType: 'text/html', body: `<!doctype html><title>Test</title>
           <script>window.__wb_ax_lookup = () => document.querySelector('button');</script>
-          <input type="text" id="phrase"><button>Other target</button>` }) : route.abort());
+          <input type="text" id="phrase"><button>Other target</button><a id="next" href="/next">Next page</a>` })
+      : route.request().url() === 'https://forms.example.test/next'
+        ? route.fulfill({ contentType: 'text/html', body: '<!doctype html><p>Next document</p>' })
+        : route.abort());
     const page = await context.newPage();
     await page.goto('https://forms.example.test/demo');
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
@@ -437,6 +488,47 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
       return [self.sent?.outcome, self.sent?.executed, self.sent?.candidates[0].role];
     });
     assert.deepEqual(observed, ['success', { tool: 'type_text', target_id: 'c1' }, 'textbox']);
+
+    // A real commit destroys the first document's isolated click listener.
+    // Allow a fresh capture budget (Chrome limits calls to two per second).
+    await page.waitForTimeout(1100);
+    await worker.evaluate(async () => {
+      const { agent, id } = self.pending;
+      self.sent = null;
+      const before = await self.beginDomAction(agent, id, 'click', { selector: '#next' }, 6);
+      if (!before?.receipt) throw Error('Missing original selector receipt');
+      self.pending.before = before;
+    });
+    await page.click('#next');
+    await page.waitForURL('https://forms.example.test/next');
+    const navigation = await worker.evaluate(async () => {
+      const { agent, id, before } = self.pending;
+      const { ref, href } = before.scan.selected;
+      const result = { success: true, dispatched: true };
+      agent._pageFeedbackSelectorOperation = (_, raw, refId) => raw === result && refId === ref ? 'dispatch' : undefined;
+      const feedback = before.feedback;
+      feedback.url = href;
+      const marker = { operationId: 'dispatch', at: Date.now(), url: href };
+      const finish = (raw, refId) => self.finishDomAction(agent, id, before, raw, { refId });
+      feedback.agentDocument = { ...marker, at: before.started - 1 };
+      await finish(result, ref);
+      feedback.agentDocument = { ...marker, operationId: 'other' };
+      await finish(result, ref);
+      feedback.agentDocument = { ...marker, url: href + '/redirect' };
+      await finish(result, ref);
+      feedback.agentDocument = marker;
+      await finish(result, '');
+      await finish(result, 'ref_9999');
+      await finish({ ...result }, ref);
+      feedback.traversedAt = marker.at;
+      await finish(result, ref);
+      delete feedback.traversedAt;
+      if (self.sent) throw Error('Invalid selector evidence accepted');
+      await finish(result, ref);
+      for (let n = 0; !self.sent && n < 60; n++) await new Promise(resolve => setTimeout(resolve, 25));
+      return [self.sent?.step_id, self.sent?.outcome, self.sent?.evidence, self.sent?.executed.tool];
+    });
+    assert.deepEqual(navigation, [6, 'success', 'navigation', 'click']);
   } finally {
     await context?.close();
     await rm(extension, { recursive: true, force: true });

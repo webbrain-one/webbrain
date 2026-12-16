@@ -15,7 +15,9 @@ export function scanVisualViewport(dom = null) {
   const elements = document.querySelectorAll('*');
   if (elements.length > 4000 || document.getAnimations().some(a => a.playState === 'running' && a.effect?.target?.getClientRects().length)) return null;
   const masks = [], controls = [], states = [];
-  const sensitive = /password|passcode|secret|authenticator|one.?time.?code|credit.?card|card.?number|cvv|\botp\b|sign.?in|log.?in|payment|checkout|billing|banking|patient|medical|inbox|private.?message|wallet|recovery.?phrase/i;
+  // Exclude the word "signing" (e.g. DNSSEC signing keys) while still blocking
+  // "signing in", separated sign-in labels and identifiers like signInGoogle.
+  const sensitive = /password|passcode|secret|authenticator|one.?time.?code|credit.?card|card.?number|cvv|\botp\b|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+in)|log.?in|payment|checkout|billing|banking|patient|medical|inbox|private.?message|wallet|recovery.?phrase/i;
   if (sensitive.test(document.title)) return null;
   const clip = r => {
     const x = Math.max(0, r.left), y = Math.max(0, r.top);
@@ -87,7 +89,8 @@ export function scanVisualViewport(dom = null) {
       const hints = [el.id, el.name, el.title, el.placeholder, el.getAttribute('aria-label'),
         ...labelRefs.map(id => document.getElementById(id)?.textContent),
         ...Array.from(el.labels || [], label => label.textContent)].join(' ');
-      if (sensitive.test(hints) || /email|e-mail|phone|passphrase|passwd|pin\b|card|token|api.?key|address|birth|ssn|parola|şifre|telefon/i.test(hints)
+      // A field requesting a signing key can hold credentials.
+      if (sensitive.test(hints) || /email|e-mail|phone|passphrase|passwd|pin\b|card|token|api.?key|signing|address|birth|ssn|parola|şifre|telefon/i.test(hints)
           || !['', 'on', 'off'].includes(el.autocomplete) || el.hasAttribute('list')) return null;
     } else if (el.matches('input') && !['hidden', 'radio', 'checkbox', 'button', 'submit', 'reset'].includes(el.type)
         && (el.value || el.type !== 'search')) return null;

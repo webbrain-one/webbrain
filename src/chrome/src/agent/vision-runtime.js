@@ -15,7 +15,7 @@
 //      older images become short placeholders (_visionPruneImages).
 
 import { redactSystemOneText } from './systemone-evidence.js';
-import { finishVisualClick, inspectVisualFrame, registerVisualFrame } from './visual-training.js';
+import { finishVisualClick, inspectVisualFrame, registerVisualFrame, registerVisualPatch } from './visual-training.js';
 import { resolveVisionMode, normalizeVisionModeSetting } from './vision-mode.js';
 import { VisionSession, VISION_MAX_LIVE_ZOOMS } from './vision-session.js';
 import { diffFrames, planFrameUpdate, pointTouchesChangedCells } from './vision-diff.js';
@@ -1292,6 +1292,7 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
       assertCurrentCapture(this, tabId, session, captureGeneration);
       encodedPatches.push({ region, encoded });
     }
+    const previousViewport = session.latestViewportDecisionFrame;
     const patches = session.registerPatches(plan.regions.map(regionLabel), frame.raster.pixels, { lookedOnly, changedRatio: d.changedRatio });
     session.latestDecisionFrame = {
       id: '',
@@ -1314,6 +1315,7 @@ export function installVisionRuntime(AgentClass, { trace = null } = {}) {
     this._visionRefreshZooms(session, zooms, frame);
     const note = visionPatchNote(patches, session.keyframe, { coordinates: session.coordinates });
     const images = patches.map((patch, index) => ({ id: patch.id, kind: 'patch', dataUrl: encodedPatches[index].encoded.dataUrl }));
+    registerVisualPatch(session, previousViewport, images);
     messages.push(this._visionImageMessage([note, ...zooms.map(zoom => zoom.note)].join('\n'), [...images, ...zooms],
       { epoch: session.epoch, kind: 'patch', ids: [...patches.map(patch => patch.id), ...zooms.map(zoom => zoom.id)] }));
     this._visionReportUnredacted(tabId, onUpdate, [{ kind: 'patch', redaction: frame.redaction },

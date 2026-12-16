@@ -6,7 +6,9 @@ import { scanVisualViewport } from './visual-training-scan.js';
 // serialized tool calls. Keys are the exact objects used by the vision loop.
 const runs = new WeakMap(), scans = new WeakMap(), decisions = new WeakMap(), batches = new WeakMap();
 const id = () => crypto.randomUUID().replaceAll('-', '');
-const sensitive = /log.?in|sign.?in|password|passwd|passcode|one.?time.?code|otp|credential|secret|api.?key|authenticat|checkout|payment|bank|credit.?card|billing|wallet|medical|patient|inbox|private.?message|oauth|captcha|parola|giriş|oturum/i;
+// Exclude the word "signing" (e.g. DNSSEC signing keys) while still blocking
+// "signing in", separated sign-in labels and identifiers like signInGoogle.
+const sensitive = /log.?in|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+in)|password|passwd|passcode|one.?time.?code|otp|credential|secret|api.?key|authenticat|checkout|payment|bank|credit.?card|billing|wallet|medical|patient|inbox|private.?message|oauth|captcha|parola|giriş|oturum/i;
 
 // Only retain an unambiguous action verb, never a prompt fragment.
 export function visualIntent(task) {
@@ -138,8 +140,45 @@ export function currentVisualFrame(agent, tabId) {
   if (context) return { context, canvas: frame.canvas, scan: context.scan };
 }
 
+// A patch updates the model's existing view. Its full, separately inspected
+// raster is already available. Keep only references to the encoded images in
+// this short chain, never the old canvases or a newly reconstructed screenshot.
+const patchHistory = new WeakMap();
+export function registerVisualPatch(session, previous, images) {
+  const frame = session.latestViewportDecisionFrame;
+  const current = scans.get(frame?.canvas), prior = scans.get(previous?.canvas);
+  if (!current || !prior || current.run !== prior.run || current.sessionId !== prior.sessionId
+      || current.userAt !== prior.userAt || current.scan.documentStart !== prior.scan.documentStart
+      || current.scan.url !== prior.scan.url || frame.kind !== 'patch_composite'
+      || previous.epoch !== session.epoch || frame.epoch !== session.epoch || !images.length) return;
+  const history = previous.kind === 'keyframe'
+    ? [[{ id: previous.id, dataUrl: previous.dataUrl }]] : patchHistory.get(previous);
+  if (!history || history.length !== session.patchChainLength || history[0][0].id !== session.keyframe?.id) return;
+  patchHistory.set(frame, [...history, images.map(({ id, dataUrl }) => ({ id, dataUrl }))]);
+}
+
+function patchSource(session, frame, messages) {
+  const history = patchHistory.get(frame);
+  if (!history || session.latestViewportDecisionFrame !== frame || session.epoch !== frame.epoch
+      || session.keyframe?.id !== history[0][0].id || history.length !== session.patchChainLength + 1
+      || session.pendingZooms?.length) return null;
+  let index = 0;
+  for (const message of messages) {
+    const tag = message?.webbrainVisionFrame;
+    if (tag?.epoch !== frame.epoch || !['key', 'patch'].includes(tag.kind)) continue;
+    if (index >= history.length || tag.kind !== (index ? 'patch' : 'key') || !Array.isArray(message.content)) return null;
+    const images = message.content.filter(block => block?.type === 'image_url');
+    if (!history[index].every(({ id, dataUrl }, i) => dataUrl && tag.ids?.[i] === id
+        && images[i]?.image_url?.url === dataUrl)) return null;
+    index++;
+  }
+  return index === history.length ? { frame } : null;
+}
+
 export function modelVisualFrame(agent, tabId, messages) {
-  const frame = agent._visionSessions?.get(tabId)?.latestDecisionFrame;
+  const session = agent._visionSessions?.get(tabId);
+  const frame = session?.latestDecisionFrame;
+  if (frame?.kind === 'patch_composite') return patchSource(session, frame, messages);
   if (frame?.kind !== 'keyframe' || !scans.has(frame.canvas)) return null;
   const present = messages.some(m => m?.webbrainVisionFrame?.ids?.includes(frame.id)
     && Array.isArray(m.content) && m.content.some(b => b?.image_url?.url === frame.dataUrl));
@@ -180,7 +219,14 @@ export function bindVisualClick(agent, tabId, source, calls, step) {
   if (vision?.tool !== 'click_at' || vision.internalName !== 'click' || vision.clickCount !== 1
       || vision.button !== 'left' || vision.needsStabilityCheck || session?.latestDecisionFrame !== source.frame
       || session.observationFailed || session.screenMoved || session.forceKeyframe
-      || vision.imageId !== session.keyframe?.id || source.frame.epoch !== session.epoch) return;
+      || vision.error || !vision.cssPoint || source.frame.epoch !== session.epoch) return;
+  if (vision.imageId !== session.keyframe?.id) {
+    // resolvePoint has already mapped the patch point into viewport coordinates.
+    const image = session.images?.get(vision.imageId);
+    if (source.frame.kind !== 'patch_composite' || source.frame !== session.latestViewportDecisionFrame
+        || image?.kind !== 'patch' || image.epoch !== session.epoch || vision.keyframeId !== session.keyframe?.id
+        || !patchHistory.get(source.frame)?.at(-1).some(item => item.id === vision.imageId)) return;
+  }
   const before = scans.get(source.frame.canvas);
   if (!before || before.run.epoch !== consentVersion()) return;
   const point = vision.cssPoint;
