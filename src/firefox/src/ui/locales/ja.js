@@ -1244,7 +1244,7 @@ export default {
   "sp.export_traces.partial": "ツールチェーンを書き出しましたが、一部のターンのイベントを読めませんでした。",
   "sp.export_traces.truncated": "ツールチェーンを書き出しました。この会話にトレースが多い場合、古いターンが欠けることがあります。",
   "st.display.help_improve.label": "WebBrain の改善に協力する",
-  "st.display.help_improve.desc_html": "選択された WebBrain Compass の操作を保持し、評価、改善、微調整、トレーニングに使用することを許可します。モデルの学習用に、WebBrain は一部のクリックやフォーム操作の前後に撮影したマスク処理済みのスクリーンショットを、操作内容や結果とともに保存することがあります。ボタンやリンクのラベルなど、一般的な画面上の文字の一部はマスクされずに表示される場合があります。モデルの提供元にかかわらず、WebBrain にログインしていない場合でも、ブラウザーからこれらのスクリーンショットが WebBrain に送信されることがあります。マスク処理後も個人情報が残る場合があります。通常の閲覧は対象外です。既定でオンです。今後の Compass 操作がこれらの目的に使用されないようにするにはオフにしてください。<u>ローカルモデルやご自身のAPIへのリクエストは、「研究のためにクエリを共有」をオンにしたプロバイダーからのみWebBrainが収集します。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">プライバシーポリシー →</a>",
+  "st.display.help_improve.desc_html": "選択された WebBrain Compass の操作を保持し、評価、改善、微調整、トレーニングに使用することを許可します。この設定がオンの場合、WebBrain はモデルの学習用に、一部のクリックやフォーム操作の前後に撮影したスクリーンショットを、マスク処理をせずに操作内容や結果とともに保存します。個人情報やメッセージを含め、画面に表示されるものはすべて保存される可能性があります。モデルの提供元にかかわらず、WebBrain にログインしていない場合でも、ブラウザーからこれらのスクリーンショットが WebBrain に送信されることがあります。通常の閲覧は対象外です。既定でオンです。今後の Compass 操作がこれらの目的に使用されないようにするにはオフにしてください。<u>ローカルモデルやご自身のAPIへのリクエストは、「研究のためにクエリを共有」をオンにしたプロバイダーからのみWebBrainが収集します。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">プライバシーポリシー →</a>",
   "st.providers.compass_plan": "WebBrain がホストするクラウドモデルです。毎週無料の利用枠があり、月額5米ドルのプランでは利用枠が増えます。",
   "st.providers.compass_plan_details": "プランの詳細",
   "st.providers.compass_free_credit": "毎週の無料利用クレジット：{amount}。",

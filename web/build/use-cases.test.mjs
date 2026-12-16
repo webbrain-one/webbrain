@@ -100,7 +100,7 @@ test('use case page and sitemap share the same media, metadata and route', () =>
   assert.match(html, /poster="\/assets\/use-cases\/test-demo\.jpg"/);
   assert.match(html, /src="\/assets\/use-cases\/test-demo\.mp4" type="video\/mp4"/);
   assert.match(html, /controls playsinline preload="none"/);
-  assert.match(html, /github\.com\/esokullu\/webbrain\/pull\/733/);
+  assert.doesNotMatch(html, /This demo uses a .*preview build|class="preview"/);
   assert.match(html, /Feature preview/);
   const model = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(model.url, origin + result.path);
