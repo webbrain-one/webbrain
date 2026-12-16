@@ -151,6 +151,7 @@ try {
         assert.equal(await page.locator('#image-gen-workflow').inputValue(), '');
         for (const value of ['fal', 'openrouter', 'comfyrouter', 'yir', 'atlascloud', 'comfyui']) {
           await provider.selectOption(value);
+          if (value === 'yir') assert.match(await page.locator('#image-gen-provider-hint').innerText(), lang === 'en' ? /only for the default video model/ : /yalnızca varsayılan video modeli/);
           assert.equal(await page.locator('#image-gen-api-key').inputValue(), '');
           if (value === 'fal') assert.equal(await page.locator('#image-gen-video-resolution').inputValue(), '480p', 'Clear returns to the default');
           await page.locator('#image-gen-heading').scrollIntoViewIfNeeded();

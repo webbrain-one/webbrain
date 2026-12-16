@@ -6,6 +6,9 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Added
+- Generate images and videos with Yir in Chrome and Firefox. WebBrain requests a quote from gateway.yir.ai before generation and caps the cost at the quoted amount.
+
 ## [51.2.0] - 2026-12-16
 
 ### Added
