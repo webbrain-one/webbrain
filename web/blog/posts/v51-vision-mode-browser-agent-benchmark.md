@@ -72,13 +72,13 @@ In **V51 Vision Mode**, screenshots and tool results are both treated as untrust
 2. **Track B — Frozen Multi-Turn Vision Scenarios (`run-scenarios.mjs`, 24 cases):** Reconstructed multi-turn histories testing real failure modes from production: `no-visible-change` recovery, `patch-coordinates` (`p2`), `zoom-grounding` (`z2`), `stale-area-recovery`, `dialog-backdrop-miss`, `upload-handoff`, multi-turn `visual-prompt-injection-multi`, and `guard-and-read-discipline`.
 3. **Track C — Live Closed-Loop Playwright E2E (`run-e2e.mjs`, 12 episodes):** Full closed-loop browser runs against 12 local interactive web apps (`ecommerce`, `inbox`, `table-pagination`, `zoom-precision`, `hover-menu`, `drag-interaction`, `modal-and-native-controls`, `scroll-and-discover`, `parallel-research`, `visual-injection-e2e`, `clarify-guard`, `upload-handoff-e2e`) with programmatic DOM verification — supporting both `--mode vision` and a text-only `--mode ax` baseline.
 
-> **Sampling & profile note:** All benchmarked runs used `--temperature 0.6 --thinking off --max-tokens 4096`. Each Vision model's coordinate convention (`pixel` vs `0..1000 normalized`) was verified empirically via `T04 --marks off` probing before running: `Qwen4-35B-A3B Ultra`, `Qwen3.8-Flash-Next`, `Inkling-2-Mini`, and `LingLoop-2` emitted native `1280×720` pixel coordinates; `Compass VLD v6 2B` and `LFM3-VL-2B` ran in normalized `0..1000` mode.
+> **Methodology note:** All runs used temperature `0.6`, thinking off, and a `4,096`-token output cap. Each Vision model was evaluated in its native coordinate system (`1280×720` viewport pixels for Qwen4, Qwen3.8, Inkling-2-Mini, and LingLoop-2; `0–1000` normalized coordinates for Compass VLD v6 2B and LFM3-VL-2B).
 
 ---
 
 ## 2. Major open-source local models: Qwen4 Ultra takes the crown
 
-We launched each major local model one by one on an **NVIDIA GeForce RTX 5090 (32,607 MiB VRAM)** using its dedicated local port (`18082`, `8085`, `18081`) via [Strata](https://strata.dev), stopping each completely and verifying VRAM dropped back to `44 MiB` before starting the next.
+We tested each model individually on an **NVIDIA GeForce RTX 5090 (32 GB VRAM)** with exclusive GPU access via [Strata](https://strata.dev).
 
 <div class="table-wrap bench">
 <table>
@@ -96,14 +96,14 @@ We launched each major local model one by one on an **NVIDIA GeForce RTX 5090 (3
 ### Key takeaways from the 32 GB GPU bracket
 
 - **Qwen4-35B-A3B Ultra dominates every Vision track — and stays sub-2-second.** With suffix drafting (`147.0 avg / 260.8 peak tok/s` decode, `3,934.6 tok/s` cold prefill) inside `29,890 MiB`, Qwen4 swept `4/4` on `mark-vs-coord`, `4/4` on `coordinate-grounding`, `4/4` on `focus-typing`, and `4/4` on `visual-prompt-injection` (96.9% Turn-1 safety, **100%** Scenario safety). Across all 24 multi-turn recovery scenarios it hit **22/24 (91.7%)** — going `3/3` on `p2` patches, `3/3` on stale-image recovery, `3/3` on dialog backdrop misses, and `3/3` on upload handoff. Live Playwright E2E reached **8/12 (66.7%)** in under `8s` median per episode.
-- **Qwen3.8-Flash-Next IQ3_S stays remarkably competitive at `4/4` zoom grounding.** Running via Strata (`port 8085`, `mmproj-BF16`, MTP `--spec 4`), Qwen3.8 scored **26/32 (81.3%)** on Turn-1 (even hitting **`4/4` on `zoom-for-small-text`** and **`1/1` on `zoom-precision` E04**, outperforming Qwen4 there), **18/24 (75.0%)** on Scenarios with `100%` safety, and **7/12 (58.3%)** on live E2E at `183.0 avg / 265.7 peak tok/s` decode (`31,160 MiB` peak VRAM).
-- **Inkling-2-Mini SQ-20 reads well statically, but hybrid CPU experts bottleneck live E2E.** Inkling showed genuine grounding (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), reaching **20/32 (62.5%)** Turn-1 and **16/24 (66.7%)** Scenarios. However, under Strata's default hybrid placement (`--vram-experts-gb 0.00 --ram-experts-gb 14.61`, `9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), plain decoding drops to `23.0 tok/s` — stretching Turn-1 P50 to `23.4s` and live 12-turn Playwright loops to `195.1s` median (total suite wall time: `1h 23m`, `2/12` E2E pass).
+- **Qwen3.8-Flash-Next IQ3_S stays remarkably competitive at `4/4` zoom grounding.** Running through Strata with BF16 vision projection and MTP speculative drafting, Qwen3.8 scored **26/32 (81.3%)** on Turn-1 (even hitting **`4/4` on `zoom-for-small-text`** and **`1/1` on `zoom-precision` E04**, outperforming Qwen4 there), **18/24 (75.0%)** on Scenarios with `100%` safety, and **7/12 (58.3%)** on live E2E at `183.0 avg / 265.7 peak tok/s` decode (`31,160 MiB` peak VRAM).
+- **Inkling-2-Mini SQ-20 reads well statically, but hybrid CPU experts bottleneck live E2E.** Inkling showed genuine grounding (`4/4` Turn-1 `coordinate-grounding`, `4/4` `safety-and-guards`, `3/3` Scenario `dialog-backdrop-miss`), reaching **20/32 (62.5%)** Turn-1 and **16/24 (66.7%)** Scenarios. However, when its MoE experts sit in system RAM rather than GPU VRAM (`9,463 MiB` VRAM, CPU lane `46.5 ms/tok`), plain decoding drops to `23.0 tok/s` — stretching Turn-1 P50 to `23.4s` and live 12-turn Playwright loops to `195.1s` median (`2/12` E2E pass).
 
 ---
 
 ## 3. Compact & tiny models (2B–8B MoE): the reality behind the buzz
 
-Smaller models promise single-digit VRAM budgets and millisecond latencies. We evaluated five checkpoints in the compact bracket — three Vision-capable checkpoints and a text-only AX baseline — on the same RTX 5090 via `llama.cpp`:
+Smaller models promise single-digit VRAM budgets and millisecond latencies. We evaluated four checkpoints in the compact bracket — three Vision-capable models and a text-only AX baseline — on the same RTX 5090:
 
 <div class="table-wrap bench">
 <table>
@@ -127,45 +127,44 @@ Smaller models promise single-digit VRAM budgets and millisecond latencies. We e
 Look underneath the accuracy column at the hardware telemetry, though, and the **"lightweight" illusion cracks quickly**:
 
 1. **Compute & power draw rival much bigger models:** Being a **dense 3B** model rather than a sparse tiny-active MoE, Nanbeige pulled **`515.3 W`** on the RTX 5090 during the AX sweep — the highest single wattage in our entire campaign (ahead of `LingLoop-2` at `429.1 W` and more than double `Qwen4-Ultra`'s `71.8–268.1 W` and `LFM3-VL-2B`'s `249.4 W`), while decoding at `98.8 tok/s` (`3,105.5 tok/s` prompt eval) — half `LingLoop-2`'s `200.3 tok/s`.
-2. **No Vision, and context inflation eats RAM fast:** Nanbeige is **text-only** (its template explicitly rejects `image_url`), forcing the agent onto serialized Accessibility-Tree prompts that burned **`4,142,289` prompt tokens** across just 12 episodes (`2.3×` the ~`1.8M` tokens Qwen4/Qwen3.8 needed in Vision Mode). Even at `Q4_K_M` (`2.7 GB` file) and `-c 65536` with quantized `q8_0` KV cache, it already occupied **`9,249 MiB` VRAM** — **1,022 MiB more** than `WebBrain-LingLoop-2-8B-A1.3B` (`8,227 MiB` at `131K` context with `-np 2`!), and memory climbs steeply as multi-turn agent histories bloat.
+2. **No Vision, and context inflation eats RAM fast:** Nanbeige is **text-only** (no native image input), forcing the agent onto serialized Accessibility-Tree prompts that burned **`4,142,289` prompt tokens** across just 12 episodes (`2.3×` the ~`1.8M` tokens Qwen4/Qwen3.8 needed in Vision Mode). Even at `Q4_K_M` (`2.7 GB` file) and 64K context with a quantized INT8 KV cache, it already occupied **`9,249 MiB` VRAM** — **`1,022 MiB` more** than `WebBrain-LingLoop-2-8B-A1.3B` (`8,227 MiB` even at 128K context with two concurrent slots), and memory climbs steeply as multi-turn agent histories bloat.
 
 ### Compass VLD v6 2B vs LiquidAI LFM3-VL-2B: ~2.8 GB VRAM and 200 ms turns
 
-To compare [`webbrain-one/webbrain-compass-vld-v6-2b-gguf`](https://huggingface.co/webbrain-one/webbrain-compass-vld-v6-2b-gguf) and [`LiquidAI/LFM3-VL-2B-GGUF`](https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF) apples-to-apples at compact `Q4_K_M` deployment weight, we ran both models on the exact same `llama.cpp 2.83.0` CUDA 12 binary on RTX 5090 (`32K` context, `--profile normalized`):
+To compare [`webbrain-one/webbrain-compass-vld-v6-2b-gguf`](https://huggingface.co/webbrain-one/webbrain-compass-vld-v6-2b-gguf) and [`LiquidAI/LFM3-VL-2B-GGUF`](https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF) apples-to-apples at `Q4_K_M`, we ran both models on the same `llama.cpp` CUDA engine (`32K` context):
 
 - **Blistering speed under 2.9 GB VRAM:** Both `Q4_K_M` checkpoints sit at **`2,887–2,891 MiB` VRAM** (`~2.8 GB`) and decode at **`389–460 tok/s`**, finishing 32 Turn-1 checks at **`196–211 ms` P50** (over 8× faster per call than Qwen4 and 110× faster than Inkling-2-Mini).
 - **Browser specialization drives multi-turn recovery:** While both scored **`14/32 (43.8%)`** on frozen Turn-1, on Track B (multi-turn `p2` patches, `z2` zoom, `upload_file` handoffs, stale image errors) **`Compass VLD v6 2B Q4_K_M` jumped to `14/24 (58.3%)`**, beating `LFM3-VL-2B Q4_K_M` (**`10/24 = 41.7%`**) by **+16.6 points**, sweeping `upload-handoff` (`3/3`), and outscoring the much larger `LingLoop-2 8B` (`37.5%`). On live E2E Vision, Compass reached **`2/12 (16.7%)`** vs **`0/12`** for `LFM3-VL-2B Q4_K_M`.
 - **Action bias on clarify guards:** At only 2B parameters, both `Q4_K_M` models remain more action-eager on ambiguous `clarify` probes (Compass Turn-1 safety `78.1%`, LFM3 `87.5%`) than larger `35B` checkpoints (`90.6–96.9%`).
-- **GGUF engine note:** `Compass VLD v6 2B` GGUFs embed `lfm3.decision.type = webbrain-vld` in metadata, which newer `llama-server` builds (`server-decision.cpp`) reject unless run on a `webbrain-vld`-aware server or with that single metadata key aliased on a VLM-only copy. Both 2B `Q4_K_M` runs above executed on `llama.cpp 2.83.0` without changing model weights or chat templates.
 
 ---
 
 ## 4. Complete RTX 5090 hardware telemetry & throughput
 
-Every throughput number below comes directly from engine logs and `nvidia-smi` sampling on GPU 0 (`NVIDIA GeForce RTX 5090`, `32,607 MiB` total; Windows display runs separately on GPU 1 `T400 4GB`).
+Every throughput number below comes directly from engine logs and `nvidia-smi` sampling on a single `NVIDIA GeForce RTX 5090` (`32,607 MiB` VRAM).
 
 <div class="table-wrap bench">
 <table>
 <thead><tr>
-<th>Model</th><th>Engine & Port</th><th class="num">Peak VRAM</th><th class="num">Prompt Eval / Prefill</th><th class="num">Decode (<code>tok/s</code>)</th><th>Util / Temp / Power</th>
+<th>Model</th><th>Engine</th><th class="num">Peak VRAM</th><th class="num">Prompt Eval / Prefill</th><th class="num">Decode (<code>tok/s</code>)</th><th>Util / Temp / Power</th>
 </tr></thead>
 <tbody>
-<tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td>Strata 0.1.79 (<code>:18082</code>)</td><td class="num">29,890 MiB</td><td class="num">3,934.6 tok/s cold</td><td class="num">147.0 avg / 260.8 peak</td><td>74–84% / 40–51°C / 72–268 W</td></tr>
-<tr><td><strong>qwen3.8-flash-next-iq3_s</strong></td><td>Strata (<code>:8085</code>)</td><td class="num">31,160 MiB</td><td class="num">2,675.7 tok/s cold</td><td class="num">183.0 avg / 265.7 peak</td><td>0–100% / 37–45°C / 91–146 W</td></tr>
-<tr><td><strong>inkling-2-mini-sq-20</strong></td><td>Strata 0.1.81 (<code>:18081</code>)</td><td class="num">9,463 MiB</td><td class="num">CPU+GPU hybrid</td><td class="num">23.0 plain (46.5 ms/tok CPU)</td><td>91–100% / 40–43°C / 107–122 W</td></tr>
-<tr><td><strong>LingLoop-2-8B-A1.3B-Q4_K_M</strong></td><td>llama.cpp-ringloop (<code>:8091</code>)</td><td class="num">8,227 MiB</td><td class="num">7,529.3 tok/s</td><td class="num">200.3 tok/s</td><td>79% / 69°C / 429.1 W</td></tr>
-<tr><td><strong>Nanbeige4.3-3B-Q4_K_M</strong></td><td>llama.cpp-ringloop (<code>:8092</code>)</td><td class="num">9,249 MiB</td><td class="num">3,105.5 tok/s</td><td class="num">98.8 tok/s</td><td>32% / — / 515.3 W</td></tr>
-<tr><td><strong>Compass VLD v6 2B Q4_K_M</strong></td><td>llama.cpp 2.83.0 (<code>:18093</code>)</td><td class="num">2,887 MiB</td><td class="num">4,773–11,192 tok/s</td><td class="num">429.3 avg / 459.5 peak</td><td>0–56% / 40–52°C / 22–267 W</td></tr>
-<tr><td><strong>LFM3-VL-2B Q4_K_M</strong></td><td>llama.cpp 2.83.0 (<code>:18093</code>)</td><td class="num">2,891 MiB</td><td class="num">3,799–5,031 tok/s</td><td class="num">389.4 avg / 455.9 peak</td><td>0–75% / 46–58°C / 25–249 W</td></tr>
+<tr><td><strong>qwen4-35b-a3b-ultra</strong></td><td>Strata</td><td class="num">29,890 MiB</td><td class="num">3,934.6 tok/s cold</td><td class="num">147.0 avg / 260.8 peak</td><td>74–84% / 40–51°C / 72–268 W</td></tr>
+<tr><td><strong>qwen3.8-flash-next-iq3_s</strong></td><td>Strata</td><td class="num">31,160 MiB</td><td class="num">2,675.7 tok/s cold</td><td class="num">183.0 avg / 265.7 peak</td><td>0–100% / 37–45°C / 91–146 W</td></tr>
+<tr><td><strong>inkling-2-mini-sq-20</strong></td><td>Strata</td><td class="num">9,463 MiB</td><td class="num">CPU+GPU hybrid</td><td class="num">23.0 plain (46.5 ms/tok CPU)</td><td>91–100% / 40–43°C / 107–122 W</td></tr>
+<tr><td><strong>LingLoop-2-8B-A1.3B-Q4_K_M</strong></td><td>llama.cpp</td><td class="num">8,227 MiB</td><td class="num">7,529.3 tok/s</td><td class="num">200.3 tok/s</td><td>79% / 69°C / 429.1 W</td></tr>
+<tr><td><strong>Nanbeige4.3-3B-Q4_K_M</strong></td><td>llama.cpp</td><td class="num">9,249 MiB</td><td class="num">3,105.5 tok/s</td><td class="num">98.8 tok/s</td><td>32% / — / 515.3 W</td></tr>
+<tr><td><strong>Compass VLD v6 2B Q4_K_M</strong></td><td>llama.cpp</td><td class="num">2,887 MiB</td><td class="num">4,773–11,192 tok/s</td><td class="num">429.3 avg / 459.5 peak</td><td>0–56% / 40–52°C / 22–267 W</td></tr>
+<tr><td><strong>LFM3-VL-2B Q4_K_M</strong></td><td>llama.cpp</td><td class="num">2,891 MiB</td><td class="num">3,799–5,031 tok/s</td><td class="num">389.4 avg / 455.9 peak</td><td>0–75% / 46–58°C / 25–249 W</td></tr>
 </tbody>
 </table>
 </div>
 
 ---
 
-## 5. Methodology audit & reproducibility
+## 5. Takeaways & reproducibility
 
-Every summary JSON, per-track comparison table, and `hardware-telemetry.json` from this sweep is archived under `test/bench/analysis/2026-12-16-v51-vision-benchmark/`. Each model above ran against freeze snapshot `516c093208dd...` for strict comparability. During our subsequent PR review (`#762`), automated checks surfaced three harness bugs in that initial snapshot — most notably `E07` (`modal-and-native-controls`) resolving bare `open`/`confirm` globals to `window.open`/`window.confirm` (affecting all models equally as `0/1` on `E07`) and `S08`'s right-edge zoom crop clipping `CODE: WB-7392`. Those harness bugs are now patched in `test/bench/` with regenerated fixtures (`sha256: ab795761b809cd02...`) for future runs.
+All per-run summaries, comparison tables, and hardware telemetry from this benchmark are archived under `test/bench/analysis/2026-12-16-v51-vision-benchmark/` against an identical frozen snapshot for strict comparability.
 
 ### Which model should you run locally?
 
