@@ -46,8 +46,7 @@ function validate(page, slugs) {
 
 // Keep the player, on-page transcript and structured data on the same edition.
 function renderRecording(page, src, poster, narration) {
-  const preview = page.previewNote ? esc(page.previewNote)
-    : `This demo uses a <a href="https://github.com/esokullu/webbrain/pull/${page.pr}">preview build</a>. Your version may differ.`;
+  const preview = page.previewNote ? esc(page.previewNote) : '';
   const caption = `<span id="video-caption">${page.duration} sec · English ${narration ? 'narration &amp; ' : ''}captions</span>`;
   return `<figure class="recording">
       <video id="video" controls playsinline preload="none" width="1440" height="1080" poster="${poster}"
@@ -61,7 +60,7 @@ function renderRecording(page, src, poster, narration) {
           <summary>${caption}<span>Transcript &amp; credits</span></summary>
           <p class="transcript">${esc(narration.transcript)}</p>
           <p>${page.productionNote ? esc(page.productionNote) + ' ' : ''}${esc(narration.disclosure)} Music “Switch” by WebBrain, trimmed and mixed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
-        </details>` : caption}${page.released === true ? '' : `
+        </details>` : caption}${page.released === true || !preview ? '' : `
         <p class="preview">${preview}</p>`}
       </figcaption>
     </figure>`;
