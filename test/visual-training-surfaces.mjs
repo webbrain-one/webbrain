@@ -18,7 +18,7 @@ const fixture = `<!doctype html><title>Public reading list</title>
   </aside><section></section>`;
 
 async function articlePage(browser, build, body) {
-  const page = await browser.newPage({ viewport: { width: 800, height: 720 } });
+  const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
   await page.route('**/*', async route => {
     const { origin, pathname } = new URL(route.request().url());
     if (origin !== 'https://article.example.test') return route.abort();
@@ -85,7 +85,8 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" style="display:inline-block;margin:0">Search</button><span style="position:absolute;inset:0;box-shadow:inset 0 0 0 60px red;pointer-events:none"></span></span>
         <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:fixed;inset:0;box-shadow:inset 0 0 0 1px red;pointer-events:none"></span></span></div>
         <div style="margin-top:22px"><span style="position:relative;display:inline-block"><div><button type="button" class="safe" style="display:inline-block;margin:0;position:relative;z-index:2">Search</button></div><span style="position:absolute;inset:0;background:red;z-index:1;pointer-events:none"></span></span>
-        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:fixed;inset:0;box-shadow:0 0 0 1px red;pointer-events:none"></span></span></div>`);
+        <span style="position:relative;display:inline-block;margin-left:20px"><button type="button" class="safe" style="display:inline-block;margin:0">Search</button><span style="position:fixed;inset:0;box-shadow:0 0 0 1px red;pointer-events:none"></span></span></div>
+        <div style="margin-top:22px;position:relative;display:flex"><button type="button" class="safe" style="z-index:2">Search</button><span style="position:absolute;inset:0;background:red;z-index:1;pointer-events:none"></span></div>`);
       await page.evaluate(() => {
         window.browser = { dom: { openOrClosedShadowRoot: () => null } };
         window.__wb_ax_lookup = ref => ref === 'ref_1' && document.querySelector('button');
@@ -103,7 +104,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       assert.deepEqual(vision.masks, dom.masks);
       // Help qualifies during scanning, but its right edge overlaps the input.
       assert.deepEqual(vision.masks.filter(m => m.caption !== undefined).map(m => visualLabels[m.caption]),
-        ['Home', 'Search', 'Python Library Reference', 'Library Reference', 'Help', 'Done', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search']);
+        ['Home', 'Search', 'Python Library Reference', 'Library Reference', 'Help', 'Done', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search', 'Search']);
       const png = (await page.screenshot()).toString('base64');
       await page.evaluate(async ({ png, scans }) => {
         const { mask } = await import('/visual-training.js');

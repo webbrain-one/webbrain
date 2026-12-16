@@ -147,9 +147,13 @@ export function scanVisualViewport(dom = null, labels = []) {
   // cannot prove a label is visible. A painted element covering the centre
   // of the range disqualifies the caption only when it paints above el:
   // a background layer behind a positioned label is not an occluder.
-  const paintLayer = (style, stacking = false) => {
+  const isFlexGridItem = node => {
+    const display = node.parentElement ? getComputedStyle(node.parentElement).display : '';
+    return ['flex', 'inline-flex', 'grid', 'inline-grid'].includes(display);
+  };
+  const paintLayer = (style, stacking = false, flexGridItem = false) => {
     const z = style.zIndex === 'auto' ? 0 : parseInt(style.zIndex, 10) || 0;
-    if (style.position !== 'static') {
+    if (style.position !== 'static' || flexGridItem) {
       if (style.zIndex !== 'auto' && z < 0) return { layer: 0, z };
       if (style.zIndex !== 'auto' && z > 0) return { layer: 5, z };
       return { layer: 4, z: 0 };
@@ -158,12 +162,14 @@ export function scanVisualViewport(dom = null, labels = []) {
     if (style.float !== 'none') return { layer: 2, z: 0 };
     return { layer: style.display.startsWith('inline') ? 3 : 1, z: 0 };
   };
-  const createsStackingContext = style =>
-    style.position === 'fixed' || style.position === 'sticky'
-    || (style.position !== 'static' && style.zIndex !== 'auto')
-    || parseFloat(style.opacity) < 1 || style.transform !== 'none' || style.filter !== 'none'
-    || style.clipPath !== 'none' || style.maskImage !== 'none'
-    || /\b(?:paint|strict|content)\b/.test(style.contain || '');
+  const createsStackingContext = node => {
+    const style = getComputedStyle(node);
+    return style.position === 'fixed' || style.position === 'sticky'
+      || ((style.position !== 'static' || isFlexGridItem(node)) && style.zIndex !== 'auto')
+      || parseFloat(style.opacity) < 1 || style.transform !== 'none' || style.filter !== 'none'
+      || style.clipPath !== 'none' || style.maskImage !== 'none'
+      || /\b(?:paint|strict|content)\b/.test(style.contain || '');
+  };
   // The participant in the common ancestor's stacking context: the highest
   // stacking-context ancestor-or-self below it, or the element itself when
   // no ancestor up to the common ancestor creates one. A plain static
@@ -171,7 +177,7 @@ export function scanVisualViewport(dom = null, labels = []) {
   const stackingParticipant = (node, common) => {
     let participant = node, stacking = false;
     for (let current = node; current && current !== common; current = current.parentElement) {
-      if (createsStackingContext(getComputedStyle(current))) { participant = current; stacking = true; }
+      if (createsStackingContext(current)) { participant = current; stacking = true; }
     }
     return { node: participant, stacking };
   };
@@ -184,8 +190,8 @@ export function scanVisualViewport(dom = null, labels = []) {
     if (!common) return true;
     const elPart = stackingParticipant(el, common), otherPart = stackingParticipant(other, common);
     if (elPart.node === otherPart.node) return false;
-    const above = paintLayer(getComputedStyle(otherPart.node), otherPart.stacking);
-    const below = paintLayer(getComputedStyle(elPart.node), elPart.stacking);
+    const above = paintLayer(getComputedStyle(otherPart.node), otherPart.stacking, isFlexGridItem(otherPart.node));
+    const below = paintLayer(getComputedStyle(elPart.node), elPart.stacking, isFlexGridItem(elPart.node));
     if (above.layer !== below.layer) return above.layer > below.layer;
     if ((above.layer === 0 || above.layer === 5) && above.z !== below.z) return above.z > below.z;
     return !!(otherPart.node.compareDocumentPosition(elPart.node) & Node.DOCUMENT_POSITION_PRECEDING);
@@ -197,7 +203,7 @@ export function scanVisualViewport(dom = null, labels = []) {
     if (other.contains(el)) {
       let child = el;
       while (child.parentElement !== other) child = child.parentElement;
-      const pseudoLayer = paintLayer(pseudo), childLayer = paintLayer(getComputedStyle(child));
+      const pseudoLayer = paintLayer(pseudo), childLayer = paintLayer(getComputedStyle(child), false, isFlexGridItem(child));
       if (pseudoLayer.layer !== childLayer.layer) return pseudoLayer.layer > childLayer.layer;
       if ((pseudoLayer.layer === 0 || pseudoLayer.layer === 5) && pseudoLayer.z !== childLayer.z)
         return pseudoLayer.z > childLayer.z;
