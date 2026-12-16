@@ -8,6 +8,12 @@ export const visualLabels = Object.freeze([
   'Reset', 'Submit', 'Continue', 'Done', 'OK', 'Documentation', 'Docs', 'Index',
   'Contents', 'Tutorial', 'Reference', 'Guide', 'Download', 'Downloads', 'Numbers',
   'Library Reference', 'Language Reference', 'Python Documentation', 'Python Library Reference', 'Getting Started',
+  'New', 'Newest', 'Past', 'Top', 'Ask', 'Jobs', 'News', 'Comments', 'Comment', 'Reply',
+  'Parent', 'Context', 'Favorite', 'Unfavorite', 'Share', 'Report', 'Flag', 'Read more',
+  'Add comment', 'Post comment', 'Sort by', 'View all', 'About', 'Contact', 'Feedback',
+  'Yeni', 'Yorumlar', 'Yorum', 'Yanıtla', 'Paylaş', 'Tümünü göster', 'Daha fazla', 'Hakkında',
+  'Forward', 'Find', 'Toggle', 'Less', 'Light', 'Dark', 'Auto', 'Default', 'Choose', 'Paste',
+  'Yes', 'No', 'On', 'Off', 'Version', 'Library', 'Browser', 'Welcome', 'Sayfa', 'Otomatik', 'Sürüm',
   'Geri', 'İleri', 'Sonraki', 'Önceki', 'Ara', 'Arama', 'Sonuçlar', 'Yardım', 'Menü',
   'Aç', 'Kapat', 'Göster', 'Gizle', 'Seçenekler', 'Ayarlar', 'Dil', 'Tema', 'Seç',
   'Uygula', 'İptal', 'Kaydet', 'Düzenle', 'Kopyala', 'Temizle', 'Gönder', 'Devam',
@@ -43,7 +49,7 @@ export function scanVisualViewport(dom = null, labels = []) {
   const masks = [], controls = [], states = [];
   // Exclude the word "signing" (e.g. DNSSEC signing keys) while still blocking
   // "signing in", separated sign-in labels and identifiers like signInGoogle.
-  const sensitive = /password|passcode|secret|authenticator|one.?time.?code|credit.?card|card.?number|cvv|\botp\b|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+(?:(?:me|you|us|them|back|the[\W_]+user)[\W_]+){0,2}in)|log.?in|payment|checkout|billing|banking|patient|medical|inbox|private.?message|wallet|recovery.?phrase/i;
+  const sensitive = /password|passcode|secret(?!ar(?:y|ies)\b)|authenticator|one.?time.?code|credit.?card|card.?number|cvv|\botp\b|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+(?:(?:me|you|us|them|back|the[\W_]+user)[\W_]+){0,2}in)|log(?:in|(?:ging)?[\W_]+(?:(?:me|you|us|them|back|the[\W_]+user)[\W_]+){0,2}in(?!dex(?:es)?\b))|payment|checkout|billing|banking|patient|medical|inbox|private.?message|wallet|recovery.?phrase/i;
   if (sensitive.test(document.title)) return null;
   const clip = r => {
     const x = Math.max(0, r.left), y = Math.max(0, r.top);
@@ -450,7 +456,14 @@ export function scanVisualViewport(dom = null, labels = []) {
   const markLabel = (el, node, rect, box, style) => {
     if (!box || captionCount >= 100 || el.childNodes.length !== 1 || node.length > 64) return;
     const caption = labelIndex.get(node.data.trim().toLowerCase());
-    if (caption === undefined || !el.matches('a[href],button,h1,h2,h3,h4,h5,h6')
+    if (caption === undefined) return;
+    // A single text-only span is common inside links and buttons. Check both
+    // paints; never promote part of a composite or multiply named control.
+    const control = el.matches('span') ? el.parentElement : el;
+    if (!control || (control !== el && (control.childNodes.length !== 1
+        || control.hasAttribute('aria-labelledby') || sensitive.test(control.id)
+        || (control.hasAttribute('aria-label') && control.getAttribute('aria-label') !== node.data.trim())))) return;
+    if (!control.matches('a[href],button,h1,h2,h3,h4,h5,h6')
         || style.visibility !== 'visible' || style.opacity !== '1' || hiddenAncestor(el)
         || transparentPaint(style.color)
         || transparentPaint(style.getPropertyValue('-webkit-text-fill-color')) || clippedLabel(el, rect)
@@ -513,7 +526,10 @@ export function scanVisualViewport(dom = null, labels = []) {
     }
     if (style.backgroundImage !== 'none' || style.listStyleImage !== 'none' || style.borderImageSource !== 'none'
         || el.matches('img,svg,picture,select,textarea,input:not([type=checkbox]):not([type=radio])')) {
-      for (const r of el.getClientRects()) mask(r);
+      for (const r of el.getClientRects()) {
+        const region = mask(r);
+        if (region && field) region.field = el === document.activeElement ? 'focused' : 'plain';
+      }
     }
     for (const node of el.childNodes) {
       if (node.nodeType !== 3 || !node.textContent.trim()) continue;
@@ -521,6 +537,7 @@ export function scanVisualViewport(dom = null, labels = []) {
       const rects = range.getClientRects();
       for (const r of rects) {
         const region = mask(r);
+        if (region) region.text = true;
         if (rects.length === 1) markLabel(el, node, r, region, style);
       }
     }

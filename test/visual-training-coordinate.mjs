@@ -128,7 +128,7 @@ test('Chrome records verified focused typing after a coordinate click and reject
         const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d');
         ctx.drawImage(img, 0, 0);
         img.close();
-        return ctx.getImageData(box.x + 10, box.y + 10, 90, 20).data.every((v, i) => i % 4 === 3 || Math.abs(v - 128) < 10);
+        return ctx.getImageData(box.x + 10, box.y + 10, 90, 20).data.every((v, i) => i % 4 === 3 || Math.abs(v - [232, 237, 243][i % 4]) < 10);
       }, { webp: image.webp, box });
       assert.ok(masked, 'the actual field pixels should be masked');
     }

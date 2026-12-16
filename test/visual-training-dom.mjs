@@ -160,7 +160,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           for (const field of document.querySelectorAll('#phrase,#notes,#color')) {
             const { x, y, width, height } = field.getBoundingClientRect();
             const rgb = ctx.getImageData(x + width / 2, y + height / 2, 1, 1).data;
-            if (rgb.slice(0, 3).some(v => Math.abs(v - 128) > 8)) return false;
+            if (rgb.slice(0, 3).some((v, i) => Math.abs(v - [232, 237, 243][i]) > 8)) return false;
           }
         }
         return true;
