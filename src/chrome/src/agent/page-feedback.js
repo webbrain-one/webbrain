@@ -26,6 +26,9 @@ const PAGE_TRAVERSAL_ATTRIBUTION_MS = 500;
 const FEEDBACK_MESSAGE_KINDS = new Set(['page_feedback', 'page_feedback_capture', 'page_action_observation', 'vision_focused_editor', 'page_feedback_recovery']);
 const TERMINAL_TOOLS = new Set(['done', 'done_json']);
 const dispatchOwners = new Map();
+// Preserve a bound selector click's operation across a document replacement.
+// The result sent to the model and saved in the trace never carries this proof.
+const selectorClicks = new WeakMap();
 // Keyed by a single observation. An abandoned proposal is never persisted in
 // history or dispatched by feedback recovery.
 const unsentPrDrafts = new WeakMap();
@@ -515,6 +518,12 @@ function sameOriginPath(expected, actual) {
 }
 
 export const pageFeedbackMethods = {
+  _pageFeedbackSelectorOperation(run, result, ref, sourceUrl) {
+    const click = selectorClicks.get(result);
+    if (click && click.runToken === run.token && click.ref === ref && click.url === sourceUrl
+        && click.userAt === run.lastUserAt) return click.operationId;
+  },
+
   _isPassiveMonitoringFeedback(tabId, events, run = this._pageFeedbackRuns?.get(tabId)) {
     return isPassivePageFeedback(events) || (!!events?.length && !!this._monitoringRetryCurrent(tabId, run)
       && events.every(event => event.kind === 'dom' && ['page', 'unknown'].includes(event.source)
@@ -2516,6 +2525,13 @@ export function installPageFeedback(Agent) {
       if (run && terminal) terminalStreak = run.passiveSupersessionStreak;
       const result = await execute.call(this, tabId, name, args, onUpdate, executionContext);
       noDispatch = result?.noDispatch === true || result?.dispatched === false;
+      if (this.visualHelpEnabled && operationId && name === 'click' && !vision && args?.selector
+          && !noDispatch && result?.success === true && !result.error && !result.outcomeUnknown
+          && !result.cancelled && !result.denied && !result.redirectedFromNewTab
+          && (result.dispatched === true || dispatchState.started === true)) {
+        const ref = result.ref_id || executionContext.typingTargetRef;
+        if (ref) selectorClicks.set(result, { runToken: run.token, operationId, ref, url: observationUrl, userAt });
+      }
       if (operationId && name === 'click' && visionPoint && !noDispatch && result?.success === true
           && !result.error && !result.outcomeUnknown && !result.denied && !result.cancelled) {
         run.lastVisionClick = { operationId, documentToken: observationDocument, userAt, at: Date.now() };

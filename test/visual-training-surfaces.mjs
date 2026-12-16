@@ -92,6 +92,20 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       });
       assert.deepEqual(navigation, { omitted: true, masked: true, blocked: true, large: true });
 
+      const signing = await page.evaluate(() => {
+        const slot = document.querySelector('section');
+        const title = document.title;
+        document.title = 'DNSSEC signing keys';
+        slot.innerHTML = '<a href="/numbers">Numbers</a><a href="/dnssec">' +
+          '<h2>Root Key Signing Key (DNSSEC)</h2><p>The Root Key Signing Key provides verification.</p></a>';
+        const safe = window.probe().every(scan => scan?.controls.some(c => c.role === 'link'));
+        document.title = 'Signing in';
+        const blocked = window.probe().every(scan => !scan);
+        document.title = title;
+        return { safe, blocked };
+      });
+      assert.deepEqual(signing, { safe: true, blocked: true });
+
       const accepted = await page.evaluate(() => {
         const slot = document.querySelector('section');
         const leaks = [];
@@ -99,6 +113,12 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           editor: '<div contenteditable="false"><div contenteditable>editable</div></div>',
           login: '<form><a href="/login">log in</a></form>',
           signin: '<button>Sign in</button>',
+          signInId: '<button id="signInGoogle">Continue</button>',
+          signingIn: '<button>Signing in</button>',
+          signingBackIn: '<button>Signing you back in</button>',
+          signInField: '<input name="sign_in">',
+          signingKey: '<label>Signing key<textarea></textarea></label>',
+          mixed: '<a href="/session"><span>Signing Key</span> Sign in</a>',
           dialog: '<div role="dialog"><a href="/login">Sign in</a></div>',
           payment: '<a href="/pay">payment</a>',
           frame: '<iframe style="opacity:0"></iframe>',
