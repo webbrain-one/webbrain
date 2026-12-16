@@ -147,15 +147,33 @@ export function scanVisualViewport(dom = null, labels = []) {
   // cannot prove a label is visible. A painted element covering the centre
   // of the range disqualifies the caption only when it paints above el:
   // a background layer behind a positioned label is not an occluder.
-  const paintLayer = style => {
+  const paintLayer = (style, stacking = false) => {
     const z = style.zIndex === 'auto' ? 0 : parseInt(style.zIndex, 10) || 0;
     if (style.position !== 'static') {
       if (style.zIndex !== 'auto' && z < 0) return { layer: 0, z };
       if (style.zIndex !== 'auto' && z > 0) return { layer: 5, z };
       return { layer: 4, z: 0 };
     }
+    if (stacking) return { layer: 4, z: 0 };
     if (style.float !== 'none') return { layer: 2, z: 0 };
     return { layer: style.display.startsWith('inline') ? 3 : 1, z: 0 };
+  };
+  const createsStackingContext = style =>
+    style.position === 'fixed' || style.position === 'sticky'
+    || (style.position !== 'static' && style.zIndex !== 'auto')
+    || parseFloat(style.opacity) < 1 || style.transform !== 'none' || style.filter !== 'none'
+    || style.clipPath !== 'none' || style.maskImage !== 'none'
+    || /\b(?:paint|strict|content)\b/.test(style.contain || '');
+  // The participant in the common ancestor's stacking context: the highest
+  // stacking-context ancestor-or-self below it, or the element itself when
+  // no ancestor up to the common ancestor creates one. A plain static
+  // wrapper does not hide a positioned descendant's z-index.
+  const stackingParticipant = (node, common) => {
+    let participant = node, stacking = false;
+    for (let current = node; current && current !== common; current = current.parentElement) {
+      if (createsStackingContext(getComputedStyle(current))) { participant = current; stacking = true; }
+    }
+    return { node: participant, stacking };
   };
   const paintsAbove = (other, el) => {
     const elPath = [], otherPath = [];
@@ -164,13 +182,13 @@ export function scanVisualViewport(dom = null, labels = []) {
     const otherSet = new Set(otherPath);
     const common = elPath.find(node => otherSet.has(node));
     if (!common) return true;
-    const elChild = elPath[elPath.indexOf(common) - 1];
-    const otherChild = otherPath[otherPath.indexOf(common) - 1];
-    if (!elChild || !otherChild || elChild === otherChild) return false;
-    const above = paintLayer(getComputedStyle(otherChild)), below = paintLayer(getComputedStyle(elChild));
+    const elPart = stackingParticipant(el, common), otherPart = stackingParticipant(other, common);
+    if (elPart.node === otherPart.node) return false;
+    const above = paintLayer(getComputedStyle(otherPart.node), otherPart.stacking);
+    const below = paintLayer(getComputedStyle(elPart.node), elPart.stacking);
     if (above.layer !== below.layer) return above.layer > below.layer;
     if ((above.layer === 0 || above.layer === 5) && above.z !== below.z) return above.z > below.z;
-    return !!(otherChild.compareDocumentPosition(elChild) & Node.DOCUMENT_POSITION_PRECEDING);
+    return !!(otherPart.node.compareDocumentPosition(elPart.node) & Node.DOCUMENT_POSITION_PRECEDING);
   };
   const pseudoAbove = (other, part, pseudo, el) => {
     if (pseudo.position === 'static') return other === el ? part === '::after' : paintsAbove(other, el);
@@ -327,7 +345,7 @@ export function scanVisualViewport(dom = null, labels = []) {
           top: box.top + oy - spread - blur, bottom: box.bottom + oy + spread + blur };
         const insideRect = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
         const insideBox = x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
-        if (insideRect && (!insideBox || transparentSurface)) return true;
+        if (insideRect && !insideBox) return true;
       }
     }
     return false;
