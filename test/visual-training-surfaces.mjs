@@ -45,7 +45,8 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         </style>
         <a href="/home" class="safe">Home</a>
         <button type="button" class="safe">Search</button>
-        <h1 class="safe">Python Library Reference</h1>
+        <h1 class="safe" style="margin-bottom:0">Python Library Reference</h1>
+        <a href="/library" class="safe" style="margin-bottom:0">Library reference</a>
         <a href="/custom">Home PRIVATE-NAME</a>
         <button type="button" aria-label="Search">PRIVATE-QUERY</button>
         <a href="/mixed" aria-label="Custom">Next</a>
@@ -69,7 +70,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       assert.deepEqual(vision.masks, dom.masks);
       // Help qualifies during scanning, but its right edge overlaps the input.
       assert.deepEqual(vision.masks.filter(m => m.caption !== undefined).map(m => visualLabels[m.caption]),
-        ['Home', 'Search', 'Python Library Reference', 'Help']);
+        ['Home', 'Search', 'Python Library Reference', 'Library Reference', 'Help']);
       const png = (await page.screenshot()).toString('base64');
       await page.evaluate(async ({ png, scans }) => {
         const { mask } = await import('/visual-training.js');

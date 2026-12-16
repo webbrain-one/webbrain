@@ -7,7 +7,7 @@ export const visualLabels = Object.freeze([
   'Language', 'Theme', 'Select', 'Apply', 'Cancel', 'Save', 'Edit', 'Copy', 'Clear',
   'Reset', 'Submit', 'Continue', 'Done', 'OK', 'Documentation', 'Docs', 'Index',
   'Contents', 'Tutorial', 'Reference', 'Guide', 'Download', 'Downloads', 'Numbers',
-  'Library Reference', 'Python Library Reference', 'Getting Started',
+  'Library Reference', 'Language Reference', 'Python Documentation', 'Python Library Reference', 'Getting Started',
   'Geri', 'İleri', 'Sonraki', 'Önceki', 'Ara', 'Arama', 'Sonuçlar', 'Yardım', 'Menü',
   'Aç', 'Kapat', 'Göster', 'Gizle', 'Seçenekler', 'Ayarlar', 'Dil', 'Tema', 'Seç',
   'Uygula', 'İptal', 'Kaydet', 'Düzenle', 'Kopyala', 'Temizle', 'Gönder', 'Devam',
@@ -97,20 +97,23 @@ export function scanVisualViewport(dom = null, labels = []) {
     if (!target?.isConnected || target.ownerDocument !== document) return null;
   }
   const range = document.createRange();
+  // Only the catalogue index survives. Use canonical casing even if the page
+  // uses sentence case or capitals.
+  const labelIndex = new Map(labels.map((text, i) => [text.toLowerCase(), i]));
   let captionCount = 0;
   // The mask remains mandatory. At most one static caption can decorate a
   // fully visible, single-line control or heading. Never match substrings.
   const markLabel = (el, node, rect, box, style) => {
     if (!box || captionCount >= 100 || el.childNodes.length !== 1 || node.length > 64) return;
-    const caption = labels.indexOf(node.data.trim());
-    if (caption < 0 || !el.matches('a[href],button,h1,h2,h3,h4,h5,h6')
+    const caption = labelIndex.get(node.data.trim().toLowerCase());
+    if (caption === undefined || !el.matches('a[href],button,h1,h2,h3,h4,h5,h6')
         || style.visibility !== 'visible' || style.opacity !== '1'
         || style.writingMode !== 'horizontal-tb' || style.textTransform !== 'none'
         || rect.left < 0 || rect.top < 0 || rect.right > width || rect.bottom > height
         || rect.height < 10 || rect.height > 64 || rect.width < 12
         || el.closest('dialog,[role=dialog],[role=alertdialog],[role=textbox],[aria-hidden=true],[inert],[hidden],[contenteditable],label,[aria-disabled=true],:disabled')) return;
     const ariaLabel = el.getAttribute('aria-label');
-    if ((ariaLabel && ariaLabel !== labels[caption])
+    if ((ariaLabel && ariaLabel !== node.data.trim())
         || el.hasAttribute('aria-labelledby') || sensitive.test(el.id)
         || document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== el) return;
     box.caption = caption;

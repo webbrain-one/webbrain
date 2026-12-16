@@ -277,7 +277,8 @@ controls and masks. The extension covers visible text, images and form field
 contents on a copy. For single-line headings, links and buttons, it can then
 draw a matching phrase from a fixed interface vocabulary over its own mask.
 This uses only a local index, a standard font and opaque colors. It never
-restores the page pixels. Unknown phrases and overlapping masks stay covered.
+restores the page pixels. Unknown phrases and overlapping text stay covered. Adjacent lines can share
+mask padding without uncovering any of the original image.
 The server screens the result again and may mask additional text. Inaccessible
 frames, unsupported surfaces, scan errors and unsupported image encoders drop
 the sample. The original image stays on the normal vision path. The training request contains two masked WebP files, an opaque run and
