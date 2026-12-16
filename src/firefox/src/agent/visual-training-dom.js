@@ -2,7 +2,7 @@
 // single, unambiguous operations. Never attach the debugger for collection.
 import { createCanvas, decodeImage } from './vision-encoder.js';
 import { currentVisualFrame, getVisualContext, mask, publicPage, queueMaskedPair, visualCandidates, visualClickChanged } from './visual-training.js';
-import { scanVisualViewport } from './visual-training-scan.js';
+import { readVisualScan } from './visual-training-scan.js';
 
 const api = () => globalThis.browser || globalThis.chrome;
 const CAPTURE_MS = 350;
@@ -194,7 +194,7 @@ function dispatchReceipt({ token, selector, ref, typing, focused, point, ttl, re
 }
 
 async function scan(tabId, target) {
-  const result = await isolated(tabId, scanVisualViewport, target);
+  const result = await readVisualScan(api(), tabId, target);
   if (!result || !(result.documentStart > 0) || !result.masks?.length
       || ![result.width, result.height, result.dpr, result.innerWidth, result.innerHeight].every(x => Number.isFinite(x) && x > 0)
       || result.width > result.innerWidth + 1 || result.height > result.innerHeight + 1) return null;
