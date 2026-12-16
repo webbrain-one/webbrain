@@ -1021,7 +1021,10 @@ export async function runMediaGeneration({ prompt, config, media = null, video =
   if (provider === 'yir') {
     const job = (prompt, parameters, jobSignal) => yirJob({ kind: kind || 'image', model, apiKey: config.apiKey, prompt, parameters, fetchImpl, signal: jobSignal, timeoutMs, pollMs });
     if (kind !== 'video') return { url: await job(text, {}, signal), model };
-    const entry = model === MEDIA_PROVIDERS.yir.videoModel ? { supported_durations: [4, 6, 8] } : {};
+    const entry = model === MEDIA_PROVIDERS.yir.videoModel ? {
+      supported_durations: String(video?.resolution).toLowerCase() === '1080p' ? [8] : [4, 6, 8],
+      supported_resolutions: ['720p', '1080p'], supported_aspect_ratios: ['16:9', '9:16'],
+    } : {};
     const generate = (clip, shape, jobSignal) => job(clip.prompt, { ...clipLength(entry, clip), ...shape }, jobSignal);
     return runVideo({
       ...videoRun, entry,

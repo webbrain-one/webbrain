@@ -481,6 +481,14 @@ for (const build of ['chrome', 'firefox']) {
     }
   });
 
+  test(`${build}: Yir plans all 1080p scenes in eight-second clips before spending`, async () => {
+    const run = video => media.runMediaGeneration({ config: { provider: 'yir', apiKey: 'test' },
+      prompt: 'cup', video: { resolution: '1080P', ...video }, fetchImpl: async () => assert.fail('unexpected quote') });
+    await assert.rejects(run({ duration: 4 }), /Supported: 8 s/);
+    const scenes = Array.from({ length: 16 }, (_, i) => ({ prompt: 'cup ' + i, duration: i % 2 ? 4 : 8 }));
+    await assert.rejects(run({ scenes, estimated_duration: 96 }), /128 s/);
+  });
+
   test(`${build}: Yir refuses unavailable quotes and unsafe results`, async () => {
     const run = replies => media.runMediaGeneration({ config: { provider: 'yir', apiKey: 'test' }, prompt: 'cup',
       pollIntervalMs: 1, fetchImpl: async () => json(replies.shift()) });
