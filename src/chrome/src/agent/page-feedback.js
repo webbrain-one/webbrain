@@ -2,7 +2,7 @@ import { acceptCalculationAnswerForm, calculationAnswerFormMessages, canRetainPa
 import { accountFeedbackSupersession, resetFeedbackSupersession } from './page-feedback-recovery.js';
 import { captureMediaDownloadStateInPage } from './media-download-binding.js';
 import * as trace from '../trace/recorder.js';
-import { buildAskResponseScopeMessages, parseAskResponseScope } from './ask-response-scope.js';
+import { ASK_RESPONSE_SCOPE_LIMITS, buildAskResponseScopeMessages, parseAskResponseScope } from './ask-response-scope.js';
 import { withCompletionTimeout } from './completion-verifier.js';
 import { blockedPullPanel } from './compact-completion.js';
 
@@ -108,12 +108,16 @@ function askAnswerCandidate(calls, withoutTools, content) {
   if (!Array.isArray(calls) || calls.length !== 1 || calls[0]?.function?.name !== 'done') return '';
   try {
     const args = JSON.parse(calls[0].function.arguments);
-    return args && typeof args === 'object' && !Array.isArray(args) && Object.keys(args).length === 1
-      && typeof args.summary === 'string' ? args.summary : '';
+    if (!args || typeof args !== 'object' || Array.isArray(args) || typeof args.summary !== 'string') return '';
+    const keys = Object.keys(args);
+    if (keys.some(key => key !== 'summary' && key !== 'outcome')) return '';
+    if (Object.prototype.hasOwnProperty.call(args, 'outcome')
+        && !['partial', 'failed'].includes(args.outcome)) return '';
+    return args.summary;
   } catch { return ''; }
 }
 
-function askPriorContext(agent, messages) {
+function askPriorContextEntries(agent, messages) {
   const prior = [], doneSummaries = new Map();
   for (const message of messages) {
     if (message?.role === 'tool' && doneSummaries.has(message.tool_call_id)) {
@@ -140,8 +144,78 @@ function askPriorContext(agent, messages) {
     if (content != null && typeof content !== 'string') return null;
     if (content) prior.push({ role: message.role, content });
   }
+  return prior;
+}
+
+// The model's copy can be truncated mid-JSON. Keep only bounded metadata
+// on the original message identity, outside provider and persisted payloads.
+const detachedFetchResults = new WeakMap();
+
+function detachedFetchResult(name, args, result) {
+  if (!result || typeof result.success !== 'boolean' || result.visibleTabOpened === true
+      || result.activeTabChanged === true || result.backgroundTabActivated === true
+      || result.retrieval === 'active_tab' || result.skipped === true || result.noDispatch === true) return null;
+  // research_url follows redirects. Never fall back to the requested URL for
+  // a successful extraction with an unknown or malformed destination.
+  const destination = result.url ?? result.finalUrl ?? (name === 'research_url' && result.success ? null : args?.url);
+  if (typeof destination !== 'string') return null;
+  let url;
+  try { url = new URL(destination); } catch { return null; }
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
+  return {
+    origin: url.origin,
+    receipt: {
+      role: 'tool', tool: name, detached: true, url: clean(url.href, 300), success: result.success,
+      ...(Number.isSafeInteger(result.status) ? { status: result.status } : {}),
+      ...(typeof result.error === 'string' && result.error.trim() ? { error: clean(result.error, 200) } : {}),
+    },
+  };
+}
+
+// Body-free receipts for completed detached external URL fetches in the active
+// turn so ask_response_scope can distinguish off-page fetches from live-tab claims.
+function askDetachedFetchReceipts(agent, messages, tabUrl, { liveOnly = false } = {}) {
+  let tabOrigin = '';
+  try { tabOrigin = tabUrl ? new URL(tabUrl).origin : ''; } catch {}
+  if (!tabOrigin || tabOrigin === 'null') return [];
+  const pending = new Map(), receipts = [];
+  for (const message of messages) {
+    if (message?.role === 'assistant') {
+      for (const call of message.tool_calls || []) {
+        const name = call?.function?.name;
+        if (!call?.id || !['fetch_url', 'research_url'].includes(name)) continue;
+        const args = pageFeedbackCallArgs(call);
+        if (!args || pageFeedbackCallPolicy(name, args).kind !== 'independent') continue;
+        let fetchOrigin = '';
+        try { fetchOrigin = new URL(args.url).origin; } catch {}
+        if (!fetchOrigin || fetchOrigin === 'null' || fetchOrigin === tabOrigin) continue;
+        pending.set(call.id, { name, args });
+      }
+      continue;
+    }
+    if (message?.role !== 'tool' || !pending.has(message.tool_call_id)) continue;
+    const { name, args } = pending.get(message.tool_call_id);
+    pending.delete(message.tool_call_id);
+    let entry = detachedFetchResults.get(message);
+    if (entry === undefined && !liveOnly) {
+      // Restored history has no in-memory metadata. Only accept intact JSON.
+      try { entry = detachedFetchResult(name, args, JSON.parse(agent._unwrapUntrusted(message.content))); }
+      catch { continue; }
+    }
+    if (entry && entry.origin !== tabOrigin && entry.receipt.tool === name) receipts.push(entry.receipt);
+  }
+  return receipts.slice(-8);
+}
+
+function askPriorContext(agent, messages, currentTurnMessages = [], tabUrl = '') {
+  const prior = askPriorContextEntries(agent, messages);
+  if (prior === null) return null;
   // Do not clip a previous turn's late qualification or live-source requirement.
-  return JSON.stringify(prior);
+  const base = JSON.stringify(prior);
+  const receipts = askDetachedFetchReceipts(agent, currentTurnMessages, tabUrl);
+  if (!receipts.length) return base;
+  const withReceipts = JSON.stringify([...prior, ...receipts]);
+  return withReceipts.length <= ASK_RESPONSE_SCOPE_LIMITS.priorContext ? withReceipts : base;
 }
 
 // Content-free diagnostics only: no event target, URL, value or identity token.
@@ -518,6 +592,14 @@ function sameOriginPath(expected, actual) {
 }
 
 export const pageFeedbackMethods = {
+  _pageFeedbackToolMessage(id, name, args, result) {
+    const message = { role: 'tool', tool_call_id: id };
+    if (name === 'fetch_url' || name === 'research_url') {
+      detachedFetchResults.set(message, detachedFetchResult(name, args, result));
+    }
+    return message;
+  },
+
   _pageFeedbackSelectorOperation(run, result, ref, sourceUrl) {
     const click = selectorClicks.get(result);
     if (click && click.runToken === run.token && click.ref === ref && click.url === sourceUrl
@@ -1404,8 +1486,8 @@ export const pageFeedbackMethods = {
     const answer = askAnswerCandidate(calls, withoutTools, content);
     if (!answer.trim() || !run?.events.size || !automaticAnswerFeedback([...run.events.values()])
         || !await this._pageFeedbackAskDocumentCurrent(tabId, run, state)) return false;
-    // Ordinary passive updates already retain terminal replies. Classify only
-    // a harder rejection, or reuse an existing exact answer proof at dispatch.
+    // Child-frame DOM changes can alter the requested value even without
+    // navigation. Only main-frame passive updates can skip the dependency check.
     if (!run.askReplyScope?.independent && isPassivePageFeedback(askRelevantFeedback([...run.events.values()]))
         && this._pageFeedbackStateCurrent(tabId, run, state)) return false;
     const readRevision = run.askReplyReadRevision || 0;
@@ -1414,8 +1496,10 @@ export const pageFeedbackMethods = {
         || scope.answer !== answer) {
       const messages = this.conversations?.get(tabId) || [];
       const binding = this._activeTaskBinding?.(messages);
-      const prior = messages.slice(0, Math.max(0, binding?.taskIndex ?? 0));
-      const priorContext = askPriorContext(this, prior);
+      const taskIndex = Number.isInteger(binding?.taskIndex) ? binding.taskIndex : -1;
+      const prior = messages.slice(0, Math.max(0, taskIndex));
+      const currentTurn = taskIndex >= 0 ? messages.slice(taskIndex + 1) : [];
+      const priorContext = askPriorContext(this, prior, currentTurn, state.url);
       const input = buildAskResponseScopeMessages({ task: binding?.text || '', answer, priorContext });
       if (!input) return false;
       const provider = this._activeProvider?.(tabId), runId = this.currentRunId?.get(tabId);
@@ -2341,6 +2425,14 @@ export const pageFeedbackMethods = {
           if (messages[index]?.webbrainAppOwnedKind === 'page_feedback_recovery') messages.splice(index, 1);
         }
         messages.push(this._ownedFeedbackMessage(run, recovery.message, 'page_feedback_recovery'));
+      }
+      if (recovery.stop && automaticAskRetry && stage === 'response' && recovery.code === 'page_unstable') {
+        // A rejected draft stays rejected. Only a numeric status captured from
+        // an actual background read in this turn may enter the retry notice.
+        const latest = this._findLatestPlannerUserTaskIndex?.(messages) ?? -1;
+        const reads = latest < 0 ? [] : askDetachedFetchReceipts(this, messages.slice(latest + 1), state.url, { liveOnly: true });
+        const failure = reads.findLast(read => !read.success && read.status >= 400 && read.status <= 999);
+        if (failure) recovery.message = `A background lookup failed with HTTP ${failure.status}. WebBrain could not verify the answer while the page kept changing. The task is incomplete. Choose Retry to inspect the current page and continue.`;
       }
       if (recovery.stop) run.recoveryResult = recovery;
     } else if (!counted) resetFeedbackSupersession(run);

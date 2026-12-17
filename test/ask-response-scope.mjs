@@ -23,6 +23,7 @@ for (const build of ['chrome', 'firefox']) {
     assert.match(messages[0].content, /never authorizes a tool/);
     assert.match(messages[0].content, /refusal or explanation that Ask cannot perform/);
     assert.match(messages[0].content, /whether a publication, save, submission, or send succeeded are dependent/);
+    assert.match(messages[0].content, /detached external URL fetch receipts/);
     assert.match(messages[0].content, /mixes independent content with any live-page claim/);
     assert.equal(messages.some(message => 'tool_calls' in message), false);
   });
