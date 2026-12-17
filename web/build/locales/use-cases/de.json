@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Fassen Sie ein Python-Paket auf PyPI zusammen",
+    "description": "Welcher GitHub-Commit hat Requests 2.34.2 erzeugt? Sehen Sie, wie Sie ein Python-Paket von der PyPI-Seite vor der Installation bis zu seiner Quelle zurückverfolgen.",
+    "category": "Programmierung",
+    "demoTitle": "Prüfen Sie Requests auf PyPI, bevor Sie es installieren",
+    "steps": [
+      {
+        "title": "Öffnen Sie Requests auf PyPI",
+        "body": "Prüfen Sie die Version oben auf der Projektseite. Dieses Beispiel verwendet Requests 2.34.2. Öffnen Sie daneben das WebBrain-Seitenpanel."
+      },
+      {
+        "title": "Wählen Sie „Fasse diese Bibliothek zusammen“",
+        "body": "Öffnen Sie das WebBrain-Seitenpanel. Die Zusammenfassung benennt das Repository, beide Release-Dateien und den Commit, den der Herausgeber verwendet hat."
+      },
+      {
+        "title": "Gleichen Sie die Version mit der Quelle ab",
+        "body": "In diesem Beispiel verweist die Zusammenfassung auf Commit 6e83187 in psf/requests. Öffnen Sie die Release-Dateien auf PyPI und vergleichen Sie den vollständigen Commit-Hash in den Provenance-Details jeder Datei."
+      }
+    ],
+    "transcript": "Welcher Commit wurde mit Requests 2.34.2 ausgeliefert?\nWählen Sie „Fasse diese Bibliothek zusammen“ auf der PyPI-Seite.\nWebBrain fand das Repository und den Commit hinter beiden Release-Dateien.\nVergleichen Sie alle 40 Zeichen mit dem Veröffentlichungs-Commit auf PyPI. Sie stimmen überein.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Öffnen Sie Requests 2.34.2 auf PyPI",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Installiert WebBrain das Paket?",
+        "answer": "Nein. Diese Aktion liest die Projektseite und öffentliche Registry-Daten. Sie lässt Ihre Python-Umgebung und Projektdateien in Ruhe."
+      },
+      {
+        "question": "Kann ich Pakete außerhalb von PyPI zusammenfassen?",
+        "answer": "Ja. Dieselbe Aktion erscheint auf unterstützten Paketseiten auf npm, crates.io, RubyGems und Packagist, unter anderem."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Erstellen Sie Karteikarten aus einem Wikipedia-Artikel",
+    "description": "Könnten Sie Fotosynthese aus dem Gedächtnis erklären? Verwandeln Sie einen Wikipedia-Artikel in Übungsfragen und prüfen Sie Ihre Antworten dann neben der Quelle.",
+    "category": "Lernen",
+    "demoTitle": "Verwandeln Sie den Artikel zur Fotosynthese in Lernkarten",
+    "previewNote": "Interaktive Karten sind in der Vorschau. Frühere Versionen zeigen Fragen und Antworten in einer Tabelle.",
+    "productionNote": "Die Vorschau zeigt ein Beispiel-Kartenset in der Karteikarten-Oberfläche von WebBrain.",
+    "steps": [
+      {
+        "title": "Öffnen Sie den Artikel",
+        "body": "Beginnen Sie mit dem Wikipedia-Artikel zur Fotosynthese. Öffnen Sie das WebBrain-Seitenpanel, um die Lernaktionen für diese Seite zu sehen."
+      },
+      {
+        "title": "Wählen Sie „Karteikarten erstellen“",
+        "body": "Wählen Sie „Karteikarten erstellen“ und lesen Sie die erste Frage. Versuchen Sie, sie laut zu beantworten, bevor Sie „Antwort zeigen“ wählen."
+      },
+      {
+        "title": "Prüfen Sie einzelne Karten oder das ganze Set",
+        "body": "Arbeiten Sie sich mit Weiter und Zurück durch das Set. Wählen Sie Tabelle, um alle Fragen und Antworten zusammen zu sehen, dann Karten, um zur Übung zurückzukehren."
+      }
+    ],
+    "transcript": "Verwandeln Sie den Wikipedia-Artikel zur Fotosynthese in Karteikarten.\nWarum erscheinen Pflanzen grün? Denken Sie nach, dann zeigen Sie die Antwort.\nChlorophyll reflektiert grünes Licht. Gehen Sie zur nächsten Karte, um eine andere Frage zu versuchen.\nWechseln Sie zur Tabelle, um beide Seiten jeder Karte zu prüfen.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Lesen Sie Fotosynthese auf Wikipedia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Kann ich die Antworten verborgen halten?",
+        "answer": "Ja. In der Kartenansicht beginnt jede Frage mit verborgener Antwort. Wählen Sie „Antwort zeigen“, wenn Sie bereit sind, sie zu prüfen."
+      },
+      {
+        "question": "Kann ich Karteikarten aus einer Kurslektion erstellen?",
+        "answer": "Ja. Suchen Sie auf unterstützten Lektionsseiten von Khan Academy, Coursera, edX und MIT OpenCourseWare nach „Karteikarten erstellen“."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Fassen Sie eine Gerichtsentscheidung auf Justia zusammen",
+    "description": "Was entschied das Gericht, und warum? Nutzen Sie Brown v. Board of Education, um die Entscheidung von der Begründung zu trennen, während Sie die Stellungnahme lesen.",
+    "category": "Rechtsrecherche",
+    "demoTitle": "Lesen Sie Brown v. Board of Education mit WebBrain",
+    "steps": [
+      {
+        "title": "Öffnen Sie die Entscheidung von 1954",
+        "body": "Finden Sie Brown v. Board of Education auf Justia. Prüfen Sie das Zitat 347 U.S. 483, um sicherzustellen, dass Sie die richtige Entscheidung haben."
+      },
+      {
+        "title": "Wählen Sie „Fasse diesen Fall zusammen“",
+        "body": "Suchen Sie im WebBrain-Seitenpanel nach der Rechtsfrage, der Antwort des Gerichts und den Gründen dahinter. Die Zusammenfassung deckt auch ab, wie der Fall vor das Gericht kam."
+      },
+      {
+        "title": "Verfolgen Sie die Entscheidung bis zur Stellungnahme",
+        "body": "Suchen Sie in der Stellungnahme mit Command+F auf dem Mac oder Ctrl+F unter Windows nach „inherently unequal“. Lesen Sie den vollständigen Absatz auf Seite 495, bevor Sie ihn in einem Fall-Briefing zitieren."
+      }
+    ],
+    "transcript": "Warum entschied der Supreme Court in Brown gegen Board of Education so?\nNutzen Sie WebBrain, um die Parteien und die Entscheidung zu benennen.\nFinden Sie die Passage zu segregierten Schulen auf Seite 495.\nLesen Sie vor dem Zitieren des Gerichts den ganzen Absatz in der ursprünglichen Stellungnahme.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Lesen Sie Brown v. Board of Education auf Justia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Nutzen Sie die Zusammenfassung als Lesehilfe. Prüfen Sie die Stellungnahme und spätere Entscheidungen, bevor Sie sich auf eine Rechtsaussage verlassen.",
+    "faq": [
+      {
+        "question": "Kann ich sehen, welche Fälle das Gericht zitiert hat?",
+        "answer": "Wählen Sie „Schlüsselzitate extrahieren“, um die in der Stellungnahme erörterten Autoritäten und den Punkt zu erhalten, den jede stützt. Prüfen Sie die Zitate gegen den Originaltext."
+      },
+      {
+        "question": "Sagt mir die Zusammenfassung, ob der Fall noch gutes Recht ist?",
+        "answer": "Nein. WebBrain fasst das Dokument zusammen, das Sie geöffnet haben. Nutzen Sie einen Rechts-Citator, um zu prüfen, wie spätere Gerichte die Entscheidung behandelt haben."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Prüfen Sie den Netto-Umsatz in einer 10-K-Einreichung auf SEC EDGAR",
+    "description": "Wie hoch war Apples Netto-Umsatz im Geschäftsjahr 2024? Fassen Sie sein Form 10-K mit WebBrain zusammen und prüfen Sie dann Berichtszeitraum, Einheiten und Gesamtbetrag auf SEC EDGAR.",
+    "category": "Finanzrecherche",
+    "demoTitle": "Verifizieren Sie Apples Netto-Umsatz im Geschäftsjahr 2024 in seinem Form 10-K",
+    "steps": [
+      {
+        "title": "Öffnen Sie Apples Form 10-K",
+        "body": "Gehen Sie zu Apples Jahresbericht auf SEC EDGAR. Prüfen Sie auf dem Deckblatt: Geschäftsjahr mit Ende am 28. September 2024."
+      },
+      {
+        "title": "Wählen Sie „Fasse diese Einreichung zusammen“",
+        "body": "Öffnen Sie WebBrain neben dem Bericht. Unter „Schlüssel-Finanzzahlen“ listet die Zusammenfassung einen Netto-Umsatz von $391.035 Milliarden und verweist auf Item 8, Seite 29."
+      },
+      {
+        "title": "Verifizieren Sie den Gesamtbetrag auf Seite 29",
+        "body": "Finden Sie „Total net sales“ in den Consolidated Statements of Operations. Die Spalte für 2024 zeigt 391,035. Die Überschrift sagt „In millions“, also teilen Sie durch 1,000, um $391.035 Milliarden zu erhalten."
+      }
+    ],
+    "transcript": "Wie hoch war Apples Netto-Umsatz im Geschäftsjahr 2024?\nBitten Sie WebBrain, die Jahreseinreichung zusammenzufassen. Prüfen Sie das Jahr.\nSeite 29 gibt die Zahlen in Millionen Dollar an.\nSehen Sie sich den Gesamtbetrag an. Das ergibt gut 391 Milliarden Dollar.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Öffnen Sie Apples Form 10-K von 2024 auf SEC EDGAR",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain las nur einen Teil dieser langen Einreichung. Prüfen Sie jede Zahl in den ursprünglichen Abschlüssen. Diese Tour ist keine Anlageberatung.",
+    "faq": [
+      {
+        "question": "Kann ich mich auf Abschlüsse und Risiken konzentrieren?",
+        "answer": "Wählen Sie „Schlüssel-Finanzen & Risikofaktoren“, um sich auf Zahlen wie Umsatz, Netto-Einkommen, Cash und Schulden zu konzentrieren, zusammen mit den Risiken, die das Unternehmen beschreibt."
+      },
+      {
+        "question": "Kann ich diese Einreichung mit der vorherigen vergleichen?",
+        "answer": "Suchen Sie nach „Mit vorheriger Einreichung vergleichen“, wenn die SEC-Einreichungs-URL den Central Index Key (CIK) des Unternehmens enthält. WebBrain nutzt diese Kennung, um die vorherige Einreichung desselben Typs zu finden."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Fassen Sie eine PubChem-Verbindung zusammen",
+    "description": "Aus welchem Datensatz stammte diese Formel? Sehen Sie, wie WebBrain Koffeins PubChem-ID, Molekülformel und -gewicht im Seitenpanel zusammenbringt.",
+    "category": "Chemie",
+    "demoTitle": "Suchen Sie Koffein auf PubChem",
+    "steps": [
+      {
+        "title": "Öffnen Sie den Verbindungs-Datensatz",
+        "body": "Suchen Sie auf PubChem nach Koffein und öffnen Sie das Ergebnis mit Verbindungs-ID 2519. Diese Nummer identifiziert den genauen Datensatz, den Sie lesen."
+      },
+      {
+        "title": "Wählen Sie „Fasse diese Verbindung zusammen“",
+        "body": "Bitten Sie WebBrain, die Verbindung zusammenzufassen. Stimmen Sie die PubChem-ID in der Antwort mit der Nummer auf dem Datensatz ab."
+      },
+      {
+        "title": "Prüfen Sie die Werte gegen die Quelle",
+        "body": "Suchen Sie auf der Koffein-Seite nach C₈H₁₀N₄O₂ und 194.19 g/mol. Behalten Sie Einheit und Datensatz-Link zusammen mit den Werten in Ihren Notizen."
+      }
+    ],
+    "transcript": "Wie hoch ist das Molekulargewicht von Koffein? Öffnen Sie seinen Datensatz auf PubChem.\nWählen Sie „Fasse diese Verbindung zusammen“ und prüfen Sie, ob die Datensatznummern übereinstimmen.\nWebBrain listet die Formel und ein Gewicht von 194.19 Gramm pro Mol.\nVergleichen Sie beide Werte mit dem ursprünglichen Datensatz. Behalten Sie die Einheiten bei der Zahl.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Öffnen Sie Koffein auf PubChem",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Warum sehe ich die Aktion auf PubChems Startseite nicht?",
+        "answer": "WebBrain sucht nach einem einzelnen Verbindungs-Datensatz. Öffnen Sie ein Ergebnis mit /compound/ in seiner Adresse und prüfen Sie dann das Seitenpanel."
+      },
+      {
+        "question": "Kontaktiert WebBrain PubChem direkt?",
+        "answer": "Ja. Die Aktion fordert berechnete Eigenschaften vom PUG-REST-Dienst von PubChem mithilfe des Verbindungsnamens an."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Lesen Sie Patentansprüche in einfacher Sprache",
+    "description": "Wie halten zwei Spielsteine zusammen? Verfolgen Sie WebBrains Erklärung eines Patents von 1961 zurück zum nummerierten Anspruch und zur Zeichnung.",
+    "category": "Patentrecherche",
+    "demoTitle": "Lesen Sie das Patent zum Spielstein",
+    "steps": [
+      {
+        "title": "Öffnen Sie das Patent auf Google Patents",
+        "body": "Suchen Sie US3005282A, „Toy building brick“. Lassen Sie die Zeichnungen sichtbar, damit Sie die Worte in den Ansprüchen mit den Teilen vergleichen können, die sie beschreiben."
+      },
+      {
+        "title": "Wählen Sie „Fasse dieses Patent zusammen“",
+        "body": "WebBrain liest das Dokument und erklärt das Problem, das der Erfinder lösen wollte. Suchen Sie in der Zusammenfassung nach den Nummern der unabhängigen Ansprüche."
+      },
+      {
+        "title": "Finden Sie die Verbindung in Anspruch 1",
+        "body": "Vergleichen Sie die Wortwahl von Anspruch 1 mit Abbildung 2. Sehen Sie sich die vier Noppen an, die um jeden Kern gruppiert sind, und achten Sie darauf, wo sie die Seitenwände berühren."
+      }
+    ],
+    "transcript": "Wie verriegeln zwei Spielsteine? Öffnen Sie das ursprüngliche Patent.\nBitten Sie WebBrain um eine Zusammenfassung. Finden Sie die Beschreibung des ersten Anspruchs.\nDer Anspruch beschreibt eine Noppe, die zwischen einem Kern und einer Seitenwand gehalten wird.\nSehen Sie sich Abbildung zwei an. Jede Gruppe von vier Noppen greift einen Kern in der Mitte.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Öffnen Sie US3005282A auf Google Patents",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Dieser Ausschnitt konzentriert sich auf Anspruch 1. Die Zusammenfassung deckte einen Teil der Seite ab. Lesen Sie das vollständige Patent und seinen Disclaimer, bevor Sie Schlussfolgerungen zum rechtlichen Schutzumfang ziehen.",
+    "faq": [
+      {
+        "question": "Kann ich die genaue Anspruchssprache sehen?",
+        "answer": "Wählen Sie „Ansprüche & Rechtsstatus extrahieren“, um den Originaltext der unabhängigen Ansprüche und eine Zusammenfassung der abhängigen anzufordern. Prüfen Sie die Wortwahl im veröffentlichten Dokument."
+      },
+      {
+        "question": "Was, wenn ich ähnliche Erfindungen vergleichen möchte?",
+        "answer": "Wählen Sie „Stand der Technik & ähnliche Patente finden“, um Google Patents und Espacenet zu durchsuchen. Nutzen Sie die Veröffentlichungsnummern, um vielversprechende Treffer zu öffnen."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Extrahieren Sie Gehalt und Stellenanforderungen",
+    "description": "Was zahlt diese hybride Ingenieurstelle in San Francisco? Finden Sie Gehaltsspanne, Büroplan und Benefits in einem Greenhouse-Inserat.",
+    "category": "Jobsuche",
+    "demoTitle": "Prüfen Sie die Gehaltsspanne in einem Greenhouse-Inserat",
+    "steps": [
+      {
+        "title": "Öffnen Sie eine einzelne Stellenanzeige",
+        "body": "Das Beispiel ist eine Next.js-Ingenieurstelle bei Vercel. Das Inserat nennt sowohl San Francisco als auch New York City, also ist der Standort, der zum Gehalt gehört, wichtig."
+      },
+      {
+        "title": "Wählen Sie „Extrahiere Gehalt, Anforderungen & Benefits“",
+        "body": "WebBrain liest die Anzeige im aktuellen Tab. Es zieht Gehaltsspanne, erforderliche Erfahrung und Benefits heraus, mit der Wortwahl des Arbeitgebers zu Gehalt und Qualifikationen."
+      },
+      {
+        "title": "Prüfen Sie, für welche Stadt die Spanne gilt",
+        "body": "Vergleichen Sie das Gehaltszitat mit dem Vergütungsabschnitt. Vercel listet $196,000–$294,000 Grundgehalt für San Francisco und sagt, die Bezahlung andernorts könne abweichen. Fragen Sie den Recruiter nach der Spanne für New York City."
+      }
+    ],
+    "transcript": "Was zahlt dieser Software-Engineering-Job in San Francisco?\nBitten Sie WebBrain, Gehaltsspanne, Anforderungen und Benefits herauszuziehen.\nDie Stelle ist hybrid, mit drei Tagen pro Woche im Büro.\nDas Inserat bestätigt ein Grundgehalt von $196,000 bis $294,000 in San Francisco.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Öffnen Sie Vercels Inserat auf Greenhouse",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Stellenanzeigen können sich ändern oder schließen. Wenn diese abgelaufen ist, versuchen Sie eine andere offene Stelle auf Greenhouse oder Lever.",
+    "faq": [
+      {
+        "question": "Was passiert, wenn der Arbeitgeber das Gehalt weglässt?",
+        "answer": "Die Aktion bittet WebBrain, die Bezahlung als nicht angegeben zu markieren. Sie fordert keine Marktschätzung an."
+      },
+      {
+        "question": "Sendet dies eine Bewerbung ab?",
+        "answer": "Nein. Diese Aktion liest die Anzeige. Sie können die Anforderungen prüfen und entscheiden, ob Sie sich selbst bewerben."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Fassen Sie ein Immobilieninserat zusammen",
+    "description": "Der Angebotspreis ist leicht zu erkennen. Wie steht es mit wiederkehrenden Gebühren? Nutzen Sie WebBrain, um die Gebühren zu finden, die neben Preis, Wohnfläche und Ausstattung eines Hauses aufgeführt sind.",
+    "category": "Immobilien",
+    "demoTitle": "Finden Sie wiederkehrende Gebühren in einem Immobilieninserat",
+    "steps": [
+      {
+        "title": "Öffnen Sie eine Immobilie",
+        "body": "Öffnen Sie das vollständige Inserat, damit WebBrain Beschreibung und Immobiliendetails zusammen lesen kann. Dieses Rightmove-Beispiel zeigt eine Zwei-Zimmer-Wohnung in London."
+      },
+      {
+        "title": "Wählen Sie „Fasse dieses Inserat zusammen“",
+        "body": "Beginnen Sie im WebBrain-Seitenpanel mit dem Angebotspreis von £1,095,000. Scrollen Sie hinunter zu „Costs shown“, um die Servicegebühr und ihren Abrechnungszeitraum zu sehen."
+      },
+      {
+        "title": "Prüfen Sie, wie oft jede Gebühr anfällt",
+        "body": "Vergleichen Sie die Zusammenfassung mit „Key features“ im Inserat. Der Agent zitiert ungefähr £3,500 pro Jahr. Behalten Sie sowohl die Schätzung als auch den Jahreszeitraum beim Betrag."
+      }
+    ],
+    "transcript": "Über den Angebotspreis hinaus: Wie hoch ist die jährliche Servicegebühr?\nNutzen Sie WebBrain, um das Rightmove-Inserat für diese Wohnung zu prüfen.\nDie Zusammenfassung beziffert die Gebühr auf etwa 3,500 Pfund.\nPrüfen Sie die Wortwahl im Inserat. Diese Zahl ist eine Schätzung für ein Jahr.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Öffnen Sie das Rightmove-Inserat",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Inserate ändern sich. Wenn das Beispiel entfernt wurde, öffnen Sie eine andere Immobilie auf Rightmove, Zoopla oder Redfin.",
+    "faq": [
+      {
+        "question": "Kann ich frühere Angebotspreise sehen?",
+        "answer": "WebBrain sucht auf der geöffneten Seite nach Preisänderungen. Ein Inserat ohne Preisverlauf zeigt möglicherweise nur den aktuellen Angebotspreis."
+      },
+      {
+        "question": "Kontaktiert die Zusammenfassung den Makler?",
+        "answer": "Nein. Die Aktion liest das Inserat, ohne eine Nachricht zu senden oder eine Besichtigung zu buchen."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Verfolgen Sie eine Nachrichtengeschichte bis zu ihrer Quelle",
+    "description": "Wie viele Jahre sind „Jahrzehnte“? Verfolgen Sie eine Behauptung über Neptuns Ringe vom Guardian bis zur ursprünglichen Ankündigung des Webb-Teleskops und vergleichen Sie die Wortwahl.",
+    "category": "Nachrichtenrecherche",
+    "demoTitle": "Prüfen Sie eine Behauptung über Neptuns Ringe gegen die Webb-Mitteilung",
+    "steps": [
+      {
+        "title": "Beginnen Sie mit einer Behauptung",
+        "body": "Im September 2022 berichtete The Guardian, das Webb-Teleskop habe Neptuns Ringe in „Detail nicht gesehen seit Jahrzehnten“ aufgenommen. Wie lange war es her, dass Astronomen einen so klaren Blick hatten?"
+      },
+      {
+        "title": "Wählen Sie „Verfolge diese Geschichte bis zu ihrer Quelle“",
+        "body": "Öffnen Sie das WebBrain-Seitenpanel und wählen Sie „Verfolge diese Geschichte bis zu ihrer Quelle“. Folgen Sie dem Link zur Primärquelle, Webb-Mitteilung 2022-046."
+      },
+      {
+        "title": "Lesen Sie die Mitteilung neben der Geschichte",
+        "body": "Das Space Telescope Science Institute veröffentlichte Mitteilung 2022-046 für die NASA am 21. September 2022. Die Ankündigung beschreibt den klarsten Blick auf die Ringe seit mehr als 30 Jahren. Das stützt die Wortwahl des Artikels zu den Ringen."
+      }
+    ],
+    "transcript": "Wann sahen wir Neptuns Ringe zuletzt so klar?\nBitten Sie WebBrain, die Geschichte bis zu ihrer Quelle zu verfolgen.\nÖffnen Sie die ursprüngliche NASA-Ankündigung und vergleichen Sie die Daten.\nMehr als 30 Jahre. Das stützt die Behauptung der Zeitung über Jahrzehnte.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Öffnen Sie die Geschichte im Guardian",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Die Aufnahme überspringt Wartezeit und Berechtigungsabfragen. Prüfen Sie Anfragen zum Zugriff auf eine andere Website.",
+    "faq": [
+      {
+        "question": "Wie weiß ich, dass ich die richtige Mitteilung habe?",
+        "answer": "Stimmen Sie Mitteilungsnummer, Veröffentlichungsdatum und Thema ab. In diesem Beispiel beschreibt die Ankündigung vom 21. September Webbs Bild von Neptuns Ringen. Prüfen Sie den Satz zu den Ringen, um zu sehen, wie lange es her war."
+      },
+      {
+        "question": "Verifiziert das den gesamten Artikel?",
+        "answer": "Nein. Dieser Vergleich stützt die Behauptung zur Klarheit der Ringe. Andere Details, einschließlich Wissenschaftlern zugeschriebener Zitate, brauchen ihre eigenen Quellen."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Prüfen Sie Hotel-Stornoregeln",
+    "description": "Ein Londoner Hotel listet einen vollständig erstattungsfähigen Tarif. Erhalten Sie, wenn Sie rechtzeitig stornieren, auch das Geld für Frühstück und WLAN zurück?",
+    "category": "Reisen",
+    "demoTitle": "Prüfen Sie, welche Hotel-Extras erstattungsfähig sind",
+    "productionNote": "Diese geschnittene Tour nutzt eine geführte WebBrain-Sitzung auf der öffentlichen Website von Travelodge. Ein lokales Modell wählte den Link zu den Bedingungen und antwortete aus den abgerufenen Klauseln.",
+    "steps": [
+      {
+        "title": "Beginnen Sie mit einem Zimmer und Tarif",
+        "body": "Im Travelodge London Covent Garden hatte das Standard Room für den 15.–16. April 2027 einen Flexible Rate, der als „fully refundable“ markiert war. Die Zimmersseite ließ aus, welche Extras qualifizieren."
+      },
+      {
+        "title": "Fragen Sie zu den Extras",
+        "body": "Fragen Sie WebBrain: „Erstattet der Flexible Rate Frühstück und bezahltes WLAN? Finden Sie die Erstattungsklauseln in den Booking-AGB.“ Prüfen Sie die Anfrage, die Bedingungen des Hotels zu lesen."
+      },
+      {
+        "title": "Prüfen Sie die beiden Klauseln",
+        "body": "Abschnitt C deckt das Zimmer und vorausbezahlte Speisen und Getränke ab, wenn Sie vor Mittag am Anreisetag stornieren, bevor Sie einchecken. Abschnitt F schließt bezahltes WLAN aus."
+      }
+    ],
+    "transcript": "Travelodge sagt „fully refundable“. Gilt das auch für Frühstück und WLAN?\nBitten Sie WebBrain, die Erstattungsklauseln in den Buchungsbedingungen zu finden.\nStornieren Sie vor Mittag am Anreisetag, und Sie erhalten Zimmer und vorausbezahltes Frühstück zurück.\nBezahltes WLAN ist ausgeschlossen. Diese Ausnahme steht im Abschnitt zu Extras.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Lesen Sie die Travelodge-Buchungsbedingungen",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Dieses Beispiel nutzt die Bedingungen, wie sie am 16. Dezember 2026 gezeigt wurden. Die Aufnahme überspringt Ladezeit und Berechtigungsabfragen. Prüfen Sie die Bedingungen für Ihren eigenen Tarif und Ihr Buchungsdatum.",
+    "faq": [
+      {
+        "question": "Gilt dies auch für den Semi-Flex-Tarif?",
+        "answer": "Nein. Die im Video gezeigten Travelodge-Bedingungen schließen Erstattungen für Semi-Flex-Buchungen aus. Prüfen Sie den Namen Ihres Tarifs, bevor Sie sich auf eine Stornofrist verlassen."
+      },
+      {
+        "question": "Reserviert oder storniert diese Aktion ein Zimmer?",
+        "answer": "Nein. WebBrain liest die offene Seite und erklärt die Bedingungen. Es lässt Reservierungen und Zahlungen unberührt."
+      }
+    ]
+  }
+]

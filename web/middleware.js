@@ -1,6 +1,15 @@
 // Only localize external landings. A typed URL, bookmark, or English picker
 // link must continue to serve the exact English page the visitor requested.
-export const config = { matcher: ['/', '/desktop', '/companion', '/docs', '/docs/:page'] };
+const LANDING_SLUGS = new Set(['ai-browser-agent', 'automate-chrome-with-ai',
+  'apocalypse-mode', 'local-ai-browser', 'ollama-browser-agent', 'ai-web-research',
+  'web-data-extraction', 'ai-page-summarizer', 'open-source-browser-automation',
+  'video-downloader', 'full-page-screenshot', 'screen-recorder', 'ai-form-filler',
+  'ai-web-scraping-extension', 'browser-agent-existing-tabs', 'no-code-browser-automation',
+  'ai-for-developers', 'ai-for-lawyers', 'ai-for-students', 'ai-research-assistant',
+  'ai-for-investors', 'ai-for-doctors', 'ai-patent-search', 'ai-job-search',
+  'ai-real-estate', 'ai-news-digest', 'ai-travel-planning', 'ai-customer-support']);
+export const config = { matcher: ['/', '/desktop', '/companion', '/docs', '/docs/:page',
+  '/use-cases/:slug', ...[...LANDING_SLUGS].map((slug) => `/${slug}`)] };
 
 const languages = {
   TR: 'tr', IN: 'hi', FR: 'fr', DE: 'de', AT: 'de', NL: 'nl', CN: 'zh',
@@ -17,11 +26,14 @@ for (const country of 'AE BH DZ EG IQ JO KW LB LY MA OM PS QA SA SD SY TN YE'.sp
 // The FAQ has more translations than the rest of the documentation.
 const docsLocales = new Set(['ar', 'de', 'es', 'fr', 'hi', 'id', 'nl', 'tl', 'tr', 'zh']);
 const guides = new Set(['apocalypse-mode', 'easy-cli-proxy', 'formats', 'lm-studio',
-  'mcp', 'ollama', 'providers', 'safety', 'settings']);
+  'mcp', 'ollama', 'providers', 'safety', 'settings', 'shortcuts']);
 
 function localizedPath(path, locale) {
   if (path === '') return '/' + locale + '/';
   if (path === '/desktop' || path === '/companion') return path + '/' + locale + '/';
+  const useCase = path.match(/^\/use-cases\/([\w-]+)$/);
+  if (useCase) return `/use-cases/${useCase[1]}/${locale}/`;
+  if (LANDING_SLUGS.has(path.slice(1))) return `${path}/${locale}/`;
   if (path === '/docs/faq') return '/docs/' + locale + '/faq/';
   if (!docsLocales.has(locale)) return;
   if (path === '/docs') return '/docs/' + locale + '/';

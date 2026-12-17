@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { applyTemplate, serializeScriptJson } from './build.mjs';
-import { renderLandingPages } from './landing.mjs';
+import { makeLocalizeHref, renderLandingPages } from './landing.mjs';
 import { renderUseCases } from './use-cases.mjs';
 
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -27,6 +27,21 @@ const entry = {
 test('missing or empty use cases produce no output', () => {
   assert.deepEqual(pages(undefined), []);
   assert.deepEqual(pages([]), []);
+});
+
+test('localized links preserve a URL fragment exactly once', () => {
+  const landingSlugs = new Set(['ai-browser-agent']);
+  const jaHref = makeLocalizeHref('ja', landingSlugs);
+  const esHref = makeLocalizeHref('es', landingSlugs);
+
+  // Japanese has no translated docs guide, so keep the English URL as-is.
+  assert.equal(jaHref('/docs/settings/#bridge'), '/docs/settings/#bridge');
+  assert.equal(jaHref('/docs/captcha/#providers'), '/docs/captcha/#providers');
+  // A rewritten localized URL still receives its fragment.
+  assert.equal(esHref('/docs/settings/#bridge'), '/docs/es/settings/#bridge');
+  assert.equal(jaHref('/ai-browser-agent/#ask'), '/ai-browser-agent/ja/#ask');
+  assert.equal(jaHref('/use-cases/trace-news-sources/#video'), '/use-cases/trace-news-sources/ja/#video');
+  assert.equal(jaHref('/docs/faq/#topics'), '/docs/ja/faq/#topics');
 });
 
 test('every locale pairs featured covers with playable demos and keeps the full catalog in the footer', () => {
@@ -62,8 +77,11 @@ test('each homepage shows four localized tools before the six expandable feature
     const [visible, more] = features.split('<details class="features-more">');
     const tools = visible.match(/<ul class="feature-tools">([\s\S]*?)<\/ul>/)?.[1] || '';
     const links = [...tools.matchAll(/<a [^>]*href="([^"]+)"[^>]*>(?:\s*<svg\b[^>]*>[\s\S]*?<\/svg>\s*)?([\s\S]*?)<\/a>/g)];
+    // Localized homepages link to the localized tool page (/tool/<locale>/);
+    // the English homepage keeps the bare /tool/ path.
+    const toolPath = (path) => isDefault ? path : `${path.replace(/\/$/, '')}/${code}/`;
     assert.deepEqual(links.map(([, path, label]) => [path, label.trim()]),
-      featureTools.map(([path, key]) => [path, dict[key]]), code);
+      featureTools.map(([path, key]) => [toolPath(path), dict[key]]), code);
     assert.match(more, /<summary>[\s\S]*?<\/summary>/, code);
     assert.equal(more.split('</details>')[0].match(/<h3>/g)?.length, 6, code);
   }
@@ -111,6 +129,21 @@ test('use case page and sitemap share the same media, metadata and route', () =>
   assert.equal(result.video.thumbnailUrl, origin + '/assets/use-cases/test-demo.jpg');
   assert.equal(result.video.transcript, undefined);
   assert.ok(html.includes(`property="og:image" content="${result.video.thumbnailUrl}"`));
+});
+
+test('localized use-case pages keep the reused English recording language', () => {
+  const narrations = new Map([['test-demo', {
+    transcript: entry.transcript,
+    disclosure: 'This edited walkthrough uses an AI-generated voice.',
+  }]]);
+  const [result] = renderUseCases(template, [entry], css, {
+    origin, serializeScriptJson, narrations, localeCode: 'ja', localeBcp47: 'ja-JP',
+  });
+  const model = JSON.parse(result.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+
+  assert.equal(result.video.inLanguage, 'en');
+  assert.equal(model.inLanguage, 'ja-JP');
+  assert.equal(model.mainEntity.inLanguage, 'en');
 });
 
 test('a custom preview identifies the feature without linking to a different build', () => {

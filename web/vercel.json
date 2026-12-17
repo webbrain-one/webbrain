@@ -99,6 +99,10 @@
     { "source": "/docs/zh/:page/", "destination": "/docs/zh/:page/index.html" },
     { "source": "/docs/:page", "destination": "/docs/:page/index.html" },
     { "source": "/docs/:page/", "destination": "/docs/:page/index.html" },
+    { "source": "/use-cases/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)", "destination": "/use-cases/:slug/:locale/index.html" },
+    { "source": "/use-cases/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)/", "destination": "/use-cases/:slug/:locale/index.html" },
+    { "source": "/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)", "destination": "/:slug/:locale/index.html" },
+    { "source": "/:slug/:locale(es|fr|tr|zh|ru|uk|ar|ja|ko|id|th|ms|tl|he|hi|pt|vi|bn|fa|nl|de)/", "destination": "/:slug/:locale/index.html" },
     { "source": "/:path*\\.(png|jpg|jpeg|gif|webp|svg|ico|css|js|map|txt|xml|json|woff|woff2|ttf|otf|mp4|webm|vtt)", "destination": "/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],

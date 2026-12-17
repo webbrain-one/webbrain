@@ -7,15 +7,15 @@
       <a class="btn btn-primary" data-install href="{{kit_store}}" target="_blank" rel="noopener noreferrer">{{t:hero.cta.install}}</a>
       <a class="outpost-play" href="/assets/apocalypse-mode.mp4">
         <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" stroke="currentColor"/><path d="M13 10.5 22 16l-9 5.5z" fill="currentColor"/></svg>
-        Watch the film
+        {{chrome:watch_film}}
       </a>
     </div>
   </div>
 </section>
-<dialog id="outpost-film" aria-label="Apocalypse Mode film">
-  <form method="dialog"><button aria-label="Close video" autofocus>×</button></form>
-  <video controls playsinline preload="none" aria-label="WebBrain in Apocalypse Mode"></video>
-  <p>In the current version, go to <a href="/docs/apocalypse-mode/">Settings → Offline → Open Apocalypse Mode</a>.</p>
+<dialog id="outpost-film" aria-label="{{chrome:film_aria}}">
+  <form method="dialog"><button aria-label="{{chrome:close_video_aria}}" autofocus>×</button></form>
+  <video controls playsinline preload="none" aria-label="{{chrome:film_video_aria}}"></video>
+  <p>{{chrome:film_note_before}} <a href="{{kit_docs_url}}">{{chrome:film_note_link}}</a>.</p>
 </dialog>
 <script>
   (() => {
@@ -39,40 +39,40 @@
 </script>
 <section class="offline-kit" aria-labelledby="kit-title">
   <header>
-    <h2 id="kit-title">Your offline kit</h2>
-    <fieldset aria-label="Explore the offline kit">
-      <label><input type="radio" name="kit" value="prepare">Before you go</label>
-      <label><input type="radio" name="kit" value="offline" checked>Offline</label>
+    <h2 id="kit-title">{{chrome:kit_heading}}</h2>
+    <fieldset aria-label="{{chrome:kit_aria}}">
+      <label><input type="radio" name="kit" value="prepare">{{chrome:kit_tab_prepare}}</label>
+      <label><input type="radio" name="kit" value="offline" checked>{{chrome:kit_tab_offline}}</label>
     </fieldset>
   </header>
   <div class="kit-parts" aria-live="polite">
     <div>
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H12l-7 4v-5a5 5 0 0 1-2-4V10a5 5 0 0 1 5-5Z"/><path d="M9 14v2m4-6v10m5-8v6m5-5v4"/></svg>
-      <h3>Local chat</h3>
-      <p class="prepared">Choose a text model in Apocalypse Mode and let it finish downloading. Try a question before leaving.</p>
-      <p class="disconnected">Ask your local model to explain a passage or outline a draft. Hosted models still need a connection.</p>
+      <h3>{{chrome:kit_chat_title}}</h3>
+      <p class="prepared">{{chrome:kit_chat_prepared}}</p>
+      <p class="disconnected">{{chrome:kit_chat_disconnected}}</p>
     </div>
     <div>
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11V6a2 2 0 0 1 2-2h5m10 0h5a2 2 0 0 1 2 2v5M4 21v5a2 2 0 0 0 2 2h5m10 0h5a2 2 0 0 0 2-2v-5M4 16Q16 1 28 16 16 31 4 16Z"/><circle cx="16" cy="16" r="3.6"/></svg>
-      <h3>Local vision</h3>
-      <p class="prepared">Choose a model that can read images or set up a separate local vision model on a supported device.</p>
-      <p class="disconnected">Read a diagram or ask about a screenshot with an image-capable model running on your device.</p>
+      <h3>{{chrome:kit_vision_title}}</h3>
+      <p class="prepared">{{chrome:kit_vision_prepared}}</p>
+      <p class="disconnected">{{chrome:kit_vision_disconnected}}</p>
     </div>
     <div>
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8c-4-3-9-3-13-2v19c4-1 9-1 13 2 4-3 9-3 13-2V6c-4-1-9-1-13 2v19M8 12l4 1m-4 4 4 1m8-5 4-1m-4 6 4-1"/></svg>
-      <h3>Wikipedia</h3>
-      <p class="prepared">Pick a language, check the file size and confirm the download. You can also import your own ZIM archive.</p>
-      <p class="disconnected">Search your downloaded edition and read full articles. The archive works even when no AI model is running.</p>
+      <h3>{{chrome:kit_wiki_title}}</h3>
+      <p class="prepared">{{chrome:kit_wiki_prepared}}</p>
+      <p class="disconnected">{{chrome:kit_wiki_disconnected}}</p>
     </div>
     <div>
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="26" height="19" rx="3"/><path d="M11 9V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M12 18.5h8M16 14.5v8M7 9v19M25 9v19"/></svg>
-      <h3>Emergency Box</h3>
-      <p class="prepared">Once the core setup is ready, open the Emergency Box and choose the extra references you want to keep.</p>
-      <p class="disconnected">Open the textbooks, reference PDFs and additional Wikipedia editions you saved in advance.</p>
+      <h3>{{chrome:kit_emergency_title}}</h3>
+      <p class="prepared">{{chrome:kit_emergency_prepared}}</p>
+      <p class="disconnected">{{chrome:kit_emergency_disconnected}}</p>
     </div>
   </div>
   <div class="kit-setup">
-    <p>Open <strong>Settings → Offline → Open Apocalypse Mode</strong> in WebBrain while you’re connected.</p>
-    <a href="/docs/apocalypse-mode/">Setup guide <span aria-hidden="true">→</span></a>
+    <p>{{chrome:kit_setup_before}} <strong>{{chrome:kit_setup_strong}}</strong> {{chrome:kit_setup_after}}</p>
+    <a href="{{kit_docs_url}}">{{chrome:kit_setup_guide}} <span aria-hidden="true">→</span></a>
   </div>
 </section>

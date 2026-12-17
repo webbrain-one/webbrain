@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "PyPI에서 Python 패키지 요약하기",
+    "description": "Requests 2.34.2를 만든 GitHub 커밋은 무엇일까요? 설치 전에 PyPI 페이지에서 Python 패키지를 소스까지 추적하는 방법을 보세요.",
+    "category": "프로그래밍",
+    "demoTitle": "설치 전에 PyPI의 Requests를 검토하기",
+    "steps": [
+      {
+        "title": "PyPI에서 Requests 열기",
+        "body": "프로젝트 페이지 상단의 버전을 확인하세요. 이 예시는 Requests 2.34.2를 사용합니다. 옆에 WebBrain 사이드패널을 여세요."
+      },
+      {
+        "title": "\u201cSummarize this library\u201d 선택",
+        "body": "WebBrain 사이드패널을 여세요. 요약은 저장소와 두 릴리스 파일, 게시자가 사용한 커밋을 짚어 줍니다."
+      },
+      {
+        "title": "릴리스를 소스와 대조하기",
+        "body": "이 예시에서 요약은 psf/requests의 커밋 6e83187을 가리킵니다. PyPI에서 릴리스 파일을 열고 각 파일의 출처(provenance) 상세에서 전체 커밋 해시를 비교하세요."
+      }
+    ],
+    "transcript": "Requests 2.34.2에는 어떤 커밋이 담겼을까요?\nPyPI 페이지에서 \u201cSummarize this library\u201d를 선택하세요.\nWebBrain이 저장소와 두 릴리스 파일 뒤의 커밋을 찾았습니다.\n40자 전체를 PyPI의 게시 커밋과 비교하세요. 일치합니다.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "PyPI에서 Requests 2.34.2 열기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "WebBrain이 패키지를 설치하나요?",
+        "answer": "아니요. 이 동작은 프로젝트 페이지와 공개 레지스트리 데이터를 읽습니다. 사용자의 Python 환경과 프로젝트 파일에는 손대지 않습니다."
+      },
+      {
+        "question": "PyPI 밖의 패키지도 요약할 수 있나요?",
+        "answer": "네. 같은 동작은 npm, crates.io, RubyGems, Packagist 등 지원되는 패키지 페이지에도 나타납니다."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Wikipedia 기사로 플래시카드 만들기",
+    "description": "광합성을 기억으로 설명할 수 있나요? Wikipedia 기사를 연습 문제로 바꾸고, 답을 출처와 나란히 확인해 보세요.",
+    "category": "공부",
+    "demoTitle": "광합성 기사를 학습 카드로 바꾸기",
+    "previewNote": "인터랙티브 카드는 미리보기 단계입니다. 이전 버전에서는 질문과 답을 표로 보여 줍니다.",
+    "productionNote": "미리보기는 WebBrain의 플래시카드 인터페이스에 샘플 덱을 보여 줍니다.",
+    "steps": [
+      {
+        "title": "기사 열기",
+        "body": "광합성에 관한 Wikipedia 기사로 시작하세요. WebBrain 사이드패널을 열어 그 페이지의 학습 동작들을 확인하세요."
+      },
+      {
+        "title": "\u201cMake flashcards\u201d 선택",
+        "body": "\u201cMake flashcards\u201d를 선택해 첫 질문을 읽어 보세요. \u201cShow answer\u201d를 고르기 전에 답을 소리 내어 시도해 보세요."
+      },
+      {
+        "title": "카드 개별 또는 전체 검토하기",
+        "body": "Next와 Previous로 덱을 넘기세요. Table을 골라 모든 질문과 답을 한꺼번에 보고, Cards로 돌아가 연습을 이어가세요."
+      }
+    ],
+    "transcript": "Wikipedia의 광합성 기사를 플래시카드로 바꿔 보세요.\n식물은 왜 초록색으로 보일까요? 생각해 본 뒤 답을 공개하세요.\n엽록소가 초록빛을 반사합니다. 다음 카드로 넘어가 새 질문을 시도하세요.\n표로 전환해 모든 카드의 앞뒤를 점검하세요.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Wikipedia에서 광합성 기사 읽기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "답을 보이지 않게 둘 수 있나요?",
+        "answer": "네. Cards 보기에서는 각 질문이 답을 가린 채 시작합니다. 확인할 준비가 되면 \u201cShow answer\u201d를 선택하세요."
+      },
+      {
+        "question": "강의 과정용 카드도 만들 수 있나요?",
+        "answer": "네. Khan Academy, Coursera, edX, MIT OpenCourseWare의 지원되는 강의 페이지에서 \u201cMake flashcards\u201d를 찾아보세요."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Justia에서 판결문 요약하기",
+    "description": "법원은 무엇을, 왜 결정했을까요? Brown v. Board of Education로 판결문을 읽으며 판결 취지와 이유를 구분해 보세요.",
+    "category": "법률 리서치",
+    "demoTitle": "WebBrain으로 Brown v. Board of Education 읽기",
+    "steps": [
+      {
+        "title": "1954년 판결문 열기",
+        "body": "Justia에서 Brown v. Board of Education를 찾으세요. 올바른 판결인지 확인하도록 인용 표기 347 U.S. 483을 점검하세요."
+      },
+      {
+        "title": "\u201cSummarize this case\u201d 선택",
+        "body": "WebBrain 사이드패널에서 법적 쟁점, 법원의 답, 그 판단이 내려진 이유를 찾아보세요. 요약에는 사건이 법원에 이르게 된 경로도 담깁니다."
+      },
+      {
+        "title": "판결 취지를 판결문에서 추적하기",
+        "body": "\u201cinherently unequal\u201d로 판결문을 검색하세요 — Mac에서는 Command+F, Windows에서는 Ctrl+F. 케이스 브리프에 인용하기 전에 495페이지의 문단 전체를 읽어 보세요."
+      }
+    ],
+    "transcript": "Brown 대 Board of Education에서 법원은 왜 그렇게 판결했을까요?\nWebBrain으로 당사자와 판결을 확인하세요.\n495페이지의 분리 학교 구절을 찾으세요.\n법원의 말을 인용하기 전에, 원문 판결문의 문단 전체를 읽어 보세요.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Justia에서 Brown v. Board of Education 읽기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "요약은 읽기 보조로만 쓰세요. 법적 결론에 의존하기 전에 판결문과 이후 판결들을 확인해야 합니다.",
+    "faq": [
+      {
+        "question": "법원이 인용한 사건들을 볼 수 있나요?",
+        "answer": "\u201cExtract key citations\u201d를 선택해 판결문에서 다룬 근거들과 각 근거가 뒷받침하는 지점을 보세요. 인용은 원문과 대조해 확인하세요."
+      },
+      {
+        "question": "요약에서 이 판례가 여전히 유효한 법인지 알 수 있나요?",
+        "answer": "아니요. WebBrain은 사용자가 연 문서를 요약합니다. 이후 법원이 이 판결을 어떻게 다뤘는지는 법률 시테이터로 확인하세요."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "SEC EDGAR에서 10-K 공시로 순매출 확인하기",
+    "description": "Apple의 2024 회계연도 순매출은 얼마였을까요? WebBrain으로 Form 10-K를 요약하고, SEC EDGAR에서 보고 기간, 단위, 합계를 확인해 보세요.",
+    "category": "재무 리서치",
+    "demoTitle": "Apple의 2024 회계연도 순매출을 Form 10-K에서 검증하기",
+    "steps": [
+      {
+        "title": "Apple의 Form 10-K 열기",
+        "body": "SEC EDGAR의 Apple 연차 보고서로 가세요. 표지에서 회계연도 종료일이 2024년 9월 28일인지 확인하세요."
+      },
+      {
+        "title": "\u201cSummarize this filing\u201d 선택",
+        "body": "보고서 옆에 WebBrain을 여세요. \u201cKey financial figures\u201d에서 요약은 순매출 3,910.35억 달러($391.035 billion)를 적고 Item 8, 29페이지를 가리킵니다."
+      },
+      {
+        "title": "29페이지에서 합계 검증하기",
+        "body": "Consolidated Statements of Operations에서 \u201cTotal net sales\u201d를 찾으세요. 2024년 열에는 391,035로 표기됩니다. 머리글에 \u201cIn millions\u201d라고 적혀 있으니 1,000으로 나눠 3,910.35억 달러를 얻으세요."
+      }
+    ],
+    "transcript": "Apple의 2024 회계연도 순매출은 얼마였을까요?\nWebBrain에 연차 공시 요약을 요청하고, 연도를 확인하세요.\n29페이지의 수치는 백만 달러 단위입니다.\n합계를 보세요. 3,910억 달러를 조금 넘습니다.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "SEC EDGAR에서 Apple의 2024 Form 10-K 열기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain은 이 긴 공시의 일부만 읽었습니다. 각 수치는 원문 재무제표에서 확인하세요. 이 안내 영상은 투자 자문을 제공하지 않습니다.",
+    "faq": [
+      {
+        "question": "재무제표와 리스크에 집중할 수 있나요?",
+        "answer": "\u201cKey financials & risk factors\u201d를 선택해 매출, 순이익, 현금, 부채 같은 수치와 회사가 서술한 리스크에 집중하세요."
+      },
+      {
+        "question": "이 공시를 이전 공시와 비교할 수 있나요?",
+        "answer": "SEC 공시 URL에 회사의 Central Index Key(CIK)가 포함되면 \u201cCompare with prior filing\u201d을 찾아보세요. WebBrain은 그 식별자로 같은 유형의 이전 공시를 조회합니다."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "PubChem 화합물 요약하기",
+    "description": "그 분자식은 어떤 기록에서 나온 걸까요? WebBrain이 카페인의 PubChem ID, 분자식, 분자량을 사이드패널에 모아 주는 방법을 보세요.",
+    "category": "화학",
+    "demoTitle": "PubChem에서 카페인 조회하기",
+    "steps": [
+      {
+        "title": "화합물 기록 열기",
+        "body": "PubChem에서 카페인(caffeine)을 검색해 화합물 ID 2519 결과를 여세요. 그 번호가 지금 읽는 정확한 기록을 식별합니다."
+      },
+      {
+        "title": "\u201cSummarize this compound\u201d 선택",
+        "body": "WebBrain에 화합물 요약을 요청하세요. 답에 있는 PubChem ID를 기록의 번호와 대조하세요."
+      },
+      {
+        "title": "수치를 출처와 확인하기",
+        "body": "카페인 페이지에서 C₈H₁₀N₄O₂와 194.19 g/mol을 찾으세요. 메모에서는 단위와 기록 링크를 값과 함께 보관하세요."
+      }
+    ],
+    "transcript": "카페인 분자량은 얼마일까요? PubChem에서 기록을 여세요.\n\u201cSummarize this compound\u201d를 선택하고 기록 번호가 맞는지 확인하세요.\nWebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.\n두 값 모두 원문 기록과 비교하세요. 숫자에는 단위를 붙여 두세요.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "PubChem에서 카페인 열기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "PubChem 홈에서는 왜 동작이 보이지 않나요?",
+        "answer": "WebBrain은 개별 화합물 기록을 찾습니다. 주소에 /compound/가 포함된 결과를 연 뒤 사이드패널을 확인하세요."
+      },
+      {
+        "question": "WebBrain이 PubChem에 직접 요청하나요?",
+        "answer": "네. 이 동작은 화합물 이름으로 PubChem의 PUG REST 서비스에 계산 속성을 요청합니다."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "특허 청구항을 평이한 말로 읽기",
+    "description": "장난감 블록 둘은 어떻게 붙을까요? WebBrain의 1961년 특허 설명을 번호가 매겨진 청구항과 도면까지 따라가 보세요.",
+    "category": "특허 리서치",
+    "demoTitle": "장난감 블록 특허 읽기",
+    "steps": [
+      {
+        "title": "Google Patents에서 특허 열기",
+        "body": "US3005282A, \u201cToy building brick\u201d를 검색해 보세요. 청구항의 문구와 그것이 설명하는 부품을 비교할 수 있도록 도면을 눈에 띄게 유지하세요."
+      },
+      {
+        "title": "\u201cSummarize this patent\u201d 선택",
+        "body": "WebBrain이 문서를 읽고 발명자가 풀려던 문제를 설명합니다. 요약에서 독립 청구항 번호를 찾아보세요."
+      },
+      {
+        "title": "청구항 1에서 연결 고리 찾기",
+        "body": "청구항 1의 문구를 도면 2와 비교하세요. 각 튜브 주위에 묶인 네 개의 돌기를 보고, 어디에서 측면벽과 맞닿는지 주목하세요."
+      }
+    ],
+    "transcript": "장난감 블록 둘은 어떻게 잠길까요? 원본 특허를 여세요.\nWebBrain에 요약을 요청하고, 첫 청구항의 설명을 찾아보세요.\n청구항은 튜브와 측면벽 사이에 잡힌 돌기를 설명합니다.\n도면 2를 보세요. 네 개씩 묶인 돌기들이 가운데의 튜브를 움켜쥐고 있습니다.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Google Patents에서 US3005282A 열기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "이 발췌는 청구항 1에 집중합니다. 요약은 페이지의 일부만 다뤘습니다. 법적 범위에 대한 결론을 내리기 전에 특허 전문과 그 disclaimer를 읽어 보세요.",
+    "faq": [
+      {
+        "question": "청구항의 정확한 문구를 볼 수 있나요?",
+        "answer": "\u201cExtract claims & legal status\u201d를 선택해 독립 청구항의 원문과 종속 청구항의 요약을 요청하세요. 문구는 공개된 문서에서 확인하세요."
+      },
+      {
+        "question": "유사한 발명을 비교하고 싶다면요?",
+        "answer": "\u201cFind prior art & similar patents\u201d를 선택해 Google Patents와 Espacenet을 검색하세요. 공개 번호로 유망한 일치 항목을 여세요."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "연봉과 채용 요구 사항 추출하기",
+    "description": "샌프란시스코의 이 하이브리드 엔지니어링 포지션 급여는 얼마일까요? Greenhouse 리스팅에서 연봉 범위, 출근 일정, 복리후생을 찾아보세요.",
+    "category": "구직",
+    "demoTitle": "Greenhouse 리스팅의 급여 범위 확인하기",
+    "steps": [
+      {
+        "title": "채용 공고 하나 열기",
+        "body": "예시는 Vercel의 Next.js 엔지니어링 포지션입니다. 리스팅이 샌프란시스코와 뉴욕시를 모두 적고 있기에, 급여에 결속된 위치가 중요합니다."
+      },
+      {
+        "title": "\u201cExtract salary, requirements & benefits\u201d 선택",
+        "body": "WebBrain이 현재 탭의 공고를 읽습니다. 급여와 자격에 대한 고용주의 표현을 그대로 담아, 급여 범위, 필요 경력, 복리후생을 꺼냅니다."
+      },
+      {
+        "title": "범위가 어떤 도시를 커버하는지 확인하기",
+        "body": "급여 인용을 compensation 섹션과 비교하세요. Vercel은 샌프란시스코의 기본 급여로 $196,000–$294,000를 적고, 다른 지역은 급여가 달라질 수 있다고 안내합니다. 뉴욕시 범위는 리크루터에게 물어보세요."
+      }
+    ],
+    "transcript": "샌프란시스코의 이 소프트웨어 엔지니어링 직무 급여는 얼마일까요?\nWebBrain에 급여 범위, 요구 사항, 복리후생을 꺼내 달라고 하세요.\n이 포지션은 주 3일 출근하는 하이브리드입니다.\n리스팅은 샌프란시스코의 기본 연봉 $196,000~$294,000를 확인해 줍니다.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Greenhouse에서 Vercel의 리스팅 열기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "채용 리스팅은 바뀌거나 마감될 수 있습니다. 이 공고가 만료됐다면 Greenhouse나 Lever의 다른 진행 중인 포지션을 시도해 보세요.",
+    "faq": [
+      {
+        "question": "고용주가 연봉을 생략하면 어떻게 되나요?",
+        "answer": "이 동작은 WebBrain에게 급여를 미표기로 표시하도록 요청합니다. 시장 추정치를 구하지는 않습니다."
+      },
+      {
+        "question": "이것으로 지원서가 발송되나요?",
+        "answer": "아니요. 이 동작은 공고를 읽습니다. 요구 사항을 검토하고 직접 지원할지 정하면 됩니다."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "부동산 매물 요약하기",
+    "description": "호가 찾기는 쉽습니다. 반복 요금은요? WebBrain으로 집의 가격, 면적, 특징과 나란히 적힌 요금을 찾아보세요.",
+    "category": "부동산",
+    "demoTitle": "부동산 매물의 반복 요금 찾기",
+    "steps": [
+      {
+        "title": "매물 하나 열기",
+        "body": "WebBrain이 설명과 property 상세를 함께 읽을 수 있도록 리스팅 전체를 여세요. 이 Rightmove 예시는 런던의 두 침실 flat입니다."
+      },
+      {
+        "title": "\u201cSummarize this listing\u201d 선택",
+        "body": "WebBrain 사이드패널에서 £1,095,000 호가부터 시작하세요. \u201cCosts shown\u201d까지 내려가 관리비와 그 청구 기간을 보세요."
+      },
+      {
+        "title": "각 요금이 얼마나 자주 적용되는지 확인하기",
+        "body": "요약을 리스팅의 \u201cKey features\u201d와 비교하세요. 에이전트는 연 약 £3,500를 인용합니다. 추정치라는 점과 연 단위 기간을 금액과 함께 보관하세요."
+      }
+    ],
+    "transcript": "호가 너머, 연 관리비는 얼마일까요?\nWebBrain으로 이 flat의 Rightmove 리스팅을 확인하세요.\n요약은 관리비를 약 3,500파운도로 잡습니다.\n리스팅의 문구를 보세요. 그 수치는 한 해에 대한 추정치입니다.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Rightmove 리스팅 열기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "리스팅은 바뀝니다. 예시가 삭제됐다면 Rightmove, Zoopla, Redfin에서 다른 매물을 여세요.",
+    "faq": [
+      {
+        "question": "이전 호가들을 볼 수 있나요?",
+        "answer": "WebBrain은 지금 연 페이지에서 가격 변경을 찾습니다. 가격 이력이 없는 리스팅은 현재 호가만 보여 줄 수 있습니다."
+      },
+      {
+        "question": "요약이 에이전트에게 연락하나요?",
+        "answer": "아니요. 이 동작은 메시지를 보내거나 투어를 예약하지 않고 리스팅을 읽습니다."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "뉴스 기사를 출처까지 추적하기",
+    "description": "\u201c수십 년(decades)\u201d은 몇 년을 뜻할까요? 해왕성 고리에 대한 주장을 The Guardian에서 제임스 웹 망원경 원 발표문까지 따라가 문구를 비교해 보세요.",
+    "category": "뉴스 리서치",
+    "demoTitle": "해왕성 고리 주장을 Webb 발표문과 대조하기",
+    "steps": [
+      {
+        "title": "주장 하나로 시작하기",
+        "body": "2022년 9월, The Guardian은 Webb 망원경이 \u201c수십 년간 보지 못한 세부\u201d로 해왕성의 고리를 포착했다고 보도했습니다. 천문학자들이 이토록 선명한 시야를 가진 지가 얼마나 됐을까요?"
+      },
+      {
+        "title": "\u201cTrace this story to its source\u201d 선택",
+        "body": "WebBrain 사이드패널을 열고 \u201cTrace this story to its source\u201d를 선택하세요. 1차 출처인 Webb 발표문 2022-046으로 가는 링크를 따라가 보세요."
+      },
+      {
+        "title": "발표문과 기사를 나란히 읽기",
+        "body": "Space Telescope Science Institute가 2022년 9월 21일 NASA를 위해 발표문 2022-046를 게시했습니다. 그 발표는 30년 만의 가장 선명한 고리 관측을 설명합니다. 이는 기사의 고리 관련 문구를 뒷받침합니다."
+      }
+    ],
+    "transcript": "해왕성의 고리를 이토록 선명하게 본 게 언제였을까요?\nWebBrain에 기사를 출처까지 추적해 달라고 하세요.\nNASA의 원 발표문을 열고 날짜를 비교하세요.\n30년 이상. 이는 신문이 말한 \u201c수십 년\u201d을 뒷받침합니다.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "The Guardian의 기사 열기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "녹화는 대기 시간과 권한 요청을 건너뜁니다. 다른 사이트에 접근하라는 요청은 검토하세요.",
+    "faq": [
+      {
+        "question": "올바른 발표문인지 어떻게 아나요?",
+        "answer": "발표 번호, 게시 날짜, 주제를 대조하세요. 이 예시의 9월 21일 발표는 Webb의 해왕성 고리 이미지를 설명합니다. 고리에 관한 문장을 확인해 얼마나 오래됐는지 보세요."
+      },
+      {
+        "question": "그것이 기사 전체를 검증하나요?",
+        "answer": "아니요. 이 비교는 고리의 선명도에 관한 주장을 뒷받침합니다. 과학자에게 귀속된 인용을 포함한 다른 세부 사항은 각자의 출처가 필요합니다."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "호텔 취소 규정 확인하기",
+    "description": "런던의 한 호텔이 100% 환불 요금을 내걸었습니다. 제때 취소하면 조식과 Wi-Fi에 낸 돈도 돌려받을 수 있을까요?",
+    "category": "여행",
+    "demoTitle": "호텔 부가 서비스 중 환불되는 항목 확인하기",
+    "productionNote": "이 편집된 안내 영상은 Travelodge 공개 사이트에서 가이드된 WebBrain 세션을 사용했습니다. 로컬 모델이 약관 링크를 선택하고 가져온 조항으로 답했습니다.",
+    "steps": [
+      {
+        "title": "객실과 요금으로 시작하기",
+        "body": "Travelodge London Covent Garden에서 2027년 4월 15~16일의 Standard Room에는 \u201cfully refundable\u201d로 표시된 Flexible Rate가 있었습니다. 객실 페이지에는 어떤 부가 항목이 해당하는지 빠져 있었습니다."
+      },
+      {
+        "title": "부가 항목에 대해 물어보기",
+        "body": "WebBrain에 \u201cFlexible Rate가 조식과 유료 WiFi도 환불해 줘? Booking 약관에서 환불 조항을 찾아 줘.\u201d라고 물어보세요. 호텔 약관을 읽으라는 요청을 검토하세요."
+      },
+      {
+        "title": "두 조항을 확인하기",
+        "body": "섹션 C는 체크인 전, 도착 당일 정오 이전에 취소할 때 객실과 선불 식음료를 다룹니다. 섹션 F는 유료 Wi-Fi를 제외합니다."
+      }
+    ],
+    "transcript": "Travelodge는 \u201cfully refundable\u201d라고 합니다. 조식과 Wi-Fi도 포함일까요?\nWebBrain에 예약 약관에서 환불 조항을 찾도록 하세요.\n도착 당일 정오 전에 취소하면 객실과 선불 조식을 돌려받습니다.\n유료 Wi-Fi는 제외됩니다. 그 예외는 부가 항목 섹션에 있습니다.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Travelodge 예약 약관 읽기",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "이 예시는 2026년 12월 16일에 표시된 약관을 사용합니다. 녹화는 로딩 시간과 권한 요청을 건너뜁니다. 본인의 요금과 예약 날짜에 해당하는 약관을 확인하세요.",
+    "faq": [
+      {
+        "question": "Semi-Flex 요금에도 동일하게 적용되나요?",
+        "answer": "아니요. 영상에 표시된 Travelodge 약관은 Semi-Flex 예약의 환불을 제외합니다. 취소 기한을 믿기 전에 요금제 이름을 확인하세요."
+      },
+      {
+        "question": "이 동작이 객실을 확보하거나 취소하나요?",
+        "answer": "아니요. WebBrain은 열려 있는 페이지를 읽어 약관을 설명할 뿐, 예약과 결제에는 손대지 않습니다."
+      }
+    ]
+  }
+]
