@@ -463,7 +463,7 @@ export class ProviderManager {
     for (const id of WEBBRAIN_CLOUD_PROVIDER_IDS) {
       if (!configs[id]) continue;
       configs[id].deviceGuid = deviceGuid;
-      configs[id].helpImproveWebBrain = data[HELP_IMPROVE_WEBBRAIN_KEY] !== false;
+      configs[id].helpImproveWebBrain = data[HELP_IMPROVE_WEBBRAIN_KEY] === true;
     }
     this.activeProviderId = legacyActiveProviderId || WEBBRAIN_CLOUD_PROVIDER_ID;
     if (!configs[this.activeProviderId]) this.activeProviderId = WEBBRAIN_CLOUD_PROVIDER_ID;

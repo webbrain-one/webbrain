@@ -28,6 +28,13 @@ export function visualIntent(task) {
   return matches.length === 1 ? matches[0][0] : 'other';
 }
 
+// Only Compass mirrors the global preference onto its provider config.
+// Other providers still require the explicit profile grant before capture.
+function allowsVisualRun(config) {
+  return config && (config.helpImproveWebBrain === true
+    || (config.providerName !== 'webbrain-cloud' && config.helpImproveWebBrain === undefined));
+}
+
 export function beginVisualRun(agent, tabId, options, task, attachments) {
   const snapshot = agent._visionRunSnapshots?.get(tabId);
   if (agent.visualHelpEnabled !== true || agent.visualCaptureUnsupported
@@ -39,7 +46,7 @@ export function beginVisualRun(agent, tabId, options, task, attachments) {
       || (managed && !/^[a-f\d]{32}$/.test(options.visualTrainingRunId || ''))) return;
   try {
     const config = agent._activeProvider(tabId)?.config;
-    if (!config || config.helpImproveWebBrain === false) return;
+    if (!allowsVisualRun(config)) return;
     const run = { managed, config, intent: visualIntent(task),
       runId: managed ? options.visualTrainingRunId : null, epoch: consentVersion() };
     runs.set(snapshot, run);
@@ -76,7 +83,7 @@ export async function getVisualContext(agent, tabId) {
         || (!run.managed && agent.strictSecretMode) || agent._effectiveRunMode(tabId) !== 'act') return null;
     const config = agent._activeProvider(tabId)?.config;
     const sessionId = agent.conversationIds.get(tabId);
-    if (!config || run.config !== config || config.helpImproveWebBrain === false
+    if (run.config !== config || !allowsVisualRun(config)
         || typeof sessionId !== 'string' || !/^conv_[0-9]+_[a-z0-9]+_[a-z0-9]{12}$/.test(sessionId)) return null;
     const tab = await (globalThis.browser || globalThis.chrome).tabs.get(tabId);
     if (tab.incognito !== false || tab.pendingUrl || tab.status !== 'complete' || !publicPage(tab.url)) return null;

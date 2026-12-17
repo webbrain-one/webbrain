@@ -4,7 +4,7 @@ const LOCAL = 'https://webbrain.cloud/api/improvement/extension-visual-actions';
 const MANAGED = 'https://webbrain.cloud/v1';
 const PREFS = ['helpImproveWebBrain', 'webbrainCloudManaged', 'strictSecretMode', 'webbrainDeviceGuid'];
 const api = () => globalThis.browser || globalThis.chrome;
-const sharing = value => value === true || value === undefined;
+const sharing = value => value === true;
 const visualData = ['websiteContent', 'technicalAndInteraction'];
 // Only Firefox declares optional data permissions. Revoking one in the
 // add-ons manager must stop local sharing without changing the saved setting.
@@ -47,7 +47,7 @@ export function consentVersion() {
 function preferenceChanged(changes, area) {
   if (area !== 'local' || ![...PREFS, 'activeProvider', 'providers'].some(k =>
     changes[k] && changes[k].oldValue !== changes[k].newValue)) return;
-  invalidateSharing(changes.helpImproveWebBrain?.newValue === false);
+  invalidateSharing(!!changes.helpImproveWebBrain && !sharing(changes.helpImproveWebBrain.newValue));
 }
 
 function invalidateSharing(withdraw) {

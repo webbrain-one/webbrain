@@ -302,7 +302,7 @@ const pinCoachmarkDismissed = (async function initPinCoachmark() {
   let localModelChoices = [];
   let selectedLocalModelIndex = 0;
   let cloudReady = false;
-  let persistedHelpImprove = stored.helpImproveWebBrain !== false;
+  let persistedHelpImprove = stored.helpImproveWebBrain === true;
   let helpImproveSavePromise = Promise.resolve(true);
 
   if (helpImproveCheckbox) {

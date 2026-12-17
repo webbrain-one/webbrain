@@ -218,7 +218,10 @@ for (const build of ['chrome', 'firefox']) {
       ({ agent }) => { agent.strictSecretMode = true; },
       () => { prefs.strictSecretMode = true; },
       ({ config }) => { config.helpImproveWebBrain = false; },
+      ({ config }) => { delete config.helpImproveWebBrain; },
+      ({ config }) => { config.helpImproveWebBrain = 'true'; },
       () => { delete prefs.webbrainDeviceGuid; },
+      () => { delete prefs.helpImproveWebBrain; },
       () => { prefs.helpImproveWebBrain = 'true'; },
       () => { prefs.helpImproveWebBrain = false; },
       () => { incognito = true; },
@@ -436,24 +439,52 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(new OpenAICompatibleProvider(fixture(false).config)._headers(context)['X-WebBrain-Visual-Run-Id'], undefined);
   });
 
-  test(build + ' managed terminal events preserve the default-on visual header only on their own batch', async () => {
-    for (const [managed, help, expected] of [
-      [true, undefined, managedId], [true, true, managedId], [true, false, undefined],
-      [true, null, undefined], [true, 'true', undefined], [false, true, undefined],
-    ]) {
+  test(build + ' managed terminal events include the visual header only on the opted-in managed batch', async () => {
+    for (const [managed, expected] of [[true, managedId], [false, undefined]]) {
       const { config } = fixture(true);
       const provider = new OpenAICompatibleProvider(config);
       await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'eligible', event: {} }, { visualTrainingRunId: managedId });
       await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'private', event: {} });
       // Recheck live storage at flush time, even when the provider is still enabled.
       prefs.webbrainCloudManaged = managed;
-      if (help === undefined) delete prefs.helpImproveWebBrain;
-      else prefs.helpImproveWebBrain = help;
       assert.equal(await outbox.flushCloudRuntimeOutbox(provider), 2);
       const batches = requests.map(({ body, options }) =>
         [body.events.map(e => e.event_id), options.headers['X-WebBrain-Visual-Run-Id']]);
-      assert.deepEqual(batches, [[['eligible'], expected], [['private'], undefined]], JSON.stringify({ managed, help }));
+      assert.deepEqual(batches, [[['eligible'], expected], [['private'], undefined]], JSON.stringify({ managed }));
     }
+  });
+
+  test(build + ' terminal records require live opt-in at enqueue and delivery even for stale providers', async () => {
+    for (const help of [undefined, false, null, 'true', 1]) {
+      const { config } = fixture(true);
+      const provider = new OpenAICompatibleProvider(config);
+      const item = { event_id: 'pending', event: {} };
+      assert.equal(await outbox.enqueueCloudRuntimeEvent(session, item, { visualTrainingRunId: managedId }), true);
+      assert.equal(await outbox.enqueueCloudRuntimeEvent(session, { ...item, event_id: 'regular' }), true);
+      if (help === undefined) delete prefs.helpImproveWebBrain;
+      else prefs.helpImproveWebBrain = help;
+      assert.equal(await outbox.enqueueCloudRuntimeEvent(session, { ...item, event_id: 'late' }), false);
+      assert.equal(await outbox.flushCloudRuntimeOutbox(provider), 0);
+      assert.equal(requests.length, 0);
+      assert.deepEqual(prefs[outbox.CLOUD_RUNTIME_OUTBOX_STORAGE_KEY], []);
+    }
+  });
+
+  test(build + ' withdrawal invalidates a pending terminal batch even after opting back in', async () => {
+    const { provider } = fixture();
+    await outbox.enqueueCloudRuntimeEvent(session, { event_id: 'first', event: {} });
+    await outbox.enqueueCloudRuntimeEvent(session + '2', { event_id: 'second', event: {} });
+    const sent = [];
+    provider.sendRuntimeEvents = async (_id, events) => {
+      sent.push(events[0].event_id);
+      prefs.helpImproveWebBrain = false;
+      await outbox.purgeCloudRuntimeOutbox();
+      prefs.helpImproveWebBrain = true;
+      return { ok: true };
+    };
+    assert.equal(await outbox.flushCloudRuntimeOutbox(provider), 1);
+    assert.deepEqual(sent, ['first']);
+    assert.deepEqual(prefs[outbox.CLOUD_RUNTIME_OUTBOX_STORAGE_KEY], []);
   });
 
   test(build + ' cloud_run forwards an eligible ACT token internally without publishing the token', async () => {
@@ -475,7 +506,7 @@ for (const build of ['chrome', 'firefox']) {
 
   test(build + ' upgrades preserve enabled, disabled and unset Help Improve without any storage writes', async t => {
     const set = t.mock.method(api.storage.local, 'set');
-    for (const help of [true, false, undefined]) {
+    for (const help of [true, false, undefined, null, 'true', 1]) {
       const { agent, config } = fixture();
       prefs.visualTrainingEnabled = false; // stale pilot configuration cannot override the user setting
       if (help === undefined) delete prefs.helpImproveWebBrain;
@@ -486,8 +517,8 @@ for (const build of ['chrome', 'firefox']) {
         helpImproveWebBrain: prefs.helpImproveWebBrain,
         webbrainCloudManaged: prefs.webbrainCloudManaged,
       });
-      assert.equal(agent.visualHelpEnabled, help !== false);
-      assert.equal(Boolean(await delivery.authorizeRun(false, delivery.consentVersion())), help !== false);
+      assert.equal(agent.visualHelpEnabled, help === true);
+      assert.equal(Boolean(await delivery.authorizeRun(false, delivery.consentVersion())), help === true);
       assert.deepEqual(prefs, original);
     }
     assert.equal(set.mock.callCount(), 0);
@@ -553,7 +584,8 @@ for (const build of ['chrome', 'firefox']) {
     };
     offer();
     await until(() => started);
-    for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true, newValue: false } }, 'local');
+    delete prefs.helpImproveWebBrain;
+    for (const listener of listeners) listener({ helpImproveWebBrain: { oldValue: true } }, 'local');
     await until(() => withdrawn);
     assert.ok(aborted);
   });

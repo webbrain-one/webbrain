@@ -408,7 +408,7 @@ export class ProviderManager {
       // synced or imported provider settings can never turn on by themselves.
       configs[id].helpImproveWebBrain = isSafariWebExtension()
         ? safariResearchEnabled()
-        : data[HELP_IMPROVE_WEBBRAIN_KEY] !== false;
+        : data[HELP_IMPROVE_WEBBRAIN_KEY] === true;
     }
     this.activeProviderId = legacyActiveProviderId || WEBBRAIN_CLOUD_PROVIDER_ID;
     if (!configs[this.activeProviderId]) this.activeProviderId = WEBBRAIN_CLOUD_PROVIDER_ID;

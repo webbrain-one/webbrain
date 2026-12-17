@@ -187,7 +187,7 @@ if (globalThis.browser?.storage?.onChanged) {
   let selectedLocalModelIndex = 0;
   let cloudReady = false;
   // Safari's research retention is an explicit opt-in, off by default.
-  let persistedHelpImprove = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain !== false;
+  let persistedHelpImprove = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain === true;
   let helpImproveSavePromise = Promise.resolve(true);
 
   if (helpImproveCheckbox) {
