@@ -195,6 +195,10 @@ for (const build of ['chrome', 'firefox']) {
   test(build + ' permits public signing documentation and blocks sign-in prompts and URLs', async () => {
     for (const [label, eligible] of [
       ['Root Key Signing Key (DNSSEC)', true], ['code-signing', true], ['signing-keys', true],
+      ['Blog Index', true], ['blog-index', true], ['Logging', true], ['Logging tools', true],
+      ['Footpath', true], ['Footpaths', true], ['Secretary', true], ['Secretary of State', true],
+      ['Logging in', false], ['Log me in', false], ['LogInGoogle', false], ['Logging you in', false],
+      ['OTP', false], ['GetOtpCode', false], ['footpath OTP', false], ['Secret', false],
       ['Sign In', false], ['sign-in', false], ['sign_in', false], ['SignInGoogle', false],
       ['Signing in', false], ['signing-in', false], ['Signing Key - Sign in', false],
       ['Signing you in', false], ['Signing me back in', false], ['Signing the user in', false],

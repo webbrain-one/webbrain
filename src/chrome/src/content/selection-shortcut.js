@@ -473,7 +473,13 @@
   }
 
   function ensureSurface() {
-    if (host?.isConnected) return;
+    if (!host) createSurface();
+    if (host.isConnected) return;
+    (document.documentElement || document.body).appendChild(host);
+    moreBrain ??= mountMoreBrain(moreButton.querySelector('.more-brain'));
+  }
+
+  function createSurface() {
     host = document.createElement('div');
     host.id = 'webbrain-selection-shortcut-host';
     (window.__wbPageMonitorDecorations ??= new WeakSet()).add(host);
@@ -833,8 +839,6 @@
     host.addEventListener('pointerup', () => {
       setTimeout(() => { interacting = false; }, 0);
     }, true);
-    (document.documentElement || document.body).appendChild(host);
-    moreBrain = mountMoreBrain(moreButton.querySelector('.more-brain'));
   }
 
   function getVisibleSelectionBottom() {
@@ -1323,6 +1327,8 @@
 
   function dismissSurface() {
     clearSelectionHighlight();
+    clearTimeout(selectionTimer);
+    interacting = false;
     snapshot = null;
     resetCard();
     if (shortcut) shortcut.hidden = true;
@@ -1331,6 +1337,13 @@
     if (question) question.value = '';
     if (includePageContext) includePageContext.checked = true;
     if (sendButton) sendButton.disabled = true;
+    detachIdleSurface();
+  }
+
+  function detachIdleSurface() {
+    // Visual scans reject even hidden closed roots. Detach only our own node
+    // and reuse its controls and listeners on the next selection or toast.
+    if (!snapshot && toast?.hidden) host.remove();
   }
 
   function publishShortcutAvailability() {
@@ -1363,7 +1376,7 @@
   }
 
   function showToast(message) {
-    if (suppressed) return;
+    if (!enabled || suppressed) return;
     ensureSurface();
     toast.textContent = message;
     toast.hidden = false;
@@ -1371,6 +1384,7 @@
     toastTimer = setTimeout(() => {
       if (toast) toast.hidden = true;
       toastTimer = null;
+      detachIdleSurface();
     }, 3800);
   }
 
