@@ -1,15 +1,27 @@
 // Only localize external landings. A typed URL, bookmark, or English picker
 // link must continue to serve the exact English page the visitor requested.
-const LANDING_SLUGS = new Set(['ai-browser-agent', 'automate-chrome-with-ai',
-  'apocalypse-mode', 'local-ai-browser', 'ollama-browser-agent', 'ai-web-research',
-  'web-data-extraction', 'ai-page-summarizer', 'open-source-browser-automation',
-  'video-downloader', 'full-page-screenshot', 'screen-recorder', 'ai-form-filler',
-  'ai-web-scraping-extension', 'browser-agent-existing-tabs', 'no-code-browser-automation',
-  'ai-for-developers', 'ai-for-lawyers', 'ai-for-students', 'ai-research-assistant',
-  'ai-for-investors', 'ai-for-doctors', 'ai-patent-search', 'ai-job-search',
-  'ai-real-estate', 'ai-news-digest', 'ai-travel-planning', 'ai-customer-support']);
-export const config = { matcher: ['/', '/desktop', '/companion', '/docs', '/docs/:page',
-  '/use-cases/:slug', ...[...LANDING_SLUGS].map((slug) => `/${slug}`)] };
+// Keep `config.matcher` as static string literals; Vercel's AST parser rejects SpreadElement.
+const NON_LANDING_MATCHERS = new Set([
+  '/', '/desktop', '/companion', '/docs', '/docs/:page', '/use-cases/:slug',
+]);
+export const config = {
+  matcher: [
+    '/', '/desktop', '/companion', '/docs', '/docs/:page', '/use-cases/:slug',
+    '/ai-browser-agent', '/automate-chrome-with-ai', '/apocalypse-mode',
+    '/local-ai-browser', '/ollama-browser-agent', '/ai-web-research',
+    '/web-data-extraction', '/ai-page-summarizer', '/open-source-browser-automation',
+    '/video-downloader', '/full-page-screenshot', '/screen-recorder',
+    '/ai-form-filler', '/ai-web-scraping-extension', '/browser-agent-existing-tabs',
+    '/no-code-browser-automation', '/ai-for-developers', '/ai-for-lawyers',
+    '/ai-for-students', '/ai-research-assistant', '/ai-for-investors',
+    '/ai-for-doctors', '/ai-patent-search', '/ai-job-search',
+    '/ai-real-estate', '/ai-news-digest', '/ai-travel-planning',
+    '/ai-customer-support',
+  ],
+};
+const LANDING_SLUGS = new Set(
+  config.matcher.filter((path) => !NON_LANDING_MATCHERS.has(path)).map((path) => path.slice(1)),
+);
 
 const languages = {
   TR: 'tr', IN: 'hi', FR: 'fr', DE: 'de', AT: 'de', NL: 'nl', CN: 'zh',
