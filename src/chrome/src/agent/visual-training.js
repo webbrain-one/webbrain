@@ -8,7 +8,10 @@ const runs = new WeakMap(), scans = new WeakMap(), decisions = new WeakMap(), ba
 const id = () => crypto.randomUUID().replaceAll('-', '');
 // Exclude the word "signing" (e.g. DNSSEC signing keys) while still blocking
 // "signing in", separated sign-in labels and identifiers like signInGoogle.
-const sensitive = /log.?in|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+(?:(?:me|you|us|them|back|the[\W_]+user)[\W_]+){0,2}in)|password|passwd|passcode|one.?time.?code|otp|credential|secret|api.?key|authenticat|checkout|payment|bank|credit.?card|billing|wallet|medical|patient|inbox|private.?message|oauth|captcha|parola|giriş|oturum/i;
+const sensitive = /log(?:in|(?:ging)?[\W_]+(?:(?:me|you|us|them|back|the[\W_]+user)[\W_]+){0,2}in(?!dex(?:es)?\b))|sign(?:in(?!g\b)|.in|(?:ing)?[\W_]+(?:(?:me|you|us|them|back|the[\W_]+user)[\W_]+){0,2}in)|password|passwd|passcode|one.?time.?code|otp|credential|secret(?!ar(?:y|ies)\b)|api.?key|authenticat|checkout|payment|bank|credit.?card|billing|wallet|medical|patient|inbox|private.?message|oauth|captcha|parola|giriş|oturum/i;
+// A standalone "footpath" contains "otp". Keep embedded credential names
+// (e.g. getOtpCode) sensitive and still inspect every other word in the task.
+const isSensitive = text => sensitive.test(text.replace(/\bfootpaths?\b/gi, ' '));
 
 // Only retain an unambiguous action verb, never a prompt fragment.
 export function visualIntent(task) {
@@ -30,7 +33,7 @@ export function beginVisualRun(agent, tabId, options, task, attachments) {
   if (agent.visualHelpEnabled !== true || agent.visualCaptureUnsupported
       || !snapshot || options.privateFinalResult || options.taskMemory
       || options.scheduledResume || options.sourceGrounding || attachments?.length
-      || typeof task !== 'string' || sensitive.test(task)) return;
+      || typeof task !== 'string' || isSensitive(task)) return;
   const managed = options.cloudRun === true;
   if (managed !== agent.visualTrainingManaged || (!managed && agent.strictSecretMode)
       || (managed && !/^[a-f\d]{32}$/.test(options.visualTrainingRunId || ''))) return;
@@ -57,7 +60,7 @@ export function publicPage(url) {
   return u.protocol === 'https:' && !u.username && !u.password && !u.port
     && /\.[a-z]{2,}$/i.test(u.hostname)
     && !/\.(localhost|local|internal|lan|arpa|onion|home)$/i.test(u.hostname)
-    && !sensitive.test(decodeURIComponent(url))
+    && !isSensitive(decodeURIComponent(url))
     && !/mail|\.gov(?:\.|$)|proton|slack|discord|whatsapp|telegram|messenger|outlook|account|identity|vault|stripe|paypal|health|hospital|drive\.google|docs\.google/i.test(u.hostname)
     && !/\/(?:auth|account|profile|messages?|chat|admin|orders?|cards?|settings)(?:[/?#]|$)/i.test(u.pathname)
     && !/(?:token|password|secret|key|code|email|session)=/i.test(u.search + u.hash);
@@ -281,6 +284,23 @@ function verify(action, after) {
   return { outcome: 'unknown', evidence: 'none' };
 }
 
+// Always replace the whole field with opaque pixels. The optional bar has
+// fixed dimensions for a given box, irrespective of the input or its length.
+function paintField(ctx, x, y, w, h, field, written = false) {
+  const inset = field === 'focused' ? 2 : 1;
+  ctx.fillStyle = field === 'focused' ? '#2563eb' : '#667085';
+  ctx.fillRect(x, y, w, h);
+  if (w <= 2 * inset || h <= 2 * inset) return;
+  ctx.fillStyle = '#e8edf3';
+  ctx.fillRect(x + inset, y + inset, w - 2 * inset, h - 2 * inset);
+  if (written && w >= 16 && h >= 12) {
+    const barHeight = Math.min(8, h - 8);
+    ctx.fillStyle = '#405777';
+    ctx.fillRect(x + 4, y + Math.floor((h - barHeight) / 2),
+      Math.min(52, Math.floor((w - 8) * 0.65)), barHeight);
+  }
+}
+
 // Only an immutable masked copy made here for this exact scan can bypass
 // masking. Vision canvases and unrelated scans always take the full path.
 const masked = new WeakMap();
@@ -290,16 +310,29 @@ export function mask(source, scan) {
   const canvas = createCanvas(source.width, source.height);
   const ctx = canvas.getContext('2d');
   ctx.drawImage(source, 0, 0);
-  ctx.fillStyle = '#808080';
+  // Opaque padding must cover antialiasing and overhangs, but treating it as
+  // text joins every row and field into a single block. Paint all padding
+  // first, then restore the layout using only fixed colors and DOM geometry.
+  ctx.fillStyle = '#f5f6f8';
   const sx = canvas.width / scan.width, sy = canvas.height / scan.height;
   const boxes = [];
-  for (const { x, y, w, h, caption } of scan.masks) {
+  for (const { x, y, w, h, caption, text, field } of scan.masks) {
     if (![x, y, w, h].every(Number.isFinite) || x < 0 || y < 0 || w <= 0 || h <= 0
         || x + w > scan.width || y + h > scan.height) throw new Error('Incomplete mask');
     const left = Math.floor(x * sx) - 5, top = Math.floor(y * sy) - 5;
     const width = Math.ceil(w * sx) + 11, height = Math.ceil(h * sy) + 11;
     ctx.fillRect(left, top, width, height);
-    boxes.push({ left, top, width, height, caption });
+    boxes.push({ left, top, width, height, caption, text, field });
+  }
+  for (const { left, top, width, height, text, field } of boxes) {
+    ctx.fillStyle = '#808080';
+    if (field) {
+      paintField(ctx, left + 5, top + 5, width - 11, height - 11, field);
+    } else if (text) {
+      ctx.fillRect(left + 5, top + 5, width - 11, height - 11);
+    } else {
+      ctx.fillRect(left, top, width, height);
+    }
   }
   // No original pixels are ever put back. An overlap in padding alone is
   // common on adjacent lines. Limit the replacement to the inner box there.
@@ -360,8 +393,41 @@ async function encode(canvas) {
   return { webp, width: result.width, height: result.height, masked: true };
 }
 
-function encoder(fields, before, after) {
-  return async () => ({ ...fields, before: await encode(before), after: await encode(after) });
+// Derive only screen rectangles from the final validated DOM scan. A form
+// can move after an edit; the proposal's coordinates describe the pre-shot.
+function writtenFields(action, scan, canvas) {
+  const { selected } = scan;
+  if (action.outcome !== 'success' || action.evidence !== 'target_state'
+      || selected?.state !== true || action.proposed.tool !== action.executed.tool
+      || action.proposed.target_id !== action.executed.target_id) return [];
+  const indexes = action.executed.tool === 'type_text' ? [selected.index]
+    : action.executed.tool === 'fill_form' ? selected.textTargets : null;
+  const boxes = [];
+  const sx = canvas.width / scan.width, sy = canvas.height / scan.height;
+  for (const index of indexes || []) {
+    const c = scan.controls[index];
+    if (c?.role !== 'textbox' || scan.states[index] !== true) continue;
+    const fields = scan.masks.filter(m => m.field && m.x === c.x && m.y === c.y && m.w === c.w && m.h === c.h);
+    if (fields.length !== 1) continue;
+    boxes.push([Math.floor(c.x * sx), Math.floor(c.y * sy), Math.ceil(c.w * sx), Math.ceil(c.h * sy), fields[0].field]);
+  }
+  return boxes;
+}
+
+function encoder(fields, before, after, boxes) {
+  return async () => {
+    // A subsequent capture may reuse the masked after canvas as its before
+    // frame. Keep the edit annotation on a private copy in the upload queue.
+    let output = after;
+    if (boxes.length) {
+      output = createCanvas(after.width, after.height);
+      const ctx = output.getContext('2d');
+      ctx.drawImage(after, 0, 0);
+      for (const box of boxes) paintField(ctx, ...box, true);
+      if (ctx.isContextLost?.()) throw new Error('Field masking failed');
+    }
+    return { ...fields, before: await encode(before), after: await encode(output) };
+  };
 }
 
 export function queueMaskedPair(context, fields, beforeCanvas, beforeScan, afterCanvas, afterScan) {
@@ -369,7 +435,8 @@ export function queueMaskedPair(context, fields, beforeCanvas, beforeScan, after
   if (run.epoch !== consentVersion()) return;
   const action = { ...fields, schema_version: 1, run_id: run.runId, action_id: id(), intent: run.intent };
   queueVisualAction({ sessionId, managed: run.managed, deviceGuid, epoch: run.epoch,
-    encode: encoder(action, mask(beforeCanvas, beforeScan), mask(afterCanvas, afterScan)) });
+    encode: encoder(action, mask(beforeCanvas, beforeScan), mask(afterCanvas, afterScan),
+      writtenFields(action, afterScan, afterCanvas)) });
 }
 
 export function finishVisualClick(agent, tabId, calls, canvas) {

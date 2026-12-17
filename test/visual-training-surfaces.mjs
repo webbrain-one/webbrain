@@ -117,6 +117,12 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         source.height = image.height;
         source.getContext('2d').drawImage(image, 0, 0);
         const original = source.toDataURL();
+        function assertOpaque(pixels) {
+          const colors = new Set(['128,128,128,255', '232,237,243,255', '102,112,133,255', '245,246,248,255']);
+          for (let i = 0; i < pixels.length; i += 4) {
+            if (!colors.has(pixels.subarray(i, i + 4).join(','))) throw Error('Uncovered private pixels');
+          }
+        }
         for (const scan of scans) {
           const copy = mask(source, scan).getContext('2d');
           for (const el of document.querySelectorAll('a,button,h1,h2,p,input')) {
@@ -134,6 +140,9 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
                 if (red === 255 && green === 255 && blue === 255) paper++;
               }
               if (ink < 20 || paper < 20) throw Error('Unreadable label ' + el.textContent);
+            } else if (el.matches('input') || el.closest('section')) {
+              // An opaque field can cover part of an adjacent masked label.
+              assertOpaque(pixels);
             } else if (!pixels.every((v, i) => v === (i % 4 === 3 ? 255 : 128))) {
               throw Error('Uncovered private or overlapping pixels in ' + el.outerHTML);
             }
@@ -141,6 +150,52 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           if (source.toDataURL() !== original) throw Error('Modified source canvas');
         }
       }, { png, scans: [vision, dom] });
+    } finally { await browser.close(); }
+  });
+
+  test(build + ' keeps dense controls legible, separates fields and never paints the original content', async () => {
+    const browser = await browserType.launch();
+    try {
+      const page = await articlePage(browser, build, `<!doctype html><title>Blog Index</title>
+        <style>body{margin:36px;font:16px/22px Arial}nav{display:flex;gap:20px}
+          textarea{display:block;width:420px;height:110px;background:#e00}</style>
+        <nav><a href="/past">Past</a><a href="/context"><span>Context</span></a>
+          <button type="button"><span>Reply</span></button>
+          <a href="/logging">Logging</a><a href="/private"><span>Share</span> PRIVATE</a></nav>
+        <div>PRIVATE-CONTENT</div><textarea>PRIVATE-NOTES</textarea>
+        <a href="/comments">Comments</a>`);
+      const result = await page.evaluate(async () => {
+        const { scanVisualViewport, visualLabels } = await import('/visual-training-scan.js');
+        const { mask } = await import('/visual-training.js');
+        window.browser = { dom: { openOrClosedShadowRoot: () => null } };
+        const field = document.querySelector('textarea');
+        const r = field.getBoundingClientRect();
+        const source = document.createElement('canvas');
+        source.width = innerWidth; source.height = innerHeight;
+        const render = color => {
+          const scan = scanVisualViewport(null, visualLabels);
+          if (!scan) throw Error('Public navigation blocked');
+          const ctx = source.getContext('2d');
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, source.width, source.height);
+          const copy = mask(source, scan).getContext('2d');
+          const pixel = (x, y) => Array.from(copy.getImageData(x, y, 1, 1).data);
+          const content = copy.getImageData(r.x - 4, r.y - 4, r.width + 8, r.height + 8).data;
+          return { captions: scan.masks.filter(m => m.caption !== undefined).map(m => visualLabels[m.caption]),
+            border: pixel(r.x, r.y + 8), center: pixel(r.x + 50, r.y + 50), content };
+        };
+        const plain = render('red');
+        field.focus();
+        const focused = render('red');
+        field.value = 'different value with a different length';
+        const replaced = render('blue');
+        document.title = 'Logging in';
+        return { labels: plain.captions, plain: plain.border, focused: focused.border, interior: focused.center,
+          same: focused.content.every((v, i) => v === replaced.content[i]),
+          blocked: scanVisualViewport(null, visualLabels) === null };
+      });
+      assert.deepEqual(result, { labels: ['Past', 'Context', 'Reply', 'Comments'], plain: [102,112,133,255],
+        focused: [37,99,235,255], interior: [232,237,243,255], same: true, blocked: true });
     } finally { await browser.close(); }
   });
 
@@ -178,7 +233,11 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           const { x, y, width, height } = el.getBoundingClientRect();
           const pixels = c => c.getImageData(x, y, width, height).data;
           if (!pixels(ctx).includes(238)) throw Error('Missing red field');
-          if (!masked.every(c => pixels(c).every((v, i) => v === (i % 4 === 3 ? 255 : 128)))) {
+          if (!masked.every(c => pixels(c).every((v, i, data) => {
+            const start = i - i % 4;
+            const palette = data[start] === 102 ? [102,112,133,255] : [232,237,243,255];
+            return v === palette[i % 4];
+          }))) {
             throw Error('Uncovered field pixels');
           }
         }
