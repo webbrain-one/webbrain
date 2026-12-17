@@ -1026,10 +1026,10 @@ model provider. See the [privacy policy](https://kunavo.com/legal/privacy).
 #### Hopscotch
 
 [Hopscotch](https://hopscotchlabs.ai) is an OpenAI-compatible LLM router at
-`https://api.hopscotchlabs.ai/v1`, with a Bearer API key from
-[hopscotchlabs.ai](https://hopscotchlabs.ai). Model IDs are pinned as
-`provider/model` (`z-ai/glm-5.3`, `anthropic/claude-sonnet-5-5`,
-`moonshot-kimi/kimi-k3.1-pro` and others); `GET /v1/models` with your key
+`https://api.hopscotchlabs.ai/v1`, with a Bearer API key from the
+[Keys page](https://platform.hopscotchlabs.ai/keys). Model IDs are pinned as
+`provider/model` (`z-ai/glm-5.3`, `google-aistudio/gemini-4-neon`,
+`anthropic/claude-sonnet-4-6` and others); `GET /v1/models` with your key
 returns the live list. Bare IDs without the provider prefix are rejected.
 
 In WebBrain, open **Settings → Models → LLM → Hopscotch**, paste your API key,
@@ -1037,7 +1037,8 @@ keep the default `z-ai/glm-5.3` model (1 million tokens of context, text only),
 then click **Test Connection**. Interactive Ask streaming and tool calls work
 through the existing OpenAI-compatible path. The card starts with vision off;
 turn it on if you switch to a model that accepts images, such as
-`anthropic/claude-sonnet-5-5`. Hopscotch has no embeddings endpoint. See the
+`google-aistudio/gemini-4-neon`. WebBrain sends `temperature`, which the Claude 5.5
+and Kimi K3.1 Pro IDs refuse, so the suggested models are ones that accept it. Hopscotch has no embeddings endpoint. See the
 [integration docs](https://docs.hopscotchlabs.ai/integrations/overview).
 
 This is an **opt-in cloud provider**, not local inference. Prompts, page

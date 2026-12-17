@@ -180,11 +180,11 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(hopscotch.supportsVision, false);
   assert.equal(hopscotch.supportsTools, true);
   assert.equal(hopscotch.supportsAskStreaming, true);
-  assert.equal(hopscotch.apiKeyUrl, 'https://hopscotchlabs.ai');
+  assert.equal(hopscotch.apiKeyUrl, 'https://platform.hopscotchlabs.ai/keys');
   assert.ok(providerIconUrl('hopscotch').endsWith('/hopscotch.svg'));
   assert.deepEqual(
     ADDITIONAL_PROVIDER_UI.hopscotch.suggestions,
-    ['z-ai/glm-5.3', 'anthropic/claude-sonnet-5-5', 'anthropic/claude-haiku-5-5', 'moonshot-kimi/kimi-k3.1-pro'],
+    ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon', 'anthropic/claude-sonnet-4-6', 'anthropic/claude-haiku-4-5-20251001'],
   );
 
   const aigrow = ADDITIONAL_PROVIDER_DEFAULTS.aigrow;
@@ -456,7 +456,7 @@ for (const browser of ['chrome', 'firefox']) {
       const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
       return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
     };
-    for (const model of ['z-ai/glm-5.3', 'anthropic/claude-sonnet-5-5']) {
+    for (const model of ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon']) {
       await providers.updateProvider('hopscotch', { model });
       const result = await providers.testProvider('hopscotch');
       assert.equal(result.ok, true, `${browser}: Hopscotch connection probe must succeed`);
