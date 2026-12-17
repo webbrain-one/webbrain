@@ -275,6 +275,18 @@ lms clone webbrain/web-tools
 Source : [`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/).
 
 
+## Sponsors
+
+<p align="center">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="Infrastructure de proxys résidentiels d'origine éthique pour le web scraping et les agents IA">
+    <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
+  </a>
+</p>
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a> fournit des proxys résidentiels, mobiles, FAI et de centres de données éthiques, ainsi que des outils de scraping et d'automatisation IA. Utilisez le code <b>WEBBRAIN10</b> : 10 % de réduction sur les proxys résidentiels.
+
+<p align="center"><sub><i>Vous souhaitez voir votre produit ici ? Envoyez un e-mail à <a href="mailto:esokullu@gmail.com">esokullu@gmail.com</a> pour plus d'opportunités de sponsoring.</i></sub></p>
+
 ## Contributeurs
 
 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors">

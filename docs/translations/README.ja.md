@@ -372,6 +372,18 @@ Cookie もセッションも JavaScript もありません。Chromium 系のブ�
 ソース：[`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/)。
 
 
+## スポンサー
+
+<p align="center">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="WebスクレイピングとAIエージェントを支える倫理的に調達されたレジデンシャルプロキシインフラ">
+    <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
+  </a>
+</p>
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a> は、倫理的なレジデンシャル、モバイル、ISP、データセンタープロキシに加え、スクレイピングおよび AI 自動化ツールを提供しています。コード <b>WEBBRAIN10</b> をご利用ください：レジデンシャルプロキシが 10% オフになります。
+
+<p align="center"><sub><i>ここに製品を掲載しませんか？スポンサーシップの詳細については <a href="mailto:esokullu@gmail.com">esokullu@gmail.com</a> までメールでお問い合わせください。</i></sub></p>
+
 ## コントリビューター
 
 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors">

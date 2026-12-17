@@ -375,6 +375,18 @@ lms clone webbrain/web-tools
 स्रोत: [`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/)।
 
 
+## प्रायोजक
+
+<p align="center">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="वेब स्क्रैपिंग और AI एजेंट्स को शक्ति देने वाला नैतिक रूप से प्राप्त रेज़िडेंशियल प्रॉक्सी इन्फ्रास्ट्रक्चर">
+    <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
+  </a>
+</p>
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a> नैतिक रेज़िडेंशियल, मोबाइल, ISP और डेटासेंटर प्रॉक्सी, साथ ही स्क्रैपिंग और AI ऑटोमेशन टूल्स प्रदान करता है। कोड <b>WEBBRAIN10</b> का उपयोग करें: रेज़िडेंशियल प्रॉक्सी पर 10% की छूट।
+
+<p align="center"><sub><i>क्या आप अपना उत्पाद यहाँ दिखाना चाहते हैं? अधिक प्रायोजन अवसरों के लिए <a href="mailto:esokullu@gmail.com">esokullu@gmail.com</a> पर ईमेल करें।</i></sub></p>
+
 ## कंट्रीब्यूटर्स
 
 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors">
