@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { applyTemplate, serializeScriptJson } from './build.mjs';
-import { renderLandingPages } from './landing.mjs';
+import { makeLocalizeHref, renderLandingPages } from './landing.mjs';
 import { renderUseCases } from './use-cases.mjs';
 
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -27,6 +27,21 @@ const entry = {
 test('missing or empty use cases produce no output', () => {
   assert.deepEqual(pages(undefined), []);
   assert.deepEqual(pages([]), []);
+});
+
+test('localized links preserve a URL fragment exactly once', () => {
+  const landingSlugs = new Set(['ai-browser-agent']);
+  const jaHref = makeLocalizeHref('ja', landingSlugs);
+  const esHref = makeLocalizeHref('es', landingSlugs);
+
+  // Japanese has no translated docs guide, so keep the English URL as-is.
+  assert.equal(jaHref('/docs/settings/#bridge'), '/docs/settings/#bridge');
+  assert.equal(jaHref('/docs/captcha/#providers'), '/docs/captcha/#providers');
+  // A rewritten localized URL still receives its fragment.
+  assert.equal(esHref('/docs/settings/#bridge'), '/docs/es/settings/#bridge');
+  assert.equal(jaHref('/ai-browser-agent/#ask'), '/ai-browser-agent/ja/#ask');
+  assert.equal(jaHref('/use-cases/trace-news-sources/#video'), '/use-cases/trace-news-sources/ja/#video');
+  assert.equal(jaHref('/docs/faq/#topics'), '/docs/ja/faq/#topics');
 });
 
 test('every locale pairs featured covers with playable demos and keeps the full catalog in the footer', () => {

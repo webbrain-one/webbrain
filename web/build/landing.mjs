@@ -93,7 +93,7 @@ export function makeLocalizeHref(localeCode, landingSlugs = new Set()) {
     const [base, ...rest] = url.split('#');
     const hash = rest.length ? `#${rest.join('#')}` : '';
     const clean = base.replace(/\/$/, '') || '/';
-    let out = url;
+    let out;
     const landing = clean.match(/^\/([\w-]+)$/);
     const useCase = clean.match(/^\/use-cases\/([\w-]+)$/);
     const docGuide = clean.match(/^\/docs\/([\w-]+)$/);
@@ -108,7 +108,7 @@ export function makeLocalizeHref(localeCode, landingSlugs = new Set()) {
     } else if (clean === '/docs' && TRANSLATED_DOCS_LANGS.has(localeCode)) {
       out = `/docs/${localeCode}/`;
     }
-    return out + hash;
+    return out ? out + hash : url;
   };
 }
 
