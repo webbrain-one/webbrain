@@ -284,6 +284,23 @@ function verify(action, after) {
   return { outcome: 'unknown', evidence: 'none' };
 }
 
+// Always replace the whole field with opaque pixels. The optional bar has
+// fixed dimensions for a given box, irrespective of the input or its length.
+function paintField(ctx, x, y, w, h, field, written = false) {
+  const inset = field === 'focused' ? 2 : 1;
+  ctx.fillStyle = field === 'focused' ? '#2563eb' : '#667085';
+  ctx.fillRect(x, y, w, h);
+  if (w <= 2 * inset || h <= 2 * inset) return;
+  ctx.fillStyle = '#e8edf3';
+  ctx.fillRect(x + inset, y + inset, w - 2 * inset, h - 2 * inset);
+  if (written && w >= 16 && h >= 12) {
+    const barHeight = Math.min(8, h - 8);
+    ctx.fillStyle = '#405777';
+    ctx.fillRect(x + 4, y + Math.floor((h - barHeight) / 2),
+      Math.min(52, Math.floor((w - 8) * 0.65)), barHeight);
+  }
+}
+
 // Only an immutable masked copy made here for this exact scan can bypass
 // masking. Vision canvases and unrelated scans always take the full path.
 const masked = new WeakMap();
@@ -310,15 +327,7 @@ export function mask(source, scan) {
   for (const { left, top, width, height, text, field } of boxes) {
     ctx.fillStyle = '#808080';
     if (field) {
-      // Only the focus ring can change. Never draw a value, a placeholder,
-      // a text length or a page-supplied color on a training frame.
-      ctx.fillStyle = field === 'focused' ? '#2563eb' : '#667085';
-      ctx.fillRect(left + 5, top + 5, width - 11, height - 11);
-      const inset = field === 'focused' ? 2 : 1;
-      if (width > 11 + 2 * inset && height > 11 + 2 * inset) {
-        ctx.fillStyle = '#e8edf3';
-        ctx.fillRect(left + 5 + inset, top + 5 + inset, width - 11 - 2 * inset, height - 11 - 2 * inset);
-      }
+      paintField(ctx, left + 5, top + 5, width - 11, height - 11, field);
     } else if (text) {
       ctx.fillRect(left + 5, top + 5, width - 11, height - 11);
     } else {
@@ -384,8 +393,41 @@ async function encode(canvas) {
   return { webp, width: result.width, height: result.height, masked: true };
 }
 
-function encoder(fields, before, after) {
-  return async () => ({ ...fields, before: await encode(before), after: await encode(after) });
+// Derive only screen rectangles from the final validated DOM scan. A form
+// can move after an edit; the proposal's coordinates describe the pre-shot.
+function writtenFields(action, scan, canvas) {
+  const { selected } = scan;
+  if (action.outcome !== 'success' || action.evidence !== 'target_state'
+      || selected?.state !== true || action.proposed.tool !== action.executed.tool
+      || action.proposed.target_id !== action.executed.target_id) return [];
+  const indexes = action.executed.tool === 'type_text' ? [selected.index]
+    : action.executed.tool === 'fill_form' ? selected.textTargets : null;
+  const boxes = [];
+  const sx = canvas.width / scan.width, sy = canvas.height / scan.height;
+  for (const index of indexes || []) {
+    const c = scan.controls[index];
+    if (c?.role !== 'textbox' || scan.states[index] !== true) continue;
+    const fields = scan.masks.filter(m => m.field && m.x === c.x && m.y === c.y && m.w === c.w && m.h === c.h);
+    if (fields.length !== 1) continue;
+    boxes.push([Math.floor(c.x * sx), Math.floor(c.y * sy), Math.ceil(c.w * sx), Math.ceil(c.h * sy), fields[0].field]);
+  }
+  return boxes;
+}
+
+function encoder(fields, before, after, boxes) {
+  return async () => {
+    // A subsequent capture may reuse the masked after canvas as its before
+    // frame. Keep the edit annotation on a private copy in the upload queue.
+    let output = after;
+    if (boxes.length) {
+      output = createCanvas(after.width, after.height);
+      const ctx = output.getContext('2d');
+      ctx.drawImage(after, 0, 0);
+      for (const box of boxes) paintField(ctx, ...box, true);
+      if (ctx.isContextLost?.()) throw new Error('Field masking failed');
+    }
+    return { ...fields, before: await encode(before), after: await encode(output) };
+  };
 }
 
 export function queueMaskedPair(context, fields, beforeCanvas, beforeScan, afterCanvas, afterScan) {
@@ -393,7 +435,8 @@ export function queueMaskedPair(context, fields, beforeCanvas, beforeScan, after
   if (run.epoch !== consentVersion()) return;
   const action = { ...fields, schema_version: 1, run_id: run.runId, action_id: id(), intent: run.intent };
   queueVisualAction({ sessionId, managed: run.managed, deviceGuid, epoch: run.epoch,
-    encode: encoder(action, mask(beforeCanvas, beforeScan), mask(afterCanvas, afterScan)) });
+    encode: encoder(action, mask(beforeCanvas, beforeScan), mask(afterCanvas, afterScan),
+      writtenFields(action, afterScan, afterCanvas)) });
 }
 
 export function finishVisualClick(agent, tabId, calls, canvas) {

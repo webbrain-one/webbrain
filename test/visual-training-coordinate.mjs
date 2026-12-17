@@ -61,7 +61,7 @@ test('Chrome records verified focused typing after a coordinate click and reject
     });
     const text = 'PRIVATE-VALUE-7';
     const box = await page.locator('#phrase').boundingBox();
-    const start = async (step, paired = false) => {
+    const start = async (step, paired = false, input = text) => {
       // Chrome limits captureVisibleTab calls to two per second.
       if (step > 2) await wait(1100);
       await page.evaluate(() => { document.querySelector('#phrase').value = ''; });
@@ -94,7 +94,7 @@ test('Chrome records verified focused typing after a coordinate click and reject
         }
         self.before = await self.startDomStep(agent, id, batch, paired ? 1 : 0, 'type_text', args, step);
         if (!self.before) throw Error('Expected the focused input to be sampled');
-      }, { text, step, paired, point: { x: box.x + 20, y: box.y + 20 } });
+      }, { text: input, step, paired, point: { x: box.x + 20, y: box.y + 20 } });
     };
     const finish = (verified, bound = false) => worker.evaluate(async ({ verified, bound }) => {
       const { agent, id, before } = self;
@@ -121,17 +121,25 @@ test('Chrome records verified focused typing after a coordinate click and reject
     assert.equal(action.evidence, 'target_state');
     const metadata = JSON.stringify(action, (key, value) => key === 'webp' ? undefined : value);
     assert.doesNotMatch(metadata, /PRIVATE-VALUE|Quick search|phrase|forms\.example|ref_|digest|salt/);
-    for (const image of [action.before, action.after]) {
+    assert.notEqual(action.before.webp, action.after.webp);
+    const fieldPixels = async image => {
       assert.equal(image.masked, true);
-      const masked = await page.evaluate(async ({ webp, box }) => {
+      return page.evaluate(async ({ webp, box }) => {
         const img = await createImageBitmap(new Blob([Uint8Array.from(atob(webp), c => c.charCodeAt(0))], { type: 'image/webp' }));
         const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d');
         ctx.drawImage(img, 0, 0);
         img.close();
-        return ctx.getImageData(box.x + 10, box.y + 10, 90, 20).data.every((v, i) => i % 4 === 3 || Math.abs(v - [232, 237, 243][i % 4]) < 10);
+        const y = Math.floor(box.y + box.height / 2);
+        const sample = dx => Array.from(ctx.getImageData(box.x + dx, y - 1, 36, 2).data);
+        return { bar: sample(10), remainder: sample(70) };
       }, { webp: image.webp, box });
-      assert.ok(masked, 'the actual field pixels should be masked');
-    }
+    };
+    const opaque = (pixels, color) => pixels.every((v, i) => i % 4 === 3
+      ? v === 255 : Math.abs(v - color[i % 4]) < 12);
+    const before = await fieldPixels(action.before), after = await fieldPixels(action.after);
+    assert.ok(opaque(before.bar, [232, 237, 243]));
+    assert.ok(opaque(after.bar, [64, 87, 119]));
+    assert.ok([before, after].every(f => opaque(f.remainder, [232, 237, 243])));
 
     await start(3);
     await page.focus('#other');
@@ -159,14 +167,16 @@ test('Chrome records verified focused typing after a coordinate click and reject
     await wait(300);
     assert.deepEqual(await worker.evaluate(() => self.sent.map(a => a.step_id)), [2]);
 
-    await start(7, true);
-    await page.keyboard.insertText(text);
+    await start(7, true, 'x');
+    await page.keyboard.insertText('x');
     await finish(true);
     const sent = await worker.evaluate(async () => {
       for (let n = 0; n < 60 && self.sent.length < 2; n++) await new Promise(resolve => setTimeout(resolve, 25));
       return self.sent.map(a => [a.step_id, a.executed.tool, a.outcome, a.evidence]);
     });
     assert.deepEqual(sent, [2, 7].map(step => [step, 'type_text', 'success', 'target_state']));
+    assert.deepEqual(await fieldPixels(await worker.evaluate(() => self.sent[1].after)), after,
+      'the bar must not encode value length');
   } finally {
     await context?.close();
     await rm(extension, { recursive: true, force: true });

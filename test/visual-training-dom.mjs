@@ -151,6 +151,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       }
       const masks = await page.evaluate(async () => {
         const action = window.uploads[1].body.action;
+        if (action.before.webp === action.after.webp) return false;
         for (const { webp } of [action.before, action.after]) {
           const bytes = Uint8Array.from(atob(webp), c => c.charCodeAt(0));
           const img = await createImageBitmap(new Blob([bytes], { type: 'image/webp' }));
@@ -161,6 +162,10 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
             const { x, y, width, height } = field.getBoundingClientRect();
             const rgb = ctx.getImageData(x + width / 2, y + height / 2, 1, 1).data;
             if (rgb.slice(0, 3).some((v, i) => Math.abs(v - [232, 237, 243][i]) > 8)) return false;
+            // The earlier populated input and the untouched select stay neutral.
+            const mark = ctx.getImageData(x + 20, y + height / 2, 1, 1).data;
+            const expected = webp === action.after.webp && field.id === 'notes' ? [64, 87, 119] : [232, 237, 243];
+            if (mark.slice(0, 3).some((v, i) => Math.abs(v - expected[i]) > 12)) return false;
           }
         }
         return true;
@@ -312,6 +317,23 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       assert.equal(last[1].step_id, 9);
       assert.equal(last[1].executed.tool, 'fill_form');
       assert.equal(last[1].outcome, 'success');
+      assert.notEqual(last[1].before.webp, last[1].after.webp);
+      assert.equal(await page.evaluate(async () => {
+        const { before, after } = uploads.at(-1).body.action;
+        for (const image of [before, after]) {
+          const webp = Uint8Array.from(atob(image.webp), c => c.charCodeAt(0));
+          const bmp = await createImageBitmap(new Blob([webp], { type: 'image/webp' }));
+          const ctx = new OffscreenCanvas(bmp.width, bmp.height).getContext('2d');
+          ctx.drawImage(bmp, 0, 0);
+          bmp.close();
+          for (const field of document.querySelectorAll('#phrase,#notes')) {
+            const { x, y, height } = field.getBoundingClientRect();
+            const red = ctx.getImageData(x + 20, y + height / 2, 1, 1).data[0];
+            if (Math.abs(red - (image === before ? 232 : 64)) > 12) return false;
+          }
+        }
+        return true;
+      }), true);
       assert.doesNotMatch(JSON.stringify(last[1]), /PRIVATE-GROUP|ref_|digests|salt/);
       const reset = await page.evaluate(group, true);
       await page.waitForTimeout(150);
