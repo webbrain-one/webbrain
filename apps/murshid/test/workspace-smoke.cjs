@@ -294,11 +294,19 @@ server.listen(0, '127.0.0.1', () => {
       const fieldTab = w.addTab({ url: base + '/field', active: true });
       await waitFor(() => !fieldTab.wc.isLoading() && fieldTab.url === base + '/field', 'form loaded');
       w.win.focus();
-      await waitFor(() => w.win.isFocused(), 'focused for native keyboard input');
+      fieldTab.wc.focus();
+      await waitFor(() => w.win.isFocused() && fieldTab.wc.executeJavaScript('document.hasFocus()'),
+        'page focused for native keyboard input');
+      await fieldTab.wc.executeJavaScript("document.querySelector('#field').addEventListener('input', e => { window.trustedEdit = e.isTrusted; })");
       await ctx.mcp.callTool('page_type', {
-        tabId: fieldTab.id, selector: 'input[id="field"]', clear: true, text: 'new',
+        tabId: fieldTab.id, selector: 'input[id="field"]', clear: true, text: 'new · İstanbul 🌍',
       });
-      assert.equal(await fieldTab.wc.executeJavaScript("document.querySelector('#field').value"), 'new');
+      assert.equal(await fieldTab.wc.executeJavaScript("document.querySelector('#field').value"), 'new · İstanbul 🌍');
+      assert.equal(await fieldTab.wc.executeJavaScript('window.trustedEdit'), true);
+      await fieldTab.wc.executeJavaScript("document.querySelector('#field').insertAdjacentHTML('afterend', '<input id=other>')");
+      await ctx.mcp.callTool('page_type', { tabId: fieldTab.id, selector: '#other', text: 'second' });
+      assert.equal(await fieldTab.wc.executeJavaScript("document.querySelector('#other').value"), 'second');
+      assert.equal(await fieldTab.wc.executeJavaScript("document.querySelector('#field').value"), 'new · İstanbul 🌍');
       // Exercise the documented command with a real client pipe. A bridge
       // which connects and then immediately sends EOF cannot initialize.
       ctx.settings.set('mcpEnabled', true);
