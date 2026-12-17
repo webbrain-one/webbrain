@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="docs.meta.title">Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP</title>
+<meta name="description" data-i18n-content="docs.meta.description" content="Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" data-i18n-content="docs.meta.og.title" content="Murshid Docs &amp; Agent Guide">
+<meta property="og:description" data-i18n-content="docs.meta.og.description" content="Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/docs/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/docs/">
+<link rel="alternate" hreflang="en" href="https://murshid.one/docs/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/docs/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/docs/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/docs/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/docs/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/docs/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/docs/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/docs/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/docs/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/docs/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/docs/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Murshid home" data-i18n-aria-label="nav.home">
+    <img src="../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid is a development preview" data-i18n-title="nav.badge.title" data-i18n="nav.badge">Dev Preview</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="../arc/" data-i18n="nav.arc">For Arc users</a>
+    <a class="nav-link" href="./" aria-current="page" data-i18n="nav.docs">Docs</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid on GitHub" data-i18n-aria-label="nav.github"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span data-i18n="nav.get">Get Murshid</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Language: English" data-i18n-aria-label="lang.label"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>EN</span></summary>
+      <ul>
+        <li><a href="./" hreflang="en" lang="en" data-lang-link="en" aria-current="page">English</a></li>
+        <li><a href="../tr/docs/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../ar/docs/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../fa/docs/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../hi/docs/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../az/docs/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../he/docs/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../el/docs/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../ru/docs/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../uk/docs/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Show the top in red" data-i18n-aria-label="hue.label" title="Make the top red" data-i18n-title="hue.to-red" data-to-red="Make the top red" data-i18n-data-to-red="hue.to-red" data-to-yellow="Make the top yellow" data-i18n-data-to-yellow="hue.to-yellow"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero" aria-labelledby="docs-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow" data-i18n="docs.hero.eyebrow">Reference &amp; Agents</p>
+    <h1 id="docs-hero-title" data-i18n="docs.hero.title">Inside <em>Murshid.</em></h1>
+    <p class="lede" data-i18n="docs.hero.lede">How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.</p>
+    <div class="cta">
+      <a class="button" href="#mcp"><span data-i18n="docs.hero.ctaMcp">Local MCP setup</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="../arc/" data-i18n="docs.hero.ctaArc">Switching from Arc?</a>
+    </div>
+  </div>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<div class="docs-shell">
+  <aside class="docs-toc" aria-label="Documentation sections">
+    <h2 data-i18n="docs.toc.title">Contents</h2>
+    <ul>
+      <li><a href="#layouts" data-i18n="docs.toc.layouts">Chrome &amp; Arc layouts</a></li>
+      <li><a href="#command-bar" data-i18n="docs.toc.command">Command bar &amp; WebBrain</a></li>
+      <li><a href="#tabs" data-i18n="docs.toc.tabs">Tabs, Sleep, Peek &amp; Boosts</a></li>
+      <li><a href="#privacy" data-i18n="docs.toc.privacy">Adblock, HTTPS-Only &amp; Privacy</a></li>
+      <li><a href="#mcp" data-i18n="docs.toc.mcp">External Agents (Local MCP)</a></li>
+      <li><a href="#shortcuts" data-i18n="docs.toc.shortcuts">Keyboard shortcuts</a></li>
+    </ul>
+  </aside>
+
+  <div class="docs-main">
+    <section class="doc-card" id="layouts">
+      <p class="num" data-i18n="docs.layouts.num">01 · Arrangement</p>
+      <h2 data-i18n="docs.layouts.title">Classic Chrome or Arc Sidebar</h2>
+      <p data-i18n="docs.layouts.p1">On first launch Murshid asks which arrangement fits you best, and lets you switch anytime with one click inside <code>murshid://settings</code>, the View menu, or <code>&gt;</code> command bar without closing open tabs.</p>
+      <ul>
+        <li data-i18n="docs.layouts.li1"><strong>Classical Chrome:</strong> horizontal tab strip, colored tab groups, and docked WebBrain side panel.</li>
+        <li data-i18n="docs.layouts.li2"><strong>Arc Sidebar:</strong> resizable vertical rail with Spaces, Favorites, Pinned URLs &amp; collapsible Folders, Today tabs, and <strong>24-hour Auto-Archive</strong> (skipping active, audible, recording, form-dirty, or agent tabs).</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="command-bar">
+      <p class="num" data-i18n="docs.command.num">02 · ⌘T + Omnibox</p>
+      <h2 data-i18n="docs.command.title">Search, commands &amp; WebBrain in one bar</h2>
+      <p data-i18n="docs.command.p1">Press <code>Cmd/Ctrl+L</code> or <code>Cmd/Ctrl+K</code> anywhere — and in Arc Sidebar mode, <code>Cmd/Ctrl+T</code> opens the command bar directly.</p>
+      <ul>
+        <li data-i18n="docs.command.li1"><strong>WebBrain Ask &amp; Act:</strong> start with <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> (or pick <strong>Ask WebBrain</strong> on multi-word queries) to hand prompts directly to the WebBrain panel beside your page.</li>
+        <li data-i18n="docs.command.li2"><strong>Site Search on Tab:</strong> type <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, or <code>ddg</code> and press <kbd>Tab</kbd>.</li>
+        <li data-i18n="docs.command.li3"><strong>Quick modes:</strong> prefix <code>&gt;</code> for browser actions (Switch layout, Boost site, New Easel, Sleep tab) or <code>%</code> to filter open tabs. Frequent picks rise over time with local-only ranking.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="tabs">
+      <p class="num" data-i18n="docs.tabs.num">03 · Tabs &amp; Canvas</p>
+      <h2 data-i18n="docs.tabs.title">Sleeping Tabs, Peek, Boosts &amp; Easels</h2>
+      <ul>
+        <li data-i18n="docs.tabs.li1"><strong>Tab Sleeping &amp; Discarding:</strong> idle background tabs freeze at 30 minutes and discard their renderer at 4 hours, waking automatically on click (pinned, favorite, media, dirty-form, and agent-controlled tabs stay awake).</li>
+        <li data-i18n="docs.tabs.li2"><strong>Session Restore:</strong> debounced atomic snapshots restore windows, bounds, tab groups, and Spaces after restarts (excluding Incognito and app windows).</li>
+        <li data-i18n="docs.tabs.li3"><strong>Peek (<code>Shift+Click</code>):</strong> opens links in a floating preview sheet; press <kbd>Esc</kbd> to dismiss or <kbd>Cmd/Ctrl+O</kbd> to promote to a full tab.</li>
+        <li data-i18n="docs.tabs.li4"><strong>Boosts &amp; Easels:</strong> restyle hosts with CSS/JS + closed Shadow-DOM Element Zapper in <code>murshid://boost</code>, and keep local sticky notes, links, captured images, and sketches in <code>murshid://easel</code>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="privacy">
+      <p class="num" data-i18n="docs.privacy.num">04 · Protection</p>
+      <h2 data-i18n="docs.privacy.title">Adblock modes, HTTPS-Only &amp; Incognito</h2>
+      <ul>
+        <li data-i18n="docs.privacy.li1"><strong>Ad Blocking:</strong> bundled EasyList, EasyPrivacy &amp; uBlock Unbreak with a per-site toolbar shield, <strong>Strict</strong> telemetry blocking mode, custom filter lines, and external filter-list URLs.</li>
+        <li data-i18n="docs.privacy.li2"><strong>HTTPS-Only Mode:</strong> automatically upgrades top-level HTTP requests (skipping <code>localhost</code> / private subnets), catches downgrade redirect loops, and warns with a one-click <em>Continue to HTTP site</em> option.</li>
+        <li data-i18n="docs.privacy.li3"><strong>Non-modal Permissions &amp; Incognito:</strong> prompts appear in a slim top bar and persist per origin; Incognito windows (<kbd>Cmd/Ctrl+Shift+N</kbd>) use an isolated non-persistent session with zero history written.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="mcp">
+      <p class="num" data-i18n="docs.mcp.num">05 · Agents</p>
+      <h2 data-i18n="docs.mcp.title">Local MCP for External Agents</h2>
+      <p data-i18n="docs.mcp.p1">Murshid can act as a local MCP server (off by default) so tools like Claude Code, Claude Desktop, Cursor, or Codex can read pages, capture screenshots, and dispatch trusted input events alongside you — without opening any TCP port.</p>
+
+      <h3 data-i18n="docs.mcp.setupTitle">Connect via stdio bridge</h3>
+      <p data-i18n="docs.mcp.setupText">Turn on <strong>External Agents (MCP)</strong> in <code>murshid://settings</code> and copy the generated snippet into your MCP client config:</p>
+      <pre class="code-block"><code>{
+  "mcpServers": {
+    "murshid": {
+      "command": "/path/to/Murshid",
+      "args": ["--mcp"]
+    }
+  }
+}</code></pre>
+      <p data-i18n="docs.mcp.transportText"><code>--mcp</code> bridges JSON-RPC 2.0 over stdin/stdout to your running Murshid instance via a private Unix domain socket (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) on macOS/Linux or a local named pipe on Windows.</p>
+
+      <h3 data-i18n="docs.mcp.guardTitle">Built-in safety guardrails</h3>
+      <ul>
+        <li data-i18n="docs.mcp.g1"><strong>Per-client approval:</strong> new agent clients require an inline confirmation prompt before running any tool, revocable in Settings.</li>
+        <li data-i18n="docs.mcp.g2"><strong>Private &amp; internal isolation:</strong> Incognito windows, non-persistent sessions, and internal URLs (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) are completely blocked.</li>
+        <li data-i18n="docs.mcp.g3"><strong>Credential redaction &amp; gating:</strong> password inputs are masked in DOM snapshots and blurred in screenshots, auth/cookie headers are stripped from network logs, and <code>page_eval</code> / <code>history_search</code> require explicit opt-in toggles.</li>
+        <li data-i18n="docs.mcp.g4"><strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.</li>
+      </ul>
+
+      <h3 data-i18n="docs.mcp.toolsTitle">Exposed MCP tools (19)</h3>
+      <ul class="tool-pills">
+        <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
+        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
+        <li>page_eval</li><li>history_search</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="shortcuts">
+      <p class="num" data-i18n="docs.keys.num">06 · Reference</p>
+      <h2 data-i18n="docs.keys.title">Keyboard shortcuts</h2>
+      <p data-i18n="docs.keys.p1">Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), and Save/Sidebar (<kbd>Mod+S</kbd>) yield to web applications first and execute in Murshid when unhandled.</p>
+      <table class="kv-table">
+        <thead>
+          <tr>
+            <th data-i18n="docs.keys.colKey">Keys</th>
+            <th data-i18n="docs.keys.colAction">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>T</kbd></td><td data-i18n="docs.keys.r1">Command Bar (Arc) or New Tab (Classic Chrome)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>L</kbd> / <kbd>K</kbd></td><td data-i18n="docs.keys.r2">Focus address / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd> / <kbd>\</kbd></td><td data-i18n="docs.keys.r3">Toggle Arc sidebar (when Arc arrangement is active)</td></tr>
+          <tr><td><kbd>Shift</kbd> + Click</td><td data-i18n="docs.keys.r4">Open link in Peek preview (<kbd>Esc</kbd> closes, <kbd>Cmd/Ctrl+O</kbd> promotes)</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td><td data-i18n="docs.keys.r5">Toggle WebBrain side panel</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td data-i18n="docs.keys.r6">Open Incognito window</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td data-i18n="docs.keys.r7">Reopen last closed tab</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Footer" data-i18n-aria-label="footer.nav">
+      <a href="../" data-i18n="footer.home">Home</a>
+      <a href="../arc/" data-i18n="footer.arc">For Arc users</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy" data-i18n="footer.privacy">Privacy</a>
+    </nav>
+    <p data-i18n="footer.short">GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.</p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

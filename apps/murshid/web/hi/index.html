@@ -86,6 +86,8 @@
     <span class="badge" title="Murshid एक डेवलपमेंट प्रीव्यू है">प्रीव्यू</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/">Arc उपयोगकर्ताओं के लिए</a>
+    <a class="nav-link" href="docs/">दस्तावेज़</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub पर Murshid"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span>Murshid पाएँ</span></a>
     <details class="lang" data-lang>
@@ -95,7 +97,7 @@
         <li><a href="../tr/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
         <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
         <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
-        <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi" aria-current="page">हिन्दी</a></li>
+        <li><a href="./" hreflang="hi" lang="hi" data-lang-link="hi" aria-current="page">हिन्दी</a></li>
         <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
         <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
         <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
@@ -121,6 +123,9 @@
       <a class="button" href="#get" data-get data-win="Windows के लिए डाउनलोड करें" data-mac="macOS के लिए डाउनलोड करें" data-linux="Linux के लिए डाउनलोड करें"><span>Murshid पाएँ</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one">WebBrain से मिलिए</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/">Arc से आ रहे हैं?</a> · <a href="docs/#mcp">एजेंट्स के लिए स्थानीय MCP</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -166,8 +171,8 @@
         <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#1 ब्राउज़ करें</p>
-      <h3>Chromium, अपने टैबों के साथ</h3>
-      <p>टैब जिन्हें आप खींचकर दोबारा खोल सकते हैं, एक पता बार जो खोज भी करता है, डाउनलोड्स, पेज में खोज, ज़ूम, डेवलपर टूल्स, और वे शॉर्टकट जो आपके हाथ पहले से जानते हैं।</p>
+      <h3>Chromium, आपके तरीके से</h3>
+      <p>ड्रैग होने वाले टैब, टैब समूह, Peek प्रीव्यू और सेशन रीस्टोर — या एक क्लिक में वर्टिकल Arc साइडबार पर स्विच करें।</p>
     </article>
 
     <article class="card">
@@ -175,8 +180,8 @@
         <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#2 पूछें और करवाएँ</p>
-      <h3>साइड पैनल में WebBrain</h3>
-      <p>किसी भी पेज, PDF या चुने हुए हिस्से के बारे में पूछें। या बताइए कि क्या कराना है; वह आपके लिए फ़ॉर्म भर देगा, कदम-दर-कदम क्लिक कर देगा और टैबों की तुलना कर देगा।</p>
+      <h3>साइड पैनल और ⌘T में WebBrain</h3>
+      <p>किसी भी पेज, PDF या स्क्रीन के बारे में पूछें, या सीधे ⌘T में <code>@</code> और <code>/act</code> लिखें। एक-क्लिक Stop बटन के साथ आपके अपने टैब में काम करता है।</p>
     </article>
 
     <article class="card">
@@ -192,9 +197,9 @@
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#4 नया टैब</p>
-      <h3>नया टैब जो सुनता है</h3>
-      <p>हर नया टैब WebBrain के पेज पर खुलता है: सवाल, काम या खोज लिखें, वह सीधे पैनल में पहुँच जाती है। पहले से इंस्टॉल और चालू।</p>
+      <p class="num">#4 कमांड बार</p>
+      <h3>जो खोजे भी और चलाए भी</h3>
+      <p>WebBrain प्रॉम्प्ट (<code>@</code>, <code>?</code>), त्वरित कार्रवाइयाँ (<code>&gt;</code>), खुले टैब (<code>%</code>), Tab पर साइट खोज या आर्काइव के लिए ⌘T या ⌘L दबाएँ।</p>
     </article>
 
     <article class="card">
@@ -213,6 +218,57 @@
       <p class="num">#6 ओपन</p>
       <h3>शुरू से आख़िर तक ओपन</h3>
       <p>GPL-3.0; WebBrain के साथ सबकी निगाहों के सामने बना। ब्राउज़र में कोई टेलीमेट्री नहीं। आपके पेजों को छूने वाली हर लाइन पढ़िए।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <rect x="14" y="10" width="92" height="55" rx="3"/>
+          <line x1="42" y1="10" x2="42" y2="65"/>
+          <rect x="20" y="17" width="16" height="6" rx="1"/>
+          <rect x="20" y="28" width="16" height="5" rx="1"/>
+          <rect x="20" y="37" width="16" height="5" rx="1"/>
+          <rect x="20" y="46" width="12" height="5" rx="1"/>
+          <path d="M54 44 L66 25 L80 44 L94 31"/>
+          <circle cx="94" cy="21" r="4"/>
+        </svg>
+      </div>
+      <p class="num">#7 Arc मोड</p>
+      <h3>Spaces, Boosts और Easels</h3>
+      <p class="card-text">रंगीन Spaces, पसंदीदा, पिन किए गए URL और फ़ोल्डर, 24 घंटे का ऑटो-आर्काइव, कस्टम CSS/JS Boosts + एलिमेंट ज़ैपर और स्केच Easels वाला वैकल्पिक साइडबार।</p>
+      <a class="card-link" href="arc/">Arc उपयोगकर्ताओं का स्वागत →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <path d="M60 11 L86 21 V39 C86 52 75 61 60 66 C45 61 34 52 34 39 V21 Z"/>
+          <path d="M51 38 L57 44 L71 30"/>
+        </svg>
+      </div>
+      <p class="num">#8 सुरक्षा</p>
+      <h3>सुरक्षित, शांत और कम RAM</h3>
+      <p class="card-text">अंतर्निहित EasyList, EasyPrivacy और Strict विज्ञापन अवरोध, HTTPS-Only अपग्रेड, गैर-बाधा अनुमति पट्टी, गुप्त विंडो और स्वचालित टैब स्लीप।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <circle cx="60" cy="37.5" r="9"/>
+          <circle cx="30" cy="21" r="5"/>
+          <circle cx="90" cy="21" r="5"/>
+          <circle cx="30" cy="54" r="5"/>
+          <circle cx="90" cy="54" r="5"/>
+          <line x1="35" y1="24" x2="52" y2="33"/>
+          <line x1="85" y1="24" x2="68" y2="33"/>
+          <line x1="35" y1="51" x2="52" y2="42"/>
+          <line x1="85" y1="51" x2="68" y2="42"/>
+        </svg>
+      </div>
+      <p class="num">#9 स्थानीय MCP</p>
+      <h3>बाहरी एजेंट्स के लिए सुरक्षित नियंत्रण</h3>
+      <p class="card-text">Claude Code और Cursor के लिए वैकल्पिक स्थानीय Unix सॉकेट / नेम्ड पाइप सर्वर (<code>--mcp</code>), प्रति-क्लाइंट स्वीकृति और पासवर्ड सुरक्षा के साथ।</p>
+      <a class="card-link" href="docs/#mcp">MCP गाइड पढ़ें →</a>
     </article>
   </div>
 </section>
@@ -278,29 +334,29 @@
       <h3>Windows</h3>
       <p>10 और 11, x64। Arm64 पर स्रोत से चलता है।</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-windows-x64-setup.exe" download>इंस्टॉलर डाउनलोड करें</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.10-windows-x64-setup.exe" download>इंस्टॉलर डाउनलोड करें</a>
       </div>
-      <span class="status">0.1.9 · x64 · 160 MB</span>
+      <span class="status">0.1.10 · x64 · 160 MB</span>
       <p class="fine">अभी कोड-साइन्ड नहीं है, इसलिए Windows SmartScreen इसे रोक सकता है: पहले <b>अधिक जानकारी</b> चुनें, फिर <b>फिर भी चलाएँ</b>।</p>
     </article>
     <article class="platform" data-platform="mac" data-you="आपका सिस्टम">
       <h3>macOS</h3>
       <p>12 Monterey और उसके बाद; Apple Silicon और Intel।</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.8-macos-universal.dmg" download>इंस्टॉलर डाउनलोड करें</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.10-macos-universal.dmg" download>इंस्टॉलर डाउनलोड करें</a>
       </div>
-      <span class="status">0.1.8 · Apple Silicon और Intel · 298 MB</span>
+      <span class="status">0.1.10 · Apple Silicon और Intel · 298 MB</span>
       <p class="fine">Apple द्वारा नोटाइज़्ड नहीं: ऐप पर राइट-क्लिक करें और <b>खोलें</b> चुनें, या <b>सिस्टम सेटिंग्स &gt; गोपनीयता और सुरक्षा &gt; फिर भी खोलें</b> इस्तेमाल करें।</p>
     </article>
     <article class="platform" data-platform="linux" data-you="आपका सिस्टम">
       <h3>Linux</h3>
       <p>x64। Arm64 पर स्रोत से चलता है।</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-linux-x86_64.AppImage" download lang="en">AppImage</a>
-        <a class="button crimson" href="../download/Murshid-0.1.9-linux-amd64.deb" download>.deb</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.10-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.1.10-linux-amd64.deb" download>.deb</a>
       </div>
-      <span class="status">0.1.9 · x64 · 183 MB · 144 MB</span>
-      <p class="fine">AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code></p>
+      <span class="status">0.1.10 · x64 · 183 MB · 145 MB</span>
+      <p class="fine">AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code></p>
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">SHA-256 चेकसम</a></p>
@@ -335,7 +391,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold">गोपनीयता, ख़ूब सोच-समझकर</p>
       <h2 id="privacy-title">जहाँ ज़रूरत है<br><em>वहाँ निजी।</em></h2>
-      <p>Murshid ब्राउज़िंग-इतिहास की सूची नहीं सहेजता। कुकीज़, साइन-इन और साइट स्टोरेज डिफ़ॉल्ट बने रहते हैं, ताकि लौटने पर आपके सेशन तैयार मिलें।</p>
+      <p>आपका इतिहास, Spaces, Boosts और अनुमतियाँ केवल आपके प्रोफ़ाइल फ़ोल्डर में रहती हैं — कभी Murshid सर्वर पर नहीं भेजी जातीं। गुप्त विंडो कोई निशान नहीं छोड़तीं और EasyList व HTTPS-Only हर विज़िट की रक्षा करते हैं।</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -350,6 +406,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="फ़ुटर">
+      <a href="arc/">Arc उपयोगकर्ताओं के लिए</a>
+      <a href="docs/">दस्तावेज़ और MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

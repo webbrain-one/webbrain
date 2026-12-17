@@ -35,6 +35,14 @@
       "en": "Dev Preview",
       "hi": "प्रीव्यू"
     },
+    "nav.arc": {
+      "en": "For Arc users",
+      "hi": "Arc उपयोगकर्ताओं के लिए"
+    },
+    "nav.docs": {
+      "en": "Docs",
+      "hi": "दस्तावेज़"
+    },
     "nav.github": {
       "en": "Murshid on GitHub",
       "hi": "GitHub पर Murshid"
@@ -87,29 +95,13 @@
       "en": "Meet WebBrain",
       "hi": "WebBrain से मिलिए"
     },
-    "hero.terminal.system": {
-      "en": "Your system",
-      "hi": "आपका सिस्टम"
+    "hero.arcLink": {
+      "en": "Switching from Arc?",
+      "hi": "Arc से आ रहे हैं?"
     },
-    "hero.terminal.label": {
-      "en": "Run from source",
-      "hi": "स्रोत से चलाएँ"
-    },
-    "hero.terminal.fast": {
-      "en": "Exclude binaries",
-      "hi": "बाइनरी फ़ाइलें छोड़ें"
-    },
-    "hero.terminal.copy": {
-      "en": "Copy commands",
-      "hi": "कमांड कॉपी करें"
-    },
-    "hero.terminal.copied": {
-      "en": "Copied",
-      "hi": "कॉपी हो गया"
-    },
-    "hero.terminal.note": {
-      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
-      "hi": "केवल सबसे नया commit, और केवल <code>apps/murshid/</code> तथा WebBrain का वह एक्सटेंशन जो यह लोड करता है: कोई इतिहास, रिलीज़ ज़िप, वीडियो या टेस्ट फ़िक्सचर नहीं।"
+    "hero.mcpLink": {
+      "en": "Local MCP for agents",
+      "hi": "एजेंट्स के लिए स्थानीय MCP"
     },
     "hero.alt": {
       "en": "An Ottoman scholar in a white turban, his head on his hand, reading the Quran: a halftone after Osman Hamdi Bey's painting of 1902.",
@@ -148,24 +140,24 @@
       "hi": "#1 ब्राउज़ करें"
     },
     "card1.title": {
-      "en": "Chromium, with tabs",
-      "hi": "Chromium, अपने टैबों के साथ"
+      "en": "Chromium, your way",
+      "hi": "Chromium, आपके तरीके से"
     },
     "card1.text": {
-      "en": "Tabs you can drag and reopen, an address bar that searches, downloads, find in page, zoom, devtools, the shortcuts your hands already know.",
-      "hi": "टैब जिन्हें आप खींचकर दोबारा खोल सकते हैं, एक पता बार जो खोज भी करता है, डाउनलोड्स, पेज में खोज, ज़ूम, डेवलपर टूल्स, और वे शॉर्टकट जो आपके हाथ पहले से जानते हैं।"
+      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
+      "hi": "ड्रैग होने वाले टैब, टैब समूह, Peek प्रीव्यू और सेशन रीस्टोर — या एक क्लिक में वर्टिकल Arc साइडबार पर स्विच करें।"
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "hi": "#2 पूछें और करवाएँ"
     },
     "card2.title": {
-      "en": "WebBrain in the side panel",
-      "hi": "साइड पैनल में WebBrain"
+      "en": "WebBrain in side panel &amp; ⌘T",
+      "hi": "साइड पैनल और ⌘T में WebBrain"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or selection. Or tell it what you want done, and it fills the forms, clicks through the steps and compares the tabs for you.",
-      "hi": "किसी भी पेज, PDF या चुने हुए हिस्से के बारे में पूछें। या बताइए कि क्या कराना है; वह आपके लिए फ़ॉर्म भर देगा, कदम-दर-कदम क्लिक कर देगा और टैबों की तुलना कर देगा।"
+      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
+      "hi": "किसी भी पेज, PDF या स्क्रीन के बारे में पूछें, या सीधे ⌘T में <code>@</code> और <code>/act</code> लिखें। एक-क्लिक Stop बटन के साथ आपके अपने टैब में काम करता है।"
     },
     "card3.num": {
       "en": "#3 Tray",
@@ -180,16 +172,16 @@
       "hi": "WebBrain Companion सिस्टम ट्रे में रहता है और आपके Claude, ChatGPT, Gemini, Grok, Kimi, Muse और Devin सब्सक्रिप्शन 127.0.0.1 पर WebBrain को उपलब्ध कराता है। कोई API कीज़ नहीं।"
     },
     "card4.num": {
-      "en": "#4 New tab",
-      "hi": "#4 नया टैब"
+      "en": "#4 Command bar",
+      "hi": "#4 कमांड बार"
     },
     "card4.title": {
-      "en": "A new tab that listens",
-      "hi": "नया टैब जो सुनता है"
+      "en": "A bar that searches &amp; runs",
+      "hi": "जो खोजे भी और चलाए भी"
     },
     "card4.text": {
-      "en": "Every new tab opens on WebBrain's page: type a question, a task or a search, and it goes straight to the panel. Preinstalled and on.",
-      "hi": "हर नया टैब WebBrain के पेज पर खुलता है: सवाल, काम या खोज लिखें, वह सीधे पैनल में पहुँच जाती है। पहले से इंस्टॉल और चालू।"
+      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
+      "hi": "WebBrain प्रॉम्प्ट (<code>@</code>, <code>?</code>), त्वरित कार्रवाइयाँ (<code>&gt;</code>), खुले टैब (<code>%</code>), Tab पर साइट खोज या आर्काइव के लिए ⌘T या ⌘L दबाएँ।"
     },
     "card5.num": {
       "en": "#5 Local",
@@ -214,6 +206,50 @@
     "card6.text": {
       "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
       "hi": "GPL-3.0; WebBrain के साथ सबकी निगाहों के सामने बना। ब्राउज़र में कोई टेलीमेट्री नहीं। आपके पेजों को छूने वाली हर लाइन पढ़िए।"
+    },
+    "card7.num": {
+      "en": "#7 Arc mode",
+      "hi": "#7 Arc मोड"
+    },
+    "card7.title": {
+      "en": "Spaces, Boosts &amp; Easels",
+      "hi": "Spaces, Boosts और Easels"
+    },
+    "card7.text": {
+      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
+      "hi": "रंगीन Spaces, पसंदीदा, पिन किए गए URL और फ़ोल्डर, 24 घंटे का ऑटो-आर्काइव, कस्टम CSS/JS Boosts + एलिमेंट ज़ैपर और स्केच Easels वाला वैकल्पिक साइडबार।"
+    },
+    "card7.link": {
+      "en": "Welcome, Arc users →",
+      "hi": "Arc उपयोगकर्ताओं का स्वागत →"
+    },
+    "card8.num": {
+      "en": "#8 Protection",
+      "hi": "#8 सुरक्षा"
+    },
+    "card8.title": {
+      "en": "Shielded, calm &amp; light on RAM",
+      "hi": "सुरक्षित, शांत और कम RAM"
+    },
+    "card8.text": {
+      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
+      "hi": "अंतर्निहित EasyList, EasyPrivacy और Strict विज्ञापन अवरोध, HTTPS-Only अपग्रेड, गैर-बाधा अनुमति पट्टी, गुप्त विंडो और स्वचालित टैब स्लीप।"
+    },
+    "card9.num": {
+      "en": "#9 Local MCP",
+      "hi": "#9 स्थानीय MCP"
+    },
+    "card9.title": {
+      "en": "Safe control for external agents",
+      "hi": "बाहरी एजेंट्स के लिए सुरक्षित नियंत्रण"
+    },
+    "card9.text": {
+      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
+      "hi": "Claude Code और Cursor के लिए वैकल्पिक स्थानीय Unix सॉकेट / नेम्ड पाइप सर्वर (<code>--mcp</code>), प्रति-क्लाइंट स्वीकृति और पासवर्ड सुरक्षा के साथ।"
+    },
+    "card9.link": {
+      "en": "Read MCP guide →",
+      "hi": "MCP गाइड पढ़ें →"
     },
     "way.eyebrow": {
       "en": "The way",
@@ -312,8 +348,8 @@
       "hi": "इंस्टॉलर डाउनलोड करें"
     },
     "get.win.status": {
-      "en": "0.1.9 · x64 · 160 MB",
-      "hi": "0.1.9 · x64 · 160 MB"
+      "en": "0.1.10 · x64 · 160 MB",
+      "hi": "0.1.10 · x64 · 160 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -324,8 +360,8 @@
       "hi": "12 Monterey और उसके बाद; Apple Silicon और Intel।"
     },
     "get.mac.status": {
-      "en": "0.1.8 · Apple Silicon and Intel · 298 MB",
-      "hi": "0.1.8 · Apple Silicon और Intel · 298 MB"
+      "en": "0.1.10 · Apple Silicon and Intel · 298 MB",
+      "hi": "0.1.10 · Apple Silicon और Intel · 298 MB"
     },
     "get.mac.fine": {
       "en": "Not notarized by Apple: right-click the app and choose <b>Open</b>, or use <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.",
@@ -336,20 +372,44 @@
       "hi": "x64। Arm64 पर स्रोत से चलता है।"
     },
     "get.linux.status": {
-      "en": "0.1.9 · x64 · 183 MB · 144 MB",
-      "hi": "0.1.9 · x64 · 183 MB · 144 MB"
+      "en": "0.1.10 · x64 · 183 MB · 145 MB",
+      "hi": "0.1.10 · x64 · 183 MB · 145 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>",
-      "hi": "AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>",
+      "hi": "AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>"
+    },
+    "get.checksums": {
+      "en": "SHA-256 checksums",
+      "hi": "SHA-256 चेकसम"
     },
     "get.source": {
       "en": "Source on GitHub",
       "hi": "GitHub पर स्रोत"
     },
-    "get.checksums": {
-      "en": "SHA-256 checksums",
-      "hi": "SHA-256 चेकसम"
+    "hero.terminal.system": {
+      "en": "Your system",
+      "hi": "आपका सिस्टम"
+    },
+    "hero.terminal.label": {
+      "en": "Run from source",
+      "hi": "स्रोत से चलाएँ"
+    },
+    "hero.terminal.fast": {
+      "en": "Exclude binaries",
+      "hi": "बाइनरी फ़ाइलें छोड़ें"
+    },
+    "hero.terminal.copy": {
+      "en": "Copy commands",
+      "hi": "कमांड कॉपी करें"
+    },
+    "hero.terminal.copied": {
+      "en": "Copied",
+      "hi": "कॉपी हो गया"
+    },
+    "hero.terminal.note": {
+      "en": "Only the latest commit, and only <code>apps/murshid/</code> and the WebBrain extension it loads: no history, release zips, videos or test fixtures.",
+      "hi": "केवल सबसे नया commit, और केवल <code>apps/murshid/</code> तथा WebBrain का वह एक्सटेंशन जो यह लोड करता है: कोई इतिहास, रिलीज़ ज़िप, वीडियो या टेस्ट फ़िक्सचर नहीं।"
     },
     "privacy.eyebrow": {
       "en": "Privacy, thoughtfully",
@@ -360,12 +420,20 @@
       "hi": "जहाँ ज़रूरत है<br><em>वहाँ निजी।</em>"
     },
     "privacy.text": {
-      "en": "Murshid doesn’t save a browsing-history list. Cookies, sign-ins and site storage persist by default, so your sessions are ready when you return.",
-      "hi": "Murshid ब्राउज़िंग-इतिहास की सूची नहीं सहेजता। कुकीज़, साइन-इन और साइट स्टोरेज डिफ़ॉल्ट बने रहते हैं, ताकि लौटने पर आपके सेशन तैयार मिलें।"
+      "en": "Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.",
+      "hi": "आपका इतिहास, Spaces, Boosts और अनुमतियाँ केवल आपके प्रोफ़ाइल फ़ोल्डर में रहती हैं — कभी Murshid सर्वर पर नहीं भेजी जातीं। गुप्त विंडो कोई निशान नहीं छोड़तीं और EasyList व HTTPS-Only हर विज़िट की रक्षा करते हैं।"
     },
     "footer.nav": {
       "en": "Footer",
       "hi": "फ़ुटर"
+    },
+    "footer.arc": {
+      "en": "For Arc users",
+      "hi": "Arc उपयोगकर्ताओं के लिए"
+    },
+    "footer.docs": {
+      "en": "Docs &amp; MCP",
+      "hi": "दस्तावेज़ और MCP"
     },
     "footer.privacy": {
       "en": "Privacy",
@@ -374,6 +442,558 @@
     "footer.credits": {
       "en": "GPL-3.0-or-later · Fonts under the SIL Open Font License · <span>Pictures after public-domain works: Osman Hamdi Bey's <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) and <i>Public Scribe</i> (1910); a Mevlevi dervish of the Vanmour series (1700–37); and photographs of Mevlevi dervishes in Constantinople, about 1870–1910, one by Sébah &amp; Joaillier. The dervish and the photographs are in the Rijksmuseum. Privacy illustration: AI-stylized after <i>Dame Turque</i>, via Open Culture.</span>",
       "hi": "GPL-3.0-or-later · फ़ॉन्ट SIL Open Font License के अंतर्गत · <span>तस्वीरें सार्वजनिक परिसर की कृतियों पर आधारित: ओस्मान हमदी बे की <i>इस्लामी धर्मशास्त्री</i> (1902), <i>कछुआ प्रशिक्षक</i> (1906) और <i>सार्वजनिक कातिब</i> (1910); वनमूर श्रृंखला का एक मेवलवी दर्वेश (1700–37); और क़ुस्तुंतुनिया के मेवलवी दर्वेशों की तस्वीरें, लगभग 1870–1910, एक Sébah &amp; Joaillier की। दर्वेश और तस्वीरें Rijksmuseum में हैं। गोपनीयता का चित्र: Open Culture के ज़रिए <i>Dame Turque</i> से AI-शैली में।</span>"
+    },
+    "arc.meta.title": {
+      "en": "Murshid for Arc users — Spaces, Command Bar &amp; Boosts, open source",
+      "hi": "Arc उपयोगकर्ताओं के लिए Murshid — Spaces, कमांड बार और Boosts, ओपन सोर्स"
+    },
+    "arc.meta.description": {
+      "en": "Missing desktop Arc? Murshid brings Spaces, Favorites, Pinned folders, 24-hour Auto-Archive, Boosts, Easels, Peek, and ⌘T with WebBrain AI to Windows, macOS and Linux — open source.",
+      "hi": "डेस्कटॉप Arc की याद आ रही है? Murshid Spaces, पिन फ़ोल्डर, 24 घंटे ऑटो-आर्काइव, Boosts, Easels, Peek और ⌘T में WebBrain को Windows, macOS और Linux पर लाता है।"
+    },
+    "arc.meta.og.title": {
+      "en": "Murshid for Arc users — keep the workflow, open source",
+      "hi": "Arc उपयोगकर्ताओं के लिए Murshid — अपना वर्कफ़्लो खुला रखें"
+    },
+    "arc.meta.og.description": {
+      "en": "Spaces, Pinned Folders, 24h Auto-Archive, Peek, Boosts, Easels, and WebBrain inside ⌘T — on macOS, Windows and Linux.",
+      "hi": "Spaces, पिन फ़ोल्डर, 24h ऑटो-आर्काइव, Peek, Boosts, Easels और ⌘T में WebBrain — macOS, Windows और Linux पर।"
+    },
+    "arc.hero.eyebrow": {
+      "en": "Welcome, Arc users",
+      "hi": "Arc उपयोगकर्ताओं का स्वागत है"
+    },
+    "arc.hero.title": {
+      "en": "Keep the Arc workflow,<br><em>open &amp; alive.</em>",
+      "hi": "Arc का अनुभव पाएं,<br><em>खुला और जीवंत।</em>"
+    },
+    "arc.hero.lede": {
+      "en": "Arc showed what a browser could feel like — vertical spaces, pinned home tabs, command bar, Boosts and Easels — then moved away from desktop. Murshid brings that calm, spatial workspace to <strong>macOS, Windows and Linux</strong> under <strong>GPL-3.0</strong>, with the WebBrain agent woven straight into <code>⌘T</code>.",
+      "hi": "Arc ने दिखाया कि ब्राउज़र कितना शांत और तेज़ हो सकता है — वर्टिकल स्पेस, पिन किए गए होम टैब, कमांड बार, Boosts और Easels — और फिर डेस्कटॉप से पीछे हट गया। Murshid उसी कार्यक्षेत्र को <strong>GPL-3.0</strong> के तहत <strong>macOS, Windows और Linux</strong> पर लाता है, और <code>⌘T</code> में WebBrain को जोड़ता है।"
+    },
+    "arc.hero.cta": {
+      "en": "Download Murshid",
+      "hi": "Murshid डाउनलोड करें"
+    },
+    "arc.hero.docs": {
+      "en": "Read Docs &amp; MCP",
+      "hi": "दस्तावेज़ और MCP"
+    },
+    "arc.hero.shotAlt": {
+      "en": "Murshid in Arc Sidebar mode with Work Space, Favorites, Pinned Reading List folder, Today tabs, and ⌘T Command Bar invoking @summarize with Ask WebBrain and Run Agent.",
+      "hi": "Work Space, पसंदीदा, पिन Reading List फ़ोल्डर, Today टैब और Ask WebBrain व Run Agent दिखाते हुए खुले ⌘T कमांड बार के साथ Arc साइडबार मोड में Murshid।"
+    },
+    "arc.hero.caption": {
+      "en": "⌘T in Arc mode · Spaces, Pinned Folders &amp; Ask WebBrain",
+      "hi": "Arc मोड में ⌘T · Spaces, पिन फ़ोल्डर और Ask WebBrain"
+    },
+    "arc.compare.eyebrow": {
+      "en": "No dogma",
+      "hi": "कोई ज़बरदस्ती नहीं"
+    },
+    "arc.compare.title": {
+      "en": "Two layouts.<br><em>One click apart.</em>",
+      "hi": "दो लेआउट।<br><em>एक क्लिक की दूरी पर।</em>"
+    },
+    "arc.compare.lede": {
+      "en": "Not everyone sitting at your computer wants a vertical sidebar. Murshid asks your preference on first launch, and switches cleanly between Classical Chrome and Arc Sidebar without closing your tabs.",
+      "hi": "आपके कंप्यूटर का उपयोग करने वाला हर व्यक्ति वर्टिकल साइडबार नहीं चाहता। Murshid पहली बार खुलने पर आपकी पसंद पूछता है और बिना टैब बंद किए क्लासिक Chrome और Arc साइडबार के बीच स्विच करता है।"
+    },
+    "arc.compare.chrome.title": {
+      "en": "Classical Chrome",
+      "hi": "क्लासिक Chrome"
+    },
+    "arc.compare.chrome.text": {
+      "en": "Familiar horizontal tab strip with drag reorder, colored tab groups, mute/pin actions, and maximum vertical height for websites.",
+      "hi": "ड्रैग पुनर्व्यवस्था, रंगीन टैब समूह, म्यूट/पिन और वेबसाइटों के लिए अधिकतम वर्टिकल स्थान के साथ परिचित क्षैतिज टैब पट्टी।"
+    },
+    "arc.compare.chrome.alt": {
+      "en": "Murshid running in Classical Chrome mode with horizontal tabs, a colored Docs tab group, omnibox toolbar icons, WebBrain pill, and documentation viewport.",
+      "hi": "क्षैतिज टैब, रंगीन Docs टैब समूह, ओम्निबॉक्स आइकन, WebBrain बटन और दस्तावेज़ दृश्य के साथ क्लासिक Chrome मोड में चलता हुआ Murshid।"
+    },
+    "arc.compare.arc.title": {
+      "en": "Arc Sidebar",
+      "hi": "Arc साइडबार"
+    },
+    "arc.compare.arc.text": {
+      "en": "Resizable left (or RTL right) sidebar holding Spaces, Favorites, Pinned URLs &amp; Folders, Today tabs with 24h auto-archive, and a <code>⌘T</code> command bar.",
+      "hi": "आकार बदलने योग्य साइडबार जिसमें Spaces, पसंदीदा, पिन URL और फ़ोल्डर, 24 घंटे ऑटो-आर्काइव वाले Today टैब और <code>⌘T</code> कमांड बार हैं।"
+    },
+    "arc.compare.arc.alt": {
+      "en": "Murshid running in Arc Sidebar mode showing Work, Personal and Research Spaces, Favorites grid, Reading List pinned folder, Today tab group, and Archive button.",
+      "hi": "Work, Personal और Research Spaces, पसंदीदा ग्रिड, Reading List पिन फ़ोल्डर, Today टैब समूह और आर्काइव बटन दिखाता हुआ Arc साइडबार मोड में Murshid।"
+    },
+    "arc.features.eyebrow": {
+      "en": "What moves over",
+      "hi": "क्या-क्या मिलता है"
+    },
+    "arc.features.title": {
+      "en": "Everything you loved about Arc,<br><em>plus a local agent.</em>",
+      "hi": "Arc में जो कुछ आपको पसंद था,<br><em>और एक स्थानीय एजेंट।</em>"
+    },
+    "arc.features.lede": {
+      "en": "Built straight into Electron &amp; Chromium so tabs stay fast, local, and scriptable.",
+      "hi": "सीधे Electron और Chromium में निर्मित ताकि टैब तेज़, स्थानीय और स्क्रिप्ट-योग्य रहें।"
+    },
+    "arc.f1.num": {
+      "en": "01 · Sidebar",
+      "hi": "01 · साइडबार"
+    },
+    "arc.f1.title": {
+      "en": "Spaces, Favorites &amp; Folders",
+      "hi": "Spaces, पसंदीदा और फ़ोल्डर"
+    },
+    "arc.f1.text": {
+      "en": "Separate Work, Personal and Research with icon accents, shared Favorites, collapsible folders, and Pinned tabs that keep their home URL.",
+      "hi": "कार्य, व्यक्तिगत और शोध को अलग रखें; साझा पसंदीदा, फ़ोल्डर और ऐसे पिन टैब जो अपना मूल URL याद रखते हैं।"
+    },
+    "arc.f2.num": {
+      "en": "02 · Hygiene",
+      "hi": "02 · स्वच्छता"
+    },
+    "arc.f2.title": {
+      "en": "Today tabs &amp; 24h Auto-Archive",
+      "hi": "Today टैब और 24h ऑटो-आर्काइव"
+    },
+    "arc.f2.text": {
+      "en": "Unpinned tabs idle for 24 hours drift neatly into a searchable Archive drawer — while active, media, form-dirty and agent tabs stay safe.",
+      "hi": "24 घंटे निष्क्रिय रहने वाले अनपिन टैब खोजने योग्य आर्काइव में चले जाते हैं — जबकि सक्रिय, ऑडियो, फ़ॉर्म और एजेंट टैब सुरक्षित रहते हैं।"
+    },
+    "arc.f3.num": {
+      "en": "03 · ⌘T + AI",
+      "hi": "03 · ⌘T + AI"
+    },
+    "arc.f3.title": {
+      "en": "Command Bar that runs WebBrain",
+      "hi": "WebBrain चलाने वाला कमांड बार"
+    },
+    "arc.f3.text": {
+      "en": "<code>⌘T</code> opens a launcher for open tabs (<code>%</code>), actions (<code>&gt;</code>) and Site Search (<code>Tab</code>) — plus <code>@</code>, <code>?</code> and <code>/act</code> to ask or drive your page with WebBrain.",
+      "hi": "<code>⌘T</code> खुले टैब (<code>%</code>), कार्रवाइयाँ (<code>&gt;</code>) और साइट खोज (<code>Tab</code>) खोलता है — साथ ही WebBrain के लिए <code>@</code>, <code>?</code> और <code>/act</code>।"
+    },
+    "arc.f4.num": {
+      "en": "04 · Quick look",
+      "hi": "04 · त्वरित झलक"
+    },
+    "arc.f4.title": {
+      "en": "Peek previews on Shift+Click",
+      "hi": "Shift+क्लिक पर Peek प्रीव्यू"
+    },
+    "arc.f4.text": {
+      "en": "Glance at links inside a centered floating overlay without dirtying your tab stack. Press <code>Esc</code> to drop it or <code>Cmd/Ctrl+O</code> to promote to a real tab.",
+      "hi": "बिना टैब बढ़ाए फ़्लोटिंग विंडो में लिंक देखें। बंद करने के लिए <code>Esc</code> या पूर्ण टैब बनाने के लिए <code>Cmd/Ctrl+O</code> दबाएँ।"
+    },
+    "arc.f5.num": {
+      "en": "05 · Craft",
+      "hi": "05 · कस्टम"
+    },
+    "arc.f5.title": {
+      "en": "Boosts &amp; Element Zapper",
+      "hi": "Boosts और एलिमेंट ज़ैपर"
+    },
+    "arc.f5.text": {
+      "en": "Write per-host CSS (and optional JS) in <code>murshid://boost</code> or click any irritating banner with the isolated Shadow-DOM zapper to hide it forever.",
+      "hi": "<code>murshid://boost</code> में प्रति-साइट CSS (और वैकल्पिक JS) लिखें या Shadow-DOM ज़ैपर से अनचाहे बैनर एक क्लिक में छिपाएँ।"
+    },
+    "arc.f6.num": {
+      "en": "06 · Canvas",
+      "hi": "06 · कैनवास"
+    },
+    "arc.f6.title": {
+      "en": "Easels for thinking",
+      "hi": "सोचने के लिए Easels"
+    },
+    "arc.f6.text": {
+      "en": "Open <code>murshid://easel</code> directly from the sidebar or <code>&gt;New easel</code> to collect sticky notes, links, screenshots and freehand strokes locally.",
+      "hi": "साइडबार या <code>&gt;New easel</code> से <code>murshid://easel</code> खोलें और नोट्स, लिंक, स्क्रीनशॉट व रेखाचित्र स्थानीय रूप से सहेजें।"
+    },
+    "arc.f7.num": {
+      "en": "07 · Memory",
+      "hi": "07 · मेमोरी"
+    },
+    "arc.f7.title": {
+      "en": "Sleeping Tabs &amp; Session Restore",
+      "hi": "स्लीपिंग टैब और सेशन रीस्टोर"
+    },
+    "arc.f7.text": {
+      "en": "Background tabs freeze at 30 minutes and discard at 4 hours, while atomic snapshots restore windows, bounds, Spaces and tab groups across restarts.",
+      "hi": "पृष्ठभूमि टैब 30 मिनट में फ़्रीज़ और 4 घंटे में डिस्कार्ड हो जाते हैं, जबकि स्नैपशॉट रीस्टार्ट के बाद विंडो, समूह और Spaces बहाल करते हैं।"
+    },
+    "arc.f8.num": {
+      "en": "08 · Privacy",
+      "hi": "08 · गोपनीयता"
+    },
+    "arc.f8.title": {
+      "en": "Adblock, Strict mode &amp; HTTPS-Only",
+      "hi": "विज्ञापन अवरोध, Strict मोड और HTTPS-Only"
+    },
+    "arc.f8.text": {
+      "en": "EasyList, EasyPrivacy, uBlock Unbreak and custom filter lists built in — paired with main-frame HTTPS upgrades, non-modal permission bar and Incognito windows.",
+      "hi": "EasyList, EasyPrivacy, uBlock Unbreak और कस्टम सूचियाँ — साथ में मुख्य HTTPS अपग्रेड, इनलाइन अनुमति पट्टी और गुप्त विंडो।"
+    },
+    "arc.f9.num": {
+      "en": "09 · Extensible",
+      "hi": "09 · विस्तार योग्य"
+    },
+    "arc.f9.title": {
+      "en": "Local MCP + Your AI Plans",
+      "hi": "स्थानीय MCP + आपके AI प्लान"
+    },
+    "arc.f9.text": {
+      "en": "Use Claude, ChatGPT, Gemini or local models via WebBrain Companion, or connect Claude Code / Cursor over an opt-in local socket with one-click Stop.",
+      "hi": "Companion के ज़रिए Claude, ChatGPT, Gemini या स्थानीय मॉडल चलाएँ, या एक-क्लिक Stop के साथ Claude Code / Cursor जोड़ें।"
+    },
+    "arc.keys.eyebrow": {
+      "en": "Muscle memory",
+      "hi": "अभ्यास"
+    },
+    "arc.keys.title": {
+      "en": "The shortcuts <em>already fit.</em>",
+      "hi": "शॉर्टकट <em>पहले से परिचित हैं।</em>"
+    },
+    "arc.keys.lede": {
+      "en": "Shortcuts yield to web apps first (like Find and Search in Notion or GitHub) and trigger Murshid only if unhandled.",
+      "hi": "शॉर्टकट पहले वेब ऐप (जैसे Notion या GitHub) को प्राथमिकता देते हैं और न पकड़े जाने पर ही Murshid चलाते हैं।"
+    },
+    "arc.keys.colKey": {
+      "en": "Shortcut",
+      "hi": "शॉर्टकट"
+    },
+    "arc.keys.colArc": {
+      "en": "Classic / Arc Action",
+      "hi": "क्लासिक / Arc कार्य"
+    },
+    "arc.keys.colExtra": {
+      "en": "In Murshid",
+      "hi": "Murshid में"
+    },
+    "arc.keys.k1.action": {
+      "en": "Command Bar (Arc) / New Tab (Classic)",
+      "hi": "कमांड बार (Arc) / नया टैब (क्लासिक)"
+    },
+    "arc.keys.k1.extra": {
+      "en": "Type <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> to talk straight to WebBrain.",
+      "hi": "सीधे WebBrain से बात करने के लिए <code>@</code>, <code>?</code>, <code>/ask</code> या <code>/act</code> लिखें।"
+    },
+    "arc.keys.k2.action": {
+      "en": "Toggle Arc sidebar",
+      "hi": "Arc साइडबार टॉगल करें"
+    },
+    "arc.keys.k2.extra": {
+      "en": "Yields <code>Mod+S</code> to pages like Google Docs/Notion when they capture Save first.",
+      "hi": "Google Docs/Notion द्वारा Save पकड़ने पर <code>Mod+S</code> पहले पेज को मिलता है।"
+    },
+    "arc.keys.k3.action": {
+      "en": "Focus Command Bar / Omnibox",
+      "hi": "कमांड / एड्रेस बार फ़ोकस"
+    },
+    "arc.keys.k3.extra": {
+      "en": "Yields to in-page command palettes first; focuses Murshid if unhandled.",
+      "hi": "पहले पेज-आधारित कमांड पैलेट को मौका देता है; फिर Murshid फ़ोकस होता है।"
+    },
+    "arc.keys.k4.action": {
+      "en": "Open link in Peek",
+      "hi": "Peek में लिंक खोलें"
+    },
+    "arc.keys.k4.extra": {
+      "en": "<kbd>Esc</kbd> closes preview; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> promotes to a full tab.",
+      "hi": "<kbd>Esc</kbd> बंद करता है; <kbd>Cmd/Ctrl</kbd> + <kbd>O</kbd> पूरा टैब बनाता है।"
+    },
+    "arc.keys.k5.action": {
+      "en": "Toggle WebBrain Side Panel",
+      "hi": "WebBrain साइड पैनल टॉगल करें"
+    },
+    "arc.keys.k5.extra": {
+      "en": "Reads pages, PDFs, or screens using your own AI plans or local models.",
+      "hi": "आपके अपने AI प्लान या स्थानीय मॉडल से पेज, PDF या स्क्रीन पढ़ता है।"
+    },
+    "arc.keys.k6.action": {
+      "en": "New Incognito Window",
+      "hi": "नई गुप्त विंडो"
+    },
+    "arc.keys.k6.extra": {
+      "en": "Non-persistent session: zero history written, hidden from WebBrain &amp; MCP agents.",
+      "hi": "अस्थायी सेशन: कोई इतिहास नहीं लिखा जाता, WebBrain व MCP एजेंट से छिपा रहता है।"
+    },
+    "arc.honest1.title": {
+      "en": "Cross-platform &amp; GPL-3.0",
+      "hi": "क्रॉस-प्लेटफ़ॉर्म और GPL-3.0"
+    },
+    "arc.honest1.text": {
+      "en": "Ships on Windows, macOS and Linux. No mandatory Arc account, no cloud waitlist, and every file stays locally in your profile.",
+      "hi": "Windows, macOS और Linux पर चलता है। कोई अनिवार्य Arc खाता या क्लाउड प्रतीक्षा नहीं, हर फ़ाइल आपके प्रोफ़ाइल में स्थानीय रहती है।"
+    },
+    "arc.honest2.title": {
+      "en": "Transparent on DRM",
+      "hi": "DRM पर पारदर्शिता"
+    },
+    "arc.honest2.text": {
+      "en": "Unlike closed-source Chrome/macOS wrappers, Murshid avoids platform-only WKWebView hacks; open-source Chromium builds may not play Widevine-encrypted video streams yet.",
+      "hi": "बंद-स्रोत macOS रैपर्स के विपरीत Murshid WKWebView हैक्स से बचता है; ओपन-सोर्स Chromium बिल्ड अभी Widevine स्ट्रीम नहीं चला सकते।"
+    },
+    "arc.honest3.title": {
+      "en": "Ready to try?",
+      "hi": "आज़माने को तैयार?"
+    },
+    "arc.honest3.link": {
+      "en": "Grab an installer or clone from source →",
+      "hi": "इंस्टॉलर डाउनलोड करें या सोर्स से चलाएँ →"
+    },
+    "footer.home": {
+      "en": "Home",
+      "hi": "होम"
+    },
+    "footer.short": {
+      "en": "GPL-3.0-or-later · Open source Chromium browser with WebBrain built in.",
+      "hi": "GPL-3.0-or-later · WebBrain अंतर्निहित ओपन-सोर्स Chromium ब्राउज़र।"
+    },
+    "docs.meta.title": {
+      "en": "Murshid Docs — Layouts, ⌘T WebBrain, Adblock &amp; Local MCP",
+      "hi": "Murshid दस्तावेज़ — लेआउट, ⌘T WebBrain, एडब्लॉक और स्थानीय MCP"
+    },
+    "docs.meta.description": {
+      "en": "Complete guide to Murshid: switching between Classic Chrome and Arc Sidebar, WebBrain in ⌘T, Tab Sleeping, HTTPS-Only, Adblock modes, and connecting external agents via Local MCP (--mcp).",
+      "hi": "Murshid की पूरी गाइड: Classic Chrome और Arc साइडबार, ⌘T में WebBrain, टैब स्लीपिंग, HTTPS-Only, विज्ञापन अवरोध और स्थानीय MCP (--mcp)।"
+    },
+    "docs.meta.og.title": {
+      "en": "Murshid Docs &amp; Agent Guide",
+      "hi": "Murshid दस्तावेज़ और एजेंट गाइड"
+    },
+    "docs.meta.og.description": {
+      "en": "Classic Chrome or Arc Sidebar, WebBrain inside ⌘T, Strict Adblock, HTTPS-Only, and local Unix-socket MCP control.",
+      "hi": "Classic Chrome या Arc साइडबार, ⌘T में WebBrain, Strict एडब्लॉक, HTTPS-Only और स्थानीय MCP नियंत्रण।"
+    },
+    "docs.hero.eyebrow": {
+      "en": "Reference &amp; Agents",
+      "hi": "संदर्भ और एजेंट्स"
+    },
+    "docs.hero.title": {
+      "en": "Inside <em>Murshid.</em>",
+      "hi": "<em>Murshid</em> के भीतर।"
+    },
+    "docs.hero.lede": {
+      "en": "How Murshid combines familiar Chromium browsing, optional Arc workspaces, <code>⌘T</code> WebBrain integration, built-in protection, and opt-in Local MCP control for external agents.",
+      "hi": "कैसे Murshid परिचित Chromium ब्राउज़िंग, वैकल्पिक Arc कार्यक्षेत्र, <code>⌘T</code> WebBrain एकीकरण, सुरक्षा और स्थानीय MCP नियंत्रण को जोड़ता है।"
+    },
+    "docs.hero.ctaMcp": {
+      "en": "Local MCP setup",
+      "hi": "स्थानीय MCP सेटअप"
+    },
+    "docs.hero.ctaArc": {
+      "en": "Switching from Arc?",
+      "hi": "Arc से आ रहे हैं?"
+    },
+    "docs.toc.title": {
+      "en": "Contents",
+      "hi": "विषय-सूची"
+    },
+    "docs.toc.layouts": {
+      "en": "Chrome &amp; Arc layouts",
+      "hi": "Chrome और Arc लेआउट"
+    },
+    "docs.toc.command": {
+      "en": "Command bar &amp; WebBrain",
+      "hi": "कमांड बार और WebBrain"
+    },
+    "docs.toc.tabs": {
+      "en": "Tabs, Sleep, Peek &amp; Boosts",
+      "hi": "टैब, स्लीप, Peek और Boosts"
+    },
+    "docs.toc.privacy": {
+      "en": "Adblock, HTTPS-Only &amp; Privacy",
+      "hi": "एडब्लॉक, HTTPS-Only और गोपनीयता"
+    },
+    "docs.toc.mcp": {
+      "en": "External Agents (Local MCP)",
+      "hi": "बाहरी एजेंट्स (स्थानीय MCP)"
+    },
+    "docs.toc.shortcuts": {
+      "en": "Keyboard shortcuts",
+      "hi": "कीबोर्ड शॉर्टकट"
+    },
+    "docs.layouts.num": {
+      "en": "01 · Arrangement",
+      "hi": "01 · व्यवस्था"
+    },
+    "docs.layouts.title": {
+      "en": "Classic Chrome or Arc Sidebar",
+      "hi": "Classic Chrome या Arc साइडबार"
+    },
+    "docs.layouts.p1": {
+      "en": "On first launch Murshid asks which arrangement fits you best, and lets you switch anytime with one click inside <code>murshid://settings</code>, the View menu, or <code>&gt;</code> command bar without closing open tabs.",
+      "hi": "पहली बार लॉन्च पर Murshid आपकी पसंद पूछता है और बिना टैब बंद किए <code>murshid://settings</code>, View मेनू या <code>&gt;</code> से स्विच करने देता है।"
+    },
+    "docs.layouts.li1": {
+      "en": "<strong>Classical Chrome:</strong> horizontal tab strip, colored tab groups, and docked WebBrain side panel.",
+      "hi": "<strong>Classic Chrome:</strong> क्षैतिज टैब पट्टी, रंगीन टैब समूह और डॉक किया गया WebBrain साइड पैनल।"
+    },
+    "docs.layouts.li2": {
+      "en": "<strong>Arc Sidebar:</strong> resizable vertical rail with Spaces, Favorites, Pinned URLs &amp; collapsible Folders, Today tabs, and <strong>24-hour Auto-Archive</strong> (skipping active, audible, recording, form-dirty, or agent tabs).",
+      "hi": "<strong>Arc साइडबार:</strong> Spaces, पसंदीदा, पिन किए गए URL और फ़ोल्डर, Today टैब और <strong>24 घंटे का ऑटो-आर्काइव</strong>।"
+    },
+    "docs.command.num": {
+      "en": "02 · ⌘T + Omnibox",
+      "hi": "02 · ⌘T + ओम्निबॉक्स"
+    },
+    "docs.command.title": {
+      "en": "Search, commands &amp; WebBrain in one bar",
+      "hi": "एक बार में खोज, कमांड और WebBrain"
+    },
+    "docs.command.p1": {
+      "en": "Press <code>Cmd/Ctrl+L</code> or <code>Cmd/Ctrl+K</code> anywhere — and in Arc Sidebar mode, <code>Cmd/Ctrl+T</code> opens the command bar directly.",
+      "hi": "कहीं भी <code>Cmd/Ctrl+L</code> या <code>Cmd/Ctrl+K</code> दबाएँ — और Arc साइडबार मोड में <code>Cmd/Ctrl+T</code> सीधे कमांड बार खोलता है।"
+    },
+    "docs.command.li1": {
+      "en": "<strong>WebBrain Ask &amp; Act:</strong> start with <code>@</code>, <code>?</code>, <code>/ask</code>, or <code>/act</code> (or pick <strong>Ask WebBrain</strong> on multi-word queries) to hand prompts directly to the WebBrain panel beside your page.",
+      "hi": "<strong>WebBrain Ask और Act:</strong> सीधे साइड पैनल को प्रॉम्प्ट भेजने के लिए <code>@</code>, <code>?</code>, <code>/ask</code> या <code>/act</code> से शुरू करें (या <strong>WebBrain से पूछें</strong> चुनें)।"
+    },
+    "docs.command.li2": {
+      "en": "<strong>Site Search on Tab:</strong> type <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code>, or <code>ddg</code> and press <kbd>Tab</kbd>.",
+      "hi": "<strong>Tab पर साइट खोज:</strong> <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> या <code>ddg</code> लिखकर <kbd>Tab</kbd> दबाएँ।"
+    },
+    "docs.command.li3": {
+      "en": "<strong>Quick modes:</strong> prefix <code>&gt;</code> for browser actions (Switch layout, Boost site, New Easel, Sleep tab) or <code>%</code> to filter open tabs. Frequent picks rise over time with local-only ranking.",
+      "hi": "<strong>त्वरित मोड:</strong> ब्राउज़र कमांड के लिए <code>&gt;</code> या खुले टैब फ़िल्टर करने के लिए <code>%</code> लिखें; स्थानीय रैंकिंग चयन से सीखती है।"
+    },
+    "docs.tabs.num": {
+      "en": "03 · Tabs &amp; Canvas",
+      "hi": "03 · टैब और कैनवास"
+    },
+    "docs.tabs.title": {
+      "en": "Sleeping Tabs, Peek, Boosts &amp; Easels",
+      "hi": "स्लीपिंग टैब, Peek, Boosts और Easels"
+    },
+    "docs.tabs.li1": {
+      "en": "<strong>Tab Sleeping &amp; Discarding:</strong> idle background tabs freeze at 30 minutes and discard their renderer at 4 hours, waking automatically on click (pinned, favorite, media, dirty-form, and agent-controlled tabs stay awake).",
+      "hi": "<strong>टैब स्लीपिंग:</strong> निष्क्रिय पृष्ठभूमि टैब 30 मिनट में फ़्रीज़ और 4 घंटे में डिस्कार्ड होकर क्लिक पर पुनः जागते हैं।"
+    },
+    "docs.tabs.li2": {
+      "en": "<strong>Session Restore:</strong> debounced atomic snapshots restore windows, bounds, tab groups, and Spaces after restarts (excluding Incognito and app windows).",
+      "hi": "<strong>सेशन रीस्टोर:</strong> परमाणु स्नैपशॉट रीस्टार्ट के बाद विंडो, आकार, समूह और Spaces बहाल करते हैं (गुप्त विंडो को छोड़कर)।"
+    },
+    "docs.tabs.li3": {
+      "en": "<strong>Peek (<code>Shift+Click</code>):</strong> opens links in a floating preview sheet; press <kbd>Esc</kbd> to dismiss or <kbd>Cmd/Ctrl+O</kbd> to promote to a full tab.",
+      "hi": "<strong>Peek (<code>Shift+क्लिक</code>):</strong> लिंक को फ़्लोटिंग कार्ड में खोलता है; <kbd>Esc</kbd> बंद करता है और <kbd>Cmd/Ctrl+O</kbd> टैब बनाता है।"
+    },
+    "docs.tabs.li4": {
+      "en": "<strong>Boosts &amp; Easels:</strong> restyle hosts with CSS/JS + closed Shadow-DOM Element Zapper in <code>murshid://boost</code>, and keep local sticky notes, links, captured images, and sketches in <code>murshid://easel</code>.",
+      "hi": "<strong>Boosts और Easels:</strong> <code>murshid://boost</code> में CSS/JS और Shadow-DOM ज़ैपर, तथा <code>murshid://easel</code> में स्थानीय नोट्स व स्केच।"
+    },
+    "docs.privacy.num": {
+      "en": "04 · Protection",
+      "hi": "04 · सुरक्षा"
+    },
+    "docs.privacy.title": {
+      "en": "Adblock modes, HTTPS-Only &amp; Incognito",
+      "hi": "एडब्लॉक मोड, HTTPS-Only और गुप्त विंडो"
+    },
+    "docs.privacy.li1": {
+      "en": "<strong>Ad Blocking:</strong> bundled EasyList, EasyPrivacy &amp; uBlock Unbreak with a per-site toolbar shield, <strong>Strict</strong> telemetry blocking mode, custom filter lines, and external filter-list URLs.",
+      "hi": "<strong>एड ब्लॉकिंग:</strong> प्रति-साइट शील्ड, <strong>Strict</strong> टेलीमेट्री अवरोध, कस्टम नियम और बाहरी सूची URL के साथ EasyList, EasyPrivacy और Unbreak।"
+    },
+    "docs.privacy.li2": {
+      "en": "<strong>HTTPS-Only Mode:</strong> automatically upgrades top-level HTTP requests (skipping <code>localhost</code> / private subnets), catches downgrade redirect loops, and warns with a one-click <em>Continue to HTTP site</em> option.",
+      "hi": "<strong>HTTPS-Only मोड:</strong> मुख्य HTTP अनुरोधों को स्वचालित अपग्रेड करता है (<code>localhost</code> और स्थानीय पते छोड़कर), डाउनग्रेड लूप पकड़ता है और <em>HTTP साइट जारी रखें</em> विकल्प देता है।"
+    },
+    "docs.privacy.li3": {
+      "en": "<strong>Non-modal Permissions &amp; Incognito:</strong> prompts appear in a slim top bar and persist per origin; Incognito windows (<kbd>Cmd/Ctrl+Shift+N</kbd>) use an isolated non-persistent session with zero history written.",
+      "hi": "<strong>इनलाइन अनुमतियाँ और गुप्त मोड:</strong> ऊपरी बार में सहेजी गई अनुमतियाँ; गुप्त विंडो (<kbd>Cmd/Ctrl+Shift+N</kbd>) बिना किसी इतिहास के चलती है।"
+    },
+    "docs.mcp.num": {
+      "en": "05 · Agents",
+      "hi": "05 · एजेंट्स"
+    },
+    "docs.mcp.title": {
+      "en": "Local MCP for External Agents",
+      "hi": "बाहरी एजेंट्स के लिए स्थानीय MCP"
+    },
+    "docs.mcp.p1": {
+      "en": "Murshid can act as a local MCP server (off by default) so tools like Claude Code, Claude Desktop, Cursor, or Codex can read pages, capture screenshots, and dispatch trusted input events alongside you — without opening any TCP port.",
+      "hi": "Murshid बिना कोई TCP पोर्ट खोले Claude Code, Claude Desktop, Cursor या Codex को पेज पढ़ने और विश्वसनीय इनपुट भेजने के लिए स्थानीय MCP सर्वर (डिफ़ॉल्ट बंद) बन सकता है।"
+    },
+    "docs.mcp.setupTitle": {
+      "en": "Connect via stdio bridge",
+      "hi": "stdio ब्रिज से जुड़ें"
+    },
+    "docs.mcp.setupText": {
+      "en": "Turn on <strong>External Agents (MCP)</strong> in <code>murshid://settings</code> and copy the generated snippet into your MCP client config:",
+      "hi": "<code>murshid://settings</code> में <strong>External Agents (MCP)</strong> चालू करें और अपने MCP क्लाइंट में यह कॉन्फ़िग डालें:"
+    },
+    "docs.mcp.transportText": {
+      "en": "<code>--mcp</code> bridges JSON-RPC 2.0 over stdin/stdout to your running Murshid instance via a private Unix domain socket (<code>&lt;profile&gt;/mcp.sock</code>, mode <code>0600</code>) on macOS/Linux or a local named pipe on Windows.",
+      "hi": "<code>--mcp</code> stdin/stdout JSON-RPC 2.0 को macOS/Linux पर निजी Unix सॉकेट (<code>&lt;profile&gt;/mcp.sock</code>, मोड <code>0600</code>) या Windows पर नेम्ड पाइप से जोड़ता है।"
+    },
+    "docs.mcp.guardTitle": {
+      "en": "Built-in safety guardrails",
+      "hi": "अंतर्निहित सुरक्षा गार्डरेल्स"
+    },
+    "docs.mcp.g1": {
+      "en": "<strong>Per-client approval:</strong> new agent clients require an inline confirmation prompt before running any tool, revocable in Settings.",
+      "hi": "<strong>प्रति-क्लाइंट स्वीकृति:</strong> नए क्लाइंट को किसी भी टूल से पहले इनलाइन स्वीकृति चाहिए।"
+    },
+    "docs.mcp.g2": {
+      "en": "<strong>Private &amp; internal isolation:</strong> Incognito windows, non-persistent sessions, and internal URLs (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) are completely blocked.",
+      "hi": "<strong>निजी और आंतरिक अलगाव:</strong> गुप्त विंडो और आंतरिक URL (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) पूरी तरह अवरुद्ध हैं।"
+    },
+    "docs.mcp.g3": {
+      "en": "<strong>Credential redaction &amp; gating:</strong> password inputs are masked in DOM snapshots and blurred in screenshots, auth/cookie headers are stripped from network logs, and <code>page_eval</code> / <code>history_search</code> require explicit opt-in toggles.",
+      "hi": "<strong>क्रेडेंशियल सुरक्षा:</strong> स्नैपशॉट में पासवर्ड छिपे रहते हैं, स्क्रीनशॉट में धुंधले होते हैं, auth/cookie हेडर हटाए जाते हैं, और <code>page_eval</code>/<code>history_search</code> वैकल्पिक हैं।"
+    },
+    "docs.mcp.g4": {
+      "en": "<strong>Visible Stop control:</strong> mutating actions raise a floating <em>“&lt;Agent&gt; is using Murshid”</em> pill with an immediate <strong>Stop</strong> button.",
+      "hi": "<strong>स्पष्ट Stop बटन:</strong> परिवर्तन करने वाले कार्य <em>“&lt;Agent&gt; is using Murshid”</em> फ़्लोटिंग पिल और तुरंत <strong>Stop</strong> बटन दिखाते हैं।"
+    },
+    "docs.mcp.toolsTitle": {
+      "en": "Exposed MCP tools (19)",
+      "hi": "उपलब्ध MCP टूल (19)"
+    },
+    "docs.keys.num": {
+      "en": "06 · Reference",
+      "hi": "06 · संदर्भ"
+    },
+    "docs.keys.title": {
+      "en": "Keyboard shortcuts",
+      "hi": "कीबोर्ड शॉर्टकट"
+    },
+    "docs.keys.p1": {
+      "en": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>), and Save/Sidebar (<kbd>Mod+S</kbd>) yield to web applications first and execute in Murshid when unhandled.",
+      "hi": "Find (<kbd>Mod+F</kbd>), Command Palette (<kbd>Mod+K</kbd>) और Save/Sidebar (<kbd>Mod+S</kbd>) पहले वेब ऐप को अवसर देते हैं।"
+    },
+    "docs.keys.colKey": {
+      "en": "Keys",
+      "hi": "कुंजियाँ"
+    },
+    "docs.keys.colAction": {
+      "en": "Action",
+      "hi": "कार्रवाई"
+    },
+    "docs.keys.r1": {
+      "en": "Command Bar (Arc) or New Tab (Classic Chrome)",
+      "hi": "कमांड बार (Arc) या नया टैब (Classic Chrome)"
+    },
+    "docs.keys.r2": {
+      "en": "Focus address / command bar (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)",
+      "hi": "एड्रेस / कमांड बार फ़ोकस (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)"
+    },
+    "docs.keys.r3": {
+      "en": "Toggle Arc sidebar (when Arc arrangement is active)",
+      "hi": "Arc साइडबार टॉगल करें"
+    },
+    "docs.keys.r4": {
+      "en": "Open link in Peek preview (<kbd>Esc</kbd> closes, <kbd>Cmd/Ctrl+O</kbd> promotes)",
+      "hi": "Peek प्रीव्यू में लिंक खोलें (<kbd>Esc</kbd> बंद, <kbd>Cmd/Ctrl+O</kbd> टैब)"
+    },
+    "docs.keys.r5": {
+      "en": "Toggle WebBrain side panel",
+      "hi": "WebBrain साइड पैनल टॉगल करें"
+    },
+    "docs.keys.r6": {
+      "en": "Open Incognito window",
+      "hi": "गुप्त विंडो खोलें"
+    },
+    "docs.keys.r7": {
+      "en": "Reopen last closed tab",
+      "hi": "अंतिम बंद टैब पुनः खोलें"
     }
   }
 }

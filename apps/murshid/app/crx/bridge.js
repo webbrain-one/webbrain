@@ -19,6 +19,17 @@ const CHANNEL = 'murshid-crx';
 const EVENT_CHANNEL = 'murshid-crx-event';
 // webRequest events that report where a request went (ip, redirect, error).
 const OFFSCREEN_RESPONSE_EVENTS = ['onBeforeRedirect', 'onResponseStarted', 'onErrorOccurred'];
+const MUTATING_CDP_METHODS = new Set([
+  'Input.dispatchMouseEvent',
+  'Input.dispatchKeyEvent',
+  'Input.insertText',
+  'DOM.setFileInputFiles',
+  'DOM.focus',
+  'Page.navigate',
+  'Page.reload',
+  'Runtime.evaluate',
+  'Runtime.callFunctionOn',
+]);
 
 class CrxBridge {
   constructor(ctx) {
@@ -365,9 +376,104 @@ class CrxBridge {
   onTabRemoved(tabId) {
     this.panelTab.delete(tabId);
     this.panelOpenTabs.delete(tabId);
-    for (const group of this.groups.values()) group.tabIds.delete(tabId);
+    for (const [gid, group] of this.groups) {
+      group.tabIds.delete(tabId);
+      if (!group.tabIds.size) this.groups.delete(gid);
+    }
     const session = this.debuggerSessions.get(tabId);
     if (session) this.endDebuggerSession(tabId, 'target_closed');
+    this.ctx.refreshAllWindows?.();
+  }
+
+  /** Update bookkeeping when a sleeping/discarded tab wakes with a new WebContents id. */
+  migrateTabId(oldId, newId) {
+    if (oldId === newId) return;
+    if (this.panelTab.has(oldId)) {
+      this.panelTab.set(newId, this.panelTab.get(oldId));
+      this.panelTab.delete(oldId);
+    }
+    if (this.panelOpenTabs.has(oldId)) {
+      this.panelOpenTabs.set(newId, this.panelOpenTabs.get(oldId));
+      this.panelOpenTabs.delete(oldId);
+    }
+    for (const group of this.groups.values()) {
+      if (group.tabIds.delete(oldId)) group.tabIds.add(newId);
+    }
+  }
+
+  groupsForWindow(windowId) {
+    const out = [];
+    for (const group of this.groups.values()) {
+      if (group.windowId === windowId && group.tabIds.size > 0) {
+        out.push({
+          id: group.id,
+          title: group.title,
+          color: group.color,
+          collapsed: Boolean(group.collapsed),
+          tabIds: [...group.tabIds],
+        });
+      }
+    }
+    return out;
+  }
+
+  groupIdOfTab(tabId) {
+    for (const group of this.groups.values()) if (group.tabIds.has(tabId)) return group.id;
+    return -1;
+  }
+
+  updateGroup(groupId, props = {}) {
+    const group = this.groups.get(groupId);
+    if (!group) return null;
+    for (const key of ['title', 'color', 'collapsed']) {
+      if (props[key] !== undefined) group[key] = props[key];
+    }
+    this.ctx.refreshAllWindows?.();
+    this.ctx.scheduleSessionSave?.();
+    return publicGroup(group);
+  }
+
+  ungroupAll(groupId) {
+    const group = this.groups.get(groupId);
+    if (!group) return false;
+    this.groups.delete(groupId);
+    this.ctx.refreshAllWindows?.();
+    this.ctx.scheduleSessionSave?.();
+    return true;
+  }
+
+  /** Open WebBrain side panel on the active tab and hand off a prompt via wbNewtabHandoff. */
+  async askWebBrainPrompt(win, text, { mode = 'ask' } = {}) {
+    const clean = String(text || '').trim();
+    const extId = this.ctx.webBrainId;
+    if (!clean || !extId || !win || win.incognito) return false;
+    const tab = win.activeTab || win.addTab({});
+    if (!tab) return false;
+    if (!win.visiblePanelKey) this.clickAction(win, extId);
+    let panelWc = win.panelContents();
+    for (let i = 0; i < 40 && !panelWc; i += 1) {
+      await new Promise((r) => setTimeout(r, 50));
+      panelWc = win.panelContents();
+    }
+    if (!panelWc || panelWc.isDestroyed()) return false;
+    if (panelWc.isLoading()) {
+      await new Promise((resolve) => {
+        const done = () => resolve();
+        panelWc.once('did-finish-load', done);
+        setTimeout(done, 4000);
+      });
+    }
+    const record = {
+      id: `omni-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      tabId: tab.id,
+      text: clean.slice(0, 4000),
+      mode: mode === 'act' ? 'act' : 'ask',
+      createdAt: Date.now(),
+      target: 'panel',
+    };
+    const key = `wbNewtabHandoff:${tab.id}`;
+    await panelWc.executeJavaScript(`chrome.storage.local.set({ ${JSON.stringify(key)}: ${JSON.stringify(record)} })`);
+    return true;
   }
 
   refreshPanels() {
@@ -404,6 +510,15 @@ class CrxBridge {
     if (reason !== 'self') {
       try { if (session.wc.debugger.isAttached()) session.wc.debugger.detach(); } catch {}
       this.emit(session.extId, 'debugger.onDetach', [{ tabId }, reason || 'target_closed'], { wake: true });
+    }
+    const win = this.ctx.windowForTab?.(tabId);
+    const tab = win?.getTab?.(tabId);
+    if (win && tab) this.ctx.clearAgentActivity?.(win, tab);
+  }
+
+  detachAllDebuggers() {
+    for (const tabId of [...this.debuggerSessions.keys()]) {
+      this.endDebuggerSession(tabId, 'canceled_by_user');
     }
   }
 
@@ -579,7 +694,7 @@ CrxBridge.prototype.handlers = {
   'debugger.attach'({ extId }, target = {}, version = '1.3') {
     const tabId = target.tabId;
     if (typeof tabId !== 'number') throw new Error('Murshid can attach the debugger to tabs only.');
-    const { wc } = this.tabContents(tabId);
+    const { wc, win } = this.tabContents(tabId);
     if (this.debuggerSessions.has(tabId) || wc.debugger.isAttached()) {
       throw new Error(`Another debugger is already attached to the tab with id: ${tabId}.`);
     }
@@ -594,6 +709,8 @@ CrxBridge.prototype.handlers = {
     wc.debugger.on('message', onMessage);
     wc.debugger.on('detach', onDetach);
     this.debuggerSessions.set(tabId, { extId, wc, onMessage, onDetach });
+    const tab = win?.getTab?.(tabId);
+    if (win && tab) this.ctx.markAgentActivity?.(win, tab, { agentName: 'WebBrain', mutating: false });
   },
   'debugger.detach'({ extId }, target = {}) {
     const session = this.debuggerSessions.get(target.tabId);
@@ -602,11 +719,22 @@ CrxBridge.prototype.handlers = {
     try { session.wc.debugger.off('message', session.onMessage); } catch {}
     try { session.wc.debugger.off('detach', session.onDetach); } catch {}
     try { session.wc.debugger.detach(); } catch {}
+    const win = this.ctx.windowForTab?.(target.tabId);
+    const tab = win?.getTab?.(target.tabId);
+    if (win && tab) this.ctx.clearAgentActivity?.(win, tab);
   },
   async 'debugger.sendCommand'({ extId }, target = {}, method, params) {
     const session = this.debuggerSessions.get(target.tabId);
     if (!session || session.extId !== extId) throw new Error(`Debugger is not attached to the tab with id: ${target.tabId}.`);
-    return session.wc.debugger.sendCommand(method, params || {}, target.sessionId);
+    const win = this.ctx.windowForTab?.(target.tabId);
+    const tab = win?.getTab?.(target.tabId);
+    const mutating = MUTATING_CDP_METHODS.has(method);
+    if (win && tab) this.ctx.markAgentActivity?.(win, tab, { agentName: 'WebBrain', mutating });
+    try {
+      return await session.wc.debugger.sendCommand(method, params || {}, target.sessionId);
+    } finally {
+      if (mutating && win && tab) this.ctx.scheduleAgentIdleClear?.(win, tab);
+    }
   },
   'debugger.getTargets'() {
     const targets = [];
@@ -795,15 +923,25 @@ CrxBridge.prototype.handlers = {
       this.groups.set(group.id, group);
     }
     for (const id of tabIds) {
-      for (const other of this.groups.values()) other.tabIds.delete(id);
+      for (const [gid, other] of this.groups) {
+        other.tabIds.delete(id);
+        if (other !== group && !other.tabIds.size) this.groups.delete(gid);
+      }
       group.tabIds.add(id);
     }
+    this.ctx.refreshAllWindows?.();
+    this.ctx.scheduleSessionSave?.();
     return group.id;
   },
   'tabs.ungroup'(_ctx, tabIds) {
     for (const id of [].concat(tabIds ?? []).map(Number)) {
-      for (const group of this.groups.values()) group.tabIds.delete(id);
+      for (const [gid, group] of this.groups) {
+        group.tabIds.delete(id);
+        if (!group.tabIds.size) this.groups.delete(gid);
+      }
     }
+    this.ctx.refreshAllWindows?.();
+    this.ctx.scheduleSessionSave?.();
   },
   'tabs.groupOf'(_ctx, tabId) {
     for (const group of this.groups.values()) if (group.tabIds.has(tabId)) return group.id;
@@ -841,11 +979,14 @@ CrxBridge.prototype.handlers = {
     const group = this.groups.get(groupId);
     if (!group) throw new Error(`No group with id: ${groupId}.`);
     for (const key of ['title', 'color', 'collapsed']) if (props[key] !== undefined) group[key] = props[key];
+    this.ctx.refreshAllWindows?.();
+    this.ctx.scheduleSessionSave?.();
     return publicGroup(group);
   },
   'tabGroups.move'(_ctx, groupId) {
     const group = this.groups.get(groupId);
     if (!group) throw new Error(`No group with id: ${groupId}.`);
+    this.ctx.refreshAllWindows?.();
     return publicGroup(group);
   },
 

@@ -76,18 +76,27 @@ function completed(query, input) {
   return frag;
 }
 
-const GLYPHS = { search: 'search', suggest: 'search', 'history-search': 'history', tab: 'tab' };
+const GLYPHS = {
+  search: 'search',
+  suggest: 'search',
+  'site-search': 'search',
+  'history-search': 'history',
+  archive: 'history',
+  tab: 'tab',
+  action: 'action',
+  webbrain: 'agent',
+};
 
 function rowFor(item, index, terms) {
   const selected = index === current.selected;
-  const row = el('div', selected ? 'row sel' : 'row');
+  const row = el('div', `row${selected ? ' sel' : ''}${item.type === 'webbrain' ? ' webbrain' : ''}`);
   row.dataset.index = String(index);
   row.setAttribute('role', 'option');
   row.setAttribute('aria-selected', String(selected));
 
   const ico = el('span', 'ico');
   const name = GLYPHS[item.type] || 'globe';
-  if (item.favicon && (item.type === 'url' || item.type === 'tab')) {
+  if (item.favicon && (item.type === 'url' || item.type === 'tab' || item.type === 'archive')) {
     const img = el('img');
     img.alt = '';
     img.draggable = false;
@@ -103,6 +112,7 @@ function rowFor(item, index, terms) {
   const main = el('span', 'main');
   main.dir = 'auto'; // page titles and queries in any script
   let sub = null;
+  let badge = null;
   switch (item.type) {
     case 'url':
       if (item.title && !item.default) {
@@ -115,13 +125,19 @@ function rowFor(item, index, terms) {
       }
       break;
     case 'tab':
+    case 'archive':
       main.append(highlighted(item.title || item.display, terms));
       sub = el('span', 'sub');
       sub.append(highlighted(item.display, terms));
+      badge = item.type === 'tab' ? t('popup.switchToTab') : (item.badge || t('popup.archived'));
       break;
     case 'search':
       main.textContent = item.query;
       sub = el('span', 'sub note', current.engine ? t('popup.searchWith', { engine: current.engine }) : t('popup.search'));
+      break;
+    case 'site-search':
+      main.textContent = item.query || item.siteName;
+      sub = el('span', 'sub note', t('popup.searchWith', { engine: item.siteName }));
       break;
     case 'suggest':
       main.append(completed(item.query, current.input));
@@ -129,17 +145,26 @@ function rowFor(item, index, terms) {
     case 'history-search':
       main.append(highlighted(item.query, terms));
       break;
+    case 'action':
+      main.append(highlighted(item.title, terms));
+      badge = item.badge || t('popup.action');
+      break;
+    case 'webbrain':
+      main.textContent = item.prompt;
+      sub = el('span', 'sub note', 'WebBrain');
+      badge = item.badge || t('popup.askWebBrain');
+      break;
     default:
       main.textContent = item.fill || '';
   }
   row.append(main);
   if (sub) { sub.dir = 'auto'; row.append(el('span', 'sep', '—'), sub); }
-  if (item.type === 'tab') row.append(el('span', 'badge', t('popup.switchToTab')));
+  if (badge) row.append(el('span', 'badge', badge));
   return row;
 }
 
 function render() {
-  const terms = current.input.toLowerCase().split(/\s+/).filter(Boolean);
+  const terms = current.input.replace(/^[>%@?]/, '').toLowerCase().split(/\s+/).filter(Boolean);
   card.replaceChildren(...current.items.map((item, i) => rowFor(item, i, terms)));
 }
 

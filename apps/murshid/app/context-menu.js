@@ -15,6 +15,9 @@ function buildContextMenu(ctx, tab, params, contents) {
 
   if (params.linkURL) {
     add({ label: t('context.openLinkTab'), click: () => w?.addTab({ url: params.linkURL, active: false, after: tab || undefined }) });
+    if (/^https?:/i.test(params.linkURL)) {
+      add({ label: t('context.peekLink'), click: () => w?.openPeek?.(params.linkURL) });
+    }
     add({ label: t('context.openLinkWindow'), click: () => ctx.createWindow({ url: params.linkURL }) });
     add({ label: t('context.copyLink'), click: () => clipboard.writeText(params.linkURL) });
     sep();

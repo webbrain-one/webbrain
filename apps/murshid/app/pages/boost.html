@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' murshid: data:; style-src 'self'; script-src 'self'">
+<title>{{t:page.boost.title}}</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="boost">
+<main class="wrap">
+  <div class="mark"><img src="murshid://assets/icons/murshid.svg" alt=""><span lang="en" dir="ltr">Murshid</span></div>
+  <h1>{{rich:page.boost.heading}}</h1>
+  <p class="lede">{{t:page.boost.lede}}</p>
+
+  <div class="panel">
+    <div class="row">
+      <label for="boost-host">{{t:page.boost.host}}</label>
+      <input id="boost-host" type="text" dir="ltr" placeholder="example.com">
+    </div>
+    <div class="row">
+      <label for="boost-enabled">{{t:page.boost.enabled}}</label>
+      <input id="boost-enabled" type="checkbox" checked>
+    </div>
+    <div class="row column">
+      <label for="boost-css">{{t:page.boost.css}}</label>
+      <textarea id="boost-css" dir="ltr" rows="6" placeholder="body { font-family: Georgia, serif; }"></textarea>
+    </div>
+    <div class="row column">
+      <label for="boost-js">{{t:page.boost.js}}</label>
+      <textarea id="boost-js" dir="ltr" rows="4" placeholder="// Optional custom JavaScript"></textarea>
+    </div>
+    <div class="row column">
+      <div class="k">{{t:page.boost.zapped}}</div>
+      <div id="boost-zapped-list" class="sub-list"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="button primary" id="boost-save" type="button">{{t:page.boost.save}}</button>
+    <button class="button" id="boost-delete" type="button">{{t:page.boost.delete}}</button>
+  </div>
+
+  <h2 class="section-heading">{{t:page.boost.savedList}}</h2>
+  <div class="panel" id="boost-saved-list"></div>
+</main>
+<script src="pages.js"></script>
+</body>
+</html>

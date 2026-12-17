@@ -86,6 +86,8 @@
     <span class="badge" title="Murshid — це експериментальна версія">Прев’ю</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/">Для користувачів Arc</a>
+    <a class="nav-link" href="docs/">Документація</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid на GitHub"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span>Завантажити Murshid</span></a>
     <details class="lang" data-lang>
@@ -100,7 +102,7 @@
         <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
         <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
         <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
-        <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk" aria-current="page">Українська</a></li>
+        <li><a href="./" hreflang="uk" lang="uk" data-lang-link="uk" aria-current="page">Українська</a></li>
       </ul>
     </details>
     <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Показати верхню частину червоним" title="Зробити верхню частину червоною" data-to-red="Зробити верхню частину червоною" data-to-yellow="Зробити верхню частину жовтою"><span></span></button>
@@ -121,6 +123,9 @@
       <a class="button" href="#get" data-get data-win="Завантажити для Windows" data-mac="Завантажити для macOS" data-linux="Завантажити для Linux"><span>Завантажити Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one">Познайомтеся з WebBrain</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/">Переходите з Arc?</a> · <a href="docs/#mcp">Локальний MCP для агентів</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -166,8 +171,8 @@
         <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#1 Перегляд</p>
-      <h3>Chromium із вкладками</h3>
-      <p>Вкладки, які можна перетягувати й повторно відкривати, адресний рядок, що ще й шукає, завантаження, пошук на сторінці, масштаб, інструменти розробника й скорочення, які ваші руки вже знають.</p>
+      <h3>Chromium за вашими правилами</h3>
+      <p>Горизонтальні вкладки з перетягуванням, групи вкладок, перегляд Peek та відновлення сесії — або перемкніться в один клік на вертикальну панель Arc.</p>
     </article>
 
     <article class="card">
@@ -175,8 +180,8 @@
         <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#2 Питайтесь і дійте</p>
-      <h3>WebBrain у бічній панелі</h3>
-      <p>Запитуйте про будь-яку сторінку, PDF чи виділений текст. Або скажіть, що потрібно зробити, — він заповнить форми, клацне всі кроки й порівне вкладки за вас.</p>
+      <h3>WebBrain у бічній панелі та ⌘T</h3>
+      <p>Питайте про будь-яку сторінку, PDF чи екран або вводьте <code>@</code> і <code>/act</code> прямо в ⌘T. Працює у ваших вкладках із кнопкою миттєвої зупинки.</p>
     </article>
 
     <article class="card">
@@ -192,9 +197,9 @@
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#4 Нова вкладка</p>
-      <h3>Нова вкладка, що слухає</h3>
-      <p>Кожна нова вкладка відкривається на сторінці WebBrain: наберіть запитання, задачу чи пошуковий запит — і все потрапить прямо в панель. Вже встановлено й увімкнено.</p>
+      <p class="num">#4 Командний рядок</p>
+      <h3>Рядок, що шукає й виконує</h3>
+      <p>Натисніть ⌘T або ⌘L для запитів WebBrain (<code>@</code>, <code>?</code>), швидких дій (<code>&gt;</code>), відкритих вкладок (<code>%</code>), пошуку сайтами за Tab чи Архівом.</p>
     </article>
 
     <article class="card">
@@ -213,6 +218,57 @@
       <p class="num">#6 Відкритість</p>
       <h3>Відкрите від початку до кінця</h3>
       <p>GPL-3.0, розробка відкрита разом із WebBrain. У браузері немає телеметрії. Читайте кожен рядок, що доторкається ваших сторінок.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <rect x="14" y="10" width="92" height="55" rx="3"/>
+          <line x1="42" y1="10" x2="42" y2="65"/>
+          <rect x="20" y="17" width="16" height="6" rx="1"/>
+          <rect x="20" y="28" width="16" height="5" rx="1"/>
+          <rect x="20" y="37" width="16" height="5" rx="1"/>
+          <rect x="20" y="46" width="12" height="5" rx="1"/>
+          <path d="M54 44 L66 25 L80 44 L94 31"/>
+          <circle cx="94" cy="21" r="4"/>
+        </svg>
+      </div>
+      <p class="num">#7 Режим Arc</p>
+      <h3>Простори, Boost та Полотна</h3>
+      <p class="card-text">Опціональна бічна панель із кольоровими Просторами, Улюбленими, Закріпленими теками, автоархівом за 24 год, CSS/JS Boost + стиранням елементів і Полотнами.</p>
+      <a class="card-link" href="arc/">Ласкаво просимо, користувачі Arc →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <path d="M60 11 L86 21 V39 C86 52 75 61 60 66 C45 61 34 52 34 39 V21 Z"/>
+          <path d="M51 38 L57 44 L71 30"/>
+        </svg>
+      </div>
+      <p class="num">#8 Захист</p>
+      <h3>Захищений, спокійний і легкий</h3>
+      <p class="card-text">Вбудовані EasyList, EasyPrivacy і Суворий режим блокування, HTTPS-Only, неблокувальна панель дозволів, Інкогніто та засинання вкладок.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <circle cx="60" cy="37.5" r="9"/>
+          <circle cx="30" cy="21" r="5"/>
+          <circle cx="90" cy="21" r="5"/>
+          <circle cx="30" cy="54" r="5"/>
+          <circle cx="90" cy="54" r="5"/>
+          <line x1="35" y1="24" x2="52" y2="33"/>
+          <line x1="85" y1="24" x2="68" y2="33"/>
+          <line x1="35" y1="51" x2="52" y2="42"/>
+          <line x1="85" y1="51" x2="68" y2="42"/>
+        </svg>
+      </div>
+      <p class="num">#9 Локальний MCP</p>
+      <h3>Безпечне керування для агентів</h3>
+      <p class="card-text">Локальний Unix-сокет / іменований канал (<code>--mcp</code>) для Claude Code та Cursor — зі схваленням клієнта, приховуванням паролів та ізоляцією приватних вкладок.</p>
+      <a class="card-link" href="docs/#mcp">Читати посібник з MCP →</a>
     </article>
   </div>
 </section>
@@ -278,29 +334,29 @@
       <h3>Windows</h3>
       <p>10 та 11, x64. На Arm64 працює з вихідного коду.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-windows-x64-setup.exe" download>Завантажити установник</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.10-windows-x64-setup.exe" download>Завантажити установник</a>
       </div>
-      <span class="status">0.1.9 · x64 · 160 MB</span>
+      <span class="status">0.1.10 · x64 · 160 MB</span>
       <p class="fine">Ще не підписаний кодом, тому Windows SmartScreen може його зупинити: виберіть <b>Додаткові відомості</b>, а потім <b>Усе одно запустити</b>.</p>
     </article>
     <article class="platform" data-platform="mac" data-you="Ваша система">
       <h3>macOS</h3>
       <p>12 Monterey і новіші, Apple Silicon та Intel.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.8-macos-universal.dmg" download>Завантажити установник</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.10-macos-universal.dmg" download>Завантажити установник</a>
       </div>
-      <span class="status">0.1.8 · Apple Silicon та Intel · 298 MB</span>
+      <span class="status">0.1.10 · Apple Silicon та Intel · 298 MB</span>
       <p class="fine">Apple не проходила нотаризацію: клацніть програму правою кнопкою та виберіть <b>Відкрити</b> або скористайтеся <b>Системні налаштування &gt; Конфіденційність і безпека &gt; Усе одно відкрити</b>.</p>
     </article>
     <article class="platform" data-platform="linux" data-you="Ваша система">
       <h3>Linux</h3>
       <p>x64. На Arm64 працює з вихідного коду.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-linux-x86_64.AppImage" download lang="en">AppImage</a>
-        <a class="button crimson" href="../download/Murshid-0.1.9-linux-amd64.deb" download>.deb</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.10-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.1.10-linux-amd64.deb" download>.deb</a>
       </div>
-      <span class="status">0.1.9 · x64 · 183 MB · 144 MB</span>
-      <p class="fine">AppImage: зробіть файл виконуваним і запустіть. У Debian або Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code></p>
+      <span class="status">0.1.10 · x64 · 183 MB · 145 MB</span>
+      <p class="fine">AppImage: зробіть файл виконуваним і запустіть. У Debian або Ubuntu: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code></p>
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">Контрольні суми SHA-256</a></p>
@@ -335,7 +391,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold">Конфіденційність, продумано</p>
       <h2 id="privacy-title">Приватно<br><em>там, де це важливо.</em></h2>
-      <p>Murshid не зберігає списку історії перегляду. Файли cookie, входи й сховище сайтів зберігаються типово, тож ваші сеанси будуть готові, коли ви повернетеся.</p>
+      <p>Історія, Простори, Boost та дозволи зберігаються лише у вашій теці профілю й ніколи не залишають пристрій. Вікна Інкогніто не лишають слідів, а EasyList і HTTPS-Only захищають кожен перехід.</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -350,6 +406,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="Нижня частина сторінки">
+      <a href="arc/">Для користувачів Arc</a>
+      <a href="docs/">Документація та MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

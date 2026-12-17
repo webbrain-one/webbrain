@@ -86,6 +86,8 @@
     <span class="badge" title="Murshid tərtibat önizləməsidir">Önizləmə</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/">Arc istifadəçiləri üçün</a>
+    <a class="nav-link" href="docs/">Sənədlər</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub-da Murshid"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span><span lang="en">Murshid</span>'i yükləyin</span></a>
     <details class="lang" data-lang>
@@ -96,7 +98,7 @@
         <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
         <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
         <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
-        <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az" aria-current="page">Azərbaycanca</a></li>
+        <li><a href="./" hreflang="az" lang="az" data-lang-link="az" aria-current="page">Azərbaycanca</a></li>
         <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
         <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
         <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
@@ -121,6 +123,9 @@
       <a class="button" href="#get" data-get data-win="Windows üçün yükləyin" data-mac="macOS üçün yükləyin" data-linux="Linux üçün yükləyin"><span><span lang="en">Murshid</span>'i yükləyin</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one"><span lang="en">WebBrain</span> ilə tanış olun</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/">Arc-dan keçirsiniz?</a> · <a href="docs/#mcp">Agentlər üçün yerli MCP</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -166,8 +171,8 @@
         <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#1 Sərf etmə</p>
-      <h3>Chromium, sekmələri ilə</h3>
-      <p>Sürüşdürüb yenidən aça biləcəyiniz sekmələr, axtarış da edən bir ünvan zolağı, yükləmələr, səhifədə tapma, yaxınlaşdırma, tərtibatçı alətləri və əllərinizin artıq bildiyi qısayollar.</p>
+      <h3>İstədiyiniz kimi Chromium</h3>
+      <p>Sürüklənə bilən üfüqi vərəqlər, vərəq qrupları, Peek önizləməsi və sessiya bərpası — yaxud bir kliklə şaquli Arc yan panelinə keçin.</p>
     </article>
 
     <article class="card">
@@ -175,8 +180,8 @@
         <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#2 Soruşun və icra edin</p>
-      <h3>Yan paneldə WebBrain</h3>
-      <p>İstənilən səhifə, PDF və ya seçdiyiniz mətn haqqında soruşun. Və ya nə edilməsini istədiyinizi deyin; formları doldursun, addımları bir-bir klikləsin, sekmələri sizin yerinizə müqayisə etsin.</p>
+      <h3>Yan panel və ⌘T-də WebBrain</h3>
+      <p>İstənilən səhifə, PDF və ya ekran barədə soruşun, yaxud birbaşa ⌘T-də <code>@</code> və <code>/act</code> yazın. Canlı tək-klik Dayandır düyməsi ilə öz vərəqlərinizdə işləyir.</p>
     </article>
 
     <article class="card">
@@ -192,9 +197,9 @@
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#4 Yeni sekme</p>
-      <h3>Sizi dinləyən yeni sekme</h3>
-      <p>Hər yeni sekme WebBrain-in səhifəsi ilə açılır: sual, tapşırıq və ya axtarış yazın, birbaşa panelə getsin. Əvvəlcədən yüklü və açık gəlir.</p>
+      <p class="num">#4 Əmr sətri</p>
+      <h3>Axtaran və icra edən sətir</h3>
+      <p>WebBrain sorğuları (<code>@</code>, <code>?</code>), sürətli əməllər (<code>&gt;</code>), açıq vərəqlər (<code>%</code>), Tab ilə sayt axtarışı və Arxiv üçün ⌘T və ya ⌘L basın.</p>
     </article>
 
     <article class="card">
@@ -213,6 +218,57 @@
       <p class="num">#6 Açıq</p>
       <h3>Başdan sona açıq</h3>
       <p>GPL-3.0; WebBrain ilə birlikdə hamının gözü qarşısında qurulur. Brauzerdə telemetriya yoxdur. Səhifələrinizə toxunan hər sətiri oxuya bilərsiniz.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <rect x="14" y="10" width="92" height="55" rx="3"/>
+          <line x1="42" y1="10" x2="42" y2="65"/>
+          <rect x="20" y="17" width="16" height="6" rx="1"/>
+          <rect x="20" y="28" width="16" height="5" rx="1"/>
+          <rect x="20" y="37" width="16" height="5" rx="1"/>
+          <rect x="20" y="46" width="12" height="5" rx="1"/>
+          <path d="M54 44 L66 25 L80 44 L94 31"/>
+          <circle cx="94" cy="21" r="4"/>
+        </svg>
+      </div>
+      <p class="num">#7 Arc rejimi</p>
+      <h3>Məkanlar, Boost və Molbertlər</h3>
+      <p class="card-text">Rəngli Məkanlar, Sevimlilər, Bərkidilmiş URL-lər, 24 saatlıq Avto-Arxiv, fərdi CSS/JS Boost + Element Pozanı və eskiz Molbertləri olan şaquli yan panel.</p>
+      <a class="card-link" href="arc/">Arc istifadəçiləri üçün →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <path d="M60 11 L86 21 V39 C86 52 75 61 60 66 C45 61 34 52 34 39 V21 Z"/>
+          <path d="M51 38 L57 44 L71 30"/>
+        </svg>
+      </div>
+      <p class="num">#8 Müdafiə</p>
+      <h3>Qorunan, sakit və yüngül</h3>
+      <p class="card-text">Quraşdırılmış EasyList, EasyPrivacy və Sərt reklam bloklaması, Yalnız HTTPS yüksəlişi, maneəsiz icazə paneli, Gizli pəncərələr və avtomatik vərəq yuxusu.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate plate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 75" fill="none" stroke="currentColor">
+          <circle cx="60" cy="37.5" r="9"/>
+          <circle cx="30" cy="21" r="5"/>
+          <circle cx="90" cy="21" r="5"/>
+          <circle cx="30" cy="54" r="5"/>
+          <circle cx="90" cy="54" r="5"/>
+          <line x1="35" y1="24" x2="52" y2="33"/>
+          <line x1="85" y1="24" x2="68" y2="33"/>
+          <line x1="35" y1="51" x2="52" y2="42"/>
+          <line x1="85" y1="51" x2="68" y2="42"/>
+        </svg>
+      </div>
+      <p class="num">#9 Yerli MCP</p>
+      <h3>Xarici agentlər üçün təhlükəsiz idarə</h3>
+      <p class="card-text">Claude Code və Cursor üçün seçimli yerli Unix soket / adlandırılmış kanal serveri (<code>--mcp</code>); müştəri təsdiqi, şifrə gizlətmə və məxfi vərəq qadağası ilə.</p>
+      <a class="card-link" href="docs/#mcp">MCP bələdçisini oxuyun →</a>
     </article>
   </div>
 </section>
@@ -278,29 +334,29 @@
       <h3>Windows</h3>
       <p>10 və 11, x64. Arm64-də mənbə kodundan işləyir.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-windows-x64-setup.exe" download>Quraşdırıcını yükləyin</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.10-windows-x64-setup.exe" download>Quraşdırıcını yükləyin</a>
       </div>
-      <span class="status">0.1.9 · x64 · 160 MB</span>
+      <span class="status">0.1.10 · x64 · 160 MB</span>
       <p class="fine">Hələ kod imzalı deyil, ona görə Windows SmartScreen onu dayandıra bilər: əvvəlcə <b>Əlavə məlumat</b>, sonra <b>Yenə də işlət</b> düyməsini seçin.</p>
     </article>
     <article class="platform" data-platform="mac" data-you="Sisteminiz">
       <h3>macOS</h3>
       <p>12 Monterey və sonrası; Apple Silicon və Intel.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.8-macos-universal.dmg" download>Quraşdırıcını yükləyin</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.10-macos-universal.dmg" download>Quraşdırıcını yükləyin</a>
       </div>
-      <span class="status">0.1.8 · <span lang="en">Apple Silicon</span> və <span lang="en">Intel</span> · 298 MB</span>
+      <span class="status">0.1.10 · <span lang="en">Apple Silicon</span> və <span lang="en">Intel</span> · 298 MB</span>
       <p class="fine">Apple tərəfindən təsdiqlənməyib (notarizə edilməyib): tətbiqə sağ klikləyib <b>Aç</b>-ı seçin və ya <b>Sistem Ayarları &gt; Məxfilik və Təhlükəsizlik &gt; Yenə də Aç</b> yolundan istifadə edin.</p>
     </article>
     <article class="platform" data-platform="linux" data-you="Sisteminiz">
       <h3>Linux</h3>
       <p>x64. Arm64-də mənbə kodundan işləyir.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-linux-x86_64.AppImage" download lang="en">AppImage</a>
-        <a class="button crimson" href="../download/Murshid-0.1.9-linux-amd64.deb" download>.deb</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.10-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.1.10-linux-amd64.deb" download>.deb</a>
       </div>
-      <span class="status">0.1.9 · x64 · 183 MB · 144 MB</span>
-      <p class="fine">AppImage: icra oluna bilən edin və işlədin. Debian və ya Ubuntu-da: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code></p>
+      <span class="status">0.1.10 · x64 · 183 MB · 145 MB</span>
+      <p class="fine">AppImage: icra oluna bilən edin və işlədin. Debian və ya Ubuntu-da: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code></p>
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">SHA-256 yoxlama cəmləri</a></p>
@@ -335,7 +391,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold">Məxfilik, diqqətlə</p>
       <h2 id="privacy-title">Vacib olan yerdə<br><em>gizli.</em></h2>
-      <p>Murshid baxış tarixçəsi siyahısı saxlamır. Kukilər, açıq oturumlar və sayt yaddaşı defolt olaraq qorunur, ona görə qayıtdıqda sessiyalarınız hazır olar.</p>
+      <p>Tarixçəniz, Məkanlarınız, Boost-larınız və icazələriniz yalnız profil qovluğunuzda qalır — heç vaxt Murshid serverlərinə göndərilmir. Gizli pəncərələr iz buraxmır; EasyList, EasyPrivacy və Yalnız HTTPS hər səhifəni qoruyur.</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -350,6 +406,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="Alt məlumat">
+      <a href="arc/">Arc istifadəçiləri üçün</a>
+      <a href="docs/">Sənədlər və MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

@@ -94,22 +94,67 @@ function tabWebPreferences(ses, inherited = {}) {
   };
 }
 
+function discardedContents(id) {
+  return {
+    id,
+    isDestroyed: () => true,
+    isAudioMuted: () => false,
+    setAudioMuted() {},
+    getZoomFactor: () => 1,
+    getZoomLevel: () => 0,
+    setZoomLevel() {},
+    navigationHistory: { canGoBack: () => false, canGoForward: () => false },
+    stop() {},
+    close() {},
+  };
+}
+
 class Tab {
   /**
    * @param {import('./window').MurshidWindow} owner
-   * @param {{url?: string, webContents?: Electron.WebContents, webPreferences?: object}} options
+   * @param {{url?: string, webContents?: Electron.WebContents, webPreferences?: object, spaceId?: string, discarded?: boolean, title?: string}} options
    */
-  constructor(owner, { url, webContents, webPreferences } = {}) {
+  constructor(owner, { url, webContents, webPreferences, spaceId, discarded = false, title = '' } = {}) {
     this.owner = owner;
     this.ctx = owner.ctx;
+    const ses = typeof owner.session === 'function' ? owner.session() : this.ctx.ses;
+    this.spaceId = spaceId || owner.activeSpaceId || 'default';
+    this.lastActiveAt = Date.now();
+    this.sleeping = Boolean(discarded);
+    this.discarded = Boolean(discarded);
+    this.hasDirtyInput = false;
+    this.agentAttached = false;
+    this.agentMutating = false;
+    this.agentName = '';
+    this.savedUrl = discarded ? (url || 'murshid://newtab') : '';
+    this.savedTitle = title || '';
+    this.savedFavicon = null;
+
+    if (this.discarded && !webContents) {
+      this.id = owner.nextSyntheticTabId ? owner.nextSyntheticTabId() : Math.floor(Math.random() * 1e8) + 100000;
+      this.view = null;
+      this.wc = discardedContents(this.id);
+      this.title = this.savedTitle;
+      this.favicon = null;
+      this.loading = false;
+      this.audible = false;
+      this.crashed = false;
+      this.errorFor = null;
+      this.errorPages = new Set();
+      this.freshErrorFor = null;
+      this.initialUrl = this.savedUrl;
+      this.zoomShown = false;
+      return;
+    }
+
     this.view = new WebContentsView({
-      webPreferences: tabWebPreferences(this.ctx.ses, webPreferences),
+      webPreferences: tabWebPreferences(ses, webPreferences),
       ...(webContents ? { webContents } : {}),
     });
     this.view.setBackgroundColor('#00000000');
     this.wc = this.view.webContents;
     this.id = this.wc.id;
-    this.title = '';
+    this.title = title || '';
     this.favicon = null;
     this.loading = false;
     this.audible = false;
@@ -124,9 +169,15 @@ class Tab {
   }
 
   load(url) {
+    if (this.discarded) {
+      this.savedUrl = url;
+      this.wake({ loadUrl: url });
+      return;
+    }
     const target = mapInternal(url) || 'murshid://newtab';
     this.errorFor = null;
     this.crashed = false;
+    this.lastActiveAt = Date.now();
     const resolved = target === 'murshid://newtab' ? this.ctx.newTabUrl() : target;
     this.wc.loadURL(resolved).catch(() => {
       // Navigation errors surface through did-fail-load.
@@ -135,13 +186,72 @@ class Tab {
 
   /** Reloads the page; on the load-error page, tries the failed address again. */
   reload(hard = false) {
+    if (this.discarded) {
+      this.wake();
+      return;
+    }
     if (this.errorFor) this.load(this.errorFor);
     else if (hard) this.wc.reloadIgnoringCache();
     else this.wc.reload();
   }
 
+  sleep() {
+    if (this.sleeping || this.discarded) return;
+    this.sleeping = true;
+    try { this.wc.setBackgroundThrottling?.(true); } catch {}
+    this.changed();
+  }
+
+  discard() {
+    if (this.pendingClose || this.discarded || this === this.owner.activeTab || this.wc.isDestroyed?.()) return false;
+    this.savedUrl = this.errorFor || this.url || this.initialUrl || 'murshid://newtab';
+    this.savedTitle = this.title || '';
+    this.savedFavicon = this.favicon || null;
+    this.discarded = true;
+    this.sleeping = true;
+    const oldContents = this.wc;
+    this.wc = discardedContents(this.id);
+    this.loading = false;
+    this.audible = false;
+    try { this.owner.win?.contentView?.removeChildView?.(this.view); } catch {}
+    this.view = null;
+    try { oldContents.close({ waitForBeforeUnload: false }); } catch {}
+    this.changed();
+    return true;
+  }
+
+  wake({ loadUrl } = {}) {
+    this.sleeping = false;
+    this.lastActiveAt = Date.now();
+    if (!this.discarded) {
+      try { this.wc.setBackgroundThrottling?.(false); } catch {}
+      this.changed();
+      return;
+    }
+    const oldId = this.id;
+    const targetUrl = loadUrl || this.savedUrl || 'murshid://newtab';
+    const ses = typeof this.owner.session === 'function' ? this.owner.session() : this.ctx.ses;
+    this.view = new WebContentsView({ webPreferences: tabWebPreferences(ses) });
+    this.view.setBackgroundColor('#00000000');
+    this.wc = this.view.webContents;
+    this.id = this.wc.id;
+    this.discarded = false;
+    this.title = this.savedTitle || '';
+    this.favicon = this.savedFavicon || null;
+    this.initialUrl = mapInternal(targetUrl) === 'murshid://newtab' ? this.ctx.newTabUrl() : mapInternal(targetUrl);
+    this.ctx.crx?.migrateTabId?.(oldId, this.id);
+    if (!this.owner.incognito) {
+      try { this.ctx.extensions?.addTab?.(this.wc, this.owner.win); } catch {}
+    }
+    this.wire();
+    this.owner.attachTabDestroy?.(this);
+    this.load(targetUrl);
+    this.changed();
+  }
+
   get url() {
     if (this.errorFor) return this.errorFor;
+    if (this.discarded) return this.savedUrl || this.initialUrl || '';
     try {
       return this.wc.getURL() || this.initialUrl;
     } catch {
@@ -152,6 +262,21 @@ class Tab {
   isNewTabPage() {
     const base = this.url.split(/[?#]/)[0];
     return this.ctx.newTabUrls().includes(base);
+  }
+
+  sleepSnapshot() {
+    return {
+      id: this.id,
+      lastActiveAt: this.lastActiveAt,
+      audible: this.audible,
+      agentAttached: this.agentAttached,
+      loading: this.loading,
+      hasDirtyInput: this.hasDirtyInput,
+      isNewTab: this.isNewTabPage(),
+      discarded: this.discarded,
+      sleeping: this.sleeping,
+      url: this.url,
+    };
   }
 
   state() {
@@ -168,6 +293,13 @@ class Tab {
       audible: this.audible,
       muted: wc.isAudioMuted(),
       crashed: this.crashed,
+      sleeping: this.sleeping,
+      discarded: this.discarded,
+      spaceId: this.spaceId,
+      groupId: this.ctx.crx?.groupIdOfTab?.(this.id) ?? -1,
+      agentAttached: this.agentAttached,
+      agentMutating: this.agentMutating,
+      agentName: this.agentName,
       canGoBack: history.canGoBack(),
       canGoForward: history.canGoForward(),
       zoom: Math.round(wc.getZoomFactor() * 100),
@@ -186,12 +318,12 @@ class Tab {
       // own title must not land in that site's history entry.
       if (this.errorFor) return;
       this.title = title;
-      this.ctx.history?.setTitle(this.url, title);
+      if (!this.owner.incognito) this.ctx.history?.setTitle(this.url, title);
       this.changed();
     });
     wc.on('page-favicon-updated', (_event, favicons) => {
       this.favicon = favicons?.find((href) => /^(https?|data):/i.test(href)) || null;
-      if (this.favicon) this.ctx.history?.setFavicon(this.url, this.favicon);
+      if (this.favicon && !this.owner.incognito) this.ctx.history?.setFavicon(this.url, this.favicon);
       this.changed();
     });
     wc.on('did-start-loading', () => {
@@ -202,14 +334,21 @@ class Tab {
       this.loading = false;
       this.changed();
     });
+    wc.on('did-finish-load', () => {
+      if (!this.owner.incognito) this.ctx.boosts?.applyToTab?.(this);
+    });
     wc.on('did-start-navigation', (details) => {
       if (details.isMainFrame && !details.isSameDocument) {
         if (!details.url.startsWith('murshid://error')) this.errorFor = null;
         this.favicon = null;
+        this.hasDirtyInput = false;
       }
     });
     wc.on('did-navigate', (_event, url, httpResponseCode) => {
       this.initialUrl = '';
+      this.hasDirtyInput = false;
+      this.ctx.httpsOnly?.clearUpgrade?.(wc.id, url);
+      this.ctx.mcp?.bumpNavigation?.(this.id);
       const failed = errorPageTarget(url);
       const fresh = Boolean(failed) && failed === this.freshErrorFor;
       this.freshErrorFor = null;
@@ -225,16 +364,20 @@ class Tab {
       // typedPending is set by the address bar; the first commit after it is the typed visit.
       const typed = Boolean(this.typedPending);
       this.typedPending = false;
-      if (!(httpResponseCode >= 400)) this.ctx.history?.recordVisit(url, { typed });
+      if (!(httpResponseCode >= 400) && !this.owner.incognito) this.ctx.history?.recordVisit(url, { typed });
       this.lastVisitUrl = url;
+      this.ctx.scheduleSessionSave?.();
       this.changed();
     });
     wc.on('did-navigate-in-page', (_event, url, isMainFrame) => {
       if (!isMainFrame) return;
       // Single-page apps change the URL without loading; a new #fragment alone is not a visit.
       const withoutHash = (u) => String(u || '').split('#')[0];
-      if (withoutHash(url) !== withoutHash(this.lastVisitUrl)) this.ctx.history?.recordVisit(url, { title: this.title });
+      if (withoutHash(url) !== withoutHash(this.lastVisitUrl) && !this.owner.incognito) {
+        this.ctx.history?.recordVisit(url, { title: this.title });
+      }
       this.lastVisitUrl = url;
+      this.ctx.scheduleSessionSave?.();
       this.changed();
     });
     wc.on('audio-state-changed', (event) => {
@@ -249,13 +392,30 @@ class Tab {
     wc.on('did-fail-load', (_event, code, description, validatedURL, isMainFrame) => {
       if (!isMainFrame || code === ERROR_ABORTED) return;
       if (validatedURL.startsWith('murshid://')) return;
-      const query = new URLSearchParams({ url: validatedURL, code: String(code), description });
+      const upgrade = this.ctx.httpsOnly?.consumeUpgradeFailure?.(wc.id, validatedURL);
+      const targetUrl = upgrade?.httpUrl || validatedURL;
+      const query = new URLSearchParams({
+        url: targetUrl,
+        code: String(code),
+        description,
+        ...(upgrade ? { mode: 'https' } : {}),
+      });
       // did-navigate for the error page sets errorFor and tidies the history.
-      this.errorPages.delete(validatedURL);
-      this.errorPages.add(validatedURL);
+      this.errorPages.delete(targetUrl);
+      this.errorPages.add(targetUrl);
       if (this.errorPages.size > MAX_ERROR_PAGES) this.errorPages.delete(this.errorPages.values().next().value);
-      this.freshErrorFor = validatedURL;
+      this.freshErrorFor = targetUrl;
       this.wc.loadURL(`${ERROR_PAGE}?${query}`).catch(() => {});
+    });
+    wc.on('console-message', (details) => {
+      if (this.owner.incognito) return;
+      this.ctx.mcp?.recordConsole?.(this.id, {
+        level: details.level,
+        message: details.message,
+        sourceId: details.sourceId,
+        line: details.lineNumber,
+        at: Date.now(),
+      });
     });
     wc.on('render-process-gone', (_event, details) => {
       if (details.reason === 'clean-exit') return;
@@ -276,7 +436,7 @@ class Tab {
       }
     });
     wc.on('did-create-window', (win) => guardPopup(this.ctx, win));
-    wc.on('before-input-event', (event, input) => this.ctx.commands.handleInput(event, input, this.owner));
+    wc.on('before-input-event', (event, input) => this.ctx.commands.handleInput(event, input, this.owner, { fromPage: true }));
     wc.on('will-navigate', (event) => {
       if (/^chrome:\/\//i.test(event.url)) {
         event.preventDefault();
@@ -294,13 +454,14 @@ class Tab {
       if (details.disposition === 'new-window') {
         // A popup with window features (sign-in windows, payment flows): give it a
         // real window so window.opener keeps working.
+        const ses = typeof this.owner.session === 'function' ? this.owner.session() : this.ctx.ses;
         return {
           action: 'allow',
           overrideBrowserWindowOptions: {
             autoHideMenuBar: true,
             icon: this.ctx.icon,
             backgroundColor: '#ffffff',
-            webPreferences: tabWebPreferences(this.ctx.ses),
+            webPreferences: tabWebPreferences(ses),
           },
         };
       }

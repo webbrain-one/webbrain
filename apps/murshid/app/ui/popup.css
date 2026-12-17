@@ -120,6 +120,21 @@ body {
   color: var(--url);
 }
 .sub.note { color: var(--muted); }
+.badge {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--muted);
+}
+.row.sel .badge {
+  background: color-mix(in srgb, var(--gold) 24%, transparent);
+  color: var(--text);
+}
+.row.webbrain .ico { color: var(--gold); }
+.sub.note { color: var(--muted); }
 
 .badge {
   flex: none;

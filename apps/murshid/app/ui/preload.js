@@ -15,6 +15,9 @@ const CHANNELS = new Set([
   'murshid:omnibox-refocus',
   'murshid:omnibox-close',
   'murshid:popup', // to the suggestion list view (popup.js)
+  'murshid:peek',
+  'murshid:toast',
+  'murshid:permission-prompt',
 ]);
 
 // The interface language and its strings (app/i18n.js), asked for once and
