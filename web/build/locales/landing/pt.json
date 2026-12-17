@@ -1,0 +1,2295 @@
+{
+  "chrome": {
+    "star_github": "Estrela no GitHub",
+    "how_title": "Como funciona",
+    "what_it_does": "O que ele faz",
+    "what_people_use": "Para que as pessoas o usam",
+    "go_deeper": "Aprofunde-se",
+    "tutorial_kicker": "Tutorial e integração",
+    "questions_answered": "Perguntas, respondidas",
+    "spotlight_watch_duration": "Assista ao passeio de {duration} segundos",
+    "spotlight_offline": "Explore o kit offline",
+    "spotlight_apocalypse_title": "Modo Apocalipse",
+    "main_nav_aria": "Navegação principal",
+    "firefox_label": "Adicionar ao Firefox — grátis",
+    "edge_label": "Adicionar ao Edge — grátis",
+    "edge_label_other": "Ver opções de download",
+    "watch_film": "Assistir ao filme",
+    "film_aria": "Filme do Modo Apocalipse",
+    "close_video_aria": "Fechar o vídeo",
+    "film_video_aria": "WebBrain no Modo Apocalipse",
+    "film_note_before": "Na versão atual, acesse",
+    "film_note_link": "Configurações → Offline → Abrir o Modo Apocalipse",
+    "kit_heading": "Seu kit offline",
+    "kit_aria": "Explorar o kit offline",
+    "kit_tab_prepare": "Antes de sair",
+    "kit_tab_offline": "Offline",
+    "kit_chat_title": "Chat local",
+    "kit_chat_prepared": "Escolha um modelo de texto no Modo Apocalipse e deixe o download terminar. Faça uma pergunta de teste antes de sair.",
+    "kit_chat_disconnected": "Peça ao seu modelo local para explicar um trecho ou esboçar um rascunho. Modelos hospedados ainda precisam de conexão.",
+    "kit_vision_title": "Visão local",
+    "kit_vision_prepared": "Escolha um modelo capaz de ler imagens ou configure um modelo de visão local separado em um dispositivo compatível.",
+    "kit_vision_disconnected": "Leia um diagrama ou pergunte sobre uma captura de tela usando um modelo com capacidade de imagem executado no seu dispositivo.",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "Escolha um idioma, confira o tamanho do arquivo e confirme o download. Você também pode importar seu próprio arquivo ZIM.",
+    "kit_wiki_disconnected": "Pesquise na edição baixada e leia artigos completos. O arquivo funciona mesmo quando nenhum modelo de IA está em execução.",
+    "kit_emergency_title": "Caixa de Emergência",
+    "kit_emergency_prepared": "Depois que a configuração principal estiver pronta, abra a Caixa de Emergência e escolha as referências extras que deseja guardar.",
+    "kit_emergency_disconnected": "Abra os livros didáticos, PDFs de referência e edições adicionais da Wikipedia salvos com antecedência.",
+    "kit_setup_before": "Abra",
+    "kit_setup_strong": "Configurações → Offline → Abrir o Modo Apocalipse",
+    "kit_setup_after": "no WebBrain enquanto você estiver conectado.",
+    "kit_setup_guide": "Guia de configuração",
+    "uc_feature_preview": "Prévia do recurso",
+    "uc_read_docs": "Ler a documentação",
+    "uc_follow_along": "Acompanhe",
+    "uc_demo_details": "Detalhes da demonstração",
+    "uc_transcript_credits": "Transcrição e créditos",
+    "uc_video_transcript": "Transcrição do vídeo",
+    "uc_what_video_shows": "O que o vídeo mostra",
+    "uc_more_use_cases": "Mais casos de uso",
+    "uc_open_video": "Abrir o vídeo",
+    "uc_caption_narrated": "{duration} seg · Narração e legendas em inglês",
+    "uc_caption_plain": "{duration} seg · Legendas em inglês",
+    "uc_music_prefix": "Música “Switch” do WebBrain, cortada e mixada sob",
+    "uc_disclosure": "Este passeio editado usa uma voz gerada por IA."
+  },
+  "relatedTitle": "Mais formas de usar o WebBrain",
+  "closing": {
+    "title": "Grátis, de código aberto, no seu navegador em menos de um minuto",
+    "body": "O WebBrain é licenciado sob GPL-3.0-or-later, funciona no Chrome, Edge e Firefox e não exige conta. Traga o modelo que quiser — inclusive um local.",
+    "cta": "Adicionar ao Chrome — grátis",
+    "github": "Estrela no GitHub"
+  },
+  "pages": [
+    {
+      "slug": "ai-browser-agent",
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "Agente de navegador com IA",
+      "title": "Um agente de navegador com IA que trabalha onde você já trabalha",
+      "metaTitle": "Agente de Navegador com IA — Grátis, de Código Aberto para Chrome, Edge e Firefox | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para Chrome, Edge e Firefox. Ele lê páginas, responde perguntas, extrai dados e conclui tarefas com a sua aprovação. Funciona com modelos locais (Ollama, LM Studio, llama.cpp) ou qualquer API compatível com OpenAI.",
+      "lede": "O WebBrain vive no painel lateral do seu navegador. Ele lê a página em que você está, responde perguntas sobre ela, extrai dados estruturados dela e executa tarefas em várias etapas — clicando, digitando e navegando em seu nome. Grátis, de código aberto e seu para executar com modelos locais.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "Veja o WebBrain preencher um formulário de oficina de exemplo para revisão e depois encontrar a taxa anual de serviço em um anúncio de imóvel em Londres."
+      },
+      "steps": [
+        {
+          "title": "Instale a extensão",
+          "body": "Adicione o WebBrain ao Chrome, Edge ou Firefox com um clique. Sem conta, sem assistente de configuração. Abra o painel lateral e ele já está pronto na página que você estiver vendo."
+        },
+        {
+          "title": "Pergunte ou aja",
+          "body": "O Modo Ask lê a página atual e responde sem alterar nada. O Modo Act faz o trabalho: clicar, digitar, rolar, navegar, abrir abas. O modo é definido pelo que você pede — uma página nunca consegue convencer o agente a agir."
+        },
+        {
+          "title": "Mantenha o controle",
+          "body": "Ações importantes — enviar formulários, gastar dinheiro, publicar, excluir — aguardam sua aprovação. Cada execução mostra suas etapas, e você pode interromper a qualquer momento e ver exatamente o que aconteceu."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Entende qualquer página",
+          "body": "Artigos, painéis, formulários, SPAs e PDFs — o WebBrain lê a árvore de acessibilidade real, não apenas o código HTML, então ele vê o que você vê."
+        },
+        {
+          "title": "Tarefas em várias etapas",
+          "body": "Uma instrução vira uma execução: navegar, preencher, extrair, comparar entre abas e responder com as fontes."
+        },
+        {
+          "title": "Traga qualquer modelo",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter ou qualquer endpoint compatível com OpenAI — troque quando quiser."
+        },
+        {
+          "title": "Código aberto",
+          "body": "GPL-3.0-or-later. Inspecione o código, audite o que sai da sua máquina, faça um fork, hospede por conta própria."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Pesquisar e comparar",
+          "body": "Abra vários sites, leia-os e receba uma resposta com fontes em vez de um palpite."
+        },
+        {
+          "title": "Formulários e tarefas de back-office",
+          "body": "Entradas repetitivas, atualizações de CMS, campos de tickets — descreva o trabalho uma vez."
+        },
+        {
+          "title": "Dados sob demanda",
+          "body": "Tabelas, listas e catálogos de qualquer página, prontos para copiar."
+        },
+        {
+          "title": "Ajuda na leitura",
+          "body": "Resumos, traduções e perguntas respondidas a partir da página à sua frente."
+        }
+      ],
+      "faq": [
+        {
+          "q": "O que é um agente de navegador com IA?",
+          "a": "Um software que usa um modelo de linguagem para operar um navegador web como uma pessoa faria: lendo páginas, clicando, digitando, navegando e relatando resultados. O WebBrain roda como uma extensão dentro do seu navegador real, então usa seus logins, cookies e favoritos — nada de instância headless separada para configurar."
+        },
+        {
+          "q": "Qual é a diferença entre o WebBrain e o Claude no Chrome ou o agente da OpenAI?",
+          "a": "O WebBrain é gratuito e de código aberto, funciona no Chrome, Edge e Firefox e roda no modelo que você escolher — inclusive modelos totalmente locais. Você não fica preso à nuvem de um único fornecedor e não há assinatura para usar o agente."
+        },
+        {
+          "q": "Um agente de navegador com IA precisa de assinatura?",
+          "a": "Não. O próprio WebBrain não custa nada (GPL-3.0). Você só paga pelo modelo que trouxer — e com Ollama, LM Studio ou llama.cpp o modelo também é grátis."
+        },
+        {
+          "q": "É seguro deixar uma IA controlar meu navegador?",
+          "a": "O WebBrain começa no Modo Ask somente leitura por padrão. As execuções do Modo Act são visíveis etapa a etapa e podem ser interrompidas, e proteções rígidas recusam as ações arriscadas: destinatário errado no chat, exclusão de dados, gasto de dinheiro, toque em credenciais e publicação de algo que você não pediu. O [modelo de segurança](/docs/safety/) documenta cada verificação."
+        },
+        {
+          "q": "Ele consegue trabalhar em sites que exigem login?",
+          "a": "Sim — ele roda dentro do seu navegador já conectado. Gmail, LinkedIn, painéis internos e páginas com paywall funcionam com a sessão que você já tem."
+        }
+      ],
+      "tutorial": {
+        "title": "Configure o WebBrain em minutos",
+        "href": "/docs/settings/",
+        "body": "Instale, escolha um modelo e execute sua primeira tarefa — com capturas de tela."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "Automação de navegador",
+      "title": "Automatize o Chrome com IA — sem código, sem Selenium",
+      "metaTitle": "Automatize o Chrome com IA — Automação de Navegador Grátis e de Código Aberto | WebBrain",
+      "metaDescription": "Automatize o Chrome com IA a partir de um painel lateral: o WebBrain clica, digita, navega, dispensa banners de cookies e preenche formulários no seu navegador real, já conectado. Sem scripts, sem drivers, sem manutenção. Grátis e de código aberto.",
+      "lede": "Descreva o trabalho em português claro. O WebBrain controla o Chrome (e o Edge, Brave, Vivaldi e Firefox) pelo mesmo protocolo de depuração que as estruturas de automação usam — mas a partir de um painel lateral, com seus logins existentes e nada para escrever ou manter.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "O WebBrain compara 60 posts do Show HN em duas páginas, desempata por pontos e abre a discussão com mais comentários."
+      },
+      "steps": [
+        {
+          "title": "Diga o que precisa ser feito",
+          "body": "“Preencha este formulário de fornecedor com meu perfil e envie.” Uma instrução no painel lateral — sem seletores, sem estrutura de testes."
+        },
+        {
+          "title": "O WebBrain controla a página",
+          "body": "Ele lê os controles reais da página — botões, entradas, seleções, menus, diálogos — e clica, digita e envia pelo protocolo de depuração do Chrome. Os banners de cookies são dispensados antes de ele raciocinar sobre a página."
+        },
+        {
+          "title": "Aprove o que importa",
+          "body": "Somente leitura por padrão; envios, pagamentos e publicações aguardam seu OK. Interrompa qualquer execução no meio e salve trabalhos repetíveis como fluxos de trabalho para reexecutar com um clique."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Seu navegador real",
+          "body": "Sessões conectadas, extensões, favoritos e histórico — uma automação que continua de onde você parou, não um perfil headless em branco."
+        },
+        {
+          "title": "Formulários, diálogos, uploads",
+          "body": "Seletores de data nativos, menus suspensos, diálogos de confirmação e uploads de arquivos são tratados como ações de primeira classe, não como truques."
+        },
+        {
+          "title": "Fluxos de trabalho repetíveis",
+          "body": "Compile uma execução bem-sucedida em um fluxo de trabalho parametrizável e reexecute-o depois pelo painel lateral ou pelo [editor de fluxos de trabalho](/workflow-editor/)."
+        },
+        {
+          "title": "Qualquer modelo",
+          "body": "Rode a automação em um modelo local do Ollama de graça ou em um modelo de ponta para os sites mais complicados."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Entrada repetitiva em formulários",
+          "body": "Portais de fornecedores, sistemas de RH, filas de tickets — insira uma vez, reexecute para sempre."
+        },
+        {
+          "title": "Atualizações de CMS e back-office",
+          "body": "Adaptadores de site para WordPress, Ghost, Drupal, Shopify e mais preferem a API oficial quando é seguro."
+        },
+        {
+          "title": "Tarefas entre sites",
+          "body": "Compare preços, copie detalhes de um e-mail para um formulário, preencha a mesma coisa em três abas."
+        },
+        {
+          "title": "Agentes de programação controlando seu navegador",
+          "body": "O [servidor MCP](/docs/mcp/) permite que Claude Code, Codex ou Cursor executem tarefas nas suas abas conectadas."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como automatizo o Chrome com IA sem escrever código?",
+          "a": "Instale a extensão WebBrain e descreva a tarefa no painel lateral. Diferente de Playwright, Selenium ou scripts de browser-use, não há nada para escrever, executar ou manter: o agente lê a página ao vivo e se adapta quando ela muda."
+        },
+        {
+          "q": "A IA consegue automatizar o Chrome enquanto estou conectado?",
+          "a": "Sim. O WebBrain roda dentro do seu próprio perfil do Chrome, então Gmail, LinkedIn, painéis e intranets funcionam com a sessão que você já tem — sem logins headless, sem gato e rato com detecção de bots."
+        },
+        {
+          "q": "Ele lida com banners de cookies e popups?",
+          "a": "Banners de consentimento (OneTrust, Cookiebot, Didomi, Quantcast) são dispensados automaticamente antes de o agente raciocinar sobre a página. Paywalls são detectados e relatados com honestidade, em vez de serem ignorados com invenções."
+        },
+        {
+          "q": "Posso reexecutar uma automação depois?",
+          "a": "Sim. Execuções bem-sucedidas viram fluxos de trabalho com parâmetros declarados e são reexecutadas no Chrome ou no Firefox — a mesma definição roda nos dois."
+        },
+        {
+          "q": "Quanto custa?",
+          "a": "O WebBrain é gratuito e de código aberto (GPL-3.0). Traga qualquer modelo: Ollama, LM Studio ou llama.cpp locais não custam nada; modelos em nuvem são cobrados como de costume."
+        }
+      ],
+      "tutorial": {
+        "title": "Servidor MCP do WebBrain",
+        "href": "/docs/mcp/",
+        "body": "Controle a mesma automação a partir do Claude, ChatGPT ou de qualquer cliente MCP."
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "IA offline e Wikipedia",
+      "title": "Modo Apocalipse",
+      "metaTitle": "Modo Apocalipse — Wikipedia Offline e IA Local | WebBrain",
+      "metaDescription": "Prepare o WebBrain para uma queda de internet. Baixe a Wikipedia, configure chat e visão locais e mantenha livros de referência disponíveis offline no seu navegador.",
+      "lede": "Baixe a Wikipedia e um modelo de IA local enquanto você está conectado. Continue lendo e fazendo perguntas quando o sinal desaparecer.",
+      "faq": [
+        {
+          "q": "O que devo fazer antes de perder o acesso à internet?",
+          "a": "Ative o Modo Apocalipse enquanto estiver online. Conclua os downloads de que precisa, depois desligue o Wi-Fi e tente abrir um artigo e fazer uma pergunta. Você ainda precisará de energia para o seu dispositivo."
+        },
+        {
+          "q": "Posso usar sem um modelo de IA?",
+          "a": "Sim. Você pode pesquisar e ler um arquivo da Wikipedia baixado sem um modelo. Gerar uma resposta offline exige um modelo local funcionando. Sites ao vivo, modelos em nuvem e novos downloads ainda precisam de acesso à internet."
+        },
+        {
+          "q": "De quanto espaço vou precisar?",
+          "a": "Confira os tamanhos mostrados antes de confirmar cada download. Um modelo pode ocupar vários gigabytes. As edições da Wikipedia variam por idioma e por incluir ou não imagens. Você também pode importar um arquivo .zim compatível que já tenha."
+        },
+        {
+          "q": "O Modo Apocalipse funciona no Firefox?",
+          "a": "O Firefox suporta a biblioteca offline. Os modelos integrados via WebGPU exigem um navegador Chromium compatível e hardware compatível. Para chat offline no Firefox, conecte um [provedor de modelo local](/local-ai-browser/)."
+        },
+        {
+          "q": "Por que criar uma ferramenta de navegador offline?",
+          "a": "Uma queda de internet corta tanto a busca quanto a IA em nuvem. [Leia a história por trás do Modo Apocalipse](/blog/why-we-built-apocalypse-mode/) e como a biblioteca offline foi montada."
+        }
+      ],
+      "closing": {
+        "title": "Teste antes que o sinal caia.",
+        "body": "Abra Configurações → Offline no WebBrain para começar."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "Navegador com IA local",
+      "title": "Rode um agente de IA localmente — as páginas nunca saem da sua máquina",
+      "metaTitle": "Rode um Agente de Navegador com IA Localmente — Privado, Offline, Grátis | WebBrain",
+      "metaDescription": "Rode um agente de navegador com IA totalmente offline com Ollama, LM Studio ou llama.cpp. O WebBrain mantém páginas, prompts e histórico no seu dispositivo — sem nuvem, sem chaves de API, sem assinatura. Funciona até sem internet no Modo Apocalipse.",
+      "lede": "Aponte o WebBrain para um modelo local e todo o ciclo do agente — ler, planejar, agir — roda no seu hardware. Sem chaves de API, sem custo por token, sem conteúdo de página saindo da máquina. Ele continua funcionando com uma edição da Wikipedia baixada quando a internet não funciona.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "Abra as Configurações do WebBrain, carregue um modelo de um servidor llama.cpp em execução, teste a conexão e selecione-o para o chat."
+      },
+      "steps": [
+        {
+          "title": "Instale um ambiente local",
+          "body": "Ollama, LM Studio ou llama.cpp. Um comando — `ollama pull gemma3:27b` — ou um aplicativo desktop. O [guia de provedores](/docs/providers/) lista modelos testados e VRAM."
+        },
+        {
+          "title": "Aponte o WebBrain para ele",
+          "body": "Escolha o provedor em Configurações e cole seu endpoint de loopback (`http://localhost:11434`). Nada mais muda: o mesmo agente agora roda na sua GPU."
+        },
+        {
+          "title": "Trabalhe offline primeiro",
+          "body": "Pergunte, extraia e automatize com tudo ficando no dispositivo. Prompts conscientes de tokens, capturas de tela compactadas e contexto aparado tornam GPUs pequenas viáveis."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Privado por construção",
+          "body": "Com um provedor local, conteúdo de páginas, prompts e histórico nunca saem da máquina. Há um [documento de privacidade e fluxo de dados](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md) que mapeia cada byte."
+        },
+        {
+          "title": "Visão local também",
+          "body": "Combine um modelo de texto rápido para planejamento com um modelo de visão local para leitura de capturas de tela — a configuração dedicada de visão funciona com modelos multimodais do llama.cpp e do Ollama."
+        },
+        {
+          "title": "Sem assinaturas",
+          "body": "Sua conta de luz é a fatura da API. Execuções ilimitadas no seu próprio hardware."
+        },
+        {
+          "title": "Modo Apocalipse",
+          "body": "Mantenha a Wikipedia, o chat local e livros de referência selecionados disponíveis durante uma queda. [Leia o guia de configuração](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Trabalho sensível",
+          "body": "Saúde, jurídico, finanças: documentos e painéis que não podem ir para uma API de terceiros."
+        },
+        {
+          "title": "Máquinas restritas",
+          "body": "Ambientes corporativos ou isolados (air-gapped) em que só endpoints de loopback são permitidos."
+        },
+        {
+          "title": "Custo marginal zero",
+          "body": "Automatize o dia todo sem ficar de olho em um medidor de tokens."
+        },
+        {
+          "title": "Experimentação com modelos",
+          "body": "Troque GGUFs e quantizações livremente — o contrato do agente continua o mesmo."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quais modelos locais funcionam com um agente de navegador?",
+          "a": "Modelos com chamada de ferramentas que caibam no seu hardware: Gemma 3/4, Qwen 3, Mistral, DeepSeek e os com visão LFM2.5-VL ou Qwen-VL — qualquer um servido por Ollama, LM Studio ou llama.cpp. O [guia de provedores](/docs/providers/) lista opções testadas por VRAM."
+        },
+        {
+          "q": "Preciso de uma GPU?",
+          "a": "Ajuda, mas não é obrigatório. O WebBrain é consciente de tokens: prompts compactos, superfícies de ferramentas menores, capturas de tela comprimidas iterativamente e corte de contexto tornam GPUs de 8–12 GB — e máquinas só com CPU pacientes — utilizáveis."
+        },
+        {
+          "q": "O Ollama recusa as solicitações do WebBrain — por quê?",
+          "a": "O Ollama restringe origens de navegador por padrão. Defina `OLLAMA_ORIGINS` para permitir a extensão; o [guia do Ollama](/docs/ollama/) e as FAQ trazem o valor exato."
+        },
+        {
+          "q": "Ele realmente roda sem internet?",
+          "a": "Sim. O Modo Apocalipse combina um modelo local, um modelo de visão local, uma edição offline da Wikipedia e a Caixa de Emergência para o conhecimento e o chat continuarem funcionando offline."
+        },
+        {
+          "q": "O que muda quando troco entre modelos locais e em nuvem?",
+          "a": "Só o provedor. Suas páginas, prompts, ferramentas e rastreamentos ficam idênticos, então você pode rodar tarefas fáceis localmente e escalar as difíceis para um modelo em nuvem no meio da conversa."
+        }
+      ],
+      "tutorial": {
+        "title": "Provedores e modelos",
+        "href": "/docs/providers/",
+        "body": "Quais modelos locais e em nuvem funcionam e do que cada um precisa."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Agente de navegador com Ollama",
+      "title": "WebBrain + Ollama: um agente de navegador nos seus modelos locais",
+      "metaTitle": "WebBrain + Ollama — Agente de Navegador com IA em Modelos Locais | WebBrain",
+      "metaDescription": "Rode o WebBrain, um agente de navegador com IA gratuito e de código aberto, em qualquer modelo do Ollama. Baixe um modelo, aponte o WebBrain para localhost:11434 e automatize Chrome ou Firefox com IA local e privada — sem chaves de API, sem nuvem.",
+      "lede": "O Ollama roda o modelo; o WebBrain roda o navegador. Baixe qualquer modelo com chamada de ferramentas e o WebBrain lê páginas, extrai dados e automatiza tarefas com tudo ficando na sua máquina — grátis, local e seu.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "Mude para o Ollama em Configurações, escolha um modelo Qwen instalado localmente, teste a conexão e selecione-o para o chat."
+      },
+      "steps": [
+        {
+          "title": "Baixe um modelo",
+          "body": "`ollama pull gemma3:27b` — ou o que couber na sua GPU. A chamada de ferramentas é o requisito; o [guia do Ollama](/docs/ollama/) traz opções."
+        },
+        {
+          "title": "Entregue ao WebBrain",
+          "body": "Escolha o Ollama em Configurações → Provedores e defina o endpoint. Uma transferência de lançamento a partir do branch do Ollama pode configurar o WebBrain para um modelo escolhido com um comando no terminal — [anunciado no blog](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "Navegue com um cérebro local",
+          "body": "Pergunte, extraia, aja. Veja o painel pensar, confira o uso de tokens em `ollama stats` e mantenha o conteúdo das páginas no dispositivo."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Todos os modelos do Ollama",
+          "body": "Troque de modelo entre execuções — Gemma, Qwen, Mistral, DeepSeek — o contrato do agente é idêntico."
+        },
+        {
+          "title": "Modelos de visão também",
+          "body": "Os modelos multimodais do Ollama (LFM2.5-VL, Qwen3-VL) combinam com um planejador de texto rápido na configuração dedicada de visão."
+        },
+        {
+          "title": "Origens documentadas",
+          "body": "Armadilhas do `OLLAMA_ORIGINS`, diferenças entre Chrome e Firefox e configurações testadas — tudo no [guia do Ollama](/docs/ollama/)."
+        },
+        {
+          "title": "LM Studio e llama.cpp também",
+          "body": "A mesma história local-first por endpoints compatíveis com OpenAI, se preferir outro ambiente."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Pesquisa privada",
+          "body": "Leia e compare páginas sensíveis com zero exposição à nuvem."
+        },
+        {
+          "title": "Automação gratuita",
+          "body": "Preenchimento de formulários e execuções de dados em qualquer volume — sem tokens cobrados por uso."
+        },
+        {
+          "title": "Experimentação",
+          "body": "Teste cada novo lançamento do Ollama como cérebro do seu agente de navegador com uma mudança de configuração."
+        },
+        {
+          "title": "Ensino e demonstrações",
+          "body": "Um agente de navegador que você pode rodar, interromper e explicar em uma GPU de laptop."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quais modelos do Ollama funcionam melhor como agente de navegador?",
+          "a": "Modelos com chamada de ferramentas que caibam confortavelmente na VRAM: Gemma 3/4 de 12B–31B, Qwen 3 de 14B–32B e o LFM2.5-VL com visão para execuções guiadas por capturas de tela. Comece pelo maior que rode sem travar e desça se ele tiver dificuldade."
+        },
+        {
+          "q": "O Ollama rejeita as solicitações do WebBrain — como corrijo?",
+          "a": "O Ollama limita origens de navegador por padrão. Defina `OLLAMA_ORIGINS` para incluir a origem da extensão (o [guia](/docs/ollama/) e as FAQ mostram o valor exato) ou sirva o Ollama com CORS configurado para localhost."
+        },
+        {
+          "q": "O WebBrain consegue usar modelos de visão pelo Ollama?",
+          "a": "Sim. O Ollama serve modelos multimodais; defina um como modelo de visão dedicado e mantenha um modelo rápido só de texto para planejamento — mais barato e mais rápido do que um modelo gigante fazendo os dois."
+        },
+        {
+          "q": "O agente com Ollama funciona no Firefox?",
+          "a": "Sim. O WebBrain tem builds para Chrome e Firefox com o mesmo suporte a provedores, incluindo Ollama e endpoints locais."
+        },
+        {
+          "q": "Há algum custo?",
+          "a": "WebBrain e Ollama são ambos gratuitos. Sua GPU e sua conta de luz são a fatura inteira."
+        }
+      ],
+      "tutorial": {
+        "title": "Guia do Ollama",
+        "href": "/docs/ollama/",
+        "body": "Aponte o WebBrain para o Ollama em localhost, passo a passo."
+      }
+    },
+    {
+      "slug": "ai-web-research",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Pesquisa web com IA",
+      "title": "Pesquise sites com IA — a partir das próprias fontes",
+      "metaTitle": "Pesquise Sites com IA — Respostas com Fontes no Seu Navegador | WebBrain",
+      "metaDescription": "Use o WebBrain como um agente de pesquisa com IA: abra vários sites, leia as páginas reais, siga links e receba respostas com URLs das fontes — no seu navegador conectado, com qualquer modelo, local ou em nuvem.",
+      "lede": "Diga ao WebBrain o que você quer descobrir. Ele abre as fontes, lê-as como uma pessoa leria, segue links entre abas e relata o que as páginas realmente dizem — com as URLs de onde vieram. Depois desafie, refine ou continue na mesma conversa.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "Compare dois orçamentos de aluguel, incluindo taxas de capacete, para ver qual loja de bicicletas custa menos."
+      },
+      "steps": [
+        {
+          "title": "Faça uma pergunta de pesquisa",
+          "body": "“Quais são as principais histórias do Hacker News de hoje e quais são suas fontes?” — uma frase no painel lateral."
+        },
+        {
+          "title": "O agente lê páginas reais",
+          "body": "Ele navega, abre abas, rola artigos longos, dispensa banners de cookies e lê a árvore de acessibilidade — não apenas trechos de busca."
+        },
+        {
+          "title": "Receba respostas com fontes",
+          "body": "As descobertas voltam com links para as páginas de onde vieram. O rastreamento da execução mostra cada etapa, então você pode auditar a pesquisa, não só a conclusão."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Várias páginas, várias abas",
+          "body": "A escalada de pesquisa abre fontes quando a página atual não basta e as mantém organizadas por conversa."
+        },
+        {
+          "title": "Citações, não impressões",
+          "body": "As respostas apontam para as páginas de onde foram lidas; afirmações não verificáveis são marcadas como tal em vez de inventadas."
+        },
+        {
+          "title": "Ciente de paywall e consentimento",
+          "body": "Banners de consentimento dispensados automaticamente; paywalls detectados e relatados com honestidade — ele diz o que não conseguiu ler."
+        },
+        {
+          "title": "Local ou nuvem",
+          "body": "Rode toda a varredura em um modelo local para tópicos sensíveis ou em um modelo de ponta para sínteses difíceis."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Due diligence",
+          "body": "Fornecedores, produtos, notícias de investimento — leia as fontes primárias antes de decidir."
+        },
+        {
+          "title": "Varreduras de docs e literatura",
+          "body": "Percorra uma especificação, um conjunto de changelogs ou uma pilha de artigos e receba as partes que importam para sua pergunta."
+        },
+        {
+          "title": "Resumos de notícias",
+          "body": "Transforme uma página inicial em um briefing com fontes em uma única execução."
+        },
+        {
+          "title": "Checagem de fatos",
+          "body": "Rastreie uma afirmação até a página de onde veio e veja o que aquela página realmente disse."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como a pesquisa web com IA difere de perguntar a um chatbot?",
+          "a": "Um chatbot responde a partir dos dados de treinamento. O WebBrain abre a web ao vivo, lê as páginas reais e as cita — então as respostas refletem o que está nos sites hoje, incluindo páginas atrás dos seus logins."
+        },
+        {
+          "q": "Ele consegue ler vários sites em uma tarefa?",
+          "a": "Sim. Execuções no Modo Act navegam entre abas e domínios, abrem fontes vinculadas e mantêm as descobertas ligadas à página de onde vieram."
+        },
+        {
+          "q": "E paywalls e banners de cookies?",
+          "a": "Banners de consentimento são dispensados automaticamente antes do raciocínio. Paywalls são detectados e relatados com honestidade — o WebBrain diz o que conseguiu e o que não conseguiu ler em vez de inventar o resto."
+        },
+        {
+          "q": "Funciona com meu modelo local?",
+          "a": "Sim — Ollama, LM Studio ou llama.cpp. A leitura e as anotações ficam no seu hardware; escale a síntese final para um modelo maior se quiser."
+        },
+        {
+          "q": "Posso confiar na resposta?",
+          "a": "Cada afirmação se liga à sua página-fonte, e o rastreamento mostra cada etapa executada. Inspecione, exporte ou reexecute — uma pesquisa que você pode auditar."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain para sites",
+        "href": "/docs/websites/",
+        "body": "O mesmo mecanismo de leitura, incorporado ao seu próprio site."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "Extração de dados web",
+      "title": "Extraia dados de qualquer site — tabelas, listas, catálogos",
+      "metaTitle": "Extraia Dados de Qualquer Site — Web Scraping com IA Sem Código | WebBrain",
+      "metaDescription": "Extraia dados estruturados de qualquer página web com IA: tabelas, listas, catálogos de produtos, resultados de busca. Sem seletores, sem manutenção de scraper — ele se adapta quando as páginas mudam, funciona no seu navegador conectado e roda em modelos locais.",
+      "lede": "Peça os dados, receba os dados. O WebBrain lê páginas até a árvore de acessibilidade, encontra tabelas, listas e itens repetidos e os devolve estruturados — prontos para copiar para uma planilha. Sem seletores para escrever, sem scraper para vigiar.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Transforme quatro anúncios de produto em uma tabela com nomes dos itens, tamanhos e preços."
+      },
+      "steps": [
+        {
+          "title": "Nomeie os dados que você quer",
+          "body": "“Extraia cada nome de produto, preço e estado de estoque desta página.” Linguagem simples, não seletores CSS ou XPath."
+        },
+        {
+          "title": "Ele lê a estrutura real",
+          "body": "Tabelas, cards, listas de definição, até SPAs pesadas em JS — o WebBrain trabalha a partir da árvore de acessibilidade da página, então redesigns não quebram sua extração."
+        },
+        {
+          "title": "Leve os resultados com você",
+          "body": "Os resultados chegam como tabelas limpas para copiar. Repita o trabalho em páginas atualizadas salvando a execução como um fluxo de trabalho parametrizável."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Sem seletores para manter",
+          "body": "Descreva os dados, não o caminho no DOM. Quando o site muda, o agente se adapta como uma pessoa faria."
+        },
+        {
+          "title": "Lida com páginas dinâmicas",
+          "body": "Rola para acionar o carregamento preguiçoso, espera as tabelas preencherem e pagina quando você pede."
+        },
+        {
+          "title": "Estruturado quando você precisa",
+          "body": "Controlado por scripts via MCP ou Cloud, as execuções de extração validam contra um esquema JSON — resultados tipados, não prosa."
+        },
+        {
+          "title": "Dados atrás de login",
+          "body": "Painéis, históricos de pedidos e ferramentas internas: ele extrai o que sua sessão consegue ver."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Catálogos de produtos e preços",
+          "body": "Nomes, preços, disponibilidade — de qualquer página de loja."
+        },
+        {
+          "title": "Resultados de busca e diretórios",
+          "body": "Transforme uma lista de resultados em uma lista de dados."
+        },
+        {
+          "title": "Tabelas em artigos e relatórios",
+          "body": "Pegue os números sem redigitá-los."
+        },
+        {
+          "title": "PDFs e documentos",
+          "body": "Tabelas dentro de PDFs e documentos longos são lidas com progresso, não chutadas."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como a extração de dados com IA difere de um web scraper?",
+          "a": "Um scraper quebra quando a página muda. O WebBrain lê o que está realmente renderizado — a árvore de acessibilidade — então se adapta a redesigns, e você descreve os dados em linguagem simples em vez de escrever seletores."
+        },
+        {
+          "q": "Ele consegue extrair de sites pesados em JavaScript?",
+          "a": "Sim. Ele roda dentro de um navegador real, então SPAs renderizam por completo antes da leitura. Ele rola para acionar conteúdo de carregamento preguiçoso e espera as tabelas preencherem."
+        },
+        {
+          "q": "Ele respeita as regras do site?",
+          "a": "Você comanda: o WebBrain automatiza sua própria navegação, não uma fazenda de proxies. Se um site mostra um paywall ou um captcha, ele avisa em vez de fingir que leu."
+        },
+        {
+          "q": "Posso exportar os dados extraídos?",
+          "a": "Copie os resultados direto do painel lateral ou rode o WebBrain por scripts (MCP ou Cloud) com um esquema de saída para JSON validado que você pode canalizar para qualquer lugar."
+        },
+        {
+          "q": "Funciona com modelos locais?",
+          "a": "A extração é um dos melhores encaixes para modelos locais pequenos: prompts curtos, leituras conscientes de tokens e nenhum conteúdo de página saindo da sua máquina."
+        }
+      ],
+      "tutorial": {
+        "title": "Formatos de exportação e fluxo de trabalho",
+        "href": "/docs/formats/",
+        "body": "Linhas estruturadas que você pode copiar, exportar ou reexecutar como um fluxo de trabalho salvo."
+      }
+    },
+    {
+      "slug": "ai-page-summarizer",
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "Resumidor de páginas com IA",
+      "title": "Resuma qualquer página web — artigos, relatórios, PDFs",
+      "metaTitle": "Resuma Qualquer Página Web com IA — Grátis, de Código Aberto | WebBrain",
+      "metaDescription": "Um clique no painel lateral do seu navegador: resuma qualquer página web, artigo, relatório ou PDF com IA. Modo Ask somente leitura, suporte a documentos longos, respostas multilíngues e suporte a modelos locais. Grátis e de código aberto.",
+      "lede": "Abra uma página e peça “resuma isto.” O WebBrain lê o documento inteiro — rolando, expandindo, seguindo a estrutura — e responde no seu idioma. O Modo Ask somente leitura significa que nada na página muda enquanto ele lê.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "Descubra por que os gansos voam em V com um resumo em três pontos de um artigo curto."
+      },
+      "steps": [
+        {
+          "title": "Abra a página",
+          "body": "Um artigo, um relatório, uma leitura longa, um PDF, até um painel — o que quer que você não tenha tempo de ler."
+        },
+        {
+          "title": "Pergunte",
+          "body": "“Resuma isto em cinco marcadores.” O Modo Ask é somente leitura: ele responde a partir da página sem clicar, enviar ou alterar nada."
+        },
+        {
+          "title": "Aprofunde-se",
+          "body": "Continue na mesma conversa: “O que diz sobre preços?” “Compare com a outra aba.” O contexto continua entre turnos."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Documentos longos",
+          "body": "Leituras de continuação trazem o resto de uma página longa em passagens, e o corte do histórico mantém tudo dentro da janela do modelo — até de modelos locais pequenos."
+        },
+        {
+          "title": "PDFs também",
+          "body": "Abra um PDF no navegador e faça a mesma pergunta; a leitura de documentos relata o progresso à medida que vai."
+        },
+        {
+          "title": "Multilíngue",
+          "body": "A interface vem em 22 idiomas, e as respostas voltam no seu — incluindo resumos de páginas em idioma estrangeiro."
+        },
+        {
+          "title": "Ciente de paywall",
+          "body": "Se um paywall esconde o texto, ele diz isso com honestidade em vez de resumir o teaser."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Leituras longas e newsletters",
+          "body": "Decida o que merece sua atenção — e receba a essência do que não merece."
+        },
+        {
+          "title": "Artigos e relatórios",
+          "body": "Metodologia, descobertas e ressalvas em marcadores, a partir do documento real."
+        },
+        {
+          "title": "Termos, políticas, contratos",
+          "body": "Descubra com o que a página compromete você."
+        },
+        {
+          "title": "Tópicos e seções de comentários",
+          "body": "Resuma a discussão, não só o post."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ele consegue resumir PDFs?",
+          "a": "Sim — abra um PDF no navegador e pergunte. O WebBrain lê o documento com progresso visível e pode responder perguntas sobre seções específicas."
+        },
+        {
+          "q": "E artigos muito longos?",
+          "a": "O gerenciamento inteligente de contexto lê em passagens: leituras de continuação trazem o resto da página, e o corte consciente de tokens mantém a conversa dentro da janela do modelo."
+        },
+        {
+          "q": "Funciona em páginas com paywall?",
+          "a": "Se você consegue ver, o WebBrain consegue ler — ele usa seu navegador conectado. Quando um paywall bloqueia o texto, ele relata isso com honestidade."
+        },
+        {
+          "q": "Resumir altera a página?",
+          "a": "Não. O Modo Ask é somente leitura por padrão: ele não clica em nada, não envia nada e não modifica nada. Ele pode dispensar um banner de cookies para ver a página, e diz isso."
+        },
+        {
+          "q": "Qual modelo devo usar?",
+          "a": "Qualquer um. O resumo é leve o bastante para modelos locais pequenos via Ollama ou LM Studio; recorra a um modelo em nuvem quando precisar de síntese em várias páginas."
+        }
+      ],
+      "tutorial": {
+        "title": "Como funciona a leitura de páginas",
+        "href": "/docs/faq/",
+        "body": "Modo Ask, a árvore de acessibilidade e o contexto da página, explicados."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "Automação de navegador de código aberto",
+      "title": "Automação de navegador de código aberto que você pode realmente ler",
+      "metaTitle": "Automação de Navegador de Código Aberto para Chrome e Firefox | WebBrain",
+      "metaDescription": "O WebBrain é automação de navegador de código aberto GPL-3.0: um agente de IA completo dentro de uma extensão de navegador — planejador, ferramentas, proteções e UI — auditável de ponta a ponta e executável em modelos locais. Sem fazenda headless, sem caixa-preta.",
+      "lede": "A maior parte da “automação de navegador com IA” é um serviço em nuvem fechado controlando um navegador headless que você nunca vê. O WebBrain inverte isso: o agente inteiro — planejador, ferramentas, proteções, interface — vem como uma única extensão GPL-3.0 rodando no seu navegador. Leia o código, aponte para um modelo local e nada sai da sua máquina a menos que você diga.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "Veja o WebBrain abrir um pull request em um fork do WebBrain."
+      },
+      "steps": [
+        {
+          "title": "Leia tudo",
+          "body": "Um único repositório, GPL-3.0-or-later: o ciclo do agente, cada ferramenta, o sistema de proteções e a UI. Sem mistério do lado do servidor — [o documento de arquitetura](/docs/settings/) percorre tudo de ponta a ponta."
+        },
+        {
+          "title": "Rode do seu jeito",
+          "body": "Instale pela Chrome Web Store ou carregue descompactado a partir do código-fonte. Traga qualquer modelo: OpenAI, Claude, OpenRouter ou totalmente local via Ollama, LM Studio ou llama.cpp."
+        },
+        {
+          "title": "Audite cada ação",
+          "body": "Cada execução deixa um rastro: cada prompt, chamada de ferramenta e leitura de página, visível no navegador e exportável. Faça um fork, corrija, hospede os modelos por conta própria — ele é seu."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Seu navegador, não uma fazenda headless",
+          "body": "Ele automatiza o Chrome, Edge ou Firefox real que você já usa — seus logins, cookies e extensões incluídos."
+        },
+        {
+          "title": "Tudo é inspecionável",
+          "body": "Prompts, esquemas de ferramentas e proteções vivem em código-fonte claro. Revisões de segurança e perguntas de conformidade recebem uma resposta real."
+        },
+        {
+          "title": "Opção local-first",
+          "body": "Rode o modelo no seu próprio hardware e mantenha o conteúdo das páginas na máquina. Um motivo comum para forks, com suporte upstream."
+        },
+        {
+          "title": "Feito para estender",
+          "body": "Adicionar uma ferramenta é um exercício documentado e testável — um esquema, um handler, uma string de localização."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Equipes sensíveis à conformidade",
+          "body": "Automatize a web onde os dados nunca precisam sair da sua rede."
+        },
+        {
+          "title": "Curiosos e desenvolvidores de forks",
+          "body": "Mude a marca, troque o modelo, publique uma build personalizada — GPL, sem permissão necessária."
+        },
+        {
+          "title": "Aprender como agentes funcionam",
+          "body": "A implementação de referência legível mais clara de um agente de navegador que existe."
+        },
+        {
+          "title": "Stacks auto-hospedadas",
+          "body": "Combine com llama.cpp ou Ollama na sua própria GPU para uma stack de automação totalmente local."
+        }
+      ],
+      "faq": [
+        {
+          "q": "O WebBrain é realmente de código aberto?",
+          "a": "Sim — GPL-3.0-or-later, desenvolvido abertamente em [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain). O mesmo código é enviado à Chrome Web Store."
+        },
+        {
+          "q": "Posso rodá-lo sem nenhuma API em nuvem?",
+          "a": "Sim. Ollama, LM Studio, llama.cpp e até modelos WebGPU no navegador são cidadãos de primeira classe."
+        },
+        {
+          "q": "Como ele difere de Playwright ou Selenium?",
+          "a": "Esses são bibliotecas de código que você escreve scripts e mantém. O WebBrain é um agente que você instrui — e ele roda dentro do seu navegador real, com suas sessões."
+        },
+        {
+          "q": "Posso contribuir?",
+          "a": "O repositório aceita pull requests, e o documento da comunidade lista os lugares habituais. Adições de ferramentas e localização são as mais bem-vindas."
+        },
+        {
+          "q": "Código aberto significa sem suporte?",
+          "a": "A extensão é gratuita e tem suporte da comunidade; os mesmos autores mantêm o WebBrain Cloud e o aplicativo Desktop, que financiam o desenvolvimento."
+        }
+      ],
+      "tutorial": {
+        "title": "Por que o WebBrain é GPL",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "A decisão de licenciamento em termos claros — e o que ela significa para forks e contribuições."
+      }
+    },
+    {
+      "slug": "video-downloader",
+      "relatedGroup": "browser-tools",
+      "intent": "Baixador de vídeos",
+      "title": "Salve um vídeo público como MP4",
+      "metaTitle": "Baixador de Vídeos para Chrome, Edge e Firefox | WebBrain",
+      "metaDescription": "Baixe um vídeo de um post público compatível como um único MP4 com áudio. Saiba como usar a integração FreeSkillz.xyz do WebBrain e o que ela compartilha.",
+      "lede": "Abra um post público e peça ao WebBrain para **baixar este vídeo**. Em sites compatíveis, você receberá um único MP4 com imagem e som juntos.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Exemplo de um vídeo do pôr do sol salvo como london-sunset.mp4 em Downloads."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Abra o post",
+          "body": "Abra o post ou vídeo individual em sua própria aba. Escolha um vídeo seu ou que você tenha permissão para baixar."
+        },
+        {
+          "title": "Peça ao WebBrain para salvá-lo",
+          "body": "No painel lateral, selecione **Act** e digite “Baixe este vídeo.” Permita downloads quando solicitado."
+        },
+        {
+          "title": "Encontre o MP4",
+          "body": "Quando o FreeSkillz.xyz terminar de preparar o arquivo, abra a lista de Downloads do seu navegador para reproduzi-lo ou encontrá-lo no disco."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quais sites funcionam?",
+          "a": "O WebBrain pode tentar posts públicos de vídeo em sites como Instagram, TikTok, Reddit, X e Bluesky. A disponibilidade depende do post individual e do formato que o site fornece."
+        },
+        {
+          "q": "Posso baixar um vídeo privado se estiver conectado?",
+          "a": "Não. O serviço de download só consegue acessar links públicos. Ele não pode usar sua sessão conectada nem baixar streams protegidos."
+        },
+        {
+          "q": "O que o FreeSkillz.xyz recebe?",
+          "a": "O WebBrain envia a URL do vídeo e as opções de download ao FreeSkillz.xyz, um serviço que operamos. Ele não envia seus cookies do navegador nem dados de login. Depois de salvar o arquivo, o WebBrain pede ao serviço para excluir o trabalho temporário. [Leia a política de privacidade](/privacy)."
+        },
+        {
+          "q": "Por que a ferramenta de download está faltando?",
+          "a": "Confira se o FreeSkillz.xyz está ativado em Configurações → Skills e se você está usando o modo Act. A ferramenta de download não está disponível com provedores de camada Compact."
+        }
+      ]
+    },
+    {
+      "slug": "full-page-screenshot",
+      "relatedGroup": "browser-tools",
+      "intent": "Captura de página inteira",
+      "title": "Capture uma página inteira em um único PNG",
+      "metaTitle": "Extensão de Captura de Página Inteira para Chrome | WebBrain",
+      "metaDescription": "Salve uma página web inteira como um único PNG, incluindo conteúdo abaixo da dobra e painéis de rolagem compatíveis. Veja a captura antes de salvar ou compartilhar.",
+      "lede": "Mantenha o artigo, o recibo ou o chat inteiro em uma imagem. O WebBrain rola a página por você, incluindo painéis compatíveis que rolam por conta própria.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Ilustração de um artigo longo capturado do título ao último parágrafo em um único PNG."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Carregue a página",
+          "body": "Abra a página e expanda as seções que deseja manter. Aguarde imagens e outros conteúdos carregarem."
+        },
+        {
+          "title": "Capture a página inteira",
+          "body": "Digite `/screenshot --full-page` no WebBrain. Deixe a aba parada enquanto o WebBrain rola e restaura sua posição."
+        },
+        {
+          "title": "Confira a prévia",
+          "body": "Escolha **Salvar como…** para manter o PNG. Se enviar uma mensagem com a imagem anexada, confira detalhes privados antes."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como capturo só o que está na tela?",
+          "a": "Use /screenshot sozinho para capturar a parte visível da aba. Use /screenshot --full-page para conteúdo que se estende abaixo da janela."
+        },
+        {
+          "q": "O que acontece em páginas muito longas?",
+          "a": "O WebBrain pode encolher uma imagem muito alta para caber em um único PNG. Uma página que continua carregando conteúdo novo pode atingir o limite de captura. Confira se há um aviso e inspecione a parte inferior da prévia."
+        },
+        {
+          "q": "Posso usar no Firefox?",
+          "a": "Sim. Para captura de página inteira, instale o companion local e ative a automação confiável do Firefox em [Configurações → Bridge](/docs/settings/#bridge). Capturas da área visível funcionam sem o companion."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Gravador de tela do Chrome",
+      "title": "Grave uma aba, uma janela ou sua tela inteira",
+      "metaTitle": "Gravador de Tela para Chrome com Áudio | WebBrain",
+      "metaDescription": "Grave uma aba, janela ou tela do Chrome em um arquivo WebM com o WebBrain. Saiba como capturar áudio, parar uma gravação e solicitar uma transcrição opcional.",
+      "lede": "Mostre a um colega como reproduzir um bug ou apresente um recurso novo. Comece no Chrome e salve a gravação como um arquivo WebM.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Exemplo de uma gravação de aba do Chrome em andamento com um cronômetro e uma forma de onda de áudio."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Escolha o que compartilhar",
+          "body": "Digite `/record` no WebBrain para gravar a aba atual do Chrome. Use `/record --full-screen` para escolher uma janela ou a tela inteira."
+        },
+        {
+          "title": "Confira seu áudio",
+          "body": "O áudio da aba e a entrada do microfone dependem da fonte e das permissões. Faça primeiro um clip de teste curto. Peça permissão de quem você planeja gravar."
+        },
+        {
+          "title": "Pare e salve",
+          "body": "Clique em **Parar** ou pressione Escape duas vezes. Aguarde o arquivo WebM aparecer na lista de Downloads do Chrome."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Posso gravar uma única aba sem mostrar outras abas?",
+          "a": "Sim. Comece com /record na aba que você quer mostrar. Use captura de janela ou tela só quando precisar mostrar mais de uma aba."
+        },
+        {
+          "q": "Por quanto tempo posso gravar?",
+          "a": "Uma gravação para automaticamente depois de duas horas. Confira se há espaço livre suficiente para o vídeo antes de começar uma sessão longa."
+        },
+        {
+          "q": "Posso obter uma transcrição?",
+          "a": "Comece com /record --transcribe. Depois de parar, o WebBrain envia o áudio ao seu provedor de transcrição configurado e salva a transcrição como um arquivo de texto. Isso exige um provedor compatível."
+        },
+        {
+          "q": "A gravação funciona no Firefox?",
+          "a": "A gravação de tela está disponível atualmente apenas no Chrome. Para uma imagem estática, você pode [tirar uma captura de tela](/full-page-screenshot/) no Firefox."
+        }
+      ],
+      "closing": {
+        "title": "Faça sua primeira gravação no Chrome",
+        "body": "Instale o WebBrain, abra a aba que deseja compartilhar e digite `/record` no painel lateral."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "Preenchedor de formulários com IA",
+      "title": "Preencha formulários com seus dados salvos",
+      "metaTitle": "Preenchedor de Formulários com IA para Chrome — Grátis e de Código Aberto | WebBrain",
+      "metaDescription": "Use o WebBrain para preencher campos de formulário a partir de um prompt ou de um perfil salvo opcional no Chrome, Edge e Firefox. Saiba como revisar as respostas e gerenciar seus dados.",
+      "lede": "Dê ao WebBrain os detalhes de um formulário ou salve as respostas que você usa toda semana. Peça para ele preencher os campos e deixar o formulário aberto para revisão.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Exemplo de um formulário de cadastro preenchido com dados de contato fictícios, pronto para revisão."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Escolha seus dados",
+          "body": "Digite as respostas diretamente na sua solicitação ou abra **Configurações → Memória → Preenchimento automático do perfil**. Salve um perfil curto e ative-o se quiser reutilizá-lo."
+        },
+        {
+          "title": "Peça para preencher o formulário",
+          "body": "Abra o formulário, escolha **Act** e tente “Preencha este formulário com meu perfil salvo. Deixe em branco tudo sobre o que você tiver dúvida. Pergunte antes de enviar.”"
+        },
+        {
+          "title": "Revise cada resposta",
+          "body": "Confira os campos, menus suspensos e caixas de seleção. Corrija qualquer erro e leia os termos antes de enviar."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Preciso de um perfil salvo?",
+          "a": "Não. O preenchimento automático do perfil vem desligado por padrão. Você pode incluir respostas pontuais diretamente na sua solicitação."
+        },
+        {
+          "q": "Quem pode ver minhas informações salvas?",
+          "a": "O WebBrain armazena o texto do perfil sem criptografia no seu navegador. Enquanto ativado, o perfil é incluído em solicitações comuns ao seu provedor de modelo selecionado, mesmo quando você não está preenchendo um formulário. Mantenha senhas e outros segredos fora dele."
+        },
+        {
+          "q": "Como desligo o preenchimento automático do perfil?",
+          "a": "Use /profile para alternar ou abra [Configurações → Memória](/docs/settings/#memory). Desligar mantém seu texto salvo. Escolha Limpar para removê-lo."
+        },
+        {
+          "q": "O WebBrain consegue preencher um formulário atrás de login?",
+          "a": "Sim, se você já estiver conectado e o WebBrain consegue acessar a página. Alguns campos personalizados ou etapas de verificação podem precisar da sua ajuda."
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "Extensão de web scraping com IA",
+      "title": "Uma extensão de web scraping com IA que lê páginas, não só HTML",
+      "metaTitle": "Extensão de Web Scraping com IA para Chrome — Sem Seletores | WebBrain",
+      "metaDescription": "O WebBrain é uma extensão de web scraping com IA para Chrome: nomeie os campos em português claro e ela extrai tabelas, listas e dados de produtos de qualquer página. Lê a árvore de acessibilidade, lida com SPAs e paginação, exporta linhas limpas. Sem seletores para manter.",
+      "lede": "Scrapers baseados em seletores quebram na semana em que um site é redesenhado, e SPAs escondem os dados atrás de JavaScript que seu scraper nunca vê. O WebBrain faz scraping como uma pessoa lê: ele olha para o que a página realmente exibe — incluindo shadow DOM e conteúdo dinâmico — extrai os campos que você nomeia e devolve linhas limpas.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "Extraia apenas os shows de jazz de um programa de festival de exemplo, com locais e horários em formato CSV."
+      },
+      "steps": [
+        {
+          "title": "Abra a página",
+          "body": "Qualquer página que você já consiga ver — painéis conectados incluídos. Nenhum projeto de scraper para configurar."
+        },
+        {
+          "title": "Nomeie o que você quer",
+          "body": "“Cada livro com título, preço e avaliação.” O WebBrain encontra sozinho a estrutura repetitiva e lê cada linha."
+        },
+        {
+          "title": "Leve os dados com você",
+          "body": "Copie o resultado, exporte-o ou salve a execução como um fluxo de trabalho que você reexecuta em qualquer página semelhante."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Sem seletores CSS",
+          "body": "Nada para manter quando a marcação muda — o agente relê a página como um humano a cada vez."
+        },
+        {
+          "title": "Vê páginas dinâmicas",
+          "body": "Conteúdo renderizado por JavaScript, rolagem infinita e paginação são apenas parte da página que ele lê."
+        },
+        {
+          "title": "Saída estruturada",
+          "body": "Peça linhas e receba linhas: campos consistentes que você pode colar em uma planilha ou analisar depois."
+        },
+        {
+          "title": "Scraping entre abas",
+          "body": "Junte dados de várias abas abertas e mescle — compare preços entre lojas em uma única execução."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Monitoramento de preço e estoque",
+          "body": "Reexecute uma extração salva semanalmente e compare os resultados."
+        },
+        {
+          "title": "Listas de leads de diretórios",
+          "body": "Extraia nomes, links e detalhes de páginas de listagem que nunca expõem uma API."
+        },
+        {
+          "title": "Tabelas de pesquisa",
+          "body": "Transforme estatísticas de artigos, tabelas e tópicos de comentários em dados limpos."
+        },
+        {
+          "title": "Arquivo pessoal",
+          "body": "Pegue as partes de uma página que valem a pena guardar, sem um kit de ferramentas de scraper."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como isso difere de Web Scraper ou ParseHub?",
+          "a": "Esses exigem que você construa um projeto baseado em seletores e o mantenha. O WebBrain aceita uma frase em português claro e relê a página do zero a cada execução."
+        },
+        {
+          "q": "Ele consegue fazer scraping em sites que exigem login?",
+          "a": "Sim — ele roda dentro do seu navegador real, então páginas autenticadas, painéis e conteúdo com paywall funcionam com sua sessão existente."
+        },
+        {
+          "q": "Ele lida com rolagem infinita e paginação?",
+          "a": "Ele rola e pagina como uma pessoa faria, até o conjunto que você pediu estar completo."
+        },
+        {
+          "q": "Posso exportar para CSV ou JSON?",
+          "a": "Os resultados são linhas estruturadas que você pode copiar ou exportar, e execuções salvas são reexecutadas como fluxos de trabalho — veja os [formatos de exportação e fluxo de trabalho](/docs/formats/)."
+        },
+        {
+          "q": "É grátis?",
+          "a": "A extensão é gratuita e de código aberto (GPL-3.0). Você só paga pelo modelo que trouxer — ou nada, com um modelo local."
+        }
+      ],
+      "tutorial": {
+        "title": "Formatos de exportação e fluxo de trabalho",
+        "href": "/docs/formats/",
+        "body": "O que o WebBrain devolve — e como reexecutar uma extração como um fluxo de trabalho salvo."
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Agente de navegador para suas abas existentes",
+      "title": "Um agente de navegador que trabalha com as abas que você já tem abertas",
+      "metaTitle": "Agente com IA para Suas Abas de Navegador Existentes | WebBrain",
+      "metaDescription": "O WebBrain age dentro do seu navegador real — as abas que você já tem abertas, seus logins, cookies e favoritos. Pergunte sobre a página atual, compare entre abas ou mova dados entre elas. Chrome, Edge, Firefox. Grátis, de código aberto.",
+      "lede": "A maioria dos navegadores com IA quer que você se mude para o navegador deles. O WebBrain se muda para o seu: ele lê a aba que você está vendo, trabalha entre as abas que já tem abertas e usa as sessões em que você já está conectado — Gmail, LinkedIn, aquele painel interno.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "Combine pagamentos parciais com faturas em um painel de exemplo aberto. Descubra qual cliente ainda deve dinheiro e quanto está vencido."
+      },
+      "steps": [
+        {
+          "title": "Continue navegando normalmente",
+          "body": "Suas abas, seus favoritos, seus logins. O WebBrain fica no painel lateral do navegador que você já usa."
+        },
+        {
+          "title": "Pergunte sobre esta página",
+          "body": "O Modo Ask lê a aba atual e responde — sem navegação, sem alterações, sem risco."
+        },
+        {
+          "title": "Trabalhe entre abas",
+          "body": "Compare as abas abertas, copie algo de uma para um formulário em outra ou junte dados de várias fontes em uma única execução."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Consciência da página atual",
+          "body": "O painel sabe o que você está vendo — artigos, painéis, PDFs, planilhas no navegador."
+        },
+        {
+          "title": "Suas sessões, não novas",
+          "body": "Sites conectados simplesmente funcionam. Sem reautenticação, sem dança de 2FA para o agente."
+        },
+        {
+          "title": "Conversas por aba",
+          "body": "Cada aba mantém seu próprio contexto de chat, então perguntas sobre seu banco nunca se misturam com perguntas sobre notícias."
+        },
+        {
+          "title": "Mova dados entre abas",
+          "body": "Leia de uma aba, escreva em outra — a tarefa de cola que todo usuário manual de navegador conhece."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Compras comparativas",
+          "body": "Cinco abas de produto abertas, uma pergunta: qual é realmente o mais barato com o frete?"
+        },
+        {
+          "title": "Pesquisa entre fontes",
+          "body": "Mantenha as fontes abertas e faça o agente citar entre elas."
+        },
+        {
+          "title": "Automação de copiar e colar",
+          "body": "Da aba da fatura para a aba contábil, repetidamente."
+        },
+        {
+          "title": "Seus próprios painéis",
+          "body": "Pergunte à aba de analytics o que mudou esta semana."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Preciso trocar para um navegador novo?",
+          "a": "Não. O WebBrain é uma extensão para Chrome, Edge e Firefox — ele funciona dentro do navegador que você já usa, nas abas que você já tem abertas."
+        },
+        {
+          "q": "Ele consegue ler páginas conectadas?",
+          "a": "Sim — ele usa sua sessão real do navegador, então Gmail, LinkedIn e ferramentas internas são legíveis sem logins extras."
+        },
+        {
+          "q": "Ele vai fechar ou bagunçar minhas abas?",
+          "a": "Ele age onde você apontar. As execuções são visíveis e interrompíveis, e ações importantes aguardam sua aprovação — veja o [modelo de segurança](/docs/safety/)."
+        },
+        {
+          "q": "Como ele escolhe a aba certa?",
+          "a": "A aba atual por padrão; você também pode nomear ou apontar para outra aba aberta na sua solicitação."
+        },
+        {
+          "q": "Funciona em janelas privadas/anônimas?",
+          "a": "Sim, depois que você permitir a extensão no modo anônimo — como qualquer extensão de navegador."
+        }
+      ],
+      "tutorial": {
+        "title": "O modelo de segurança",
+        "href": "/docs/safety/",
+        "body": "Como o conteúdo da página é tratado como entrada não confiável e o que sua aprovação realmente cobre."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "Automação de navegador sem código",
+      "title": "Automação de navegador sem escrever uma linha de código",
+      "metaTitle": "Automação de Navegador Sem Código — Descreva, Pronto | WebBrain",
+      "metaDescription": "Automatize seu navegador descrevendo a tarefa em português claro. O WebBrain clica, digita, navega e extrai por você — sem scripts, sem seletores, sem configuração. Extensão gratuita para Chrome, de código aberto, usa seus logins existentes.",
+      "lede": "Playwright e Selenium são poderosos — e exigem um desenvolvedor, um executor e manutenção constante. O WebBrain é a outra opção: descreva o trabalho em uma frase, veja acontecer, aprove as partes arriscadas. Trabalhos que valem a pena repetir viram fluxos de trabalho salvos que você reexecuta com um clique.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "Preencha um formulário de oficina com dados de exemplo e deixe a reserva para sua revisão."
+      },
+      "steps": [
+        {
+          "title": "Descreva a tarefa",
+          "body": "“Preencha este formulário com dados de teste aleatórios e envie.” “Confira este painel toda segunda e me conte o que mudou.” Sem sintaxe."
+        },
+        {
+          "title": "Veja e conduza",
+          "body": "Cada etapa é visível à medida que acontece. Corrija no meio da execução em linguagem simples — ele incorpora sua correção."
+        },
+        {
+          "title": "Torne repetível",
+          "body": "Uma execução que deu certo vira um fluxo de trabalho: reexecute, parametrize ou agende — ainda zero código."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Execuções em português claro",
+          "body": "A instrução é o script. As páginas mudam; sua frase não precisa de manutenção."
+        },
+        {
+          "title": "Fluxos de trabalho salvos",
+          "body": "Grave uma vez, reexecute para sempre — o equivalente sem código de um script de teste, menos o script."
+        },
+        {
+          "title": "Respostas estruturadas",
+          "body": "Peça os dados em um formato fixo e receba linhas limpas, sem escrever um parser."
+        },
+        {
+          "title": "Protegido por padrão",
+          "body": "Somente leitura, a menos que você peça para agir; envios, pagamentos e exclusões aguardam sua aprovação."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Relatórios semanais",
+          "body": "Extraia números de painéis para um único resumo, em um cronograma."
+        },
+        {
+          "title": "Entrada repetitiva",
+          "body": "O formulário que você preenche quinze vezes por semana, preenchido por uma frase."
+        },
+        {
+          "title": "Monitoramento de mudanças",
+          "body": "Observe uma página por mudanças de preço, estoque ou anúncio."
+        },
+        {
+          "title": "Tarefas pessoais",
+          "body": "Organize, cancele inscrições, arquive — manutenção de caixa de entrada e conta em palavras simples."
+        }
+      ],
+      "faq": [
+        {
+          "q": "É realmente sem código?",
+          "a": "Sim — a tarefa é uma frase, e trabalhos repetidos são fluxos de trabalho salvos que você reexecuta pelo painel. Sem seletores, sem editor de scripts."
+        },
+        {
+          "q": "Posso confiar nele nas minhas contas reais?",
+          "a": "Ele começa no Modo Ask somente leitura; execuções de ação são visíveis, interrompíveis e protegidas em etapas importantes — o [modelo de segurança](/docs/safety/) lista cada verificação."
+        },
+        {
+          "q": "O que ele não consegue automatizar?",
+          "a": "Só a web. Aplicativos nativos de desktop ficam fora de escopo; qualquer coisa no Chrome, Edge ou Firefox é jogo válido."
+        },
+        {
+          "q": "Quanto custa?",
+          "a": "A extensão é gratuita e de código aberto (GPL-3.0). Você paga apenas pelo uso do modelo — nada se rodar um modelo local."
+        },
+        {
+          "q": "Como isso difere do Zapier?",
+          "a": "O Zapier automatiza entre APIs de aplicativos. O WebBrain automatiza dentro do seu navegador — incluindo sites e ferramentas internas que não têm API."
+        }
+      ],
+      "tutorial": {
+        "title": "Formatos de exportação e fluxo de trabalho",
+        "href": "/docs/formats/",
+        "body": "Como fluxos de trabalho salvos são armazenados e reexecutados — o botão de repetir sem código."
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "IA para desenvolvedores",
+      "title": "Um agente de navegador com IA para desenvolvedores, docs e dependências",
+      "metaTitle": "IA para Desenvolvedores — Leia Docs, Pacotes e Erros no Navegador | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para desenvolvedores. Resuma pacotes npm/PyPI/crates.io, confira versões e avisos de segurança, explique respostas do Stack Overflow, issues do GitHub e falhas de CI e decodifique stack traces — somente leitura, com modelos locais.",
+      "lede": "O WebBrain lê a web de desenvolvimento por você: registros de pacotes, sites de documentação, Stack Overflow, issues do GitHub e execuções do Actions e stack traces brutos. Ele resume, verifica versões e avisos e explica erros a partir da página que você já tem aberta — somente leitura, então nunca instala nem faz push.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "Abra a página em que você está",
+          "body": "Um pacote, uma página de docs, um tópico do Stack Overflow, uma execução de CI com falha ou um erro de console — o WebBrain lê a página real, não só o HTML."
+        },
+        {
+          "title": "Escolha uma ação sugerida",
+          "body": "Um clique resume a biblioteca, verifica versões e avisos, explica o Q&A ou a build ou decodifica o stack trace."
+        },
+        {
+          "title": "Permaneça somente leitura",
+          "body": "O Modo Ask nunca instala, roda, comenta nem faz push. Ele nomeia as APIs JSON gratuitas que usa para até um modelo local poder rodar."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Inteligência de pacotes",
+          "body": "Resuma pacotes npm, PyPI, crates.io, Go, RubyGems e Packagist — propósito, licença, popularidade, dependências e manutenção."
+        },
+        {
+          "title": "Versões e avisos",
+          "body": "Compare a versão mais recente e extraia avisos de segurança conhecidos da GitHub Advisory Database."
+        },
+        {
+          "title": "Explique erros e tópicos",
+          "body": "Decodifique um stack trace, resuma uma resposta do Stack Overflow, uma issue do GitHub ou uma execução do Actions com falha."
+        },
+        {
+          "title": "Traga qualquer modelo",
+          "body": "Funciona com Ollama, LM Studio, llama.cpp ou qualquer endpoint compatível com OpenAI, e com modelos em nuvem."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Avalie uma dependência",
+          "body": "Decida se uma biblioteca é mantida, licenciada e segura antes de adicioná-la."
+        },
+        {
+          "title": "Depure mais rápido",
+          "body": "Transforme uma parede de texto vermelho de stack trace em uma causa e etapas de correção."
+        },
+        {
+          "title": "Triagem de issues e CI",
+          "body": "Leia um relatório de bug ou uma build com falha e receba a próxima ação."
+        },
+        {
+          "title": "Aprenda uma API nova",
+          "body": "Extraia exemplos reais de uso e docs sem sair da aba."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ele instala ou roda alguma coisa?",
+          "a": "Não. As ações para desenvolvedores são execuções Ask somente leitura — ele resume e explica, nunca instala, roda nem faz push."
+        },
+        {
+          "q": "De onde vêm as verificações de vulnerabilidade?",
+          "a": "Da GitHub Advisory Database gratuita, por meio de uma solicitação GET que funciona no modo somente leitura."
+        },
+        {
+          "q": "Funciona com um modelo local?",
+          "a": "Sim. Os prompts nomeiam os endpoints exatos, então modelos locais pequenos conseguem rodar todo o fluxo."
+        }
+      ],
+      "tutorial": {
+        "title": "Rastreie um lançamento do PyPI até o GitHub",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "Siga o passeio de 30 segundos e compare o hash do commit do Requests com seus arquivos de lançamento."
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "IA para advogados",
+      "title": "Um agente de navegador com IA para jurisprudência, processos, estatutos e projetos de lei",
+      "metaTitle": "IA para Advogados — Leia Decisões, Estatutos e Projetos de Lei no Navegador | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para o trabalho jurídico. Resuma decisões no CourtListener, Google Scholar Case Law e Cornell LII, encontre precedentes e casos semelhantes, extraia citações e resuma processos, estatutos e projetos de lei — somente leitura, não é aconselhamento jurídico.",
+      "lede": "O WebBrain lê o direito com você: decisões judiciais, processos, estatutos e regulamentos e projetos de lei do legislativo. Ele resume decisões, encontra precedentes, extrai as autoridades em que um documento se apoia e relata prazos — somente leitura, e cada resumo diz claramente que não é aconselhamento jurídico.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "Abra o documento",
+          "body": "Uma decisão no CourtListener ou Google Scholar, um estatuto no eCFR ou Cornell LII, ou um projeto de lei no congress.gov — o WebBrain lê a página (uma decisão em PDF passa por read_pdf)."
+        },
+        {
+          "title": "Escolha uma ação",
+          "body": "Resuma o caso, encontre precedentes, extraia citações-chave, resuma prazos de um processo ou confira o texto atual de um estatuto."
+        },
+        {
+          "title": "Nenhum citador fingido",
+          "body": "Ele usa a busca renderizada de jurisprudência e diz quando o tratamento posterior não foi verificado — não finge ser KeyCite ou Shepard's."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Resumos de casos",
+          "body": "Partes e postura, as questões jurídicas, a decisão e o raciocínio, votos divergentes e o dispositivo com referências de página."
+        },
+        {
+          "title": "Precedentes e citações",
+          "body": "Encontre decisões que citam e decisões semelhantes e liste as autoridades em que um documento se apoia."
+        },
+        {
+          "title": "Processos, estatutos e projetos de lei",
+          "body": "Resumos cronológicos de processos com prazos e leituras de texto atual e status para estatutos e projetos de lei."
+        },
+        {
+          "title": "Somente leitura e privado",
+          "body": "Ele nunca protocola, assina nem edita e roda em modelos locais se você quer que nada saia da sua máquina."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Leitura em primeira passada",
+          "body": "Pegue a forma de uma decisão longa antes de se comprometer com o texto completo."
+        },
+        {
+          "title": "Triagem de prazos",
+          "body": "Extraia datas futuras de um processo num relance."
+        },
+        {
+          "title": "Início de pesquisa",
+          "body": "Revele autoridades relacionadas e estatutos citados com links."
+        },
+        {
+          "title": "Acompanhamento legislativo",
+          "body": "Resuma um projeto de lei e em que pé ele está."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Isto é aconselhamento jurídico?",
+          "a": "Não. Cada resumo é rotulado como não sendo aconselhamento jurídico, e o WebBrain nunca protocola nem assina nada."
+        },
+        {
+          "q": "Ele verifica se um caso ainda é direito válido?",
+          "a": "Ele encontra decisões que citam e decisões semelhantes, mas diz quando o tratamento posterior não foi verificado — um citador ainda precisa de um humano."
+        },
+        {
+          "q": "Quais sites ele lê?",
+          "a": "CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance e congress.gov, entre outros."
+        }
+      ],
+      "tutorial": {
+        "title": "Verifique uma citação de uma decisão judicial",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "Siga o raciocínio em Brown v. Board of Education e confira o trecho na página 495."
+      }
+    },
+    {
+      "slug": "ai-for-students",
+      "intent": "IA para estudantes",
+      "title": "Um assistente de estudos com IA gratuito: explique, flashcards e autoquiz",
+      "metaTitle": "Assistente de Estudos com IA — Explique, Flashcards e Quiz de Qualquer Página | WebBrain",
+      "metaDescription": "O WebBrain é um assistente de estudos com IA gratuito e de código aberto para Chrome e Firefox. Explique uma aula ou artigo da Wikipedia de forma simples, faça flashcards, faça um quiz, resuma um vídeo de aula e monte um plano de estudos a partir dos prazos do Canvas ou Google Classroom — somente leitura.",
+      "lede": "O WebBrain transforma qualquer aula, artigo, vídeo de palestra ou ementa em material de estudo: uma explicação em linguagem simples, flashcards, um autoquiz e um plano de estudos ciente dos prazos. Ele lê e exercita — nunca responde ao quiz por você nem envia uma atividade.",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "Abra o que você está estudando",
+          "body": "Uma aula da Khan Academy, um artigo da Wikipedia, uma página do Coursera ou MIT OCW, uma leitura em PDF ou uma palestra gravada."
+        },
+        {
+          "title": "Escolha uma ação de estudo",
+          "body": "Explique isto de forma simples, faça flashcards, faça um quiz comigo, resuma a palestra ou monte um plano de estudos a partir dos prazos do seu LMS."
+        },
+        {
+          "title": "O aprendizado é seu",
+          "body": "Ele explica, exercita e planeja — nunca digita sua resposta nem envia uma atividade."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Explique de forma simples",
+          "body": "Linguagem simples, uma analogia concreta, termos pré-requisito definidos e os pontos principais."
+        },
+        {
+          "title": "Flashcards e quizzes",
+          "body": "Revele uma resposta por vez. Mude para Tabela para revisar todas as perguntas e respostas e depois volte ao mesmo card."
+        },
+        {
+          "title": "Resumos de palestras",
+          "body": "Resuma uma palestra gravada ou transforme sua transcrição em flashcards."
+        },
+        {
+          "title": "Planejamento ciente de prazos",
+          "body": "Leia Canvas, Google Classroom, Schoology ou D2L e monte um plano dia a dia."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Revisão para provas",
+          "body": "Converta um capítulo ou palestra em cards e um quiz prático."
+        },
+        {
+          "title": "Entenda um tema difícil",
+          "body": "Receba uma explicação em linguagem simples com os pré-requisitos."
+        },
+        {
+          "title": "Fique por dentro dos prazos",
+          "body": "Veja o que vence e o que está em risco em seus cursos."
+        },
+        {
+          "title": "Leia mais rápido",
+          "body": "Resuma artigos longos e PDFs antes de decidir o que ler de perto."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ele vai fazer minha lição de casa?",
+          "a": "Ele explica e exercita, mas não envia nem responde por você — o aprendizado continua seu."
+        },
+        {
+          "q": "Funciona em vídeos de aula?",
+          "a": "Sim. Ele usa a transcrição para resumir e fazer flashcards e diz quando não há nenhuma."
+        },
+        {
+          "q": "É grátis e privado?",
+          "a": "Grátis e de código aberto; com um modelo local nada sai da sua máquina."
+        }
+      ],
+      "tutorial": {
+        "title": "Faça flashcards da Wikipedia",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "Transforme o artigo de fotossíntese em um quiz curto e confira suas respostas na fonte."
+      }
+    },
+    {
+      "slug": "ai-research-assistant",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Assistente de pesquisa com IA",
+      "title": "Um assistente de pesquisa com IA para artigos, preprints e PDFs",
+      "metaTitle": "Assistente de Pesquisa com IA — Leia Artigos, Confira Retratações, Encontre Trabalhos Relacionados | WebBrain",
+      "metaDescription": "O WebBrain é um assistente de pesquisa com IA gratuito e de código aberto. Resuma artigos do arXiv, PubMed e editoras (até PDFs abertos), pesquise autores com índice h e LinkedIn, confira retratações, obtenha BibTeX e encontre trabalhos relacionados e código — somente leitura.",
+      "lede": "O WebBrain lê artigos científicos com você: resuma um artigo, aprofunde-se nos índices h e perfis dos autores, confira retratações, pegue o BibTeX, encontre trabalhos relacionados e que citam, e localize o código — e continua funcionando quando o artigo é um PDF aberto sem página raspável.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Abra o artigo",
+          "body": "Uma página do arXiv, PubMed, bioRxiv, Semantic Scholar ou de uma editora, ou o artigo como um PDF simples."
+        },
+        {
+          "title": "Escolha uma ação de pesquisa",
+          "body": "Resuma, pesquise os autores, confira retratação e status, obtenha citação e BibTeX, encontre trabalhos relacionados ou localize código e dados."
+        },
+        {
+          "title": "Construído sobre APIs gratuitas",
+          "body": "OpenAlex primeiro, Semantic Scholar como reserva, com retratações via OpenAlex — ele diz quando uma fonte está incompleta."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Resumos de artigos",
+          "body": "Pergunta, método, resultados principais com números e limitações declaradas — liderando com qualquer retratação."
+        },
+        {
+          "title": "Pesquisa de autores",
+          "body": "Índice h, citações, ORCID e afiliações, mais links do Google Scholar, X e LinkedIn."
+        },
+        {
+          "title": "Retratação e status",
+          "body": "Modelado no Asta/Scite: sinaliza retratações, correções e expressões de preocupação."
+        },
+        {
+          "title": "Citações, trabalhos relacionados e código",
+          "body": "BibTeX, artigos que citam e são citados e links de código/datasets."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Triagem de literatura",
+          "body": "Decida quais artigos valem uma leitura completa."
+        },
+        {
+          "title": "Avaliação de uma fonte",
+          "body": "Confira a reputação dos autores e se um artigo foi retratado."
+        },
+        {
+          "title": "Cite corretamente",
+          "body": "Pegue uma entrada BibTeX e a lista de referências."
+        },
+        {
+          "title": "Encontre o código",
+          "body": "Localize repositórios e datasets por trás de um resultado."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Funciona em PDFs?",
+          "a": "Sim. Ele lê PDFs abertos por seu próprio extrator, mesmo quando o arquivo não tem página raspável."
+        },
+        {
+          "q": "Por que OpenAlex em vez de Semantic Scholar?",
+          "a": "O nível gratuito do Semantic Scholar costuma ter limite de requisições, então o WebBrain usa o OpenAlex primeiro e mantém o Semantic Scholar como reserva."
+        },
+        {
+          "q": "É um gerenciador de citações?",
+          "a": "Ele produz citações e BibTeX e encontra trabalhos relacionados; não armazena uma biblioteca."
+        }
+      ],
+      "tutorial": {
+        "title": "Leia o post do recurso de pesquisa",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "Como as ações de artigos do WebBrain detectam fontes e leem PDFs abertos."
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "IA para investidores",
+      "title": "Um agente de navegador com IA para filings da SEC e páginas de mercado",
+      "metaTitle": "IA para Investidores — Leia Filings 10-K e Cotações no Navegador | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para investidores. Resuma filings do SEC EDGAR, extraia dados financeiros essenciais e fatores de risco, compare com filings anteriores via data.sec.gov e leia demonstrações financeiras e cotações de empresas — somente leitura, não é aconselhamento de investimento.",
+      "lede": "O WebBrain lê seus filings e cotações: resuma um 10-K ou 10-Q, extraia os dados financeiros essenciais e fatores de risco, compare com o período anterior pela API gratuita de dados da SEC e leia as demonstrações financeiras de uma empresa e o que está movendo sua ação — somente leitura e nunca uma operação.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "Abra o documento ou a cotação",
+          "body": "Um 10-K, 10-Q ou 8-K no SEC EDGAR, ou uma página de cotação no Yahoo Finance, Nasdaq e mais."
+        },
+        {
+          "title": "Escolha uma ação",
+          "body": "Resuma o filing, extraia dados financeiros e riscos, compare com o filing anterior ou veja o que está movendo a ação."
+        },
+        {
+          "title": "Nunca opera",
+          "body": "Ações Ask somente leitura; cada número é ligado à sua seção e rotulado como não sendo aconselhamento de investimento."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Resumos de filings",
+          "body": "Declarante, formulário e período, desenvolvimentos relevantes, números essenciais e fatores de risco com referências de seção."
+        },
+        {
+          "title": "Dados financeiros e riscos",
+          "body": "Receita, lucro, caixa e dívida, projeções e os principais riscos em termos simples."
+        },
+        {
+          "title": "Comparação com o período anterior",
+          "body": "Encontra o filing comparável via data.sec.gov e relata mudanças ano a ano."
+        },
+        {
+          "title": "Contexto de cotação",
+          "body": "Fundamentos da empresa e filings e notícias recentes que explicam um movimento."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Leia um 10-K por cima",
+          "body": "Receba a essência de um filing longo antes de lê-lo por completo."
+        },
+        {
+          "title": "Acompanhe mudanças de risco",
+          "body": "Veja fatores de risco novos ou removidos entre filings."
+        },
+        {
+          "title": "Entenda um movimento",
+          "body": "Revele os filings e notícias por trás de uma mudança de preço."
+        },
+        {
+          "title": "Compare períodos",
+          "body": "Alinhe este ano com o ano passado nas métricas essenciais."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Isto é aconselhamento de investimento?",
+          "a": "Não. Cada leitura é rotulada como não sendo aconselhamento de investimento e ela nunca executa uma operação."
+        },
+        {
+          "q": "De onde vêm os dados?",
+          "a": "Da API gratuita de dados do SEC EDGAR e da página aberta que você tem na aba."
+        },
+        {
+          "q": "Cobre filings fora dos EUA?",
+          "a": "Foca no SEC EDGAR e em grandes sites de mercado; outros filings são lidos como documentos comuns."
+        }
+      ],
+      "tutorial": {
+        "title": "Encontre as vendas líquidas em um 10-K",
+        "href": "/use-cases/read-sec-filings",
+        "body": "Siga os números até o filing anual da Apple e confira o período e as unidades."
+      }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "IA para clínicos",
+      "title": "Um agente de navegador com IA para bulas, compostos e páginas de saúde",
+      "metaTitle": "IA para Médicos — Leia Bulas, Compostos e Orientações no Navegador | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para referência médica. Resuma bulas do FDA no DailyMed, extraia efeitos colaterais e interações, resuma compostos do PubChem, explique uma condição do MedlinePlus e resuma orientações do CDC/WHO — somente leitura, não é aconselhamento médico.",
+      "lede": "O WebBrain lê a web de referência médica: bulas do FDA, compostos do PubChem, condições do MedlinePlus e orientações do CDC/WHO. Ele resume indicações, dosagem, contraindicações, efeitos colaterais e interações — somente leitura, e cada resumo diz claramente que não é aconselhamento médico.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Abra a referência",
+          "body": "Uma bula do DailyMed, um composto do PubChem, uma página do MedlinePlus ou um documento de orientação do CDC/WHO."
+        },
+        {
+          "title": "Escolha uma ação",
+          "body": "Resuma a bula, extraia efeitos colaterais e interações, resuma o composto ou explique a condição de forma simples."
+        },
+        {
+          "title": "Nunca dosa",
+          "body": "Somente leitura; ele não prescreve e sinaliza que não é aconselhamento médico."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Resumos de bulas",
+          "body": "Indicações, dosagem, contraindicações, advertências, interações e populações especiais por seção."
+        },
+        {
+          "title": "Perfil de segurança",
+          "body": "Reações adversas comuns e graves, advertências em destaque (boxed warnings) e interações essenciais."
+        },
+        {
+          "title": "Fatos sobre compostos",
+          "body": "Identidade, fórmula e peso, usos e perigos via PubChem."
+        },
+        {
+          "title": "Condições em linguagem simples",
+          "body": "Causas, sintomas, tratamento e quando procurar atendimento."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Leitura rápida de bula",
+          "body": "Receba o essencial de uma bula sem analisar o PDF completo."
+        },
+        {
+          "title": "Verificação de interações",
+          "body": "Revele as interações clinicamente importantes que uma bula lista."
+        },
+        {
+          "title": "Explicação para pacientes",
+          "body": "Reescreva uma página de condição em linguagem simples."
+        },
+        {
+          "title": "Resumo de orientações",
+          "body": "Resuma recomendações do CDC/WHO com datas."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Isto é aconselhamento médico?",
+          "a": "Não. Cada ação é rotulada como não sendo aconselhamento médico e ele nunca dosa nem diagnostica."
+        },
+        {
+          "q": "Cobre ensaios clínicos?",
+          "a": "O ClinicalTrials.gov é tratado pelas ações de artigos de pesquisa; a parte médica cobre bulas, compostos, condições e orientações."
+        },
+        {
+          "q": "De onde vêm os dados?",
+          "a": "Das páginas abertas que você lê mais a API gratuita do PubChem; nada é inventado."
+        }
+      ],
+      "tutorial": {
+        "title": "Confira um composto no PubChem",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "Siga o passeio de 30 segundos para verificar a fórmula e o peso molecular da cafeína em seu registro."
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "IA para patentes",
+      "title": "Um agente de navegador com IA para ler e pesquisar patentes",
+      "metaTitle": "IA para Patentes — Resuma Reivindicações e Encontre Arte Anterior no Navegador | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para patentes. Resuma uma patente no Google Patents, Espacenet ou USPTO, encontre arte anterior e patentes semelhantes e extraia reivindicações e status jurídico — somente leitura, não é parecer jurídico.",
+      "lede": "O WebBrain lê os documentos mais densos que existem: patentes. Ele resume identificadores, partes, datas e reivindicações independentes, encontra arte anterior e patentes semelhantes e lista as reivindicações e o status jurídico que a página mostra — somente leitura, e não é parecer jurídico sobre escopo ou validade.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "Abra a patente",
+          "body": "Uma página no Google Patents, Espacenet, FreePatentsOnline ou USPTO (uma patente em PDF usa read_pdf)."
+        },
+        {
+          "title": "Escolha uma ação",
+          "body": "Resuma a patente, encontre arte anterior e patentes semelhantes ou extraia as reivindicações e o status jurídico."
+        },
+        {
+          "title": "Nenhuma leitura jurídica fingida",
+          "body": "Ele diz qual status a página reflete e que escopo e validade não foram verificados de forma independente."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Resumos de patentes",
+          "body": "Identificadores, titular e inventores, datas, campo, o problema e as reivindicações independentes."
+        },
+        {
+          "title": "Arte anterior",
+          "body": "Renderiza buscas no Espacenet e no Google Patents e agrupa documentos relacionados."
+        },
+        {
+          "title": "Reivindicações e status",
+          "body": "Reivindicações independentes verbatim, dependentes resumidas, mais status e eventos da família."
+        },
+        {
+          "title": "Somente leitura",
+          "body": "Ele nunca protocola, paga uma taxa nem edita um registro."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Entenda uma patente",
+          "body": "Receba as reivindicações em linguagem simples antes de ler a especificação completa."
+        },
+        {
+          "title": "Comece uma busca de arte anterior",
+          "body": "Revele documentos anteriores e relacionados com links."
+        },
+        {
+          "title": "Confira o status",
+          "body": "Veja se a página mostra ativo, expirado ou abandonado."
+        },
+        {
+          "title": "Mapeie a família",
+          "body": "Anote depósitos relacionados e eventos de manutenção na página."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Isto é um parecer jurídico?",
+          "a": "Não. Ele resume o documento e o rotula como não sendo parecer jurídico sobre escopo ou validade."
+        },
+        {
+          "q": "Ele faz uma busca formal de arte anterior?",
+          "a": "É uma busca inicial em bancos de dados públicos, não um parecer formal."
+        },
+        {
+          "q": "Quais sites ele lê?",
+          "a": "Google Patents, Espacenet, FreePatentsOnline e USPTO."
+        }
+      ],
+      "tutorial": {
+        "title": "Leia a primeira reivindicação de uma patente de bloco de brinquedo",
+        "href": "/use-cases/read-patent-claims",
+        "body": "Compare o resumo com a reivindicação original para ver como os pinos mantêm os blocos juntos."
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "IA para quem procura emprego",
+      "title": "Um agente de navegador com IA para vagas, anúncios e empresas",
+      "metaTitle": "IA para Busca de Emprego — Leia Vagas, Salário e Empresa no Navegador | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para a busca de emprego. Resuma uma vaga e combine-a com seu perfil salvo, extraia salário e requisitos, rascunhe uma candidatura sob medida, classifique uma lista de vagas e pesquise uma empresa — somente leitura, e ele nunca se candidata por você.",
+      "lede": "O WebBrain lê vagas por você: resume um cargo e o combina com seu perfil salvo, extrai salário e requisitos, rascunha uma candidatura sob medida sem enviá-la, classifica os anúncios de um quadro e pesquisa a empresa — somente leitura, então nunca se candidata em seu nome.",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "Abra a vaga",
+          "body": "Um emprego no Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs ou Glassdoor."
+        },
+        {
+          "title": "Escolha uma ação",
+          "body": "Resuma e combine com seu perfil, extraia salário e requisitos ou rascunhe uma candidatura sob medida."
+        },
+        {
+          "title": "Você mantém o controle",
+          "body": "Ele lê e rascunha; nunca preenche o formulário, se candidata, segue ou envia mensagens."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Combinação com seu perfil",
+          "body": "Cargo, requisitos, senioridade — e onde você combina e onde estão as lacunas."
+        },
+        {
+          "title": "Extração de condições",
+          "body": "Faixa salarial e moeda, habilidades exigidas, benefícios e etapas da candidatura."
+        },
+        {
+          "title": "Rascunho sob medida",
+          "body": "Uma carta de apresentação e marcadores de currículo usando as palavras-chave da própria vaga."
+        },
+        {
+          "title": "Classifique e pesquise",
+          "body": "Faça a triagem de uma lista de anúncios e pesquise a empresa e suas avaliações."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Filtre o feed",
+          "body": "Classifique muitos anúncios por adequação, pagamento e localização."
+        },
+        {
+          "title": "Adapte cada candidatura",
+          "body": "Mapeie sua experiência para a redação da vaga."
+        },
+        {
+          "title": "Encontre o salário",
+          "body": "Extraia a faixa de pagamento mesmo quando ela está escondida."
+        },
+        {
+          "title": "Avalie o empregador",
+          "body": "Resuma tamanho, financiamento, cultura e avaliações."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ele vai se candidatar por mim?",
+          "a": "Não. Ele rascunha texto e lê; nunca preenche um formulário nem envia, a menos que você peça."
+        },
+        {
+          "q": "Funciona no LinkedIn?",
+          "a": "Sim — rotas de vagas recebem ações de vaga, páginas de empresa recebem pesquisa e perfis /in/ mantêm a ação de pesquisa de pessoa."
+        },
+        {
+          "q": "Quais quadros?",
+          "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK, We Work Remotely, Dice e mais."
+        }
+      ],
+      "tutorial": {
+        "title": "Confira a faixa salarial na sua cidade",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "Veja qual das duas localidades a faixa de pagamento de uma vaga cobre."
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "IA para imóveis",
+      "title": "Um agente de navegador com IA para anúncios de imóveis e portais",
+      "metaTitle": "IA para Imóveis — Leia Anúncios, Valor e Comparáveis no Navegador | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para busca de imóveis. Resuma um anúncio, estime o valor e sinalize alertas, compare com anúncios próximos e classifique os resultados de busca de um portal — somente leitura, no Zillow, Redfin, Rightmove, Idealista, Hepsiemlak e mais.",
+      "lede": "O WebBrain acompanha você por um anúncio: resume preço, tamanho, características e taxas, estima o valor e sinaliza alertas, compara com anúncios próximos e classifica a busca de um portal pelos seus critérios — somente leitura, e ele nunca contata um corretor nem agenda uma visita.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "Abra o anúncio",
+          "body": "Um imóvel no Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak, Sahibinden e mais."
+        },
+        {
+          "title": "Escolha uma ação",
+          "body": "Resuma o anúncio, estime o valor e sinalize alertas ou compare com anúncios próximos."
+        },
+        {
+          "title": "Ele não vai entrar em contato",
+          "body": "Somente leitura; ele nunca contata um corretor, agenda uma visita nem altera nada."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Resumos de anúncios",
+          "body": "Preço e moeda, quartos/banheiros, área, características, histórico de preço e taxas, citados da página."
+        },
+        {
+          "title": "Valor e alertas",
+          "body": "Histórico de preço, preço por área, condição e ressalvas de custo — uma leitura aproximada, não uma avaliação."
+        },
+        {
+          "title": "Comparáveis",
+          "body": "Pesquisa no portal anúncios semelhantes e pondera preço, momento e flexibilidade."
+        },
+        {
+          "title": "Classifique uma busca",
+          "body": "Faça a triagem de muitos anúncios pelos seus critérios salvos."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Examine um anúncio",
+          "body": "Receba os fatos e as taxas antes de perguntar."
+        },
+        {
+          "title": "Detecte preço alto demais",
+          "body": "Compare o preço pedido com o histórico e o preço por área."
+        },
+        {
+          "title": "Monte sua lista curta",
+          "body": "Classifique muitos resultados por adequação."
+        },
+        {
+          "title": "Entre mercados",
+          "body": "Portais dos EUA, Reino Unido, UE e Turquia."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Isto é uma avaliação?",
+          "a": "Não. É uma leitura aproximada a partir da página, rotulada como não sendo aconselhamento financeiro."
+        },
+        {
+          "q": "Ele vai contatar o corretor?",
+          "a": "Não. Ele lê e compara; nunca envia uma pergunta nem agenda uma visita."
+        },
+        {
+          "q": "Quais portais?",
+          "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet e mais."
+        }
+      ],
+      "tutorial": {
+        "title": "Encontre a taxa anual de serviço",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "Confira um anúncio no Rightmove por taxas recorrentes e veja se o valor é uma estimativa."
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "IA para ler notícias",
+      "title": "Um agente de navegador com IA para ler notícias criticamente",
+      "metaTitle": "Resumo de Notícias com IA — Rastreie Fontes, Confira Financiamento e Sinalize Afirmações | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para notícias. Rastreie uma história até sua fonte primária, confira quem financiou ou é dono do veículo e resuma um artigo separando afirmações com fonte das sem fonte — somente leitura, em grandes veículos.",
+      "lede": "O WebBrain lê além da manchete: rastreie uma história até o estudo, filing ou comunicado de imprensa em que ela se apoia, confira quem financiou ou é dono do veículo e receba um resumo que separa afirmações com fonte das sem fonte — somente leitura, e não é uma checagem formal de fatos.",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "Abra o artigo",
+          "body": "Uma matéria no NYT, Guardian, BBC, Reuters, AP e outros grandes veículos."
+        },
+        {
+          "title": "Escolha uma ação",
+          "body": "Rastreie até a fonte, confira financiamento e propriedade ou resuma e sinalize afirmações não verificadas."
+        },
+        {
+          "title": "Sem vereditos",
+          "body": "Ele mostra o que tem fonte e onde está a fonte primária; você julga."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Rastreamento de fontes",
+          "body": "Encontra o estudo, filing, dataset ou comunicado de imprensa e confere o artigo contra ele."
+        },
+        {
+          "title": "Financiamento e propriedade",
+          "body": "Revela patrocínio, divulgações e a propriedade do veículo."
+        },
+        {
+          "title": "Sinalização de afirmações",
+          "body": "Marca cada afirmação-chave como com fonte ou sem fonte, sem editorializar."
+        },
+        {
+          "title": "Ciente da seção",
+          "body": "Só páginas de artigo se qualificam; páginas iniciais e de tópicos são deixadas em paz."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Leia uma matéria baseada em estudo",
+          "body": "Veja no que a afirmação realmente se apoia."
+        },
+        {
+          "title": "Confira patrocínio",
+          "body": "Identifique conteúdo pago ou de opinião."
+        },
+        {
+          "title": "Resumo neutro",
+          "body": "Receba o que o artigo afirma, afirmação por afirmação."
+        },
+        {
+          "title": "Alfabetização midiática",
+          "body": "Entenda quem está por trás do veículo."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Isto é uma checagem de fatos?",
+          "a": "Não. Ele mostra o que tem fonte e o que não tem; não profere um veredito."
+        },
+        {
+          "q": "Quais veículos?",
+          "a": "Uma lista curada de grandes veículos em inglês mais alguns turcos."
+        },
+        {
+          "q": "Ele dispara em qualquer blog?",
+          "a": "Não — só páginas de artigo de veículos reconhecidos, não páginas iniciais ou de seção."
+        }
+      ],
+      "tutorial": {
+        "title": "Rastreie uma manchete até a NASA",
+        "href": "/use-cases/trace-news-sources",
+        "body": "Compare uma matéria sobre os anéis de Netuno com o anúncio original."
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "IA para viagens",
+      "title": "Um agente de navegador com IA para voos, hotéis e itinerários",
+      "metaTitle": "IA para Viagens — Leia Opções, Regras de Tarifa e Itinerários no Navegador | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para viagens. Resuma uma opção de voo ou hotel e suas taxas, explique regras de tarifa e cancelamento, compare com alternativas e resuma uma confirmação e seus prazos — somente leitura, e ele nunca reserva nem paga.",
+      "lede": "O WebBrain lê o labirinto de reservas: resume um voo ou hotel e as taxas que aparecem no checkout, explica regras de cancelamento e alteração, compara com alternativas e extrai as datas essenciais de uma confirmação — somente leitura, e ele nunca reserva, paga nem toca no seu cartão.",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "Abra a página da viagem",
+          "body": "Um voo, hotel ou aluguel no Booking.com, Expedia, Kayak, Skyscanner, Airbnb ou Google Travel."
+        },
+        {
+          "title": "Escolha uma ação",
+          "body": "Resuma a opção, explique regras de tarifa e cancelamento, compare com alternativas ou resuma uma confirmação."
+        },
+        {
+          "title": "Ele não reserva",
+          "body": "Somente leitura; ele nunca reserva, paga nem digita um cartão, e os preços são sinalizados como sujeitos a alteração."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Resumos de opções",
+          "body": "Preço e cobertura, datas, rota ou localização, tipo e as taxas adicionadas no checkout."
+        },
+        {
+          "title": "Regras de tarifa e cancelamento",
+          "body": "Prazos e taxas de alteração e cancelamento, reembolsabilidade, bagagem e depósitos."
+        },
+        {
+          "title": "Comparáveis",
+          "body": "Pesquisa no site opções semelhantes nas suas datas."
+        },
+        {
+          "title": "Itinerário e prazos",
+          "body": "Números de confirmação, horários de check-in e embarque e prazos de pagamento e cancelamento."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Leia as letras miúdas",
+          "body": "Conheça as regras de cancelamento antes de se comprometer."
+        },
+        {
+          "title": "Veja o preço real",
+          "body": "Revele impostos e taxas que aparecem no checkout."
+        },
+        {
+          "title": "Compare opções",
+          "body": "Pondere preço total, momento e flexibilidade."
+        },
+        {
+          "title": "Resuma uma reserva",
+          "body": "Transforme uma confirmação em datas e prazos."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ele vai reservar ou pagar?",
+          "a": "Não. Ele lê e compara; nunca reserva nem digita pagamento."
+        },
+        {
+          "q": "Os preços são finais?",
+          "a": "São os mostrados na página e sinalizados como sujeitos a alteração."
+        },
+        {
+          "q": "Quais sites?",
+          "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda e Google Travel."
+        }
+      ],
+      "tutorial": {
+        "title": "Confira a política de cancelamento de um hotel",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "Descubra se uma tarifa totalmente reembolsável cobre café da manhã e Wi-Fi pago."
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "IA para equipes de suporte",
+      "title": "Um agente de navegador com IA para a fila de tickets de suporte",
+      "metaTitle": "IA para Suporte ao Cliente — Resuma Tickets e Pesquise a Central de Ajuda | WebBrain",
+      "metaDescription": "O WebBrain é um agente de navegador com IA gratuito e de código aberto para equipes de suporte. Resuma um ticket no Zendesk, Intercom, Freshdesk ou Help Scout com seu próximo passo, rascunhe uma resposta e pesquise o erro relatado na central de ajuda da empresa — somente leitura, e ele nunca envia nem fecha um ticket.",
+      "lede": "O WebBrain trabalha na fila: resume um ticket de suporte e seu próximo passo, rascunha uma resposta sem enviá-la e pesquisa o erro exato na central de ajuda da empresa — somente leitura, então o agente mantém o controle de cada envio.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "Rascunhe uma atualização de entrega a partir de um ticket de suporte de exemplo e seus detalhes de rastreamento, pronta para revisão."
+      },
+      "steps": [
+        {
+          "title": "Abra o ticket",
+          "body": "Uma conversa no Zendesk, Intercom, Freshdesk ou Help Scout."
+        },
+        {
+          "title": "Escolha uma ação",
+          "body": "Resuma o ticket e os próximos passos, rascunhe uma resposta ou pesquise a central de ajuda."
+        },
+        {
+          "title": "Nada é enviado automaticamente",
+          "body": "Ele lê e rascunha; nunca envia, atribui, marca nem fecha sem você."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Triagem de tickets",
+          "body": "Problema, ambiente, o que já foi tentado, status e a única próxima ação."
+        },
+        {
+          "title": "Rascunhos de resposta",
+          "body": "Uma resposta concisa e cortês à última mensagem, apenas como texto."
+        },
+        {
+          "title": "Consulta à central de ajuda",
+          "body": "Encontra o artigo da base de conhecimento para o erro ou sintoma relatado."
+        },
+        {
+          "title": "Seguro para a fila",
+          "body": "Somente leitura; o agente mantém o controle do envio."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Atualize-se em um tópico",
+          "body": "Leia um ticket longo e receba o estado e o próximo passo."
+        },
+        {
+          "title": "Responda a partir da base de conhecimento",
+          "body": "Revele o artigo de ajuda existente para o problema."
+        },
+        {
+          "title": "Rascunhe a resposta",
+          "body": "Receba um texto de resposta que você pode editar e enviar."
+        },
+        {
+          "title": "Integre mais rápido",
+          "body": "Agentes novos ganham contexto sem clicar pela conversa inteira."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ele responde aos clientes?",
+          "a": "Ele rascunha; nunca envia, atribui nem fecha, a menos que você peça."
+        },
+        {
+          "q": "Quais consoles?",
+          "a": "Páginas de tickets de agente do Zendesk, Intercom, Freshdesk e Help Scout."
+        },
+        {
+          "q": "Ele dispara em uma lista de caixa de entrada?",
+          "a": "Não — só uma conversa aberta com um identificador se qualifica."
+        }
+      ],
+      "tutorial": {
+        "title": "Como o WebBrain opera com segurança",
+        "href": "/docs/",
+        "body": "Somente leitura por padrão, ações com aprovação e cada execução mostra suas etapas — por que é seguro ao lado da sua fila de tickets."
+      }
+    }
+  ]}

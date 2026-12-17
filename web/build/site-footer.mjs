@@ -148,6 +148,9 @@ export function siteFooter(dict, {
   ambassadorsPath = '/ambassadors/',
   privacyPath = '/privacy',
   languages = [],
+  // Localized use-case titles/links ({ slug, title, href, lang }); defaults to
+  // the English catalog above.
+  useCases = null,
 } = {}) {
   const t = (key) => {
     if (!(key in dict)) throw new Error(`Site footer: missing locale key ${key}`);
@@ -162,12 +165,15 @@ export function siteFooter(dict, {
 ${languages.map((l) => `      <a href="${esc(l.href)}" hreflang="${esc(l.code)}" lang="${esc(l.code)}">${esc(l.label)}</a>`).join('\n')}
     </div>`
     : '';
-  const useCasesDropup = USE_CASES.length
+  const useCaseLinks = useCases ?? USE_CASES.map((u) => ({
+    slug: u.slug, title: u.title, href: `/use-cases/${u.slug}/`, lang: 'en',
+  }));
+  const useCasesDropup = useCaseLinks.length
     ? `
       <details class="wb-footer-usecases">
         <summary>${t('footer.link_use_cases')}<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
-${USE_CASES.map((u) => `          <a href="/use-cases/${esc(u.slug)}/" lang="en" dir="ltr">${esc(u.title)}</a>`).join('\n')}
+${useCaseLinks.map((u) => `          <a href="${esc(u.href)}" lang="${esc(u.lang || 'en')}"${u.lang && u.lang !== 'en' ? ' dir="auto"' : ' dir="ltr"'}>${esc(u.title)}</a>`).join('\n')}
         </div>
       </details>`
     : '';

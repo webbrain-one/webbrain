@@ -1,6 +1,6 @@
 // node --experimental-strip-types --test test/site-country-routing.mjs
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import webbrain from '../web/middleware.js';
 import murshid from '../apps/murshid/web/middleware.ts';
@@ -42,6 +42,15 @@ for (const [site, handle] of [['web', webbrain], ['apps/murshid/web', murshid]])
         if (name.length > 2 && existsSync(new URL('docs/' + name + '/index.html', root))) {
           paths.push('/docs/' + name + '/');
         }
+      }
+      // Search-intent landing pages and video use cases redirect to their
+      // localized /<slug>/<locale>/ and /use-cases/<slug>/<locale>/ editions.
+      // Slugs come from the build data so the set matches the middleware's.
+      for (const { slug } of JSON.parse(readFileSync(new URL('build/landing.json', root), 'utf8')).pages) {
+        paths.push('/' + slug + '/');
+      }
+      for (const { slug } of JSON.parse(readFileSync(new URL('build/use-cases.json', root), 'utf8'))) {
+        paths.push('/use-cases/' + slug + '/');
       }
     }
     for (const [locale, country] of Object.entries(countries)) {

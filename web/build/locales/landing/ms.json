@@ -1,0 +1,2296 @@
+{
+  "chrome": {
+    "star_github": "Beri bintang di GitHub",
+    "how_title": "Cara ia berfungsi",
+    "what_it_does": "Apa yang dilakukannya",
+    "what_people_use": "Cara orang menggunakannya",
+    "go_deeper": "Terokai lebih mendalam",
+    "tutorial_kicker": "Tutorial & integrasi",
+    "questions_answered": "Soalan, dijawab",
+    "spotlight_watch_duration": "Tonton panduan {duration} saat ini",
+    "spotlight_offline": "Terokai kit luar talian",
+    "spotlight_apocalypse_title": "Mod Apocalypse",
+    "main_nav_aria": "Navigasi utama",
+    "firefox_label": "Tambah ke Firefox — percuma",
+    "edge_label": "Tambah ke Edge — percuma",
+    "edge_label_other": "Lihat pilihan muat turun",
+    "watch_film": "Tonton filem",
+    "film_aria": "Filem Mod Apocalypse",
+    "close_video_aria": "Tutup video",
+    "film_video_aria": "WebBrain dalam Mod Apocalypse",
+    "film_note_before": "Dalam versi semasa, pergi ke",
+    "film_note_link": "Tetapan → Luar Talian → Buka Mod Apocalypse",
+    "kit_heading": "Kit luar talian anda",
+    "kit_aria": "Terokai kit luar talian",
+    "kit_tab_prepare": "Sebelum anda pergi",
+    "kit_tab_offline": "Luar talian",
+    "kit_chat_title": "Sembang tempatan",
+    "kit_chat_prepared": "Pilih model teks dalam Mod Apocalypse dan biarkan ia selesai dimuat turun. Cuba satu soalan sebelum anda pergi.",
+    "kit_chat_disconnected": "Minta model tempatan anda menjelaskan satu perenggan atau rangka satu draf. Model berhos masih memerlukan sambungan.",
+    "kit_vision_title": "Penglihatan tempatan",
+    "kit_vision_prepared": "Pilih model yang boleh membaca imej atau sediakan model penglihatan tempatan berasingan pada peranti yang disokong.",
+    "kit_vision_disconnected": "Baca satu rajah atau tanya tentang tangkapan skrin dengan model berkeupayaan imej yang berjalan pada peranti anda.",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "Pilih bahasa, semak saiz fail dan sahkan muat turun. Anda juga boleh mengimport arkib ZIM anda sendiri.",
+    "kit_wiki_disconnected": "Cari edisi yang anda muat turun dan baca artikel penuh. Arkib berfungsi walaupun tiada model AI yang berjalan.",
+    "kit_emergency_title": "Kotak Kecemasan",
+    "kit_emergency_prepared": "Setelah persediaan teras siap, buka Kotak Kecemasan dan pilih rujukan tambahan yang anda mahu simpan.",
+    "kit_emergency_disconnected": "Buka buku teks, PDF rujukan dan edisi Wikipedia tambahan yang anda simpan lebih awal.",
+    "kit_setup_before": "Buka",
+    "kit_setup_strong": "Tetapan → Luar Talian → Buka Mod Apocalypse",
+    "kit_setup_after": "dalam WebBrain semasa anda bersambung.",
+    "kit_setup_guide": "Panduan persediaan",
+    "uc_feature_preview": "Pratonton ciri",
+    "uc_read_docs": "Baca dokumentasi",
+    "uc_follow_along": "Ikuti langkahnya",
+    "uc_demo_details": "Butiran demo",
+    "uc_transcript_credits": "Transkrip & kredit",
+    "uc_video_transcript": "Transkrip video",
+    "uc_what_video_shows": "Apa yang ditunjukkan video",
+    "uc_more_use_cases": "Lagi kes penggunaan",
+    "uc_open_video": "Buka video",
+    "uc_caption_narrated": "{duration} saat · Narasi & sari kata bahasa Inggeris",
+    "uc_caption_plain": "{duration} saat · Sari kata bahasa Inggeris",
+    "uc_music_prefix": "Muzik “Switch” oleh WebBrain, dipendekkan dan diadun di bawah",
+    "uc_disclosure": "Panduan tersunting ini menggunakan suara janaan AI."
+  },
+  "relatedTitle": "Lagi cara menggunakan WebBrain",
+  "closing": {
+    "title": "Percuma, sumber terbuka, dalam pelayar anda dalam masa di bawah seminit",
+    "body": "WebBrain berlesen GPL-3.0-or-later, berfungsi dalam Chrome, Edge dan Firefox, dan tidak memerlukan akaun. Gunakan mana-mana model yang anda suka — termasuk model tempatan.",
+    "cta": "Tambah ke Chrome — percuma",
+    "github": "Beri bintang di GitHub"
+  },
+  "pages": [
+    {
+      "slug": "ai-browser-agent",
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "Ejen pelayar AI",
+      "title": "Ejen pelayar AI yang berfungsi di tempat anda sudah bekerja",
+      "metaTitle": "Ejen Pelayar AI — Percuma & Sumber Terbuka untuk Chrome, Edge & Firefox | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk Chrome, Edge dan Firefox. Ia membaca halaman, menjawab soalan, mengekstrak data dan melengkapkan tugas dengan kelulusan anda. Berfungsi dengan model tempatan (Ollama, LM Studio, llama.cpp) atau mana-mana API serasi OpenAI.",
+      "lede": "WebBrain tinggal dalam panel sisi pelayar anda. Ia membaca halaman yang anda buka, menjawab soalan mengenainya, mengeluarkan data berstruktur daripadanya, dan menjalankan tugas berbilang langkah — mengklik, menaip dan menavigasi bagi pihak anda. Percuma, sumber terbuka, dan boleh anda jalankan pada model tempatan.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "Tonton WebBrain mengisi borang bengkel contoh untuk semakan, kemudian mencari bayaran servis tahunan dalam satu senarai hartanah di London."
+      },
+      "steps": [
+        {
+          "title": "Pasang sambungannya",
+          "body": "Tambah WebBrain ke Chrome, Edge atau Firefox dengan satu klik. Tiada akaun, tiada wizard persediaan. Buka panel sisi dan ia sedia pada mana-mana halaman yang anda lihat."
+        },
+        {
+          "title": "Tanya atau bertindak",
+          "body": "Mod Tanya membaca halaman semasa dan menjawab tanpa mengubah apa-apa. Mod Bertindak menyiapkan kerja: klik, taip, tatal, navigasi, buka tab. Mod dipilih berdasarkan apa yang anda tanya — halaman tidak boleh memperdaya ejen untuk bertindak."
+        },
+        {
+          "title": "Kekal memegang kawalan",
+          "body": "Langkah berkesan — menghantar borang, membelanjakan wang, menerbitkan, memadam — menunggu kelulusan anda. Setiap larian menunjukkan langkahnya, dan anda boleh berhenti pada bila-bila masa serta melihat dengan tepat apa yang berlaku."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Memahami mana-mana halaman",
+          "body": "Artikel, papan pemuka, borang, SPA dan PDF — WebBrain membaca pepohon kebolehcapaian sebenar, bukan hanya sumber HTML, jadi ia melihat apa yang anda lihat."
+        },
+        {
+          "title": "Tugas berbilang langkah",
+          "body": "Satu arahan menjadi satu larian: navigasi, isi, ekstrak, bandingkan merentas tab, dan laporkan semula dengan sumber."
+        },
+        {
+          "title": "Gunakan mana-mana model",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter atau mana-mana titik akhir serasi OpenAI — tukar bila-bila masa."
+        },
+        {
+          "title": "Sumber terbuka",
+          "body": "GPL-3.0-or-later. Periksa kodnya, audit apa yang keluar dari mesin anda, buat fork, hos sendiri."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Selidik dan bandingkan",
+          "body": "Buka beberapa laman, baca semuanya dan dapatkan jawapan bersumber, bukan tekaan."
+        },
+        {
+          "title": "Borang dan kerja back-office",
+          "body": "Entri berulang, kemas kini CMS, medan tiket — huraikan kerja sekali sahaja."
+        },
+        {
+          "title": "Data atas permintaan",
+          "body": "Jadual, senarai dan katalog daripada mana-mana halaman, siap untuk disalin."
+        },
+        {
+          "title": "Bantuan membaca",
+          "body": "Ringkasan, terjemahan dan soalan dijawab daripada halaman di depan anda."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Apa itu ejen pelayar AI?",
+          "a": "Perisian yang menggunakan model bahasa untuk mengendalikan pelayar web seperti seorang manusia: membaca halaman, mengklik, menaip, menavigasi dan melaporkan hasil. WebBrain berjalan sebagai sambungan di dalam pelayar sebenar anda, jadi ia menggunakan log masuk, kuki dan tanda buku anda — tiada instans headless berasingan untuk dikonfigurasi."
+        },
+        {
+          "q": "Apa bezanya WebBrain dengan Claude in Chrome atau ejen OpenAI?",
+          "a": "WebBrain percuma dan sumber terbuka, berfungsi dalam Chrome, Edge dan Firefox, serta berjalan pada model yang anda pilih — termasuk yang sepenuhnya tempatan. Anda tidak terikat pada awan satu vendor, dan tiada langganan untuk menggunakan ejen."
+        },
+        {
+          "q": "Perlukah ejen pelayar AI berlangganan?",
+          "a": "Tidak. WebBrain sendiri tidak berbayar (GPL-3.0). Anda hanya bayar untuk model yang anda gunakan — dan dengan Ollama, LM Studio atau llama.cpp modelnya juga percuma."
+        },
+        {
+          "q": "Adakah selamat membiarkan AI mengawal pelayar saya?",
+          "a": "WebBrain bermula dalam Mod Tanya baca-sahaja secara lalai. Larian Bertindak kelihatan langkah demi langkah dan boleh dihentikan, dan pengawal ketat menolak beberapa tindakan berisiko: penerima sembang yang salah, memadam data, membelanjakan wang, menyentuh kelayakan dan menerbitkan sesuatu yang anda tidak minta. [Model keselamatan](/docs/safety/) mendokumentasikan setiap pemeriksaan."
+        },
+        {
+          "q": "Bolehkah ia berfungsi pada laman yang perlu log masuk?",
+          "a": "Boleh — ia berjalan dalam pelayar anda yang sudah log masuk. Gmail, LinkedIn, papan pemuka dalaman dan halaman berpaywall semuanya berfungsi dengan sesi yang anda sudah ada."
+        }
+      ],
+      "tutorial": {
+        "title": "Sediakan WebBrain dalam beberapa minit",
+        "href": "/docs/settings/",
+        "body": "Pasang, pilih model dan jalankan tugas pertama anda — dengan tangkapan skrin."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "Automasi pelayar",
+      "title": "Automasikan Chrome dengan AI — tanpa kod, tanpa Selenium",
+      "metaTitle": "Automasi Chrome dengan AI — Automasi Pelayar Percuma & Sumber Terbuka | WebBrain",
+      "metaDescription": "Automasikan Chrome dengan AI daripada panel sisi: WebBrain mengklik, menaip, menavigasi, menutup sepanduk kuki dan mengisi borang dalam pelayar sebenar anda yang sudah log masuk. Tiada skrip, tiada pemacu, tiada penyelenggaraan. Percuma dan sumber terbuka.",
+      "lede": "Huraikan kerja dalam bahasa mudah. WebBrain memacu Chrome (dan Edge, Brave, Vivaldi serta Firefox) melalui protokol penyahpepijat yang sama digunakan rangka kerja automasi — tetapi daripada panel sisi, dengan log masuk anda yang sedia ada, dan tiada apa untuk ditulis atau diselenggara.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "WebBrain membandingkan 60 hantaran Show HN merentas dua halaman, memecahkan seri mata dan membuka perbincangan dengan paling banyak komen."
+      },
+      "steps": [
+        {
+          "title": "Beritahu apa yang perlu dibuat",
+          "body": "“Isi borang vendor ini dengan profil saya dan hantarkannya.” Satu arahan dalam panel sisi — tiada pemilih, tiada kerangka ujian."
+        },
+        {
+          "title": "WebBrain memacu halaman",
+          "body": "Ia membaca kawalan sebenar halaman — butang, input, select, menu dan dialog — lalu mengklik, menaip dan menghantar melalui protokol penyahpepijat Chrome. Sepanduk kuki ditutup sebelum ia mula menaakul halaman."
+        },
+        {
+          "title": "Luluskan apa yang penting",
+          "body": "Baca-sahaja secara lalai; penghantaran, pembayaran dan penerbitan menunggu OK anda. Hentikan mana-mana larian di tengah jalan, dan simpan kerja berulang sebagai aliran kerja untuk main semula satu klik."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Pelayar sebenar anda",
+          "body": "Sesi log masuk, sambungan, tanda buku dan sejarah — automasi yang bermula dari tempat anda berhenti, bukan profil headless kosong."
+        },
+        {
+          "title": "Borang, dialog, muat naik",
+          "body": "Pemilih tarikh asli, dropdown, dialog pengesahan dan muat naik fail dilayan sebagai tindakan kelas pertama, bukan helah."
+        },
+        {
+          "title": "Aliran kerja boleh ulang",
+          "body": "Kompil larian berjaya menjadi aliran kerja berparameter dan main semula kemudian daripada panel sisi atau [penyunting aliran kerja](/workflow-editor/)."
+        },
+        {
+          "title": "Mana-mana model",
+          "body": "Jalankan automasi pada model Ollama tempatan secara percuma, atau model frontier untuk laman yang degil."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Entri borang berulang",
+          "body": "Portal vendor, sistem HR, giliran tiket — masukkan sekali, ulang selamanya."
+        },
+        {
+          "title": "Kemas kini CMS dan back-office",
+          "body": "Penyesuai laman untuk WordPress, Ghost, Drupal, Shopify dan banyak lagi mengutamakan API rasmi apabila ia selamat."
+        },
+        {
+          "title": "Kerja merentas laman",
+          "body": "Bandingkan harga, salin butiran daripada e-mel ke dalam borang, isi perkara yang sama pada tiga tab."
+        },
+        {
+          "title": "Ejen pengkodan memacu pelayar anda",
+          "body": "[Pelayan MCP](/docs/mcp/) membolehkan Claude Code, Codex atau Cursor menjalankan kerja dalam tab anda yang sudah log masuk."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bagaimana saya mengautomasi Chrome dengan AI tanpa menulis kod?",
+          "a": "Pasang sambungan WebBrain dan huraikan tugas dalam panel sisi. Tidak seperti skrip Playwright, Selenium atau browser-use, tiada apa untuk ditulis, dijalankan atau diselenggara: ejen membaca halaman langsung dan menyesuaikan diri apabila halaman berubah."
+        },
+        {
+          "q": "Bolehkah AI mengautomasi Chrome semasa saya log masuk?",
+          "a": "Boleh. WebBrain berjalan dalam profil Chrome anda sendiri, jadi Gmail, LinkedIn, papan pemuka dan intranet berfungsi dengan sesi yang anda sudah ada — tiada log masuk headless, tiada kejar-mengejar dengan pengesanan bot."
+        },
+        {
+          "q": "Adakah ia mengendalikan sepanduk kuki dan pop-up?",
+          "a": "Sepanduk persetujuan (OneTrust, Cookiebot, Didomi, Quantcast) ditutup secara automatik sebelum ejen menaakul halaman. Paywall dikesan dan dilaporkan dengan jujur, bukan dilangkau dengan halusinasi."
+        },
+        {
+          "q": "Bolehkah saya main semula automasi kemudian?",
+          "a": "Boleh. Larian berjaya dikompil menjadi aliran kerja dengan parameter diisytiharkan, kemudian dimainkan semula dalam Chrome atau Firefox — definisi yang sama berjalan pada kedua-duanya."
+        },
+        {
+          "q": "Berapa kosnya?",
+          "a": "WebBrain percuma dan sumber terbuka (GPL-3.0). Gunakan mana-mana model: Ollama, LM Studio atau llama.cpp tempatan tidak berbayar; model awan dicaj seperti biasa."
+        }
+      ],
+      "tutorial": {
+        "title": "Pelayan MCP WebBrain",
+        "href": "/docs/mcp/",
+        "body": "Kendalikan automasi yang sama daripada Claude, ChatGPT atau mana-mana klien MCP."
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "AI luar talian dan Wikipedia",
+      "title": "Mod Apocalypse",
+      "metaTitle": "Mod Apocalypse — Wikipedia Luar Talian dan AI Tempatan | WebBrain",
+      "metaDescription": "Sediakan WebBrain untuk gangguan internet. Muat turun Wikipedia, sediakan sembang dan penglihatan tempatan, dan kekalkan buku rujukan tersedia luar talian dalam pelayar anda.",
+      "lede": "Muat turun Wikipedia dan model AI tempatan semasa anda bersambung. Terus membaca dan bertanya soalan apabila isyarat hilang.",
+      "faq": [
+        {
+          "q": "Apa yang perlu saya buat sebelum kehilangan akses internet?",
+          "a": "Hidupkan Mod Apocalypse semasa dalam talian. Selesaikan muat turun yang anda perlukan, kemudian matikan Wi-Fi dan cuba buka satu artikel serta ajukan soalan. Anda masih memerlukan kuasa elektrik untuk peranti anda."
+        },
+        {
+          "q": "Bolehkah saya menggunakannya tanpa model AI?",
+          "a": "Boleh. Anda boleh mencari dan membaca arkib Wikipedia yang dimuat turun tanpa model. Menjana jawapan secara luar talian memerlukan model tempatan yang berfungsi. Laman langsung, model awan dan muat turun baharu masih memerlukan akses internet."
+        },
+        {
+          "q": "Berapa banyak ruang yang saya perlukan?",
+          "a": "Semak saiz yang ditunjukkan sebelum mengesahkan setiap muat turun. Sesuatu model boleh mengambil beberapa gigabait. Edisi Wikipedia berbeza mengikut bahasa dan sama ada ia termasuk imej. Anda juga boleh mengimport fail .zim serasi yang anda sudah ada."
+        },
+        {
+          "q": "Adakah Mod Apocalypse berfungsi dalam Firefox?",
+          "a": "Firefox menyokong pustaka luar talian. Model WebGPU terbina dalam memerlukan pelayar Chromium yang disokong dan perkakasan serasi. Untuk sembang luar talian dalam Firefox, sambungkan [pembekal model tempatan](/local-ai-browser/)."
+        },
+        {
+          "q": "Kenapa bina alat pelayar luar talian?",
+          "a": "Gangguan internet memutuskan kedua-dua carian dan AI awan. [Baca kisah di sebalik Mod Apocalypse](/blog/why-we-built-apocalypse-mode/) dan bagaimana pustaka luar talian dihasilkan."
+        }
+      ],
+      "closing": {
+        "title": "Cubanya sebelum isyarat hilang.",
+        "body": "Buka Tetapan → Luar Talian dalam WebBrain untuk bermula."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "Pelayar AI tempatan",
+      "title": "Jalankan ejen AI secara tempatan — halaman tidak pernah meninggalkan mesin anda",
+      "metaTitle": "Jalankan Ejen Pelayar AI Secara Tempatan — Privasi, Luar Talian, Percuma | WebBrain",
+      "metaDescription": "Jalankan ejen AI pelayar sepenuhnya luar talian dengan Ollama, LM Studio atau llama.cpp. WebBrain mengekalkan halaman, prompt dan sejarah pada peranti anda — tiada awan, tiada kunci API, tiada langganan. Malah berfungsi tanpa internet dalam Mod Apocalypse.",
+      "lede": "Arahkan WebBrain ke model tempatan dan seluruh gelung ejen — membaca, merancang, bertindak — berjalan pada perkakasan anda. Tiada kunci API, tiada kos per token, tiada kandungan halaman yang meninggalkan mesin. Ia terus berfungsi dengan edisi Wikipedia yang dimuat turun walaupun internet tiada.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "Buka Tetapan WebBrain, muatkan model daripada pelayan llama.cpp yang berjalan, uji sambungan dan pilihnya untuk sembang."
+      },
+      "steps": [
+        {
+          "title": "Pasang runtime tempatan",
+          "body": "Ollama, LM Studio atau llama.cpp. Satu arahan — `ollama pull gemma3:27b` — atau satu aplikasi desktop. [Panduan pembekal](/docs/providers/) menyenaraikan model teruji dan keperluan VRAM."
+        },
+        {
+          "title": "Arahkan WebBrain kepadanya",
+          "body": "Pilih pembekal dalam Tetapan dan tampal titik akhir loopback anda (`http://localhost:11434`). Tiada apa lain berubah: ejen yang sama kini berjalan pada GPU anda."
+        },
+        {
+          "title": "Kerja luar-talian dahulu",
+          "body": "Tanya, ekstrak dan automasikan dengan segala-galanya kekal pada peranti. Prompt sedar token, tangkapan skrin termampat dan konteks terpenting menjadikan GPU kecil praktikal."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Privasi dari reka bentuk",
+          "body": "Dengan pembekal tempatan, kandungan halaman, prompt dan sejarah tidak pernah meninggalkan mesin. Ada [dokumen privasi dan aliran data](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md) yang memetakan setiap bait."
+        },
+        {
+          "title": "Penglihatan tempatan juga",
+          "body": "Pasangkan model teks pantas untuk perancangan dengan model penglihatan tempatan untuk membaca tangkapan skrin — tetapan penglihatan khusus berfungsi dengan model multimodal llama.cpp dan Ollama."
+        },
+        {
+          "title": "Tiada langganan",
+          "body": "Bil elektrik anda ialah bil API anda. Larian tanpa had pada perkakasan anda sendiri."
+        },
+        {
+          "title": "Mod Apocalypse",
+          "body": "Kekalkan Wikipedia, sembang tempatan dan buku rujukan terpilih tersedia semasa gangguan. [Baca panduan persediaan](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Kerja sensitif",
+          "body": "Kesihatan, undang-undang, kewangan: dokumen dan papan pemuka yang tidak boleh pergi ke API pihak ketiga."
+        },
+        {
+          "title": "Mesin terkunci",
+          "body": "Persekitaran korporat atau air-gap di mana hanya titik akhir loopback dibenarkan."
+        },
+        {
+          "title": "Kos marginal sifar",
+          "body": "Automasi sepanjang hari tanpa mengawasi meter token."
+        },
+        {
+          "title": "Bercuba dengan model",
+          "body": "Tukar GGUF dan kuantisasi sesuka hati — kontrak ejen kekal sama."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Model tempatan mana yang berfungsi dengan ejen pelayar?",
+          "a": "Model bersokongan panggilan alat yang muat pada perkakasan anda: Gemma 3/4, Qwen 3, Mistral, DeepSeek, serta LFM2.5-VL atau Qwen-VL berkeupayaan penglihatan — apa sahaja yang dihijangkan oleh Ollama, LM Studio atau llama.cpp. [Panduan pembekal](/docs/providers/) menyenaraikan pilihan teruji mengikut VRAM."
+        },
+        {
+          "q": "Perlukah saya GPU?",
+          "a": "Ia membantu, tetapi tidak wajib. WebBrain sedar token: prompt padat, permukaan alat lebih kecil, tangkapan skrin termampat berperingkat dan pemangkasan konteks menjadikan GPU 8–12 GB — dan rig CPU-only yang sabar — boleh digunakan."
+        },
+        {
+          "q": "Ollama menolak permintaan WebBrain — kenapa?",
+          "a": "Ollama menyekat origin pelayar secara lalai. Tetapkan `OLLAMA_ORIGINS` untuk membenarkan sambungan itu; [panduan Ollama](/docs/ollama/) dan FAQ memberikan nilai yang tepat."
+        },
+        {
+          "q": "Bolehkah ia benar-benar berjalan tanpa internet?",
+          "a": "Boleh. Mod Apocalypse menggandingkan model tempatan, model penglihatan tempatan, satu edisi Wikipedia luar talian dan Kotak Kecemasan supaya pengetahuan dan sembang terus berfungsi luar talian."
+        },
+        {
+          "q": "Apa yang berubah apabila saya tukar antara model tempatan dan awan?",
+          "a": "Hanya pembekalnya. Halaman, prompt, alat dan jejak anda kekal sama, jadi anda boleh jalankan tugas mudah secara tempatan dan serahkan yang sukar kepada model awan di tengah perbualan."
+        }
+      ],
+      "tutorial": {
+        "title": "Pembekal & model",
+        "href": "/docs/providers/",
+        "body": "Model tempatan dan awan mana yang berfungsi, dan apa yang diperlukan setiap satu."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Ejen pelayar Ollama",
+      "title": "WebBrain + Ollama: ejen pelayar pada model tempatan anda",
+      "metaTitle": "WebBrain + Ollama — Ejen Pelayar AI pada Model Tempatan | WebBrain",
+      "metaDescription": "Jalankan WebBrain, ejen pelayar AI sumber terbuka percuma, pada mana-mana model Ollama. Tarik satu model, arahkan WebBrain ke localhost:11434, dan automasikan Chrome atau Firefox dengan AI tempatan yang privasi — tiada kunci API, tiada awan.",
+      "lede": "Ollama menjalankan model; WebBrain menjalankan pelayar. Tarik mana-mana model bersokongan panggilan alat dan WebBrain membaca halaman, mengekstrak data dan mengautomasi tugas dengan segala-galanya kekal pada mesin anda — percuma, tempatan dan milik anda.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "Tukar ke Ollama dalam Tetapan, pilih model Qwen yang dipasang setempat, uji sambungan dan pilihnya untuk sembang."
+      },
+      "steps": [
+        {
+          "title": "Tarik satu model",
+          "body": "`ollama pull gemma3:27b` — atau apa sahaja yang muat pada GPU anda. Panggilan alat ialah syaratnya; [panduan Ollama](/docs/ollama/) menyenaraikan pilihan."
+        },
+        {
+          "title": "Serahkan kepada WebBrain",
+          "body": "Pilih Ollama dalam Tetapan → Pembekal dan tetapkan titik akhirnya. Satu penyerahan pelancaran daripada cabang Ollama boleh mengkonfigurasi WebBrain untuk model terpilih dengan satu arahan terminal — [diumumkan di blog](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "Layari dengan otak tempatan",
+          "body": "Tanya, ekstrak, bertindak. Perhatikan panel berfikir, semak penggunaan token dalam `ollama stats`, dan kekalkan kandungan halaman pada peranti."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Setiap model Ollama",
+          "body": "Tukar model antara larian — Gemma, Qwen, Mistral, DeepSeek — kontrak ejen adalah sama."
+        },
+        {
+          "title": "Model penglihatan juga",
+          "body": "Model multimodal Ollama (LFM2.5-VL, Qwen3-VL) digandingkan dengan perancang teks pantas dalam tetapan penglihatan khusus."
+        },
+        {
+          "title": "Origin terdokumentasi",
+          "body": "Perangkap `OLLAMA_ORIGINS`, perbezaan Chrome dan Firefox, serta konfigurasi teruji — semuanya dalam [panduan Ollama](/docs/ollama/)."
+        },
+        {
+          "title": "LM Studio dan llama.cpp juga",
+          "body": "Cerita utama-tempatan yang sama melalui titik akhir serasi OpenAI jika anda lebih suka runtime lain."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Penyelidikan privasi",
+          "body": "Baca dan bandingkan halaman sensitif tanpa sebarang pendedahan awan."
+        },
+        {
+          "title": "Automasi percuma",
+          "body": "Pemborangan dan larian data pada mana-mana jumlah — tanpa token dicaj."
+        },
+        {
+          "title": "Eksperimen",
+          "body": "Cuba setiap keluaran baharu Ollama sebagai otak ejen pelayar anda dengan satu perubahan tetapan."
+        },
+        {
+          "title": "Pengajaran dan demo",
+          "body": "Ejen pelayar yang boleh anda jalankan, hentikan dan terangkan pada GPU komputer riba."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Model Ollama mana yang paling sesuai sebagai ejen pelayar?",
+          "a": "Model bersokongan panggilan alat yang selesa muat dalam VRAM anda: Gemma 3/4 pada 12B–31B, Qwen 3 pada 14B–32B, dan LFM2.5-VL berkeupayaan penglihatan untuk larian didorong tangkapan skrin. Mulakan dengan yang terbesar yang muat dengan lancar, dan turunkan jika ia terbeban."
+        },
+        {
+          "q": "Ollama menolak permintaan WebBrain — bagaimana saya membaikinya?",
+          "a": "Ollama menyekat origin pelayar secara lalai. Tetapkan `OLLAMA_ORIGINS` untuk menyertakan origin sambungan itu ([panduan](/docs/ollama/) dan FAQ menunjukkan nilai yang tepat), atau hijangkan Ollama dengan CORS dikonfigurasi untuk localhost."
+        },
+        {
+          "q": "Bolehkah WebBrain menggunakan model penglihatan melalui Ollama?",
+          "a": "Boleh. Ollama menghijangkan model multimodal; tetapkan satu sebagai model penglihatan khusus dan kekalkan model teks pantas untuk perancangan — lebih murah dan lebih pantas daripada satu model gergasi melakukan kedua-duanya."
+        },
+        {
+          "q": "Adakah ejen Ollama berfungsi dalam Firefox?",
+          "a": "Boleh. WebBrain dikeluarkan dalam binaan Chrome dan Firefox dengan sokongan pembekal yang sama, termasuk Ollama dan titik akhir tempatan."
+        },
+        {
+          "q": "Adakah sebarang kos?",
+          "a": "WebBrain dan Ollama kedua-duanya percuma. GPU dan elektrik anda ialah keseluruhan bilnya."
+        }
+      ],
+      "tutorial": {
+        "title": "Panduan Ollama",
+        "href": "/docs/ollama/",
+        "body": "Arahkan WebBrain ke Ollama pada localhost, langkah demi langkah."
+      }
+    },
+    {
+      "slug": "ai-web-research",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Penyelidikan web AI",
+      "title": "Selidik laman web dengan AI — daripada sumbernya sendiri",
+      "metaTitle": "Selidik Laman Web dengan AI — Jawapan Bersumber dalam Pelayar Anda | WebBrain",
+      "metaDescription": "Gunakan WebBrain sebagai ejen penyelidikan AI: buka pelbagai laman, baca halaman sebenar, ikuti pautan dan dapatkan jawapan dengan URL sumber — dalam pelayar anda yang sudah log masuk, dengan mana-mana model, tempatan atau awan.",
+      "lede": "Beritahu WebBrain apa yang anda mahu ketahui. Ia membuka sumber, membacanya seperti manusia, mengikuti pautan merentas tab dan melaporkan apa yang sebenarnya tertulis pada halaman — dengan URL tempat ia memperolehnya. Kemudian anda boleh membantahnya, mempersempit skop atau meneruskan dalam perbualan yang sama.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "Bandingkan dua sebut harga penyewaan, termasuk bayaran helm, untuk melihat kedai basikal mana yang lebih murah."
+      },
+      "steps": [
+        {
+          "title": "Ajukan soalan penyelidikan",
+          "body": "“Apakah cerita teratas Hacker News hari ini, dan apakah sumbernya?” — satu ayat dalam panel sisi."
+        },
+        {
+          "title": "Ejen membaca halaman sebenar",
+          "body": "Ia menavigasi, membuka tab, menatal artikel panjang, menutup sepanduk kuki dan membaca pepohon kebolehcapaian — bukan sekadar petikan carian."
+        },
+        {
+          "title": "Dapatkan jawapan bersumber",
+          "body": "Dapatan dikembalikan dengan pautan ke halaman tempat ia berasal. Jejak larian menunjukkan setiap langkah, jadi anda boleh mengaudit penyelidikannya, bukan hanya kesimpulannya."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Berbilang halaman, berbilang tab",
+          "body": "Eskalasi penyelidikan membuka sumber apabila halaman semasa tidak mencukupi, dan mengaturnya mengikut perbualan."
+        },
+        {
+          "title": "Petikan sumber, bukan tebakan",
+          "body": "Jawapan menunjuk ke halaman tempat ia dibaca; dakwaan yang tidak boleh disahkan ditanda sebagai demikian dan bukan direka-reka."
+        },
+        {
+          "title": "Sedar paywall dan persetujuan",
+          "body": "Sepanduk persetujuan ditutup secara automatik; paywall dikesan dan dilaporkan dengan jujur — ia mengatakan apa yang tidak dapat dibacanya."
+        },
+        {
+          "title": "Tempatan atau awan",
+          "body": "Jalankan seluruh sapuan pada model tempatan untuk topik sensitif, atau model frontier untuk sintesis yang sukar."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Due diligence",
+          "body": "Vendor, produk, berita pendanaan — baca sumber utama sebelum anda membuat keputusan."
+        },
+        {
+          "title": "Sapuan dokumentasi dan literatur",
+          "body": "Imbas satu spesifikasi, set changelog atau timbunan kertas dan dapatkan bahagian yang penting untuk soalan anda."
+        },
+        {
+          "title": "Ringkasan berita",
+          "body": "Tukarkan halaman depan kepada ringkasan bersumber dalam satu larian."
+        },
+        {
+          "title": "Pemeriksaan fakta",
+          "body": "Jejaki satu dakwaan ke halaman tempat ia berasal dan lihat apa yang halaman itu sebenarnya katakan."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Apa bezanya penyelidikan web AI dengan bertanya pada chatbot?",
+          "a": "Chatbot menjawab daripada data latihan. WebBrain membuka web langsung, membaca halaman sebenar dan memetik sumbernya — jadi jawapan mencerminkan apa yang ada pada laman hari ini, termasuk halaman di sebalik log masuk anda."
+        },
+        {
+          "q": "Bolehkah ia membaca pelbagai laman dalam satu tugas?",
+          "a": "Boleh. Larian Bertindak menavigasi merentas tab dan domain, membuka sumber berpaut, dan mengikat dapatan kepada halaman tempat ia berasal."
+        },
+        {
+          "q": "Bagaimana dengan paywall dan sepanduk kuki?",
+          "a": "Sepanduk persetujuan ditutup secara automatik sebelum penaakulan. Paywall dikesan dan dilaporkan dengan jujur — WebBrain memberitahu anda apa yang dapat dan tidak dapat dibacanya, bukan mereka yang selebihnya."
+        },
+        {
+          "q": "Adakah ia berfungsi dengan model tempatan saya?",
+          "a": "Boleh — Ollama, LM Studio atau llama.cpp. Membaca dan membuat nota kekal pada perkakasan anda; serahkan sintesis akhir kepada model yang lebih besar jika anda mahu."
+        },
+        {
+          "q": "Bolehkah saya mempercayai jawapannya?",
+          "a": "Setiap dakwaan dipautkan ke halaman sumbernya, dan jejak menunjukkan setiap langkah yang diambil. Periksa, eksport atau main semula larian — penyelidikan yang boleh diaudit."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain untuk laman web",
+        "href": "/docs/websites/",
+        "body": "Enjin pembacaan yang sama, tertanam dalam laman anda sendiri."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "Pengekstrakan data web",
+      "title": "Ekstrak data daripada mana-mana laman web — jadual, senarai, katalog",
+      "metaTitle": "Ekstrak Data daripada Mana-mana Laman Web — Pengikisan Web AI Tanpa Kod | WebBrain",
+      "metaDescription": "Keluarkan data berstruktur daripada mana-mana halaman web dengan AI: jadual, senarai, katalog produk, hasil carian. Tiada pemilih, tiada penyelenggaraan scraper — ia menyesuaikan diri apabila halaman berubah, berfungsi dalam pelayar anda yang sudah log masuk, dan berjalan pada model tempatan.",
+      "lede": "Minta data, dapatkan data. WebBrain membaca halaman sehingga ke pepohon kebolehcapaian, mencari jadual, senarai dan item berulang, dan mengembalikannya secara berstruktur — siap untuk ditampal ke hamparan. Tiada pemilih untuk ditulis, tiada scraper untuk dijaga-jaga.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Tukarkan empat senarai produk kepada jadual nama item, saiz dan harga."
+      },
+      "steps": [
+        {
+          "title": "Namakan data yang anda mahu",
+          "body": "“Ekstrak setiap nama produk, harga dan status stok daripada halaman ini.” Bahasa mudah, bukan pemilih CSS atau XPath."
+        },
+        {
+          "title": "Ia membaca struktur sebenar",
+          "body": "Jadual, kad, senarai definisi, malah SPA sarat JS — WebBrain bekerja daripada pepohon kebolehcapaian halaman, jadi reka bentuk semula tidak merosakkan pengekstrakan anda."
+        },
+        {
+          "title": "Bawa pergi datanya",
+          "body": "Keputusan tiba sebagai jadual bersih yang boleh anda salin. Ulangi kerja pada halaman yang dikemas kini dengan menyimpan larian sebagai aliran kerja berparameter."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tiada pemilih untuk diselenggara",
+          "body": "Huraikan data, bukan laluan DOM-nya. Apabila laman berubah, ejen menyesuaikan diri seperti yang manusia lakukan."
+        },
+        {
+          "title": "Mengendalikan halaman dinamik",
+          "body": "Menatal untuk mencetuskan pemuatan malas, menunggu jadual terisi dan menombori apabila anda minta."
+        },
+        {
+          "title": "Berstruktur apabila anda perlukannya",
+          "body": "Dipacu daripada skrip melalui MCP atau Cloud, larian pengekstrakan disahkan terhadap skema JSON — keputusan berjenis, bukan prosa."
+        },
+        {
+          "title": "Data log masuk",
+          "body": "Papan pemuka, sejarah pesanan dan alat dalaman: ia mengekstrak apa yang sesi anda boleh lihat."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Katalog produk dan harga",
+          "body": "Nama, harga, ketersediaan — daripada mana-mana halaman kedai."
+        },
+        {
+          "title": "Hasil carian dan direktori",
+          "body": "Tukarkan senarai hasil kepada senarai data."
+        },
+        {
+          "title": "Jadual dalam artikel dan laporan",
+          "body": "Ambil nombornya tanpa menaipnya semula."
+        },
+        {
+          "title": "PDF dan dokumen",
+          "body": "Jadual di dalam PDF dan dokumen panjang dibaca dengan kemajuan, bukan diteka."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Apa bezanya pengekstrakan data AI dengan scraper web?",
+          "a": "Scraper rosak apabila halaman berubah. WebBrain membaca apa yang benar-benar dipaparkan — pepohon kebolehcapaian — jadi ia menyesuaikan diri dengan reka bentuk semula, dan anda menghuraikan data dalam bahasa mudah dan bukan menulis pemilih."
+        },
+        {
+          "q": "Bolehkah ia mengekstrak daripada laman sarat JavaScript?",
+          "a": "Boleh. Ia berjalan dalam pelayar sebenar, jadi SPA dipaparkan sepenuhnya sebelum dibaca. Ia menatal untuk mencetuskan kandungan muat malas dan menunggu jadual terisi."
+        },
+        {
+          "q": "Adakah ia menghormati peraturan laman?",
+          "a": "Anda yang memandu: WebBrain mengautomasi pelayaran anda sendiri, bukan ladang proksi. Jika laman memaparkan paywall atau captcha, ia memberitahu anda dan bukan berpura-pura telah membacanya."
+        },
+        {
+          "q": "Bolehkah saya mengeksport data yang diekstrak?",
+          "a": "Salin keputusan terus daripada panel sisi, atau jalankan WebBrain daripada skrip (MCP atau Cloud) dengan skema output untuk JSON tervalidasi yang boleh anda salurkan ke mana-mana."
+        },
+        {
+          "q": "Adakah ia berfungsi dengan model tempatan?",
+          "a": "Pengekstrakan ialah antara padanan terbaik untuk model tempatan kecil: prompt pendek, bacaan sedar token dan tiada kandungan halaman yang meninggalkan mesin anda."
+        }
+      ],
+      "tutorial": {
+        "title": "Format eksport & aliran kerja",
+        "href": "/docs/formats/",
+        "body": "Baris berstruktur yang boleh anda salin, eksport atau main semula sebagai aliran kerja tersimpan."
+      }
+    },
+    {
+      "slug": "ai-page-summarizer",
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "Peringkasan halaman AI",
+      "title": "Ringkaskan mana-mana halaman web — artikel, laporan, PDF",
+      "metaTitle": "Ringkaskan Mana-mana Halaman Web dengan AI — Percuma & Sumber Terbuka | WebBrain",
+      "metaDescription": "Satu klik dalam panel sisi pelayar anda: ringkaskan mana-mana halaman web, artikel, laporan atau PDF dengan AI. Mod Tanya baca-sahaja, sokongan dokumen panjang, jawapan berbilang bahasa dan sokongan model tempatan. Percuma dan sumber terbuka.",
+      "lede": "Buka halaman dan tanya “ringkaskan ini”. WebBrain membaca keseluruhan dokumen — menatal, mengembangkan dan mengikuti strukturnya — lalu menjawab dalam bahasa anda. Mod Tanya baca-sahaja bermakna tiada apa pada halaman berubah semasa ia membaca.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "Ketahui mengapa angsa terbang membentuk V dengan ringkasan tiga mata daripada satu artikel pendek."
+      },
+      "steps": [
+        {
+          "title": "Buka halamannya",
+          "body": "Artikel, laporan, bacaan panjang, PDF, malah papan pemuka — apa sahaja yang anda tiada masa untuk membacanya."
+        },
+        {
+          "title": "Tanya",
+          "body": "“Ringkaskan ini dalam lima mata.” Mod Tanya adalah baca-sahaja: ia menjawab daripada halaman tanpa mengklik, menghantar atau mengubah apa-apa."
+        },
+        {
+          "title": "Terokai lebih mendalam",
+          "body": "Sambung dalam perbualan yang sama: “Apa katanya tentang harga?” “Bandingkan dengan tab yang lain.” Konteks dibawa merentas giliran."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Dokumen panjang",
+          "body": "Bacaan sambungan mengambil baki halaman panjang secara berperingkat, dan pemangkasan sejarah mengekalkannya dalam tingkap model — malah model tempatan kecil."
+        },
+        {
+          "title": "PDF juga",
+          "body": "Buka PDF dalam pelayar dan ajukan soalan yang sama; pembacaan dokumen melaporkan kemajuan semasa ia berjalan."
+        },
+        {
+          "title": "Berbilang bahasa",
+          "body": "Antaramuka tersedia dalam 22 bahasa, dan jawapan datang dalam bahasa anda — termasuk ringkasan halaman berbahasa asing."
+        },
+        {
+          "title": "Sedar paywall",
+          "body": "Jika paywall menyembunyikan teksnya, ia memberitahu dengan jujur dan bukan meringkas teaser sahaja."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Bacaan panjang dan surat berita",
+          "body": "Tentukan apa yang layak mendapat perhatian anda — dan dapatkan intipati bagi yang tidak."
+        },
+        {
+          "title": "Kertas dan laporan",
+          "body": "Metodologi, dapatan dan amaran dalam bentuk mata, daripada dokumen sebenar."
+        },
+        {
+          "title": "Terma, polisi, kontrak",
+          "body": "Cari apa yang halaman itu komit anda kepadanya."
+        },
+        {
+          "title": "Thread dan ruangan komen",
+          "body": "Ringkaskan perbincangan, bukan hanya hantarannya."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bolehkah ia meringkas PDF?",
+          "a": "Boleh — buka PDF dalam pelayar dan tanya. WebBrain membaca dokumen dengan kemajuan yang kelihatan dan boleh menjawab soalan tentang bahagian tertentu."
+        },
+        {
+          "q": "Bagaimana dengan artikel yang sangat panjang?",
+          "a": "Pengurusan konteks pintar membaca secara berperingkat: bacaan sambungan mengambil baki halaman, dan pemangkasan sedar token mengekalkan perbualan dalam tingkap model."
+        },
+        {
+          "q": "Adakah ia berfungsi pada halaman berpaywall?",
+          "a": "Jika anda boleh melihatnya, WebBrain boleh membacanya — ia menggunakan pelayar anda yang sudah log masuk. Apabila paywall menghalang teks, ia melaporkannya dengan jujur."
+        },
+        {
+          "q": "Adakah meringkas akan mengubah halaman?",
+          "a": "Tidak. Mod Tanya adalah baca-sahaja secara lalai: ia tidak mengklik apa-apa, tidak menghantar apa-apa dan tidak mengubah apa-apa. Ia boleh menutup sepanduk kuki untuk melihat halaman, dan ia memberitahu anda."
+        },
+        {
+          "q": "Model mana yang patut saya guna?",
+          "a": "Mana-mana. Peringkasan cukup ringan untuk model tempatan kecil melalui Ollama atau LM Studio; gunakan model awan apabila anda perlu mensintesis merentas beberapa halaman."
+        }
+      ],
+      "tutorial": {
+        "title": "Cara pembacaan halaman berfungsi",
+        "href": "/docs/faq/",
+        "body": "Mod Tanya, pepohon kebolehcapaian dan konteks halaman, dijelaskan."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "Automasi pelayar sumber terbuka",
+      "title": "Automasi pelayar sumber terbuka yang benar-benar boleh anda baca",
+      "metaTitle": "Automasi Pelayar Sumber Terbuka untuk Chrome & Firefox | WebBrain",
+      "metaDescription": "WebBrain ialah automasi pelayar sumber terbuka GPL-3.0: ejen AI penuh di dalam sambungan pelayar — perancang, alat, pengawal dan UI — boleh diaudit hujung ke hujung dan boleh dijalankan pada model tempatan. Tiada ladang headless, tiada kotak hitam.",
+      "lede": "Kebanyakan “automasi pelayar AI” ialah perkhidmatan awan tertutup yang memacu pelayar headless yang anda tidak pernah lihat. WebBrain membalikkan hal itu: seluruh ejen — perancang, alat, pengawal, antaramuka — dihantar sebagai satu sambungan GPL-3.0 yang berjalan dalam pelayar anda. Baca kodnya, arahkan ke model tempatan, dan tiada apa meninggalkan mesin anda melainkan anda benarkan.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "Tonton WebBrain membuka satu pull request pada fork WebBrain."
+      },
+      "steps": [
+        {
+          "title": "Baca keseluruhannya",
+          "body": "Satu repo, GPL-3.0-or-later: gelung ejen, setiap alat, sistem pengawal dan UI. Tiada misteri di pelayan — [dokumen seni bina](/docs/settings/) membimbingnya hujung ke hujung."
+        },
+        {
+          "title": "Jalankan ikut cara anda",
+          "body": "Pasang dari Chrome Web Store atau muatkan unpacked daripada sumber. Gunakan mana-mana model: OpenAI, Claude, OpenRouter, atau sepenuhnya tempatan melalui Ollama, LM Studio atau llama.cpp."
+        },
+        {
+          "title": "Audit setiap tindakan",
+          "body": "Setiap larian meninggalkan jejak: setiap prompt, panggilan alat dan pembacaan halaman, kelihatan dalam pelayar dan boleh dieksport. Buat fork, tompok, hos sendiri modelnya — ia milik anda."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Pelayar anda, bukan ladang headless",
+          "body": "Ia mengautomasi Chrome, Edge atau Firefox sebenar yang sudah anda guna — termasuk log masuk, kuki dan sambungan anda."
+        },
+        {
+          "title": "Semuanya boleh diperiksa",
+          "body": "Prompt, skema alat dan pengawal berada dalam sumber yang jelas. Semakan keselamatan dan soalan pematuhan mendapat jawapan sebenar."
+        },
+        {
+          "title": "Pilihan utama-tempatan",
+          "body": "Jalankan model pada perkakasan anda sendiri dan kekalkan kandungan halaman pada mesin. Sebab fork yang biasa, dan disokong secara upstream."
+        },
+        {
+          "title": "Dibina untuk diperluas",
+          "body": "Menambah alat ialah latihan yang terdokumentasi dan boleh diuji — satu skema, satu pengendali, satu rentetan lokal."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Pasukan sensitif pematuhan",
+          "body": "Automasi web di mana data tidak perlu meninggalkan rangkaian anda."
+        },
+        {
+          "title": "Pembercik dan pembuat fork",
+          "body": "Jenama semula, tukar model, keluarkan binaan tersuai — GPL, tiada kebenaran diperlukan."
+        },
+        {
+          "title": "Belajar cara ejen berfungsi",
+          "body": "Pelaksanaan rujukan ejen pelayar yang paling jelas dan boleh dibaca yang ada."
+        },
+        {
+          "title": "Stack dihos sendiri",
+          "body": "Gandingkan dengan llama.cpp atau Ollama pada GPU anda sendiri untuk stack automasi yang sepenuhnya tempatan."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Benarkah WebBrain sumber terbuka?",
+          "a": "Benar — GPL-3.0-or-later, dibangunkan secara terbuka di [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain). Kod yang sama dihantar ke Chrome Web Store."
+        },
+        {
+          "q": "Bolehkah saya menjalankannya tanpa sebarang API awan?",
+          "a": "Boleh. Ollama, LM Studio, llama.cpp dan malah model WebGPU dalam pelayar semuanya warganegara kelas pertama."
+        },
+        {
+          "q": "Apa bezanya dengan Playwright atau Selenium?",
+          "a": "Itu pustaka kod yang anda skrip dan selenggara. WebBrain ialah ejen yang anda arahkan — dan ia berjalan di dalam pelayar sebenar anda, dengan sesi anda."
+        },
+        {
+          "q": "Bolehkah saya menyumbang?",
+          "a": "Repo menerima pull request, dan dokumen komuniti menyenaraikan tempat biasa untuk berhubung. Penambahan alat dan penyetempatan paling dialu-alukan."
+        },
+        {
+          "q": "Adakah sumber terbuka bermakna tiada sokongan?",
+          "a": "Sambungan ini percuma dan disokong komuniti; penulis yang sama menjalankan WebBrain Cloud dan aplikasi Desktop, yang membiayai pembangunan."
+        }
+      ],
+      "tutorial": {
+        "title": "Kenapa WebBrain berlesen GPL",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "Keputusan pelesenan dalam istilah mudah — dan maksudnya untuk fork dan sumbangan."
+      }
+    },
+    {
+      "slug": "video-downloader",
+      "relatedGroup": "browser-tools",
+      "intent": "Pemuat turun video",
+      "title": "Simpan video awam sebagai MP4",
+      "metaTitle": "Pemuat Turun Video untuk Chrome, Edge dan Firefox | WebBrain",
+      "metaDescription": "Muat turun video daripada hantaran awam yang disokong sebagai satu MP4 dengan audio. Ketahui cara menggunakan integrasi FreeSkillz.xyz dalam WebBrain dan apa yang dikongsikannya.",
+      "lede": "Buka satu hantaran awam dan minta WebBrain **memuat turun video ini**. Pada laman yang disokong, anda akan mendapat satu MP4 dengan gambar dan suara bersama.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Contoh video matahari terbenam yang disimpan sebagai london-sunset.mp4 dalam Muat Turun."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Buka hantarannya",
+          "body": "Buka hantaran atau video individu itu dalam tab sendiri. Pilih video yang anda miliki atau yang anda ada kebenaran untuk memuat turunnya."
+        },
+        {
+          "title": "Minta WebBrain menyimpannya",
+          "body": "Dalam panel sisi, pilih **Bertindak** dan taip “Muat turun video ini.” Benarkan muat turun apabila diminta."
+        },
+        {
+          "title": "Cari fail MP4 itu",
+          "body": "Setelah FreeSkillz.xyz selesai menyediakan fail, buka senarai Muat Turun pelayar anda untuk memutarkannya atau mencarinya pada cakera."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Laman mana yang berfungsi?",
+          "a": "WebBrain boleh mencuba hantaran video awam pada laman termasuk Instagram, TikTok, Reddit, X dan Bluesky. Ketersediaan bergantung pada hantaran individu dan format yang disediakan oleh laman itu."
+        },
+        {
+          "q": "Bolehkah saya memuat turun video privasi jika saya sudah log masuk?",
+          "a": "Tidak. Perkhidmatan muat turun hanya boleh mengakses pautan awam. Ia tidak boleh menggunakan sesi log masuk anda atau memuat turun strim terlindung."
+        },
+        {
+          "q": "Apa yang diterima oleh FreeSkillz.xyz?",
+          "a": "WebBrain menghantar URL video dan pilihan muat turun kepada FreeSkillz.xyz, perkhidmatan yang kami jalankan. Ia tidak menghantar kuki pelayar atau butiran log masuk anda. Selepas menyimpan fail, WebBrain meminta perkhidmatan itu memadam kerja sementara. [Baca polisi privasi](/privacy)."
+        },
+        {
+          "q": "Kenapa alat muat turun tiada?",
+          "a": "Semak bahawa FreeSkillz.xyz dihidupkan di bawah Tetapan → Skills dan bahawa anda menggunakan mod Bertindak. Alat muat turun tidak tersedia dengan pembekal tier Compact."
+        }
+      ]
+    },
+    {
+      "slug": "full-page-screenshot",
+      "relatedGroup": "browser-tools",
+      "intent": "Tangkapan skrin penuh halaman",
+      "title": "Tangkap keseluruhan halaman dalam satu PNG",
+      "metaTitle": "Sambungan Tangkapan Skrin Penuh Halaman untuk Chrome | WebBrain",
+      "metaDescription": "Simpan keseluruhan halaman web sebagai satu PNG, termasuk kandungan di bawah lipatan dan panel tatal yang disokong. Pratonton tangkapan skrin sebelum anda menyimpan atau berkongsinya.",
+      "lede": "Simpan keseluruhan artikel, resit atau sembang dalam satu imej. WebBrain menatal halaman untuk anda, termasuk panel yang menatal sendiri dan disokong.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Ilustrasi artikel panjang yang ditangkap daripada tajuk hingga perenggan terakhir dalam satu PNG."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Muatkan halamannya",
+          "body": "Buka halaman dan kembangkan mana-mana bahagian yang anda mahu simpan. Tunggu sehingga imej dan kandungan lain dimuatkan."
+        },
+        {
+          "title": "Tangkap sepanjang halaman",
+          "body": "Taip `/screenshot --full-page` dalam WebBrain. Biarkan tab tidak bergerak semasa WebBrain menatal dan memulihkan kedudukan anda."
+        },
+        {
+          "title": "Semak pratontonnya",
+          "body": "Pilih **Simpan sebagai…** untuk menyimpan PNG itu. Jika anda menghantar mesej dengan imej dilampirkan, periksa dahulu butiran privasi di dalamnya."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bagaimana saya menangkap apa yang pada skrin sahaja?",
+          "a": "Guna /screenshot sahaja untuk menangkap bahagian tab yang kelihatan. Guna /screenshot --full-page untuk kandungan yang memanjang di bawah tetingkap."
+        },
+        {
+          "q": "Apa yang berlaku pada halaman yang sangat panjang?",
+          "a": "WebBrain mungkin mengecilkan imej yang sangat tinggi agar muat dalam satu PNG. Halaman yang terus memuatkan kandungan baharu boleh mencapai had tangkapan. Perhatikan amaran dan periksa bahagian bawah pratonton."
+        },
+        {
+          "q": "Bolehkah saya menggunakannya pada Firefox?",
+          "a": "Boleh. Untuk tangkapan penuh halaman, pasang companion tempatan dan hidupkan automasi dipercayai Firefox di bawah [Tetapan → Bridge](/docs/settings/#bridge). Tangkapan skrin kawasan kelihatan berfungsi tanpa companion."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Perakam skrin Chrome",
+      "title": "Rakam satu tab, satu tetingkap atau keseluruhan skrin anda",
+      "metaTitle": "Perakam Skrin untuk Chrome dengan Audio | WebBrain",
+      "metaDescription": "Rakam tab, tetingkap atau skrin Chrome anda kepada fail WebM dengan WebBrain. Ketahui cara menangkap audio, menghentikan rakaman dan meminta transkrip pilihan.",
+      "lede": "Tunjukkan kepada rakan sepasukan cara menghasilkan semula ralat atau bimbing mereka melalui ciri baharu. Mulakan dalam Chrome dan simpan rakaman sebagai fail WebM.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Contoh rakaman tab Chrome sedang berjalan dengan pemasa dan bentuk gelombang audio."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Pilih apa untuk dikongsi",
+          "body": "Taip `/record` dalam WebBrain untuk merakam tab Chrome semasa. Guna `/record --full-screen` untuk memilih tetingkap atau keseluruhan skrin."
+        },
+        {
+          "title": "Semak audio anda",
+          "body": "Audio tab dan input mikrofon bergantung pada sumber dan kebenaran anda. Buat klip ujian pendek terlebih dahulu. Dapatkan kebenaran daripada sesiapa yang anda rancang untuk rakam."
+        },
+        {
+          "title": "Henti dan simpan",
+          "body": "Klik **Henti** atau tekan Escape dua kali. Tunggu sehingga fail WebM muncul dalam senarai Muat Turun Chrome."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bolehkah saya merakam satu tab tanpa menunjukkan tab lain?",
+          "a": "Boleh. Mulakan dengan /record dalam tab yang anda mahu tunjukkan. Guna tangkapan tetingkap atau skrin hanya apabila anda perlu menunjukkan lebih daripada satu tab."
+        },
+        {
+          "q": "Berapa lama saya boleh merakam?",
+          "a": "Rakaman berhenti secara automatik selepas dua jam. Semak bahawa anda mempunyai ruang kosong yang cukup untuk video sebelum memulakan sesi panjang."
+        },
+        {
+          "q": "Bolehkah saya mendapat transkrip?",
+          "a": "Mulakan dengan /record --transcribe. Selepas anda berhenti, WebBrain menghantar audio kepada pembekal transkripsi yang anda konfigurasikan dan menyimpan transkrip sebagai fail teks. Ini memerlukan pembekal serasi."
+        },
+        {
+          "q": "Adakah rakaman berfungsi dalam Firefox?",
+          "a": "Perakaman skrin ketika ini hanya tersedia dalam Chrome. Untuk imej statik, anda boleh [mengambil tangkapan skrin](/full-page-screenshot/) dalam Firefox."
+        }
+      ],
+      "closing": {
+        "title": "Buat rakaman pertama anda dalam Chrome",
+        "body": "Pasang WebBrain, buka tab yang anda mahu kongsi dan taip `/record` dalam panel sisi."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "Pengisi borang AI",
+      "title": "Isi borang dengan butiran tersimpan anda",
+      "metaTitle": "Pengisi Borang AI untuk Chrome — Percuma & Sumber Terbuka | WebBrain",
+      "metaDescription": "Gunakan WebBrain untuk mengisi medan borang daripada prompt atau profil tersimpan pilihan dalam Chrome, Edge dan Firefox. Ketahui cara menyemak jawapan dan mengurus data anda.",
+      "lede": "Berikan WebBrain butiran untuk satu borang, atau simpan jawapan yang anda guna setiap minggu. Minta ia mengisi medan-medan itu dan biarkan borang terbuka untuk semakan.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Contoh borang pendaftaran yang diisi dengan butiran kontak fiksyen, siap untuk disemak."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Pilih butiran anda",
+          "body": "Taip jawapan terus dalam permintaan anda, atau buka **Tetapan → Memori → Auto-isi profil**. Simpan profil ringkas dan hidupkannya jika anda mahu menggunakannya semula."
+        },
+        {
+          "title": "Minta ia mengisi borang",
+          "body": "Buka borang itu, pilih **Bertindak** dan cuba “Isi borang ini dengan profil tersimpan saya. Biarkan kosong apa sahaja yang anda tidak pasti. Tanya sebelum menghantar.”"
+        },
+        {
+          "title": "Semak setiap jawapan",
+          "body": "Periksa medan, dropdown dan kotak semak. Betulkan sebarang kesilapan dan baca terma sebelum anda menghantar."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Perlukah saya profil tersimpan?",
+          "a": "Tidak. Auto-isi profil dimatikan secara lalai. Anda boleh menyertakan jawapan sekali guna terus dalam permintaan anda."
+        },
+        {
+          "q": "Siapa yang boleh melihat maklumat tersimpan saya?",
+          "a": "WebBrain menyimpan teks profil tanpa penyulitan dalam pelayar anda. Semasa dihidupkan, profil disertakan dalam permintaan biasa kepada pembekal model terpilih anda, walaupun ketika anda tidak mengisi borang. Jauhkan kata laluan dan rahsia lain daripadanya."
+        },
+        {
+          "q": "Bagaimana saya mematikan auto-isi profil?",
+          "a": "Guna /profile untuk togolnya, atau buka [Tetapan → Memori](/docs/settings/#memory). Mematikkannya mengekalkan teks tersimpan anda. Pilih Kosongkan untuk membuangnya."
+        },
+        {
+          "q": "Bolehkah WebBrain mengisi borang di sebalik log masuk?",
+          "a": "Boleh, jika anda sudah log masuk dan WebBrain boleh mengakses halaman itu. Sesetengah medan tersuai atau langkah pengesahan mungkin memerlukan bantuan anda."
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "Sambungan pengikisan web AI",
+      "title": "Sambungan pengikisan web AI yang membaca halaman, bukan hanya HTML",
+      "metaTitle": "Sambungan Pengikisan Web AI untuk Chrome — Tiada Pemilih | WebBrain",
+      "metaDescription": "WebBrain ialah sambungan pengikisan web AI untuk Chrome: namakan medan dalam bahasa mudah dan ia mengeluarkan jadual, senarai dan data produk daripada mana-mana halaman. Ia membaca pepohon kebolehcapaian, mengendalikan SPA dan penomboran, serta mengeksport baris bersih. Tiada pemilih untuk diselenggara.",
+      "lede": "Scraper berasaskan pemilih rosak pada minggu laman reka bentuk semula, dan SPA menyembunyikan data di sebalik JavaScript yang scraper anda tidak pernah lihat. WebBrain mengikis seperti cara manusia membaca: ia melihat apa yang halaman sebenarnya paparkan — termasuk shadow DOM dan kandungan dinamik — mengeluarkan medan yang anda namakan, dan mengembalikan baris yang bersih.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "Ekstrak hanya persembahan jazz daripada program festival contoh, dengan venue dan masa dalam format CSV."
+      },
+      "steps": [
+        {
+          "title": "Buka halamannya",
+          "body": "Mana-mana halaman yang anda sudah boleh lihat — termasuk papan pemuka log masuk. Tiada projek scraper untuk dikonfigurasi."
+        },
+        {
+          "title": "Namakan apa yang anda mahu",
+          "body": "“Setiap buku dengan tajuk, harga dan penilaiannya.” WebBrain menemui struktur berulang itu sendiri dan membaca setiap baris."
+        },
+        {
+          "title": "Bawa pergi datanya",
+          "body": "Salin keputusan, eksportnya, atau simpan larian sebagai aliran kerja yang anda main semula pada mana-mana halaman serupa."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tiada pemilih CSS",
+          "body": "Tiada apa untuk diselenggara apabila markup berubah — ejen membaca semula halaman seperti manusia setiap kali."
+        },
+        {
+          "title": "Melihat halaman dinamik",
+          "body": "Kandungan dijana JavaScript, tatal tanpa had dan penomboran hanyalah sebahagian daripada halaman yang dibacanya."
+        },
+        {
+          "title": "Output berstruktur",
+          "body": "Minta baris dan dapatkan baris: medan konsisten yang boleh anda tampal ke hamparan atau urai secara hilir."
+        },
+        {
+          "title": "Pengikisan merentas tab",
+          "body": "Kumpul daripada beberapa tab terbuka dan gabungkan — bandingkan harga merentas kedai dalam satu larian."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Pemantauan harga dan stok",
+          "body": "Main semula pengekstrakan tersimpan setiap minggu dan bezakan hasilnya."
+        },
+        {
+          "title": "Senarai lead daripada direktori",
+          "body": "Keluarkan nama, pautan dan butiran daripada halaman senarai yang tidak pernah mendedahkan API."
+        },
+        {
+          "title": "Jadual penyelidikan",
+          "body": "Tukarkan statistik artikel, jadual dan thread komen kepada data bersih."
+        },
+        {
+          "title": "Pengarkiban peribadi",
+          "body": "Ambil bahagian halaman yang layak disimpan, tanpa kit alat sambungan scraper."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Apa bezanya ini dengan Web Scraper atau ParseHub?",
+          "a": "Itu memerlukan anda membina projek berasaskan pemilih dan menyelenggaranya. WebBrain mengambil satu ayat dalam bahasa mudah dan membaca semula halaman dengan segar setiap larian."
+        },
+        {
+          "q": "Bolehkah ia mengikis laman yang memerlukan log masuk?",
+          "a": "Boleh — ia berjalan dalam pelayar sebenar anda, jadi halaman teresmi, papan pemuka dan kandungan berbayar berfungsi dengan sesi sedia ada anda."
+        },
+        {
+          "q": "Adakah ia mengendalikan tatal tanpa had dan penomboran?",
+          "a": "Ia menatal dan menombori seperti yang manusia lakukan, sehingga set yang anda minta lengkap."
+        },
+        {
+          "q": "Bolehkah saya mengeksport ke CSV atau JSON?",
+          "a": "Keputusan ialah baris berstruktur yang boleh anda salin atau eksport, dan larian tersimpan dimainkan semula sebagai aliran kerja — lihat [format eksport dan aliran kerja](/docs/formats/)."
+        },
+        {
+          "q": "Adakah ia percuma?",
+          "a": "Sambungannya percuma dan sumber terbuka (GPL-3.0). Anda hanya bayar untuk model yang anda gunakan — atau langsung tiada, dengan model tempatan."
+        }
+      ],
+      "tutorial": {
+        "title": "Format eksport & aliran kerja",
+        "href": "/docs/formats/",
+        "body": "Apa yang WebBrain kembalikan — dan cara main semula pengekstrakan sebagai aliran kerja tersimpan."
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Ejen pelayar untuk tab sedia ada anda",
+      "title": "Ejen pelayar yang berfungsi dengan tab yang sudah anda buka",
+      "metaTitle": "Ejen AI untuk Tab Pelayar Sedia Ada Anda | WebBrain",
+      "metaDescription": "WebBrain bertindak dalam pelayar sebenar anda — tab yang sudah anda buka, log masuk, kuki dan tanda buku anda. Tanya tentang halaman semasa, bandingkan merentas tab, atau pindahkan data antaranya. Chrome, Edge, Firefox. Percuma, sumber terbuka.",
+      "lede": "Kebanyakan pelayar AI mahu anda berpindah ke pelayar mereka. WebBrain berpindah ke milik anda: ia membaca tab yang sedang anda lihat, bekerja merentas tab yang sudah anda buka, dan menggunakan sesi yang sudah anda log masuk — Gmail, LinkedIn, papan pemuka dalaman itu.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "Padankan bayaran separa kepada invois dalam papan pemuka contoh yang terbuka. Cari klien mana yang masih berutang dan berapa yang telah lewat."
+      },
+      "steps": [
+        {
+          "title": "Terus melayari seperti biasa",
+          "body": "Tab anda, tanda buku anda, log masuk anda. WebBrain duduk dalam panel sisi pelayar yang sudah anda jalankan."
+        },
+        {
+          "title": "Tanya tentang halaman ini",
+          "body": "Mod Tanya membaca tab semasa dan menjawab — tiada navigasi, tiada perubahan, tiada risiko."
+        },
+        {
+          "title": "Bekerja merentas tab",
+          "body": "Bandingkan tab-tab terbuka, salin sesuatu dari satu tab ke borang di tab lain, atau kumpul daripada beberapa sumber dalam satu larian."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Kesedaran halaman semasa",
+          "body": "Panel tahu apa yang sedang anda lihat — artikel, papan pemuka, PDF, hamparan dalam pelayar."
+        },
+        {
+          "title": "Sesi anda, bukan sesi baharu",
+          "body": "Laman yang sudah log masuk hanya berfungsi. Tiada pengesahan semula, tiada tarian 2FA untuk ejen."
+        },
+        {
+          "title": "Perbualan skop tab",
+          "body": "Setiap tab mengekalkan konteks sembangnya sendiri, jadi soalan tentang bank anda tidak bercampur dengan soalan tentang berita."
+        },
+        {
+          "title": "Pindahkan data antara tab",
+          "body": "Baca dari satu tab, tulis ke tab lain — kerja gam yang setiap pengguna pelayar manual kenali."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Membeli-belah dengan perbandingan",
+          "body": "Lima tab produk terbuka, satu soalan: yang mana sebenarnya paling murah dengan penghantaran?"
+        },
+        {
+          "title": "Penyelidikan merentas sumber",
+          "body": "Kekalkan sumber-sumber terbuka dan biarkan ejen memetik merentasnya."
+        },
+        {
+          "title": "Automasi salin-tampal",
+          "body": "Daripada tab invois ke tab perakaunan, berulang kali."
+        },
+        {
+          "title": "Papan pemuka anda sendiri",
+          "body": "Tanya tab analitik apa yang berubah minggu ini."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Perlukah saya bertukar ke pelayar baharu?",
+          "a": "Tidak. WebBrain ialah sambungan untuk Chrome, Edge dan Firefox — ia berfungsi dalam pelayar yang sudah anda guna, pada tab yang sudah anda buka."
+        },
+        {
+          "q": "Bolehkah ia membaca halaman log masuk?",
+          "a": "Boleh — ia menggunakan sesi pelayar sebenar anda, jadi Gmail, LinkedIn dan alat dalaman boleh dibaca tanpa log masuk tambahan."
+        },
+        {
+          "q": "Adakah ia akan menutup atau mengganggu tab saya?",
+          "a": "Ia bertindak ke tempat anda tunjuk. Larian kelihatan dan boleh dihentikan, dan tindakan berkesan menunggu kelulusan anda — lihat [model keselamatan](/docs/safety/)."
+        },
+        {
+          "q": "Bagaimana ia memilih tab yang betul?",
+          "a": "Tab semasa secara lalai; anda juga boleh menamakan atau menunjuknya ke tab terbuka lain dalam permintaan anda."
+        },
+        {
+          "q": "Adakah ia berfungsi dalam tetingkap privasi/incognito?",
+          "a": "Boleh, selepas anda membenarkan sambungan ini dalam mod incognito — seperti mana-mana sambungan pelayar."
+        }
+      ],
+      "tutorial": {
+        "title": "Model keselamatan",
+        "href": "/docs/safety/",
+        "body": "Bagaimana kandungan halaman dilayan sebagai input tidak dipercayai, dan apa sebenarnya dicakup oleh kelulusan anda."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "Automasi pelayar tanpa pengkodan",
+      "title": "Automasi pelayar tanpa menulis sebaris kod",
+      "metaTitle": "Automasi Pelayar Tanpa Pengkodan — Huraikannya, Selesai | WebBrain",
+      "metaDescription": "Automasi pelayar anda dengan menghuraikan tugas dalam bahasa mudah. WebBrain mengklik, menaip, menavigasi dan mengekstrak untuk anda — tiada skrip, tiada pemilih, tiada persediaan. Sambungan Chrome percuma, sumber terbuka, menggunakan log masuk sedia ada anda.",
+      "lede": "Playwright dan Selenium berkuasa — dan memerlukan pembangun, pelari dan penyelenggaraan berterusan. WebBrain ialah pilihan lain: huraikan kerja dalam satu ayat, lihat ia berlaku, luluskan bahagian yang berisiko. Kerja yang layak diulang menjadi aliran kerja tersimpan yang anda main semula dengan satu klik.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "Isi borang bengkel dengan butiran contoh dan tinggalkan tempahan itu untuk semakan anda."
+      },
+      "steps": [
+        {
+          "title": "Huraikan tugasnya",
+          "body": "“Isi borang ini dengan data ujian rawak dan hantarkannya.” “Semak papan pemuka ini setiap Isnin dan beritahu saya apa yang berubah.” Tiada sintaks."
+        },
+        {
+          "title": "Perhatikan dan kendalikan",
+          "body": "Setiap langkah kelihatan semasa ia berlaku. Betulkan di tengah larian dalam bahasa mudah — ia mengambil pembetulan anda."
+        },
+        {
+          "title": "Jadikannya boleh diulang",
+          "body": "Larian yang baik disimpan sebagai aliran kerja: main semula, parameterkan atau jadualkan — masih sifar kod."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Larian dalam bahasa mudah",
+          "body": "Arahan itu ialah skripnya. Halaman berubah; ayat anda tidak perlu diselenggara."
+        },
+        {
+          "title": "Aliran kerja tersimpan",
+          "body": "Rakam sekali, main semula selamanya — persamaan tanpa kod bagi skrip ujian, tanpa skrip."
+        },
+        {
+          "title": "Jawapan berstruktur",
+          "body": "Minta data dalam bentuk tetap dan dapatkan baris bersih, tanpa menulis parser."
+        },
+        {
+          "title": "Berpengawal secara lalai",
+          "body": "Baca-sahaja melainkan anda minta ia bertindak; penghantaran, pembayaran dan pemadaman menunggu kelulusan anda."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Laporan mingguan",
+          "body": "Tarik angka daripada papan pemuka ke satu ringkasan, mengikut jadual."
+        },
+        {
+          "title": "Entri berulang",
+          "body": "Borang yang anda isi lima belas kali seminggu, diisi dengan satu ayat."
+        },
+        {
+          "title": "Pemantauan perubahan",
+          "body": "Awasi halaman untuk perubahan harga, stok atau pengumuman."
+        },
+        {
+          "title": "Kerja peribadi",
+          "body": "Isih, berhenti melanggan, arkib — penyelenggaraan inbox dan akaun dalam kata-kata mudah."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Benarkah ia tanpa kod?",
+          "a": "Benar — tugas ialah satu ayat, dan kerja berulang ialah aliran kerja tersimpan yang anda main semula daripada panel. Tiada pemilih, tiada penyunting skrip."
+        },
+        {
+          "q": "Bolehkah saya mempercayainya pada akaun sebenar saya?",
+          "a": "Ia bermula dalam Mod Tanya baca-sahaja secara lalai; larian bertindak kelihatan, boleh dihentikan dan berpintu pada langkah berkesan — [model keselamatan](/docs/safety/) menyenaraikan setiap pemeriksaan."
+        },
+        {
+          "q": "Apa yang tidak boleh diautomasinya?",
+          "a": "Hanya web. Aplikasi desktop asli di luar skop; apa sahaja dalam Chrome, Edge atau Firefox boleh dilakukan."
+        },
+        {
+          "q": "Berapa kosnya?",
+          "a": "Sambungannya percuma dan sumber terbuka (GPL-3.0). Anda hanya bayar untuk penggunaan model — langsung tiada jika anda menjalankan model tempatan."
+        },
+        {
+          "q": "Apa bezanya ini dengan Zapier?",
+          "a": "Zapier mengautomasi antara API aplikasi. WebBrain mengautomasi di dalam pelayar anda — termasuk laman dan alat dalaman yang tiada API."
+        }
+      ],
+      "tutorial": {
+        "title": "Format eksport & aliran kerja",
+        "href": "/docs/formats/",
+        "body": "Bagaimana aliran kerja tersimpan disimpan dan dimainkan semula — butang ulang tanpa kod."
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "AI untuk pembangun",
+      "title": "Ejen pelayar AI untuk pembangun, dokumentasi dan dependensi",
+      "metaTitle": "AI untuk Pembangun — Baca Dokumentasi, Pakej & Ralat dalam Pelayar | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk pembangun. Ringkaskan pakej npm/PyPI/crates.io, semak versi dan makluman keselamatan, terangkan jawapan Stack Overflow, isu GitHub dan kegagalan CI, dan nyahkod stack trace — baca-sahaja, dengan model tempatan.",
+      "lede": "WebBrain membaca web pembangun untuk anda: registri pakej, laman dokumentasi, Stack Overflow, isu GitHub dan larian Actions, serta stack trace mentah. Ia meringkas, menyemak versi dan makluman, dan menerangkan ralat daripada halaman yang sudah anda buka — baca-sahaja, jadi ia tidak pernah memasang atau menolak.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "Buka halaman yang anda ada",
+          "body": "Satu pakej, satu halaman dokumentasi, satu thread Stack Overflow, satu larian CI yang gagal atau satu ralat konsol — WebBrain membaca halaman sebenar, bukan hanya HTML."
+        },
+        {
+          "title": "Pilih tindakan yang dicadangkan",
+          "body": "Satu klik meringkas pustaka, menyemak versi dan makluman, menerangkan Q&A atau binaan, atau menyahkod stack trace."
+        },
+        {
+          "title": "Kekal baca-sahaja",
+          "body": "Mod Tanya tidak pernah memasang, menjalankan, mengomen atau menolak. Ia menamakan API JSON percuma yang digunakannya supaya malah model tempatan kecil boleh menjalankannya."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Maklumat pakej",
+          "body": "Ringkaskan pakej npm, PyPI, crates.io, Go, RubyGems dan Packagist — tujuan, lesen, populariti, dependensi dan penyelenggaraan."
+        },
+        {
+          "title": "Versi & makluman",
+          "body": "Bandingkan versi terbaharu dan tarik makluman keselamatan yang diketahui daripada GitHub Advisory Database."
+        },
+        {
+          "title": "Terangkan ralat & thread",
+          "body": "Nyahkod stack trace, ringkaskan jawapan Stack Overflow, isu GitHub atau larian Actions yang gagal."
+        },
+        {
+          "title": "Gunakan mana-mana model",
+          "body": "Berfungsi dengan Ollama, LM Studio, llama.cpp atau mana-mana titik akhir serasi OpenAI, dan dengan model awan."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Nilai satu dependensi",
+          "body": "Tentukan sama ada pustaka diselenggara, dilesenkan dan selamat sebelum anda menambahnya."
+        },
+        {
+          "title": "Nyahpepijat lebih laju",
+          "body": "Tukarkan tembok teks stack trace merah kepada punca dan langkah pembetulan."
+        },
+        {
+          "title": "Triaj isu & CI",
+          "body": "Baca satu laporan pepijat atau binaan gagal dan dapatkan tindakan seterusnya."
+        },
+        {
+          "title": "Belajar API baharu",
+          "body": "Tarik contoh penggunaan sebenar dan dokumentasi tanpa meninggalkan tab."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ia memasang atau menjalankan apa-apa?",
+          "a": "Tidak. Tindakan pembangun ialah larian Mod Tanya baca-sahaja — ia meringkas dan menerangkan, tidak pernah memasang, menjalankan atau menolak."
+        },
+        {
+          "q": "Dari mana pemeriksaan kerentanan datang?",
+          "a": "GitHub Advisory Database yang percuma, melalui permintaan GET yang berfungsi dalam mod baca-sahaja."
+        },
+        {
+          "q": "Adakah ia berfungsi dengan model tempatan?",
+          "a": "Boleh. Prompt menamakan titik akhir yang tepat, jadi model tempatan kecil boleh menjalankan keseluruhan aliran."
+        }
+      ],
+      "tutorial": {
+        "title": "Jejaki keluaran PyPI ke GitHub",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "Ikuti panduan 30 saat dan bandingkan hash commit untuk Requests dengan fail keluarannya."
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "AI untuk peguam",
+      "title": "Ejen pelayar AI untuk kes mahkamah, docket, statut dan rang undang-undang",
+      "metaTitle": "AI untuk Peguam — Baca Pendapat Mahkamah, Statut & Rang Undang-undang dalam Pelayar | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk kerja undang-undang. Ringkaskan pendapat mahkamah di CourtListener, Google Scholar Case Law dan Cornell LII, cari preseden dan kes serupa, ekstrak sitasi, dan ringkaskan docket, statut serta rang undang-undang — baca-sahaja, bukan nasihat undang-undang.",
+      "lede": "WebBrain membaca undang-undang bersama anda: pendapat mahkamah, docket, statut dan peraturan, serta rang undang-undang badan perundangan. Ia meringkas keputusan, mencari preseden, mengekstrak autoriti yang dijadikan sandaran dokumen, dan melaporkan tarikh akhir — baca-sahaja, dan setiap ringkasan menyatakan dengan jelas bahawa ia bukan nasihat undang-undang.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "Buka dokumennya",
+          "body": "Pendapat di CourtListener atau Google Scholar, statut di eCFR atau Cornell LII, atau rang undang-undang di congress.gov — WebBrain membaca halaman (pendapat dalam PDF melalui read_pdf)."
+        },
+        {
+          "title": "Pilih satu tindakan",
+          "body": "Ringkaskan kes, cari preseden, ekstrak sitasi utama, ringkaskan tarikh akhir docket, atau semak teks semasa sesuatu statut."
+        },
+        {
+          "title": "Tiada citator palsu",
+          "body": "Ia menggunakan carian kes mahkamah ter-render dan mengatakan apabila layanan kemudiannya tidak disahkan — ia tidak berpura-pura menjadi KeyCite atau Shepard's."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Ringkasan kes",
+          "body": "Pihak dan kedudukan kes, soalan undang-undang, keputusan dan asasnya, pendapat pembangkang, dan pesanan mahkamah dengan rujukan halaman."
+        },
+        {
+          "title": "Preseden & sitasi",
+          "body": "Cari keputusan yang memetik dan yang serupa, dan senaraikan autoriti yang dijadikan sandaran dokumen."
+        },
+        {
+          "title": "Docket, statut & rang undang-undang",
+          "body": "Ringkasan docket mengikut kronologi dengan tarikh akhir, serta bacaan teks semasa dan status untuk statut dan rang undang-undang."
+        },
+        {
+          "title": "Baca-sahaja & privasi",
+          "body": "Ia tidak pernah memfailkan, menandatangani atau menyunting, dan berjalan pada model tempatan jika anda tidak mahu apa-apa meninggalkan mesin."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Bacaan peringkat awal",
+          "body": "Dapatkan gambaran pendapat yang panjang sebelum anda membaca teks penuhnya."
+        },
+        {
+          "title": "Triaj tarikh akhir",
+          "body": "Tarik tarikh akan datang daripada docket sekilas pandang."
+        },
+        {
+          "title": "Permulaan penyelidikan",
+          "body": "Munculkan autoriti berkaitan dan statut yang dipetik, lengkap dengan pautan."
+        },
+        {
+          "title": "Penjejakan perundangan",
+          "body": "Ringkaskan satu rang undang-undang dan kedudukannya sekarang."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ini nasihat undang-undang?",
+          "a": "Tidak. Setiap ringkasan dilabel bukan nasihat undang-undang, dan WebBrain tidak pernah memfailkan atau menandatangani apa-apa."
+        },
+        {
+          "q": "Adakah ia menyemak sama ada kes masih kuat sebagai undang-undang?",
+          "a": "Ia mencari keputusan yang memetik dan yang serupa, tetapi mengatakan apabila layanan kemudiannya tidak disahkan — citator masih memerlukan manusia."
+        },
+        {
+          "q": "Laman mana yang dibacanya?",
+          "a": "CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance dan congress.gov, antara lain."
+        }
+      ],
+      "tutorial": {
+        "title": "Sahkan petikan daripada pendapat mahkamah",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "Ikuti penaakulan dalam Brown v. Board of Education dan periksa perenggan pada halaman 495."
+      }
+    },
+    {
+      "slug": "ai-for-students",
+      "intent": "AI untuk pelajar",
+      "title": "Pembantu belajar AI percuma: penerangan, kad imbas dan kuiz kendiri",
+      "metaTitle": "Pembantu Belajar AI — Terangkan, Kad Imbas & Kuiz daripada Mana-mana Halaman | WebBrain",
+      "metaDescription": "WebBrain ialah pembantu belajar AI percuma dan sumber terbuka untuk Chrome dan Firefox. Terangkan pelajaran atau artikel Wikipedia dengan mudah, buat kad imbas, uji diri dengan kuiz, ringkaskan video kuliah, dan bina pelan belajar daripada tarikh akhir Canvas atau Google Classroom anda — baca-sahaja.",
+      "lede": "WebBrain menukar mana-mana pelajaran, artikel, video kuliah atau silibus menjadi bahan belajar: penerangan bahasa mudah, kad imbas, kuiz kendiri dan pelan belajar sedar tarikh akhir. Ia membaca dan melatih — ia tidak pernah menjawab kuiz untuk anda atau menghantar tugasan.",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "Buka apa yang anda belajar",
+          "body": "Pelajaran Khan Academy, artikel Wikipedia, halaman Coursera atau MIT OCW, bacaan PDF atau kuliah yang dirakam."
+        },
+        {
+          "title": "Pilih tindakan belajar",
+          "body": "Terangkan ini dengan mudah, buat kad imbas, kuiz saya, ringkaskan kuliah, atau bina pelan belajar daripada tarikh akhir LMS anda."
+        },
+        {
+          "title": "Anda yang belajar",
+          "body": "Ia menerangkan, melatih dan merancang — ia tidak pernah menaip jawapan anda atau menghantar tugasan."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Terangkan dengan mudah",
+          "body": "Bahasa mudah, analogi konkrit, terma prasyarat ditakrifkan dan intipati utama."
+        },
+        {
+          "title": "Kad imbas & kuiz",
+          "body": "Dedahkan satu jawapan pada satu masa. Tukar ke Jadual untuk menyemak semua soalan dan jawapan, kemudian kembali ke kad yang sama."
+        },
+        {
+          "title": "Ringkasan kuliah",
+          "body": "Ringkaskan kuliah yang dirakam atau tukar transkripnya kepada kad imbas."
+        },
+        {
+          "title": "Perancangan sedar tarikh akhir",
+          "body": "Baca Canvas, Google Classroom, Schoology atau D2L dan bina pelan hari demi hari."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Ulang kaji peperiksaan",
+          "body": "Tukar satu bab atau kuliah kepada kad dan kuiz latihan."
+        },
+        {
+          "title": "Fahami topik sukar",
+          "body": "Dapatkan penerangan bahasa mudah bersama prasyaratnya."
+        },
+        {
+          "title": "Kekal mengikuti tarikh akhir",
+          "body": "Lihat apa yang perlu dihantar dan apa yang berisiko merentas kelas anda."
+        },
+        {
+          "title": "Baca lebih laju",
+          "body": "Ringkaskan artikel dan PDF panjang sebelum memutuskan apa yang perlu dibaca teliti."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ia membuat kerja rumah saya?",
+          "a": "Ia menerangkan dan melatih, tetapi tidak menghantar atau menjawab untuk anda — pembelajarannya tetap milik anda."
+        },
+        {
+          "q": "Adakah ia berfungsi pada video kuliah?",
+          "a": "Boleh. Ia menggunakan transkrip untuk meringkas dan membuat kad imbas, dan memberitahu apabila tiada transkrip."
+        },
+        {
+          "q": "Adakah ia percuma dan privasi?",
+          "a": "Percuma dan sumber terbuka; dengan model tempatan, tiada apa meninggalkan mesin anda."
+        }
+      ],
+      "tutorial": {
+        "title": "Buat kad imbas daripada Wikipedia",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "Tukar artikel fotosintesis kepada kuiz pendek dan semak jawapan anda terhadap sumbernya."
+      }
+    },
+    {
+      "slug": "ai-research-assistant",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Pembantu penyelidikan AI",
+      "title": "Pembantu penyelidikan AI untuk kertas, pracetak dan PDF",
+      "metaTitle": "Pembantu Penyelidikan AI — Baca Kertas, Semak Penarikan & Cari Kerja Berkaitan | WebBrain",
+      "metaDescription": "WebBrain ialah pembantu penyelidikan AI percuma dan sumber terbuka. Ringkaskan kertas arXiv, PubMed dan penerbit (bahkan PDF terbuka), selidik pengarang dengan h-indeks dan LinkedIn, semak penarikan, dapatkan BibTeX, dan cari kerja berkaitan serta kod — baca-sahaja.",
+      "lede": "WebBrain membaca kertas saintifik bersama anda: ringkaskan kertas, selami h-indeks dan profil pengarang, semak penarikan, capai BibTeX, cari kerja berkaitan dan yang memetik, serta temui kod — dan ia terus berfungsi apabila kertas itu ialah PDF terbuka yang tiada halaman boleh dikikis.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Buka kertasnya",
+          "body": "Halaman arXiv, PubMed, bioRxiv, Semantic Scholar atau penerbit, atau kertas itu sebagai PDF kosong."
+        },
+        {
+          "title": "Pilih tindakan penyelidikan",
+          "body": "Ringkaskan, selidik pengarang, semak penarikan dan status, dapatkan sitasi & BibTeX, cari kerja berkaitan, atau temui kod dan data."
+        },
+        {
+          "title": "Dibina atas API percuma",
+          "body": "OpenAlex dahulu, Semantic Scholar sebagai sandaran, dengan penarikan melalui OpenAlex — ia memberitahu apabila sesuatu sumber tidak lengkap."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Ringkasan kertas",
+          "body": "Soalan, metodologi, hasil utama bersama angka, dan batasan yang dinyatakan — dengan sebarang penarikan didahulukan."
+        },
+        {
+          "title": "Penyelidikan pengarang",
+          "body": "h-indeks, sitasi, ORCID dan afiliasi, serta pautan Google Scholar, X dan LinkedIn."
+        },
+        {
+          "title": "Penarikan & status",
+          "body": "Dimodelkan pada Asta/Scite: menanda penarikan, koreksi dan pernyataan kebimbangan."
+        },
+        {
+          "title": "Sitasi, kerja berkaitan & kod",
+          "body": "BibTeX, kertas yang memetik dan dirujuk, serta pautan kod/set data."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Triaj literatur",
+          "body": "Tentukan kertas mana yang layak dibaca penuh."
+        },
+        {
+          "title": "Menapis sesuatu sumber",
+          "body": "Semak kedudukan pengarang dan sama ada kertas itu ditarik balik."
+        },
+        {
+          "title": "Sitasi dengan betul",
+          "body": "Capai entri BibTeX dan senarai rujukan."
+        },
+        {
+          "title": "Cari kodnya",
+          "body": "Temui repositori dan set data di sebalik sesuatu hasil."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ia berfungsi pada PDF?",
+          "a": "Boleh. Ia membaca PDF terbuka melalui pengekstraknya sendiri, walaupun fail itu tiada halaman boleh dikikis."
+        },
+        {
+          "q": "Kenapa OpenAlex dan bukan Semantic Scholar?",
+          "a": "Tingkat percuma Semantic Scholar sering dicatu kadar, jadi WebBrain menggunakan OpenAlex dahulu dan menyimpan Semantic Scholar sebagai sandaran."
+        },
+        {
+          "q": "Adakah ia pengurus sitasi?",
+          "a": "Ia menghasilkan sitasi dan BibTeX serta mencari kerja berkaitan; ia tidak menyimpan pustaka."
+        }
+      ],
+      "tutorial": {
+        "title": "Baca catatan ciri penyelidikan",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "Bagaimana tindakan kertas WebBrain mengesan sumber dan membaca PDF terbuka."
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "AI untuk pelabur",
+      "title": "Ejen pelayar AI untuk failan SEC dan halaman pasaran",
+      "metaTitle": "AI untuk Pelabur — Baca Failan 10-K & Kutipan Saham dalam Pelayar | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk pelabur. Ringkaskan failan SEC EDGAR, tarik angka kewangan utama dan faktor risiko, bandingkan dengan failan terdahulu melalui data.sec.gov, dan baca kewangan syarikat serta halaman kutipan — baca-sahaja, bukan nasihat pelaburan.",
+      "lede": "WebBrain membaca failan dan kutipan anda: ringkaskan 10-K atau 10-Q, tarik angka kewangan utama dan faktor risiko, bandingkan dengan tempoh sebelumnya melalui API data SEC yang percuma, dan baca kewangan syarikat serta apa yang menggerakkan sahamnya — baca-sahaja, dan tidak pernah membuat urus niaga.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "Buka dokumen atau kutipan itu",
+          "body": "10-K, 10-Q atau 8-K di SEC EDGAR, atau halaman kutipan di Yahoo Finance, Nasdaq dan banyak lagi."
+        },
+        {
+          "title": "Pilih satu tindakan",
+          "body": "Ringkaskan failan itu, ekstrak kewangan dan risiko, bandingkan dengan failan terdahulu, atau lihat apa yang menggerakkan saham."
+        },
+        {
+          "title": "Tidak pernah berurus niaga",
+          "body": "Tindakan Mod Tanya baca-sahaja; setiap angka dikaitkan dengan bahagiannya dan dilabel bukan nasihat pelaburan."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Ringkasan failan",
+          "body": "Pefail, bentuk dan tempoh, perkembangan material, angka utama, dan faktor risiko dengan rujukan bahagian."
+        },
+        {
+          "title": "Kewangan & risiko",
+          "body": "Hasil, pendapatan, tunai dan hutang, panduan, serta risiko utama dalam istilah mudah."
+        },
+        {
+          "title": "Perbandingan tempoh lalu",
+          "body": "Menemui failan sebanding melalui data.sec.gov dan melaporkan perubahan tahun ke tahun."
+        },
+        {
+          "title": "Konteks kutipan",
+          "body": "Asas syarikat serta failan dan berita terkini yang menjelaskan sesuatu pergerakan harga."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Imbas 10-K",
+          "body": "Dapatkan isi failan panjang sebelum membacanya sepenuhnya."
+        },
+        {
+          "title": "Jejaki perubahan risiko",
+          "body": "Lihat faktor risiko baharu atau yang digugurkan antara failan."
+        },
+        {
+          "title": "Fahami sesuatu pergerakan",
+          "body": "Munculkan failan dan berita di sebalik perubahan harga."
+        },
+        {
+          "title": "Bandingkan tempoh",
+          "body": "Sejajarkan tahun ini dengan tahun lalu pada metrik utama."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ini nasihat pelaburan?",
+          "a": "Tidak. Setiap bacaan dilabel bukan nasihat pelaburan, dan ia tidak pernah membuat urus niaga."
+        },
+        {
+          "q": "Dari mana datanya?",
+          "a": "API data SEC EDGAR yang percuma dan halaman terbuka yang anda ada dalam tab."
+        },
+        {
+          "q": "Adakah ia merangkumi failan bukan AS?",
+          "a": "Ia menumpu pada SEC EDGAR dan laman pasaran utama; failan lain dibaca sebagai dokumen biasa."
+        }
+      ],
+      "tutorial": {
+        "title": "Cari jualan bersih dalam 10-K",
+        "href": "/use-cases/read-sec-filings",
+        "body": "Ikuti angka itu kembali ke failan tahunan Apple dan semak tempoh pelaporan serta unitnya."
+      }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "AI untuk pengamal perubatan",
+      "title": "Ejen pelayar AI untuk label ubat, sebatian dan halaman kesihatan",
+      "metaTitle": "AI untuk Doktor — Baca Label Ubat, Sebatian & Garis Panduan dalam Pelayar | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk rujukan perubatan. Ringkaskan label ubat FDA di DailyMed, tarik kesan sampingan dan interaksi, ringkaskan sebatian PubChem, terangkan kondisi MedlinePlus, dan ringkaskan garis panduan CDC/WHO — baca-sahaja, bukan nasihat perubatan.",
+      "lede": "WebBrain membaca web rujukan perubatan: label ubat FDA, sebatian PubChem, kondisi MedlinePlus dan garis panduan CDC/WHO. Ia meringkas indikasi, dos, kontraindikasi, kesan sampingan dan interaksi — baca-sahaja, dan setiap ringkasan menyatakan dengan jelas bahawa ia bukan nasihat perubatan.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Buka rujukan itu",
+          "body": "Label DailyMed, sebatian PubChem, halaman MedlinePlus atau dokumen garis panduan CDC/WHO."
+        },
+        {
+          "title": "Pilih satu tindakan",
+          "body": "Ringkaskan labelnya, tarik kesan sampingan dan interaksi, ringkaskan sebatian itu, atau terangkan kondisi dengan bahasa mudah."
+        },
+        {
+          "title": "Tidak menetapkan dos",
+          "body": "Baca-sahaja; ia tidak mengpreskripsi, dan ia memberi amaran bahawa ia bukan nasihat perubatan."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Ringkasan label ubat",
+          "body": "Indikasi, dos, kontraindikasi, amaran, interaksi dan populasi khusus mengikut bahagian."
+        },
+        {
+          "title": "Profil keselamatan",
+          "body": "Reaksi sampingan biasa dan serius, amaran dalam kotak, dan interaksi utama."
+        },
+        {
+          "title": "Fakta sebatian",
+          "body": "Identiti, formula dan berat, kegunaan dan bahaya melalui PubChem."
+        },
+        {
+          "title": "Kondisi dalam bahasa mudah",
+          "body": "Punca, simptom, rawatan dan bila perlu mendapatkan rawatan."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Bacaan label pantas",
+          "body": "Dapatkan intipati label ubat tanpa menguraikan PDF penuh."
+        },
+        {
+          "title": "Semakan interaksi",
+          "body": "Munculkan interaksi penting secara klinikal yang disenaraikan dalam label."
+        },
+        {
+          "title": "Penerangan untuk pesakit",
+          "body": "Tulis semula halaman kondisi dalam bahasa mudah."
+        },
+        {
+          "title": "Ringkasan garis panduan",
+          "body": "Ringkaskan rekomendasi CDC/WHO bersama tarikhnya."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ini nasihat perubatan?",
+          "a": "Tidak. Setiap tindakan dilabel bukan nasihat perubatan dan ia tidak pernah menetapkan dos atau membuat diagnosis."
+        },
+        {
+          "q": "Adakah ia merangkumi ujian klinikal?",
+          "a": "ClinicalTrials.gov ditangani oleh tindakan kertas penyelidikan; bahagian perubatan merangkumi label, sebatian, kondisi dan garis panduan."
+        },
+        {
+          "q": "Dari mana datanya?",
+          "a": "Halaman terbuka yang anda baca serta API PubChem yang percuma; tiada apa direka-reka."
+        }
+      ],
+      "tutorial": {
+        "title": "Semak sebatian di PubChem",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "Ikuti panduan 30 saat untuk mengesahkan formula dan berat molekul kafeina melawan rekodnya."
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "AI untuk paten",
+      "title": "Ejen pelayar AI untuk membaca dan mencari paten",
+      "metaTitle": "AI untuk Paten — Ringkaskan Tuntutan & Cari Seni Terdahulu dalam Pelayar | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk paten. Ringkaskan paten di Google Patents, Espacenet atau USPTO, cari seni terdahulu dan paten serupa, dan ekstrak tuntutan serta status undang-undang — baca-sahaja, bukan pendapat undang-undang.",
+      "lede": "WebBrain membaca dokumen paling padat sekali pun: paten. Ia meringkas pengenal, pihak, tarikh dan tuntutan bebas, mencari seni terdahulu dan paten serupa, serta menyenaraikan tuntutan dan status undang-undang yang dipaparkan halaman — baca-sahaja, dan bukan pendapat undang-undang tentang skop atau kesahihan.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "Buka paten itu",
+          "body": "Halaman di Google Patents, Espacenet, FreePatentsOnline atau USPTO (PDF paten menggunakan read_pdf)."
+        },
+        {
+          "title": "Pilih satu tindakan",
+          "body": "Ringkaskan paten itu, cari seni terdahulu dan paten serupa, atau ekstrak tuntutan dan status undang-undangnya."
+        },
+        {
+          "title": "Tiada bacaan undang-undang palsu",
+          "body": "Ia menyatakan status yang dipaparkan oleh halaman dan bahawa skop serta kesahihan tidak disahkan secara bebas."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Ringkasan paten",
+          "body": "Pengenal, pemegang amanah dan inventor, tarikh, bidang, masalah yang diatasi, dan tuntutan bebas."
+        },
+        {
+          "title": "Seni terdahulu",
+          "body": "Memaparkan carian Espacenet dan Google Patents serta mengumpulkan dokumen berkaitan."
+        },
+        {
+          "title": "Tuntutan & status",
+          "body": "Tuntutan bebas kata demi kata, tuntutan tergantungan diringkas, serta status dan peristiwa keluarga paten."
+        },
+        {
+          "title": "Baca-sahaja",
+          "body": "Ia tidak pernah memfailkan, membayar yuran atau mengubah rekod."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Fahami satu paten",
+          "body": "Dapatkan tuntutan dalam bahasa mudah sebelum membaca keseluruhan spesifikasi."
+        },
+        {
+          "title": "Permulaan carian seni terdahulu",
+          "body": "Munculkan dokumen lebih awal dan yang berkaitan, lengkap dengan pautan."
+        },
+        {
+          "title": "Semak status",
+          "body": "Lihat sama ada halaman memaparkannya aktif, luput atau ditinggalkan."
+        },
+        {
+          "title": "Petakan keluarganya",
+          "body": "Catat failan berkaitan dan peristiwa penyelenggaraan yang ada pada halaman."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ini pendapat undang-undang?",
+          "a": "Tidak. Ia meringkas dokumen dan melabelnya bukan pendapat undang-undang tentang skop atau kesahihan."
+        },
+        {
+          "q": "Adakah ia membuat carian seni terdahulu yang rasmi?",
+          "a": "Ia ialah carian permulaan merentas pangkalan data awam, bukan pendapat rasmi."
+        },
+        {
+          "q": "Laman mana yang dibacanya?",
+          "a": "Google Patents, Espacenet, FreePatentsOnline dan USPTO."
+        }
+      ],
+      "tutorial": {
+        "title": "Baca tuntutan pertama paten blok mainan",
+        "href": "/use-cases/read-patent-claims",
+        "body": "Bandingkan ringkasan dengan tuntutan asal untuk melihat bagaimana stud memegang blok bersama."
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "AI untuk pencari kerja",
+      "title": "Ejen pelayar AI untuk jawatan kerja, senarai pekerjaan dan syarikat",
+      "metaTitle": "AI untuk Cari Kerja — Baca Jawatan, Gaji & Syarikat dalam Pelayar | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk pencarian kerja. Ringkaskan satu jawatan dan padankan dengan profil tersimpan anda, ekstrak gaji dan keperluan, draf permohonan yang disesuaikan, kenaraskan senarai kekosongan, dan selidik syarikat — baca-sahaja, dan ia tidak pernah memohon untuk anda.",
+      "lede": "WebBrain membaca jawatan kerja untuk anda: ringkaskan satu peranan dan padankan dengan profil tersimpan anda, tarik gaji dan keperluan, draf permohonan yang disesuaikan tanpa menghantarnya, kenaraskan senarai satu papan, dan selidik syarikat itu — baca-sahaja, jadi ia tidak pernah memohon bagi pihak anda.",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "Buka jawatan itu",
+          "body": "Satu jawatan di Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs atau Glassdoor."
+        },
+        {
+          "title": "Pilih satu tindakan",
+          "body": "Ringkaskan dan padankan dengan profil anda, ekstrak gaji dan keperluan, atau draf permohonan yang disesuaikan."
+        },
+        {
+          "title": "Anda tetap memegang kawalan",
+          "body": "Ia membaca dan didraf; ia tidak pernah mengisi borang, memohon, mengikuti atau menghantar mesej."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Padankan dengan profil anda",
+          "body": "Peranan, keperluan, tahap kekananan — dan di mana anda sepadan serta jurangnya."
+        },
+        {
+          "title": "Pengekstrakan terma",
+          "body": "Julat gaji dan mata wang, kemahiran wajib, faedah dan langkah permohonan."
+        },
+        {
+          "title": "Draf yang disesuaikan",
+          "body": "Nota pengiring dan mata resume menggunakan kata kunci jawatan itu sendiri."
+        },
+        {
+          "title": "Kenaraskan & selidik",
+          "body": "Triaj senarai pekerjaan, dan selidik syarikat serta ulasannya."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Tapis umpan kerja",
+          "body": "Kenaraskan banyak senarai mengikut padanan, gaji dan lokasi."
+        },
+        {
+          "title": "Sesuaikan setiap permohonan",
+          "body": "Petakan pengalaman anda kepada perbendaharaan kata jawatan itu."
+        },
+        {
+          "title": "Cari maklumat gaji",
+          "body": "Keluarkan julat gaji walaupun ia tersembunyi."
+        },
+        {
+          "title": "Nilai majikan",
+          "body": "Ringkaskan saiz, pendanaan, budaya dan ulasan."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ia akan memohon untuk saya?",
+          "a": "Tidak. Ia mendraf teks dan membaca; ia tidak pernah mengisi borang atau menghantar melainkan anda minta."
+        },
+        {
+          "q": "Adakah ia berfungsi di LinkedIn?",
+          "a": "Boleh — laluan pekerjaan mendapat tindakan pekerjaan, halaman syarikat mendapat penyelidikan, dan profil /in/ mengekalkan tindakan penyelidikan orang."
+        },
+        {
+          "q": "Papan mana yang disokong?",
+          "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK, We Work Remotely, Dice dan banyak lagi."
+        }
+      ],
+      "tutorial": {
+        "title": "Semak julat gaji untuk bandar anda",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "Lihat lokasi mana antara dua yang dicakup oleh julat gaji satu jawatan."
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "AI untuk hartanah",
+      "title": "Ejen pelayar AI untuk senarai hartanah dan portal",
+      "metaTitle": "AI untuk Hartanah — Baca Senarai, Nilai & Perbandingan dalam Pelayar | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk mencari rumah. Ringkaskan satu senarai hartanah, anggar nilai dan tanda amaran merah, bandingkan dengan senarai berhampiran, dan kenaraskan hasil carian portal — baca-sahaja, merentas Zillow, Redfin, Rightmove, Idealista, Hepsiemlak dan banyak lagi.",
+      "lede": "WebBrain membimbing anda melalui satu senarai hartanah: ringkaskan harga, saiz, ciri dan bayaran, anggar nilai dan tanda amaran merah, bandingkan dengan senarai berhampiran, dan kenaraskan carian portal melawan kriteria anda — baca-sahaja, dan ia tidak pernah menghubungi ejen hartanah atau menempah lawatan.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "Buka senarai itu",
+          "body": "Satu hartanah di Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak, Sahibinden dan banyak lagi."
+        },
+        {
+          "title": "Pilih satu tindakan",
+          "body": "Ringkaskan senarai itu, anggar nilai dan tanda amaran merah, atau bandingkan dengan senarai berhampiran."
+        },
+        {
+          "title": "Ia tidak akan menghubungi sesiapa",
+          "body": "Baca-sahaja; ia tidak pernah menghubungi ejen hartanah, menempah lawatan atau mengubah apa-apa."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Ringkasan senarai",
+          "body": "Harga dan mata wang, bilik tidur/mandi, keluasan, ciri, sejarah harga dan bayaran, dipetik daripada halaman."
+        },
+        {
+          "title": "Nilai & amaran merah",
+          "body": "Sejarah harga, harga per keluasan, keadaan dan amaran kos — bacaan kasar, bukan penilaian."
+        },
+        {
+          "title": "Senarai sebanding",
+          "body": "Mencari senarai serupa pada portal dan menimbang harga, masa dan fleksibiliti."
+        },
+        {
+          "title": "Kenaraskan satu carian",
+          "body": "Triaj banyak senarai melawan kriteria tersimpan anda."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Saring satu senarai",
+          "body": "Dapatkan fakta dan bayaran sebelum anda membuat pertanyaan."
+        },
+        {
+          "title": "Cari tanda harga lebihan",
+          "body": "Bandingkan harga tanya dengan sejarah dan harga per keluasan."
+        },
+        {
+          "title": "Buat senarai pendek carian",
+          "body": "Kenaraskan banyak hasil mengikut padanan."
+        },
+        {
+          "title": "Merentas pasaran",
+          "body": "Portal AS, UK, EU dan Turki."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ini penilaian hartanah?",
+          "a": "Tidak. Ia bacaan kasar daripada halaman, dilabel bukan nasihat kewangan."
+        },
+        {
+          "q": "Adakah ia akan menghubungi ejen hartanah?",
+          "a": "Tidak. Ia membaca dan membandingkan; ia tidak pernah menghantar pertanyaan atau menempah lawatan."
+        },
+        {
+          "q": "Portal mana yang disokong?",
+          "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet dan banyak lagi."
+        }
+      ],
+      "tutorial": {
+        "title": "Cari bayaran servis tahunan",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "Semak senarai Rightmove untuk bayaran berulang dan lihat sama ada jumlahnya sekadar anggaran."
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "AI untuk membaca berita",
+      "title": "Ejen pelayar AI untuk membaca berita secara kritis",
+      "metaTitle": "Ringkasan Berita AI — Jejaki Sumber, Semak Pendanaan & Tanda Dakwaan | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk berita. Jejaki satu cerita kepada sumber utamanya, semak siapa membiayai atau memiliki outlet itu, dan ringkaskan artikel sambil memisahkan dakwaan bersumber daripada yang tidak — baca-sahaja, merentas outlet utama.",
+      "lede": "WebBrain membaca melepasi tajuk: jejaki satu cerita kepada kajian, failan atau kenyataan akhbar yang mendasarinya, semak siapa membiayai atau memiliki outlet itu, dan dapatkan ringkasan yang memisahkan dakwaan bersumber daripada yang tidak — baca-sahaja, dan bukan pemeriksaan fakta rasmi.",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "Buka artikelnya",
+          "body": "Satu cerita di NYT, Guardian, BBC, Reuters, AP dan outlet utama lain."
+        },
+        {
+          "title": "Pilih satu tindakan",
+          "body": "Jejaknya kepada sumbernya, semak pendanaan dan pemilikan, atau ringkaskan dan tanda dakwaan yang tidak disahkan."
+        },
+        {
+          "title": "Tiada penghakiman",
+          "body": "Ia menunjukkan apa yang bersumber dan di mana sumber utamanya; anda yang menilai."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Penjejakan sumber",
+          "body": "Menemui kajian, failan, set data atau kenyataan akhbar dan menyemak artikel melawannya."
+        },
+        {
+          "title": "Pendanaan & pemilikan",
+          "body": "Munculkan tajaan, pendedahan kepentingan dan pemilikan outlet."
+        },
+        {
+          "title": "Penandaan dakwaan",
+          "body": "Menanda setiap dakwaan utama sebagai bersumber atau tidak bersumber, tanpa menambah opini."
+        },
+        {
+          "title": "Sedar bahagian",
+          "body": "Hanya halaman artikel yang layak; halaman utama dan halaman topik dibiarkan."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Baca cerita berasaskan kajian",
+          "body": "Lihat apa yang sebenarnya mendasari satu dakwaan."
+        },
+        {
+          "title": "Semak tajaan",
+          "body": "Kenal pasti kandungan berbayar atau opini."
+        },
+        {
+          "title": "Ringkasan neutral",
+          "body": "Dapatkan apa yang didakwa dalam artikel, dakwaan demi dakwaan."
+        },
+        {
+          "title": "Literasi media",
+          "body": "Fahami siapa di belakang outlet itu."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ini pemeriksaan fakta?",
+          "a": "Tidak. Ia menunjukkan apa yang bersumber dan apa yang tidak; ia tidak menjatuhkan penghakiman."
+        },
+        {
+          "q": "Outlet mana yang disokong?",
+          "a": "Senarai terpilih outlet berbahasa Inggeris utama, ditambah beberapa outlet Turki."
+        },
+        {
+          "q": "Adakah ia aktif pada mana-mana blog?",
+          "a": "Tidak — hanya halaman artikel outlet yang diiktiraf, bukan halaman utama atau halaman bahagian."
+        }
+      ],
+      "tutorial": {
+        "title": "Jejaki satu tajuk kembali ke NASA",
+        "href": "/use-cases/trace-news-sources",
+        "body": "Bandingkan satu cerita tentang gelang Neptun dengan pengumuman asal."
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "AI untuk pengembaraan",
+      "title": "Ejen pelayar AI untuk penerbangan, hotel dan itinerari",
+      "metaTitle": "AI untuk Pengembaraan — Baca Pilihan, Terma Fare & Itinerari dalam Pelayar | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk pengembaraan. Ringkaskan satu pilihan penerbangan atau hotel dan bayarannya, terangkan peraturan fare dan pembatalan, bandingkan dengan alternatif, dan ringkaskan satu pengesahan beserta tarikh akhirnya — baca-sahaja, dan ia tidak pernah menempah atau membayar.",
+      "lede": "WebBrain membaca labirin tempahan: ringkaskan satu penerbangan atau hotel dan bayaran yang muncul semasa pembayaran, terangkan peraturan pembatalan dan perubahan, bandingkan dengan alternatif, dan tarik tarikh utama daripada satu pengesahan — baca-sahaja, dan ia tidak pernah menempah, membayar atau menyentuh kad anda.",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "Buka halaman perjalanan itu",
+          "body": "Satu penerbangan, hotel atau penyewaan di Booking.com, Expedia, Kayak, Skyscanner, Airbnb atau Google Travel."
+        },
+        {
+          "title": "Pilih satu tindakan",
+          "body": "Ringkaskan pilihan itu, terangkan peraturan fare dan pembatalan, bandingkan dengan alternatif, atau ringkaskan satu pengesahan."
+        },
+        {
+          "title": "Ia tidak akan menempah",
+          "body": "Baca-sahaja; ia tidak pernah membuat reservasi, membayar atau memasukkan kad, dan harga diberi amaran sebagai tertakluk kepada perubahan."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Ringkasan pilihan",
+          "body": "Harga dan liputan, tarikh, laluan atau lokasi, jenis, dan bayaran yang ditambah semasa pembayaran."
+        },
+        {
+          "title": "Peraturan fare & pembatalan",
+          "body": "Tarikh akhir dan yuran untuk perubahan serta pembatalan, kelayakan bayaran balik, bagasi dan deposit."
+        },
+        {
+          "title": "Pilihan sebanding",
+          "body": "Mencari pilihan serupa pada tarikh anda di laman tersebut."
+        },
+        {
+          "title": "Itinerari & tarikh akhir",
+          "body": "Nombor pengesahan, waktu daftar masuk dan menaiki, serta tarikh akhir pembayaran dan pembatalan."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Baca cetikan halus",
+          "body": "Ketahui peraturan pembatalan sebelum anda komited."
+        },
+        {
+          "title": "Lihat harga sebenar",
+          "body": "Munculkan cukai dan bayaran yang muncul semasa pembayaran."
+        },
+        {
+          "title": "Bandingkan pilihan",
+          "body": "Timbang harga jumlah, masa dan fleksibiliti."
+        },
+        {
+          "title": "Hadamkan satu tempahan",
+          "body": "Tukar satu pengesahan kepada tarikh dan tarikh akhir."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ia akan menempah atau membayar?",
+          "a": "Tidak. Ia membaca dan membandingkan; ia tidak pernah membuat reservasi atau memasukkan pembayaran."
+        },
+        {
+          "q": "Adakah harga itu muktamad?",
+          "a": "Ia adalah seperti yang dipaparkan pada halaman dan diberi amaran sebagai tertakluk kepada perubahan."
+        },
+        {
+          "q": "Laman mana yang disokong?",
+          "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda dan Google Travel."
+        }
+      ],
+      "tutorial": {
+        "title": "Semak polisi pembatalan hotel",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "Ketahui sama ada kadar boleh balik penuh merangkumi sarapan dan Wi-Fi berbayar."
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "AI untuk pasukan sokongan",
+      "title": "Ejen pelayar AI untuk giliran tiket sokongan",
+      "metaTitle": "AI untuk Sokongan Pelanggan — Ringkaskan Tiket & Cari Pusat Bantuan | WebBrain",
+      "metaDescription": "WebBrain ialah ejen pelayar AI percuma dan sumber terbuka untuk pasukan sokongan. Ringkaskan tiket Zendesk, Intercom, Freshdesk atau Help Scout beserta langkah seterusnya, draf balasan, dan cari ralat yang dilaporkan dalam pusat bantuan syarikat — baca-sahaja, dan ia tidak pernah menghantar atau menutup tiket.",
+      "lede": "WebBrain mengendalikan giliran tiket: ringkaskan satu tiket sokongan dan langkah seterusnya, draf balasan tanpa menghantarnya, dan cari ralat tepat itu dalam pusat bantuan syarikat — baca-sahaja, jadi ejen manusia tetap memegang kawalan setiap penghantaran.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "Draf kemas kini penghantaran daripada tiket sokongan contoh dan butiran penjejakannya, siap untuk semakan."
+      },
+      "steps": [
+        {
+          "title": "Buka tiketnya",
+          "body": "Satu perbualan di Zendesk, Intercom, Freshdesk atau Help Scout."
+        },
+        {
+          "title": "Pilih satu tindakan",
+          "body": "Ringkaskan tiket dan langkah seterusnya, draf balasan, atau cari pusat bantuan."
+        },
+        {
+          "title": "Tiada apa dihantar automatik",
+          "body": "Ia membaca dan mendraf; ia tidak pernah menghantar, menugaskan, menanda atau menutup tanpa anda."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Triaj tiket",
+          "body": "Isu, persekitaran, apa yang telah dicuba, status, dan satu tindakan seterusnya."
+        },
+        {
+          "title": "Draf balasan",
+          "body": "Jawapan ringkas dan sopan untuk mesej terkini, sebagai teks sahaja."
+        },
+        {
+          "title": "Carian pusat bantuan",
+          "body": "Menemui artikel pangkalan pengetahuan untuk ralat atau simptom yang dilaporkan."
+        },
+        {
+          "title": "Selamat untuk giliran",
+          "body": "Baca-sahaja; ejen manusia memegang kawalan penghantaran."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Kejar satu thread",
+          "body": "Baca tiket yang panjang dan dapatkan status serta langkah seterusnya."
+        },
+        {
+          "title": "Jawab daripada KB",
+          "body": "Munculkan artikel bantuan sedia ada untuk isu itu."
+        },
+        {
+          "title": "Draf responsnya",
+          "body": "Dapatkan teks balasan yang boleh anda sunting dan hantar."
+        },
+        {
+          "title": "Latih ejen lebih laju",
+          "body": "Ejen baharu mendapat konteks tanpa perlu menatal thread."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Adakah ia membalas pelanggan?",
+          "a": "Ia mendraf; ia tidak pernah menghantar, menugaskan atau menutup melainkan anda minta."
+        },
+        {
+          "q": "Konsol mana yang disokong?",
+          "a": "Halaman tiket ejen Zendesk, Intercom, Freshdesk dan Help Scout."
+        },
+        {
+          "q": "Adakah ia aktif pada senarai inbox?",
+          "a": "Tidak — hanya perbualan terbuka dengan pengenal pasti yang layak."
+        }
+      ],
+      "tutorial": {
+        "title": "Cara WebBrain berjalan dengan selamat",
+        "href": "/docs/",
+        "body": "Baca-sahaja secara lalai, tindakan berkelulusan, dan setiap larian menunjukkan langkahnya — kenapa ia selamat di sisi giliran tiket anda."
+      }
+    }
+  ]
+}

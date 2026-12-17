@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/automate-chrome-with-ai/">
   <meta property="og:site_name" content="WebBrain">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="en-US">
   <meta property="og:image" content="https://webbrain.one/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,6 +21,29 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="https://webbrain.one/automate-chrome-with-ai/">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/automate-chrome-with-ai/">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/automate-chrome-with-ai/hi/">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/automate-chrome-with-ai/es/">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/automate-chrome-with-ai/fr/">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/automate-chrome-with-ai/tr/">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/automate-chrome-with-ai/zh/">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/automate-chrome-with-ai/ru/">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/automate-chrome-with-ai/uk/">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/automate-chrome-with-ai/ar/">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/automate-chrome-with-ai/ja/">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/automate-chrome-with-ai/ko/">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/automate-chrome-with-ai/id/">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/automate-chrome-with-ai/th/">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/automate-chrome-with-ai/ms/">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/automate-chrome-with-ai/tl/">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/automate-chrome-with-ai/he/">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/automate-chrome-with-ai/pt/">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/automate-chrome-with-ai/vi/">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/automate-chrome-with-ai/bn/">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/automate-chrome-with-ai/fa/">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/automate-chrome-with-ai/nl/">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/automate-chrome-with-ai/de/">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/automate-chrome-with-ai/">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,6 +160,7 @@
       --code-bg: #0f1420;
       --code-text: #e4e4ec;
       --site-width: min(calc(100% - 48px), 1180px);
+      --wb-footer-width: var(--site-width);
       --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       color-scheme: dark;
@@ -234,6 +258,32 @@
     .nav-dev-menu strong { font-size: 14px; font-weight: 650; }
     .nav-dev-menu span { color: var(--text-dim); font-size: 12.5px; line-height: 1.4; }
     .nav-tools { display: flex; align-items: center; gap: 10px; }
+    /* Header language switcher: links the same page in every site language. */
+    .wb-lang-switch { position: relative; }
+    .wb-lang-switch-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px;
+      border: 1px solid var(--border); border-radius: 8px; background: transparent;
+      color: var(--text-dim); font-size: 13px; font-weight: 600; cursor: pointer;
+      list-style: none;
+    }
+    .wb-lang-switch-btn::-webkit-details-marker { display: none; }
+    .wb-lang-switch-btn:hover, .wb-lang-switch[open] .wb-lang-switch-btn { border-color: var(--accent); color: var(--text); }
+    .wb-lang-switch-btn svg { width: 14px; height: 14px; }
+    .wb-lang-switch-caret { transition: transform 0.2s; }
+    .wb-lang-switch[open] .wb-lang-switch-caret { transform: rotate(180deg); }
+    .wb-lang-switch-menu {
+      position: absolute; z-index: 120; top: calc(100% + 8px); inset-inline-end: 0;
+      width: min(94vw, 340px); max-height: 66vh; overflow-y: auto;
+      padding: 6px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: 0 18px 45px var(--shadow-card); display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    }
+    .wb-lang-switch-menu a {
+      display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 7px;
+      color: var(--text); text-decoration: none; font-size: 13.5px; white-space: nowrap;
+    }
+    .wb-lang-switch-menu a:hover { background: var(--tint-soft-2); }
+    .wb-lang-switch-menu a[aria-current="true"] { color: var(--accent-text); font-weight: 700; }
+    @media (max-width: 420px) { .wb-lang-switch-menu { grid-template-columns: 1fr; } }
     .nav-cta {
       min-height: 34px;
       display: inline-flex;
@@ -697,7 +747,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 
 <header class="site-nav">
   <div class="nav-inner">
-    <a href="/" class="nav-brand" aria-label="WebBrain">
+    <a href="https://webbrain.one/" class="nav-brand" aria-label="WebBrain">
       <span class="brand-tile"><img src="/favicon.png" alt="" width="22" height="22"></span>
       <span class="brand-word">WebBrain<span class="brand-domain">.one</span></span>
     </a>
@@ -716,6 +766,14 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <a href="/blog/" class="nav-secondary">Blog</a>
     </nav>
     <div class="nav-tools">
+      <details class="wb-lang-switch">
+      <summary class="wb-lang-switch-btn" aria-label="Select language" title="Select language">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
+        <span>English</span>
+        <svg class="wb-lang-switch-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="wb-lang-switch-menu"><a href="/automate-chrome-with-ai/" lang="en" aria-current="true">English</a><a href="/automate-chrome-with-ai/hi/" lang="hi">हिन्दी</a><a href="/automate-chrome-with-ai/es/" lang="es">Español</a><a href="/automate-chrome-with-ai/fr/" lang="fr">Français</a><a href="/automate-chrome-with-ai/tr/" lang="tr">Türkçe</a><a href="/automate-chrome-with-ai/zh/" lang="zh">中文</a><a href="/automate-chrome-with-ai/ru/" lang="ru">Русский</a><a href="/automate-chrome-with-ai/uk/" lang="uk">Українська</a><a href="/automate-chrome-with-ai/ar/" lang="ar" dir="rtl">العربية</a><a href="/automate-chrome-with-ai/ja/" lang="ja">日本語</a><a href="/automate-chrome-with-ai/ko/" lang="ko">한국어</a><a href="/automate-chrome-with-ai/id/" lang="id">Bahasa Indonesia</a><a href="/automate-chrome-with-ai/th/" lang="th">ไทย</a><a href="/automate-chrome-with-ai/ms/" lang="ms">Bahasa Melayu</a><a href="/automate-chrome-with-ai/tl/" lang="tl">Filipino</a><a href="/automate-chrome-with-ai/he/" lang="he" dir="rtl">עברית</a><a href="/automate-chrome-with-ai/pt/" lang="pt">Português</a><a href="/automate-chrome-with-ai/vi/" lang="vi">Tiếng Việt</a><a href="/automate-chrome-with-ai/bn/" lang="bn">বাংলা</a><a href="/automate-chrome-with-ai/fa/" lang="fa" dir="rtl">فارسی</a><a href="/automate-chrome-with-ai/nl/" lang="nl">Nederlands</a><a href="/automate-chrome-with-ai/de/" lang="de">Deutsch</a></div>
+    </details>
       <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
@@ -774,26 +832,26 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   </section>
 
   <ul class="feature-tools">
-    <li><a href="/video-downloader/" hreflang="en">
+    <li><a href="/video-downloader/">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
       </svg>
       Video downloader
     </a></li>
-    <li><a href="/full-page-screenshot/" hreflang="en">
+    <li><a href="/full-page-screenshot/">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 7V4a1 1 0 0 1 1-1h3m10 0h3a1 1 0 0 1 1 1v3M3 17v3a1 1 0 0 0 1 1h3m10 0h3a1 1 0 0 0 1-1v-3"/>
         <rect x="8" y="5.5" width="8" height="13" rx="1"/>
       </svg>
       Full-page screenshot
     </a></li>
-    <li><a href="/screen-recorder/" hreflang="en">
+    <li><a href="/screen-recorder/">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="2" y="3" width="20" height="15" rx="3"/><circle cx="12" cy="10.5" r="3.25" fill="currentColor" stroke="none"/><path d="M8 21h8"/>
       </svg>
       Screen recorder
     </a></li>
-    <li><a href="/ai-form-filler/" hreflang="en">
+    <li><a href="/ai-form-filler/">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h5m-5 4h2m4-1 1.5 1.5L18 13"/>
       </svg>
@@ -1076,6 +1134,31 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain on Hugging Face" title="WebBrain on Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
       </div>
     </div>
+    <div class="wb-footer-languages">
+      <span>Select language</span>
+      <a href="/automate-chrome-with-ai/" hreflang="en" lang="en">English</a>
+      <a href="/automate-chrome-with-ai/hi/" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/automate-chrome-with-ai/zh/" hreflang="zh" lang="zh">中文</a>
+      <a href="/automate-chrome-with-ai/ar/" hreflang="ar" lang="ar">العربية</a>
+      <a href="/automate-chrome-with-ai/bn/" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/automate-chrome-with-ai/nl/" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/automate-chrome-with-ai/tl/" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/automate-chrome-with-ai/fr/" hreflang="fr" lang="fr">Français</a>
+      <a href="/automate-chrome-with-ai/de/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/automate-chrome-with-ai/he/" hreflang="he" lang="he">עברית</a>
+      <a href="/automate-chrome-with-ai/id/" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/automate-chrome-with-ai/ja/" hreflang="ja" lang="ja">日本語</a>
+      <a href="/automate-chrome-with-ai/ko/" hreflang="ko" lang="ko">한국어</a>
+      <a href="/automate-chrome-with-ai/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/automate-chrome-with-ai/fa/" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/automate-chrome-with-ai/pt/" hreflang="pt" lang="pt">Português</a>
+      <a href="/automate-chrome-with-ai/ru/" hreflang="ru" lang="ru">Русский</a>
+      <a href="/automate-chrome-with-ai/es/" hreflang="es" lang="es">Español</a>
+      <a href="/automate-chrome-with-ai/th/" hreflang="th" lang="th">ไทย</a>
+      <a href="/automate-chrome-with-ai/tr/" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/automate-chrome-with-ai/uk/" hreflang="uk" lang="uk">Українська</a>
+      <a href="/automate-chrome-with-ai/vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+    </div>
   </div>
 </footer>
 <!-- Site footer: end -->
@@ -1089,11 +1172,11 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     let href, label;
     if (/Firefox\//.test(agent)) {
       href = 'https://addons.mozilla.org/en-US/firefox/addon/webbrain/';
-      label = 'Add to Firefox — free';
+      label = "Add to Firefox — free";
     } else if (/Edg\//.test(agent)) {
       const windows = /^Win/i.test(platform);
       href = windows ? 'https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo' : '/#download';
-      label = windows ? 'Add to Edge — free' : 'See download options';
+      label = windows ? "Add to Edge — free" : "See download options";
     } else {
       return;
     }
