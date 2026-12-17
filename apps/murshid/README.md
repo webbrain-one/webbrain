@@ -428,7 +428,7 @@ installer's architecture. The Windows uninstaller stops a running
 uninstalling Murshid takes the tray app with it. Signing depends on the
 available build identity.
 
-The Murshid 0.1.8 installers bundle WebBrain Companion 0.4.0 from the
+The Murshid 0.1.10 installers bundle WebBrain Companion 0.4.0 from the
 `systray-v0.4.0` release. They are built with
 `npx electron-builder --win nsis --x64` on Windows and
 `npx electron-builder --linux AppImage deb --x64` in WSL (Ubuntu 24.04), and

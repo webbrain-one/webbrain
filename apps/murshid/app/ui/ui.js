@@ -738,6 +738,7 @@ els.caption.addEventListener('click', (event) => {
 // highlighted stay here.
 
 const omni = {
+  commandBar: false,
   userText: '', // what was typed, without the inline completion
   inline: null, // { completion } appended to userText and selected
   items: [],
@@ -884,6 +885,7 @@ function moveSelection(delta) {
 
 function endEditing() {
   editing = false;
+  omni.commandBar = false;
   omni.popupFocused = false;
   exitSiteSearch();
   closeSuggestions();
@@ -893,6 +895,7 @@ function endEditing() {
 
 /** Enter, or a click in the list: do what the highlighted row (or the text) says. */
 function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) {
+  newTab ||= omni.commandBar;
   const value = els.address.value.trim();
   const item = omni.open ? omni.items[index] : null;
   // Every row must belong to the current input, including a highlighted row
@@ -984,6 +987,7 @@ els.address.addEventListener('blur', () => {
 /** Give up what was typed and show the page's address again. */
 function stopEditingAndShowUrl() {
   editing = false;
+  omni.commandBar = false;
   omni.popupFocused = false;
   exitSiteSearch();
   closeSuggestions();
@@ -1045,6 +1049,7 @@ els.address.addEventListener('keydown', (event) => {
         return;
       }
       editing = false;
+      omni.commandBar = false;
       const tab = activeTab();
       els.address.value = tab?.displayUrl || '';
       els.address.select();
@@ -1159,6 +1164,7 @@ api.on('murshid:state', (next) => {
   state = next;
   if (switched) {
     editing = false;
+    omni.commandBar = false;
     exitSiteSearch();
     els.address.value = activeTab()?.displayUrl || '';
     omni.popupFocused = false;
@@ -1174,11 +1180,13 @@ api.on('murshid:state', (next) => {
 });
 api.on('murshid:focus-omnibox', (opts) => {
   editing = false;
+  omni.commandBar = false;
   exitSiteSearch();
   omni.popupFocused = false;
   closeSuggestions();
   els.address.focus();
   if (opts?.commandBar) {
+    omni.commandBar = true;
     els.address.value = '';
     omni.userText = '';
     editing = true;

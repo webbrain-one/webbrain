@@ -94,6 +94,21 @@ function tabWebPreferences(ses, inherited = {}) {
   };
 }
 
+function discardedContents(id) {
+  return {
+    id,
+    isDestroyed: () => true,
+    isAudioMuted: () => false,
+    setAudioMuted() {},
+    getZoomFactor: () => 1,
+    getZoomLevel: () => 0,
+    setZoomLevel() {},
+    navigationHistory: { canGoBack: () => false, canGoForward: () => false },
+    stop() {},
+    close() {},
+  };
+}
+
 class Tab {
   /**
    * @param {import('./window').MurshidWindow} owner
@@ -107,7 +122,6 @@ class Tab {
     this.lastActiveAt = Date.now();
     this.sleeping = Boolean(discarded);
     this.discarded = Boolean(discarded);
-    this._discarding = false;
     this.hasDirtyInput = false;
     this.agentAttached = false;
     this.agentMutating = false;
@@ -119,18 +133,7 @@ class Tab {
     if (this.discarded && !webContents) {
       this.id = owner.nextSyntheticTabId ? owner.nextSyntheticTabId() : Math.floor(Math.random() * 1e8) + 100000;
       this.view = null;
-      this.wc = {
-        id: this.id,
-        isDestroyed: () => true,
-        isAudioMuted: () => false,
-        setAudioMuted() {},
-        getZoomFactor: () => 1,
-        getZoomLevel: () => 0,
-        setZoomLevel() {},
-        navigationHistory: { canGoBack: () => false, canGoForward: () => false },
-        stop() {},
-        close() {},
-      };
+      this.wc = discardedContents(this.id);
       this.title = this.savedTitle;
       this.favicon = null;
       this.loading = false;
@@ -200,16 +203,19 @@ class Tab {
   }
 
   discard() {
-    if (this.discarded || this === this.owner.activeTab || this.wc.isDestroyed?.()) return false;
+    if (this.pendingClose || this.discarded || this === this.owner.activeTab || this.wc.isDestroyed?.()) return false;
     this.savedUrl = this.errorFor || this.url || this.initialUrl || 'murshid://newtab';
     this.savedTitle = this.title || '';
     this.savedFavicon = this.favicon || null;
     this.discarded = true;
     this.sleeping = true;
-    this._discarding = true;
+    const oldContents = this.wc;
+    this.wc = discardedContents(this.id);
+    this.loading = false;
+    this.audible = false;
     try { this.owner.win?.contentView?.removeChildView?.(this.view); } catch {}
-    try { this.wc.close?.({ waitForBeforeUnload: false }); } catch {}
-    this._discarding = false;
+    this.view = null;
+    try { oldContents.close({ waitForBeforeUnload: false }); } catch {}
     this.changed();
     return true;
   }

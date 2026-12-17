@@ -32,6 +32,9 @@ function themeColors() {
   return nativeTheme.shouldUseDarkColors ? THEME.dark : THEME.light;
 }
 
+// Restored tabs must also have unique bridge IDs across windows.
+let syntheticTabSeq = 1_000_000;
+
 class MurshidWindow {
   /**
    * @param {object} ctx shared app context (session, extensions, settings, ...)
@@ -54,7 +57,6 @@ class MurshidWindow {
     this.closedTabs = [];
     this.stateTimer = null;
     this.uiReady = false;
-    this.syntheticTabSeq = 1_000_000;
     this.permissionQueue = [];
     this.currentPermission = null;
     this.omniPopup = new OmniboxPopup(this);
@@ -116,12 +118,15 @@ class MurshidWindow {
       if (!this.tabs.length) return;
       event.preventDefault();
       if (this.closingWindow) return;
+      // Capture the full window before closeTab starts draining its tabs.
+      if (!this.ctx.quitting) this.ctx.sessionStore?.flush(this.ctx.windows);
       this.closingWindow = true;
       (async () => {
         while (this.tabs.length) {
           if (!await this.closeTab(this.tabs[0])) {
             this.closingWindow = false;
             this.ctx.quitting = false;
+            this.ctx.scheduleSessionSave?.();
             return;
           }
         }
@@ -130,6 +135,7 @@ class MurshidWindow {
       })().catch((error) => {
         this.closingWindow = false;
         this.ctx.quitting = false;
+        this.ctx.scheduleSessionSave?.();
         console.error('[murshid] could not close window:', error);
       });
     });
@@ -154,8 +160,7 @@ class MurshidWindow {
   }
 
   nextSyntheticTabId() {
-    this.syntheticTabSeq += 1;
-    return this.syntheticTabSeq;
+    return ++syntheticTabSeq;
   }
 
   // ---------------------------------------------------------------- tabs
@@ -190,8 +195,10 @@ class MurshidWindow {
 
   attachTabDestroy(tab) {
     if (!tab.wc || typeof tab.wc.once !== 'function') return;
-    tab.wc.once('destroyed', () => {
-      if (tab._discarding) return;
+    const contents = tab.wc;
+    contents.once('destroyed', () => {
+      // Discard closes the old renderer asynchronously, possibly after a wake.
+      if (tab.wc !== contents) return;
       const entry = tab.pendingClose;
       if (entry && entry.url) {
         this.closedTabs.push({ url: entry.url, index: entry.index });
@@ -535,7 +542,7 @@ class MurshidWindow {
 
   focusOmnibox({ commandBar = false } = {}) {
     if (!this.uiReady) {
-      this.focusOmniboxWhenReady = true;
+      this.focusOmniboxWhenReady = { commandBar };
       return;
     }
     this.ui.focus();

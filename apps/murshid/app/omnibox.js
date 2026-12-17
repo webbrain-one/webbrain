@@ -282,9 +282,9 @@ class Omnibox {
 
     // Explicit WebBrain agent prompt mode (@..., ?..., /ask ..., /act ...)
     const canWebBrain = Boolean(this.ctx.webBrainId) && !w?.incognito;
-    const wbPrefix = /^(?:@webbrain|@ai|@|\/ask|\/act|\?)\s*(.*)$/i.exec(trimmed);
+    const wbPrefix = /^(?:@webbrain|@ai|@|\/ask|\/act|\?)/i.exec(trimmed);
     if (canWebBrain && wbPrefix) {
-      const prompt = (wbPrefix[1] || '').trim();
+      const prompt = trimmed.slice(wbPrefix[0].length).trim();
       const mode = /^\/act\b/i.test(trimmed) ? 'act' : 'ask';
       const items = prompt ? [
         {

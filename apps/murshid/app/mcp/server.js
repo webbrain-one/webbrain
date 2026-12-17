@@ -471,8 +471,19 @@ class McpServer {
             tab.wc.sendInputEvent({ type: 'mouseDown', x: point.x, y: point.y, button: 'left', clickCount: 1 });
             tab.wc.sendInputEvent({ type: 'mouseUp', x: point.x, y: point.y, button: 'left', clickCount: 1 });
             if (args.clear) {
-              const sel = this.resolveSelector(tab.id, args);
-              if (sel) await tab.wc.executeJavaScript(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (el && 'value' in el) { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); } })()`);
+              // Only clear the field we actually clicked. Keep the selector out
+              // of executable source and use an isolated DOM environment.
+              const selector = encodeURIComponent(this.resolveSelector(tab.id, args));
+              const cleared = await tab.wc.executeJavaScriptInIsolatedWorld(1001, [{ code: `(() => {
+                const el = document.querySelector(decodeURIComponent("${selector}"));
+                if (!el || !('value' in el) || el.readOnly || el.disabled) return false;
+                el.focus();
+                if (el !== document.activeElement) return false;
+                el.value = '';
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+                return el === document.activeElement;
+              })()` }]);
+              if (!cleared) throw new Error('Could not clear the requested field safely.');
             }
           }
           for (const ch of String(args.text || '')) {

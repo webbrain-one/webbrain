@@ -584,8 +584,8 @@ function installUiIpc() {
         w.uiReady = true;
         w.pushState();
         if (w.focusOmniboxWhenReady) {
-          w.focusOmniboxWhenReady = false;
-          w.focusOmnibox();
+          w.focusOmnibox(w.focusOmniboxWhenReady);
+          w.focusOmniboxWhenReady = null;
         }
         return { searchEngine: SEARCH_ENGINES[ctx.settings.get('searchEngine')]?.name };
       case 'layout':

@@ -10,7 +10,7 @@ const server = http.createServer((_req, res) => res.end('<!doctype html><title>S
 server.listen(0, '127.0.0.1', async () => {
   try {
     for (const temporary of [false, true]) {
-      fs.writeFileSync(path.join(profile, 'murshid-settings.json'), JSON.stringify({ startCompanion: false, persistBrowserSession: !temporary }));
+      fs.writeFileSync(path.join(profile, 'murshid-settings.json'), JSON.stringify({ startCompanion: false, persistBrowserSession: !temporary, restoreLastSession: !temporary }));
       for (const second of [false, true]) {
         const env = { ...process.env, MURSHID_PROFILE: profile, MURSHID_TEST_URL: `http://127.0.0.1:${server.address().port}/`, MURSHID_TEST_TEMPORARY: temporary ? '1' : '0', MURSHID_TEST_SECOND: second ? '1' : '0' };
         delete env.MURSHID_COMPANION;

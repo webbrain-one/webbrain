@@ -7,9 +7,9 @@ const { app } = require('electron');
 
 app.commandLine.appendSwitch('host-resolver-rules', 'MAP public.example 127.0.0.1');
 
-const server = http.createServer((req, res) => {
+const server = http.createServer((_req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end(`<!doctype html><title>Fixture ${req.url}</title><h1>Fixture ${req.url}</h1>`);
+  res.end(`<!doctype html><title>Fixture</title><h1>Fixture</h1><input id="field" value="old">`);
 });
 
 const waitFor = async (condition, label = 'state', timeoutMs = 15000) => {
@@ -47,6 +47,29 @@ server.listen(0, '127.0.0.1', () => {
       );
       await waitFor(() => w.activeTab && w.activeTab.view.getBounds().x > 100, 'Arc sidebar shifts content bounds');
 
+      const original = w.addTab({ url: base + '/original', active: true });
+      await waitFor(() => original.url === base + '/original' && !original.wc.isLoading(), 'original loaded');
+      const enterAddress = async (url) => {
+        await waitFor(() => w.ui.executeJavaScript("document.activeElement.id === 'address'"), 'address focus');
+        await w.ui.executeJavaScript(`(() => {
+          const input = document.getElementById('address');
+          input.value = ${JSON.stringify(url)};
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+        })()`);
+        await waitFor(() => w.activeTab.url === url && !w.activeTab.wc.isLoading(), 'address loaded');
+      };
+      const beforeNew = w.tabs.length;
+      ctx.commands.run.newTab(w);
+      await enterAddress(base + '/new');
+      assert.equal(w.tabs.length, beforeNew + 1);
+      assert.equal(original.url, base + '/original');
+      const opened = w.activeTab;
+      ctx.commands.run.focusOmnibox(w);
+      await enterAddress(base + '/edit');
+      assert.equal(w.activeTab, opened);
+      assert.equal(w.tabs.length, beforeNew + 1);
+
       // Switch back to Classic Chrome via Settings API (one-click switch behavior)
       ctx.commands.run.switchLayout(w);
       await waitFor(
@@ -69,7 +92,17 @@ server.listen(0, '127.0.0.1', () => {
         () => w.ui.executeJavaScript("document.querySelectorAll('.tab.grouped').length >= 2"),
         'grouped tab styling rendered',
       );
-      console.log('Tab groups bridge and strip rendering passed');
+      const oldContents = t1.wc;
+      assert.equal(t1.discard(), true);
+      await waitFor(() => oldContents.isDestroyed(), 'discarded renderer closed');
+      assert.ok(w.tabs.includes(t1));
+      assert.equal(t1.state().discarded, true);
+      w.pushState();
+      w.selectTab(t1);
+      await waitFor(() => !t1.wc.isLoading() && t1.url === base + '/group-a', 'discarded tab woke');
+      assert.equal(t1.state().groupId, groupId);
+      assert.equal(t1.discarded, false);
+      console.log('Tab groups and discard/wake passed');
 
       // 3. Peek overlay preview + promote to tab
       w.openPeek(`${base}/peek-target`);
@@ -143,6 +176,12 @@ server.listen(0, '127.0.0.1', () => {
       await waitFor(() => !w.agentToast.open && !w.activeTab.agentAttached, 'Stop button cleared agent activity');
       console.log('WebBrain ask handoff and Agent Toast stop passed');
 
+      const fieldTab = w.addTab({ url: base + '/field', active: true });
+      await waitFor(() => !fieldTab.wc.isLoading() && fieldTab.url === base + '/field', 'form loaded');
+      await ctx.mcp.callTool('page_type', {
+        tabId: fieldTab.id, selector: 'input[id="field"]', clear: true, text: 'new',
+      });
+      assert.equal(await fieldTab.wc.executeJavaScript("document.querySelector('#field').value"), 'new');
       console.log('Workspace integration smoke passed');
     } catch (error) {
       console.error(error);

@@ -123,7 +123,7 @@ test('session store captures standard windows, skips incognito and appMode, and 
     appMode: false,
     win: { isDestroyed: () => false, isMaximized: () => false, isFullScreen: () => false, getBounds: () => ({ x: 10, y: 20, width: 1200, height: 800 }) },
     tabs: [
-      { id: 11, url: 'https://example.com', title: 'Example', spaceId: 'work', pinned: true, groupId: 7 },
+      { id: 11, url: 'https://example.com', title: 'Example', spaceId: 'work', pinned: true },
       { id: 12, url: 'murshid://error?url=https%3A%2F%2Fdown.test', errorFor: 'https://down.test', title: 'Down' },
       { id: 13, url: 'chrome-extension://abc/newtab.html', title: 'New Tab' },
     ],
@@ -144,7 +144,7 @@ test('session store captures standard windows, skips incognito and appMode, and 
 
   const snap = captureSession([normalWin, incogWin, appWin], {
     newTabUrls: ['chrome-extension://abc/newtab.html'],
-    groupsOfWindow: () => [{ id: 7, title: 'Docs', color: 'blue', collapsed: false }],
+    groupsOfWindow: () => [{ id: 7, tabIds: [11], title: 'Docs', color: 'blue', collapsed: false }],
   });
   assert.equal(snap.windows.length, 1);
   assert.equal(snap.windows[0].activeIndex, 1);
@@ -158,11 +158,15 @@ test('session store captures standard windows, skips incognito and appMode, and 
     userData: dir,
     persist: true,
     newTabUrls: () => ['chrome-extension://abc/newtab.html'],
-    groupsOfWindow: () => [{ id: 7, title: 'Docs', color: 'blue', collapsed: false }],
+    groupsOfWindow: () => [{ id: 7, tabIds: [11], title: 'Docs', color: 'blue', collapsed: false }],
   });
   store.flush([normalWin, incogWin]);
+  store.scheduleSave([{ ...normalWin, closingWindow: true, tabs: normalWin.tabs.slice(1) }, incogWin]);
+  store.flush([]);
   const reloaded = new SessionStore({ userData: dir, persist: true }).load();
   assert.equal(reloaded.windows.length, 1);
+  assert.equal(reloaded.windows[0].tabs[0].groupKey, '7');
+  assert.equal(reloaded.windows[0].tabs[1].groupKey, null);
   assert.equal(reloaded.windows[0].tabs[0].spaceId, 'work');
 
   store.clear();
@@ -353,6 +357,8 @@ test('omnibox prefs learn picks with decay and omnibox exposes WebBrain, actions
   assert.equal(askRes.items[1].type, 'webbrain');
   assert.equal(askRes.items[1].mode, 'act');
 
+  const multiline = omnibox.compute(win, { text: '@' + ' '.repeat(10000) + 'first\nsecond', seq: 1 });
+  assert.equal(multiline.items[0].prompt, 'first\nsecond');
   const actRes = omnibox.compute(win, { text: '/act book ticket', seq: 2, allowInline: false });
   assert.equal(actRes.items[0].type, 'webbrain');
   assert.equal(actRes.items[0].mode, 'act');

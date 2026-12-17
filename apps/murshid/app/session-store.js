@@ -23,7 +23,12 @@ function isRestorableUrl(url, newTabUrls = []) {
 function captureSession(windows, { newTabUrls = [], groupsOfWindow = () => [] } = {}) {
   const out = [];
   for (const w of windows || []) {
-    if (!w || w.incognito || w.appMode || w.win?.isDestroyed?.()) continue;
+    if (!w || w.incognito || w.appMode || w.closingWindow || w.win?.isDestroyed?.()) continue;
+    const windowGroups = (groupsOfWindow(w) || []).filter((g) => g && g.id > 0);
+    const membership = new Map();
+    for (const group of windowGroups) {
+      for (const tabId of group.tabIds || []) membership.set(tabId, String(group.id));
+    }
     const tabs = [];
     let activeIndex = 0;
     for (const tab of w.tabs || []) {
@@ -38,7 +43,7 @@ function captureSession(windows, { newTabUrls = [], groupsOfWindow = () => [] } 
         containerId: tab.containerId || null,
         pinned: Boolean(tab.pinned),
         favorite: Boolean(tab.favorite),
-        groupKey: tab.groupId && tab.groupId > 0 ? String(tab.groupId) : null,
+        groupKey: membership.get(tab.id) ?? null,
       });
     }
     if (!tabs.length) continue;
@@ -48,8 +53,7 @@ function captureSession(windows, { newTabUrls = [], groupsOfWindow = () => [] } 
         bounds = w.win.getBounds();
       }
     } catch {}
-    const groups = (groupsOfWindow(w) || [])
-      .filter((g) => g && g.id > 0)
+    const groups = windowGroups
       .map((g) => ({
         key: String(g.id),
         title: String(g.title || ''),
@@ -84,10 +88,13 @@ class SessionStore {
 
   capture(windows) {
     if (!this.persist) return null;
-    this.snapshot = captureSession(windows, {
+    const next = captureSession(windows, {
       newTabUrls: this.newTabUrls(),
       groupsOfWindow: this.groupsOfWindow,
     });
+    // Closing the last standard window triggers both a save and a quit flush.
+    // Neither should replace its pre-close snapshot with an empty session.
+    if (next.windows.length) this.snapshot = next;
     return this.snapshot;
   }
 
