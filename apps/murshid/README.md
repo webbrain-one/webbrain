@@ -428,12 +428,16 @@ installer's architecture. The Windows uninstaller stops a running
 uninstalling Murshid takes the tray app with it. Signing depends on the
 available build identity.
 
-The Murshid 0.1.10 installers bundle WebBrain Companion 0.4.0 from the
-`systray-v0.4.0` release. They are built with
-`npx electron-builder --win nsis --x64` on Windows and
-`npx electron-builder --linux AppImage deb --x64` in WSL (Ubuntu 24.04), and
-copied into `web/download/`, which is git-ignored and deployed with the site.
-For macOS, put the universal Companion app in both `darwin-x64` and `darwin-arm64`, then run `npx electron-builder --mac dmg --universal --publish never`.
+Murshid 0.1.10 bundles WebBrain 51.2.0 and WebBrain Companion 0.4.0.
+For this release, build each platform in its own directory and keep publishing
+disabled until the packages have been verified.
+
+```sh
+node scripts/fetch-companion.mjs darwin-x64 darwin-arm64 win32-x64 linux-x64
+npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac010
+npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win010
+npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux010
+```
 
 ## The artwork
 
