@@ -31,6 +31,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | worldrouter | WorldRouter logo mark (router.worldclaw.ai/logos/worldclaw-black.svg; black on the light provider chip in both themes) |
 | teamorouter | TeamoRouter logo mark (teamorouter.com/teamo-mark.svg) |
 | llmtr | LLMTR logo mark (llmtr.com/favicon.svg) |
+| hopscotch | Hopscotch logo mark (hopscotchlabs.ai) |
 | impact-relay | Impact Relay logo mark (impact-relay.com/icons/favicon.svg; dark fill kept in both themes) |
 | straitly | Straitly logo mark (straitly.ai/straitly-mark.svg) |
 | kunavo | Generic proxy icon adapted from WebBrain’s `local_openai_proxy.svg` |
