@@ -414,16 +414,20 @@ for (const build of ['chrome', 'firefox']) {
         assert.equal(agent._pageFeedbackRuns.size, 0);
       });
     }
-    // The person typing on the page while an Ask answer is written does not
-    // make the answer stale: it is delivered once, not written again.
-    for (const response of ['done', 'prose']) {
-      test(`${build}: ${streaming ? 'stream' : 'chat'} Ask ${response} is kept after the person types on the page`, async () => {
+    // The person typing on the page or a passive child-frame DOM tick (e.g. an
+    // animated ad iframe) while an Ask answer is written does not make the
+    // answer stale: it is delivered once, not written again.
+    for (const response of ['done', 'done_partial', 'prose']) for (const kept of ['typing', 'child_frame_dom']) {
+      test(`${build}: ${streaming ? 'stream' : 'chat'} Ask ${response} is kept after ${kept}`, async () => {
         const tab = nextTab++, delivered = [];
         let agent, send, requests = 0;
         const next = async () => {
           assert.equal(++requests, 1, 'The answer is not written again');
-          send({ kind: 'input', source: 'user' });
-          return response === 'done' ? call('answer', 'done', { summary: 'The answer' }) : { content: 'The answer' };
+          if (kept === 'typing') send({ kind: 'input', source: 'user' });
+          else agent._queuePageFeedback(tab, { kind: 'dom', source: 'page', frameId: 1, target: 'div#slide-1' });
+          if (response === 'done') return call('answer', 'done', { summary: 'The answer' });
+          if (response === 'done_partial') return call('answer', 'done', { summary: 'The answer', outcome: 'partial' });
+          return { content: 'The answer' };
         };
         agent = makeAgent(Agent, next);
         agent._enrichUserMessageWithCurrentPage = async (_tab, _messages, content) => {
@@ -433,7 +437,7 @@ for (const build of ['chrome', 'firefox']) {
           if (name === 'get_accessibility_tree') return { success: true, pageContent: 'article "Context" [ref_1]' };
           assert.equal(name, 'done');
           delivered.push(args.summary);
-          return { success: true, done: true, summary: args.summary };
+          return { success: true, done: true, summary: args.summary, ...(args.outcome ? { outcome: args.outcome } : {}) };
         };
         const options = { detachedRequestId: 'ask-kept-run', askStreamingEnabled: true };
         const result = streaming
@@ -441,11 +445,11 @@ for (const build of ['chrome', 'firefox']) {
           : await agent.processMessage(tab, 'Read the current question', () => {}, 'ask', [], options);
         assert.equal(result, 'The answer');
         assert.equal(requests, 1);
-        assert.deepEqual(delivered, response === 'done' ? ['The answer'] : []);
+        assert.deepEqual(delivered, response === 'prose' ? [] : ['The answer']);
         assert.equal(agent._pageFeedbackRuns.size, 0);
       });
     }
-    for (const response of ['done', 'prose']) for (const change of ['unknown', 'navigation', 'style', 'frame', 'task_steering', 'document', 'mode_change']) {
+    for (const response of ['done', 'prose']) for (const change of ['unknown', 'navigation', 'style', 'frame_navigation', 'frame_unknown', 'frame_style', 'task_steering', 'document', 'mode_change']) {
       test(`${build}: ${streaming ? 'stream' : 'chat'} Ask ${response} is reconsidered after ${change}`, async () => {
         const tab = nextTab++, updates = [], delivered = [];
         let agent, send, requests = 0;
@@ -455,14 +459,18 @@ for (const build of ['chrome', 'firefox']) {
               assert.equal(agent.steerMessage(tab, 'Use the corrected question', { requestId: 'ask-guard-run', messageId: 'ask-correction' }).accepted, true);
             } else if (change === 'navigation') {
               agent._queuePageFeedback(tab, { kind: 'navigation', source: 'user', frameId: 0, before: PAGE_URL, after: PAGE_URL });
-            } else if (change === 'frame') {
-              agent._queuePageFeedback(tab, { kind: 'dom', source: 'page', frameId: 1, target: 'span#views' });
+            } else if (change === 'frame_navigation') {
+              agent._queuePageFeedback(tab, { kind: 'navigation', source: 'unknown', frameId: 1 });
+            } else if (change === 'frame_unknown') {
+              agent._queuePageFeedback(tab, { kind: 'dom', source: 'unknown', frameId: 1, target: 'span#views' });
+            } else if (change === 'frame_style') {
+              agent._queuePageFeedback(tab, { kind: 'dom', source: 'page', frameId: 1, target: 'style' });
             } else if (change === 'document') {
               documents.set(tab, 'new-document'); send({});
             } else if (change === 'mode_change') {
               agent._runModeOverrides.set(tab, 'act'); send({});
-            } else send({ kind: change === 'human_input' ? 'input' : 'dom',
-              source: change === 'human_input' ? 'user' : change === 'unknown' ? 'unknown' : 'page',
+            } else send({ kind: 'dom',
+              source: change === 'unknown' ? 'unknown' : 'page',
               ...(change === 'style' ? { target: 'style' } : {}) });
             return response === 'done' ? call('stale-answer', 'done', { summary: 'Old answer' }) : { content: 'Old answer' };
           }

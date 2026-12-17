@@ -44268,10 +44268,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       && scheduledResumeIdx !== activeTaskIdx
       ? messages[scheduledResumeIdx]
       : null;
-    const activeTaskPinnedMessages = activeTaskBinding.pinnedIndices
-      .filter(index => index !== originalTaskIdx && index !== scheduledResumeIdx)
-      .map(index => messages[index])
-      .filter(Boolean);
+    const activeTaskPinnedIndices = activeTaskBinding.pinnedIndices
+      .filter(index => index !== originalTaskIdx && index !== scheduledResumeIdx && messages[index]);
+    const activeTaskPinnedMessages = activeTaskPinnedIndices.map(index => messages[index]);
     const activeTaskPinnedSet = new Set(activeTaskPinnedMessages);
     // Pin the scratchpad alongside system so the model's self-written notes
     // survive summarization. Stripped from old/recent slices below to avoid
@@ -44288,13 +44287,19 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // for long-horizon tasks and caused the model to "forget" outcomes from
     // ~8 steps back (e.g. the file list from list_downloads).
     const keepRecent = 30;
-    // Exclude pinned task anchors from both summary and recent slices.
+    // Exclude pinned task anchors from summary; keep active-task turns that
+    // already live inside the recent slice in chronological place so an earlier
+    // user turn in `recentMessages` can never end up after the active task.
     const afterPin = originalTaskIdx >= 0 ? originalTaskIdx + 1 : 1;
     const recentStart = Math.max(afterPin, messages.length - keepRecent);
     const oldMessagesRaw = messages.slice(afterPin, recentStart);
     const recentMessagesRaw = messages.slice(recentStart);
-    const protectedPostActiveRecent = activeTask && activeTaskIdx >= recentStart
-      ? new Set(messages.slice(activeTaskIdx + 1))
+    const pinnedAbove = activeTaskPinnedIndices
+      .filter(index => index < recentStart)
+      .map(index => messages[index]);
+    const lastPinnedIdx = activeTaskPinnedIndices.length ? Math.max(...activeTaskPinnedIndices) : -1;
+    const protectedPostActiveRecent = lastPinnedIdx >= recentStart
+      ? new Set(messages.slice(lastPinnedIdx))
       : new Set();
     const oldMessages = oldMessagesRaw.filter(m => (
       !activeTaskPinnedSet.has(m)
@@ -44304,8 +44309,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       && !this._isLocalConversationStatusMessage(m)
     ));
     const recentMessages = recentMessagesRaw.filter(m => (
-      !activeTaskPinnedSet.has(m)
-      && m !== scheduledResumeMsg
+      m !== scheduledResumeMsg
       && !this._isScheduledResumeTurn(m)
       && !this._isPinnedAgentStateMessage(m)
       && !this._isLocalConversationStatusMessage(m)
@@ -44357,17 +44361,22 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       };
       const moveOldestRecentToSummary = () => {
         if (!canMoveOldestRecentToSummary()) return false;
-        oldMessages.push(recentMessages.shift());
+        const shifted = recentMessages.shift();
+        if (activeTaskPinnedSet.has(shifted)) {
+          pinnedAbove.push(shifted);
+        } else {
+          oldMessages.push(shifted);
+        }
         while (recentMessages.length && recentMessages[0].role === 'tool' && canMoveOldestRecentToSummary()) {
           oldMessages.push(recentMessages.shift());
         }
         return true;
       };
       while (oldMessages.length < 4 && moveOldestRecentToSummary()) {}
-      const pinnedChars = reportingChars + this._estimateContextChars([systemMsg, originalTask, ...activeTaskPinnedMessages, scheduledResumeMsg, scratchpadMsg, memoryMsg, progressMsg].filter(Boolean));
+      const fixedPromptChars = reportingChars + this._estimateContextChars([systemMsg, originalTask, ...activeTaskPinnedMessages, scheduledResumeMsg, scratchpadMsg, memoryMsg, progressMsg].filter(Boolean));
       const compactOverheadChars = 3000; // summary wrapper + ack + manual summary fallback
       const fixedPromptOverheadChars = fixedPromptOverheadTokens * 4;
-      const fixedPromptTokens = Math.ceil(pinnedChars / 4) + fixedPromptOverheadTokens;
+      const fixedPromptTokens = Math.ceil(fixedPromptChars / 4) + fixedPromptOverheadTokens;
       if (toolSchemaTokens > 0 && fixedPromptTokens > hardPromptBudget) {
         // History cannot shrink a fixed prompt/schema/authority requirement.
         // Report the configuration limit without deleting genuine task data
@@ -44375,20 +44384,22 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         return { compacted: false, reason: 'fixed_prompt_above_context_budget', remaining: messages.length,
           tokens: usedTokens || null, budget: tokenBudget, hardPromptBudget, reservedOutputTokens, fixedPromptTokens };
       }
-      let maxRecentChars = Math.max(0, (tokenBudget * 4) - fixedPromptOverheadChars - pinnedChars - compactOverheadChars);
+      const currentPinnedAboveChars = () => reportingChars + this._estimateContextChars([systemMsg, originalTask, ...pinnedAbove, scheduledResumeMsg, scratchpadMsg, memoryMsg, progressMsg].filter(Boolean));
+      const softRecentChars = () => Math.max(0, (tokenBudget * 4) - fixedPromptOverheadChars - currentPinnedAboveChars() - compactOverheadChars);
+      const hardRecentChars = () => Math.max(0, (hardPromptBudget * 4) - fixedPromptOverheadChars - currentPinnedAboveChars() - compactOverheadChars);
       const liveGroupChars = this._estimateContextChars([...freshToolGroup]);
-      const hardRecentChars = Math.max(0, (hardPromptBudget * 4) - fixedPromptOverheadChars - pinnedChars - compactOverheadChars);
-      if (freshToolGroup.size && liveGroupChars > maxRecentChars && liveGroupChars <= hardRecentChars) {
+      const pinnedInRecentChars = this._estimateContextChars(recentMessages.filter(m => activeTaskPinnedSet.has(m) && !freshToolGroup.has(m)));
+      if (freshToolGroup.size && liveGroupChars + pinnedInRecentChars > softRecentChars() && liveGroupChars + pinnedInRecentChars <= hardRecentChars()) {
         // Fixed schemas plus the live result can exceed the proactive soft
         // threshold while fitting the real window with output reserved. Keep
         // the result; compact earlier groups against that actual headroom.
-        maxRecentChars = hardRecentChars;
         usingHardWindowHeadroom = true;
       }
-      while (oldMessages.length >= 4 && canMoveOldestRecentToSummary() && this._estimateContextChars(recentMessages) > maxRecentChars) {
+      const maxRecentChars = () => (usingHardWindowHeadroom ? hardRecentChars() : softRecentChars());
+      while (oldMessages.length >= 4 && canMoveOldestRecentToSummary() && this._estimateContextChars(recentMessages) > maxRecentChars()) {
         moveOldestRecentToSummary();
       }
-      retainedRecentOverBudget = this._estimateContextChars(recentMessages) > maxRecentChars;
+      retainedRecentOverBudget = this._estimateContextChars(recentMessages) > maxRecentChars();
     }
 
     const minSummarizableMessages = tooManyTokens && oldMessages.some(m => m?.role === 'user') ? 1 : 4;
@@ -44496,10 +44507,16 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // short answer fragment into an independent task.
     const taskAuthorityNotice = activeTask
       ? (activeTaskBinding.updates
-        ? 'The original request and ordered genuine user corrections pinned above together are the CURRENT ACTIVE TASK. Later corrections supersede earlier instructions they change; unrelated earlier tasks remain context only.'
+        ? (pinnedAbove.length
+          ? 'The original request and ordered genuine user corrections pinned above together are the CURRENT ACTIVE TASK. Later corrections supersede earlier instructions they change; unrelated earlier tasks remain context only.'
+          : 'The original request pinned above and the ordered genuine user corrections in the recent turns below together are the CURRENT ACTIVE TASK. Later corrections supersede earlier instructions they change; unrelated earlier tasks remain context only.')
         : activeTaskBinding.clarificationIndex >= 0
-        ? 'The planner clarification context and genuine user answer pinned above together are the CURRENT ACTIVE TASK. Earlier user tasks outside that clarified chain are context only and do not regain authority.'
-        : 'The latest genuine user task pinned above is the CURRENT ACTIVE TASK. Earlier user tasks, including the original task, are context only and do not regain authority.')
+        ? (pinnedAbove.length
+          ? 'The planner clarification context and genuine user answer pinned above together are the CURRENT ACTIVE TASK. Earlier user tasks outside that clarified chain are context only and do not regain authority.'
+          : 'The planner clarification context and genuine user answer in the recent turns below together are the CURRENT ACTIVE TASK. Earlier user tasks outside that clarified chain are context only and do not regain authority.')
+        : (pinnedAbove.length
+          ? 'The latest genuine user task pinned above is the CURRENT ACTIVE TASK. Earlier user tasks, including the original task, are context only and do not regain authority.'
+          : 'The latest genuine user task in the recent turns below is the CURRENT ACTIVE TASK. Earlier user tasks, including the original task, are context only and do not regain authority.'))
       : 'The original user task pinned above remains the CURRENT ACTIVE TASK.';
     const summaryMsg = { role: 'user', content: `[Context window was trimmed to stay within budget. ${taskAuthorityNotice} Continue the current active task. ${summaryText}]` };
     const summaryAck = { role: 'assistant', content: activeTask
@@ -44509,7 +44526,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     messages.length = 0;
     messages.push(systemMsg);
     if (originalTask) messages.push(originalTask);
-    messages.push(...activeTaskPinnedMessages);
+    messages.push(...pinnedAbove);
     if (scheduledResumeMsg) messages.push(scheduledResumeMsg);
     if (scratchpadMsg) messages.push(scratchpadMsg);
     if (memoryMsg) messages.push(memoryMsg);
@@ -45669,8 +45686,10 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     const memoryMsg = memoryIdx >= 0 ? messages[memoryIdx] : null;
     const progressIdx = this._findProgressLedgerIndex(messages);
     const progressMsg = progressIdx >= 0 ? messages[progressIdx] : null;
+    const lastPinnedIdx = taskBinding.pinnedIndices.length ? Math.max(...taskBinding.pinnedIndices) : -1;
     const keepLast = 6; // keep only 6 most recent messages
-    const recent = messages.slice(-keepLast).filter(m => !pinnedTaskSet.has(m) && m !== scheduledResumeMsg && !this._isScheduledResumeTurn(m) && !this._isPinnedAgentStateMessage(m));
+    const recentStart = Math.max(messages.length - keepLast, lastPinnedIdx + 1);
+    const recent = messages.slice(recentStart).filter(m => !pinnedTaskSet.has(m) && m !== scheduledResumeMsg && !this._isScheduledResumeTurn(m) && !this._isPinnedAgentStateMessage(m));
 
     // Drop any leading `tool` messages whose requesting assistant turn fell
     // outside the kept window. Both OpenAI-compatible and Anthropic APIs reject

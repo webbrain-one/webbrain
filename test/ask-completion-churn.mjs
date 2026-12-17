@@ -273,4 +273,111 @@ for (const build of ['chrome', 'firefox']) {
       assert.deepEqual(f.counts(), { mainCalls: 5, scopeCalls: 0 });
     } finally { f.clean(); }
   });
+  for (const streaming of [false, true]) for (const outcome of ['partial', 'failed']) {
+    test(`${build}: ${streaming ? 'stream' : 'chat'} Ask done with outcome ${outcome} survives child-frame churn via scope check`, async () => {
+      const f = fixture(Agent, { streaming, response: 'done', beforeDispatch: true });
+      const endings = [];
+      const originalChat = f.agent._activeProvider(f.tab).chat;
+      const originalStream = f.agent._activeProvider(f.tab).chatStream;
+      const wrap = result => result?.toolCalls?.length
+        ? { toolCalls: [{ ...result.toolCalls[0], function: { name: 'done',
+          arguments: JSON.stringify({ ...JSON.parse(result.toolCalls[0].function.arguments), outcome }) } }] }
+        : result;
+      f.agent._activeProvider(f.tab).chat = async messages => wrap(await originalChat(messages));
+      f.agent._activeProvider(f.tab).chatStream = async function*(messages) {
+        for await (const chunk of originalStream(messages)) {
+          if (chunk.type === 'tool_call') {
+            yield { type: 'tool_call', content: chunk.content.map(tc => ({ ...tc, function: { name: 'done',
+              arguments: JSON.stringify({ ...JSON.parse(tc.function.arguments), outcome }) } })) };
+          } else yield chunk;
+        }
+      };
+      const originalExecute = f.agent.executeTool;
+      f.agent.executeTool = async (tab_, name, args) => {
+        const res = await originalExecute(tab_, name, args);
+        return name === 'done' ? { ...res, outcome: args.outcome } : res;
+      };
+      try {
+        const options = { detachedRequestId: `owned-outcome-${f.tab}`, askStreamingEnabled: true,
+          onRunFinished: status => endings.push(status) };
+        const result = streaming
+          ? await f.agent.processMessageStream(f.tab, 'Draft a conversation-only announcement from the facts above.',
+            (type, data) => f.updates.push({ type, data }), 'ask', options)
+          : await f.agent.processMessage(f.tab, 'Draft a conversation-only announcement from the facts above.',
+            (type, data) => f.updates.push({ type, data }), 'ask', [], options);
+        assert.equal(result, f.fresh);
+        assert.deepEqual(f.counts(), { mainCalls: 1, scopeCalls: 1 });
+        assert.deepEqual(f.dispatched, [f.fresh]);
+        assert.deepEqual(endings, [outcome]);
+      } finally { f.clean(); }
+    });
+  }
+  test(`${build}: ask_response_scope receives body-free detached external fetch receipts without leaking bodies or same-origin reads`, async () => {
+    const f = fixture(Agent, { streaming: false, response: 'done' });
+    f.agent._skipPermissionGate = true;
+    f.agent._ensureGateSetting = async () => true;
+    const seenInputs = [];
+    const provider = f.agent._activeProvider(f.tab);
+    let step = 0;
+    const triggerChildChurn = () => {
+      f.agent.observePageNavigation({ tabId: f.tab, frameId: 7, parentFrameId: 0,
+        url: `https://owned-frame.invalid/nav-${++step}`, documentId: `child-nav-${step}` }, 'committed');
+      const sender = { tab: { id: f.tab }, frameId: 7, documentId: `child-nav-${step}`, url: `https://owned-frame.invalid/nav-${step}` };
+      const binding = f.agent.pageMonitorState(sender, `child-nav-token-${step}`);
+      f.agent.observePageFeedback(sender, { ...binding, seq: 1, kind: 'dom', source: 'unknown', revision: step, target: 'div#ad' });
+    };
+    provider.chat = async messages => {
+      if (messages[0]?.content?.startsWith('You classify whether one proposed terminal WebBrain Ask answer')) {
+        const payload = JSON.parse(messages[1].content);
+        seenInputs.push(payload);
+        return { content: '{"pageIndependent":true}' };
+      }
+      if (step === 0) {
+        triggerChildChurn();
+        return { toolCalls: [
+          { id: 'ext-1', function: { name: 'fetch_url', arguments: JSON.stringify({ url: 'https://external.example/profile' }) } },
+          { id: 'same-1', function: { name: 'fetch_url', arguments: JSON.stringify({ url: pageUrl + 'status' }) } },
+          { id: 'vis-1', function: { name: 'research_url', arguments: JSON.stringify({ url: 'https://external.example/tab' }) } },
+        ] };
+      }
+      triggerChildChurn();
+      return { toolCalls: [{ id: 'done-partial', function: { name: 'done',
+        arguments: JSON.stringify({ summary: 'External profile returned HTTP 999.', outcome: 'partial' }) } }] };
+    };
+    f.agent.executeTool = async (_tab, name, args) => {
+      if (name === 'fetch_url' && args.url === 'https://external.example/profile') {
+        return { success: false, status: 999, error: 'Fetch returned HTTP 999', retrieval: 'background_fetch',
+          visibleTabOpened: false, activeTabChanged: false, text: 'SECRET_EXTERNAL_BODY_MUST_NOT_LEAK' };
+      }
+      if (name === 'fetch_url') {
+        return { success: true, status: 200, retrieval: 'background_fetch', visibleTabOpened: false, activeTabChanged: false, text: 'SAME_ORIGIN_BODY' };
+      }
+      if (name === 'research_url') {
+        return { success: true, status: 200, visibleTabOpened: true, activeTabChanged: false, text: 'VISIBLE_TAB_BODY' };
+      }
+      if (name === 'done') return { done: true, success: true, summary: args.summary, outcome: args.outcome };
+      return { success: true, pageContent: 'region "Fixture" [ref_1]', url: pageUrl };
+    };
+    try {
+      const result = await f.agent.processMessage(f.tab, 'no linkedin?', () => {}, 'ask', [],
+        { detachedRequestId: `detached-receipts-${f.tab}`, askStreamingEnabled: false });
+      assert.equal(result, 'External profile returned HTTP 999.');
+      assert.equal(seenInputs.length, 1);
+      assert.equal(seenInputs[0].user_request, 'no linkedin?');
+      const prior = JSON.parse(seenInputs[0].prior_context);
+      const receipts = prior.filter(item => item.role === 'tool');
+      assert.deepEqual(receipts, [{
+        role: 'tool',
+        tool: 'fetch_url',
+        detached: true,
+        url: 'https://external.example/profile',
+        success: false,
+        status: 999,
+        error: 'Fetch returned HTTP 999',
+      }]);
+      assert.equal(seenInputs[0].prior_context.includes('SECRET_EXTERNAL_BODY_MUST_NOT_LEAK'), false);
+      assert.equal(seenInputs[0].prior_context.includes('SAME_ORIGIN_BODY'), false);
+      assert.equal(seenInputs[0].prior_context.includes('VISIBLE_TAB_BODY'), false);
+    } finally { f.clean(); }
+  });
 }

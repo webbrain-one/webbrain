@@ -144,4 +144,48 @@ for (const build of ['chrome', 'firefox']) {
     assert.ok(result.fixedPromptTokens > result.hardPromptBudget); assert.equal(result.reservedOutputTokens, 4096);
     assert.equal(JSON.stringify(messages), before, 'Fixed capacity is a configuration limit, not truncatable genuine task data.');
   });
+
+  test(`${build}: multi-turn compaction preserves chronological active-task authority when an earlier user turn stays recent`, async () => {
+    const provider = { contextWindow: 128000, maxOutputTokens: 4096, supportsVision: false };
+    const agent = new Agent({ getActive: () => provider });
+    agent._chatWithCostAllowance = async () => ({ content: 'Earlier turn summarized.' });
+    const messages = [
+      { role: 'system', content: 'sys' },
+      { role: 'user', content: 'when was this aired?', webbrainUserAuthoredText: 'when was this aired?' },
+    ];
+    for (let i = 0; i < 14; i++) {
+      messages.push(
+        { role: 'assistant', tool_calls: [{ id: `r0-${i}`, type: 'function', function: { name: 'fetch_url', arguments: '{}' } }] },
+        { role: 'tool', tool_call_id: `r0-${i}`, content: JSON.stringify({ success: true, text: `Turn 0 step ${i}` }) },
+      );
+    }
+    messages.push(
+      { role: 'assistant', content: 'It aired on Feb 25, 2023.' },
+      { role: 'user', content: 'what is he doing now?', webbrainUserAuthoredText: 'what is he doing now?' },
+      { role: 'assistant', content: 'Could not confirm his current job.' },
+      { role: 'user', content: 'no linkedin?', webbrainUserAuthoredText: 'no linkedin?' },
+      { role: 'assistant', tool_calls: [{ id: 'r2-1', type: 'function', function: { name: 'fetch_url', arguments: '{}' } }] },
+      { role: 'tool', tool_call_id: 'r2-1', content: JSON.stringify({ success: false, status: 999, error: 'Fetch returned HTTP 999' }) },
+    );
+    agent.conversations.set(tabId, messages);
+    const result = await agent._manageContext(tabId, messages, () => {}, null, { force: true });
+    assert.equal(result.compacted, true);
+    const binding = agent._activeTaskBinding(messages);
+    assert.equal(binding.text, 'no linkedin?', 'Compaction must not invert an earlier recent user turn past the current active task');
+    const priorIdx = messages.findIndex(m => m.role === 'user' && m.webbrainUserAuthoredText === 'what is he doing now?');
+    assert.ok(priorIdx >= 0 && priorIdx < binding.taskIndex, 'Earlier recent user turn stays chronologically before the active task');
+    assert.equal(messages.filter(m => m.role === 'user' && m.webbrainUserAuthoredText === 'no linkedin?').length, 1);
+
+    const emergency = [
+      { role: 'system', content: 'sys' },
+      { role: 'user', content: 'when was this aired?', webbrainUserAuthoredText: 'when was this aired?' },
+      { role: 'assistant', content: 'It aired on Feb 25, 2023.' },
+      { role: 'user', content: 'what is he doing now?', webbrainUserAuthoredText: 'what is he doing now?' },
+      { role: 'assistant', content: 'Could not confirm his current job.' },
+      { role: 'user', content: 'no linkedin?', webbrainUserAuthoredText: 'no linkedin?' },
+      { role: 'assistant', content: 'Checking LinkedIn.' },
+    ];
+    agent._emergencyTrim(emergency);
+    assert.equal(agent._activeTaskBinding(emergency).text, 'no linkedin?', 'Emergency trim must never place an older user turn after the pinned active task');
+  });
 }

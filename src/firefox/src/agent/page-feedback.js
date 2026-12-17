@@ -2,7 +2,7 @@ import { acceptCalculationAnswerForm, calculationAnswerFormMessages, canRetainPa
 import { accountFeedbackSupersession, resetFeedbackSupersession } from './page-feedback-recovery.js';
 import { captureMediaDownloadStateInPage } from './media-download-binding.js';
 import * as trace from '../trace/recorder.js';
-import { buildAskResponseScopeMessages, parseAskResponseScope } from './ask-response-scope.js';
+import { ASK_RESPONSE_SCOPE_LIMITS, buildAskResponseScopeMessages, parseAskResponseScope } from './ask-response-scope.js';
 import { withCompletionTimeout } from './completion-verifier.js';
 import { blockedPullPanel } from './compact-completion.js';
 
@@ -53,6 +53,14 @@ const mainFrameNavigation = event => event?.kind === 'navigation'
   && !(Number.isSafeInteger(event.frameId) && event.frameId > 0);
 const askRelevantFeedback = events => events.filter(event => !['scroll', 'selection', 'resize'].includes(event?.kind)
   && (event?.source !== 'user' || mainFrameNavigation(event)));
+const BASE_STYLE_LINK = /^(?:base|style|link)(?:$|[\s#.])/;
+// Read-only Ask answers survive passive DOM ticks in embedded iframes (e.g.
+// animated ad banners) just like main-document counters. Child-frame
+// navigations, unattributed DOM changes, style/base/link updates and Act mode
+// keep their stricter fences.
+const isPassiveAskFeedback = events => !!events?.length && events.every(event => event?.kind === 'dom'
+  && event.source === 'page' && Number.isSafeInteger(event.frameId) && event.frameId >= 0
+  && !BASE_STYLE_LINK.test(typeof event.target === 'string' ? event.target : ''));
 // Vision mode: automatic churn, or a top-level viewport change of no known
 // origin (the debugger infobar appearing, a window resize). Before a decision
 // both are judged by comparing the screen with what the model last saw
@@ -108,12 +116,16 @@ function askAnswerCandidate(calls, withoutTools, content) {
   if (!Array.isArray(calls) || calls.length !== 1 || calls[0]?.function?.name !== 'done') return '';
   try {
     const args = JSON.parse(calls[0].function.arguments);
-    return args && typeof args === 'object' && !Array.isArray(args) && Object.keys(args).length === 1
-      && typeof args.summary === 'string' ? args.summary : '';
+    if (!args || typeof args !== 'object' || Array.isArray(args) || typeof args.summary !== 'string') return '';
+    const keys = Object.keys(args);
+    if (keys.some(key => key !== 'summary' && key !== 'outcome')) return '';
+    if (Object.prototype.hasOwnProperty.call(args, 'outcome')
+        && !['partial', 'failed'].includes(args.outcome)) return '';
+    return args.summary;
   } catch { return ''; }
 }
 
-function askPriorContext(agent, messages) {
+function askPriorContextEntries(agent, messages) {
   const prior = [], doneSummaries = new Map();
   for (const message of messages) {
     if (message?.role === 'tool' && doneSummaries.has(message.tool_call_id)) {
@@ -140,8 +152,60 @@ function askPriorContext(agent, messages) {
     if (content != null && typeof content !== 'string') return null;
     if (content) prior.push({ role: message.role, content });
   }
+  return prior;
+}
+
+// Body-free receipts for completed detached external URL fetches in the active
+// turn so ask_response_scope can distinguish off-page fetches from live-tab claims.
+function askDetachedFetchReceipts(agent, messages, tabUrl) {
+  let tabOrigin = '';
+  try { tabOrigin = tabUrl ? new URL(tabUrl).origin : ''; } catch {}
+  if (!tabOrigin || tabOrigin === 'null') return [];
+  const pending = new Map(), receipts = [];
+  for (const message of messages) {
+    if (message?.role === 'assistant') {
+      for (const call of message.tool_calls || []) {
+        const name = call?.function?.name;
+        if (!call?.id || !['fetch_url', 'research_url'].includes(name)) continue;
+        const args = pageFeedbackCallArgs(call);
+        if (!args || pageFeedbackCallPolicy(name, args).kind !== 'independent') continue;
+        let fetchOrigin = '';
+        try { fetchOrigin = new URL(args.url).origin; } catch {}
+        if (!fetchOrigin || fetchOrigin === 'null' || fetchOrigin === tabOrigin) continue;
+        pending.set(call.id, { tool: name, url: clean(args.url, 300) });
+      }
+      continue;
+    }
+    if (message?.role !== 'tool' || !pending.has(message.tool_call_id)) continue;
+    const call = pending.get(message.tool_call_id);
+    pending.delete(message.tool_call_id);
+    try {
+      const result = JSON.parse(agent._unwrapUntrusted(message.content));
+      if (!result || typeof result !== 'object' || result.visibleTabOpened === true || result.activeTabChanged === true
+          || result.retrieval === 'active_tab' || result.skipped === true || result.noDispatch === true) continue;
+      receipts.push({
+        role: 'tool',
+        tool: call.tool,
+        detached: true,
+        url: call.url,
+        success: result.success === true,
+        ...(Number.isSafeInteger(result.status) ? { status: result.status } : {}),
+        ...(typeof result.error === 'string' && result.error.trim() ? { error: clean(result.error, 200) } : {}),
+      });
+    } catch { /* Ignore non-JSON tool payloads. */ }
+  }
+  return receipts.slice(-8);
+}
+
+function askPriorContext(agent, messages, currentTurnMessages = [], tabUrl = '') {
+  const prior = askPriorContextEntries(agent, messages);
+  if (prior === null) return null;
   // Do not clip a previous turn's late qualification or live-source requirement.
-  return JSON.stringify(prior);
+  const base = JSON.stringify(prior);
+  const receipts = askDetachedFetchReceipts(agent, currentTurnMessages, tabUrl);
+  if (!receipts.length) return base;
+  const withReceipts = JSON.stringify([...prior, ...receipts]);
+  return withReceipts.length <= ASK_RESPONSE_SCOPE_LIMITS.priorContext ? withReceipts : base;
 }
 
 // Content-free diagnostics only: no event target, URL, value or identity token.
@@ -1406,7 +1470,7 @@ export const pageFeedbackMethods = {
         || !await this._pageFeedbackAskDocumentCurrent(tabId, run, state)) return false;
     // Ordinary passive updates already retain terminal replies. Classify only
     // a harder rejection, or reuse an existing exact answer proof at dispatch.
-    if (!run.askReplyScope?.independent && isPassivePageFeedback(askRelevantFeedback([...run.events.values()]))
+    if (!run.askReplyScope?.independent && isPassiveAskFeedback(askRelevantFeedback([...run.events.values()]))
         && this._pageFeedbackStateCurrent(tabId, run, state)) return false;
     const readRevision = run.askReplyReadRevision || 0;
     let scope = run.askReplyScope;
@@ -1414,8 +1478,10 @@ export const pageFeedbackMethods = {
         || scope.answer !== answer) {
       const messages = this.conversations?.get(tabId) || [];
       const binding = this._activeTaskBinding?.(messages);
-      const prior = messages.slice(0, Math.max(0, binding?.taskIndex ?? 0));
-      const priorContext = askPriorContext(this, prior);
+      const taskIndex = Number.isInteger(binding?.taskIndex) ? binding.taskIndex : -1;
+      const prior = messages.slice(0, Math.max(0, taskIndex));
+      const currentTurn = taskIndex >= 0 ? messages.slice(taskIndex + 1) : [];
+      const priorContext = askPriorContext(this, prior, currentTurn, state.url);
       const input = buildAskResponseScopeMessages({ task: binding?.text || '', answer, priorContext });
       if (!input) return false;
       const provider = this._activeProvider?.(tabId), runId = this.currentRunId?.get(tabId);
@@ -2191,10 +2257,12 @@ export const pageFeedbackMethods = {
     const canRetain = (feedback, options) => {
       const current = askAnswer ? askRelevantFeedback(feedback) : feedback;
       if (askAnswer && !current.length) return true;
-      return readonlyResponse ? isPassivePageFeedback(current)
-        : canRetainPageFeedbackCalls(responseToolCalls, state, page,
-          this._monitoringRetryCurrent(tabId, run) ? current.map(event => event.source === 'unknown' && event.kind === 'dom'
-            ? { ...event, source: 'page' } : event) : current, options);
+      if (readonlyResponse) return askAnswer ? isPassiveAskFeedback(current) : isPassivePageFeedback(current);
+      const effective = askAnswer && isPassiveAskFeedback(current)
+        ? current.map(event => event.frameId > 0 ? { ...event, frameId: 0 } : event) : current;
+      return canRetainPageFeedbackCalls(responseToolCalls, state, page,
+        this._monitoringRetryCurrent(tabId, run) ? effective.map(event => event.source === 'unknown' && event.kind === 'dom'
+          ? { ...event, source: 'page' } : event) : effective, options);
     };
     let unverifiedActionContext = false, unbindableActionTarget = false;
     let retained = sameDocument && canRetain(events)
@@ -2345,9 +2413,10 @@ export const pageFeedbackMethods = {
       if (recovery.stop) run.recoveryResult = recovery;
     } else if (!counted) resetFeedbackSupersession(run);
     const observedFeedback = [...decisionEvents, ...decisionPending];
+    const passiveFeedback = askScope ? isPassiveAskFeedback : isPassivePageFeedback;
     const feedbackReason = !sameDocument ? 'intervention_or_document'
       : !observedFeedback.length ? (askScope ? 'viewing_activity' : 'intervention_or_document')
-        : isPassivePageFeedback(decisionEvents) && (!decisionPending.length || isPassivePageFeedback(decisionPending)) ? 'passive_dom'
+        : passiveFeedback(decisionEvents) && (!decisionPending.length || passiveFeedback(decisionPending)) ? 'passive_dom'
           : isAutomaticPageFeedback(observedFeedback) ? 'automatic_page' : 'intervention_or_document';
     if (accepted) {
       for (const call of responseToolCalls) {
