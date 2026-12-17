@@ -4,10 +4,24 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
-## [Unreleased]
+## [52.0.0] - 2026-12-17
 
 ### Added
-- Generate images and videos with Yir in Chrome and Firefox. WebBrain requests a quote from gateway.yir.ai before generation and caps the cost at the quoted amount.
+- Generate images and videos with **Yir** under Settings → Models → Generative in Chrome and Firefox (`alibaba/z-image-turbo` for images and `google/veo-3.1-lite-generate-001` for video by default). WebBrain requests a quote from `gateway.yir.ai` before generation, caps spending at the quoted amount, plans 1080p Veo Lite scenes in 8-second clips before quoting, and checks duration and resolution for the default video model.
+- **Murshid 0.1.10** desktop browser adds an optional Arc Sidebar workspace mode (Spaces, Favorites, Pinned URLs & Folders, 24-hour Auto-Archive, Boosts & Shadow-DOM Zapper, and Easels), WebBrain agent invocation from the `⌘T` / Command Bar (`@`, `?`, `/ask`, `/act`) alongside Site Search and tab/action filtering, Tab Sleeping/Discarding with atomic session restoration, Shift+Click Peek preview, HTTPS-Only main-frame upgrades with downgrade-loop guards, Adblock Strict mode, an inline persistent per-origin permission bar, and an opt-in local Unix-socket / named-pipe MCP server (`--mcp` stdio bridge) with per-client approval, password redaction, and private-tab isolation.
+- Localized all search-intent landing pages (including `/apocalypse-mode/`) and video use-case walkthroughs across all 22 website languages with a header language switcher, `hreflang` alternates, sitemap entries, and middleware routing.
+- Added the V51 Vision-Mode benchmark suite (`test/bench/`) across 32 Turn-1 routing cases, 24 multi-turn visual recovery scenarios, and 12 live Playwright episodes, and published the V51 Vision-Mode benchmark blog post and RTX 5090 telemetry archive.
+
+### Changed
+- **Help Improve WebBrain** masked training captures now redraw standard canonical interface labels on masked screenshots, render masked form fields with focus rings and fixed-dimension write indicators for verified edits without exposing input values or text lengths, and clarify the sharing notice across all 23 extension locales.
+- Removed the preview build disclaimer from landing and use-case pages, and updated `llms.txt` to be general-purpose while preserving the MCP section.
+- Updated `vite` from 7.3.7 to 7.3.8 in `newtab/`.
+
+### Fixed
+- **Ask mode** now recognizes `done({ summary, outcome: 'partial' | 'failed' })` replies and keeps read-only Ask answers through passive child-frame DOM churn while keeping navigations, unknown-source updates, style/base/link edits, and Act mode strict. Answer dependencies are revalidated against bounded background read receipts, detached `fetch_url` / `research_url` receipts are no longer misclassified as live-tab claims, redirect destinations are verified, and active-task turns, planner clarifications, and recent drafts are preserved during context compaction and emergency trimming. Chrome and Firefox.
+- Visual training frame scans now skip captions for clipped, transparent, or occluded labels (accounting for paint order, stacking wrappers, flex/grid `z-index`, clipping, and pseudo-element bounds) and detach the idle selection-shortcut host so stale surfaces do not block capture. Chrome and Firefox.
+- Fixed Arc navigation, tab discard, and session restoration in Murshid 0.1.10.
+- Fixed localized website routing and metadata: preserved URL fragments on unlocalized links, kept English `VideoObject` `inLanguage` on localized use-case pages, and replaced spread syntax in `web/middleware.js` `config.matcher` with static literals.
 
 ## [51.2.0] - 2026-12-16
 
