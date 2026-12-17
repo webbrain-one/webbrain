@@ -1,0 +1,2296 @@
+{
+  "chrome": {
+    "star_github": "Bigyan ng star sa GitHub",
+    "how_title": "Paano ito gumagana",
+    "what_it_does": "Kung ano ang ginagawa nito",
+    "what_people_use": "Kung para saan ito ginagamit ng mga tao",
+    "go_deeper": "Lalimin pa",
+    "tutorial_kicker": "Tutorial at integration",
+    "questions_answered": "Mga tanong, sinagot",
+    "spotlight_watch_duration": "Panoorin ang {duration}-segundong walkthrough",
+    "spotlight_offline": "Tuklasin ang offline kit",
+    "spotlight_apocalypse_title": "Modo Apocalypse",
+    "main_nav_aria": "Pangunahing nabigasyon",
+    "firefox_label": "Idagdag sa Firefox — libre",
+    "edge_label": "Idagdag sa Edge — libre",
+    "edge_label_other": "Tingnan ang mga pagpipilian sa download",
+    "watch_film": "Panoorin ang pelikula",
+    "film_aria": "Pelikula ng Modo Apocalypse",
+    "close_video_aria": "Isara ang video",
+    "film_video_aria": "WebBrain sa Modo Apocalypse",
+    "film_note_before": "Sa kasalukuyang bersyon, pumunta sa",
+    "film_note_link": "Mga Setting → Offline → Buksan ang Modo Apocalypse",
+    "kit_heading": "Ang iyong offline kit",
+    "kit_aria": "Tuklasin ang offline kit",
+    "kit_tab_prepare": "Bago ka umalis",
+    "kit_tab_offline": "Offline",
+    "kit_chat_title": "Lokal na chat",
+    "kit_chat_prepared": "Pumili ng text model sa Modo Apocalypse at hintayin itong matapos i-download. Magsubok ng tanong bago umalis.",
+    "kit_chat_disconnected": "Hingan ng paliwanag sa isang talata o balangkas ng draft ang iyong lokal na modelo. Kailangan pa rin ng koneksyon ang mga hosted na modelo.",
+    "kit_vision_title": "Lokal na vision",
+    "kit_vision_prepared": "Pumili ng model na kayang bumasa ng mga larawan, o mag-set up ng hiwalay na lokal na vision model sa supported device.",
+    "kit_vision_disconnected": "Basahin ang isang diagram o magtanong tungkol sa screenshot gamit ang image-capable na model na tumatakbo sa iyong device.",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "Pumili ng wika, tingnan ang laki ng file at kumpirmahin ang download. Maaari mo ring i-import ang sarili mong ZIM archive.",
+    "kit_wiki_disconnected": "Maghanap sa naka-download mong edisyon at bumasa ng buong mga artikulo. Gumagana ang archive kahit walang tumatakbong AI model.",
+    "kit_emergency_title": "Kahon ng Emergency",
+    "kit_emergency_prepared": "Kapag handa na ang pangunahing setup, buksan ang Kahon ng Emergency at piliin ang mga karagdagang reference na gusto mong panatilihin.",
+    "kit_emergency_disconnected": "Buksan ang mga textbook, reference PDF at karagdagang edisyon ng Wikipedia na na-save mo nang maaga.",
+    "kit_setup_before": "Buksan ang",
+    "kit_setup_strong": "Mga Setting → Offline → Buksan ang Modo Apocalypse",
+    "kit_setup_after": "sa WebBrain habang konektado ka.",
+    "kit_setup_guide": "Gabay sa setup",
+    "uc_feature_preview": "Preview ng feature",
+    "uc_read_docs": "Basahin ang docs",
+    "uc_follow_along": "Sumabay sa hakbang",
+    "uc_demo_details": "Detalye ng demo",
+    "uc_transcript_credits": "Transcript at credits",
+    "uc_video_transcript": "Transcript ng video",
+    "uc_what_video_shows": "Kung ano ipapakita ng video",
+    "uc_more_use_cases": "Iba pang use case",
+    "uc_open_video": "Buksan ang video",
+    "uc_caption_narrated": "{duration} sec · English narration at captions",
+    "uc_caption_plain": "{duration} sec · English captions",
+    "uc_music_prefix": "Musikang “Switch” ni WebBrain, pinaikli at hinalo sa ilalim ng",
+    "uc_disclosure": "Gumamit ng AI-generated na boses ang edited walkthrough na ito."
+  },
+  "relatedTitle": "Iba pang paraan gamitin ang WebBrain",
+  "closing": {
+    "title": "Libre, open-source, nasa browser mo sa wala pang isang minuto",
+    "body": "Lisensyado sa GPL-3.0-or-later ang WebBrain, gumagana sa Chrome, Edge, at Firefox, at walang kailangang account. Gamitin ang anumang model na gusto mo — kabilang ang lokal.",
+    "cta": "Idagdag sa Chrome — libre",
+    "github": "Bigyan ng star sa GitHub"
+  },
+  "pages": [
+    {
+      "slug": "ai-browser-agent",
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "AI browser agent",
+      "title": "Isang AI browser agent na gumagana sa lugar na ginagawaan mo na",
+      "metaTitle": "AI Browser Agent — Libre at Open-Source para sa Chrome, Edge at Firefox | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa Chrome, Edge, at Firefox. Binabasa nito ang mga page, sumasagot ng mga tanong, kumukuha ng data, at nagsasagawa ng mga task sa iyong pahintulot. Gumagana sa mga lokal na model (Ollama, LM Studio, llama.cpp) o anumang OpenAI-compatible na API.",
+      "lede": "Naninirahan ang WebBrain sa side panel ng browser mo. Binabasa nito ang page na tinitingnan mo, sumasagot ng mga tanong tungkol dito, kumukuha ng structured data, at nagsasagawa ng multi-step na mga task — nagki-click, nagta-type, at nagna-navigate para sa iyo. Libre, open-source, at sa iyo na pagtakbo sa mga lokal na model.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "Panoorin kung paano punan ng WebBrain ang isang sample workshop form para sa pagsusuri, tapos hanapin ang annual service charge sa isang property listing sa London."
+      },
+      "steps": [
+        {
+          "title": "I-install ang extension",
+          "body": "Idagdag ang WebBrain sa Chrome, Edge, o Firefox sa isang click. Walang account, walang setup wizard. Buksan ang side panel at handa na ito sa anumang page na tinitingnan mo."
+        },
+        {
+          "title": "Magtanong o kumilos",
+          "body": "Binabasa ng Mode ng Pagtatanong ang kasalukuyang page at sumasagot nang hindi binabago ang kahit ano. Ginagawa ng Mode ng Pagkilos ang trabaho: click, type, scroll, navigate, buksan ang mga tab. Ang mode ay napipili base sa iyong hinihingi — hindi kayang padalhin ng isang page ang agent na kumilos."
+        },
+        {
+          "title": "Manatili sa kontrol",
+          "body": "Ang mga mabibigat na galaw — pagsumite ng form, paggastos ng pera, pag-publish, pag-delete — ay naghihintay ng iyong pahintulot. Ipinapakita ng bawat run ang mga hakbang nito, at maaari mong itigil anumang oras at tingnan ang eksaktong nangyari."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Nauunawaan ang kahit anong page",
+          "body": "Mga artikulo, dashboard, form, SPA, at PDF — binabasa ng WebBrain ang tunay na accessibility tree, hindi lang ang HTML source, kaya nakikita nito ang iyong nakikita."
+        },
+        {
+          "title": "Multi-step na mga task",
+          "body": "Isang utos ay nagiging run: navigate, punan, kunin, ihambing sa mga tab, at iulat may kasamang mga source."
+        },
+        {
+          "title": "Gamitin ang kahit anong model",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter, o kahit anong OpenAI-compatible na endpoint — lumipat anumang oras."
+        },
+        {
+          "title": "Open source",
+          "body": "GPL-3.0-or-later. Suriin ang code, i-audit ang umuualis sa makina mo, i-fork ito, i-self-host."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Magsaliksik at maghambing",
+          "body": "Buksan ang maraming site, basahin ang mga ito, at makakuha ng sagot na may source sa halip na hula."
+        },
+        {
+          "title": "Mga form at back-office na gawain",
+          "body": "Paulit-ulit na entry, CMS update, ticket field — ilarawan ang trabaho nang isang beses."
+        },
+        {
+          "title": "Data on demand",
+          "body": "Mga talahanayan, listahan, at catalog mula sa kahit anong page, handang-kopya."
+        },
+        {
+          "title": "Tulong sa pagbabasa",
+          "body": "Mga buod, pagsasalin, at sagot sa mga tanong mula sa page na nasa harap mo."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ano ang AI browser agent?",
+          "a": "Software na gumagamit ng language model upang patakbuhin ang web browser na parang tao: pagbabasa ng mga page, pagki-click, pagta-type, pagna-navigate, at pag-uulat ng mga resulta. Tumatakbo ang WebBrain bilang extension sa loob ng tunay mong browser, kaya ginagamit nito ang iyong mga login, cookie, at bookmark — walang hiwalay na headless instance na kailangang i-configure."
+        },
+        {
+          "q": "Paano naiiba ang WebBrain sa Claude in Chrome o sa agent ng OpenAI?",
+          "a": "Libre at open-source ang WebBrain, gumagana sa Chrome, Edge, at Firefox, at tumatakbo sa model na pipili mo — kabilang ang mga ganap na lokal. Hindi ka naka-lock sa cloud ng isang vendor, at walang subscription para gamitin ang agent."
+        },
+        {
+          "q": "Kailangan ba ng subscription ang AI browser agent?",
+          "a": "Hindi. Walang bayad ang WebBrain mismo (GPL-3.0). Bayad lang ang model na dala mo — at sa Ollama, LM Studio, o llama.cpp, libre rin ang model."
+        },
+        {
+          "q": "Ligtas bang hayaan ang AI na namamahala sa browser ko?",
+          "a": "Default ng WebBrain ay read-only na Mode ng Pagtatanong. Ang mga Act run ay nakikita hakbang-hakbang at maaaring ihinto, at tinatanggihan ng matitigas na guard ang ilang mapanganib na bagay: maling chat recipient, pag-delete ng data, paggastos ng pera, paghawak ng credentials, at pag-publish ng hindi mo hiningi. Nakadokumento sa [modelo ng seguridad](/docs/safety/) ang bawat check."
+        },
+        {
+          "q": "Gumagana ba ito sa mga site na nangangailangan ng login?",
+          "a": "Oo — tumatakbo ito sa loob ng naka-sign in mong browser. Gumagana ang Gmail, LinkedIn, internal dashboard, at paywalled page gamit ang session na meron ka na."
+        }
+      ],
+      "tutorial": {
+        "title": "I-set up ang WebBrain sa loob ng ilang minuto",
+        "href": "/docs/settings/",
+        "body": "Mag-install, pumili ng model, at patakbuhin ang unang task mo — may kasamang screenshot."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "Browser automation",
+      "title": "I-automate ang Chrome gamit ang AI — walang code, walang Selenium",
+      "metaTitle": "I-automate ang Chrome gamit ang AI — Libreng Open-Source na Browser Automation | WebBrain",
+      "metaDescription": "I-automate ang Chrome gamit ang AI mula sa side panel: nagki-click, nagta-type, nagna-navigate, isinusara ang mga cookie banner, at pinupunan ang mga form ang WebBrain sa tunay mong naka-log in na browser. Walang script, walang driver, walang maintenance. Libre at open-source.",
+      "lede": "Ilarawan ang trabaho sa simpleng English. Pinapatakbo ng WebBrain ang Chrome (at Edge, Brave, Vivaldi, at Firefox) sa pamamagitan ng parehong debugging protocol na ginagamit ng mga automation framework — ngunit mula sa side panel, gamit ang mga login na meron ka na, at walang isinusulat o pinapanagaan.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "Ini-hambing ng WebBrain ang 60 Show HN post sa dalawang page, nagdeside sa pagkakanta ng puntos, at binubuksan ang discussion na may pinakamaraming komento."
+      },
+      "steps": [
+        {
+          "title": "Sabihin ang kailangang gawin",
+          "body": "\"Punan ang vendor form na ito gamit ang profile ko at isumite.\" Isang utos sa side panel — walang selector, walang test harness."
+        },
+        {
+          "title": "Pinapatakbo ng WebBrain ang page",
+          "body": "Binabasa nito ang tunay na kontrol ng page — button, input, select, menu, dialog — at nagki-click, nagta-type, at nagsusumite sa pamamagitan ng debugging protocol ng Chrome. Isinusara ang mga cookie banner bago ito mag-isip tungkol sa page."
+        },
+        {
+          "title": "Aprubahan ang mahalaga",
+          "body": "Read-only bilang default; ang pagsumite, pagbabayad, at pag-publish ay naghihintay ng iyong OK. Maaaring ihinto ang kahit anong run sa gitna nito, at i-save ang mga paulit-ulit na trabaho bilang workflow para sa one-click replay."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Ang tunay mong browser",
+          "body": "Mga naka-log in na session, extension, bookmark, at history — awtomasyon na nagsisimula kung saan ka huling tumigil, hindi sa blangkong headless profile."
+        },
+        {
+          "title": "Mga form, dialog, at upload",
+          "body": "Kinikilos ang mga native date picker, dropdown, confirmation dialog, at file upload bilang unang-klase na aksyon, hindi bilang hack."
+        },
+        {
+          "title": "Mga paulit-ulit na workflow",
+          "body": "I-compile ang matagumpay na run sa parameterized na workflow at i-replay ito mamaya mula sa side panel o sa [workflow editor](/workflow-editor/)."
+        },
+        {
+          "title": "Kahit anong model",
+          "body": "Patakbuhin ang awtomasyon sa lokal na Ollama model nang libre, o sa frontier model para sa mga makikitilad na site."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Paulit-ulit na pag-entry ng form",
+          "body": "Vendor portal, HR system, ticket queue — isang beses lang i-entry, paulit-paulit na i-replay."
+        },
+        {
+          "title": "CMS at back-office na update",
+          "body": "Pinipili ng mga site adapter para sa WordPress, Ghost, Drupal, Shopify at iba pa ang opisyal na API kapag ligtas ito."
+        },
+        {
+          "title": "Mga gawaing sa maraming site",
+          "body": "Ihambing ang presyo, kopyahin ang detalye mula sa email papunta sa form, punan ang parehong bagay sa tatlong tab."
+        },
+        {
+          "title": "Mga coding agent, namamaneho sa browser mo",
+          "body": "Pinapayagan ng [MCP server](/docs/mcp/) ang Claude Code, Codex, o Cursor na magpatakbo ng trabaho sa mga naka-sign in mong tab."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Paano ko i-a-automate ang Chrome gamit ang AI nang hindi nagsusulat ng code?",
+          "a": "I-install ang WebBrain extension at ilarawan ang task sa side panel. Hindi tulad ng Playwright, Selenium, o browser-use script, walang isinusulat, pinapatakbo, o pinapanagaan: binabasa ng agent ang live na page at umaangkop kapag ito nagbago."
+        },
+        {
+          "q": "Kaya ba ng AI na i-automate ang Chrome habang naka-log in ako?",
+          "a": "Oo. Tumatakbo ang WebBrain sa loob ng sarili mong Chrome profile, kaya gumagana ang Gmail, LinkedIn, dashboard, at intranet gamit ang session na meron ka na — walang headless login, walang pagnanasa ng bot-detection."
+        },
+        {
+          "q": "Kaya ba nito ang mga cookie banner at popup?",
+          "a": "Awtomatikong isinusara ang mga consent banner (OneTrust, Cookiebot, Didomi, Quantcast) bago mag-isip ang agent tungkol sa page. Natutukoy at tapat na iniuulat ang mga paywall sa halip na mag-hallucinate ng paglipad sa mga ito."
+        },
+        {
+          "q": "Maaari ko bang i-replay ang isang awtomasyon mamaya?",
+          "a": "Oo. Ang mga matagumpay na run ay nai-compile sa mga workflow na may nakasaad na parameter, tapos nai-replay sa Chrome o Firefox — ang parehong definition ay tumatakbo sa pareho."
+        },
+        {
+          "q": "Magkano ito?",
+          "a": "Libre at open-source ang WebBrain (GPL-3.0). Gamitin ang kahit anong model: walang bayad ang lokal na Ollama, LM Studio, o llama.cpp; ang mga cloud model ay nagsisingil sa normal na paraan."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain MCP server",
+        "href": "/docs/mcp/",
+        "body": "Patakbuhin ang parehong awtomasyon mula sa Claude, ChatGPT, o kahit anong MCP client."
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "Offline na AI at Wikipedia",
+      "title": "Modo Apocalypse",
+      "metaTitle": "Modo Apocalypse — Offline na Wikipedia at Lokal na AI | WebBrain",
+      "metaDescription": "Ihanda ang WebBrain para sa pagkawala ng internet. I-download ang Wikipedia, i-set up ang lokal na chat at vision, at panatilihin ang mga reference book na available offline sa iyong browser.",
+      "lede": "I-download ang Wikipedia at isang lokal na AI model habang konektado ka. Magpatuloy sa pagbabasa at pagtatanong kapag naglaho ang signal.",
+      "faq": [
+        {
+          "q": "Ano ang dapat kong gawin bago mawalan ng access sa internet?",
+          "a": "I-enable ang Modo Apocalypse habang online. Tapusin ang mga kinakailangang download, tapos patayin ang Wi-Fi at subukang buksan ang isang artikulo at magtanong. Kailangan pa rin ng kuryente ang device mo."
+        },
+        {
+          "q": "Maaari ko bang gamitin ito nang walang AI model?",
+          "a": "Oo. Maaaring maghanap at bumasa sa naka-download na Wikipedia archive nang walang model. Ang pagbuo ng sagot offline ay nangangailangan ng gumaganang lokal na model. Ang mga live site, cloud model at bagong download ay nangangailangan pa rin ng access sa internet."
+        },
+        {
+          "q": "Gaano kalaking space ang kakailanganin ko?",
+          "a": "Tingnan ang mga ipinapakitang laki bago kumpirmahin ang bawat download. Ang isang model ay maaaring umabot ng ilang gigabyte. Iba-iba ang edisyon ng Wikipedia ayon sa wika at kung kasama ang mga larawan. Maaari mo ring i-import ang compatible na .zim file na meron ka na."
+        },
+        {
+          "q": "Gumagana ba ang Modo Apocalypse sa Firefox?",
+          "a": "Sinusuportahan ng Firefox ang offline library. Ang mga built-in na WebGPU model ay nangangailangan ng supported Chromium browser at tugmang hardware. Para sa offline chat sa Firefox, kumonekta sa [lokal na model provider](/local-ai-browser/)."
+        },
+        {
+          "q": "Bakit gumawa ng offline na browser tool?",
+          "a": "Ang pagkawala ng internet ay pumuputol sa search at cloud AI. [Basahin ang kwento sa likod ng Modo Apocalypse](/blog/why-we-built-apocalypse-mode/) at kung paano nabuo ang offline library."
+        }
+      ],
+      "closing": {
+        "title": "Subukan bago mawala ang signal.",
+        "body": "Buksan ang Mga Setting → Offline sa WebBrain para magsimula."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "Lokal na AI browser",
+      "title": "Magpatakbo ng AI agent nang lokal — hindi umuualis sa makina mo ang mga page",
+      "metaTitle": "Magpatakbo ng AI Browser Agent nang Lokal — Pribado, Offline, Libre | WebBrain",
+      "metaDescription": "Patakbuhin ang browser AI agent nang ganap na offline gamit ang Ollama, LM Studio, o llama.cpp. Pinapanatili ng WebBrain ang mga page, prompt, at history sa device mo — walang cloud, walang API key, walang subscription. Gumagana kahit walang internet sa Modo Apocalypse.",
+      "lede": "Ituro ang WebBrain sa lokal na model at ang buong agent loop — pagbabasa, pagpaplano, pagkilos — ay tumatakbo sa hardware mo. Walang API key, walang per-token na bayad, walang nilalaman ng page na umuualis sa makina. Nagpapatuloy pa rin ito gamit ang naka-download na edisyon ng Wikipedia kahit wala nang internet.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "Buksan ang Mga Setting ng WebBrain, mag-load ng model mula sa tumatakbong llama.cpp server, subukan ang koneksyon at piliin ito para sa chat."
+      },
+      "steps": [
+        {
+          "title": "Mag-install ng lokal na runtime",
+          "body": "Ollama, LM Studio, o llama.cpp. Isang command — `ollama pull gemma3:27b` — o isang desktop app. Nakalista sa [providers guide](/docs/providers/) ang mga na-test na model at VRAM."
+        },
+        {
+          "title": "Ituro ang WebBrain dito",
+          "body": "Piliin ang provider sa Mga Setting at i-paste ang loopback endpoint mo (`http://localhost:11434`). Walang ibang nagbabago: ang parehong agent ay tumatakbo na sa GPU mo."
+        },
+        {
+          "title": "Magtrabaho nang offline-first",
+          "body": "Magtanong, kumuha, at mag-automate habang nananatili lahat sa device. Ang mga token-conscious na prompt, nakompres na screenshot, at pinakoteng context ay nagpapagana sa maliliit na GPU."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Pribado sa disenyo",
+          "body": "Sa lokal na provider, ang nilalaman ng page, prompt, at history ay hindi kailanman umuualis sa makina. May [privacy and data-flow doc](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md) na nagmamapa ng bawat byte."
+        },
+        {
+          "title": "Lokal na vision din",
+          "body": "Ipares ang mabilis na text model para sa pagpaplano sa lokal na vision model para sa pagbabasa ng screenshot — ang nakalaang vision setting ay gumagana sa llama.cpp at mga multimodal model ng Ollama."
+        },
+        {
+          "title": "Walang subscription",
+          "body": "Ang kuryente mo na ang bayad sa API. Walang limitasyong run sa sarili mong hardware."
+        },
+        {
+          "title": "Modo Apocalypse",
+          "body": "Panatilihin ang Wikipedia, lokal na chat, at mga piniling reference book na available habang walang internet. [Basahin ang setup guide](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Sensitibong trabaho",
+          "body": "Kalusugan, legal, pinansya: mga dokumento at dashboard na hindi dapat pumupunta sa third-party API."
+        },
+        {
+          "title": "Naka-lock na makina",
+          "body": "Corporate o air-gapped na setup kung saan loopback endpoint lang ang pinapayagan."
+        },
+        {
+          "title": "Zero na marginal cost",
+          "body": "Mag-automate buong araw nang hindi bantay ang token meter."
+        },
+        {
+          "title": "Pag-experimento sa model",
+          "body": "Palitan ang GGUF at quantization nang malaya — hindi nagbabago ang agent contract."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Anong mga lokal na model ang gumagana sa browser agent?",
+          "a": "Mga tool-calling na model na kasya sa hardware mo: Gemma 3/4, Qwen 3, Mistral, DeepSeek, at vision-capable na LFM2.5-VL o Qwen-VL — kahit ano na inaasikaso ng Ollama, LM Studio, o llama.cpp. Nakalista sa [providers guide](/docs/providers/) ang mga na-test na pipilian ayon sa VRAM."
+        },
+        {
+          "q": "Kailangan ko ba ng GPU?",
+          "a": "Makatutulong, pero hindi mandatory. Token-conscious ang WebBrain: maliliit na prompt, mas maliit na tool surface, iteratively na nakompres na screenshot, at context trimming — kaya magagamit ang 8–12 GB GPU at pasientsiyang CPU-only rig."
+        },
+        {
+          "q": "Tinanggihan ng Ollama ang mga request ng WebBrain — bakit?",
+          "a": "Pinapaghihigpitan ng Ollama ang browser origins bilang default. Itakda ang `OLLAMA_ORIGINS` para pahintulutan ang extension; nasa [Ollama guide](/docs/ollama/) at FAQ ang eksaktong value."
+        },
+        {
+          "q": "Talos bang kayang tumakbo nang walang internet?",
+          "a": "Oo. Pinapares ng Modo Apocalypse ang lokal na model, lokal na vision model, isang offline na edisyon ng Wikipedia, at ang Kahon ng Emergency para magpatuloy ang kaalaman at chat nang offline."
+        },
+        {
+          "q": "Ano ang nagbabago kapag lumipat ako sa pagitan ng lokal at cloud model?",
+          "a": "Ang provider lang. Mananatiling pareho ang mga page, prompt, tool, at trace mo, kaya maaari mong patakbuhin ang madaling task nang lokal at ipataas ang mahihirap sa cloud model kahit nasa gitna ng usapan."
+        }
+      ],
+      "tutorial": {
+        "title": "Mga provider at model",
+        "href": "/docs/providers/",
+        "body": "Kung anong mga lokal at cloud model ang gumagana, at kung ano ang kailangan ng bawat isa."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Ollama browser agent",
+      "title": "WebBrain + Ollama: isang browser agent sa mga lokal na model mo",
+      "metaTitle": "WebBrain + Ollama — AI Browser Agent sa mga Lokal na Model | WebBrain",
+      "metaDescription": "Patakbuhin ang WebBrain, isang libreng open-source na AI browser agent, sa kahit anong Ollama model. Mag-pull ng model, ituro ang WebBrain sa localhost:11434, at i-automate ang Chrome o Firefox gamit ang pribadong lokal na AI — walang API key, walang cloud.",
+      "lede": "Pinapatakbo ng Ollama ang model; pinapatakbo ng WebBrain ang browser. Mag-pull ng kahit anong tool-calling na model at binabasa ng WebBrain ang mga page, kinukuha ang data, at ina-automate ang mga task habang nananatili lahat sa makina mo — libre, lokal, at sa iyo.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "Lumipat sa Ollama sa Mga Setting, pumili ng lokal na naka-install na Qwen model, subukan ang koneksyon at piliin ito para sa chat."
+      },
+      "steps": [
+        {
+          "title": "Mag-pull ng model",
+          "body": "`ollama pull gemma3:27b` — o kahit anong kasya sa GPU mo. Ang tool-calling ang requirement; nakalista sa [Ollama guide](/docs/ollama/) ang mga pipilian."
+        },
+        {
+          "title": "Ipasa ito sa WebBrain",
+          "body": "Piliin ang Ollama sa Mga Setting → Providers at itakda ang endpoint. Ang launch handoff mula sa Ollama branch ay maaaring mag-configure ng WebBrain para sa piniling model gamit ang isang terminal command — [inalam sa blog](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "Mag-browse na may lokal na utok",
+          "body": "Magtanong, kumuha, kumilos. Panoorin ang pag-iisip ng panel, tingnan ang paggamit ng token sa `ollama stats`, at panatilihin ang nilalaman ng page sa device."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Bawat Ollama model",
+          "body": "Palitan ang model sa pagitan ng mga run — Gemma, Qwen, Mistral, DeepSeek — pare-pareho ang agent contract."
+        },
+        {
+          "title": "Mga vision model din",
+          "body": "Ang mga multimodal model ng Ollama (LFM2.5-VL, Qwen3-VL) ay napapares sa mabilis na text planner sa nakalaang vision setting."
+        },
+        {
+          "title": "Nakadokumentong origins",
+          "body": "Mga buto sa `OLLAMA_ORIGINS`, pagkakaiba ng Chrome at Firefox, at mga na-test na config — lahat nasa [Ollama guide](/docs/ollama/)."
+        },
+        {
+          "title": "LM Studio at llama.cpp din",
+          "body": "Parehong local-first na kwento sa pamamagitan ng OpenAI-compatible na endpoint kung mas gusto mo ang ibang runtime."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Pribadong pananaliksik",
+          "body": "Basahin at ihambing ang mga sensitibong page nang walang cloud exposure."
+        },
+        {
+          "title": "Libreng awtomasyon",
+          "body": "Pagpuno ng form at pag-run ng data sa kahit anong dami — walang metered token."
+        },
+        {
+          "title": "Pag-eeksperimento",
+          "body": "Subukan ang bawat bagong Ollama release bilang utok ng browser agent mo sa isang pagbabago ng setting."
+        },
+        {
+          "title": "Pagtuturo at demo",
+          "body": "Isang browser agent na maaari mong patakbuhin, ihinto, at ipaliwanag sa GPU ng laptop."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Anong mga Ollama model ang pinakamaganda bilang browser agent?",
+          "a": "Mga tool-calling na model na kasya nang komportable sa VRAM: Gemma 3/4 sa 12B–31B, Qwen 3 sa 14B–32B, at vision-capable na LFM2.5-VL para sa screenshot-driven na run. Magsimula sa pinakamalaking kasya nang maayos at bumaba kung nahihirapan."
+        },
+        {
+          "q": "Tinutanggihan ng Ollama ang mga request ng WebBrain — paano ko ito aayusin?",
+          "a": "Pinaghihigpitan ng Ollama ang browser origins bilang default. Itakda ang `OLLAMA_ORIGINS` na kasama ang origin ng extension (makikita sa [gabay](/docs/ollama/) at FAQ ang eksaktong value), o i-serve ang Ollama na naka-configure ang CORS para sa localhost."
+        },
+        {
+          "q": "Kaya bang gamitin ng WebBrain ang mga vision model sa pamamagitan ng Ollama?",
+          "a": "Oo. Inaasikaso ng Ollama ang mga multimodal model; itakda ang isa bilang nakalaang vision model at panatilihin ang mabilis na text-only na model para sa pagpaplano — mas mura at mas mabilis kaysa sa iisang higanteng model na gumagawa ng pareho."
+        },
+        {
+          "q": "Gumagana ba ang Ollama agent sa Firefox?",
+          "a": "Oo. Nagdadala ang WebBrain ng Chrome at Firefox build na may parehong provider support, kabilang ang Ollama at lokal na endpoint."
+        },
+        {
+          "q": "May bayad ba ito?",
+          "a": "Parehong libre ang WebBrain at Ollama. Ang GPU at kuryente mo na ang buong bayad."
+        }
+      ],
+      "tutorial": {
+        "title": "Gabay sa Ollama",
+        "href": "/docs/ollama/",
+        "body": "Ituro ang WebBrain sa Ollama sa localhost, hakbang-hakbang."
+      }
+    },
+    {
+      "slug": "ai-web-research",
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI na pananaliksik sa web",
+      "title": "Magsaliksik sa mga website gamit ang AI — mula sa mismong mga source",
+      "metaTitle": "Magsaliksik sa mga Website gamit ang AI — May Source na Sagot sa Browser Mo | WebBrain",
+      "metaDescription": "Gamitin ang WebBrain bilang AI research agent: magbukas ng maraming site, basahin ang aktwal na page, sundan ang mga link, at makakuha ng mga sagot na may source URL — sa naka-log in mong browser, gamit ang kahit anong model, lokal o cloud.",
+      "lede": "Sabihin sa WebBrain ang gusto mong malaman. Binubuksan nito ang mga source, binabasa ang mga ito na parang tao, sinusundan ang mga link sa mga tab, at iniuulat ang aktwal na sinasabi ng mga page — kasama ang URL kung saan ito nakuha. Pagkatapos, hamunin ito, liitín, o magpatuloy sa parehong usapan.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "Ihambing ang dalawang rental quote, kabilang ang bayad sa helmet, para makita kung aling bike shop ang mas mura."
+      },
+      "steps": [
+        {
+          "title": "Magtanong para sa pananaliksik",
+          "body": "\"Ano ang mga nangungunang Hacker News story ngayon, at ano ang mga source nila?\" — isang pangungusap sa side panel."
+        },
+        {
+          "title": "Binabasa ng agent ang tunay na mga page",
+          "body": "Nagina-navigate ito, nagbubukas ng mga tab, nagse-scroll sa mahahabang artikulo, isinusara ang mga cookie banner, at binabasa ang accessibility tree — hindi lang snippet ng search."
+        },
+        {
+          "title": "Makakuha ng sagot na may source",
+          "body": "Nagbabalik ang mga natuklasan na may link sa mga page kung saan galing. Ipinapakita ng trace ng run ang bawat hakbang, kaya maaari mong i-audit ang pananaliksik, hindi lang ang konklusyon."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Multi-page, multi-tab",
+          "body": "Binubuksan ng research escalation ang mga source kapag hindi sapat ang kasalukuyang page, at pinapanatili ang mga itong maayos kada usapan."
+        },
+        {
+          "title": "Mga sipi, hindi pakiramdam",
+          "body": "Tumuturo ang mga sagot sa mga page na binasa sa kanila; minamarkahan bilang hindi mapatutunayan ang mga hindi maberipikang pahayag sa halip na gawing gawa-gawa."
+        },
+        {
+          "title": "Mapagmasid sa paywall at consent",
+          "body": "Awtomatikong isinusara ang mga consent banner; natutukoy at tapat na iniuulat ang mga paywall — sinasabi nito ang hindi niya mabasa."
+        },
+        {
+          "title": "Lokal o cloud",
+          "body": "Patakbuhin ang buong pag-ikot sa lokal na model para sa sensitibong paksa, o sa frontier model para sa mabigat na synthesis."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Due diligence",
+          "body": "Vendor, produkto, balita sa funding — basahin ang primary source bago magdeside."
+        },
+        {
+          "title": "Pag-ikot ng docs at literatura",
+          "body": "Mag-skim ng spec, bunton ng changelog, o stack ng mga papel at kunin ang mga bahaging may kinalaman sa tanong mo."
+        },
+        {
+          "title": "Mga buod ng balita",
+          "body": "Gawing may source na briefing ang isang front page sa isang run."
+        },
+        {
+          "title": "Fact-checking",
+          "body": "Sundan ang isang pahayag hanggang sa page kung saan galing at tingnan ang aktwal na sinabi ng page na iyon."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Paano naiiba ang AI web research sa pagtatanong sa chatbot?",
+          "a": "Ang chatbot ay sumasagot mula sa training data. Binubuksan ng WebBrain ang live na web, binabasa ang aktwal na mga page, at nagsasipi sa mga ito — kaya ang mga sagot ay sumasalamin sa nasa mga site ngayon, kabilang ang mga page sa likod ng login mo."
+        },
+        {
+          "q": "Kaya ba nitong basahin ang maraming site sa isang task?",
+          "a": "Oo. Ang mga Act run ay nagna-navigate sa mga tab at domain, nagbubukas ng mga ugnay na source, at pinapanatili ang ugnay ng mga natuklasan sa page kung saan galing."
+        },
+        {
+          "q": "Paano naman ang mga paywall at cookie banner?",
+          "a": "Awtomatikong isinusara ang mga consent banner bago ang pag-iisip. Natutukoy at tapat na iniuulat ang mga paywall — sinasabi sa iyo ng WebBrain ang kayanin at hindi kayanin basahin sa halip na gawing gawa-gawa ang natira."
+        },
+        {
+          "q": "Gumagana ba ito sa lokal na model ko?",
+          "a": "Oo — Ollama, LM Studio, o llama.cpp. Nananatili sa hardware mo ang pagbabasa at pagtatala; ipataas sa mas malaking model ang huling synthesis kung gusto mo."
+        },
+        {
+          "q": "Maaari ko bang pagkatiwalaan ang sagot?",
+          "a": "Ang bawat pahayag ay may link sa source page nito, at ipinapakita ng trace ang bawat hakbang na ginawa. Suriin, i-export, o i-replay ang run — pananaliksik na maaaring i-audit."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain para sa mga website",
+        "href": "/docs/websites/",
+        "body": "Ang parehong reading engine, naka-embed sa sarili mong site."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "Pagkuha ng web data",
+      "title": "Kumuha ng data mula sa kahit anong website — talahanayan, listahan, catalog",
+      "metaTitle": "Kumuha ng Data mula sa Kahit Anong Website — AI Web Scraping na Walang Code | WebBrain",
+      "metaDescription": "Kunin ang structured data mula sa kahit anong web page gamit ang AI: mga talahanayan, listahan, product catalog, resulta ng search. Walang selector, walang scraper maintenance — umaangkop kapag nagbago ang page, gumagana sa naka-log in mong browser, at tumatakbo sa mga lokal na model.",
+      "lede": "Hingin ang data, makukuha ang data. Binabasa ng WebBrain ang page hanggang sa accessibility tree, naghahanap ng mga talahanayan, listahan, at paulit-ulit na item, at ibinabalik ang mga ito nang structured — handang i-copy sa sheet. Walang isinusulat na selector, walang bantayang scraper.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Gawing talahanayan ng pangalan, sukat, at presyo ng item ang apat na product listing."
+      },
+      "steps": [
+        {
+          "title": "Pangalanan ang data na gusto mo",
+          "body": "\"Kunin ang bawat pangalan ng produkto, presyo, at katayuan ng stock sa page na ito.\" Simpleng wika, hindi CSS selector o XPath."
+        },
+        {
+          "title": "Binabasa nito ang tunay na istruktura",
+          "body": "Mga talahanayan, card, definition list, kahit JS-heavy na SPA — gumagana ang WebBrain mula sa accessibility tree ng page, kaya hindi nasisira ng redesign ang pagkuha mo."
+        },
+        {
+          "title": "Dalhin ang resulta",
+          "body": "Dumating ang mga resulta bilang malinis na talahanayan na maaari mong i-copy. Ulitin ang trabaho sa mga nag-upgrade na page sa pamamagitan ng pag-save ng run bilang parameterized na workflow."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Walang selector na pinapanagaan",
+          "body": "Ilarawan ang data, hindi ang DOM path nito. Kapag nagbago ang site, umaangkop ang agent na parang tao."
+        },
+        {
+          "title": "Kaya ang mga dynamic na page",
+          "body": "Nagse-scroll para i-trigger ang lazy loading, naghihintay mapuno ang mga talahanayan, at nagpe-paginate kapag hiningi mo."
+        },
+        {
+          "title": "Structured kapag kailangan mo",
+          "body": "Kapag pinapatakbo mula sa script sa pamamagitan ng MCP o Cloud, ine-e-validate ang extraction run laban sa JSON schema — may type na mga resulta, hindi prose."
+        },
+        {
+          "title": "Naka-log in na data",
+          "body": "Dashboard, order history, at internal tool: kinukuha nito ang makikita ng session mo."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Product at price catalog",
+          "body": "Pangalan, presyo, availability — mula sa kahit anong store page."
+        },
+        {
+          "title": "Resulta ng search at directory",
+          "body": "Gawing listahan ng data ang listahan ng mga resulta."
+        },
+        {
+          "title": "Mga talahanayan sa artikulo at report",
+          "body": "Kunin ang mga numero nang hindi na ito tinata-type ulit."
+        },
+        {
+          "title": "PDF at mga dokumento",
+          "body": "Binabasa ang mga talahanayan sa loob ng PDF at mahahabang dokumento na may progress, hindi hula-hula."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Paano naiiba ang AI data extraction sa web scraper?",
+          "a": "Nasasira ang scraper kapag nagbago ang page. Binabasa ng WebBrain ang aktwal na na-render — ang accessibility tree — kaya umaangkop ito sa redesign, at iniilalarawan mo ang data sa simpleng wika sa halip na magsulat ng selector."
+        },
+        {
+          "q": "Kaya ba nitong kumuha mula sa JavaScript-heavy na site?",
+          "a": "Oo. Tumatakbo ito sa loob ng tunay na browser, kaya ganap na na-render ang SPA bago basahin. Nagse-scroll ito para i-trigger ang lazy-loaded na content at naghihintay mapuno ang mga talahanayan."
+        },
+        {
+          "q": "Iginagalang ba nito ang mga patakaran ng site?",
+          "a": "Ikaw ang nagmamaneho: ina-automate ng WebBrain ang sarili mong pagba-browse, hindi proxy farm. Kapag may paywall o captcha ang site, sinasabi ito sa iyo sa halip na magpanggap na nabasa niya."
+        },
+        {
+          "q": "Maaari ko bang i-export ang kinuhang data?",
+          "a": "I-kopya ang mga resulta direkta mula sa side panel, o patakbuhin ang WebBrain mula sa script (MCP o Cloud) na may output schema para sa na-validate na JSON na maaari mong ipadala kahit saan."
+        },
+        {
+          "q": "Gumagana ba ito sa mga lokal na model?",
+          "a": "Ang extraction ay isa sa pinakamainam para sa maliliit na lokal na model: maiikling prompt, token-conscious na pagbabasa, at walang nilalaman ng page na umuualis sa makina mo."
+        }
+      ],
+      "tutorial": {
+        "title": "Export at workflow format",
+        "href": "/docs/formats/",
+        "body": "Structured na mga row na maaari mong i-copy, i-export, o i-replay bilang naka-save na workflow."
+      }
+    },
+    {
+      "slug": "ai-page-summarizer",
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "AI na tagabuod ng page",
+      "title": "Magbuod ng kahit anong webpage — artikulo, report, PDF",
+      "metaTitle": "Magbuod ng Kahit Anong Webpage gamit ang AI — Libre, Open-Source | WebBrain",
+      "metaDescription": "Isang click sa side panel ng browser mo: magbuod ng kahit anong webpage, artikulo, report, o PDF gamit ang AI. Read-only na Mode ng Pagtatanong, suporta sa mahahabang dokumento, multilingual na mga sagot, at suporta sa lokal na model. Libre at open-source.",
+      "lede": "Buksan ang page at humingi ng \"ibuod ito.\" Binabasa ng WebBrain ang buong dokumento — nagse-scroll, nagbubukas, sinusundan ang istruktura — at sumasagot sa wika mo. Ang read-only na Mode ng Pagtatanong ay nangangahulugang walang nagbabago sa page habang binabasa ito.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "Alamin kung bakit V ang lipad ng mga gansa sa pamamagitan ng tatlong-puntong buod ng isang maikling artikulo."
+      },
+      "steps": [
+        {
+          "title": "Buksan ang page",
+          "body": "Artikulo, report, mahabang babasahin, PDF, kahit dashboard — kahit anong wala kang oras na basahin."
+        },
+        {
+          "title": "Magtanong",
+          "body": "\"Ibuod ito sa limang bullet.\" Read-only ang Mode ng Pagtatanong: sumasagot ito mula sa page nang hindi nagki-click, hindi nagsusumite, at hindi binabago ang kahit ano."
+        },
+        {
+          "title": "Lalimin pa",
+          "body": "Mag-follow up sa parehong usapan: \"Ano ang sinabi nito tungkol sa presyo?\" \"Ihambing sa kabilang tab.\" Pinapasa ang konteksto sa bawat turno."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mahahabang dokumento",
+          "body": "Binabala ng continuation reads ang natitirang bahagi ng mahabang page sa mga pass, at pinapanatili ng history trimming ang lahat sa loob ng window ng model — kahit maliliit na lokal na model."
+        },
+        {
+          "title": "PDF din",
+          "body": "Buksan ang PDF sa browser at itanong ang parehong bagay; iniuulat ng document reading ang progress habang ito nagpapatuloy."
+        },
+        {
+          "title": "Multilingual",
+          "body": "Gumagana ang interface sa 22 wika, at bumabalik ang mga sagot sa wika mo — kabilang ang mga buod ng page sa dayuhang wika."
+        },
+        {
+          "title": "Mapagmasid sa paywall",
+          "body": "Kung nakatakpan ng paywall ang teksto, tapat nitong sinasabi iyon sa halip na ibuod ang teaser."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Mahahabang artikulo at newsletter",
+          "body": "Magdeside kung ano ang karapat-dapat sa atensyon mo — at kunin ang diin ng mga hindi."
+        },
+        {
+          "title": "Mga papel at report",
+          "body": "Metholohiya, mga natuklasan, at mga paalala sa anyo ng bullet, mula sa aktwal na dokumento."
+        },
+        {
+          "title": "Mga tuntunin, patakaran, kontrata",
+          "body": "Tukuyin ang mga tinatanggap mong compromiso ng page."
+        },
+        {
+          "title": "Mga thread at seksyon ng komento",
+          "body": "Ibuod ang talakayan, hindi lang ang post."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kaya ba nitong ibuod ang mga PDF?",
+          "a": "Oo — buksan ang PDF sa browser at magtanong. Binabasa ng WebBrain ang dokumento na may nakikitang progress at kayang sumagot ng mga tanong tungkol sa partikular na seksyon."
+        },
+        {
+          "q": "Paano naman ang mga napakahabang artikulo?",
+          "a": "Binabasa ng matalinong context management sa mga pass: hinahala ng continuation reads ang natitira sa page, at pinapanatili ng token-conscious na trimming ang usapan sa loob ng window ng model."
+        },
+        {
+          "q": "Gumagana ba ito sa mga paywalled page?",
+          "a": "Kung nakikita mo ito, kayang basahin ng WebBrain — ginagamit nito ang naka-log in mong browser. Kapag hinarang ng paywall ang teksto, tapat nitong iniuulat iyon."
+        },
+        {
+          "q": "Magbabago ba ang page dahil sa pagbuod?",
+          "a": "Hindi. Read-only ang Mode ng Pagtatanong bilang default: walang ni-click, walang nisumite, at walang binabago. Maaari nitong isara ang cookie banner para makita ang page, at sinasabi niyon."
+        },
+        {
+          "q": "Anong model ang dapat kong gamitin?",
+          "a": "Kahit ano. Sapat na magaan ang pagbuod para sa maliliit na lokal na model sa pamamagitan ng Ollama o LM Studio; pumunta sa cloud model kapag kailangan mo ng synthesis sa maraming page."
+        }
+      ],
+      "tutorial": {
+        "title": "Paano gumagana ang pagbabasa ng page",
+        "href": "/docs/faq/",
+        "body": "Ipinaliwanag ang Mode ng Pagtatanong, ang accessibility tree, at ang konteksto ng page."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "Open-source na browser automation",
+      "title": "Open-source na browser automation na talagang mababasa mo",
+      "metaTitle": "Open-Source na Browser Automation para sa Chrome at Firefox | WebBrain",
+      "metaDescription": "Ang WebBrain ay GPL-3.0 open-source na browser automation: isang buong AI agent sa loob ng browser extension — planner, tools, guard, at UI — maaaring i-audit mula simula hanggang dulo at maaaring patakbuhin sa mga lokal na model. Walang headless farm, walang black box.",
+      "lede": "Karamihan sa \"AI browser automation\" ay saradong cloud service na nagmamaneho ng headless browser na hindi mo nakikita. Baliktad nito ang WebBrain: ang buong agent — planner, tools, guard, interface — ay isang GPL-3.0 extension na tumatakbo sa browser mo. Basahin ang code, ituro ito sa lokal na model, at walang umuualis sa makina mo maliban kung ikaw ang magsasabi.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "Panoorin ang WebBrain na bubuksan ang pull request sa isang fork ng WebBrain."
+      },
+      "steps": [
+        {
+          "title": "Basahin ang buong bagay",
+          "body": "Isang repo, GPL-3.0-or-later: ang agent loop, bawat tool, ang guard system, at ang UI. Walang misteryo sa server side — isinaad sa [architecture doc](/docs/settings/) ang buong daloy."
+        },
+        {
+          "title": "Patakbuhin sa paraan mo",
+          "body": "I-install mula sa Chrome Web Store o i-load nang unpacked mula sa source. Gamitin ang kahit anong model: OpenAI, Claude, OpenRouter, o ganap na lokal sa pamamagitan ng Ollama, LM Studio, o llama.cpp."
+        },
+        {
+          "title": "I-audit ang bawat aksyon",
+          "body": "Ang bawat run ay nag-iiwan ng trace: bawat prompt, tool call, at pagbabasa ng page, nakikita sa browser at maaaring i-export. I-fork ito, i-patch, i-self-host ang mga model — sa iyo ito."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Ang browser mo, hindi headless farm",
+          "body": "Ina-automate nito ang tunay na Chrome, Edge, o Firefox na ginagamit mo na — kasama ang mga login, cookie, at extension mo."
+        },
+        {
+          "title": "Nasusuri ang lahat",
+          "body": "Nasa plain source ang mga prompt, tool schema, at guard. May totoong sagot ang mga tanong sa security review at compliance."
+        },
+        {
+          "title": "Opsyon na local-first",
+          "body": "Patakbuhin ang model sa sarili mong hardware at panatilihin ang nilalaman ng page sa makina. Karaniwang dahilan ng fork, sinusuportahan sa upstream."
+        },
+        {
+          "title": "Ginawa para mapalawak",
+          "body": "Ang pagdaragdag ng tool ay dokumentado at testable — isang schema, isang handler, isang locale string."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Compliance-sensitive na koponan",
+          "body": "I-automate ang web kung saan hindi kailanman umuualis sa network mo ang data."
+        },
+        {
+          "title": "Mga tinkerer at forker",
+          "body": "I-rebrand ito, palitan ang model, magship ng custom build — GPL, walang kailangang pahintulot."
+        },
+        {
+          "title": "Pagkatuto kung paano gumagana ang agent",
+          "body": "Ang pinakamalinaw na nababasang reference implementation ng browser agent na umiiral."
+        },
+        {
+          "title": "Self-hosted na stack",
+          "body": "Ipares ito sa llama.cpp o Ollama sa sarili mong GPU para sa ganap na lokal na automation stack."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Open source ba talaga ang WebBrain?",
+          "a": "Oo — GPL-3.0-or-later, binubuo sa open na [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain). Ang parehong code ang ipinapadala sa Chrome Web Store."
+        },
+        {
+          "q": "Maaari ko bang patakbuhin ito nang walang cloud API?",
+          "a": "Oo. Unang-klase na mamamayan ang Ollama, LM Studio, llama.cpp, at kahit ang mga WebGPU in-browser model."
+        },
+        {
+          "q": "Paano naiiba ito sa Playwright o Selenium?",
+          "a": "Ang mga iyon ay code library na sinusulan mo at pinapanagaan. Ang WebBrain ay agent na binibigyan mo ng utos — at tumatakbo ito sa loob ng tunay mong browser, kasama ang mga session mo."
+        },
+        {
+          "q": "Maaari akong mag-ambag?",
+          "a": "Tinatanggap ng repo ang pull request, at nakalista sa community doc ang mga karaniwang lugar. Ang pinakamatanggap ay mga bagong tool at lokalipasyon."
+        },
+        {
+          "q": "Ang ibig sabihin ba ng open source ay walang suporta?",
+          "a": "Libre at community-supported ang extension; ang mga may-akda rin ang nagpapatakbo ng WebBrain Cloud at ng Desktop app, na nagpopondo sa development."
+        }
+      ],
+      "tutorial": {
+        "title": "Bakit GPL ang WebBrain",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "Ang desisyon sa lisensya sa simpleng mga salita — at kung ano ang ibig sabihin nito para sa mga fork at ambag."
+      }
+    },
+    {
+      "slug": "video-downloader",
+      "relatedGroup": "browser-tools",
+      "intent": "Video downloader",
+      "title": "I-save ang pampublikong video bilang isang MP4",
+      "metaTitle": "Video Downloader para sa Chrome, Edge at Firefox | WebBrain",
+      "metaDescription": "I-download ang video mula sa supported public post bilang isang MP4 na may audio. Alamin kung paano gamitin ang FreeSkillz.xyz integration ng WebBrain at kung ano ang ibinabahagi nito.",
+      "lede": "Buksan ang pampublikong post at hilingin sa WebBrain na **i-download ang video na ito**. Sa mga supported site, makakakuha ka ng isang MP4 na magkasama ang larawan at tunog.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Halimbawa ng video ng paglubog ng araw na na-save bilang london-sunset.mp4 sa Downloads."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Buksan ang post",
+          "body": "Buksan ang indibidwal na post o video sa sarili nitong tab. Pumili ng video na ikaw ang may-ari o may pahintulot kang i-download."
+        },
+        {
+          "title": "Hilingin sa WebBrain na i-save ito",
+          "body": "Sa side panel, piliin ang **Act** at i-type ang “I-download ang video na ito.” Payagan ang download kapag hinilingan."
+        },
+        {
+          "title": "Hanapin ang MP4",
+          "body": "Kapag tapos nang ihanda ng FreeSkillz.xyz ang file, buksan ang listahan ng Downloads ng browser mo para i-play o hanapin ito sa disk."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Anong mga site ang gumagana?",
+          "a": "Maaaring subukan ng WebBrain ang mga pampublikong video post sa mga site kabilang ang Instagram, TikTok, Reddit, X, at Bluesky. Depende ang availability sa indibidwal na post at sa format na iniaalay ng site."
+        },
+        {
+          "q": "Maaari ko bang i-download ang private video kung naka-sign in ako?",
+          "a": "Hindi. Ang download service ay kayang puntahan lang ang mga pampublikong link. Hindi nito magagamit ang naka-sign in mong session o maa-download ang mga protektadong stream."
+        },
+        {
+          "q": "Ano ang natatanggap ng FreeSkillz.xyz?",
+          "a": "Ipinapadala ng WebBrain ang video URL at mga pagpipilian sa download sa FreeSkillz.xyz, isang serbisyo naming pinapatakbo. Hindi nito ipinapadala ang cookie ng browser mo o mga detalye ng login. Pagkatapos ma-save ang file, hinihiling ng WebBrain sa serbisyo na burahin ang pansamantalang job. [Basahin ang privacy policy](/privacy)."
+        },
+        {
+          "q": "Bakit wala ang download tool?",
+          "a": "Tiyakin na naka-enable ang FreeSkillz.xyz sa ilalim ng Mga Setting → Skills at na gumagamit ka ng Mode ng Pagkilos. Hindi available ang download tool sa mga Compact-tier provider."
+        }
+      ]
+    },
+    {
+      "slug": "full-page-screenshot",
+      "relatedGroup": "browser-tools",
+      "intent": "Screenshot ng buong page",
+      "title": "Kunan ang buong page sa iisang PNG",
+      "metaTitle": "Extension ng Screenshot ng Buong Page para sa Chrome | WebBrain",
+      "metaDescription": "I-save ang buong web page bilang iisang PNG, kabilang ang content sa ibaba ng fold at ang mga supported scrolling panel. Tingnan ang preview ng screenshot bago ito i-save o ibahagi.",
+      "lede": "Itago ang buong artikulo, resibo, o chat sa iisang larawan. Ginagayan ka ng pag-scroll ng WebBrain sa page, kabilang ang mga supported panel na nagse-scroll sa sarili nila.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Illustration ng mahabang artikulo na kinuha mula pamagat hanggang huling talata sa iisang PNG."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "I-load ang page",
+          "body": "Buksan ang page at palawakin ang mga seksyong gusto mong itago. Hintaying mag-load ang mga larawan at iba pang content."
+        },
+        {
+          "title": "Kunan ang buong haba",
+          "body": "I-type ang `/screenshot --full-page` sa WebBrain. Huwag galawin ang tab habang nagse-scroll ang WebBrain at ibinabalik ang posisyon mo."
+        },
+        {
+          "title": "Suriin ang preview",
+          "body": "Piliin ang **I-save bilang…** para itago ang PNG. Kung magpapadala ka ng mensahe na kalakip ang larawan, suriin muna ito para sa mga pribadong detalye."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Paano ko kukunin ang nasa screen lang?",
+          "a": "Gamitin ang /screenshot mag-isa para kunin ang nakikitang bahagi ng tab. Gamitin ang /screenshot --full-page para sa content na lumalampas sa ibaba ng window."
+        },
+        {
+          "q": "Ano ang mangyayari sa napakahabang mga page?",
+          "a": "Maaaring paliitin ng WebBrain ang napakahabang larawan para kasya sa iisang PNG. Ang page na patuloy na naglo-load ng bagong content ay maaaring maabot ang capture limit. Tingnan ang babala at suriin ang ibaba ng preview."
+        },
+        {
+          "q": "Maaari ko bang gamitin ito sa Firefox?",
+          "a": "Oo. Para sa pagkuha ng buong page, i-install ang local companion at i-enable ang Firefox trusted automation sa ilalim ng [Mga Setting → Bridge](/docs/settings/#bridge). Gumagana ang screenshot ng nakikitang area nang walang companion."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Chrome screen recorder",
+      "title": "Mag-record ng tab, window, o buong screen mo",
+      "metaTitle": "Screen Recorder para sa Chrome na May Audio | WebBrain",
+      "metaDescription": "Mag-record ng Chrome tab, window, o screen sa isang WebM file gamit ang WebBrain. Alamin kung paano kunin ang audio, ihinto ang recording, at humiling ng opsyonal na transcript.",
+      "lede": "Ipakita sa katrabaho kung paano ma-reproduce ang bug o giyahan siya sa isang bagong feature. Magsimula sa Chrome at i-save ang recording bilang isang WebM file.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Halimbawa ng Chrome tab na nirere-record pa, may timer at audio waveform."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Piliin ang ibabahagi",
+          "body": "I-type ang `/record` sa WebBrain para i-record ang kasalukuyang Chrome tab. Gamitin ang `/record --full-screen` para pumili ng window o buong screen."
+        },
+        {
+          "title": "Suriin ang audio mo",
+          "body": "Depende ang tab audio at microphone input sa source at mga pahintulot mo. Gumawa muna ng maikling test clip. Kumuha ng pahintulot sa sinumang planong i-record."
+        },
+        {
+          "title": "Itigil at i-save",
+          "body": "I-click ang **Itigil** o pindutin ang Escape nang dalawang beses. Hintaying lumitaw ang WebM file sa listahan ng Downloads ng Chrome."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Maaari ko bang i-record ang iisang tab nang hindi ipinapakita ang iba?",
+          "a": "Oo. Magsimula sa /record sa tab na gusto mong ipakita. Gamitin ang window o screen capture kapag kailangan lang mong ipakita ang mahigit isang tab."
+        },
+        {
+          "q": "Gaano katagal ako makakapag-record?",
+          "a": "Awtomatikong tumitigil ang recording pagkalipas ng dalawang oras. Tiyakin na sapat ang libreng space para sa video bago magsimula ng mahabang session."
+        },
+        {
+          "q": "Makakakuha ba ako ng transcript?",
+          "a": "Magsimula sa /record --transcribe. Pagkatapos mong itigil, ipinapadala ng WebBrain ang audio sa naka-configure na transcription provider mo at ise-save ang transcript bilang isang text file. Nangangailangan ito ng tugmang provider."
+        },
+        {
+          "q": "Gumagana ba ang pag-record sa Firefox?",
+          "a": "Kasalukuyang available lang sa Chrome ang screen recording. Para sa isang larawan, maaari kang [mag-screenshot](/full-page-screenshot/) sa Firefox."
+        }
+      ],
+      "closing": {
+        "title": "Gumawa ng unang recording mo sa Chrome",
+        "body": "I-install ang WebBrain, buksan ang tab na gusto mong ibahagi, at i-type ang `/record` sa side panel."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "AI form filler",
+      "title": "Punan ang mga form gamit ang naka-save na detalye mo",
+      "metaTitle": "AI Form Filler para sa Chrome — Libre at Open Source | WebBrain",
+      "metaDescription": "Gamitin ang WebBrain para punan ang mga form field mula sa prompt o sa opsyonal na naka-save na profile sa Chrome, Edge, at Firefox. Alamin kung paano susuriin ang mga sagot at pamahalaan ang data mo.",
+      "lede": "Bigyan ng WebBrain ang mga detalye para sa isang form, o i-save ang mga sagot na ginagamit mo linggo-linggo. Hilingin itong punan ang mga field at iwanang bukas ang form para sa pagsusuri.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Halimbawa ng registration form na napuno ng piksyonal na detalye ng kontak, handa nang suriin."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Piliin ang mga detalye mo",
+          "body": "I-type ang mga sagot direkta sa request mo, o buksan ang **Mga Setting → Memory → Profile auto-fill**. Mag-save ng maiikling profile at i-enable ito kung gusto mong gamitin muli."
+        },
+        {
+          "title": "Hilinging punan ang form",
+          "body": "Buksan ang form, piliin ang **Act**, at subukan ang “Punan ang form na ito gamit ang naka-save na profile ko. Iwanang blangko ang kahit anong hindi mo sigurado. Magtanong bago magsumite.”"
+        },
+        {
+          "title": "Suriin ang bawat sagot",
+          "body": "Tingnan ang mga field, dropdown, at checkbox. Ayusin ang mga mali at basahin ang mga tuntunin bago magsumite."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kailangan ko ba ng naka-save na profile?",
+          "a": "Hindi. Naka-off bilang default ang profile auto-fill. Maaari mong isama ang mga isang-beses na sagot direkta sa request mo."
+        },
+        {
+          "q": "Sino ang makakakita ng naka-save na impormasyon ko?",
+          "a": "Iniimbak ng WebBrain ang teksto ng profile nang walang encryption sa browser mo. Habang naka-enable, kasama ang profile sa mga karaniwang request sa napili mong model provider, kahit hindi ka punuan ng form. Ilayo ang mga password at iba pang lihim dito."
+        },
+        {
+          "q": "Paano ko patayin ang profile auto-fill?",
+          "a": "Gamitin ang /profile para ito i-toggle, o buksan ang [Mga Setting → Memory](/docs/settings/#memory). Pinapanatili ang naka-save na teksto mo kahit patayin ito. Piliin ang Clear para alisin ito."
+        },
+        {
+          "q": "Kaya bang punan ng WebBrain ang form sa likod ng login?",
+          "a": "Oo, kung naka-sign in ka na at kayang puntahan ng WebBrain ang page. Ang ilang custom field o verification step ay maaaring nangailangan ng tulong mo."
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "AI web scraping extension",
+      "title": "Isang AI web scraping extension na bumabasa ng mga page, hindi lang HTML",
+      "metaTitle": "AI Web Scraping Extension para sa Chrome — Walang Selector | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang AI web scraping extension para sa Chrome: pangalanan ang mga field sa simpleng English at hahalin nito ang mga talahanayan, listahan, at product data mula sa kahit anong page. Binabasa ang accessibility tree, kaya ang SPA at pagination, nag-e-export ng malinis na mga row. Walang selector na pinapanagaan.",
+      "lede": "Nasasira ang selector-based na scrapers sa linggo na nag-redesign ang site, at itinatago ng SPA ang data sa likod ng JavaScript na hindi nakikita ng scraper mo. Nagse-scrape ang WebBrain na parang pagbabasa ng tao: tinitingnan nito ang aktwal na ipinapakita ng page — kabilang ang shadow DOM at dynamic content — hinahala ang mga field na binanggit mo, at nagbabalik ng malinis na mga row.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "Kunin lang ang mga jazz act mula sa isang sample festival program, kasama ang venue at oras sa CSV format."
+      },
+      "steps": [
+        {
+          "title": "Buksan ang page",
+          "body": "Kahit anong page na nakikita mo na — kasama ang mga naka-log in na dashboard. Walang scraper project na i-configure."
+        },
+        {
+          "title": "Pangalanan ang gusto mo",
+          "body": "\"Bawat aklat na may pamagat, presyo, at rating.\" Natuklasan ng WebBrain ang paulit-ulit na istruktura at binabasa ang bawat row."
+        },
+        {
+          "title": "Dalhin ang data",
+          "body": "I-kopya ang resulta, i-export ito, o i-save ang run bilang workflow na i-replay mo sa kahit anong katulad na page."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Walang CSS selector",
+          "body": "Walang pinapanagaan kapag nagbago ang markup — muling binabasa ng agent ang page na parang tao sa bawat pagkakataon."
+        },
+        {
+          "title": "Nakikita ang mga dynamic na page",
+          "body": "Ang JavaScript-rendered na content, infinite scroll, at pagination ay bahagi lang ng page na binabasa nito."
+        },
+        {
+          "title": "Structured na output",
+          "body": "Humingi ng mga row at makakuha ng mga row: pare-parehong field na maaaring i-paste sa spreadsheet o i-parse sa downstream."
+        },
+        {
+          "title": "Cross-tab na pag-scrape",
+          "body": "Mangolekta mula sa maraming bukas na tab at pagsamahin — ihambing ang presyo sa mga store sa isang run."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Pagbantay sa presyo at stock",
+          "body": "I-replay ang naka-save na extraction linggo-linggo at ihambing ang mga resulta."
+        },
+        {
+          "title": "Listahan ng lead mula sa directory",
+          "body": "Halin ang pangalan, link, at detalye mula sa mga listing page na hindi nagbubukas ng API."
+        },
+        {
+          "title": "Mga talahanayan para sa pananaliksik",
+          "body": "Gawing malinis na data ang estadistika ng artikulo, talahanayan, at thread ng komento."
+        },
+        {
+          "title": "Personal na pag-arkibo",
+          "body": "Kunin ang mga bahagi ng page na karapat-daptang itago, nang walang scraper extension toolkit."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Paano naiiba ito sa Web Scraper o ParseHub?",
+          "a": "Kailangan ng mga iyon na gumawa ka ng selector-based na project at panagaan ito. Ang WebBrain ay gumagamit ng isang pangungusap sa simpleng English at muling binabasa ang page nang bago sa bawat run."
+        },
+        {
+          "q": "Kaya ba nitong i-scrape ang mga site na nangangailangan ng login?",
+          "a": "Oo — tumatakbo ito sa loob ng tunay mong browser, kaya gumagana ang mga authenticated page, dashboard, at paywalled content gamit ang umiiral mong session."
+        },
+        {
+          "q": "Kaya ba nito ang infinite scroll at pagination?",
+          "a": "Nagse-scroll ito at lumalaktaw sa mga page na parang tao, hanggang sa kumpleto ang set na hiningi mo."
+        },
+        {
+          "q": "Maaari ko bang i-export sa CSV o JSON?",
+          "a": "Ang mga resulta ay structured na row na maaari mong i-kopya o i-export, at ang mga naka-save na run ay nai-replay bilang workflow — tingnan ang [export at workflow format](/docs/formats/)."
+        },
+        {
+          "q": "Libre ba ito?",
+          "a": "Libre at open source ang extension (GPL-3.0). Bayad lang ang model na dala mo — o wala, kung lokal na model."
+        }
+      ],
+      "tutorial": {
+        "title": "Export at workflow format",
+        "href": "/docs/formats/",
+        "body": "Kung ano ang ibinabalik ng WebBrain — at kung paano i-replay ang extraction bilang naka-save na workflow."
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Browser agent para sa mga tab na bukas mo na",
+      "title": "Isang browser agent na gumagana sa mga tab na bukas mo na",
+      "metaTitle": "AI Agent para sa mga Umiiral na Tab ng Browser Mo | WebBrain",
+      "metaDescription": "Kumikilos ang WebBrain sa loob ng tunay mong browser — ang mga tab na bukas mo na, ang mga login, cookie, at bookmark mo. Magtanong tungkol sa kasalukuyang page, maghambing sa mga tab, o ilipat ang data sa pagitan nila. Chrome, Edge, Firefox. Libre, open source.",
+      "lede": "Gusto ng karamihan sa mga AI browser na lumipat ka sa browser nila. Ang WebBrain ang lumilipat sa sa iyo: binabasa nito ang tab na tinitingnan mo, gumagana sa mga tab na bukas mo na, at ginagamit ang mga session na naka-sign in ka na — Gmail, LinkedIn, yung internal dashboard.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "Itugma ang mga bahagyang bayad sa mga invoice sa isang bukas na sample dashboard. Hanapin kung aling client ang may utang pa at kung gaano katagal na ito nalampasin."
+      },
+      "steps": [
+        {
+          "title": "Magpatuloy sa normal na pagba-browse",
+          "body": "Ang mga tab mo, ang mga bookmark mo, ang mga login mo. Nakaupo ang WebBrain sa side panel ng browser na pinapatakbo mo na."
+        },
+        {
+          "title": "Magtanong tungkol sa page na ito",
+          "body": "Binabasa ng Mode ng Pagtatanong ang kasalukuyang tab at sumasagot — walang navigation, walang pagbabago, walang panganib."
+        },
+        {
+          "title": "Gumagana sa mga tab",
+          "body": "Ihambing ang mga bukas na tab, kopyahin ang mula sa isa papunta sa form sa isa pa, o mangolekta mula sa maraming source sa isang run."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Kamalayan sa kasalukuyang page",
+          "body": "Alam ng panel ang tinitingnan mo — mga artikulo, dashboard, PDF, spreadsheet sa browser."
+        },
+        {
+          "title": "Ang mga session mo, hindi bago",
+          "body": "Direktang gumagana ang mga naka-log in na site. Walang muling authentication, walang sayaw ng 2FA para sa agent."
+        },
+        {
+          "title": "Mga usapan kada tab",
+          "body": "Ang bawat tab ay may sariling chat context, kaya hindi nahalo ang mga tanong tungkol sa bangko mo sa mga tanong tungkol sa balita."
+        },
+        {
+          "title": "Ilipat ang data sa pagitan ng mga tab",
+          "body": "Magbasa mula sa isang tab, magsulat sa isa pa — ang gawaing pandikit na alam ng bawat gumagamit ng browser."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Paghahambing sa pamimili",
+          "body": "Limang tab ng produkto ang bukas, isang tanong: alin ang talagang pinakamura kasama ang pagpapadala?"
+        },
+        {
+          "title": "Pananaliksik sa maraming source",
+          "body": "Panatilihing bukas ang mga source at hayaang nagsasipi ang agent sa mga ito."
+        },
+        {
+          "title": "Awtomasyon sa copy-paste",
+          "body": "Mula sa tab ng invoice papunta sa tab ng accounting, paulit-ulit."
+        },
+        {
+          "title": "Ang mga dashboard mo",
+          "body": "Itanong sa tab ng analytics kung ano ang nagbago ngayong linggo."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kailangan ko bang lumipat sa bagong browser?",
+          "a": "Hindi. Ang WebBrain ay extension para sa Chrome, Edge, at Firefox — gumagana ito sa loob ng browser na ginagamit mo na, sa mga tab na bukas mo na."
+        },
+        {
+          "q": "Kaya ba nitong basahin ang mga naka-log in na page?",
+          "a": "Oo — ginagamit nito ang tunay mong browser session, kaya mababasa ang Gmail, LinkedIn, at internal tool nang walang karagdagang sign-in."
+        },
+        {
+          "q": "Isasara ba nito o giguloiin ang mga tab ko?",
+          "a": "Kumikilos ito kung saan mo ituturo. Nakikita ang mga run at maaaring ihinto, at ang mga mabibigat na aksyon ay naghihintay ng iyong pahintulot — tingnan ang [modelo ng seguridad](/docs/safety/)."
+        },
+        {
+          "q": "Paano nitong napipili ang tamang tab?",
+          "a": "Ang kasalukuyang tab bilang default; maaari mo ring pangalanan o ituro ang ibang bukas na tab sa request mo."
+        },
+        {
+          "q": "Gumagana ba ito sa private/incognito window?",
+          "a": "Oo, kapag pinayagan mo ang extension sa incognito — katulad ng kahit anong browser extension."
+        }
+      ],
+      "tutorial": {
+        "title": "Ang modelo ng seguridad",
+        "href": "/docs/safety/",
+        "body": "Kung paano tinitingnan ang nilalaman ng page bilang hindi pinagkakatiwalaang input, at kung ano talaga ang saklaw ng pahintulot mo."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "Browser automation nang hindi nagco-code",
+      "title": "Browser automation nang hindi pagsusulat ng kahit isang linya ng code",
+      "metaTitle": "Browser Automation nang Hindi Nagco-code — Ilarawan Mo, Tapos Na | WebBrain",
+      "metaDescription": "I-automate ang browser mo sa pamamagitan ng paglalarawan ng task sa simpleng English. Nagki-click, nagta-type, nagna-navigate, at kumukuha ng data para sa iyo ang WebBrain — walang script, walang selector, walang setup. Libreng Chrome extension, open source, ginagamit ang mga login na meron ka na.",
+      "lede": "Makapangyarihan ang Playwright at Selenium — at nangangailangan sila ng developer, ng runner, at paulit-ulit na maintenance. Ang WebBrain ang ibang pagpipilian: ilarawan ang trabaho sa isang pangungusap, panoorin itong nangyayari, aprubahan ang mga mapanganib na bahagi. Ang mga trabahong karapat-daptang ulitin ay nagiging naka-save na workflow na i-replay mo sa isang click.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "Punan ang workshop form gamit ang mga sample na detalye at iwanang para sa pagsusuri mo ang booking."
+      },
+      "steps": [
+        {
+          "title": "Ilarawan ang task",
+          "body": "\"Punan ang form na ito gamit ang random test data at isumite.\" \"Suriin ang dashboard na ito tuwing Lunes at sabihin sa akin kung ano ang nagbago.\" Walang syntax."
+        },
+        {
+          "title": "Panoorin at gabayan",
+          "body": "Nakikita ang bawat hakbang habang ito nangyayari. Ayusin ito sa gitna ng run sa simpleng wika — sinusunod nito ang wasto mo."
+        },
+        {
+          "title": "Gawing maulit",
+          "body": "Ang maayos na run ay nai-save bilang workflow: i-replay ito, gawan ng parameter, o iskedyulan — zero pa rin ang code."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mga run sa simpleng English",
+          "body": "Ang utos ang script. Nagbabago ang mga page; hindi kailangan pangalagaan ang pangungusap mo."
+        },
+        {
+          "title": "Mga naka-save na workflow",
+          "body": "I-record nang isang beses, i-replay nang walang hanggan — ang no-code na katumbas ng test script, minus ang script."
+        },
+        {
+          "title": "Structured na mga sagot",
+          "body": "Hingin ang data sa isang tiyak na hugis at makakuha ng malinis na mga row, nang hindi nagsusulat ng parser."
+        },
+        {
+          "title": "May guard bilang default",
+          "body": "Read-only maliban kung hihilingin mong kumilos; ang pagsumite, pagbabayad, at pag-delete ay naghihintay ng iyong pahintulot."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Mga lingguhang report",
+          "body": "Halin ang mga numero mula sa dashboard sa iisang buod, sa iskedyul."
+        },
+        {
+          "title": "Paulit-ulit na entry",
+          "body": "Ang form na pinupunan mo ng labinlimang beses sa isang linggo, pinupunan ng isang pangungusap."
+        },
+        {
+          "title": "Pagsubaybay sa pagbabago",
+          "body": "Bantayan ang page para sa pagbabago ng presyo, stock, o anunsyo."
+        },
+        {
+          "title": "Mga personal na gawain",
+          "body": "Mag-ayos, mag-unsubscribe, mag-arkibo — pag-aalaga ng inbox at account sa simpleng mga salita."
+        }
+      ],
+      "faq": [
+        {
+          "q": "No-code ba talaga ito?",
+          "a": "Oo — ang task ay isang pangungusap, at ang mga paulit-ulit na trabaho ay naka-save na workflow na i-replay mo mula sa panel. Walang selector, walang script editor."
+        },
+        {
+          "q": "Maaari ko bang pagkatiwalaan ito sa mga tunay kong account?",
+          "a": "Default nito ang read-only na Mode ng Pagtatanong; ang mga Act run ay nakikita, maaaring ihinto, at may guard sa mga mabibigat na hakbang — nakalista sa [modelo ng seguridad](/docs/safety/) ang bawat check."
+        },
+        {
+          "q": "Ano ang hindi niya maa-automate?",
+          "a": "Ang web lang. Labas sa saklaw ang mga native desktop app; lahat ng nasa Chrome, Edge, o Firefox ay puwede."
+        },
+        {
+          "q": "Magkano ito?",
+          "a": "Libre at open source ang extension (GPL-3.0). Bayad lang ang paggamit ng model — wala kung lokal na model ang pinapatakbo mo."
+        },
+        {
+          "q": "Paano naiiba ito sa Zapier?",
+          "a": "Ina-automate ng Zapier ang pagitan ng mga app API. Ina-automate ng WebBrain ang sa loob ng browser mo — kabilang ang mga site at internal tool na walang API."
+        }
+      ],
+      "tutorial": {
+        "title": "Export at workflow format",
+        "href": "/docs/formats/",
+        "body": "Kung paano iniimbak at nai-replay ang mga naka-save na workflow — ang no-code na pindutan ng pag-uulit."
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "AI para sa mga developer",
+      "title": "Isang AI browser agent para sa mga developer, docs, at dependencies",
+      "metaTitle": "AI para sa mga Developer — Magbasa ng Docs, Package at Error sa Browser | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa mga developer. Magbuod ng mga package sa npm/PyPI/crates.io, suriin ang mga bersyon at security advisory, ipaliwanag ang mga sagot sa Stack Overflow, GitHub issue at CI failure, at i-decode ang stack trace — read-only, kasama ang mga lokal na model.",
+      "lede": "Binabasa ng WebBrain ang developer web para sa iyo: package registry, docs site, Stack Overflow, GitHub issue at Actions run, at hilaw na stack trace. Nagbubuod, nagsusuri ng bersyon at advisory, at nagpapaliwanag ng error mula sa page na bukas mo na — read-only, kaya hindi ito nag-i-install o nagpo-push.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang page na tinitingnan mo",
+          "body": "Package, docs page, thread sa Stack Overflow, nabigong CI run, o console error — binabasa ng WebBrain ang tunay na page, hindi lang ang HTML."
+        },
+        {
+          "title": "Pumili ng ireremendang aksyon",
+          "body": "Isang click para ibuod ang library, suriin ang bersyon at advisory, ipaliwanag ang Q&A o build, o i-decode ang stack trace."
+        },
+        {
+          "title": "Manatiling read-only",
+          "body": "Hindi kailanman nag-i-install, nagpapatakbo, nagko-comment, o nagpo-push ang Mode ng Pagtatanong. Binanggit nito ang mga libreng JSON API na ginagamit kaya kahit lokal na model ay kayang patakbuhin ito."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Impormasyon sa package",
+          "body": "Ibuod ang mga package sa npm, PyPI, crates.io, Go, RubyGems, at Packagist — layunin, lisensya, kabantogan, dependencies at pag-aalaga."
+        },
+        {
+          "title": "Mga bersyon at advisory",
+          "body": "Ihambing ang pinakabagong bersyon at kunin ang mga kilalang security advisory mula sa GitHub Advisory Database."
+        },
+        {
+          "title": "Pagpapaliwanag ng error at thread",
+          "body": "I-decode ang stack trace, ibuod ang sagot sa Stack Overflow, GitHub issue, o nabigong Actions run."
+        },
+        {
+          "title": "Gamitin ang kahit anong model",
+          "body": "Gumagana sa Ollama, LM Studio, llama.cpp o kahit anong OpenAI-compatible na endpoint, at sa mga cloud model."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Isuri ang dependency",
+          "body": "Magdeside kung ang library ay pinanagaan, may lisensya, at ligtas bago ito idagdag."
+        },
+        {
+          "title": "Mas mabilis na pag-debug",
+          "body": "Gawing sanhi at mga hakbang sa pag-aayos ang dingding ng pulang teksto ng stack trace."
+        },
+        {
+          "title": "Triage ng issue at CI",
+          "body": "Basahin ang bug report o nabigong build at makuha ang susunod na aksyon."
+        },
+        {
+          "title": "Matuto ng bagong API",
+          "body": "Kunin ang aktwal na halimbawa ng paggamit at docs nang hindi umuualis sa tab."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nag-i-install o nagpapatakbo ba ito ng kahit ano?",
+          "a": "Hindi. Ang mga developer action ay read-only na Ask run — nagbubuod at nagpapaliwanag, hindi kailanman nag-i-install, nagpapatakbo, o nagpo-push."
+        },
+        {
+          "q": "Saang galing ang mga vulnerability check?",
+          "a": "Mula sa libreng GitHub Advisory Database, sa pamamagitan ng GET request na gumagana sa read-only mode."
+        },
+        {
+          "q": "Gumagana ba ito sa lokal na model?",
+          "a": "Oo. Binanggit ng mga prompt ang eksaktong endpoint, kaya kayang patakbuhin ng maliliit na lokal na model ang buong daloy."
+        }
+      ],
+      "tutorial": {
+        "title": "Sundan ang PyPI release hanggang GitHub",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "Sundan ang 30-segundong walkthrough at ihambing ang commit hash ng Requests sa mga release file nito."
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "AI para sa mga abogado",
+      "title": "Isang AI browser agent para sa case law, dockets, statutes at bills",
+      "metaTitle": "AI para sa mga Abogado — Magbasa ng Court Opinion, Batas at Bill sa Browser | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa legal na trabaho. Magbuod ng court opinion sa CourtListener, Google Scholar Case Law, at Cornell LII, humanap ng precedent at katulad na kaso, kunin ang mga sipi, at magbuod ng dockets, statutes at bills — read-only, hindi legal advice.",
+      "lede": "Binabasa ng WebBrain ang batas kasama mo: court opinions, dockets, statutes at regulations, at bills ng lehislatura. Nagbubuod ng holdings, naghahanap ng precedent, kinukuha ang mga authority na sinasalandayan ng dokumento, at iniuulat ang mga deadline — read-only, at malinaw na nagsasabi bawat buod na hindi ito legal advice.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang dokumento",
+          "body": "Opinion sa CourtListener o Google Scholar, batas sa eCFR o Cornell LII, o bill sa congress.gov — binabasa ng WebBrain ang page (ang PDF opinion ay dumaan sa read_pdf)."
+        },
+        {
+          "title": "Pumili ng aksyon",
+          "body": "Ibuod ang kaso, humanap ng precedent, kunin ang mga pangunahing sipi, ibuod ang mga deadline ng docket, o suriin ang kasalukuyang teksto ng batas."
+        },
+        {
+          "title": "Walang peke na citator",
+          "body": "Gumagamit ito ng na-render na case-law search at sinasabi kapag hindi na-verify ang subsequent treatment — hindi ito nagpanggap na KeyCite o Shepard's."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mga buod ng kaso",
+          "body": "Mga panig at postura, mga legal na tanong, ang holding at pangangatwiran, ang mga dissent, at ang disposition na may page references."
+        },
+        {
+          "title": "Precedent at sipi",
+          "body": "Humanap ng mga nag-si-sipi at katulad na desisyon, at ilista ang mga authority na sinasalandayan ng dokumento."
+        },
+        {
+          "title": "Dockets, statutes at bills",
+          "body": "Mga buod ng docket na kronolohikal na may mga deadline, at pagbabasa ng kasalukuyang teksto at katayuan para sa statutes at bills."
+        },
+        {
+          "title": "Read-only at pribado",
+          "body": "Hindi kailanman nagfi-file, pumipirma, o nag-e-edit, at tumatakbo sa mga lokal na model kung ayaw mong umalis ang kahit ano sa makina mo."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Unang pagbabasa",
+          "body": "Makuha ang hugis ng mahabang opinion bago ikomit ang sarili sa buong teksto."
+        },
+        {
+          "title": "Triage ng deadline",
+          "body": "Kunin ang mga paparating na petsa mula sa docket sa isang sulyap."
+        },
+        {
+          "title": "Simula ng pananaliksik",
+          "body": "Ilabas ang kaugnay na authority at siniping statutes na may mga link."
+        },
+        {
+          "title": "Pagsubaybay sa lehislatura",
+          "body": "Ibuod ang bill at kung saan ito nakatayo."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Legal advice ba ito?",
+          "a": "Hindi. Ang bawat buod may label na hindi legal advice, at hindi kailanman nagfi-file o pumipirma ang WebBrain ng kahit ano."
+        },
+        {
+          "q": "Nagsusuri ba ito kung good law pa ang isang kaso?",
+          "a": "Nakakahanap ito ng mga nag-si-sipi at katulad na desisyon pero sinasabi kapag hindi na-verify ang subsequent treatment — nangangailangan pa rin ng tao ang citator."
+        },
+        {
+          "q": "Anong mga site ang binabasa nito?",
+          "a": "CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance, at congress.gov, pa."
+        }
+      ],
+      "tutorial": {
+        "title": "Beripikahin ang sipi mula sa court opinion",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "Sundan ang pangangatwiran sa Brown v. Board of Education at suriin ang talata sa pahina 495."
+      }
+    },
+    {
+      "slug": "ai-for-students",
+      "intent": "AI para sa mga estudyante",
+      "title": "Isang libreng AI study assistant: pagpapaliwanag, flashcards, at self-quizzes",
+      "metaTitle": "AI Study Assistant — Magpaliwanag, Flashcards at Quiz mula sa Kahit Anong Page | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI study assistant para sa Chrome at Firefox. Payasuhing ipaliwanag ang aralin o artikulo sa Wikipedia, gumawa ng flashcards, mag-quiz sa sarili, magbuod ng lecture video, at gumawa ng study plan mula sa mga deadline mo sa Canvas o Google Classroom — read-only.",
+      "lede": "Ipinapalit ng WebBrain ang kahit anong aralin, artikulo, lecture video, o syllabus sa study material: paliwanag sa simpleng wika, flashcards, self-quiz, at study plan na may disiplina sa deadline. Nagbabasa at nage-drill ito — hindi kailanman sumasagot ng quiz para sa iyo o nagsusumite ng assignment.",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang binabasa mo",
+          "body": "Aralin sa Khan Academy, artikulo sa Wikipedia, page sa Coursera o MIT OCW, PDF na binabasa, o naka-record na lecture."
+        },
+        {
+          "title": "Pumili ng study action",
+          "body": "Ipaliwanag ito nang payak, gumawa ng flashcards, i-quiz ako, ibuod ang lecture, o gumawa ng study plan mula sa mga deadline mo sa LMS."
+        },
+        {
+          "title": "Ikaw ang natututo",
+          "body": "Nagpapaliwanag, nage-drill, at nagpaplano ito — hindi kailanman tinata-type ang sagot mo o nagsusumite ng assignment."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Payasuhing ipaliwanag",
+          "body": "Simpleng wika, konkretong analohiya, tinukoyang paunang terminolohiya, at mga pangunahing aral."
+        },
+        {
+          "title": "Flashcards at quizzes",
+          "body": "Isang sagot lang ang ipinapakita kada pagkakataon. Lumipat sa Table para suriin ang lahat ng tanong at sagot, tapos bumalik sa parehong card."
+        },
+        {
+          "title": "Mga buod ng lecture",
+          "body": "Ibuod ang naka-record na lecture o gawing flashcards ang transcript nito."
+        },
+        {
+          "title": "Planong may disiplina sa deadline",
+          "body": "Basahin ang Canvas, Google Classroom, Schoology, o D2L at gumawa ng plano araw-araw."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Pag-review para sa exam",
+          "body": "Gawing cards at practice quiz ang kabanata o lecture."
+        },
+        {
+          "title": "Unawain ang mahirap na paksa",
+          "body": "Kunin ang paliwanag sa simpleng wika kasama ang mga paunang kaalaman."
+        },
+        {
+          "title": "Bantayan ang due dates",
+          "body": "Tingnan kung ano ang nalalapit at nanganganib sa mga kurso mo."
+        },
+        {
+          "title": "Magbasa nang mas mabilis",
+          "body": "Ibuod ang mahahabang artikulo at PDF bago magdeside kung ano ang malalim na babasahin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gagawa ba nito ang homework ko?",
+          "a": "Nagpapaliwanag at nage-drill ito, pero hindi nagsusumite o sumasagot para sa iyo — sa iyo pa rin ang pagkatuto."
+        },
+        {
+          "q": "Gumagana ba ito sa mga lecture video?",
+          "a": "Oo. Ginagamit nito ang transcript para magbuod at gumawa ng flashcards, at sinasabi kapag wala nito."
+        },
+        {
+          "q": "Libre at pribado ba ito?",
+          "a": "Libre at open-source; sa lokal na model, walang umuualis sa makina mo."
+        }
+      ],
+      "tutorial": {
+        "title": "Gumawa ng flashcards mula sa Wikipedia",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "Gawing maiikling quiz ang artikulo tungkol sa photosynthesis at ihambing ang mga sagot mo sa source."
+      }
+    },
+    {
+      "slug": "ai-research-assistant",
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI na research assistant",
+      "title": "Isang AI research assistant para sa mga papel, preprints at PDFs",
+      "metaTitle": "AI Research Assistant — Magbasa ng mga Papel, Suriin ang Retraction, Humanap ng Kaugnay na Gawa | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI research assistant. Magbuod ng mga papel sa arXiv, PubMed at publisher (kahit bukas na PDF), magsaliksik ng mga may-akda na may h-index at LinkedIn, suriin ang mga retraktion, kumuha ng BibTeX, at humanap ng kaugnay na gawa at code — read-only.",
+      "lede": "Binabasa ng WebBrain ang mga siyentipikong papel kasama mo: ibuod ang papel, galugarin ang mga h-index at profile ng may-akda, suriin ang mga retraktion, kunin ang BibTeX, humanap ng kaugnay at nag-si-sipi na gawa, at lokahin ang code — at nagpapatuloy pa rin ito kahit ang papel ay bukas na PDF na walang maaaring i-scrape na page.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang papel",
+          "body": "Page sa arXiv, PubMed, bioRxiv, Semantic Scholar, o publisher, o ang papel bilang hilaw na PDF."
+        },
+        {
+          "title": "Pumili ng research action",
+          "body": "Magbuod, magsaliksik ng mga may-akda, suriin ang retraktion at katayuan, kumuha ng sipi at BibTeX, humanap ng kaugnay na gawa, o lokahin ang code at data."
+        },
+        {
+          "title": "Itinatayo sa mga libreng API",
+          "body": "OpenAlex una, Semantic Scholar bilang backup, at ang mga retraction sa pamamagitan ng OpenAlex — sinasabi nito kapag hindi kumpleto ang source."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mga buod ng papel",
+          "body": "Tanong, metholohiya, pangunahing mga resulta na may numero, at mga kinikilalang limitasyon — nauuna ang anumang retraktion."
+        },
+        {
+          "title": "Pananaliksik sa may-akda",
+          "body": "h-index, sipi, ORCID at affilasyon, kasama ang mga link sa Google Scholar, X, at LinkedIn."
+        },
+        {
+          "title": "Retraction at katayuan",
+          "body": "Binuo batay sa Asta/Scite: minamarkahan ang mga retraktion, koreksyon, at expressions of concern."
+        },
+        {
+          "title": "Sipi, kaugnay na gawa at code",
+          "body": "BibTeX, mga nag-si-sipi at siniping papel, at mga link ng code/dataset."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Triage ng literatura",
+          "body": "Magdeside kung aling mga papel ang karapat-daptang basahin nang buo."
+        },
+        {
+          "title": "Pagsusuri ng source",
+          "body": "Suriin ang katayuan ng mga may-akda at kung na-retract ang papel."
+        },
+        {
+          "title": "Tama ang pag-sipi",
+          "body": "Kunin ang BibTeX entry at reference list."
+        },
+        {
+          "title": "Hanapin ang code",
+          "body": "Lokahin ang repository at dataset sa likod ng isang resulta."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gumagana ba ito sa mga PDF?",
+          "a": "Oo. Binabasa nito ang bukas na PDF sa pamamagitan ng sarili nitong extractor, kahit walang maaaring i-scrape na page ang file."
+        },
+        {
+          "q": "Bakit OpenAlex kaysa Semantic Scholar?",
+          "a": "Madalas rate-limited ang libreng tier ng Semantic Scholar, kaya gumagamit ang WebBrain ng OpenAlex muna at Semantic Scholar bilang backup."
+        },
+        {
+          "q": "Citation manager ba ito?",
+          "a": "Nagbubuo ito ng mga sipi at BibTeX at nakakahanap ng kaugnay na gawa; hindi ito nag-iimbak ng library."
+        }
+      ],
+      "tutorial": {
+        "title": "Basahin ang post sa research feature",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "Kung paano natutukoy ng mga paper action ng WebBrain ang source at binabasa ang bukas na PDF."
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "AI para sa mga investor",
+      "title": "Isang AI browser agent para sa SEC filings at market pages",
+      "metaTitle": "AI para sa mga Investor — Magbasa ng 10-K Filings at Stock Quotes sa Browser | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa mga investor. Magbuod ng mga SEC EDGAR filing, kunin ang pangunahing financials at risk factors, ihambing sa mga nakaraang filing sa pamamagitan ng data.sec.gov, at basahin ang financials ng kompanya at mga quote page — read-only, hindi investment advice.",
+      "lede": "Binabasa ng WebBrain ang mga filing at quote mo: ibuod ang 10-K o 10-Q, kunin ang pangunahing financials at risk factors, ihambing sa nakaraang panahon sa pamamagitan ng libreng SEC data API, at basahin ang financials ng kompanya at kung ano ang giigala sa stock nito — read-only, at hindi kailanman pagkakalugar.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang dokumento o quote",
+          "body": "10-K, 10-Q, o 8-K sa SEC EDGAR, o quote page sa Yahoo Finance, Nasdaq, at iba pa."
+        },
+        {
+          "title": "Pumili ng aksyon",
+          "body": "Ibuod ang filing, kunin ang financials at risks, ihambing sa nakaraang filing, o tingnan kung ano ang giigala sa stock."
+        },
+        {
+          "title": "Hindi nagkakalugar",
+          "body": "Read-only na mga Ask action; ang bawat numero ay may ugnay sa seksyon nito at may label na hindi investment advice."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mga buod ng filing",
+          "body": "Filer, form at panahon, mahahalagang pangyayari, pangunahing mga numero, at risk factors na may section references."
+        },
+        {
+          "title": "Financials at risks",
+          "body": "Revenue, income, cash at utang, guidance, at mga pangunahing panganib sa simpleng mga salita."
+        },
+        {
+          "title": "Paghambing sa nakaraang panahon",
+          "body": "Nakakahanap ng katulad na filing sa pamamagitan ng data.sec.gov at iniuulat ang year-over-year na mga pagbabago."
+        },
+        {
+          "title": "Konteksto ng quote",
+          "body": "Pundasyon ng kompanya at mga kamakailang filing at balita na nagpapaliwanag ng galaw."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Mag-skim ng 10-K",
+          "body": "Makuha ang laman ng mahabang filing bago ito basahin nang buo."
+        },
+        {
+          "title": "Subaybayan ang pagbabago ng risk",
+          "body": "Tingnan ang bagong o tinanggal na risk factors sa pagitan ng mga filing."
+        },
+        {
+          "title": "Unawain ang galaw",
+          "body": "Ilabas ang mga filing at balita sa likod ng pagbabago ng presyo."
+        },
+        {
+          "title": "Ihambing ang panahon",
+          "body": "Ihanay ang ngayong taon laban sa nakaraang taon sa mga pangunahing metrics."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Investment advice ba ito?",
+          "a": "Hindi. Ang bawat pagbabasa ay may label na hindi investment advice, at hindi ito nagkakalugar."
+        },
+        {
+          "q": "Saang galing ang data?",
+          "a": "Mula sa libreng SEC EDGAR data API at sa bukas na page sa tab mo."
+        },
+        {
+          "q": "Saklaw ba nito ang filing na hindi US?",
+          "a": "Nakatuon ito sa SEC EDGAR at mga pangunahing market site; ang ibang filing ay binabasa bilang karaniwang dokumento."
+        }
+      ],
+      "tutorial": {
+        "title": "Humanap ng net sales sa 10-K",
+        "href": "/use-cases/read-sec-filings",
+        "body": "Sundan ang mga numero pabalik sa annual filing ng Apple at suriin ang panahon ng ulat at mga yunit."
+      }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "AI para sa mga klinisyan",
+      "title": "Isang AI browser agent para sa drug labels, compounds at health pages",
+      "metaTitle": "AI para sa mga Doktor — Magbasa ng Drug Labels, Compounds at Gabay sa Browser | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa medical reference. Magbuod ng FDA drug labels sa DailyMed, kunin ang mga side effects at interactions, magbuod ng PubChem compounds, ipaliwanag ang kondisyon sa MedlinePlus, at magbuod ng gabay ng CDC/WHO — read-only, hindi medical advice.",
+      "lede": "Binabasa ng WebBrain ang medical reference web: FDA drug labels, PubChem compounds, MedlinePlus conditions, at gabay ng CDC/WHO. Nagbubuod ito ng indications, dosing, contraindications, side effects at interactions — read-only, at malinaw na nagsasabi bawat buod na hindi ito medical advice.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang reference",
+          "body": "Label sa DailyMed, compound sa PubChem, page sa MedlinePlus, o dokumento ng gabay ng CDC/WHO."
+        },
+        {
+          "title": "Pumili ng aksyon",
+          "body": "Ibuod ang label, kunin ang mga side effects at interactions, ibuod ang compound, o payasuhing ipaliwanag ang kondisyon."
+        },
+        {
+          "title": "Hindi nagpapareseta ng dose",
+          "body": "Read-only; hindi ito nagpapareseta, at minamarkahan nitong hindi ito medical advice."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mga buod ng drug label",
+          "body": "Indications, dosing, contraindications, warnings, interactions at special populations kada seksyon."
+        },
+        {
+          "title": "Safety profile",
+          "body": "Karaniwan at seryosong adverse reactions, boxed warnings, at pangunahing interactions."
+        },
+        {
+          "title": "Mga katotohanan ng compound",
+          "body": "Pagkakakilanlan, formula at timbang, mga paggamit at panganib sa pamamagitan ng PubChem."
+        },
+        {
+          "title": "Kondisyon sa simpleng wika",
+          "body": "Sanhi, sintomas, paggamot at kung kailan humingi ng pangangalaga."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Mabilisang pagbabasa ng label",
+          "body": "Makuha ang mahahalagang bahagi ng drug label nang hindi i-parse ang buong PDF."
+        },
+        {
+          "title": "Pagsusuri ng interaction",
+          "body": "Ilabas ang mga clinically important na interactions na nakalista sa label."
+        },
+        {
+          "title": "Paliwanag para sa pasyente",
+          "body": "Isulat muli ang page ng kondisyon sa simpleng wika."
+        },
+        {
+          "title": "Buod ng gabay",
+          "body": "Ibuod ang mga rekomendasyon ng CDC/WHO na may mga petsa."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Medical advice ba ito?",
+          "a": "Hindi. Ang bawat aksyon ay may label na hindi medical advice at hindi ito nagpapareseta ng dose o nagdidigna."
+        },
+        {
+          "q": "Saklaw ba nito ang clinical trials?",
+          "a": "Pinangangasiwaan ng research-paper actions ang ClinicalTrials.gov; ang medical slice ay para sa labels, compounds, conditions at guidance."
+        },
+        {
+          "q": "Saang galing ang data?",
+          "a": "Mula sa mga bukas na page na binabasa mo at sa libreng PubChem API; walang gawa-gawa."
+        }
+      ],
+      "tutorial": {
+        "title": "Suriin ang compound sa PubChem",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "Sundan ang 30-segundong walkthrough para beripikahin ang formula at molecular weight ng caffeine laban sa record nito."
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "AI para sa patent",
+      "title": "Isang AI browser agent para sa pagbabasa at paghahanap ng patents",
+      "metaTitle": "AI para sa Patents — Magbuod ng Claims at Humanap ng Prior Art sa Browser | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa patents. Magbuod ng patent sa Google Patents, Espacenet, o USPTO, humanap ng prior art at katulad na patents, at kunin ang mga claims at legal status — read-only, hindi legal opinion.",
+      "lede": "Binabasa ng WebBrain ang pinakamakapal na mga dokumento sa lahat: ang mga patent. Nagbubuod ito ng identifiers, panig, petsa at independent claims, naghahanap ng prior art at katulad na patents, at nililista ang mga claims at ang legal status na ipinapakita ng page — read-only, at hindi legal opinion sa saklaw o bisa.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang patent",
+          "body": "Page sa Google Patents, Espacenet, FreePatentsOnline, o USPTO (ang patent PDF ay gumagamit ng read_pdf)."
+        },
+        {
+          "title": "Pumili ng aksyon",
+          "body": "Ibuod ang patent, humanap ng prior art at katulad na patents, o kunin ang mga claims at legal status."
+        },
+        {
+          "title": "Walang peke na legal na pagbabasa",
+          "body": "Sinasabi nito kung anong status ang repleksyon ng page at na hindi independiyenteng na-verify ang saklaw at bisa."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mga buod ng patent",
+          "body": "Identifiers, assignee at mga imbentor, petsa, larangan, ang problema, at ang mga independent claims."
+        },
+        {
+          "title": "Prior art",
+          "body": "Ipinapakita nito ang mga search sa Espacenet at Google Patents at pinagbubukod ang mga kaugnay na dokumento."
+        },
+        {
+          "title": "Mga claim at status",
+          "body": "Verbatim na independent claims, buod ng dependent claims, kasama ang status at family events."
+        },
+        {
+          "title": "Read-only",
+          "body": "Hindi kailanman nagfi-file, nagbabayad ng bayarin, o nag-e-edit ng record."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Unawain ang patent",
+          "body": "Makuha ang mga claims sa simpleng wika bago basahin ang buong specification."
+        },
+        {
+          "title": "Simula ng prior-art search",
+          "body": "Ilabas ang mas nauna at kaugnay na mga dokumento na may mga link."
+        },
+        {
+          "title": "Suriin ang status",
+          "body": "Tingnan kung ipinapakita ng page na active, expired, o abandoned ito."
+        },
+        {
+          "title": "Mapa ang pamilya",
+          "body": "Itala ang mga kaugnay na filings at maintenance events sa page."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Legal opinion ba ito?",
+          "a": "Hindi. Inibuod nito ang dokumento at minamarkahan itong hindi legal opinion sa saklaw o bisa."
+        },
+        {
+          "q": "Nagagawa ba nito ang pormal na prior-art search?",
+          "a": "Ito ay isang panimulang search sa mga pampublikong database, hindi pormal na opinyon."
+        },
+        {
+          "q": "Anong mga site ang binabasa nito?",
+          "a": "Google Patents, Espacenet, FreePatentsOnline, at USPTO."
+        }
+      ],
+      "tutorial": {
+        "title": "Basahin ang unang claim ng patent sa toy brick",
+        "href": "/use-cases/read-patent-claims",
+        "body": "Ihambing ang buod sa orihinal na claim para makita kung paano hinihigpit ng mga stud ang mga brick."
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "AI para sa mga nanghahanap ng trabaho",
+      "title": "Isang AI browser agent para sa job postings, listings at mga kompanya",
+      "metaTitle": "AI para sa Job Search — Magbasa ng Postings, Sahod at Kompanya sa Browser | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa paghanap ng trabaho. Magbuod ng posting at itugma ito sa naka-save na profile mo, kunin ang sahod at requirements, gumawa ng draft ng tailored na aplikasyon, i-rank ang listahan ng mga bakante, at magsaliksik ng kompanya — read-only, at hindi ito nag-a-apply para sa iyo.",
+      "lede": "Binabasa ng WebBrain ang mga job posting para sa iyo: ibuod ang role at itugma sa naka-save na profile mo, kunin ang sahod at requirements, gumawa ng draft ng tailored na aplikasyon nang hindi ito isinusumite, i-rank ang listing ng job board, at magsaliksik ng kompanya — read-only, kaya hindi kailanman nag-a-apply ito para sa iyo.",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang posting",
+          "body": "Trabaho sa Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, o Glassdoor."
+        },
+        {
+          "title": "Pumili ng aksyon",
+          "body": "Ibuod at itugma sa profile mo, kunin ang sahod at requirements, o gumawa ng draft ng tailored na aplikasyon."
+        },
+        {
+          "title": "Ikaw ang namamahala",
+          "body": "Nagbabasa at nagdidrafter ito; hindi kailanman pinupunan ang form, nag-a-apply, nagfo-follow, o nagme-mensahe."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Pagtutugma sa profile mo",
+          "body": "Role, requirements, seniority — at kung saan ka tumutugma at kung saan ang kulang."
+        },
+        {
+          "title": "Pagkuha ng termino",
+          "body": "Saklaw ng sahod at pera, kinakailangang kasanayan, benepisyo at mga hakbang sa aplikasyon."
+        },
+        {
+          "title": "Tailored na draft",
+          "body": "Cover note at resume bullets gamit ang keyword ng posting mismo."
+        },
+        {
+          "title": "Pag-rank at pananaliksik",
+          "body": "I-triage ang listahan ng mga listing, at magsaliksik ng kompanya at ng mga review nito."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Salain ang feed",
+          "body": "I-rank ang maraming listing ayon sa tugma, sahod, at lokasyon."
+        },
+        {
+          "title": "I-customize bawat aplikasyon",
+          "body": "Iugnay ang karanasan mo sa mga salita ng posting."
+        },
+        {
+          "title": "Hanapin ang sahod",
+          "body": "Kunin ang saklaw ng sahod kahit nakalibot ito."
+        },
+        {
+          "title": "Suriiin ang employer",
+          "body": "Ibuod ang laki, funding, kultura, at mga review."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nag-a-apply ba ito para sa akin?",
+          "a": "Hindi. Nagdidrafter ng teksto at nagbabasa ito; hindi kailanman pinupunan ang form o nagsusumite maliban kung hihilingin mo."
+        },
+        {
+          "q": "Gumagana ba ito sa LinkedIn?",
+          "a": "Oo — ang job routes ay nakakakuha ng job actions, ang company pages ay nakakakuha ng pananaliksik, at ang /in/ profiles ay pinapanatili ang person-research action."
+        },
+        {
+          "q": "Anong mga board?",
+          "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK, We Work Remotely, Dice, at iba pa."
+        }
+      ],
+      "tutorial": {
+        "title": "Suriin ang saklaw ng sahod para sa lungsod mo",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "Tingnan kung alin sa dalawang lokasyon ang sakop ng pay range ng isang job posting."
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "AI para sa real estate",
+      "title": "Isang AI browser agent para sa property listings at portals",
+      "metaTitle": "AI para sa Real Estate — Magbasa ng Listings, Value at Comparables sa Browser | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa paghanap ng bahay. Magbuod ng property listing, magtantiya ng value at mag-flag ng red flags, ihambing sa mga kalapit na listings, at i-rank ang search result ng portal — read-only, sa Zillow, Redfin, Rightmove, Idealista, Hepsiemlak, at iba pa.",
+      "lede": "Giniyaan ka ng WebBrain sa listing: ibuod ang presyo, laki, features at mga bayarin, magtantiya ng value at mag-flag ng red flags, ihambing sa mga kalapit na listings, at i-rank ang search ng portal batay sa pamantayan mo — read-only, at hindi kailanman nakikipag-ugnayan sa agent o nagbabook ng tour.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang listing",
+          "body": "Property sa Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak, Sahibinden, at iba pa."
+        },
+        {
+          "title": "Pumili ng aksyon",
+          "body": "Ibuod ang listing, magtantiya ng value at mag-flag ng red flags, o ihambing sa mga kalapit na listings."
+        },
+        {
+          "title": "Hindi ito nakikipag-ugnayan",
+          "body": "Read-only; hindi kailanman nakikipag-ugnayan sa agent, nagbabook ng tour, o nagbabago ng kahit ano."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mga buod ng listing",
+          "body": "Presyo at pera, beds/baths, area, features, history ng presyo at mga bayarin, kinuha sa page."
+        },
+        {
+          "title": "Value at red flags",
+          "body": "History ng presyo, presyo kada area, kalagayan at mga paalala sa gastos — pantayang pagbabasa, hindi appraisal."
+        },
+        {
+          "title": "Comparables",
+          "body": "Naghahanap sa portal ng mga katulad na listing at binibigatan ang presyo, oras, at flexibility."
+        },
+        {
+          "title": "I-rank ang search",
+          "body": "I-triage ang maraming listing batay sa naka-save na pamantayan mo."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Suriin ang listing",
+          "body": "Makuha ang mga katotohanan at mga bayarin bago magtanong."
+        },
+        {
+          "title": "Hanapin ang overpricing",
+          "body": "Ihambing ang presyo ng hiniling sa history at kada area."
+        },
+        {
+          "title": "Gumawa ng shortlist mula sa search",
+          "body": "I-rank ang maraming resulta ayon sa tugma."
+        },
+        {
+          "title": "Sa iba't ibang merkado",
+          "body": "Mga portal sa US, UK, EU, at Turkey."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Valuation ba ito?",
+          "a": "Hindi. Ito ay pantayang pagbabasa mula sa page, may label na hindi financial advice."
+        },
+        {
+          "q": "Makikipag-ugnayan ba ito sa agent?",
+          "a": "Hindi. Nagbabasa at naghahambing ito; hindi kailanman nagpapadala ng tanong o nagbabook ng tour."
+        },
+        {
+          "q": "Anong mga portal?",
+          "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet, at iba pa."
+        }
+      ],
+      "tutorial": {
+        "title": "Humanap ng annual service charge",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "Suriin ang Rightmove listing para sa paulit-ulit na bayarin at tingnan kung tantiya lang ang halaga."
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "AI para sa pagbabasa ng balita",
+      "title": "Isang AI browser agent para sa mapanuring pagbabasa ng balita",
+      "metaTitle": "AI News Digest — Sundan ang mga Source, Suriin ang Funding at I-flag ang mga Pahayag | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa balita. Sundan ang kwento hanggang sa primary source, suriin kung sino ang nagpundar o may-ari ng outlet, at magbuod ng artikulo habang pinaghihiwalay ang may source na mga pahayag mula sa walang suporta — read-only, sa mga pangunahing outlet.",
+      "lede": "Lumampas sa headline ang pagbabasa ng WebBrain: sundan ang kwento hanggang sa pag-aaral, filing, o press release na sinasandigan nito, suriin kung sino ang nagpundar o may-ari ng outlet, at kunin ang buod na naghihiwalay sa may source na mga pahayag mula sa walang suporta — read-only, at hindi pormal na fact-check.",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang artikulo",
+          "body": "Kwento sa NYT, Guardian, BBC, Reuters, AP, at iba pang pangunahing outlet."
+        },
+        {
+          "title": "Pumili ng aksyon",
+          "body": "Sundan ito hanggang sa source, suriin ang funding at pagmamay-ari, o magbuod at i-flag ang hindi na-verify na mga pahayag."
+        },
+        {
+          "title": "Walang hatol",
+          "body": "Ipinapakita nito kung ano ang may source at nasaan ang primary source; ikaw ang humuhusga."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Pagsunod sa source",
+          "body": "Nakakahanap ng pag-aaral, filing, dataset, o press release at ine-e-check ang artikulo laban dito."
+        },
+        {
+          "title": "Funding at pagmamay-ari",
+          "body": "Ipinapakita nito ang sponsorship, disclosures, at pagmamay-ari ng outlet."
+        },
+        {
+          "title": "Pag-flag ng pahayag",
+          "body": "Minamarkahan ang bawat pangunahing pahayag bilang may source o walang suporta, nang hindi nagbibigay ng opinyon."
+        },
+        {
+          "title": "Mapanuri sa seksyon",
+          "body": "Ang mga page ng artikulo lang ang kwalipikado; iniwanang payapa ang home at topic pages."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Magbasa ng kwentong batay sa pag-aaral",
+          "body": "Tingnan kung saan talaga nakasalalay ang pahayag."
+        },
+        {
+          "title": "Suriin ang sponsorship",
+          "body": "Hanapin ang bayad o opinion na content."
+        },
+        {
+          "title": "Neutral na buod",
+          "body": "Makuha ang ipinapagtanggol ng artikulo, pahayag nga pahayag."
+        },
+        {
+          "title": "Media literacy",
+          "body": "Unawain kung sino ang nasa likod ng outlet."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Fact-check ba ito?",
+          "a": "Hindi. Ipinapakita nito kung ano ang may source at kung ano ang wala; hindi ito nagbibigay ng hatol."
+        },
+        {
+          "q": "Anong mga outlet?",
+          "a": "Curated na listahan ng mga pangunahing outlet sa English na may kasamang ilang outlet sa Turkish."
+        },
+        {
+          "q": "Gumagana ba ito sa kahit anong blog?",
+          "a": "Hindi — sa mga page ng artikulo lang ng kinikilalang outlet, hindi sa home o seksyon pages."
+        }
+      ],
+      "tutorial": {
+        "title": "Sundan ang headline pabalik sa NASA",
+        "href": "/use-cases/trace-news-sources",
+        "body": "Ihambing ang kwento tungkol sa singsing ng Neptune sa orihinal na anunsyo."
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "AI para sa paglalakbay",
+      "title": "Isang AI browser agent para sa flights, hotels at itineraries",
+      "metaTitle": "AI para sa Paglalakbay — Magbasa ng mga Opsyon, Patakaran sa Fare at mga Itinerary sa Browser | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa paglalakbay. Magbuod ng flight o hotel option at ng mga bayarin nito, ipaliwanag ang patakaran sa fare at pagkansela, ihambing sa mga alternatibo, at magbuod ng confirmation at ng mga deadline nito — read-only, at hindi ito nagbabook o nagbabayad.",
+      "lede": "Binabasa ng WebBrain ang labirinto ng booking: ibuod ang flight o hotel at ang mga bayarin na lumilitaw sa checkout, ipaliwanag ang patakaran sa pagkansela at pagbabago, ihambing sa mga alternatibo, at kunin ang mga pangunahang petsa mula sa confirmation — read-only, at hindi kailanman nagbabook, nagbabayad, o humahawak ng card mo.",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "Buksan ang page ng biyahe",
+          "body": "Flight, hotel, o rental sa Booking.com, Expedia, Kayak, Skyscanner, Airbnb, o Google Travel."
+        },
+        {
+          "title": "Pumili ng aksyon",
+          "body": "Ibuod ang opsyon, ipaliwanag ang patakaran sa fare at pagkansela, ihambing sa mga alternatibo, o ibuod ang confirmation."
+        },
+        {
+          "title": "Hindi ito nagbabook",
+          "body": "Read-only; hindi kailanman nagre-reserve, nagbabayad, o naglalagay ng card, at minamarkahan ang mga presyo na maaaring magbago."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Mga buod ng opsyon",
+          "body": "Presyo at saklaw, mga petsa, route o lokasyon, uri, at mga bayarin na idinagdag sa checkout."
+        },
+        {
+          "title": "Patakaran sa fare at pagkansela",
+          "body": "Deadline at bayarin sa pagbabago at pagkansela, refundability, baggage at deposits."
+        },
+        {
+          "title": "Mga katulad",
+          "body": "Naghahanap sa site ng mga katulad na opsyon sa mga petsa mo."
+        },
+        {
+          "title": "Itinerary at deadline",
+          "body": "Numero ng confirmation, oras ng check-in at boarding, at deadline ng pagbabayad at pagkansela."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Basahin ang fine print",
+          "body": "Alamin ang patakaran sa pagkansela bago magkomit."
+        },
+        {
+          "title": "Tingnan ang tunay na presyo",
+          "body": "Ilabas ang buwis at mga bayarin na lumilitaw sa checkout."
+        },
+        {
+          "title": "Ihambing ang mga opsyon",
+          "body": "Bigatan ang kabuuang presyo, oras, at flexibility."
+        },
+        {
+          "title": "Sunugin ang booking",
+          "body": "Gawing mga petsa at deadline ang confirmation."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nagbabook ba o nagbabayad ito?",
+          "a": "Hindi. Nagbabasa at naghahambing ito; hindi kailanman nagre-reserve o naglalagay ng payment."
+        },
+        {
+          "q": "Pinal na presyo ba ang mga ito?",
+          "a": "Nasa page ang ipinapakita at minamarkahan itong maaaring magbago."
+        },
+        {
+          "q": "Anong mga site?",
+          "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda, at Google Travel."
+        }
+      ],
+      "tutorial": {
+        "title": "Suriin ang patakaran sa pagkansela ng hotel",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "Alamin kung ang fully refundable na rate ay kasama ang almusal at bayad na Wi-Fi."
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "AI para sa support teams",
+      "title": "Isang AI browser agent para sa support ticket queue",
+      "metaTitle": "AI para sa Customer Support — Magbuod ng mga Ticket at Maghanap sa Help Center | WebBrain",
+      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI browser agent para sa support teams. Magbuod ng Zendesk, Intercom, Freshdesk, o Help Scout ticket kasama ang susunod na hakbang, gumawa ng draft ng reply, at maghanap sa help center ng kompanya para sa naireport na error — read-only, at hindi ito nagpapadala o nagsasara ng ticket.",
+      "lede": "Pinapuntahan ng WebBrain ang queue: ibuod ang support ticket at ang susunod na hakbang, gumawa ng draft ng reply nang hindi ito ipinapadala, at maghanap sa help center ng kompanya para sa eksaktong error — read-only, kaya ang agent ang namamahala sa bawat pagpapadala.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "Gumawa ng draft ng delivery update mula sa isang sample support ticket at ng mga detalye ng tracking nito, handa nang suriin."
+      },
+      "steps": [
+        {
+          "title": "Buksan ang ticket",
+          "body": "Usapan sa Zendesk, Intercom, Freshdesk, o Help Scout."
+        },
+        {
+          "title": "Pumili ng aksyon",
+          "body": "Ibuod ang ticket at mga susunod na hakbang, gumawa ng draft ng reply, o maghanap sa help center."
+        },
+        {
+          "title": "Walang awtomatikong ipinapadala",
+          "body": "Nagbabasa at nagdidrafter ito; hindi kailanman nagpapadala, nag-a-assign, nagta-tag, o nagsasara nang wala ka."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Triage ng ticket",
+          "body": "Isyu, environment, kung ano ang nasubok, status, at ang isang susunod na aksyon."
+        },
+        {
+          "title": "Mga draft ng reply",
+          "body": "Maikli at magalangang sagot sa pinakabagong mensahe, teksto lang."
+        },
+        {
+          "title": "Paghanap sa help center",
+          "body": "Nakakahanap ng artikulo sa knowledge-base para sa naireport na error o sintomas."
+        },
+        {
+          "title": "Ligtas sa queue",
+          "body": "Read-only; ang agent ang namamahala sa pagpapadala."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Humawak sa thread",
+          "body": "Basahin ang mahabang ticket at makuha ang kalagayan at susunod na hakbang."
+        },
+        {
+          "title": "Sagot mula sa KB",
+          "body": "Ilabas ang umiiral na help article para sa isyu."
+        },
+        {
+          "title": "Gumawa ng draft ng tugon",
+          "body": "Makakuha ng teksto ng reply na maaari mong i-edit at ipadala."
+        },
+        {
+          "title": "Mas mabilis na onboarding",
+          "body": "Nakakakuha ng konteksto ang bagong agent nang hindi nagki-click sa thread."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Nagsasagot ba ito sa customer?",
+          "a": "Nagdidrafter ito; hindi kailanman nagpapadala, nag-a-assign, o nagsasara maliban kung hihilingin mo."
+        },
+        {
+          "q": "Anong mga console?",
+          "a": "Zendesk, Intercom, Freshdesk, at Help Scout agent ticket pages."
+        },
+        {
+          "q": "Gumagana ba ito sa inbox list?",
+          "a": "Hindi — ang bukas na usapan na may identifier lang ang kwalipikado."
+        }
+      ],
+      "tutorial": {
+        "title": "Kung paano ligtas tumatakbo ang WebBrain",
+        "href": "/docs/",
+        "body": "Read-only bilang default, may pahintulot na mga aksyon, at ipinapakita ng bawat run ang mga hakbang nito — kung bakit ligtas ito sa tabi ng ticket queue mo."
+      }
+    }
+  ]
+}

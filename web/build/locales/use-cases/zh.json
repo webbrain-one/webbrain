@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "在 PyPI 上汇总一个 Python 软件包",
+    "description": "Requests 2.34.2 出自哪个 GitHub 提交？了解如何在安装前从 PyPI 页面追溯一个 Python 软件包到它的源码。",
+    "category": "编程",
+    "demoTitle": "安装前在 PyPI 上审阅 Requests",
+    "steps": [
+      {
+        "title": "在 PyPI 上打开 Requests",
+        "body": "查看项目页顶部的版本号。本示例使用 Requests 2.34.2。在旁边打开 WebBrain 侧边栏。"
+      },
+      {
+        "title": "选择“汇总此库”",
+        "body": "打开 WebBrain 侧边栏。摘要会识别仓库、两个发布文件以及发布者使用的提交。"
+      },
+      {
+        "title": "把发布版本对应到源码",
+        "body": "在本示例中，摘要指向 psf/requests 中的提交 6e83187。在 PyPI 上打开发布文件，并对比每个文件来源详情中的完整提交哈希。"
+      }
+    ],
+    "transcript": "Requests 2.34.2 随哪个提交发布？\n在 PyPI 页面选择“汇总此库”。\nWebBrain 找到了两个发布文件背后的仓库和提交。\n把这 40 个字符与 PyPI 上的发布提交逐一对比。它们一致。",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "在 PyPI 上打开 Requests 2.34.2",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "WebBrain 会安装这个包吗？",
+        "answer": "不会。此操作只读取项目页面和公开注册表数据。它不会改动你的 Python 环境和项目文件。"
+      },
+      {
+        "question": "我可以汇总 PyPI 以外的软件包吗？",
+        "answer": "可以。同样的操作也出现在 npm、crates.io、RubyGems 和 Packagist 等受支持的包页面上。"
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "从 Wikipedia 文章制作闪卡",
+    "description": "你能凭记忆讲清楚光合作用吗？把 Wikipedia 文章变成练习题，再对照原文核对答案。",
+    "category": "学习",
+    "demoTitle": "把光合作用文章变成学习卡片",
+    "previewNote": "交互式卡片处于预览阶段。旧版本会以表格展示问题和答案。",
+    "productionNote": "预览展示的是 WebBrain 闪卡界面中的一组示例卡片。",
+    "steps": [
+      {
+        "title": "打开文章",
+        "body": "从 Wikipedia 的光合作用文章开始。打开 WebBrain 侧边栏，查看该页面的学习操作。"
+      },
+      {
+        "title": "选择“制作闪卡”",
+        "body": "选择“制作闪卡”，读第一个问题。先试着大声回答，再选择“显示答案”。"
+      },
+      {
+        "title": "复习单张卡片或整套卡片",
+        "body": "用“下一张”和“上一张”浏览这套卡片。选择“表格”可一次查看所有问答，再选“卡片”返回练习。"
+      }
+    ],
+    "transcript": "把 Wikipedia 的光合作用文章变成闪卡。\n植物为什么看起来是绿色的？先想一想，再揭晓答案。\n叶绿素反射绿光。切到下一张卡片再试一个问题。\n切换到表格，复习每张卡片的正反面。",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "在 Wikipedia 上阅读光合作用",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "我可以先不看答案吗？",
+        "answer": "可以。在卡片视图中，每张卡片的答案一开始都是隐藏的。准备好核对时再选择“显示答案”。"
+      },
+      {
+        "question": "可以从课程内容制作闪卡吗？",
+        "answer": "可以。在 Khan Academy、Coursera、edX 和 MIT OpenCourseWare 的受支持课程页面上寻找“制作闪卡”。"
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "在 Justia 上汇总一份法院意见",
+    "description": "法院裁定了什么，理由是什么？用 Brown v. Board of Education 在阅读意见书时区分裁决与说理。",
+    "category": "法律研究",
+    "demoTitle": "用 WebBrain 阅读 Brown v. Board of Education",
+    "steps": [
+      {
+        "title": "打开 1954 年的意见书",
+        "body": "在 Justia 上找到 Brown v. Board of Education。核对引注 347 U.S. 483，确认是正确的那份判决。"
+      },
+      {
+        "title": "选择“汇总此案”",
+        "body": "在 WebBrain 侧边栏中，留意法律问题、法院的答复及其理由。摘要还会涵盖案件如何到达法院。"
+      },
+      {
+        "title": "把裁决追溯到意见书原文",
+        "body": "在 Mac 上用 Command+F、在 Windows 上用 Ctrl+F，在意见书中搜索“inherently unequal”。在案件摘要中引用之前，先读第 495 页的完整段落。"
+      }
+    ],
+    "transcript": "在 Brown 诉 Board of Education 案中，法院为何那样判决？\n用 WebBrain 识别当事人和裁决。\n找到第 495 页关于种族隔离学校的段落。\n引用法院原话前，先读原始意见书中的完整段落。",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "在 Justia 上阅读 Brown v. Board of Education",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "请把摘要当作阅读辅助。在依赖某项法律主张之前，请核对意见书及后续判决。",
+    "faq": [
+      {
+        "question": "我能看到法院引用了哪些案例吗？",
+        "answer": "选择“提取关键引注”，查看意见书中讨论的权威来源及各自支撑的要点。请对照原文核对引注。"
+      },
+      {
+        "question": "摘要会告诉我该案是否仍然有效吗？",
+        "answer": "不会。WebBrain 只汇总你打开的文书。请使用法律引证工具查看后续法院如何处理该判决。"
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "核对 SEC EDGAR 上 10-K 文件的净销售额",
+    "description": "Apple 2024 财年的净销售额是多少？用 WebBrain 汇总其 Form 10-K，然后在 SEC EDGAR 上核对报告期、单位和总额。",
+    "category": "金融研究",
+    "demoTitle": "在 Form 10-K 中核实 Apple 2024 财年净销售额",
+    "steps": [
+      {
+        "title": "打开 Apple 的 Form 10-K",
+        "body": "前往 SEC EDGAR 上 Apple 的年度报告。在封面核对截至 2024 年 9 月 28 日的财年。"
+      },
+      {
+        "title": "选择“汇总此文件”",
+        "body": "在报告旁打开 WebBrain。在“关键财务数据”下，摘要列出净销售额 3910.35 亿美元，并指向第 8 项、第 29 页。"
+      },
+      {
+        "title": "核对第 29 页的总额",
+        "body": "在合并经营报表中找到“Total net sales”。2024 年那一列显示 391,035。标题注明“单位为百万”，因此除以 1,000 即得 3910.35 亿美元。"
+      }
+    ],
+    "transcript": "Apple 2024 财年的净销售额是多少？\n让 WebBrain 汇总年度文件。核对年份。\n第 29 页以百万美元为单位给出数字。\n看总额。合计略高于 3910 亿美元。",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "在 SEC EDGAR 上打开 Apple 的 2024 Form 10-K",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain 只读取了这份长文件的一部分。请对照原始财务报表核对每个数字。本演示不提供投资建议。",
+    "faq": [
+      {
+        "question": "我可以只看财务报表和风险吗？",
+        "answer": "选择“关键财务与风险因素”，聚焦营收、净利润、现金和债务等数字，以及公司描述的风险。"
+      },
+      {
+        "question": "我可以把这份文件与上一份对比吗？",
+        "answer": "当 SEC 文件 URL 包含公司的中央索引键（CIK）时，寻找“与上一份文件对比”。WebBrain 用该标识符查找同类型的上一份文件。"
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "汇总一个 PubChem 化合物",
+    "description": "那个分子式出自哪条记录？看看 WebBrain 如何在侧边栏中汇总咖啡因的 PubChem ID、分子式和分子量。",
+    "category": "化学",
+    "demoTitle": "在 PubChem 中查询咖啡因",
+    "steps": [
+      {
+        "title": "打开化合物记录",
+        "body": "在 PubChem 中搜索 caffeine，打开化合物 ID 为 2519 的结果。这个编号标识了你正在阅读的确切记录。"
+      },
+      {
+        "title": "选择“汇总此化合物”",
+        "body": "让 WebBrain 汇总该化合物。把答案中的 PubChem ID 与记录上的编号核对。"
+      },
+      {
+        "title": "对照来源核对数值",
+        "body": "在咖啡因页面查找 C₈H₁₀N₄O₂ 和 194.19 g/mol。笔记中保留单位，并记下记录链接。"
+      }
+    ],
+    "transcript": "咖啡因的分子量是多少？在 PubChem 上打开它的记录。\n选择“汇总此化合物”，并核对记录编号是否一致。\nWebBrain 列出分子式和每摩尔 194.19 克的分子量。\n把两个数值都与原始记录对比。数字要带上单位。",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "在 PubChem 上打开咖啡因",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "为什么在 PubChem 首页看不到这个操作？",
+        "answer": "WebBrain 会寻找单个化合物记录。打开地址中含 /compound/ 的结果，再检查侧边栏。"
+      },
+      {
+        "question": "WebBrain 会直接访问 PubChem 吗？",
+        "answer": "会。该操作使用化合物名称，从 PubChem 的 PUG REST 服务请求计算属性。"
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "用通俗语言读懂专利权利要求",
+    "description": "两块玩具积木如何扣在一起？跟随 WebBrain 对 1961 年专利的讲解，回到编号权利要求和附图。",
+    "category": "专利研究",
+    "demoTitle": "阅读玩具积木专利",
+    "steps": [
+      {
+        "title": "在 Google Patents 上打开专利",
+        "body": "查询 US3005282A，“Toy building brick”。保持附图可见，以便把权利要求中的文字与其描述的部件对照。"
+      },
+      {
+        "title": "选择“汇总此专利”",
+        "body": "WebBrain 阅读文书并解释发明人想解决的问题。在摘要中留意独立权利要求的编号。"
+      },
+      {
+        "title": "在权利要求 1 中找到连接方式",
+        "body": "把权利要求 1 的措辞与图 2 对照。观察围绕每根管子分组的四个凸柱，注意它们接触侧壁的位置。"
+      }
+    ],
+    "transcript": "两块玩具积木如何扣在一起？打开原始专利。\n让 WebBrain 给出摘要。找到对第一项权利要求的描述。\n该权利要求描述了夹在管子和侧壁之间的凸柱。\n看图 2。每四个凸柱一组，在中间夹住一根管子。",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "在 Google Patents 上打开 US3005282A",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "本摘录聚焦权利要求 1。摘要只覆盖了页面的一部分。在就法律范围下结论前，请阅读完整专利及其免责声明。",
+    "faq": [
+      {
+        "question": "我能看到权利要求的确切措辞吗？",
+        "answer": "选择“提取权利要求与法律状态”，可获取独立权利要求的原文和从属权利要求的摘要。请核对已公布文件中的措辞。"
+      },
+      {
+        "question": "如果想对比类似发明呢？",
+        "answer": "选择“查找现有技术与类似专利”，在 Google Patents 和 Espacenet 中检索。用公开号打开有希望的匹配结果。"
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "提取薪资和职位要求",
+    "description": "这个混合办公的工程职位在旧金山能拿多少？在 Greenhouse 的招聘信息中找出薪资范围、办公安排和福利。",
+    "category": "求职",
+    "demoTitle": "查看 Greenhouse 招聘信息的薪资范围",
+    "steps": [
+      {
+        "title": "打开单条职位信息",
+        "body": "示例是 Vercel 的一个 Next.js 工程职位。该信息同时列出旧金山和纽约市，因此薪资对应的地点很重要。"
+      },
+      {
+        "title": "选择“提取薪资、要求与福利”",
+        "body": "WebBrain 阅读当前标签页中的职位信息。它会提取薪资范围、所需经验和福利，并保留雇主关于薪资和资历的原话。"
+      },
+      {
+        "title": "确认范围覆盖哪座城市",
+        "body": "把薪资引文与薪酬部分对照。Vercel 列出旧金山基本薪资为 196,000–294,000 美元，并表示其他地点可能不同。可向招聘人员询问纽约市的薪资范围。"
+      }
+    ],
+    "transcript": "这个软件工程职位在旧金山能拿多少？\n让 WebBrain 提取薪资范围、要求和福利。\n该职位为混合办公，每周三天到办公室。\n招聘信息确认旧金山基本年薪为 196,000 至 294,000 美元。",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "在 Greenhouse 上打开 Vercel 的职位信息",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "职位信息可能变更或关闭。如果这条已过期，可试试 Greenhouse 或 Lever 上的其他在招职位。",
+    "faq": [
+      {
+        "question": "如果雇主没写薪资怎么办？",
+        "answer": "该操作会让 WebBrain 将薪资标为“未说明”。它不会请求市场估算。"
+      },
+      {
+        "question": "这会发出申请吗？",
+        "answer": "不会。此操作只阅读职位信息。你可以自行审阅要求，再决定是否申请。"
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "汇总一份房源信息",
+    "description": "要价很容易看到。那经常性费用呢？用 WebBrain 找出房屋价格、面积和特色旁列出的各项费用。",
+    "category": "房地产",
+    "demoTitle": "在房源信息中找出经常性费用",
+    "steps": [
+      {
+        "title": "打开一套房产",
+        "body": "打开完整房源，让 WebBrain 能把描述和房产详情一起阅读。这个 Rightmove 示例展示的是伦敦一套两居室公寓。"
+      },
+      {
+        "title": "选择“汇总此房源”",
+        "body": "在 WebBrain 侧边栏中，先看要价 1,095,000 英镑。向下滚动到“显示的费用”，查看服务费及其计费周期。"
+      },
+      {
+        "title": "核对每项费用的适用频率",
+        "body": "把摘要与房源中的“主要特色”对照。中介报价约为每年 3,500 英镑。请把估算值和“每年”的周期与金额一起记下。"
+      }
+    ],
+    "transcript": "除了要价，年度服务费是多少？\n用 WebBrain 查看这套公寓的 Rightmove 房源。\n摘要显示该费用约为 3,500 英镑。\n核对房源中的措辞。这个数字是一年的估算值。",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "打开 Rightmove 房源",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "房源会变化。如果示例已被删除，可在 Rightmove、Zoopla 或 Redfin 上打开另一处房产。",
+    "faq": [
+      {
+        "question": "我能看到以前的价格吗？",
+        "answer": "WebBrain 会在你打开的页面中查找调价记录。没有价格历史的房源可能只显示当前要价。"
+      },
+      {
+        "question": "摘要会联系中介吗？",
+        "answer": "不会。该操作只阅读房源，不发送消息也不预约看房。"
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "追溯一条新闻到它的来源",
+    "description": "“数十年”究竟是几年？跟随一条关于海王星环的主张，从《卫报》一路追到 Webb 望远镜的原始公告，并对比措辞。",
+    "category": "新闻研究",
+    "demoTitle": "对照 Webb 公告核查关于海王星环的主张",
+    "steps": [
+      {
+        "title": "从一个主张开始",
+        "body": "2022 年 9 月，《卫报》报道 Webb 望远镜拍到了海王星环，“细节之清晰数十年未见”。天文学家上一次看到如此清晰的景象是多久以前？"
+      },
+      {
+        "title": "选择“将此报道追溯到来源”",
+        "body": "打开 WebBrain 侧边栏，选择“将此报道追溯到来源”。顺着链接找到一手来源：Webb 公告 2022-046。"
+      },
+      {
+        "title": "对照报道阅读公告",
+        "body": "太空望远镜科学研究所于 2022 年 9 月 21 日代表 NASA 发布了 2022-046 号公告。公告称这是 30 多年来最清晰的海王星环影像。这与文章关于环的措辞相符。"
+      }
+    ],
+    "transcript": "我们上次如此清晰地看到海王星环是什么时候？\n让 WebBrain 把报道追溯到来源。\n打开 NASA 的原始公告，对比日期。\n30 多年。这支持了报纸关于“数十年”的说法。",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "在《卫报》上打开该报道",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "录制时跳过了等待时间和权限提示。请留意任何访问其他网站的请求。",
+    "faq": [
+      {
+        "question": "如何确认公告找对了？",
+        "answer": "核对公告编号、发布日期和主题。在本示例中，9 月 21 日的公告描述了 Webb 拍摄的海王星环影像。查看关于环的那句话，看看间隔了多久。"
+      },
+      {
+        "question": "这能验证整篇文章吗？",
+        "answer": "不能。这项对比只支持关于环清晰度的主张。其他细节，包括归因于科学家的引语，都需要各自的来源。"
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "核对酒店取消规则",
+    "description": "伦敦一家酒店标示了“全额可退”价格。如果及时取消，你为早餐和 Wi-Fi 付的钱也能退回吗？",
+    "category": "旅行",
+    "demoTitle": "查看哪些酒店附加项目可退款",
+    "productionNote": "本剪辑演示在 Travelodge 公开网站上使用了一次引导式 WebBrain 会话。本地模型选择了条款链接，并依据检索到的条款作答。",
+    "steps": [
+      {
+        "title": "从房型和价格开始",
+        "body": "在 Travelodge London Covent Garden，2027 年 4 月 15–16 日的标准房有一个标注“全额可退”的灵活价格。房间页面没有说明哪些附加项目适用。"
+      },
+      {
+        "title": "询问附加项目",
+        "body": "问 WebBrain：“灵活价格会退早餐和付费 WiFi 吗？在预订条款中找到退款条款。”审阅读取酒店条款的请求。"
+      },
+      {
+        "title": "核对两项条款",
+        "body": "C 节涵盖房费及预付餐饮，前提是在入住当天中午前、办理入住前取消。F 节将付费 Wi-Fi 排除在外。"
+      }
+    ],
+    "transcript": "Travelodge 说“全额可退”。这包括早餐和 Wi-Fi 吗？\n让 WebBrain 在预订条款中找到退款条款。\n在入住日中午前取消，房费和预付早餐可以退回。\n付费 Wi-Fi 不在其中。该例外写在附加项目那一节。",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "阅读 Travelodge 预订条款",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "本示例使用 2026 年 12 月 16 日显示的条款。录制跳过了加载时间和权限提示。请核对你自己的价格和入住日期的条款。",
+    "faq": [
+      {
+        "question": "这也适用于 Semi-Flex 价格吗？",
+        "answer": "不适用。视频中展示的 Travelodge 条款将 Semi-Flex 预订排除在退款之外。在依赖取消截止时间前，请确认你的价格名称。"
+      },
+      {
+        "question": "这个操作会预订或取消房间吗？",
+        "answer": "不会。WebBrain 只阅读已打开的页面并解释条款。它不会触碰预订和付款。"
+      }
+    ]
+  }
+]

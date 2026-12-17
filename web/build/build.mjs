@@ -13,8 +13,11 @@
  *   web/websites/index.html              WebBrain for websites (English)
  *   web/{ai-browser-agent,automate-chrome-with-ai,local-ai-browser,
  *        ollama-browser-agent,ai-web-research,web-data-extraction,
- *        ai-page-summarizer}/index.html   search-intent landing pages (English)
- *   web/use-cases/<slug>/index.html       video walkthroughs (English)
+ *        ai-page-summarizer}/index.html   search-intent landing pages, plus
+ *        /<slug>/<locale>/index.html in every other locale (landing.json
+ *        translations in web/build/locales/landing/)
+ *   web/use-cases/<slug>/index.html       video walkthroughs, plus
+ *        /use-cases/<slug>/<locale>/index.html (locales/use-cases/)
  *   web/desktop/{,es/,fr/,tr/,...}index.html   desktop product chooser
  *   web/docs/faq/index.html
  *   web/docs/{es,fr,tr,zh,...}/faq/index.html
@@ -75,7 +78,7 @@ import {
   withSiteFooter,
 } from './site-footer.mjs';
 import { renderResearchPages, researchPathFor } from './research.mjs';
-import { renderLandingPages, landingPathFor } from './landing.mjs';
+import { renderLandingPages, landingPathFor, ENGLISH_CHROME, LANDING_CHROME_KEYS } from './landing.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');           // web/
@@ -348,11 +351,21 @@ function browserPathFor(locale) {
   return homePathFor(locale);
 }
 
-function pageUrlFor(page, locale) {
+function pageUrlFor(page, locale, slug = null) {
   if (page === 'websites') return websitesUrlFor(locale);
   if (page === 'ambassadors') return `${SITE_ORIGIN}/ambassadors/`;
   if (page === 'desktop') return desktopUrlFor(locale);
+  if (page === 'landing' && slug) return `${SITE_ORIGIN}${landingPathFor(slug, locale.isDefault ? null : locale.code)}`;
+  if (page === 'use-case' && slug) return `${SITE_ORIGIN}${useCasePathFor(slug, locale.isDefault ? null : locale.code)}`;
   return homeUrlFor(locale);
+}
+
+// Localized use-case URL; kept in sync with useCasePathFor in use-cases.mjs
+// (imported lazily there so this module's static imports stay sandbox-safe).
+function useCasePathFor(slug, localeCode = null) {
+  return localeCode && localeCode !== 'en'
+    ? `/use-cases/${slug}/${localeCode}/`
+    : `/use-cases/${slug}`;
 }
 
 function desktopPathFor(locale) {
@@ -421,14 +434,29 @@ function validateFooterLanguageOrder() {
   }
 }
 
-function siteFooterFor(dict, locale, page) {
+// Localized use-case footer links, filled in by main() once every locale's
+// use-case data is loaded: { <code>: [{ slug, title, href, lang }] }.
+let USE_CASE_LINKS_BY_LOCALE = null;
+
+function siteFooterFor(dict, locale, page, slug = null) {
   const languagePathFor = { home: homePathFor, desktop: desktopPathFor }[page];
   const languages = languagePathFor
     ? FOOTER_LANGUAGE_ORDER.map((code) => {
         const target = LOCALES.find((l) => l.code === code);
         return { code, label: target.label, href: languagePathFor(target) };
       })
-    : [];
+    : (page === 'landing' && slug)
+      ? FOOTER_LANGUAGE_ORDER.map((code) => {
+          const target = LOCALES.find((l) => l.code === code);
+          return { code, label: target.label, href: landingPathFor(slug, target.isDefault ? null : target.code) };
+        })
+      : (page === 'use-case' && slug)
+        ? FOOTER_LANGUAGE_ORDER.map((code) => {
+            const target = LOCALES.find((l) => l.code === code);
+            const p = useCasePathFor(slug, target.isDefault ? null : target.code);
+            return { code, label: target.label, href: p.endsWith('/') ? p : `${p}/` };
+          })
+        : [];
   return siteFooter(dict, {
     browserPath: browserPathFor(locale),
     websitesPath: WEBSITES_LAUNCHED ? websitesPathFor(locale) : null,
@@ -438,6 +466,7 @@ function siteFooterFor(dict, locale, page) {
     docsPath: docsPathFor(locale),
     faqPath: faqPathFor(locale),
     languages,
+    useCases: USE_CASE_LINKS_BY_LOCALE?.[locale.code] ?? null,
   });
 }
 
@@ -466,17 +495,23 @@ function homeTitleSize(dict) {
   return headlineWidth(`${dict[`home.title_line1${suffix}`] || ''} ${dict[`home.title_line2${suffix}`] || ''}`) > 45 ? 'long' : 'short';
 }
 
-function hreflangBlockFor(page) {
+function hreflangBlockFor(page, slug = null) {
   // WebBrain for websites is localized into English plus WEBSITES_LANGS; only
-  // those alternates exist. Research, landing, and ambassador pages stay
-  // English-only.
+  // those alternates exist. Research and ambassador pages stay English-only;
+  // landing and use-case pages exist in every locale under /<slug>/<locale>/.
   if (page === 'websites') {
     const langs = LOCALES.filter((l) => l.isDefault || WEBSITES_LANGS.includes(l.code));
     const links = langs.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${websitesUrlFor(l)}">`);
     const xDefault = `  <link rel="alternate" hreflang="x-default" href="${websitesUrlFor(LOCALES[0])}">`;
     return [...links, xDefault].join('\n');
   }
-  if (page === 'research' || page === 'landing' || page === 'ambassadors') return '';
+  if (page === 'landing' && slug) {
+    return buildHreflangBlock((l) => `${SITE_ORIGIN}${landingPathFor(slug, l.isDefault ? null : l.code)}`);
+  }
+  if (page === 'use-case' && slug) {
+    return buildHreflangBlock((l) => `${SITE_ORIGIN}${useCasePathFor(slug, l.isDefault ? null : l.code)}`);
+  }
+  if (page === 'research' || page === 'ambassadors') return '';
   if (page === 'desktop') return buildHreflangBlock(desktopUrlFor);
   return buildHreflangBlock(homeUrlFor);
 }
@@ -871,7 +906,31 @@ function buildWebsitesLangSwitch(locale) {
     </details>`;
 }
 
-function applyTemplate(template, dict, locale, page = 'home') {
+// The landing / use-case page header language switcher: a dropdown linking the
+// same page in every site language (all exist). Native labels keep it readable;
+// the button shows the current language.
+function buildLandingLangSwitch(locale, page, slug) {
+  if (!slug) return '';
+  const hrefFor = (l) => {
+    const p = page === 'use-case'
+      ? useCasePathFor(slug, l.isDefault ? null : l.code)
+      : landingPathFor(slug, l.isDefault ? null : l.code);
+    return p.endsWith('/') ? p : `${p}/`;
+  };
+  const items = LOCALES.map((l) =>
+    `<a href="${hrefFor(l)}" lang="${l.code}"${l.dir === 'rtl' ? ' dir="rtl"' : ''}${l.code === locale.code ? ' aria-current="true"' : ''}>${escHtml(l.label)}</a>`,
+  ).join('');
+  return `<details class="wb-lang-switch">
+      <summary class="wb-lang-switch-btn" aria-label="{{t:nav.language_aria}}" title="{{t:nav.language_aria}}">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
+        <span>${escHtml(locale.label)}</span>
+        <svg class="wb-lang-switch-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="wb-lang-switch-menu">${items}</div>
+    </details>`;
+}
+
+function applyTemplate(template, dict, locale, page = 'home', pageSlug = null) {
   const canonical = homeUrlFor(locale);
   const docsUrl = docsPathFor(locale);
 
@@ -887,7 +946,7 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{locale_bcp47\}\}/g, locale.bcp47)
     .replace(/\{\{locale_dir\}\}/g, locale.dir || 'ltr')
     .replace(/\{\{locale_home_url\}\}/g, canonical)
-    .replace(/\{\{page_url\}\}/g, pageUrlFor(page, locale))
+    .replace(/\{\{page_url\}\}/g, pageUrlFor(page, locale, pageSlug))
     .replace(/\{\{browser_path\}\}/g, browserPathFor(locale))
     .replace(/\{\{companion_path\}\}/g, companionPathFor(locale))
     .replace(/\{\{websites_path\}\}/g, websitesPathFor(locale))
@@ -899,7 +958,9 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{use_cases_section\}\}/g, buildUseCasesSection)
     .replace(/\{\{feature_tools_styles\}\}/g, () => FEATURE_TOOLS_STYLES)
     .replace(/\{\{feature_tools\}\}/g, () => FEATURE_TOOLS)
+    .replace(/\{\{tool_path:([\w-]+)\}\}/g, (_, toolSlug) => landingPathFor(toolSlug, locale.isDefault ? null : locale.code))
     .replace(/\{\{websites_lang_switch\}\}/g, () => buildWebsitesLangSwitch(locale))
+    .replace(/\{\{landing_lang_switch\}\}/g, () => buildLandingLangSwitch(locale, page, pageSlug))
     .replace(/\{\{docs_url\}\}/g, docsUrl)
     .replace(/\{\{docs_language_label\}\}/g, TRANSLATED_DOCS[locale.code]
       ? (LOCALES.find((l) => l.code === locale.code)?.label || locale.code.toUpperCase())
@@ -908,8 +969,8 @@ function applyTemplate(template, dict, locale, page = 'home') {
     .replace(/\{\{faq_canonical\}\}/g, faqUrlFor(locale))
     .replace(/\{\{plausible_analytics\}\}/g, PLAUSIBLE_ANALYTICS)
     .replace(/\{\{site_footer_styles\}\}/g, () => SITE_FOOTER_STYLES)
-    .replace(/\{\{site_footer\}\}/g, () => siteFooterFor(dict, locale, page))
-    .replace(/\{\{hreflang_links\}\}/g, () => hreflangBlockFor(page))
+    .replace(/\{\{site_footer\}\}/g, () => siteFooterFor(dict, locale, page, pageSlug))
+    .replace(/\{\{hreflang_links\}\}/g, () => hreflangBlockFor(page, pageSlug))
     .replace(/\{\{faq_hreflang_links\}\}/g, buildFaqHreflangBlock())
     .replace(/\{\{faq_language_options\}\}/g, buildFaqLanguageOptions(locale))
     .replace(/\{\{faq_language_routes\}\}/g, () => buildFaqLanguageRoutes())
@@ -949,17 +1010,47 @@ function applyTemplate(template, dict, locale, page = 'home') {
   return { html: out, missing };
 }
 
-async function loadUseCasePages(template) {
-  if (!USE_CASES.length) return [];
-  const { renderUseCases } = await import('./use-cases.mjs');
-  const styles = await readFile(USE_CASES_STYLES_PATH, 'utf8');
-  // The web edits and their spoken transcripts are independent of the YouTube archive.
-  const narrations = new Map(USE_CASES.map(({ slug, transcript }) => [slug, {
-    transcript, disclosure: 'This edited walkthrough uses an AI-generated voice.',
-  }]));
-  const pages = renderUseCases(template, USE_CASES, styles, { origin: SITE_ORIGIN, serializeScriptJson, narrations });
+// Keys whose values are identifiers/URLs/numbers, never translated copy.
+const LANDING_NON_TRANSLATABLE = new Set(['slug', 'featuredGuide', 'offlineGuide',
+  'featureTools', 'chromeOnly', 'relatedGroup', 'type', 'src', 'poster', 'width', 'height', 'href']);
+const USE_CASE_NON_TRANSLATABLE = new Set(['pr', 'slug', 'sourceUrl', 'date', 'duration']);
+
+/**
+ * Merges a locale's landing/use-case data over the English data, requiring a
+ * non-empty translation for every translatable string (same contract as the
+ * Desktop keys in main()). Non-translatable fields always come from English.
+ */
+function mergeLocalizedData(enValue, localizedValue, nonTranslatable, localeCode, at) {
+  if (typeof enValue === 'string') {
+    if (typeof localizedValue !== 'string' || !localizedValue.trim()) {
+      throw new Error(`[${localeCode}] missing translation at ${at}`);
+    }
+    return localizedValue;
+  }
+  if (Array.isArray(enValue)) {
+    if (!Array.isArray(localizedValue) || localizedValue.length !== enValue.length) {
+      throw new Error(`[${localeCode}] translation at ${at} must have ${enValue.length} items`);
+    }
+    return enValue.map((item, i) => mergeLocalizedData(item, localizedValue[i], nonTranslatable, localeCode, `${at}[${i}]`));
+  }
+  if (enValue && typeof enValue === 'object') {
+    if (!localizedValue || typeof localizedValue !== 'object') {
+      throw new Error(`[${localeCode}] missing translation at ${at}`);
+    }
+    const out = {};
+    for (const [key, value] of Object.entries(enValue)) {
+      out[key] = nonTranslatable.has(key)
+        ? value
+        : mergeLocalizedData(value, localizedValue[key], nonTranslatable, localeCode, `${at}.${key}`);
+    }
+    return out;
+  }
+  return enValue;
+}
+
+function assertUseCaseAssets() {
   const assets = path.join(ROOT, 'assets', 'use-cases');
-  for (const { slug } of pages) {
+  for (const { slug } of USE_CASES) {
     const featured = FEATURED_CASES.some(item => item.slug === slug);
     const files = [`en/${slug}.mp4`, `${slug}.jpg`];
     if (featured) files.push(`${slug}.mp4`, `${slug}.webp`);
@@ -968,7 +1059,19 @@ async function loadUseCasePages(template) {
       if (!existsSync(file)) throw new Error(`Missing use case asset: ${file}`);
     }
   }
-  return pages;
+}
+
+async function renderUseCasesForLocale(template, pagesData, styles, chrome, locale) {
+  if (!pagesData.length) return [];
+  const { renderUseCases } = await import('./use-cases.mjs');
+  // The web edits and their spoken transcripts are independent of the YouTube archive.
+  const narrations = new Map(pagesData.map(({ slug, transcript }) => [slug, {
+    transcript, disclosure: chrome.uc_disclosure,
+  }]));
+  return renderUseCases(template, pagesData, styles, {
+    origin: SITE_ORIGIN, serializeScriptJson, narrations,
+    localeCode: locale.code, localeBcp47: locale.bcp47, chrome,
+  });
 }
 
 function sitemapVideo(video) {
@@ -1005,15 +1108,42 @@ async function main() {
   const landingTemplate = await readFile(LANDING_TEMPLATE_PATH, 'utf8');
   const landingData = JSON.parse(await readFile(LANDING_DATA_PATH, 'utf8'));
   const landingStyles = await readFile(LANDING_STYLES_PATH, 'utf8');
-  const useCasePages = await loadUseCasePages(landingTemplate);
-  const landingPages = renderLandingPages(landingTemplate, landingData, landingStyles, {
-    origin: SITE_ORIGIN,
-    useCasePages,
-    apocalypse: {
-      content: await readFile(path.join(BUILD_DIR, 'apocalypse.html'), 'utf8'),
-      styles: await readFile(path.join(BUILD_DIR, 'apocalypse.css'), 'utf8'),
-    },
-  });
+  const useCasesStyles = await readFile(USE_CASES_STYLES_PATH, 'utf8');
+  assertUseCaseAssets();
+  // Landing + use-case translations: one JSON file per locale under
+  // locales/landing/ and locales/use-cases/, merged over the English data and
+  // fully validated before anything is written.
+  const landingByLocale = {};
+  const useCasesByLocale = {};
+  const chromeByLocale = {};
+  for (const locale of LOCALES) {
+    if (locale.isDefault) {
+      landingByLocale[locale.code] = landingData;
+      useCasesByLocale[locale.code] = USE_CASES;
+      chromeByLocale[locale.code] = ENGLISH_CHROME;
+      continue;
+    }
+    const landingFile = JSON.parse(await readFile(path.join(LOCALES_DIR, 'landing', `${locale.code}.json`), 'utf8'));
+    const chrome = { ...ENGLISH_CHROME, ...(landingFile.chrome || {}) };
+    const missingChrome = LANDING_CHROME_KEYS.filter((key) => typeof (landingFile.chrome || {})[key] !== 'string' || !(landingFile.chrome || {})[key].trim());
+    if (missingChrome.length) {
+      throw new Error(`[${locale.code}] missing landing chrome strings: ${missingChrome.join(', ')}`);
+    }
+    chromeByLocale[locale.code] = chrome;
+    landingByLocale[locale.code] = mergeLocalizedData(landingData, landingFile, LANDING_NON_TRANSLATABLE, locale.code, 'landing');
+    const useCaseFile = JSON.parse(await readFile(path.join(LOCALES_DIR, 'use-cases', `${locale.code}.json`), 'utf8'));
+    useCasesByLocale[locale.code] = mergeLocalizedData(USE_CASES, useCaseFile, USE_CASE_NON_TRANSLATABLE, locale.code, 'use-cases');
+  }
+  USE_CASE_LINKS_BY_LOCALE = Object.fromEntries(LOCALES.map((l) => [l.code, useCasesByLocale[l.code].map((u) => ({
+    slug: u.slug,
+    title: u.title,
+    href: (() => { const p = useCasePathFor(u.slug, l.isDefault ? null : l.code); return p.endsWith('/') ? p : `${p}/`; })(),
+    lang: l.code,
+  }))])); 
+  const englishLocale = LOCALES[0];
+  const englishUseCasePages = await renderUseCasesForLocale(landingTemplate, USE_CASES, useCasesStyles, ENGLISH_CHROME, englishLocale);
+  const apocalypseContent = await readFile(path.join(BUILD_DIR, 'apocalypse.html'), 'utf8');
+  const apocalypseStyles = await readFile(path.join(BUILD_DIR, 'apocalypse.css'), 'utf8');
   const ambassadorsTemplate = await readFile(AMBASSADORS_TEMPLATE_PATH, 'utf8');
   validateFaqRegistry();
   validateFooterLanguageOrder();
@@ -1079,16 +1209,37 @@ async function main() {
     if (locale.isDefault || WEBSITES_LANGS.includes(locale.code)) {
       pages.push({ page: 'websites', source: websitesTemplate, outPath: path.join(ROOT, websitesPathFor(locale), 'index.html') });
     }
+    // Search-intent landing pages and video walkthroughs, in this locale.
+    const localeChrome = chromeByLocale[locale.code];
+    const localizedUseCasePages = await renderUseCasesForLocale(
+      landingTemplate, useCasesByLocale[locale.code], useCasesStyles, localeChrome, locale,
+    );
+    const localizedLandingPages = renderLandingPages(landingTemplate, landingByLocale[locale.code], landingStyles, {
+      origin: SITE_ORIGIN,
+      useCasePages: localizedUseCasePages,
+      apocalypse: { content: apocalypseContent, styles: apocalypseStyles },
+      localeCode: locale.code,
+      localeBcp47: locale.bcp47,
+      chrome: localeChrome,
+    });
+    for (const landing of localizedLandingPages) {
+      pages.push({
+        page: 'landing',
+        slug: landing.slug,
+        source: landing.html,
+        outPath: path.join(ROOT, landing.path.replace(/^\//, ''), 'index.html'),
+      });
+    }
+    for (const useCase of localizedUseCasePages) {
+      pages.push({
+        page: 'use-case',
+        slug: useCase.slug,
+        source: useCase.html,
+        outPath: path.join(ROOT, 'use-cases', useCase.slug, ...(locale.isDefault ? [] : [locale.code]), 'index.html'),
+      });
+    }
     if (locale.isDefault) {
-      // Search-intent pages and video walkthroughs use the English landing template.
-      for (const landing of [...landingPages, ...useCasePages]) {
-        pages.push({
-          page: 'landing',
-          source: landing.html,
-          outPath: path.join(ROOT, landing.path.replace(/^\//, ''), 'index.html'),
-        });
-      }
-      // Research is English-only too.
+      // Research is English-only.
       for (const research of researchPages) {
         pages.push({
           page: 'research',
@@ -1103,8 +1254,8 @@ async function main() {
         outPath: path.join(ROOT, 'ambassadors', 'index.html'),
       });
     }
-    for (const { page, source, outPath } of pages) {
-      const { html, missing } = applyTemplate(source, dict, locale, page);
+    for (const { page, slug, source, outPath } of pages) {
+      const { html, missing } = applyTemplate(source, dict, locale, page, slug ?? null);
       if (missing.size) {
         totalMissing += missing.size;
         console.warn(`[${locale.code}/${page}] ${missing.size} missing keys:`, [...missing].slice(0, 10).join(', '), missing.size > 10 ? '…' : '');
@@ -1143,8 +1294,17 @@ async function main() {
     ...(WEBSITES_LAUNCHED
       ? LOCALES.filter((l) => l.isDefault || WEBSITES_LANGS.includes(l.code)).map((l) => ({ loc: websitesUrlFor(l), alternates: 'websites' }))
       : []),
-    ...landingPages.map(({ path: landingPath }) => ({ loc: `${SITE_ORIGIN}${landingPath}` })),
-    ...useCasePages.map(({ path, video }) => ({ loc: `${SITE_ORIGIN}${path}`, video })),
+    ...landingData.pages.flatMap(({ slug }) => LOCALES.map((l) => ({
+      loc: `${SITE_ORIGIN}${landingPathFor(slug, l.isDefault ? null : l.code)}`,
+      alternates: 'landing',
+      slug,
+    }))),
+    ...USE_CASES.flatMap(({ slug }) => LOCALES.map((l) => ({
+      loc: `${SITE_ORIGIN}${useCasePathFor(slug, l.isDefault ? null : l.code)}`,
+      alternates: 'use-case',
+      slug,
+      ...(l.isDefault ? { video: englishUseCasePages.find((p) => p.slug === slug)?.video } : {}),
+    }))),
     ...researchPages.map(({ slug }) => ({ loc: `${SITE_ORIGIN}${researchPathFor(slug)}` })),
     ...LOCALES.map((l) => ({ loc: faqUrlFor(l), alternates: 'faq' })),
     { loc: `${SITE_ORIGIN}/privacy` },
@@ -1177,10 +1337,17 @@ async function main() {
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-    ...(useCasePages.length ? ['        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"'] : []),
+    ...(englishUseCasePages.length ? ['        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"'] : []),
     '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...sitemapUrls.map((u) => {
-      const alternateUrlFor = { desktop: desktopUrlFor, faq: faqUrlFor, home: homeUrlFor, websites: websitesUrlFor }[u.alternates];
+      const alternateUrlFor = {
+        desktop: desktopUrlFor,
+        faq: faqUrlFor,
+        home: homeUrlFor,
+        websites: websitesUrlFor,
+        landing: (l) => `${SITE_ORIGIN}${landingPathFor(u.slug, l.isDefault ? null : l.code)}`,
+        'use-case': (l) => `${SITE_ORIGIN}${useCasePathFor(u.slug, l.isDefault ? null : l.code)}`,
+      }[u.alternates];
       const alternateLocales = u.alternates === 'websites'
         ? LOCALES.filter((l) => l.isDefault || WEBSITES_LANGS.includes(l.code))
         : LOCALES;

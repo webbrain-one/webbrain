@@ -1,0 +1,2296 @@
+{
+  "chrome": {
+    "star_github": "Ster op GitHub",
+    "how_title": "Zo werkt het",
+    "what_it_does": "Wat het doet",
+    "what_people_use": "Waar mensen het voor gebruiken",
+    "go_deeper": "Duik dieper",
+    "tutorial_kicker": "Tutorial & integratie",
+    "questions_answered": "Vragen, beantwoord",
+    "spotlight_watch_duration": "Bekijk de rondleiding van {duration} seconden",
+    "spotlight_offline": "Verken de offline-kit",
+    "spotlight_apocalypse_title": "Apocalypsmodus",
+    "main_nav_aria": "Hoofdnavigatie",
+    "firefox_label": "Toevoegen aan Firefox — gratis",
+    "edge_label": "Toevoegen aan Edge — gratis",
+    "edge_label_other": "Bekijk downloadopties",
+    "watch_film": "Bekijk de film",
+    "film_aria": "Film over de Apocalypsmodus",
+    "close_video_aria": "Video sluiten",
+    "film_video_aria": "WebBrain in Apocalypsmodus",
+    "film_note_before": "Ga in de huidige versie naar",
+    "film_note_link": "Instellingen → Offline → Open Apocalypsmodus",
+    "kit_heading": "Jouw offline-kit",
+    "kit_aria": "Verken de offline-kit",
+    "kit_tab_prepare": "Voordat je vertrekt",
+    "kit_tab_offline": "Offline",
+    "kit_chat_title": "Lokale chat",
+    "kit_chat_prepared": "Kies in de Apocalypsmodus een tekstmodel en laat het downloaden afmaken. Probeer voordat je vertrekt alvast een vraag.",
+    "kit_chat_disconnected": "Vraag je lokale model een passage uit te leggen of een opzet voor een concept te maken. Gehoste modellen hebben nog steeds verbinding nodig.",
+    "kit_vision_title": "Lokale vision",
+    "kit_vision_prepared": "Kies een model dat afbeeldingen kan lezen of stel een apart lokaal visiemodel in op een ondersteund apparaat.",
+    "kit_vision_disconnected": "Lees een diagram of stel een vraag over een screenshot met een model dat afbeeldingen kan lezen en op je apparaat draait.",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "Kies een taal, controleer de bestandsgrootte en bevestig de download. Je kunt ook een eigen ZIM-archief importeren.",
+    "kit_wiki_disconnected": "Doorzoek je gedownloade editie en lees volledige artikelen. Het archief werkt ook als er geen AI-model draait.",
+    "kit_emergency_title": "Noodbox",
+    "kit_emergency_prepared": "Zodra de basisconfiguratie klaar is, open je de Noodbox en kies je de extra naslagwerken die je wilt bewaren.",
+    "kit_emergency_disconnected": "Open de leerboeken, referentie-pdf's en extra Wikipedia-edities die je vooraf hebt opgeslagen.",
+    "kit_setup_before": "Open",
+    "kit_setup_strong": "Instellingen → Offline → Open Apocalypsmodus",
+    "kit_setup_after": "in WebBrain terwijl je verbonden bent.",
+    "kit_setup_guide": "Setup-gids",
+    "uc_feature_preview": "Functiepreview",
+    "uc_read_docs": "Lees de documentatie",
+    "uc_follow_along": "Volg de stappen",
+    "uc_demo_details": "Demodetails",
+    "uc_transcript_credits": "Transcript & credits",
+    "uc_video_transcript": "Videotranscript",
+    "uc_what_video_shows": "Wat de video laat zien",
+    "uc_more_use_cases": "Meer use cases",
+    "uc_open_video": "Open de video",
+    "uc_caption_narrated": "{duration} sec · Engelse voice-over en ondertiteling",
+    "uc_caption_plain": "{duration} sec · Engelse ondertiteling",
+    "uc_music_prefix": "Muziek “Switch” door WebBrain, ingekort en gemixt onder",
+    "uc_disclosure": "Deze bewerkte rondleiding gebruikt een AI-gegenereerde stem."
+  },
+  "relatedTitle": "Meer manieren om WebBrain te gebruiken",
+  "closing": {
+    "title": "Gratis, open-source, binnen een minuut in je browser",
+    "body": "WebBrain valt onder de GPL-3.0-or-later-licentie, werkt in Chrome, Edge en Firefox, en heeft geen account nodig. Gebruik elk model dat je wilt — ook een lokaal.",
+    "cta": "Toevoegen aan Chrome — gratis",
+    "github": "Ster op GitHub"
+  },
+  "pages": [
+    {
+      "slug": "ai-browser-agent",
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "AI-browseragent",
+      "title": "Een AI-browseragent die werkt waar jij al werkt",
+      "metaTitle": "AI-browseragent — Gratis, open-source voor Chrome, Edge & Firefox | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor Chrome, Edge en Firefox. Hij leest pagina's, beantwoordt vragen, extraheert gegevens en voltooit taken met jouw goedkeuring. Werkt met lokale modellen (Ollama, LM Studio, llama.cpp) of elke OpenAI-compatibele API.",
+      "lede": "WebBrain leeft in het zijpaneel van je browser. Het leest de pagina die je op dat moment bekijkt, beantwoordt vragen erover, haalt er gestructureerde gegevens uit en voert meerstaptaken uit — klikken, typen en navigeren namens jou. Gratis, open-source en te draaien op lokale modellen.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "Bekijk hoe WebBrain een voorbeeld-workshopformulier invult ter review en daarna de jaarlijkse servicekosten in een Londens woningaanbod vindt."
+      },
+      "steps": [
+        {
+          "title": "Installeer de extensie",
+          "body": "Voeg WebBrain met één klik toe aan Chrome, Edge of Firefox. Geen account, geen installatiewizard. Open het zijpaneel en het staat klaar op welke pagina je ook bekijkt."
+        },
+        {
+          "title": "Vragen of handelen",
+          "body": "De Vraag Modus leest de huidige pagina en antwoordt zonder iets te veranderen. De Actie Modus doet het werk: klikken, typen, scrollen, navigeren, tabbladen openen. De modus volgt uit wat je vraagt — een pagina kan de agent nooit tot handelen overhalen."
+        },
+        {
+          "title": "Blijf in controle",
+          "body": "Ingrijpende zetten — formulieren verzenden, geld uitgeven, publiceren, verwijderen — wachten op jouw goedkeuring. Elke run toont zijn stappen, en je kunt op elk moment stoppen en precies zien wat er is gebeurd."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Begrijpt elke pagina",
+          "body": "Artikelen, dashboards, formulieren, SPA's en pdf's — WebBrain leest de echte toegankelijkheidsboom, niet alleen de HTML-bron, dus het ziet wat jij ziet."
+        },
+        {
+          "title": "Meerstaptaken",
+          "body": "Eén instructie wordt een run: navigeren, invullen, extraheren, vergelijken over tabbladen heen en terugrapporten met bronvermelding."
+        },
+        {
+          "title": "Gebruik elk model",
+          "body": "Ollama, LM Studio, llama.cpp, OpenAI, Claude, OpenRouter of elke OpenAI-compatibele endpoint — wissel wanneer je wil."
+        },
+        {
+          "title": "Open source",
+          "body": "GPL-3.0-or-later. Bekijk de code, audit wat je machine verlaat, forkt het, host het zelf."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Onderzoeken en vergelijken",
+          "body": "Open meerdere sites, lees ze en krijg een antwoord met bronnen in plaats van een gok."
+        },
+        {
+          "title": "Formulieren en back-office klusjes",
+          "body": "Terugkerende invoer, CMS-updates, ticketvelden — beschrijf het werk één keer."
+        },
+        {
+          "title": "Gegevens on demand",
+          "body": "Tabellen, lijsten en catalogi van elke pagina, klaar om te kopiëren."
+        },
+        {
+          "title": "Leeshulp",
+          "body": "Samenvattingen, vertalingen en vragen beantwoord vanaf de pagina voor je neus."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wat is een AI-browseragent?",
+          "a": "Software die met een taalmodel een webbrowser bedient zoals een persoon dat doet: pagina's lezen, klikken, typen, navigeren en resultaten rapporteren. WebBrain draait als extensie in je echte browser, dus het gebruikt je logins, cookies en bladwijzers — geen aparte headless-instantie die je hoeft te configureren."
+        },
+        {
+          "q": "Waarin verschilt WebBrain van Claude in Chrome of de agent van OpenAI?",
+          "a": "WebBrain is gratis en open-source, werkt in Chrome, Edge en Firefox, en draait op het model dat jij kiest — ook volledig lokale. Je zit niet vast aan de cloud van één vendor, en er is geen abonnement nodig om de agent te gebruiken."
+        },
+        {
+          "q": "Heeft een AI-browseragent een abonnement nodig?",
+          "a": "Nee. WebBrain zelf kost niets (GPL-3.0). Je betaalt alleen voor het model dat je gebruikt — en met Ollama, LM Studio of llama.cpp is dat model ook gratis."
+        },
+        {
+          "q": "Is het veilig om een AI mijn browser te laten bedienen?",
+          "a": "WebBrain staat standaard in de alleen-lezen Vraag Modus. Actie-runs zijn stap voor stap zichtbaar en onderbreekbaar, en harde guards weigeren de weinige riskante handelingen: verkeerde chatontvanger, gegevens verwijderen, geld uitgeven, aan inloggegevens komen en publiceren wat je niet vroeg. Het [beveiligingsmodel](/docs/safety/) documenteert elke controle."
+        },
+        {
+          "q": "Werkt het op sites die een login vereisen?",
+          "a": "Ja — het draait in je ingelogde browser. Gmail, LinkedIn, interne dashboards en pagina's achter een betaalmuur werken allemaal met de sessie die je al hebt."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain in enkele minuten ingesteld",
+        "href": "/docs/settings/",
+        "body": "Installeer, kies een model en draai je eerste taak — met screenshots."
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "Browserautomatisering",
+      "title": "Automatiseer Chrome met AI — geen code, geen Selenium",
+      "metaTitle": "Automatiseer Chrome met AI — Gratis, open-source browserautomatisering | WebBrain",
+      "metaDescription": "Automatiseer Chrome met AI vanuit een zijpaneel: WebBrain klikt, typt, navigeert, sluit cookiebanners en vult formulieren in in je echte, ingelogde browser. Geen scripts, geen drivers, geen onderhoud. Gratis en open-source.",
+      "lede": "Beschrijf het werk in gewone taal. WebBrain bestuurt Chrome (en Edge, Brave, Vivaldi en Firefox) via hetzelfde debuggingprotocol dat automatiseringsframeworks gebruiken — maar dan vanuit een zijpaneel, met je bestaande logins, en zonder dat je iets hoeft te schrijven of te onderhouden.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "WebBrain vergelijkt 60 Show HN-posts over twee pagina's, doorbreekt een gelijkstand op punten en opent de discussie met de meeste reacties."
+      },
+      "steps": [
+        {
+          "title": "Zeg wat er moet gebeuren",
+          "body": "“Vul dit leveranciersformulier met mijn profiel en verzend het.” Eén instructie in het zijpaneel — geen selectors, geen testomgeving."
+        },
+        {
+          "title": "WebBrain bestuurt de pagina",
+          "body": "Het leest de echte bedieningselementen van de pagina — knoppen, invoervelden, selects, menu's, dialogs — en klikt, typt en verzendt via het debuggingprotocol van Chrome. Cookiebanners worden weggeklikt voordat het over de pagina redeneert."
+        },
+        {
+          "title": "Keur goed wat ertoe doet",
+          "body": "Standaard alleen-lezen; verzendingen, betalingen en publicaties wachten op jouw OK. Stop een run halverwege, en sla herhaalbare taken op als workflows om ze met één klik opnieuw af te spelen."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Je echte browser",
+          "body": "Ingelogde sessies, extensies, bladwijzers en geschiedenis — automatisering die verdergaat waar je was gebleven, niet met een leeg headless-profiel."
+        },
+        {
+          "title": "Formulieren, dialogs, uploads",
+          "body": "Native date-pickers, dropdowns, bevestigingsdialogs en bestandsuploads worden als volwaardige acties afgehandeld, niet als hacks."
+        },
+        {
+          "title": "Herhaalbare workflows",
+          "body": "Compileer een geslaagde run tot een geparameteriseerde workflow en speel hem later opnieuw af vanuit het zijpaneel of de [workflow-editor](/workflow-editor/)."
+        },
+        {
+          "title": "Elk model",
+          "body": "Draai automatisering gratis op een lokaal Ollama-model, of op een frontiermodel voor de lastige sites."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Saai formulierinvulling",
+          "body": "Leveranciersportalen, HR-systemen, ticketwachtrijen — één keer invoeren, eeuwig herhalen."
+        },
+        {
+          "title": "CMS- en back-office-updates",
+          "body": "Site-adapters voor WordPress, Ghost, Drupal, Shopify en meer gebruiken bij voorkeur de officiële API als dat veilig kan."
+        },
+        {
+          "title": "Site-overstijgende klusjes",
+          "body": "Vergelijk prijzen, kopieer gegevens uit een e-mail naar een formulier, vul dezelfde dingen op drie tabbladen in."
+        },
+        {
+          "title": "Codeeragenten, achter het stuur van je browser",
+          "body": "De [MCP-server](/docs/mcp/) laat Claude Code, Codex of Cursor taken uitvoeren in je ingelogde tabbladen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hoe automatiseer ik Chrome met AI zonder code te schrijven?",
+          "a": "Installeer de WebBrain-extensie en beschrijf de taak in het zijpaneel. In tegenstelling tot scripts met Playwright, Selenium of browser-use hoef je niets te schrijven, uit te voeren of te onderhouden: de agent leest de live-pagina en past zich aan als die verandert."
+        },
+        {
+          "q": "Kan AI Chrome automatiseren terwijl ik ingelogd ben?",
+          "a": "Ja. WebBrain draait in je eigen Chrome-profiel, dus Gmail, LinkedIn, dashboards en intranetten werken met de sessie die je al hebt — geen headless-logins, geen kat-en-muisspel met botdetectie."
+        },
+        {
+          "q": "Gaat het om met cookiebanners en popups?",
+          "a": "Consentbanners (OneTrust, Cookiebot, Didomi, Quantcast) worden automatisch weggeklikt voordat de agent over de pagina redeneert. Betaalmuren worden herkend en eerlijk gerapporteerd in plaats van weggehallucineerd."
+        },
+        {
+          "q": "Kan ik een automatisering later opnieuw afspelen?",
+          "a": "Ja. Geslaagde runs compileren tot workflows met gedeclareerde parameters en worden daarna afgespeeld in Chrome of Firefox — dezelfde definitie draait in beide."
+        },
+        {
+          "q": "Wat kost het?",
+          "a": "WebBrain is gratis en open-source (GPL-3.0). Gebruik elk model: lokale Ollama, LM Studio of llama.cpp kosten niets; cloudmodellen rekenen zoals gewoonlijk af."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain MCP-server",
+        "href": "/docs/mcp/",
+        "body": "Bestuur dezelfde automatisering vanuit Claude, ChatGPT of elke MCP-client."
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "Offline AI en Wikipedia",
+      "title": "Apocalypsmodus",
+      "metaTitle": "Apocalypsmodus — Offline Wikipedia en lokale AI | WebBrain",
+      "metaDescription": "Bereid WebBrain voor op een internetstoring. Download Wikipedia, stel lokale chat en vision in en houd naslagwerken offline beschikbaar in je browser.",
+      "lede": "Download Wikipedia en een lokaal AI-model zolang je verbonden bent. Lees door en stel vragen als het signaal wegvalt.",
+      "faq": [
+        {
+          "q": "Wat moet ik doen voordat ik internet verlies?",
+          "a": "Schakel de Apocalypsmodus in zolang je online bent. Rond de downloads af die je nodig hebt, zet dan je wifi uit en probeer een artikel te openen en een vraag te stellen. Je apparaat heeft nog wel stroom nodig."
+        },
+        {
+          "q": "Kan ik het zonder AI-model gebruiken?",
+          "a": "Ja. Je kunt een gedownloade Wikipedia-editie doorzoeken en lezen zonder model. Om offline een antwoord te genereren is een werkend lokaal model nodig. Live sites, cloudmodellen en nieuwe downloads vereisen nog steeds internet."
+        },
+        {
+          "q": "Hoeveel ruimte heb ik nodig?",
+          "a": "Bekijk de groottes die worden getoond voordat je elke download bevestigt. Een model kan meerdere gigabytes beslaan. Wikipedia-edities variëren per taal en of ze afbeeldingen bevatten. Je kunt ook een compatibel .zim-bestand importeren dat je al hebt."
+        },
+        {
+          "q": "Werkt de Apocalypsmodus in Firefox?",
+          "a": "Firefox ondersteunt de offline-bibliotheek. De ingebouwde WebGPU-modellen vereisen een ondersteunde Chromium-browser en compatibele hardware. Voor offline chat in Firefox koppel je een [lokale modelprovider](/local-ai-browser/)."
+        },
+        {
+          "q": "Waarom een offline browsertool bouwen?",
+          "a": "Een internetstoring kapt zowel zoeken als cloud-AI af. [Lees het verhaal achter de Apocalypsmodus](/blog/why-we-built-apocalypse-mode/) en hoe de offline-bibliotheek tot stand kwam."
+        }
+      ],
+      "closing": {
+        "title": "Probeer het voordat het signaal wegvalt.",
+        "body": "Open Instellingen → Offline in WebBrain om te beginnen."
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "Lokale AI-browser",
+      "title": "Draai een AI-agent lokaal — pagina's verlaten je machine nooit",
+      "metaTitle": "Draai een AI-browseragent lokaal — Privé, offline, gratis | WebBrain",
+      "metaDescription": "Draai een browser-AI-agent volledig offline met Ollama, LM Studio of llama.cpp. WebBrain houdt pagina's, prompts en geschiedenis op je apparaat — geen cloud, geen API-sleutels, geen abonnement. Werkt zelfs zonder internet, in de Apocalypsmodus.",
+      "lede": "Koppel WebBrain aan een lokaal model en de hele agent-loop — lezen, plannen, handelen — draait op jouw hardware. Geen API-sleutels, geen kosten per token, geen paginainhoud die de machine verlaat. Het werkt zelfs met een gedownloade Wikipedia-editie als het internet het begeeft.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "Open de WebBrain-instellingen, laad een model van een draaiende llama.cpp-server, test de verbinding en selecteer het voor chat."
+      },
+      "steps": [
+        {
+          "title": "Installeer een lokale runtime",
+          "body": "Ollama, LM Studio of llama.cpp. Eén commando — `ollama pull gemma3:27b` — of een desktop-app. De [providers-gids](/docs/providers/) noemt geteste modellen en VRAM."
+        },
+        {
+          "title": "Koppel WebBrain eraan",
+          "body": "Kies de provider in Instellingen en plak je loopback-endpoint (`http://localhost:11434`). Verder verandert er niets: dezelfde agent draait nu op je GPU."
+        },
+        {
+          "title": "Werk offline-first",
+          "body": "Vraag, extraheer en automatiseer terwijl alles op het apparaat blijft. Token-bewuste prompts, gecomprimeerde screenshots en ingekorte context maken kleine GPU's praktisch."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Privé door de opzet",
+          "body": "Met een lokale provider verlaten paginainhoud, prompts en geschiedenis de machine nooit. Er is een [privacy- en dataflowdocument](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md) dat elke byte in kaart brengt."
+        },
+        {
+          "title": "Ook lokale vision",
+          "body": "Koppel een snel tekstmodel voor planning aan een lokaal visiemodel voor het lezen van screenshots — de gewijde vision-instelling werkt met multimodale llama.cpp- en Ollama-modellen."
+        },
+        {
+          "title": "Geen abonnementen",
+          "body": "Je stroomrekening is de API-factuur. Onbeperkt runs draaien op je eigen hardware."
+        },
+        {
+          "title": "Apocalypsmodus",
+          "body": "Houd Wikipedia, lokale chat en geselecteerde naslagwerken beschikbaar tijdens een storing. [Lees de setup-gids](/docs/apocalypse-mode/)."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Gevoelig werk",
+          "body": "Zorg, juridisch, finance: documenten en dashboards die niet naar een API van derden mogen."
+        },
+        {
+          "title": "Afgesloten machines",
+          "body": "Bedrijfs- of air-gapped-omgevingen waar alleen loopback-endpoints zijn toegestaan."
+        },
+        {
+          "title": "Nul marginale kosten",
+          "body": "Automatiseer de hele dag zonder op een tokenmeter te letten."
+        },
+        {
+          "title": "Sleutelen met modellen",
+          "body": "Wissel vrij GGUF's en kwantisaties — het agentcontract blijft hetzelfde."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welke lokale modellen werken met een browseragent?",
+          "a": "Tool-calling-modellen die op je hardware passen: Gemma 3/4, Qwen 3, Mistral, DeepSeek en vision-capabele LFM2.5-VL of Qwen-VL — alles wat door Ollama, LM Studio of llama.cpp wordt geserveerd. De [providers-gids](/docs/providers/) noemt geteste keuzes per VRAM."
+        },
+        {
+          "q": "Heb ik een GPU nodig?",
+          "a": "Het helpt, maar is niet verplicht. WebBrain is token-bewust: compacte prompts, kleinere tool-oppervlakken, iteratief gecomprimeerde screenshots en context-trimming maken GPU's van 8–12 GB — en geduldige CPU-only-rigs — bruikbaar."
+        },
+        {
+          "q": "Ollama wijst de verzoeken van WebBrain af — waarom?",
+          "a": "Ollama beperkt browserorigines standaard. Stel `OLLAMA_ORIGINS` in om de extensie toe te staan; de [Ollama-gids](/docs/ollama/) en de FAQ geven de exacte waarde."
+        },
+        {
+          "q": "Kan het echt zonder internet draaien?",
+          "a": "Ja. De Apocalypsmodus combineert een lokaal model, een lokaal visiemodel, één offline Wikipedia-editie en de Noodbox, zodat kennis en chat offline blijven werken."
+        },
+        {
+          "q": "Wat verandert er als ik wissel tussen lokale en cloudmodellen?",
+          "a": "Alleen de provider. Je pagina's, prompts, tools en traces blijven identiek, dus je kunt makkelijke taken lokaal doen en moeilijke halverwege een gesprek overdragen aan een cloudmodel."
+        }
+      ],
+      "tutorial": {
+        "title": "Providers & modellen",
+        "href": "/docs/providers/",
+        "body": "Welke lokale en cloudmodellen werken, en wat elk ervoor nodig heeft."
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Ollama-browseragent",
+      "title": "WebBrain + Ollama: een browseragent op je lokale modellen",
+      "metaTitle": "WebBrain + Ollama — AI-browseragent op lokale modellen | WebBrain",
+      "metaDescription": "Draai WebBrain, een gratis open-source AI-browseragent, op elk Ollama-model. Pull een model, koppel WebBrain aan localhost:11434 en automatiseer Chrome of Firefox met privé lokale AI — geen API-sleutels, geen cloud.",
+      "lede": "Ollama draait het model; WebBrain draait de browser. Pull een tool-calling-model en WebBrain leest pagina's, extraheert gegevens en automatiseert taken terwijl alles op je machine blijft — gratis, lokaal en van jou.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "Schakel in Instellingen over naar Ollama, kies een lokaal geïnstalleerd Qwen-model, test de verbinding en selecteer het voor chat."
+      },
+      "steps": [
+        {
+          "title": "Pull een model",
+          "body": "`ollama pull gemma3:27b` — of wat past in je GPU. Tool-calling is de voorwaarde; de [Ollama-gids](/docs/ollama/) noemt aanbevelingen."
+        },
+        {
+          "title": "Geef het door aan WebBrain",
+          "body": "Kies Ollama onder Instellingen → Providers en stel de endpoint in. Een lanceeroverdracht vanuit de Ollama-tak kan WebBrain met één terminalcommando configureren voor een gekozen model — [aangekondigd op de blog](/blog/ollama-launch-handoff/)."
+        },
+        {
+          "title": "Surf met een lokale hersenpan",
+          "body": "Vraag, extraheer, handel. Kijk hoe het paneel nadenkt, controleer het tokenverbruik met `ollama stats` en houd paginainhoud op het apparaat."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Elk Ollama-model",
+          "body": "Wissel tussen runs van model — Gemma, Qwen, Mistral, DeepSeek — het agentcontract is identiek."
+        },
+        {
+          "title": "Ook visiemodellen",
+          "body": "De multimodale modellen van Ollama (LFM2.5-VL, Qwen3-VL) koppel je in de gewijde vision-instelling aan een snelle tekstplanner."
+        },
+        {
+          "title": "Gedocumenteerde origins",
+          "body": "Valkuilen met `OLLAMA_ORIGINS`, verschillen tussen Chrome en Firefox en geteste configuraties — allemaal in de [Ollama-gids](/docs/ollama/)."
+        },
+        {
+          "title": "LM Studio en llama.cpp net zo goed",
+          "body": "Hetzelfde lokale-eerst-verhaal via OpenAI-compatibele endpoints als je de voorkeur geeft aan een andere runtime."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Privé-onderzoek",
+          "body": "Lees en vergelijk gevoelige pagina's zonder de cloud te raken."
+        },
+        {
+          "title": "Gratis automatisering",
+          "body": "Formulieren invullen en dataruns op elk volume — geen gemeten tokens."
+        },
+        {
+          "title": "Experimenteren",
+          "body": "Probeer elke nieuwe Ollama-release als de hersenen van je browseragent met één wijziging in de instellingen."
+        },
+        {
+          "title": "Onderwijs en demo's",
+          "body": "Een browseragent die je op een laptop-GPU kunt draaien, stoppen en uitleggen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welke Ollama-modellen werken het beste als browseragent?",
+          "a": "Tool-calling-modellen die comfortabel in je VRAM passen: Gemma 3/4 op 12B–31B, Qwen 3 op 14B–32B en vision-capabele LFM2.5-VL voor screenshot-gestuurde runs. Begin met het grootste model dat soepel past en ga omlaag als het struikelt."
+        },
+        {
+          "q": "Ollama verwerpt de verzoeken van WebBrain — hoe los ik dat op?",
+          "a": "Ollama beperkt browserorigines standaard. Stel `OLLAMA_ORIGINS` zo in dat de origin van de extensie is opgenomen (de [gids](/docs/ollama/) en de FAQ tonen de exacte waarde), of serveer Ollama met CORS geconfigureerd voor localhost."
+        },
+        {
+          "q": "Kan WebBrain via Ollama visiemodellen gebruiken?",
+          "a": "Ja. Ollama serveert multimodale modellen; stel er één in als gewijd visiemodel en houd een snel tekst-only model voor planning — goedkoper en sneller dan één reuzenmodel dat beide doet."
+        },
+        {
+          "q": "Werkt de Ollama-agent in Firefox?",
+          "a": "Ja. WebBrain levert Chrome- en Firefox-builds met dezelfde providerondersteuning, inclusief Ollama en lokale endpoints."
+        },
+        {
+          "q": "Kost het iets?",
+          "a": "WebBrain en Ollama zijn beide gratis. Je GPU en je stroom zijn de hele rekening."
+        }
+      ],
+      "tutorial": {
+        "title": "Ollama-gids",
+        "href": "/docs/ollama/",
+        "body": "Koppel WebBrain stap voor stap aan Ollama op localhost."
+      }
+    },
+    {
+      "slug": "ai-web-research",
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI-webonderzoek",
+      "title": "Doorzoek websites met AI — vanuit de bronnen zelf",
+      "metaTitle": "Doorzoek websites met AI — Antwoorden met bronvermelding in je browser | WebBrain",
+      "metaDescription": "Gebruik WebBrain als AI-onderzoeksagent: open meerdere sites, lees de echte pagina's, volg links en krijg antwoorden met bron-URL's — in je ingelogde browser, met elk model, lokaal of cloud.",
+      "lede": "Zeg tegen WebBrain wat je wilt uitvogelen. Het opent bronnen, leest ze zoals een persoon dat doet, volgt links over tabbladen heen en rapporteert wat de pagina's echt zeggen — met de URL's waarvandaan. Daag het daarna uit, verfijn of ga door in hetzelfde gesprek.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "Vergelijk twee huuroffertes, inclusief helmprijs, om te zien welke fietsenwinkel goedkoper uitvalt."
+      },
+      "steps": [
+        {
+          "title": "Stel een onderzoeksvraag",
+          "body": "“Wat zijn vandaag de belangrijkste Hacker News-stories, en wat zijn hun bronnen?” — één zin in het zijpaneel."
+        },
+        {
+          "title": "De agent leest echte pagina's",
+          "body": "Het navigeert, opent tabbladen, scrollt door lange artikelen, klikt cookiebanners weg en leest de toegankelijkheidsboom — niet alleen zoeksnippets."
+        },
+        {
+          "title": "Krijg antwoorden met bronnen",
+          "body": "Vindkomsten komen terug met links naar de pagina's waarvandaan ze komen. De trace van de run toont elke stap, dus je kunt het onderzoek auditeren, niet alleen de conclusie."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Multi-pagina, multi-tab",
+          "body": "Onderzoeksescalatie opent bronnen wanneer de huidige pagina niet genoeg is, en houdt ze per gesprek netjes geordend."
+        },
+        {
+          "title": "Citaten, niet op gevoel",
+          "body": "Antwoorden wijzen naar de pagina's waarvan ze werden gelezen; oncontroleerbare beweringen worden als zodanig gemarkeerd in plaats van verzonnen."
+        },
+        {
+          "title": "Betaalmuur- en consent-bewust",
+          "body": "Consentbanners worden automatisch weggeklikt; betaalmuren worden herkend en eerlijk gerapporteerd — het zegt wat het niet kon lezen."
+        },
+        {
+          "title": "Lokaal of cloud",
+          "body": "Draai de hele sweep op een lokaal model voor gevoelige onderwerpen, of op een frontiermodel voor moeilijke synthese."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Due diligence",
+          "body": "Leveranciers, producten, fundingnieuws — lees de primaire bronnen voordat je beslist."
+        },
+        {
+          "title": "Documentatie- en literatuursweeps",
+          "body": "Vlieg door een specificatie, een reeks changelogs of een stapel papers en krijg de delen die er voor je vraag toe doen."
+        },
+        {
+          "title": "Nieuwsdigesten",
+          "body": "Maak van een voorpagina in één run een beknopt nieuwsbericht met bronnen."
+        },
+        {
+          "title": "Feitenchecken",
+          "body": "Traceer een bewering naar de pagina waarvandaan ze kwam en bekijk wat die pagina echt zei."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hoe verschilt AI-webonderzoek van iets vragen aan een chatbot?",
+          "a": "Een chatbot antwoordt vanuit trainingsdata. WebBrain opent het live web, leest de echte pagina's en citeert ze — dus antwoorden weerspiegelen wat er vandaag op de sites staat, inclusief pagina's achter je logins."
+        },
+        {
+          "q": "Kan het meerdere sites in één taak lezen?",
+          "a": "Ja. Actie-runs navigeren over tabbladen en domeinen, openen gelinkte bronnen en houden bevindingen gekoppeld aan de pagina waarvandaan ze komen."
+        },
+        {
+          "q": "En wat te doen met betaalmuren en cookiebanners?",
+          "a": "Consentbanners worden automatisch weggeklikt vóór het redeneren. Betaalmuren worden herkend en eerlijk gerapporteerd — WebBrain vertelt wat het wel en niet kon lezen in plaats van de rest te verzinnen."
+        },
+        {
+          "q": "Werkt het met mijn lokale model?",
+          "a": "Ja — Ollama, LM Studio of llama.cpp. Het lezen en noteren blijft op je hardware; escaleer de eindsynthese naar een groter model als je wil."
+        },
+        {
+          "q": "Kan ik het antwoord vertrouwen?",
+          "a": "Elke bewering linkt naar haar bronpagina, en de trace toont elke gezette stap. Inspecteer, exporteer of speel de run opnieuw af — onderzoek dat je kunt auditeren."
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain voor websites",
+        "href": "/docs/websites/",
+        "body": "Dezelfde lees-machine, ingebed in je eigen site."
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "Webgegevens extraheren",
+      "title": "Extraheer gegevens van elke website — tabellen, lijsten, catalogi",
+      "metaTitle": "Extraheer gegevens van elke website — AI-web scraping zonder code | WebBrain",
+      "metaDescription": "Haal met AI gestructureerde gegevens uit elke webpagina: tabellen, lijsten, productcatalogi, zoekresultaten. Geen selectors, geen scraper-onderhoud — het past zich aan als pagina's veranderen, werkt in je ingelogde browser en draait op lokale modellen.",
+      "lede": "Vraag de gegevens, krijg de gegevens. WebBrain leest pagina's tot in de toegankelijkheidsboom, vindt tabellen, lijsten en terugkerende items en geeft ze gestructureerd terug — klaar om naar een sheet te kopiëren. Geen selectors om te schrijven, geen scraper om op te passen.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "Maak van vier productvermeldingen een tabel met artikelnamen, maten en prijzen."
+      },
+      "steps": [
+        {
+          "title": "Noem de gegevens die je wilt",
+          "body": "“Extraheer elke productnaam, prijs en voorraadstatus van deze pagina.” Gewone taal, geen CSS-selectors of XPath."
+        },
+        {
+          "title": "Het leest de echte structuur",
+          "body": "Tabellen, kaarten, definitielijsten, zelfs JS-zware SPA's — WebBrain werkt vanuit de toegankelijkheidsboom van de pagina, dus redesigns breken je extractie niet."
+        },
+        {
+          "title": "Neem het mee",
+          "body": "Resultaten komen als nette tabellen die je kunt kopiëren. Herhaal de taak op bijgewerkte pagina's door de run op te slaan als geparameteriseerde workflow."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Geen selectors te onderhouden",
+          "body": "Beschrijf de gegevens, niet hun DOM-pad. Wanneer de site verandert, past de agent zich aan zoals een persoon dat doet."
+        },
+        {
+          "title": "Doet ook dynamische pagina's aan",
+          "body": "Scrollt om lazy loading te triggeren, wacht tot tabellen gevuld zijn en pagineert wanneer je het vraagt."
+        },
+        {
+          "title": "Gestructureerd wanneer je het nodig hebt",
+          "body": "Aangestuurd vanuit scripts via MCP of Cloud valideren extractieruns tegen een JSON-schema — getypte resultaten, geen proza."
+        },
+        {
+          "title": "Ingelogde gegevens",
+          "body": "Dashboards, bestelgeschiedenissen en interne tools: het extraheert wat je sessie kan zien."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Product- en prijscatalogi",
+          "body": "Namen, prijzen, beschikbaarheid — uit elke winkelpagina."
+        },
+        {
+          "title": "Zoekresultaten en mappen",
+          "body": "Maak van een lijst met resultaten een lijst met gegevens."
+        },
+        {
+          "title": "Tabellen in artikelen en rapporten",
+          "body": "Pak de cijfers zonder ze over te typen."
+        },
+        {
+          "title": "PDF's en documenten",
+          "body": "Tabellen in PDF's en lange documenten worden met voortgang gelezen, niet geraden."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hoe verschilt AI-gegevens-extractie van een web scraper?",
+          "a": "Een scraper breekt wanneer de pagina verandert. WebBrain leest wat er echt wordt gerenderd — de toegankelijkheidsboom — dus het past zich aan redesigns aan, en je beschrijft de gegevens in gewone taal in plaats van selectors te schrijven."
+        },
+        {
+          "q": "Kan het gegevens extraheren van JavaScript-zware sites?",
+          "a": "Ja. Het draait in een echte browser, dus SPA's renderen volledig voordat ze worden gelezen. Het scrollt om lazy geladen inhoud te triggeren en wacht tot tabellen gevuld zijn."
+        },
+        {
+          "q": "Houdt het zich aan de regels van de site?",
+          "a": "Jij houdt de regie: WebBrain automatiseert je eigen surfen, niet een proxyfarm. Als een site een betaalmuur of captcha toont, zegt het dat in plaats van te doen alsof het het heeft gelezen."
+        },
+        {
+          "q": "Kan ik de geëxtraheerde gegevens exporteren?",
+          "a": "Kopieer resultaten direct vanuit het zijpaneel, of draai WebBrain vanuit scripts (MCP of Cloud) met een outputschema voor gevalideerde JSON die je overal naartoe kunt pipe."
+        },
+        {
+          "q": "Werkt het met lokale modellen?",
+          "a": "Extractie leent zich bij uitstek voor kleine lokale modellen: korte prompts, token-bewust lezen en geen paginainhoud die je machine verlaat."
+        }
+      ],
+      "tutorial": {
+        "title": "Export- en workflowformaten",
+        "href": "/docs/formats/",
+        "body": "Gestructureerde rijen die je kunt kopiëren, exporteren of opnieuw afspelen als bewaarde workflow."
+      }
+    },
+    {
+      "slug": "ai-page-summarizer",
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "AI-paginasamenvatter",
+      "title": "Vat elke webpagina samen — artikelen, rapporten, PDF's",
+      "metaTitle": "Vat elke webpagina samen met AI — Gratis, open-source | WebBrain",
+      "metaDescription": "Eén klik in het zijpaneel van je browser: vat met AI elke webpagina, elk artikel, rapport of pdf samen. Alleen-lezen Vraag Modus, ondersteuning voor lange documenten, meertalige antwoorden en lokale-modellondersteuning. Gratis en open-source.",
+      "lede": "Open een pagina en vraag “vat dit samen”. WebBrain leest het hele document — scrollend, uitklappend, de structuur volgend — en antwoordt in jouw taal. De alleen-lezen Vraag Modus betekent dat er op de pagina niets verandert terwijl het leest.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "Ontdek waarom ganzen in V-vorm vliegen met een samenvatting in drie punten van een kort artikel."
+      },
+      "steps": [
+        {
+          "title": "Open de pagina",
+          "body": "Een artikel, een rapport, een lang stuk, een pdf, zelfs een dashboard — alles waar je geen tijd voor hebt om het te lezen."
+        },
+        {
+          "title": "Vraag",
+          "body": "“Vat dit samen in vijf bullets.” De Vraag Modus is alleen-lezen: het antwoordt vanuit de pagina zonder te klikken, verzenden of iets te veranderen."
+        },
+        {
+          "title": "Ga dieper",
+          "body": "Vraag door in hetzelfde gesprek: “Wat staat er over prijzen?” “Vergelijk met het andere tabblad.” Context gaat mee van beurt tot beurt."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Lange documenten",
+          "body": "Vervolglezingen halen de rest van een lange pagina in passes op, en history-trimming houdt het binnen het window van het model — zelfs kleine lokale modellen."
+        },
+        {
+          "title": "Pdf's ook",
+          "body": "Open een pdf in de browser en stel dezelfde vraag; documentlezen rapporteert voortgang onderweg."
+        },
+        {
+          "title": "Meertalig",
+          "body": "De interface verschijnt in 22 talen, en antwoorden komen in de jouwe terug — inclusief samenvattingen van pagina's in andere talen."
+        },
+        {
+          "title": "Betaalmuur-bewust",
+          "body": "Als een betaalmuur de tekst verbergt, zegt het dat eerlijk in plaats van de teaser samen te vatten."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Lange stukken en nieuwsbrieven",
+          "body": "Beslis wat je aandacht verdient — en krijg de kern van wat dat niet doet."
+        },
+        {
+          "title": "Papers en rapporten",
+          "body": "Methodologie, bevindingen en kanttekeningen in bullets, vanuit het echte document."
+        },
+        {
+          "title": "Voorwaarden, beleid, contracten",
+          "body": "Vind waartoe de pagina je verplicht."
+        },
+        {
+          "title": "Threads en reacties",
+          "body": "Vat de discussie samen, niet alleen het bericht."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kan het pdf's samenvatten?",
+          "a": "Ja — open een pdf in de browser en vraag het. WebBrain leest het document met zichtbare voortgang en kan vragen over specifieke secties beantwoorden."
+        },
+        {
+          "q": "En hele lange artikelen?",
+          "a": "Slim contextbeheer leest in passes: vervolglezingen halen de rest van de pagina op, en token-bewust trimmen houdt het gesprek binnen het window van het model."
+        },
+        {
+          "q": "Werkt het op pagina's met een betaalmuur?",
+          "a": "Als jij het kunt zien, kan WebBrain het lezen — het gebruikt je ingelogde browser. Wanneer een betaalmuur de tekst blokkeert, rapporteert het dat eerlijk."
+        },
+        {
+          "q": "Verandert samenvatten de pagina?",
+          "a": "Nee. De Vraag Modus is standaard alleen-lezen: het klikt niets, verzendt niets en wijzigt niets. Het kan een cookiebanner weghalen om de pagina te zien, en zegt dat erbij."
+        },
+        {
+          "q": "Welk model moet ik gebruiken?",
+          "a": "Elk. Samenvatten is licht genoeg voor kleine lokale modellen via Ollama of LM Studio; grijp naar een cloudmodel als je synthese over meerdere pagina's nodig hebt."
+        }
+      ],
+      "tutorial": {
+        "title": "Hoe paginalezen werkt",
+        "href": "/docs/faq/",
+        "body": "De Vraag Modus, de toegankelijkheidsboom en paginacontext, uitgelegd."
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "Open-source browserautomatisering",
+      "title": "Open-source browserautomatisering die je echt kunt lezen",
+      "metaTitle": "Open-source browserautomatisering voor Chrome & Firefox | WebBrain",
+      "metaDescription": "WebBrain is GPL-3.0 open-source browserautomatisering: een volledige AI-agent in een browserextensie — planner, tools, guards en UI — end-to-end auditbaar en te draaien op lokale modellen. Geen headless farm, geen black box.",
+      "lede": "De meeste “AI-browserautomatisering” is een gesloten cloudservice die een headless browser aanstuurt die je nooit ziet. WebBrain draait het om: de hele agent — planner, tools, guards, interface — wordt geleverd als één GPL-3.0-extensie die in jouw browser draait. Lees de code, koppel hem aan een lokaal model, en er verlaat niets je machine tenzij jij dat zegt.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "Bekijk hoe WebBrain een pull request opent op een fork van WebBrain."
+      },
+      "steps": [
+        {
+          "title": "Lees het hele verhaal",
+          "body": "Eén repo, GPL-3.0-or-later: de agent-loop, elke tool, de guards en de UI. Geen server-side mysterie — het [architectuurdocument](/docs/settings/) loopt alles end-to-end door."
+        },
+        {
+          "title": "Draai het op jouw manier",
+          "body": "Installeer vanuit de Chrome Web Store of laad hem unpacked vanuit de bron. Gebruik elk model: OpenAI, Claude, OpenRouter, of volledig lokaal via Ollama, LM Studio of llama.cpp."
+        },
+        {
+          "title": "Audit elke actie",
+          "body": "Elke run laat een spoor achter: elke prompt, elke tool-aanroep en elke paginalezing, zichtbaar in de browser en exporteerbaar. Fork hem, patch hem, host de modellen zelf — het is van jou."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Jouw browser, geen headless farm",
+          "body": "Het automatiseert de echte Chrome, Edge of Firefox die je al gebruikt — inclusief je logins, cookies en extensies."
+        },
+        {
+          "title": "Alles is inspecteerbaar",
+          "body": "Prompts, tool-schema's en guards staan in plain source. Securityreviews en compliancevragen krijgen een echt antwoord."
+        },
+        {
+          "title": "Lokaal-eerst-optie",
+          "body": "Draai het model op je eigen hardware en houd paginainhoud op de machine. Een veelvoorkomende reden om te forken, en upstream ondersteund."
+        },
+        {
+          "title": "Gebouwd om uit te breiden",
+          "body": "Een tool toevoegen is een gedocumenteerde, testbare exercitie — één schema, één handler, één locale string."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Compliance-gevoelige teams",
+          "body": "Automatiseer het web waar de gegevens je netwerk nooit hoeven te verlaten."
+        },
+        {
+          "title": "Sleutelaars en forkers",
+          "body": "Rebrand het, wissel het model, lever een eigen build — GPL, geen toestemming nodig."
+        },
+        {
+          "title": "Leren hoe agenten werken",
+          "body": "De meest leesbare referentie-implementatie van een browseragent die bestaat."
+        },
+        {
+          "title": "Self-hosted stacks",
+          "body": "Koppel het aan llama.cpp of Ollama op je eigen GPU voor een volledig lokale automatiseringsstack."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is WebBrain echt open source?",
+          "a": "Ja — GPL-3.0-or-later, open ontwikkeld op [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain). Dezelfde code gaat naar de Chrome Web Store."
+        },
+        {
+          "q": "Kan ik het zonder enige cloud-API draaien?",
+          "a": "Ja. Ollama, LM Studio, llama.cpp en zelfs WebGPU-modellen in de browser zijn volwaardige burgers."
+        },
+        {
+          "q": "Waarin verschilt het van Playwright of Selenium?",
+          "a": "Dat zijn codebibliotheken die je script en onderhoudt. WebBrain is een agent die je instructies geeft — en die draait in je echte browser, met je sessies."
+        },
+        {
+          "q": "Kan ik bijdragen?",
+          "a": "De repo neemt pull requests in ontvangst, en het community-document noemt de gebruikelijke plekken. Tool-toevoegingen en lokalisatie zijn het meest welkom."
+        },
+        {
+          "q": "Betekent open source geen support?",
+          "a": "De extensie is gratis en community-ondersteund; dezelfde makers draaien WebBrain Cloud en de desktop-app, die de ontwikkeling financieren."
+        }
+      ],
+      "tutorial": {
+        "title": "Waarom WebBrain GPL is",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "De licentiekeuze in gewone taal — en wat het betekent voor forks en bijdragen."
+      }
+    },
+    {
+      "slug": "video-downloader",
+      "relatedGroup": "browser-tools",
+      "intent": "Videodownloader",
+      "title": "Sla een openbare video op als MP4",
+      "metaTitle": "Videodownloader voor Chrome, Edge en Firefox | WebBrain",
+      "metaDescription": "Download een video van een ondersteunde openbare post als één MP4 met geluid. Lees hoe je de FreeSkillz.xyz-integratie van WebBrain gebruikt en wat het deelt.",
+      "lede": "Open een openbare post en vraag WebBrain om **deze video te downloaden**. Op ondersteunde sites krijg je één MP4 met beeld en geluid samen.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Voorbeeld van een zonsondergangvideo opgeslagen als london-sunset.mp4 in Downloads."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Open de post",
+          "body": "Open de losse post of video in een eigen tabblad. Kies een video die je bezit of die je mag downloaden."
+        },
+        {
+          "title": "Vraag WebBrain om hem op te slaan",
+          "body": "Selecteer in het zijpaneel **Actie** en typ “Download deze video”. Sta downloads toe wanneer daarom wordt gevraagd."
+        },
+        {
+          "title": "Vind de MP4",
+          "body": "Zodra FreeSkillz.xyz het bestand heeft voorbereid, open je de downloadslijst van je browser om het af te spelen of op schijf te vinden."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welke sites werken?",
+          "a": "WebBrain kan openbare videoposts proberen op sites zoals Instagram, TikTok, Reddit, X en Bluesky. Beschikbaarheid hangt af van de losse post en het formaat dat de site levert."
+        },
+        {
+          "q": "Kan ik een privévideo downloaden als ik ingelogd ben?",
+          "a": "Nee. De downloadservice kan alleen openbare links benaderen. Je ingelogde sessie kan niet worden gebruikt en beschermde streams kunnen niet worden gedownload."
+        },
+        {
+          "q": "Wat krijgt FreeSkillz.xyz?",
+          "a": "WebBrain stuurt de video-URL en downloadopties naar FreeSkillz.xyz, een service die wij draaien. Je browsercookies en inloggegevens worden niet meegestuurd. Na het opslaan van het bestand vraagt WebBrain de service de tijdelijke taak te verwijderen. [Lees het privacybeleid](/privacy)."
+        },
+        {
+          "q": "Waarom ontbreekt de downloadtool?",
+          "a": "Controleer of FreeSkillz.xyz is ingeschakeld onder Instellingen → Skills en dat je de Actie-modus gebruikt. De downloadtool is niet beschikbaar bij providers van het Compact-tier."
+        }
+      ]
+    },
+    {
+      "slug": "full-page-screenshot",
+      "relatedGroup": "browser-tools",
+      "intent": "Volledige-pagina-screenshot",
+      "title": "Leg een hele pagina vast in één PNG",
+      "metaTitle": "Extensie voor screenshots van de volledige pagina voor Chrome | WebBrain",
+      "metaDescription": "Sla een hele webpagina op als één PNG, inclusief inhoud onder de fold en ondersteunde zelfscrollende panelen. Bekijk de screenshot voordat je hem opslaat of deelt.",
+      "lede": "Houd het hele artikel, de bon of de chat in één afbeelding. WebBrain scrollt de pagina voor je, inclusief ondersteunde panelen die zelf scrollen.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Illustratie van een lang artikel vastgelegd van de kop tot de laatste alinea in één PNG."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Laad de pagina",
+          "body": "Open de pagina en klap secties uit die je wilt behouden. Wacht tot afbeeldingen en andere inhoud zijn geladen."
+        },
+        {
+          "title": "Leg de volledige lengte vast",
+          "body": "Typ `/screenshot --full-page` in WebBrain. Laat het tabblad met rust terwijl WebBrain scrollt en je positie herstelt."
+        },
+        {
+          "title": "Bekijk de voorvertoning",
+          "body": "Kies **Opslaan als…** om de PNG te bewaren. Als je een bericht met de afbeelding als bijlage verstuurt, controleer hem dan eerst op privédetails."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hoe leg ik alleen vast wat op het scherm is?",
+          "a": "Gebruik /screenshot op zichzelf om het zichtbare deel van het tabblad vast te leggen. Gebruik /screenshot --full-page voor inhoud die onder het venster doorloopt."
+        },
+        {
+          "q": "Wat gebeurt er bij erg lange pagina's?",
+          "a": "WebBrain kan een erg hoog beeld verkleinen om in één PNG te passen. Een pagina die steeds nieuwe inhoud blijft laden, kan de vastleglimiet bereiken. Kijk naar een waarschuwing en inspecteer de onderkant van de voorvertoning."
+        },
+        {
+          "q": "Kan ik het in Firefox gebruiken?",
+          "a": "Ja. Voor volledige-pagina-vastlegging installeer je de lokale companion en schakel je Firefox trusted automation in onder [Instellingen → Bridge](/docs/settings/#bridge). Screenshots van het zichtbare gebied werken zonder de companion."
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Schermrecorder voor Chrome",
+      "title": "Neem een tabblad, een venster of je hele scherm op",
+      "metaTitle": "Schermrecorder voor Chrome met geluid | WebBrain",
+      "metaDescription": "Neem met WebBrain een Chrome-tabblad, -venster of -scherm op naar een WebM-bestand. Lees hoe je geluid vastlegt, een opname stopt en een optioneel transcript aanvraagt.",
+      "lede": "Laat een collega zien hoe je een bug reproduceert of leid hem rond door een nieuwe functie. Begin in Chrome en sla de opname op als WebM-bestand.",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Voorbeeld van een lopende opname van een Chrome-tabblad met een timer en een audiogolfvorm."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Kies wat je deelt",
+          "body": "Typ `/record` in WebBrain om het huidige Chrome-tabblad op te nemen. Gebruik `/record --full-screen` om een venster of een heel scherm te kiezen."
+        },
+        {
+          "title": "Controleer je geluid",
+          "body": "Geluid van het tabblad en de microfooningang hangen af van je bron en je rechten. Maak eerst een korte testclip. Vraag toestemming aan iedereen die je wilt opnemen."
+        },
+        {
+          "title": "Stop en bewaar",
+          "body": "Klik op **Stop** of druk tweemaal op Escape. Wacht tot het WebM-bestand in de downloadslijst van Chrome verschijnt."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kan ik één tabblad opnemen zonder de andere te tonen?",
+          "a": "Ja. Begin met /record in het tabblad dat je wilt tonen. Gebruik een window- of schermopname alleen als je meer dan één tabblad wilt laten zien."
+        },
+        {
+          "q": "Hoe lang kan ik opnemen?",
+          "a": "Een opname stopt automatisch na twee uur. Controleer of je genoeg vrije ruimte hebt voor de video voordat je een lange sessie begint."
+        },
+        {
+          "q": "Kan ik een transcript krijgen?",
+          "a": "Begin met /record --transcribe. Na het stoppen stuurt WebBrain de audio naar je geconfigureerde transcriptieprovider en slaat het transcript op als tekstbestand. Dit vereist een compatibele provider."
+        },
+        {
+          "q": "Werkt opnemen in Firefox?",
+          "a": "Schermopname is momenteel alleen beschikbaar in Chrome. Voor een stilstaand beeld kun je in Firefox [een screenshot maken](/full-page-screenshot/)."
+        }
+      ],
+      "closing": {
+        "title": "Maak je eerste opname in Chrome",
+        "body": "Installeer WebBrain, open het tabblad dat je wilt delen en typ `/record` in het zijpaneel."
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "AI-formulierinvuller",
+      "title": "Vul formulieren in met je opgeslagen gegevens",
+      "metaTitle": "AI-formulierinvuller voor Chrome — Gratis & open source | WebBrain",
+      "metaDescription": "Gebruik WebBrain om formuliervelden te vullen vanuit een prompt of een optioneel opgeslagen profiel in Chrome, Edge en Firefox. Lees hoe je de antwoorden controleert en je gegevens beheert.",
+      "lede": "Geef WebBrain de gegevens voor één formulier, of sla de antwoorden op die je elke week gebruikt. Vraag het de velden in te vullen en het formulier open te laten voor review.",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "Voorbeeld van een registratieformulier ingevuld met fictieve contactgegevens, klaar voor review."
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Kies je gegevens",
+          "body": "Typ de antwoorden direct in je verzoek, of open **Instellingen → Geheugen → Profiel automatisch invullen**. Sla een kort profiel op en schakel het in als je het opnieuw wilt gebruiken."
+        },
+        {
+          "title": "Vraag het formulier in te vullen",
+          "body": "Open het formulier, kies **Actie** en probeer “Vul dit formulier met mijn opgeslagen profiel. Laat alles waar je twijfelt over leeg. Vraag voordat je verzendt.”"
+        },
+        {
+          "title": "Controleer elk antwoord",
+          "body": "Bekijk de velden, dropdowns en checkboxes. Corrigeer fouten en lees de voorwaarden voordat je verzendt."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Heb ik een opgeslagen profiel nodig?",
+          "a": "Nee. Profiel automatisch invullen staat standaard uit. Je kunt eenmalige antwoorden direct in je verzoek zetten."
+        },
+        {
+          "q": "Wie kunnen mijn opgeslagen gegevens zien?",
+          "a": "WebBrain slaat profieltekst onversleuteld in je browser op. Zolang het is ingeschakeld, gaat het profiel mee in gewone verzoeken aan je gekozen modelprovider, ook als je geen formulier invult. Houd wachtwoorden en andere geheimen erbuiten."
+        },
+        {
+          "q": "Hoe schakel ik profiel automatisch invullen uit?",
+          "a": "Gebruik /profile om het uit te schakelen, of open [Instellingen → Geheugen](/docs/settings/#memory). Uitschakelen behoudt je opgeslagen tekst. Kies Wis om het te verwijderen."
+        },
+        {
+          "q": "Kan WebBrain een formulier achter een login invullen?",
+          "a": "Ja, als je al ingelogd bent en WebBrain de pagina kan benaderen. Sommige custom velden of verificatiestappen kunnen jouw hulp nodig hebben."
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "AI-web scraping-extensie",
+      "title": "Een AI-web scraping-extensie die pagina's leest, niet alleen HTML",
+      "metaTitle": "AI-web scraping-extensie voor Chrome — Geen selectors | WebBrain",
+      "metaDescription": "WebBrain is een AI-web scraping-extensie voor Chrome: noem de velden in gewone taal en het haalt tabellen, lijsten en productgegevens uit elke pagina. Leest de toegankelijkheidsboom, hanteert SPA's en paginering, exporteert nette rijen. Geen selectors te onderhouden.",
+      "lede": "Scrapers met selectors breken in de week dat een site een redesign krijgt, en SPA's verbergen de gegevens achter JavaScript die je scraper nooit ziet. WebBrain scrapet zoals een persoon leest: het kijkt naar wat de pagina echt toont — inclusief shadow DOM en dynamische inhoud — pakt de velden die je noemt en geeft nette rijen terug.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "Extraheer uit een voorbeeldfestivalprogramma alleen de jazzacts, met podia en tijden in CSV-formaat."
+      },
+      "steps": [
+        {
+          "title": "Open de pagina",
+          "body": "Elke pagina die je al kunt zien — ingelogde dashboards inbegrepen. Geen scraperproject om te configureren."
+        },
+        {
+          "title": "Noem wat je wilt",
+          "body": "“Elk boek met titel, prijs en beoordeling.” WebBrain vindt zelf de terugkerende structuur en leest elke rij."
+        },
+        {
+          "title": "Neem de gegevens mee",
+          "body": "Kopieer het resultaat, exporteer het of sla de run op als workflow die je op elke vergelijkbare pagina opnieuw afspeelt."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Geen CSS-selectors",
+          "body": "Niets te onderhouden als de markup verandert — de agent herleest de pagina elke keer opnieuw, zoals een mens."
+        },
+        {
+          "title": "Ziet dynamische pagina's",
+          "body": "JavaScript-gerenderde inhoud, infinite scroll en paginering zijn gewoon onderdeel van de pagina die het leest."
+        },
+        {
+          "title": "Gestructureerde output",
+          "body": "Vraag rijen en krijg rijen: consistente velden die je in een spreadsheet kunt plakken of downstream kunt parsen."
+        },
+        {
+          "title": "Tab-overstijgend scrapen",
+          "body": "Verzamel uit meerdere geopende tabbladen en voeg samen — vergelijk prijzen bij verschillende winkels in één run."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Prijzen en voorraad in de gaten",
+          "body": "Speel een bewaarde extractie wekelijks af en vergelijk de verschillen."
+        },
+        {
+          "title": "Leadlijsten uit mappen",
+          "body": "Pak namen, links en gegevens uit listingspagina's die nooit een API tonen."
+        },
+        {
+          "title": "Onderzoekstabellen",
+          "body": "Maak van artikelstatistieken, tabellen en reacties nette data."
+        },
+        {
+          "title": "Persoonlijk archiveren",
+          "body": "Pak de delen van een pagina die het bewaren waard zijn, zonder een scrapersuite."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hoe verschilt dit van Web Scraper of ParseHub?",
+          "a": "Die vragen je een selectorproject te bouwen en te onderhouden. WebBrain neemt één zin in gewone taal en herleest de pagina bij elke run vers."
+        },
+        {
+          "q": "Kan het sites scrapen die een login vereisen?",
+          "a": "Ja — het draait in je echte browser, dus geauthenticeerde pagina's, dashboards en inhoud achter een betaalmuur werken met je bestaande sessie."
+        },
+        {
+          "q": "Gaat het om met infinite scroll en paginering?",
+          "a": "Het scrollt en paginert zoals een persoon dat zou doen, totdat de set die je vroeg compleet is."
+        },
+        {
+          "q": "Kan ik exporteren naar CSV of JSON?",
+          "a": "Resultaten zijn gestructureerde rijen die je kunt kopiëren of exporteren, en bewaarde runs speel je opnieuw af als workflows — zie de [export- en workflowformaten](/docs/formats/)."
+        },
+        {
+          "q": "Is het gratis?",
+          "a": "De extensie is gratis en open source (GPL-3.0). Je betaalt alleen voor het model dat je gebruikt — of niets, met een lokaal model."
+        }
+      ],
+      "tutorial": {
+        "title": "Export- en workflowformaten",
+        "href": "/docs/formats/",
+        "body": "Wat WebBrain teruggeeft — en hoe je een extractie opnieuw afspeelt als bewaarde workflow."
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "Browseragent voor je bestaande tabbladen",
+      "title": "Een browseragent die werkt met de tabbladen die je al open hebt",
+      "metaTitle": "AI-agent voor je bestaande browsertabbladen | WebBrain",
+      "metaDescription": "WebBrain handelt in je echte browser — de tabbladen die je al open hebt, je logins, cookies en bladwijzers. Vraag iets over de huidige pagina, vergelijk tussen tabbladen of verplaats gegevens tussen ze. Chrome, Edge, Firefox. Gratis, open source.",
+      "lede": "De meeste AI-browsers willen dat jij naar hun browser verhuist. WebBrain verhuist naar de jouwe: het leest het tabblad waar je naar kijkt, werkt over de tabbladen die je al open hebt en gebruikt de sessies waarin je al ingelogd bent — Gmail, LinkedIn, dat interne dashboard.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "Koppel deelbetalingen aan facturen in een geopend voorbeelddashboard. Vind welke klant nog geld verschuldigd is en hoeveel er achterstallig is."
+      },
+      "steps": [
+        {
+          "title": "Surf gewoon door",
+          "body": "Jouw tabbladen, jouw bladwijzers, jouw logins. WebBrain zit in het zijpaneel van de browser die je al draait."
+        },
+        {
+          "title": "Vraag over deze pagina",
+          "body": "De Vraag Modus leest het huidige tabblad en antwoordt — geen navigatie, geen wijzigingen, geen risico."
+        },
+        {
+          "title": "Werk tussen tabbladen",
+          "body": "Vergelijk de geopende tabbladen, kopieer iets uit het ene naar een formulier in het andere, of verzamel in één run uit meerdere bronnen."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Bewust van de huidige pagina",
+          "body": "Het paneel weet waar je naar kijkt — artikelen, dashboards, pdf's, spreadsheets in de browser."
+        },
+        {
+          "title": "Jouw sessies, niet nieuwe",
+          "body": "Ingelogde sites werken gewoon. Geen herauthenticatie, geen 2FA-gedoe voor de agent."
+        },
+        {
+          "title": "Gesprekken per tabblad",
+          "body": "Elk tabblad houdt zijn eigen chatcontext, dus vragen over je bank lopen niet door elkaar met vragen over nieuws."
+        },
+        {
+          "title": "Verplaats gegevens tussen tabbladen",
+          "body": "Lees uit het ene tabblad, schrijf in het andere — de lijm-taak die elke handmatige browsergebruiker kent."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Vergelijkend winkelen",
+          "body": "Vijf producttabbladen open, één vraag: welke is echt het goedkoopst inclusief verzending?"
+        },
+        {
+          "title": "Onderzoek over bronnen",
+          "body": "Houd de bronnen open en laat de agent eruit citeren."
+        },
+        {
+          "title": "Kopieer-plak-automatisering",
+          "body": "Van het factuurtabblad naar het boekhoudtabblad, keer op keer."
+        },
+        {
+          "title": "Je eigen dashboards",
+          "body": "Vraag het analytics-tabblad wat er deze week veranderde."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Moet ik overstappen op een nieuwe browser?",
+          "a": "Nee. WebBrain is een extensie voor Chrome, Edge en Firefox — het werkt in de browser die je al gebruikt, op de tabbladen die je al open hebt."
+        },
+        {
+          "q": "Kan het ingelogde pagina's lezen?",
+          "a": "Ja — het gebruikt je echte browsersessie, dus Gmail, LinkedIn en interne tools zijn leesbaar zonder extra aanmeldingen."
+        },
+        {
+          "q": "Gaat het mijn tabbladen sluiten of verpesten?",
+          "a": "Het handelt waar jij naar wijst. Runs zijn zichtbaar en onderbreekbaar, en ingrijpende acties wachten op jouw goedkeuring — zie het [beveiligingsmodel](/docs/safety/)."
+        },
+        {
+          "q": "Hoe kiest het het juiste tabblad?",
+          "a": "Standaard het huidige tabblad; je kunt in je verzoek ook een ander geopend tabblad noemen of ernaar wijzen."
+        },
+        {
+          "q": "Werkt het in privé-/incognitovensters?",
+          "a": "Ja, zodra je de extensie in incognito toestaat — zoals elke browserextensie."
+        }
+      ],
+      "tutorial": {
+        "title": "Het beveiligingsmodel",
+        "href": "/docs/safety/",
+        "body": "Hoe paginainhoud als niet-vertrouwde invoer wordt behandeld, en wat jouw goedkeuring daadwerkelijk dekt."
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "Browserautomatisering zonder code",
+      "title": "Browserautomatisering zonder één regel code",
+      "metaTitle": "Browserautomatisering zonder code — Beschrijf het, klaar | WebBrain",
+      "metaDescription": "Automatiseer je browser door de taak in gewone taal te beschrijven. WebBrain klikt, typt, navigeert en extraheert voor je — geen scripts, geen selectors, geen setup. Gratis Chrome-extensie, open source, gebruikt je bestaande logins.",
+      "lede": "Playwright en Selenium zijn krachtig — en ze vragen een ontwikkelaar, een runner en constant onderhoud. WebBrain is de andere optie: beschrijf de klus in één zin, kijk hoe het gebeurt, keur de riskante delen goed. Taken die herhaling waard zijn, worden bewaarde workflows die je met één klik opnieuw afspeelt.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "Vul een workshopformulier met voorbeeldgegevens en laat de boeking voor review openstaan."
+      },
+      "steps": [
+        {
+          "title": "Beschrijf de taak",
+          "body": "“Vul dit formulier met willekeurige testgegevens en verzend het.” “Controleer dit dashboard elke maandag en vertel me wat er veranderde.” Geen syntaxis."
+        },
+        {
+          "title": "Kijk en stuur bij",
+          "body": "Elke stap is zichtbaar zodra hij gebeurt. Corrigeer halverwege de run in gewone taal — de agent pakt je correctie op."
+        },
+        {
+          "title": "Maak het herhaalbaar",
+          "body": "Een goed gelukte run sla je op als workflow: speel hem af, parameteriseer hem of plan hem — nog steeds zero code."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Runs in gewone taal",
+          "body": "De instructie is het script. Pagina's veranderen; je zin hoeft niet onderhouden te worden."
+        },
+        {
+          "title": "Bewaarde workflows",
+          "body": "Neem één keer op, speel eeuwig af — het no-code equivalent van een testscript, minus het script."
+        },
+        {
+          "title": "Gestructureerde antwoorden",
+          "body": "Vraag de gegevens in een vaste vorm en krijg nette rijen terug, zonder een parser te schrijven."
+        },
+        {
+          "title": "Standaard beveiligd",
+          "body": "Alleen-lezen tenzij je het laat handelen; verzendingen, betalingen en verwijderingen wachten op jouw goedkeuring."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Wekelijkse rapporten",
+          "body": "Trek cijfers uit dashboards naar één samenvatting, op een schema."
+        },
+        {
+          "title": "Repititieve invoer",
+          "body": "Het formulier dat je vijftien keer per week invult, ingevuld door één zin."
+        },
+        {
+          "title": "Wijzigingen monitoren",
+          "body": "Houd een pagina in de gaten op prijs-, voorraad- of aankondigingswijzigingen."
+        },
+        {
+          "title": "Persoonlijke klusjes",
+          "body": "Sorteren, uitschrijven, archiveren — inbox- en accountonderhoud in gewone woorden."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is het echt no-code?",
+          "a": "Ja — de taak is een zin, en terugkerende klussen zijn bewaarde workflows die je vanuit het paneel opnieuw afspeelt. Geen selectors, geen script-editor."
+        },
+        {
+          "q": "Kan ik het vertrouwen op mijn echte accounts?",
+          "a": "Het staat standaard in de alleen-lezen Vraag Modus; runs die handelen zijn zichtbaar, onderbreekbaar en beveiligd bij ingrijpende stappen — het [beveiligingsmodel](/docs/safety/) noemt elke controle."
+        },
+        {
+          "q": "Wat kan het niet automatiseren?",
+          "a": "Alleen het web. Native desktop-apps vallen buiten de scope; alles in Chrome, Edge of Firefox is fair game."
+        },
+        {
+          "q": "Wat kost het?",
+          "a": "De extensie is gratis en open source (GPL-3.0). Je betaalt alleen modelgebruik — helemaal niets als je een lokaal model draait."
+        },
+        {
+          "q": "Hoe verschilt dit van Zapier?",
+          "a": "Zapier automatiseert tussen API's van apps. WebBrain automatiseert binnen je browser — inclusief de sites en interne tools die geen API hebben."
+        }
+      ],
+      "tutorial": {
+        "title": "Export- en workflowformaten",
+        "href": "/docs/formats/",
+        "body": "Hoe bewaarde workflows worden opgeslagen en afgespeeld — de no-code herhaal-knop."
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "AI voor ontwikkelaars",
+      "title": "Een AI-browseragent voor ontwikkelaars, documentatie en dependencies",
+      "metaTitle": "AI voor ontwikkelaars — Lees documentatie, pakketten en fouten in de browser | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor ontwikkelaars. Vat npm-, PyPI- en crates.io-pakketten samen, controleer versies en security-advies, leg Stack Overflow-antwoorden, GitHub-issues en CI-fouten uit en kraak stack traces — alleen-lezen, met lokale modellen.",
+      "lede": "WebBrain leest het ontwikkelaarsweb voor je: pakketregisters, documentatiesites, Stack Overflow, GitHub-issues en Actions-runs, en ruwe stack traces. Het vat samen, controleert versies en advies en legt fouten uit vanaf de pagina die je al open hebt — alleen-lezen, dus het installeert of pusht nooit.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "Open de pagina waarop je bent",
+          "body": "Een pakket, een documentatiepagina, een Stack Overflow-thread, een mislukte CI-run of een consolefout — WebBrain leest de echte pagina, niet alleen de HTML."
+        },
+        {
+          "title": "Kies een voorgestelde actie",
+          "body": "Eén klik vat de bibliotheek samen, controleert versies en advies, legt de Q&A of build uit of kraakt de stack trace."
+        },
+        {
+          "title": "Blijf alleen-lezen",
+          "body": "De Vraag Modus installeert, draait, reageert of pusht nooit. Ze noemt de gratis JSON-API's die ze gebruikt, zodat zelfs een lokaal model het kan draaien."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Pakketinformatie",
+          "body": "Vat npm-, PyPI-, crates.io-, Go-, RubyGems- en Packagist-pakketten samen — doel, licentie, populariteit, dependencies en onderhoud."
+        },
+        {
+          "title": "Versies & advies",
+          "body": "Vergelijk de nieuwste versie en haal bekende security-advies op uit de GitHub Advisory Database."
+        },
+        {
+          "title": "Fouten & threads uitleggen",
+          "body": "Kraak een stack trace, vat een Stack Overflow-antwoord, een GitHub-issue of een mislukte Actions-run samen."
+        },
+        {
+          "title": "Gebruik elk model",
+          "body": "Werkt met Ollama, LM Studio, llama.cpp of elke OpenAI-compatibele endpoint, en met cloudmodellen."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Een dependency evalueren",
+          "body": "Beslis of een bibliotheek onderhouden, gelicentieerd en veilig is voordat je hem toevoegt."
+        },
+        {
+          "title": "Sneller debuggen",
+          "body": "Maak van een muur rode stack-tracetekst een oorzaak en stappen naar een fix."
+        },
+        {
+          "title": "Issues & CI triëren",
+          "body": "Lees een bugrapport of een mislukte build en krijg de volgende actie."
+        },
+        {
+          "title": "Een nieuwe API leren",
+          "body": "Pak echte usage-voorbeelden en documentatie zonder het tabblad te verlaten."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Installeert of draait het iets?",
+          "a": "Nee. Ontwikkelaarsacties zijn alleen-lezen Vraag-runs — het vat samen en legt uit, installeert, draait of pusht nooit."
+        },
+        {
+          "q": "Waar komen de vulnerability-checks vandaan?",
+          "a": "Uit de gratis GitHub Advisory Database, via een GET-verzoek dat in de alleen-lezen modus werkt."
+        },
+        {
+          "q": "Werkt het met een lokaal model?",
+          "a": "Ja. De prompts noemen de exacte endpoints, dus kleine lokale modellen kunnen de hele flow draaien."
+        }
+      ],
+      "tutorial": {
+        "title": "Trace een PyPI-release naar GitHub",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "Volg de rondleiding van 30 seconden en vergelijk de commit-hash van Requests met zijn releasebestanden."
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "AI voor advocaten",
+      "title": "Een AI-browseragent voor rechtspraak, dossiers, wetten en wetsvoorstellen",
+      "metaTitle": "AI voor advocaten — Lees arresten, wetten en wetsvoorstellen in de browser | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor juridisch werk. Vat arresten op CourtListener, Google Scholar Case Law en Cornell LII, vind jurisprudentie en vergelijkbare zaken, extraheer citaten en vat dossiers, wetten en wetsvoorstellen samen — alleen-lezen, geen juridisch advies.",
+      "lede": "WebBrain leest het recht met je mee: arresten, dossiers, wetten en regelgeving, en wetsvoorstellen. Het vat uitspraken samen, vindt jurisprudentie, extraheert de gezaghebbende bronnen waarop een document leunt en rapporteert deadlines — alleen-lezen, en elke samenvatting zegt expliciet dat het geen juridisch advies is.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "Open het document",
+          "body": "Een arrest op CourtListener of Google Scholar, een wet op eCFR of Cornell LII, of een wetsvoorstel op congress.gov — WebBrain leest de pagina (een arrest als pdf gaat via read_pdf)."
+        },
+        {
+          "title": "Kies een actie",
+          "body": "Vat de zaak samen, vind jurisprudentie, extraheer belangrijke citaten, vat de deadlines van een dossier samen of controleer de actuele tekst van een wet."
+        },
+        {
+          "title": "Geen valse citator",
+          "body": "Het gebruikt gerenderde rechtspraakzoeken en zegt wanneer latere behandeling niet geverifieerd is — het doet niet alsof het KeyCite of Shepard's is."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Zaaksamenvattingen",
+          "body": "Partijen en processtand, de rechtsvragen, de uitspraak en motivering, afwijkende meningen en de beslissing met paginareferenties."
+        },
+        {
+          "title": "Jurisprudentie & citaten",
+          "body": "Vind citerende en vergelijkbare beslissingen en noem de gezaghebbende bronnen waarop een document leunt."
+        },
+        {
+          "title": "Dossiers, wetten & wetsvoorstellen",
+          "body": "Chronologische dossieroverzichten met deadlines, en lezingen van actuele tekst en status voor wetten en wetsvoorstellen."
+        },
+        {
+          "title": "Alleen-lezen & privé",
+          "body": "Het dient nooit iets in, tekent of bewerkt niets, en draait op lokale modellen als je niets je machine wilt laten verlaten."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Eerste leesronde",
+          "body": "Krijg de opbouw van een lang arrest voordat je je in de volledige tekst verdiept."
+        },
+        {
+          "title": "Deadline-triage",
+          "body": "Trek aankomende data uit een dossier in één oogopslag."
+        },
+        {
+          "title": "Onderzoeksstarts",
+          "body": "Boor verwant gezag en aangehaalde wetten op, met links."
+        },
+        {
+          "title": "Wetgeving volgen",
+          "body": "Vat een wetsvoorstel en waar het staat samen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is dit juridisch advies?",
+          "a": "Nee. Elke samenvatting is gelabeld als niet juridisch advies, en WebBrain dient nooit iets in of tekent niets."
+        },
+        {
+          "q": "Controleert het of een zaak nog goed recht is?",
+          "a": "Het vindt citerende en vergelijkbare beslissingen, maar zegt wanneer latere behandeling niet geverifieerd is — een citator heeft nog steeds een mens nodig."
+        },
+        {
+          "q": "Welke sites leest het?",
+          "a": "Onder andere CourtListener, Google Scholar Case Law, Cornell LII, Justia, eCFR, EUR-Lex, legislation.gov.uk, Legifrance en congress.gov."
+        }
+      ],
+      "tutorial": {
+        "title": "Verifieer een citaat uit een arrest",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "Volg de redenering in Brown v. Board of Education en controleer de passage op pagina 495."
+      }
+    },
+    {
+      "slug": "ai-for-students",
+      "intent": "AI voor studenten",
+      "title": "Een gratis AI-studieassistent: uitleggen, flashcards en zelfquizzen",
+      "metaTitle": "AI-studieassistent — Uitleggen, flashcards & quizzen vanaf elke pagina | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-studieassistent voor Chrome en Firefox. Leg een les of Wikipedia-artikel eenvoudig uit, maak flashcards, quiz jezelf, vat een collegevideo samen en bouw een studieplan op basis van je Canvas- of Google Classroom-deadlines — alleen-lezen.",
+      "lede": "WebBrain maakt van elke les, artikel, collegevideo of syllabus studiemateriaal: een uitleg in gewone taal, flashcards, een zelfquiz en een deadline-bewust studieplan. Het leest en laat je oefenen — het beantwoordt de quiz nooit voor je en dient nooit een opdracht in.",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "Open wat je bestudeert",
+          "body": "Een Khan Academy-les, een Wikipedia-artikel, een Coursera- of MIT OCW-pagina, een pdf-lectuur of een opgenomen college."
+        },
+        {
+          "title": "Kies een studieactie",
+          "body": "Leg dit eenvoudig uit, maak flashcards, quiz mij, vat het college samen of bouw een studieplan vanuit je LMS-deadlines."
+        },
+        {
+          "title": "Jij doet het leren",
+          "body": "Het legt uit, laat oefenen en plant — het typt jouw antwoord nooit en dient nooit een opdracht in."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Leg het eenvoudig uit",
+          "body": "Gewone taal, een concrete analogie, benodigde voorkennis uitgelegd en de belangrijkste leerpunten."
+        },
+        {
+          "title": "Flashcards & quizzen",
+          "body": "Onthul één antwoord tegelijk. Schakel over naar Tabel om alle vragen en antwoorden te bekijken en keer daarna terug naar dezelfde kaart."
+        },
+        {
+          "title": "Collegesamenvattingen",
+          "body": "Vat een opgenomen college samen of zet zijn transcript om in flashcards."
+        },
+        {
+          "title": "Deadline-bewust plannen",
+          "body": "Lees Canvas, Google Classroom, Schoology of D2L en bouw een dag-voor-dagplanning."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Tentamenherhaling",
+          "body": "Zet een hoofdstuk of college om in kaarten en een oefenquiz."
+        },
+        {
+          "title": "Een moeilijk onderwerp begrijpen",
+          "body": "Krijg een uitleg in gewone taal met de benodigde voorkennis."
+        },
+        {
+          "title": "Op de hoogte blijven van deadlines",
+          "body": "Zie wat moet worden ingeleverd en risico loopt, over al je vakken heen."
+        },
+        {
+          "title": "Sneller lezen",
+          "body": "Vat lange artikelen en pdf's samen voordat je beslist wat je nauwkeurig leest."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Doet het mijn huiswerk?",
+          "a": "Het legt uit en laat je oefenen, maar het dient niet in en antwoordt niet voor jou — het leren blijft van jou."
+        },
+        {
+          "q": "Werkt het met collegevideo's?",
+          "a": "Ja. Het gebruikt het transcript om samen te vatten en flashcards te maken, en zegt wanneer er geen is."
+        },
+        {
+          "q": "Is het gratis en privé?",
+          "a": "Gratis en open-source; met een lokaal model verlaat niets je machine."
+        }
+      ],
+      "tutorial": {
+        "title": "Maak flashcards van Wikipedia",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "Zet het artikel over fotosynthese om in een korte quiz en controleer je antwoorden tegen de bron."
+      }
+    },
+    {
+      "slug": "ai-research-assistant",
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI-onderzoeksassistent",
+      "title": "Een AI-onderzoeksassistent voor papers, preprints en PDF's",
+      "metaTitle": "AI-onderzoeksassistent — Lees papers, check intrekkingen, vind verwant werk | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-onderzoeksassistent. Vat arXiv-, PubMed- en uitgeverspapers samen (zelfs open pdf's), onderzoek auteurs met h-index en LinkedIn, controleer intrekkingen, krijg BibTeX en vind verwant werk en code — alleen-lezen.",
+      "lede": "WebBrain leest wetenschappelijke papers met je mee: vat een paper samen, duik in de h-index en profielen van auteurs, controleer intrekkingen, pak de BibTeX, vind verwant en citerend werk en lokaliseer de code — en het blijft werken als het paper een open pdf is zonder scrapebare pagina.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Open het paper",
+          "body": "Een arXiv-, PubMed-, bioRxiv-, Semantic Scholar- of uitgeverspagina, of het paper als kale pdf."
+        },
+        {
+          "title": "Kies een onderzoeksactie",
+          "body": "Samenvatten, auteurs onderzoeken, intrekking en status controleren, citaat & BibTeX halen, verwant werk vinden, of code en gegevens lokaliseren."
+        },
+        {
+          "title": "Bouwt op gratis API's",
+          "body": "Eerst OpenAlex, Semantic Scholar als back-up, met intrekkingen via OpenAlex — het zegt wanneer een bron onvolledig is."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Papersamenvattingen",
+          "body": "Vraag, methode, belangrijkste resultaten met cijfers en genoemde beperkingen — met een eventuele intrekking vooraan."
+        },
+        {
+          "title": "Auteursonderzoek",
+          "body": "h-index, citaten, ORCID en affiliaties, plus links naar Google Scholar, X en LinkedIn."
+        },
+        {
+          "title": "Intrekking & status",
+          "body": "Gemodelleerd naar Asta/Scite: markeert intrekkingen, correcties en uitingen van bezorgdheid."
+        },
+        {
+          "title": "Citaten, verwant werk & code",
+          "body": "BibTeX, citerende en refererende papers, en links naar code/datasets."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Literatuurtriage",
+          "body": "Beslis welke papers een volledige lezing waard zijn."
+        },
+        {
+          "title": "Een bron doorlichten",
+          "body": "Controleer de standing van auteurs en of een paper is ingetrokken."
+        },
+        {
+          "title": "Correct citeren",
+          "body": "Pak een BibTeX-entry en de referentielijst."
+        },
+        {
+          "title": "De code vinden",
+          "body": "Lokaliseer repositories en datasets achter een resultaat."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Werkt het met pdf's?",
+          "a": "Ja. Het leest open pdf's via een eigen extractor, zelfs als het bestand geen scrapebare pagina heeft."
+        },
+        {
+          "q": "Waarom OpenAlex boven Semantic Scholar?",
+          "a": "Het gratis niveau van Semantic Scholar is vaak rate-limited, dus WebBrain gebruikt eerst OpenAlex en houdt Semantic Scholar als back-up."
+        },
+        {
+          "q": "Is het een citation manager?",
+          "a": "Het produceert citaten en BibTeX en vindt verwant werk; het bewaart geen bibliotheek."
+        }
+      ],
+      "tutorial": {
+        "title": "Lees het bericht over de researchfunctie",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "Hoe de paperacties van WebBrain bronnen detecteren en open pdf's lezen."
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "AI voor beleggers",
+      "title": "Een AI-browseragent voor SEC-filings en marktpagina's",
+      "metaTitle": "AI voor beleggers — Lees 10-K-filings en koersen in de browser | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor beleggers. Vat SEC EDGAR-filings samen, trek belangrijke financiële cijfers en risicofactoren, vergelijk met eerdere filings via data.sec.gov en lees bedrijfsfinanciën en koerspagina's — alleen-lezen, geen beleggingsadvies.",
+      "lede": "WebBrain leest je filings en koersen: vat een 10-K of 10-Q samen, trek de belangrijkste financiële cijfers en risicofactoren, vergelijk met de vorige periode via de gratis SEC data API en lees de financiën van een bedrijf en wat zijn aandeel beweegt — alleen-lezen, en nooit een trade.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "Open het document of de koers",
+          "body": "Een 10-K, 10-Q of 8-K op SEC EDGAR, of een koerspagina op Yahoo Finance, Nasdaq en meer."
+        },
+        {
+          "title": "Kies een actie",
+          "body": "Vat de filing samen, extraheer financiën en risico's, vergelijk met de vorige filing of bekijk wat het aandeel beweegt."
+        },
+        {
+          "title": "Nooit traden",
+          "body": "Alleen-lezen Vraag-acties; elk cijfer wordt aan zijn sectie gekoppeld en gelabeld als niet beleggingsadvies."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Filingsamenvattingen",
+          "body": "Indiener, formulier en periode, belangrijke ontwikkelingen, kerncijfers en risicofactoren met sectieverwijzingen."
+        },
+        {
+          "title": "Financiën & risico's",
+          "body": "Omzet, winst, cash en schuld, guidance en de belangrijkste risico's in gewone taal."
+        },
+        {
+          "title": "Vergelijken met vorige periode",
+          "body": "Vindt de vergelijkbare filing via data.sec.gov en rapporteert jaar-op-jaarveranderingen."
+        },
+        {
+          "title": "Koerscontext",
+          "body": "Fundamentele bedrijfsgegevens en recente filings en nieuws die een koersuitslag verklaren."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Een 10-K overvliegen",
+          "body": "Krijg de inhoud van een lange filing voordat je hem volledig leest."
+        },
+        {
+          "title": "Risicowijzigingen volgen",
+          "body": "Zie nieuwe of vervallen risicofactoren tussen filings door."
+        },
+        {
+          "title": "Een uitslag begrijpen",
+          "body": "Boor de filings en het nieuws achter een prijswijziging op."
+        },
+        {
+          "title": "Periodes vergelijken",
+          "body": "Zet dit jaar tegenover vorig jaar op de kernindicatoren."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is dit beleggingsadvies?",
+          "a": "Nee. Elke lezing is gelabeld als niet beleggingsadvies, en het plaatst nooit een trade."
+        },
+        {
+          "q": "Waar komen de gegevens vandaan?",
+          "a": "De gratis SEC EDGAR data API en de open pagina die je in het tabblad hebt."
+        },
+        {
+          "q": "Dekt het ook filings buiten de VS?",
+          "a": "De focus ligt op SEC EDGAR en grote marktsites; andere filings worden als gewone documenten gelezen."
+        }
+      ],
+      "tutorial": {
+        "title": "Vind de netto-omzet in een 10-K",
+        "href": "/use-cases/read-sec-filings",
+        "body": "Volg de cijfers terug naar de jaarlijkse filing van Apple en controleer de rapportageperiode en eenheden."
+      }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "AI voor artsen",
+      "title": "Een AI-browseragent voor geneesmiddelenbijsluiters, verbindingen en gezondheidspagina's",
+      "metaTitle": "AI voor artsen — Lees bijsluiters, verbindingen & richtlijnen in de browser | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor medische naslagwerken. Vat FDA-geneesmiddelenbijsluiters op DailyMed samen, trek bijwerkingen en interacties op, vat PubChem-verbindingen samen, leg een aandoening van MedlinePlus uit en vat CDC/WHO-richtlijnen samen — alleen-lezen, geen medisch advies.",
+      "lede": "WebBrain leest het medische naslagweb: FDA-bijsluiters, PubChem-verbindingen, MedlinePlus-aandoeningen en CDC/WHO-richtlijnen. Het vat indicaties, dosering, contra-indicaties, bijwerkingen en interacties samen — alleen-lezen, en elke samenvatting zegt expliciet dat het geen medisch advies is.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "Open het naslagwerk",
+          "body": "Een DailyMed-bijsluiter, een PubChem-verbinding, een MedlinePlus-pagina of een CDC/WHO-richtlijndocument."
+        },
+        {
+          "title": "Kies een actie",
+          "body": "Vat de bijsluiter samen, trek bijwerkingen en interacties op, vat de verbinding samen of leg de aandoening in gewone taal uit."
+        },
+        {
+          "title": "Nooit doseringen",
+          "body": "Alleen-lezen; het schrijft niet voor, en het markeert dat het geen medisch advies is."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Bijsluitersamenvattingen",
+          "body": "Indicaties, dosering, contra-indicaties, waarschuwingen, interacties en bijzondere groepen, per sectie."
+        },
+        {
+          "title": "Veiligheidsprofiel",
+          "body": "Vaak voorkomende en ernstige bijwerkingen, kaderwaarschuwingen en belangrijke interacties."
+        },
+        {
+          "title": "Verbindingsfeiten",
+          "body": "Identiteit, formule en gewicht, toepassingen en gevaren via PubChem."
+        },
+        {
+          "title": "Aandoeningen in gewone taal",
+          "body": "Oorzaken, symptomen, behandeling en wanneer je zorg moet zoeken."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Snel een bijsluiter lezen",
+          "body": "Krijg de kern van een bijsluiter zonder de volledige pdf door te ploegen."
+        },
+        {
+          "title": "Interactiecheck",
+          "body": "Boor de klinisch belangrijke interacties op die een bijsluiter noemt."
+        },
+        {
+          "title": "Uitleg voor patiënten",
+          "body": "Herschrijf een aandoeningspagina in gewone taal."
+        },
+        {
+          "title": "Richtlijnsamenvatting",
+          "body": "Vat CDC/WHO-aanbevelingen samen, met datums."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is dit medisch advies?",
+          "a": "Nee. Elke actie is gelabeld als niet medisch advies, en het doseert of diagnosticeert nooit."
+        },
+        {
+          "q": "Dekt het klinische trials?",
+          "a": "ClinicalTrials.gov wordt afgehandeld door de researchpaper-acties; het medische deel dekt bijsluiters, verbindingen, aandoeningen en richtlijnen."
+        },
+        {
+          "q": "Waar komen de gegevens vandaan?",
+          "a": "De open pagina's die je leest plus de gratis PubChem API; er wordt niets verzonnen."
+        }
+      ],
+      "tutorial": {
+        "title": "Bekijk een verbinding op PubChem",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "Volg de rondleiding van 30 seconden om de formule en het molecuulgewicht van cafeïne te verifiëren tegen zijn record."
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "AI voor octrooien",
+      "title": "Een AI-browseragent om octrooien te lezen en te zoeken",
+      "metaTitle": "AI voor octrooien — Vat claims samen & vind prior art in de browser | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor octrooien. Vat een octrooi op Google Patents, Espacenet of het USPTO samen, vind prior art en vergelijkbare octrooien en extraheer claims en juridische status — alleen-lezen, geen juridisch oordeel.",
+      "lede": "WebBrain leest de dichtste documenten van allemaal: octrooien. Het vat de identificatoren, partijen, datums en onafhankelijke claims samen, vindt prior art en vergelijkbare octrooien en noemt de claims en de juridische status die de pagina toont — alleen-lezen, en geen juridisch oordeel over reikwijdte of geldigheid.",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "Open het octrooi",
+          "body": "Een pagina op Google Patents, Espacenet, FreePatentsOnline of het USPTO (een octrooi-pdf gebruikt read_pdf)."
+        },
+        {
+          "title": "Kies een actie",
+          "body": "Vat het octrooi samen, vind prior art en vergelijkbare octrooien, of extraheer de claims en de juridische status."
+        },
+        {
+          "title": "Geen vals juridisch lezen",
+          "body": "Het zegt welke status de pagina weergeeft en dat reikwijdte en geldigheid niet onafhankelijk geverifieerd zijn."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Octrooisamenvattingen",
+          "body": "Identificatoren, houder en uitvinders, datums, vakgebied, het probleem en de onafhankelijke claims."
+        },
+        {
+          "title": "Prior art",
+          "body": "Voert zoekopdrachten uit op Espacenet en Google Patents en groepeert gerelateerde documenten."
+        },
+        {
+          "title": "Claims & status",
+          "body": "Onafhankelijke claims woord voor woord, afhankelijke claims samengevat, plus status en familiegebeurtenissen."
+        },
+        {
+          "title": "Alleen-lezen",
+          "body": "Het dient nooit in, betaalt nooit een taks en bewerkt nooit een record."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Een octrooi begrijpen",
+          "body": "Krijg de claims in gewone taal voordat je de volledige beschrijving leest."
+        },
+        {
+          "title": "Start van een prior-artonderzoek",
+          "body": "Boor eerdere en gerelateerde documenten op, met links."
+        },
+        {
+          "title": "Status controleren",
+          "body": "Zie of de pagina hem actief, verlopen of vervallen toont."
+        },
+        {
+          "title": "De familie in kaart",
+          "body": "Noteer gerelateerde filings en instandhoudingsgebeurtenissen op de pagina."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is dit een juridisch oordeel?",
+          "a": "Nee. Het vat het document samen en labelt het als geen juridisch oordeel over reikwijdte of geldigheid."
+        },
+        {
+          "q": "Doet het een officiële prior-artzoekopdracht?",
+          "a": "Het is een startende zoekopdracht over publieke databases, geen officieel oordeel."
+        },
+        {
+          "q": "Welke sites leest het?",
+          "a": "Google Patents, Espacenet, FreePatentsOnline en het USPTO."
+        }
+      ],
+      "tutorial": {
+        "title": "Lees de eerste claim van een speelgoedsteen-octrooi",
+        "href": "/use-cases/read-patent-claims",
+        "body": "Vergelijk de samenvatting met de originele claim om te zien hoe de noppen de stenen aan elkaar houden."
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "AI voor werkzoekenden",
+      "title": "Een AI-browseragent voor vacatures, listings en bedrijven",
+      "metaTitle": "AI voor werkzoekenden — Lees vacatures, salaris & bedrijf in de browser | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor de banenjacht. Vat een vacature samen en match hem met je opgeslagen profiel, extraheer salaris en vereisten, maak een gerichte sollicitatie-opzet, rangschik een lijst met openstaande rollen en onderzoek een bedrijf — alleen-lezen, en het solliciteert nooit voor je.",
+      "lede": "WebBrain leest vacatures voor je: vat een rol samen en match hem met je opgeslagen profiel, trek het salaris en de vereisten op, maak een gerichte sollicitatie-opzet zonder in te dienen, rangschik de listings van een jobboard en onderzoek het bedrijf — alleen-lezen, dus het solliciteert nooit namens jou.",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "Open de vacature",
+          "body": "Een baan op Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs of Glassdoor."
+        },
+        {
+          "title": "Kies een actie",
+          "body": "Vat samen en match met je profiel, extraheer salaris en vereisten, of maak een gerichte sollicitatie-opzet."
+        },
+        {
+          "title": "Jij houdt de regie",
+          "body": "Het leest en maakt opzetten; het vult nooit het formulier in, solliciteert, volgt of stuurt een bericht."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Match met je profiel",
+          "body": "Rol, vereisten, senioriteit — en waar je matcht en waar de gaten zitten."
+        },
+        {
+          "title": "Voorwaarden extraheren",
+          "body": "Salarisschaal en munteenheid, vereiste vaardigheden, secundaire arbeidsvoorwaarden en sollicitatiestappen."
+        },
+        {
+          "title": "Gerichte opzet",
+          "body": "Een begeleidende noot en cv-bullets met de eigen zoekwoorden van de vacature."
+        },
+        {
+          "title": "Rangschikken & onderzoeken",
+          "body": "Loop een lijst met listings na en onderzoek het bedrijf en zijn reviews."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Filter de feed",
+          "body": "Schik vele listings op volgorde van match, salaris en locatie."
+        },
+        {
+          "title": "Maak elke sollicitatie op maat",
+          "body": "Breng je ervaring in verband met de formulering van de vacature."
+        },
+        {
+          "title": "Spot het salaris",
+          "body": "Trek de salarisrange op, zelfs als ze begraven is."
+        },
+        {
+          "title": "Doorlicht de werkgever",
+          "body": "Vat omvang, funding, cultuur en reviews samen."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Solliciteert het voor mij?",
+          "a": "Nee. Het maakt tekstopzetten en leest; het vult nooit een formulier in of dient iets in, tenzij jij vraagt."
+        },
+        {
+          "q": "Werkt het op LinkedIn?",
+          "a": "Ja — jobroutes krijgen vacatureacties, bedrijfspagina's krijgen onderzoek, en /in/-profielen houden de persoon-onderzoek-actie."
+        },
+        {
+          "q": "Welke boards?",
+          "a": "Indeed, Greenhouse, Lever, Workday, LinkedIn Jobs, Glassdoor, Wellfound, RemoteOK, We Work Remotely, Dice en meer."
+        }
+      ],
+      "tutorial": {
+        "title": "Controleer de salarisrange voor jouw stad",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "Zie welke van twee locaties door de salarisrange van een vacature wordt gedekt."
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "AI voor onroerend goed",
+      "title": "Een AI-browseragent voor woningaanbod en portalen",
+      "metaTitle": "AI voor onroerend goed — Lees aanbod, waarde & vergelijkbare woningen in de browser | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor huizenjagers. Vat een woningaanbod samen, schat de waarde en signaleer rode vlaggen, vergelijk met aanbod in de buurt en rangschik de zoekresultaten van een portaal — alleen-lezen, over Zillow, Redfin, Rightmove, Idealista, Hepsiemlak en meer.",
+      "lede": "WebBrain loopt met je door een woningaanbod: vat prijs, grootte, kenmerken en kosten samen, schat de waarde en signaleer rode vlaggen, vergelijk met aanbod in de buurt en rangschik de zoekresultaten van een portaal op je criteria — alleen-lezen, en het contacteert nooit een makelaar of boekt een bezichtiging.",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "Open het aanbod",
+          "body": "Een woning op Zillow, Redfin, Realtor, Rightmove, Zoopla, Idealista, Hepsiemlak, Sahibinden en meer."
+        },
+        {
+          "title": "Kies een actie",
+          "body": "Vat het aanbod samen, schat de waarde en signaleer rode vlaggen, of vergelijk met aanbod in de buurt."
+        },
+        {
+          "title": "Het neemt geen contact op",
+          "body": "Alleen-lezen; het contacteert nooit een makelaar, boekt nooit een bezichtiging en verandert niets."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Aanbodsamenvattingen",
+          "body": "Prijs en munteenheid, slaapkamers/badkamers, oppervlakte, kenmerken, prijsgeschiedenis en kosten, geciteerd van de pagina."
+        },
+        {
+          "title": "Waarde & rode vlaggen",
+          "body": "Prijsgeschiedenis, prijs per vierkante meter, staat en kostenkanttekeningen — een globale inschatting, geen taxatie."
+        },
+        {
+          "title": "Vergelijkbare woningen",
+          "body": "Doorzoekt het portaal op vergelijkbaar aanbod en weegt prijs, timing en flexibiliteit."
+        },
+        {
+          "title": "Een zoekopdracht rangschikken",
+          "body": "Toets vele woningen af op je bewaarde criteria."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Toets een aanbod door",
+          "body": "Krijg de feiten en de kosten voordat je interesse toont."
+        },
+        {
+          "title": "Spot overprijzing",
+          "body": "Vergelijk de vraagprijs met de geschiedenis en de prijs per m²."
+        },
+        {
+          "title": "Maak een shortlist van je zoekopdracht",
+          "body": "Schik vele resultaten op match."
+        },
+        {
+          "title": "Over markten heen",
+          "body": "Portalen in de VS, het VK, de EU en Turkije."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is dit een taxatie?",
+          "a": "Nee. Het is een globale inschatting vanuit de pagina, gelabeld als niet financieel advies."
+        },
+        {
+          "q": "Neemt het contact op met de makelaar?",
+          "a": "Nee. Het leest en vergelijkt; het stuurt nooit een aanvraag of boekt een bezichtiging."
+        },
+        {
+          "q": "Welke portalen?",
+          "a": "Zillow, Redfin, Realtor, Trulia, Rightmove, Zoopla, Idealista, ImmoScout24, SeLoger, Hepsiemlak, Sahibinden, Emlakjet en meer."
+        }
+      ],
+      "tutorial": {
+        "title": "Vind de jaarlijkse servicekosten",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "Controleer een Rightmove-aanbod op terugkerende kosten en zie of het bedrag een schatting is."
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "AI voor het lezen van nieuws",
+      "title": "Een AI-browseragent om nieuws kritisch te lezen",
+      "metaTitle": "AI-nieuwsdigest — Traceer bronnen, check funding & markeer beweringen | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor nieuws. Traceer een story naar de primaire bron, check wie de outlet financierde of bezit en vat een artikel samen terwijl je onderbouwde beweringen van ononderbouwde scheidt — alleen-lezen, over grote media heen.",
+      "lede": "WebBrain leest voorbij de kop: traceer een story naar de studie, filing of het persbericht waarop ze rust, check wie de outlet financierde of bezit en krijg een samenvatting die onderbouwde beweringen van ononderbouwde scheidt — alleen-lezen, en geen formele feitencheck.",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "Open het artikel",
+          "body": "Een story in de NYT, Guardian, BBC, Reuters, AP en andere grote media."
+        },
+        {
+          "title": "Kies een actie",
+          "body": "Traceer haar naar de bron, check funding en eigendom, of vat samen en markeer ongeverifieerde beweringen."
+        },
+        {
+          "title": "Geen uitspraken",
+          "body": "Het laat zien wat onderbouwd is en waar de primaire bron is; jij oordeelt."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Bron tracing",
+          "body": "Vindt de studie, filing, dataset of het persbericht en toetst het artikel eraan."
+        },
+        {
+          "title": "Funding & eigendom",
+          "body": "Boort sponsoring, disclosures en eigendom van de outlet op."
+        },
+        {
+          "title": "Beweringen markeren",
+          "body": "Markeert elke sleutelbewering als onderbouwd of ononderbouwd, zonder eigen inbreng."
+        },
+        {
+          "title": "Sectie-bewust",
+          "body": "Alleen articelpagina's komen in aanmerking; home- en topicpagina's laat het met rust."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Een studie-onderbouwde story lezen",
+          "body": "Zie waarop de bewering echt rust."
+        },
+        {
+          "title": "Check op sponsoring",
+          "body": "Spot betaalde of meninginhoud."
+        },
+        {
+          "title": "Neutrale samenvatting",
+          "body": "Krijg wat het artikel beweert, bewering voor bewering."
+        },
+        {
+          "title": "Mediageletterdheid",
+          "body": "Begrijp wie er achter de outlet zit."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is dit een feitencheck?",
+          "a": "Nee. Het laat zien wat onderbouwd is en wat niet; het velt geen oordeel."
+        },
+        {
+          "q": "Welke media?",
+          "a": "Een samengestelde lijst van grote Engelstalige media plus enkele Turkse."
+        },
+        {
+          "q": "Wordt het op elke blog geactiveerd?",
+          "a": "Nee — alleen articelpagina's van erkende media, niet home- of sectiepagina's."
+        }
+      ],
+      "tutorial": {
+        "title": "Traceer een kop terug naar NASA",
+        "href": "/use-cases/trace-news-sources",
+        "body": "Vergelijk een story over de ringen van Neptunus met de originele aankondiging."
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "AI voor reizen",
+      "title": "Een AI-browseragent voor vluchten, hotels en reisplannen",
+      "metaTitle": "AI voor reizen — Lees opties, tariefregels & reisplannen in de browser | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor reizen. Vat een vlucht- of hoteloptie en de kosten ervan samen, leg tarief- en annuleringsregels uit, vergelijk met alternatieven en vat een bevestiging en haar deadlines samen — alleen-lezen, en het boekt of betaalt nooit.",
+      "lede": "WebBrain leest het boekingsoolwar: vat een vlucht of hotel en de kosten die bij het afrekenen verschijnen samen, leg annulerings- en wijzigingsregels uit, vergelijk met alternatieven en trek de kerndata uit een bevestiging — alleen-lezen, en het boekt of betaalt nooit, je kaart blijft onaangeroerd.",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "Open de reispagina",
+          "body": "Een vlucht, hotel of huur op Booking.com, Expedia, Kayak, Skyscanner, Airbnb of Google Travel."
+        },
+        {
+          "title": "Kies een actie",
+          "body": "Vat de optie samen, leg tarief- en annuleringsregels uit, vergelijk met alternatieven of vat een bevestiging samen."
+        },
+        {
+          "title": "Het boekt niet",
+          "body": "Alleen-lezen; het reserveert, betaalt of voert nooit een kaart in, en prijzen worden gemarkeerd als onderhevig aan wijziging."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Optiesamenvattingen",
+          "body": "Prijs en dekking, datums, route of locatie, type en de kosten die bij het afrekenen worden opgeteld."
+        },
+        {
+          "title": "Tarief & annuleringsregels",
+          "body": "Wijzigings- en annuleringsdeadlines en -kosten, restitueerbaarheid, bagage en aanbetalingen."
+        },
+        {
+          "title": "Vergelijkbare opties",
+          "body": "Doorzoekt de site op vergelijkbare opties op jouw datums."
+        },
+        {
+          "title": "Reisplan & deadlines",
+          "body": "Bevestigingsnummers, incheck- en instaptijden en betaal- en annuleringsdeadlines."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Lees de kleine lettertjes",
+          "body": "Ken de annuleringsregels voordat je je vastlegt."
+        },
+        {
+          "title": "Zie de echte prijs",
+          "body": "Boor de belastingen en kosten op die bij het afrekenen verschijnen."
+        },
+        {
+          "title": "Vergelijk opties",
+          "body": "Weeg totaalprijs, timing en flexibiliteit."
+        },
+        {
+          "title": "Vertaal een boeking",
+          "body": "Zet een bevestiging om in datums en deadlines."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Boekt of betaalt het?",
+          "a": "Nee. Het leest en vergelijkt; het reserveert of voert nooit een betaling in."
+        },
+        {
+          "q": "Zijn de prijzen definitief?",
+          "a": "Ze zijn zoals getoond op de pagina en gemarkeerd als onderhevig aan wijziging."
+        },
+        {
+          "q": "Welke sites?",
+          "a": "Booking.com, Expedia, Kayak, Skyscanner, Airbnb, Hotels.com, TripAdvisor, Priceline, Agoda en Google Travel."
+        }
+      ],
+      "tutorial": {
+        "title": "Check het annuleringsbeleid van een hotel",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "Vind uit of een volledig restitueerbaar tarief ook ontbijt en betaalde wifi dekt."
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "AI voor supportteams",
+      "title": "Een AI-browseragent voor de supportwachtrij",
+      "metaTitle": "AI voor customer support — Vat tickets samen & doorzoek het helpcenter | WebBrain",
+      "metaDescription": "WebBrain is een gratis, open-source AI-browseragent voor supportteams. Vat een Zendesk-, Intercom-, Freshdesk- of Help Scout-ticket samen met de volgende stap, maak een antwoord-opzet en doorzoek het helpcenter van het bedrijf naar de gemelde fout — alleen-lezen, en het verzendt of sluit nooit een ticket.",
+      "lede": "WebBrain werkt de wachtrij af: vat een supportticket en de volgende stap samen, maak een antwoord-opzet zonder te verzenden en doorzoek het helpcenter van het bedrijf naar de exacte fout — alleen-lezen, dus de agent houdt de regie over elke verzending.",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "Maak een opzet voor een bezorgupdate vanuit een voorbeeldticket en de bijbehorende trackergegevens, klaar voor review."
+      },
+      "steps": [
+        {
+          "title": "Open het ticket",
+          "body": "Een conversatie in Zendesk, Intercom, Freshdesk of Help Scout."
+        },
+        {
+          "title": "Kies een actie",
+          "body": "Vat het ticket en de volgende stappen samen, maak een antwoord-opzet of doorzoek het helpcenter."
+        },
+        {
+          "title": "Niets verzendt automatisch",
+          "body": "Het leest en maakt opzetten; het verzendt, wijst toe, tagt of sluit nooit zonder jou."
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "Tickettriage",
+          "body": "Probleem, omgeving, wat er geprobeerd is, status en de ene volgende actie."
+        },
+        {
+          "title": "Antwoord-opzetten",
+          "body": "Een beknopt, beleefd antwoord op het laatste bericht, als alleen tekst."
+        },
+        {
+          "title": "Helpcenter-opzoeking",
+          "body": "Vindt het kennisbase-artikel bij de gemelde fout of het symptoom."
+        },
+        {
+          "title": "Wachtrij-veilig",
+          "body": "Alleen-lezen; de agent houdt de regie over de verzending."
+        }
+      ],
+      "useCases": [
+        {
+          "title": "Loop bij op een thread",
+          "body": "Lees een lang ticket en krijg de stand en de volgende stap."
+        },
+        {
+          "title": "Antwoord vanuit de KB",
+          "body": "Boor het bestaande helpartikel bij het probleem op."
+        },
+        {
+          "title": "Maak het antwoord",
+          "body": "Krijg antwoordtekst die je kunt bewerken en verzenden."
+        },
+        {
+          "title": "Sneller inwerken",
+          "body": "Nieuwe agents krijgen context zonder de thread door te klikken."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Antwoordt het naar klanten?",
+          "a": "Het maakt opzetten; het verzendt, wijst nooit toe of sluit iets, tenzij jij vraagt."
+        },
+        {
+          "q": "Welke consoles?",
+          "a": "Zendesk-, Intercom-, Freshdesk- en Help Scout-ticketpagina's voor agents."
+        },
+        {
+          "q": "Wordt het geactiveerd op een inboxlijst?",
+          "a": "Nee — alleen een geopende conversatie met een identificatie komt in aanmerking."
+        }
+      ],
+      "tutorial": {
+        "title": "Hoe WebBrain veilig draait",
+        "href": "/docs/",
+        "body": "Standaard alleen-lezen, acties met goedkeuringsdrempel, en elke run toont zijn stappen — waarom het veilig is naast je ticketwachtrij."
+      }
+    }
+  ]
+}

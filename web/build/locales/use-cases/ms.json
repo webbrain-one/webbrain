@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Ringkaskan pakej Python di PyPI",
+    "description": "Commit GitHub mana yang menghasilkan Requests 2.34.2? Lihat cara menjejaki pakej Python kepada sumbernya daripada halaman PyPI sebelum memasangnya.",
+    "category": "Pengaturcaraan",
+    "demoTitle": "Semak Requests di PyPI sebelum memasangnya",
+    "steps": [
+      {
+        "title": "Buka Requests di PyPI",
+        "body": "Semak versi di bahagian atas halaman projek. Contoh ini menggunakan Requests 2.34.2. Buka panel sisi WebBrain di sebelahnya."
+      },
+      {
+        "title": "Pilih “Ringkaskan pustaka ini”",
+        "body": "Buka panel sisi WebBrain. Ringkasan itu mengenal pasti repositori, kedua-dua fail keluaran dan commit yang digunakan oleh penerbit."
+      },
+      {
+        "title": "Padankan keluaran dengan sumbernya",
+        "body": "Dalam contoh ini, ringkasan menunjuk ke commit 6e83187 dalam psf/requests. Buka fail keluaran di PyPI dan bandingkan hash commit penuh dalam butiran provenance setiap fail."
+      }
+    ],
+    "transcript": "Commit mana yang menyertai Requests 2.34.2?\nPilih “Ringkaskan pustaka ini” pada halaman PyPI.\nWebBrain menemui repositori dan commit di sebalik kedua-dua fail keluaran.\nBandingkan keempat-empat puluh karakter dengan commit penerbitan di PyPI. Ia sepadan.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Buka Requests 2.34.2 di PyPI",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Adakah WebBrain memasang pakej itu?",
+        "answer": "Tidak. Tindakan ini membaca halaman projek dan data registri awam. Ia tidak menyentuh persekitaran Python dan fail projek anda."
+      },
+      {
+        "question": "Bolehkah saya meringkas pakej di luar PyPI?",
+        "answer": "Boleh. Tindakan yang sama muncul pada halaman pakej yang disokong di npm, crates.io, RubyGems dan Packagist, antara lain."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Buat kad imbas daripada artikel Wikipedia",
+    "description": "Bolehkah anda menerangkan fotosintesis daripada ingatan? Tukarkan artikel Wikipedia kepada soalan latihan, kemudian semak jawapan anda bersebelahan dengan sumbernya.",
+    "category": "Belajar",
+    "demoTitle": "Tukar artikel fotosintesis kepada kad belajar",
+    "previewNote": "Kad interaktif dalam pratonton. Versi terdahulu menunjukkan soalan dan jawapan dalam bentuk jadual.",
+    "productionNote": "Pratonton itu menunjukkan satu dek contoh dalam antara muka kad imbas WebBrain.",
+    "steps": [
+      {
+        "title": "Buka artikelnya",
+        "body": "Mulakan dengan artikel Wikipedia tentang fotosintesis. Buka panel sisi WebBrain untuk melihat tindakan belajar untuk halaman itu."
+      },
+      {
+        "title": "Pilih “Buat kad imbas”",
+        "body": "Pilih “Buat kad imbas” dan baca soalan pertama. Cuba jawab dengan kuat sebelum anda memilih “Tunjuk jawapan”."
+      },
+      {
+        "title": "Semak kad individu atau keseluruhan set",
+        "body": "Guna Seterusnya dan Sebelumnya untuk menelusuri dek itu. Pilih Jadual untuk melihat semua soalan dan jawapan sekali gus, kemudian Kad untuk kembali berlatih."
+      }
+    ],
+    "transcript": "Tukar artikel Wikipedia tentang fotosintesis kepada kad imbas.\nMengapa tumbuhan kelihatan hijau? Fikirkan masak-masak, kemudian dedahkan jawapannya.\nKlorofil memantulkan cahaya hijau. Pindah ke kad seterusnya untuk cuba soalan lain.\nTukar ke jadual untuk menyemak kedua-dua belah setiap kad.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Baca artikel Photosynthesis di Wikipedia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Bolehkah saya menyembunyikan jawapannya?",
+        "answer": "Boleh. Dalam paparan Kad, setiap soalan bermula dengan jawapannya disembunyikan. Pilih “Tunjuk jawapan” apabila anda bersedia untuk menyemaknya."
+      },
+      {
+        "question": "Bolehkah saya buat kad imbas daripada pelajaran kursus?",
+        "answer": "Boleh. Cari “Buat kad imbas” pada halaman pelajaran yang disokong daripada Khan Academy, Coursera, edX dan MIT OpenCourseWare."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Ringkaskan pendapat mahkamah di Justia",
+    "description": "Apa yang mahkamah putuskan, dan kenapa? Gunakan Brown v. Board of Education untuk memisahkan keputusan mahkamah daripada asasnya semasa anda membaca pendapat itu.",
+    "category": "Penyelidikan undang-undang",
+    "demoTitle": "Baca Brown v. Board of Education dengan WebBrain",
+    "steps": [
+      {
+        "title": "Buka pendapat 1954 itu",
+        "body": "Cari Brown v. Board of Education di Justia. Semak sitasinya, 347 U.S. 483, untuk memastikan anda mempunyai keputusan yang betul."
+      },
+      {
+        "title": "Pilih “Ringkaskan kes ini”",
+        "body": "Dalam panel sisi WebBrain, cari soalan undang-undang, jawapan mahkamah dan sebab-sebab di sebaliknya. Ringkasan itu juga merangkumi bagaimana kes sampai ke mahkamah."
+      },
+      {
+        "title": "Jejaki keputusan kepada pendapatnya",
+        "body": "Cari “inherently unequal” dalam pendapat itu dengan Command+F pada Mac atau Ctrl+F pada Windows. Baca perenggan penuh pada halaman 495 sebelum memetiknya dalam ringkasan kes."
+      }
+    ],
+    "transcript": "Kenapa Mahkamah memutuskan sedemikian dalam Brown versus Board of Education?\nGuna WebBrain untuk mengenal pasti pihak-pihak dan keputusannya.\nCari petikan tentang sekolah berasingan pada halaman 495.\nSebelum memetik mahkamah, baca keseluruhan perenggan dalam pendapat asal.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Baca Brown v. Board of Education di Justia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Gunakan ringkasan sebagai alat bantuan membaca. Semak pendapat itu dan keputusan-keputusan kemudian sebelum bergantung pada sesuatu rumusan undang-undang.",
+    "faq": [
+      {
+        "question": "Bolehkah saya lihat kes mana yang dipetik oleh mahkamah?",
+        "answer": "Pilih “Ekstrak sitasi utama” untuk autoriti yang dibincangkan dalam pendapat itu dan hujah yang setiap satu sokong. Semak sitasi itu terhadap teks asal."
+      },
+      {
+        "question": "Adakah ringkasan itu memberitahu saya sama ada kes masih kuat sebagai undang-undang?",
+        "answer": "Tidak. WebBrain meringkas dokumen yang anda buka. Guna citator undang-undang untuk menyemak bagaimana mahkamah kemudian melayan keputusan itu."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Semak jualan bersih dalam failan 10-K di SEC EDGAR",
+    "description": "Berapa jualan bersih Apple dalam tahun fiskal 2024? Ringkaskan Borang 10-K-nya dengan WebBrain, kemudian semak tempoh pelaporan, unit dan jumlahnya di SEC EDGAR.",
+    "category": "Penyelidikan kewangan",
+    "demoTitle": "Sahkan jualan bersih fiskal 2024 Apple dalam Borang 10-K-nya",
+    "steps": [
+      {
+        "title": "Buka Borang 10-K Apple",
+        "body": "Pergi ke laporan tahunan Apple di SEC EDGAR. Semak kulitnya untuk tahun fiskal yang berakhir 28 September 2024."
+      },
+      {
+        "title": "Pilih “Ringkaskan failan ini”",
+        "body": "Buka WebBrain di sebelah laporan itu. Di bawah “Angka kewangan utama”, ringkasan menyenaraikan jualan bersih $391.035 bilion dan menunjuk ke Item 8, halaman 29."
+      },
+      {
+        "title": "Sahkan jumlahnya pada halaman 29",
+        "body": "Cari “Jumlah jualan bersih” dalam Penyata Operasi Bergabung. Lajur 2024 menunjukkan 391,035. Tajuknya menyatakan “Dalam juta”, jadi bahagi dengan 1,000 untuk mendapatkan $391.035 bilion."
+      }
+    ],
+    "transcript": "Berapa jualan bersih Apple dalam tahun fiskal 2024?\nMinta WebBrain meringkas failan tahunan itu. Semak tahunnya.\nHalaman 29 memberikan angka dalam juta dolar.\nLihat jumlahnya. Ia menjadi sedikit lebih 391 bilion dolar.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Buka Borang 10-K 2024 Apple di SEC EDGAR",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain hanya membaca sebahagian failan panjang ini. Semak setiap angka dalam penyata kewangan asal. Panduan ini tidak memberikan nasihat pelaburan.",
+    "faq": [
+      {
+        "question": "Bolehkah saya menumpu pada penyata kewangan dan risiko?",
+        "answer": "Pilih “Kewangan utama & faktor risiko” untuk menumpu pada angka seperti hasil, pendapatan bersih, tunai dan hutang, bersama risiko yang dihuraikan oleh syarikat."
+      },
+      {
+        "question": "Bolehkah saya membandingkan failan ini dengan failan sebelumnya?",
+        "answer": "Cari “Bandingkan dengan failan terdahulu” apabila URL failan SEC menyertakan Central Index Key (CIK) syarikat. WebBrain menggunakan pengenal pasti itu untuk mencari failan sebelumnya yang sejenis."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Ringkaskan sebatian PubChem",
+    "description": "Rekod mana yang formula itu datang? Lihat cara WebBrain menghimpunkan ID PubChem kafeina, formula molekul dan beratnya dalam panel sisi.",
+    "category": "Kimia",
+    "demoTitle": "Cari kafeina di PubChem",
+    "steps": [
+      {
+        "title": "Buka rekod sebatian itu",
+        "body": "Cari kafeina di PubChem dan buka hasil dengan ID sebatian 2519. Nombor itu mengenal pasti rekod tepat yang anda baca."
+      },
+      {
+        "title": "Pilih “Ringkaskan sebatian ini”",
+        "body": "Minta WebBrain meringkas sebatian itu. Padankan ID PubChem dalam jawapan dengan nombor pada rekod."
+      },
+      {
+        "title": "Semak nilai-nilai itu terhadap sumbernya",
+        "body": "Cari C₈H₁₀N₄O₂ dan 194.19 g/mol pada halaman kafeina. Kekalkan unit dan pautan rekod bersama nilai itu dalam nota anda."
+      }
+    ],
+    "transcript": "Apakah berat molekul kafeina? Buka rekodnya di PubChem.\nPilih “Ringkaskan sebatian ini” dan semak bahawa nombor rekod itu sepadan.\nWebBrain menyenaraikan formula dan berat 194.19 gram per mol.\nBandingkan kedua-dua nilai dengan rekod asal. Kekalkan unit bersama nombor.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Buka kafeina di PubChem",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Kenapa saya tidak nampak tindakan itu pada halaman utama PubChem?",
+        "answer": "WebBrain mencari rekod sebatian individu. Buka hasil dengan /compound/ dalam alamatnya, kemudian semak panel sisi."
+      },
+      {
+        "question": "Adakah WebBrain menghubungi PubChem secara langsung?",
+        "answer": "Ya. Tindakan itu meminta sifat terkomputasi daripada perkhidmatan PUG REST PubChem menggunakan nama sebatian."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Baca tuntutan paten dalam bahasa mudah",
+    "description": "Bagaimana dua blok mainan melekat bersama? Ikuti penerangan WebBrain tentang paten tahun 1961 kembali ke tuntutan bernombor dan rajahnya.",
+    "category": "Penyelidikan paten",
+    "demoTitle": "Baca paten blok binaan mainan",
+    "steps": [
+      {
+        "title": "Buka paten itu di Google Patents",
+        "body": "Cari US3005282A, “Toy building brick.” Kekalkan rajah kelihatan supaya anda boleh membandingkan kata-kata dalam tuntutan dengan bahagian yang diterangkannya."
+      },
+      {
+        "title": "Pilih “Ringkaskan paten ini”",
+        "body": "WebBrain membaca dokumen itu dan menerangkan masalah yang inventor cuba selesaikan. Cari nombor tuntutan bebas dalam ringkasan itu."
+      },
+      {
+        "title": "Cari sambungannya dalam tuntutan 1",
+        "body": "Bandingkan perbendaharaan kata tuntutan 1 dengan rajah 2. Perhatikan empat stud yang dikelompokkan di sekeliling setiap tiub dan perhatikan di mana ia menyentuh dinding sisi."
+      }
+    ],
+    "transcript": "Bagaimana dua blok mainan terkunci bersama? Buka paten asal.\nMinta WebBrain untuk satu ringkasan. Cari huraian tuntutan pertama.\nTuntutan itu menghuraikan stud yang dipegang antara satu tiub dan dinding sisi.\nLihat rajah dua. Setiap kumpulan empat stud mencengkam satu tiub di tengah.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Buka US3005282A di Google Patents",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Petikan ini menumpu pada tuntutan 1. Ringkasan itu merangkumi sebahagian halaman. Baca paten penuh dan penafiannya sebelum membuat kesimpulan tentang skop undang-undang.",
+    "faq": [
+      {
+        "question": "Bolehkah saya melihat bahasa tuntutan yang tepat?",
+        "answer": "Pilih “Ekstrak tuntutan & status undang-undang” untuk meminta teks asal tuntutan bebas dan ringkasan tuntutan tergantungan. Semak perbendaharaan katanya dalam dokumen terbitan."
+      },
+      {
+        "question": "Bagaimana jika saya mahu membandingkan reka cipta yang serupa?",
+        "answer": "Pilih “Cari seni terdahulu & paten serupa” untuk mencari di Google Patents dan Espacenet. Guna nombor penerbitan untuk membuka padanan yang menjanjikan."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Ekstrak gaji dan keperluan kerja",
+    "description": "Berapa gaji peranan kejuruteraan hibrid ini di San Francisco? Cari julat gaji, jadual pejabat dan faedah dalam satu senarai Greenhouse.",
+    "category": "Cari kerja",
+    "demoTitle": "Semak julat gaji pada senarai Greenhouse",
+    "steps": [
+      {
+        "title": "Buka satu jawatan kerja",
+        "body": "Contohnya ialah peranan kejuruteraan Next.js di Vercel. Senarai itu menamakan San Francisco dan New York City, jadi lokasi yang terikat dengan gaji itu penting."
+      },
+      {
+        "title": "Pilih “Ekstrak gaji, keperluan & faedah”",
+        "body": "WebBrain membaca jawatan itu dalam tab semasa. Ia mengeluarkan julat gaji, pengalaman yang diperlukan dan faedah, dengan perbendaharaan kata majikan untuk gaji dan kelayakan."
+      },
+      {
+        "title": "Semak bandar mana yang dicakup oleh julat itu",
+        "body": "Bandingkan petikan gaji dengan bahagian pampasan. Vercel menyenaraikan gaji asas $196,000–$294,000 untuk San Francisco dan menyatakan gaji di tempat lain mungkin berbeza. Tanya perekrut untuk julat New York City."
+      }
+    ],
+    "transcript": "Berapa gaji kerja kejuruteraan perisian ini di San Francisco?\nMinta WebBrain mengeluarkan julat gaji, keperluan dan faedah.\nPeranan ini hibrid, dengan tiga hari seminggu di pejabat.\nSenarai itu mengesahkan gaji asas $196,000 hingga $294,000 di San Francisco.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Buka senarai Vercel di Greenhouse",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Senarai kerja boleh berubah atau ditutup. Jika yang ini telah tamat, cuba peranan terbuka lain di Greenhouse atau Lever.",
+    "faq": [
+      {
+        "question": "Apa yang berlaku jika majikan tidak menyatakan gaji?",
+        "answer": "Tindakan itu meminta WebBrain menanda gaji sebagai tidak dinyatakan. Ia tidak meminta anggaran pasaran."
+      },
+      {
+        "question": "Adakah ini menghantar permohonan?",
+        "answer": "Tidak. Tindakan ini membaca jawatan itu. Anda boleh menyemak keperluan dan memutuskan sendiri sama ada untuk memohon."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Ringkaskan satu senarai hartanah",
+    "description": "Harga tanya mudah dikesan. Bagaimana pula dengan bayaran berulang? Guna WebBrain untuk mencari caj yang disenaraikan bersama harga rumah, keluasan lantai dan cirinya.",
+    "category": "Hartanah",
+    "demoTitle": "Cari bayaran berulang dalam senarai hartanah",
+    "steps": [
+      {
+        "title": "Buka satu hartanah",
+        "body": "Buka senarai penuh supaya WebBrain boleh membaca huraian dan butiran hartanah bersama-sama. Contoh Rightmove ini menunjukkan sebuah flat dua bilik tidur di London."
+      },
+      {
+        "title": "Pilih “Ringkaskan senarai ini”",
+        "body": "Dalam panel sisi WebBrain, mulakan dengan harga tanya £1,095,000. Tatal ke bawah ke “Bayaran dipaparkan” untuk melihat bayaran servis dan tempoh penbilannya."
+      },
+      {
+        "title": "Semak seberapa kerap setiap bayaran dikenakan",
+        "body": "Bandingkan ringkasan dengan “Ciri utama” dalam senarai itu. Ejen hartanah menyatakan kira-kira £3,500 setahun. Kekalkan kedua-dua anggaran dan tempoh tahunan bersama jumlahnya."
+      }
+    ],
+    "transcript": "Lepas harga tanya, berapa bayaran servis tahunan?\nGuna WebBrain untuk menyemak senarai Rightmove flat ini.\nRingkasan itu meletakkan bayaran pada kira-kira 3,500 paun.\nSemak perbendaharaan kata dalam senarai itu. Angka itu ialah anggaran untuk satu tahun.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Buka senarai Rightmove itu",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Senarai hartanah berubah. Jika contoh itu telah dibuang, buka hartanah lain di Rightmove, Zoopla atau Redfin.",
+    "faq": [
+      {
+        "question": "Bolehkah saya melihat harga tanya sebelumnya?",
+        "answer": "WebBrain mencari perubahan harga pada halaman yang anda buka. Senarai tanpa sejarah harga mungkin hanya menunjukkan harga tanya semasa."
+      },
+      {
+        "question": "Adakah ringkasan itu menghubungi ejen hartanah?",
+        "answer": "Tidak. Tindakan itu membaca senarai tanpa menghantar mesej atau menempah lawatan."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Jejaki satu cerita berita kepada sumbernya",
+    "description": "Berapa tahun sebenarnya “beberapa dekad”? Ikuti satu dakwaan tentang gelang Neptun daripada The Guardian ke pengumuman asal teleskop Webb dan bandingkan perbendaharaan katanya.",
+    "category": "Penyelidikan berita",
+    "demoTitle": "Semak dakwaan tentang gelang Neptun terhadap kenyataan media Webb",
+    "steps": [
+      {
+        "title": "Mulakan dengan satu dakwaan",
+        "body": "Pada September 2022, The Guardian melaporkan bahawa teleskop Webb telah merakam gelang Neptun dalam “butiran yang tidak dilihat selama beberapa dekad”. Sudah berapa lama sejak ahli astronomi mempunyai pandangan sejelas itu?"
+      },
+      {
+        "title": "Pilih “Jejaki cerita ini kepada sumbernya”",
+        "body": "Buka panel sisi WebBrain dan pilih “Jejaki cerita ini kepada sumbernya”. Ikuti pautan ke sumber utama, kenyataan media Webb 2022-046."
+      },
+      {
+        "title": "Baca kenyataan media itu bersebelahan dengan cerita",
+        "body": "Space Telescope Science Institute menerbitkan kenyataan 2022-046 untuk NASA pada 21 September 2022. Pengumuman itu menggambarkan pandangan paling jelas gelang Neptun dalam lebih 30 tahun. Ia menyokong perbendaharaan kata artikel tentang gelang itu."
+      }
+    ],
+    "transcript": "Bila terakhir kali kita melihat gelang Neptun sejelas ini?\nMinta WebBrain menjejaki cerita ini kepada sumbernya.\nBuka pengumuman asal NASA dan bandingkan tarikhnya.\nLebih 30 tahun. Itu menyokong dakwaan akhbar tentang beberapa dekad.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Buka cerita itu di The Guardian",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Rakaman itu melangkau masa menunggu dan gesaan kebenaran. Semak mana-mana permintaan untuk mengakses laman lain.",
+    "faq": [
+      {
+        "question": "Bagaimana saya tahu saya mempunyai kenyataan media yang betul?",
+        "answer": "Padankan nombor kenyataan, tarikh terbitan dan subjeknya. Dalam contoh ini, pengumuman 21 September menerangkan imej Webb tentang gelang Neptun. Semak ayat tentang gelang itu untuk melihat sudah berapa lamanya."
+      },
+      {
+        "question": "Adakah itu mengesahkan keseluruhan artikel?",
+        "answer": "Tidak. Perbandingan ini menyokong dakwaan tentang kejelasan gelang itu. Butiran lain, termasuk petikan yang dipinjamkan kepada saintis, memerlukan sumber mereka sendiri."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Semak peraturan pembatalan hotel",
+    "description": "Sebuah hotel di London menyenaraikan kadar boleh balik penuh. Jika anda membatalkan tepat pada masanya, adakah anda juga akan mendapat kembali wang yang dibayar untuk sarapan dan Wi-Fi?",
+    "category": "Pelancongan",
+    "demoTitle": "Semak tambahan hotel mana yang boleh dikembalikan",
+    "productionNote": "Panduan tersunting ini menggunakan sesi WebBrain berpandu di laman awam Travelodge. Model tempatan memilih pautan terma dan menjawab daripada klausa yang diperoleh.",
+    "steps": [
+      {
+        "title": "Mulakan dengan satu bilik dan kadar",
+        "body": "Di Travelodge London Covent Garden, Bilik Standard untuk 15–16 April 2027 mempunyai Flexible Rate yang ditanda “boleh balik sepenuhnya”. Halaman bilik itu tidak menyatakan tambahan mana yang layak."
+      },
+      {
+        "title": "Tanya tentang tambahannya",
+        "body": "Tanya WebBrain “Adakah Flexible Rate memulangkan kos sarapan dan WiFi berbayar? Cari klausa bayaran balik dalam Terma & Syarat Tempahan.” Semak permintaan untuk membaca terma hotel itu."
+      },
+      {
+        "title": "Semak kedua-dua klausa itu",
+        "body": "Seksyen C merangkumi bilik serta makanan dan minuman prabayar jika anda membatalkan sebelum tengah hari pada hari ketibaan, sebelum daftar masuk. Seksyen F mengecualikan Wi-Fi berbayar."
+      }
+    ],
+    "transcript": "Travelodge berkata “boleh balik sepenuhnya.” Adakah ia merangkumi sarapan dan Wi-Fi?\nMinta WebBrain mencari klausa bayaran balik dalam terma tempahan.\nBatalkan sebelum tengah hari pada hari ketibaan dan anda mendapat kembali bilik serta sarapan prabayar.\nWi-Fi berbayar dikecualikan. Pengecualian itu ada dalam seksyen tentang tambahan.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Baca terma tempahan Travelodge",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Contoh ini menggunakan terma yang dipaparkan pada 16 Disember 2026. Rakaman itu melangkau masa memuatkan dan gesaan kebenaran. Semak terma untuk kadar dan tarikh tempahan anda sendiri.",
+    "faq": [
+      {
+        "question": "Adakah ini juga terpakai untuk kadar Semi-Flex?",
+        "answer": "Tidak. Terma Travelodge yang ditunjukkan dalam video mengecualikan bayaran balik untuk tempahan Semi-Flex. Semak nama kadar anda sebelum bergantung pada sesuatu tarikh akhir pembatalan."
+      },
+      {
+        "question": "Adakah tindakan ini menempah atau membatalkan bilik?",
+        "answer": "Tidak. WebBrain membaca halaman terbuka dan menerangkan termanya. Ia tidak menyentuh reservasi dan pembayaran."
+      }
+    ]
+  }
+]

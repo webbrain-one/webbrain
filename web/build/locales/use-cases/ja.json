@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "PyPI の Python パッケージを要約",
+    "description": "Requests 2.34.2 を生成した GitHub のコミットはどれ?インストール前に、PyPI ページから Python パッケージをそのソースまで追跡する方法をご覧ください。",
+    "category": "プログラミング",
+    "demoTitle": "インストール前に PyPI で Requests を確認",
+    "steps": [
+      {
+        "title": "PyPI で Requests を開く",
+        "body": "プロジェクトページの上部でバージョンを確認します。この例は Requests 2.34.2 を使用。その横に WebBrain のサイドパネルを開いてください。"
+      },
+      {
+        "title": "「このライブラリを要約」を選択",
+        "body": "WebBrain のサイドパネルを開きます。要約はリポジトリ、両方のリリースファイル、そして公開者が使ったコミットを特定します。"
+      },
+      {
+        "title": "リリースをソースと突き合わせる",
+        "body": "この例では、要約は psf/requests のコミット 6e83187 を指します。PyPI でリリースファイルを開き、各ファイルの由来(provenance)詳細内の完全なコミットハッシュと比較してください。"
+      }
+    ],
+    "transcript": "Requests 2.34.2 はどのコミットから出荷された?\nPyPI ページで「このライブラリを要約」を選択。\nWebBrain はリポジトリと、両方のリリースファイルの背後のコミットを見つけました。\n40 文字すべてを PyPI の公開コミットと比較。一致します。",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "PyPI で Requests 2.34.2 を開く",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "WebBrain はパッケージをインストールする?",
+        "answer": "いいえ。この操作はプロジェクトページと公開レジストリのデータを読むだけ。あなたの Python 環境とプロジェクトファイルには触れません。"
+      },
+      {
+        "question": "PyPI 以外のパッケージも要約できる?",
+        "answer": "はい。同じ操作は npm、crates.io、RubyGems、Packagist など、対応するパッケージページに表示されます。"
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Wikipedia 記事からフラッシュカードを作成",
+    "description": "光合成を記憶から説明できますか?Wikipedia 記事を練習問題に変え、答えを出典の横で確認しましょう。",
+    "category": "学習",
+    "demoTitle": "光合成の記事を学習カードに変換",
+    "previewNote": "インタラクティブカードはプレビュー中。以前のバージョンでは質問と回答を表で表示します。",
+    "productionNote": "プレビューは WebBrain のフラッシュカードインターフェースでサンプルデッキを表示しています。",
+    "steps": [
+      {
+        "title": "記事を開く",
+        "body": "光合成の Wikipedia 記事から始めます。WebBrain のサイドパネルを開くと、そのページの学習操作が表示されます。"
+      },
+      {
+        "title": "「フラッシュカード作成」を選択",
+        "body": "「フラッシュカード作成」を選んで最初の問題を読みます。「答えを表示」を選ぶ前に、声に出して答えてみてください。"
+      },
+      {
+        "title": "個別のカードも全セットも確認",
+        "body": "「次へ」と「前へ」でデッキを進めます。「表」ですべての質問と回答を一覧し、「カード」で練習に戻れます。"
+      }
+    ],
+    "transcript": "光合成の Wikipedia 記事をフラッシュカードに変換。\n植物はなぜ緑に見える?考えたら、答えを表示。\n葉緑素は緑色の光を反射します。次のカードでもう 1 問。\n表に切り替えて、全カードの表と裏を確認。",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Wikipedia で Photosynthesis を読む",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "回答は見えないようにできる?",
+        "answer": "はい。カードビューでは各問題が回答を隠した状態で始まります。確認したくなったら「答えを表示」を選んでください。"
+      },
+      {
+        "question": "コースの授業からフラッシュカードを作れる?",
+        "answer": "はい。Khan Academy、Coursera、edX、MIT OpenCourseWare の対応授業ページで「フラッシュカード作成」を探してください。"
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Justia の裁判意見書を要約",
+    "description": "裁判所は何を、なぜ判断したのか?Brown v. Board of Education を使い、意見書を読みながら判断と理由を切り分けましょう。",
+    "category": "法律調査",
+    "demoTitle": "WebBrain で Brown v. Board of Education を読む",
+    "steps": [
+      {
+        "title": "1954 年の意見書を開く",
+        "body": "Justia で Brown v. Board of Education を見つけます。正しい判決であることを確認するため、引用 347 U.S. 483 をチェックしてください。"
+      },
+      {
+        "title": "「この事件を要約」を選択",
+        "body": "WebBrain のサイドパネルで、法的争点、裁判所の回答、その背後の理由を探します。要約は、事件がどう裁判所にたどり着いたかもカバーします。"
+      },
+      {
+        "title": "判断を意見書まで追跡",
+        "body": "Mac では Command+F、Windows では Ctrl+F で意見書内の「inherently unequal」を検索。ケースブリーフに引用する前に 495 ページの段落全体を読んでください。"
+      }
+    ],
+    "transcript": "Brown v. Board of Education で裁判所はどうしてあの判断をしたのか?\nWebBrain で当事者と判決を特定。\n495 ページの分離学校に関する箇所を見つける。\n裁判所を引用する前に、元の意見書の段落全体を読む。",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Justia で Brown v. Board of Education を読む",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "要約は読解の補助として使用してください。法的命題に依拠する前に、意見書とその後の判決を確認しましょう。",
+    "faq": [
+      {
+        "question": "裁判所が引用した判例が見られる?",
+        "answer": "「主要引用を抽出」を選ぶと、意見書で論じられた権威と、それぞれが支持する論点が分かります。引用は原文と照合してください。"
+      },
+      {
+        "question": "要約は、その判例が今も有効な法か(good law か)教えてくれる?",
+        "answer": "いいえ。WebBrain は開いた文書を要約します。その後の裁判所がどう判断を扱ったかは、法的シテイターで確認してください。"
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "SEC EDGAR の 10-K で売上高を確認",
+    "description": "Apple の 2024 年度の売上高(net sales)はいくら?WebBrain で Form 10-K を要約し、SEC EDGAR で報告期間、単位、合計を確認しましょう。",
+    "category": "財務調査",
+    "demoTitle": "Apple の 2024 年度売上高を Form 10-K で検証",
+    "steps": [
+      {
+        "title": "Apple の Form 10-K を開く",
+        "body": "SEC EDGAR の Apple の年次報告書へ。表紙で会計年度が 2024 年 9 月 28 日期末であることを確認します。"
+      },
+      {
+        "title": "「この提出書類を要約」を選択",
+        "body": "報告書の横で WebBrain を開きます。「主要財務数値」の下で、要約は売上高 $391.035 billion(3,910.35 億ドル)を挙げ、Item 8 の 29 ページを指します。"
+      },
+      {
+        "title": "29 ページで合計を検証",
+        "body": "連結損益計算書(Consolidated Statements of Operations)の「Total net sales」を探します。2024 年列は 391,035。見出しに「In millions」とあるので、1,000 で割って $391.035 billion を導きます。"
+      }
+    ],
+    "transcript": "Apple の 2024 年度の売上高は?\nWebBrain に年次提出書類の要約を依頼。年度を確認。\n29 ページの数値は百万ドル単位。\n合計を見ると、3,910 億ドル強になります。",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "SEC EDGAR で Apple の 2024 年 Form 10-K を開く",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "WebBrain はこの長い提出書類の一部しか読んでいません。各数値は原典の財務諸表で確認してください。このウォークスルーは投資アドバイスではありません。",
+    "faq": [
+      {
+        "question": "財務諸表とリスクに絞れる?",
+        "answer": "「主要財務数値とリスク要因」を選ぶと、収益、純利益、現金、負債などの数値と、会社が記すリスクに集中できます。"
+      },
+      {
+        "question": "この提出書類を前期と比較できる?",
+        "answer": "SEC 提出書類の URL に企業の Central Index Key(CIK)が含まれる場合、「前期書類と比較」を探してください。WebBrain はその識別子を使って同じ種類の前期提出書類を検索します。"
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "PubChem の化合物を要約",
+    "description": "その分子式はどのレコード由来?WebBrain がカフェインの PubChem ID、分子式、分子量をサイドパネルにまとめる様子をご覧ください。",
+    "category": "化学",
+    "demoTitle": "PubChem でカフェインを検索",
+    "steps": [
+      {
+        "title": "化合物レコードを開く",
+        "body": "PubChem でカフェインを検索し、化合物 ID 2519 の結果を開きます。この番号が、まさに読んでいるレコードを特定します。"
+      },
+      {
+        "title": "「この化合物を要約」を選択",
+        "body": "WebBrain に化合物の要約を依頼します。回答内の PubChem ID がレコードの番号と一致するか確認してください。"
+      },
+      {
+        "title": "値を出典と照合",
+        "body": "カフェインページで C₈H₁₀N₄O₂ と 194.19 g/mol を確認。メモには値に加えて単位とレコードリンクも残しましょう。"
+      }
+    ],
+    "transcript": "カフェインの分子量は?PubChem でレコードを開きます。\n「この化合物を要約」を選び、レコード番号が一致するか確認。\nWebBrain は分子式と 194.19 グラム/モルの分子量を挙げます。\n両方の値を元のレコードと比較。数値には単位を添えましょう。",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "PubChem でカフェインを開く",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "PubChem のホームに操作が表示されないのは?",
+        "answer": "WebBrain は個別の化合物レコードを探します。アドレスに /compound/ を含む結果を開いてから、サイドパネルを確認してください。"
+      },
+      {
+        "question": "WebBrain は PubChem に直接問い合わせる?",
+        "answer": "はい。この操作は化合物名を使って、PubChem の PUG REST サービスに計算済み特性をリクエストします。"
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "特許クレームを平易な言葉で読む",
+    "description": "おもちゃのブロック 2 個はどう結合する?WebBrain による 1961 年特許の説明を、番号付きクレームと図面まで追跡しましょう。",
+    "category": "特許調査",
+    "demoTitle": "玩具ブロック特許を読む",
+    "steps": [
+      {
+        "title": "Google Patents で特許を開く",
+        "body": "US3005282A「Toy building brick」を検索。クレームの文言が説明する部品と比べられるよう、図面は見える状態にしておきます。"
+      },
+      {
+        "title": "「この特許を要約」を選択",
+        "body": "WebBrain は文書を読み、発明者が解決しようとした課題を説明します。要約内の独立クレームの番号を探してください。"
+      },
+      {
+        "title": "クレーム 1 の結合を見つける",
+        "body": "クレーム 1 の文言と図 2 を比較。各チューブの周りに 4 個のスタッドがどう集まり、どこで側壁に触れているかに注目してください。"
+      }
+    ],
+    "transcript": "おもちゃのブロック 2 個はどうロックされる?元の特許を開きます。\nWebBrain に要約を依頼。第 1 クレームの説明を探します。\nクレームは、チューブと側壁の間に保持されるスタッドを記述。\n図 2 を見てください。4 個 1 組のスタッドが中央のチューブを掴んでいます。",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Google Patents で US3005282A を開く",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "この抜粋はクレーム 1 に注目しています。要約はページの一部をカバーしました。法的範囲について結論を出す前に、特許全文とその disclaimer を読んでください。",
+    "faq": [
+      {
+        "question": "クレームの正確な文言が見られる?",
+        "answer": "「クレームと法的状況の抽出」を選ぶと、独立クレームの原文と従属クレームの要約を取得できます。文言は公開文書で確認してください。"
+      },
+      {
+        "question": "類似発明と比較したい場合は?",
+        "answer": "「先行技術と類似特許の探索」を選ぶと、Google Patents と Espacenet を検索できます。公開番号を使って有望な一致を開きましょう。"
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "給与と職務要件を抽出",
+    "description": "このハイブリッド勤務のエンジニア職、サンフランシスコでの給与は?Greenhouse の掲載で給与レンジ、出勤スケジュール、福利厚生を見つけましょう。",
+    "category": "就職活動",
+    "demoTitle": "Greenhouse 掲載の給与レンジを確認",
+    "steps": [
+      {
+        "title": "1 件の求人票を開く",
+        "body": "例は Vercel の Next.js エンジニア職。掲載はサンフランシスコとニューヨークの両方を挙げるため、給与に紐づく場所が重要です。"
+      },
+      {
+        "title": "「給与・要件・福利厚生を抽出」を選択",
+        "body": "WebBrain は現在のタブの求人票を読み、給与レンジ、必須経験、福利厚生を引き出します。給与と資格については雇用主の文言をそのまま使います。"
+      },
+      {
+        "title": "レンジがどの都市をカバーするか確認",
+        "body": "給与の引用を報酬セクションと比較。Vercel はサンフランシスコのベース給 $196,000〜$294,000 を挙げ、他の地域は異なる可能性があるとしています。ニューヨークのレンジはリクルーターに確認しましょう。"
+      }
+    ],
+    "transcript": "サンフランシスコのこのソフトウェアエンジニア職の給与は?\nWebBrain に給与レンジ、要件、福利厚生の抽出を依頼。\nこの職種はハイブリッドで、週 3 日出勤。\n掲載はサンフランシスコのベース給 $196,000〜$294,000 を確認しています。",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Greenhouse で Vercel の掲載を開く",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "求人掲載は変更・終了することがあります。この掲載が期限切れの場合は、Greenhouse や Lever の他の公開求人で試してみてください。",
+    "faq": [
+      {
+        "question": "雇用主が給与を書かないと?",
+        "answer": "この操作は WebBrain に給与を「記載なし」とマークさせます。市場推計は依頼しません。"
+      },
+      {
+        "question": "これに応募が送信される?",
+        "answer": "いいえ。この操作は求人票を読むだけ。要件を確認し、応募するかどうかは自分で決められます。"
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "物件情報を要約",
+    "description": "希望価格はすぐ分かります。継続費用は?WebBrain を使い、住宅の価格、床面積、設備と並記された費用を見つけましょう。",
+    "category": "不動産",
+    "demoTitle": "物件情報で継続費用を見つける",
+    "steps": [
+      {
+        "title": "1 件の物件を開く",
+        "body": "説明と物件詳細をまとめて読めるよう、フルの掲載を開きます。この Rightmove の例はロンドンの 2 ベッドルームのフラットです。"
+      },
+      {
+        "title": "「この物件情報を要約」を選択",
+        "body": "WebBrain のサイドパネルで、希望価格 £1,095,000 から開始。「表示される費用」までスクロールすると、サービスチャージと請求期間が見えます。"
+      },
+      {
+        "title": "各費用がどの頻度で発生するか確認",
+        "body": "要約と掲載の「主要設備」を比較。エージェントは年間約 £3,500 と引用しています。概算値も年間という期間も、金額とともに残しましょう。"
+      }
+    ],
+    "transcript": "希望価格のほかに、年間サービスチャージは?\nWebBrain でこのフラットの Rightmove 掲載を確認。\n要約ではチャージは約 3,500 ポンド。\n掲載の文言を確認すると、あの数値は 1 年間の概算です。",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Rightmove の掲載を開く",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "掲載は変わります。この例が削除されていたら、Rightmove、Zoopla、Redfin で他の物件を開いてください。",
+    "faq": [
+      {
+        "question": "過去の希望価格が見られる?",
+        "answer": "WebBrain は開いているページ上の価格変更を探します。価格履歴のない掲載は、現在の希望価格しか表示されないことがあります。"
+      },
+      {
+        "question": "要約でエージェントに連絡がいく?",
+        "answer": "いいえ。この操作はメッセージ送信も内見予約もせず、掲載を読むだけです。"
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "ニュースを情報源まで追跡",
+    "description": "「decades(数十年)」は何年分のこと?海王星の環に関する主張を The Guardian から Web 望遠鏡の元の発表まで追い、文言を比較しましょう。",
+    "category": "ニュース調査",
+    "demoTitle": "海王星の環の主張を Webb プレスリリースと照合",
+    "steps": [
+      {
+        "title": "1 つの主張から始める",
+        "body": "2022 年 9 月、The Guardian は Web 望遠鏡が海王星の環を「数十年見ていない詳細」で捉えたと報道しました。天文学者がこれほど鮮明に見たのは、最後にいつのことだったでしょうか?"
+      },
+      {
+        "title": "「この報道を情報源まで追跡」を選択",
+        "body": "WebBrain のサイドパネルを開き、「この報道を情報源まで追跡」を選択。リンクをたどって一次情報源、Webb リリース 2022-046 へ進みます。"
+      },
+      {
+        "title": "リリースと報道を並べて読む",
+        "body": "Space Telescope Science Institute が 2022 年 9 月 21 日、NASA 向けにリリース 2022-046 を公開しました。発表は、30 年以上で最も鮮明な環の観測を記述しています。これは記事の環に関する文言を支持します。"
+      }
+    ],
+    "transcript": "これほど鮮明に海王星の環を見たのは最後にいつ?\nWebBrain に報道の情報源追跡を依頼。\nNASA の元の発表を開いて日付を比較。\n30 年以上ぶり。新聞の「数十年」という主張を裏付けます。",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "The Guardian の報道を開く",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "録画では待ち時間と許可プロンプトを省略しています。他サイトへのアクセス依頼は確認してください。",
+    "faq": [
+      {
+        "question": "正しいリリースだとどう分かる?",
+        "answer": "リリース番号、公開日、主題を突き合わせます。この例では 9 月 21 日の発表が Webb の海王星の環の画像を記述しています。環に関する文で、どのくらいぶりだったかを確認してください。"
+      },
+      {
+        "question": "それで記事全体が検証される?",
+        "answer": "いいえ。この比較は環の鮮明さに関する主張を支持するものです。科学者への引用など他の詳細には、それぞれの情報源が必要です。"
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "ホテルのキャンセル規則を確認",
+    "description": "ロンドンのホテルに完全返金プラン。期限通りにキャンセルしたら、朝食と Wi-Fi に払った分も戻ってくるのでしょうか?",
+    "category": "旅行",
+    "demoTitle": "ホテルの追加サービスのどれが返金対象か確認",
+    "productionNote": "この編集済みウォークスルーは Travelodge の公開サイトでのガイド付き WebBrain セッションを使用しています。ローカルモデルが利用規約リンクを選び、取得した条項から答えました。",
+    "steps": [
+      {
+        "title": "部屋とプランから開始",
+        "body": "Travelodge London Covent Garden で、2027 年 4 月 15〜16 日のスタンダードルームには「fully refundable(完全返金)」と記された Flexible Rate がありました。どの追加サービスが対象かは部屋ページに書かれていません。"
+      },
+      {
+        "title": "追加サービスを質問",
+        "body": "WebBrain に「Flexible Rate は朝食と有料 WiFi を返金する?予約利用規約の返金条項を見つけて」と依頼します。ホテルの規約を読むリクエストを確認してください。"
+      },
+      {
+        "title": "2 つの条項を確認",
+        "body": "セクション C は、チェックイン前かつ到着日の正午までにキャンセルした場合の部屋と前払いの飲食を対象とします。セクション F は有料 Wi-Fi を除外しています。"
+      }
+    ],
+    "transcript": "Travelodge は「完全返金」。朝食と Wi-Fi も含まれる?\nWebBrain に予約規約の返金条項探しを依頼。\n到着日の正午までにキャンセルすれば、部屋と前払い朝食は返金。\n有料 Wi-Fi は除外。その例外は追加サービスのセクションにあります。",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Travelodge の予約利用規約を読む",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "この例は 2026 年 12 月 16 日時点の規約を使用しています。録画では読み込み時間と許可プロンプトを省略しています。自分のプランと予約日に適用される規約を確認してください。",
+    "faq": [
+      {
+        "question": "Semi-Flex プランにも適用される?",
+        "answer": "いいえ。動画に表示された Travelodge の規約では、Semi-Flex 予約の返金は除外されています。キャンセル期限を鵜呑みにする前に、プラン名を確認してください。"
+      },
+      {
+        "question": "この操作は部屋の予約やキャンセルをする?",
+        "answer": "いいえ。WebBrain は開いたページを読み、規約を説明するだけです。予約も支払いも触れません。"
+      }
+    ]
+  }
+]

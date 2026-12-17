@@ -66,7 +66,8 @@ web/assets/_backup/
 
 # Unpacked dev extension builds (scripts/build-unpacked.mjs) — load from
 # here during development; never publish to stores (use npm run build:zip).
-build/
+# Anchored to the repo root so the web/build/ source tree stays tracked.
+/build/
 
 # Mobile app (local dev)
 mobile/
