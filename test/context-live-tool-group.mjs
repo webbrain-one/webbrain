@@ -145,6 +145,67 @@ for (const build of ['chrome', 'firefox']) {
     assert.equal(JSON.stringify(messages), before, 'Fixed capacity is a configuration limit, not truncatable genuine task data.');
   });
 
+  const steps = n => Array.from({ length: n }, (_, i) => ({ role: 'assistant', content: 'Earlier step ' + i }));
+  for (const boundary of ['recent window', 'token budget', 'emergency']) {
+    test(`${build}: planner question and answer stay together across the ${boundary} boundary`, async () => {
+      const agent = new Agent({ getActive: () => ({ contextWindow: 128000 }) });
+      const root = { role: 'user', content: 'Schedule a meeting on Friday.' };
+      const question = { role: 'assistant', content: 'Which calendar?', webbrainPlannerClarification: { taskText: root.content } };
+      const answer = { role: 'user', content: 'My work calendar' };
+      const messages = [{ role: 'system', content: 'sys' }, { role: 'user', content: 'Old task' },
+        ...steps(boundary === 'token budget' ? 2 : 6), { role: 'user', content: 'Another old task' }, root, question, answer,
+        ...steps(boundary === 'recent window' ? 29 : 5)];
+      agent.conversations.set(tabId, messages);
+      const before = agent._activeTaskBinding(messages).text;
+      assert.match(before, /Schedule a meeting.*My work calendar/);
+      if (boundary === 'emergency') agent._emergencyTrim(messages);
+      else {
+        // Force budget recovery to move the question while seeding a summary.
+        if (boundary === 'token budget') agent._lastInputTokens.set(tabId, 130000);
+        const result = await agent._manageContext(tabId, messages, () => {}, null, { force: true });
+        assert.equal(result.compacted, true);
+        assert.ok(messages.some(m => m.content?.startsWith('[Context window was trimmed')));
+      }
+      assert.equal(messages[messages.indexOf(answer) - 1], question);
+      assert.equal(agent._activeTaskBinding(messages).text, before);
+    });
+  }
+
+  for (const position of ['recent', 'above', 'split']) {
+    test(`${build}: compaction notice locates the active request and corrections when ${position}`, async () => {
+      const agent = new Agent({ getActive: () => ({ contextWindow: 128000 }) });
+      const root = { role: 'user', content: 'Draft a note to the team.', webbrainTurnKind: 'request' };
+      const correction = { role: 'user', content: 'Use the short version.', webbrainTurnKind: 'update' };
+      const messages = [{ role: 'system', content: 'sys' }, { role: 'user', content: 'Look up train times.' },
+        ...steps(38), root, { role: 'user', content: 'Make it informal.', webbrainTurnKind: 'update' },
+        ...steps(position === 'split' ? 30 : 0), correction, ...steps(position === 'above' ? 30 : 0)];
+      agent.conversations.set(tabId, messages);
+      const before = agent._activeTaskBinding(messages).text;
+      await agent._manageContext(tabId, messages, () => {}, null, { force: true });
+      assert.equal(agent._activeTaskBinding(messages).text, before);
+      const notice = messages.find(m => m.content?.startsWith('[Context window was trimmed')).content;
+      assert.match(notice, position === 'recent' ? /latest independent user request in the recent turns below/
+        : /latest independent user request pinned above/);
+      assert.match(notice, position === 'split' ? /corrections both above and below/
+        : position === 'above' ? /corrections pinned above/ : /corrections in the recent turns below/);
+      assert.doesNotMatch(notice, /original request pinned above/);
+    });
+  }
+
+  test(`${build}: emergency overflow preserves the draft before a follow-up without orphaning tools`, () => {
+    const agent = new Agent({});
+    const draft = { role: 'assistant', content: 'The draft to revise.' };
+    const update = { role: 'user', content: 'Shorten the draft above.', webbrainTurnKind: 'update' };
+    const messages = [{ role: 'system', content: 'sys' }, { role: 'user', content: 'Write a draft.' },
+      { role: 'assistant', tool_calls: [{ id: 'out', function: { name: 'read_page', arguments: '{}' } }] },
+      { role: 'tool', tool_call_id: 'out', content: 'outside window' }, ...steps(3), draft, update];
+    const before = agent._activeTaskBinding(messages).text;
+    agent._emergencyTrim(messages);
+    assert.deepEqual(messages.slice(-2), [draft, update]);
+    assert.ok(!messages.some(m => m.role === 'tool'));
+    assert.equal(agent._activeTaskBinding(messages).text, before);
+  });
+
   test(`${build}: multi-turn compaction preserves chronological active-task authority when an earlier user turn stays recent`, async () => {
     const provider = { contextWindow: 128000, maxOutputTokens: 4096, supportsVision: false };
     const agent = new Agent({ getActive: () => provider });

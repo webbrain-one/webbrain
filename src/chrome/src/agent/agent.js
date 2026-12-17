@@ -18630,20 +18630,17 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           protectedGalleryResult = toolResult;
         }
       }
-      if (loopCheck.kind === 'stop') {
-        messages.push({
-          role: 'tool',
-          tool_call_id: tc.id,
-          content: this._wrapUntrusted(this._toolResultTrustName(fnName, toolResult), this._limitToolResult(toolResult, STANDARD_TOOL_RESULT_CHARS, { args: fnArgs })) + protectedPageNote,
-        });
-        if (!loopStopMessage) loopStopMessage = loopCheck.message;
-        continue;
-      }
-
+      const toolMessage = this._pageFeedbackToolMessage(tc.id, fnName, fnArgs, toolResult);
       let resultContent = this._wrapUntrusted(
         this._toolResultTrustName(fnName, toolResult),
         this._limitToolResult(toolResult, STANDARD_TOOL_RESULT_CHARS, { args: fnArgs }),
       ) + protectedPageNote;
+      if (loopCheck.kind === 'stop') {
+        toolMessage.content = resultContent;
+        messages.push(toolMessage);
+        if (!loopStopMessage) loopStopMessage = loopCheck.message;
+        continue;
+      }
       if (progressObserved) {
         resultContent += `\n[PROGRESS LEDGER OBSERVED: GitHub follow buttons observed=${progressObserved.observedButtons}; added ${progressObserved.addedPending} pending Follow row(s); skipped ${progressObserved.alreadyFollowedSkipped} already-followed row(s) and ${progressObserved.excludedSkipped} excluded row(s). Only rows created from visible Follow buttons need follow action.]`;
       }
@@ -18659,7 +18656,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           deliveryRecoveryTriggered = true;
         }
       }
-      messages.push({ role: 'tool', tool_call_id: tc.id, content: resultContent });
+      toolMessage.content = resultContent;
+      messages.push(toolMessage);
     }
 
     if (interruptedByAbort || interruptedByFeedback) {
@@ -21322,6 +21320,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
           snapshotToken: binding.snapshotToken, axScope, url: axScope.pageUrl, revision: toolResult.treeRevision,
           content: toolResult.pageContent, viewport: JSON.stringify(toolResult.viewport) };
       }
+      const toolMessage = this._pageFeedbackToolMessage(tc.id, fnName, fnArgs, toolResult);
       let resultContent = this._wrapUntrusted(
         resultTrustName,
         this._limitToolResult(toolResult, modelResultChars, { args: fnArgs }),
@@ -21396,11 +21395,8 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         onUpdate('warning', { message: 'Observation limit reached — preparing a partial result.' });
       }
 
-      messages.push({
-        role: 'tool',
-        tool_call_id: tc.id,
-        content: resultContent,
-      });
+      toolMessage.content = resultContent;
+      messages.push(toolMessage);
       await settleConsequentialTool();
 
       this._throwIfAborted(this._runAbortSignal(tabId));
@@ -48308,22 +48304,30 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       }
     }
 
-    // Rebuild with the active authority chain. A clarification request and its
-    // answer stay adjacent to the task they refine, so compaction cannot turn a
-    // short answer fragment into an independent task.
-    const taskAuthorityNotice = activeTask
-      ? (activeTaskBinding.updates
-        ? (pinnedAbove.length
-          ? 'The original request and ordered genuine user corrections pinned above together are the CURRENT ACTIVE TASK. Later corrections supersede earlier instructions they change; unrelated earlier tasks remain context only.'
-          : 'The original request pinned above and the ordered genuine user corrections in the recent turns below together are the CURRENT ACTIVE TASK. Later corrections supersede earlier instructions they change; unrelated earlier tasks remain context only.')
-        : activeTaskBinding.clarificationIndex >= 0
-        ? (pinnedAbove.length
-          ? 'The planner clarification context and genuine user answer pinned above together are the CURRENT ACTIVE TASK. Earlier user tasks outside that clarified chain are context only and do not regain authority.'
-          : 'The planner clarification context and genuine user answer in the recent turns below together are the CURRENT ACTIVE TASK. Earlier user tasks outside that clarified chain are context only and do not regain authority.')
-        : (pinnedAbove.length
-          ? 'The latest genuine user task pinned above is the CURRENT ACTIVE TASK. Earlier user tasks, including the original task, are context only and do not regain authority.'
-          : 'The latest genuine user task in the recent turns below is the CURRENT ACTIVE TASK. Earlier user tasks, including the original task, are context only and do not regain authority.'))
-      : 'The original user task pinned above remains the CURRENT ACTIVE TASK.';
+    // Both the initial cutoff and budget-driven shifts can leave a pinned
+    // planner question on the other side of the summary from its answer.
+    // Move it back after sizing: both halves were already counted verbatim.
+    if (pinnedAbove.at(-1)?.webbrainPlannerClarification) recentMessages.unshift(pinnedAbove.pop());
+
+    const above = index => index === originalTaskIdx || pinnedAbove.includes(messages[index]);
+    const location = index => above(index) ? 'pinned above' : 'in the recent turns below';
+    let taskAuthorityNotice;
+    if (!activeTask) {
+      taskAuthorityNotice = 'The original user task pinned above remains the CURRENT ACTIVE TASK.';
+    } else if (activeTaskBinding.updates) {
+      const root = activeTaskBinding.taskIndex;
+      const request = root === originalTaskIdx && above(activeTaskIdx)
+        ? 'original request' : `latest independent user request ${location(root)}`;
+      const corrections = activeTaskPinnedIndices.filter(index => index > root && index <= activeTaskIdx
+        && messages[index].role === 'user');
+      const correctionLocation = corrections.some(above) && !above(activeTaskIdx)
+        ? 'both above and below this summary' : location(activeTaskIdx);
+      taskAuthorityNotice = `The ${request} and ordered genuine user corrections ${correctionLocation} together are the CURRENT ACTIVE TASK. Later corrections supersede earlier instructions they change. Unrelated earlier tasks remain context only.`;
+    } else if (activeTaskBinding.clarificationIndex >= 0) {
+      taskAuthorityNotice = `The planner clarification context and genuine user answer ${location(activeTaskIdx)} together are the CURRENT ACTIVE TASK. Earlier user tasks outside that clarified chain are context only and do not regain authority.`;
+    } else {
+      taskAuthorityNotice = `The latest genuine user task ${location(activeTaskIdx)} is the CURRENT ACTIVE TASK. Earlier user tasks, including the original task, are context only and do not regain authority.`;
+    }
     const summaryMsg = { role: 'user', content: `[Context window was trimmed to stay within budget. ${taskAuthorityNotice} Continue the current active task. ${summaryText}]` };
     const summaryAck = { role: 'assistant', content: activeTask
       ? 'Understood. I\'ll continue the current active task; earlier tasks remain context only.'
@@ -49482,21 +49486,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
    */
   _emergencyTrim(messages) {
     const systemMsg = messages[0];
-    // Pin the original user task (same logic as _manageContext).
-    let originalTask = null;
-    for (let i = 1; i < messages.length; i++) {
-      const m = messages[i];
-      if (m.role !== 'user') continue;
-      const c = typeof m.content === 'string' ? m.content : '';
-      if (c.startsWith('[Site guidance') || c.startsWith('[Site context changed') || c.startsWith('[Context') || c.startsWith('[Agent scratchpad') || c.startsWith('[Agent progress ledger') || c.startsWith('[Agent memory')) continue;
-      originalTask = m;
-      break;
-    }
+    const originalTask = messages[this._findOriginalTaskIndex(messages)];
     const taskBinding = this._activeTaskBinding(messages);
-    // Authorized corrections must survive even outside the recent window,
-    // without the truncation applied to intermediate tool results.
-    const pinnedTasks = taskBinding.pinnedIndices.map(index => messages[index]).filter(Boolean);
-    if (originalTask && !pinnedTasks.includes(originalTask)) pinnedTasks.unshift(originalTask);
+    const pinnedTasks = taskBinding.pinnedIndices.map(index => messages[index]);
     const pinnedTaskSet = new Set(pinnedTasks);
     const scheduledResumeIdx = this._findLatestScheduledResumeIndex(messages);
     const scheduledResumeMsg = scheduledResumeIdx >= 0 && messages[scheduledResumeIdx] !== originalTask
@@ -49510,10 +49502,11 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     const memoryMsg = memoryIdx >= 0 ? messages[memoryIdx] : null;
     const progressIdx = this._findProgressLedgerIndex(messages);
     const progressMsg = progressIdx >= 0 ? messages[progressIdx] : null;
-    const lastPinnedIdx = taskBinding.pinnedIndices.length ? Math.max(...taskBinding.pinnedIndices) : -1;
-    const keepLast = 6; // keep only 6 most recent messages
-    const recentStart = Math.max(messages.length - keepLast, lastPinnedIdx + 1);
-    const recent = messages.slice(recentStart).filter(m => !pinnedTaskSet.has(m) && m !== scheduledResumeMsg && !this._isScheduledResumeTurn(m) && !this._isPinnedAgentStateMessage(m));
+    // Keep the recent window in order, including drafts before a follow-up.
+    // Older task anchors precede the window, without duplicating recent ones.
+    const recent = messages.slice(Math.max(1, messages.length - 6)).filter(m => m !== originalTask
+      && m !== scheduledResumeMsg && !this._isScheduledResumeTurn(m) && !this._isPinnedAgentStateMessage(m));
+    const olderTasks = pinnedTasks.filter(m => m !== originalTask && !recent.includes(m));
 
     // Drop any leading `tool` messages whose requesting assistant turn fell
     // outside the kept window. Both OpenAI-compatible and Anthropic APIs reject
@@ -49530,6 +49523,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // can launder page text into the trusted trim summary (see
     // _truncatePreservingUntrustedWrapper's doc comment).
     for (const msg of recent) {
+      if (pinnedTaskSet.has(msg)) continue;
       if (msg.role === 'tool' && msg.content && msg.content.length > 2000) {
         msg.content = this._truncatePreservingUntrustedWrapper(msg.content, 2000);
       }
@@ -49540,7 +49534,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
 
     const notice = {
       role: 'user',
-      content: '[Context was too large for the model. Older intermediate steps were removed, but the active request and ordered genuine user corrections are pinned above. Apply the latest corrections and keep working from the most recent state.]',
+      content: '[Context was too large for the model. Older intermediate steps were removed. The active request and genuine user corrections are preserved in chronological order. Apply the latest corrections and keep working from the most recent state.]',
     };
     const ack = {
       role: 'assistant',
@@ -49549,12 +49543,12 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
 
     messages.length = 0;
     messages.push(systemMsg);
-    messages.push(...pinnedTasks);
+    if (originalTask) messages.push(originalTask);
     if (scheduledResumeMsg) messages.push(scheduledResumeMsg);
     if (scratchpadMsg) messages.push(scratchpadMsg);
     if (memoryMsg) messages.push(memoryMsg);
     if (progressMsg) messages.push(progressMsg);
-    messages.push(notice, ack, ...recent);
+    messages.push(notice, ack, ...olderTasks, ...recent);
 
     console.log(`[WebBrain] Emergency context trim: kept ${messages.length} messages.`);
   }

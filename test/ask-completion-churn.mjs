@@ -29,6 +29,13 @@ function fixture(Agent, { streaming, response, change = '', dependent = false, b
   if (['missing-document-id', 'foreign-monitor'].includes(change)) unnumberedDocuments.add(tab);
   const churn = () => {
     const count = ++churnCount;
+    if (change === 'dependent-dom') {
+      const sender = { tab: { id: tab }, frameId: 7, documentId: 'child-original', url: 'https://owned-frame.invalid/initial' };
+      const binding = agent.pageMonitorState(sender, 'child-original-token');
+      assert.equal(agent.observePageFeedback(sender, { ...binding, seq: count, kind: 'dom', source: 'page',
+        revision: count, target: 'span#live-count' }).accepted, true);
+      return;
+    }
     agent.observePageNavigation({ tabId: tab, frameId: 7, parentFrameId: 0,
       url: `https://owned-frame.invalid/${count}`, documentId: `child-${count}` }, 'committed');
     const sender = { tab: { id: tab }, frameId: 7, documentId: `child-${count}`, url: `https://owned-frame.invalid/${count}` };
@@ -211,8 +218,8 @@ for (const build of ['chrome', 'firefox']) {
         assert.equal(f.counts().mainCalls, 1);
       } finally { f.clean(); }
     });
-    test(`${build}: ${streaming ? 'stream' : 'chat'} ${response} still refreshes a page-dependent answer`, async () => {
-      const f = fixture(Agent, { streaming, response, change: 'dependent', dependent: true });
+    for (const change of ['dependent', 'dependent-dom']) test(`${build}: ${streaming ? 'stream' : 'chat'} ${response} refreshes after ${change}`, async () => {
+      const f = fixture(Agent, { streaming, response, change, dependent: true });
       try {
         assert.equal(await f.run(), f.fresh);
         assert.deepEqual(f.counts(), { mainCalls: 2, scopeCalls: 1 });
@@ -312,6 +319,86 @@ for (const build of ['chrome', 'firefox']) {
       } finally { f.clean(); }
     });
   }
+  for (const independent of [true, false]) test(`${build}: iframe animation during failed lookups with pageIndependent=${independent}`, async () => {
+    const f = fixture(Agent, { streaming: false, response: 'prose' });
+    f.agent._skipPermissionGate = true;
+    f.agent._ensureGateSetting = async () => true;
+    const scopes = [], endings = [];
+    let requests = 0;
+    const answer = 'One lookup failed on redirect and the other returned HTTP 999. I could not verify the job.';
+    f.agent._activeProvider(f.tab).chat = async messages => {
+      if (messages[0]?.content?.startsWith('You classify whether one proposed terminal WebBrain Ask answer')) {
+        scopes.push(JSON.parse(messages[1].content));
+        return { content: JSON.stringify({ pageIndependent: independent }) };
+      }
+      for (const target of ['div#slide-1', 'div#effIn19', 'div#effIn13', 'div#effIn21']) {
+        f.agent._queuePageFeedback(f.tab, { kind: 'dom', source: 'page', frameId: 7, target });
+      }
+      if (++requests === 1) return { toolCalls: ['redirect', 'directory'].map(id => ({ id, function: {
+        name: 'fetch_url', arguments: JSON.stringify({ url: 'https://external.example/' + id }),
+      } })) };
+      return { content: independent ? answer : answer + ' The live frame shows STALE_STATUS.' };
+    };
+    const execute = f.agent.executeTool;
+    f.agent.executeTool = async (tab, name, args) => name !== 'fetch_url' ? execute(tab, name, args)
+      : args.url.endsWith('/redirect') ? { success: false, error: 'Redirect was not followed.' }
+      : { success: false, status: 999, retrieval: 'background_fetch', error: 'PRIVATE_ERROR', text: 'PRIVATE_BODY' };
+    try {
+      const result = await f.agent.processMessage(f.tab, 'no linkedin?', () => {}, 'ask', [],
+        { detachedRequestId: `lookup-${f.tab}`, onRunFinished: status => endings.push(status) });
+      assert.equal(scopes[0].user_request, 'no linkedin?');
+      const receipts = JSON.parse(scopes[0].prior_context).filter(item => item.detached);
+      assert.deepEqual(receipts.map(item => item.status ?? item.error), ['Redirect was not followed.', 999]);
+      assert.equal(requests, independent ? 2 : 6);
+      assert.deepEqual(endings, [independent ? 'done' : 'page_unstable']);
+      if (independent) assert.equal(result, answer);
+      else {
+        assert.match(result, /background lookup failed with HTTP 999.*Choose Retry/);
+        assert.doesNotMatch(result, /STALE_STATUS|external.example|PRIVATE_|Redirect was not followed/);
+      }
+    } finally { f.clean(); }
+  });
+
+  for (const parallel of [false, true]) test(`${build}: ${parallel ? 'parallel' : 'single'} research keeps only detached final destinations through result truncation`, async () => {
+    const f = fixture(Agent, { streaming: false, response: 'prose' });
+    f.agent._skipPermissionGate = true;
+    f.agent._ensureGateSetting = async () => true;
+    const scopes = [], answer = 'The external article was retrieved.';
+    const destinations = { article: 'https://publisher.example/story', same: pageUrl + 'status', invalid: 'bad-url' };
+    const keys = parallel ? Object.keys(destinations) : ['article'];
+    let requests = 0;
+    f.agent._activeProvider(f.tab).chat = async messages => {
+      if (messages[0]?.content?.startsWith('You classify whether one proposed terminal WebBrain Ask answer')) {
+        scopes.push(JSON.parse(messages[1].content));
+        return { content: '{"pageIndependent":true}' };
+      }
+      if (++requests === 1) return { toolCalls: keys.map(id => ({ id, function: {
+        name: 'research_url', arguments: JSON.stringify({ url: 'https://redirect.example/' + id }),
+      } })) };
+      f.agent._queuePageFeedback(f.tab, { kind: 'dom', source: 'page', frameId: 7, target: 'div#slide-1' });
+      return { content: answer };
+    };
+    const execute = f.agent.executeTool;
+    f.agent.executeTool = async (tab, name, args) => name === 'research_url' ? {
+      success: true, retrieval: 'background_tab', activeTabChanged: false, backgroundTabActivated: false,
+      url: destinations[new URL(args.url).pathname.slice(1)], text: 'SECRET_BODY'.repeat(1200),
+      links: Array.from({ length: 30 }, () => ({ href: 'https://links.example/' + 'x'.repeat(500) })),
+    } : execute(tab, name, args);
+    try {
+      const result = await f.agent.processMessage(f.tab, 'What happened to the external article?', () => {}, 'ask', [],
+        { detachedRequestId: `redirect-receipts-${f.tab}` });
+      assert.equal(result, answer);
+      assert.equal(requests, 2);
+      const history = f.agent.getConversation(f.tab, 'ask');
+      assert.match(history.find(m => m.tool_call_id === 'article').content, /result truncated/);
+      assert.equal(scopes.length, 1);
+      assert.deepEqual(JSON.parse(scopes[0].prior_context).filter(entry => entry.role === 'tool'), [
+        { role: 'tool', tool: 'research_url', detached: true, url: destinations.article, success: true },
+      ]);
+      assert.doesNotMatch(scopes[0].prior_context, /SECRET_BODY|links.example|redirect.example/);
+    } finally { f.clean(); }
+  });
+
   test(`${build}: ask_response_scope receives body-free detached external fetch receipts without leaking bodies or same-origin reads`, async () => {
     const f = fixture(Agent, { streaming: false, response: 'done' });
     f.agent._skipPermissionGate = true;

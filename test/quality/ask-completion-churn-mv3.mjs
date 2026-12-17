@@ -306,9 +306,7 @@ try {
     // Require trace proof wherever present; the SSE/monitor/delivery checks
     // independently exercise the installed streaming dependency path.
     if (!entry.dependent && (traced.length || entry.action !== 'chat_stream')) {
-      assert.ok(decisions.some(decision => decision.disposition === 'retained'
-          && (decision.reason === 'page_independent_answer'
-            || (entry.correction && decision.reason === 'passive_dom'))),
+      assert.ok(decisions.some(decision => decision.disposition === 'retained' && decision.reason === 'page_independent_answer'),
         'The installed dependency policy must retain the terminal reply.');
       assert.ok(decisions.some(decision => (entry.correction
         ? decision.context?.feedback?.observed?.events : decision.feedback?.events)

@@ -53,14 +53,6 @@ const mainFrameNavigation = event => event?.kind === 'navigation'
   && !(Number.isSafeInteger(event.frameId) && event.frameId > 0);
 const askRelevantFeedback = events => events.filter(event => !['scroll', 'selection', 'resize'].includes(event?.kind)
   && (event?.source !== 'user' || mainFrameNavigation(event)));
-const BASE_STYLE_LINK = /^(?:base|style|link)(?:$|[\s#.])/;
-// Read-only Ask answers survive passive DOM ticks in embedded iframes (e.g.
-// animated ad banners) just like main-document counters. Child-frame
-// navigations, unattributed DOM changes, style/base/link updates and Act mode
-// keep their stricter fences.
-const isPassiveAskFeedback = events => !!events?.length && events.every(event => event?.kind === 'dom'
-  && event.source === 'page' && Number.isSafeInteger(event.frameId) && event.frameId >= 0
-  && !BASE_STYLE_LINK.test(typeof event.target === 'string' ? event.target : ''));
 // Vision mode: automatic churn, or a top-level viewport change of no known
 // origin (the debugger infobar appearing, a window resize). Before a decision
 // both are judged by comparing the screen with what the model last saw
@@ -155,9 +147,34 @@ function askPriorContextEntries(agent, messages) {
   return prior;
 }
 
+// The model's copy can be truncated mid-JSON. Keep only bounded metadata
+// on the original message identity, outside provider and persisted payloads.
+const detachedFetchResults = new WeakMap();
+
+function detachedFetchResult(name, args, result) {
+  if (!result || typeof result.success !== 'boolean' || result.visibleTabOpened === true
+      || result.activeTabChanged === true || result.backgroundTabActivated === true
+      || result.retrieval === 'active_tab' || result.skipped === true || result.noDispatch === true) return null;
+  // research_url follows redirects. Never fall back to the requested URL for
+  // a successful extraction with an unknown or malformed destination.
+  const destination = result.url ?? result.finalUrl ?? (name === 'research_url' && result.success ? null : args?.url);
+  if (typeof destination !== 'string') return null;
+  let url;
+  try { url = new URL(destination); } catch { return null; }
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
+  return {
+    origin: url.origin,
+    receipt: {
+      role: 'tool', tool: name, detached: true, url: clean(url.href, 300), success: result.success,
+      ...(Number.isSafeInteger(result.status) ? { status: result.status } : {}),
+      ...(typeof result.error === 'string' && result.error.trim() ? { error: clean(result.error, 200) } : {}),
+    },
+  };
+}
+
 // Body-free receipts for completed detached external URL fetches in the active
 // turn so ask_response_scope can distinguish off-page fetches from live-tab claims.
-function askDetachedFetchReceipts(agent, messages, tabUrl) {
+function askDetachedFetchReceipts(agent, messages, tabUrl, { liveOnly = false } = {}) {
   let tabOrigin = '';
   try { tabOrigin = tabUrl ? new URL(tabUrl).origin : ''; } catch {}
   if (!tabOrigin || tabOrigin === 'null') return [];
@@ -172,27 +189,20 @@ function askDetachedFetchReceipts(agent, messages, tabUrl) {
         let fetchOrigin = '';
         try { fetchOrigin = new URL(args.url).origin; } catch {}
         if (!fetchOrigin || fetchOrigin === 'null' || fetchOrigin === tabOrigin) continue;
-        pending.set(call.id, { tool: name, url: clean(args.url, 300) });
+        pending.set(call.id, { name, args });
       }
       continue;
     }
     if (message?.role !== 'tool' || !pending.has(message.tool_call_id)) continue;
-    const call = pending.get(message.tool_call_id);
+    const { name, args } = pending.get(message.tool_call_id);
     pending.delete(message.tool_call_id);
-    try {
-      const result = JSON.parse(agent._unwrapUntrusted(message.content));
-      if (!result || typeof result !== 'object' || result.visibleTabOpened === true || result.activeTabChanged === true
-          || result.retrieval === 'active_tab' || result.skipped === true || result.noDispatch === true) continue;
-      receipts.push({
-        role: 'tool',
-        tool: call.tool,
-        detached: true,
-        url: call.url,
-        success: result.success === true,
-        ...(Number.isSafeInteger(result.status) ? { status: result.status } : {}),
-        ...(typeof result.error === 'string' && result.error.trim() ? { error: clean(result.error, 200) } : {}),
-      });
-    } catch { /* Ignore non-JSON tool payloads. */ }
+    let entry = detachedFetchResults.get(message);
+    if (entry === undefined && !liveOnly) {
+      // Restored history has no in-memory metadata. Only accept intact JSON.
+      try { entry = detachedFetchResult(name, args, JSON.parse(agent._unwrapUntrusted(message.content))); }
+      catch { continue; }
+    }
+    if (entry && entry.origin !== tabOrigin && entry.receipt.tool === name) receipts.push(entry.receipt);
   }
   return receipts.slice(-8);
 }
@@ -582,6 +592,14 @@ function sameOriginPath(expected, actual) {
 }
 
 export const pageFeedbackMethods = {
+  _pageFeedbackToolMessage(id, name, args, result) {
+    const message = { role: 'tool', tool_call_id: id };
+    if (name === 'fetch_url' || name === 'research_url') {
+      detachedFetchResults.set(message, detachedFetchResult(name, args, result));
+    }
+    return message;
+  },
+
   _pageFeedbackSelectorOperation(run, result, ref, sourceUrl) {
     const click = selectorClicks.get(result);
     if (click && click.runToken === run.token && click.ref === ref && click.url === sourceUrl
@@ -1468,9 +1486,9 @@ export const pageFeedbackMethods = {
     const answer = askAnswerCandidate(calls, withoutTools, content);
     if (!answer.trim() || !run?.events.size || !automaticAnswerFeedback([...run.events.values()])
         || !await this._pageFeedbackAskDocumentCurrent(tabId, run, state)) return false;
-    // Ordinary passive updates already retain terminal replies. Classify only
-    // a harder rejection, or reuse an existing exact answer proof at dispatch.
-    if (!run.askReplyScope?.independent && isPassiveAskFeedback(askRelevantFeedback([...run.events.values()]))
+    // Child-frame DOM changes can alter the requested value even without
+    // navigation. Only main-frame passive updates can skip the dependency check.
+    if (!run.askReplyScope?.independent && isPassivePageFeedback(askRelevantFeedback([...run.events.values()]))
         && this._pageFeedbackStateCurrent(tabId, run, state)) return false;
     const readRevision = run.askReplyReadRevision || 0;
     let scope = run.askReplyScope;
@@ -2257,12 +2275,10 @@ export const pageFeedbackMethods = {
     const canRetain = (feedback, options) => {
       const current = askAnswer ? askRelevantFeedback(feedback) : feedback;
       if (askAnswer && !current.length) return true;
-      if (readonlyResponse) return askAnswer ? isPassiveAskFeedback(current) : isPassivePageFeedback(current);
-      const effective = askAnswer && isPassiveAskFeedback(current)
-        ? current.map(event => event.frameId > 0 ? { ...event, frameId: 0 } : event) : current;
-      return canRetainPageFeedbackCalls(responseToolCalls, state, page,
-        this._monitoringRetryCurrent(tabId, run) ? effective.map(event => event.source === 'unknown' && event.kind === 'dom'
-          ? { ...event, source: 'page' } : event) : effective, options);
+      return readonlyResponse ? isPassivePageFeedback(current)
+        : canRetainPageFeedbackCalls(responseToolCalls, state, page,
+          this._monitoringRetryCurrent(tabId, run) ? current.map(event => event.source === 'unknown' && event.kind === 'dom'
+            ? { ...event, source: 'page' } : event) : current, options);
     };
     let unverifiedActionContext = false, unbindableActionTarget = false;
     let retained = sameDocument && canRetain(events)
@@ -2410,13 +2426,20 @@ export const pageFeedbackMethods = {
         }
         messages.push(this._ownedFeedbackMessage(run, recovery.message, 'page_feedback_recovery'));
       }
+      if (recovery.stop && automaticAskRetry && stage === 'response' && recovery.code === 'page_unstable') {
+        // A rejected draft stays rejected. Only a numeric status captured from
+        // an actual background read in this turn may enter the retry notice.
+        const latest = this._findLatestPlannerUserTaskIndex?.(messages) ?? -1;
+        const reads = latest < 0 ? [] : askDetachedFetchReceipts(this, messages.slice(latest + 1), state.url, { liveOnly: true });
+        const failure = reads.findLast(read => !read.success && read.status >= 400 && read.status <= 999);
+        if (failure) recovery.message = `A background lookup failed with HTTP ${failure.status}. WebBrain could not verify the answer while the page kept changing. The task is incomplete. Choose Retry to inspect the current page and continue.`;
+      }
       if (recovery.stop) run.recoveryResult = recovery;
     } else if (!counted) resetFeedbackSupersession(run);
     const observedFeedback = [...decisionEvents, ...decisionPending];
-    const passiveFeedback = askScope ? isPassiveAskFeedback : isPassivePageFeedback;
     const feedbackReason = !sameDocument ? 'intervention_or_document'
       : !observedFeedback.length ? (askScope ? 'viewing_activity' : 'intervention_or_document')
-        : passiveFeedback(decisionEvents) && (!decisionPending.length || passiveFeedback(decisionPending)) ? 'passive_dom'
+        : isPassivePageFeedback(decisionEvents) && (!decisionPending.length || isPassivePageFeedback(decisionPending)) ? 'passive_dom'
           : isAutomaticPageFeedback(observedFeedback) ? 'automatic_page' : 'intervention_or_document';
     if (accepted) {
       for (const call of responseToolCalls) {

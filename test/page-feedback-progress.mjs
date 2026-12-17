@@ -19,12 +19,12 @@ globalThis.chrome = api;
 globalThis.browser = api;
 let nextTab = 2600;
 
-function makeAgent(Agent, next) {
+function makeAgent(Agent, next, independent = () => false) {
   const provider = {
     name: 'feedback progress test', model: 'test', promptTier: 'full', contextWindow: 128000,
     supportsTools: true, supportsVision: false,
     chat: withFixtureCalculationReadings(messages => messages[0]?.content?.startsWith('You classify whether one proposed terminal WebBrain Ask answer')
-      ? Promise.resolve({ content: '{"pageIndependent":false}' }) : next(messages)),
+      ? Promise.resolve({ content: JSON.stringify({ pageIndependent: independent() }) }) : next(messages)),
     async *chatStream(messages) {
       const response = await next(messages);
       if (response.content) yield { type: 'text', content: response.content };
@@ -414,13 +414,12 @@ for (const build of ['chrome', 'firefox']) {
         assert.equal(agent._pageFeedbackRuns.size, 0);
       });
     }
-    // The person typing on the page or a passive child-frame DOM tick (e.g. an
-    // animated ad iframe) while an Ask answer is written does not make the
-    // answer stale: it is delivered once, not written again.
+    // Child-frame updates need a positive dependency check. Typing alone
+    // still does not require a second inference.
     for (const response of ['done', 'done_partial', 'prose']) for (const kept of ['typing', 'child_frame_dom']) {
       test(`${build}: ${streaming ? 'stream' : 'chat'} Ask ${response} is kept after ${kept}`, async () => {
         const tab = nextTab++, delivered = [];
-        let agent, send, requests = 0;
+        let agent, send, requests = 0, checks = 0;
         const next = async () => {
           assert.equal(++requests, 1, 'The answer is not written again');
           if (kept === 'typing') send({ kind: 'input', source: 'user' });
@@ -429,7 +428,7 @@ for (const build of ['chrome', 'firefox']) {
           if (response === 'done_partial') return call('answer', 'done', { summary: 'The answer', outcome: 'partial' });
           return { content: 'The answer' };
         };
-        agent = makeAgent(Agent, next);
+        agent = makeAgent(Agent, next, () => { checks++; return true; });
         agent._enrichUserMessageWithCurrentPage = async (_tab, _messages, content) => {
           send = bind(agent, tab); return { role: 'user', content };
         };
@@ -441,10 +440,11 @@ for (const build of ['chrome', 'firefox']) {
         };
         const options = { detachedRequestId: 'ask-kept-run', askStreamingEnabled: true };
         const result = streaming
-          ? await agent.processMessageStream(tab, 'Read the current question', () => {}, 'ask', options)
-          : await agent.processMessage(tab, 'Read the current question', () => {}, 'ask', [], options);
+          ? await agent.processMessageStream(tab, 'Write a draft using my supplied facts.', () => {}, 'ask', options)
+          : await agent.processMessage(tab, 'Write a draft using my supplied facts.', () => {}, 'ask', [], options);
         assert.equal(result, 'The answer');
         assert.equal(requests, 1);
+        assert.equal(checks, kept === 'typing' ? 0 : 1);
         assert.deepEqual(delivered, response === 'prose' ? [] : ['The answer']);
         assert.equal(agent._pageFeedbackRuns.size, 0);
       });
