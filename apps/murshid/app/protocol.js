@@ -16,6 +16,8 @@ const PAGES = {
   about: 'about.html',
   updates: 'updates.html',
   error: 'error.html',
+  boost: 'boost.html',
+  easel: 'easel.html',
 };
 
 function registerSchemes() {

@@ -31,7 +31,67 @@
         : t('page.settings.historyCount', { count: count.format(n) });
       $('clear-history').disabled = n === 0;
     };
-    api.settings().then(({ values, searchEngines, languages, historyCount }) => {
+
+    const renderCustomLists = (list) => {
+      const container = $('custom-lists-items');
+      container.replaceChildren(...(list || []).map((entry) => {
+        const row = document.createElement('div');
+        row.className = 'sub-item';
+        const toggle = document.createElement('input');
+        toggle.type = 'checkbox';
+        toggle.checked = entry.enabled !== false;
+        toggle.addEventListener('change', () => api.adblockToggleList(entry.url, toggle.checked).then(renderCustomLists));
+        const label = document.createElement('span');
+        label.dir = 'ltr';
+        label.textContent = entry.url;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'button';
+        del.textContent = '×';
+        del.addEventListener('click', () => api.adblockRemoveList(entry.url).then(renderCustomLists));
+        row.append(toggle, label, del);
+        return row;
+      }));
+    };
+
+    const renderMcpClients = (clients) => {
+      const container = $('mcp-clients-list');
+      const entries = Object.entries(clients || {});
+      container.replaceChildren(...entries.map(([name, info]) => {
+        const row = document.createElement('div');
+        row.className = 'sub-item';
+        const label = document.createElement('span');
+        label.textContent = `${name} (${info.decision === 'allow' ? t('permission.allow') : t('permission.block')})`;
+        const forget = document.createElement('button');
+        forget.type = 'button';
+        forget.className = 'button';
+        forget.textContent = t('page.settings.mcpForget');
+        forget.addEventListener('click', () => api.mcpForgetClient(name).then(renderMcpClients));
+        row.append(label, forget);
+        return row;
+      }));
+    };
+
+    const updateLayoutButtons = (mode) => {
+      $('layout-chrome').classList.toggle('selected', mode !== 'arc');
+      $('layout-arc').classList.toggle('selected', mode === 'arc');
+    };
+
+    api.settings().then(({ values, searchEngines, languages, historyCount, mcpSocketPath }) => {
+      updateLayoutButtons(values.layoutMode);
+      $('layout-chrome').addEventListener('click', () => {
+        api.setSetting('layoutMode', 'chrome');
+        updateLayoutButtons('chrome');
+      });
+      $('layout-arc').addEventListener('click', () => {
+        api.setSetting('layoutMode', 'arc');
+        updateLayoutButtons('arc');
+      });
+      $('tab-sleep').checked = values.tabSleeping !== false;
+      $('tab-sleep').addEventListener('change', () => api.setSetting('tabSleeping', $('tab-sleep').checked));
+      $('restore-session').checked = Boolean(values.restoreLastSession);
+      $('restore-session').addEventListener('change', () => api.setSetting('restoreLastSession', $('restore-session').checked));
+
       const language = $('language');
       for (const entry of languages || []) {
         const option = document.createElement('option');
@@ -65,15 +125,52 @@
       const companion = $('companion');
       companion.checked = Boolean(values.startCompanion);
       companion.addEventListener('change', () => api.setSetting('startCompanion', companion.checked));
-      const adblock = $('adblock');
-      adblock.checked = values.adblock !== false;
-      adblock.addEventListener('change', () => api.setSetting('adblock', adblock.checked));
       const asChrome = $('as-chrome');
       asChrome.checked = Boolean(values.identifyAsChrome);
       asChrome.addEventListener('change', () => api.setSetting('identifyAsChrome', asChrome.checked));
       const persistSession = $('persist-session');
       persistSession.checked = values.persistBrowserSession !== false;
       persistSession.addEventListener('change', () => api.setSetting('persistBrowserSession', persistSession.checked));
+
+      $('https-only').checked = Boolean(values.httpsOnly);
+      $('https-only').addEventListener('change', () => api.setSetting('httpsOnly', $('https-only').checked));
+      const adblock = $('adblock');
+      adblock.checked = values.adblock !== false;
+      adblock.addEventListener('change', () => api.setSetting('adblock', adblock.checked));
+      const adblockMode = $('adblock-mode');
+      adblockMode.value = values.adblockMode || 'standard';
+      adblockMode.addEventListener('change', () => api.setSetting('adblockMode', adblockMode.value));
+
+      renderCustomLists(values.adblockCustomLists);
+      $('custom-list-add').addEventListener('click', () => {
+        const url = $('custom-list-url').value.trim();
+        if (!url) return;
+        $('custom-list-add').disabled = true;
+        api.adblockAddList(url).then((list) => {
+          $('custom-list-url').value = '';
+          renderCustomLists(list);
+        }).catch(() => {}).finally(() => { $('custom-list-add').disabled = false; });
+      });
+
+      const customRules = $('custom-rules');
+      customRules.value = values.adblockCustomRules || '';
+      let rulesTimer = null;
+      customRules.addEventListener('input', () => {
+        clearTimeout(rulesTimer);
+        rulesTimer = setTimeout(() => api.setSetting('adblockCustomRules', customRules.value), 400);
+      });
+
+      $('mcp-enabled').checked = Boolean(values.mcpEnabled);
+      $('mcp-enabled').addEventListener('change', () => api.setSetting('mcpEnabled', $('mcp-enabled').checked));
+      $('mcp-js').checked = Boolean(values.mcpAllowJs);
+      $('mcp-js').addEventListener('change', () => api.setSetting('mcpAllowJs', $('mcp-js').checked));
+      $('mcp-history').checked = Boolean(values.mcpAllowHistory);
+      $('mcp-history').addEventListener('change', () => api.setSetting('mcpAllowHistory', $('mcp-history').checked));
+      $('mcp-socket').textContent = mcpSocketPath || '';
+      renderMcpClients(values.mcpApprovedClients);
+      $('mcp-copy-cli').addEventListener('click', () => api.mcpCopyConfig('cli'));
+      $('mcp-copy-json').addEventListener('click', () => api.mcpCopyConfig('json'));
+      $('mcp-clear-clients').addEventListener('click', () => api.mcpClearClients().then(renderMcpClients));
     });
     $('open-companion').addEventListener('click', () => api.companion());
   }
@@ -125,19 +222,263 @@
     });
   }
 
-  // Load error -----------------------------------------------------------------------
+  // Load error & HTTPS-Only interstitial ---------------------------------------------
   if (page === 'error') {
     const params = new URLSearchParams(location.search);
     const url = params.get('url') || '';
+    const mode = params.get('mode') || '';
     let host = url;
     try { host = new URL(url).host || url; } catch {}
     $('host').textContent = host || t('page.error.thePage');
     $('url').textContent = url;
     const description = params.get('description') || '';
     $('code').textContent = `${description} (${params.get('code') || '?'})`;
-    // A plain-language reason for the common errors (page.error.ERR_* strings).
-    const reason = /^ERR_[A-Z_]+$/.test(description) ? `page.error.${description}` : '';
-    $('why').textContent = reason && strings[reason] ? strings[reason] : '';
+    if (mode === 'https') {
+      const h1 = document.querySelector('h1');
+      if (h1) h1.textContent = t('page.https.heading');
+      const lede = document.querySelector('.lede');
+      if (lede) lede.textContent = t('page.https.lede', { host: host || t('page.error.thePage') });
+      $('continue-http').hidden = false;
+      $('continue-http').addEventListener('click', () => {
+        if (url) api?.allowHttpSite(url);
+      });
+    } else {
+      // A plain-language reason for the common errors (page.error.ERR_* strings).
+      const reason = /^ERR_[A-Z_]+$/.test(description) ? `page.error.${description}` : '';
+      $('why').textContent = reason && strings[reason] ? strings[reason] : '';
+    }
     $('retry').addEventListener('click', () => { if (url) api?.navigate(url); });
+  }
+
+  // Boosts editor --------------------------------------------------------------------
+  if (page === 'boost' && api) {
+    const params = new URLSearchParams(location.search);
+    let currentHost = params.get('host') || '';
+    let zapped = [];
+
+    const renderZapped = () => {
+      const box = $('boost-zapped-list');
+      box.replaceChildren(...zapped.map((sel, idx) => {
+        const row = document.createElement('div');
+        row.className = 'sub-item';
+        const span = document.createElement('span');
+        span.dir = 'ltr';
+        span.textContent = sel;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'button';
+        del.textContent = '×';
+        del.addEventListener('click', () => { zapped.splice(idx, 1); renderZapped(); });
+        row.append(span, del);
+        return row;
+      }));
+    };
+
+    const loadHost = (host) => {
+      currentHost = host;
+      $('boost-host').value = host;
+      if (!host) return;
+      api.boostGet(host).then((b) => {
+        $('boost-enabled').checked = b.enabled !== false;
+        $('boost-css').value = b.css || '';
+        $('boost-js').value = b.js || '';
+        zapped = Array.isArray(b.zapped) ? [...b.zapped] : [];
+        renderZapped();
+      });
+    };
+
+    const refreshList = () => {
+      api.boostList().then((list) => {
+        const container = $('boost-saved-list');
+        container.replaceChildren(...(list || []).map((b) => {
+          const row = document.createElement('div');
+          row.className = 'row';
+          const label = document.createElement('span');
+          label.className = 'k';
+          label.dir = 'ltr';
+          label.textContent = `${b.host}${b.enabled ? '' : ' (off)'}`;
+          const edit = document.createElement('button');
+          edit.type = 'button';
+          edit.className = 'button';
+          edit.textContent = t('page.boost.edit');
+          edit.addEventListener('click', () => loadHost(b.host));
+          row.append(label, edit);
+          return row;
+        }));
+      });
+    };
+
+    $('boost-save').addEventListener('click', () => {
+      const host = $('boost-host').value.trim();
+      if (!host) return;
+      api.boostSave({
+        host,
+        enabled: $('boost-enabled').checked,
+        css: $('boost-css').value,
+        js: $('boost-js').value,
+        zapped,
+      }).then(() => refreshList());
+    });
+    $('boost-delete').addEventListener('click', () => {
+      const host = $('boost-host').value.trim();
+      if (!host) return;
+      api.boostRemove(host).then(() => {
+        $('boost-css').value = '';
+        $('boost-js').value = '';
+        zapped = [];
+        renderZapped();
+        refreshList();
+      });
+    });
+
+    if (currentHost) loadHost(currentHost);
+    refreshList();
+  }
+
+  // Easels canvas --------------------------------------------------------------------
+  if (page === 'easel' && api) {
+    const params = new URLSearchParams(location.search);
+    let activeEasel = null;
+    let drawingMode = false;
+    let activeStroke = null;
+    const canvas = $('easel-canvas');
+    const ctx2d = canvas.getContext('2d');
+    const itemsRoot = $('easel-items');
+
+    const redrawStrokes = () => {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      ctx2d.strokeStyle = '#a87a22';
+      ctx2d.lineWidth = 2.5;
+      ctx2d.lineCap = 'round';
+      ctx2d.lineJoin = 'round';
+      for (const stroke of activeEasel?.strokes || []) {
+        if (!Array.isArray(stroke) || stroke.length < 2) continue;
+        ctx2d.beginPath();
+        ctx2d.moveTo(stroke[0][0], stroke[0][1]);
+        for (let i = 1; i < stroke.length; i += 1) ctx2d.lineTo(stroke[i][0], stroke[i][1]);
+        ctx2d.stroke();
+      }
+    };
+
+    const renderItems = () => {
+      itemsRoot.replaceChildren(...(activeEasel?.items || []).map((item) => {
+        const card = document.createElement('div');
+        card.className = 'easel-card';
+        card.style.left = `${item.x}px`;
+        card.style.top = `${item.y}px`;
+        card.style.width = `${item.width || 240}px`;
+        const head = document.createElement('div');
+        head.className = 'easel-card-head';
+        const kindLabel = document.createElement('span');
+        kindLabel.textContent = item.url ? item.url.replace(/^https?:\/\//, '').slice(0, 30) : item.kind;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = '×';
+        del.addEventListener('click', () => {
+          activeEasel.items = activeEasel.items.filter((x) => x.id !== item.id);
+          renderItems();
+        });
+        head.append(kindLabel, del);
+        head.addEventListener('pointerdown', (e) => {
+          if (e.target === del) return;
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const origX = item.x;
+          const origY = item.y;
+          const move = (ev) => {
+            item.x = Math.max(0, origX + ev.clientX - startX);
+            item.y = Math.max(0, origY + ev.clientY - startY);
+            card.style.left = `${item.x}px`;
+            card.style.top = `${item.y}px`;
+          };
+          const up = () => {
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', up);
+          };
+          window.addEventListener('pointermove', move);
+          window.addEventListener('pointerup', up);
+        });
+        card.append(head);
+        if (item.kind === 'image' && item.src) {
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.text || '';
+          card.append(img);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = item.text || '';
+          ta.addEventListener('input', () => { item.text = ta.value; });
+          card.append(ta);
+        }
+        return card;
+      }));
+    };
+
+    const loadEasel = async (id) => {
+      let easel = id ? await api.easelGet(id) : null;
+      if (!easel) {
+        const list = await api.easelList();
+        easel = list.length ? await api.easelGet(list[0].id) : await api.easelCreate('Workspace Easel');
+      }
+      activeEasel = easel;
+      $('easel-title').value = easel.title;
+      const list = await api.easelList();
+      const sel = $('easel-select');
+      sel.replaceChildren(...list.map((e) => {
+        const opt = document.createElement('option');
+        opt.value = e.id;
+        opt.textContent = e.title;
+        return opt;
+      }));
+      sel.value = easel.id;
+      redrawStrokes();
+      renderItems();
+    };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!drawingMode || !activeEasel) return;
+      const rect = canvas.getBoundingClientRect();
+      activeStroke = [[Math.round(e.clientX - rect.left), Math.round(e.clientY - rect.top)]];
+      activeEasel.strokes.push(activeStroke);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!activeStroke) return;
+      const rect = canvas.getBoundingClientRect();
+      activeStroke.push([Math.round(e.clientX - rect.left), Math.round(e.clientY - rect.top)]);
+      redrawStrokes();
+    });
+    window.addEventListener('pointerup', () => { activeStroke = null; });
+
+    $('easel-select').addEventListener('change', () => loadEasel($('easel-select').value));
+    $('easel-new').addEventListener('click', () => api.easelCreate().then((e) => loadEasel(e.id)));
+    $('easel-add-note').addEventListener('click', () => {
+      if (!activeEasel) return;
+      activeEasel.items.push({ id: `n-${Date.now()}`, kind: 'note', x: 40 + (activeEasel.items.length % 4) * 30, y: 40 + (activeEasel.items.length % 3) * 30, width: 240, text: '' });
+      renderItems();
+    });
+    $('easel-capture').addEventListener('click', () => {
+      if (!activeEasel) return;
+      api.easelCaptureTab(activeEasel.id).then(() => loadEasel(activeEasel.id));
+    });
+    $('easel-draw-toggle').addEventListener('click', () => {
+      drawingMode = !drawingMode;
+      canvas.classList.toggle('drawing', drawingMode);
+      $('easel-draw-toggle').classList.toggle('primary', drawingMode);
+    });
+    $('easel-clear-draw').addEventListener('click', () => {
+      if (!activeEasel) return;
+      activeEasel.strokes = [];
+      redrawStrokes();
+    });
+    $('easel-save').addEventListener('click', () => {
+      if (!activeEasel) return;
+      api.easelSave(activeEasel.id, {
+        title: $('easel-title').value,
+        items: activeEasel.items,
+        strokes: activeEasel.strokes,
+      }).then(() => loadEasel(activeEasel.id));
+    });
+
+    loadEasel(params.get('id') || '');
   }
 })();

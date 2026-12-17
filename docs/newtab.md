@@ -62,8 +62,9 @@ a Chrome snapshot passes through Firefox unchanged.
 Because an unset switch exports as `false`, a snapshot made in Firefox (which never sets the
 key itself) or in a Chrome profile that never turned the new tab on turns the WebBrain new tab
 off when it is imported into Chrome or Murshid. In Murshid that replaces its first-run default
-(`murshid.defaults` in `murshid/app/crx/bridge.js` switches the new tab on), and new tabs then
-show `murshid://newtab`. Settings → General turns it back on.
+(`murshid.defaults` in `apps/murshid/app/crx/bridge.js` switches the new tab on), and new tabs then
+show `murshid://newtab`. Settings → General turns it back on. Murshid's command bar (`⌘T` in Arc
+mode, or `@` / `?` / `/ask` / `/act` in the address bar) uses the same `wbNewtabHandoff:<tabId>` record.
 
 ## The box
 
