@@ -342,6 +342,18 @@ lms clone webbrain/web-tools
 
 Kaynak: [`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/).
 
+## Sponsorlar
+
+<p align="center">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="Web kazıma ve yapay zeka ajanlarına güç veren etik kaynaklı konut proxy altyapısı">
+    <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
+  </a>
+</p>
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a>; etik konut, mobil, ISP ve veri merkezi proxy'lerinin yanı sıra web kazıma ve yapay zeka otomasyon araçları sunar. <b>WEBBRAIN10</b> kodunu kullanın: konut proxy'lerinde %10 indirim.
+
+<p align="center"><sub><i>Ürününüzün burada yer almasını ister misiniz? Sponsorluk fırsatları için <a href="mailto:esokullu@gmail.com">esokullu@gmail.com</a> adresine e-posta gönderin.</i></sub></p>
+
 ## Katkıda Bulunanlar
 
 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors">

@@ -240,6 +240,18 @@ lms clone webbrain/web-tools
 源代码：[`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/)。
 
 
+## 赞助商
+
+<p align="center">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="为网页抓取和 AI 智能体提供支持的合规住宅代理基础设施">
+    <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
+  </a>
+</p>
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a> 提供合规的住宅、移动、ISP 和数据中心代理，以及网页抓取和 AI 自动化工具。使用优惠码 <b>WEBBRAIN10</b>：住宅代理享 9 折（立减 10%）。
+
+<p align="center"><sub><i>想让您的产品展示在这里吗？请发送邮件至 <a href="mailto:esokullu@gmail.com">esokullu@gmail.com</a> 咨询更多赞助机会。</i></sub></p>
+
 ## 贡献者
 
 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors">
