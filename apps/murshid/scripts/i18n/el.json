@@ -420,8 +420,8 @@
       "el": "Ιδιωτικό<br><em>εκεί που μετράει.</em>"
     },
     "privacy.text": {
-      "en": "Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.",
-      "el": "Το ιστορικό, οι Χώροι, τα Boosts και οι άδειές σας μένουν αποκλειστικά στον φάκελο προφίλ σας — δεν στέλνονται ποτέ στους διακομιστές του Murshid. Η Ανώνυμη περιήγηση δεν αφήνει ίχνη, ενώ το EasyList και το HTTPS-Only προστατεύουν κάθε επίσκεψη."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
+      "el": "Το Murshid αποθηκεύει το ιστορικό, τους Χώρους, τα Boosts και τις άδειές σας στο τοπικό σας προφίλ. Οι σελίδες που ανοίγετε στην ανώνυμη περιήγηση δεν προστίθενται στο ιστορικό ή στους Χώρους σας. Τα αρχεία που κατεβάζετε παραμένουν στη συσκευή σας. Το WebBrain είναι απενεργοποιημένο στην ανώνυμη περιήγηση."
     },
     "footer.nav": {
       "en": "Footer",

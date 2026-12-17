@@ -420,8 +420,8 @@
       "hi": "जहाँ ज़रूरत है<br><em>वहाँ निजी।</em>"
     },
     "privacy.text": {
-      "en": "Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.",
-      "hi": "आपका इतिहास, Spaces, Boosts और अनुमतियाँ केवल आपके प्रोफ़ाइल फ़ोल्डर में रहती हैं — कभी Murshid सर्वर पर नहीं भेजी जातीं। गुप्त विंडो कोई निशान नहीं छोड़तीं और EasyList व HTTPS-Only हर विज़िट की रक्षा करते हैं।"
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
+      "hi": "Murshid आपके इतिहास, Spaces, Boosts और अनुमतियों को आपकी स्थानीय प्रोफ़ाइल में सहेजता है। गुप्त मोड में खोले गए पेज आपके इतिहास या Spaces में नहीं जुड़ते। डाउनलोड की गई फ़ाइलें आपके डिवाइस पर रहती हैं। गुप्त मोड में WebBrain बंद रहता है।"
     },
     "footer.nav": {
       "en": "Footer",
