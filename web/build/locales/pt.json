@@ -199,7 +199,7 @@
   "features.multi_provider.title": "LLM multi-provedor",
   "features.multi_provider.desc": "Funciona com llama.cpp, OpenAI, Claude e OpenRouter locais. Use seu modelo preferido ou execute totalmente offline com IA local.",
   "features.privacy.title": "Privacidade em primeiro lugar",
-  "features.privacy.desc": "As solicitações a modelos locais ficam no seu dispositivo. Os provedores de nuvem recebem o conteúdo que você envia. A opção «Ajude a melhorar WebBrain» do Compass vem ativada por padrão e pode compartilhar interações elegíveis para melhorias e treinamento. Você pode desativá-la em Configurações. Totalmente de código aberto.",
+  "features.privacy.desc": "As solicitações a modelos locais ficam no seu dispositivo. Os provedores de nuvem recebem o conteúdo que você envia. A opção «Ajude a melhorar WebBrain» do Compass vem desativada por padrão. Se você ativá-la em Configurações, o Compass pode compartilhar interações elegíveis para melhorias e treinamento. Totalmente de código aberto.",
   "features.smart_context.title": "Contexto Inteligente",
   "features.smart_context.desc": "O gerenciamento automático de contexto evita o estouro de token. Reduz de forma inteligente o histórico de conversas e limita a saída da ferramenta para sessões tranquilas e ininterruptas.",
   "features.vision.title": "Modelo de visão dedicado",

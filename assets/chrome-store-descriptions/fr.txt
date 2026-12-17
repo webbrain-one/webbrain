@@ -23,7 +23,7 @@ Gardez la main
 
 Utilisez Ask pour les questions en lecture seule et Act pour les actions dans le navigateur. Avec Plan before Act, vérifiez le plan avant son exécution. Gérez les autorisations des sites et interrompez une tâche à tout moment. Dev ajoute des outils d’inspection et de débogage.
 
-Le service d’IA choisi traite le contexte nécessaire à votre demande. Avec un modèle local, l’inférence peut rester sur votre ordinateur. Les outils de lecture et de CAPTCHA connectés utilisent des services en ligne. L’option Help Improve WebBrain du modèle intégré est activée par défaut et peut être désactivée. Consultez la politique de confidentialité pour en savoir plus sur l’utilisation des données.
+Le service d’IA choisi traite le contexte nécessaire à votre demande. Avec un modèle local, l’inférence peut rester sur votre ordinateur. Les outils de lecture et de CAPTCHA connectés utilisent des services en ligne. L’option Help Improve WebBrain est désactivée par défaut. Vous pouvez l’activer dans les paramètres. Consultez la politique de confidentialité pour en savoir plus sur l’utilisation des données.
 
 Lecture hors ligne
 
