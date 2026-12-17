@@ -173,7 +173,9 @@ export function renderUseCases(template, pages, styles, {
       name: page.demoTitle, description: page.description,
       thumbnailUrl: origin + poster, contentUrl: origin + src,
       duration: `PT${page.duration}S`, uploadDate: page.date,
-      inLanguage: localeCode,
+      // The recording itself remains the English-language asset on localized
+      // pages; only the enclosing WebPage above takes the page locale.
+      inLanguage: 'en',
       ...(!narrated ? { abstract: page.transcript } : {}),
       ...(transcript ? { transcript } : {}),
       publisher: { '@type': 'Organization', name: 'WebBrain', url: origin + '/' },

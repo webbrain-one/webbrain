@@ -131,6 +131,21 @@ test('use case page and sitemap share the same media, metadata and route', () =>
   assert.ok(html.includes(`property="og:image" content="${result.video.thumbnailUrl}"`));
 });
 
+test('localized use-case pages keep the reused English recording language', () => {
+  const narrations = new Map([['test-demo', {
+    transcript: entry.transcript,
+    disclosure: 'This edited walkthrough uses an AI-generated voice.',
+  }]]);
+  const [result] = renderUseCases(template, [entry], css, {
+    origin, serializeScriptJson, narrations, localeCode: 'ja', localeBcp47: 'ja-JP',
+  });
+  const model = JSON.parse(result.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+
+  assert.equal(result.video.inLanguage, 'en');
+  assert.equal(model.inLanguage, 'ja-JP');
+  assert.equal(model.mainEntity.inLanguage, 'en');
+});
+
 test('a custom preview identifies the feature without linking to a different build', () => {
   const [{ recording }] = pages([{ ...entry, previewNote: 'Preview <cards> & tables' }]);
   assert.match(recording, /Preview &lt;cards&gt; &amp; tables/);
