@@ -33,7 +33,7 @@ function inside(root, target) {
   return rel && !rel.startsWith('..') && !path.isAbsolute(rel);
 }
 
-function handleProtocol(ses) {
+function handleProtocol(ses, { incognito = false } = {}) {
   const pagesDir = paths.pagesDir();
   const assetsDir = paths.asset();
   ses.protocol.handle('murshid', (request) => {
@@ -51,6 +51,10 @@ function handleProtocol(ses) {
     }
     if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
       return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } });
+    }
+    // These editors use the regular profile. Keep direct visits in Private.
+    if (incognito && ['boost.html', 'easel.html'].includes(path.basename(file))) {
+      return Response.redirect('murshid://newtab/');
     }
     // Pages are templates: they arrive in the interface language (app/i18n.js).
     if (file.startsWith(pagesDir) && file.endsWith('.html')) {

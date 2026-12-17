@@ -69,7 +69,9 @@ function createCommands(ctx) {
     webBrainCommand: (w, name) => !w?.incognito && ctx.sendExtensionCommand(w, name),
     toggleSidebar: (w) => {
       if (ctx.settings?.get?.('layoutMode') !== 'arc') return;
-      ctx.settings.set('sidebarCollapsed', !ctx.settings.get('sidebarCollapsed'));
+      const show = w?.sidebarConstrained || ctx.settings.get('sidebarCollapsed');
+      if (w?.sidebarConstrained) ctx.crx.closePanelInWindow(w);
+      ctx.settings.set('sidebarCollapsed', !show);
       ctx.refreshAllWindows?.();
       w?.layout();
     },
@@ -82,6 +84,7 @@ function createCommands(ctx) {
     },
     clearSiteCookies: (w) => ctx.clearSiteCookies?.(tabOf(w)),
     openAsApp: (w) => {
+      if (w?.incognito) return;
       const url = tabOf(w)?.url;
       if (url && /^https?:/i.test(url)) ctx.createWindow({ url, appMode: true });
     },
@@ -92,10 +95,12 @@ function createCommands(ctx) {
       if (tab !== w.activeTab) tab.discard?.();
     },
     newEasel: (w) => {
+      if (w?.incognito) return;
       const easel = ctx.easels?.create?.();
       if (easel) (w || ctx.createWindow({ empty: true })).addTab({ url: `murshid://easel/?id=${encodeURIComponent(easel.id)}` });
     },
     boostSite: (w) => {
+      if (w?.incognito) return;
       const tab = tabOf(w);
       if (tab && /^https?:/i.test(tab.url)) {
         w.addTab({ url: `murshid://boost/?host=${encodeURIComponent(new URL(tab.url).hostname)}`, after: tab });

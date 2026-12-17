@@ -93,6 +93,7 @@ function rowFor(item, index, terms) {
   row.dataset.index = String(index);
   row.setAttribute('role', 'option');
   row.setAttribute('aria-selected', String(selected));
+  if (item.type === 'unavailable') row.setAttribute('aria-disabled', 'true');
 
   const ico = el('span', 'ico');
   const name = GLYPHS[item.type] || 'globe';

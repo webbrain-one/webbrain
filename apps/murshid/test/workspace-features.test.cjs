@@ -236,6 +236,15 @@ test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h
   const fav = store.addFavorite({ spaceId: work.id, url: 'https://mail.example', title: 'Mail' });
   assert.equal(fav.spaceId, work.id);
 
+  // Explicit destinations move an existing pin without duplicating it.
+  assert.equal(store.pinTab({ spaceId: work.id, url: pin.homeUrl }).folderId, folder.id);
+  assert.equal(store.pinTab({ spaceId: work.id, url: pin.homeUrl, folderId: null }).folderId, null);
+  assert.equal(store.pinTab({ spaceId: 'default', url: pin.homeUrl, folderId: folder.id }), null);
+  store.updateFolder(folder.id, { collapsed: true });
+  assert.equal(store.pinTab({ spaceId: work.id, url: pin.homeUrl, folderId: folder.id }).id, pin.id);
+  assert.equal(store.snapshot().pinned.length, 1);
+  assert.equal(folder.collapsed, false);
+
   // Removing folder moves pinned tab back to top level rather than deleting it.
   assert.equal(store.removeFolder(folder.id), true);
   assert.equal(store.snapshot().pinned.find((p) => p.id === pin.id).folderId, null);
@@ -246,6 +255,9 @@ test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h
     { id: 3, url: 'https://audible.example', title: 'Music', audible: true, lastActiveAt: clock - ARCHIVE_AFTER_MS - 1000 },
     { id: 4, url: 'https://old-today.example', title: 'Old Today', spaceId: work.id, lastActiveAt: clock - ARCHIVE_AFTER_MS - 1000 },
     { id: 5, url: 'https://fresh-today.example', title: 'Fresh', spaceId: work.id, lastActiveAt: clock - 60_000 },
+    { id: 6, url: 'https://draft.example', hasDirtyInput: true, spaceId: work.id, lastActiveAt: clock - ARCHIVE_AFTER_MS },
+    { id: 7, url: pin.homeUrl, spaceId: work.id, lastActiveAt: clock - ARCHIVE_AFTER_MS },
+    { id: 8, url: fav.url, spaceId: work.id, lastActiveAt: clock - ARCHIVE_AFTER_MS },
   ];
   const expired = store.collectExpiredTodayTabs([{ incognito: false, appMode: false, activeTab: tabs[0], tabs }]);
   assert.equal(expired.length, 1);
@@ -255,6 +267,9 @@ test('spaces store manages spaces, folders, favorites, pinned home URLs, and 24h
   store.flush();
   const reloaded = new SpacesStore({ userData: dir, persist: true, now: () => clock });
   assert.equal(reloaded.snapshot().spaces.some((s) => s.id === work.id), true);
+  assert.deepEqual(reloaded.savedTabFlags(work.id, pin.homeUrl), { pinned: true, favorite: false });
+  assert.deepEqual(reloaded.savedTabFlags(work.id, fav.url), { pinned: false, favorite: true });
+  assert.deepEqual(reloaded.savedTabFlags('default', fav.url), { pinned: false, favorite: false });
   assert.equal(reloaded.getArchive()[0].url, 'https://old-today.example');
 });
 
@@ -309,6 +324,39 @@ test('easels store creates, updates, sanitizes media URLs, and persists items an
 // ---------------------------------------------------------------------------
 // 6. Omnibox: Site Search, Actions, Tabs (%), Archive, WebBrain (@/?), Learned Prefs
 // ---------------------------------------------------------------------------
+
+test('WebBrain prompts and private searches stay out of suggestions and learned preferences', (t) => {
+  const dir = withTempDir(t);
+  const { Omnibox, wantsRemote } = loadWithElectron('../app/omnibox', { app: { getPath: () => dir } });
+  const { OmniboxPrefs, PREFS_FILE } = require('../app/omnibox-prefs');
+  const file = path.join(dir, PREFS_FILE);
+  fs.writeFileSync(file, JSON.stringify({ picks: { 'webbrain:ask:old prompt': { count: 1 } } }));
+  const prefs = new OmniboxPrefs({ userData: dir });
+  const win = { incognito: false };
+  const privateWin = { incognito: true };
+  const settings = makeFakeSettings({ searchSuggestions: true });
+  const omnibox = new Omnibox({
+    settings, webBrainId: 'test', omniboxPrefs: prefs,
+    history: { entries: new Map(), version: 0 },
+    spaces: { getArchive: () => [{ id: 'test', url: 'https://saved.example/' }] },
+  });
+  for (const prefix of ['@', '@webbrain ', '?', '/ask ', '/act ']) {
+    const text = prefix + 'private prompt';
+    assert.equal(wantsRemote(text), false);
+    const result = omnibox.suggest(win, text);
+    assert.equal(result.items[0].prompt, 'private prompt');
+    assert.equal(omnibox.stateFor(win).timer, null);
+    prefs.record(result.items[0].key);
+    assert.equal(omnibox.suggest(privateWin, text).items[0].type, 'unavailable');
+  }
+  prefs.flush();
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).picks, {});
+  assert.equal(wantsRemote('saved'), true);
+  assert.equal(omnibox.suggest(privateWin, 'saved').items.some(item => item.type === 'archive'), false);
+  assert.equal(omnibox.stateFor(privateWin).timer, null);
+  assert.equal(omnibox.suggest(win, '@').items[0].actionId, 'open-webbrain');
+  assert.equal(omnibox.suggest(win, '@airfare').items[0].prompt, 'airfare');
+});
 
 test('omnibox prefs learn picks with decay and omnibox exposes WebBrain, actions, tabs, site search, and archive', (t) => {
   const dir = withTempDir(t);

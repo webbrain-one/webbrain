@@ -366,6 +366,7 @@ function renderToolbar() {
   els.boostBtn.classList.toggle('active', Boolean(state.boost?.enabled));
 
   const webBrainLoaded = state.webBrain?.loaded && !state.incognito;
+  els.address.placeholder = t('ui.addressPlaceholder') + (webBrainLoaded ? ' · @WebBrain' : '');
   els.webbrain.hidden = Boolean(state.incognito);
   els.webbrain.disabled = !webBrainLoaded;
   els.webbrain.title = webBrainLoaded ? t('ui.webBrainTip', { key: 'Alt+Shift+W' }) : t('ui.webBrainMissing');
@@ -499,9 +500,12 @@ function renderSidebar() {
   els.sidebar.style.setProperty('--space-color', activeSpace.color || '#a87a22');
   els.spaceDot.style.background = activeSpace.color || '#a87a22';
   els.spaceName.textContent = `${activeSpace.icon} ${activeSpace.name}`;
+  const currentUrl = activeTab()?.url;
+  const canSave = !state.incognito && /^https?:/i.test(currentUrl || '');
 
   // Favorites grid
   const favs = spacesData.favorites.filter((f) => f.spaceId === activeSpace.id);
+  els.favAdd.disabled = !canSave || favs.some((f) => f.url === currentUrl);
   els.favoritesGrid.replaceChildren(...favs.map((fav) => {
     const tile = document.createElement('div');
     tile.className = 'fav-tile';
@@ -521,7 +525,7 @@ function renderSidebar() {
     del.addEventListener('click', (e) => { e.stopPropagation(); api.invoke('removeFavorite', fav.id); });
     tile.append(del);
     tile.addEventListener('click', () => {
-      const open = state.tabs.find((tab) => tab.url === fav.url);
+      const open = state.tabs.find((tab) => tab.spaceId === activeSpace.id && tab.url === fav.url);
       if (open) api.invoke('selectTab', open.id);
       else api.invoke('navigate', fav.url, { kind: 'url', newTab: true });
     });
@@ -531,45 +535,52 @@ function renderSidebar() {
   // Pinned & Folders
   const folders = spacesData.folders.filter((f) => f.spaceId === activeSpace.id);
   const pinned = spacesData.pinned.filter((p) => p.spaceId === activeSpace.id);
+  const currentPin = pinned.find((p) => p.homeUrl === currentUrl);
+  els.pinAdd.disabled = !canSave || currentPin?.folderId === null;
+  const pinRow = (pin) => makeSidebarRow({
+    title: pin.title,
+    favicon: pin.favicon,
+    active: currentUrl === pin.url || currentUrl === pin.homeUrl,
+    onClick: () => api.invoke('openPinned', pin.id),
+    onReset: () => api.invoke('openPinned', pin.id, { reset: true }),
+    onAction: () => api.invoke('unpinTab', pin.id),
+  });
   const pinnedFrag = document.createDocumentFragment();
   for (const fld of folders) {
     const head = document.createElement('div');
     head.className = 'sb-folder-head';
-    head.innerHTML = `<svg><use href="#i-folder"/></svg><span class="sb-title"></span>`;
+    head.innerHTML = `
+      <button type="button" class="sb-folder-toggle"><svg><use href="#i-folder"/></svg><span class="sb-title" dir="auto"></span></button>
+      <button type="button" class="sb-mini-btn sb-folder-pin"></button>
+      <button type="button" class="sb-mini-btn sb-folder-remove">×</button>`;
     head.querySelector('.sb-title').textContent = fld.title;
-    head.addEventListener('click', () => api.invoke('toggleFolder', fld.id));
+    const toggle = head.querySelector('.sb-folder-toggle');
+    toggle.title = fld.title;
+    toggle.setAttribute('aria-expanded', String(!fld.collapsed));
+    toggle.addEventListener('click', () => api.invoke('toggleFolder', fld.id));
+    const add = head.querySelector('.sb-folder-pin');
+    add.textContent = t('arc.pin');
+    add.disabled = !canSave || currentPin?.folderId === fld.id;
+    add.setAttribute('aria-label', `${t('arc.pin')} · ${fld.title}`);
+    add.addEventListener('click', () => api.invoke('pinActiveTab', fld.id));
+    const remove = head.querySelector('.sb-folder-remove');
+    remove.title = `${t('mac.delete')} · ${fld.title}`;
+    remove.setAttribute('aria-label', remove.title);
+    remove.addEventListener('click', () => api.invoke('removeFolder', fld.id));
     pinnedFrag.append(head);
     if (!fld.collapsed) {
       const body = document.createElement('div');
       body.className = 'sb-folder-body';
-      for (const pin of pinned.filter((p) => p.folderId === fld.id)) {
-        body.append(makeSidebarRow({
-          title: pin.title,
-          favicon: pin.favicon,
-          active: activeTab()?.url === pin.url || activeTab()?.url === pin.homeUrl,
-          onClick: () => api.invoke('openPinned', pin.id),
-          onReset: () => api.invoke('openPinned', pin.id, { reset: true }),
-          onAction: () => api.invoke('unpinTab', pin.id),
-        }));
-      }
+      for (const pin of pinned.filter((p) => p.folderId === fld.id)) body.append(pinRow(pin));
       pinnedFrag.append(body);
     }
   }
-  for (const pin of pinned.filter((p) => !p.folderId)) {
-    pinnedFrag.append(makeSidebarRow({
-      title: pin.title,
-      favicon: pin.favicon,
-      active: activeTab()?.url === pin.url || activeTab()?.url === pin.homeUrl,
-      onClick: () => api.invoke('openPinned', pin.id),
-      onReset: () => api.invoke('openPinned', pin.id, { reset: true }),
-      onAction: () => api.invoke('unpinTab', pin.id),
-    }));
-  }
+  for (const pin of pinned.filter((p) => !p.folderId)) pinnedFrag.append(pinRow(pin));
   els.pinnedList.replaceChildren(pinnedFrag);
 
   // Today tabs
-  const todayTabs = state.tabs.filter((tab) => !tab.spaceId || tab.spaceId === activeSpace.id);
-  const visibleToday = todayTabs.length ? todayTabs : state.tabs;
+  const visibleToday = state.tabs.filter((tab) => state.incognito || !tab.spaceId || tab.spaceId === activeSpace.id);
+  els.todayClear.disabled = visibleToday.length < 2;
   const groupMap = new Map((state.groups || []).map((g) => [g.id, g]));
   const seenGroups = new Set();
   const todayFrag = document.createDocumentFragment();
@@ -600,7 +611,7 @@ function renderSidebar() {
   els.todayList.replaceChildren(todayFrag);
 
   // Archive drawer
-  els.archiveDrawer.hidden = !archiveOpen;
+  els.archiveDrawer.hidden = !archiveOpen || state.incognito;
   els.libArchive.classList.toggle('active', archiveOpen);
   if (archiveOpen) {
     const q = els.archiveFilter.value.trim().toLowerCase();
@@ -712,14 +723,23 @@ els.spaceAdd.addEventListener('click', () => {
 els.favAdd.addEventListener('click', () => api.invoke('addFavorite'));
 els.pinAdd.addEventListener('click', () => api.invoke('pinActiveTab'));
 els.folderAdd.addEventListener('click', () => {
-  const count = (state.spaces?.folders?.length || 0) + 1;
-  api.invoke('createFolder', `Folder ${count}`);
+  const used = new Set(state.spaces?.folders.filter((f) => f.spaceId === state.activeSpaceId).map((f) => f.title));
+  const folder = t('arc.folder').replace(/^\+\s*/, '');
+  let n = 1;
+  while (used.has(`${folder} ${numberFormat.format(n)}`)) ++n;
+  api.invoke('createFolder', `${folder} ${numberFormat.format(n)}`);
 });
 els.todayClear.addEventListener('click', () => api.invoke('clearToday'));
 els.sidebarNewTab.addEventListener('click', () => api.invoke('newTab'));
 els.libArchive.addEventListener('click', () => {
   archiveOpen = !archiveOpen;
   renderSidebar();
+  if (archiveOpen) {
+    els.archiveFilter.focus({ preventScroll: true });
+    els.archiveDrawer.scrollIntoView({ block: 'start', container: 'nearest' });
+  } else {
+    els.todayList.querySelector('.active')?.scrollIntoView({ block: 'nearest', container: 'nearest' });
+  }
 });
 els.archiveFilter.addEventListener('input', () => renderSidebar());
 els.libEasel.addEventListener('click', () => api.invoke('newEasel'));
@@ -749,6 +769,7 @@ const omni = {
   siteSearchHint: null, // hint when typed keyword matches a Site Search
   open: false,
   seq: 0,
+  pending: null,
   composing: false,
   popupFocused: false, // a click in the list took focus for a moment
 };
@@ -800,8 +821,9 @@ function requestSuggestions(allowInline) {
     return;
   }
   const seq = ++omni.seq;
-  api.invoke('suggest', text, { seq, allowInline, siteSearchId: omni.siteSearch?.id || null }).then((result) => {
+  omni.pending = api.invoke('suggest', text, { seq, allowInline, siteSearchId: omni.siteSearch?.id || null }).then((result) => {
     if (!result || result.seq !== omni.seq || document.activeElement !== els.address) return;
+    omni.pending = null;
     showSuggestions(result, text, true);
   });
 }
@@ -848,6 +870,7 @@ function renderSuggestions() {
 
 function closeSuggestions() {
   omni.seq += 1; // answers still on their way are no longer wanted
+  omni.pending = null;
   omni.items = [];
   omni.itemsFor = null;
   omni.selected = 0;
@@ -895,6 +918,15 @@ function endEditing() {
 
 /** Enter, or a click in the list: do what the highlighted row (or the text) says. */
 function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) {
+  // Enter can arrive in the same tick as a paste or the final keystroke.
+  // Never fall through to a web search while a prompt/command is resolving.
+  if (omni.pending) {
+    const seq = omni.seq;
+    omni.pending.then(() => {
+      if (seq === omni.seq && !omni.pending) accept({ index: 0, newTab, wwwCom });
+    });
+    return;
+  }
   newTab ||= omni.commandBar;
   const value = els.address.value.trim();
   const item = omni.open ? omni.items[index] : null;
@@ -911,7 +943,8 @@ function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) 
       return;
     }
   }
-  if (usable?.key) api.invoke('recordOmniboxPick', usable.key);
+  if (usable?.type === 'unavailable') return;
+  if (usable?.key && usable.type !== 'webbrain') api.invoke('recordOmniboxPick', usable.key);
 
   if (usable?.type === 'action') {
     endEditing();
@@ -949,6 +982,12 @@ function accept({ index = omni.selected, newTab = false, wwwCom = false } = {}) 
     return;
   }
   if (!value) return;
+  if (/^[>%@?]|^\/(?:ask|act)(?:\s|$)/i.test(value)) {
+    // Escape dismissed the results, or the filter matched nothing.
+    omni.userText = value;
+    requestSuggestions(false);
+    return;
+  }
   endEditing();
   api.invoke('navigate', value, { kind: 'input', newTab });
 }
@@ -1161,6 +1200,7 @@ $('find-close').addEventListener('click', closeFind);
 api.on('murshid:state', (next) => {
   const previousTabId = state.activeId;
   const switched = next.activeId !== state.activeId;
+  const sidebarWasHidden = els.sidebar.hidden;
   state = next;
   if (switched) {
     editing = false;
@@ -1172,6 +1212,11 @@ api.on('murshid:state', (next) => {
     if (!els.findbar.hidden) closeFind({ focusContent: false, tabId: previousTabId });
   }
   render();
+  // Keep a manual scroll position during unrelated loading and title updates.
+  if (!els.sidebar.hidden && (switched || sidebarWasHidden)) {
+    els.todayList.querySelector('.active')?.scrollIntoView({ block: 'nearest', container: 'nearest' });
+    els.spaceSwitcher.querySelector('.active')?.scrollIntoView({ block: 'nearest', container: 'nearest' });
+  }
   if (switched && document.hasFocus() && document.activeElement === els.address) {
     // Switched tabs with the address bar focused: show the new tab's address.
     els.address.value = activeTab()?.displayUrl || '';

@@ -173,11 +173,13 @@ function popupMainMenu(ctx, w, { x, y }) {
     {
       label: t('menu.moreTools'),
       submenu: [
-        { label: t('menu.openAsApp'), enabled: isWebPage, click: () => c.openAsApp(w) },
-        { label: t('menu.boostSite'), enabled: isWebPage, click: () => c.boostSite(w) },
-        { label: t('menu.zapElement'), enabled: isWebPage, click: () => c.zapElement(w) },
-        { label: t('menu.newEasel'), click: () => c.newEasel(w) },
-        { type: 'separator' },
+        ...(!w.incognito ? [
+          { label: t('menu.openAsApp'), enabled: isWebPage, click: () => c.openAsApp(w) },
+          { label: t('menu.boostSite'), enabled: isWebPage, click: () => c.boostSite(w) },
+          { label: t('menu.zapElement'), enabled: isWebPage, click: () => c.zapElement(w) },
+          { label: t('menu.newEasel'), click: () => c.newEasel(w) },
+          { type: 'separator' },
+        ] : []),
         { label: t('menu.devTools'), accelerator: 'F12', click: () => c.devTools(w) },
         { label: t('menu.viewSource'), accelerator: `${mod}+U`, click: () => c.viewSource(w) },
         { label: t('menu.inspectPanel'), enabled: Boolean(w.panelContents()), click: () => c.panelDevTools(w) },
@@ -202,6 +204,7 @@ function popupMainMenu(ctx, w, { x, y }) {
 }
 
 function popupTabMenu(ctx, w, tab, { x, y }) {
+  const tabs = w.tabsInLayout();
   const groupId = ctx.crx?.groupIdOfTab?.(tab.id) ?? -1;
   const groups = ctx.crx?.groupsForWindow?.(w.id) || [];
   const isWeb = /^https?:/i.test(tab.url || '');
@@ -223,18 +226,18 @@ function popupTabMenu(ctx, w, tab, { x, y }) {
     ] : []),
   ] : [];
 
-  const arcItems = !w.incognito && ctx.spaces && isWeb ? [
+  const arcItems = w.spaces && isWeb ? [
     {
       label: t('tabMenu.pinToSpace'),
       click: () => {
-        ctx.spaces.pinTab({ spaceId: w.activeSpaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
+        w.spaces.pinTab({ spaceId: tab.spaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
         ctx.refreshAllWindows?.();
       },
     },
     {
       label: t('tabMenu.addFavorite'),
       click: () => {
-        ctx.spaces.addFavorite({ spaceId: w.activeSpaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
+        w.spaces.addFavorite({ spaceId: tab.spaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
         ctx.refreshAllWindows?.();
       },
     },
@@ -258,13 +261,13 @@ function popupTabMenu(ctx, w, tab, { x, y }) {
     { label: t('tabMenu.close'), click: () => w.closeTab(tab) },
     {
       label: t('tabMenu.closeOthers'),
-      enabled: w.tabs.length > 1,
-      click: () => w.tabs.filter((other) => other !== tab).forEach((other) => w.closeTab(other)),
+      enabled: tabs.length > 1,
+      click: () => tabs.filter((other) => other !== tab).forEach((other) => w.closeTab(other)),
     },
     {
       label: t('tabMenu.closeRight'),
-      enabled: w.tabs.indexOf(tab) < w.tabs.length - 1,
-      click: () => w.tabs.slice(w.tabs.indexOf(tab) + 1).forEach((other) => w.closeTab(other)),
+      enabled: tabs.indexOf(tab) < tabs.length - 1,
+      click: () => tabs.slice(tabs.indexOf(tab) + 1).forEach((other) => w.closeTab(other)),
     },
     { type: 'separator' },
     { label: t('tabMenu.reopen'), enabled: w.closedTabs.length > 0, click: () => w.reopenClosedTab() },

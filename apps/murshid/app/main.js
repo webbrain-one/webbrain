@@ -12,7 +12,7 @@ const { ElectronChromeExtensions } = require('electron-chrome-extensions');
 
 if (process.argv.includes('--mcp')) {
   const { bridgeStdio, resolveSocketPath } = require('./mcp/stdio');
-  bridgeStdio(resolveSocketPath(process.argv.slice(2)));
+  bridgeStdio(resolveSocketPath(process.argv.slice(process.defaultApp ? 2 : 1)));
 }
 
 const paths = require('./paths');
@@ -156,7 +156,7 @@ const ctx = {
     incSes.setUserAgent(app.userAgentFallback);
     identity.install(incSes, this.settings, this);
     this.adblock?.attachSession?.(incSes);
-    handleProtocol(incSes);
+    handleProtocol(incSes, { incognito: true });
     incSes.registerPreloadScript({ id: 'murshid-pages', type: 'frame', filePath: path.join(__dirname, 'pages', 'preload.js') });
     incSes.registerPreloadScript({ id: 'murshid-commands', type: 'frame', filePath: path.join(__dirname, 'commands-preload.js') });
     installPermissions(this, { ses: incSes, persist: false });
@@ -288,6 +288,8 @@ const ctx = {
   },
   /** The site in this tab whose ads Murshid blocks or allows, with the choice; null when it filters nothing there. */
   adblockSite(tab) {
+    // Per-site exceptions are saved in the normal profile.
+    if (tab?.owner?.incognito) return null;
     const site = this.adblock?.enabled ? this.adblock.siteOf(tab?.url) : null;
     return site ? { site, allowed: this.adblock.isAllowed(site) } : null;
   },
@@ -366,7 +368,7 @@ async function start() {
     selectTab: (wc) => {
       const w = ctx.windowForTab(wc.id);
       const tab = w?.getTab(wc.id);
-      if (tab && w.activeTab !== tab) w.selectTab(tab);
+      if (tab && w.registeringTab !== tab && w.activeTab !== tab) w.selectTab(tab);
     },
     removeTab: (wc) => {
       const w = ctx.windowForTab(wc.id);
@@ -578,6 +580,7 @@ function installUiIpc() {
     const w = windowOf(event.sender);
     if (!w) return null;
     const tab = w.activeTab;
+    const spaces = w.spaces;
     const byId = (id) => w.getTab(Number(id));
     switch (command) {
       case 'ready':
@@ -641,6 +644,7 @@ function installUiIpc() {
           'switch-layout': () => c.switchLayout(w),
           'toggle-sidebar': () => c.toggleSidebar(w),
           'toggle-webbrain': () => c.webBrain(w),
+          'open-webbrain': () => { if (!w.visiblePanelKey) c.webBrain(w); },
           settings: () => c.settings(w),
           updates: () => c.updates(w),
           about: () => c.about(w),
@@ -685,38 +689,37 @@ function installUiIpc() {
       case 'sidebarResizeEnd':
         endPanelDrag(w);
         return null;
-      case 'selectSpace': {
-        const spaceId = String(args[0] || '');
-        const space = ctx.spaces?.selectSpace(spaceId);
-        if (space) {
-          w.activeSpaceId = space.id;
-          const match = w.tabs.find((t) => t.spaceId === space.id);
-          if (match) w.selectTab(match);
-          else w.scheduleState();
-        }
+      case 'selectSpace':
+        w.selectSpace(String(args[0] || ''));
         return null;
-      }
       case 'createSpace': {
-        const sp = ctx.spaces?.createSpace(args[0] || {});
+        const sp = spaces?.createSpace(args[0] || {});
         if (sp) {
-          w.activeSpaceId = sp.id;
+          w.selectSpace(sp.id);
           ctx.refreshAllWindows();
         }
         return sp || null;
       }
       case 'updateSpace':
-        ctx.spaces?.updateSpace(String(args[0] || ''), args[1] || {});
+        spaces?.updateSpace(String(args[0] || ''), args[1] || {});
         ctx.refreshAllWindows();
         return null;
       case 'removeSpace':
-        if (ctx.spaces?.removeSpace(String(args[0] || ''))) {
-          w.activeSpaceId = ctx.spaces.data.activeSpaceId;
+        if (spaces?.removeSpace(String(args[0] || ''))) {
+          for (const other of ctx.windows) {
+            if (other.spaces !== spaces) continue;
+            if (other.activeSpaceId === args[0]) other.activeSpaceId = spaces.data.activeSpaceId;
+            for (const t of other.tabs) {
+              if (t.spaceId === args[0]) t.spaceId = spaces.data.activeSpaceId;
+            }
+          }
+          ctx.scheduleSessionSave();
           ctx.refreshAllWindows();
         }
         return null;
       case 'openPinned': {
         const [pinId, opts] = args;
-        const pin = ctx.spaces?.data.pinned.find((p) => p.id === pinId);
+        const pin = spaces?.data.pinned.find((p) => p.id === pinId);
         if (!pin) return null;
         const existing = w.tabs.find((t) => t.spaceId === pin.spaceId && (t.url === pin.url || t.url === pin.homeUrl));
         if (existing) {
@@ -729,46 +732,46 @@ function installUiIpc() {
       }
       case 'pinActiveTab':
         if (tab && /^https?:/i.test(tab.url || '')) {
-          ctx.spaces?.pinTab({ spaceId: w.activeSpaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
+          spaces?.pinTab({ spaceId: tab.spaceId, url: tab.url, title: tab.title, favicon: tab.favicon, folderId: args[0] || null });
           ctx.refreshAllWindows();
         }
         return null;
       case 'unpinTab':
-        ctx.spaces?.unpinTab(String(args[0] || ''));
+        spaces?.unpinTab(String(args[0] || ''));
         ctx.refreshAllWindows();
         return null;
       case 'createFolder':
-        ctx.spaces?.createFolder({ spaceId: w.activeSpaceId, title: String(args[0] || 'Folder') });
+        spaces?.createFolder({ spaceId: w.activeSpaceId, title: String(args[0] || 'Folder') });
         ctx.refreshAllWindows();
         return null;
       case 'toggleFolder': {
-        const fld = ctx.spaces?.data.folders.find((f) => f.id === args[0]);
+        const fld = spaces?.data.folders.find((f) => f.id === args[0]);
         if (fld) {
-          ctx.spaces.updateFolder(fld.id, { collapsed: !fld.collapsed });
+          spaces.updateFolder(fld.id, { collapsed: !fld.collapsed });
           ctx.refreshAllWindows();
         }
         return null;
       }
       case 'removeFolder':
-        ctx.spaces?.removeFolder(String(args[0] || ''));
+        spaces?.removeFolder(String(args[0] || ''));
         ctx.refreshAllWindows();
         return null;
       case 'addFavorite':
         if (tab && /^https?:/i.test(tab.url || '')) {
-          ctx.spaces?.addFavorite({ spaceId: w.activeSpaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
+          spaces?.addFavorite({ spaceId: tab.spaceId, url: tab.url, title: tab.title, favicon: tab.favicon });
           ctx.refreshAllWindows();
         }
         return null;
       case 'removeFavorite':
-        ctx.spaces?.removeFavorite(String(args[0] || ''));
+        spaces?.removeFavorite(String(args[0] || ''));
         ctx.refreshAllWindows();
         return null;
       case 'restoreArchived': {
         const id = String(args[0] || '');
-        const entry = ctx.spaces?.getArchive().find((a) => a.id === id);
+        const entry = spaces?.getArchive().find((a) => a.id === id);
         if (entry) {
           w.addTab({ url: entry.url, spaceId: entry.spaceId || w.activeSpaceId });
-          ctx.spaces.removeArchived(id);
+          spaces.removeArchived(id);
           ctx.refreshAllWindows();
         }
         return null;
@@ -807,7 +810,7 @@ function installUiIpc() {
         const { Menu } = require('electron');
         const host = new URL(tab.url).hostname;
         const origin = new URL(tab.url).origin;
-        const perms = ctx.permissions?.listForOrigin(origin) || [];
+        const perms = w.incognito ? [] : ctx.permissions?.listForOrigin(origin) || [];
         const adblock = ctx.adblockSite(tab);
         const items = [
           ...(adblock ? [{
@@ -817,9 +820,11 @@ function installUiIpc() {
             click: () => ctx.toggleAdblock(tab),
           }] : []),
           { label: i18n.t('menu.clearCookies', { host }), click: () => ctx.commands.run.clearSiteCookies(w) },
-          { label: i18n.t('menu.boostSite'), click: () => ctx.commands.run.boostSite(w) },
-          { label: i18n.t('menu.zapElement'), click: () => ctx.commands.run.zapElement(w) },
-          { label: i18n.t('menu.openAsApp'), click: () => ctx.commands.run.openAsApp(w) },
+          ...(!w.incognito ? [
+            { label: i18n.t('menu.boostSite'), click: () => ctx.commands.run.boostSite(w) },
+            { label: i18n.t('menu.zapElement'), click: () => ctx.commands.run.zapElement(w) },
+            { label: i18n.t('menu.openAsApp'), click: () => ctx.commands.run.openAsApp(w) },
+          ] : []),
           ...(perms.length ? [
             { type: 'separator' },
             { label: i18n.t('site.resetPermissions'), click: () => ctx.permissions.resetOrigin(origin) },
@@ -1093,6 +1098,7 @@ function installPageIpc() {
     if (!url.startsWith('murshid://')) return null;
     const w = ctx.windowForContents(event.sender);
     const tab = w?.tabs.find((t) => t.wc === event.sender);
+    if (/^(boost|easel)/.test(command) && (!tab || w.incognito)) return null;
     // Update actions belong only to an owned, top-level Updates page.
     if (['updateStatus', 'checkUpdates', 'downloadUpdate', 'installUpdate'].includes(command)) {
       if (!tab || event.senderFrame !== event.sender.mainFrame || new URL(url).hostname !== 'updates') return null;
@@ -1104,6 +1110,7 @@ function installPageIpc() {
     switch (command) {
       case 'info':
         return {
+          incognito: Boolean(w?.incognito),
           version: app.getVersion(),
           chrome: process.versions.chrome,
           electron: process.versions.electron,
@@ -1141,7 +1148,7 @@ function installPageIpc() {
           },
           mcpSocketPath: ctx.mcp?.socketPath || '',
           mcpStdioScript: path.join(__dirname, 'mcp', 'stdio.js'),
-          historyCount: ctx.history.count(),
+          historyCount: tab && !w.incognito ? ctx.history.count() : null,
           searchEngines: Object.entries(SEARCH_ENGINES).map(([id, e]) => ({ id, name: e.name })),
           languages: LANGUAGES.map((id) => ({
             id,
@@ -1208,10 +1215,14 @@ function installPageIpc() {
         ctx.settings.set('mcpApprovedClients', {});
         return {};
       case 'mcpCopyConfig': {
+        // Electron's Node mode can read app.asar and keeps stdin/stdout piped
+        // on Windows, where launching the GUI executable loses the client pipe.
         const stdioPath = path.join(__dirname, 'mcp', 'stdio.js');
+        const murshid = { command: process.execPath, args: [stdioPath], env: { ELECTRON_RUN_AS_NODE: '1' } };
+        const quote = (s) => process.platform === 'win32' ? `"${s}"` : `'${s.replaceAll("'", "'\\''")}'`;
         const snippet = args[0] === 'cli'
-          ? `claude mcp add murshid -- ${JSON.stringify(process.execPath)} ${JSON.stringify(stdioPath)}`
-          : JSON.stringify({ mcpServers: { murshid: { command: 'node', args: [stdioPath] } } }, null, 2);
+          ? `claude mcp add murshid -e ELECTRON_RUN_AS_NODE=1 -- ${quote(process.execPath)} ${quote(stdioPath)}`
+          : JSON.stringify({ mcpServers: { murshid } }, null, 2);
         clipboard.writeText(snippet);
         return snippet;
       }
@@ -1253,13 +1264,47 @@ function installPageIpc() {
         return ctx.easels?.remove(String(args[0] || '')) || false;
       case 'easelCaptureTab': {
         const easelId = String(args[0] || '');
-        const candidate = w?.tabs?.find((t) => t !== tab && !t.discarded && /^https?:/i.test(t.url));
+        if (!tab || w.incognito || w.activeTab !== tab || event.senderFrame !== event.sender.mainFrame ||
+            new URL(url).hostname !== 'easel' || !ctx.easels?.get(easelId)) return null;
+        const candidate = w.tabs
+          .filter((t) => t !== tab && !t.discarded && !t.pendingClose && /^https?:/i.test(t.url) &&
+            (ctx.settings.get('layoutMode') !== 'arc' || t.spaceId === tab.spaceId))
+          .sort((a, b) => b.lastActiveAt - a.lastActiveAt)[0];
         if (!candidate) return null;
-        const img = await candidate.wc.capturePage();
-        return ctx.easels?.addItem(easelId, { kind: 'image', src: img.toDataURL(), text: candidate.title, url: candidate.url }) || null;
+        // Background tabs are detached. Give the most recent page a surface
+        // underneath the board for the capture without switching tabs or focus.
+        const { view, wc, url: sourceUrl } = candidate;
+        const content = w.win.contentView;
+        let timer;
+        try {
+          view.setBounds(tab.view.getBounds());
+          content.addChildView(view, 0);
+          const image = await Promise.race([
+            wc.capturePage().catch(async () => {
+              // A tab opened in the background may still need its first paint.
+              await new Promise((resolve) => setTimeout(resolve, 120));
+              if (wc.isDestroyed() || candidate.url !== sourceUrl) return null;
+              return wc.capturePage().catch(() => null);
+            }),
+            new Promise((resolve) => { timer = setTimeout(() => resolve(null), 3000); }),
+          ]);
+          if (!image || image.isEmpty() || wc.isDestroyed() || candidate.url !== sourceUrl) return null;
+          // Keep transparent page backgrounds and fit the store's data URL limit.
+          const { width, height } = image.getSize();
+          const preview = (size) => image.resize(width > height ? { width: size } : { height: size });
+          let src = (Math.max(width, height) > 640 ? preview(640) : image).toDataURL();
+          if (src.length > 500_000) src = preview(300).toDataURL();
+          if (src.length > 500_000) return null;
+          return ctx.easels.addItem(easelId, { kind: 'image', src, text: candidate.title, url: sourceUrl });
+        } finally {
+          clearTimeout(timer);
+          if (!w.win.isDestroyed() && w.activeTab !== candidate && !wc.isDestroyed()) content.removeChildView(view);
+        }
       }
       case 'clearHistory':
+        if (!tab || w.incognito || event.senderFrame !== event.sender.mainFrame || new URL(url).hostname !== 'settings') return null;
         ctx.history.clear();
+        ctx.omniboxPrefs.clear();
         return ctx.history.count();
       case 'navigate': {
         const target = resolveInput(String(args[0] || ''), (q) => ctx.settings.searchUrl(q));

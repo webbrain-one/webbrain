@@ -228,11 +228,18 @@ class SpacesStore {
     return true;
   }
 
-  pinTab({ spaceId, url, title = '', favicon = null, folderId = null }) {
+  pinTab({ spaceId, url, title = '', favicon = null, folderId }) {
     if (!url) return null;
     const targetSpace = this.ensureSpace(spaceId).id;
+    const folder = folderId && this.data.folders.find((f) => f.id === folderId && f.spaceId === targetSpace);
+    if (folderId && !folder) return null;
+    if (folder) folder.collapsed = false;
     const existing = this.data.pinned.find((p) => p.spaceId === targetSpace && p.homeUrl === url);
-    if (existing) return existing;
+    if (existing) {
+      // The sidebar chooses a destination. Context-menu pins keep their folder.
+      if (folderId !== undefined) this.updatePinned(existing.id, { folderId });
+      return existing;
+    }
     const item = {
       id: `pin-${randomUUID().slice(0, 8)}`,
       spaceId: targetSpace,
@@ -240,7 +247,7 @@ class SpacesStore {
       homeUrl: url,
       title: String(title || url).slice(0, 120),
       favicon: favicon || null,
-      folderId: folderId && this.data.folders.some((f) => f.id === folderId && f.spaceId === targetSpace) ? folderId : null,
+      folderId: folderId || null,
     };
     this.data.pinned.push(item);
     this.scheduleSave();
@@ -266,6 +273,14 @@ class SpacesStore {
       return true;
     }
     return false;
+  }
+
+  // Pins and favorites are saved per URL and Space, independently of live tabs.
+  savedTabFlags(spaceId, url) {
+    return {
+      pinned: this.data.pinned.some((p) => p.spaceId === spaceId && (p.url === url || p.homeUrl === url)),
+      favorite: this.data.favorites.some((f) => f.spaceId === spaceId && f.url === url),
+    };
   }
 
   archiveTab({ url, title = '', favicon = null, spaceId = null }) {
@@ -305,10 +320,12 @@ class SpacesStore {
       if (!w || w.incognito || w.appMode) continue;
       for (const tab of w.tabs || []) {
         if (tab === w.activeTab || tab.pinned || tab.favorite || tab.pinnedId) continue;
-        if (tab.audible || tab.recording || tab.agentAttached || tab.loading) continue;
+        if (tab.audible || tab.recording || tab.agentAttached || tab.loading || tab.hasDirtyInput) continue;
         if (!isArchivableUrl(tab.url)) continue;
         const lastActive = Number(tab.lastActiveAt) || 0;
         if (!lastActive || (now - lastActive) < archiveAfterMs) continue;
+        const saved = this.savedTabFlags(tab.spaceId, tab.url);
+        if (saved.pinned || saved.favorite) continue;
         const entry = this.archiveTab({
           url: tab.url,
           title: tab.title,
