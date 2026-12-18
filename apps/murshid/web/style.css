@@ -609,20 +609,6 @@ section { position: relative; }
   color: var(--crimson);
 }
 .card-link:hover { color: var(--crimson-deep); text-decoration: underline; text-underline-offset: 4px; }
-.plate-emblem {
-  display: grid;
-  place-items: center;
-}
-.plate-emblem svg {
-  position: relative;
-  z-index: 1;
-  width: 58%;
-  height: 58%;
-  color: var(--gold-hi);
-  stroke-width: 1.4;
-  transition: transform .8s cubic-bezier(.2, .7, .2, 1);
-}
-.card:hover .plate-emblem svg { transform: scale(1.06); }
 
 /* ------------------------------------------------------------- screenshot */
 
