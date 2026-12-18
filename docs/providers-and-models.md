@@ -545,11 +545,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 124 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 125 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **159 built-in providers on Chromium** and **158
+Settings → Models → LLM lists **160 built-in providers on Chromium** and **159
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -571,7 +571,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `onomeo`                                                                                                                                                                                                                                                                                                                       |
 | `teamorouter`                                                                                                                                                                                                                                                                                                                  |
 | `maple`, `strata` |
-| `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
+| `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `scrokroad`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
 | `morse` |
 
 Most use the OpenAI-compatible Chat Completions contract and bearer API keys.

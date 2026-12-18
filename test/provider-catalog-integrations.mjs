@@ -260,6 +260,7 @@ for (const browser of ['chrome', 'firefox']) {
     ['redpill', 'https://api.redpill.ai/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['router', 'private', 'uncensored']],
     ['refuseless', 'https://api.refuseless.com/v1', 'deepseek-v4.1-flash-abliterated', ['cloud', 'uncensored']],
     ['routerhub', 'https://api.routerhub.ai/v1', 'deepseek/deepseek-v4.1-flash', ['router', 'uncensored']],
+    ['scrokroad', 'https://api.scrokroad.com/v1', 'deepseek-v4.1-flash-uncensored', ['cloud', 'uncensored']],
     ['silkcompute', 'https://api.silkcompute.com/v1', 'deepseek-v4.1-flash-1017-uncensored', ['cloud', 'private', 'uncensored']],
     ['uncensoredai', 'https://uncensoredai.click/v1', 'DeepSeek_V4.1_Flash_1017_Fast_Uncensored', ['cloud', 'uncensored']],
     ['uncensoredlabs', 'https://uncensoredlabs.dev/v1', 'deepseek-v4.1-flash-1017-abliterated', ['cloud', 'uncensored']],
@@ -299,6 +300,9 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.cacheReadCostPerMillionUsd, 0.024, `${browser}: NotHoly cache-read pricing mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.outputCostPerMillionUsd, 0.52, `${browser}: NotHoly output pricing mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_UI.notholy.apiKeyPlaceholder, 'nh_live_...', `${browser}: NotHoly key placeholder mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.supportsStreamUsageOptions, true, `${browser}: Scrokroad stream usage options mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.maxOutputTokens, 131072, `${browser}: Scrokroad maxOutputTokens mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_UI.scrokroad.apiKeyPlaceholder, 'sk_sr_...', `${browser}: Scrokroad key placeholder mismatch`);
 
   const manager = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
   assert.match(manager, /LOCAL_MODEL_LIST_PROVIDER_IDS = \[[^\]]*'freebuff2api'/, `${browser}: Freebuff2API model discovery is not enabled`);
