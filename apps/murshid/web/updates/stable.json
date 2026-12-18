@@ -1,18 +1,18 @@
 {
   "schema": "murshid-updates/1",
-  "currentRelease": "0.1.10",
+  "currentRelease": "0.1.11",
   "platforms": {
     "darwin-universal": {
-      "version": "0.1.10",
+      "version": "0.1.11",
       "installer": {
-        "url": "https://murshid.one/download/Murshid-0.1.10-macos-universal.dmg",
-        "size": 297702047,
-        "sha256": "30b903973bb35f2468d6a3d7e05fdefcbdd97be25706fadc3005a3dd9b27607f"
+        "url": "https://murshid.one/download/Murshid-0.1.11-macos-universal.dmg",
+        "size": 297695297,
+        "sha256": "8e622d5482db5fdd43a738e1e7297826257a64f1f2a08f283a49f92d4d726760"
       },
       "update": {
-        "url": "https://murshid.one/download/Murshid-0.1.10-macos-universal.zip",
-        "size": 288044097,
-        "sha256": "5cfbe9152766fed40bb7be6c40e4ee443ff43a89994d3852fdf06ea4bbd80109"
+        "url": "https://murshid.one/download/Murshid-0.1.11-macos-universal.zip",
+        "size": 288053529,
+        "sha256": "bf6a0381c2ba6c2f28548739ba8464932718fdc94196e968cf1251ca921a6cc5"
       }
     },
     "win32-x64": {
@@ -34,15 +34,15 @@
   },
   "releases": [
     {
-      "version": "0.1.10",
+      "version": "0.1.11",
       "updateTo": {
-        "version": "0.1.10",
-        "name": "0.1.10",
+        "version": "0.1.11",
+        "name": "0.1.11",
         "notes": "Murshid browser update.",
-        "pub_date": "2026-12-17T07:08:51.305Z",
-        "url": "https://murshid.one/download/Murshid-0.1.10-macos-universal.zip",
-        "size": 288044097,
-        "sha256": "5cfbe9152766fed40bb7be6c40e4ee443ff43a89994d3852fdf06ea4bbd80109"
+        "pub_date": "2026-12-18T01:23:22.977Z",
+        "url": "https://murshid.one/download/Murshid-0.1.11-macos-universal.zip",
+        "size": 288053529,
+        "sha256": "bf6a0381c2ba6c2f28548739ba8464932718fdc94196e968cf1251ca921a6cc5"
       }
     }
   ]
