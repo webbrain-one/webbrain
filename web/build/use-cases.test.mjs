@@ -202,7 +202,9 @@ test('research comparisons have linked sources and reachable headings on the Eng
     const section = html.split(`id="${id}"`)[1]?.split('</section>')[0];
     assert.ok(section?.includes(`<h2 id="${product}-title">`));
     assert.ok(section.includes(`<table aria-labelledby="${product}-title">`));
-    assert.ok(section.includes('https://chromewebstore.google.com/detail/') && section.includes(storeId));
+    const links = Array.from(section.matchAll(/href="([^"]+)"/g), ([, href]) => new URL(href, 'https://www.webbrain.one'));
+    assert.ok(links.some(url => url.origin === 'https://chromewebstore.google.com'
+      && url.pathname.startsWith('/detail/') && url.pathname.split('/').at(-1) === storeId));
     assert.doesNotMatch(referringPage, /class="landing-section research-comparison"/);
   }
 });

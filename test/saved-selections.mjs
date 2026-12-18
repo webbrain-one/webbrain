@@ -68,6 +68,9 @@ test('clipboard formats handle untrusted text literally and only use available m
   const details = { meta: { ...metadata, volume: '12', issue: '1', firstPage: '17', lastPage: '23' } };
   assert.match((await send('apa', details)).value, /Studies, 12\(1\), 17–23\./);
   assert.match((await send('mla', details)).value, /Studies, vol\. 12, no\. 1, 2026, pp\. 17–23,/);
+  const untrusted = { meta: { ...metadata, title: 'Probe \\% & {raw} \\input{draft} #_$' } };
+  const bib = (await send('bibtex', untrusted)).value;
+  assert.ok(bib.includes('title = {Probe \\% \\& raw inputdraft \\#\\_\\$}'));
   assert.match((await send('bibtex', details)).value, /pages = \{17--23\}/);
   assert.match((await send('bibtex')).value, /^@article\{Lovelace2026,[\s\S]*author = \{Ada Lovelace and Turing, Alan\},[\s\S]*doi = \{10\.2345\/research\}/);
   assert.equal((await send('apa', { meta: { title: 'No author' } })).ok, false);

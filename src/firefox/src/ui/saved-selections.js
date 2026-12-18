@@ -91,7 +91,9 @@ function citation(style, source, meta) {
     const key = authors[0].split(',')[0].split(' ').at(-1).replace(/[^a-z0-9]/gi, '') || 'source';
     const fields = { title, author: authors.join(' and '), year, journal, volume, number: issue, pages: pages.join('--'), doi, url: source.url };
     const rows = Object.entries(fields).filter(([, value]) => value).map(([name, value]) => {
-      const safe = value.replace(/[\\{}]/g, '').replace(/[%&#_$]/g, '\\$&');
+      // Remove TeX control sequences and grouping characters in the same
+      // pass that quotes punctuation. Page data cannot supply an escape.
+      const safe = value.replace(/[\\{}%&#_$]/g, char => '\\{}'.includes(char) ? '' : '\\' + char);
       return '  ' + name + ' = {' + safe + '}';
     });
     return '@' + (journal ? 'article' : 'misc') + '{' + key + year + ',\n' + rows.join(',\n') + '\n}';
