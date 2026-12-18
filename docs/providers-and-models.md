@@ -545,11 +545,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 124 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 125 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **159 built-in providers on Chromium** and **158
+Settings → Models → LLM lists **160 built-in providers on Chromium** and **159
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -562,7 +562,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
 | `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
-| `nano-gpt`, `nearai`, `nebius`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
+| `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
 | `standardcompute`                                                                                                                                                                                                                                                                                                              |
@@ -1022,6 +1022,23 @@ switching models.
 This cloud provider starts disabled. When you enable and use it, prompts,
 page context and any screenshots you include go to Kunavo and the upstream
 model provider. See the [privacy policy](https://kunavo.com/legal/privacy).
+
+#### NiceAI
+
+In **Settings → Models → LLM → NiceAI**, enter a NiceAI API key from the
+[NiceAI console](https://niceai.dev/keys) and choose a group that includes the
+model you want. The card uses OpenAI-compatible Chat Completions at
+`https://api.niceai.dev/v1`. **Test Connection** sends a short request
+that is billed to your NiceAI balance.
+
+Use the model ID exactly as listed by `GET https://api.niceai.dev/v1/models`
+with your key, for example `gpt-6.2-sol` (the default) or `gpt-6.3-astra`.
+The list only shows models available to that key's group. Setup guides are in
+the [NiceAI docs](https://wiki.niceai.dev).
+
+This cloud provider starts disabled. When you enable and use it, prompts,
+page context and any screenshots you include go to [NiceAI](https://niceai.dev)
+and the upstream model provider.
 
 #### Private and Uncensored providers
 
