@@ -885,6 +885,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan Scrnli: anotasi tangkapan skrin",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Tangkap halaman",
+              "Tangkap tab yang kelihatan atau keseluruhan halaman, termasuk panel tatal yang disokong.",
+              "Pilih keseluruhan halaman, kawasan yang kelihatan atau kawasan terpilih."
+            ],
+            [
+              "Tandai butiran",
+              "Buka **Tandakan** untuk melukis anak panah, menyerlahkan teks atau menutup butiran dengan kotak padu.",
+              "Tambah anak panah, serlahan, lukisan atau teks dalam penyunting tangkapan skrin."
+            ],
+            [
+              "Kongsi hasilnya",
+              "Simpan PNG berasingan yang mengandungi suntingan anda dan kongsi fail itu.",
+              "Muat turun tangkapan skrin yang disunting atau cipta pautan perkongsian."
+            ]
+          ],
+          "note": "Kotak penutup hanya terpakai pada salinan yang dieksport. Imej asal dan sebarang imej yang sudah dilampirkan pada sembang anda kekal tidak berubah.",
+          "sources": "Lihat [alat tangkapan skrin Scrnli](https://scrnli.com/) dan [tutorial sambungan Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Tangkapan skrin penuh halaman",
@@ -914,7 +943,7 @@
         },
         {
           "title": "Semak pratontonnya",
-          "body": "Pilih **Simpan sebagai…** untuk menyimpan PNG itu. Jika anda menghantar mesej dengan imej dilampirkan, periksa dahulu butiran privasi di dalamnya."
+          "body": "Pilih **Simpan sebagai…** untuk PNG asal atau **Tandakan** untuk menyimpan salinan yang disunting. Periksa setiap lampiran sembang secara berasingan sebelum menghantar."
         }
       ],
       "faq": [
@@ -1370,7 +1399,7 @@
         },
         {
           "title": "Triaj isu & CI",
-          "body": "Baca satu laporan pepijat atau binaan gagal dan dapatkan tindakan seterusnya."
+          "body": "Teliti laporan pepijat atau binaan yang gagal. Untuk menunjukkan masalahnya, [bandingkan penandaan tangkapan skrin dalam WebBrain dan Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Belajar API baharu",

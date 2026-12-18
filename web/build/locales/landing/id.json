@@ -885,6 +885,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Scrnli: anotasi tangkapan layar",
+          "columns": [
+            "Tugas",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Tangkap halaman",
+              "Tangkap tab yang terlihat atau seluruh halaman, termasuk panel gulir yang didukung.",
+              "Pilih seluruh halaman, area yang terlihat, atau area terpilih."
+            ],
+            [
+              "Tandai detail",
+              "Buka **Tandai** untuk menggambar panah, menyorot teks, atau menutupi detail dengan kotak pejal.",
+              "Tambahkan panah, sorotan, coretan, atau teks di editor tangkapan layar."
+            ],
+            [
+              "Bagikan hasilnya",
+              "Simpan PNG terpisah berisi suntingan Anda dan bagikan berkas itu.",
+              "Unduh tangkapan layar yang diedit atau buat tautan berbagi."
+            ]
+          ],
+          "note": "Kotak penutup hanya berlaku pada salinan hasil ekspor. Gambar asli dan gambar yang sudah terlampir di obrolan Anda tetap tidak berubah.",
+          "sources": "Lihat [alat tangkapan layar Scrnli](https://scrnli.com/) dan [tutorial ekstensi Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Tangkapan layar halaman penuh",
@@ -914,7 +943,7 @@
         },
         {
           "title": "Periksa pratinjau",
-          "body": "Pilih **Simpan sebagai…** untuk menyimpan PNG-nya. Jika Anda mengirim pesan dengan gambar terlampir, periksa dulu detail pribadinya."
+          "body": "Pilih **Simpan sebagai…** untuk PNG asli atau **Tandai** untuk menyimpan salinan hasil suntingan. Periksa setiap lampiran obrolan secara terpisah sebelum mengirim."
         }
       ],
       "faq": [
@@ -1370,7 +1399,7 @@
         },
         {
           "title": "Triage issue & CI",
-          "body": "Baca laporan bug atau build yang gagal dan dapatkan aksi berikutnya."
+          "body": "Tinjau laporan bug atau build yang gagal. Untuk menunjukkan masalahnya, [bandingkan penandaan tangkapan layar di WebBrain dan Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Pelajari API baru",

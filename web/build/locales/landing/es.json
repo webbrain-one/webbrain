@@ -885,6 +885,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y Scrnli comparados: anotar capturas de pantalla",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Capturar una página",
+              "Captura la pestaña visible o la página completa, incluidos los paneles con desplazamiento admitidos.",
+              "Elige la página entera, el área visible o una región seleccionada."
+            ],
+            [
+              "Anotar un detalle",
+              "Abre **Anotar** para dibujar una flecha, resaltar texto o cubrir un detalle con un recuadro opaco.",
+              "Añade flechas, resaltados, dibujos o texto en el editor de capturas."
+            ],
+            [
+              "Compartir el resultado",
+              "Guarda un PNG aparte con tus ediciones y comparte ese archivo.",
+              "Descarga la captura editada o crea un enlace para compartirla."
+            ]
+          ],
+          "note": "Los recuadros de cobertura se aplican solo a la copia exportada. El original y cualquier imagen ya adjuntada a tu chat permanecen intactos.",
+          "sources": "Consulta las [herramientas de captura de pantalla de Scrnli](https://scrnli.com/) y el [tutorial de la extensión de Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Captura de pantalla completa",
@@ -914,7 +943,7 @@
         },
         {
           "title": "Revisa la vista previa",
-          "body": "Elige **Guardar como…** para conservar el PNG. Si envías un mensaje con la imagen adjunta, revísala antes por si contiene datos privados."
+          "body": "Elige **Guardar como…** para el PNG original o **Anotar** para guardar una copia editada. Revisa por separado cualquier adjunto del chat antes de enviarlo."
         }
       ],
       "faq": [
@@ -1370,7 +1399,7 @@
         },
         {
           "title": "Clasifica issues y CI",
-          "body": "Lee un informe de error o una compilación fallida y obtén la siguiente acción."
+          "body": "Revisa un informe de error o una compilación fallida. Para mostrar el problema, [compara las anotaciones de capturas en WebBrain y Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Aprende una API nueva",

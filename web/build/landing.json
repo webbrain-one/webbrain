@@ -835,7 +835,8 @@
         {
           "id": "scrnli",
           "product": "Scrnli",
-          "task": "annotating screenshots",
+          "heading": "WebBrain vs. Scrnli for annotating screenshots",
+          "columns": ["Task","WebBrain","Scrnli"],
           "rows": [
             [
               "Capture a page",

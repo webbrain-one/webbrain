@@ -885,6 +885,37 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "id": "scrnli",
+          "product": "Scrnli",
+          "heading": "WebBrain vs. Scrnli for annotating screenshots",
+          "columns": [
+            "Task",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Capture a page",
+              "Capture the visible tab or the full page, including supported scrolling panels.",
+              "Choose the entire page, the visible area or a selected region."
+            ],
+            [
+              "Mark a detail",
+              "Open **Mark up** to draw an arrow, highlight text or cover a detail with a solid box.",
+              "Add arrows, highlights, drawings or text in the screenshot editor."
+            ],
+            [
+              "Share the result",
+              "Save a separate PNG with your edits and share that file.",
+              "Download the edited screenshot or create a sharing link."
+            ]
+          ],
+          "note": "Cover boxes apply only to the exported copy. The original and any image already attached to your chat stay unchanged.",
+          "sources": "See [Scrnli’s screenshot tools](https://scrnli.com/) and [Scrnli’s extension tutorial](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Full-page screenshot",

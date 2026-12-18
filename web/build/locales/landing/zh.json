@@ -885,6 +885,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 Scrnli 对比：截图标注",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "截取页面",
+              "截取当前可见的标签页或完整页面，包括受支持的滚动面板。",
+              "选择整页、可见区域或框选区域。"
+            ],
+            [
+              "标注细节",
+              "打开 **标注**，即可画箭头、高亮文字，或用实心色块遮盖细节。",
+              "在截图编辑器中添加箭头、高亮、手绘或文字。"
+            ],
+            [
+              "分享结果",
+              "把带标注的图另存为单独的 PNG，再分享该文件。",
+              "下载编辑后的截图或生成分享链接。"
+            ]
+          ],
+          "note": "遮盖块只作用于导出的副本。原图以及聊天中已附上的图片保持不变。",
+          "sources": "查看 [Scrnli 的截图工具](https://scrnli.com/)和 [Scrnli 扩展教程](https://scrnli.com/how-to-use-scrnli-extension)。"
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "整页截图",
@@ -914,7 +943,7 @@
         },
         {
           "title": "检查预览",
-          "body": "选择 **另存为…** 保存 PNG。如果你要发送附带该图片的消息，请先检查其中是否有隐私信息。"
+          "body": "选择 **另存为…** 保存原始 PNG，或选择 **标注** 保存编辑后的副本。发送前，单独检查聊天中的附件。"
         }
       ],
       "faq": [
@@ -1370,7 +1399,7 @@
         },
         {
           "title": "分诊 issue 与 CI",
-          "body": "阅读 bug 报告或失败的构建，得到下一步行动。"
+          "body": "查看错误报告或失败的构建。要说明问题所在，参见 [WebBrain 与 Scrnli 对比：截图标注](/full-page-screenshot/#webbrain-vs-scrnli)。"
         },
         {
           "title": "学习新 API",

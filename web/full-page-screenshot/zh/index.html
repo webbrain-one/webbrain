@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>加载页面</h3><p>打开页面，展开你想保留的所有区块。等待图片和其他内容加载完成。</p></div>
       <div class="step-card"><h3>截取完整长度</h3><p>在 WebBrain 中输入 <code>/screenshot --full-page</code>。WebBrain 滚动并恢复你的位置时，请保持标签页不动。</p></div>
-      <div class="step-card"><h3>检查预览</h3><p>选择 <strong>另存为…</strong> 保存 PNG。如果你要发送附带该图片的消息，请先检查其中是否有隐私信息。</p></div>
+      <div class="step-card"><h3>检查预览</h3><p>选择 <strong>另存为…</strong> 保存原始 PNG，或选择 <strong>标注</strong> 保存编辑后的副本。发送前，单独检查聊天中的附件。</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain 与 Scrnli 对比：截图标注</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">截取页面</th>
+          <td>截取当前可见的标签页或完整页面，包括受支持的滚动面板。</td>
+          <td>选择整页、可见区域或框选区域。</td>
+        </tr>
+        <tr>
+          <th scope="row">标注细节</th>
+          <td>打开 <strong>标注</strong>，即可画箭头、高亮文字，或用实心色块遮盖细节。</td>
+          <td>在截图编辑器中添加箭头、高亮、手绘或文字。</td>
+        </tr>
+        <tr>
+          <th scope="row">分享结果</th>
+          <td>把带标注的图另存为单独的 PNG，再分享该文件。</td>
+          <td>下载编辑后的截图或生成分享链接。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>遮盖块只作用于导出的副本。原图以及聊天中已附上的图片保持不变。</p>
+    <p>查看 <a href="https://scrnli.com/" target="_blank" rel="noopener">Scrnli 的截图工具</a>和 <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">Scrnli 扩展教程</a>。</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

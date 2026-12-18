@@ -885,6 +885,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain ve Scrnli karşılaştırması: Ekran görüntüsü işaretleme",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Sayfa yakalama",
+              "Görünen sekmeyi veya desteklenen kaydırılabilir paneller dahil tüm sayfayı yakalayın.",
+              "Tüm sayfayı, görünen alanı veya seçili bir bölgeyi yakalamayı seçin."
+            ],
+            [
+              "Ayrıntı işaretleme",
+              "**İşaretle**'yi açın; ok çizin, metni vurgulayın veya bir ayrıntıyı dolu bir kutuyla kapatın.",
+              "Ekran görüntüsü düzenleyicisinde ok, vurgu, çizim veya metin ekleyin."
+            ],
+            [
+              "Sonucu paylaşma",
+              "Düzenlemelerinizi ayrı bir PNG olarak kaydedin ve o dosyayı paylaşın.",
+              "Düzenlenmiş ekran görüntüsünü indirin veya paylaşım bağlantısı oluşturun."
+            ]
+          ],
+          "note": "Kapatma kutuları yalnızca dışa aktarılan kopyaya uygulanır. Orijinal ve sohbete zaten eklenmiş görseller değişmeden kalır.",
+          "sources": "Scrnli'nin [ekran görüntüsü araçlarına](https://scrnli.com/) ve [uzantı eğitimine](https://scrnli.com/how-to-use-scrnli-extension) bakın."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Tam sayfa ekran görüntüsü",
@@ -914,7 +943,7 @@
         },
         {
           "title": "Önizlemeyi kontrol edin",
-          "body": "PNG'yi saklamak için **Farklı kaydet…** seçin. Görüntü ekli bir mesaj gönderirseniz, önce gizli ayrıntılar için kontrol edin."
+          "body": "Orijinal PNG için **Farklı kaydet…** seçin ya da düzenlenmiş bir kopya kaydetmek için **İşaretle**'yi kullanın. Göndermeden önce sohbete eklenen dosyaları ayrıca kontrol edin."
         }
       ],
       "faq": [
@@ -1370,7 +1399,7 @@
         },
         {
           "title": "Sorunları ve CI'ı ayıklayın",
-          "body": "Bir hata raporunu ya da başarısız derlemeyi okuyun ve sıradaki eylemi alın."
+          "body": "Bir hata raporunu veya başarısız derlemeyi inceleyin. Sorunu göstermek için [ekran görüntüsü işaretlemesinde WebBrain ve Scrnli karşılaştırması](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Yeni bir API öğrenin",
