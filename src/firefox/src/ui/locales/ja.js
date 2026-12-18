@@ -1244,7 +1244,7 @@ export default {
   "sp.export_traces.partial": "ツールチェーンを書き出しましたが、一部のターンのイベントを読めませんでした。",
   "sp.export_traces.truncated": "ツールチェーンを書き出しました。この会話にトレースが多い場合、古いターンが欠けることがあります。",
   "st.display.help_improve.label": "WebBrain の改善に協力する",
-  "st.display.help_improve.desc_html": "既定でオフです。オンにすると、WebBrain は評価、改善、微調整、トレーニングのために WebBrain Compass の一部のテキストやツールとのやり取りを保存することがあります。モデルの提供元やログインの有無にかかわらず、ブラウザはエージェントによる一部のクリックやフォーム操作の前後に撮ったマスキング済みのスクリーンショットを、操作内容と結果とともにトレーニング用に WebBrain に送信することがあります。マスキング後も個人情報やメッセージが見える場合があります。通常の閲覧は対象外です。オフにすると現在の会話は永久に対象外となり、再度オンにしても次の新しい会話から適用されます。<u>ローカルモデルやご自身のAPIへのリクエストは、「研究のためにクエリを共有」をオンにしたプロバイダーからのみWebBrainが収集します。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">プライバシーポリシー →</a>",
+  "st.display.help_improve.desc_html": "既定でオフです。オンにすると、WebBrain は評価、改善、微調整、トレーニングのために WebBrain Compass の一部のテキストやツールとのやり取りを保存することがあります。モデルの提供元やログインの有無にかかわらず、ブラウザはエージェントによる一部のクリックやフォーム操作の前後に撮ったマスキングされていないスクリーンショットを、操作内容と結果とともにトレーニング用に WebBrain に送信することがあります。個人情報やメッセージを含む、画面に表示されているものはすべて保存される可能性があります。パスワード、認証コード、支払い情報、またはプライベートな会話を求めるページは、一切記録されません。通常の閲覧は対象外です。オフにすると現在の会話は永久に対象外となり、再度オンにしても次の新しい会話から適用されます。<u>ローカルモデルやご自身のAPIへのリクエストは、「研究のためにクエリを共有」をオンにしたプロバイダーからのみWebBrainが収集します。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">プライバシーポリシー →</a>",
   "st.providers.compass_plan": "WebBrain がホストするクラウドモデルです。毎週無料の利用枠があり、月額5米ドルのプランでは利用枠が増えます。",
   "st.providers.compass_plan_details": "プランの詳細",
   "st.providers.compass_free_credit": "毎週の無料利用クレジット：{amount}。",
