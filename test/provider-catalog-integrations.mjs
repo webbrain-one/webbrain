@@ -153,6 +153,21 @@ for (const browser of ['chrome', 'firefox']) {
   assert.deepEqual(ADDITIONAL_PROVIDER_UI.kunavo.suggestions, ['claude-haiku-4-5', 'claude-sonnet-4-6']);
   assert.ok(providerIconUrl('kunavo').endsWith('/kunavo.svg'));
 
+  const niceai = ADDITIONAL_PROVIDER_DEFAULTS.niceai;
+  assert.equal(niceai.type, 'openai');
+  assert.equal(niceai.baseUrl, 'https://api.niceai.dev/v1');
+  assert.equal(niceai.model, 'gpt-6.2-sol');
+  assert.equal(niceai.enabled, false);
+  assert.equal(niceai.apiKey, '');
+  assert.equal(niceai.apiKeyUrl, 'https://niceai.dev/keys');
+  assert.equal(niceai.supportsVision, true);
+  assert.equal(niceai.supportsTools, true);
+  assert.equal(niceai.supportsAskStreaming, true);
+  assert.equal(niceai.inputCostPerMillionUsd, undefined);
+  assert.equal(niceai.outputCostPerMillionUsd, undefined);
+  assert.deepEqual(ADDITIONAL_PROVIDER_UI.niceai.suggestions, ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-astra']);
+  assert.ok(providerIconUrl('niceai').endsWith('/niceai.svg'));
+
   const llmtr = ADDITIONAL_PROVIDER_DEFAULTS.llmtr;
   assert.equal(llmtr.type, 'openai', `${browser}: LLMTR must use the OpenAI-compatible adapter`);
   assert.equal(llmtr.baseUrl, 'https://llmtr.com/v1', `${browser}: LLMTR endpoint changed`);
@@ -517,6 +532,36 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(kunavoRequests.at(-1).model, 'claude-sonnet-4-6');
     assert.equal(kunavoRequests.at(-1).stream, true);
     assert.equal(kunavoChunks.join(''), 'Ready');
+
+    await providers.updateProvider('niceai', { apiKey: 'synthetic-niceai-key' });
+    const niceaiRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.niceai.dev/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-niceai-key');
+      const body = JSON.parse(options.body);
+      niceaiRequests.push(body);
+      if (body.stream) {
+        return new Response('data: {"choices":[{"delta":{"content":"Ready"}}]}\n\ndata: [DONE]\n\n', {
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      }
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    assert.equal((await providers.testProvider('niceai')).ok, true);
+    assert.equal(niceaiRequests.at(-1).model, 'gpt-6.2-sol');
+    const niceaiResult = await providers.providers.get('niceai').chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.deepEqual(niceaiRequests.at(-1).tools, [morseTool]);
+    assert.equal(niceaiRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(niceaiResult.toolCalls, [morseToolCall]);
+    await providers.updateProvider('niceai', { model: 'gpt-6.3-astra' });
+    const niceaiChunks = [];
+    for await (const chunk of providers.providers.get('niceai').chatStream(morseMessages)) {
+      if (chunk.type === 'text') niceaiChunks.push(chunk.content);
+    }
+    assert.equal(niceaiRequests.at(-1).model, 'gpt-6.3-astra');
+    assert.equal(niceaiRequests.at(-1).stream, true);
+    assert.equal(niceaiChunks.join(''), 'Ready');
 
     const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {
