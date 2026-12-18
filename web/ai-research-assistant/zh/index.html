@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 研究助手 — 阅读论文、核查撤稿、查找相关工作 | WebBrain</title>
-  <meta name="description" content="WebBrain 是免费开源的 AI 研究助手。汇总 arXiv、PubMed 和出版商论文（包括开放 PDF），调研作者的 h-index 和 LinkedIn，核查撤稿，获取 BibTeX，查找相关工作和代码——只读。">
-  <meta property="og:title" content="AI 研究助手 — 阅读论文、核查撤稿、查找相关工作 | WebBrain">
-  <meta property="og:description" content="WebBrain 是免费开源的 AI 研究助手。汇总 arXiv、PubMed 和出版商论文（包括开放 PDF），调研作者的 h-index 和 LinkedIn，核查撤稿，获取 BibTeX，查找相关工作和代码——只读。">
+  <title>面向论文、PDF 与引用的 AI 研究助手 | WebBrain</title>
+  <meta name="description" content="在浏览器中阅读论文、核查撤稿公告并获取 BibTeX。查看 WebBrain 与 Moonlight 的 PDF 阅读对比，以及与 Citeasy 的引注对比。">
+  <meta property="og:title" content="面向论文、PDF 与引用的 AI 研究助手 | WebBrain">
+  <meta property="og:description" content="在浏览器中阅读论文、核查撤稿公告并获取 BibTeX。查看 WebBrain 与 Moonlight 的 PDF 阅读对比，以及与 Citeasy 的引注对比。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/zh/">
   <meta property="og:site_name" content="WebBrain">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI 研究助手 — 阅读论文、核查撤稿、查找相关工作 | WebBrain">
-  <meta name="twitter:description" content="WebBrain 是免费开源的 AI 研究助手。汇总 arXiv、PubMed 和出版商论文（包括开放 PDF），调研作者的 h-index 和 LinkedIn，核查撤稿，获取 BibTeX，查找相关工作和代码——只读。">
+  <meta name="twitter:title" content="面向论文、PDF 与引用的 AI 研究助手 | WebBrain">
+  <meta name="twitter:description" content="在浏览器中阅读论文、核查撤稿公告并获取 BibTeX。查看 WebBrain 与 Moonlight 的 PDF 阅读对比，以及与 Citeasy 的引注对比。">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain 是免费开源的 AI 研究助手。汇总 arXiv、PubMed 和出版商论文（包括开放 PDF），调研作者的 h-index 和 LinkedIn，核查撤稿，获取 BibTeX，查找相关工作和代码——只读。",
+      "description": "在浏览器中阅读论文、核查撤稿公告并获取 BibTeX。查看 WebBrain 与 Moonlight 的 PDF 阅读对比，以及与 Citeasy 的引注对比。",
       "url": "https://webbrain.one/ai-research-assistant/zh/",
       "inLanguage": "zh-CN",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,26 +73,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "它支持 PDF 吗？",
+          "name": "WebBrain 能汇总 PDF 或有付费墙的论文吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "支持。它通过自己的提取器读取开放 PDF，即使文件没有可抓取的页面也没问题。"
+            "text": "WebBrain 可以从可访问的 PDF 中提取文本。扫描件可能需要视觉模型。如果只有摘要可读，就把汇总结果视为对该摘要的解读。"
           }
         },
         {
           "@type": "Question",
-          "name": "为什么优先 OpenAlex 而不是 Semantic Scholar？",
+          "name": "WebBrain 如何核查撤稿？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Semantic Scholar 的免费额度经常被限流，因此 WebBrain 优先使用 OpenAlex，并保留 Semantic Scholar 作为备份。"
+            "text": "对受支持的论文，状态操作会查找与论文标识符关联的公告。搜索结果为空可能意味着记录缺失或不完整。引用前请查看期刊页面。"
           }
         },
         {
           "@type": "Question",
-          "name": "它是文献管理器吗？",
+          "name": "能复制 APA、MLA 或 BibTeX 引注吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "它生成引注和 BibTeX 并查找相关工作；它不存储文献库。"
+            "text": "可以。在提供标题、作者和出版年份的页面上选中文字，选择“更多…” → “复制和保存”，即可复制引注草稿。使用前对照原文核对姓名、日期和格式。"
           }
         }
       ]
@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -745,7 +768,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI 研究助手</p>
       <h1 id="landing-title">面向论文、预印本和 PDF 的 AI 研究助手</h1>
-      <p class="lede">WebBrain 陪你阅读科学论文：汇总论文、深挖作者的 h-index 和主页、核查撤稿、获取 BibTeX、查找相关与引用工作，并定位代码——即使论文是无页面可抓取的开放 PDF，它也照样工作。</p>
+      <p class="lede">在 arXiv 或 PubMed 上打开一篇论文。询问作者如何测量结果、查找勘误，并为笔记获取引注。WebBrain 在侧边栏中工作，本地或云端模型由你选择。</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">安装扩展</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">在 GitHub 上加星</a>
@@ -842,9 +865,9 @@ WebBrain 列出分子式和每摩尔 194.19 克的分子量。
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">工作原理</h2>
     <div class="steps">
-      <div class="step-card"><h3>打开论文</h3><p>arXiv、PubMed、bioRxiv、Semantic Scholar 或出版商页面，或纯 PDF 形式的论文。</p></div>
-      <div class="step-card"><h3>选择研究操作</h3><p>汇总、调研作者、核查撤稿与状态、获取引注与 BibTeX、查找相关工作，或定位代码与数据。</p></div>
-      <div class="step-card"><h3>基于免费 API</h3><p>优先 OpenAlex，Semantic Scholar 作为备份，撤稿信息经 OpenAlex 获取——来源不完整时它会说明。</p></div>
+      <div class="step-card"><h3>打开论文</h3><p>从受支持的期刊或预印本页面开始。聊天时打开侧边栏中的 <strong>页面操作</strong>，即可回到论文工具。</p></div>
+      <div class="step-card"><h3>核实结论</h3><p>选择 <strong>Summarize this paper</strong>。然后提问：“哪个结果支撑了核心主张？实验有哪些局限？”</p></div>
+      <div class="step-card"><h3>引用之前</h3><p>使用 <strong>Check retraction &amp; status</strong>，再使用 <strong>Get citation &amp; BibTeX</strong>。对照你阅读的版本核实标题、作者和 DOI。</p></div>
     </div>
   </section>
 
@@ -859,20 +882,20 @@ WebBrain 列出分子式和每摩尔 194.19 克的分子量。
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">它能做什么</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>论文摘要</h3><p>问题、方法、带数字的主要结果和声明的局限性——若有撤稿会首先提示。</p></div>
-      <div class="feature-card"><h3>作者调研</h3><p>h-index、引用数、ORCID 和所属机构，以及 Google Scholar、X 和 LinkedIn 链接。</p></div>
-      <div class="feature-card"><h3>撤稿与状态</h3><p>参考 Asta/Scite 的做法：标记撤稿、勘误和关注声明。</p></div>
-      <div class="feature-card"><h3>引注、相关工作与代码</h3><p>BibTeX、引用与被引论文，以及代码/数据集链接。</p></div>
+      <div class="feature-card"><h3>方法与结果</h3><p>询问样本量、对照组和效应大小。在原始表格中核对数字。</p></div>
+      <div class="feature-card"><h3>作者调研</h3><p>查找所属机构、ORCID 主页和引用次数。对比机构，区分同名作者。</p></div>
+      <div class="feature-card"><h3>勘误与撤稿</h3><p>在 OpenAlex 和 Crossref 中查找公告。覆盖范围不一，因此也要查看出版商页面。</p></div>
+      <div class="feature-card"><h3>相关论文与代码</h3><p>查找被引论文和引用它的论文，再寻找结果背后的数据和代码。</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">用户如何使用它</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>文献分诊</h3><p>判断哪些论文值得完整阅读。</p></div>
-      <div class="feature-card"><h3>审查来源</h3><p>核查作者的学术声望以及论文是否被撤稿。</p></div>
-      <div class="feature-card"><h3>正确引用</h3><p>获取 BibTeX 条目和参考文献列表。</p></div>
-      <div class="feature-card"><h3>找到代码</h3><p>定位结果背后的仓库和数据集。</p></div>
+      <div class="feature-card"><h3>决定读什么</h3><p>让 WebBrain 在 Google Scholar 结果页上归类重复条目，并建议先打开哪篇论文。</p></div>
+      <div class="feature-card"><h3>看懂图表</h3><p>选择 <strong>解释选定区域</strong>，框选图表及其图例，确认截取范围后再发给视觉模型。</p></div>
+      <div class="feature-card"><h3>比较两项研究</h3><p>从每篇文章保存一段选段，再<a href="/ai-web-research/zh/">比较这些选段</a>，看作者测量的是否是同一指标。</p></div>
+      <div class="feature-card"><h3>保留引文上下文</h3><p>使用 <strong>复制并附上来源</strong>，保留原文表述，并附上页面标题和可用时的链接。</p></div>
     </div>
   </section>
 
@@ -885,20 +908,74 @@ WebBrain 列出分子式和每摩尔 194.19 克的分子量。
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-moonlight" aria-labelledby="moonlight-title">
+    <h2 id="moonlight-title">WebBrain 与 Moonlight 对比：阅读学术论文</h2>
+    <table aria-labelledby="moonlight-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">Moonlight</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">快速浏览论文</th>
+          <td>提问研究问题、方法、关键数字和局限。</td>
+          <td>先生成三行摘要，并自动高亮 PDF。</td>
+        </tr>
+        <tr>
+          <th scope="row">看懂图表</th>
+          <td>框选图表，让视觉模型解释坐标轴的含义。</td>
+          <td>选中图、表或公式，获取结合上下文的讲解。</td>
+        </tr>
+        <tr>
+          <th scope="row">追踪引用</th>
+          <td>查找论文的参考文献和引用它的后续研究。</td>
+          <td>阅读时预览被引论文的摘要。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>查看 <a href="https://www.themoonlight.io/en" target="_blank" rel="noopener">Moonlight 的阅读功能</a>、其<a href="https://www.themoonlight.io/en/reading-guide" target="_blank" rel="noopener">论文阅读指南</a>和其在 <a href="https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi" target="_blank" rel="noopener">Chrome Web Store 的页面</a>。</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-citeasy" aria-labelledby="citeasy-title">
+    <h2 id="citeasy-title">WebBrain 与 Citeasy 对比：引用与参考文献</h2>
+    <table aria-labelledby="citeasy-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">Citeasy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">保存来源</th>
+          <td>在浏览器中保存选中文字，或复制时附上来源。</td>
+          <td>把论文、学位论文、书籍和报告的参考文献保存到 Citeasy。</td>
+        </tr>
+        <tr>
+          <th scope="row">获取引注</th>
+          <td>页面元数据足够时，复制 APA、MLA 或 BibTeX 引注草稿。</td>
+          <td>根据 Citeasy 识别的来源信息复制 APA 或 MLA 引注。</td>
+        </tr>
+        <tr>
+          <th scope="row">撰写综述</th>
+          <td>比较已保存的选段，看出两个来源的分歧。</td>
+          <td>用桌面应用插入引注并整理参考文献。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>参见 <a href="https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk" target="_blank" rel="noopener">Citeasy 的 Chrome Web Store 页面</a>（韩文）。</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">常见问题解答</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>它支持 PDF 吗？</summary>
-        <div class="faq-a">支持。它通过自己的提取器读取开放 PDF，即使文件没有可抓取的页面也没问题。</div>
+        <summary>WebBrain 能汇总 PDF 或有付费墙的论文吗？</summary>
+        <div class="faq-a">WebBrain 可以从可访问的 PDF 中提取文本。扫描件可能需要视觉模型。如果只有摘要可读，就把汇总结果视为对该摘要的解读。</div>
       </details>
       <details class="faq-item">
-        <summary>为什么优先 OpenAlex 而不是 Semantic Scholar？</summary>
-        <div class="faq-a">Semantic Scholar 的免费额度经常被限流，因此 WebBrain 优先使用 OpenAlex，并保留 Semantic Scholar 作为备份。</div>
+        <summary>WebBrain 如何核查撤稿？</summary>
+        <div class="faq-a">对受支持的论文，状态操作会查找与论文标识符关联的公告。搜索结果为空可能意味着记录缺失或不完整。引用前请查看期刊页面。</div>
       </details>
       <details class="faq-item">
-        <summary>它是文献管理器吗？</summary>
-        <div class="faq-a">它生成引注和 BibTeX 并查找相关工作；它不存储文献库。</div>
+        <summary>能复制 APA、MLA 或 BibTeX 引注吗？</summary>
+        <div class="faq-a">可以。在提供标题、作者和出版年份的页面上选中文字，选择“更多…” → “复制和保存”，即可复制引注草稿。使用前对照原文核对姓名、日期和格式。</div>
       </details>
     </div>
   </section>

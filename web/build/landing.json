@@ -1416,7 +1416,8 @@
         {
           "id": "moonlight",
           "product": "Moonlight",
-          "task": "reading research papers",
+          "heading": "WebBrain vs. Moonlight for reading research papers",
+          "columns": ["Task","WebBrain","Moonlight"],
           "rows": [
             [
               "Skim a paper",
@@ -1439,7 +1440,8 @@
         {
           "id": "citeasy",
           "product": "Citeasy",
-          "task": "citations and references",
+          "heading": "WebBrain vs. Citeasy for citations and references",
+          "columns": ["Task","WebBrain","Citeasy"],
           "rows": [
             [
               "Save a source",

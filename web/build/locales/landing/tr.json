@@ -471,8 +471,8 @@
       "intent": "AI web araştırması",
       "title": "Web sitelerini AI ile araştırın — doğrudan kaynaklardan",
       "metaTitle": "Web Sitelerini AI ile Araştırın — Tarayıcınızda Kaynaklı Yanıtlar | WebBrain",
-      "metaDescription": "WebBrain'i bir AI araştırma ajanı olarak kullanın: birden çok site açın, gerçek sayfaları okuyun, bağlantıları takip edin ve kaynak URL'leriyle yanıtlar alın — giriş yapmış tarayıcınızda, yerel ya da bulut herhangi bir modelle.",
-      "lede": "WebBrain'e ne bulmak istediğinizi söyleyin. Kaynakları açar, bir insan gibi okur, sekmeler arasında bağlantıları takip eder ve sayfaların gerçekte ne söylediğini — aldığı URL'lerle birlikte — raporlar. Sonra itiraz edin, daraltın ya da aynı sohbette devam edin.",
+      "metaDescription": "Farklı web sitelerinden seçtiğiniz paragrafları karşılaştırın, alıntıları URL'leriyle saklayın ve bir iddiayı WebBrain'in yan panelinde asıl kaynağına kadar izleyin.",
+      "lede": "Ucuz bisiklet kiralama kaskı içeriyor mu? Her mağazanın sayfasındaki ilgili satırları kaydedin ve WebBrain'den toplam maliyeti karşılaştırmasını isteyin. Rezervasyon yapmadan önce orijinal şartları kontrol edin.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-web-research.mp4",
@@ -481,74 +481,74 @@
       },
       "steps": [
         {
-          "title": "Bir araştırma sorusu sorun",
-          "body": "“Bugünkü en önemli Hacker News haberleri neler ve kaynakları neler?” — yan panelde tek bir cümle."
+          "title": "Şartları kaydedin",
+          "body": "Her sitedeki fiyatı ve koşulları seçin. WebBrain menüsünde **Daha fazla… → Kopyala ve kaydet → Seçimi kaydet** yolunu izleyin."
         },
         {
-          "title": "Ajan gerçek sayfaları okur",
-          "body": "Gezinir, sekmeler açar, uzun makalelerde kaydırır, çerez uyarılarını kapatır ve yalnızca arama parçacıklarını değil erişilebilirlik ağacını okur."
+          "title": "Paragrafları karşılaştırın",
+          "body": "**Sayfa işlemleri → Kaydedilen seçimler** bölümünü açın. İki paragrafı da seçin ve **Karşılaştır**'a tıklayın."
         },
         {
-          "title": "Kaynaklı yanıtlar alın",
-          "body": "Bulgular, geldikleri sayfaların bağlantılarıyla birlikte döner. Çalıştırmanın iz kaydı her adımı gösterir; böylece yalnızca sonucu değil, araştırmayı da denetleyebilirsiniz."
+          "title": "Toplamı kontrol edin",
+          "body": "“Her mağazada kask dahil tam gün ne kadar?” diye sorun. Tutarları orijinal şartlara karşı kontrol edin."
         }
       ],
       "capabilities": [
         {
-          "title": "Çok sayfa, çok sekme",
-          "body": "Araştırma derinleştirme, mevcut sayfa yeterli olmadığında kaynaklar açar ve bunları sohbet başına düzenli tutar."
+          "title": "Kaydedilen seçimler",
+          "body": "Tek sohbette ikiden altıya kadar paragrafı karşılaştırın. WebBrain modelinizden her kaynağı numarasıyla atıflamasını ister."
         },
         {
-          "title": "Atıflar, tahminler değil",
-          "body": "Yanıtlar okundukları sayfaları işaret eder; doğrulanamayan iddialar uydurulmak yerine öyle işaretlenir."
+          "title": "Kaynağıyla birlikte kopyala",
+          "body": "Bir alıntıyı, varsa sayfa başlığı ve bağlantıyla birlikte saklayın. Düz metin veya Markdown seçin."
         },
         {
-          "title": "Ücret duvarı ve onay farkındalığı",
-          "body": "Çerez uyarıları otomatik kapatılır; ücret duvarları algılanır ve dürüstçe bildirilir — okuyamadığını söyler."
+          "title": "Orijinal ifadeyi bulun",
+          "body": "Desteklenen sayfalarda bir yanıttaki eşleşen alıntıyı bulun ve çevresindeki satırları okuyun."
         },
         {
           "title": "Yerel ya da bulut",
-          "body": "Tüm taramayı hassas konular için yerel bir modelde ya da zor sentez için öncü bir modelde çalıştırın."
+          "body": "Gönderdiğiniz paragrafları okuyan modeli seçin. Yerel kurulum için [Ollama rehberine](/docs/ollama/) bakın."
         }
       ],
       "useCases": [
         {
-          "title": "Durum tespiti",
-          "body": "Tedarikçiler, ürünler, yatırım haberleri — karar vermeden önce birincil kaynakları okuyun."
+          "title": "Teklifleri karşılaştırın",
+          "body": "Hangi ücretlerin, istisnaların ve yenileme şartlarının toplam maliyeti değiştirdiğini kontrol edin."
         },
         {
-          "title": "Belge ve literatür taramaları",
-          "body": "Bir spesifikasyonu, bir dizi sürüm notunu ya da bir yığın makaleyi gözden geçirip sorunuzla ilgili kısımları alın."
+          "title": "Literatürü inceleyin",
+          "body": "Aynı ölçütün iki tanımını kaydedin ve nasıl farklılaştığını sorun. Bkz. [atıf ve kaynakça için WebBrain ve Citeasy karşılaştırması](/ai-research-assistant/#webbrain-vs-citeasy)."
         },
         {
-          "title": "Haber özetleri",
-          "body": "Bir ana sayfayı tek çalıştırmada kaynaklı bir özete dönüştürün."
+          "title": "Bir haberi takip edin",
+          "body": "Bir haber makalesinin kaynağını izlemeden önce **Bağlantıyı önizle** ile çalışmanın adresini ve çevresindeki metni inceleyin."
         },
         {
-          "title": "Olgu doğrulama",
-          "body": "Bir iddiayı geldiği sayfaya kadar izleyin ve o sayfanın gerçekte ne dediğini görün."
+          "title": "Bir politika değişikliğini kontrol edin",
+          "body": "Bir politikanın yayımlanmış iki sürümünü karşılaştırın ve değişen maddeleri belirleyin."
         }
       ],
       "faq": [
         {
-          "q": "AI ile web araştırması, bir sohbet botuna sormaktan nasıl farklı?",
-          "a": "Bir sohbet botu eğitim verilerinden yanıtlar. WebBrain canlı webi açar, gerçek sayfaları okur ve onlara atıf yapar — böylece yanıtlar, girişlerinizin arkasındaki sayfalar dahil, sitelerde bugün olanı yansıtır."
+          "q": "Farklı web sitelerindeki bilgileri karşılaştırabilir miyim?",
+          "a": "Evet. Her sitedeki ilgili metni kaydedin, ardından karşılaştırılacak paragrafları seçin. Birim, tarih ve istisnaları da dahil edin; böylece model şartların ne zaman farklılaştığını ayırt edebilir."
         },
         {
-          "q": "Tek bir görevde birden çok site okuyabilir mi?",
-          "a": "Evet. Uygula çalıştırmaları sekmeler ve alan adları arasında gezinir, bağlantılı kaynakları açar ve bulguları geldikleri sayfaya bağlı tutar."
+          "q": "WebBrain tüm sekmelerimi okumak zorunda mı?",
+          "a": "Hayır. Ne kaydedeceğinize siz karar verirsiniz. Geçerli sayfa hakkında soru da sorabilir ya da belirli bir URL verebilirsiniz."
         },
         {
-          "q": "Ücret duvarları ve çerez uyarıları ne olacak?",
-          "a": "Çerez uyarıları, akıl yürütmeden önce otomatik kapatılır. Ücret duvarları algılanır ve dürüstçe bildirilir — WebBrain gerisini uydurmak yerine neyi okuyabildiğini ve neyi okuyamadığını söyler."
+          "q": "WebBrain paragrafları nereye kaydeder?",
+          "a": "WebBrain paragrafları bu tarayıcıda saklar. Karşılaştırma, seçilen metni ve kaynak ayrıntılarını yapılandırdığınız modele gönderir. Gizli pencerelerde kaydetme kullanılamaz."
         },
         {
-          "q": "Yerel modelimle çalışır mı?",
-          "a": "Evet — Ollama, LM Studio ya da llama.cpp. Okuma ve not alma donanımınızda kalır; isterseniz son sentezi daha büyük bir modele devredin."
+          "q": "Yerel bir model kullanabilir miyim?",
+          "a": "Evet. WebBrain Ollama, LM Studio ve llama.cpp ile çalışır. Web sitelerini ziyaret ve bağlantılı kaynakların çekilmesi yine de ağ kullanır."
         },
         {
-          "q": "Yanıta güvenebilir miyim?",
-          "a": "Her iddia kaynak sayfasına bağlanır ve iz kaydı atılan her adımı gösterir. İnceleyin, dışa aktarın ya da çalıştırmayı yeniden oynatın — denetlenebilir bir araştırma."
+          "q": "Eşleşen bir alıntı, yanıtın doğru olduğunu kanıtlar mı?",
+          "a": "Hayır. Eşleşme metni bulmanıza yardımcı olur. Sonucun gerçekten o paragraftan çıkıp çıkmadığını ve hangi istisnaların geçerli olduğunu görmek için çevresindeki paragrafı okuyun."
         }
       ],
       "tutorial": {
@@ -654,8 +654,8 @@
       "intent": "AI sayfa özetleyici",
       "title": "Herhangi bir web sayfasını özetleyin — makaleler, raporlar, PDF'ler",
       "metaTitle": "Herhangi Bir Web Sayfasını AI ile Özetleyin — Ücretsiz, Açık Kaynak | WebBrain",
-      "metaDescription": "Tarayıcınızın yan panelinde tek tık: herhangi bir web sayfasını, makaleyi, raporu ya da PDF'i AI ile özetleyin. Salt okunur Sor kipi, uzun belge desteği, çok dilli yanıtlar ve yerel model desteği. Ücretsiz ve açık kaynaklı.",
-      "lede": "Bir sayfa açın ve “bunu özetle” deyin. WebBrain tüm belgeyi okur — kaydırır, genişletir, yapıyı takip eder — ve sizin dilinizde yanıtlar. Salt okunur Sor kipi, okurken sayfada hiçbir şeyin değişmediği anlamına gelir.",
+      "metaDescription": "Web sayfalarını ve PDF'leri yan panelde özetleyin. Bir makaleyi başlıklar arasında gezerek inceleyin, alıntılanan bir paragrafı bulun veya bir grafiği açıklaması için görüntü destekli modele sorun.",
+      "lede": "Bir makale veya raporun ana noktalarını sorun. Bir ayrıntı önemliyse paragrafa dönün, çevresindeki bölümü okuyun veya daha yakından bakmak için bir grafik seçin.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-page-summarizer.mp4",
@@ -665,73 +665,73 @@
       "steps": [
         {
           "title": "Sayfayı açın",
-          "body": "Bir makale, bir rapor, uzun bir yazı, bir PDF, hatta bir pano — okumaya zamanınız olmayan ne varsa."
+          "body": "Tarayıcınızda okuyabildiğiniz bir makale, rapor veya PDF ile başlayın."
         },
         {
-          "title": "Sorun",
-          "body": "“Bunu beş maddeyle özetle.” Sor kipi salt okunurdur: tıklamadan, göndermeden ya da hiçbir şeyi değiştirmeden sayfadan yanıtlar."
+          "title": "Kısa özet isteyin",
+          "body": "“Üç temel bulguyu ver ve her birini destekleyen cümleyi alıntıla.” diye deneyin."
         },
         {
-          "title": "Daha derine inin",
-          "body": "Aynı sohbette devam edin: “Fiyatlandırma hakkında ne diyor?” “Diğer sekmeyle karşılaştır.” Bağlam turlar arasında taşınır."
+          "title": "İfadeyi kontrol edin",
+          "body": "Desteklenen bir web sayfasında eşleşen paragrafı bulmak için bir yanıtın altındaki **Sayfada göster** seçeneğini kullanın. Öncesinde ve sonrasında ne olduğunu okuyun."
         }
       ],
       "capabilities": [
         {
-          "title": "Uzun belgeler",
-          "body": "Devam okumaları uzun bir sayfanın geri kalanını etaplar hâlinde çeker ve geçmiş kırpma onu modelin penceresinde tutar — küçük yerel modellerde bile."
+          "title": "Rehberli okuma",
+          "body": "Başlıklar arasında gezinmek ve bir bölüm hakkında soru sormak için **Sayfa işlemleri** içinde **Bu sayfayı adım adım anlat** seçeneğini kullanın."
         },
         {
-          "title": "PDF'ler de",
-          "body": "Tarayıcıda bir PDF açın ve aynı soruyu sorun; belge okuma ilerledikçe ilerlemeyi bildirir."
+          "title": "PDF özetleri",
+          "body": "Metni çıkarılabilir bir PDF'in belirli bir sayfası veya bölümü hakkında soru sorun."
         },
         {
-          "title": "Çok dilli",
-          "body": "Arayüz 22 dilde sunulur ve yanıtlar sizin dilinizde gelir — yabancı dilli sayfaların özetleri dahil."
+          "title": "Bir alanı açıkla",
+          "body": "Bir grafiği ve açıklama bölümünü seçin, kırpılmış görünümü inceleyin ve görüntü destekli modele gönderin. Neyin değiştiğini ve grafiğin hangi birimleri kullandığını sorun."
         },
         {
-          "title": "Ücret duvarı farkındalığı",
-          "body": "Ücret duvarı metni gizliyorsa, tanıtım parçasını özetlemek yerine bunu dürüstçe söyler."
+          "title": "Çok dilli özetler",
+          "body": "Özeti kendi dilinizde isteyin ve anahtar terimleri orijinal ifadesiyle koruyun."
         }
       ],
       "useCases": [
         {
           "title": "Uzun yazılar ve bültenler",
-          "body": "Neyin ilginizi hak ettiğine karar verin — hak etmeyenlerin de özünü alın."
+          "body": "Ana savı bulun ve hangi bölümlerin daha dikkatli bir okumayı hak ettiğine karar verin."
         },
         {
           "title": "Makaleler ve raporlar",
-          "body": "Yöntem, bulgular ve çekinceler, gerçek belgeden maddeler hâlinde."
+          "body": "Yöntemi, sonuçları ve sınırlılıkları kontrol edin. Bkz. [makale okumada WebBrain ve Moonlight karşılaştırması](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
-          "title": "Şartlar, politikalar, sözleşmeler",
-          "body": "Sayfanın sizi neye bağladığını bulun."
+          "title": "Şartlar ve politikalar",
+          "body": "İptal son tarihini bulun, ardından hangi istisnaların geçerli olduğunu kontrol edin."
         },
         {
-          "title": "Başlıklar ve yorum bölümleri",
-          "body": "Yalnızca gönderiyi değil, tartışmayı da özetleyin."
+          "title": "Başlıklar ve yorumlar",
+          "body": "Yazarın iddialarını, görünen yanıtlardaki itirazlardan ayırın."
         }
       ],
       "faq": [
         {
           "q": "PDF'leri özetleyebilir mi?",
-          "a": "Evet — tarayıcıda bir PDF açın ve sorun. WebBrain belgeyi görünür bir ilerlemeyle okur ve belirli bölümler hakkında soruları yanıtlayabilir."
+          "a": "Evet, PDF okunabilir metin içeriyorsa. Bir görsel veya taramada görüntü destekli model, görünen bir alanı açıklamaya yardımcı olabilir."
         },
         {
           "q": "Peki çok uzun makaleler?",
-          "a": "Akıllı bağlam yönetimi etaplar hâlinde okur: devam okumaları sayfanın geri kalanını çeker ve token tasarruflu kırpma sohbeti modelin penceresi içinde tutar."
+          "a": "WebBrain uzun sayfaları parçalar hâlinde okur. Hangi bölümleri kapsadığını sorun, ardından kaçırdığı bir bölümü daha yakından okumasını isteyin."
         },
         {
           "q": "Ücret duvarlı sayfalarda çalışır mı?",
-          "a": "Siz görebiliyorsanız WebBrain de okuyabilir — giriş yapmış tarayıcınızı kullanır. Ücret duvarı metni engellediğinde bunu dürüstçe bildirir."
+          "a": "WebBrain yalnızca erişebildiği metni özetleyebilir. Bir önizleme görüyorsanız, yanıtın makalenin tamamını kapsayıp kapsamadığını kontrol edin."
         },
         {
           "q": "Özetleme sayfayı değiştirir mi?",
-          "a": "Hayır. Sor kipi varsayılan olarak salt okunurdur: hiçbir şeye tıklamaz, hiçbir şey göndermez ve hiçbir şeyi değiştirmez. Sayfayı görebilmek için bir çerez uyarısını kapatabilir ve bunu belirtir."
+          "a": "Sor kipi salt okunurdur. Bir form göndermeden ya da sayfayı düzenlemeden özeti inceleyebilir ve sonraki sorularınızı sorabilirsiniz."
         },
         {
           "q": "Hangi modeli kullanmalıyım?",
-          "a": "Herhangi birini. Özetleme, Ollama ya da LM Studio üzerinden küçük yerel modeller için yeterince hafiftir; birkaç sayfa arasında sentez gerektiğinde bulut modeline başvurun."
+          "a": "Ollama veya LM Studio üzerinden yerel bir modelle metin özetleyebilirsiniz. Kırpılmış bir şekil hakkında soru sormak için görüntü kabul eden bir model seçin."
         }
       ],
       "tutorial": {
@@ -1561,79 +1561,133 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain ve Moonlight karşılaştırması: Bilimsel makale okuma",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Makaleye göz atma",
+              "Araştırma sorusunu, yöntemi, temel sayıları ve sınırlılıkları sorun.",
+              "Üç satırlık özet ve otomatik PDF vurgularıyla başlar."
+            ],
+            [
+              "Şekil okuma",
+              "Bir grafiği kırın ve eksenlerin ne gösterdiğini görüntü destekli modele sorun.",
+              "Bir şekil, tablo veya denklem seçin; bağlam içinde açıklar."
+            ],
+            [
+              "Atıfları izleme",
+              "Makalenin kaynaklarını ve ona atıf yapan sonraki çalışmaları araştırın.",
+              "Okurken atıf yapılan makalelerin özetlerini önizler."
+            ]
+          ],
+          "sources": "Moonlight'ın [okuma özelliklerine](https://www.themoonlight.io/en), [makale okuma rehberine](https://www.themoonlight.io/en/reading-guide) ve [Chrome Web Store kaydına](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi) bakın."
+        },
+        {
+          "heading": "WebBrain ve Citeasy karşılaştırması: Atıf ve kaynakça",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Kaynak kaydetme",
+              "Seçtiğiniz metni tarayıcınızda kaydedin ya da kaynağıyla birlikte kopyalayın.",
+              "Makale, tez, kitap ve rapor künyelerini Citeasy'ye kaydedin."
+            ],
+            [
+              "Atıf alma",
+              "Sayfada yeterli üst veri varsa APA, MLA veya BibTeX taslağını kopyalayın.",
+              "Citeasy'nin tanıdığı kaynak ayrıntılarından APA veya MLA atfı kopyalayın."
+            ],
+            [
+              "Derleme yazma",
+              "İki kaynağın nerede ayrıştığını görmek için kayıtlı paragrafları karşılaştırın.",
+              "Masaüstü uygulamasıyla atıf ekleyin ve kaynakçayı sıralayın."
+            ]
+          ],
+          "sources": "[Citeasy'nin Chrome Web Store kaydına](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) bakın (Korece)."
+        }
+      ],
       "slug": "ai-research-assistant",
       "featuredGuide": "trace-news-sources",
       "intent": "AI araştırma asistanı",
       "title": "Makaleler, ön baskılar ve PDF'ler için bir AI araştırma asistanı",
-      "metaTitle": "AI Araştırma Asistanı — Makaleleri Okuyun, Geri Çekmeleri Kontrol Edin, İlgili Çalışmaları Bulun | WebBrain",
-      "metaDescription": "WebBrain, ücretsiz ve açık kaynaklı bir AI araştırma asistanıdır. arXiv, PubMed ve yayıncı makalelerini özetleyin (açık PDF'ler dahil), yazarları h-index ve LinkedIn ile araştırın, geri çekmeleri kontrol edin, BibTeX alın, ilgili çalışmaları ve kodu bulun — salt okunur.",
-      "lede": "WebBrain bilimsel makaleleri sizinle birlikte okur: bir makaleyi özetler, yazarların h-index'lerine ve profillerine iner, geri çekme olup olmadığını kontrol eder, BibTeX'i alır, ilgili ve atıf yapan çalışmaları bulur ve kodu bulur — ve makale kazınacak bir sayfası olmayan açık bir PDF olsa bile çalışmaya devam eder.",
+      "metaTitle": "Makaleler, PDF'ler ve Atıflar için AI Araştırma Asistanı | WebBrain",
+      "metaDescription": "Tarayıcınızda makaleleri okuyun, geri çekme bildirimlerini kontrol edin ve BibTeX alın. PDF okumada WebBrain'i Moonlight ile, atıflarda Citeasy ile karşılaştırın.",
+      "lede": "arXiv veya PubMed'de bir makale açın. Yazarların sonucu nasıl ölçtüğünü sorun, düzeltmeleri arayın ve notlarınız için atıf alın. WebBrain, tercih ettiğiniz yerel veya bulut modelle yan panelde çalışır.",
       "media": {
         "type": "use-case",
         "slug": "summarize-pubchem-compounds"
       },
       "steps": [
         {
-          "title": "Makaleyi açın",
-          "body": "Bir arXiv, PubMed, bioRxiv, Semantic Scholar ya da yayıncı sayfası veya makalenin kendisi düz bir PDF olarak."
+          "title": "Bir makale açın",
+          "body": "Desteklenen bir dergi veya ön baskı sayfasında başlayın. Sohbet sırasında makale araçlarına dönmek için yan panelde **Sayfa işlemleri**'ni açın."
         },
         {
-          "title": "Bir araştırma eylemi seçin",
-          "body": "Özetle, yazarları araştır, geri çekme ve durumu kontrol et, atıf ve BibTeX al, ilgili çalışmaları bul ya da kodu ve veriyi bul."
+          "title": "Bulguyu kontrol edin",
+          "body": "**Summarize this paper** seçin. Ardından “Ana iddiayı hangi sonuç destekliyor ve deneyin sınırları nelerdi?” diye sorun."
         },
         {
-          "title": "Ücretsiz API'ler üzerine kurulu",
-          "body": "Önce OpenAlex, yedek olarak Semantic Scholar; geri çekmeler OpenAlex üzerinden — bir kaynak eksikse bunu söyler."
+          "title": "Atıflamadan önce",
+          "body": "**Check retraction & status** ve ardından **Get citation & BibTeX** kullanın. Başlığı, yazarları ve DOI'yi okuduğunuz sürüme karşı doğrulayın."
         }
       ],
       "capabilities": [
         {
-          "title": "Makale özetleri",
-          "body": "Soru, yöntem, rakamlarla öne çıkan sonuçlar ve belirtilen sınırlamalar — varsa geri çekme bilgisi en başta."
+          "title": "Yöntem ve sonuçlar",
+          "body": "Örneklem büyüklüğünü, karşılaştırma grubunu ve etki büyüklüğünü sorun. Sayıları orijinal tabloda kontrol edin."
         },
         {
           "title": "Yazar araştırması",
-          "body": "h-index, atıf sayısı, ORCID ve kurumlar, ayrıca Google Scholar, X ve LinkedIn bağlantıları."
+          "body": "Kurumları, ORCID profillerini ve atıf sayılarını araştırın. Benzer ada sahip yazarları ayırt etmek için kurumları karşılaştırın."
         },
         {
-          "title": "Geri çekme ve durum",
-          "body": "Asta/Scite'tan esinlenerek: geri çekmeleri, düzeltmeleri ve endişe ifadelerini işaretler."
+          "title": "Düzeltmeler ve geri çekmeler",
+          "body": "Bildirimler için OpenAlex ve Crossref'i kontrol edin. Kapsam değişken olduğundan yayıncının sayfasını da kontrol edin."
         },
         {
-          "title": "Atıflar, ilgili çalışmalar ve kod",
-          "body": "BibTeX, atıf yapan ve referans verilen makaleler ve kod/veri kümesi bağlantıları."
+          "title": "İlgili makaleler ve kod",
+          "body": "Atıf yapılan ve atıf yapan makaleleri bulun, ardından bir sonucun arkasındaki veri ve kodu arayın."
         }
       ],
       "useCases": [
         {
-          "title": "Literatür ayıklama",
-          "body": "Hangi makalelerin tam okumaya değer olduğuna karar verin."
+          "title": "Ne okuyacağınızı seçin",
+          "body": "WebBrain'den bir Google Scholar sonuç sayfasındaki yinelenenleri gruplamasını isteyin; hangi makaleyi önce açacağınızı önerir."
         },
         {
-          "title": "Bir kaynağı denetleme",
-          "body": "Yazarların konumunu ve bir makalenin geri çekilip çekilmediğini kontrol edin."
+          "title": "Bir grafik okuyun",
+          "body": "**Bir alanı açıkla** seçin, grafiği ve açıklama bölümünü seçin, ardından görüntü destekli modele göndermeden önce kırpılmış görünümü inceleyin."
         },
         {
-          "title": "Doğru atıf verin",
-          "body": "Bir BibTeX kaydı ve referans listesi alın."
+          "title": "İki çalışmayı karşılaştırın",
+          "body": "Her makaleden bir paragraf kaydedin, ardından yazarların aynı sonucu ölçüp ölçmediğini görmek için [kayıtlı seçimleri karşılaştırın](/ai-web-research/)."
         },
         {
-          "title": "Kodu bulun",
-          "body": "Bir sonucun arkasındaki depoları ve veri kümelerini bulun."
+          "title": "Alıntıyı bağlamıyla saklayın",
+          "body": "**Kaynağıyla birlikte kopyala** ile orijinal ifadeyi, varsa sayfa başlığı ve bağlantıyla birlikte saklayın."
         }
       ],
       "faq": [
         {
-          "q": "PDF'lerde çalışır mı?",
-          "a": "Evet. Açık PDF'leri kendi çıkarıcısıyla okur; dosyanın kazınabilir bir sayfası olmasa bile."
+          "q": "WebBrain bir PDF'i veya ücret duvarlı bir makaleyi özetleyebilir mi?",
+          "a": "WebBrain erişilebilir bir PDF'ten metin çıkarabilir. Taranmış bir sayfa görüntü destekli model gerektirebilir. Yalnızca özet mevcutsa, çıkan sonucu o özetin bir okuması olarak değerlendirin."
         },
         {
-          "q": "Neden Semantic Scholar yerine OpenAlex?",
-          "a": "Semantic Scholar'ın ücretsiz katmanı sıklıkla hız sınırına takılır; bu yüzden WebBrain önce OpenAlex'i kullanır ve Semantic Scholar'ı yedek olarak tutar."
+          "q": "WebBrain geri çekmeleri nasıl kontrol eder?",
+          "a": "Desteklenen makalelerde durum eylemi, makale tanımlayıcısına bağlı bildirimleri arar. Boş bir arama, kaydın eksik veya tamamlanmamış olduğu anlamına gelebilir. Atıflamadan önce derginin sayfasını kontrol edin."
         },
         {
-          "q": "Bir atıf yöneticisi mi?",
-          "a": "Atıflar ve BibTeX üretir ve ilgili çalışmaları bulur; bir kütüphane saklamaz."
+          "q": "APA, MLA veya BibTeX atfı kopyalayabilir miyim?",
+          "a": "Evet. Başlık, yazar ve yayın yılı sunan bir sayfada metin seçin. Bir atıf taslağı kopyalamak için Daha fazla… → Kopyala ve kaydet yolunu izleyin. Kullanmadan önce adları, tarihleri ve biçimlendirmeyi orijinaline karşı kontrol edin."
         }
       ],
       "tutorial": {
@@ -1759,7 +1813,7 @@
         },
         {
           "title": "Bileşik bilgileri",
-          "body": "PubChem üzerinden kimlik, formül ve ağırlık, kullanımlar ve tehlikeler."
+          "body": "Bileşik kimliğini PubChem kaydıyla eşleştirin. Formülü ve ağırlığı seçip **Kaynağıyla birlikte kopyala** ile birimleri ve kayıt bağlantısını notlarınıza alın."
         },
         {
           "title": "Sade dilli durumlar",
@@ -1795,7 +1849,7 @@
         },
         {
           "q": "Veri nereden geliyor?",
-          "a": "Okuduğunuz açık sayfalar ve ücretsiz PubChem API'si; hiçbir şey uydurulmaz."
+          "a": "WebBrain açık sayfayı okur ve PubChem'den hesaplanmış özellikleri ister. Değerleri kullanmadan önce bileşik kimliğini ve birimleri orijinal kayda karşı kontrol edin."
         }
       ],
       "tutorial": {
