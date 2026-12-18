@@ -131,6 +131,15 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         button.style.marginLeft = '40px';
         const styled = scanVisualViewport();
         const styleGeneration = styled.generation === settled.generation;
+        const paintRaised = styled.paint === settled.paint + 1;
+        // A class-only repaint moves nothing and restates nothing. The
+        // generation survives, but the paint counter proves the screen changed.
+        button.classList.add('repainted');
+        const repainted = scanVisualViewport();
+        const paintOnly = repainted.generation === styled.generation && repainted.paint > styled.paint
+          && repainted.controls.length === styled.controls.length
+          && repainted.controls.every((c, i) => ['x', 'y', 'w', 'h', 'role'].every(k => c[k] === styled.controls[i][k]));
+        button.classList.remove('repainted');
         const movedBox = Math.abs(styled.controls[1].x - settled.controls[1].x);
         button.style.marginLeft = '';
         document.body.appendChild(document.createElement('div')).remove();
@@ -162,6 +171,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
             Math.abs(target.w - box.width), Math.abs(target.h - box.height)],
           shadowControls: [beforeShadow, afterShadow],
           styleGeneration,
+          paintRaised,
+          paintOnly,
           movedBox,
           mutationChanged,
         };
@@ -170,7 +181,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       // A scan describes controls, the viewport and the generation. Nothing
       // else: no mask geometry and no caption vocabulary.
       assert.deepEqual(result.keys, ['controls', 'documentStart', 'dpr', 'generation', 'height',
-        'innerHeight', 'innerWidth', 'left', 'states', 'top', 'url', 'width']);
+        'innerHeight', 'innerWidth', 'left', 'paint', 'states', 'top', 'url', 'width']);
       // A name is the control's own label, and only a label: an unnamed field
       // is still a candidate, because the model is looking at its pixels.
       assert.deepEqual(result.controls.map(c => c[4]), ['textbox', 'button', 'textbox', 'textbox', 'button']);
@@ -197,6 +208,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       // A control inside a shadow tree stays pixels: the scan names the light DOM.
       assert.deepEqual(result.shadowControls, [5, 5]);
       assert.equal(result.styleGeneration, true, 'a style change threw the capture away');
+      assert.equal(result.paintRaised, true, 'an attribute repaint was not counted');
+      assert.equal(result.paintOnly, true, 'a paint-only change left the frame looking untouched');
       assert.ok(Math.abs(result.movedBox - 40) <= 1, 'a control that moved kept the box it had before it moved');
       assert.equal(result.mutationChanged, true, 'a node change left a stale frame usable');
 

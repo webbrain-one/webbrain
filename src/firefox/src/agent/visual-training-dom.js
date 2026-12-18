@@ -240,12 +240,12 @@ async function frame(agent, tabId, target, previous, batch) {
   } finally { expired = true; clearTimeout(timer); }
 }
 
-// Reuse only across an uninterrupted document generation. Compare the viewport
-// and the control states again with the new target resolved.
+// Reuse only across an uninterrupted document generation. Compare the viewport,
+// the paint counter and the control states again with the new target resolved.
 function matches(source, context, scan) {
   if (!source || !current(context, source.context) || !scan.generation) return false;
   const old = source.scan;
-  return ['generation', 'documentStart', 'url', 'width', 'height', 'left', 'top', 'innerWidth', 'innerHeight', 'dpr']
+  return ['generation', 'documentStart', 'url', 'width', 'height', 'left', 'top', 'innerWidth', 'innerHeight', 'dpr', 'paint']
     .every(k => old[k] === scan[k])
     && JSON.stringify(old.states) === JSON.stringify(scan.states)
     && old.controls.length === scan.controls.length && old.controls.every((c, i) =>

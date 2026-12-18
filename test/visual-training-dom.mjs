@@ -328,9 +328,10 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       }), ['success', { tool: 'click', target_id: 'c5' }]);
 
       // No extra pre-shot for the same document: a new step borrows the
-      // previous post-shot only while the generation and every control box and
-      // state still agree with it. Attribute churn leaves all three alone; only
-      // a node added or removed ends the generation and forces a fresh capture.
+      // previous post-shot only while the generation, the paint counter and
+      // every control box and state still agree with it. An attribute repaint
+      // keeps the generation alive but raises the counter, so a changed screen
+      // never lends old pixels; a node added or removed ends the generation.
       const cache = await page.evaluate(async () => {
         const captures = window.captures;
         const ref = __wb_ax_ref(document.querySelector('#phrase'));
@@ -349,7 +350,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         if (!await window.start('set_field', { ref_id: ref }, 8)) throw Error('Missing frame after a node change');
         return [reused, now - captures, borrowedAgain, window.captures - now];
       });
-      assert.deepEqual(cache, [0, 1, 0, 1]);
+      assert.deepEqual(cache, [0, 1, 1, 2]);
       await page.waitForFunction(n => window.uploads.length === n, cases.length + 2);
 
       // Interleave a new step while the previous post-shot is pending.

@@ -277,9 +277,9 @@ export function scanVisualViewport(dom = null) {
   if (!controls.length || (target && !selected)) return null;
 
   // A single short-lived, isolated-world generation. Two scans of one capture
-  // must agree on the viewport, the control geometry, the control states and
-  // this id, so a node replaced at the same position, or a page that moved
-  // while the pixels were read, invalidates the frame.
+  // must agree on the viewport, the control geometry, the control states, the
+  // paint counter and this id, so a node replaced at the same position, or a
+  // page that moved while the pixels were read, invalidates the frame.
   const key = Symbol.for('webbrain.visual.generation');
   let generation = window[key];
   if (generation) generation.flush();
@@ -295,24 +295,33 @@ export function scanVisualViewport(dom = null) {
       for (const record of records) {
         let node = record.target;
         while (node && !window.__wbPageMonitorDecorations?.has(node)) node = node.parentNode;
-        if (!node) return invalidate();
+        if (!node) {
+          if (record.type === 'childList') return invalidate();
+          // An attribute change can repaint without moving or restating any
+          // control: a class-only color swatch, a selected-item highlight.
+          // That cannot invalidate the geometry contract, so it raises the
+          // paint counter instead. Two scans of one capture must see the same
+          // counter, and the DOM path may only borrow a previous canvas while
+          // it has not moved.
+          generation.paint++;
+        }
       }
     };
-    // Only a node being added or removed makes a captured frame stale. A style
-    // or text change moves a control box or a control state, and the two scans
-    // compare both, so attribute churn on a busy single-page app is not a
-    // reason to throw the capture away.
+    // A node added or removed makes a captured frame stale outright. A style
+    // or text change either moves a box, restates a control or raises the paint
+    // counter, and the two scans compare all three, so attribute churn on a
+    // busy single-page app is not a reason to throw the capture away.
     const observer = new MutationObserver(changed);
     const timer = setTimeout(invalidate, 8000);
-    generation = window[key] = { id: crypto.randomUUID(), flush: () => changed(observer.takeRecords()) };
-    observer.observe(document, { subtree: true, childList: true });
+    generation = window[key] = { id: crypto.randomUUID(), paint: 0, flush: () => changed(observer.takeRecords()) };
+    observer.observe(document, { subtree: true, childList: true, attributes: true });
     for (const type of ['pagehide', 'visibilitychange', 'resize', 'scroll', 'input', 'change',
       'focusin', 'focusout', 'load', 'pointerdown']) {
       window.addEventListener(type, invalidate, { capture: true, passive: true, signal: controller.signal });
     }
   }
   return { width, height, left: view.pageLeft, top: view.pageTop, url: location.href,
-    documentStart: performance.timeOrigin, controls, states,
+    documentStart: performance.timeOrigin, controls, states, paint: generation.paint,
     generation: generation.id, dpr: window.devicePixelRatio, innerWidth, innerHeight,
     ...(dom ? { selected } : {}) };
 }

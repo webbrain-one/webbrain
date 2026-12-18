@@ -23,7 +23,7 @@ globalThis.chrome = globalThis.browser = api;
 const probe = { cssWidth: 1000, cssHeight: 500, scrollX: 0, scrollY: 0, url: 'https://catalog.example.test/list' };
 const target = { x: 25, y: 25, w: 100, h: 50, name: 'NAME_MUST_STAY_LOCAL', role: 'link', state: null };
 const viewport = () => ({ width: 1000, height: 500, url: probe.url, documentStart: 1234, left: 0, top: 0,
-  controls: [{ ...target }], states: [null] });
+  controls: [{ ...target }], states: [null], paint: 3 });
 class Canvas {
   constructor(width = 500, height = 250) { this.width = width; this.height = height; }
   // A stored frame must be the canvas that was captured. No fill may ever run
@@ -431,6 +431,7 @@ for (const build of ['chrome', 'firefox']) {
       c => { c.redaction = 'scan_unavailable'; }, c => { c.afterError = 'pixelate_failed'; },
       c => { c.last.left++; }, c => { c.last.states.push(null); }, c => { c.calls.push(c.calls[0]); },
       c => { c.last.documentStart++; },
+      c => { c.last.paint++; },
       c => { c.calls[0]._vision.needsStabilityCheck = true; }, c => { c.calls[0]._vision.imageId = 'z2'; },
       c => { c.calls[0]._vision.clickCount = 2; }, c => { c.calls[0]._vision.tool = 'type_text'; },
       c => { c.feedback.lastUserAt++; }, c => { c.result.control.name = 'different'; },
