@@ -163,6 +163,14 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         const shadowPaint = !!beforeShadowText && !!afterShadowText
           && beforeShadowText.generation === afterShadowText.generation
           && afterShadowText.paint > beforeShadowText.paint;
+        // A self-painting surface still records, but never from a borrowed
+        // screenshot: the scan marks the page live.
+        slot.insertAdjacentHTML('beforeend', '<canvas id="livecheck" width="40" height="40"></canvas>');
+        const withCanvas = scanVisualViewport();
+        slot.querySelectorAll('canvas,video').forEach(el => el.remove());
+        document.getAnimations().forEach(a => a.cancel());
+        const afterLive = scanVisualViewport();
+        const liveFlag = [withCanvas && withCanvas.live, afterLive && afterLive.live];
         document.body.appendChild(document.createElement('div')).remove();
         const mutationChanged = scanVisualViewport().generation !== settled.generation;
         const [vision, dom] = scans();
@@ -196,6 +204,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           paintOnly,
           textPaint,
           shadowPaint,
+          liveFlag,
           movedBox,
           mutationChanged,
         };
@@ -204,7 +213,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       // A scan describes controls, the viewport and the generation. Nothing
       // else: no mask geometry and no caption vocabulary.
       assert.deepEqual(result.keys, ['controls', 'documentStart', 'dpr', 'generation', 'height',
-        'innerHeight', 'innerWidth', 'left', 'paint', 'states', 'top', 'url', 'width']);
+        'innerHeight', 'innerWidth', 'left', 'live', 'paint', 'states', 'top', 'url', 'width']);
       // A name is the control's own label, and only a label: an unnamed field
       // is still a candidate, because the model is looking at its pixels.
       assert.deepEqual(result.controls.map(c => c[4]), ['textbox', 'button', 'textbox', 'textbox', 'button']);
@@ -235,6 +244,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.equal(result.paintOnly, true, 'a paint-only change left the frame looking untouched');
       assert.equal(result.textPaint, true, 'a rewritten text node left the frame looking untouched');
       assert.equal(result.shadowPaint, true, 'a repaint inside a shadow tree was not counted');
+      assert.deepEqual(result.liveFlag, [true, false], 'a canvas surface was not marked live');
       assert.ok(Math.abs(result.movedBox - 40) <= 1, 'a control that moved kept the box it had before it moved');
       assert.equal(result.mutationChanged, true, 'a node change left a stale frame usable');
 
@@ -284,6 +294,10 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         // named "Pin it" does not.
         check('pinField', '<label>PIN<input type="text" name="pin"></label>');
         check('pinButtonOk', '<button>Pin it</button><input type="text" placeholder="Title">');
+        // A contenteditable region holds typed text just like a field, so its
+        // own label is inspected too.
+        check('editableCard', '<div contenteditable="true" aria-label="Credit card number">4111 1111 1111 1111</div>');
+        check('editablePlain', '<div contenteditable="true" aria-label="Article body">Hello</div><button>Edit</button>');
         // A long list of ordinary fields can never budget away the one field
         // that asks for a credential.
         check('manyFields', Array.from({ length: 40 }, () => '<input type="text" title="' + 'q'.repeat(200) + '">').join('')
@@ -373,6 +387,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.deepEqual(outcome, {
         closedCredential: false, credentialGone: true, hiddenCredential: false, fileField: false,
         cardLabel: false, privateMail: false, pinField: false, pinButtonOk: true, manyFields: false, ordinaryField: true,
+        editableCard: false, editablePlain: true,
         stripe: false, captcha: false,
         hostedAuth: false, ownFrame: true, formAction: false, ownForm: true,
         srcdocCredential: false, srcdocCard: false, srcdocOrdinary: true, crossOriginPlayer: true,

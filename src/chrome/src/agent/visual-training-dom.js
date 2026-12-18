@@ -242,8 +242,11 @@ async function frame(agent, tabId, target, previous, batch) {
 
 // Reuse only across an uninterrupted document generation. Compare the viewport,
 // the paint counter and the control states again with the new target resolved.
+// A page with self-painting surfaces (canvas, video, embeds, running
+// animations) can change its screen with no DOM record at all, so it is only
+// ever recorded from a fresh screenshot.
 function matches(source, context, scan) {
-  if (!source || !current(context, source.context) || !scan.generation) return false;
+  if (!source || !current(context, source.context) || !scan.generation || scan.live) return false;
   const old = source.scan;
   return ['generation', 'documentStart', 'url', 'width', 'height', 'left', 'top', 'innerWidth', 'innerHeight', 'dpr', 'paint']
     .every(k => old[k] === scan[k])

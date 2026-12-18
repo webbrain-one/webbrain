@@ -92,7 +92,9 @@ export function scanVisualViewport(dom = null) {
     : tree.querySelector('#' + (globalThis.CSS?.escape?.(id) || id));
   const inspectTree = tree => {
     if (tree.querySelector(dangerousField)) return true;
-    for (const el of tree.querySelectorAll('input,select,textarea')) {
+    // Native fields and contenteditable regions both hold typed text whose
+    // pixels are uploaded unchanged, so both get the hint inspection.
+    for (const el of tree.querySelectorAll('input,select,textarea,[contenteditable]:not([contenteditable="false" i])')) {
       let labelled = '';
       try {
         // aria-labelledby points at exactly the text a screen reader would
@@ -118,11 +120,19 @@ export function scanVisualViewport(dom = null) {
   // The node budget bounds the walk; running out is uncertainty, and
   // uncertainty skips the capture.
   const trees = [document];
-  let nodes = 0, unsafe = false;
+  let nodes = 0, unsafe = false, live = false;
   for (let index = 0; index < trees.length && !unsafe; index++) {
     const tree = trees[index];
     try {
       if (inspectTree(tree)) { unsafe = true; break; }
+      // A page with self-painting surfaces - canvas, video, embeds, running
+      // animations - can change its screen with no DOM record at all. Such a
+      // page is still captured, but never from a borrowed screenshot. Only a
+      // rendered surface paints by itself; a hidden one shows nothing until a
+      // mutation (which the generation and counter already catch) reveals it.
+      if (!live) for (const el of tree.querySelectorAll('canvas,video,iframe,frame,object,embed')) {
+        if (el.getClientRects().length) { live = true; break; }
+      }
       for (const box of tree.querySelectorAll('iframe,frame,object,embed')) {
         const src = box.getAttribute('src') || box.getAttribute('data') || '';
         if (src && hostedWidget.test(src)) { unsafe = true; break; }
@@ -141,6 +151,7 @@ export function scanVisualViewport(dom = null) {
   }
   if (unsafe) return null;
   if (nodes > 30000) return null;
+  if (!live) try { live = document.getAnimations().some(a => a.playState === 'running'); } catch { live = true; }
   if (authPage.test(document.title || '') || credential.test(document.title || '')) return null;
 
   const clip = rect => {
@@ -334,7 +345,7 @@ export function scanVisualViewport(dom = null) {
     observer.observe(tree, { subtree: true, childList: true, attributes: true, characterData: true });
   }
   return { width, height, left: view.pageLeft, top: view.pageTop, url: location.href,
-    documentStart: performance.timeOrigin, controls, states, paint: generation.paint,
+    documentStart: performance.timeOrigin, controls, states, paint: generation.paint, live,
     generation: generation.id, dpr: window.devicePixelRatio, innerWidth, innerHeight,
     ...(dom ? { selected } : {}) };
 }
