@@ -243,7 +243,13 @@ Strict Secret Mode disables judging; offline loopback decisions remain available
 ### WebBrain Compass improvement data
 
 Help Improve WebBrain is available under Settings → Advanced and is
-on by default. When it is on, WebBrain may retain eligible Compass prompts, model
+off by default in Chrome, Firefox and Murshid. Users can opt in during
+onboarding or in Settings. Updates preserve saved choices. Only the boolean
+value `true` enables sharing. Missing or invalid preferences keep it off.
+Sharing consent stays local to the profile. Restoring a settings backup,
+including one from a version that enabled sharing by default, cannot grant consent.
+
+When it is on, WebBrain may retain eligible Compass prompts, model
 responses, relevant page text, tool calls, browser-agent actions, feedback, and
 task outcome information for evaluation, development, improvement, fine-tuning,
 training, safety, and browser-automation research. Screenshots and uploaded
@@ -319,9 +325,9 @@ extension to retain one bounded terminal tool call/result and the final run
 status in a local durable outbox until the Compass improvement endpoint
 acknowledges it. Delivery is retried on a later Compass run after transient
 network/server failures. The outbox is not created for local or bring-your-own
-providers, and disabling Help Improve stops new terminal records; any older
-queued records are sent with the disabled preference so the server discards
-them and the client can remove them.
+providers. Disabling Help Improve stops new terminal records. When the
+extension checks the queue with sharing off, it discards pending records
+locally without uploading them.
 
 Current clients explicitly send `X-WebBrain-Help-Improve: 1` or `0`. Older
 WebBrain Compass clients that send neither the preference header nor a session id

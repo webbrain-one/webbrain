@@ -199,7 +199,7 @@
   "features.multi_provider.title": "マルチプロバイダー LLM",
   "features.multi_provider.desc": "ローカルの llama.cpp、OpenAI、Claude、OpenRouter に対応。お好みのモデルを使用 — あるいはローカル AI で完全オフラインで動作。",
   "features.privacy.title": "プライバシー第一",
-  "features.privacy.desc": "ローカルモデルへのリクエストはデバイス内にとどまります。クラウドプロバイダーは送信されたコンテンツを受け取ります。Compass の「WebBrain の改善に協力する」は初期設定でオンになっており、対象となるやり取りが改善や学習のために共有される場合があります。設定でオフにできます。完全オープンソース。",
+  "features.privacy.desc": "ローカルモデルへのリクエストはデバイス内にとどまります。クラウドプロバイダーは送信されたコンテンツを受け取ります。Compass の「WebBrain の改善に協力する」は初期設定ではオフです。設定でオンにすると、対象となるやり取りが改善や学習のために共有される場合があります。完全オープンソース。",
   "features.smart_context.title": "スマートコンテキスト",
   "features.smart_context.desc": "自動的なコンテキスト管理がトークン溢れを防ぎます。会話履歴をうまくトリムし、ツール出力を制限することで、途切れないスムーズなセッションを実現。",
   "features.vision.title": "専用の画像認識モデル",

@@ -23,7 +23,7 @@ Kontrol sizde
 
 Yalnızca bilgi almak için Ask, tarayıcıda işlem yapmak için Act modunu kullanın. Plan before Act ile planı uygulamadan önce inceleyin, site izinlerini yönetin ve görevi istediğiniz an durdurun. Dev modu sayfa inceleme ve hata ayıklama araçları sunar.
 
-Seçtiğiniz yapay zekâ hizmeti, isteğiniz için gereken bağlamı işler. Yerel modellerle çıkarım bilgisayarınızda yapılabilir. Bağlı okuma ve CAPTCHA araçları çevrimiçi hizmetlerden yararlanır. Yerleşik modelin Help Improve WebBrain ayarı varsayılan olarak açıktır ve kapatılabilir. Veri kullanımı hakkında ayrıntılı bilgi için gizlilik politikasına bakın.
+Seçtiğiniz yapay zekâ hizmeti, isteğiniz için gereken bağlamı işler. Yerel modellerle çıkarım bilgisayarınızda yapılabilir. Bağlı okuma ve CAPTCHA araçları çevrimiçi hizmetlerden yararlanır. Help Improve WebBrain varsayılan olarak kapalıdır. Ayarlar’dan açabilirsiniz. Veri kullanımı hakkında ayrıntılı bilgi için gizlilik politikasına bakın.
 
 Çevrimdışı okuma
 

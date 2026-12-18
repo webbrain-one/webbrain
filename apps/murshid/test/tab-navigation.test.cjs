@@ -32,6 +32,7 @@ const electron = {
 const { Tab, dropStandInEntries, errorPageTarget } = loadWithElectron('../app/tab', electron);
 const { showContextMenu } = loadWithElectron('../app/context-menu', electron);
 const { popupTabMenu } = loadWithElectron('../app/menu', electron);
+const { MurshidWindow } = loadWithElectron('../app/window', electron);
 const { createCommands } = require('../app/commands');
 const { t } = require('../app/i18n');
 
@@ -111,10 +112,10 @@ function makeTab() {
     contextMenu() {},
     extensions: { getContextMenuItems: () => [] },
     crx: {},
-    settings: {},
+    settings: { get() {} },
     lastFocusedWindow: () => null,
   };
-  const owner = { ctx, win: { id: 'main window' }, scheduleState() {}, tabs: [], closedTabs: [] };
+  const owner = { ctx, win: { id: 'main window' }, scheduleState() {}, tabsInLayout: MurshidWindow.prototype.tabsInLayout, tabs: [], closedTabs: [] };
   const tab = new Tab(owner, { webContents: wc });
   owner.tabs.push(tab);
   return { tab, wc, ctx, owner, titles };
@@ -205,6 +206,31 @@ test('page and tab menu Reload retry the failed address', async () => {
     assert.equal(made.tab.errorFor, null, label);
     assert.deepEqual(historyUrls(made.wc), [A, MISSING], label);
   }
+});
+
+test('closing other tabs in Arc keeps tabs in other Spaces open', () => {
+  const { ctx, owner, tab } = makeTab();
+  ctx.settings.get = () => 'arc';
+  owner.activeSpaceId = tab.spaceId;
+  const next = { spaceId: tab.spaceId };
+  owner.tabs.push({ spaceId: 'work' }, next);
+  for (const key of ['tabMenu.closeOthers', 'tabMenu.closeRight']) {
+    const closed = [];
+    owner.closeTab = (item) => closed.push(item);
+    popupTabMenu(ctx, owner, tab, { x: 0, y: 0 });
+    electron.lastMenu.items.find((item) => item.label === t(key)).click();
+    assert.deepEqual(closed, [next]);
+  }
+});
+
+test('opening a link in a new window preserves private browsing', () => {
+  const { ctx, owner, tab } = makeTab();
+  owner.incognito = true;
+  let created;
+  ctx.createWindow = (options) => { created = options; };
+  showContextMenu(ctx, tab, { linkURL: A, mediaType: 'none', editFlags: {} });
+  electron.lastMenu.items.find((item) => item.label === t('context.openLinkWindow')).click();
+  assert.deepEqual(created, { url: A, incognito: true });
 });
 
 test('a murshid://error address this tab did not make is only a page', async () => {

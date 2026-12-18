@@ -23,7 +23,7 @@ Kekalkan kawalan
 
 Gunakan Ask untuk pertanyaan baca sahaja dan Act untuk tindakan dalam pelayar. Semak rancangan terlebih dahulu dengan Plan before Act, urus kebenaran laman dan hentikan tugas pada bila-bila masa. Dev menyediakan alat pemeriksaan halaman dan penyahpepijatan.
 
-Perkhidmatan AI pilihan anda memproses konteks yang diperlukan untuk permintaan anda. Model setempat membolehkan inferens dilakukan pada komputer anda. Alat bacaan dan CAPTCHA yang disambungkan menggunakan perkhidmatan dalam talian. Tetapan Help Improve WebBrain bagi model terbina dalam dihidupkan secara lalai dan boleh dimatikan. Rujuk dasar privasi untuk butiran penggunaan data.
+Perkhidmatan AI pilihan anda memproses konteks yang diperlukan untuk permintaan anda. Model setempat membolehkan inferens dilakukan pada komputer anda. Alat bacaan dan CAPTCHA yang disambungkan menggunakan perkhidmatan dalam talian. Help Improve WebBrain dimatikan secara lalai. Anda boleh menghidupkannya dalam Tetapan. Rujuk dasar privasi untuk butiran penggunaan data.
 
 Bacaan luar talian
 

@@ -28,7 +28,7 @@
     "predist": "node scripts/fetch-companion.mjs",
     "dist": "electron-builder",
     "test:updates": "node test/run-updates-smoke.cjs",
-    "test:quota": "electron test/quota-pill-smoke.cjs",
+    "test:quota": "node test/run-workspace-smoke.cjs --quota",
     "updates:feed": "node scripts/build-update-feed.mjs"
   },
   "dependencies": {

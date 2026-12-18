@@ -12881,14 +12881,11 @@ test('Cloud terminal runtime envelope ignores blocked done attempts when later t
 
 test('Cloud terminal runtime outbox persists retryable failures and removes acknowledged events', async () => {
   const originalChrome = globalThis.chrome;
-  const storage = {};
+  const storage = { helpImproveWebBrain: true };
   globalThis.chrome = {
     storage: {
       local: {
-        async get(keys) {
-          const key = Array.isArray(keys) ? keys[0] : keys;
-          return { [key]: storage[key] };
-        },
+        async get() { return { ...storage }; },
         async set(values) { Object.assign(storage, values); },
       },
     },
@@ -12907,7 +12904,7 @@ test('Cloud terminal runtime outbox persists retryable failures and removes ackn
     });
     assert.equal(await CLOUD_RUNTIME_OUTBOX_CH.enqueueCloudRuntimeEvent('conv-1', item), true);
     const provider = {
-      config: { providerName: 'webbrain-cloud' },
+      config: { providerName: 'webbrain-cloud', helpImproveWebBrain: true },
       calls: 0,
       async sendRuntimeEvents() {
         this.calls++;
@@ -12929,15 +12926,12 @@ test('Cloud terminal runtime outbox persists retryable failures and removes ackn
 test('Firefox Cloud runtime outbox uses the promise-based browser storage namespace', async () => {
   const originalBrowser = globalThis.browser;
   const originalChrome = globalThis.chrome;
-  const storage = {};
+  const storage = { helpImproveWebBrain: true };
   let chromeCalls = 0;
   globalThis.browser = {
     storage: {
       local: {
-        async get(keys) {
-          const key = Array.isArray(keys) ? keys[0] : keys;
-          return { [key]: storage[key] };
-        },
+        async get() { return { ...storage }; },
         async set(values) { Object.assign(storage, values); },
       },
     },
@@ -12958,7 +12952,7 @@ test('Firefox Cloud runtime outbox uses the promise-based browser storage namesp
     assert.equal(await CLOUD_RUNTIME_OUTBOX_FX.enqueueCloudRuntimeEvent('conv-firefox', item), true);
     assert.equal(storage[CLOUD_RUNTIME_OUTBOX_FX.CLOUD_RUNTIME_OUTBOX_STORAGE_KEY].length, 1);
     assert.equal(await CLOUD_RUNTIME_OUTBOX_FX.flushCloudRuntimeOutbox({
-      config: { providerName: 'webbrain-cloud' },
+      config: { providerName: 'webbrain-cloud', helpImproveWebBrain: true },
       async sendRuntimeEvents() { return { ok: true, retryable: false, status: 202 }; },
     }), 1);
     assert.equal(storage[CLOUD_RUNTIME_OUTBOX_FX.CLOUD_RUNTIME_OUTBOX_STORAGE_KEY].length, 0);
@@ -13038,7 +13032,7 @@ test('Cloud runtime delivery stays consent-gated and mirrored across both builds
   for (const browser of ['chrome', 'firefox']) {
     const agent = fs.readFileSync(path.join(ROOT, `src/${browser}/src/agent/agent.js`), 'utf8');
     const provider = fs.readFileSync(path.join(ROOT, `src/${browser}/src/providers/openai.js`), 'utf8');
-    assert.match(agent, /helpImproveWebBrain !== false[\s\S]*enqueueCloudRuntimeEvent/);
+    assert.match(agent, /helpImproveWebBrain === true[\s\S]*enqueueCloudRuntimeEvent/);
     assert.match(agent, /void flushCloudRuntimeOutbox\(provider\)/);
     assert.match(provider, /\/improvement\/runtime-events/);
     assert.match(provider, /retryable: response\.status === 408 \|\| response\.status === 429 \|\| response\.status >= 500/);
@@ -47129,12 +47123,12 @@ test('sidepanel onboarding makes Cloud improvement use an explicit persisted cho
     const css = fs.readFileSync(path.join(ROOT, prefix, 'styles/sidepanel.css'), 'utf8');
     const background = fs.readFileSync(path.join(ROOT, prefix, 'src/background.js'), 'utf8');
 
-    assert.match(html, /id="ob-help-improve"[\s\S]*?id="ob-help-improve-checkbox" aria-describedby="ob-help-improve-description" checked[\s\S]*?data-i18n="st\.display\.help_improve\.label"[\s\S]*?id="ob-help-improve-description"[\s\S]*?data-i18n-html="st\.display\.help_improve\.desc_html"/, `${label}: final onboarding step should expose the canonical Help Improve checkbox and disclosure`);
+    assert.match(html, /id="ob-help-improve"[\s\S]*?id="ob-help-improve-checkbox" aria-describedby="ob-help-improve-description">[\s\S]*?data-i18n="st\.display\.help_improve\.label"[\s\S]*?id="ob-help-improve-description"[\s\S]*?data-i18n-html="st\.display\.help_improve\.desc_html"/, `${label}: final onboarding step should expose the canonical Help Improve checkbox and disclosure`);
     const onboardingKeys = label === 'firefox'
       ? "['onboardingComplete', 'helpImproveWebBrain', 'selectionShortcutEnabled']"
       : "['onboardingComplete', 'helpImproveWebBrain']";
     assert.ok(panel.includes(`storage.local.get(${onboardingKeys})`), `${label}: onboarding should hydrate completion and privacy state together`);
-    assert.match(panel, /persistedHelpImprove = (?:isSafariWebExtension\(\) \? safariResearchEnabled\(\) : )?stored\.helpImproveWebBrain !== false/, `${label}: onboarding should preserve the existing default-on preference`);
+    assert.match(panel, /persistedHelpImprove = (?:isSafariWebExtension\(\) \? safariResearchEnabled\(\) : )?stored\.helpImproveWebBrain === true/, `${label}: onboarding should require a saved opt-in`);
     assert.match(panel, /await sendToBackground\('set_help_improve_preference', \{ enabled: requestedValue \}\);\s*persistedHelpImprove = requestedValue;\s*if \(cloudReady && !dismissed\) showCloudReady\(\);/, `${label}: a successful privacy retry should restore the current Cloud status without reviving a dismissed wizard`);
     assert.match(background, new RegExp(`case 'set_help_improve_preference':[\\s\\S]*?typeof msg\\.enabled !== 'boolean'[\\s\\S]*?await ${runtime}\\.storage\\.local\\.get\\('helpImproveWebBrain'\\)[\\s\\S]*?await ${runtime}\\.storage\\.local\\.set\\(\\{ helpImproveWebBrain: msg\\.enabled \\}\\);[\\s\\S]*?await providerManager\\.load\\(\\);[\\s\\S]*?await ${runtime}\\.storage\\.local\\.set\\(\\{ helpImproveWebBrain: previousEnabled \\}\\)\\.catch\\(\\(\\) => \\{\\}\\)[\\s\\S]*?return \\{ ok: true, enabled: msg\\.enabled \\};`), `${label}: a failed provider reload should roll back the stored privacy preference before the write is treated as failed`);
     assert.match(panel, /catch \(error\) \{[\s\S]*?helpImproveCheckbox\.checked = persistedHelpImprove[\s\S]*?return false;/, `${label}: failed privacy persistence should restore the last saved choice`);
@@ -51024,7 +51018,23 @@ test('all locales retain CapSolver save feedback and key validation', async () =
   }
 });
 
-test('Help Improve WebBrain is default-on in Advanced, persisted, and reloads Compass request config', async () => {
+test('Help Improve consent stays local when importing and exporting provider settings', () => {
+  for (const transfer of [ConfigTransferCh, ConfigTransferFx]) {
+    const legacySettings = { helpImproveWebBrain: true, providers: { webbrain_cloud: { helpImproveWebBrain: true } } };
+    const exported = transfer.createConfigExport(legacySettings);
+    assert.equal(Object.hasOwn(exported.settings, 'helpImproveWebBrain'), false);
+    assert.equal(Object.hasOwn(exported.settings.providers.webbrain_cloud, 'helpImproveWebBrain'), false);
+    const oldBackup = JSON.stringify({ ...exported, settings: legacySettings });
+    for (const parse of [transfer.parseConfigImport, transfer.parseConfigPatchImport]) {
+      const { settings, ignoredKeys } = parse(oldBackup);
+      assert.equal(Object.hasOwn(settings, 'helpImproveWebBrain'), false);
+      assert.equal(Object.hasOwn(settings.providers.webbrain_cloud, 'helpImproveWebBrain'), false);
+      assert.ok(ignoredKeys.includes('helpImproveWebBrain'));
+    }
+  }
+});
+
+test('Help Improve WebBrain is opt-in in Advanced, persisted, and reloads Compass request config', async () => {
   for (const [label, prefix, runtime] of [
     ['chrome', 'src/chrome', 'chrome'],
     ['firefox', 'src/firefox', 'browser'],
@@ -51036,13 +51046,13 @@ test('Help Improve WebBrain is default-on in Advanced, persisted, and reloads Co
     const manager = fs.readFileSync(path.join(ROOT, prefix, 'src/providers/manager.js'), 'utf8');
     const background = fs.readFileSync(path.join(ROOT, prefix, 'src/background.js'), 'utf8');
 
-    assert.match(html, /id="toggle-help-improve" checked/, `${label}: Help Improve should be on by default`);
+    assert.match(html, /id="toggle-help-improve">/, `${label}: Help Improve should be off by default`);
     assert.ok(settingsPanelHtml(html, 'advanced').includes('id="toggle-help-improve"'), `${label}: Help Improve should live in Settings > Advanced`);
-    assert.match(settings, /helpImproveToggle\.checked = (?:isSafariWebExtension\(\) \? safariResearchEnabled\(\) : )?stored\.helpImproveWebBrain !== false/, `${label}: missing default-on storage hydration`);
+    assert.match(settings, /helpImproveToggle\.checked = (?:isSafariWebExtension\(\) \? safariResearchEnabled\(\) : )?stored\.helpImproveWebBrain === true/, `${label}: only a saved opt-in should check the box`);
     assert.match(settings, new RegExp(`${runtime}\\.storage\\.local\\.set\\(\\{ helpImproveWebBrain: helpImproveToggle\\.checked \\}\\)`), `${label}: setting should persist`);
     assert.match(locale, /'st\.display\.help_improve\.label': 'Help Improve WebBrain'/, `${label}: setting label missing`);
-    assert.match(locale, /On by default[^']*<u>Local-model and bring-your-own API requests are only collected by WebBrain from providers where you turn on “Share queries for research”\.<\/u>/, `${label}: setting disclosure should explain and emphasize its default and scope`);
-    assert.match(locale, /Turn it off in Settings → Advanced to exclude future Compass interactions/, `${label}: provider disclosure should point to Settings > Advanced`);
+    assert.match(locale, /Off by default[^']*<u>Local-model and bring-your-own API requests are only collected by WebBrain from providers where you turn on “Share queries for research”\.<\/u>/, `${label}: setting disclosure should explain and emphasize its default and scope`);
+    assert.match(locale, /You can opt in under Settings → Advanced/, `${label}: provider disclosure should point to Settings > Advanced`);
     for (const localeFile of fs.readdirSync(localeDir).filter((name) => name.endsWith('.js'))) {
       const translatedLocale = fs.readFileSync(path.join(localeDir, localeFile), 'utf8');
       const translatedMessages = (await import(pathToFileURL(path.join(localeDir, localeFile)).href)).default;
@@ -51065,8 +51075,8 @@ test('Help Improve WebBrain is default-on in Advanced, persisted, and reloads Co
       }
     }
     assert.match(manager, /const HELP_IMPROVE_WEBBRAIN_KEY = 'helpImproveWebBrain';/, `${label}: provider manager setting key missing`);
-    assert.match(manager, /helpImproveWebBrain = (?:isSafariWebExtension\(\)\s*\?\s*safariResearchEnabled\(\)\s*:\s*)?data\[HELP_IMPROVE_WEBBRAIN_KEY\] !== false/, `${label}: Compass provider config should default improvement use on`);
-    assert.match(background, /changes\.providers \|\| changes\.activeProvider \|\| changes\.helpImproveWebBrain/, `${label}: Compass provider config should reload after opt-out changes`);
+    assert.match(manager, /helpImproveWebBrain = (?:isSafariWebExtension\(\)\s*\?\s*safariResearchEnabled\(\)\s*:\s*)?data\[HELP_IMPROVE_WEBBRAIN_KEY\] === true/, `${label}: Compass provider config should require an explicit opt-in`);
+    assert.match(background, /changes\.providers \|\| changes\.activeProvider \|\| changes\.helpImproveWebBrain/, `${label}: Compass provider config should reload after consent changes`);
   }
 });
 
@@ -81343,15 +81353,20 @@ test('_defaultConfigs: chrome and firefox differ only by the Chromium WebGPU pro
 
 test('WebBrain Compass sends the Help Improve preference without leaking it to BYO providers', () => {
   for (const Provider of [OpenAIProviderCh, OpenAIProviderFx]) {
-    const defaultOn = new Provider({ providerName: 'webbrain-cloud', deviceGuid: 'device-123' });
-    assert.equal(defaultOn._headers()['X-WebBrain-Help-Improve'], '1');
-    assert.equal(defaultOn._headers()['X-WebBrain-Device-Id'], 'device-123');
-    assert.equal(defaultOn._headers()['X-WebBrain-Client'], 'extension');
+    const defaultOff = new Provider({ providerName: 'webbrain-cloud', deviceGuid: 'device-123' });
+    assert.equal(defaultOff._headers()['X-WebBrain-Help-Improve'], '0');
+    assert.equal(defaultOff._headers()['X-WebBrain-Device-Id'], 'device-123');
+    assert.equal(defaultOff._headers()['X-WebBrain-Client'], 'extension');
 
     const optedOut = new Provider({ providerName: 'webbrain-cloud', helpImproveWebBrain: false });
     assert.equal(optedOut._headers()['X-WebBrain-Help-Improve'], '0');
     assert.equal(optedOut._headers()['X-WebBrain-Device-Id'], undefined);
     assert.equal(optedOut._headers()['X-WebBrain-Client'], 'extension');
+
+    for (const choice of [true, null, 'true', 1]) {
+      const provider = new Provider({ providerName: 'webbrain-cloud', helpImproveWebBrain: choice });
+      assert.equal(provider._headers()['X-WebBrain-Help-Improve'], choice === true ? '1' : '0');
+    }
 
     const bringYourOwn = new Provider({ providerName: 'openai', apiKey: 'test-key' });
     assert.equal(bringYourOwn._headers()['X-WebBrain-Help-Improve'], undefined);
@@ -121542,11 +121557,11 @@ test('settings exposes custom skills tab and packaged skills resource directory'
 
   const privacyPolicy = fs.readFileSync(path.join(ROOT, 'web/privacy.html'), 'utf8');
   const privacyDataFlow = fs.readFileSync(path.join(ROOT, 'docs/privacy-and-data-flow.md'), 'utf8');
-  assert.match(privacyPolicy, /Last updated: December 15, 2026/, 'privacy policy should cover local visual capture without a Cloud login');
+  assert.match(privacyPolicy, /Last updated: December 17, 2026/, 'privacy policy should identify the client opt-in update');
   assert.match(privacyPolicy, /Local models and bring-your-own API:[\s\S]*never collected by WebBrain/i, 'privacy TL;DR should exclude local and BYO requests');
   assert.match(privacyPolicy, /WebBrain Compass:[\s\S]*evaluation, improvement, fine-tuning, and training/i, 'privacy TL;DR should disclose Cloud improvement use');
-  assert.match(privacyPolicy, /Help Improve WebBrain[\s\S]*on by default/i, 'privacy policy should disclose the default-on setting');
-  assert.match(privacyPolicy, /Help Improve WebBrain<\/strong> in Settings → Advanced/, 'privacy policy should identify the opt-out path');
+  assert.match(privacyPolicy, /Help Improve WebBrain is off by default/i, 'privacy policy should disclose the opt-in default');
+  assert.match(privacyPolicy, /Help Improve WebBrain<\/strong> in Settings → Advanced/, 'privacy policy should identify the consent setting');
   assert.doesNotMatch(privacyPolicy, /Settings → General/, 'privacy policy should not use the old Help Improve opt-out path');
   assert.match(privacyDataFlow, /Help Improve WebBrain is available under Settings → Advanced and is/, 'data-flow documentation should identify the Help Improve location');
   assert.doesNotMatch(privacyDataFlow, /Settings -> General|Settings → General → Advanced/, 'data-flow documentation should not use the old Help Improve opt-out path');

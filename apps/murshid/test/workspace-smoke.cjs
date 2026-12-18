@@ -4,6 +4,8 @@
 const assert = require('node:assert/strict');
 const http = require('node:http');
 const { app } = require('electron');
+const { spawn } = require('node:child_process');
+const path = require('node:path');
 
 app.commandLine.appendSwitch('host-resolver-rules', 'MAP public.example 127.0.0.1');
 
@@ -47,6 +49,8 @@ server.listen(0, '127.0.0.1', () => {
       );
       await waitFor(() => w.activeTab && w.activeTab.view.getBounds().x > 100, 'Arc sidebar shifts content bounds');
 
+      await require('./pages-smoke.cjs')({ ctx, w, base, waitFor });
+
       const original = w.addTab({ url: base + '/original', active: true });
       await waitFor(() => original.url === base + '/original' && !original.wc.isLoading(), 'original loaded');
       const enterAddress = async (url) => {
@@ -70,6 +74,53 @@ server.listen(0, '127.0.0.1', () => {
       assert.equal(w.activeTab, opened);
       assert.equal(w.tabs.length, beforeNew + 1);
 
+      // A new Space must not inherit the old page or overwrite it on navigation.
+      await w.ui.executeJavaScript("document.getElementById('pin-add').click()");
+      await waitFor(() => opened.sleepSnapshot().pinned, 'current URL pinned');
+      await w.ui.executeJavaScript("document.getElementById('lib-archive').click()");
+      assert.equal(await w.ui.executeJavaScript('document.activeElement.id'), 'archive-filter');
+      await w.ui.executeJavaScript("document.getElementById('lib-archive').click()");
+      await w.ui.executeJavaScript("document.getElementById('folder-add').click()");
+      await waitFor(() => w.ui.executeJavaScript("!!document.querySelector('.sb-folder-pin:enabled')"), 'folder pin action');
+      await w.ui.executeJavaScript("document.querySelector('.sb-folder-pin').click()");
+      await waitFor(() => w.ui.executeJavaScript("!!document.querySelector('.sb-folder-body .sb-row')"), 'existing pin moved into folder');
+      assert.equal(ctx.spaces.data.pinned.length, 1);
+      await w.ui.executeJavaScript("document.querySelector('.sb-folder-remove').click()");
+      await waitFor(() => w.ui.executeJavaScript("!document.querySelector('.sb-folder-head') && !!document.querySelector('#pinned-list > .sb-row')"), 'removing folder keeps its pins');
+      await w.ui.executeJavaScript("document.getElementById('space-add').click()");
+      await waitFor(() => w.activeTab.spaceId !== opened.spaceId && w.activeTab.isNewTabPage(), 'fresh Space tab');
+      const work = w.activeTab;
+      await waitFor(() => w.ui.executeJavaScript("document.querySelectorAll('#today-list .sb-row').length === 1"), 'only the new Space visible');
+      ctx.commands.run.focusOmnibox(w);
+      await enterAddress(base + '/work');
+      assert.equal(w.activeTab, work);
+      assert.equal(opened.url, base + '/edit');
+      await waitFor(() => w.ui.executeJavaScript("!document.getElementById('fav-add').disabled"), 'favorite available');
+      await w.ui.executeJavaScript("document.getElementById('fav-add').click()");
+      await waitFor(() => work.sleepSnapshot().favorite, 'current URL favorited');
+      w.selectTabIndex(1);
+      assert.equal(w.activeTab, work);
+      await w.ui.executeJavaScript("document.querySelector('.space-pill').click()");
+      await waitFor(() => w.activeTab === opened, 'return to the last used tab in Personal');
+      ctx.commands.run.switchLayout(w);
+      w.selectTab(work);
+      ctx.commands.run.switchLayout(w);
+      await waitFor(() => w.ui.executeJavaScript("document.querySelector('.space-pill:last-child.active') && !!document.querySelector('#today-list .sb-row.active')"), 'Arc follows the active Classic tab');
+      assert.equal(w.activeSpaceId, work.spaceId);
+
+      const spacesBefore = ctx.spaces.snapshot();
+      const privateArc = ctx.createWindow({ incognito: true, url: base + '/private-arc' });
+      await waitFor(() => privateArc.uiReady && !privateArc.activeTab.wc.isLoading(), 'private Arc window');
+      await waitFor(() => privateArc.ui.executeJavaScript("!!document.querySelector('#today-list .sb-row.active')"), 'private tab visible');
+      assert.equal(privateArc.ui.session.isPersistent(), false);
+      assert.equal(privateArc.omniPopup.ensure().webContents.session.isPersistent(), false);
+      assert.equal(await privateArc.ui.executeJavaScript("['space-add', 'pin-add', 'fav-add', 'lib-easel'].some(id => document.getElementById(id).checkVisibility())"), false);
+      await privateArc.ui.executeJavaScript("Promise.all(['addFavorite', 'pinActiveTab', 'createFolder', 'createSpace'].map(cmd => window.murshidUI.invoke(cmd)))");
+      assert.deepEqual(ctx.spaces.snapshot(), spacesBefore, 'private actions must not modify the shared profile');
+      privateArc.win.close();
+      await waitFor(() => !ctx.windows.includes(privateArc), 'private Arc window closed');
+      console.log('Arc Spaces, saved URLs and private sidebar isolation passed');
+
       // Switch back to Classic Chrome via Settings API (one-click switch behavior)
       ctx.commands.run.switchLayout(w);
       await waitFor(
@@ -78,8 +129,47 @@ server.listen(0, '127.0.0.1', () => {
       );
       console.log('Arrangement picker and Chrome <-> Arc switch passed');
 
+      // Check the focused view after the extension renderer commits. The
+      // address stays activeElement even when another view stole the keyboard.
+      w.win.focus();
+      ctx.commands.run.newTab(w);
+      const fresh = w.activeTab;
+      await waitFor(() => fresh.wc.getURL() === ctx.newTabUrl() && !fresh.wc.isLoading(), 'new tab committed');
+      await waitFor(() => w.ui.executeJavaScript("document.hasFocus() && document.activeElement.id === 'address'"), 'new tab keyboard focus');
+      await fresh.wc.executeJavaScript('chrome.storage.local.set({ newTabEnabled: false })');
+      const fallback = w.addTab({});
+      await waitFor(() => fallback.wc.getURL() === 'murshid://newtab/' && !fallback.wc.isLoading(), 'WebBrain new tab opt-out');
+      await fresh.wc.executeJavaScript('chrome.storage.local.set({ newTabEnabled: true })');
+      await w.closeTab(fallback);
+      assert.equal(w.activeTab, fresh);
+      await enterAddress(base + '/classic');
+      const ask = ctx.crx.askWebBrainPrompt;
+      const prompts = [];
+      try {
+        ctx.crx.askWebBrainPrompt = (win, prompt, { mode }) => {
+          prompts.push([win.activeTab.id, prompt, mode]);
+          return true;
+        };
+        ctx.commands.run.focusOmnibox(w);
+        await waitFor(() => w.ui.executeJavaScript("document.activeElement.id === 'address'"), 'prompt focus');
+        // Paste and submit before the asynchronous suggestions are available.
+        await w.ui.executeJavaScript(`(() => {
+          const input = document.getElementById('address');
+          input.value = '@summarize this fixture';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+        })()`);
+        await waitFor(() => prompts.length, 'WebBrain prompt received');
+        assert.deepEqual(prompts, [[fresh.id, 'summarize this fixture', 'ask']]);
+        assert.equal(fresh.url, base + '/classic');
+      } finally {
+        ctx.crx.askWebBrainPrompt = ask;
+      }
+      console.log('Classic New Tab focus and immediate prompt submission passed');
+
       // 2. Tab Groups via chrome.tabGroups bridge
       const t1 = w.addTab({ url: `${base}/group-a`, active: false });
+      assert.equal(w.activeTab, fresh, 'a background tab must not change the selected page');
       const t2 = w.addTab({ url: `${base}/group-b`, active: true });
       await waitFor(() => !t1.wc.isLoading() && !t2.wc.isLoading(), 'group tabs loaded');
       const groupId = ctx.crx.handlers['tabs.group'].call(ctx.crx, {}, { tabIds: [t1.id, t2.id] });
@@ -115,12 +205,22 @@ server.listen(0, '127.0.0.1', () => {
 
       // 4. Incognito isolated non-persistent session (no history leaked)
       const incogUrl = `${base}/incognito-secret-path`;
-      const incogWin = ctx.createWindow({ incognito: true, url: incogUrl });
+      const incogWin = ctx.commands.run.newIncognito();
+      await waitFor(() => incogWin.uiReady && incogWin.activeTab.wc.getURL() === 'murshid://newtab/' && !incogWin.activeTab.wc.isLoading(), 'private new tab');
+      assert.equal(await incogWin.activeTab.wc.executeJavaScript("!!document.getElementById('q')"), true);
+      incogWin.activeTab.load(incogUrl);
       await waitFor(() => incogWin.uiReady && incogWin.activeTab && !incogWin.activeTab.wc.isLoading(), 'incognito tab loaded');
       assert.equal(incogWin.incognito, true);
       assert.equal(incogWin.sesIsPersistent(), false);
       const historyHasIncog = [...ctx.history.entries.values()].some((e) => e.url.includes('incognito-secret-path'));
       assert.equal(historyHasIncog, false, 'incognito navigation must not write history');
+      const privateSettings = incogWin.addTab({ url: 'murshid://settings' });
+      await waitFor(() => privateSettings.wc.getURL() === 'murshid://settings/' && !privateSettings.wc.isLoading(), 'private settings');
+      const historyCount = ctx.history.count();
+      assert.equal(await privateSettings.wc.executeJavaScript("document.getElementById('history-row').hidden"), true);
+      assert.equal(await privateSettings.wc.executeJavaScript('window.murshid.settings().then(s => s.historyCount)'), null);
+      assert.equal(await privateSettings.wc.executeJavaScript('window.murshid.clearHistory()'), null);
+      assert.equal(ctx.history.count(), historyCount, 'private settings cannot clear regular browsing history');
       incogWin.win.close();
       await waitFor(() => !ctx.windows.includes(incogWin), 'incognito window closed');
       console.log('Incognito isolation passed');
@@ -166,7 +266,22 @@ server.listen(0, '127.0.0.1', () => {
       console.log('HTTPS-Only interstitial and HTTP exception passed');
 
       // 7. WebBrain Ask handoff & Agent Toast + Stop
-      await ctx.crx.askWebBrainPrompt(w, 'summarize this fixture page', { mode: 'ask' });
+      assert.equal(await ctx.crx.askWebBrainPrompt(w, 'summarize this fixture page', { mode: 'ask' }), true);
+      const originalSize = w.win.getContentSize();
+      ctx.commands.run.switchLayout(w);
+      for (const width of [560, 960]) {
+        w.win.setContentSize(width, 620);
+        await waitFor(async () => {
+          const [header, sidebar] = await w.ui.executeJavaScript(
+            "['panel-header', 'sidebar'].map(id => document.getElementById(id).offsetWidth)",
+          );
+          return header === w.panelGeometry?.width && sidebar === (w.sidebarGeometry?.width || 0)
+            && (width < 600 ? sidebar === 0 : sidebar > 0);
+        }, 'resized Arc sidebar and WebBrain header match native views');
+        assert.ok(w.activeTab.view.getBounds().width >= 190, 'the page is still visible beside WebBrain');
+      }
+      w.win.setContentSize(...originalSize);
+      ctx.commands.run.switchLayout(w);
       ctx.markAgentActivity(w, w.activeTab, { agentName: 'WebBrain', mutating: true });
       await waitFor(
         () => w.agentToast.open && Boolean(w.agentToast.view) && !w.agentToast.view.webContents.isLoading() && w.activeTab.agentAttached,
@@ -178,10 +293,38 @@ server.listen(0, '127.0.0.1', () => {
 
       const fieldTab = w.addTab({ url: base + '/field', active: true });
       await waitFor(() => !fieldTab.wc.isLoading() && fieldTab.url === base + '/field', 'form loaded');
+      w.win.focus();
+      fieldTab.wc.focus();
+      await waitFor(() => w.win.isFocused() && fieldTab.wc.executeJavaScript('document.hasFocus()'),
+        'page focused for native keyboard input');
+      await fieldTab.wc.executeJavaScript("document.querySelector('#field').addEventListener('input', e => { window.trustedEdit = e.isTrusted; })");
       await ctx.mcp.callTool('page_type', {
-        tabId: fieldTab.id, selector: 'input[id="field"]', clear: true, text: 'new',
+        tabId: fieldTab.id, selector: 'input[id="field"]', clear: true, text: 'new · İstanbul 🌍',
       });
-      assert.equal(await fieldTab.wc.executeJavaScript("document.querySelector('#field').value"), 'new');
+      assert.equal(await fieldTab.wc.executeJavaScript("document.querySelector('#field').value"), 'new · İstanbul 🌍');
+      assert.equal(await fieldTab.wc.executeJavaScript('window.trustedEdit'), true);
+      await fieldTab.wc.executeJavaScript("document.querySelector('#field').insertAdjacentHTML('afterend', '<input id=other>')");
+      await ctx.mcp.callTool('page_type', { tabId: fieldTab.id, selector: '#other', text: 'second' });
+      assert.equal(await fieldTab.wc.executeJavaScript("document.querySelector('#other').value"), 'second');
+      assert.equal(await fieldTab.wc.executeJavaScript("document.querySelector('#field').value"), 'new · İstanbul 🌍');
+      // Exercise the documented command with a real client pipe. A bridge
+      // which connects and then immediately sends EOF cannot initialize.
+      ctx.settings.set('mcpEnabled', true);
+      await waitFor(() => ctx.mcp.server?.listening, 'local MCP ready');
+      const bridge = spawn(process.execPath, [path.resolve(__dirname, '..'), '--mcp'], {
+        stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true,
+      });
+      try {
+        let output = '';
+        bridge.stdout.on('data', (data) => { output += data; });
+        bridge.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize' }) + '\n');
+        await waitFor(() => output.includes('murshid-mcp') || bridge.exitCode !== null, 'local MCP handshake');
+        assert.equal(JSON.parse(output.trim()).result.serverInfo.name, 'murshid-mcp');
+      } finally {
+        bridge.stdin.end();
+        if (bridge.exitCode == null) bridge.kill();
+        ctx.settings.set('mcpEnabled', false);
+      }
       console.log('Workspace integration smoke passed');
     } catch (error) {
       console.error(error);

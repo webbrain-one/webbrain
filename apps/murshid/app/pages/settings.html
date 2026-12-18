@@ -51,7 +51,7 @@
       <label for="suggest">{{t:page.settings.suggest}}<small>{{t:page.settings.suggestHelp}}</small></label>
       <input id="suggest" type="checkbox">
     </div>
-    <div class="row">
+    <div class="row" id="history-row" hidden>
       <div class="k">{{t:page.settings.history}}<small id="history-count">{{t:page.settings.historyHelp}}</small></div>
       <button class="button" id="clear-history" type="button">{{t:page.settings.clearHistory}}</button>
     </div>
@@ -87,16 +87,16 @@
       </select>
     </div>
     <div class="row column">
-      <div class="k">{{t:page.settings.customLists}}<small>{{t:page.settings.customListsHelp}}</small></div>
-      <div class="inline-form">
-        <input id="custom-list-url" type="url" dir="ltr" placeholder="https://example.com/filters.txt">
-        <button class="button" id="custom-list-add" type="button">{{t:page.settings.addList}}</button>
-      </div>
+      <label for="custom-list-url">{{t:page.settings.customLists}}<small>{{t:page.settings.customListsHelp}}</small></label>
+      <form id="custom-list-form" class="inline-form">
+        <input id="custom-list-url" type="url" dir="ltr" placeholder="https://example.com/filters.txt" required pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" title="https://example.com/filters.txt">
+        <button class="button" id="custom-list-add" type="submit">{{t:page.settings.addList}}</button>
+      </form>
       <div id="custom-lists-items" class="sub-list"></div>
     </div>
     <div class="row column">
       <label for="custom-rules">{{t:page.settings.customRules}}<small>{{t:page.settings.customRulesHelp}}</small></label>
-      <textarea id="custom-rules" dir="ltr" rows="4" placeholder="||ads.example.com^&#10;example.com##.banner"></textarea>
+      <textarea id="custom-rules" dir="ltr" rows="4" maxlength="100000" placeholder="||ads.example.com^&#10;example.com##.banner"></textarea>
     </div>
   </div>
 
@@ -129,7 +129,7 @@
     <div class="row"><label for="check-updates">{{t:page.updates.automatic}}</label><input id="check-updates" type="checkbox"></div>
   </div>
   <div class="actions">
-    <button class="button" id="webbrain" type="button">{{t:page.openWebBrain}}</button>
+    <button class="button" id="webbrain" type="button" hidden>{{t:page.openWebBrain}}</button>
     <button class="button" id="open-companion" type="button">{{t:page.companion}}</button>
     <a class="button" href="murshid://boost">{{t:arc.boosts}}</a>
     <a class="button" href="murshid://easel">{{t:arc.easels}}</a>

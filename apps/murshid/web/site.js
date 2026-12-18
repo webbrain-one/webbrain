@@ -2,8 +2,19 @@
 // cards, copy the commands, and reveal sections as they scroll in.
 
 (() => {
-  const ua = navigator.userAgent;
-  const os = /Mac|iPhone|iPad/.test(ua) ? 'mac' : /Linux|Android|CrOS/.test(ua) ? 'linux' : 'win';
+  // Leave the localized #get link in place unless a desktop installer fits.
+  // Android reports Linux, and iPadOS can present a desktop Mac user agent.
+  const desktopOS = () => {
+    const ua = navigator.userAgent;
+    if (/Android|iPhone|iPad|iPod|Mobile|Tablet|CrOS/i.test(ua)) return null;
+    if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return null;
+    if (/Macintosh/.test(ua)) return 'mac';
+    if (/\b(?:arm|aarch64|i[3-6]86)/i.test(ua)) return null;
+    if (/Windows NT/.test(ua)) return 'win';
+    if (/Linux/.test(ua)) return 'linux';
+    return null;
+  };
+  const os = desktopOS();
 
   // Murshid is included on the repository's default branch.
   const REPO = 'https://github.com/webbrain-one/webbrain.git';
@@ -30,7 +41,7 @@
     const tabs = [...terminal.querySelectorAll('[data-os]')];
     const fast = terminal.querySelector('[data-fast]');
     const note = terminal.querySelector('[data-fast-note]');
-    let which = os;
+    let which = os || 'win';
     const show = () => {
       tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.os === which)));
       code.textContent = COMMANDS[fast.checked ? 'fast' : 'full'][which];
@@ -112,12 +123,13 @@
     });
   }
 
-  document.querySelector(`[data-platform="${os}"]`)?.classList.add('is-you');
+  const platform = os && document.querySelector(`[data-platform="${os}"]`);
+  platform?.classList.add('is-you');
 
   // Visitors get their installer straight from the hero
   // (on Linux, the AppImage, which runs on any distribution).
   const get = document.querySelector('[data-get]');
-  const installer = document.querySelector(`[data-platform="${os}"] .download`);
+  const installer = platform?.querySelector('.download');
   if (get && installer) {
     get.href = installer.getAttribute('href');
     get.setAttribute('download', '');

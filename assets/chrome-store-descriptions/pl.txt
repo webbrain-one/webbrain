@@ -23,7 +23,7 @@ Zachowaj kontrolę
 
 Tryb Ask służy do pytań z dostępem tylko do odczytu, a Act do działań w przeglądarce. Sprawdź plan przed wykonaniem dzięki Plan before Act, zarządzaj uprawnieniami witryn i zatrzymuj zadania w dowolnej chwili. Dev dodaje narzędzia do inspekcji i debugowania stron.
 
-Wybrana usługa AI przetwarza kontekst potrzebny do realizacji prośby. Modele lokalne pozwalają prowadzić obliczenia na komputerze. Połączone narzędzia do czytania i CAPTCHA korzystają z usług online. Opcję Help Improve WebBrain wbudowanego modelu można wyłączyć. Domyślnie jest włączona. Szczegóły dotyczące danych znajdziesz w polityce prywatności.
+Wybrana usługa AI przetwarza kontekst potrzebny do realizacji prośby. Modele lokalne pozwalają prowadzić obliczenia na komputerze. Połączone narzędzia do czytania i CAPTCHA korzystają z usług online. Opcja Help Improve WebBrain jest domyślnie wyłączona. Możesz ją włączyć w ustawieniach. Szczegóły dotyczące danych znajdziesz w polityce prywatności.
 
 Czytaj także offline
 

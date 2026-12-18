@@ -32,7 +32,7 @@ STAY IN CONTROL
 
 Use Ask mode for read-only questions and Act mode for browser actions. Review a plan before execution with Plan before Act, manage site permissions, and stop a run at any time. Dev mode adds page inspection and debugging tools.
 
-Your selected AI service processes the context needed for your request. Local models can keep model inference on your computer; connected reading and CAPTCHA tools use online services. The built-in model's Help Improve WebBrain setting is on by default and can be turned off. See the privacy policy for data-use details.
+Your selected AI service processes the context needed for your request. Local models can keep model inference on your computer; connected reading and CAPTCHA tools use online services. Help Improve WebBrain is off by default. You can turn it on in Settings. See the privacy policy for data-use details.
 
 OFFLINE READING, TOO
 

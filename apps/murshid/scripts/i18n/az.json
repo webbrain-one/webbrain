@@ -420,8 +420,8 @@
       "az": "Vacib olan yerdə<br><em>gizli.</em>"
     },
     "privacy.text": {
-      "en": "Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.",
-      "az": "Tarixçəniz, Məkanlarınız, Boost-larınız və icazələriniz yalnız profil qovluğunuzda qalır — heç vaxt Murshid serverlərinə göndərilmir. Gizli pəncərələr iz buraxmır; EasyList, EasyPrivacy və Yalnız HTTPS hər səhifəni qoruyur."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
+      "az": "Murshid tarixçənizi, Məkanlarınızı, Boost-larınızı və icazələrinizi yerli profilinizdə saxlayır. Gizli pəncərədə açdığınız səhifələr tarixçənizə və Məkanlarınıza əlavə edilmir. Endirdiyiniz fayllar cihazınızda qalır. Gizli pəncərədə WebBrain söndürülür."
     },
     "footer.nav": {
       "en": "Footer",

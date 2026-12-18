@@ -33,7 +33,8 @@ class OmniboxPrefs {
       const entries = raw?.picks;
       if (entries && typeof entries === 'object') {
         for (const [key, val] of Object.entries(entries)) {
-          if (typeof key === 'string' && val && Number(val.count) > 0) {
+          // Older versions included the full prompt in these unused ranking keys.
+          if (!key.startsWith('webbrain:') && val && Number(val.count) > 0) {
             this.picks.set(key, {
               count: Math.min(1000, Math.floor(Number(val.count))),
               lastPicked: Number(val.lastPicked) || 0,
@@ -68,7 +69,7 @@ class OmniboxPrefs {
   }
 
   record(key) {
-    if (!key || typeof key !== 'string') return;
+    if (!key || typeof key !== 'string' || key.startsWith('webbrain:')) return;
     const prev = this.picks.get(key);
     this.picks.delete(key);
     this.picks.set(key, {

@@ -20,7 +20,16 @@
     const text = $('q').value.trim();
     if (text) api?.navigate(text);
   });
-  $('webbrain')?.addEventListener('click', () => api?.openWebBrain());
+  if ($('webbrain') && api) {
+    api.info().then(({ webBrain, incognito }) => {
+      $('webbrain').hidden = incognito || !webBrain;
+      if ($('private-hint')) $('private-hint').hidden = !incognito;
+      if (incognito) {
+        for (const link of document.querySelectorAll('a[href="murshid://boost"], a[href="murshid://easel"]')) link.hidden = true;
+      }
+    });
+    $('webbrain').addEventListener('click', () => api.openWebBrain());
+  }
 
   // Settings ----------------------------------------------------------------------
   if (page === 'settings' && api) {
@@ -105,11 +114,14 @@
       const suggest = $('suggest');
       suggest.checked = Boolean(values.searchSuggestions);
       suggest.addEventListener('change', () => api.setSetting('searchSuggestions', suggest.checked));
-      showHistoryCount(historyCount || 0);
-      $('clear-history').addEventListener('click', () => {
-        if (!window.confirm(t('page.settings.clearHistoryConfirm'))) return;
-        api.clearHistory().then(showHistoryCount);
-      });
+      if (historyCount != null) {
+        $('history-row').hidden = false;
+        showHistoryCount(historyCount);
+        $('clear-history').addEventListener('click', () => {
+          if (!window.confirm(t('page.settings.clearHistoryConfirm'))) return;
+          api.clearHistory().then(showHistoryCount);
+        });
+      }
       const select = $('engine');
       for (const engine of searchEngines) {
         const option = document.createElement('option');
@@ -142,7 +154,8 @@
       adblockMode.addEventListener('change', () => api.setSetting('adblockMode', adblockMode.value));
 
       renderCustomLists(values.adblockCustomLists);
-      $('custom-list-add').addEventListener('click', () => {
+      $('custom-list-form').addEventListener('submit', (event) => {
+        event.preventDefault();
         const url = $('custom-list-url').value.trim();
         if (!url) return;
         $('custom-list-add').disabled = true;
@@ -155,10 +168,18 @@
       const customRules = $('custom-rules');
       customRules.value = values.adblockCustomRules || '';
       let rulesTimer = null;
+      const saveRules = () => {
+        if (!rulesTimer) return;
+        clearTimeout(rulesTimer);
+        rulesTimer = null;
+        api.setSetting('adblockCustomRules', customRules.value);
+      };
       customRules.addEventListener('input', () => {
         clearTimeout(rulesTimer);
-        rulesTimer = setTimeout(() => api.setSetting('adblockCustomRules', customRules.value), 400);
+        rulesTimer = setTimeout(saveRules, 400);
       });
+      customRules.addEventListener('change', saveRules);
+      window.addEventListener('pagehide', saveRules);
 
       $('mcp-enabled').checked = Boolean(values.mcpEnabled);
       $('mcp-enabled').addEventListener('change', () => api.setSetting('mcpEnabled', $('mcp-enabled').checked));
@@ -248,6 +269,8 @@
       $('why').textContent = reason && strings[reason] ? strings[reason] : '';
     }
     $('retry').addEventListener('click', () => { if (url) api?.navigate(url); });
+    // Go through the tab's new-page resolver, including the WebBrain override.
+    $('new-tab').addEventListener('click', () => api?.navigate('murshid://newtab'));
   }
 
   // Boosts editor --------------------------------------------------------------------
@@ -344,8 +367,34 @@
     const canvas = $('easel-canvas');
     const ctx2d = canvas.getContext('2d');
     const itemsRoot = $('easel-items');
+    const save = $('easel-save');
+    const markChanged = () => { save.disabled = false; };
+    const saveEasel = async () => {
+      if (!activeEasel || save.disabled) return;
+      const board = activeEasel;
+      const title = $('easel-title').value.trim() || board.title;
+      save.disabled = true;
+      try {
+        const saved = await api.easelSave(board.id, { title, items: board.items, strokes: board.strokes });
+        if (activeEasel === board && saved) {
+          const option = Array.from($('easel-select').options).find((o) => o.value === board.id);
+          board.title = saved.title;
+          if (option) option.textContent = saved.title;
+          if (save.disabled) $('easel-title').value = saved.title;
+        }
+      } catch (error) {
+        if (activeEasel === board) markChanged();
+        throw error;
+      }
+    };
+    save.addEventListener('click', saveEasel);
+    $('easel-title').addEventListener('input', markChanged);
+    window.addEventListener('pagehide', saveEasel);
 
     const redrawStrokes = () => {
+      // Ink and cards share CSS pixel coordinates, even in a narrow Arc tab.
+      if (canvas.width !== canvas.clientWidth) canvas.width = canvas.clientWidth;
+      if (canvas.height !== canvas.clientHeight) canvas.height = canvas.clientHeight;
       ctx2d.clearRect(0, 0, canvas.width, canvas.height);
       ctx2d.strokeStyle = '#a87a22';
       ctx2d.lineWidth = 2.5;
@@ -359,6 +408,7 @@
         ctx2d.stroke();
       }
     };
+    new ResizeObserver(redrawStrokes).observe(canvas);
 
     const renderItems = () => {
       itemsRoot.replaceChildren(...(activeEasel?.items || []).map((item) => {
@@ -376,6 +426,7 @@
         del.textContent = '×';
         del.addEventListener('click', () => {
           activeEasel.items = activeEasel.items.filter((x) => x.id !== item.id);
+          markChanged();
           renderItems();
         });
         head.append(kindLabel, del);
@@ -388,6 +439,7 @@
           const move = (ev) => {
             item.x = Math.max(0, origX + ev.clientX - startX);
             item.y = Math.max(0, origY + ev.clientY - startY);
+            markChanged();
             card.style.left = `${item.x}px`;
             card.style.top = `${item.y}px`;
           };
@@ -407,7 +459,7 @@
         } else {
           const ta = document.createElement('textarea');
           ta.value = item.text || '';
-          ta.addEventListener('input', () => { item.text = ta.value; });
+          ta.addEventListener('input', () => { item.text = ta.value; markChanged(); });
           card.append(ta);
         }
         return card;
@@ -421,6 +473,9 @@
         easel = list.length ? await api.easelGet(list[0].id) : await api.easelCreate('Workspace Easel');
       }
       activeEasel = easel;
+      save.disabled = true;
+      $('easel-capture-error').hidden = true;
+      history.replaceState(null, '', '?id=' + encodeURIComponent(easel.id));
       $('easel-title').value = easel.title;
       const list = await api.easelList();
       const sel = $('easel-select');
@@ -440,6 +495,7 @@
       const rect = canvas.getBoundingClientRect();
       activeStroke = [[Math.round(e.clientX - rect.left), Math.round(e.clientY - rect.top)]];
       activeEasel.strokes.push(activeStroke);
+      markChanged();
     });
     canvas.addEventListener('pointermove', (e) => {
       if (!activeStroke) return;
@@ -448,17 +504,45 @@
       redrawStrokes();
     });
     window.addEventListener('pointerup', () => { activeStroke = null; });
+    window.addEventListener('pointercancel', () => { activeStroke = null; });
 
-    $('easel-select').addEventListener('change', () => loadEasel($('easel-select').value));
-    $('easel-new').addEventListener('click', () => api.easelCreate().then((e) => loadEasel(e.id)));
+    $('easel-select').addEventListener('change', async () => {
+      const id = $('easel-select').value;
+      await saveEasel();
+      await loadEasel(id);
+    });
+    $('easel-new').addEventListener('click', async () => {
+      await saveEasel();
+      await loadEasel((await api.easelCreate()).id);
+    });
     $('easel-add-note').addEventListener('click', () => {
       if (!activeEasel) return;
       activeEasel.items.push({ id: `n-${Date.now()}`, kind: 'note', x: 40 + (activeEasel.items.length % 4) * 30, y: 40 + (activeEasel.items.length % 3) * 30, width: 240, text: '' });
+      markChanged();
       renderItems();
+      itemsRoot.lastElementChild.querySelector('textarea').focus();
     });
-    $('easel-capture').addEventListener('click', () => {
+    $('easel-capture').addEventListener('click', async () => {
       if (!activeEasel) return;
-      api.easelCaptureTab(activeEasel.id).then(() => loadEasel(activeEasel.id));
+      const board = activeEasel;
+      $('easel-capture').disabled = true;
+      $('easel-capture-error').hidden = true;
+      try {
+        await saveEasel();
+        const result = await api.easelCaptureTab(board.id);
+        if (board !== activeEasel) return;
+        if (result?.item) {
+          // Keep edits made while the capture was in progress.
+          board.items.push(result.item);
+          renderItems();
+        } else {
+          $('easel-capture-error').hidden = false;
+        }
+      } catch {
+        if (board === activeEasel) $('easel-capture-error').hidden = false;
+      } finally {
+        $('easel-capture').disabled = false;
+      }
     });
     $('easel-draw-toggle').addEventListener('click', () => {
       drawingMode = !drawingMode;
@@ -468,15 +552,8 @@
     $('easel-clear-draw').addEventListener('click', () => {
       if (!activeEasel) return;
       activeEasel.strokes = [];
+      markChanged();
       redrawStrokes();
-    });
-    $('easel-save').addEventListener('click', () => {
-      if (!activeEasel) return;
-      api.easelSave(activeEasel.id, {
-        title: $('easel-title').value,
-        items: activeEasel.items,
-        strokes: activeEasel.strokes,
-      }).then(() => loadEasel(activeEasel.id));
     });
 
     loadEasel(params.get('id') || '');

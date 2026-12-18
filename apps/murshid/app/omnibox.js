@@ -88,7 +88,7 @@ function matchQuality(ix, terms, input) {
 function wantsRemote(text) {
   const tText = text.trim();
   if (!tText || tText.length > 120) return false;
-  if (tText.startsWith('>') || tText.startsWith('%')) return false;
+  if (/^[>%@?]/.test(tText)) return false;
   if (HAS_SCHEME_RE.test(tText) && !/\s/.test(tText)) return false; // https://…, about:…, localhost:3000
   if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|0\.0\.0\.0|\[)/i.test(tText)) return false;
   if (/^([a-z]:[\\/]|\\\\|\/|~\/)/i.test(tText)) return false; // file paths
@@ -177,7 +177,9 @@ function buildActionCatalog(ctx, w) {
   if (layoutMode === 'arc' || ctx.easels) {
     actions.push({ id: 'new-easel', title: t('action.newEasel'), keywords: 'easel canvas board notes sketch' });
   }
-  return actions;
+  if (!w?.incognito) return actions;
+  const unavailable = ['toggle-webbrain', 'new-group', 'app-window', 'boost-site', 'new-easel', 'toggle-site-adblock'];
+  return actions.filter(({ id }) => !unavailable.includes(id));
 }
 
 class Omnibox {
@@ -246,7 +248,7 @@ class Omnibox {
     };
     this.stateFor(w).request = request;
     const result = this.compute(w, request);
-    if (!request.siteSearchId) this.scheduleRemote(w, request);
+    this.scheduleRemote(w, request);
     return result;
   }
 
@@ -282,14 +284,18 @@ class Omnibox {
 
     // Explicit WebBrain agent prompt mode (@..., ?..., /ask ..., /act ...)
     const canWebBrain = Boolean(this.ctx.webBrainId) && !w?.incognito;
-    const wbPrefix = /^(?:@webbrain|@ai|@|\/ask|\/act|\?)/i.exec(trimmed);
-    if (canWebBrain && wbPrefix) {
+    const wbPrefix = /^(?:@webbrain(?=\s|$)|@ai(?=\s|$)|@|\/ask(?=\s|$)|\/act(?=\s|$)|\?)/i.exec(trimmed);
+    if (wbPrefix) {
+      if (!canWebBrain) {
+        const item = { type: 'unavailable', fill: t('ui.webBrainUnavailable') };
+        return { seq, items: [item], inline: null, engine: engine.name, siteSearchHint: null };
+      }
       const prompt = trimmed.slice(wbPrefix[0].length).trim();
       const mode = /^\/act\b/i.test(trimmed) ? 'act' : 'ask';
       const items = prompt ? [
         {
           type: 'webbrain',
-          key: `webbrain:${mode}:${prompt.toLowerCase()}`,
+          key: `webbrain:${mode}`,
           prompt,
           mode,
           fill: trimmed,
@@ -298,13 +304,13 @@ class Omnibox {
         },
         ...(mode === 'ask' ? [{
           type: 'webbrain',
-          key: `webbrain:act:${prompt.toLowerCase()}`,
+          key: 'webbrain:act',
           prompt,
           mode: 'act',
           fill: trimmed,
           badge: t('popup.webbrainAct'),
         }] : []),
-      ] : [];
+      ] : [{ type: 'action', actionId: 'open-webbrain', title: t('ui.openWebBrain'), fill: trimmed }];
       return { seq, items, inline: null, engine: engine.name, siteSearchHint: null };
     }
 
@@ -337,7 +343,7 @@ class Omnibox {
       };
     }
 
-    const index = this.buildIndex();
+    const index = w?.incognito ? { pages: [], hosts: [], searches: [] } : this.buildIndex();
     const terms = input.split(/\s+/).filter(Boolean);
     const searchUrl = (q) => settings.searchUrl(q);
     const typedUrl = resolveInput(trimmed, searchUrl);
@@ -403,7 +409,7 @@ class Omnibox {
     );
 
     // Archived tabs (Arc mode).
-    const archived = take(this.matchArchive(terms, input), LIMITS.archive);
+    const archived = w?.incognito ? [] : take(this.matchArchive(terms, input), LIMITS.archive);
 
     // Learned or strongly matched browser actions.
     const matchedActions = take(actionItems, LIMITS.actions);
@@ -413,7 +419,7 @@ class Omnibox {
     const webbrainItems = canWebBrain && !hasScheme && trimmed.length >= 2 && (typedIsSearch || /\s/.test(trimmed))
       ? [{
         type: 'webbrain',
-        key: `webbrain:ask:${input}`,
+        key: 'webbrain:ask',
         prompt: trimmed,
         mode: 'ask',
         fill: trimmed,
@@ -606,7 +612,7 @@ class Omnibox {
 
   remoteFor(w, text) {
     const settings = this.ctx.settings;
-    if (!settings.get('searchSuggestions') || !wantsRemote(text)) return [];
+    if (w?.incognito || !settings.get('searchSuggestions') || !wantsRemote(text)) return [];
     const engineId = settings.get('searchEngine');
     const cached = this.cache.get(`${engineId}\n${text.toLowerCase()}`);
     if (cached) return cached;
@@ -626,7 +632,7 @@ class Omnibox {
     st.controller = null;
 
     const settings = this.ctx.settings;
-    if (!settings.get('searchSuggestions') || !wantsRemote(request.text)) return;
+    if (w.incognito || request.siteSearchId || !settings.get('searchSuggestions') || !wantsRemote(request.text)) return;
     const engineId = settings.get('searchEngine');
     const engine = SEARCH_ENGINES[engineId];
     if (!engine?.suggest) return;
