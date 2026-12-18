@@ -1010,9 +1010,9 @@ function applyTemplate(template, dict, locale, page = 'home', pageSlug = null) {
   return { html: out, missing };
 }
 
-// Keys whose values are identifiers/URLs/numbers, never translated copy.
+// Identifiers, URLs and numbers are shared. Comparison sections are English-only.
 const LANDING_NON_TRANSLATABLE = new Set(['slug', 'featuredGuide', 'offlineGuide',
-  'featureTools', 'chromeOnly', 'relatedGroup', 'type', 'src', 'poster', 'width', 'height', 'href']);
+  'comparisons', 'featureTools', 'chromeOnly', 'relatedGroup', 'type', 'src', 'poster', 'width', 'height', 'href']);
 const USE_CASE_NON_TRANSLATABLE = new Set(['pr', 'slug', 'sourceUrl', 'date', 'duration']);
 
 /**
@@ -1108,6 +1108,7 @@ async function main() {
   const landingTemplate = await readFile(LANDING_TEMPLATE_PATH, 'utf8');
   const landingData = JSON.parse(await readFile(LANDING_DATA_PATH, 'utf8'));
   const landingStyles = await readFile(LANDING_STYLES_PATH, 'utf8');
+  const comparisonStyles = await readFile(path.join(BUILD_DIR, 'comparisons.css'), 'utf8');
   const useCasesStyles = await readFile(USE_CASES_STYLES_PATH, 'utf8');
   assertUseCaseAssets();
   // Landing + use-case translations: one JSON file per locale under
@@ -1221,6 +1222,7 @@ async function main() {
       localeCode: locale.code,
       localeBcp47: locale.bcp47,
       chrome: localeChrome,
+      comparisonStyles,
     });
     for (const landing of localizedLandingPages) {
       pages.push({
