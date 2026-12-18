@@ -10,6 +10,7 @@ for its available flags.
 | Command | What it does |
 |---------|--------------|
 | `/help` | Show the list of available commands |
+| `/prompts [search]` | Search, insert and manage saved prompts on this device |
 | `/ask` | Switch to Ask mode before sending |
 | `/act` | Switch to Act mode before sending |
 | `/dev` | Switch to Dev mode before sending |
@@ -58,6 +59,18 @@ for its available flags.
 Install the [local companion](../firefox-companion/README.md) and enable Firefox trusted automation in Settings → Bridge before using either full-page option. Firefox captures the loaded document, including content outside the viewport. WebBrain then scrolls the panels inside it. Very large documents can exceed the companion's size limit.
 
 The capture stays local until you attach it to a message. If the privacy scan cannot verify sensitive-field positions, you can still save the PNG locally. Ordinary `/screenshot` needs no companion.
+
+## Saved prompts
+
+Type `/prompts` to create or manage reusable prompts. Add a search term, such
+as `/prompts meeting`, to filter by name or text. **Insert** puts a copy in
+the current conversation's empty composer. Edit the draft and send it when
+you are ready. Inserting a prompt leaves the saved version unchanged.
+
+WebBrain keeps up to 50 prompts in local extension storage. A name can contain
+up to 80 characters and a prompt up to 8,000. Keep secrets out of saved text.
+The library is unavailable in private windows. It accepts plain prompts and
+rejects slash commands and trailing recording or screenshot instructions.
 
 ## `/watch`
 

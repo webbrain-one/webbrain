@@ -208,6 +208,7 @@ Type `/help` in the panel for full signatures and flags. The most useful ones:
 | Command                                                                                | What it does                                                                |
 | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | `/ask` · `/act` · `/dev` · `/plan`                                                     | Switch mode before sending                                                  |
+| `/prompts [search]`                                                                    | Search and insert a saved prompt for review before sending                   |
 | `/schedule [prompt]`                                                                   | Create a scheduled task                                                     |
 | `/watch [--keep] [--secs <30-120>] [--long \| --short] <condition and action> [/beep]` | Poll the current page and act when a condition is met                       |
 | `/workflow` · `/workflow --save <name>`                                                | Manage saved workflows or compile the last successful run                   |
