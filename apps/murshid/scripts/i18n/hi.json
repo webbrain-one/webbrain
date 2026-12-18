@@ -348,8 +348,8 @@
       "hi": "इंस्टॉलर डाउनलोड करें"
     },
     "get.win.status": {
-      "en": "0.1.10 · x64 · 160 MB",
-      "hi": "0.1.10 · x64 · 160 MB"
+      "en": "0.1.11 · x64 · 160 MB",
+      "hi": "0.1.11 · x64 · 160 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -360,24 +360,24 @@
       "hi": "12 Monterey और उसके बाद; Apple Silicon और Intel।"
     },
     "get.mac.status": {
-      "en": "0.1.10 · Apple Silicon and Intel · 298 MB",
-      "hi": "0.1.10 · Apple Silicon और Intel · 298 MB"
+      "en": "0.1.11 · Apple Silicon and Intel · 298 MB",
+      "hi": "0.1.11 · Apple Silicon और Intel · 298 MB"
     },
     "get.mac.fine": {
-      "en": "Not notarized by Apple: right-click the app and choose <b>Open</b>, or use <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.",
-      "hi": "Apple द्वारा नोटाइज़्ड नहीं: ऐप पर राइट-क्लिक करें और <b>खोलें</b> चुनें, या <b>सिस्टम सेटिंग्स &gt; गोपनीयता और सुरक्षा &gt; फिर भी खोलें</b> इस्तेमाल करें।"
+      "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
+      "hi": "ऐप पर Developer ID से हस्ताक्षर किए गए हैं। Apple ने इस ऐप को नोटराइज़ नहीं किया है। अगर macOS इसे रोकता है, तो <b>सिस्टम सेटिंग्स &gt; गोपनीयता और सुरक्षा</b> में जाकर <b>फिर भी खोलें</b> चुनें।"
     },
     "get.linux.req": {
       "en": "x64. Arm64 runs from source.",
       "hi": "x64। Arm64 पर स्रोत से चलता है।"
     },
     "get.linux.status": {
-      "en": "0.1.10 · x64 · 183 MB · 145 MB",
-      "hi": "0.1.10 · x64 · 183 MB · 145 MB"
+      "en": "0.1.11 · x64 · 183 MB · 144 MB",
+      "hi": "0.1.11 · x64 · 183 MB · 144 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>",
-      "hi": "AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>",
+      "hi": "AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -420,8 +420,8 @@
       "hi": "जहाँ ज़रूरत है<br><em>वहाँ निजी।</em>"
     },
     "privacy.text": {
-      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
-      "hi": "Murshid आपके इतिहास, Spaces, Boosts और अनुमतियों को आपकी स्थानीय प्रोफ़ाइल में सहेजता है। गुप्त मोड में खोले गए पेज आपके इतिहास या Spaces में नहीं जुड़ते। डाउनलोड की गई फ़ाइलें आपके डिवाइस पर रहती हैं। गुप्त मोड में WebBrain बंद रहता है।"
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.",
+      "hi": "Murshid आपके इतिहास, Spaces, Boosts और अनुमतियों को आपकी स्थानीय प्रोफ़ाइल में सहेजता है। गुप्त मोड में खोले गए पेज आपके इतिहास में नहीं जुड़ते। डाउनलोड की गई फ़ाइलें आपके डिवाइस पर रहती हैं। गुप्त मोड में WebBrain बंद रहता है।"
     },
     "footer.nav": {
       "en": "Footer",

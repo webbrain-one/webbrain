@@ -348,8 +348,8 @@
       "he": "הורד את המתקין"
     },
     "get.win.status": {
-      "en": "0.1.10 · x64 · 160 MB",
-      "he": "0.1.10 · x64 · ‏160 MB"
+      "en": "0.1.11 · x64 · 160 MB",
+      "he": "0.1.11 · x64 · ‏160 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -360,24 +360,24 @@
       "he": "12 Monterey ומעלה, Apple Silicon ו־Intel."
     },
     "get.mac.status": {
-      "en": "0.1.10 · Apple Silicon and Intel · 298 MB",
-      "he": "0.1.10 · Apple Silicon ו־Intel · ‏298 MB"
+      "en": "0.1.11 · Apple Silicon and Intel · 298 MB",
+      "he": "0.1.11 · Apple Silicon ו־Intel · ‏298 MB"
     },
     "get.mac.fine": {
-      "en": "Not notarized by Apple: right-click the app and choose <b>Open</b>, or use <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.",
-      "he": "לא עבר אישור (notarization) של Apple: לחץ לחיצה ימנית על האפליקציה ובחר <b>פתח</b>, או השתמש ב־<b>הגדרות מערכת &gt; פרטיות ואבטחה &gt; פתח בכל זאת</b>."
+      "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
+      "he": "היישום חתום באמצעות Developer ID ולא עבר אישור (notarization) של Apple. אם macOS חוסמת את הפתיחה, עברו אל <b>הגדרות המערכת &gt; פרטיות ואבטחה</b> ובחרו <b>פתיחה בכל זאת</b>."
     },
     "get.linux.req": {
       "en": "x64. Arm64 runs from source.",
       "he": "x64. Arm64 פועל מהמקור."
     },
     "get.linux.status": {
-      "en": "0.1.10 · x64 · 183 MB · 145 MB",
-      "he": "0.1.10 · x64 · ‏183 MB · 145 MB"
+      "en": "0.1.11 · x64 · 183 MB · 144 MB",
+      "he": "0.1.11 · x64 · ‏183 MB · 144 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>",
-      "he": "AppImage: הפוך אותו לקובץ הרצה והרץ אותו. ב־Debian או Ubuntu: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>",
+      "he": "AppImage: הפוך אותו לקובץ הרצה והרץ אותו. ב־Debian או Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -420,8 +420,8 @@
       "he": "פרטיות<br><em>בדברים שחשובים.</em>"
     },
     "privacy.text": {
-      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
-      "he": "Murshid שומר את ההיסטוריה, המרחבים, ה-Boosts וההרשאות שלכם בפרופיל המקומי. דפים שאתם פותחים בגלישה בסתר לא מתווספים להיסטוריה או למרחבים שלכם. קבצים שאתם מורידים נשארים במכשיר שלכם. WebBrain כבוי בגלישה בסתר."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.",
+      "he": "Murshid שומר את ההיסטוריה, המרחבים, ה-Boosts וההרשאות שלכם בפרופיל המקומי. דפים שאתם פותחים בגלישה בסתר לא מתווספים להיסטוריה שלכם. קבצים שאתם מורידים נשארים במכשיר שלכם. WebBrain כבוי בגלישה בסתר."
     },
     "footer.nav": {
       "en": "Footer",
