@@ -301,7 +301,12 @@ async function capture(agent, tabId, target, previous, expired, deadline, readin
       clearTimeout(cached?.timer);
       recent.delete(context.run);
       let source = cached;
-      if (!matches(source, context, first)) {
+      // A field's typed value can change by direct .value assignment with no
+      // event, mutation or animation, and the presence-only state cannot see
+      // it. A step that acts on a writable field is therefore always
+      // photographed fresh; unmasked pixels must show what they show.
+      if (first.controls[first.selected?.index]?.role === 'textbox') source = null;
+      else if (!matches(source, context, first)) {
         const visual = currentVisualFrame(agent, tabId);
         source = matches(visual, context, first) ? visual : null;
       }

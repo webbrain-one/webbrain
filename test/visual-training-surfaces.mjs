@@ -169,8 +169,15 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         const withCanvas = scanVisualViewport();
         slot.querySelectorAll('canvas,video').forEach(el => el.remove());
         document.getAnimations().forEach(a => a.cancel());
+        // An animated image repaints with no DOM record and no getAnimations
+        // entry; the live flag must catch it by itself.
+        slot.insertAdjacentHTML('beforeend', '<img width="40" height="40'
+          + '" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">');
+        const withGif = scanVisualViewport();
+        slot.querySelectorAll('img').forEach(el => el.remove());
         const afterLive = scanVisualViewport();
-        const liveFlag = [withCanvas && withCanvas.live, afterLive && afterLive.live];
+        const liveFlag = [withCanvas && withCanvas.live, withGif && withGif.live,
+          afterLive && afterLive.live];
         document.body.appendChild(document.createElement('div')).remove();
         const mutationChanged = scanVisualViewport().generation !== settled.generation;
         const [vision, dom] = scans();
@@ -244,7 +251,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.equal(result.paintOnly, true, 'a paint-only change left the frame looking untouched');
       assert.equal(result.textPaint, true, 'a rewritten text node left the frame looking untouched');
       assert.equal(result.shadowPaint, true, 'a repaint inside a shadow tree was not counted');
-      assert.deepEqual(result.liveFlag, [true, false], 'a canvas surface was not marked live');
+      assert.deepEqual(result.liveFlag, [true, true, false], 'a self-painting surface was not marked live');
       assert.ok(Math.abs(result.movedBox - 40) <= 1, 'a control that moved kept the box it had before it moved');
       assert.equal(result.mutationChanged, true, 'a node change left a stale frame usable');
 
@@ -297,6 +304,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         // named "Pin it" does not.
         check('pinField', '<label>PIN<input type="text" name="pin"></label>');
         check('pinButtonOk', '<button>Pin it</button><input type="text" placeholder="Title">');
+        // autocomplete is a machine-readable label even without a visible one.
+        check('textareaAutocomplete', '<textarea autocomplete="cc-number" aria-label="Number">4111111111111111</textarea>');
         // A contenteditable region holds typed text just like a field, so its
         // own label is inspected too.
         check('editableCard', '<div contenteditable="true" aria-label="Credit card number">4111 1111 1111 1111</div>');
@@ -393,7 +402,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.deepEqual(outcome, {
         closedCredential: false, credentialGone: true, hiddenCredential: false, fileField: false,
         cardLabel: false, privateMail: false, pinField: false, pinButtonOk: true, manyFields: false, ordinaryField: true,
-        editableCard: false, editablePlain: true,
+        editableCard: false, editablePlain: true, textareaAutocomplete: false,
         stripe: false, captcha: false,
         hostedAuth: false, ownFrame: true, formAction: false, ownForm: true,
         srcdocCredential: false, srcdocCard: false, srcdocOrdinary: true, crossOriginPlayer: true,

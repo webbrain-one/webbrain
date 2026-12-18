@@ -327,16 +327,18 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         return [outcome, executed];
       }), ['success', { tool: 'click', target_id: 'c5' }]);
 
-      // No extra pre-shot for the same document: a new step borrows the
-      // previous post-shot only while the generation, the paint counter and
-      // every control box and state still agree with it. An attribute repaint
-      // keeps the generation alive but raises the counter, so a changed screen
-      // never lends old pixels; a node added or removed ends the generation.
+      // Every step in this block writes into a field, and a step that writes
+      // into a field is never borrowed: a direct .value assignment can
+      // repaint a field with no event, mutation or animation at all, so each
+      // one pays for its own pre-shot. (A step on a non-field still borrows
+      // the inspected frame; test/visual-training-coordinate.mjs locks that
+      // path.) An attribute repaint keeps the generation alive but raises
+      // the paint counter, and a node added or removed ends the generation.
       const cache = await page.evaluate(async () => {
         const captures = window.captures;
         const ref = __wb_ax_ref(document.querySelector('#phrase'));
         if (!await window.start('set_field', { ref_id: ref }, 7)) throw Error('Missing repeated frame');
-        const reused = window.captures - captures;
+        const fieldFresh = window.captures - captures;
         const target = document.querySelector('#phrase');
         target.value = 'EXAMPLE';
         target.dispatchEvent(new Event('input', { bubbles: true }));
@@ -345,12 +347,12 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         target.setAttribute('data-edit', '1');
         target.removeAttribute('data-edit');
         if (!await window.start('set_field', { ref_id: ref }, 8)) throw Error('Missing new frame');
-        const borrowedAgain = window.captures - now;
+        const repainted = window.captures - now;
         document.body.appendChild(document.createElement('i')).remove();
         if (!await window.start('set_field', { ref_id: ref }, 8)) throw Error('Missing frame after a node change');
-        return [reused, now - captures, borrowedAgain, window.captures - now];
+        return [fieldFresh, now - captures, repainted, window.captures - now];
       });
-      assert.deepEqual(cache, [0, 1, 1, 2]);
+      assert.deepEqual(cache, [1, 2, 1, 2]);
       await page.waitForFunction(n => window.uploads.length === n, cases.length + 2);
 
       // Interleave a new step while the previous post-shot is pending.

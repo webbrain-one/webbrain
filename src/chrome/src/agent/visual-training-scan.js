@@ -56,7 +56,11 @@ export function scanVisualViewport(dom = null) {
     'input[type=password]', 'input[type=file]', 'input[autocomplete*="password" i]',
     'input[autocomplete*="cc-" i]', 'input[autocomplete*="one-time-code" i]',
     'input[autocomplete*="username" i]', 'input[autocomplete*="current-password" i]',
-    'input[autocomplete*="new-password" i]', 'input[name*="password" i]',
+    'input[autocomplete*="new-password" i]', 'textarea[autocomplete*="password" i]',
+    'textarea[autocomplete*="cc-" i]', 'textarea[autocomplete*="one-time-code" i]',
+    'select[autocomplete*="cc-" i]', 'textarea[name*="card" i]', 'textarea[name*="cvv" i]',
+    'textarea[name*="password" i]', 'textarea[name*="passwd" i]',
+    'input[name*="password" i]',
     'input[name*="passwd" i]', 'input[name*="parola" i]', 'input[name*="sifre" i]',
     'input[name*="card" i]', 'input[name*="cvv" i]', 'input[name*="otp" i]',
     'input[name*="token" i]', 'input[name*="secret" i]', 'input[name*="key" i]',
@@ -105,7 +109,12 @@ export function scanVisualViewport(dom = null) {
         labelled = (el.getAttribute('aria-labelledby') || '').split(/\s+/)
           .map(id => id && (byId(tree, id)?.textContent || '')).join(' ');
       } catch { /* An odd reference simply adds no text. */ }
-      const text = [el.id, el.name, el.placeholder, el.title, el.getAttribute('aria-label'), labelled].join(' ');
+      // autocomplete is a machine-readable label: "cc-number" says what the
+      // field holds even when its visible label does not.
+      const text = [el.id, el.name, el.placeholder, el.title, el.getAttribute('aria-label'),
+        el.getAttribute('autocomplete'), labelled].join(' ');
+      if (el.getAttribute('autocomplete') && /cc[-_]|one[\s_-]*time[\s_-]*code|current[\s_-]*password|new[\s_-]*password|^password$|^username$/i
+        .test(el.getAttribute('autocomplete'))) return true;
       // Every field is tested on its own: a long list of ordinary fields can
       // never budget away the one that asks for a credential.
       if (credential.test(text) || privateField.test(text) || pinHint.test(text)) return true;
@@ -129,11 +138,25 @@ export function scanVisualViewport(dom = null) {
     try {
       if (inspectTree(tree)) { unsafe = true; break; }
       // A page with self-painting surfaces - canvas, video, embeds, running
-      // animations - can change its screen with no DOM record at all. Such a
-      // page is still captured, but never from a borrowed screenshot. Only a
-      // rendered surface paints by itself; a hidden one shows nothing until a
-      // mutation (which the generation and counter already catch) reveals it.
-      if (!live) for (const el of tree.querySelectorAll('canvas,video,iframe,frame,object,embed')) {
+      // animations, animated images or SMIL - can change its screen with no
+      // DOM record at all. Such a page is still captured, but never from a
+      // borrowed screenshot. Only a rendered surface paints by itself; a
+      // hidden one shows nothing until a mutation (which the generation and
+      // counter already catch) reveals it.
+      if (!live) for (const el of tree.querySelectorAll(
+        'canvas,video,iframe,frame,object,embed,img,animate,animateTransform,animateMotion,set')) {
+        const tag = el.tagName.toLowerCase();
+        if (tag === 'img') {
+          const src = String(el.currentSrc || el.src || '').toLowerCase();
+          if (el.getClientRects().length
+              && /(?:\.(?:gif|apng|webp)(?:$|[?#])|^data:image\/(?:gif|apng|webp);)/i.test(src)) { live = true; break; }
+          continue;
+        }
+        if (tag.startsWith('animate') || tag === 'set') {
+          if (el.namespaceURI === 'http://www.w3.org/2000/svg'
+              && (el.ownerSVGElement || el.closest?.('svg'))?.getClientRects().length) { live = true; break; }
+          continue;
+        }
         if (el.getClientRects().length) { live = true; break; }
       }
       for (const box of tree.querySelectorAll('iframe,frame,object,embed')) {
@@ -334,6 +357,12 @@ export function scanVisualViewport(dom = null) {
     const timer = setTimeout(invalidate, 8000);
     generation = window[key] = { id: crypto.randomUUID(), paint: 0, seen: new Set(), observer,
       flush: () => changed(observer.takeRecords()) };
+    // A pointer moving over a CSS :hover control repaints it with no mutation
+    // and no animation. That is a paint, so it raises the counter; the two
+    // scans of one capture and every borrowed canvas must agree on it.
+    window.addEventListener('pointermove', () => {
+      if (window[key] === generation) generation.paint++;
+    }, { capture: true, passive: true, signal: controller.signal });
     for (const type of ['pagehide', 'visibilitychange', 'resize', 'scroll', 'input', 'change',
       'focusin', 'focusout', 'load', 'pointerdown']) {
       window.addEventListener(type, invalidate, { capture: true, passive: true, signal: controller.signal });
