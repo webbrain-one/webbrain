@@ -49,6 +49,21 @@ for its available flags.
 | `/profile` | Toggle profile auto-fill on/off without opening Settings |
 | `/vision` | Toggle vision mode (screenshot understanding) on the active provider |
 
+## Mark up a screenshot
+
+On a screenshot result, choose **Mark up**. Select **Arrow**, **Highlight** or
+**Cover**, then drag across the preview. You can also move the cursor with the
+arrow keys, hold Shift for single-pixel steps, and press Enter at the start and
+end. Undo the last mark with Ctrl+Z or Cmd+Z.
+
+**Save PNG copy** downloads a flat image with your marks. Only the downloaded
+copy changes. The original in chat and any attachment queued for your next
+message still contain the original pixels. To share the covered copy, remove
+the original attachment and select the saved PNG.
+
+For large captures, the editor shows the original and output dimensions.
+The copy is limited to 16 million pixels and 16,384 pixels per side.
+
 ## Full-page screenshots
 
 `/screenshot --full-screen` and `/screenshot --full-page` produce one PNG. WebBrain scrolls independent vertical panels such as chat histories, combines their contents with the surrounding page, and restores the scroll positions. Leave the tab unchanged during capture. A warning appears if the content keeps growing or the capture reaches its limit. Very long conversations may be scaled down to fit one image.

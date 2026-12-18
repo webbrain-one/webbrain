@@ -2245,9 +2245,12 @@ html[dir="rtl"] .language-picker-menu {
 
 .screenshot-result-actions {
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   justify-content: flex-end;
 }
 
+.screenshot-markup-btn,
 .screenshot-save-btn {
   display: inline-flex;
   align-items: center;
@@ -2275,6 +2278,8 @@ html[dir="rtl"] .language-picker-menu {
   stroke-linejoin: round;
 }
 
+.screenshot-markup-btn:hover,
+.screenshot-markup-btn:focus-visible,
 .screenshot-save-btn:hover,
 .screenshot-save-btn:focus-visible {
   border-color: var(--accent);
@@ -2282,11 +2287,13 @@ html[dir="rtl"] .language-picker-menu {
   color: var(--accent);
 }
 
+.screenshot-markup-btn:focus-visible,
 .screenshot-save-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
+.screenshot-markup-btn:active,
 .screenshot-save-btn:active {
   transform: translateY(1px);
 }

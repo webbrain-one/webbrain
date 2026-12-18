@@ -15,6 +15,7 @@ import { mountActivityBrain } from './activity-brain.js';
 import { createComposerModePins } from './composer-mode-pin.js';
 import { reportSidePanelPresence } from '../sidepanel-presence.js';
 import { t, getLocale, setLocale, LANGUAGES, applyDOMTranslations, translationsForKey } from './i18n.js';
+import { bindScreenshotMarkup } from './screenshot-markup.js';
 import { CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY, uploadApprovalCard } from '../agent/permission-gate.js';
 import { sanitizeMarkdownLinks, linkifyPlainUrls } from './markdown-link.js';
 import { installChatLinkIcons } from './chat-link-icons.js';
@@ -9825,6 +9826,7 @@ function bindScreenshotSaveButton(btn) {
 
 function rebindScreenshotSaveButtons(root = document) {
   root.querySelectorAll?.('.screenshot-save-btn').forEach(bindScreenshotSaveButton);
+  bindScreenshotMarkup(root);
 }
 
 function addScreenshotResultMessage(dataUrl, options = {}) {
@@ -15834,6 +15836,7 @@ function handleRecordingEscapeKey(e) {
 
 async function handleGlobalKeydown(e) {
   if (e.defaultPrevented) return;
+  if (e.target?.closest?.('dialog.screenshot-markup[open]')) return;
 
   const scaleAction = uiScaleShortcutAction(e);
   if (scaleAction) {
