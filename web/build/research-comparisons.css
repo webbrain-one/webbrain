@@ -1,0 +1,21 @@
+.research-comparison { scroll-margin-top: 72px; }
+.research-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.research-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit;
+}
+.research-comparison thead { background: var(--surface); }
+.research-comparison thead th:first-child { width: 22%; }
+.research-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.research-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.research-comparison p { font-size: 14px; color: var(--text-dim); }
+.research-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .research-comparison table { font-size: 14px; }
+  .research-comparison :is(th, td) { padding: 10px 7px; overflow-wrap: anywhere; }
+  .research-comparison thead th:first-child { width: 27%; }
+}

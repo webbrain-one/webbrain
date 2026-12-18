@@ -330,7 +330,7 @@ export function fillChrome(text, chrome, localeCode) {
  * [{ slug, path, html }]. `origin` is the site origin used for canonical URLs.
  */
 export function renderLandingPages(template, data, styles, {
-  origin, useCasePages = [], apocalypse,
+  origin, useCasePages = [], apocalypse, researchComparisons,
   localeCode = 'en', localeBcp47 = 'en-US', chrome = ENGLISH_CHROME,
 }) {
   const missingChrome = LANDING_CHROME_KEYS.filter((key) => typeof chrome[key] !== 'string' || !chrome[key].trim());
@@ -345,7 +345,8 @@ export function renderLandingPages(template, data, styles, {
     const url = `${origin}${landingPathFor(page.slug, pathCode)}`;
     const offline = page.slug === 'apocalypse-mode';
     const ogImage = origin + (offline ? '/assets/landing/apocalypse-mode.webp' : '/og-image.png');
-    const pageStyles = [styles, offline && apocalypse.styles, page.featureTools && '{{feature_tools_styles}}'].filter(Boolean).join('\n');
+    const comparisons = page.slug === 'ai-research-assistant' && researchComparisons;
+    const pageStyles = [styles, offline && apocalypse.styles, comparisons?.styles, page.featureTools && '{{feature_tools_styles}}'].filter(Boolean).join('\n');
     const closing = renderClosing({ ...data.closing, ...page.closing }, localizeHref);
     const apocalypseContent = offline ? fillChrome(apocalypse.content, chrome, localeCode)
       .replace('{{kit_title}}', esc(page.title))
@@ -366,6 +367,7 @@ export function renderLandingPages(template, data, styles, {
       renderSpotlight(page, useCasePages, chrome, pathCode, localizeHref),
       renderCards(page, 'capabilities', chrome.what_it_does, localizeHref),
       renderCards(page, 'useCases', chrome.what_people_use, localizeHref),
+      comparisons?.content,
       renderTutorial(page, chrome, localizeHref),
       renderFaq(page, chrome, localizeHref),
       closing,

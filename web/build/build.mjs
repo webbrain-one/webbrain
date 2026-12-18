@@ -1144,6 +1144,10 @@ async function main() {
   const englishUseCasePages = await renderUseCasesForLocale(landingTemplate, USE_CASES, useCasesStyles, ENGLISH_CHROME, englishLocale);
   const apocalypseContent = await readFile(path.join(BUILD_DIR, 'apocalypse.html'), 'utf8');
   const apocalypseStyles = await readFile(path.join(BUILD_DIR, 'apocalypse.css'), 'utf8');
+  const researchComparisons = {
+    content: await readFile(path.join(BUILD_DIR, 'research-comparisons.html'), 'utf8'),
+    styles: await readFile(path.join(BUILD_DIR, 'research-comparisons.css'), 'utf8'),
+  };
   const ambassadorsTemplate = await readFile(AMBASSADORS_TEMPLATE_PATH, 'utf8');
   validateFaqRegistry();
   validateFooterLanguageOrder();
@@ -1218,6 +1222,7 @@ async function main() {
       origin: SITE_ORIGIN,
       useCasePages: localizedUseCasePages,
       apocalypse: { content: apocalypseContent, styles: apocalypseStyles },
+      researchComparisons: locale.isDefault ? researchComparisons : null,
       localeCode: locale.code,
       localeBcp47: locale.bcp47,
       chrome: localeChrome,

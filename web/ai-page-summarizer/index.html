@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Summarize Any Webpage with AI — Free, Open-Source | WebBrain</title>
-  <meta name="description" content="One click in your browser&#39;s side panel: summarize any webpage, article, report, or PDF with AI. Read-only Ask Mode, long-document support, multilingual answers, and local-model support. Free and open-source.">
+  <meta name="description" content="Summarize webpages and PDFs in the side panel. Walk through an article by heading, find a quoted passage or ask a vision model to explain a chart.">
   <meta property="og:title" content="Summarize Any Webpage with AI — Free, Open-Source | WebBrain">
-  <meta property="og:description" content="One click in your browser&#39;s side panel: summarize any webpage, article, report, or PDF with AI. Read-only Ask Mode, long-document support, multilingual answers, and local-model support. Free and open-source.">
+  <meta property="og:description" content="Summarize webpages and PDFs in the side panel. Walk through an article by heading, find a quoted passage or ask a vision model to explain a chart.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-page-summarizer/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Summarize Any Webpage with AI — Free, Open-Source | WebBrain">
-  <meta name="twitter:description" content="One click in your browser&#39;s side panel: summarize any webpage, article, report, or PDF with AI. Read-only Ask Mode, long-document support, multilingual answers, and local-model support. Free and open-source.">
+  <meta name="twitter:description" content="Summarize webpages and PDFs in the side panel. Walk through an article by heading, find a quoted passage or ask a vision model to explain a chart.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "One click in your browser's side panel: summarize any webpage, article, report, or PDF with AI. Read-only Ask Mode, long-document support, multilingual answers, and local-model support. Free and open-source.",
+      "description": "Summarize webpages and PDFs in the side panel. Walk through an article by heading, find a quoted passage or ask a vision model to explain a chart.",
       "url": "https://webbrain.one/ai-page-summarizer/",
       "inLanguage": "en-US",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -76,7 +76,7 @@
           "name": "Can it summarize PDFs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — open a PDF in the browser and ask. WebBrain reads the document with visible progress and can answer questions about specific sections."
+            "text": "Yes, when the PDF contains readable text. For an image or a scan, a vision model can help explain a visible area."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "What about very long articles?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Smart context management reads in passes: continuation reads pull the rest of the page, and token-conscious trimming keeps the conversation inside the model's window."
+            "text": "WebBrain reads long pages in parts. Ask which sections it covered, then request a closer reading of any section it missed."
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "Does it work on paywalled pages?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If you can see it, WebBrain can read it — it uses your logged-in browser. When a paywall blocks the text, it reports that honestly."
+            "text": "WebBrain can only summarize text it can access. If you see a preview, check whether the answer covers the full article."
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "Will summarizing change the page?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Ask Mode is read-only by default: it clicks nothing, submits nothing, and modifies nothing. It can dismiss a cookie banner to see the page, and says so."
+            "text": "Ask mode is read-only. You can review a summary and ask follow-up questions without submitting a form or editing the page."
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "Which model should I use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Any. Summarization is light enough for small local models via Ollama or LM Studio; reach for a cloud model when you need synthesis across several pages."
+            "text": "You can summarize text with a local model through Ollama or LM Studio. To ask about a cropped figure, choose a model that accepts images."
           }
         }
       ]
@@ -761,7 +761,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI page summarizer</p>
       <h1 id="landing-title">Summarize any webpage — articles, reports, PDFs</h1>
-      <p class="lede">Open a page and ask &quot;summarize this.&quot; WebBrain reads the whole document — scrolling, expanding, following the structure — and answers in your language. Read-only Ask Mode means nothing on the page changes while it reads.</p>
+      <p class="lede">Ask for the main points of an article or report. When a detail matters, go back to the passage, read the surrounding section or select a chart for a closer look.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Add to Chrome — free</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Star on GitHub</a>
@@ -844,9 +844,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">How it works</h2>
     <div class="steps">
-      <div class="step-card"><h3>Open the page</h3><p>An article, a report, a long read, a PDF, even a dashboard — whatever you don&#39;t have time to read.</p></div>
-      <div class="step-card"><h3>Ask</h3><p>&quot;Summarize this in five bullets.&quot; Ask Mode is read-only: it answers from the page without clicking, submitting, or changing anything.</p></div>
-      <div class="step-card"><h3>Go deeper</h3><p>Follow up in the same conversation: &quot;What does it say about pricing?&quot; &quot;Compare with the other tab.&quot; Context carries across turns.</p></div>
+      <div class="step-card"><h3>Open the page</h3><p>Start with an article, a report or a PDF you can read in your browser.</p></div>
+      <div class="step-card"><h3>Ask for a short summary</h3><p>Try “Give me the three main findings and quote the sentence that supports each one.”</p></div>
+      <div class="step-card"><h3>Check the wording</h3><p>Choose <strong>Show on page</strong> under an answer to find a matching passage on a supported webpage. Read what comes before and after it.</p></div>
     </div>
   </section>
 
@@ -861,20 +861,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">What it does</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Long documents</h3><p>Continuation reads pull the rest of a long page in passes, and history trimming keeps it inside the model&#39;s window — even small local models.</p></div>
-      <div class="feature-card"><h3>PDFs too</h3><p>Open a PDF in the browser and ask the same question; document reading reports progress as it goes.</p></div>
-      <div class="feature-card"><h3>Multilingual</h3><p>The interface ships in 22 languages, and answers come back in yours — including summaries of foreign-language pages.</p></div>
-      <div class="feature-card"><h3>Paywall aware</h3><p>If a paywall hides the text, it says so honestly instead of summarizing the teaser.</p></div>
+      <div class="feature-card"><h3>Guided reading</h3><p>Choose <strong>Walk me through this page</strong> in <strong>Page actions</strong> to move between headings and ask about a section.</p></div>
+      <div class="feature-card"><h3>PDF summaries</h3><p>Ask about a particular page or section of a PDF with extractable text.</p></div>
+      <div class="feature-card"><h3>Explain an area</h3><p>Select a chart and its legend, review the crop and send it to a vision model. Ask what changed and which units the chart uses.</p></div>
+      <div class="feature-card"><h3>Multilingual summaries</h3><p>Ask for a summary in your language and keep key terms in the original wording.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">What people use it for</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Long reads and newsletters</h3><p>Decide what deserves your attention — and get the gist of what doesn&#39;t.</p></div>
-      <div class="feature-card"><h3>Papers and reports</h3><p>Methodology, findings, and caveats in bullets, from the actual document.</p></div>
-      <div class="feature-card"><h3>Terms, policies, contracts</h3><p>Find what the page commits you to.</p></div>
-      <div class="feature-card"><h3>Threads and comment sections</h3><p>Summarize the discussion, not just the post.</p></div>
+      <div class="feature-card"><h3>Long reads and newsletters</h3><p>Find the main argument and decide which sections deserve a closer look.</p></div>
+      <div class="feature-card"><h3>Papers and reports</h3><p>Check the method, results and limitations. See <a href="/ai-research-assistant/#webbrain-vs-moonlight">WebBrain vs. Moonlight for reading papers</a>.</p></div>
+      <div class="feature-card"><h3>Terms and policies</h3><p>Find a cancellation deadline, then check which exceptions apply.</p></div>
+      <div class="feature-card"><h3>Threads and comments</h3><p>Separate the author’s claims from the objections in visible replies.</p></div>
     </div>
   </section>
 
@@ -892,23 +892,23 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="faq-list">
       <details class="faq-item">
         <summary>Can it summarize PDFs?</summary>
-        <div class="faq-a">Yes — open a PDF in the browser and ask. WebBrain reads the document with visible progress and can answer questions about specific sections.</div>
+        <div class="faq-a">Yes, when the PDF contains readable text. For an image or a scan, a vision model can help explain a visible area.</div>
       </details>
       <details class="faq-item">
         <summary>What about very long articles?</summary>
-        <div class="faq-a">Smart context management reads in passes: continuation reads pull the rest of the page, and token-conscious trimming keeps the conversation inside the model&#39;s window.</div>
+        <div class="faq-a">WebBrain reads long pages in parts. Ask which sections it covered, then request a closer reading of any section it missed.</div>
       </details>
       <details class="faq-item">
         <summary>Does it work on paywalled pages?</summary>
-        <div class="faq-a">If you can see it, WebBrain can read it — it uses your logged-in browser. When a paywall blocks the text, it reports that honestly.</div>
+        <div class="faq-a">WebBrain can only summarize text it can access. If you see a preview, check whether the answer covers the full article.</div>
       </details>
       <details class="faq-item">
         <summary>Will summarizing change the page?</summary>
-        <div class="faq-a">No. Ask Mode is read-only by default: it clicks nothing, submits nothing, and modifies nothing. It can dismiss a cookie banner to see the page, and says so.</div>
+        <div class="faq-a">Ask mode is read-only. You can review a summary and ask follow-up questions without submitting a form or editing the page.</div>
       </details>
       <details class="faq-item">
         <summary>Which model should I use?</summary>
-        <div class="faq-a">Any. Summarization is light enough for small local models via Ollama or LM Studio; reach for a cloud model when you need synthesis across several pages.</div>
+        <div class="faq-a">You can summarize text with a local model through Ollama or LM Studio. To ask about a cropped figure, choose a model that accepts images.</div>
       </details>
     </div>
   </section>

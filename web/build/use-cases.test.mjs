@@ -188,6 +188,25 @@ test('Apocalypse Mode has a dedicated guide, opt-in film and setup links distinc
   }
 });
 
+test('research comparisons have linked sources and reachable headings on the English research page', () => {
+  const html = read('../ai-research-assistant/index.html');
+  assert.ok(html.includes(read('./research-comparisons.html').trim()));
+  assert.ok(html.includes(read('./research-comparisons.css').trim()));
+  for (const [slug, product, storeId] of [
+    ['ai-page-summarizer', 'moonlight', 'lhipdkibljepmfojllcfflfflhflcbgi'],
+    ['ai-web-research', 'citeasy', 'odgmdojokcjkabaafmajcoacjkknlgnk'],
+  ]) {
+    const id = `webbrain-vs-${product}`;
+    const referringPage = read(`../${slug}/index.html`);
+    assert.ok(referringPage.includes(`href="/ai-research-assistant/#${id}"`));
+    const section = html.split(`id="${id}"`)[1]?.split('</section>')[0];
+    assert.ok(section?.includes(`<h2 id="${product}-title">`));
+    assert.ok(section.includes(`<table aria-labelledby="${product}-title">`));
+    assert.ok(section.includes('https://chromewebstore.google.com/detail/') && section.includes(storeId));
+    assert.doesNotMatch(referringPage, /class="landing-section research-comparison"/);
+  }
+});
+
 test('transcript and page content remain plain text through both template passes', () => {
   const text = '$& </script><script>bad()</script> {{site_footer}} & "quotes"';
   const [result] = pages([{ ...entry, title: text, captions: text, released: true }, { ...entry, slug: 'next' }]);
