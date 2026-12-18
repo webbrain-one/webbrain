@@ -617,6 +617,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -753,7 +776,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Videodownloader</p>
       <h1 id="landing-title">Sla een openbare video op als MP4</h1>
-      <p class="lede">Open een openbare post en vraag WebBrain om <strong>deze video te downloaden</strong>. Op ondersteunde sites krijg je één MP4 met beeld en geluid samen.</p>
+      <p class="lede">Open een openbare post en vraag WebBrain om <strong>deze video te downloaden</strong>. Op ondersteunde sites is de standaarddownload een MP4 met beeld en geluid. Je kunt ook alleen audio opvragen of een resolutielimiet instellen.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Extensie installeren</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Ster op GitHub</a>
@@ -838,9 +861,37 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">Zo werkt het</h2>
     <div class="steps">
       <div class="step-card"><h3>Open de post</h3><p>Open de losse post of video in een eigen tabblad. Kies een video die je bezit of die je mag downloaden.</p></div>
-      <div class="step-card"><h3>Vraag WebBrain om hem op te slaan</h3><p>Selecteer in het zijpaneel <strong>Actie</strong> en typ “Download deze video”. Sta downloads toe wanneer daarom wordt gevraagd.</p></div>
-      <div class="step-card"><h3>Vind de MP4</h3><p>Zodra FreeSkillz.xyz het bestand heeft voorbereid, open je de downloadslijst van je browser om het af te spelen of op schijf te vinden.</p></div>
+      <div class="step-card"><h3>Vraag WebBrain om hem op te slaan</h3><p>Kies <strong>Actie</strong> in een nieuwe chat. Vraag “Download deze video” voor de standaard-MP4, of gebruik het pijltje naast de suggestie voor alleen audio of een resolutielimiet. Sta downloads toe wanneer daarom wordt gevraagd.</p></div>
+      <div class="step-card"><h3>Vind het bestand</h3><p>Zodra FreeSkillz.xyz het bestand heeft voorbereid, open je de downloadslijst van je browser om het af te spelen of op schijf te vinden.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-cococut" aria-labelledby="cococut-title">
+    <h2 id="cococut-title">WebBrain en CocoCut vergeleken: downloadopties voor video&#39;s</h2>
+    <table aria-labelledby="cococut-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">CocoCut</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Een video kiezen</th>
+          <td>Open een ondersteunde openbare videopost en gebruik de downloadsuggestie in het zijpaneel.</td>
+          <td>Open het toolbarpictogram en selecteer een gedetecteerd bestand. Sommige pagina&#39;s vereisen eerst afspelen.</td>
+        </tr>
+        <tr>
+          <th scope="row">Kwaliteit instellen</th>
+          <td>Open <strong>Downloadopties</strong> en stel een maximale hoogte van 360p of 720p in.</td>
+          <td>Kies een beschikbare resolutie uit de gedetecteerde streams.</td>
+        </tr>
+        <tr>
+          <th scope="row">Audio opslaan</th>
+          <td>Kies <strong>Alleen audio</strong> om de geluidsband op te vragen.</td>
+          <td>Kies een audioformaat uit de beschikbare opties.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain stuurt de openbare URL en je keuzes naar FreeSkillz.xyz. Het menu heeft deze ingebouwde service nodig. De bron bepaalt welke formaten en kwaliteit beschikbaar zijn, dus een limiet van 720p kan een kleinere video opleveren.</p>
+    <p>Zie de <a href="https://cococut.net/tutorial.html" target="_blank" rel="noopener">downloadtutorial van CocoCut</a> en de <a href="https://cococut.net/articles/supported-formats.html" target="_blank" rel="noopener">ondersteunde formaten en resoluties</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

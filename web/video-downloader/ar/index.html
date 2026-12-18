@@ -617,6 +617,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -753,7 +776,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">أداة تنزيل فيديو</p>
       <h1 id="landing-title">احفظ فيديو عامًا كملف MP4</h1>
-      <p class="lede">افتح منشورًا عامًا واطلب من WebBrain <strong>تنزيل هذا الفيديو</strong>. على المواقع المدعومة، تحصل على ملف MP4 واحد يجمع الصورة والصوت.</p>
+      <p class="lede">افتح منشورًا عامًا واطلب من WebBrain <strong>تنزيل هذا الفيديو</strong>. وعلى المواقع المدعومة، يكون التنزيل الافتراضي ملف MP4 يجمع الصورة والصوت. وتستطيع أيضًا طلب الصوت فقط أو تحديد حدّ لدقة الفيديو.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">تثبيت الإضافة</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">ضع نجمة على GitHub</a>
@@ -838,9 +861,37 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">كيف يعمل</h2>
     <div class="steps">
       <div class="step-card"><h3>افتح المنشور</h3><p>افتح المنشور أو الفيديو الفردي في تبويب خاص به. اختر فيديو تملكه أو لديك إذن بتنزيله.</p></div>
-      <div class="step-card"><h3>اطلب من WebBrain حفظه</h3><p>في اللوحة الجانبية، اختر <strong>وضع التنفيذ</strong> واكتب «نزّل هذا الفيديو». واسمح بالتنزيلات عند الطلب.</p></div>
-      <div class="step-card"><h3>اعثر على ملف MP4</h3><p>بمجرد انتهاء FreeSkillz.xyz من تجهيز الملف، افتح قائمة التنزيلات في متصفحك لتشغيله أو تجده على القرص.</p></div>
+      <div class="step-card"><h3>اطلب من WebBrain حفظه</h3><p>اختر <strong>وضع التنفيذ</strong> في محادثة جديدة. اطلب «نزّل هذا الفيديو» للحصول على ملف MP4 الافتراضي، أو استخدم السهم بجوار الاقتراح لطلب الصوت فقط أو حدّ الدقة. واسمح بالتنزيلات عند الطلب.</p></div>
+      <div class="step-card"><h3>اعثر على الملف</h3><p>بمجرد انتهاء FreeSkillz.xyz من تجهيز الملف، افتح قائمة التنزيلات في متصفحك لتشغيله أو تجده على القرص.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-cococut" aria-labelledby="cococut-title">
+    <h2 id="cococut-title">مقارنة بين WebBrain وCocoCut: خيارات تنزيل الفيديو</h2>
+    <table aria-labelledby="cococut-title">
+      <thead>
+        <tr><th scope="col">المهمة</th><th scope="col">WebBrain</th><th scope="col">CocoCut</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">اختر فيديو</th>
+          <td>افتح منشور فيديو عامًا مدعومًا واستخدم اقتراح التنزيل في اللوحة الجانبية.</td>
+          <td>افتح أيقونة شريط الأدوات وحدّد ملفًا مكتشفًا. بعض الصفحات تتطلب تشغيل الفيديو أولًا.</td>
+        </tr>
+        <tr>
+          <th scope="row">اضبط الجودة</th>
+          <td>افتح <strong>خيارات التنزيل</strong> وحدّد أقصى ارتفاع 360p أو 720p.</td>
+          <td>اختر دقة متاحة من البثوث المكتشفة.</td>
+        </tr>
+        <tr>
+          <th scope="row">احفظ الصوت</th>
+          <td>اختر <strong>صوت فقط</strong> لطلب المسار الصوتي.</td>
+          <td>اختر صيغة صوتية من الخيارات المتاحة.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>يرسل WebBrain الرابط العام وخياراتك إلى FreeSkillz.xyz، وهي خدمة مدمجة تتطلّبها القائمة. ويحدّد المصدر الصيغ والجودة المتاحتين، لذا قد يعيد حدّ 720p فيديو أصغر.</p>
+    <p>اطّلع على <a href="https://cococut.net/tutorial.html" target="_blank" rel="noopener">دليل التنزيل في CocoCut</a> و<a href="https://cococut.net/articles/supported-formats.html" target="_blank" rel="noopener">الصيغ والدقات المدعومة</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

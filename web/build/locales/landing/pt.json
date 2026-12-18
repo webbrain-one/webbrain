@@ -833,13 +833,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. CocoCut: opções de download de vídeo",
+          "columns": [
+            "Tarefa",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Escolher um vídeo",
+              "Abra um post público de vídeo compatível e use a sugestão de download no painel lateral.",
+              "Abre o ícone na barra de ferramentas e seleciona um arquivo detectado. Algumas páginas exigem reprodução antes."
+            ],
+            [
+              "Definir a qualidade",
+              "Abra **Opções de download** e defina uma altura máxima de 360p ou 720p.",
+              "Escolhe uma resolução disponível entre os streams detectados."
+            ],
+            [
+              "Salvar o áudio",
+              "Escolha **Apenas áudio** para solicitar a trilha de áudio.",
+              "Escolhe um formato de áudio entre as opções disponíveis."
+            ]
+          ],
+          "note": "O WebBrain envia a URL pública e suas escolhas ao FreeSkillz.xyz. O menu requer esse serviço integrado. A fonte determina os formatos e a qualidade disponíveis, então um limite de 720p pode retornar um vídeo menor.",
+          "sources": "Consulte o [tutorial de download do CocoCut](https://cococut.net/tutorial.html) e os [formatos e resoluções compatíveis](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Baixador de vídeos",
       "title": "Salve um vídeo público como MP4",
       "metaTitle": "Baixador de Vídeos para Chrome, Edge e Firefox | WebBrain",
       "metaDescription": "Baixe um vídeo de um post público compatível como um único MP4 com áudio. Saiba como usar a integração FreeSkillz.xyz do WebBrain e o que ela compartilha.",
-      "lede": "Abra um post público e peça ao WebBrain para **baixar este vídeo**. Em sites compatíveis, você receberá um único MP4 com imagem e som juntos.",
+      "lede": "Abra um post público e peça ao WebBrain para **baixar este vídeo**. Em sites compatíveis, o download padrão é um MP4 com imagem e som. Você também pode solicitar apenas o áudio ou definir um limite de resolução do vídeo.",
       "media": {
         "type": "gallery",
         "items": [
@@ -858,10 +887,10 @@
         },
         {
           "title": "Peça ao WebBrain para salvá-lo",
-          "body": "No painel lateral, selecione **Act** e digite “Baixe este vídeo.” Permita downloads quando solicitado."
+          "body": "Escolha **Act** em um novo chat. Peça “Baixe este vídeo” para obter o MP4 padrão, ou use a seta ao lado da sugestão para solicitar apenas áudio ou um limite de resolução. Permita downloads quando solicitado."
         },
         {
-          "title": "Encontre o MP4",
+          "title": "Encontre o arquivo",
           "body": "Quando o FreeSkillz.xyz terminar de preparar o arquivo, abra a lista de Downloads do seu navegador para reproduzi-lo ou encontrá-lo no disco."
         }
       ],
@@ -1515,7 +1544,7 @@
         },
         {
           "title": "Resumos de palestras",
-          "body": "Resuma uma palestra gravada ou transforme sua transcrição em flashcards."
+          "body": "Resuma uma palestra ou crie flashcards a partir da transcrição. Para palestras públicas que você tem permissão para salvar, [WebBrain vs. CocoCut: opções de download de vídeo](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Planejamento ciente de prazos",

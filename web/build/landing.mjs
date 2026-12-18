@@ -194,25 +194,25 @@ function renderCards(page, key, heading, localizeHref) {
   </section>`;
 }
 
-function renderComparisons(comparisons) {
-  return comparisons.map(({ id, product, task, rows, note, sources }) => {
+function renderComparisons(comparisons, localizeHref) {
+  return comparisons.map(({ id, heading, columns, rows, note, sources }) => {
     const title = `${esc(id)}-title`;
     const body = rows.map(([label, webbrain, other]) => `        <tr>
           <th scope="row">${esc(label)}</th>
-          <td>${inline(webbrain)}</td>
-          <td>${inline(other)}</td>
+          <td>${inline(webbrain, localizeHref)}</td>
+          <td>${inline(other, localizeHref)}</td>
         </tr>`).join('\n');
     return `  <section class="landing-section product-comparison" id="webbrain-vs-${esc(id)}" aria-labelledby="${title}">
-    <h2 id="${title}">WebBrain vs. ${esc(product)} for ${esc(task)}</h2>
+    <h2 id="${title}">${esc(heading)}</h2>
     <table aria-labelledby="${title}">
       <thead>
-        <tr><th scope="col">Task</th><th scope="col">WebBrain</th><th scope="col">${esc(product)}</th></tr>
+        <tr><th scope="col">${esc(columns[0])}</th><th scope="col">${esc(columns[1])}</th><th scope="col">${esc(columns[2])}</th></tr>
       </thead>
       <tbody>
 ${body}
       </tbody>
-    </table>${note ? `\n    <p>${inline(note)}</p>` : ''}
-    <p>${inline(sources)}</p>
+    </table>${note ? `\n    <p>${inline(note, localizeHref)}</p>` : ''}
+    <p>${inline(sources, localizeHref)}</p>
   </section>`;
   }).join('\n\n');
 }
@@ -366,7 +366,7 @@ export function renderLandingPages(template, data, styles, {
   const localizeHref = makeLocalizeHref(localeCode, landingSlugs);
   const pathCode = localeCode === 'en' ? null : localeCode;
   return data.pages.map((page) => {
-    const productComparisons = localeCode === 'en' && page.comparisons?.length ? page.comparisons : null;
+    const productComparisons = page.comparisons?.length ? page.comparisons : null;
     const url = `${origin}${landingPathFor(page.slug, pathCode)}`;
     const offline = page.slug === 'apocalypse-mode';
     const ogImage = origin + (offline ? '/assets/landing/apocalypse-mode.webp' : '/og-image.png');
@@ -392,7 +392,7 @@ export function renderLandingPages(template, data, styles, {
       renderCards(page, 'capabilities', chrome.what_it_does, localizeHref),
       renderCards(page, 'useCases', chrome.what_people_use, localizeHref),
       renderTutorial(page, chrome, localizeHref),
-      productComparisons && renderComparisons(productComparisons),
+      productComparisons && renderComparisons(productComparisons, localizeHref),
       renderFaq(page, chrome, localizeHref),
       closing,
       renderRelated(page, data.pages, data.relatedTitle, pathCode),

@@ -833,6 +833,37 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "id": "cococut",
+          "product": "CocoCut",
+          "heading": "WebBrain vs. CocoCut for video download options",
+          "columns": [
+            "Task",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Choose a video",
+              "Open a supported public video post and use the download suggestion in the side panel.",
+              "Open the toolbar icon and select a detected file. Some pages need playback first."
+            ],
+            [
+              "Set quality",
+              "Open **Download options** and set a maximum height of 360p or 720p.",
+              "Choose an available resolution from the detected streams."
+            ],
+            [
+              "Save audio",
+              "Choose **Audio only** to request the soundtrack.",
+              "Pick an audio format from the available options."
+            ]
+          ],
+          "note": "WebBrain sends the public URL and your choices to FreeSkillz.xyz. The menu requires this built-in service. The source determines available formats and quality, so a 720p limit can return a smaller video.",
+          "sources": "See [CocoCut’s download tutorial](https://cococut.net/tutorial.html) and [supported formats and resolutions](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Video downloader",

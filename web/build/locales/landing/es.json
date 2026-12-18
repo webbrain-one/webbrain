@@ -833,13 +833,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y CocoCut comparados: opciones de descarga de vídeo",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Elegir un vídeo",
+              "Abre una publicación pública de vídeo admitida y usa la sugerencia de descarga del panel lateral.",
+              "Abre el icono de la barra de herramientas y selecciona un archivo detectado. Algunas páginas requieren reproducirlo primero."
+            ],
+            [
+              "Ajustar la calidad",
+              "Abre **Opciones de descarga** y define una altura máxima de 360p o 720p.",
+              "Elige una resolución disponible entre los flujos detectados."
+            ],
+            [
+              "Guardar el audio",
+              "Elige **Solo audio** para pedir la banda sonora.",
+              "Elige un formato de audio entre las opciones disponibles."
+            ]
+          ],
+          "note": "WebBrain envía la URL pública y tus opciones a FreeSkillz.xyz. El menú requiere este servicio integrado. La fuente determina los formatos y la calidad disponibles, así que un límite de 720p puede devolver un vídeo de menor tamaño.",
+          "sources": "Consulta el [tutorial de descarga de CocoCut](https://cococut.net/tutorial.html) y los [formatos y resoluciones admitidos](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Descargador de vídeo",
       "title": "Guarda un vídeo público como MP4",
       "metaTitle": "Descargador de vídeo para Chrome, Edge y Firefox | WebBrain",
       "metaDescription": "Descarga un vídeo de una publicación pública admitida como un único MP4 con audio. Aprende cómo usar la integración FreeSkillz.xyz de WebBrain y qué comparte.",
-      "lede": "Abre una publicación pública y pide a WebBrain que **descargue este vídeo**. En sitios admitidos obtendrás un único MP4 con imagen y sonido juntos.",
+      "lede": "Abre una publicación pública y pide a WebBrain que **descargue este vídeo**. En sitios admitidos, la descarga predeterminada es un MP4 con imagen y sonido. También puedes pedir solo el audio o limitar la resolución del vídeo.",
       "media": {
         "type": "gallery",
         "items": [
@@ -858,10 +887,10 @@
         },
         {
           "title": "Pide a WebBrain que lo guarde",
-          "body": "En el panel lateral, selecciona **Actuar** y escribe «Descarga este vídeo». Permite las descargas cuando se te pida."
+          "body": "Elige **Actuar** en un chat nuevo. Pide «Descarga este vídeo» para el MP4 predeterminado, o usa la flecha junto a la sugerencia para obtener solo audio o limitar la resolución. Permite las descargas cuando se te pida."
         },
         {
-          "title": "Encuentra el MP4",
+          "title": "Encuentra el archivo",
           "body": "Cuando FreeSkillz.xyz termine de preparar el archivo, abre la lista de descargas de tu navegador para reproducirlo o encontrarlo en el disco."
         }
       ],
@@ -1515,7 +1544,7 @@
         },
         {
           "title": "Resúmenes de clases",
-          "body": "Resume una clase grabada o convierte su transcripción en tarjetas."
+          "body": "Resume una clase o crea tarjetas a partir de su transcripción. Para clases públicas que tengas permiso para guardar, [compara las descargas de audio en WebBrain y CocoCut](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Planificación consciente de plazos",

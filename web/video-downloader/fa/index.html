@@ -617,6 +617,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -753,7 +776,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">دانلودگر ویدیو</p>
       <h1 id="landing-title">یک ویدیوی عمومی را به‌صورت MP4 ذخیره کنید</h1>
-      <p class="lede">یک پست عمومی باز کنید و از WebBrain بخواهید <strong>این ویدیو را دانلود کند</strong>. در سایت‌های پشتیبانی‌شده، یک MP4 با تصویر و صدای یکجا می‌گیرید.</p>
+      <p class="lede">یک پست عمومی باز کنید و از WebBrain بخواهید <strong>این ویدیو را دانلود کند</strong>. در سایت‌های پشتیبانی‌شده، دانلود پیش‌فرض یک MP4 با تصویر و صداست. می‌توانید فقط صدا را هم بخواهید یا سقفی برای رزولوشن ویدیو بگذارید.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">برنامه افزودنی را نصب کنید</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">در GitHub ستاره بدهید</a>
@@ -838,9 +861,37 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">چگونه کار می‌کند</h2>
     <div class="steps">
       <div class="step-card"><h3>پست را باز کنید</h3><p>پست یا ویدیوی موردنظر را در برگهٔ خودش باز کنید. ویدیویی را انتخاب کنید که مالک آن هستید یا اجازهٔ دانلودش را دارید.</p></div>
-      <div class="step-card"><h3>از WebBrain بخواهید ذخیره‌اش کند</h3><p>در پنل کناری <strong>Act</strong> را انتخاب کنید و «این ویدیو را دانلود کن» را تایپ کنید. هنگام پرسش، به دانلودها اجازه دهید.</p></div>
-      <div class="step-card"><h3>MP4 را پیدا کنید</h3><p>وقتی FreeSkillz.xyz آماده کردن فایل را تمام کرد، فهرست دانلودهای مرورگرتان را باز کنید تا پخشش کنید یا روی دیسک پیدایش کنید.</p></div>
+      <div class="step-card"><h3>از WebBrain بخواهید ذخیره‌اش کند</h3><p>در گفت‌وگوی تازه <strong>Act</strong> را انتخاب کنید. برای MP4 پیش‌فرض «این ویدیو را دانلود کن» را بخواهید، یا از پیکان کنار همین پیشنهاد برای فقط‌صدا یا سقف رزولوشن استفاده کنید. هنگام پرسش، به دانلودها اجازه دهید.</p></div>
+      <div class="step-card"><h3>فایل را پیدا کنید</h3><p>وقتی FreeSkillz.xyz آماده کردن فایل را تمام کرد، فهرست دانلودهای مرورگرتان را باز کنید تا پخشش کنید یا روی دیسک پیدایش کنید.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-cococut" aria-labelledby="cococut-title">
+    <h2 id="cococut-title">مقایسه WebBrain و CocoCut: گزینه‌های دانلود ویدیو</h2>
+    <table aria-labelledby="cococut-title">
+      <thead>
+        <tr><th scope="col">کار</th><th scope="col">WebBrain</th><th scope="col">CocoCut</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">انتخاب ویدیو</th>
+          <td>پست ویدیوی عمومی پشتیبانی‌شده را باز کنید و از پیشنهاد دانلود در پنل کناری استفاده کنید.</td>
+          <td>روی شکلک نوار ابزار کلیک کنید و فایل شناسایی‌شده را برگزینید؛ بعضی صفحه‌ها اول پخش می‌خواهند.</td>
+        </tr>
+        <tr>
+          <th scope="row">تنظیم کیفیت</th>
+          <td><strong>گزینه‌های دانلود</strong> را باز کنید و سقف ارتفاع را 360p یا 720p بگذارید.</td>
+          <td>از جریان‌های شناسایی‌شده یک رزولوشن موجود برگزینید.</td>
+        </tr>
+        <tr>
+          <th scope="row">ذخیره صدا</th>
+          <td>با <strong>فقط صدا</strong> فایل صوتی را بخواهید.</td>
+          <td>از گزینه‌های موجود یک قالب صوتی برگزینید.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain نشانی عمومی و گزینه‌های شما را به FreeSkillz.xyz می‌فرستد؛ این منو به همین سرویس درونی نیاز دارد. مبدأ، قالب‌ها و کیفیت موجود را تعیین می‌کند، پس سقف 720p ممکن است ویدیوی کوچک‌تری برگرداند.</p>
+    <p>به <a href="https://cococut.net/tutorial.html" target="_blank" rel="noopener">آموزش دانلود CocoCut</a> و <a href="https://cococut.net/articles/supported-formats.html" target="_blank" rel="noopener">قالب‌ها و رزولوشن‌های پشتیبانی‌شده</a> سر بزنید.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

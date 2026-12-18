@@ -833,13 +833,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 CocoCut 对比：视频下载选项",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "选择视频",
+              "打开受支持的公开视频帖子，使用侧边栏中的下载建议。",
+              "点击工具栏图标，选择检测到的文件。有些页面需先播放。"
+            ],
+            [
+              "设置画质",
+              "打开 **下载选项**，将最大高度设为 360p 或 720p。",
+              "从检测到的流中选择可用分辨率。"
+            ],
+            [
+              "保存音频",
+              "选择 **仅音频** 来获取声音轨道。",
+              "从可用选项中选择音频格式。"
+            ]
+          ],
+          "note": "WebBrain 会把公开 URL 和你的选择发送给 FreeSkillz.xyz。此菜单依赖这一内置服务。可用格式和画质由来源决定，因此 720p 上限可能返回更小的视频。",
+          "sources": "查看 [CocoCut 下载教程](https://cococut.net/tutorial.html)和 [支持的格式与分辨率](https://cococut.net/articles/supported-formats.html)。"
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "视频下载器",
       "title": "将公开视频保存为 MP4",
       "metaTitle": "适用于 Chrome、Edge 和 Firefox 的视频下载器 | WebBrain",
       "metaDescription": "使用 WebBrain 的 FreeSkillz.xyz 集成，将受支持的公开帖子中的视频下载为带音频的单个 MP4，并了解它会共享哪些信息。",
-      "lede": "打开一条公开帖子，让 WebBrain **下载这个视频**。在受支持的网站上，你会得到一个画面与声音合在一起的 MP4。",
+      "lede": "打开一条公开帖子，让 WebBrain **下载这个视频**。在受支持的网站上，默认下载为画面与声音合在一起的 MP4。你也可以只要音频，或设置视频分辨率上限。",
       "media": {
         "type": "gallery",
         "items": [
@@ -858,10 +887,10 @@
         },
         {
           "title": "让 WebBrain 保存它",
-          "body": "在侧边栏中选择 **执行** 并输入“下载这个视频”。在提示时允许下载。"
+          "body": "在新对话中选择 **执行**。提问“下载这个视频”即可得到默认的 MP4；或使用建议旁的箭头，选择仅音频或分辨率上限。在提示时允许下载。"
         },
         {
-          "title": "找到 MP4",
+          "title": "找到文件",
           "body": "FreeSkillz.xyz 准备好文件后，打开浏览器的下载列表即可播放，或在磁盘上找到它。"
         }
       ],
@@ -1515,7 +1544,7 @@
         },
         {
           "title": "讲座摘要",
-          "body": "汇总录制的讲座，或把其字幕变成闪卡。"
+          "body": "汇总讲座，或把其字幕变成闪卡。对于你有权保存的公开讲座，参见 [WebBrain 与 CocoCut 对比：音频下载](/video-downloader/#webbrain-vs-cococut)。"
         },
         {
           "title": "考虑截止日期的规划",

@@ -833,13 +833,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain en CocoCut vergeleken: downloadopties voor video's",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Een video kiezen",
+              "Open een ondersteunde openbare videopost en gebruik de downloadsuggestie in het zijpaneel.",
+              "Open het toolbarpictogram en selecteer een gedetecteerd bestand. Sommige pagina's vereisen eerst afspelen."
+            ],
+            [
+              "Kwaliteit instellen",
+              "Open **Downloadopties** en stel een maximale hoogte van 360p of 720p in.",
+              "Kies een beschikbare resolutie uit de gedetecteerde streams."
+            ],
+            [
+              "Audio opslaan",
+              "Kies **Alleen audio** om de geluidsband op te vragen.",
+              "Kies een audioformaat uit de beschikbare opties."
+            ]
+          ],
+          "note": "WebBrain stuurt de openbare URL en je keuzes naar FreeSkillz.xyz. Het menu heeft deze ingebouwde service nodig. De bron bepaalt welke formaten en kwaliteit beschikbaar zijn, dus een limiet van 720p kan een kleinere video opleveren.",
+          "sources": "Zie de [downloadtutorial van CocoCut](https://cococut.net/tutorial.html) en de [ondersteunde formaten en resoluties](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Videodownloader",
       "title": "Sla een openbare video op als MP4",
       "metaTitle": "Videodownloader voor Chrome, Edge en Firefox | WebBrain",
       "metaDescription": "Download een video van een ondersteunde openbare post als één MP4 met geluid. Lees hoe je de FreeSkillz.xyz-integratie van WebBrain gebruikt en wat het deelt.",
-      "lede": "Open een openbare post en vraag WebBrain om **deze video te downloaden**. Op ondersteunde sites krijg je één MP4 met beeld en geluid samen.",
+      "lede": "Open een openbare post en vraag WebBrain om **deze video te downloaden**. Op ondersteunde sites is de standaarddownload een MP4 met beeld en geluid. Je kunt ook alleen audio opvragen of een resolutielimiet instellen.",
       "media": {
         "type": "gallery",
         "items": [
@@ -858,10 +887,10 @@
         },
         {
           "title": "Vraag WebBrain om hem op te slaan",
-          "body": "Selecteer in het zijpaneel **Actie** en typ “Download deze video”. Sta downloads toe wanneer daarom wordt gevraagd."
+          "body": "Kies **Actie** in een nieuwe chat. Vraag “Download deze video” voor de standaard-MP4, of gebruik het pijltje naast de suggestie voor alleen audio of een resolutielimiet. Sta downloads toe wanneer daarom wordt gevraagd."
         },
         {
-          "title": "Vind de MP4",
+          "title": "Vind het bestand",
           "body": "Zodra FreeSkillz.xyz het bestand heeft voorbereid, open je de downloadslijst van je browser om het af te spelen of op schijf te vinden."
         }
       ],
@@ -1515,7 +1544,7 @@
         },
         {
           "title": "Collegesamenvattingen",
-          "body": "Vat een opgenomen college samen of zet zijn transcript om in flashcards."
+          "body": "Vat een college samen of maak flashcards van het transcript. Voor openbare colleges die je mag opslaan, [vergelijk audiodownloads van WebBrain en CocoCut](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Deadline-bewust plannen",

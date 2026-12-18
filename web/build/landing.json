@@ -783,7 +783,8 @@
         {
           "id": "cococut",
           "product": "CocoCut",
-          "task": "video download options",
+          "heading": "WebBrain vs. CocoCut for video download options",
+          "columns": ["Task","WebBrain","CocoCut"],
           "rows": [
             [
               "Choose a video",

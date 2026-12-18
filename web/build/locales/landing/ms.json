@@ -833,13 +833,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan CocoCut: pilihan muat turun video",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Pilih video",
+              "Buka hantaran video awam yang disokong dan gunakan cadangan muat turun dalam panel sisi.",
+              "Buka ikon bar alat dan pilih fail yang dikesan. Sesetengah halaman perlu diputar dahulu."
+            ],
+            [
+              "Tetapkan kualiti",
+              "Buka **Pilihan muat turun** dan tetapkan ketinggian maksimum 360p atau 720p.",
+              "Pilih resolusi yang tersedia daripada strim yang dikesan."
+            ],
+            [
+              "Simpan audio",
+              "Pilih **Audio sahaja** untuk meminta runut bunyi.",
+              "Pilih format audio daripada pilihan yang tersedia."
+            ]
+          ],
+          "note": "WebBrain menghantar URL awam dan pilihan anda kepada FreeSkillz.xyz. Menu ini memerlukan perkhidmatan terbina dalam tersebut. Sumber menentukan format dan kualiti yang tersedia, jadi had 720p boleh menghasilkan video yang lebih kecil.",
+          "sources": "Lihat [tutorial muat turun CocoCut](https://cococut.net/tutorial.html) dan [format serta resolusi yang disokong](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Pemuat turun video",
       "title": "Simpan video awam sebagai MP4",
       "metaTitle": "Pemuat Turun Video untuk Chrome, Edge dan Firefox | WebBrain",
       "metaDescription": "Muat turun video daripada hantaran awam yang disokong sebagai satu MP4 dengan audio. Ketahui cara menggunakan integrasi FreeSkillz.xyz dalam WebBrain dan apa yang dikongsikannya.",
-      "lede": "Buka satu hantaran awam dan minta WebBrain **memuat turun video ini**. Pada laman yang disokong, anda akan mendapat satu MP4 dengan gambar dan suara bersama.",
+      "lede": "Buka satu hantaran awam dan minta WebBrain **memuat turun video ini**. Pada laman yang disokong, muat turun lalai ialah MP4 dengan gambar dan suara. Anda juga boleh meminta audio sahaja atau menetapkan had resolusi video.",
       "media": {
         "type": "gallery",
         "items": [
@@ -858,10 +887,10 @@
         },
         {
           "title": "Minta WebBrain menyimpannya",
-          "body": "Dalam panel sisi, pilih **Bertindak** dan taip “Muat turun video ini.” Benarkan muat turun apabila diminta."
+          "body": "Pilih **Bertindak** dalam sembang baharu. Minta “Muat turun video ini” untuk MP4 lalai, atau gunakan anak panah di sebelah cadangan itu untuk audio sahaja atau had resolusi. Benarkan muat turun apabila diminta."
         },
         {
-          "title": "Cari fail MP4 itu",
+          "title": "Cari failnya",
           "body": "Setelah FreeSkillz.xyz selesai menyediakan fail, buka senarai Muat Turun pelayar anda untuk memutarkannya atau mencarinya pada cakera."
         }
       ],
@@ -1515,7 +1544,7 @@
         },
         {
           "title": "Ringkasan kuliah",
-          "body": "Ringkaskan kuliah yang dirakam atau tukar transkripnya kepada kad imbas."
+          "body": "Ringkaskan kuliah atau buat kad imbas daripada transkripnya. Untuk kuliah awam yang anda ada kebenaran untuk menyimpannya, [bandingkan muat turun audio dalam WebBrain dan CocoCut](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Perancangan sedar tarikh akhir",
