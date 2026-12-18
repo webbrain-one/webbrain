@@ -152,6 +152,17 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         const textPaint = !!beforeText && !!afterText && beforeText.generation === afterText.generation
           && afterText.paint > beforeText.paint;
         document.querySelector('#prose').remove();
+        // The same repaint inside a component tree: the observer watches every
+        // tree the screenshot can show, not just the top document.
+        const comp = document.body.appendChild(document.createElement('div'));
+        const parts = comp.attachShadow({ mode: 'open' });
+        parts.innerHTML = '<p>Price 10.00</p>';
+        const beforeShadowText = scanVisualViewport();
+        parts.querySelector('p').firstChild.data = 'Price 19.00';
+        const afterShadowText = scanVisualViewport();
+        const shadowPaint = !!beforeShadowText && !!afterShadowText
+          && beforeShadowText.generation === afterShadowText.generation
+          && afterShadowText.paint > beforeShadowText.paint;
         document.body.appendChild(document.createElement('div')).remove();
         const mutationChanged = scanVisualViewport().generation !== settled.generation;
         const [vision, dom] = scans();
@@ -184,6 +195,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           paintRaised,
           paintOnly,
           textPaint,
+          shadowPaint,
           movedBox,
           mutationChanged,
         };
@@ -222,6 +234,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.equal(result.paintRaised, true, 'an attribute repaint was not counted');
       assert.equal(result.paintOnly, true, 'a paint-only change left the frame looking untouched');
       assert.equal(result.textPaint, true, 'a rewritten text node left the frame looking untouched');
+      assert.equal(result.shadowPaint, true, 'a repaint inside a shadow tree was not counted');
       assert.ok(Math.abs(result.movedBox - 40) <= 1, 'a control that moved kept the box it had before it moved');
       assert.equal(result.mutationChanged, true, 'a node change left a stale frame usable');
 
@@ -271,6 +284,10 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         // named "Pin it" does not.
         check('pinField', '<label>PIN<input type="text" name="pin"></label>');
         check('pinButtonOk', '<button>Pin it</button><input type="text" placeholder="Title">');
+        // A long list of ordinary fields can never budget away the one field
+        // that asks for a credential.
+        check('manyFields', Array.from({ length: 40 }, () => '<input type="text" title="' + 'q'.repeat(200) + '">').join('')
+          + '<input type="text" title="Credit card number">');
         check('ordinaryField', '<input type="email"><input type="tel">');
         // A hosted credential, payment or captcha surface renders its own
         // pixels, and those pixels are never ours to store.
@@ -355,7 +372,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       });
       assert.deepEqual(outcome, {
         closedCredential: false, credentialGone: true, hiddenCredential: false, fileField: false,
-        cardLabel: false, privateMail: false, pinField: false, pinButtonOk: true, ordinaryField: true,
+        cardLabel: false, privateMail: false, pinField: false, pinButtonOk: true, manyFields: false, ordinaryField: true,
         stripe: false, captcha: false,
         hostedAuth: false, ownFrame: true, formAction: false, ownForm: true,
         srcdocCredential: false, srcdocCard: false, srcdocOrdinary: true, crossOriginPlayer: true,

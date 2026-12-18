@@ -92,10 +92,7 @@ export function scanVisualViewport(dom = null) {
     : tree.querySelector('#' + (globalThis.CSS?.escape?.(id) || id));
   const inspectTree = tree => {
     if (tree.querySelector(dangerousField)) return true;
-    let hints = '';
-    let fieldHints = '';
     for (const el of tree.querySelectorAll('input,select,textarea')) {
-      if (hints.length > 6000) break;
       let labelled = '';
       try {
         // aria-labelledby points at exactly the text a screen reader would
@@ -104,14 +101,14 @@ export function scanVisualViewport(dom = null) {
           .map(id => id && (byId(tree, id)?.textContent || '')).join(' ');
       } catch { /* An odd reference simply adds no text. */ }
       const text = [el.id, el.name, el.placeholder, el.title, el.getAttribute('aria-label'), labelled].join(' ');
-      fieldHints += ' ' + text;
-      hints += ' ' + text;
+      // Every field is tested on its own: a long list of ordinary fields can
+      // never budget away the one that asks for a credential.
+      if (credential.test(text) || privateField.test(text) || pinHint.test(text)) return true;
     }
     for (const el of tree.querySelectorAll('label,legend,button,figcaption,caption,th')) {
-      if (hints.length > 9000) break;
-      hints += ' ' + (el.textContent || '').slice(0, 80);
+      const text = el.textContent || '';
+      if (credential.test(text) || privateField.test(text)) return true;
     }
-    if (credential.test(hints) || privateField.test(hints) || pinHint.test(fieldHints)) return true;
     for (const form of Array.from(tree.querySelectorAll('form')).slice(0, 20)) {
       const action = form.getAttribute('action') || '';
       if (action && (credential.test(action) || authPage.test(action))) return true;
@@ -290,6 +287,7 @@ export function scanVisualViewport(dom = null) {
   const key = Symbol.for('webbrain.visual.generation');
   let generation = window[key];
   if (generation) generation.flush();
+  let observer;
   if (!window[key]) {
     const controller = new AbortController();
     const invalidate = () => {
@@ -318,14 +316,22 @@ export function scanVisualViewport(dom = null) {
     // attribute or text change either moves a box, restates a control or
     // raises the paint counter, and the two scans compare all three, so churn
     // on a busy single-page app is not a reason to throw the capture away.
-    const observer = new MutationObserver(changed);
+    observer = new MutationObserver(changed);
     const timer = setTimeout(invalidate, 8000);
-    generation = window[key] = { id: crypto.randomUUID(), paint: 0, flush: () => changed(observer.takeRecords()) };
-    observer.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+    generation = window[key] = { id: crypto.randomUUID(), paint: 0, seen: new Set(), observer,
+      flush: () => changed(observer.takeRecords()) };
     for (const type of ['pagehide', 'visibilitychange', 'resize', 'scroll', 'input', 'change',
       'focusin', 'focusout', 'load', 'pointerdown']) {
       window.addEventListener(type, invalidate, { capture: true, passive: true, signal: controller.signal });
     }
+  } else observer = generation.observer;
+  // Every tree the screenshot can show is watched, not just the top document:
+  // a price rewritten inside a component or an embedded document is the same
+  // repaint. A tree created after this point arrives through a childList
+  // record, which ends the generation anyway.
+  for (const tree of trees) if (!generation.seen.has(tree)) {
+    generation.seen.add(tree);
+    observer.observe(tree, { subtree: true, childList: true, attributes: true, characterData: true });
   }
   return { width, height, left: view.pageLeft, top: view.pageTop, url: location.href,
     documentStart: performance.timeOrigin, controls, states, paint: generation.paint,
