@@ -50024,12 +50024,14 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       const pageGuard = await beforePageAgentDispatch(globalThis.chrome, tabId, { kind: 'dom' });
       const abortedDispatchToken = pageGuard ? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}` : null;
       dispatched = true;
+      // V8 wraps Runtime.callFunctionOn's functionDeclaration in parentheses, so
+      // a trailing //# sourceURL line needs a newline or it comments out `)`.
       const response = pageGuard
         ? await cdpClient.evaluateFunction(tabId, `function (guard, abortedToken) {
           const gate = new CustomEvent('webbrain-agent-dom-dispatch', { detail: JSON.stringify(guard), cancelable: true });
           if (!window.dispatchEvent(gate)) return { __webbrainPageFeedbackAborted: abortedToken };
           return (async () => {\n${code}\n})();
-        }\n//# sourceURL=webbrain-dev-execute.js`, [pageGuard, abortedDispatchToken], { timeoutMs: 15000 })
+        }\n//# sourceURL=webbrain-dev-execute.js\n`, [pageGuard, abortedDispatchToken], { timeoutMs: 15000 })
         : await cdpClient.evaluate(tabId, `(async () => {\n${code}\n})()\n//# sourceURL=webbrain-dev-execute.js`, true, { timeoutMs: 15000 });
       if (response?.exceptionDetails) {
         const details = response.exceptionDetails;
