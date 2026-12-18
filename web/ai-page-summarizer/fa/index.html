@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>خواندن صفحه چطور کار می‌کند</strong>
       <p>حالت پرسش، درخت دسترس‌پذیری و زمینهٔ صفحه، توضیح‌داده‌شده.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">مقایسه WebBrain و DeepL: ترجمه و ویرایش متن</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">کار</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">ترجمه یک عبارت</th>
+          <td>با <strong>ترجمه ← سبک ← گزینه‌های دیگر</strong> از مدل خود بیان‌های دیگر همان بند را بخواهید.</td>
+          <td>متن را انتخاب کنید، زبان مقصد را برگزینید و گزینه‌های دیگر را در پنجره ترجمه ببینید.</td>
+        </tr>
+        <tr>
+          <th scope="row">بررسی یک اصطلاح</th>
+          <td>برای انتخاب تا ۱۲۰ نویسه، <strong>واژه‌نامه</strong> توضیح اصطلاح را از مدل شما می‌خواهد.</td>
+          <td>واژه را در واژه‌نامه بجویید یا ترجمه‌های دیگر را ببینید.</td>
+        </tr>
+        <tr>
+          <th scope="row">بازنگری یک پاسخ</th>
+          <td>برای نسخه کوتاه‌تر، روشن‌تر، رسمی یا دوستانه <strong>ویرایش</strong> را بزنید؛ آماده که شد نتیجه را کپی کنید.</td>
+          <td>با DeepL Write دستور و لحن را تنظیم کنید، سپس متن فیلد را جایگزین کنید.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain متن انتخابی را به مدل پیکربندی‌شده شما می‌فرستد. هنگام بازبینی پیشنهاد، پیش‌نویس اصلی سر جایش می‌ماند.</p>
+    <p><a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">راهنمای ترجمه DeepL</a>، <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">راهنمای DeepL Write</a> و <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">افزونه Chrome برای DeepL</a> را ببینید.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

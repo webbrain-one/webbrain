@@ -649,6 +649,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "השוואת WebBrain ו-DeepL: תרגום ועריכת טקסט",
+          "columns": [
+            "משימה",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "תרגום ביטוי",
+              "בחרו **תרגום ← סגנון ← חלופות** כדי לבקש מהמודל ניסוחים אחרים לקטע.",
+              "סימון טקסט, בחירת שפת היעד ועיון בחלופות בחלון התרגום."
+            ],
+            [
+              "בדיקת מונח",
+              "בבחירות של עד 120 תווים, **מילון** מבקש מהמודל להסביר את המונח.",
+              "חיפוש מילה במילון או עיון בתרגומים חלופיים."
+            ],
+            [
+              "עריכת מענה",
+              "בחרו **הגהה** לגרסה קצרה יותר, ברורה יותר, רשמית או ידידותית. העתיקו את התוצאה כשהיא מוכנה.",
+              "שימוש ב-DeepL Write לתיקון דקדוק וטון, ואז החלפת הטקסט בשדה."
+            ]
+          ],
+          "note": "WebBrain שולח את הבחירה למודל שהגדרתם. הטיוטה המקורית נשארת במקומה בזמן שאתם בוחנים את ההצעה.",
+          "sources": "עיינו ב[מדריך התרגום של DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), ב[מדריך DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) וב[תוסף ה-Chrome של DeepL](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "מסכם דפים מבוסס AI",
@@ -2266,7 +2295,7 @@
         },
         {
           "title": "לנסח את המענה",
-          "body": "קבלו טקסט מענה שאפשר לערוך ולשלוח."
+          "body": "קבלו מענה שאפשר לערוך ולשלוח. ראו [השוואת WebBrain ו-DeepL למענים רבי־לשוניים](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "קליטה מהירה",

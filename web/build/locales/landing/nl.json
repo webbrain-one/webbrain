@@ -649,6 +649,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain versus DeepL: vertalen en teksten bewerken",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Een zin vertalen",
+              "Kies **Vertalen → Stijl → Alternatieven** om je model andere formuleringen van een passage te laten geven.",
+              "Selecteer tekst, kies de doeltaal en bekijk alternatieven in het vertaalvenster."
+            ],
+            [
+              "Een term opzoeken",
+              "Bij selecties tot 120 tekens vraagt **Woordenboek** je model om de term uit te leggen.",
+              "Zoek een woord op in het woordenboek of bekijk alternatieve vertalingen."
+            ],
+            [
+              "Een antwoord herschrijven",
+              "Kies **Proeflezen** voor een kortere, duidelijkere, formelere of vriendelijkere versie. Kopieer het resultaat wanneer je tevreden bent.",
+              "Gebruik DeepL Write om grammatica en toon aan te passen en vervang dan de tekst in het veld."
+            ]
+          ],
+          "note": "WebBrain stuurt de selectie naar het model dat je hebt ingesteld. Het oorspronkelijke concept blijft staan terwijl je de suggestie bekijkt.",
+          "sources": "Zie de [vertaalgids van DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), de [DeepL Write-gids](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) en de [DeepL Chrome-extensie](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI-paginasamenvatter",
@@ -2265,7 +2294,7 @@
         },
         {
           "title": "Maak het antwoord",
-          "body": "Krijg antwoordtekst die je kunt bewerken en verzenden."
+          "body": "Krijg een antwoord dat je kunt bewerken en verzenden. [Vergelijk WebBrain en DeepL voor meertalige antwoorden](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Sneller inwerken",

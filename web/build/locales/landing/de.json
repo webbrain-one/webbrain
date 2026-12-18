@@ -649,6 +649,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain und DeepL im Vergleich: Übersetzen und Texte bearbeiten",
+          "columns": [
+            "Aufgabe",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Wendung übersetzen",
+              "**Übersetzen → Stil → Alternativen** wählen und das Modell nach anderen Formulierungen der Textstelle fragen.",
+              "Text markieren, Zielsprache wählen und Alternativen im Übersetzungsfenster prüfen."
+            ],
+            [
+              "Begriff prüfen",
+              "Für Markierungen bis 120 Zeichen erklärt **Wörterbuch** den Begriff mit Ihrem Modell.",
+              "Wort im Wörterbuch nachschlagen oder alternative Übersetzungen prüfen."
+            ],
+            [
+              "Antwort überarbeiten",
+              "**Korrekturlesen** liefert eine kürzere, klarere, formelle oder freundlichere Fassung. Ergebnis bei Bedarf kopieren.",
+              "Mit DeepL Write Grammatik und Ton anpassen und den Text im Feld ersetzen."
+            ]
+          ],
+          "note": "WebBrain sendet die Markierung an das von Ihnen eingerichtete Modell. Der ursprüngliche Entwurf bleibt stehen, während Sie den Vorschlag prüfen.",
+          "sources": "Siehe den [Übersetzungsleitfaden von DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), den [Leitfaden zu DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) und die [DeepL Chrome-Erweiterung](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "KI-Seitenzusammenfasser",
@@ -2265,7 +2294,7 @@
         },
         {
           "title": "Die Antwort entwerfen",
-          "body": "Erhalten Sie Antworttext, den Sie bearbeiten und senden können."
+          "body": "Erhalten Sie eine Antwort, die Sie bearbeiten und senden können. [WebBrain und DeepL im Vergleich: Übersetzen und Texte bearbeiten](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Schneller einarbeiten",

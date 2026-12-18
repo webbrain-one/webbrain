@@ -649,6 +649,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan DeepL: menerjemah dan menyunting teks",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Terjemah frasa",
+              "Pilih **Terjemah → Gaya → Pilihan lain** untuk meminta model anda memberikan rangkaian lain bagi satu petikan.",
+              "Pilih teks, tentukan bahasa sasaran dan semak pilihan lain dalam tetingkap terjemahan."
+            ],
+            [
+              "Semak istilah",
+              "Untuk pilihan sehingga 120 aksara, **Kamus** meminta model anda menjelaskan istilah itu.",
+              "Cari perkataan dalam kamus atau semak terjemahan alternatif."
+            ],
+            [
+              "Baiki balasan",
+              "Pilih **Semak pruf** untuk versi yang lebih ringkas, lebih jelas, rasmi atau mesra. Salin hasilnya apabila siap.",
+              "Gunakan DeepL Write untuk melaraskan tatabahasa dan nada, kemudian gantikan teks dalam medan itu."
+            ]
+          ],
+          "note": "WebBrain menghantar pilihan itu kepada model yang anda konfigurasikan. Draf asal kekal di tempatnya semasa anda meneliti cadangan tersebut.",
+          "sources": "Lihat [panduan terjemahan DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [panduan DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) dan [sambungan Chrome DeepL](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "Peringkasan halaman AI",
@@ -2265,7 +2294,7 @@
         },
         {
           "title": "Draf responsnya",
-          "body": "Dapatkan teks balasan yang boleh anda sunting dan hantar."
+          "body": "Dapatkan balasan yang boleh anda sunting dan hantar. [Perbandingan WebBrain dan DeepL: balasan berbilang bahasa](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Latih ejen lebih laju",

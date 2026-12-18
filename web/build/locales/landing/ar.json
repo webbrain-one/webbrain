@@ -649,6 +649,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "مقارنة بين WebBrain وDeepL: الترجمة وتحرير النصوص",
+          "columns": [
+            "المهمة",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "ترجم عبارة",
+              "اختر **ترجمة ← الأسلوب ← بدائل** ليقترح نموذجك صياغات أخرى للمقطع.",
+              "حدّد النص، واختر اللغة الهدف، وراجع البدائل في نافذة الترجمة."
+            ],
+            [
+              "افحص مصطلحًا",
+              "للتحديدات حتى 120 حرفًا، يطلب **القاموس** من نموذجك شرح المصطلح.",
+              "ابحث عن كلمة في القاموس أو راجع ترجمات بديلة."
+            ],
+            [
+              "هذّب ردًا",
+              "اختر **تدقيق لغوي** للحصول على نسخة أقصر أو أوضح أو رسمية أو ودّية، وانسخ النتيجة متى جهزت.",
+              "استخدم DeepL Write لضبط القواعد والنبرة، ثم استبدل النص في الحقل."
+            ]
+          ],
+          "note": "يرسل WebBrain النص المحدّد إلى النموذج الذي ضبطته. وتبقى المسوّدة الأصلية في مكانها بينما تراجع الاقتراح.",
+          "sources": "اطّلع على [دليل الترجمة في DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions)، و[دليل DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions)، و[إضافة DeepL لـ Chrome](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "ملخّص صفحات بالذكاء الاصطناعي",
@@ -2265,7 +2294,7 @@
         },
         {
           "title": "صُغ الرد",
-          "body": "احصل على نص رد تستطيع تعديله وإرساله."
+          "body": "احصل على رد تستطيع تعديله وإرساله. اطّلع على [مقارنة WebBrain وDeepL للردود متعددة اللغات](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "تدريب أسرع",

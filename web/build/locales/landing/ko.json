@@ -650,6 +650,35 @@
     }
   ,
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 DeepL 비교: 번역과 텍스트 편집",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "문장 번역",
+              "**번역 → 문체 → 다른 표현**으로 모델에 같은 내용의 다른 표현을 요청하세요.",
+              "텍스트를 선택하고 대상 언어를 고른 뒤 번역 창에서 다른 표현을 확인합니다."
+            ],
+            [
+              "용어 확인",
+              "120자 이하 선택 영역에서는 **사전**이 모델에 용어 설명을 요청합니다.",
+              "사전에서 단어를 찾거나 다른 번역안을 확인합니다."
+            ],
+            [
+              "답장 다듬기",
+              "**교정**으로 더 짧고 명확하게, 격식체나 친근하게 고른 뒤 결과를 복사하세요.",
+              "DeepL Write로 문법과 어조를 조정한 뒤 입력창 텍스트를 바꿉니다."
+            ]
+          ],
+          "note": "WebBrain은 선택한 텍스트를 당신이 설정한 모델로 보냅니다. 제안을 검토하는 동안 원문 초안은 그대로 남아 있습니다.",
+          "sources": "[DeepL 번역 안내](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [DeepL Write 안내](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions), [DeepL Chrome 확장 프로그램](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)을 참고하세요."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI 페이지 요약기",
@@ -2268,7 +2297,7 @@
         },
         {
           "title": "응답 초안",
-          "body": "편집해 보낼 수 있는 답변 텍스트를 얻으세요."
+          "body": "편집해 보낼 수 있는 답변을 얻으세요. [다국어 답변 비교: WebBrain과 DeepL](/ai-page-summarizer/#webbrain-vs-deepl)를 보세요."
         },
         {
           "title": "빠른 온보딩",

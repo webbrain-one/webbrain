@@ -649,6 +649,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. DeepL: menerjemahkan dan menyunting teks",
+          "columns": [
+            "Tugas",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Terjemahkan frasa",
+              "Pilih **Terjemahkan → Gaya → Alternatif** untuk meminta model Anda redaksi lain atas sebuah bagian.",
+              "Pilih teks, tentukan bahasa target, dan tinjau alternatif di jendela terjemahan."
+            ],
+            [
+              "Periksa istilah",
+              "Untuk pilihan hingga 120 karakter, **Kamus** meminta model Anda menjelaskan istilah itu.",
+              "Cari kata di kamus atau tinjau alternatif terjemahan."
+            ],
+            [
+              "Perbaiki balasan",
+              "Pilih **Koreksi** untuk versi yang lebih singkat, lebih jelas, formal, atau ramah. Salin hasilnya saat siap.",
+              "Gunakan DeepL Write untuk menyesuaikan tata bahasa dan gaya, lalu ganti teks di kolom itu."
+            ]
+          ],
+          "note": "WebBrain mengirim teks terpilih ke model yang Anda konfigurasikan. Draf asli tetap di tempatnya selama Anda meninjau sarannya.",
+          "sources": "Lihat [panduan terjemahan DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [panduan DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions), dan [ekstensi Chrome DeepL](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "Peringkas halaman AI",
@@ -2265,7 +2294,7 @@
         },
         {
           "title": "Draf responsnya",
-          "body": "Dapatkan teks balasan yang bisa Anda sunting dan kirim."
+          "body": "Dapatkan balasan yang bisa Anda sunting dan kirim. [Bandingkan WebBrain dan DeepL untuk balasan multibahasa](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Onboarding lebih cepat",

@@ -649,6 +649,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. DeepL: tradução e edição de texto",
+          "columns": [
+            "Tarefa",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Traduzir uma frase",
+              "Escolha **Traduzir → Estilo → Alternativas** para pedir ao seu modelo outras formulações de um trecho.",
+              "Seleciona o texto, escolhe o idioma de destino e confere alternativas na janela de tradução."
+            ],
+            [
+              "Consultar um termo",
+              "Para seleções de até 120 caracteres, **Dicionário** pede ao seu modelo que explique o termo.",
+              "Consulta uma palavra no dicionário ou confere traduções alternativas."
+            ],
+            [
+              "Revisar uma resposta",
+              "Escolha **Revisar** para obter uma versão mais curta, mais clara, formal ou amigável. Copie o resultado quando estiver pronto.",
+              "Usa o DeepL Write para ajustar a gramática e o tom e depois substitui o texto no campo."
+            ]
+          ],
+          "note": "O WebBrain envia a seleção ao modelo que você configurou. O rascunho original permanece no lugar enquanto você revisa a sugestão.",
+          "sources": "Consulte o [guia de tradução do DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), o [guia do DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) e a [extensão do DeepL para Chrome](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "Resumidor de páginas com IA",
@@ -2265,7 +2294,7 @@
         },
         {
           "title": "Rascunhe a resposta",
-          "body": "Receba um texto de resposta que você pode editar e enviar."
+          "body": "Receba uma resposta que você pode editar e enviar. [WebBrain vs. DeepL: tradução e edição de texto](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Integre mais rápido",

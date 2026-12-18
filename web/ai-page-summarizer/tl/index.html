@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Paano gumagana ang pagbabasa ng page</strong>
       <p>Ipinaliwanag ang Mode ng Pagtatanong, ang accessibility tree, at ang konteksto ng page.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain vs. DeepL: pagsasalin at pag-edit ng teksto</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">Gawain</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Magsalin ng parirala</th>
+          <td>Piliin ang <strong>Isalin → Estilo → Mga alternatibo</strong> para hilingin sa model mo ang ibang pagkakataon ng isang talata.</td>
+          <td>Pumili ng teksto, itakda ang target language at suriin ang mga alternatibo sa translation window.</td>
+        </tr>
+        <tr>
+          <th scope="row">Suriin ang termino</th>
+          <td>Sa mga napiling hanggang 120 karakter, hinihiling ng <strong>Diksyunaryo</strong> sa model mo na ipaliwanag ang termino.</td>
+          <td>Hanapin ang salita sa diksyunaryo o suriin ang ibang pagsasalin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Ayusin ang tugon</th>
+          <td>Piliin ang <strong>I-proofread</strong> para sa mas maikli, mas malinaw, pormal o magiliw na bersyon. Kopyahin ang resulta kapag handa na.</td>
+          <td>Gamitin ang DeepL Write para ayusin ang grammar at tono, tapos palitan ang teksto sa field.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Ipinapadala ng WebBrain ang napili sa model na iyong na-configure. Nananatili ang orihinal na draft habang sinusuri ang mungkahi.</p>
+    <p>Tingnan ang <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">gabay sa pagsasalin ng DeepL</a>, ang <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">gabay sa DeepL Write</a> at ang <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">DeepL Chrome extension</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

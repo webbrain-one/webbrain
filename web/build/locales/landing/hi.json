@@ -649,6 +649,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain बनाम DeepL: अनुवाद और टेक्स्ट संपादन",
+          "columns": [
+            "काम",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "किसी वाक्यांश का अनुवाद",
+              "**अनुवाद करें → शैली → विकल्प** चुनकर अपने मॉडल से अंश के दूसरे रूप मांगिए।",
+              "टेक्स्ट चुनें, टारगेट लैंग्वेज तय करें और अनुवाद विंडो में विकल्प देखें।"
+            ],
+            [
+              "किसी शब्द की जांच",
+              "120 अक्षर तक के चयन पर **शब्दकोश** आपके मॉडल से वह शब्द समझाने को कहता है।",
+              "शब्दकोश में शब्द खोजें या अनुवाद के विकल्प देखें।"
+            ],
+            [
+              "जवाब दोबारा तैयार करें",
+              "छोटा, ज़्यादा स्पष्ट, औपचारिक या दोस्ताना रूप के लिए **प्रूफ़रीड करें** चुनिए। तैयार हो नतीजा कॉपी कीजिए।",
+              "ग्रामर और टोन सुधारने के लिए DeepL Write इस्तेमाल करें, फिर फ़ील्ड का टेक्स्ट बदलें।"
+            ]
+          ],
+          "note": "WebBrain चुना गया हिस्सा आपके सेट किए मॉडल को भेजता है। सुझाव देखते वक़्त ओरिजिनल ड्राफ्ट ज्यों का त्यों रहता है।",
+          "sources": "DeepL की [अनुवाद गाइड](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [DeepL Write गाइड](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) और [DeepL Chrome एक्सटेंशन](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en) देखिए।"
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI पेज समराइज़र",
@@ -2265,7 +2294,7 @@
         },
         {
           "title": "जवाब ड्राफ्ट करें",
-          "body": "रिप्लाई टेक्स्ट पाइए जिसे एडिट करके भेज सकें।"
+          "body": "ऐसा जवाब पाइए जिसे एडिट करके भेज सकें। मल्टीलिंग्वल रिप्लाई के लिए [WebBrain बनाम DeepL: अनुवाद और टेक्स्ट संपादन](/ai-page-summarizer/#webbrain-vs-deepl) देखिए।"
         },
         {
           "title": "तेज़ ऑनबोर्डिंग",

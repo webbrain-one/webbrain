@@ -599,7 +599,8 @@
         {
           "id": "deepl",
           "product": "DeepL",
-          "task": "translating and editing selected text",
+          "heading": "WebBrain vs. DeepL for translating and editing selected text",
+          "columns": ["Task","WebBrain","DeepL"],
           "rows": [
             [
               "Translate a phrase",

@@ -649,6 +649,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "مقایسه WebBrain و DeepL: ترجمه و ویرایش متن",
+          "columns": [
+            "کار",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "ترجمه یک عبارت",
+              "با **ترجمه ← سبک ← گزینه‌های دیگر** از مدل خود بیان‌های دیگر همان بند را بخواهید.",
+              "متن را انتخاب کنید، زبان مقصد را برگزینید و گزینه‌های دیگر را در پنجره ترجمه ببینید."
+            ],
+            [
+              "بررسی یک اصطلاح",
+              "برای انتخاب تا ۱۲۰ نویسه، **واژه‌نامه** توضیح اصطلاح را از مدل شما می‌خواهد.",
+              "واژه را در واژه‌نامه بجویید یا ترجمه‌های دیگر را ببینید."
+            ],
+            [
+              "بازنگری یک پاسخ",
+              "برای نسخه کوتاه‌تر، روشن‌تر، رسمی یا دوستانه **ویرایش** را بزنید؛ آماده که شد نتیجه را کپی کنید.",
+              "با DeepL Write دستور و لحن را تنظیم کنید، سپس متن فیلد را جایگزین کنید."
+            ]
+          ],
+          "note": "WebBrain متن انتخابی را به مدل پیکربندی‌شده شما می‌فرستد. هنگام بازبینی پیشنهاد، پیش‌نویس اصلی سر جایش می‌ماند.",
+          "sources": "[راهنمای ترجمه DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions)، [راهنمای DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) و [افزونه Chrome برای DeepL](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en) را ببینید."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "خلاصه‌ساز صفحه با هوش مصنوعی",
@@ -2265,7 +2294,7 @@
         },
         {
           "title": "پاسخ را پیش‌نویس کنید",
-          "body": "متن پاسخی بگیرید که می‌توانید ویرایش و ارسالش کنید."
+          "body": "متن پاسخی بگیرید که می‌توانید ویرایش و ارسالش کنید. [مقایسه WebBrain و DeepL برای پاسخ‌های چندزبانه](/ai-page-summarizer/#webbrain-vs-deepl) را ببینید."
         },
         {
           "title": "پیوستن سریع‌تر",

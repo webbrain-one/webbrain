@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>पेज रीडिंग कैसे काम करती है</strong>
       <p>पूछें मोड, एक्सेसिबिलिटी ट्री और पेज कॉन्टेक्स्ट — विस्तार से।</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain बनाम DeepL: अनुवाद और टेक्स्ट संपादन</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">काम</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">किसी वाक्यांश का अनुवाद</th>
+          <td><strong>अनुवाद करें → शैली → विकल्प</strong> चुनकर अपने मॉडल से अंश के दूसरे रूप मांगिए।</td>
+          <td>टेक्स्ट चुनें, टारगेट लैंग्वेज तय करें और अनुवाद विंडो में विकल्प देखें।</td>
+        </tr>
+        <tr>
+          <th scope="row">किसी शब्द की जांच</th>
+          <td>120 अक्षर तक के चयन पर <strong>शब्दकोश</strong> आपके मॉडल से वह शब्द समझाने को कहता है।</td>
+          <td>शब्दकोश में शब्द खोजें या अनुवाद के विकल्प देखें।</td>
+        </tr>
+        <tr>
+          <th scope="row">जवाब दोबारा तैयार करें</th>
+          <td>छोटा, ज़्यादा स्पष्ट, औपचारिक या दोस्ताना रूप के लिए <strong>प्रूफ़रीड करें</strong> चुनिए। तैयार हो नतीजा कॉपी कीजिए।</td>
+          <td>ग्रामर और टोन सुधारने के लिए DeepL Write इस्तेमाल करें, फिर फ़ील्ड का टेक्स्ट बदलें।</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain चुना गया हिस्सा आपके सेट किए मॉडल को भेजता है। सुझाव देखते वक़्त ओरिजिनल ड्राफ्ट ज्यों का त्यों रहता है।</p>
+    <p>DeepL की <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">अनुवाद गाइड</a>, <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">DeepL Write गाइड</a> और <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">DeepL Chrome एक्सटेंशन</a> देखिए।</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">
