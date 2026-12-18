@@ -361,12 +361,12 @@
       "fa": "نسخهٔ ۱۲ (Monterey) و بالاتر، Apple Silicon و Intel."
     },
     "get.mac.status": {
-      "en": "0.1.10 · Apple Silicon and Intel · 298 MB",
-      "fa": "0.1.10 · Apple Silicon و Intel · ‏۲۹۸ مگابایت"
+      "en": "0.1.11 · Apple Silicon and Intel · 298 MB",
+      "fa": "0.1.11 · Apple Silicon و Intel · ‏۲۹۸ مگابایت"
     },
     "get.mac.fine": {
-      "en": "Not notarized by Apple: right-click the app and choose <b>Open</b>, or use <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.",
-      "fa": "Apple هنوز آن را تأیید (notarize) نکرده است: روی برنامه راست‌کلیک کنید و <b>Open</b> را بزنید، یا به <b dir=\"ltr\">System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b> بروید."
+      "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
+      "fa": "برنامه با Developer ID امضا شده است و Apple هنوز آن را تأیید (notarize) نکرده است. اگر macOS مانع باز شدن آن شد، به <b dir=\"ltr\">System Settings &gt; Privacy &amp; Security</b> بروید و <b>Open Anyway</b> را انتخاب کنید."
     },
     "get.linux.req": {
       "en": "x64. Arm64 runs from source.",

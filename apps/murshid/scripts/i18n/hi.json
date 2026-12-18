@@ -360,12 +360,12 @@
       "hi": "12 Monterey और उसके बाद; Apple Silicon और Intel।"
     },
     "get.mac.status": {
-      "en": "0.1.10 · Apple Silicon and Intel · 298 MB",
-      "hi": "0.1.10 · Apple Silicon और Intel · 298 MB"
+      "en": "0.1.11 · Apple Silicon and Intel · 298 MB",
+      "hi": "0.1.11 · Apple Silicon और Intel · 298 MB"
     },
     "get.mac.fine": {
-      "en": "Not notarized by Apple: right-click the app and choose <b>Open</b>, or use <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.",
-      "hi": "Apple द्वारा नोटाइज़्ड नहीं: ऐप पर राइट-क्लिक करें और <b>खोलें</b> चुनें, या <b>सिस्टम सेटिंग्स &gt; गोपनीयता और सुरक्षा &gt; फिर भी खोलें</b> इस्तेमाल करें।"
+      "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
+      "hi": "ऐप पर Developer ID से हस्ताक्षर किए गए हैं। Apple ने इस ऐप को नोटराइज़ नहीं किया है। अगर macOS इसे रोकता है, तो <b>सिस्टम सेटिंग्स &gt; गोपनीयता और सुरक्षा</b> में जाकर <b>फिर भी खोलें</b> चुनें।"
     },
     "get.linux.req": {
       "en": "x64. Arm64 runs from source.",
