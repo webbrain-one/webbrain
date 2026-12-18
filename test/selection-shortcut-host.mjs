@@ -56,7 +56,12 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.ok(await scan());
     await selectText(page);
     assert.equal(await host.count(), 1);
-    assert.equal(await scan(), null);
+    // WebBrain's own popup is ordinary pixels now. It stays out of the
+    // candidate list because its controls live in a closed shadow tree that
+    // the scan inspects for credentials but never names.
+    const shown = await scan();
+    assert.ok(shown);
+    assert.deepEqual(shown.controls.map(c => c.name), ['Help']);
     await page.evaluate(() => window.__webbrainSelectionShortcut.openPopup());
     await page.keyboard.press('Escape');
     assert.equal(await page.evaluate(() => document.activeElement.id), hostId);
