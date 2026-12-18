@@ -420,6 +420,9 @@ real signed-in browser; the HTTP tools keep working on Firefox. Source:
   <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="Ethically sourced residential proxy infrastructure powering web scraping and AI agents">
     <img src="assets/sponsors/byteful.png" alt="Byteful" width="224">
   </a>
+  <a href="https://www.swiftproxy.net/?ref=webbrain" target="_blank">
+    <img src="assets/sponsors/swiftproxy.png" alt="Swiftproxy" width="224">
+  </a>
 </p>
 
 <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code <b>WEBBRAIN10</b>: 10% off residential proxies.

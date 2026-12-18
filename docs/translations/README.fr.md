@@ -281,6 +281,9 @@ Source : [`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/).
   <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="Infrastructure de proxys résidentiels d'origine éthique pour le web scraping et les agents IA">
     <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
   </a>
+  <a href="https://www.swiftproxy.net/?ref=webbrain" target="_blank">
+    <img src="../../assets/sponsors/swiftproxy.png" alt="Swiftproxy" width="224">
+  </a>
 </p>
 
 <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a> fournit des proxys résidentiels, mobiles, FAI et de centres de données éthiques, ainsi que des outils de scraping et d'automatisation IA. Utilisez le code <b>WEBBRAIN10</b> : 10 % de réduction sur les proxys résidentiels.

@@ -348,6 +348,9 @@ Kaynak: [`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/).
   <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="Web kazıma ve yapay zeka ajanlarına güç veren etik kaynaklı konut proxy altyapısı">
     <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
   </a>
+  <a href="https://www.swiftproxy.net/?ref=webbrain" target="_blank">
+    <img src="../../assets/sponsors/swiftproxy.png" alt="Swiftproxy" width="224">
+  </a>
 </p>
 
 <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a>; etik konut, mobil, ISP ve veri merkezi proxy'lerinin yanı sıra web kazıma ve yapay zeka otomasyon araçları sunar. <b>WEBBRAIN10</b> kodunu kullanın: konut proxy'lerinde %10 indirim.
