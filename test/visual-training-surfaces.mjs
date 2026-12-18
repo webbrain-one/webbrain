@@ -253,6 +253,35 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         check('ownFrame', '<iframe src="/media/reader.html"></iframe>');
         check('formAction', '<form action="/session/login"><input type="text"></form>');
         check('ownForm', '<form action="/newsletter"><input type="email"></form>');
+        // An embedded document is part of the capture too. A readable frame
+        // (same-origin or srcdoc) is inspected like the top document; an
+        // unreadable cross-origin one is only refused for a known host.
+        const frameLoaded = html => {
+          slot.innerHTML = '<iframe id="inner" srcdoc="' + html + '"></iframe>';
+          return new Promise(resolve => {
+            const box = document.getElementById('inner');
+            box.onload = () => resolve(captured());
+            setTimeout(() => resolve(captured()), 1200);
+          });
+        };
+        out.srcdocCredential = await frameLoaded('&lt;input type=password&gt;');
+        out.srcdocCard = await frameLoaded('&lt;label&gt;Credit card number&lt;input&gt;&lt;/label&gt;');
+        out.srcdocOrdinary = await frameLoaded('&lt;input type=text value=hello&gt;&lt;button&gt;Go&lt;/button&gt;');
+        slot.innerHTML = '<iframe src="https://cdn.example.test/player"></iframe>';
+        out.crossOriginPlayer = captured();
+        slot.innerHTML = '';
+        // A credential hint inside a component's shadow tree is the same ask.
+        const component = slot.appendChild(document.createElement('div'));
+        const parts = component.attachShadow({ mode: 'open' });
+        parts.innerHTML = '<form><label>Credit card number<input type=text></label></form>';
+        out.shadowCard = captured();
+        parts.innerHTML = '<label>Newsletter email<input type=email></label>';
+        out.shadowOrdinary = captured();
+        component.remove();
+        // aria-labelledby points at the label a screen reader would hear.
+        check('labelledBy', '<span id="caption">Credit card number</span>'
+          + '<input aria-labelledby="caption" type="text">');
+        slot.innerHTML = '';
         // A title that asks for a credential is the whole page asking for one,
         // while "signing" on its own (a signing table, a signing document) is
         // not an ask for one, exactly as in the URL and task checks.
@@ -298,7 +327,9 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.deepEqual(outcome, {
         closedCredential: false, credentialGone: true, hiddenCredential: false, fileField: false,
         cardLabel: false, privateMail: false, ordinaryField: true, stripe: false, captcha: false,
-        hostedAuth: false, ownFrame: true, formAction: false, ownForm: true, signingProse: true,
+        hostedAuth: false, ownFrame: true, formAction: false, ownForm: true,
+        srcdocCredential: false, srcdocCard: false, srcdocOrdinary: true, crossOriginPlayer: true,
+        shadowCard: false, shadowOrdinary: true, labelledBy: false, signingProse: true,
         titleRestored: true, tooManyNodes: false, budgetCleared: true, uninspectable: false,
         inspectable: true, closedWidget: true, nestedCredential: false, widgetGone: true,
         titled: { signIn: false, 'Sign in': false, 'Signing in': false,

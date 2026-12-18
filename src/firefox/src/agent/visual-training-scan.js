@@ -77,18 +77,56 @@ export function scanVisualViewport(dom = null) {
     return null;
   };
 
-  // Walk the light DOM plus every reachable closed shadow tree looking for a
-  // reason to skip this page. The node budget bounds the walk; running out is
-  // uncertainty, and uncertainty skips the capture.
+  // Field names are the reliable signal for credentials and private mail. Page
+  // prose is deliberately not scanned: it would drop ordinary articles that
+  // merely mention a password. The same inspection runs on every tree the
+  // screenshot can show: the light DOM, each reachable shadow root and each
+  // readable embedded document. A credential inside a component or an iframe
+  // is the same ask as one in the top document.
+  const byId = (tree, id) => tree.getElementById
+    ? tree.getElementById(id)
+    : tree.querySelector('#' + (globalThis.CSS?.escape?.(id) || id));
+  const inspectTree = tree => {
+    if (tree.querySelector(dangerousField)) return true;
+    let hints = '';
+    for (const el of tree.querySelectorAll('input,select,textarea')) {
+      if (hints.length > 6000) break;
+      let labelled = '';
+      try {
+        // aria-labelledby points at exactly the text a screen reader would
+        // hear, so a card field labelled from a span cannot hide.
+        labelled = (el.getAttribute('aria-labelledby') || '').split(/\s+/)
+          .map(id => id && (byId(tree, id)?.textContent || '')).join(' ');
+      } catch { /* An odd reference simply adds no text. */ }
+      hints += ' ' + [el.id, el.name, el.placeholder, el.title, el.getAttribute('aria-label'), labelled].join(' ');
+    }
+    for (const el of tree.querySelectorAll('label,legend,button,figcaption,caption,th')) {
+      if (hints.length > 9000) break;
+      hints += ' ' + (el.textContent || '').slice(0, 80);
+    }
+    if (credential.test(hints) || privateField.test(hints)) return true;
+    for (const form of Array.from(tree.querySelectorAll('form')).slice(0, 20)) {
+      const action = form.getAttribute('action') || '';
+      if (action && (credential.test(action) || authPage.test(action))) return true;
+    }
+    return false;
+  };
+  // The node budget bounds the walk; running out is uncertainty, and
+  // uncertainty skips the capture.
   const trees = [document];
   let nodes = 0, unsafe = false;
   for (let index = 0; index < trees.length && !unsafe; index++) {
     const tree = trees[index];
     try {
-      if (tree.querySelector(dangerousField)) unsafe = true;
-      else for (const box of tree.querySelectorAll('iframe,frame,object,embed')) {
+      if (inspectTree(tree)) { unsafe = true; break; }
+      for (const box of tree.querySelectorAll('iframe,frame,object,embed')) {
         const src = box.getAttribute('src') || box.getAttribute('data') || '';
         if (src && hostedWidget.test(src)) { unsafe = true; break; }
+        // A same-origin or srcdoc frame is readable, so its pixels are proven.
+        // A cross-origin frame is not, but refusing every embed would drop
+        // ordinary maps, players and buttons; only a known credential, payment
+        // or captcha host (checked above) makes one unwritable.
+        try { if (box.contentDocument) trees.push(box.contentDocument); } catch { /* Unreadable. */ }
       }
       for (const node of tree.querySelectorAll('*')) {
         if (++nodes > 30000) { unsafe = true; break; }
@@ -99,25 +137,7 @@ export function scanVisualViewport(dom = null) {
   }
   if (unsafe) return null;
   if (nodes > 30000) return null;
-
-  // Field names are the reliable signal for credentials and private mail. Page
-  // prose is deliberately not scanned: it would drop ordinary articles that
-  // merely mention a password.
   if (authPage.test(document.title || '') || credential.test(document.title || '')) return null;
-  let hints = '';
-  for (const el of document.querySelectorAll('input,select,textarea')) {
-    if (hints.length > 6000) break;
-    hints += ' ' + [el.id, el.name, el.placeholder, el.title, el.getAttribute('aria-label')].join(' ');
-  }
-  for (const el of document.querySelectorAll('label,legend,button,figcaption,caption,th')) {
-    if (hints.length > 9000) break;
-    hints += ' ' + (el.textContent || '').slice(0, 80);
-  }
-  if (credential.test(hints) || privateField.test(hints)) return null;
-  for (const form of Array.from(document.querySelectorAll('form')).slice(0, 20)) {
-    const action = form.getAttribute('action') || '';
-    if (action && (credential.test(action) || authPage.test(action))) return null;
-  }
 
   const clip = rect => {
     const x = Math.max(0, rect.left), y = Math.max(0, rect.top);
