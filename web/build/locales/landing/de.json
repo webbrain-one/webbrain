@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain und Monica im Vergleich: Prompts im Browser wiederverwenden",
+          "columns": [
+            "Aufgabe",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Prompt speichern",
+              "Prompt benennen und seinen Text speichern. Bis zu 50 Prompts auf diesem Gerät.",
+              "Eigene Prompts anlegen oder öffentliche Prompts als Favoriten speichern."
+            ],
+            [
+              "Prompt wiederfinden",
+              "`/prompts review` tippen, um in Prompt-Namen und -Texten nach „review“ zu suchen.",
+              "`/` tippen oder die Schaltfläche der Prompt-Bibliothek im Chatfeld nutzen."
+            ],
+            [
+              "Prompt anpassen",
+              "Prompt als Entwurf einfügen, für die aktuelle Seite bearbeiten und fertig senden.",
+              "Fragen der Vorlage beantworten, etwa zu Thema oder Sprache."
+            ]
+          ],
+          "note": "Speichern Sie zum Beispiel „Nenne Verlängerungsdatum, Kündigungsfrist und Gebühren.“ Fügen Sie den Prompt auf jeder Anbieterseite ein und ergänzen Sie Bedingungen, die Sie prüfen möchten.",
+          "sources": "Siehe den [Leitfaden zu Chat und Prompt-Bibliothek von Monica](https://monica.im/help/Features/Chat) und die [Prompt-Vorlagen von Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1273,7 +1302,7 @@
       "useCases": [
         {
           "title": "Wöchentliche Berichte",
-          "body": "Ziehen Sie Zahlen aus Dashboards in eine Zusammenfassung, nach Zeitplan."
+          "body": "Planen Sie eine Dashboard-Zusammenfassung oder verwenden Sie einen gespeicherten Prompt für einen einmaligen Bericht. [WebBrain und Monica im Vergleich: Prompts wiederverwenden](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Wiederkehrende Eingabe",

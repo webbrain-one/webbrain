@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Thiết lập WebBrain trong vài phút</strong>
       <p>Cài đặt, chọn mô hình và chạy tác vụ đầu tiên — kèm ảnh chụp màn hình.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">So sánh WebBrain và Monica: dùng lại câu lệnh trong trình duyệt</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">Nhiệm vụ</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Lưu một câu lệnh</th>
+          <td>Đặt tên cho câu lệnh và lưu văn bản của nó. Giữ tối đa 50 câu lệnh trên thiết bị này.</td>
+          <td>Tạo câu lệnh cá nhân hoặc thêm câu lệnh công khai vào mục yêu thích.</td>
+        </tr>
+        <tr>
+          <th scope="row">Tìm lại câu lệnh</th>
+          <td>Gõ <code>/prompts review</code> để tìm chữ “review” trong tên và nội dung câu lệnh.</td>
+          <td>Gõ <code>/</code> hoặc dùng nút thư viện câu lệnh trong ô trò chuyện.</td>
+        </tr>
+        <tr>
+          <th scope="row">Điều chỉnh câu lệnh</th>
+          <td>Chèn câu lệnh dưới dạng bản nháp, sửa cho hợp với trang đang xem và gửi khi sẵn sàng.</td>
+          <td>Trả lời các câu hỏi của mẫu, chẳng hạn chủ đề cần bao quát hay ngôn ngữ sử dụng.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Ví dụ, hãy lưu “Liệt kê ngày gia hạn, thời hạn hủy và các mức phí.” Chèn câu lệnh đó trên trang của từng nhà cung cấp và thêm bất kỳ điều khoản nào bạn muốn kiểm tra.</p>
+    <p>Xem <a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">hướng dẫn trò chuyện và thư viện câu lệnh của Monica</a> và <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">các mẫu câu lệnh của Monica</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

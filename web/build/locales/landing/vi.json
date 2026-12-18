@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Monica: dùng lại câu lệnh trong trình duyệt",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Lưu một câu lệnh",
+              "Đặt tên cho câu lệnh và lưu văn bản của nó. Giữ tối đa 50 câu lệnh trên thiết bị này.",
+              "Tạo câu lệnh cá nhân hoặc thêm câu lệnh công khai vào mục yêu thích."
+            ],
+            [
+              "Tìm lại câu lệnh",
+              "Gõ `/prompts review` để tìm chữ “review” trong tên và nội dung câu lệnh.",
+              "Gõ `/` hoặc dùng nút thư viện câu lệnh trong ô trò chuyện."
+            ],
+            [
+              "Điều chỉnh câu lệnh",
+              "Chèn câu lệnh dưới dạng bản nháp, sửa cho hợp với trang đang xem và gửi khi sẵn sàng.",
+              "Trả lời các câu hỏi của mẫu, chẳng hạn chủ đề cần bao quát hay ngôn ngữ sử dụng."
+            ]
+          ],
+          "note": "Ví dụ, hãy lưu “Liệt kê ngày gia hạn, thời hạn hủy và các mức phí.” Chèn câu lệnh đó trên trang của từng nhà cung cấp và thêm bất kỳ điều khoản nào bạn muốn kiểm tra.",
+          "sources": "Xem [hướng dẫn trò chuyện và thư viện câu lệnh của Monica](https://monica.im/help/Features/Chat) và [các mẫu câu lệnh của Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1273,7 +1302,7 @@
       "useCases": [
         {
           "title": "Báo cáo hằng tuần",
-          "body": "Rút số liệu từ các dashboard vào một bản tổng hợp, theo lịch định sẵn."
+          "body": "Đặt lịch cho một bản tóm tắt dashboard hoặc dùng lại câu lệnh đã lưu cho một báo cáo bất kỳ. [So sánh thư viện câu lệnh của WebBrain và Monica](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Nhập liệu lặp lại",

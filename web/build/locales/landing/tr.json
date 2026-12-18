@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain ve Monica karşılaştırması: Tarayıcıda istem tekrarı",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "İstem kaydetme",
+              "Bir isteme ad verin ve metnini kaydedin; bu cihazda en fazla 50 istem saklayın.",
+              "Kişisel istemler oluşturun veya herkese açık istemleri favorilerinize ekleyin."
+            ],
+            [
+              "İstemi bulma",
+              "İstem adlarında ve metinlerinde “review” aramak için `/prompts review` yazın.",
+              "`/` yazın ya da sohbet kutusundaki istem kitaplığı düğmesini kullanın."
+            ],
+            [
+              "İstemi uyarlama",
+              "İstemi taslak olarak ekleyin, geçerli sayfaya göre düzenleyin ve hazır olduğunda gönderin.",
+              "Hangi konunun ele alınacağı veya hangi dilin kullanılacağı gibi şablon sorularını yanıtlayın."
+            ]
+          ],
+          "note": "Örneğin “Yenileme tarihini, iptal süresini ve ücretleri listele.” istemini kaydedin. Her tedarikçinin sayfasına ekleyin ve kontrol etmek istediğiniz şartları ilave edin.",
+          "sources": "Monica'nın [sohbet ve istem kitaplığı rehberine](https://monica.im/help/Features/Chat) ve [istem şablonlarına](https://monica.im/help/Features/Prompt/Prompt_template) bakın."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1273,7 +1302,7 @@
       "useCases": [
         {
           "title": "Haftalık raporlar",
-          "body": "Panolardan rakamları tek bir özete çekin, programa bağlayın."
+          "body": "Bir pano özetini zamanlayın veya tek seferlik bir rapor için kayıtlı bir istemi yeniden kullanın. [İstem kitaplıklarında WebBrain ve Monica karşılaştırması](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Tekrarlayan giriş",

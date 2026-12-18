@@ -63,6 +63,37 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "id": "monica",
+          "product": "Monica",
+          "heading": "WebBrain vs. Monica for reusing prompts in the browser",
+          "columns": [
+            "Task",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Save a prompt",
+              "Give a prompt a name and save its text. Keep up to 50 prompts on this device.",
+              "Create personal prompts or add public prompts to your favorites."
+            ],
+            [
+              "Find it again",
+              "Type `/prompts review` to search for “review” in prompt names and text.",
+              "Type `/` or use the prompt library button in the chat box."
+            ],
+            [
+              "Adapt it",
+              "Insert the prompt as a draft, edit it for the current page and send it when ready.",
+              "Answer the template’s questions, such as which topic to cover or which language to use."
+            ]
+          ],
+          "note": "For example, save “List the renewal date, cancellation window and fees.” Insert it on each supplier’s page and add any terms you want to check.",
+          "sources": "See [Monica’s chat and prompt library guide](https://monica.im/help/Features/Chat) and [Monica’s prompt templates](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,

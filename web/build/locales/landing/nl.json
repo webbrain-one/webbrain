@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain versus Monica: prompts hergebruiken in de browser",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Een prompt bewaren",
+              "Geef een prompt een naam en bewaar de tekst. Maximaal 50 prompts op dit apparaat.",
+              "Maak persoonlijke prompts of voeg openbare prompts toe aan je favorieten."
+            ],
+            [
+              "Hem terugvinden",
+              "Typ `/prompts review` om te zoeken naar “review” in promptnamen en -teksten.",
+              "Typ `/` of gebruik de knop voor de promptbibliotheek in het chatvenster."
+            ],
+            [
+              "Hem aanpassen",
+              "Voeg de prompt in als concept, pas hem aan voor de huidige pagina en verzend hem wanneer je klaar bent.",
+              "Beantwoord de vragen van de template, zoals welk onderwerp of welke taal je wilt gebruiken."
+            ]
+          ],
+          "note": "Bewaar bijvoorbeeld “Vermeld de hernieuwingsdatum, de opzegtermijn en de kosten.” Voeg hem in op elke leverancierspagina en voeg voorwaarden toe die je wilt controleren.",
+          "sources": "Zie de [gids voor chat en promptbibliotheek van Monica](https://monica.im/help/Features/Chat) en de [prompttemplates van Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1273,7 +1302,7 @@
       "useCases": [
         {
           "title": "Wekelijkse rapporten",
-          "body": "Trek cijfers uit dashboards naar één samenvatting, op een schema."
+          "body": "Plan een dashboardsamenvatting of hergebruik een bewaarde prompt voor een eenmalige rapportage. [Vergelijk de promptbibliotheken van WebBrain en Monica](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Repititieve invoer",

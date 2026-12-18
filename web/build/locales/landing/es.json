@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y Monica comparados: reutilizar prompts en el navegador",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Guardar un prompt",
+              "Nombra un prompt y guarda su texto. Conserva hasta 50 prompts en este dispositivo.",
+              "Crea prompts personales o añade prompts públicos a tus favoritos."
+            ],
+            [
+              "Volver a encontrarlo",
+              "Escribe `/prompts review` para buscar «review» en nombres y textos de prompts.",
+              "Escribe `/` o usa el botón de la biblioteca de prompts en el cuadro de chat."
+            ],
+            [
+              "Adaptarlo",
+              "Inserta el prompt como borrador, edítalo para la página actual y envíalo cuando esté listo.",
+              "Responde las preguntas de la plantilla, como qué tema tratar o qué idioma usar."
+            ]
+          ],
+          "note": "Por ejemplo, guarda «Enumera la fecha de renovación, el plazo de cancelación y las tarifas». Insértalo en la página de cada proveedor y añade las condiciones que quieras revisar.",
+          "sources": "Consulta la [guía de chat y biblioteca de prompts de Monica](https://monica.im/help/Features/Chat) y las [plantillas de prompts de Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1273,7 +1302,7 @@
       "useCases": [
         {
           "title": "Informes semanales",
-          "body": "Extrae números de paneles a un único resumen, con programación."
+          "body": "Programa un resumen de un panel o reutiliza un prompt guardado para un informe puntual. [Compara las bibliotecas de prompts de WebBrain y Monica](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Entrada repetitiva",

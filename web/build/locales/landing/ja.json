@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain と Monica 比較：ブラウザでのプロンプト再利用",
+          "columns": [
+            "タスク",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "プロンプトを保存",
+              "プロンプトに名前を付けてテキストを保存。このデバイスに最大 50 件保持できます。",
+              "自分用のプロンプトを作成、または公開プロンプトをお気に入りに追加します。"
+            ],
+            [
+              "すぐ見つける",
+              "`/prompts review` と入力すると、プロンプト名と本文で「review」を検索できます。",
+              "`/` と入力するか、チャット欄のプロンプトライブラリボタンを使います。"
+            ],
+            [
+              "その場で調整",
+              "プロンプトを下書きとして挿入し、現在のページ向けに編集して、準備できたら送信します。",
+              "テンプレートの質問——扱うテーマや使う言語——に答えていきます。"
+            ]
+          ],
+          "note": "たとえば「更新日、解約可能な期間、手数料を列挙して」と保存し、各業者のページで挿入して、確認したい条件を足せます。",
+          "sources": "[Monica のチャットとプロンプトライブラリのガイド](https://monica.im/help/Features/Chat) と [Monica のプロンプトテンプレート](https://monica.im/help/Features/Prompt/Prompt_template)を参照してください。"
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1273,7 +1302,7 @@
       "useCases": [
         {
           "title": "週次レポート",
-          "body": "ダッシュボードの数字を 1 つのサマリーに、定期実行で。"
+          "body": "ダッシュボードの要約を定期実行したり、保存済みのプロンプトを単発レポートで再利用。[Monica 比較：ブラウザでのプロンプト再利用](/ai-browser-agent/#webbrain-vs-monica)も参照してください。"
         },
         {
           "title": "反復入力",

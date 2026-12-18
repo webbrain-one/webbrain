@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Monica: paggamit muli ng prompt sa browser",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Mag-save ng prompt",
+              "Bigyan ng pangalan ang prompt at i-save ang teksto nito. Hanggang 50 prompt sa device na ito.",
+              "Gumawa ng personal na prompt o idagdag ang mga pampublikong prompt sa mga paborito mo."
+            ],
+            [
+              "Hanapin muli ito",
+              "I-type ang `/prompts review` para hanapin ang “review” sa mga pangalan at teksto ng prompt.",
+              "I-type ang `/` o gamitin ang pindutan ng prompt library sa chat box."
+            ],
+            [
+              "Iangkop ito",
+              "Ilagay ang prompt bilang draft, i-edit para sa kasalukuyang page at ipadala kapag handa na.",
+              "Sagutin ang mga tanong ng template, tulad ng kung aling paksa ang tatalakayin o kung aling wika ang gagamitin."
+            ]
+          ],
+          "note": "Halimbawa, i-save ang “Ilista ang petsa ng renewal, ang tagal ng pagkansela at ang mga bayarin.” Ilagay ito sa page ng bawat supplier at idagdag ang mga tuntunin na gusto mong suriin.",
+          "sources": "Tingnan ang [gabay sa chat at prompt library ng Monica](https://monica.im/help/Features/Chat) at ang [mga template ng prompt ng Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1273,7 +1302,7 @@
       "useCases": [
         {
           "title": "Mga lingguhang report",
-          "body": "Halin ang mga numero mula sa dashboard sa iisang buod, sa iskedyul."
+          "body": "Iskedyulan ang buod ng dashboard o gamitin muli ang na-save na prompt para sa isang report. [Ihambing ang mga prompt library sa WebBrain at Monica](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Paulit-ulit na entry",

@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Monica: memakai ulang prompt di peramban",
+          "columns": [
+            "Tugas",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Simpan prompt",
+              "Beri nama prompt dan simpan teksnya. Simpan hingga 50 prompt di perangkat ini.",
+              "Buat prompt pribadi atau tambahkan prompt publik ke favorit Anda."
+            ],
+            [
+              "Temukan lagi",
+              "Ketik `/prompts review` untuk mencari “review” di nama dan teks prompt.",
+              "Ketik `/` atau pakai tombol pustaka prompt di kotak obrolan."
+            ],
+            [
+              "Sesuaikan",
+              "Sisipkan prompt sebagai draf, sunting untuk halaman saat ini, lalu kirim saat siap.",
+              "Jawab pertanyaan templat, misalnya topik atau bahasa yang dipakai."
+            ]
+          ],
+          "note": "Misalnya, simpan “Cantumkan tanggal perpanjangan, batas pembatalan, dan biayanya.” Sisipkan di halaman setiap penyedia dan tambahkan syarat yang ingin Anda periksa.",
+          "sources": "Lihat [panduan obrolan dan pustaka prompt Monica](https://monica.im/help/Features/Chat) dan [templat prompt Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1273,7 +1302,7 @@
       "useCases": [
         {
           "title": "Laporan mingguan",
-          "body": "Tarik angka dari dasbor ke satu ringkasan, sesuai jadwal."
+          "body": "Jadwalkan ringkasan dasbor atau pakai ulang prompt tersimpan untuk laporan sekali jalan. [Bandingkan pustaka prompt di WebBrain dan Monica](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Entri berulang",
