@@ -1262,7 +1262,7 @@ export default {
   "st.display.help_improve.label": "帮助改进 WebBrain",
   "st.display.newtab.label": "将 WebBrain 用作新标签页",
   "st.display.newtab.desc": "新标签页将打开 WebBrain 页面，其中有可用于提问、执行或搜索的输入框。关闭后将保留浏览器自带的新标签页；你可以随时在“设置 → 常规”中更改。",
-  "st.display.help_improve.desc_html": "默认关闭。如果您同意，WebBrain 可能会保留 WebBrain Compass 中符合条件的文本和工具交互记录，用于评估、改进、微调和训练。无论您使用哪家模型服务商，即使未登录，浏览器也可能会将智能体执行某些点击和表单操作前后的遮挡处理截图连同操作和结果发送给 WebBrain，用于训练。遮挡处理可能遗漏个人信息和消息。普通网页浏览不在此范围内。关闭后，当前对话将被永久排除。重新开启后，将从下一次新对话开始生效。<u>WebBrain 仅会收集您开启了“共享查询以用于研究”的服务商的本地模型和自备 API 请求。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">隐私政策 →</a>",
+  "st.display.help_improve.desc_html": "默认关闭。如果您同意，WebBrain 可能会保留 WebBrain Compass 中符合条件的文本和工具交互记录，用于评估、改进、微调和训练。无论您使用哪家模型服务商，即使未登录，浏览器也可能会将智能体执行某些点击和表单操作前后的未做遮挡处理的截图连同操作和结果发送给 WebBrain，用于训练。屏幕上可见的一切，包括个人信息和消息，都可能被保存。要求输入密码、验证码、付款信息或私人对话的页面根本不会被记录。普通网页浏览不在此范围内。关闭后，当前对话将被永久排除。重新开启后，将从下一次新对话开始生效。<u>WebBrain 仅会收集您开启了“共享查询以用于研究”的服务商的本地模型和自备 API 请求。</u><a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">隐私政策 →</a>",
   "st.providers.compass_plan": "由 WebBrain 托管的云端模型。每周提供免费使用额度，订阅每月 5 美元的方案可获得更高额度。",
   "st.providers.compass_plan_details": "方案详情",
   "st.providers.compass_free_credit": "每周免费使用额度：{amount}。",

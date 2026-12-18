@@ -30,7 +30,8 @@ async function exercise(origin, { authorizeRun, consentVersion, queueVisualActio
     const epoch = consentVersion();
     const deviceGuid = await authorizeRun(false, epoch);
     if (deviceGuid !== guid) throw Error('Help Improve should be sufficient for local upload');
-    const frame = { masked: true, width: 1, height: 1, webp: 'UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=' };
+    // A stored frame is the capture itself: no redaction flag, its own size.
+    const frame = { masked: false, width: 1, height: 1, webp: 'UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=' };
     const action = {
       schema_version: 1, run_id: String(index).repeat(32), step_id: 1, action_id: crypto.randomUUID().replaceAll('-', ''),
       intent: 'toggle', candidates: [{ id: 'c1', role: 'switch', x: 0, y: 0, width: 1, height: 1 }],
@@ -188,6 +189,11 @@ for (const build of ['chrome', 'firefox']) {
         const payload = JSON.parse(body);
         assert.equal(payload.visual_consent, enabled);
         assert.equal(!!payload.action, enabled);
+        if (enabled) {
+          assert.equal(payload.action.before.masked, false);
+          assert.equal(payload.action.after.masked, false);
+          assert.deepEqual([payload.action.before.width, payload.action.before.height], [1, 1]);
+        }
       }
       const sessions = rows => rows.map(r => JSON.parse(r.body).session_id).sort();
       const expected = ['conv_1_12345_abcdefghijkl', 'conv_2_12345_abcdefghijkl'];

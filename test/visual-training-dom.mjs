@@ -1,11 +1,25 @@
-// Synthetic HTTPS-only fixture. Exercise the real AX registry, mask scanner,
-// screenshot pixels and WebP encoder with an in-memory extension transport.
+// Synthetic HTTPS-only fixture. Exercise the real AX registry, the viewport
+// scan, the screenshot pixels and the WebP encoder with an in-memory
+// extension transport.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, copyFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { chromium, firefox } from 'playwright';
+
+// The container the pipeline keeps: RIFF/WEBP around exactly one still image.
+function container(webp) {
+  const raw = Buffer.from(webp, 'base64').toString('latin1');
+  const chunks = [];
+  for (let offset = 12; offset + 8 <= raw.length;) {
+    const size = raw.charCodeAt(offset + 4) + (raw.charCodeAt(offset + 5) << 8)
+      + (raw.charCodeAt(offset + 6) << 16) + (raw.charCodeAt(offset + 7) << 24);
+    chunks.push(raw.slice(offset, offset + 4));
+    offset += 8 + size + (size % 2);
+  }
+  return { header: raw.slice(0, 4) + raw.slice(8, 12), chunks };
+}
 
 for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]]) {
   test(build + ' selector navigation proof belongs to the dispatched result and AX target', async () => {
@@ -52,7 +66,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
     }
   });
 
-  test(build + ' DOM writing and clicking bind masked pairs to the original control', async () => {
+  test(build + ' DOM writing and clicking bind one real-pixel pair to the original control', async () => {
     const browser = await browserType.launch();
     try {
       const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
@@ -77,6 +91,23 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       // Playwright's default caret hiding mutates the page during the capture.
       await page.exposeFunction('shot', async () => 'data:image/png;base64,' + (await page.screenshot({ caret: 'initial' })).toString('base64'));
       await page.evaluate(async build => {
+        // A frame that is ever painted on is a redaction in disguise, so record
+        // every canvas the pipeline creates and every paint call it makes.
+        window.created = 0;
+        window.painted = 0;
+        const base = OffscreenCanvas.prototype.getContext;
+        OffscreenCanvas.prototype.getContext = function (type, options) {
+          const ctx = base.call(this, type, options);
+          if (ctx && !this.wbTracked) {
+            this.wbTracked = true;
+            window.created++;
+            for (const name of ['fillRect', 'clearRect', 'fill', 'strokeRect', 'putImageData']) {
+              const original = ctx[name].bind(ctx);
+              ctx[name] = (...args) => { window.painted++; return original(...args); };
+            }
+          }
+          return ctx;
+        };
         await import('/content/accessibility-tree.js');
         const { beginVisualRun } = await import('/agent/visual-training.js');
         const { beginDomAction, finishDomAction } = await import('/agent/visual-training-dom.js');
@@ -94,7 +125,10 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         const capture = async () => {
           window.captures++;
           window.onCapture?.();
-          return window.shot();
+          const data = await window.shot();
+          // Keep the exact PNG the pipeline read to compare it with the frame.
+          window.shots.push(data);
+          return data;
         };
         if (build === 'firefox') {
           tabs.executeScript = async (_, { code }) => [eval(code)];
@@ -110,6 +144,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           _visionRunSnapshots: new Map([[1, { setting: 'off' }]]), _pageFeedbackRuns: new Map([[1, { lastUserAt: 0 }]]),
           conversationIds: new Map([[1, 'conv_1_12345_abcdefghijkl']]) };
         window.captures = 0;
+        window.shots = [];
         window.uploads = [];
         window.fetch = async (url, options) => {
           window.uploads.push({ url, body: JSON.parse(options.body) });
@@ -121,17 +156,62 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
             window.pair = await beginDomAction(agent, 1, name, args, step);
             return Boolean(window.pair);
           },
-          finish: (result, refId) => finishDomAction(agent, 1, window.pair, result, { refId }) });
+          finish: (result, refId) => finishDomAction(agent, 1, window.pair, result, { refId }),
+          // Compare the last stored pair with the captures it was made from.
+          frameCheck: async selectors => {
+            const { before, after } = window.uploads.at(-1).body.action;
+            // Counted before this check makes any canvas of its own.
+            const created = window.created;
+            const rects = selectors.map(selector => {
+              const r = document.querySelector(selector).getBoundingClientRect();
+              return [Math.round(r.x), Math.round(r.y),
+                Math.max(8, Math.round(r.width)), Math.max(8, Math.round(r.height))];
+            });
+            const { decodeImage } = await import('/agent/vision-encoder.js');
+            const read = async source => {
+              const image = await decodeImage(source);
+              const canvas = new OffscreenCanvas(image.width, image.height);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(image, 0, 0);
+              image.close?.();
+              return rects.map(([x, y, w, h]) => {
+                const data = ctx.getImageData(x, y, w, h).data;
+                let red = 0, green = 0, blue = 0, ink = 0;
+                for (let i = 0; i < data.length; i += 4) {
+                  red += data[i]; green += data[i + 1]; blue += data[i + 2];
+                  if (data[i] < 120 && data[i + 1] < 120 && data[i + 2] < 120) ink++;
+                }
+                const total = data.length / 4;
+                return { mean: [red / total, green / total, blue / total], ink: ink / total };
+              });
+            };
+            const stored = [await read('data:image/webp;base64,' + before.webp),
+              await read('data:image/webp;base64,' + after.webp)];
+            const captured = [await read(window.shots.at(-2)), await read(window.shots.at(-1))];
+            // A lossy WebP allows a small region error. Painting the region over
+            // would move its mean by far more than this.
+            const near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= 16);
+            return { masked: [before.masked, after.masked],
+              stored: stored[0].every((region, i) => near(region.mean, captured[0][i].mean))
+                && stored[1].every((region, i) => near(region.mean, captured[1][i].mean)),
+              ink: stored[1].map((region, i) => region.ink - stored[0][i].ink),
+              painted: window.painted, created };
+          } });
       }, build);
       const refs = await page.evaluate(() => Array.from(document.querySelectorAll('input,textarea,select,button'), el => window.__wb_ax_ref(el)));
       const cases = [
-        ['set_field', { ref_id: refs[0], text: 'CONFIDENTIAL' }, 'type_text', () => page.fill('#phrase', 'CONFIDENTIAL')],
-        ['type_text', { text: 'PRIVATE-NOTES' }, 'type_text', () => page.fill('#notes', 'PRIVATE-NOTES')],
-        ['type_ax', { ref_id: refs[2], text: 'Blue' }, 'select_option', () => page.selectOption('#color', 'Blue')],
-        ['set_checked', { ref_id: refs[3], checked: true }, 'set_checked', () => page.check('#remember')],
-        ['click_ax', { ref_id: refs[4] }, 'click', () => page.click('#toggle')],
+        ['set_field', { ref_id: refs[0], text: 'CONFIDENTIAL' }, 'type_text',
+          () => page.fill('#phrase', 'CONFIDENTIAL'), '#phrase'],
+        ['type_text', { text: 'PRIVATE-NOTES' }, 'type_text',
+          () => page.fill('#notes', 'PRIVATE-NOTES'), '#notes'],
+        ['type_ax', { ref_id: refs[2], text: 'Blue' }, 'select_option',
+          () => page.selectOption('#color', 'Blue'), '#color'],
+        ['set_checked', { ref_id: refs[3], checked: true }, 'set_checked',
+          () => page.check('#remember'), '#remember'],
+        ['click_ax', { ref_id: refs[4] }, 'click', () => page.click('#toggle'), '#toggle'],
       ];
-      for (const [i, [name, args, tool, act]] of cases.entries()) {
+      const actions = [];
+      for (const [i, [name, args, tool, act, control]] of cases.entries()) {
         if (name === 'type_text') await page.focus('#notes');
         assert.equal(await page.evaluate(params => window.start(...params), [name, args, i + 1]), true, name);
         await act();
@@ -141,6 +221,7 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         const { url, body } = await page.evaluate(() => window.uploads.at(-1));
         assert.equal(url, 'https://webbrain.cloud/api/improvement/extension-visual-actions');
         const { action } = body;
+        actions.push(action);
         assert.equal(action.step_id, i + 1);
         assert.equal(action.outcome, 'success');
         assert.equal(action.evidence, 'target_state');
@@ -148,37 +229,34 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         assert.deepEqual(action.proposed, action.executed);
         assert.deepEqual(action.candidates.map(c => c.role), ['textbox', 'textbox', 'combobox', 'checkbox', 'switch']);
         assert.doesNotMatch(JSON.stringify(body), /CONFIDENTIAL|PRIVATE-NOTES|DO-NOT-UPLOAD|ref_|forms\.example/);
+        // The pair is the captured pixels themselves: same region, same colors.
+        const pixels = await page.evaluate(selectors => window.frameCheck(selectors), [control]);
+        assert.deepEqual(pixels.masked, [false, false]);
+        assert.equal(pixels.stored, true, 'the stored frame is not the captured pixels');
+        assert.equal(pixels.painted, 0, 'the pipeline painted on a captured frame');
+        assert.ok(pixels.created > 0, 'the paint tracker never saw a captured canvas');
+        if (control === '#notes') assert.ok(pixels.ink[0] > 0.01, 'the typed value never reached the frame');
       }
-      const masks = await page.evaluate(async () => {
-        const action = window.uploads[1].body.action;
-        if (action.before.webp === action.after.webp) return false;
-        for (const { webp } of [action.before, action.after]) {
-          const bytes = Uint8Array.from(atob(webp), c => c.charCodeAt(0));
-          const img = await createImageBitmap(new Blob([bytes], { type: 'image/webp' }));
-          const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          img.close();
-          for (const field of document.querySelectorAll('#phrase,#notes,#color')) {
-            const { x, y, width, height } = field.getBoundingClientRect();
-            const rgb = ctx.getImageData(x + width / 2, y + height / 2, 1, 1).data;
-            if (rgb.slice(0, 3).some((v, i) => Math.abs(v - [232, 237, 243][i]) > 8)) return false;
-            // The earlier populated input and the untouched select stay neutral.
-            const mark = ctx.getImageData(x + 20, y + height / 2, 1, 1).data;
-            const expected = webp === action.after.webp && field.id === 'notes' ? [64, 87, 119] : [232, 237, 243];
-            if (mark.slice(0, 3).some((v, i) => Math.abs(v - expected[i]) > 12)) return false;
-          }
-        }
-        return true;
-      });
-      assert.equal(masks, true);
-      const refusals = await page.evaluate(async () => {
+      // Only the container is rebuilt: one still image, no alpha, no animation
+      // and no metadata, at the size the capture had.
+      assert.notEqual(actions[1].before.webp, actions[1].after.webp);
+      for (const frame of [actions[0].before, actions[0].after]) {
+        const stored = container(frame.webp);
+        assert.equal(stored.header, 'RIFFWEBP');
+        assert.equal(stored.chunks.length, 1);
+        assert.ok(['VP8 ', 'VP8L'].includes(stored.chunks[0]), stored.chunks.join(','));
+        assert.deepEqual([frame.width, frame.height], [800, 600]);
+      }
+      const refused = await page.evaluate(async () => {
         const samples = [];
         const attempt = () => window.start('type_text', { selector: '#phrase', text: 'CONFIDENTIAL' });
         const first = window.captures;
-        for (const type of ['password', 'file', 'email', 'tel']) {
+        // A credential field in the page skips this capture whole.
+        const credential = [];
+        for (const type of ['password', 'file']) {
           const input = document.body.appendChild(document.createElement('input'));
           input.type = type;
-          samples.push(await attempt());
+          credential.push(await attempt());
           input.remove();
         }
         tab.active = false; samples.push(await attempt()); tab.active = true;
@@ -219,9 +297,19 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
           await window.finish({ success: true, verified: true, dispatched: true });
         }
         samples.push(browser.tabs.onActivated.count() !== 0 || browser.tabs.onUpdated.count() !== 0);
-        return samples;
+        // An ordinary writable field is not a reason to skip a capture.
+        const ordinary = [];
+        for (const type of ['email', 'tel']) {
+          const input = document.body.appendChild(document.createElement('input'));
+          input.type = type;
+          ordinary.push(await attempt());
+          input.remove();
+        }
+        return { samples, credential, ordinary };
       });
-      assert.ok(refusals.every(x => !x), JSON.stringify(refusals));
+      assert.ok(refused.samples.every(x => !x), JSON.stringify(refused.samples));
+      assert.deepEqual(refused.credential, [false, false], 'a page holding a credential field was captured');
+      assert.deepEqual(refused.ordinary, [true, true], 'an ordinary writable field blocked the capture');
       assert.equal(await page.evaluate(() => window.uploads.length), cases.length);
       await page.evaluate(async () => {
         document.querySelector('#toggle').setAttribute('aria-checked', 'false');
@@ -239,13 +327,18 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         return [outcome, executed];
       }), ['success', { tool: 'click', target_id: 'c5' }]);
 
-      // No extra pre-shot for the same document. A change followed by
-      // a revert must invalidate it even if every rectangle is identical.
+      // Every step in this block writes into a field, and a step that writes
+      // into a field is never borrowed: a direct .value assignment can
+      // repaint a field with no event, mutation or animation at all, so each
+      // one pays for its own pre-shot. (A step on a non-field still borrows
+      // the inspected frame; test/visual-training-coordinate.mjs locks that
+      // path.) An attribute repaint keeps the generation alive but raises
+      // the paint counter, and a node added or removed ends the generation.
       const cache = await page.evaluate(async () => {
         const captures = window.captures;
         const ref = __wb_ax_ref(document.querySelector('#phrase'));
         if (!await window.start('set_field', { ref_id: ref }, 7)) throw Error('Missing repeated frame');
-        const reused = window.captures - captures;
+        const fieldFresh = window.captures - captures;
         const target = document.querySelector('#phrase');
         target.value = 'EXAMPLE';
         target.dispatchEvent(new Event('input', { bubbles: true }));
@@ -254,9 +347,12 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         target.setAttribute('data-edit', '1');
         target.removeAttribute('data-edit');
         if (!await window.start('set_field', { ref_id: ref }, 8)) throw Error('Missing new frame');
-        return [reused, now - captures, window.captures - now];
+        const repainted = window.captures - now;
+        document.body.appendChild(document.createElement('i')).remove();
+        if (!await window.start('set_field', { ref_id: ref }, 8)) throw Error('Missing frame after a node change');
+        return [fieldFresh, now - captures, repainted, window.captures - now];
       });
-      assert.deepEqual(cache, [0, 1, 1]);
+      assert.deepEqual(cache, [1, 2, 1, 2]);
       await page.waitForFunction(n => window.uploads.length === n, cases.length + 2);
 
       // Interleave a new step while the previous post-shot is pending.
@@ -318,22 +414,11 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
       assert.equal(last[1].executed.tool, 'fill_form');
       assert.equal(last[1].outcome, 'success');
       assert.notEqual(last[1].before.webp, last[1].after.webp);
-      assert.equal(await page.evaluate(async () => {
-        const { before, after } = uploads.at(-1).body.action;
-        for (const image of [before, after]) {
-          const webp = Uint8Array.from(atob(image.webp), c => c.charCodeAt(0));
-          const bmp = await createImageBitmap(new Blob([webp], { type: 'image/webp' }));
-          const ctx = new OffscreenCanvas(bmp.width, bmp.height).getContext('2d');
-          ctx.drawImage(bmp, 0, 0);
-          bmp.close();
-          for (const field of document.querySelectorAll('#phrase,#notes')) {
-            const { x, y, height } = field.getBoundingClientRect();
-            const red = ctx.getImageData(x + 20, y + height / 2, 1, 1).data[0];
-            if (Math.abs(red - (image === before ? 232 : 64)) > 12) return false;
-          }
-        }
-        return true;
-      }), true);
+      const groupPixels = await page.evaluate(() => window.frameCheck(['#phrase', '#notes']));
+      assert.deepEqual(groupPixels.masked, [false, false]);
+      assert.equal(groupPixels.stored, true, 'the form pair is not the captured pixels');
+      assert.equal(groupPixels.painted, 0, 'the pipeline painted on a captured frame');
+      assert.ok(groupPixels.created > 0, 'the paint tracker never saw a captured canvas');
       assert.doesNotMatch(JSON.stringify(last[1]), /PRIVATE-GROUP|ref_|digests|salt/);
       const reset = await page.evaluate(group, true);
       await page.waitForTimeout(150);
@@ -360,6 +445,8 @@ for (const [build, browserType] of [['chrome', chromium], ['firefox', firefox]])
         await page.waitForFunction(n => uploads.length === n + 1, count, { timeout: 3000 });
         const record = await page.evaluate(() => uploads.at(-1).body.action);
         assert.equal(record.outcome, outcome);
+        assert.equal(record.before.masked, false);
+        assert.equal(record.after.masked, false);
         assert.equal(record.evidence, outcome === 'success' ? 'target_state' : 'none');
         assert.doesNotMatch(JSON.stringify(record), /show-help|Toggle help|Help contents|"control"|"active"/);
       };
@@ -469,12 +556,16 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
       ],
     });
     const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
+    // The committed document has to name a control of its own: a capture with
+    // no candidate at all is not a capture, so a control-free page could never
+    // prove the commit it came from.
     await context.route('**/*', route => route.request().url() === 'https://forms.example.test/demo'
       ? route.fulfill({ contentType: 'text/html', body: `<!doctype html><title>Test</title>
           <script>window.__wb_ax_lookup = () => document.querySelector('button');</script>
           <input type="text" id="phrase"><button>Other target</button><a id="next" href="/next">Next page</a>` })
       : route.request().url() === 'https://forms.example.test/next'
-        ? route.fulfill({ contentType: 'text/html', body: '<!doctype html><p>Next document</p>' })
+        ? route.fulfill({ contentType: 'text/html', body: '<!doctype html><p>Next document</p>'
+          + '<a href="/deep">Continue</a><button type="button">Later</button>' })
         : route.abort());
     const page = await context.newPage();
     await page.goto('https://forms.example.test/demo');
@@ -501,15 +592,21 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
       self.pending = { agent, id, before };
     });
     await page.fill('#phrase', 'TEST');
+    // Chrome captures the surface it last presented, so the typed value has to
+    // be painted before the post-shot reads it.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const observed = await worker.evaluate(async () => {
       const { agent, id, before } = self.pending;
       // Chrome's trusted selector preflight has a CDP backend node id, not an AX ref.
       await self.finishDomAction(agent, id, before, { success: true, dispatched: true, verified: true },
         { refId: '', dispatchBinding: { frameId: 0, backendNodeId: 5 } });
       for (let n = 0; !self.sent && n < 60; n++) await new Promise(resolve => setTimeout(resolve, 25));
-      return [self.sent?.outcome, self.sent?.executed, self.sent?.candidates[0].role];
+      return [self.sent?.outcome, self.sent?.executed, self.sent?.candidates[0].role,
+        self.sent?.before.masked, self.sent?.after.masked,
+        self.sent?.before.webp !== self.sent?.after.webp];
     });
-    assert.deepEqual(observed, ['success', { tool: 'type_text', target_id: 'c1' }, 'textbox']);
+    assert.deepEqual(observed, ['success', { tool: 'type_text', target_id: 'c1' }, 'textbox',
+      false, false, true]);
 
     // A real commit destroys the first document's isolated click listener.
     // Allow a fresh capture budget (Chrome limits calls to two per second).
@@ -523,6 +620,10 @@ test('Chrome MV3 DOM capture uses the isolated AX registry and ignores page glob
     });
     await page.click('#next');
     await page.waitForURL('https://forms.example.test/next');
+    // A scan cannot describe a document that is still loading, and the new
+    // document must be painted before its own capture can prove the commit.
+    await page.waitForLoadState('load');
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const navigation = await worker.evaluate(async () => {
       const { agent, id, before } = self.pending;
       const { ref, href } = before.scan.selected;

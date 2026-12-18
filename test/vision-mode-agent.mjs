@@ -10,6 +10,13 @@ import { withoutFixedChoiceAnswers } from './semantic-decision-stub.mjs';
 import { cdpClient } from '../src/chrome/src/cdp/cdp-client.js';
 
 const PAGE = 'https://owned.example.test/form';
+// A stored training frame is the captured frame itself, so the fake scene frame
+// has to be encodable exactly like a real capture is.
+const storedFrame = (width, height) => ({
+  width, height,
+  getContext: () => ({ drawImage() {}, getImageData: (_x, _y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }) }),
+  convertToBlob: async ({ type }) => new Blob([Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64')], { type }),
+});
 const area = { get: async () => ({}), set: async () => {}, remove: async () => {} };
 const api = {
   storage: { local: area, session: area, onChanged: { addListener() {} } },
@@ -152,7 +159,7 @@ for (const build of (process.env.VISION_BUILDS || 'chrome,firefox').split(',')) 
       // Platform layer: the fake scene instead of CDP / captureTab.
       _visionPlatformProbe: async () => ({ cssWidth: scene.cssWidth, cssHeight: scene.cssHeight, scrollX: scene.scrollX, scrollY: scene.scrollY, devicePixelRatio: scene.devicePixelRatio, url: scene.url }),
       _visionPlatformCapture: async (_tab, options) => { scene.captures++; return `fake:${JSON.stringify(options.cssRegion || null)}`; },
-      _visionRasterize: async (_dataUrl, width, height) => ({ canvas: { width, height }, pixels: scene.render(width, height), width, height, sourceWidth: width * scene.devicePixelRatio, sourceHeight: height * scene.devicePixelRatio }),
+      _visionRasterize: async (_dataUrl, width, height) => ({ canvas: storedFrame(width, height), pixels: scene.render(width, height), width, height, sourceWidth: width * scene.devicePixelRatio, sourceHeight: height * scene.devicePixelRatio }),
       _visionEncodeRegion: async (canvas, region, options) => {
         const w = region ? region.width : canvas.width; const h = region ? region.height : canvas.height;
         return { dataUrl: `data:${options.mimeType};base64,${Buffer.from(`${w}x${h}`).toString('base64')}`, mimeType: options.mimeType, bytes: w * h, width: w, height: h };

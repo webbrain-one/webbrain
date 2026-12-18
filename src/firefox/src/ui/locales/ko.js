@@ -1244,7 +1244,7 @@ export default {
   "sp.export_traces.partial": "도구 체인을 내보냈지만 일부 턴 이벤트를 읽지 못했습니다.",
   "sp.export_traces.truncated": "도구 체인을 내보냈습니다. 이 대화에 트레이스가 많으면 이전 턴이 빠질 수 있습니다.",
   "st.display.help_improve.label": "WebBrain 개선에 참여",
-  "st.display.help_improve.desc_html": "기본적으로 꺼져 있습니다. 켜면 WebBrain이 평가, 개선, 미세 조정 및 학습을 위해 일부 WebBrain Compass 텍스트와 도구 사용 내역을 보관할 수 있습니다. 모델 제공업체나 로그인 여부와 관계없이 브라우저가 학습을 위해 에이전트의 일부 클릭 및 양식 조작 전후에 찍은 마스킹된 스크린샷을 작업 내용 및 결과와 함께 WebBrain에 보낼 수 있습니다. 마스킹 후에도 개인정보와 메시지가 보일 수 있습니다. 일반 웹 탐색은 제외됩니다. 끄면 현재 대화가 영구적으로 제외됩니다. 다시 켜면 다음 새 대화부터 적용됩니다. <u>로컬 모델 및 자체 API 요청은 “연구를 위해 쿼리 공유”를 켜 제공업체에 한해 WebBrain이 수집합니다.</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">개인정보 처리방침 →</a>",
+  "st.display.help_improve.desc_html": "기본적으로 꺼져 있습니다. 켜면 WebBrain이 평가, 개선, 미세 조정 및 학습을 위해 일부 WebBrain Compass 텍스트와 도구 사용 내역을 보관할 수 있습니다. 모델 제공업체나 로그인 여부와 관계없이 브라우저가 학습을 위해 에이전트의 일부 클릭 및 양식 조작 전후에 찍은 마스킹하지 않은 스크린샷을 작업 내용 및 결과와 함께 WebBrain에 보낼 수 있습니다. 개인정보와 메시지를 포함해 화면에 보이는 모든 내용이 저장될 수 있습니다. 비밀번호, 인증 코드, 결제 정보 또는 개인 대화를 요구하는 페이지는 아예 기록되지 않습니다. 일반 웹 탐색은 제외됩니다. 끄면 현재 대화가 영구적으로 제외됩니다. 다시 켜면 다음 새 대화부터 적용됩니다. <u>로컬 모델 및 자체 API 요청은 “연구를 위해 쿼리 공유”를 켜 제공업체에 한해 WebBrain이 수집합니다.</u> <a href=\"https://webbrain.one/privacy\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);\">개인정보 처리방침 →</a>",
   'st.providers.compass_plan': 'WebBrain에서 호스팅하는 클라우드 모델입니다. 매주 무료 사용량이 제공되며, 더 많은 사용량은 월 5달러(USD)에 이용할 수 있습니다.',
   'st.providers.compass_plan_details': '요금제 자세히 보기',
   'st.providers.compass_free_credit': '주간 무료 사용 크레딧: {amount}.',
