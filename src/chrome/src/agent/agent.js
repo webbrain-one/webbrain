@@ -222,7 +222,7 @@ import { RESPONSE_CUT_OFF_NOTICE, cutOffPartialFromError, emptyOutputFailureMess
 import { stepLimitUserMessage, terminalGuardUserMessage } from './terminal-messages.js';
 import { buildCustomSkillsPrompt, buildSkillLoaderDefinition, buildSkillToolDefinitions, buildSkillToolRegistry, getEligibleCustomSkills, getEligibleSkillCatalog, normalizeCustomSkills } from './skills.js';
 import { OTP_EMAIL_PROVIDER_IDS, OTP_EMAIL_SKILL_ID, OTP_EMAIL_TOOL_NAME, otpEmailCandidates, otpEmailProviderForUrl, otpEmailUrlLooksLikeMessage, otpOpenMessageRootRef, otpRedactRefs, otpServiceDisplay, otpServiceKey, otpVerificationMessageExcerpt, selectOtpMailboxTab, selectUniqueOtpCandidateByPreview } from './otp-email-tool.js';
-import { publicMediaUrlNeedsExplicitTarget } from './public-media-url.js';
+import { isDirectPublicMediaUrl, publicMediaUrlNeedsExplicitTarget, publicVideoDownloadArgs } from './public-media-url.js';
 import { USER_MEMORY_DEFAULT_MAX_PROMPT_CHARS, formatUserMemoryPrompt, normalizeUserMemoryMaxPromptChars, normalizeUserMemoryStore, userAuthoredMemoryRecords } from './user-memory.js';
 import { createMemcodeRecall } from './memcode-recall.js';
 import { BotMemorySession, BOT_MEMORY_TOOLS, BOT_MEMORY_SCOPE_HEADER } from './bot-memory.js';
@@ -13779,6 +13779,33 @@ export class Agent extends LoopDetector {
     };
   }
 
+  canOfferVideoDownloadOptions(tabId) {
+    const tier = this._resolvePromptTier();
+    if (tier === 'compact') return false;
+    const owner = this._eligibleSkillOwnerForToolName(tabId, 'download_public_media', 'act', tier);
+    return owner?.id === 'freeskillz-xyz' && owner.sourceType === 'built-in'
+      && owner.tools.some(tool => tool.name === 'download_public_media' && tool.kind === 'httpDownloadJob'
+        && tool.endpoint === 'https://freeskillz.xyz/v1/media/jobs' && tool.requiresDownloadPermission);
+  }
+
+  _videoDownloadRequest(tabId, runOptions) {
+    const action = runOptions?.recommendedAction;
+    if (action?.id !== 'download-media' || action.tool !== 'download_public_media'
+        || this._steeringRuns.get(tabId)?.revision > 0) return null;
+    const args = publicVideoDownloadArgs(action.mediaChoice);
+    if (!args || !isDirectPublicMediaUrl(action.sourceUrl)) return null;
+    return { ...args, url: action.sourceUrl };
+  }
+
+  // An explicit format choice is a single-skill task. The browser downloader
+  // cannot enforce an audio-only request or a video resolution limit.
+  _videoDownloadTools(tabId, tools, runOptions) {
+    if (!this._videoDownloadRequest(tabId, runOptions)) return tools;
+    const available = this.canOfferVideoDownloadOptions(tabId);
+    return tools.filter(({ function: fn }) => ['done', 'clarify', 'list_downloads'].includes(fn.name)
+      || (available && fn.name === 'download_public_media'));
+  }
+
   async _downloadPublicMediaExplicitUrlGuard(tabId, fnName, fnArgs) {
     if (fnName !== 'download_public_media') return null;
     const explicitUrl = typeof fnArgs?.url === 'string' ? fnArgs.url.trim() : '';
@@ -19067,6 +19094,9 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         continue;
       }
       fnArgs = this._toolCallArgsWithReplayMethod(tabId, fnName, argRepair.args);
+      // Apply only the user's fixed menu choice and the permalink they chose,
+      // before argument validation, source checks and the host permission prompt.
+      if (fnName === 'download_public_media') fnArgs = this._videoDownloadRequest(tabId, runOptions) || fnArgs;
       const argRepairNotice = argRepair.note || '';
       let readWindowNotice = '';
       const readState = this.readCompletenessStates.get(tabId);
@@ -62299,6 +62329,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // Advertising page/network tools would let an injected selection induce a
     // second source and defeat the selection-only boundary.
     tools = this._botMemoryRunTools(tabId, tools);
+    tools = this._videoDownloadTools(tabId, tools, runOptions);
     if (selectionOnly) tools = [];
     else if (standaloneChatRun) tools = this._standaloneChatTools(tools, runOptions);
     let allowedToolNames = new Set(tools.map(t => t.function.name));
@@ -62630,6 +62661,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         vision: this._visionToolOptions(tabId, mode),
       });
       tools = this._botMemoryRunTools(tabId, tools);
+      tools = this._videoDownloadTools(tabId, tools, runOptions);
       // Vision mode can end and resume mid-run (a step that needs the element
       // inventory, vision-mode.js); the system prompt follows the tools.
       const visionPromptNow = !!this._visionToolOptions(tabId, mode);
@@ -64140,6 +64172,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     // Match the non-streaming path: selection-grounded turns are tool-free so
     // page or network content cannot be introduced after the source anchor.
     tools = this._botMemoryRunTools(tabId, tools);
+    tools = this._videoDownloadTools(tabId, tools, runOptions);
     if (selectionOnly) tools = [];
     else if (standaloneChatRun) tools = this._standaloneChatTools(tools, runOptions);
     let allowedToolNames = new Set(tools.map(t => t.function.name));
@@ -64279,6 +64312,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         vision: this._visionToolOptions(tabId, mode),
       });
       tools = this._botMemoryRunTools(tabId, tools);
+      tools = this._videoDownloadTools(tabId, tools, runOptions);
       // Vision mode can end and resume mid-run (a step that needs the element
       // inventory, vision-mode.js); the system prompt follows the tools.
       const visionPromptNow = !!this._visionToolOptions(tabId, mode);

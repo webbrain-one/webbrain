@@ -96,6 +96,13 @@ export function isDirectPublicMediaUrl(rawUrl) {
   return false;
 }
 
+// The panel sends only a fixed choice, never arbitrary tool arguments.
+export function publicVideoDownloadArgs(choice) {
+  if (choice === 'audio') return { kind: 'audio' };
+  if (choice === 360 || choice === 720) return { kind: 'video', max_height: choice };
+  return null;
+}
+
 export function publicMediaUrlNeedsExplicitTarget(rawUrl) {
   let host;
   try {

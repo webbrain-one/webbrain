@@ -70,6 +70,12 @@ Click the WebBrain icon to open the side panel, then type something like:
 - "Fill in the search box with 'AI agents' and click Search"
 - "Navigate to github.com and find trending repositories"
 
+On supported public video pages, open the arrow beside the download
+suggestion to request **Audio only** or video up to **360p** or **720p**.
+The menu appears when the built-in FreeSkillz downloader is available. These
+choices use the existing remote download service and permission checks. The
+source determines which formats and resolutions are available.
+
 Three modes control what the agent is allowed to do:
 
 | Mode    | What it can do                                                         |

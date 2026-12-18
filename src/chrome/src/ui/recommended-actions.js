@@ -1,4 +1,4 @@
-import { isDirectPublicMediaUrl, isMastodonMediaPage } from '../agent/public-media-url.js';
+import { isDirectPublicMediaUrl, isMastodonMediaPage, publicVideoDownloadArgs } from '../agent/public-media-url.js';
 import { isCommunicationThreadContext } from '../agent/read-completeness.js';
 import { COUPON_MERCHANT_DOMAINS } from './coupon-domains.js';
 import { t } from './i18n.js';
@@ -742,6 +742,34 @@ function publicMediaKind(pageInfo = {}, path = '/') {
   if (/\b(photo|image|picture|pin)\b/i.test(`${path} ${pageInfo.title || ''}`)) return 'image';
   if ((media.imageCount || 0) > 0) return 'auto';
   return 'auto';
+}
+
+// A page title mentioning a video isn't evidence that a photo or feed is one.
+function hasDirectVideo(pageInfo, host, path) {
+  const url = new URL(pageInfo.url);
+  if (url.protocol !== 'https:' || url.username || url.password || url.port
+      || /(?:^|\.)fb\.com$/.test(host) || /\/photos?(?:\.php)?(?:\/|$)/i.test(path)) return false;
+  if (isYouTubeVideoPage(host, path, pageInfo.url) || /\/(?:videos?|reel|tv)\/[^/]+/i.test(path)) return true;
+  // The quick page summary also counts ordinary links to video files.
+  const media = pageInfo.media;
+  return Array.isArray(media?.videos) ? media.videos.some(item => item?.tag === 'video' || item?.tag === 'source')
+    : (media?.videoCount || 0) > 0;
+}
+
+function videoDownloadOptions(sourceUrl) {
+  return [360, 720, 'audio'].map(mediaChoice => {
+    const args = publicVideoDownloadArgs(mediaChoice);
+    const label = mediaChoice === 'audio' ? t('sp.recommended.audio_only')
+      : t('sp.recommended.video_max', { height: mediaChoice });
+    const request = 'Use download_public_media once on the current video with ' + JSON.stringify(args) + '.';
+    const report = 'Report the saved result or explain why it was unavailable. Do not substitute another format, resolution limit or download tool.';
+    return {
+      id: 'download-media', label, mode: 'act', sourceUrl,
+      prompt: [request, report, REMOTE_MEDIA_LOGIN_NOTE].join(' '),
+      runOptions: { id: 'download-media', tool: 'download_public_media', skipPlanner: true,
+        mediaChoice, sourceUrl, summary: label, steps: [request, report] },
+    };
+  });
 }
 
 function publicMediaDownloadPrompt(kind = 'auto', needsExplicitUrl = false) {
@@ -1903,6 +1931,8 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       prompt: publicMediaHost ? publicMediaDownloadPrompt(kind, needsExplicitUrl) : 'Download the video or photo from this post.',
       mode: 'act',
       ...(publicMediaHost ? { runOptions: publicMediaDownloadRunOptions(kind, needsExplicitUrl) } : {}),
+      ...(publicMediaHost && !needsExplicitUrl && hasDirectVideo(pageInfo, host, path)
+        ? { videoOptions: videoDownloadOptions(pageInfo.url) } : {}),
     });
   }
 
