@@ -348,8 +348,8 @@
       "ru": "Скачать установщик"
     },
     "get.win.status": {
-      "en": "0.1.10 · x64 · 160 MB",
-      "ru": "0.1.10 · x64 · 160 MB"
+      "en": "0.1.11 · x64 · 160 MB",
+      "ru": "0.1.11 · x64 · 160 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -372,12 +372,12 @@
       "ru": "x64. На Arm64 — из исходников."
     },
     "get.linux.status": {
-      "en": "0.1.10 · x64 · 183 MB · 145 MB",
-      "ru": "0.1.10 · x64 · 183 MB · 145 MB"
+      "en": "0.1.11 · x64 · 183 MB · 144 MB",
+      "ru": "0.1.11 · x64 · 183 MB · 144 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>",
-      "ru": "AppImage: сделайте его исполняемым и запустите. В Debian или Ubuntu: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>",
+      "ru": "AppImage: сделайте его исполняемым и запустите. В Debian или Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -420,8 +420,8 @@
       "ru": "Приватно<br><em>там, где это важно.</em>"
     },
     "privacy.text": {
-      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
-      "ru": "Murshid хранит историю, Пространства, настройки Boost и разрешения в вашем локальном профиле. Страницы, открытые в режиме инкогнито, не попадают в историю и Пространства. Скачанные файлы остаются на вашем устройстве. В режиме инкогнито WebBrain отключён."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.",
+      "ru": "Murshid хранит историю, Пространства, настройки Boost и разрешения в вашем локальном профиле. Страницы, открытые в режиме инкогнито, не попадают в историю. Скачанные файлы остаются на вашем устройстве. В режиме инкогнито WebBrain отключён."
     },
     "footer.nav": {
       "en": "Footer",

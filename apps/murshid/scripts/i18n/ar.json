@@ -349,8 +349,8 @@
       "ar": "نزّل برنامج التثبيت"
     },
     "get.win.status": {
-      "en": "0.1.10 · x64 · 160 MB",
-      "ar": "0.1.10 · x64 · ‏160 ميغابايت"
+      "en": "0.1.11 · x64 · 160 MB",
+      "ar": "0.1.11 · x64 · ‏160 ميغابايت"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -373,12 +373,12 @@
       "ar": "x64. أما Arm64 فيعمل من المصدر."
     },
     "get.linux.status": {
-      "en": "0.1.10 · x64 · 183 MB · 145 MB",
-      "ar": "0.1.10 · x64 · ‏183 ميغابايت · 145 ميغابايت"
+      "en": "0.1.11 · x64 · 183 MB · 144 MB",
+      "ar": "0.1.11 · x64 · ‏183 ميغابايت · 144 ميغابايت"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>",
-      "ar": "AppImage: اجعله قابلًا للتنفيذ ثم شغّله. على Debian أو Ubuntu: <code>sudo apt install ./Murshid-0.1.10-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>",
+      "ar": "AppImage: اجعله قابلًا للتنفيذ ثم شغّله. على Debian أو Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
@@ -421,8 +421,8 @@
       "ar": "الخصوصية<br><em>حيث تهمّ.</em>"
     },
     "privacy.text": {
-      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
-      "ar": "يحفظ Murshid سجلّ التصفح والمساحات والتخصيصات والأذونات في ملفك الشخصي المحلي. لا تُضاف الصفحات التي تفتحها في وضع التصفح الخفي إلى السجل أو المساحات. تبقى الملفات التي تنزّلها على جهازك. يكون WebBrain معطّلًا في وضع التصفح الخفي."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history. Files you download stay on your device. WebBrain is off in Incognito.",
+      "ar": "يحفظ Murshid سجلّ التصفح والمساحات والتخصيصات والأذونات في ملفك الشخصي المحلي. لا تُضاف الصفحات التي تفتحها في وضع التصفح الخفي إلى السجل. تبقى الملفات التي تنزّلها على جهازك. يكون WebBrain معطّلًا في وضع التصفح الخفي."
     },
     "footer.nav": {
       "en": "Footer",
