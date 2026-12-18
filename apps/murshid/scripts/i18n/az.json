@@ -132,92 +132,92 @@
       "az": "Tam bir brauzer,<br><em>bir də onun ağlı.</em>"
     },
     "carries.lede": {
-      "en": "Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.",
-      "az": "Chrome-dan gözlədiyiniz hər şey; WebBrain agenti sonradan qoşulmuş deyil, toxumasına işlənib."
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "az": "Vərəqlərinizi qaydaya salın və elə açdığınız səhifədə WebBrain-dən kömək alın."
     },
     "card1.num": {
       "en": "#1 Browse",
-      "az": "#1 Sərf etmə"
+      "az": "#1 Vərəqlər"
     },
     "card1.title": {
-      "en": "Chromium, your way",
-      "az": "İstədiyiniz kimi Chromium"
+      "en": "Tabs your way",
+      "az": "Vərəqləri istədiyiniz kimi düzün"
     },
     "card1.text": {
-      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
-      "az": "Sürüklənə bilən üfüqi vərəqlər, vərəq qrupları, Peek önizləməsi və sessiya bərpası — yaxud bir kliklə şaquli Arc yan panelinə keçin."
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "az": "Vərəqləri yuxarıda saxlayın və ya yan tərəfə keçirin. Əlaqəli səhifələri qruplaşdırın və işinizə qaldığınız yerdən davam edin."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "az": "#2 Soruşun və icra edin"
     },
     "card2.title": {
-      "en": "WebBrain in side panel &amp; ⌘T",
-      "az": "Yan panel və ⌘T-də WebBrain"
+      "en": "Get help on any page",
+      "az": "Hər səhifədə kömək"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
-      "az": "İstənilən səhifə, PDF və ya ekran barədə soruşun, yaxud birbaşa ⌘T-də <code>@</code> və <code>/act</code> yazın. Canlı tək-klik Dayandır düyməsi ilə öz vərəqlərinizdə işləyir."
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "az": "WebBrain-dən PDF faylını xülasə etməsini və ya formanı doldurmasını istəyin. Gördüyü işi izləyin və istəsəniz, bir kliklə dayandırın."
     },
     "card3.num": {
-      "en": "#3 Tray",
-      "az": "#3 Tepsi"
+      "en": "#3 Subscriptions",
+      "az": "#3 Abunəliklər"
     },
     "card3.title": {
-      "en": "Your AI plans, from the tray",
-      "az": "Süni intellekt abunəlikləriniz, tepsidən"
+      "en": "Use your existing AI plan",
+      "az": "Mövcud abunəliyinizdən istifadə edin"
     },
     "card3.text": {
-      "en": "WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.",
-      "az": "WebBrain Companion sistem tepsisində dayanır və Claude, ChatGPT, Gemini, Grok, Kimi, Muse və Devin abunəliklərinizi 127.0.0.1 üzərindən WebBrain-ə təqdim edir. API açarı tələb olunmur."
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "az": "WebBrain Companion vasitəsilə ChatGPT, Claude və ya Gemini hesabınıza daxil olun. Alətlər panelində limitinizin nə qədər qaldığını görə bilərsiniz."
     },
     "card4.num": {
       "en": "#4 Command bar",
       "az": "#4 Əmr sətri"
     },
     "card4.title": {
-      "en": "A bar that searches &amp; runs",
-      "az": "Axtaran və icra edən sətir"
+      "en": "Find that tab again",
+      "az": "Axtardığınız vərəqi tapın"
     },
     "card4.text": {
-      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
-      "az": "WebBrain sorğuları (<code>@</code>, <code>?</code>), sürətli əməllər (<code>&gt;</code>), açıq vərəqlər (<code>%</code>), Tab ilə sayt axtarışı və Arxiv üçün ⌘T və ya ⌘L basın."
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "az": "Açıq vərəqi tapmaq üçün bir neçə söz yazın. Eyni sətirdə internetdə axtarış edə və ya WebBrain-ə sual verə bilərsiniz."
     },
     "card5.num": {
-      "en": "#5 Local",
-      "az": "#5 Yerli"
+      "en": "#5 Local AI",
+      "az": "#5 Yerli süni intellekt"
     },
     "card5.title": {
-      "en": "Models on your own machine",
-      "az": "Öz kompüterinizdə modellər"
+      "en": "Run AI on your computer",
+      "az": "Süni intellekti öz kompüterinizdə işlədin"
     },
     "card5.text": {
-      "en": "The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.",
-      "az": "Companion, PrismML-in Bonsai 2 27B modelini və WebBrain-in d1 qərar modelini yerli olaraq işlədə bilər; GPU-nuza görə ölçülür, SHA-256 ilə yoxlanılır."
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "az": "WebBrain Companion kompüterinizin yaddaşını yoxlayır və ona uyğun süni intellekt modeli quraşdırmağa kömək edir."
     },
     "card6.num": {
-      "en": "#6 Open",
-      "az": "#6 Açıq"
+      "en": "#6 Open source",
+      "az": "#6 Açıq mənbə"
     },
     "card6.title": {
-      "en": "Open, all the way down",
-      "az": "Başdan sona açıq"
+      "en": "See how Murshid works",
+      "az": "Murshid necə işləyir?"
     },
     "card6.text": {
-      "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
-      "az": "GPL-3.0; WebBrain ilə birlikdə hamının gözü qarşısında qurulur. Brauzerdə telemetriya yoxdur. Səhifələrinizə toxunan hər sətiri oxuya bilərsiniz."
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "az": "Hər kəs kodu oxuyub Murshid-in məlumatlarınızı necə emal etdiyini görə bilər. Brauzer istifadə barədə hesabat göndərmir."
     },
     "card7.num": {
       "en": "#7 Arc mode",
       "az": "#7 Arc rejimi"
     },
     "card7.title": {
-      "en": "Spaces, Boosts &amp; Easels",
-      "az": "Məkanlar, Boost və Molbertlər"
+      "en": "A space for each project",
+      "az": "Hər layihəyə öz məkanı"
     },
     "card7.text": {
-      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
-      "az": "Rəngli Məkanlar, Sevimlilər, Bərkidilmiş URL-lər, 24 saatlıq Avto-Arxiv, fərdi CSS/JS Boost + Element Pozanı və eskiz Molbertləri olan şaquli yan panel."
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "az": "Hər layihə üçün ayrıca rəng və vərəq qrupu seçin. Qeydləri, keçidləri və eskizləri bir lövhədə toplayın."
     },
     "card7.link": {
       "en": "Welcome, Arc users →",
@@ -228,28 +228,28 @@
       "az": "#8 Müdafiə"
     },
     "card8.title": {
-      "en": "Shielded, calm &amp; light on RAM",
-      "az": "Qorunan, sakit və yüngül"
+      "en": "A quieter web",
+      "az": "İnternetdə daha rahat gəzin"
     },
     "card8.text": {
-      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
-      "az": "Quraşdırılmış EasyList, EasyPrivacy və Sərt reklam bloklaması, Yalnız HTTPS yüksəlişi, maneəsiz icazə paneli, Gizli pəncərələr və avtomatik vərəq yuxusu."
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "az": "Murshid reklamları və izləyiciləri bloklayır. Yaddaşda yer açmaq üçün istifadə etmədiyiniz vərəqləri müvəqqəti dayandıra bilər."
     },
     "card9.num": {
-      "en": "#9 Local MCP",
-      "az": "#9 Yerli MCP"
+      "en": "#9 For developers",
+      "az": "#9 Proqramçılar üçün"
     },
     "card9.title": {
-      "en": "Safe control for external agents",
-      "az": "Xarici agentlər üçün təhlükəsiz idarə"
+      "en": "Connect your coding tools",
+      "az": "Proqramlaşdırma alətlərinizi qoşun"
     },
     "card9.text": {
-      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
-      "az": "Claude Code və Cursor üçün seçimli yerli Unix soket / adlandırılmış kanal serveri (<code>--mcp</code>); müştəri təsdiqi, şifrə gizlətmə və məxfi vərəq qadağası ilə."
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "az": "Claude Code və Cursor kimi alətlər yalnız icazənizlə səhifələrinizi oxuya və orada klikləyə bilər. Gizli vərəqlərə isə girişləri yoxdur."
     },
     "card9.link": {
-      "en": "Read MCP guide →",
-      "az": "MCP bələdçisini oxuyun →"
+      "en": "Set up MCP →",
+      "az": "MCP-ni qurun →"
     },
     "way.eyebrow": {
       "en": "The way",

@@ -132,92 +132,92 @@
       "el": "Ένας πλήρης φυλλομετρητής,<br><em>με μυαλό μέσα του.</em>"
     },
     "carries.lede": {
-      "en": "Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.",
-      "el": "Όλα όσα περιμένετε από το Chrome, με τον πράκτορα WebBrain πλεγμένο μέσα του και όχι προσαρτημένη προσθήκη."
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "el": "Οργανώστε τις καρτέλες σας και ζητήστε βοήθεια από το WebBrain απευθείας στη σελίδα."
     },
     "card1.num": {
       "en": "#1 Browse",
       "el": "#1 Περιήγηση"
     },
     "card1.title": {
-      "en": "Chromium, your way",
-      "el": "Chromium, όπως τον θέλετε"
+      "en": "Tabs your way",
+      "el": "Καρτέλες όπως σας βολεύει"
     },
     "card1.text": {
-      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
-      "el": "Κλασικές οριζόντιες καρτέλες με σύρσιμο, ομάδες καρτελών, προεπισκόπηση Peek και επαναφορά συνεδρίας — ή αλλάξτε με ένα κλικ σε κάθετη πλαϊνή μπάρα Arc."
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "el": "Κρατήστε τις καρτέλες επάνω ή μετακινήστε τις στο πλάι. Βάλτε τις σχετικές σελίδες σε ομάδες και συνεχίστε από εκεί που σταματήσατε."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "el": "#2 Ρωτήστε &amp; δράστε"
     },
     "card2.title": {
-      "en": "WebBrain in side panel &amp; ⌘T",
-      "el": "WebBrain στο πλαϊνό πλαίσιο & ⌘T"
+      "en": "Get help on any page",
+      "el": "Βοήθεια σε κάθε σελίδα"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
-      "el": "Ρωτήστε για κάθε σελίδα, PDF ή οθόνη, ή πληκτρολογήστε <code>@</code> και <code>/act</code> κατευθείαν στο ⌘T. Τρέχει στις καρτέλες σας με κουμπί άμεσης Διακοπής."
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "el": "Ζητήστε από το WebBrain να συνοψίσει ένα PDF ή να συμπληρώσει μια φόρμα. Δείτε τι κάνει και σταματήστε το με ένα κλικ."
     },
     "card3.num": {
-      "en": "#3 Tray",
-      "el": "#3 Εικονογείο"
+      "en": "#3 Subscriptions",
+      "el": "#3 Συνδρομές"
     },
     "card3.title": {
-      "en": "Your AI plans, from the tray",
-      "el": "Τα πακέτα τεχνητής νοημοσύνης σας, από το εικονογείο"
+      "en": "Use your existing AI plan",
+      "el": "Η συνδρομή AI που έχετε ήδη"
     },
     "card3.text": {
-      "en": "WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.",
-      "el": "Το WebBrain Companion κάθεται στο εικονογείο του συστήματος και προσφέρει τις συνδρομές σας σε Claude, ChatGPT, Gemini, Grok, Kimi, Muse και Devin στο WebBrain μέσω της διεύθυνσης 127.0.0.1. Χωρίς κλειδιά API."
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "el": "Συνδεθείτε στο ChatGPT, το Claude ή το Gemini μέσω του WebBrain Companion. Στη γραμμή εργαλείων βλέπετε πόσο σας απομένει από το πακέτο σας."
     },
     "card4.num": {
       "en": "#4 Command bar",
       "el": "#4 Γραμμή εντολών"
     },
     "card4.title": {
-      "en": "A bar that searches &amp; runs",
-      "el": "Μια γραμμή που ψάχνει & εκτελεί"
+      "en": "Find that tab again",
+      "el": "Βρείτε ξανά μια καρτέλα"
     },
     "card4.text": {
-      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
-      "el": "Πατήστε ⌘T ή ⌘L για προτροπές WebBrain (<code>@</code>, <code>?</code>), ενέργειες (<code>&gt;</code>), ανοιχτές καρτέλες (<code>%</code>), αναζήτηση ιστότοπου με Tab ή το Αρχείο."
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "el": "Γράψτε λίγες λέξεις για να βρείτε μια ανοιχτή καρτέλα. Από την ίδια γραμμή μπορείτε να ψάξετε στο διαδίκτυο ή να ρωτήσετε το WebBrain."
     },
     "card5.num": {
-      "en": "#5 Local",
-      "el": "#5 Τοπικά"
+      "en": "#5 Local AI",
+      "el": "#5 Τοπική AI"
     },
     "card5.title": {
-      "en": "Models on your own machine",
-      "el": "Μοντέλα στον ίδιο σας τον υπολογιστή"
+      "en": "Run AI on your computer",
+      "el": "AI στον υπολογιστή σας"
     },
     "card5.text": {
-      "en": "The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.",
-      "el": "Το Companion μπορεί να εκτελεί τοπικά το Bonsai 2 27B της PrismML και το μοντέλο απόφασης d1 του WebBrain, προσαρμοσμένο στην κάρτα γραφικών σας, με επαλήθευση SHA-256."
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "el": "Το WebBrain Companion ελέγχει πόση μνήμη διαθέτει ο υπολογιστής σας και σας βοηθά να εγκαταστήσετε ένα κατάλληλο μοντέλο AI."
     },
     "card6.num": {
-      "en": "#6 Open",
-      "el": "#6 Ανοιχτό"
+      "en": "#6 Open source",
+      "el": "#6 Ανοιχτός κώδικας"
     },
     "card6.title": {
-      "en": "Open, all the way down",
-      "el": "Ανοιχτό, σε κάθε επίπεδο"
+      "en": "See how Murshid works",
+      "el": "Δείτε πώς λειτουργεί το Murshid"
     },
     "card6.text": {
-      "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
-      "el": "GPL-3.0, χτισμένο στο φως της δημοσιότητας μαζί με το WebBrain. Χωρίς τηλεμετρία στον φυλλομετρητή. Διαβάστε κάθε γραμμή που ακουμπά τις σελίδες σας."
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "el": "Όλοι μπορούν να διαβάσουν τον κώδικα και να δουν πώς χειρίζεται το Murshid τα δεδομένα σας. Ο φυλλομετρητής δεν στέλνει αναφορές χρήσης."
     },
     "card7.num": {
       "en": "#7 Arc mode",
       "el": "#7 Λειτουργία Arc"
     },
     "card7.title": {
-      "en": "Spaces, Boosts &amp; Easels",
-      "el": "Χώροι, Boosts &amp; Easels"
+      "en": "A space for each project",
+      "el": "Ένας χώρος για κάθε έργο"
     },
     "card7.text": {
-      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
-      "el": "Προαιρετική κάθετη μπάρα με έγχρωμους Χώρους, Αγαπημένα, Καρφιτσωμένα URL &amp; φακέλους, Αυτόματη Αρχειοθέτηση 24ω, CSS/JS Boosts + Zapper και καμβάδες Easel."
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "el": "Δώστε σε κάθε έργο το δικό του χρώμα και τις δικές του καρτέλες. Συγκεντρώστε σημειώσεις, συνδέσμους και σκίτσα σε έναν πίνακα."
     },
     "card7.link": {
       "en": "Welcome, Arc users →",
@@ -228,28 +228,28 @@
       "el": "#8 Προστασία"
     },
     "card8.title": {
-      "en": "Shielded, calm &amp; light on RAM",
-      "el": "Θωρακισμένος, ήρεμος &amp; ελαφρύς"
+      "en": "A quieter web",
+      "el": "Πιο ήρεμη περιήγηση"
     },
     "card8.text": {
-      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
-      "el": "Ενσωματωμένο EasyList, EasyPrivacy &amp; Αυστηρό φιλτράρισμα, αναβαθμίσεις HTTPS-Only, διακριτική μπάρα αδειών, παράθυρα Ανώνυμης περιήγησης και ύπνος καρτελών."
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "el": "Το Murshid μπλοκάρει διαφημίσεις και ιχνηλάτες. Μπορεί επίσης να βάζει σε παύση τις καρτέλες που δεν χρησιμοποιείτε για να ελευθερώνει μνήμη."
     },
     "card9.num": {
-      "en": "#9 Local MCP",
-      "el": "#9 Τοπικό MCP"
+      "en": "#9 For developers",
+      "el": "#9 Για προγραμματιστές"
     },
     "card9.title": {
-      "en": "Safe control for external agents",
-      "el": "Ασφαλής έλεγχος για εξωτερικούς agents"
+      "en": "Connect your coding tools",
+      "el": "Συνδέστε τα εργαλεία προγραμματισμού σας"
     },
     "card9.text": {
-      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
-      "el": "Προαιρετικός τοπικός διακομιστής Unix socket / named pipe (<code>--mcp</code>) για Claude Code &amp; Cursor, με έγκριση πελάτη, απόκρυψη κωδικών και αποκλεισμό ιδιωτικών καρτελών."
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "el": "Εσείς αποφασίζετε αν εργαλεία όπως το Claude Code ή το Cursor μπορούν να διαβάζουν τις σελίδες σας και να κάνουν κλικ. Δεν έχουν πρόσβαση στις ιδιωτικές καρτέλες."
     },
     "card9.link": {
-      "en": "Read MCP guide →",
-      "el": "Διαβάστε τον οδηγό MCP →"
+      "en": "Set up MCP →",
+      "el": "Ρύθμιση MCP →"
     },
     "way.eyebrow": {
       "en": "The way",

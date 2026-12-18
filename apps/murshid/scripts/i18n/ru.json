@@ -132,92 +132,92 @@
       "ru": "Полноценный браузер,<br><em>и разум для него.</em>"
     },
     "carries.lede": {
-      "en": "Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.",
-      "ru": "Всё, чего вы ждёте от Chrome, только агент WebBrain вплетён в него, а не прикручен сверху."
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "ru": "Держите вкладки в порядке и обращайтесь за помощью к WebBrain прямо на странице."
     },
     "card1.num": {
       "en": "#1 Browse",
       "ru": "#1 Просмотр"
     },
     "card1.title": {
-      "en": "Chromium, your way",
-      "ru": "Chromium по вашим правилам"
+      "en": "Tabs your way",
+      "ru": "Вкладки там, где удобно"
     },
     "card1.text": {
-      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
-      "ru": "Горизонтальные вкладки с перетаскиванием, группы вкладок, предпросмотр Peek и восстановление сессии — или переключитесь в один клик на вертикальную панель Arc."
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "ru": "Оставьте вкладки сверху или перенесите их на боковую панель. Группируйте страницы по темам и продолжайте с того места, где остановились."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
-      "ru": "#2 Спроси и действуй"
+      "ru": "#2 Спросите и действуйте"
     },
     "card2.title": {
-      "en": "WebBrain in side panel &amp; ⌘T",
-      "ru": "WebBrain в боковой панели и ⌘T"
+      "en": "Get help on any page",
+      "ru": "Помощь на любой странице"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
-      "ru": "Спрашивайте о любой странице, PDF или экране, либо вводите <code>@</code> и <code>/act</code> прямо в ⌘T. Работает в ваших вкладках с кнопкой мгновенной остановки."
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "ru": "Попросите WebBrain кратко пересказать PDF или заполнить форму. Следите за его действиями и в любой момент остановите его одним щелчком."
     },
     "card3.num": {
-      "en": "#3 Tray",
-      "ru": "#3 Трей"
+      "en": "#3 Subscriptions",
+      "ru": "#3 Подписки"
     },
     "card3.title": {
-      "en": "Your AI plans, from the tray",
-      "ru": "Ваши ИИ-подписки — из трея"
+      "en": "Use your existing AI plan",
+      "ru": "Используйте свою подписку на ИИ"
     },
     "card3.text": {
-      "en": "WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.",
-      "ru": "WebBrain Companion сидит в системном трее и предоставляет ваши подписки Claude, ChatGPT, Gemini, Grok, Kimi, Muse и Devin агенту WebBrain по адресу 127.0.0.1. Никаких API-ключей."
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "ru": "Войдите в ChatGPT, Claude или Gemini через WebBrain Companion. На панели инструментов видно, сколько осталось до лимита."
     },
     "card4.num": {
       "en": "#4 Command bar",
       "ru": "#4 Командная строка"
     },
     "card4.title": {
-      "en": "A bar that searches &amp; runs",
-      "ru": "Строка, которая ищет и действует"
+      "en": "Find that tab again",
+      "ru": "Найдите нужную вкладку"
     },
     "card4.text": {
-      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
-      "ru": "Нажмите ⌘T или ⌘L для запросов WebBrain (<code>@</code>, <code>?</code>), быстрых действий (<code>&gt;</code>), открытых вкладок (<code>%</code>), поиска по сайту через Tab или Архива."
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "ru": "Введите пару слов, чтобы найти открытую вкладку. В той же строке можно искать в интернете или задать вопрос WebBrain."
     },
     "card5.num": {
-      "en": "#5 Local",
-      "ru": "#5 Локально"
+      "en": "#5 Local AI",
+      "ru": "#5 Локальный ИИ"
     },
     "card5.title": {
-      "en": "Models on your own machine",
-      "ru": "Модели на вашем собственном компьютере"
+      "en": "Run AI on your computer",
+      "ru": "Запускайте ИИ на своём компьютере"
     },
     "card5.text": {
-      "en": "The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.",
-      "ru": "Companion может локально запускать Bonsai 2 27B от PrismML и модель решений d1 от WebBrain — под ваш GPU, с проверкой по SHA-256."
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "ru": "WebBrain Companion проверит, сколько памяти на вашем компьютере, и поможет установить подходящую модель ИИ."
     },
     "card6.num": {
-      "en": "#6 Open",
-      "ru": "#6 Открытость"
+      "en": "#6 Open source",
+      "ru": "#6 Открытый код"
     },
     "card6.title": {
-      "en": "Open, all the way down",
-      "ru": "Открыт насквозь"
+      "en": "See how Murshid works",
+      "ru": "Узнайте, как устроен Murshid"
     },
     "card6.text": {
-      "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
-      "ru": "GPL-3.0, открытая разработка вместе с WebBrain. Никакой телеметрии в браузере. Читайте каждую строку, что касается ваших страниц."
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "ru": "Каждый может прочитать код и узнать, как Murshid обрабатывает ваши данные. Браузер не отправляет отчёты об использовании."
     },
     "card7.num": {
       "en": "#7 Arc mode",
       "ru": "#7 Режим Arc"
     },
     "card7.title": {
-      "en": "Spaces, Boosts &amp; Easels",
-      "ru": "Пространства, Boost и Холсты"
+      "en": "A space for each project",
+      "ru": "У каждого проекта своё пространство"
     },
     "card7.text": {
-      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
-      "ru": "Опциональная боковая панель с цветными Пространствами, Избранным, Закреплёнными папками, автоархивом за 24 ч, CSS/JS Boost + удалением элементов и Холстами."
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "ru": "Выберите для каждого проекта свой цвет и набор вкладок. Собирайте заметки, ссылки и наброски на одной доске."
     },
     "card7.link": {
       "en": "Welcome, Arc users →",
@@ -228,28 +228,28 @@
       "ru": "#8 Защита"
     },
     "card8.title": {
-      "en": "Shielded, calm &amp; light on RAM",
-      "ru": "Щит, покой и лёгкость для памяти"
+      "en": "A quieter web",
+      "ru": "Меньше шума в сети"
     },
     "card8.text": {
-      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
-      "ru": "Встроенные EasyList, EasyPrivacy и Строгий режим блокировки, HTTPS-Only, неблокирующая панель разрешений, режим Инкогнито и сон вкладок."
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "ru": "Murshid блокирует рекламу и трекеры. Чтобы освободить память, он может приостанавливать работу вкладок, которыми вы не пользуетесь."
     },
     "card9.num": {
-      "en": "#9 Local MCP",
-      "ru": "#9 Локальный MCP"
+      "en": "#9 For developers",
+      "ru": "#9 Для разработчиков"
     },
     "card9.title": {
-      "en": "Safe control for external agents",
-      "ru": "Безопасное управление для агентов"
+      "en": "Connect your coding tools",
+      "ru": "Подключите инструменты разработки"
     },
     "card9.text": {
-      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
-      "ru": "Локальный Unix-сокет / именованный канал (<code>--mcp</code>) для Claude Code и Cursor — с подтверждением клиента, скрытием паролей и изоляцией приватных вкладок."
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "ru": "Вы решаете, разрешить ли Claude Code или Cursor читать страницы и нажимать на кнопки. Вкладки в режиме инкогнито им недоступны."
     },
     "card9.link": {
-      "en": "Read MCP guide →",
-      "ru": "Читать руководство по MCP →"
+      "en": "Set up MCP →",
+      "ru": "Настроить MCP →"
     },
     "way.eyebrow": {
       "en": "The way",

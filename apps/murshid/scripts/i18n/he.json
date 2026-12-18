@@ -132,92 +132,92 @@
       "he": "דפדפן שלם,<br><em>ובתוכו מחשבה.</em>"
     },
     "carries.lede": {
-      "en": "Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.",
-      "he": "כל מה שאתה מצפה מ־Chrome, עם סוכן WebBrain ארוג בתוכו ולא מוברג עליו."
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "he": "שמור על הסדר בלשוניות וקבל עזרה מ־<bdi>WebBrain</bdi> ישירות בדף."
     },
     "card1.num": {
       "en": "#1 Browse",
       "he": "#1 גלישה"
     },
     "card1.title": {
-      "en": "Chromium, your way",
-      "he": "<span lang=\"en\">Chromium</span>, בדרך שלך"
+      "en": "Tabs your way",
+      "he": "הלשוניות שלך, בדרך שלך"
     },
     "card1.text": {
-      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
-      "he": "לשוניות אופקיות עם גרירה, קבוצות לשוניות, תצוגת Peek ושחזור הפעלה — או מעבר בקליק אחד לסרגל צד בסגנון Arc."
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "he": "השאר את הלשוניות למעלה או העבר אותן לצד. סדר דפים קשורים בקבוצות והמשך מאיפה שעצרת."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "he": "#2 שאל ופעל"
     },
     "card2.title": {
-      "en": "WebBrain in side panel &amp; ⌘T",
-      "he": "WebBrain בפאנל הצד וב-⌘T"
+      "en": "Get help on any page",
+      "he": "עזרה בכל דף"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
-      "he": "שאלו על כל דף, PDF או מסך, או הקלידו <code>@</code> ו-<code>/act</code> ישירות ב-⌘T. פועל בלשוניות שלכם לצד כפתור עצירה מיידי."
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "he": "בקש מ־<bdi>WebBrain</bdi> לסכם קובץ <bdi>PDF</bdi> או למלא טופס. אפשר לראות מה הוא עושה ולעצור אותו בלחיצה אחת."
     },
     "card3.num": {
-      "en": "#3 Tray",
-      "he": "#3 מגש"
+      "en": "#3 Subscriptions",
+      "he": "#3 מנויים"
     },
     "card3.title": {
-      "en": "Your AI plans, from the tray",
-      "he": "תוכניות הבינה המלאכותית שלך, מהמגש"
+      "en": "Use your existing AI plan",
+      "he": "השתמש במנוי שכבר יש לך"
     },
     "card3.text": {
-      "en": "WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.",
-      "he": "WebBrain Companion יושב במגש המערכת ומגיש ל־WebBrain, הכתובת 127.0.0.1, את מנויי Claude, ChatGPT, Gemini, Grok, Kimi, Muse ו־Devin שלך. בלי מפתחות API."
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "he": "התחבר ל־<bdi>ChatGPT</bdi>, ל־<bdi>Claude</bdi> או ל־<bdi>Gemini</bdi> דרך <bdi>WebBrain Companion</bdi>. בסרגל הכלים תוכל לראות כמה נשאר מהמכסה שלך."
     },
     "card4.num": {
       "en": "#4 Command bar",
       "he": "#4 שורת הפקודה"
     },
     "card4.title": {
-      "en": "A bar that searches &amp; runs",
-      "he": "שורה שמחפשת ומבצעת"
+      "en": "Find that tab again",
+      "he": "איפה הלשונית ההיא?"
     },
     "card4.text": {
-      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
-      "he": "לחצו <bdi dir=\"ltr\">⌘T</bdi> או <bdi dir=\"ltr\">⌘L</bdi> עבור פרומפטים של WebBrain (<code>@</code>, <code>?</code>), פעולות (<code>&gt;</code>), לשוניות פתוחות (<code>%</code>), חיפוש באתר ב-Tab והארכיון."
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "he": "הקלד כמה מילים כדי למצוא לשונית פתוחה. מאותה שורה אפשר גם לחפש באינטרנט או לשאול את <bdi>WebBrain</bdi> שאלה."
     },
     "card5.num": {
-      "en": "#5 Local",
-      "he": "#5 מקומי"
+      "en": "#5 Local AI",
+      "he": "#5 בינה מלאכותית מקומית"
     },
     "card5.title": {
-      "en": "Models on your own machine",
-      "he": "מודלים על המחשב שלך"
+      "en": "Run AI on your computer",
+      "he": "בינה מלאכותית במחשב שלך"
     },
     "card5.text": {
-      "en": "The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.",
-      "he": "Companion יכול להריץ מקומית את <bdi>Bonsai 2 27B</bdi> של PrismML ואת מודל ההכרעות d1 של WebBrain, בהתאמה לגודל מעבד הגרפי שלך, מאומתים באמצעות <bdi>SHA-256</bdi>."
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "he": "<bdi>WebBrain Companion</bdi> בודק כמה זיכרון יש במחשב ועוזר לך להתקין מודל בינה מלאכותית שמתאים לו."
     },
     "card6.num": {
-      "en": "#6 Open",
-      "he": "#6 פתוח"
+      "en": "#6 Open source",
+      "he": "#6 קוד פתוח"
     },
     "card6.title": {
-      "en": "Open, all the way down",
-      "he": "פתוח, עד השורה האחרונה"
+      "en": "See how Murshid works",
+      "he": "איך <span lang=\"en\">Murshid</span> עובד?"
     },
     "card6.text": {
-      "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
-      "he": "ברישיון <bdi>GPL-3.0</bdi>, ונבנה לעיני כל יחד עם WebBrain. בלי טלמטריה בדפדפן. קרא כל שורה שנוגעת בדפים שלך."
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "he": "כל אחד יכול לקרוא את הקוד ולראות איך <bdi>Murshid</bdi> מטפל בנתונים שלך. הדפדפן לא שולח דוחות שימוש."
     },
     "card7.num": {
       "en": "#7 Arc mode",
       "he": "#7 מצב Arc"
     },
     "card7.title": {
-      "en": "Spaces, Boosts &amp; Easels",
-      "he": "מרחבים, Boosts ו-Easels"
+      "en": "A space for each project",
+      "he": "מרחב לכל פרויקט"
     },
     "card7.text": {
-      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
-      "he": "סרגל צד אופציונלי עם מרחבים צבעוניים, מועדפים, סימניות נעוצות, ארכיון אוטומטי תוך 24 שעות, התאמות CSS/JS ומחק רכיבים ולוחות ציור."
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "he": "בחר לכל פרויקט צבע וקבוצת לשוניות משלו. רכז פתקים, קישורים ושרטוטים על לוח אחד."
     },
     "card7.link": {
       "en": "Welcome, Arc users →",
@@ -228,28 +228,28 @@
       "he": "#8 הגנה"
     },
     "card8.title": {
-      "en": "Shielded, calm &amp; light on RAM",
-      "he": "מוגן, רגוע וקל על הזיכרון"
+      "en": "A quieter web",
+      "he": "גלישה שקטה יותר"
     },
     "card8.text": {
-      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
-      "he": "חסימת EasyList, EasyPrivacy ומצב מחמיר מובנה, שדרוג HTTPS-Only, סרגל הרשאות לא חוסם, חלונות גלישה בסתר והרדמת לשוניות."
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "he": "<bdi>Murshid</bdi> חוסם פרסומות וכלי מעקב. כדי לפנות זיכרון, הוא יכול גם להשהות לשוניות שאינן בשימוש."
     },
     "card9.num": {
-      "en": "#9 Local MCP",
-      "he": "#9 MCP מקומי"
+      "en": "#9 For developers",
+      "he": "#9 למפתחים"
     },
     "card9.title": {
-      "en": "Safe control for external agents",
-      "he": "שליטה בטוחה לסוכנים חיצוניים"
+      "en": "Connect your coding tools",
+      "he": "חבר את כלי הפיתוח שלך"
     },
     "card9.text": {
-      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
-      "he": "שרת Unix socket / named pipe מקומי (<code>--mcp</code>) ל-<bdi>Claude Code</bdi> ו-<bdi>Cursor</bdi>, עם אישור לכל לקוח, הסתרת סיסמאות וחסימת לשוניות פרטיות."
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "he": "אתה מחליט אם כלים כמו <bdi>Claude Code</bdi> או <bdi>Cursor</bdi> יוכלו לקרוא דפים וללחוץ על קישורים. אין להם גישה ללשוניות גלישה בסתר."
     },
     "card9.link": {
-      "en": "Read MCP guide →",
-      "he": "קראו את מדריך ה-MCP ←"
+      "en": "Set up MCP →",
+      "he": "הגדרת <span lang=\"en\">MCP</span> ←"
     },
     "way.eyebrow": {
       "en": "The way",

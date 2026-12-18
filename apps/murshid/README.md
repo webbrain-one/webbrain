@@ -448,10 +448,10 @@ For the macOS build and update checks, see the [0.1.11 Mac handoff](docs/macos-0
 The homepage's pictures are gold halftone prints of public-domain paintings
 and photographs: Osman Hamdi Bey's *Islamic Theologian* (1902) in the hero, a
 Mevlevi dervish of the Vanmour series (Rijksmuseum) beside "The way", and
-details of Osman Hamdi Bey's *Public Scribe* and *The Tortoise Trainer* and of
-19th-century photographs of Mevlevi dervishes (Rijksmuseum) on the feature
-cards. `scripts/art/sources/` holds the parts of them that are used, with
-their sources and licence notes.
+details of Osman Hamdi Bey's *Public Scribe* and *The Tortoise Trainer* on
+the feature cards. The cards also use photographs of Mevlevi dervishes
+(Rijksmuseum) and of Osman Hamdi Bey at work. `scripts/art/sources/` holds
+the source images and licence notes.
 
 `scripts/art/halftone.py` raises the local contrast, pushes the backgrounds
 away, and prints each picture as a 45° dot screen whose dots grow with the

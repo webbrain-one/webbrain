@@ -133,92 +133,92 @@
       "fa": "مرورگری کامل،<br><em>و خردی که آن را می‌گرداند.</em>"
     },
     "carries.lede": {
-      "en": "Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.",
-      "fa": "هر آنچه از Chrome انتظار دارید، با عامل WebBrain که در تار و پودش بافته شده، نه آنکه بعداً به آن وصله شده باشد."
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "fa": "زبانه‌هایتان را مرتب کنید و در همان صفحه از <bdi>WebBrain</bdi> کمک بگیرید."
     },
     "card1.num": {
       "en": "#1 Browse",
       "fa": "#۱ مرور"
     },
     "card1.title": {
-      "en": "Chromium, your way",
-      "fa": "<span lang=\"en\">Chromium</span>، به روش شما"
+      "en": "Tabs your way",
+      "fa": "زبانه‌ها به سلیقهٔ شما"
     },
     "card1.text": {
-      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
-      "fa": "زبانه‌های افقی با کشیدن و جابه‌جایی، گروه‌های رنگی، پیش‌نمایش <bdi>Peek</bdi> و بازیابی نشست — یا با یک کلیک به نوار کناری <bdi>Arc</bdi> بروید."
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "fa": "زبانه‌ها را بالای صفحه نگه دارید یا به کنار صفحه ببرید. صفحه‌های مرتبط را گروه‌بندی کنید و از همان‌جا که مانده بودید ادامه دهید."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "fa": "#۲ بپرس و انجام بده"
     },
     "card2.title": {
-      "en": "WebBrain in side panel &amp; ⌘T",
-      "fa": "<span lang=\"en\">WebBrain</span> در پنل کناری و <bdi dir=\"ltr\">⌘T</bdi>"
+      "en": "Get help on any page",
+      "fa": "کمک در هر صفحه"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
-      "fa": "درباره هر صفحه، <bdi>PDF</bdi> یا تصویر بپرسید، یا مستقیم در <bdi dir=\"ltr\">⌘T</bdi> با <code>@</code> و <code>/act</code> فرمان دهید. همراه با دکمه توقف فوری در تب‌های خودتان کار می‌کند."
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "fa": "از <bdi>WebBrain</bdi> بخواهید یک فایل <bdi>PDF</bdi> را خلاصه کند یا فرمی را پر کند. کارش را ببینید و هر وقت خواستید با یک کلیک متوقفش کنید."
     },
     "card3.num": {
-      "en": "#3 Tray",
-      "fa": "#۳ سینی سیستم"
+      "en": "#3 Subscriptions",
+      "fa": "#۳ اشتراک‌ها"
     },
     "card3.title": {
-      "en": "Your AI plans, from the tray",
-      "fa": "اشتراک‌های هوش مصنوعی‌تان، از سینی سیستم"
+      "en": "Use your existing AI plan",
+      "fa": "از اشتراک فعلی‌تان استفاده کنید"
     },
     "card3.text": {
-      "en": "WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.",
-      "fa": "WebBrain Companion در سینی سیستم می‌نشیند و اشتراک‌های Claude،‏ ChatGPT،‏ Gemini،‏ Grok،‏ Kimi،‏ Muse و Devin شما را روی 127.0.0.1 در اختیار WebBrain می‌گذارد. بدون کلید API."
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "fa": "از طریق <bdi>WebBrain Companion</bdi> وارد حساب <bdi>ChatGPT</bdi>، <bdi>Claude</bdi> یا <bdi>Gemini</bdi> شوید. در نوار ابزار ببینید چقدر از سهمیه‌تان باقی مانده است."
     },
     "card4.num": {
       "en": "#4 Command bar",
       "fa": "#۴ نوار فرمان"
     },
     "card4.title": {
-      "en": "A bar that searches &amp; runs",
-      "fa": "نواری که می‌جوید و اجرا می‌کند"
+      "en": "Find that tab again",
+      "fa": "زبانه‌تان را دوباره پیدا کنید"
     },
     "card4.text": {
-      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
-      "fa": "برای فرمان‌های <bdi>WebBrain</bdi> (<code>@</code>، <code>?</code>)، کارهای سریع (<code>&gt;</code>)، زبانه‌های باز (<code>%</code>)، جستجوی سایت با <bdi>Tab</bdi> یا بایگانی، <bdi dir=\"ltr\">⌘T</bdi> یا <bdi dir=\"ltr\">⌘L</bdi> را بزنید."
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "fa": "برای پیدا کردن یک زبانهٔ باز، چند کلمه بنویسید. از همان نوار می‌توانید در وب جست‌وجو کنید یا از <bdi>WebBrain</bdi> بپرسید."
     },
     "card5.num": {
-      "en": "#5 Local",
-      "fa": "#۵ محلی"
+      "en": "#5 Local AI",
+      "fa": "#۵ هوش مصنوعی محلی"
     },
     "card5.title": {
-      "en": "Models on your own machine",
-      "fa": "مدل‌ها روی رایانهٔ خودتان"
+      "en": "Run AI on your computer",
+      "fa": "هوش مصنوعی روی رایانهٔ خودتان"
     },
     "card5.text": {
-      "en": "The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.",
-      "fa": "Companion می‌تواند <bdi>Bonsai 2 27B</bdi> از PrismML و مدل تصمیم‌گیری d1 از WebBrain را به‌صورت محلی اجرا کند؛ متناسب با GPU شما و با بررسی <bdi>SHA-256</bdi>."
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "fa": "<bdi>WebBrain Companion</bdi> میزان حافظهٔ رایانه‌تان را بررسی می‌کند و در نصب یک مدل هوش مصنوعی متناسب با آن به شما کمک می‌کند."
     },
     "card6.num": {
-      "en": "#6 Open",
-      "fa": "#۶ باز"
+      "en": "#6 Open source",
+      "fa": "#۶ متن‌باز"
     },
     "card6.title": {
-      "en": "Open, all the way down",
-      "fa": "باز، تا آخرین خط"
+      "en": "See how Murshid works",
+      "fa": "<span lang=\"en\">Murshid</span> چطور کار می‌کند؟"
     },
     "card6.text": {
-      "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
-      "fa": "با مجوز <bdi>GPL-3.0</bdi> و در کنار WebBrain، آشکارا ساخته می‌شود. مرورگر هیچ داده‌ای از شما برای سنجش (تله‌متری) نمی‌فرستد. هر خطی را که به صفحه‌هایتان دست می‌زند بخوانید."
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "fa": "هر کسی می‌تواند کد را بخواند و ببیند <bdi>Murshid</bdi> با داده‌های شما چه می‌کند. مرورگر گزارشی از نحوهٔ استفادهٔ شما نمی‌فرستد."
     },
     "card7.num": {
       "en": "#7 Arc mode",
       "fa": "#۷ حالت <span lang=\"en\">Arc</span>"
     },
     "card7.title": {
-      "en": "Spaces, Boosts &amp; Easels",
-      "fa": "فضاها، <span lang=\"en\">Boosts</span> و <span lang=\"en\">Easels</span>"
+      "en": "A space for each project",
+      "fa": "فضایی برای هر پروژه"
     },
     "card7.text": {
-      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
-      "fa": "نوار کناری اختیاری با فضاهای رنگی، برگزیده‌ها، زبانه‌های سنجاق‌شده، بایگانی خودکار ۲۴ ساعته، <bdi>CSS/JS</bdi> و پاک‌کن عناصر، و تخته‌های یادداشت."
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "fa": "برای هر پروژه یک رنگ و یک گروه زبانه در نظر بگیرید. یادداشت‌ها، پیوندها و طرح‌هایتان را روی یک تخته کنار هم بگذارید."
     },
     "card7.link": {
       "en": "Welcome, Arc users →",
@@ -229,28 +229,28 @@
       "fa": "#۸ حفاظت"
     },
     "card8.title": {
-      "en": "Shielded, calm &amp; light on RAM",
-      "fa": "سپردار، آرام و کم‌مصرف"
+      "en": "A quieter web",
+      "fa": "وب‌گردی آرام‌تر"
     },
     "card8.text": {
-      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
-      "fa": "مسدودسازی <bdi>EasyList</bdi>، <bdi>EasyPrivacy</bdi> و حالت سخت‌گیرانه، ارتقای <bdi>HTTPS-Only</bdi>، نوار مجوز غیرمزاحم، پنجره ناشناس و خواب خودکار زبانه‌ها."
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "fa": "<bdi>Murshid</bdi> تبلیغات و ردیاب‌ها را مسدود می‌کند. برای آزاد کردن حافظه می‌تواند زبانه‌هایی را که استفاده نمی‌کنید موقتاً متوقف کند."
     },
     "card9.num": {
-      "en": "#9 Local MCP",
-      "fa": "#۹ <span lang=\"en\">MCP</span> محلی"
+      "en": "#9 For developers",
+      "fa": "#۹ برای برنامه‌نویسان"
     },
     "card9.title": {
-      "en": "Safe control for external agents",
-      "fa": "کنترل امن برای عامل‌های بیرونی"
+      "en": "Connect your coding tools",
+      "fa": "ابزارهای برنامه‌نویسی‌تان را وصل کنید"
     },
     "card9.text": {
-      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
-      "fa": "سرور محلی اختیاری روی سوکت <bdi>Unix</bdi> یا لوله <bdi>Windows</bdi> (<code>--mcp</code>) برای <bdi>Claude Code</bdi> و <bdi>Cursor</bdi>، با تایید هر کلاینت و پنهان‌سازی گذرواژه."
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "fa": "شما تعیین می‌کنید که ابزارهایی مثل <bdi>Claude Code</bdi> یا <bdi>Cursor</bdi> اجازه دارند صفحه‌هایتان را بخوانند و روی آن‌ها کلیک کنند یا نه. این ابزارها به زبانه‌های ناشناس دسترسی ندارند."
     },
     "card9.link": {
-      "en": "Read MCP guide →",
-      "fa": "راهنمای <span lang=\"en\">MCP</span> را بخوانید ←"
+      "en": "Set up MCP →",
+      "fa": "راه‌اندازی <span lang=\"en\">MCP</span> ←"
     },
     "way.eyebrow": {
       "en": "The way",
