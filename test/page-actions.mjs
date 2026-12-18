@@ -44,14 +44,20 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     page.setDefaultTimeout(4000);
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    const html = (await read(build, 'src/ui/sidepanel.html')).replace(/<script[^>]*>[\s\S]*?<\/script>/g, '');
+    const html = await read(build, 'src/ui/sidepanel.html');
+    // Load the real markup, stubbing startup scripts until the panel fixture is ready.
+    let loadingPanel = true;
     await page.route('**/*', async route => {
+      if (loadingPanel && route.request().resourceType() === 'script') {
+        return route.fulfill({ contentType: 'text/javascript', body: '' });
+      }
       const path = new URL(route.request().url()).pathname.slice(1);
       if (path === 'src/ui/sidepanel.html') return route.fulfill({ contentType: 'text/html', body: html });
       if (!/^(src|styles)\/[\w./-]+\.(m?js|css)$/.test(path)) return route.abort();
       await route.fulfill({ contentType: path.endsWith('css') ? 'text/css' : 'text/javascript', body: await read(build, path) });
     });
     await page.goto('https://panel.invalid/src/ui/sidepanel.html');
+    loadingPanel = false;
     // The isolated content script and panel communicate through the same
     // message interface as an installed build. The document is a separate tab.
     const article = await page.context().newPage();

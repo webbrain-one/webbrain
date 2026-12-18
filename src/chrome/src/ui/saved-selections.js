@@ -210,7 +210,9 @@ function citation(style, source, meta, bibKeys = new Set()) {
     bibKeys.add(key);
     const fields = { title, author: authors.join(' and '), year, journal, volume, number: issue, pages: pages.join('--'), doi, url: source.url };
     const rows = Object.entries(fields).filter(([, value]) => value).map(([name, value]) => {
-      const safe = value.replace(/[\\{}]/g, '').replace(/[%&#_$]/g, '\\$&');
+      // Remove TeX control sequences and grouping characters in the same
+      // pass that quotes punctuation. Page data cannot supply an escape.
+      const safe = value.replace(/[\\{}%&#_$]/g, char => '\\{}'.includes(char) ? '' : '\\' + char);
       return '  ' + name + ' = {' + safe + '}';
     });
     return '@' + (journal ? 'article' : 'misc') + '{' + key + ',\n' + rows.join(',\n') + '\n}';
