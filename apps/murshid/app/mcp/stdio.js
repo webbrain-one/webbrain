@@ -36,7 +36,13 @@ function bridgeStdio(socketPath = resolveSocketPath()) {
     process.stderr.write('[murshid-mcp] Make sure Murshid is running with Settings > External Agents (MCP) enabled.\n');
     process.exit(1);
   });
-  process.stdin.pipe(sock);
+  // Windows Electron can expose a dummy stdin that ends immediately even
+  // though the MCP client supplied a real pipe on file descriptor zero.
+  const input = process.platform === 'win32' && process.stdin.fd == null
+    ? require('node:fs').createReadStream(null, { fd: 0, autoClose: false })
+    : process.stdin;
+  input.on('error', (error) => sock.destroy(error));
+  input.pipe(sock);
   sock.pipe(process.stdout);
   sock.on('close', () => process.exit(0));
 }

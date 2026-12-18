@@ -131,14 +131,14 @@
   </header>
 
   <aside id="sidebar" hidden>
-    <div id="sidebar-head">
+    <div id="sidebar-head" data-workspace>
       <span id="space-dot"></span>
       <span id="space-name"></span>
       <button id="space-add" class="icon-button small" title="New Space" aria-label="New Space" data-t-title="arc.newSpace" data-t-aria-label="arc.newSpace"><svg><use href="#i-plus"/></svg></button>
     </div>
 
     <div id="sidebar-scroll">
-      <section class="sb-section">
+      <section class="sb-section" data-workspace>
         <div class="sb-section-head">
           <span id="fav-label"></span>
           <button id="fav-add" class="sb-mini-btn" type="button"></button>
@@ -146,7 +146,7 @@
         <div id="favorites-grid"></div>
       </section>
 
-      <section class="sb-section">
+      <section class="sb-section" data-workspace>
         <div class="sb-section-head">
           <span id="pinned-label"></span>
           <div class="sb-head-actions">
@@ -177,7 +177,7 @@
       </section>
     </div>
 
-    <div id="sidebar-foot">
+    <div id="sidebar-foot" data-workspace>
       <div id="space-switcher"></div>
       <div id="library-bar">
         <button id="lib-archive" class="lib-btn" type="button"><svg><use href="#i-archive"/></svg><span id="lib-archive-label"></span></button>

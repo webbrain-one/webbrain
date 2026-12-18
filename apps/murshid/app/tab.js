@@ -162,10 +162,19 @@ class Tab {
     this.errorFor = null; // URL whose load failed; the address bar keeps showing it.
     this.errorPages = new Set(); // addresses this tab has shown murshid://error for
     this.freshErrorFor = null; // the address whose murshid://error page is loading now
-    this.initialUrl = url ? (mapInternal(url) === 'murshid://newtab' ? this.ctx.newTabUrl() : mapInternal(url)) : '';
+    this.initialUrl = url ? this.resolveUrl(url) : '';
     this.zoomShown = false;
     this.wire();
     if (url) this.load(url);
+  }
+
+  resolveUrl(url) {
+    const target = mapInternal(url) || 'murshid://newtab';
+    // The trailing slash is intentional on the extension's opt-out redirect
+    // (crx/bridge.js internalTarget). It must load the built-in page directly.
+    if (target !== 'murshid://newtab') return target;
+    // Extension pages are unavailable in the private session.
+    return this.owner.incognito ? 'murshid://newtab/' : this.ctx.newTabUrl();
   }
 
   load(url) {
@@ -174,12 +183,10 @@ class Tab {
       this.wake({ loadUrl: url });
       return;
     }
-    const target = mapInternal(url) || 'murshid://newtab';
     this.errorFor = null;
     this.crashed = false;
     this.lastActiveAt = Date.now();
-    const resolved = target === 'murshid://newtab' ? this.ctx.newTabUrl() : target;
-    this.wc.loadURL(resolved).catch(() => {
+    this.wc.loadURL(this.resolveUrl(url)).catch(() => {
       // Navigation errors surface through did-fail-load.
     });
   }
@@ -238,7 +245,7 @@ class Tab {
     this.discarded = false;
     this.title = this.savedTitle || '';
     this.favicon = this.savedFavicon || null;
-    this.initialUrl = mapInternal(targetUrl) === 'murshid://newtab' ? this.ctx.newTabUrl() : mapInternal(targetUrl);
+    this.initialUrl = this.resolveUrl(targetUrl);
     this.ctx.crx?.migrateTabId?.(oldId, this.id);
     if (!this.owner.incognito) {
       try { this.ctx.extensions?.addTab?.(this.wc, this.owner.win); } catch {}
@@ -265,6 +272,7 @@ class Tab {
   }
 
   sleepSnapshot() {
+    const url = this.url;
     return {
       id: this.id,
       lastActiveAt: this.lastActiveAt,
@@ -275,7 +283,8 @@ class Tab {
       isNewTab: this.isNewTabPage(),
       discarded: this.discarded,
       sleeping: this.sleeping,
-      url: this.url,
+      url,
+      ...this.owner.spaces?.savedTabFlags(this.spaceId, url),
     };
   }
 
@@ -345,6 +354,12 @@ class Tab {
       }
     });
     wc.on('did-navigate', (_event, url, httpResponseCode) => {
+      // Electron focuses the new renderer at commit, after selectTab has
+      // already focused the address bar. Keep typing in the same field.
+      if (this === this.owner.activeTab && this.isNewTabPage() && wc.isFocused()) {
+        if (this.initialUrl) this.owner.ui.focus();
+        else this.owner.focusOmnibox();
+      }
       this.initialUrl = '';
       this.hasDirtyInput = false;
       this.ctx.httpsOnly?.clearUpgrade?.(wc.id, url);

@@ -651,7 +651,7 @@ async function init() {
   }
   if (autoGroupTabsToggle) autoGroupTabsToggle.checked = stored[AUTO_GROUP_TABS_KEY] !== false;
   // Safari's research retention is an explicit opt-in, off by default.
-  if (helpImproveToggle) helpImproveToggle.checked = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain !== false; // on by default
+  if (helpImproveToggle) helpImproveToggle.checked = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain === true;
   if (maxStepsRange && stepsValueLabel) {
     if (isUnlimitedMaxAgentSteps(stored.maxAgentSteps)) {
       maxStepsRange.value = MAX_AGENT_STEPS_UNLIMITED_SENTINEL;

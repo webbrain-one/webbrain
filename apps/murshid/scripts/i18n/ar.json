@@ -421,8 +421,8 @@
       "ar": "الخصوصية<br><em>حيث تهمّ.</em>"
     },
     "privacy.text": {
-      "en": "Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.",
-      "ar": "يبقى السجل والمساحات والتخصيصات والأذونات داخل مجلد ملفك الشخصي فقط — ولا يغادر جهازك أبدًا. نوافذ التصفح الخفي لا تترك أي أثر، بينما تحمي قوائم الحظر و <bdi>HTTPS-Only</bdi> كل زيارة."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
+      "ar": "يحفظ Murshid سجلّ التصفح والمساحات والتخصيصات والأذونات في ملفك الشخصي المحلي. لا تُضاف الصفحات التي تفتحها في وضع التصفح الخفي إلى السجل أو المساحات. تبقى الملفات التي تنزّلها على جهازك. يكون WebBrain معطّلًا في وضع التصفح الخفي."
     },
     "footer.nav": {
       "en": "Footer",

@@ -11659,7 +11659,7 @@ export class Agent extends LoopDetector {
       return await client.evaluate({ ...args,
         ...(compass ? {
           headers: { 'X-WebBrain-Device-Id': compass.deviceGuid || '', 'X-WebBrain-Client': 'extension',
-            'X-WebBrain-Help-Improve': compass.helpImproveWebBrain === false ? '0' : '1', ...args.headers },
+            ...args.headers, 'X-WebBrain-Help-Improve': compass.helpImproveWebBrain === true ? '1' : '0' },
           metadata: { session_id: this.conversationIds.get(tabId), ...args.metadata },
         } : {}),
         beforeRequest: async () => {
@@ -30017,7 +30017,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
     if (String(provider?.config?.providerName || '').toLowerCase() === 'webbrain-cloud') {
       try {
         const sessionId = this.conversationIds.get(tabId) || null;
-        if (sessionId && provider?.config?.helpImproveWebBrain !== false) {
+        if (sessionId && provider?.config?.helpImproveWebBrain === true) {
           let extensionVersion = '';
           try { extensionVersion = chrome.runtime.getManifest().version || ''; } catch {}
           const item = buildTerminalRuntimeEvent({

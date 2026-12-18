@@ -470,25 +470,26 @@ class McpServer {
             tab.wc.focus();
             tab.wc.sendInputEvent({ type: 'mouseDown', x: point.x, y: point.y, button: 'left', clickCount: 1 });
             tab.wc.sendInputEvent({ type: 'mouseUp', x: point.x, y: point.y, button: 'left', clickCount: 1 });
-            if (args.clear) {
-              // Only clear the field we actually clicked. Keep the selector out
-              // of executable source and use an isolated DOM environment.
-              const selector = encodeURIComponent(this.resolveSelector(tab.id, args));
-              const cleared = await tab.wc.executeJavaScriptInIsolatedWorld(1001, [{ code: `(() => {
-                const el = document.querySelector(decodeURIComponent("${selector}"));
-                if (!el || !('value' in el) || el.readOnly || el.disabled) return false;
-                el.focus();
-                if (el !== document.activeElement) return false;
+            // The click can still be in flight. Verify the requested editor
+            // before sending any text, including when appending to a field.
+            const selector = encodeURIComponent(this.resolveSelector(tab.id, args));
+            const ready = await tab.wc.executeJavaScriptInIsolatedWorld(1001, [{ code: `(() => {
+              const el = document.querySelector(decodeURIComponent("${selector}"));
+              if (!el || el.readOnly || el.disabled) return false;
+              el.focus();
+              if (el !== document.activeElement) return false;
+              if (${Boolean(args.clear)}) {
+                if (!('value' in el)) return false;
                 el.value = '';
                 el.dispatchEvent(new Event('input', { bubbles: true }));
-                return el === document.activeElement;
-              })()` }]);
-              if (!cleared) throw new Error('Could not clear the requested field safely.');
-            }
+              }
+              return el === document.activeElement;
+            })()` }]);
+            if (!ready) throw new Error('Could not focus the requested field safely.');
           }
-          for (const ch of String(args.text || '')) {
-            tab.wc.sendInputEvent({ type: 'char', keyCode: ch });
-          }
+          // Chromium can drop standalone char events after switching views.
+          // Commit the full string through the focused editor, including IME text.
+          if (args.text) await tab.wc.insertText(String(args.text));
           if (args.submit) {
             tab.wc.sendInputEvent({ type: 'keyDown', keyCode: 'Return' });
             tab.wc.sendInputEvent({ type: 'keyUp', keyCode: 'Return' });

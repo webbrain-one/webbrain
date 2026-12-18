@@ -247,7 +247,7 @@ export class OpenAICompatibleProvider extends BaseLLMProvider {
     if (providerName === 'webbrain-cloud') {
       if (this.config.deviceGuid) headers['X-WebBrain-Device-Id'] = this.config.deviceGuid;
       headers['X-WebBrain-Client'] = 'extension';
-      const helpImprove = options.helpImprove ?? (this.config.helpImproveWebBrain === false ? '0' : '1');
+      const helpImprove = options.helpImprove ?? (this.config.helpImproveWebBrain === true ? '1' : '0');
       headers['X-WebBrain-Help-Improve'] = helpImprove;
       if (helpImprove === '1' && this.config.baseUrl === 'https://webbrain.cloud/v1'
           && this.config._providerId === 'webbrain_cloud' && /^[a-f0-9]{32}$/.test(options.visualTrainingRunId || '')) {

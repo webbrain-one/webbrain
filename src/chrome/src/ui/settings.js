@@ -717,7 +717,7 @@ async function init() {
   if (selectionShortcutToggle) selectionShortcutToggle.checked = stored.selectionShortcutEnabled !== false;
   if (pdfViewerToggle) pdfViewerToggle.checked = stored.pdfViewerEnabled === undefined || stored.pdfViewerEnabled === true;
   if (autoGroupTabsToggle) autoGroupTabsToggle.checked = stored[AUTO_GROUP_TABS_KEY] !== false;
-  if (helpImproveToggle) helpImproveToggle.checked = stored.helpImproveWebBrain !== false; // on by default
+  if (helpImproveToggle) helpImproveToggle.checked = stored.helpImproveWebBrain === true;
   if (newTabToggle) newTabToggle.checked = stored.newTabEnabled === true; // opt-in: off until chosen
   // On Edge the new tab cannot be handed back to the browser (the local-ntp scheme
   // is blocked and edge://newtab re-triggers our override), so the gate always shows

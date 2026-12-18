@@ -546,9 +546,21 @@ html[dir="rtl"] #address, html[dir="rtl"] #find-input { text-align: right; }
 
 body.incognito {
   --strip: #19141b;
+  --strip-hover: #342b38;
   --toolbar: #241d27;
   --omni: #151017;
   --omni-focus: #0e0a10;
+  --text: #f1e6d0;
+  --muted: #c4b5c7;
+  --faint: #95839a;
+  --border: #493c4e;
+  --gold: #d4a64a;
+  --gold-soft: rgba(212, 166, 74, 0.14);
+  --hover: rgba(241, 230, 208, 0.10);
+  --press: rgba(241, 230, 208, 0.16);
+  --panel: #241d27;
+  color-scheme: dark;
+  color: var(--text);
 }
 
 body.arc #strip, body.app-mode #strip { display: none; }
@@ -567,6 +579,21 @@ body.arc.mac.controls-end #toolbar, body.app-mode.mac.controls-end #toolbar {
 body.arc.fullscreen #toolbar, body.app-mode.fullscreen #toolbar { padding-inline: 10px; }
 body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button, body.app-mode #toolbar form {
   -webkit-app-region: no-drag;
+}
+
+/* On a split screen keep the address editable and Menu clear of the
+   native window buttons, even while a download or update is visible. */
+@media (max-width: 680px) {
+  #site-search-hint { display: none; }
+  #site-search-label { max-width: 68px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  body.arc #toolbar, body.app-mode #toolbar { gap: 0; }
+  body.arc #toolbar .icon-button, body.app-mode #toolbar .icon-button { width: 26px; }
+  body.arc #omnibox, body.app-mode #omnibox { margin-inline: 3px; padding-inline: 6px; gap: 3px; }
+  #omnibox:has(#site-search-chip:not([hidden])) #site { display: none; }
+}
+@media (max-width: 600px) {
+  body.arc #boost-btn, body.app-mode #boost-btn { display: none; }
+  body.arc #toolbar .toolbar-pill, body.app-mode #toolbar .toolbar-pill { padding-inline: 3px; }
 }
 
 /* ----------------------------------------------------- first-launch banner & permissions */
@@ -645,6 +672,8 @@ body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button,
 
 /* ----------------------------------------------------- Arc vertical sidebar */
 
+body.incognito #sidebar [data-workspace] { display: none; }
+
 #sidebar {
   position: absolute;
   inset-inline-start: 0;
@@ -718,7 +747,8 @@ body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button,
   color: var(--muted);
   cursor: pointer;
 }
-.sb-mini-btn:hover { background: var(--hover); color: var(--text); }
+.sb-mini-btn:enabled:hover { background: var(--hover); color: var(--text); }
+.sb-mini-btn:disabled { color: var(--faint); cursor: default; }
 
 #favorites-grid {
   display: grid;
@@ -774,7 +804,7 @@ body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button,
 .sb-row .sb-ico { width: 15px; height: 15px; flex: none; display: grid; place-items: center; }
 .sb-row .sb-ico img { width: 15px; height: 15px; border-radius: 3px; }
 .sb-row .sb-ico svg { width: 14px; height: 14px; }
-.sb-row .sb-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sb-row .sb-act {
   opacity: 0;
   width: 18px;
@@ -792,14 +822,25 @@ body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button,
 .sb-folder-head {
   display: flex;
   align-items: center;
-  gap: 6px;
   height: 28px;
   padding: 0 6px;
   border-radius: 7px;
   color: var(--text);
+}
+.sb-folder-toggle {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  text-align: start;
   font-weight: 600;
   cursor: pointer;
 }
+.sb-folder-toggle[aria-expanded="false"] { color: var(--muted); }
+.sb-folder-head .sb-mini-btn { height: 24px; white-space: nowrap; }
+.sb-folder-head .sb-folder-remove { font-size: 14px; width: 24px; }
 .sb-folder-head:hover { background: var(--hover); }
 .sb-folder-head svg { width: 14px; height: 14px; color: var(--space-color, var(--gold)); }
 .sb-folder-body { padding-inline-start: 12px; }
@@ -837,6 +878,9 @@ body.arc #toolbar button, body.arc #toolbar form, body.app-mode #toolbar button,
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+  max-height: min(108px, 20vh);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 .space-pill {
   height: 24px;

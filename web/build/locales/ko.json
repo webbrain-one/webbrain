@@ -199,7 +199,7 @@
   "features.multi_provider.title": "멀티 프로바이더 LLM",
   "features.multi_provider.desc": "로컬 llama.cpp, OpenAI, Claude, OpenRouter와 작동합니다. 원하는 모델을 사용하거나 — 로컬 AI로 완전히 오프라인에서 실행하세요.",
   "features.privacy.title": "프라이버시 우선",
-  "features.privacy.desc": "로컬 모델 요청은 기기 내에 머뭅니다. 클라우드 제공업체는 사용자가 전송한 콘텐츠를 받습니다. Compass의 «WebBrain 개선에 참여»는 기본으로 켜져 있으며 대상 상호작용을 개선과 학습을 위해 공유할 수 있습니다. 설정에서 끌 수 있습니다. 완전한 오픈소스입니다.",
+  "features.privacy.desc": "로컬 모델 요청은 기기 내에 머뭅니다. 클라우드 제공업체는 사용자가 전송한 콘텐츠를 받습니다. Compass의 «WebBrain 개선에 참여»는 기본적으로 꺼져 있습니다. 설정에서 켜면 Compass가 대상 상호작용을 개선과 학습을 위해 공유할 수 있습니다. 완전한 오픈소스입니다.",
   "features.smart_context.title": "스마트 컨텍스트",
   "features.smart_context.desc": "자동 컨텍스트 관리가 토큰 초과를 막습니다. 대화 기록을 똑똑하게 자르고 도구 출력을 제한해, 끊김 없이 매끄러운 세션을 유지합니다.",
   "features.vision.title": "전용 비전 모델",

@@ -23,7 +23,7 @@ Chủ động kiểm soát
 
 Dùng Ask cho câu hỏi chỉ cần quyền đọc và Act cho thao tác trên trình duyệt. Xem trước kế hoạch bằng Plan before Act, quản lý quyền của từng trang và dừng tác vụ bất cứ lúc nào. Dev bổ sung công cụ kiểm tra và gỡ lỗi trang.
 
-Dịch vụ AI đã chọn xử lý ngữ cảnh cần thiết cho yêu cầu của bạn. Mô hình cục bộ có thể thực hiện suy luận ngay trên máy tính. Công cụ đọc và CAPTCHA được kết nối dùng dịch vụ trực tuyến. Tùy chọn Help Improve WebBrain của mô hình tích hợp được bật mặc định và có thể tắt. Xem chính sách quyền riêng tư để biết cách sử dụng dữ liệu.
+Dịch vụ AI đã chọn xử lý ngữ cảnh cần thiết cho yêu cầu của bạn. Mô hình cục bộ có thể thực hiện suy luận ngay trên máy tính. Công cụ đọc và CAPTCHA được kết nối dùng dịch vụ trực tuyến. Tùy chọn Help Improve WebBrain mặc định bị tắt. Bạn có thể bật tùy chọn này trong Cài đặt. Xem chính sách quyền riêng tư để biết cách sử dụng dữ liệu.
 
 Đọc cả khi ngoại tuyến
 

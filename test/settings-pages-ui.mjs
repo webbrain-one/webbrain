@@ -361,6 +361,11 @@ try {
 
       // One switch records traces with full request details, or neither.
       await page.locator('[data-tab="advanced"]').click();
+      const helpImprove = page.locator('#toggle-help-improve');
+      assert.equal(await helpImprove.isChecked(), false, `${build}: sharing starts unchecked`);
+      assert.equal(await store(page, 'helpImproveWebBrain'), undefined);
+      await helpImprove.locator('..').click();
+      await page.waitForFunction(() => window.testStore.helpImproveWebBrain === true);
       const actionGuards = page.locator('#toggle-enforce-action-guards');
       assert.equal(await actionGuards.isChecked(), true);
       const leanBefore = await page.locator('#select-lean-mode').inputValue();
@@ -370,6 +375,9 @@ try {
       await page.waitForFunction(() => document.getElementById('toggle-enforce-action-guards')?.checked === false);
       assert.equal(await page.locator('#select-lean-mode').inputValue(), leanBefore);
       await page.locator('[data-tab="advanced"]').click();
+      assert.equal(await helpImprove.isChecked(), true, `${build}: an explicit opt-in survives reload`);
+      await helpImprove.locator('..').click();
+      await page.waitForFunction(() => window.testStore.helpImproveWebBrain === false);
       await actionGuards.locator('..').click();
       assert.equal(await store(page, 'enforceActionGuards'), true);
       await page.locator('#toggle-tracing').locator('..').click();

@@ -420,8 +420,8 @@
       "uk": "Приватно<br><em>там, де це важливо.</em>"
     },
     "privacy.text": {
-      "en": "Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.",
-      "uk": "Історія, Простори, Boost та дозволи зберігаються лише у вашій теці профілю й ніколи не залишають пристрій. Вікна Інкогніто не лишають слідів, а EasyList і HTTPS-Only захищають кожен перехід."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
+      "uk": "Murshid зберігає історію, Простори, налаштування Boost і дозволи у вашому локальному профілі. Сторінки, відкриті в режимі інкогніто, не потрапляють до історії та Просторів. Завантажені файли залишаються на вашому пристрої. У режимі інкогніто WebBrain вимкнено."
     },
     "footer.nav": {
       "en": "Footer",

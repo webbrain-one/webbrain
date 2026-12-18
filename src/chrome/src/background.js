@@ -3,6 +3,7 @@ import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROW
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
 import { applyVisualPreferences } from './agent/visual-training-delivery.js';
+import { purgeCloudRuntimeOutbox } from './trace/cloud-runtime-outbox.js';
 import { evaluateD1LocalFixture } from './providers/d1-diagnostic.js';
 import { D1_CONSENT_KEY, D1_CONSENT_VERSION, D1_KEEP_LOADED_KEY } from './providers/d1-config.js';
 import { CHAT_AFTER_D1_ALARM, createChatModelAfterD1 } from './providers/install-download-queue.js';
@@ -742,6 +743,7 @@ async function loadScreenshotRedaction() {
     webbrainCloudManaged: stored.webbrainCloudManaged,
     helpImproveWebBrain: stored.helpImproveWebBrain,
   });
+  if (stored.helpImproveWebBrain !== true) void purgeCloudRuntimeOutbox().catch(() => {});
   if (stored.screenshotRedaction != null) agent.screenshotRedaction = !!stored.screenshotRedaction;
 }
 const screenshotRedactionReady = loadScreenshotRedaction().catch(() => {});
@@ -1477,6 +1479,9 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     refreshPrompts = true;
   }
   if (areaName === 'local' && (changes.webbrainCloudManaged || changes.helpImproveWebBrain)) {
+    if (changes.helpImproveWebBrain && changes.helpImproveWebBrain.newValue !== true) {
+      void purgeCloudRuntimeOutbox().catch(() => {});
+    }
     applyVisualPreferences(agent, {
       ...(changes.webbrainCloudManaged ? { webbrainCloudManaged: changes.webbrainCloudManaged.newValue } : {}),
       ...(changes.helpImproveWebBrain ? { helpImproveWebBrain: changes.helpImproveWebBrain.newValue } : {}),
@@ -5000,7 +5005,7 @@ async function handleMessage(msg, sender) {
     case 'set_help_improve_preference': {
       if (typeof msg.enabled !== 'boolean') throw new Error('enabled must be a boolean');
       const stored = await chrome.storage.local.get('helpImproveWebBrain');
-      const previousEnabled = stored.helpImproveWebBrain !== false;
+      const previousEnabled = stored.helpImproveWebBrain === true;
       await chrome.storage.local.set({ helpImproveWebBrain: msg.enabled });
       try {
         await providerManager.load();

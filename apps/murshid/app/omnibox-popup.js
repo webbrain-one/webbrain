@@ -38,7 +38,7 @@ class OmniboxPopup {
         backgroundThrottling: false,
         spellcheck: false,
         // Its rows show favicons too: same session as the browser chrome.
-        ...(this.w.ctx.uiPartition ? { partition: this.w.ctx.uiPartition } : {}),
+        ...(this.w.uiPartition ? { partition: this.w.uiPartition } : {}),
       },
     });
     view.setBackgroundColor('#00000000');

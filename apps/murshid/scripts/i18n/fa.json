@@ -421,8 +421,8 @@
       "fa": "خصوصی،<br><em>همان‌جا که مهم است.</em>"
     },
     "privacy.text": {
-      "en": "Your history, Spaces, Boosts and permissions live solely inside your profile directory — never sent to Murshid servers. Incognito windows record zero trace, while EasyList, EasyPrivacy and HTTPS-Only guard every visit.",
-      "fa": "تاریخچه، فضاها، سفارشی‌سازی‌ها و مجوزهای شما فقط در پوشه پروفایل خودتان می‌ماند و هرگز از رایانه خارج نمی‌شود. پنجره‌های ناشناس هیچ اثری نمی‌گذارند و مسدودساز و <bdi>HTTPS-Only</bdi> از هر بازدید محافظت می‌کنند."
+      "en": "Murshid keeps your history, Spaces, Boosts and permissions in your local profile. Incognito pages stay out of your history and Spaces. Files you download stay on your device. WebBrain is off in Incognito.",
+      "fa": "Murshid تاریخچه، فضاها، سفارشی‌سازی‌ها و مجوزهای شما را در پروفایل محلی‌تان ذخیره می‌کند. صفحه‌هایی که در پنجرهٔ ناشناس باز می‌کنید به تاریخچه و فضاهای شما اضافه نمی‌شوند. فایل‌هایی که دانلود می‌کنید روی دستگاهتان می‌مانند. WebBrain در پنجرهٔ ناشناس خاموش است."
     },
     "footer.nav": {
       "en": "Footer",

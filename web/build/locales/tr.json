@@ -199,7 +199,7 @@
   "features.multi_provider.title": "Çoklu LLM sağlayıcı",
   "features.multi_provider.desc": "Yerel llama.cpp, OpenAI, Claude ve OpenRouter ile çalışır. Tercih ettiğin modeli kullan — ya da yerel AI ile tamamen çevrimdışı çalış.",
   "features.privacy.title": "Önce gizlilik",
-  "features.privacy.desc": "Yerel model istekleri cihazında kalır. Bulut sağlayıcıları gönderdiğin içeriği alır. Compass’ın «WebBrain’i İyileştirmeye Yardım Et» seçeneği varsayılan olarak açıktır ve uygun etkileşimleri iyileştirme ve eğitim için paylaşabilir. Ayarlar’dan kapatabilirsin. Tamamen açık kaynaklı.",
+  "features.privacy.desc": "Yerel model istekleri cihazında kalır. Bulut sağlayıcıları gönderdiğin içeriği alır. Compass’ın «WebBrain’i İyileştirmeye Yardım Et» seçeneği varsayılan olarak kapalıdır. Ayarlar’dan açarsan Compass uygun etkileşimleri iyileştirme ve eğitim için paylaşabilir. Tamamen açık kaynaklı.",
   "features.smart_context.title": "Akıllı bağlam",
   "features.smart_context.desc": "Uzun oturumlarda konuşma geçmişini ve araç çıktılarını modelin bağlam sınırına göre kısaltır.",
   "features.vision.title": "Görsel analiz",

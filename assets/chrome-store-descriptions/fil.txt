@@ -23,7 +23,7 @@ Ikaw ang may kontrol
 
 Gamitin ang Ask para sa mga tanong na pagbasa lang ang kailangan at Act para sa mga aksyon sa browser. Suriin muna ang plano gamit ang Plan before Act, pamahalaan ang mga pahintulot ng site, at ihinto ang gawain anumang oras. May mga tool ang Dev para sa inspeksyon at pag-debug ng pahina.
 
-Pinoproseso ng napili mong serbisyo ng AI ang kontekstong kailangan sa kahilingan mo. Sa lokal na modelo, puwedeng manatili sa computer mo ang pagproseso ng modelo. Gumagamit ng mga online na serbisyo ang nakakonektang tool sa pagbabasa at CAPTCHA. Naka-on bilang default ang Help Improve WebBrain sa built-in na modelo at puwede itong i-off. Basahin ang patakaran sa privacy para sa paggamit ng data.
+Pinoproseso ng napili mong serbisyo ng AI ang kontekstong kailangan sa kahilingan mo. Sa lokal na modelo, puwedeng manatili sa computer mo ang pagproseso ng modelo. Gumagamit ng mga online na serbisyo ang nakakonektang tool sa pagbabasa at CAPTCHA. Naka-off bilang default ang Help Improve WebBrain. Puwede mo itong i-on sa Mga Setting. Basahin ang patakaran sa privacy para sa paggamit ng data.
 
 Magbasa kahit offline
 

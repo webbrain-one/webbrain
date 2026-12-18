@@ -22,13 +22,15 @@ const PANEL_MIN = 320;
 const PANEL_MAX_FRACTION = 0.6;
 const SIDEBAR_MIN = 200;
 const SIDEBAR_MAX_FRACTION = 0.4;
+const PAGE_MIN_WITH_PANELS = 200;
 
 const THEME = {
   dark: { strip: '#140f0d', symbol: '#f1e6d0' },
   light: { strip: '#ece2cf', symbol: '#2a1d16' },
 };
 
-function themeColors() {
+function themeColors(incognito) {
+  if (incognito) return { strip: '#19141b', symbol: '#f1e6d0' };
   return nativeTheme.shouldUseDarkColors ? THEME.dark : THEME.light;
 }
 
@@ -44,10 +46,13 @@ class MurshidWindow {
     this.ctx = ctx;
     this.incognito = Boolean(incognito);
     this.appMode = Boolean(appMode);
-    this.activeSpaceId = spaceId || ctx.spaces?.data?.activeSpaceId || 'default';
+    this.spaces = this.incognito ? null : ctx.spaces;
+    this.activeSpaceId = spaceId || this.spaces?.data?.activeSpaceId || 'default';
     this.windowSession = this.incognito && typeof ctx.createIncognitoSession === 'function'
       ? ctx.createIncognitoSession()
       : null;
+    // The chrome and suggestion list fetch favicons themselves.
+    this.uiPartition = this.incognito ? `murshid-incognito-ui-${ctx.incognitoSeq}` : ctx.uiPartition;
     this.tabs = [];
     this.activeTab = null;
     this.chromeHeight = DEFAULT_CHROME_HEIGHT;
@@ -64,7 +69,7 @@ class MurshidWindow {
     this.agentToast = new AgentToast(this);
 
     const isMac = process.platform === 'darwin';
-    const colors = themeColors();
+    const colors = themeColors(this.incognito);
     const saved = bounds || this.ctx.settings.get('windowBounds');
 
     this.win = new BrowserWindow({
@@ -85,7 +90,7 @@ class MurshidWindow {
         sandbox: true,
         nodeIntegration: false,
         spellcheck: false,
-        ...(ctx.uiPartition ? { partition: ctx.uiPartition } : {}),
+        ...(this.uiPartition ? { partition: this.uiPartition } : {}),
       },
     });
     this.id = this.win.id;
@@ -102,7 +107,10 @@ class MurshidWindow {
     this.ui.on('will-navigate', (event) => event.preventDefault());
 
     this.win.once('ready-to-show', () => this.win.show());
-    this.win.on('resize', () => this.layout());
+    this.win.on('resize', () => {
+      this.layout();
+      this.scheduleState();
+    });
     this.win.on('maximize', () => this.scheduleState());
     this.win.on('unmaximize', () => this.scheduleState());
     this.win.on('enter-full-screen', () => { this.layout(); this.scheduleState(); });
@@ -143,7 +151,7 @@ class MurshidWindow {
 
     this.onTheme = () => {
       if (!isMac) {
-        const c = themeColors();
+        const c = themeColors(this.incognito);
         try { this.win.setTitleBarOverlay({ color: c.strip, symbolColor: c.symbol }); } catch {}
       }
     };
@@ -175,7 +183,7 @@ class MurshidWindow {
       url: webContents ? undefined : (url || 'murshid://newtab'),
       webContents,
       webPreferences,
-      spaceId: spaceId || this.activeSpaceId,
+      spaceId: this.spaces?.ensureSpace(spaceId || this.activeSpaceId).id || this.activeSpaceId,
       discarded,
       title,
     });
@@ -184,7 +192,15 @@ class MurshidWindow {
     else if (after && this.tabs.includes(after)) at = this.tabs.indexOf(after) + 1;
     this.tabs.splice(at, 0, tab);
     if (!this.incognito && !tab.discarded) {
-      this.ctx.extensions.addTab(tab.wc, this.win);
+      // electron-chrome-extensions activates every tab synchronously as
+      // it registers it, including Ctrl+click and other background opens.
+      this.registeringTab = tab;
+      try {
+        this.ctx.extensions.addTab(tab.wc, this.win);
+        if (!active && this.activeTab) this.ctx.extensions.selectTab(this.activeTab.wc);
+      } finally {
+        this.registeringTab = null;
+      }
     }
     this.attachTabDestroy(tab);
     if (active || !this.activeTab) this.selectTab(tab);
@@ -201,7 +217,7 @@ class MurshidWindow {
       if (tab.wc !== contents) return;
       const entry = tab.pendingClose;
       if (entry && entry.url) {
-        this.closedTabs.push({ url: entry.url, index: entry.index });
+        this.closedTabs.push({ url: entry.url, index: entry.index, spaceId: tab.spaceId });
         if (this.closedTabs.length > 25) this.closedTabs.shift();
       }
       this.forgetTab(tab);
@@ -214,6 +230,23 @@ class MurshidWindow {
     return this.tabs.find((tab) => tab.id === id) || null;
   }
 
+  tabsInLayout() {
+    if (this.ctx.settings.get('layoutMode') !== 'arc') return this.tabs;
+    return this.tabs.filter((tab) => tab.spaceId === this.activeSpaceId);
+  }
+
+  selectSpace(id) {
+    if (!this.spaces?.selectSpace(id)) return;
+    this.activeSpaceId = id;
+    let recent = null;
+    for (const tab of this.tabs) {
+      if (tab.spaceId === id && (!recent || tab.lastActiveAt > recent.lastActiveAt)) recent = tab;
+    }
+    if (this.activeTab?.spaceId === id) this.selectTab(this.activeTab);
+    else if (recent) this.selectTab(recent);
+    else this.addTab({ spaceId: id });
+  }
+
   selectTab(tab) {
     if (!tab || !this.tabs.includes(tab)) return;
     const previous = this.activeTab;
@@ -223,9 +256,10 @@ class MurshidWindow {
     }
     if (tab.discarded || tab.sleeping) tab.wake();
     tab.lastActiveAt = Date.now();
-    if (tab.spaceId && tab.spaceId !== this.activeSpaceId && this.ctx.settings?.get?.('layoutMode') === 'arc') {
+    // Keep the active Space in sync even while the user is in Classic layout.
+    if (tab.spaceId && tab.spaceId !== this.activeSpaceId) {
       this.activeSpaceId = tab.spaceId;
-      this.ctx.spaces?.selectSpace?.(tab.spaceId);
+      this.spaces?.selectSpace(tab.spaceId);
     }
     this.activeTab = tab;
     if (previous && previous !== tab && previous.view && !previous.wc?.isDestroyed?.()) {
@@ -250,9 +284,9 @@ class MurshidWindow {
     if (tab.discarded || tab.wc.isDestroyed?.()) {
       const idx = this.tabs.indexOf(tab);
       if (!tab.isNewTabPage() && tab.url) {
-        this.closedTabs.push({ url: tab.url, index: idx });
+        this.closedTabs.push({ url: tab.url, index: idx, spaceId: tab.spaceId });
         if (this.closedTabs.length > 25) this.closedTabs.shift();
-        if (!this.incognito) this.ctx.spaces?.archiveTab?.({ url: tab.url, title: tab.title, favicon: tab.favicon, spaceId: tab.spaceId });
+        if (!this.closingWindow) this.spaces?.archiveTab({ url: tab.url, title: tab.title, favicon: tab.favicon, spaceId: tab.spaceId });
       }
       this.forgetTab(tab);
       if (!this.tabs.length && !this.closingWindow && !this.win.isDestroyed()) this.win.close();
@@ -262,8 +296,8 @@ class MurshidWindow {
     let resolve;
     const promise = new Promise((done) => { resolve = done; });
     const closingUrl = tab.isNewTabPage() ? '' : tab.url;
-    if (!this.incognito && closingUrl && !this.closingWindow) {
-      this.ctx.spaces?.archiveTab?.({ url: closingUrl, title: tab.title, favicon: tab.favicon, spaceId: tab.spaceId });
+    if (closingUrl && !this.closingWindow) {
+      this.spaces?.archiveTab({ url: closingUrl, title: tab.title, favicon: tab.favicon, spaceId: tab.spaceId });
     }
     tab.pendingClose = { url: closingUrl, index: this.tabs.indexOf(tab), promise, resolve };
     try { tab.wc.close({ waitForBeforeUnload: true }); }
@@ -274,6 +308,12 @@ class MurshidWindow {
   forgetTab(tab) {
     const idx = this.tabs.indexOf(tab);
     if (idx === -1) return;
+    let neighbor;
+    if (this.activeTab === tab) {
+      const visible = this.tabsInLayout();
+      const visibleIndex = visible.indexOf(tab);
+      neighbor = visible[visibleIndex + 1] || visible[visibleIndex - 1];
+    }
     this.tabs.splice(idx, 1);
     if (tab.view) {
       try { this.win.contentView.removeChildView(tab.view); } catch {}
@@ -286,7 +326,7 @@ class MurshidWindow {
     this.destroyPanel(`tab:${tab.id}`);
     if (this.activeTab === tab) {
       this.activeTab = null;
-      const next = this.tabs[Math.min(idx, this.tabs.length - 1)];
+      const next = neighbor || this.tabs[Math.min(idx, this.tabs.length - 1)];
       if (next) this.selectTab(next);
     }
     this.scheduleState();
@@ -295,7 +335,7 @@ class MurshidWindow {
 
   reopenClosedTab() {
     const entry = this.closedTabs.pop();
-    if (entry) this.addTab({ url: entry.url, index: entry.index });
+    if (entry) this.addTab(entry);
   }
 
   moveTab(tab, toIndex) {
@@ -308,13 +348,15 @@ class MurshidWindow {
   }
 
   cycleTab(delta) {
-    if (!this.activeTab || this.tabs.length < 2) return;
-    const idx = this.tabs.indexOf(this.activeTab);
-    this.selectTab(this.tabs[(idx + delta + this.tabs.length) % this.tabs.length]);
+    const tabs = this.tabsInLayout();
+    if (!this.activeTab || tabs.length < 2) return;
+    const idx = tabs.indexOf(this.activeTab);
+    this.selectTab(tabs[(idx + delta + tabs.length) % tabs.length]);
   }
 
   selectTabIndex(n) {
-    const tab = n === 9 ? this.tabs[this.tabs.length - 1] : this.tabs[n - 1];
+    const tabs = this.tabsInLayout();
+    const tab = n === 9 ? tabs.at(-1) : tabs[n - 1];
     if (tab) this.selectTab(tab);
   }
 
@@ -415,7 +457,12 @@ class MurshidWindow {
     const top = this.chromeHeight;
     const isArc = !this.appMode && this.ctx.settings?.get?.('layoutMode') === 'arc';
     const sidebarCollapsed = Boolean(this.ctx.settings?.get?.('sidebarCollapsed'));
-    const sidebarW = isArc && !sidebarCollapsed ? this.arcSidebarWidth(width) : 0;
+    // A narrow window cannot fit both sidebars. Keep the page usable and
+    // bring Arc back automatically when WebBrain closes or the window grows.
+    const available = width - PANEL_MIN - PAGE_MIN_WITH_PANELS - 2 * SPLITTER_WIDTH;
+    this.sidebarConstrained = Boolean(isArc && panel && available < SIDEBAR_MIN);
+    const sidebarW = isArc && !sidebarCollapsed && !this.sidebarConstrained
+      ? Math.min(this.arcSidebarWidth(width), panel ? available : width) : 0;
     const sidebarTotal = sidebarW ? sidebarW + SPLITTER_WIDTH : 0;
     const panelW = panel ? this.panelWidth(Math.max(PANEL_MIN, width - sidebarTotal)) : 0;
     const panelTotal = panel ? panelW + SPLITTER_WIDTH : 0;
@@ -582,12 +629,10 @@ class MurshidWindow {
       activeId: this.activeTab?.id ?? null,
       layoutMode: isArc ? 'arc' : 'chrome',
       layoutChosen: this.ctx.settings?.get?.('layoutChosen') !== false,
-      sidebarCollapsed: Boolean(this.ctx.settings?.get?.('sidebarCollapsed')),
-      sidebar: this.sidebarGeometry || (isArc && !this.ctx.settings?.get?.('sidebarCollapsed')
-        ? { width: this.arcSidebarWidth(this.win.getContentBounds().width), splitter: SPLITTER_WIDTH }
-        : null),
+      sidebarCollapsed: Boolean(this.sidebarConstrained || this.ctx.settings?.get?.('sidebarCollapsed')),
+      sidebar: this.sidebarGeometry,
       activeSpaceId: this.activeSpaceId,
-      spaces: !this.incognito ? (this.ctx.spaces?.snapshot?.() || null) : null,
+      spaces: this.spaces?.snapshot() || null,
       groups: !this.incognito ? (this.ctx.crx?.groupsForWindow?.(this.id) || []) : [],
       boost: !this.incognito && this.activeTab ? (this.ctx.boosts?.getForUrl?.(this.activeTab.url) || null) : null,
       httpsOnly: Boolean(this.ctx.settings?.get?.('httpsOnly')),

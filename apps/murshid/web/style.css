@@ -103,7 +103,7 @@
 /* Arabic and Persian: IBM Plex Sans Arabic for text and Amiri, a Naskh in
    the Bulaq press tradition, for the headings; Latin words keep the Latin
    faces. */
-html:lang("ar"), html:lang("fa") {
+html:lang(ar), html:lang(fa) {
   --display: "Amiri", "Cormorant", "Noto Naskh Arabic", serif;
   --sans: "Plex Sans Arabic", "Plex Sans", "Noto Sans Arabic", system-ui, sans-serif;
   --mono: "Plex Mono", "Plex Sans Arabic", ui-monospace, monospace;
@@ -111,7 +111,7 @@ html:lang("ar"), html:lang("fa") {
 
 /* Hebrew: IBM Plex Sans Hebrew for text and headings; Plex Sans Hebrew
    carries the Latin too, so the Latin faces stay behind it in the stack. */
-html:lang("he") {
+html:lang(he) {
   --display: "Plex Sans Hebrew", "Cormorant", "Noto Sans Hebrew", system-ui, sans-serif;
   --sans: "Plex Sans Hebrew", "Plex Sans", "Noto Sans Hebrew", system-ui, sans-serif;
   --mono: "Plex Mono", "Plex Sans Hebrew", ui-monospace, monospace;
@@ -119,7 +119,7 @@ html:lang("he") {
 
 /* Hindi: IBM Plex Sans Devanagari for text and headings; Latin words keep
    the Latin faces. */
-html:lang("hi") {
+html:lang(hi) {
   --display: "Plex Sans Devanagari", "Cormorant", "Noto Sans Devanagari", system-ui, sans-serif;
   --sans: "Plex Sans Devanagari", "Plex Sans", "Noto Sans Devanagari", system-ui, sans-serif;
 }
@@ -201,6 +201,7 @@ bdi { white-space: nowrap; }
   color: var(--parchment);
 }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav .brand { flex-wrap: wrap; row-gap: 4px; }
 .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(244,234,214,.25); }
 .brand span { font: 500 14px/1 var(--mono); letter-spacing: .32em; text-transform: uppercase; }
 .brand .badge { padding-block: 5px; padding-inline: 10px 9px; border: 1px solid var(--gold); border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: .16em; color: var(--gold-hi); background: rgba(40, 6, 12, .35); white-space: nowrap; }
@@ -275,6 +276,7 @@ bdi { white-space: nowrap; }
   text-wrap: balance;
 }
 .hero h1 em { color: var(--gold-hi); font-weight: 300; letter-spacing: -.02em; }
+html:lang(el) .hero h1 { font-size: clamp(50px, min(8.6vw, 18cqi), 132px); }
 .lede { max-width: 540px; margin: 30px 0 34px; font-size: clamp(16.5px, 1.35vw, 19px); line-height: 1.6; color: rgba(244, 234, 214, .9); }
 .lede strong { color: var(--parchment); font-weight: 600; }
 .cta { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -1085,6 +1087,7 @@ section { position: relative; }
 .docs-toc a:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }
 .docs-main { display: grid; gap: 36px; min-width: 0; }
 .doc-card {
+  overflow-x: auto;
   padding: clamp(22px, 3vw, 32px);
   background: #fbf6ea;
   border: 1px solid var(--parchment-3);
@@ -1126,9 +1129,12 @@ section { position: relative; }
 
 /* ------------------------------------------------------------- responsive */
 
+@media (max-width: 1400px) {
+  .hero-art figcaption { display: none; }
+}
+
 @media (max-width: 1080px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-art figcaption { display: none; }
 }
 
 @media (max-width: 980px) {

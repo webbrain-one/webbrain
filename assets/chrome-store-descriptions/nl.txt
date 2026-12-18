@@ -23,7 +23,7 @@ Houd zelf de controle
 
 Gebruik Ask om alleen informatie op te vragen en Act om acties in de browser uit te voeren. Bekijk met Plan before Act het plan vooraf, beheer rechten per website en stop een taak wanneer je wilt. Dev biedt extra tools voor pagina-inspectie en foutopsporing.
 
-De gekozen AI-dienst verwerkt de context die nodig is voor je verzoek. Lokale modellen kunnen de verwerking op je computer houden. Gekoppelde lees- en CAPTCHA-hulpmiddelen gebruiken onlinediensten. De optie Help Improve WebBrain van het ingebouwde model staat standaard aan. Je kunt die uitschakelen. Lees het privacybeleid voor meer informatie over gegevensgebruik.
+De gekozen AI-dienst verwerkt de context die nodig is voor je verzoek. Lokale modellen kunnen de verwerking op je computer houden. Gekoppelde lees- en CAPTCHA-hulpmiddelen gebruiken onlinediensten. De optie Help Improve WebBrain staat standaard uit. Je kunt die inschakelen in Instellingen. Lees het privacybeleid voor meer informatie over gegevensgebruik.
 
 Ook offline lezen
 
