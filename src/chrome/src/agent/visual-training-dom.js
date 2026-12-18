@@ -1,7 +1,7 @@
 // Isolated DOM actions do not normally have a vision keyframe. Pair only
 // single, unambiguous operations. Never attach the debugger for collection.
 import { createCanvas, decodeImage } from './vision-encoder.js';
-import { currentVisualFrame, getVisualContext, mask, publicPage, queueMaskedPair, visualCandidates, visualClickChanged } from './visual-training.js';
+import { currentVisualFrame, getVisualContext, publicPage, queueVisualPair, visualCandidates, visualClickChanged } from './visual-training.js';
 import { readVisualScan } from './visual-training-scan.js';
 
 const api = () => globalThis.browser || globalThis.chrome;
@@ -195,7 +195,7 @@ function dispatchReceipt({ token, selector, ref, typing, focused, point, ttl, re
 
 async function scan(tabId, target) {
   const result = await readVisualScan(api(), tabId, target);
-  if (!result || !(result.documentStart > 0) || !result.masks?.length
+  if (!result || !(result.documentStart > 0)
       || ![result.width, result.height, result.dpr, result.innerWidth, result.innerHeight].every(x => Number.isFinite(x) && x > 0)
       || result.width > result.innerWidth + 1 || result.height > result.innerHeight + 1) return null;
   return result;
@@ -205,7 +205,8 @@ async function raster(data, view, cropped) {
   const image = await decodeImage(data);
   try {
     // Chromium's surface includes traditional scrollbars. A rescaled or
-    // mismatched screenshot would place the masks over the wrong pixels.
+    // mismatched screenshot would put the recorded control boxes over the
+    // wrong pixels, so the surface must match the measured viewport exactly.
     const dpr = cropped ? 1 : view.dpr;
     const width = (cropped ? view.width : view.innerWidth) * dpr;
     const height = (cropped ? view.height : view.innerHeight) * dpr;
@@ -239,14 +240,13 @@ async function frame(agent, tabId, target, previous, batch) {
   } finally { expired = true; clearTimeout(timer); }
 }
 
-// Reuse only across an uninterrupted document generation. Compare the
-// viewport, masks and control states again with the new target resolved.
+// Reuse only across an uninterrupted document generation. Compare the viewport
+// and the control states again with the new target resolved.
 function matches(source, context, scan) {
   if (!source || !current(context, source.context) || !scan.generation) return false;
   const old = source.scan;
   return ['generation', 'documentStart', 'url', 'width', 'height', 'left', 'top', 'innerWidth', 'innerHeight', 'dpr']
     .every(k => old[k] === scan[k])
-    && JSON.stringify(old.masks) === JSON.stringify(scan.masks)
     && JSON.stringify(old.states) === JSON.stringify(scan.states)
     && old.controls.length === scan.controls.length && old.controls.every((c, i) =>
       ['x','y','w','h','role'].every(k => c[k] === scan.controls[i][k]));
@@ -304,7 +304,6 @@ async function capture(agent, tabId, target, previous, expired, deadline, readin
       }
       if (source) {
         canvas = source.canvas;
-        first.masks = source.scan.masks;
       }
     }
     if (!canvas) {
@@ -318,7 +317,7 @@ async function capture(agent, tabId, target, previous, expired, deadline, readin
         : await tabs.captureVisibleTab(tab.windowId, { format: 'png' });
       if (expired() || !data || stale) return null;
       // Start the second scan immediately. Decoding is independent of the DOM.
-      // Neither result can be used if the tab or the masking geometry changed.
+      // Neither result can be used if the tab or the page geometry changed.
       const [last, decoded] = await Promise.all([scan(tabId, target), raster(data, first, cropped)]);
       if (!decoded || expired() || stale || JSON.stringify(first) !== JSON.stringify(last) || !await valid()) return null;
       canvas = decoded;
@@ -332,14 +331,15 @@ async function capture(agent, tabId, target, previous, expired, deadline, readin
     }
     const live = !stale && canvas && await getVisualContext(agent, tabId);
     if (!current(context, live) || live.url !== context.url || !await valid()) return null;
-    // Only a masked canvas may survive the wait for the tool to return.
     const receipt = target.selector || focused ? crypto.randomUUID() : null;
     if (receipt && !await isolated(tabId, dispatchReceipt, {
       token: receipt, selector: target.selector, typing: target.typing || focused, focused, point: target.point,
       ref: first.selected.ref, ttl: MAX_AGE_MS,
     })) return null;
     if (expired() || stale) return null;
-    return { context, canvas: mask(canvas, first), scan: first, receipt };
+    // The captured canvas itself is stored, so the frame is the pixels the
+    // browser rendered and nothing else.
+    return { context, canvas, scan: first, receipt };
   };
   try {
     tabs.onActivated.addListener(activated);
@@ -439,7 +439,7 @@ export async function finishDomAction(agent, tabId, before, result, probe) {
       clearTimeout(recent.get(run)?.timer);
       recent.set(run, { ...after, timer: setTimeout(() => recent.delete(run), 8000) });
     }
-    queueMaskedPair(before.context, { step_id: before.step, proposed: action, executed: action, candidates, ...label },
-      before.canvas, before.scan, after.canvas, after.scan);
+    queueVisualPair(before.context, { step_id: before.step, proposed: action, executed: action, candidates, ...label },
+      before.canvas, after.canvas);
   } catch { /* Ignore stale controls and encoding failures. */ }
 }

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { chromium, firefox } from 'playwright';
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
-  test(build + ' real WebP masks both existing vision frames, sends one paired click and revokes', async () => {
+  test(build + ' stores the real vision frames unchanged, sends one paired click and revokes', async () => {
     const browser = await engine.launch();
     try {
       const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
@@ -30,8 +30,9 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       await page.evaluate(async build => {
         const training = await import('/agent/visual-training.js');
         const { installVisionRuntime } = await import('/agent/vision-runtime.js');
+        const { scanVisualViewport } = await import('/agent/visual-training-scan.js');
         const deviceGuid = '12345678-1234-4123-9123-123456789012';
-        const prefs = { visualTrainingEnabled: true, helpImproveWebBrain: true, webbrainDeviceGuid: deviceGuid };
+        const prefs = { helpImproveWebBrain: true, webbrainDeviceGuid: deviceGuid };
         const storage = { local: { get: async () => prefs }, onChanged: { addListener(cb) { window.change = cb; } } };
         const event = { addListener() {}, removeListener() {} };
         const tabs = { onActivated: event, onUpdated: event,
@@ -44,16 +45,24 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         if (build === 'firefox') tabs.executeScript = async (_, { code }) => [eval(code)];
         else api.scripting = { executeScript: async ({ func, args = [] }) => [{ result: func(...args) }] };
         window.browser = api;
-        const { scanVisualViewport } = await import('/agent/visual-training-scan.js');
+        const eligible = () => scanVisualViewport() !== null;
+
+        // A credential inside a closed shadow tree makes the whole capture
+        // uncertain, so this page is skipped instead of redrawn.
         const host = document.body.appendChild(document.createElement('div'));
         const root = host.attachShadow({ mode: 'closed' });
         root.innerHTML = '<input type=password>';
         roots.set(host, root);
-        if (scanVisualViewport()) throw new Error('Closed shadow was accepted');
+        if (eligible()) throw new Error('A page holding a credential in a closed shadow root was captured');
         host.remove();
+        if (!eligible()) throw new Error('Removing the credential did not make the page recordable again');
+
+        // Generated content, overflowing SVG and clipped SVG are ordinary
+        // pixels now. None of them is a reason to refuse a capture, and none of
+        // them is painted over.
         const sheet = document.head.appendChild(document.createElement('style'));
         sheet.textContent = 'button::before { content: "private text" }';
-        if (scanVisualViewport()) throw new Error('Generated content was accepted');
+        if (!eligible()) throw new Error('Generated content was rejected');
         sheet.remove();
         const svg = document.body.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'svg'));
         svg.style.cssText = 'position:absolute;left:400px;top:20px;width:1px;height:1px;overflow:visible';
@@ -67,14 +76,14 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="red"/></svg>'));
         await loaded;
         if (document.elementFromPoint(500, 120) !== image) throw new Error('Fixture did not overflow');
-        if (scanVisualViewport()) throw new Error('Overflowing SVG image was accepted');
+        if (!eligible()) throw new Error('Overflowing SVG image was rejected');
         svg.style.width = svg.style.height = '0px';
-        if (scanVisualViewport()) throw new Error('Zero-sized overflowing SVG was accepted');
+        if (!eligible()) throw new Error('Zero-sized overflowing SVG was rejected');
         svg.style.width = svg.style.height = '20px';
         svg.style.overflow = 'hidden';
-        if (!scanVisualViewport()?.masks.some(m => m.x === 400 && m.y === 20 && m.w === 20 && m.h === 20)) {
-          throw new Error('Clipped SVG must be masked');
-        }
+        const clipped = scanVisualViewport();
+        if (!clipped) throw new Error('Clipped SVG was rejected');
+        if (clipped.masks !== undefined) throw new Error('A scan must not carry mask geometry');
         svg.remove();
         window.requests = [];
         window.fetch = async (url, options) => {
@@ -94,8 +103,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           _visionPlatformCapture(_, { withScan }) { return withScan ? withScan(window.capture) : window.capture(); }
         }
         installVisionRuntime(Stub);
-        const agent = Object.assign(new Stub(), { visionMode: 'auto', visualTrainingEnabled: true,
-          visualTrainingManaged: false, visualHelpEnabled: true, _pageFeedbackRuns: new Map([[1, feedback]]),
+        const agent = Object.assign(new Stub(), { visionMode: 'auto', visualTrainingManaged: false,
+          visualHelpEnabled: true, _pageFeedbackRuns: new Map([[1, feedback]]),
           conversationIds: new Map([[1, 'conv_1_12345_abcdefghijkl']]) });
         agent._beginVisionRun(1);
         await training.beginVisualRun(agent, 1, {}, 'Toggle the switch');
@@ -103,16 +112,17 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         await agent._visionPushKeyframe(1, messages, null, { state: agent._visionRunState(1) });
         const source = training.modelVisualFrame(agent, 1, messages);
         if (!source) throw new Error('The existing vision frame did not pass both isolated scans');
-        // No tab capture API is wired here. A DOM action can only succeed
-        // by reusing this exact inspected keyframe, masked on a separate canvas.
+        // No tab capture API is wired here. A DOM action can only succeed by
+        // borrowing this exact inspected keyframe, and it borrows it unchanged.
         const { beginDomAction } = await import('/agent/visual-training-dom.js');
         window.__wb_ax_lookup = ref => ref === 'ref_1' && document.querySelector('[role=switch]');
         const borrow = () => beginDomAction(agent, 1, 'click_ax', { ref_id: 'ref_1' }, 2);
         const before = await borrow();
-        if (!before || before.canvas === source.frame.canvas) throw Error('Did not borrow and mask the keyframe');
+        if (!before) throw new Error('The inspected keyframe was not reused');
+        if (before.canvas !== source.frame.canvas) throw new Error('A borrowed frame was re-rendered');
         const session = agent._visionSessions.get(1);
         session.screenMoved = true;
-        if (await borrow()) throw Error('Borrowed a stale keyframe');
+        if (await borrow()) throw new Error('Borrowed a stale keyframe');
         session.screenMoved = false;
         const calls = agent._visionTranslateToolCalls(1, [{ function: { name: 'click_at', arguments: '{"x":220,"y":110}' } }]);
         training.bindVisualClick(agent, 1, source, calls, 3);
@@ -143,17 +153,44 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.deepEqual(action.candidates, [{ id: 'c1', role: 'switch', x: 120 / 800, y: 80 / 600, width: 200 / 800, height: 60 / 600 }]);
       assert.doesNotMatch(JSON.stringify(action), /CONFIDENTIAL|training\.example|Toggle the switch/);
       assert.notEqual(action.before.webp, action.after.webp);
+
+      // The stored pixels are the page's own pixels: the white switch with its
+      // dark label before the click, the green switch after it. Nothing is
+      // covered with gray, and nothing that was on screen is missing.
+      const regions = await page.evaluate(async webp => {
+        const data = Uint8Array.from(atob(webp), c => c.charCodeAt(0));
+        const bitmap = await createImageBitmap(new Blob([data], { type: 'image/webp' }));
+        const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+        ctx.drawImage(bitmap, 0, 0);
+        const rgba = ctx.getImageData(150, 100, 100, 20).data;
+        let label = 0, white = 0, green = 0, gray = 0;
+        for (let i = 0; i < rgba.length; i += 4) {
+          const [r, g, b] = [rgba[i], rgba[i + 1], rgba[i + 2]];
+          if (r < 90 && g < 90 && b < 90) label++;
+          if (r > 235 && g > 235 && b > 235) white++;
+          if (g > 130 && r < 90 && b < 130) green++;
+          if (Math.abs(r - 128) < 6 && Math.abs(g - 128) < 6 && Math.abs(b - 128) < 6) gray++;
+        }
+        return { label, white, green, gray, total: rgba.length / 4 };
+      }, action.before.webp);
+      assert.ok(regions.white > regions.total * 0.5, 'the captured switch was not white before the click');
+      assert.ok(regions.label > 0, 'the label text was not stored');
+      assert.equal(regions.green, 0);
+      const after = await page.evaluate(async webp => {
+        const data = Uint8Array.from(atob(webp), c => c.charCodeAt(0));
+        const bitmap = await createImageBitmap(new Blob([data], { type: 'image/webp' }));
+        const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+        ctx.drawImage(bitmap, 0, 0);
+        const rgba = ctx.getImageData(150, 100, 100, 20).data;
+        let green = 0;
+        for (let i = 0; i < rgba.length; i += 4) if (rgba[i + 1] > 130 && rgba[i] < 90) green++;
+        return { green, total: rgba.length / 4 };
+      }, action.after.webp);
+      assert.ok(after.green > after.total * 0.5, 'the clicked switch was not green after the click');
       for (const frame of [action.before, action.after]) {
-        assert.equal(frame.masked, true);
+        assert.equal(frame.masked, false);
         assert.equal(Buffer.from(frame.webp, 'base64').subarray(8, 12).toString(), 'WEBP');
-        const pixels = await page.evaluate(async webp => {
-          const data = Uint8Array.from(atob(webp), c => c.charCodeAt(0));
-          const image = await createImageBitmap(new Blob([data], { type: 'image/webp' }));
-          const ctx = new OffscreenCanvas(image.width, image.height).getContext('2d');
-          ctx.drawImage(image, 0, 0);
-          return Array.from(ctx.getImageData(205, 106, 30, 8).data);
-        }, frame.webp);
-        assert.ok(pixels.every((v, i) => i % 4 === 3 || Math.abs(v - 128) < 10), 'text hidden beneath solid gray');
+        assert.ok(['VP8 ', 'VP8L'].includes(Buffer.from(frame.webp, 'base64').subarray(12, 16).toString()));
       }
       await page.evaluate(() => window.revoke());
       const optOut = await page.evaluate(() => window.requests[1]);

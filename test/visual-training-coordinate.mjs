@@ -8,6 +8,19 @@ import path from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
+// The container the pipeline keeps: RIFF/WEBP around exactly one still image.
+function container(webp) {
+  const raw = Buffer.from(webp, 'base64').toString('latin1');
+  const chunks = [];
+  for (let offset = 12; offset + 8 <= raw.length;) {
+    const size = raw.charCodeAt(offset + 4) + (raw.charCodeAt(offset + 5) << 8)
+      + (raw.charCodeAt(offset + 6) << 16) + (raw.charCodeAt(offset + 7) << 24);
+    chunks.push(raw.slice(offset, offset + 4));
+    offset += 8 + size + (size % 2);
+  }
+  return { header: raw.slice(0, 4) + raw.slice(8, 12), chunks };
+}
+
 test('Chrome records verified focused typing after a coordinate click and rejects stale dispatches', async () => {
   const extension = await mkdtemp(path.join(tmpdir(), 'wb-focused-typing-'));
   let context;
@@ -113,7 +126,7 @@ test('Chrome records verified focused typing after a coordinate click and reject
       for (let n = 0; n < 60 && !self.sent.length; n++) await new Promise(resolve => setTimeout(resolve, 25));
       return self.sent[0];
     });
-    assert.ok(action, 'verified focused typing should send one masked sample without an AX ref');
+    assert.ok(action, 'verified focused typing should send one real-pixel sample without an AX ref');
     assert.equal(action.step_id, 2);
     assert.deepEqual(action.executed, { tool: 'type_text', target_id: 'c1' });
     assert.deepEqual(action.proposed, action.executed);
@@ -122,24 +135,54 @@ test('Chrome records verified focused typing after a coordinate click and reject
     const metadata = JSON.stringify(action, (key, value) => key === 'webp' ? undefined : value);
     assert.doesNotMatch(metadata, /PRIVATE-VALUE|Quick search|phrase|forms\.example|ref_|digest|salt/);
     assert.notEqual(action.before.webp, action.after.webp);
-    const fieldPixels = async image => {
-      assert.equal(image.masked, true);
-      return page.evaluate(async ({ webp, box }) => {
-        const img = await createImageBitmap(new Blob([Uint8Array.from(atob(webp), c => c.charCodeAt(0))], { type: 'image/webp' }));
-        const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d');
-        ctx.drawImage(img, 0, 0);
-        img.close();
-        const y = Math.floor(box.y + box.height / 2);
-        const sample = dx => Array.from(ctx.getImageData(box.x + dx, y - 1, 36, 2).data);
-        return { bar: sample(10), remainder: sample(70) };
-      }, { webp: image.webp, box });
+    const fieldPixels = async (image, shot) => {
+      assert.equal(image.masked, false);
+      return page.evaluate(async data => {
+        const read = async source => {
+          const img = await createImageBitmap(new Blob([Uint8Array.from(atob(source), c => c.charCodeAt(0))],
+            { type: source === data.webp ? 'image/webp' : 'image/png' }));
+          const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          img.close();
+          // Inset past the border and the focus ring: the field body itself.
+          const box = data.box;
+          return ctx.getImageData(box.x + 8, box.y + 8, box.width - 16, box.height - 16).data;
+        };
+        const pixels = await read(data.webp);
+        let red = 0, green = 0, blue = 0, field = 0, ink = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          red += pixels[i]; green += pixels[i + 1]; blue += pixels[i + 2];
+          // The page paints this field red. Nothing is painted over it.
+          if (pixels[i] > 200 && pixels[i + 1] < 90 && pixels[i + 2] < 90) field++;
+          if (pixels[i] < 120 && pixels[i + 1] < 120 && pixels[i + 2] < 120) ink++;
+        }
+        const total = pixels.length / 4;
+        const mean = [red / total, green / total, blue / total];
+        const captured = data.shot ? await read(data.shot) : null;
+        return { field: field / total, ink: ink / total, mean,
+          shotMean: captured && [0, 1, 2].map(channel => {
+            let sum = 0;
+            for (let i = 0; i < captured.length; i += 4) sum += captured[i + channel];
+            return sum / (captured.length / 4);
+          }) };
+      }, { webp: image.webp, shot, box });
     };
-    const opaque = (pixels, color) => pixels.every((v, i) => i % 4 === 3
-      ? v === 255 : Math.abs(v - color[i % 4]) < 12);
-    const before = await fieldPixels(action.before), after = await fieldPixels(action.after);
-    assert.ok(opaque(before.bar, [232, 237, 243]));
-    assert.ok(opaque(after.bar, [64, 87, 119]));
-    assert.ok([before, after].every(f => opaque(f.remainder, [232, 237, 243])));
+    for (const frame of [action.before, action.after]) {
+      const stored = container(frame.webp);
+      assert.equal(stored.header, 'RIFFWEBP');
+      assert.equal(stored.chunks.length, 1);
+      assert.ok(['VP8 ', 'VP8L'].includes(stored.chunks[0]), stored.chunks.join(','));
+    }
+    const before = await fieldPixels(action.before);
+    // The page has not changed since the pipeline read this exact surface.
+    const shot = (await page.screenshot()).toString('base64');
+    const after = await fieldPixels(action.after, shot);
+    assert.ok(before.field > 0.9, 'the stored field is not the red field the page painted');
+    assert.ok(before.ink < 0.01, 'an empty field stored pixels the page never painted');
+    assert.ok(after.field > 0.6, 'the typed value replaced the field the browser rendered');
+    assert.ok(after.ink > 0.02 && after.ink > before.ink, 'the typed value never reached the stored pixels');
+    assert.ok(after.shotMean.every((v, i) => Math.abs(v - after.mean[i]) <= 8),
+      'the stored pixels are not the pixels the browser rendered');
 
     await start(3);
     await page.focus('#other');
@@ -175,8 +218,15 @@ test('Chrome records verified focused typing after a coordinate click and reject
       return self.sent.map(a => [a.step_id, a.executed.tool, a.outcome, a.evidence]);
     });
     assert.deepEqual(sent, [2, 7].map(step => [step, 'type_text', 'success', 'target_state']));
-    assert.deepEqual(await fieldPixels(await worker.evaluate(() => self.sent[1].after)), after,
-      'the bar must not encode value length');
+    const short = await fieldPixels(await worker.evaluate(() => self.sent[1].after));
+    // The field keeps the browser's own render, so a one character value covers
+    // the field the way one character does. No synthetic field paint is stable
+    // across two different values.
+    assert.ok(short.ink > 0 && short.ink * 2 < after.ink, 'a longer value covered more of the same field');
+    assert.ok(short.field > 0.9, 'the field with one character stopped being the captured field');
+    assert.doesNotMatch(JSON.stringify(await worker.evaluate(() => self.sent[1]),
+      (key, value) => key === 'webp' ? undefined : value),
+      /PRIVATE-VALUE|Quick search|phrase|forms\.example|ref_/);
   } finally {
     await context?.close();
     await rm(extension, { recursive: true, force: true });
