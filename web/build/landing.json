@@ -1360,6 +1360,54 @@
     },
     {
       "slug": "ai-research-assistant",
+      "comparisons": [
+        {
+          "id": "moonlight",
+          "product": "Moonlight",
+          "task": "reading research papers",
+          "rows": [
+            [
+              "Skim a paper",
+              "Ask for the question, method, key numbers and limits.",
+              "Start with a three-line summary and automatic PDF highlights."
+            ],
+            [
+              "Read a figure",
+              "Crop a chart and ask a vision model what the axes show.",
+              "Select a figure, table or equation for an explanation in context."
+            ],
+            [
+              "Follow citations",
+              "Look up the paper’s references and later studies that cite it.",
+              "Preview summaries of cited papers as you read."
+            ]
+          ],
+          "sources": "See [Moonlight’s reader features](https://www.themoonlight.io/en), its [paper reading guide](https://www.themoonlight.io/en/reading-guide) and its [Chrome Web Store listing](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "id": "citeasy",
+          "product": "Citeasy",
+          "task": "citations and references",
+          "rows": [
+            [
+              "Save a source",
+              "Save selected text in your browser or copy it with its source.",
+              "Save references for papers, theses, books and reports to Citeasy."
+            ],
+            [
+              "Get a citation",
+              "Copy an APA, MLA or BibTeX draft when the page has enough metadata.",
+              "Copy APA or MLA citations from the source details Citeasy recognizes."
+            ],
+            [
+              "Write a review",
+              "Compare saved passages to see where two sources disagree.",
+              "Insert citations and sort references with the desktop app."
+            ]
+          ],
+          "sources": "See the [Citeasy Chrome Web Store listing](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (in Korean)."
+        }
+],
       "featuredGuide": "trace-news-sources",
       "intent": "AI research assistant",
       "title": "An AI research assistant for papers, preprints and PDFs",
