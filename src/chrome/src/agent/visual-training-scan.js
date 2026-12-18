@@ -45,6 +45,10 @@ export function scanVisualViewport(dom = null) {
   // as in the URL and task test in visual-training.js.
   const authPage = /sign[\s_-]*in(?!g)|sign[\s_-]*ing[\s_-]+in|log[\s_-]*in(?!g)|log(?:ging|ing)[\s_-]+in|log[\s_-]*on|oturum|giriş[\s_-]*yap|kayıt[\s_-]*ol|password|parola|şifre|checkout|payment|billing|invoice|wallet|subscription|inbox|mailbox|webmail|messages?|dm\b|chat\b|conversation|compose/i;
   const privateField = /\binbox\b|unread|compose[\s_-]*(?:message|mail|email|new)|direct[\s_-]*message|private[\s_-]*message|new[\s_-]*conversation|support[\s_-]*ticket|ticket[\s_-]*(?:no|number|id)\b/i;
+  // A PIN is a credential the moment a field asks for one, but the bare word
+  // also labels ordinary buttons ("Pin it"), so it only counts inside field
+  // hints, never in surrounding label or button text.
+  const pinHint = /(?:^|[\W_]+)pin(?:$|[\W_]+)/i;
   // Third-party credential, payment and captcha surfaces render their own
   // pixels; their content is never ours to store.
   const hostedWidget = /stripe|paypal|braintree|adyen|mollie|klarna|iyzic|paytr|authoriz|squared\.money|securepay|garanti|akbank|yapıkredi|işbankası|accounts\.google|accounts\.youtube|oauth|openid|sso|signin|login|auth(?:enticate|or)?|recaptcha|hcaptcha|challenges\.cloudflare|_TURNSTILE/i;
@@ -89,6 +93,7 @@ export function scanVisualViewport(dom = null) {
   const inspectTree = tree => {
     if (tree.querySelector(dangerousField)) return true;
     let hints = '';
+    let fieldHints = '';
     for (const el of tree.querySelectorAll('input,select,textarea')) {
       if (hints.length > 6000) break;
       let labelled = '';
@@ -98,13 +103,15 @@ export function scanVisualViewport(dom = null) {
         labelled = (el.getAttribute('aria-labelledby') || '').split(/\s+/)
           .map(id => id && (byId(tree, id)?.textContent || '')).join(' ');
       } catch { /* An odd reference simply adds no text. */ }
-      hints += ' ' + [el.id, el.name, el.placeholder, el.title, el.getAttribute('aria-label'), labelled].join(' ');
+      const text = [el.id, el.name, el.placeholder, el.title, el.getAttribute('aria-label'), labelled].join(' ');
+      fieldHints += ' ' + text;
+      hints += ' ' + text;
     }
     for (const el of tree.querySelectorAll('label,legend,button,figcaption,caption,th')) {
       if (hints.length > 9000) break;
       hints += ' ' + (el.textContent || '').slice(0, 80);
     }
-    if (credential.test(hints) || privateField.test(hints)) return true;
+    if (credential.test(hints) || privateField.test(hints) || pinHint.test(fieldHints)) return true;
     for (const form of Array.from(tree.querySelectorAll('form')).slice(0, 20)) {
       const action = form.getAttribute('action') || '';
       if (action && (credential.test(action) || authPage.test(action))) return true;
@@ -297,24 +304,24 @@ export function scanVisualViewport(dom = null) {
         while (node && !window.__wbPageMonitorDecorations?.has(node)) node = node.parentNode;
         if (!node) {
           if (record.type === 'childList') return invalidate();
-          // An attribute change can repaint without moving or restating any
-          // control: a class-only color swatch, a selected-item highlight.
-          // That cannot invalidate the geometry contract, so it raises the
-          // paint counter instead. Two scans of one capture must see the same
-          // counter, and the DOM path may only borrow a previous canvas while
-          // it has not moved.
+          // An attribute change or a rewritten text node can repaint without
+          // moving or restating any control: a class-only color swatch, a
+          // fixed-width price, a status line. That cannot invalidate the
+          // geometry contract, so it raises the paint counter instead. Two
+          // scans of one capture must see the same counter, and the DOM path
+          // may only borrow a previous canvas while it has not moved.
           generation.paint++;
         }
       }
     };
-    // A node added or removed makes a captured frame stale outright. A style
-    // or text change either moves a box, restates a control or raises the paint
-    // counter, and the two scans compare all three, so attribute churn on a
-    // busy single-page app is not a reason to throw the capture away.
+    // A node added or removed makes a captured frame stale outright. A style,
+    // attribute or text change either moves a box, restates a control or
+    // raises the paint counter, and the two scans compare all three, so churn
+    // on a busy single-page app is not a reason to throw the capture away.
     const observer = new MutationObserver(changed);
     const timer = setTimeout(invalidate, 8000);
     generation = window[key] = { id: crypto.randomUUID(), paint: 0, flush: () => changed(observer.takeRecords()) };
-    observer.observe(document, { subtree: true, childList: true, attributes: true });
+    observer.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
     for (const type of ['pagehide', 'visibilitychange', 'resize', 'scroll', 'input', 'change',
       'focusin', 'focusout', 'load', 'pointerdown']) {
       window.addEventListener(type, invalidate, { capture: true, passive: true, signal: controller.signal });

@@ -142,6 +142,16 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         button.classList.remove('repainted');
         const movedBox = Math.abs(styled.controls[1].x - settled.controls[1].x);
         button.style.marginLeft = '';
+        // A rewritten text node repaints too: a fixed-width price or status
+        // line changes pixels without touching any control box or state.
+        slot.insertAdjacentHTML('beforeend', '<p id="prose">Price 10.00 USD</p>');
+        const prose = document.querySelector('#prose').firstChild;
+        const beforeText = scanVisualViewport();
+        prose.data = 'Price 19.00 USD';
+        const afterText = scanVisualViewport();
+        const textPaint = !!beforeText && !!afterText && beforeText.generation === afterText.generation
+          && afterText.paint > beforeText.paint;
+        document.querySelector('#prose').remove();
         document.body.appendChild(document.createElement('div')).remove();
         const mutationChanged = scanVisualViewport().generation !== settled.generation;
         const [vision, dom] = scans();
@@ -173,6 +183,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           styleGeneration,
           paintRaised,
           paintOnly,
+          textPaint,
           movedBox,
           mutationChanged,
         };
@@ -210,6 +221,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       assert.equal(result.styleGeneration, true, 'a style change threw the capture away');
       assert.equal(result.paintRaised, true, 'an attribute repaint was not counted');
       assert.equal(result.paintOnly, true, 'a paint-only change left the frame looking untouched');
+      assert.equal(result.textPaint, true, 'a rewritten text node left the frame looking untouched');
       assert.ok(Math.abs(result.movedBox - 40) <= 1, 'a control that moved kept the box it had before it moved');
       assert.equal(result.mutationChanged, true, 'a node change left a stale frame usable');
 
@@ -255,6 +267,10 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         check('fileField', '<input type="file">');
         check('cardLabel', '<label>Card number</label><input type="text">');
         check('privateMail', '<label>Unread in inbox</label><input type="text">');
+        // A field that asks for a PIN holds a credential. A button merely
+        // named "Pin it" does not.
+        check('pinField', '<label>PIN<input type="text" name="pin"></label>');
+        check('pinButtonOk', '<button>Pin it</button><input type="text" placeholder="Title">');
         check('ordinaryField', '<input type="email"><input type="tel">');
         // A hosted credential, payment or captcha surface renders its own
         // pixels, and those pixels are never ours to store.
@@ -339,7 +355,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       });
       assert.deepEqual(outcome, {
         closedCredential: false, credentialGone: true, hiddenCredential: false, fileField: false,
-        cardLabel: false, privateMail: false, ordinaryField: true, stripe: false, captcha: false,
+        cardLabel: false, privateMail: false, pinField: false, pinButtonOk: true, ordinaryField: true,
+        stripe: false, captcha: false,
         hostedAuth: false, ownFrame: true, formAction: false, ownForm: true,
         srcdocCredential: false, srcdocCard: false, srcdocOrdinary: true, crossOriginPlayer: true,
         shadowCard: false, shadowOrdinary: true, labelledBy: false, signingProse: true,
