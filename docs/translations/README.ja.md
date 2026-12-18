@@ -378,6 +378,9 @@ Cookie もセッションも JavaScript もありません。Chromium 系のブ�
   <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="WebスクレイピングとAIエージェントを支える倫理的に調達されたレジデンシャルプロキシインフラ">
     <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
   </a>
+  <a href="https://www.swiftproxy.net/?ref=webbrain" target="_blank">
+    <img src="../../assets/sponsors/swiftproxy.png" alt="Swiftproxy" width="224">
+  </a>
 </p>
 
 <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a> は、倫理的なレジデンシャル、モバイル、ISP、データセンタープロキシに加え、スクレイピングおよび AI 自動化ツールを提供しています。コード <b>WEBBRAIN10</b> をご利用ください：レジデンシャルプロキシが 10% オフになります。
