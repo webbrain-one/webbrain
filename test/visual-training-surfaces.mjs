@@ -270,6 +270,9 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         const roots = new WeakMap();
         const inspectable = { dom: { openOrClosedShadowRoot: el => roots.get(el) ?? el.shadowRoot } };
         window.browser = inspectable;
+        // A frame's own script can register a closed root it created, exactly
+        // as the extension API sees one it cannot reach from page JS.
+        window.__roots = roots;
         window.__wb_ax_lookup = ref => ref === 'ref_1' && document.querySelector('button');
         const slot = document.querySelector('section');
         // A sensitive capture is skipped whole. It is never redrawn.
@@ -327,6 +330,9 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         out.srcdocCredential = await frameLoaded('&lt;input type=password&gt;');
         out.srcdocCard = await frameLoaded('&lt;label&gt;Credit card number&lt;input&gt;&lt;/label&gt;');
         out.srcdocOrdinary = await frameLoaded('&lt;input type=text value=hello&gt;&lt;button&gt;Go&lt;/button&gt;');
+        out.frameShadow = await frameLoaded('&lt;div&gt;&lt;/div&gt;&lt;script&gt;'
+          + "var e=document.querySelector('div');var r=e.attachShadow({mode:'closed'});"
+          + "r.innerHTML='&lt;input type=password&gt;';parent.__roots.set(e,r);&lt;/script&gt;");
         slot.innerHTML = '<iframe src="https://cdn.example.test/player"></iframe>';
         out.crossOriginPlayer = captured();
         slot.innerHTML = '';
@@ -391,6 +397,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         stripe: false, captcha: false,
         hostedAuth: false, ownFrame: true, formAction: false, ownForm: true,
         srcdocCredential: false, srcdocCard: false, srcdocOrdinary: true, crossOriginPlayer: true,
+        frameShadow: false,
         shadowCard: false, shadowOrdinary: true, labelledBy: false, signingProse: true,
         titleRestored: true, tooManyNodes: false, budgetCleared: true, uninspectable: false,
         inspectable: true, closedWidget: true, nestedCredential: false, widgetGone: true,

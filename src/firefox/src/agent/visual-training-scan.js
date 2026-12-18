@@ -75,8 +75,11 @@ export function scanVisualViewport(dom = null) {
   const closedRoot = node => {
     if (!node.localName.includes('-') && !shadowHost.has(node.localName)) return null;
     try {
-      if ('openOrClosedShadowRoot' in Element.prototype) return node.openOrClosedShadowRoot || null;
-      if (node instanceof HTMLElement) return domApi.openOrClosedShadowRoot(node) || null;
+      // An element from a readable frame belongs to that frame's realm, so
+      // realm checks are made against its own window, never the top one.
+      const view = node.ownerDocument?.defaultView;
+      if (view && 'openOrClosedShadowRoot' in view.Element.prototype) return node.openOrClosedShadowRoot || null;
+      if (view && node instanceof view.HTMLElement) return domApi.openOrClosedShadowRoot(node) || null;
     } catch { /* A tag this API does not accept hosts no author shadow root. */ }
     return null;
   };
