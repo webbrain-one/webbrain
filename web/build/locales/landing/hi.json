@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain बनाम Mendeley Web Importer: स्रोत इकट्ठा करना",
+          "columns": [
+            "काम",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "स्रोत इकट्ठा करें",
+              "**लिंक की झलक देखें** खोलिए, कई पब्लिक लिंक चुनिए और एक साथ सेव कीजिए।",
+              "आर्टिकल पेज या पेपरों की लिस्ट से रेफरेंस इम्पोर्ट करें।"
+            ],
+            [
+              "सबूत हाथ में रखें",
+              "अंश को उसके स्रोत और, मिलने पर, PDF पेज के साथ सेव कीजिए।",
+              "अपनी Mendeley लाइब्रेरी में रेफरेंस डिटेल और उपलब्ध फुल-टेक्स्ट PDF जोड़ें।"
+            ],
+            [
+              "लिस्ट शेयर करें",
+              "**सहेजे गए लिंक** को Markdown लिस्ट के रूप में कॉपी कीजिए।",
+              "Mendeley ग्रुप के साथ रेफरेंस और PDF शेयर करें।"
+            ]
+          ],
+          "note": "WebBrain इस डिवाइस पर 100 तक अलग-अलग लिंक रखता है। लिंक सेव करने से उसका टाइटल और पता दर्ज होता है, पेपर डाउनलोड नहीं होता।",
+          "sources": "[Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) और Mendeley का [Chrome एक्सटेंशन](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB) देखिए।"
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "AI वेब रिसर्च",
@@ -500,7 +529,7 @@
         },
         {
           "title": "स्रोत के साथ कॉपी करें",
-          "body": "कोटेशन मिलने पर पेज के टाइटल और लिंक के साथ रखिए। सादा टेक्स्ट या Markdown चुनिए।"
+          "body": "कोटेशन उसके टाइटल और लिंक के साथ सादे टेक्स्ट या Markdown में रखिए। असाइनमेंट के लिए [WebBrain बनाम Scribbr: सिटेशन](/ai-for-students/#webbrain-vs-scribbr) देखिए।"
         },
         {
           "title": "मूल शब्द खोजें",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain बनाम Scribbr Citation Generator: असाइनमेंट के सिटेशन",
+          "columns": [
+            "काम",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "स्रोत पहचानें",
+              "अंश को पेज या PDF के टाइटल, ऑथर और डेट के साथ सेव कीजिए।",
+              "टाइटल, URL, ISBN या DOI से स्रोत खोजें।"
+            ],
+            [
+              "अंश का सिटेशन दें",
+              "मिलने पर PDF पेज के साथ APA या MLA इन-टेक्स्ट ड्राफ्ट कॉपी कीजिए।",
+              "APA, MLA, Chicago और Harvard जैसी स्टाइल्स में इन-टेक्स्ट सिटेशन बनाएं।"
+            ],
+            [
+              "स्रोतों की लिस्ट बनाएं",
+              "**सहेजे गए अंश → संदर्भ कॉपी करें** चुनकर डुप्लिकेट हटाई गई लिस्ट कॉपी कीजिए।",
+              "अपनी रेफरेंस लिस्ट Word या Bib(La)TeX में एक्सपोर्ट करें।"
+            ]
+          ],
+          "note": "WebBrain में APA, MLA और BibTeX बाइब्लियोग्राफ़ी एंट्री के लिए टाइटल, ऑथर और साल ज़रूरी हैं। अधूरे स्रोत भी रखने हों तो Markdown चुनिए। सबमिट करने से पहले नाम, तारीख़ें और छपी पेज संख्या जांच लीजिए।",
+          "sources": "[Scribbr Citation Generator](https://www.scribbr.com/citation/generator/) देखिए।"
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "स्टूडेंट्स के लिए AI",
       "title": "मुफ़्त AI स्टडी असिस्टेंट: व्याख्या, फ़्लैशकार्ड और सेल्फ-क्विज़",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "तेज़ पढ़ें",
-          "body": "तय करने से पहले कि ग़ौर से क्या पढ़ना है, लंबे आर्टिकल और PDF का सारांश ले लीजिए।"
+          "body": "पेपर की झलक लीजिए, फिर उसके सबूत फॉलो कीजिए। PDF नेविगेशन के लिए [WebBrain बनाम Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader) देखिए।"
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "Citeasy की [Chrome Web Store लिस्टिंग](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) देखिए (कोरियाई में)।"
+        },
+        {
+          "heading": "WebBrain बनाम Google Scholar PDF Reader: पेपर में नेविगेशन",
+          "columns": [
+            "काम",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "सिटेशन फॉलो करें",
+              "[3] जैसे नंबर वाले सिटेशन से PDF के मिलते-जुलते रेफरेंस पर सीधे पहुंचें।",
+              "सिट किए पेपर का प्रिव्यू देखें और उसका PDF लिंक खोजें।"
+            ],
+            [
+              "फ़िगर खोजें",
+              "मिलता-जुलता फ़िगर या टेबल नंबर फॉलो कीजिए। पढ़ना जारी रखने के लिए **Back to page** चुनिए।",
+              "फ़िगर का ज़िक्र क्लिक करके फ़िगर देखें, फिर टेक्स्ट पर लौटें।"
+            ],
+            [
+              "अंश दोबारा देखें",
+              "अंश लोकली सेव कीजिए और दो से छह चुनकर पेपरों के बीच तुलना कीजिए।",
+              "अंश हाइलाइट करें और कमेंट जोड़ें। अपने हाइलाइट Scholar लाइब्रेरी में पाएं।"
+            ]
+          ],
+          "note": "WebBrain का PDF व्यूअर इनबिल्ट लिंक फॉलो करता है। 100 पेज तक के इन-टेक्स्ट PDF में यह नंबर वाले लेबल को उसके अलग डेस्टिनेशन से जोड़ सकता है। बिना लिंक वाले फ़िगर और टेबल लेबल अंग्रेज़ी में होने चाहिए।",
+          "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) और Google Scholar की [रीडिंग गाइड](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html) देखिए।"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "रिलेटेड पेपर और कोड",
-          "body": "सिट किए और सिट करने वाले पेपर खोजिए, फिर किसी नतीजे के पीछे का डेटा और कोड ढूंढिए।"
+          "body": "सिट किए पेपर, डेटा और कोड खोजिए। स्रोत सेव करने के लिए [WebBrain बनाम Mendeley Web Importer](/ai-web-research/#webbrain-vs-mendeley-web-importer) देखिए।"
         }
       ],
       "useCases": [

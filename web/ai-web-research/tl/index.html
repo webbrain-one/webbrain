@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">Kung ano ang ginagawa nito</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>Mga na-save na sipi</h3><p>Maghambing ng dalawa hanggang anim na sipi sa iisang chat. Hinihiling ng WebBrain sa model mo na banggitin ang bawat source ayon sa numero.</p></div>
-      <div class="feature-card"><h3>Kopyahin kasama ang pinagmulan</h3><p>Panatilihin ang sipi kasama ang pamagat ng page at isang link kapag mayroon. Pumili ng plain text o Markdown.</p></div>
+      <div class="feature-card"><h3>Kopyahin kasama ang pinagmulan</h3><p>Panatilihin ang sipi kasama ang pamagat at link nito sa plain text o Markdown. Para sa takdang-aralin, <a href="/ai-for-students/tl/#webbrain-vs-scribbr">ihambing ang mga sipi ng WebBrain at Scribbr</a>.</p></div>
       <div class="feature-card"><h3>Hanapin ang orihinal na sinabi</h3><p>Sa mga supported page, lokahin ang katugmang sipi mula sa isang sagot at basahin ang mga linya sa paligid nito.</p></div>
       <div class="feature-card"><h3>Lokal o cloud</h3><p>Piliin ang model na magbabasa ng mga siping ipinapadala mo. Para sa lokal na setup, tingnan ang <a href="/docs/tl/ollama/">gabay sa Ollama</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain para sa mga website</strong>
       <p>Ang parehong reading engine, naka-embed sa sarili mong site.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain vs. Mendeley Web Importer: pagtitipon ng mga source</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Gawain</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Magtipon ng mga source</th>
+          <td>Buksan ang <strong>Silipin ang link</strong>, pumili ng ilang pampublikong link at i-save ang mga ito nang sabay.</td>
+          <td>Mag-import ng mga sanggunian mula sa page ng artikulo o listahan ng mga papel.</td>
+        </tr>
+        <tr>
+          <th scope="row">Panatilihin ang patunay</th>
+          <td>I-save ang sipi kasama ang pinagmulan at ang pahina ng PDF kapag mayroon.</td>
+          <td>Idagdag ang mga detalye ng sanggunian at mga available na full-text PDF sa Mendeley library mo.</td>
+        </tr>
+        <tr>
+          <th scope="row">Ibahagi ang listahan</th>
+          <td>Kopyahin ang <strong>Mga na-save na link</strong> bilang Markdown list.</td>
+          <td>Ibahagi ang mga sanggunian at PDF sa isang Mendeley group.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Pinanatili ng WebBrain ang hanggang 100 hiwalay na link sa device na ito. Inirekord ng pag-save ng link ang pamagat at address nito nang hindi dinidownload ang papel.</p>
+    <p>Tingnan ang <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> at ang <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">Mendeley Chrome extension</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

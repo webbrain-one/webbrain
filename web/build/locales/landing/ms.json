@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan Mendeley Web Importer: mengumpul sumber",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Kumpul sumber",
+              "Buka **Pratonton pautan**, pilih beberapa pautan awam dan simpannya sekali gus.",
+              "Import rujukan daripada halaman artikel atau senarai kertas."
+            ],
+            [
+              "Simpan bukti",
+              "Simpan satu petikan bersama sumber dan halaman PDF-nya apabila tersedia.",
+              "Tambah butiran rujukan dan PDF teks penuh yang tersedia ke pustaka Mendeley anda."
+            ],
+            [
+              "Kongsi senarai",
+              "Salin **Pautan tersimpan** sebagai senarai Markdown.",
+              "Kongsi rujukan dan PDF dengan kumpulan Mendeley."
+            ]
+          ],
+          "note": "WebBrain menyimpan sehingga 100 pautan berbeza pada peranti ini. Menyimpan satu pautan merekodkan tajuk dan alamatnya tanpa memuat turun kertas itu.",
+          "sources": "Lihat [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) dan [sambungan Chrome Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "Penyelidikan web AI",
@@ -500,7 +529,7 @@
         },
         {
           "title": "Salin dengan sumber",
-          "body": "Simpan kutipan bersama tajuk halaman dan pautannya apabila tersedia. Pilih teks biasa atau Markdown."
+          "body": "Simpan kutipan bersama tajuk dan pautannya dalam teks biasa atau Markdown. Untuk kerja kursus, [bandingkan sitasi WebBrain dan Scribbr](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
           "title": "Cari rangkaian asal",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan Scribbr Citation Generator: sitasi kerja kursus",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Kenal pasti sumber",
+              "Simpan satu petikan bersama tajuk, pengarang dan tarikh yang diberikan oleh halaman atau PDF itu.",
+              "Cari sumber mengikut tajuk, URL, ISBN atau DOI."
+            ],
+            [
+              "Mensitasi petikan",
+              "Salin draf sitasi dalam teks APA atau MLA bersama halaman PDF apabila tersedia.",
+              "Jana sitasi dalam teks dengan gaya termasuk APA, MLA, Chicago dan Harvard."
+            ],
+            [
+              "Senaraikan sumber",
+              "Pilih **Pilihan tersimpan → Salin rujukan** untuk menyalin senarai yang penduanya dibuang.",
+              "Eksport senarai rujukan anda ke Word atau Bib(La)TeX."
+            ]
+          ],
+          "note": "Entri bibliografi APA, MLA dan BibTeX dalam WebBrain memerlukan tajuk, pengarang dan tahun. Pilih Markdown untuk memasukkan sumber yang tidak lengkap. Semak nama, tarikh dan nombor halaman bercetak sebelum menghantar.",
+          "sources": "Lihat [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "AI untuk pelajar",
       "title": "Pembantu belajar AI percuma: penerangan, kad imbas dan kuiz kendiri",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "Baca lebih laju",
-          "body": "Ringkaskan artikel dan PDF panjang sebelum memutuskan apa yang perlu dibaca teliti."
+          "body": "Imbas kertas itu, kemudian jejaki bukti-buktinya. [Bandingkan navigasi PDF dalam WebBrain dan Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "Lihat [senarai Citeasy di Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (dalam bahasa Korea)."
+        },
+        {
+          "heading": "Perbandingan WebBrain dan Google Scholar PDF Reader: menavigasi kertas",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Ikuti satu sitasi",
+              "Pergi daripada sitasi bernombor seperti [3] terus ke rujukan yang sepadan dalam PDF itu.",
+              "Pratonton kertas yang dipetik dan cari pautan ke PDF-nya."
+            ],
+            [
+              "Cari rajah",
+              "Ikuti nombor rajah atau jadual yang sepadan. Pilih **Back to page** untuk menyambung bacaan.",
+              "Klik sebutan rajah untuk melihat rajah itu, kemudian kembali ke teks."
+            ],
+            [
+              "Semak semula petikan",
+              "Simpan petikan secara setempat dan pilih dua hingga enam untuk dibandingkan merentas kertas.",
+              "Serlahkan petikan dan tambah komen. Cari serlahan anda dalam pustaka Scholar anda."
+            ]
+          ],
+          "note": "Pelihat PDF WebBrain mengikuti pautan dalaman. Dalam PDF berteks sehingga 100 halaman, ia juga boleh memadankan label bernombor dengan satu destinasi yang unik. Label rajah dan jadual yang tidak berpaut mestilah dalam bahasa Inggeris.",
+          "sources": "Lihat [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) dan [panduan membaca Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "Kertas berkaitan dan kod",
-          "body": "Cari kertas yang dipetik dan yang memetik, kemudian cari data serta kod di sebalik sesuatu keputusan."
+          "body": "Cari kertas yang dipetik, data dan kod. [Bandingkan WebBrain dan Mendeley Web Importer untuk menyimpan sumber](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [

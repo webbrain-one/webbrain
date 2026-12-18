@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">ما الذي يفعله</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>المقاطع المحفوظة</h3><p>قارن من اثنين إلى ستة مقاطع في محادثة واحدة. ويطلب WebBrain من نموذجك أن يستشهد بكل مصدر برقمه.</p></div>
-      <div class="feature-card"><h3>نسخ مع المصدر</h3><p>احتفظ باقتباس مع عنوان الصفحة ورابطها عند التوفّر. واختر نصًا عاديًا أو Markdown.</p></div>
+      <div class="feature-card"><h3>نسخ مع المصدر</h3><p>احتفظ باقتباس مع عنوانه ورابطه بنص عادي أو Markdown. ولواجبات المقررات، <a href="/ai-for-students/ar/#webbrain-vs-scribbr">قارن استشهادات WebBrain وScribbr</a>.</p></div>
       <div class="feature-card"><h3>اعثر على الصياغة الأصلية</h3><p>في الصفحات المدعومة، حدّد موضع الاقتباس المطابق من الإجابة واقرأ الأسطر المحيطة به.</p></div>
       <div class="feature-card"><h3>محلي أو سحابي</h3><p>اختر النموذج الذي يقرأ المقاطع التي ترسلها. وللإعداد المحلي، اطّلع على <a href="/docs/ar/ollama/">دليل Ollama</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain للمواقع</strong>
       <p>محرك القراءة نفسه، مضمَّنًا في موقعك أنت.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">مقارنة بين WebBrain وMendeley Web Importer: جمع المصادر</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">المهمة</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">اجمع المصادر</th>
+          <td>افتح <strong>معاينة رابط</strong>، وحدّد عدة روابط عامة واحفظها معًا.</td>
+          <td>استورد المراجع من صفحة مقال أو قائمة أوراق.</td>
+        </tr>
+        <tr>
+          <th scope="row">احتفظ بالدليل</th>
+          <td>احفظ مقطعًا مع مصدره وصفحة PDF التي ورد فيها عند التوفّر.</td>
+          <td>أضِف تفاصيل المراجع وملفات PDF الكاملة المتوفرة إلى مكتبتك في Mendeley.</td>
+        </tr>
+        <tr>
+          <th scope="row">شارك قائمة</th>
+          <td>انسخ <strong>الروابط المحفوظة</strong> في شكل قائمة Markdown.</td>
+          <td>شارك المراجع وملفات PDF مع مجموعة في Mendeley.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>يحتفظ WebBrain بما يصل إلى 100 رابط مختلف على هذا الجهاز. وحفظ الرابط يسجّل اسم الصفحة وعنوانها دون تنزيل الورقة.</p>
+    <p>اطّلع على <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> و<a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">إضافة Mendeley لـ Chrome</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

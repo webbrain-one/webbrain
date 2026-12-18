@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "เปรียบเทียบ WebBrain กับ Mendeley Web Importer: การรวบรวมแหล่งข้อมูล",
+          "columns": [
+            "งาน",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "รวบรวมแหล่งข้อมูล",
+              "เปิด **ดูตัวอย่างลิงก์** เลือกหลายลิงก์สาธารณะ แล้วบันทึกพร้อมกัน",
+              "นำเข้ารายการอ้างอิงจากหน้าบทความหรือจากรายชื่อเปเปอร์"
+            ],
+            [
+              "เก็บหลักฐาน",
+              "บันทึกข้อความพร้อมแหล่งที่มา และเลขหน้า PDF เมื่อมีให้",
+              "เพิ่มรายละเอียดอ้างอิงและไฟล์ PDF ฉบับเต็มที่มี เข้าคลัง Mendeley ของคุณ"
+            ],
+            [
+              "แชร์รายการ",
+              "คัดลอก **ลิงก์ที่บันทึกไว้** เป็นรายการแบบ Markdown",
+              "แชร์รายการอ้างอิงและไฟล์ PDF กับกลุ่มใน Mendeley"
+            ]
+          ],
+          "note": "WebBrain เก็บลิงก์ที่ไม่ซ้ำกันได้สูงสุด 100 รายการบนอุปกรณ์นี้ การบันทึกลิงก์จะบันทึกชื่อเรื่องและที่อยู่ โดยไม่ได้ดาวน์โหลดเปเปอร์",
+          "sources": "ดู [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) และ [ส่วนขยาย Chrome ของ Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)"
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "ค้นคว้าเว็บด้วย AI",
@@ -500,7 +529,7 @@
         },
         {
           "title": "คัดลอกพร้อมแหล่งที่มา",
-          "body": "เก็บข้อความอ้างพร้อมชื่อหน้าและลิงก์เมื่อมีให้ เลือกได้ทั้งแบบข้อความล้วนและ Markdown"
+          "body": "เก็บข้อความอ้างพร้อมชื่อเรื่องและลิงก์ ทั้งแบบข้อความล้วนและ Markdown สำหรับงานเรียน ดู [เปรียบเทียบการอ้างอิงของ WebBrain กับ Scribbr](/ai-for-students/#webbrain-vs-scribbr)"
         },
         {
           "title": "หาถ้อยคำต้นฉบับ",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "เปรียบเทียบ WebBrain กับ Scribbr Citation Generator: การอ้างอิงสำหรับงานเรียน",
+          "columns": [
+            "งาน",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "ระบุแหล่งข้อมูล",
+              "บันทึกข้อความพร้อมชื่อเรื่อง ผู้เขียน และวันที่ที่หน้าเว็บหรือ PDF ระบุไว้",
+              "ค้นหาแหล่งข้อมูลจากชื่อเรื่อง URL ISBN หรือ DOI"
+            ],
+            [
+              "อ้างอิงข้อความ",
+              "คัดลอกร่างการอ้างอิงในเนื้อหาแบบ APA หรือ MLA พร้อมเลขหน้า PDF เมื่อมีให้",
+              "สร้างการอ้างอิงในเนื้อหาได้หลายรูปแบบ รวมถึง APA, MLA, Chicago และ Harvard"
+            ],
+            [
+              "ทำรายการแหล่งข้อมูล",
+              "เลือก **ข้อความที่บันทึกไว้ → คัดลอกรายการอ้างอิง** เพื่อคัดลอกรายการที่ตัดรายการซ้ำออกแล้ว",
+              "ส่งออกบรรณานุกรมของคุณเป็นไฟล์ Word หรือ Bib(La)TeX"
+            ]
+          ],
+          "note": "รายการบรรณานุกรม APA, MLA และ BibTeX ใน WebBrain ต้องมีชื่อเรื่อง ผู้เขียน และปีพิมพ์ เลือก Markdown หากต้องการรวมแหล่งข้อมูลที่ข้อมูลไม่ครบ ตรวจชื่อ วันที่ และเลขหน้าของฉบับพิมพ์จริงก่อนส่งงาน",
+          "sources": "ดู [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)"
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "AI สำหรับนักเรียน",
       "title": "ผู้ช่วยเรียน AI ฟรี: อธิบาย บัตรคำ และแบบทดสอบเอง",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "อ่านเร็วขึ้น",
-          "body": "สรุปบทความและ PDF ยาว ๆ ก่อนตัดสินใจว่าจะอ่านละเอียดชิ้นไหน"
+          "body": "อ่านเปเปอร์ผ่าน ๆ แล้วตามรอยหลักฐาน ดู [เปรียบเทียบการนำทางใน PDF ของ WebBrain กับ Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)"
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "ดู [หน้า Citeasy บน Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (ภาษาเกาหลี)"
+        },
+        {
+          "heading": "เปรียบเทียบ WebBrain กับ Google Scholar PDF Reader: การนำทางในเปเปอร์",
+          "columns": [
+            "งาน",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "ตามการอ้างอิง",
+              "กระโดดจากการอ้างอิงหมายเลขอย่าง [3] ไปยังรายการอ้างอิงที่ตรงกันในไฟล์ PDF",
+              "ดูตัวอย่างเปเปอร์ที่ถูกอ้างถึง แล้วค้นหาลิงก์ไปไฟล์ PDF ของมัน"
+            ],
+            [
+              "หารูปที่อ้างถึง",
+              "ตามหมายเลขรูปหรือตารางที่ตรงกัน เลือก **Back to page** เพื่อกลับมาอ่านต่อ",
+              "คลิกข้อความที่พูดถึงรูปเพื่อดูรูปนั้น แล้วกลับสู่เนื้อความ"
+            ],
+            [
+              "กลับไปอ่านข้อความเดิม",
+              "บันทึกข้อความย่อยไว้ในเครื่อง แล้วเลือกสองถึงหกรายการเพื่อเปรียบเทียบข้ามเปเปอร์",
+              "ไฮไลต์ข้อความและเพิ่มคอมเมนต์ หาไฮไลต์ของคุณได้ในคลัง Scholar"
+            ]
+          ],
+          "note": "เครื่องอ่าน PDF ของ WebBrain ตามลิงก์ภายในเอกสาร ใน PDF ที่เป็นข้อความยาวไม่เกิน 100 หน้า มันยังจับคู่ป้ายหมายเลขกับจุดหมายที่ตรงกันได้ ส่วนป้ายรูปและตารางที่ไม่มีลิงก์ต้องเป็นภาษาอังกฤษ",
+          "sources": "ดู [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) และ [คู่มือการอ่านของ Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "เปเปอร์ที่เกี่ยวข้องและโค้ด",
-          "body": "หาเปเปอร์ที่ถูกอ้างถึงและที่อ้างถึงเปเปอร์นี้ แล้วมองหาข้อมูลกับโค้ดเบื้องหลังผลลัพธ์"
+          "body": "หาเปเปอร์ที่ถูกอ้างถึง ข้อมูล และโค้ด ดู [เปรียบเทียบ WebBrain กับ Mendeley Web Importer ด้านการบันทึกแหล่งข้อมูล](/ai-web-research/#webbrain-vs-mendeley-web-importer)"
         }
       ],
       "useCases": [

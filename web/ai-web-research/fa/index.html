@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">چه کاری انجام می‌دهد</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>متن‌های ذخیره‌شده</h3><p>در یک چت ۲ تا ۶ گزیده را مقایسه کنید. WebBrain از مدل شما می‌خواهد هر منبع را به شماره استناد کند.</p></div>
-      <div class="feature-card"><h3>کپی با منبع</h3><p>نقل‌قول را با عنوان صفحه و پیوند، اگر موجود باشد، نگه دارید. متن ساده یا Markdown را برگزینید.</p></div>
+      <div class="feature-card"><h3>کپی با منبع</h3><p>نقل‌قول را با عنوان و پیوندش در قالب متن ساده یا Markdown نگه دارید. برای تکالیف درسی، <a href="/ai-for-students/fa/#webbrain-vs-scribbr">مقایسه استناد WebBrain و Scribbr</a> را ببینید.</p></div>
       <div class="feature-card"><h3>یافتن بیان اصلی</h3><p>در صفحه‌های پشتیبانی‌شده، نقل‌قول متناظر یک پاسخ را پیدا و خطوط اطرافش را بخوانید.</p></div>
       <div class="feature-card"><h3>محلی یا ابری</h3><p>مدلی را که گزیده‌های فرستاده‌شده را می‌خواند انتخاب کنید. برای راه‌اندازی محلی، <a href="/docs/ollama/">راهنمای Ollama</a> را ببینید.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain برای وب‌سایت‌ها</strong>
       <p>همان موتور خواندن، درون‌نهاده در سایت خودتان.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">مقایسه WebBrain و Mendeley Web Importer: گردآوری منابع</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">کار</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">گردآوری منابع</th>
+          <td>با <strong>پیش‌نمایش پیوند</strong> چند پیوند عمومی را انتخاب و یک‌جا ذخیره کنید.</td>
+          <td>منابع را از صفحه یک مقاله یا فهرست مقاله‌ها درون‌ریزی کنید.</td>
+        </tr>
+        <tr>
+          <th scope="row">نگه‌داشتن شاهد</th>
+          <td>بندی را با منبعش و شماره صفحه PDF، اگر موجود باشد، ذخیره کنید.</td>
+          <td>مشخصات منبع و PDF تمام‌متن موجود را به کتابخانه Mendeley بیفزایید.</td>
+        </tr>
+        <tr>
+          <th scope="row">اشتراک فهرست</th>
+          <td><strong>پیوندهای ذخیره‌شده</strong> را به‌شکل فهرست Markdown کپی کنید.</td>
+          <td>منابع و PDFها را با یک گروه Mendeley به اشتراک بگذارید.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain تا ۱۰۰ پیوند متفاوت روی این دستگاه نگه می‌دارد. ذخیره یک پیوند، عنوان و نشانی‌اش را ثبت می‌کند، بدون دانلود مقاله.</p>
+    <p><a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> و <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">افزونه Chrome برای Mendeley</a> را ببینید.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

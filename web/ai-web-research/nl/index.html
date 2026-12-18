@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">Wat het doet</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>Opgeslagen selecties</h3><p>Vergelijk twee tot zes passages in één chat. WebBrain vraagt je model elke bron met een nummer te citeren.</p></div>
-      <div class="feature-card"><h3>Kopiëren met bron</h3><p>Bewaar een citaat met de paginatitel en een link wanneer beschikbaar. Kies platte tekst of Markdown.</p></div>
+      <div class="feature-card"><h3>Kopiëren met bron</h3><p>Bewaar een citaat met titel en link in platte tekst of Markdown. Voor een schoolopdracht zie <a href="/ai-for-students/nl/#webbrain-vs-scribbr">WebBrain en Scribbr: citeren en literatuurlijst</a>.</p></div>
       <div class="feature-card"><h3>De originele bewoording vinden</h3><p>Op ondersteunde pagina&#39;s zoek je een passend citaat uit een antwoord en lees je de regels eromheen.</p></div>
       <div class="feature-card"><h3>Lokaal of cloud</h3><p>Kies het model dat de passages leest die je stuurt. Voor een lokale setup zie de <a href="/docs/nl/ollama/">Ollama-gids</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain voor websites</strong>
       <p>Dezelfde lees-machine, ingebed in je eigen site.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain en Mendeley Web Importer vergeleken: bronnen verzamelen</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Bronnen verzamelen</th>
+          <td>Open <strong>Link vooraf bekijken</strong>, selecteer meerdere openbare links en bewaar ze samen.</td>
+          <td>Importeer referenties van een artikelpagina of een lijst met papers.</td>
+        </tr>
+        <tr>
+          <th scope="row">Bewijs bewaren</th>
+          <td>Bewaar een passage met de bron en de pdf-pagina wanneer beschikbaar.</td>
+          <td>Voeg referentiegegevens en beschikbare fulltext-pdf&#39;s toe aan je Mendeley-bibliotheek.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een lijst delen</th>
+          <td>Kopieer <strong>Opgeslagen links</strong> als Markdown-lijst.</td>
+          <td>Deel referenties en pdf&#39;s met een Mendeley-groep.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain bewaart tot 100 verschillende links op dit apparaat. Een link opslaan registreert de titel en het adres zonder het paper te downloaden.</p>
+    <p>Zie <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> en de <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">Chrome-extensie van Mendeley</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

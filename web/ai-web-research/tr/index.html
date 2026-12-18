@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">Ne yapar</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>Kaydedilen seçimler</h3><p>Tek sohbette ikiden altıya kadar paragrafı karşılaştırın. WebBrain modelinizden her kaynağı numarasıyla atıflamasını ister.</p></div>
-      <div class="feature-card"><h3>Kaynağıyla birlikte kopyala</h3><p>Bir alıntıyı, varsa sayfa başlığı ve bağlantıyla birlikte saklayın. Düz metin veya Markdown seçin.</p></div>
+      <div class="feature-card"><h3>Kaynağıyla birlikte kopyala</h3><p>Bir alıntıyı başlığı ve bağlantısıyla birlikte düz metin veya Markdown olarak saklayın. Ödev atıfları için <a href="/ai-for-students/tr/#webbrain-vs-scribbr">WebBrain ve Scribbr Citation Generator karşılaştırması</a> sayfasına bakın.</p></div>
       <div class="feature-card"><h3>Orijinal ifadeyi bulun</h3><p>Desteklenen sayfalarda bir yanıttaki eşleşen alıntıyı bulun ve çevresindeki satırları okuyun.</p></div>
       <div class="feature-card"><h3>Yerel ya da bulut</h3><p>Gönderdiğiniz paragrafları okuyan modeli seçin. Yerel kurulum için <a href="/docs/tr/ollama/">Ollama rehberine</a> bakın.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Web siteleri için WebBrain</strong>
       <p>Aynı okuma motoru, kendi sitenize gömülü.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain ve Mendeley Web Importer karşılaştırması: Kaynak toplama</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Görev</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Kaynak toplama</th>
+          <td><strong>Bağlantıyı önizle</strong>&#39;yi açın, birkaç herkese açık bağlantı seçin ve hepsini bir arada kaydedin.</td>
+          <td>Bir makale sayfasından veya makale listesinden künye içe aktarın.</td>
+        </tr>
+        <tr>
+          <th scope="row">Kanıtı saklama</th>
+          <td>Bir paragrafı kaynağıyla, varsa PDF sayfasıyla birlikte kaydedin.</td>
+          <td>Künye ayrıntılarını ve erişilebilir tam metin PDF&#39;lerini Mendeley kitaplığınıza ekleyin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Liste paylaşma</th>
+          <td><strong>Kaydedilen bağlantılar</strong>&#39;ı Markdown listesi olarak kopyalayın.</td>
+          <td>Künyeleri ve PDF&#39;leri bir Mendeley grubuyla paylaşın.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain bu cihazda en fazla 100 farklı bağlantı saklar. Bir bağlantıyı kaydetmek, makaleyi indirmeden başlığını ve adresini kaydeder.</p>
+    <p><a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> sayfasına ve <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">Mendeley&#39;in Chrome uzantısına</a> bakın.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain বনাম Mendeley Web Importer: সূত্র সংগ্রহ",
+          "columns": [
+            "কাজ",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "সূত্র জমান",
+              "**লিংকের প্রিভিউ দেখুন** খুলে কয়েকটি পাবলিক লিঙ্ক বেছে একসাথে সংরক্ষণ করুন।",
+              "নিবন্ধের পেজ বা প্রবন্ধের তালিকা থেকে রেফারেন্স ইমপোর্ট করুন।"
+            ],
+            [
+              "প্রমাণ রাখুন",
+              "অংশটি তার সূত্র ও সম্ভব হলে PDF পৃষ্ঠানম্বরসহ সংরক্ষণ করুন।",
+              "Mendeley লাইব্রেরিতে রেফারেন্সের বিবরণ ও পাওয়া যাওয়া ফুল-টেক্সট PDF যোগ করুন।"
+            ],
+            [
+              "তালিকা শেয়ার করুন",
+              "**সংরক্ষিত লিংক** Markdown তালিকা হিসেবে কপি করুন।",
+              "Mendeley গ্রুপের সঙ্গে রেফারেন্স ও PDF শেয়ার করুন।"
+            ]
+          ],
+          "note": "WebBrain এই ডিভাইসে সর্বোচ্চ 100টি আলাদা লিঙ্ক রাখে। লিঙ্ক সংরক্ষণে শুধু শিরোনাম ও ঠিকানা জমা হয়, প্রবন্ধ নামানো হয় না।",
+          "sources": "[Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) ও Mendeley-এর [Chrome এক্সটেনশন](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB) দেখুন।"
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "AI ওয়েব গবেষণা",
@@ -500,7 +529,7 @@
         },
         {
           "title": "উৎসসহ কপি করুন",
-          "body": "সম্ভব হলে পেজের শিরোনাম ও লিঙ্কসহ উদ্ধৃতি রাখুন। সাধারণ টেক্সট বা Markdown বেছে নিন।"
+          "body": "শিরোনাম ও লিঙ্কসহ উদ্ধৃতি রাখুন — সাধারণ টেক্সটে বা Markdown-এ। অ্যাসাইনমেন্টের জন্য উদ্ধৃতিতে [WebBrain বনাম Scribbr](/ai-for-students/#webbrain-vs-scribbr) তুলনা করুন।"
         },
         {
           "title": "মূল বক্তব্য খুঁজে নিন",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain বনাম Scribbr Citation Generator: উদ্ধৃতি ও তালিকা",
+          "columns": [
+            "কাজ",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "সূত্র চিহ্নিত করুন",
+              "পেজ বা PDF-এ থাকা শিরোনাম, লেখক ও তারিখসহ অংশ সংরক্ষণ করুন।",
+              "শিরোনাম, URL, ISBN বা DOI দিয়ে সূত্র খুঁজুন।"
+            ],
+            [
+              "অংশ উদ্ধৃত করুন",
+              "সম্ভব হলে PDF পৃষ্ঠানম্বরসহ APA বা MLA ইন-টেক্সট খসড়া কপি করুন।",
+              "APA, MLA, Chicago ও Harvard-সহ অনেক স্টাইলে ইন-টেক্সট উদ্ধৃতি বানান।"
+            ],
+            [
+              "সূত্রের তালিকা",
+              "**সংরক্ষিত অংশ → তথ্যসূত্র কপি করুন** বেছে নিন; তালিকায় একই সূত্র দুবার থাকে না।",
+              "রেফারেন্সের তালিকা Word বা Bib(La)TeX-এ এক্সপোর্ট করুন।"
+            ]
+          ],
+          "note": "WebBrain-এ APA, MLA ও BibTeX তালিকার এন্ট্রির জন্য শিরোনাম, লেখক ও বছর লাগে। অসম্পূর্ণ সূত্রও রাখতে চাইলে Markdown বেছে নিন। জমার আগে নাম, তারিখ ও ছাপা পৃষ্ঠানম্বর যাচাই করুন।",
+          "sources": "[Scribbr Citation Generator](https://www.scribbr.com/citation/generator/) দেখুন।"
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "শিক্ষার্থীদের জন্য AI",
       "title": "বিনামূল্যের AI স্টাডি অ্যাসিস্ট্যান্ট: ব্যাখ্যা, ফ্ল্যাশকার্ড আর স্ব-কুইজ",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "দ্রুত পড়ুন",
-          "body": "মন দিয়ে কী পড়বেন ঠিক করার আগে লম্বা নিবন্ধ ও PDF-এর সারাংশ নিন।"
+          "body": "প্রথমে প্রবন্ধটি ঘুরে দেখুন, তারপর প্রমাণ ধরে যান। PDF-এ চলাচলে [WebBrain বনাম Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader) তুলনা করুন।"
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "[Citeasy-এর Chrome Web Store লিস্টিং](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) দেখুন (কোরিয়ানে)।"
+        },
+        {
+          "heading": "WebBrain বনাম Google Scholar PDF Reader: প্রবন্ধে চলাচল",
+          "columns": [
+            "কাজ",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "উদ্ধৃতি ধরে যান",
+              "[3]-এর মতো নম্বর দেওয়া উদ্ধৃতি থেকে PDF-এর মিল থাকা সূত্রে লাফান।",
+              "উদ্ধৃত প্রবন্ধের প্রিভিউ দেখুন ও তার PDF-এর লিঙ্ক খুঁজুন।"
+            ],
+            [
+              "ছবি খুঁজুন",
+              "মিল থাকা ছবি বা টেবিলের নম্বর ধরে যান। পড়া চালিয়ে যেতে **Back to page** বেছে নিন।",
+              "ছবির উল্লেখ ক্লিক করে ছবি দেখুন, তারপর লেখায় ফিরুন।"
+            ],
+            [
+              "অংশে ফিরে যান",
+              "অংশ লোকালি সংরক্ষণ করুন; দুই থেকে ছয়টি বেছে প্রবন্ধজুড়ে তুলনা করুন।",
+              "অংশ হাইলাইট করুন ও মন্তব্য যোগ করুন; Scholar লাইব্রেরিতে খুঁজে নিন।"
+            ]
+          ],
+          "note": "WebBrain-এর PDF ভিউয়ার পেজের ভেতরের লিঙ্ক ধরে চলে। সর্বোচ্চ 100 পৃষ্ঠার টেক্সট PDF-এ নম্বর দেওয়া লেবেলকে একমাত্র গন্তব্যে মিলিয়ে দিতে পারে। লিঙ্ক-বিহীন ছবি ও টেবিলের লেবেল ইংরেজিতে থাকতে হবে।",
+          "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) ও Google Scholar-এর [পড়ার গাইড](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html) দেখুন।"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "সম্পর্কিত প্রবন্ধ ও কোড",
-          "body": "উদ্ধৃত ও উদ্ধৃতকারী প্রবন্ধ খুঁজে নিন, তারপর কোনো ফলাফলের পেছনের ডেটা ও কোড দেখুন।"
+          "body": "উদ্ধৃত প্রবন্ধ, ডেটা ও কোড খুঁজুন। সূত্র সংরক্ষণে [WebBrain বনাম Mendeley Web Importer](/ai-web-research/#webbrain-vs-mendeley-web-importer) তুলনা করুন।"
         }
       ],
       "useCases": [

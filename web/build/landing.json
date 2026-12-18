@@ -416,7 +416,8 @@
         {
           "id": "mendeley-web-importer",
           "product": "Mendeley Web Importer",
-          "task": "collecting sources",
+          "heading": "WebBrain vs. Mendeley Web Importer for collecting sources",
+          "columns": ["Task","WebBrain","Mendeley Web Importer"],
           "rows": [
             [
               "Collect sources",
@@ -1358,7 +1359,8 @@
         {
           "id": "scribbr",
           "product": "Scribbr Citation Generator",
-          "task": "coursework citations",
+          "heading": "WebBrain vs. Scribbr Citation Generator for coursework citations",
+          "columns": ["Task","WebBrain","Scribbr Citation Generator"],
           "rows": [
             [
               "Identify a source",
@@ -1464,7 +1466,8 @@
         {
           "id": "google-scholar-pdf-reader",
           "product": "Google Scholar PDF Reader",
-          "task": "navigating a paper",
+          "heading": "WebBrain vs. Google Scholar PDF Reader for navigating a paper",
+          "columns": ["Task","WebBrain","Google Scholar PDF Reader"],
           "rows": [
             [
               "Follow a citation",

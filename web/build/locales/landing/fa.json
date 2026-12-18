@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "مقایسه WebBrain و Mendeley Web Importer: گردآوری منابع",
+          "columns": [
+            "کار",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "گردآوری منابع",
+              "با **پیش‌نمایش پیوند** چند پیوند عمومی را انتخاب و یک‌جا ذخیره کنید.",
+              "منابع را از صفحه یک مقاله یا فهرست مقاله‌ها درون‌ریزی کنید."
+            ],
+            [
+              "نگه‌داشتن شاهد",
+              "بندی را با منبعش و شماره صفحه PDF، اگر موجود باشد، ذخیره کنید.",
+              "مشخصات منبع و PDF تمام‌متن موجود را به کتابخانه Mendeley بیفزایید."
+            ],
+            [
+              "اشتراک فهرست",
+              "**پیوندهای ذخیره‌شده** را به‌شکل فهرست Markdown کپی کنید.",
+              "منابع و PDFها را با یک گروه Mendeley به اشتراک بگذارید."
+            ]
+          ],
+          "note": "WebBrain تا ۱۰۰ پیوند متفاوت روی این دستگاه نگه می‌دارد. ذخیره یک پیوند، عنوان و نشانی‌اش را ثبت می‌کند، بدون دانلود مقاله.",
+          "sources": "[Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) و [افزونه Chrome برای Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB) را ببینید."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "پژوهش وب با هوش مصنوعی",
@@ -500,7 +529,7 @@
         },
         {
           "title": "کپی با منبع",
-          "body": "نقل‌قول را با عنوان صفحه و پیوند، اگر موجود باشد، نگه دارید. متن ساده یا Markdown را برگزینید."
+          "body": "نقل‌قول را با عنوان و پیوندش در قالب متن ساده یا Markdown نگه دارید. برای تکالیف درسی، [مقایسه استناد WebBrain و Scribbr](/ai-for-students/#webbrain-vs-scribbr) را ببینید."
         },
         {
           "title": "یافتن بیان اصلی",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "مقایسه WebBrain و Scribbr: استناد و منابع",
+          "columns": [
+            "کار",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "شناسایی منبع",
+              "بند را با عنوان، نویسنده و تاریخی که صفحه یا PDF می‌دهد ذخیره کنید.",
+              "منبع را با عنوان، URL، ISBN یا DOI بیابید."
+            ],
+            [
+              "استناد به یک بند",
+              "پیش‌نویس استناد درمتن APA یا MLA را با شماره صفحه PDF، اگر موجود باشد، کپی کنید.",
+              "استناد درمتن در سبک‌هایی از جمله APA، MLA، Chicago و Harvard تولید می‌کند."
+            ],
+            [
+              "فهرست منابع",
+              "با **متن‌های ذخیره‌شده ← کپی فهرست منابع** فهرستی بدون تکرار کپی کنید.",
+              "فهرست منابع را به Word یا Bib(La)TeX برون‌برید."
+            ]
+          ],
+          "note": "ورودی‌های کتاب‌شناسی APA، MLA و BibTeX در WebBrain به عنوان، نویسنده و سال نیاز دارند. برای آوردن منابع ناقص Markdown را انتخاب کنید. پیش از تسلیم، نام‌ها، تاریخ‌ها و شماره صفحه‌های چاپی را بررسی کنید.",
+          "sources": "با [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/) آشنا شوید."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "هوش مصنوعی برای دانشجویان",
       "title": "دستیار مطالعهٔ هوش مصنوعی رایگان: توضیح، فلش‌کارت و آزمون خودی",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "سریع‌تر بخوانید",
-          "body": "مقاله‌ها و PDFهای بلند را خلاصه کنید پیش از آنکه تصمیم بگیرید کدام را دقیق بخوانید."
+          "body": "مقاله‌ای را ورق بزنید، سپس شواهد را دنبال کنید. [مقایسه پیمایش PDF در WebBrain و Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader) را ببینید."
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "[فهرست Citeasy در Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (به زبان کره‌ای) را ببینید."
+        },
+        {
+          "heading": "مقایسه WebBrain و Google Scholar PDF Reader: پیمایش مقاله",
+          "columns": [
+            "کار",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "دنبال‌کردن یک استناد",
+              "از استناد شماره‌دار مانند [3] به مرجع متناظرش در PDF بپرید.",
+              "مقاله استنادشده را پیش‌نمایش کنید و پیوند PDF آن را بجویید."
+            ],
+            [
+              "یافتن شکل",
+              "شماره شکل یا جدول متناظر را دنبال کنید؛ برای بازگشت به خواندن **Back to page** را بزنید.",
+              "روی اشاره به شکل کلیک کنید تا شکل را ببینید، سپس به متن بازگردید."
+            ],
+            [
+              "بازگشت به یک بند",
+              "گزیده‌ها را محلی ذخیره کنید و ۲ تا ۶ مورد را برای مقایسه در میان مقاله‌ها برگزینید.",
+              "بندها را برجسته و یادداشت بیفزایید؛ برجسته‌سازی‌ها را در کتابخانه Google Scholar بیابید."
+            ]
+          ],
+          "note": "نمایش‌دهنده PDF در WebBrain پیوندهای درونی را دنبال می‌کند. در PDFهای متنی تا ۱۰۰ صفحه، برچسب شماره‌دار را به مقصد یکتا هم تطبیق می‌دهد. برچسب شکل و جدولِ بدون پیوند باید انگلیسی باشد.",
+          "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) و [راهنمای خواندن Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html) را ببینید."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "مقاله‌های مرتبط و کد",
-          "body": "مقاله‌های ارجاع‌داده‌شده و استنادکننده را بیابید، سپس داده و کد پشت یک نتیجه را بجویید."
+          "body": "مقاله‌های ارجاع‌داده‌شده، داده و کد را بیابید. [مقایسه WebBrain و Mendeley Web Importer برای ذخیره منابع](/ai-web-research/#webbrain-vs-mendeley-web-importer) را ببینید."
         }
       ],
       "useCases": [

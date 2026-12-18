@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ Lumipat sa talahanayan para suriin ang parehong bahagi ng bawat card.</p>
       <div class="feature-card"><h3>Pag-review para sa exam</h3><p>Gawing cards at practice quiz ang kabanata o lecture.</p></div>
       <div class="feature-card"><h3>Unawain ang mahirap na paksa</h3><p>Kunin ang paliwanag sa simpleng wika kasama ang mga paunang kaalaman.</p></div>
       <div class="feature-card"><h3>Bantayan ang due dates</h3><p>Tingnan kung ano ang nalalapit at nanganganib sa mga kurso mo.</p></div>
-      <div class="feature-card"><h3>Magbasa nang mas mabilis</h3><p>Ibuod ang mahahabang artikulo at PDF bago magdeside kung ano ang malalim na babasahin.</p></div>
+      <div class="feature-card"><h3>Magbasa nang mas mabilis</h3><p>Mag-skim ng papel, pagkatapos ay sundan ang patunay. <a href="/ai-research-assistant/tl/#webbrain-vs-google-scholar-pdf-reader">Ihambing ang pag-navigate sa PDF sa WebBrain at Google Scholar PDF Reader</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ Lumipat sa talahanayan para suriin ang parehong bahagi ng bawat card.</p>
       <strong>Gumawa ng flashcards mula sa Wikipedia</strong>
       <p>Gawing maiikling quiz ang artikulo tungkol sa photosynthesis at ihambing ang mga sagot mo sa source.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain vs. Scribbr Citation Generator: mga sipi sa takdang-aralin</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Gawain</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Tukuyin ang source</th>
+          <td>I-save ang sipi kasama ang pamagat, may-akda at petsa ng page o PDF.</td>
+          <td>Maghanap ng source ayon sa pamagat, URL, ISBN o DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">Sipiin ang talata</th>
+          <td>Kopyahin ang draft ng in-text na sipi sa APA o MLA kasama ang pahina ng PDF kapag mayroon.</td>
+          <td>Makabuo ng in-text citation sa mga estilo kabilang ang APA, MLA, Chicago at Harvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">Ilista ang mga source</th>
+          <td>Piliin ang <strong>Mga na-save na sipi → Kopyahin ang mga sanggunian</strong> para kopyahin ang listahan nang walang uulit.</td>
+          <td>I-export ang reference list mo sa Word o Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Nangangailangan ng pamagat, may-akda at taon ang mga APA, MLA at BibTeX na entry sa WebBrain. Pumili ng Markdown para isama ang mga hindi kumpletong source. Suriin ang mga pangalan, petsa at numero ng pahina bago isumite.</p>
+    <p>Tingnan ang <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

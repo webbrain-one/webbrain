@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">何ができるか</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>保存した選択範囲</h3><p>1 つのチャットで 2〜6 件の箇所を比較。WebBrain はモデルに、各情報源を番号で引用するよう求めます。</p></div>
-      <div class="feature-card"><h3>出典付きでコピー</h3><p>引用を、可能ならページタイトルとリンクとともに保持します。プレーンテキストか Markdown を選べます。</p></div>
+      <div class="feature-card"><h3>出典付きでコピー</h3><p>引用をタイトルとリンクとともに、プレーンテキストか Markdown で保持。課題には <a href="/ai-for-students/ja/#webbrain-vs-scribbr">Scribbr 比較：引用と参考文献</a>も参照してください。</p></div>
       <div class="feature-card"><h3>原文を探す</h3><p>対応ページでは、回答中の引用と一致する箇所を探し出し、その前後の行を読めます。</p></div>
       <div class="feature-card"><h3>ローカルでもクラウドでも</h3><p>送った箇所を読むモデルを選びましょう。ローカル設定は <a href="/docs/ollama/">Ollama ガイド</a> を参照してください。</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>ウェブサイト向け WebBrain</strong>
       <p>同じ読解エンジンを、あなたのサイトに組み込み。</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain と Mendeley Web Importer 比較：情報源の収集</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">タスク</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">情報源を集める</th>
+          <td><strong>リンクをプレビュー</strong> を開き、複数の公開リンクを選んでまとめて保存できます。</td>
+          <td>記事ページや論文リストから参考文献をインポートします。</td>
+        </tr>
+        <tr>
+          <th scope="row">根拠を残す</th>
+          <td>出典と PDF のページ番号を、分かる範囲で添えて保存します。</td>
+          <td>参考文献の詳細と入手可能な本文 PDF を Mendeley ライブラリに追加します。</td>
+        </tr>
+        <tr>
+          <th scope="row">リストを共有</th>
+          <td><strong>保存したリンク</strong> を Markdown のリストとしてコピーできます。</td>
+          <td>Mendeley のグループで参考文献と PDF を共有します。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain はこのデバイスに重複を除く最大 100 件のリンクを保持します。リンク保存は論文をダウンロードせず、タイトルとアドレスを記録するだけです。</p>
+    <p><a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> と <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">Mendeley の Chrome 拡張機能</a>を参照してください。</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

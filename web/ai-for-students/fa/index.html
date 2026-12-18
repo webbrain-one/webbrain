@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>مرور امتحان</h3><p>یک فصل یا سخنرانی را به کارت و یک آزمون تمرینی تبدیل کنید.</p></div>
       <div class="feature-card"><h3>یک موضوع سخت را بفهمید</h3><p>توضیح به زبان ساده همراه با پیش‌نیازها بگیرید.</p></div>
       <div class="feature-card"><h3>بر مهلت‌ها مسلط بمانید</h3><p>ببینید در همهٔ درس‌هایتان چه چیزی نزدیک مهلت و چه چیزی در خطراست.</p></div>
-      <div class="feature-card"><h3>سریع‌تر بخوانید</h3><p>مقاله‌ها و PDFهای بلند را خلاصه کنید پیش از آنکه تصمیم بگیرید کدام را دقیق بخوانید.</p></div>
+      <div class="feature-card"><h3>سریع‌تر بخوانید</h3><p>مقاله‌ای را ورق بزنید، سپس شواهد را دنبال کنید. <a href="/ai-research-assistant/fa/#webbrain-vs-google-scholar-pdf-reader">مقایسه پیمایش PDF در WebBrain و Google Scholar PDF Reader</a> را ببینید.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>از ویکی‌پدیا فلش‌کارت بسازید</strong>
       <p>مقالهٔ فتوسنتز را به یک آزمون کوتاه تبدیل کنید و پاسخ‌هایتان را با منبع بسنجید.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">مقایسه WebBrain و Scribbr: استناد و منابع</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">کار</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">شناسایی منبع</th>
+          <td>بند را با عنوان، نویسنده و تاریخی که صفحه یا PDF می‌دهد ذخیره کنید.</td>
+          <td>منبع را با عنوان، URL، ISBN یا DOI بیابید.</td>
+        </tr>
+        <tr>
+          <th scope="row">استناد به یک بند</th>
+          <td>پیش‌نویس استناد درمتن APA یا MLA را با شماره صفحه PDF، اگر موجود باشد، کپی کنید.</td>
+          <td>استناد درمتن در سبک‌هایی از جمله APA، MLA، Chicago و Harvard تولید می‌کند.</td>
+        </tr>
+        <tr>
+          <th scope="row">فهرست منابع</th>
+          <td>با <strong>متن‌های ذخیره‌شده ← کپی فهرست منابع</strong> فهرستی بدون تکرار کپی کنید.</td>
+          <td>فهرست منابع را به Word یا Bib(La)TeX برون‌برید.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>ورودی‌های کتاب‌شناسی APA، MLA و BibTeX در WebBrain به عنوان، نویسنده و سال نیاز دارند. برای آوردن منابع ناقص Markdown را انتخاب کنید. پیش از تسلیم، نام‌ها، تاریخ‌ها و شماره صفحه‌های چاپی را بررسی کنید.</p>
+    <p>با <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a> آشنا شوید.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

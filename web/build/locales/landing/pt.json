@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Mendeley Web Importer: coleta de fontes",
+          "columns": [
+            "Tarefa",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Coletar fontes",
+              "Abra **Pré-visualizar link**, selecione vários links públicos e salve-os juntos.",
+              "Importa referências de uma página de artigo ou de uma lista de artigos."
+            ],
+            [
+              "Guardar evidências",
+              "Salve um trecho com a fonte e a página do PDF quando disponível.",
+              "Adiciona detalhes da referência e PDFs de texto completo disponíveis à sua biblioteca do Mendeley."
+            ],
+            [
+              "Compartilhar uma lista",
+              "Copie os **Links salvos** como uma lista em Markdown.",
+              "Compartilha referências e PDFs com um grupo do Mendeley."
+            ]
+          ],
+          "note": "O WebBrain guarda até 100 links distintos neste dispositivo. Salvar um link registra seu título e endereço sem baixar o artigo.",
+          "sources": "Consulte o [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) e a [extensão do Mendeley para Chrome](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "Pesquisa web com IA",
@@ -500,7 +529,7 @@
         },
         {
           "title": "Copiar com fonte",
-          "body": "Guarde uma citação com o título da página e um link quando disponível. Escolha texto simples ou Markdown."
+          "body": "Guarde uma citação com título e link em texto simples ou Markdown. Para trabalhos de curso, [WebBrain vs. Scribbr: citações para trabalhos](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
           "title": "Encontre a redação original",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Scribbr Citation Generator: citações para trabalhos",
+          "columns": [
+            "Tarefa",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Identificar uma fonte",
+              "Salve um trecho com o título, o autor e a data fornecidos pela página ou pelo PDF.",
+              "Encontra uma fonte por título, URL, ISBN ou DOI."
+            ],
+            [
+              "Citar um trecho",
+              "Copie um rascunho de citação no texto em APA ou MLA com a página do PDF quando disponível.",
+              "Gera citações no texto em estilos como APA, MLA, Chicago e Harvard."
+            ],
+            [
+              "Listar fontes",
+              "Escolha **Seleções salvas → Copiar referências** para copiar uma lista sem duplicatas.",
+              "Exporta sua lista de referências para Word ou Bib(La)TeX."
+            ]
+          ],
+          "note": "As entradas de bibliografia em APA, MLA e BibTeX no WebBrain exigem título, autor e ano. Escolha Markdown para incluir fontes incompletas. Confira nomes, datas e números de página impressos antes de entregar o trabalho.",
+          "sources": "Consulte o [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "IA para estudantes",
       "title": "Um assistente de estudos com IA gratuito: explique, flashcards e autoquiz",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "Leia mais rápido",
-          "body": "Resuma artigos longos e PDFs antes de decidir o que ler de perto."
+          "body": "Leia um artigo por alto e siga as evidências. [WebBrain vs. Google Scholar PDF Reader: navegação em artigos](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "Consulte a [página do Citeasy na Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (em coreano)."
+        },
+        {
+          "heading": "WebBrain vs. Google Scholar PDF Reader: navegação em artigos",
+          "columns": [
+            "Tarefa",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Seguir uma citação",
+              "Pule de uma citação numerada como [3] para a referência correspondente no PDF.",
+              "Pré-visualiza o artigo citado e procura um link para o seu PDF."
+            ],
+            [
+              "Encontrar uma figura",
+              "Siga o número correspondente de uma figura ou tabela. Escolha **Back to page** para retomar a leitura.",
+              "Clica em uma menção de figura para vê-la e depois volta ao texto."
+            ],
+            [
+              "Revisitar um trecho",
+              "Salve trechos localmente e selecione de dois a seis para comparar entre artigos.",
+              "Destaca trechos e adiciona comentários. Encontra seus destaques na biblioteca do Scholar."
+            ]
+          ],
+          "note": "O visualizador de PDF do WebBrain segue links internos. Em PDFs de texto de até 100 páginas, ele também pode associar um rótulo numerado a um destino único. Rótulos de figuras e tabelas sem link devem estar em inglês.",
+          "sources": "Consulte o [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) e o [guia de leitura do Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "Artigos relacionados e código",
-          "body": "Encontre artigos citados e que citam, e procure os dados e o código por trás de um resultado."
+          "body": "Encontre artigos citados, dados e código. [WebBrain vs. Mendeley Web Importer: coleta de fontes](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [

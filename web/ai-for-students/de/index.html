@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ Wechseln Sie zur Tabelle, um beide Seiten jeder Karte zu prüfen.</p>
       <div class="feature-card"><h3>Prüfungsrevision</h3><p>Verwandeln Sie ein Kapitel oder eine Vorlesung in Karten und ein Übungsquiz.</p></div>
       <div class="feature-card"><h3>Ein schwieriges Thema verstehen</h3><p>Erhalten Sie eine Erklärung in einfacher Sprache mit den Voraussetzungen.</p></div>
       <div class="feature-card"><h3>Fälligkeiten im Blick behalten</h3><p>Sehen Sie, was in Ihren Kursen fällig und gefährdet ist.</p></div>
-      <div class="feature-card"><h3>Schneller lesen</h3><p>Fassen Sie lange Artikel und PDFs zusammen, bevor Sie entscheiden, was Sie aufmerksam lesen.</p></div>
+      <div class="feature-card"><h3>Schneller lesen</h3><p>Überfliegen Sie ein Paper und folgen Sie dann den Belegen. <a href="/ai-research-assistant/de/#webbrain-vs-google-scholar-pdf-reader">WebBrain und Google Scholar PDF Reader im Vergleich: In Papers navigieren</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ Wechseln Sie zur Tabelle, um beide Seiten jeder Karte zu prüfen.</p>
       <strong>Erstellen Sie Karteikarten aus Wikipedia</strong>
       <p>Verwandeln Sie den Artikel zur Fotosynthese in ein kurzes Quiz und prüfen Sie Ihre Antworten gegen die Quelle.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain und Scribbr im Vergleich: Zitieren und Literaturverzeichnis</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Aufgabe</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Quelle identifizieren</th>
+          <td>Textstelle mit Titel, Autor und Datum der Seite oder PDF speichern.</td>
+          <td>Quelle über Titel, URL, ISBN oder DOI finden.</td>
+        </tr>
+        <tr>
+          <th scope="row">Textstelle zitieren</th>
+          <td>APA- oder MLA-Zitat im Fließtext als Entwurf kopieren, mit PDF-Seite, wenn verfügbar.</td>
+          <td>Zitate im Fließtext in Stilen wie APA, MLA, Chicago und Harvard erzeugen.</td>
+        </tr>
+        <tr>
+          <th scope="row">Quellen auflisten</th>
+          <td><strong>Gespeicherte Textstellen → Quellenangaben kopieren</strong> wählen, um eine Liste ohne Duplikate zu kopieren.</td>
+          <td>Literaturverzeichnis nach Word oder Bib(La)TeX exportieren.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>APA-, MLA- und BibTeX-Literatureinträge in WebBrain erfordern Titel, Autor und Jahr. Wählen Sie Markdown, um unvollständige Quellen einzubeziehen. Prüfen Sie Namen, Daten und Seitenzahlen vor der Abgabe.</p>
+    <p>Siehe den <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

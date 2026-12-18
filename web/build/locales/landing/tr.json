@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain ve Mendeley Web Importer karşılaştırması: Kaynak toplama",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Kaynak toplama",
+              "**Bağlantıyı önizle**'yi açın, birkaç herkese açık bağlantı seçin ve hepsini bir arada kaydedin.",
+              "Bir makale sayfasından veya makale listesinden künye içe aktarın."
+            ],
+            [
+              "Kanıtı saklama",
+              "Bir paragrafı kaynağıyla, varsa PDF sayfasıyla birlikte kaydedin.",
+              "Künye ayrıntılarını ve erişilebilir tam metin PDF'lerini Mendeley kitaplığınıza ekleyin."
+            ],
+            [
+              "Liste paylaşma",
+              "**Kaydedilen bağlantılar**'ı Markdown listesi olarak kopyalayın.",
+              "Künyeleri ve PDF'leri bir Mendeley grubuyla paylaşın."
+            ]
+          ],
+          "note": "WebBrain bu cihazda en fazla 100 farklı bağlantı saklar. Bir bağlantıyı kaydetmek, makaleyi indirmeden başlığını ve adresini kaydeder.",
+          "sources": "[Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) sayfasına ve [Mendeley'in Chrome uzantısına](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB) bakın."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "AI web araştırması",
@@ -500,7 +529,7 @@
         },
         {
           "title": "Kaynağıyla birlikte kopyala",
-          "body": "Bir alıntıyı, varsa sayfa başlığı ve bağlantıyla birlikte saklayın. Düz metin veya Markdown seçin."
+          "body": "Bir alıntıyı başlığı ve bağlantısıyla birlikte düz metin veya Markdown olarak saklayın. Ödev atıfları için [WebBrain ve Scribbr Citation Generator karşılaştırması](/ai-for-students/#webbrain-vs-scribbr) sayfasına bakın."
         },
         {
           "title": "Orijinal ifadeyi bulun",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain ve Scribbr Citation Generator karşılaştırması: Ödev atıfları",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Kaynağı tanıma",
+              "Bir paragrafı sayfanın veya PDF'in sunduğu başlık, yazar ve tarihle kaydedin.",
+              "Başlık, URL, ISBN veya DOI ile kaynak bulun."
+            ],
+            [
+              "Alıntıya atıf",
+              "APA veya MLA metin içi atıf taslağını, varsa PDF sayfasıyla birlikte kopyalayın.",
+              "APA, MLA, Chicago ve Harvard dahil stillerde metin içi atıf üretin."
+            ],
+            [
+              "Kaynakça listeleme",
+              "**Kaydedilen seçimler → Kaynakçayı kopyala** yolunu izleyip yinelenenleri silinmiş bir liste kopyalayın.",
+              "Kaynakçanızı Word veya Bib(La)TeX'e aktarın."
+            ]
+          ],
+          "note": "WebBrain'de APA, MLA ve BibTeX kaynakça kayıtları başlık, yazar ve yıl ister. Eksik kaynakları da dahil etmek için Markdown'ı seçin. Teslim etmeden önce adları, tarihleri ve basılı sayfa numaralarını kontrol edin.",
+          "sources": "[Scribbr Citation Generator](https://www.scribbr.com/citation/generator/) sayfasına bakın."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "Öğrenciler için AI",
       "title": "Ücretsiz bir AI ders asistanı: açıklama, kartlar ve kendi kendine testler",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "Daha hızlı okuyun",
-          "body": "Neyi dikkatle okuyacağınıza karar vermeden önce uzun makaleleri ve PDF'leri özetleyin."
+          "body": "Bir makaleye göz atın, ardından kanıtı izleyin. [PDF'te gezinmede WebBrain ve Google Scholar PDF Reader karşılaştırması](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "[Citeasy'nin Chrome Web Store kaydına](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) bakın (Korece)."
+        },
+        {
+          "heading": "WebBrain ve Google Scholar PDF Reader karşılaştırması: Makalede gezinme",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Atıf izleme",
+              "[3] gibi numaralı bir atıftan PDF'teki eş kaynak kaydına atlayın.",
+              "Atıf yapılan makaleyi önizleyin ve PDF bağlantısını arayın."
+            ],
+            [
+              "Şekil bulma",
+              "Eşleşen şekil veya tablo numarasını izleyin. Okumaya dönmek için **Back to page** seçeneğini kullanın.",
+              "Bir şekil geçişine tıklayıp şekli görün, ardından metne dönün."
+            ],
+            [
+              "Paragrafa dönme",
+              "Alıntıları cihazınızda saklayın; makaleler arasında karşılaştırmak için ikiden altıya kadarını seçin.",
+              "Paragrafları vurgulayın ve yorum ekleyin; vurgularınızı Scholar kitaplığında bulun."
+            ]
+          ],
+          "note": "WebBrain'in PDF görüntüleyicisi dahili bağlantıları izler. 100 sayfaya kadarki metin seçilebilir PDF'lerde numaralı bir etiketi benzersiz bir hedefle eşleştirebilir. Bağlantısız şekil ve tablo etiketleri İngilizce olmalıdır.",
+          "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) uzantısına ve [Google Scholar'ın okuma rehberine](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html) bakın."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "İlgili makaleler ve kod",
-          "body": "Atıf yapılan ve atıf yapan makaleleri bulun, ardından bir sonucun arkasındaki veri ve kodu arayın."
+          "body": "Atıf yapılan makaleleri, verileri ve kodu bulun. [Kaynak kaydetmede WebBrain ve Mendeley Web Importer karşılaştırması](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [

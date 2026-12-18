@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">Що він робить</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>Збережені фрагменти</h3><p>Порівнюйте від двох до шести фрагментів в одному чаті. WebBrain просить вашу модель посилатися на кожне джерело за номером.</p></div>
-      <div class="feature-card"><h3>Копіювати із зазначенням джерела</h3><p>Зберігайте цитату із заголовком сторінки й посиланням, коли вони доступні. Обирайте звичайний текст або Markdown.</p></div>
+      <div class="feature-card"><h3>Копіювати із зазначенням джерела</h3><p>Зберігайте цитату з її заголовком і посиланням — звичайним текстом або в Markdown. Для навчальних робіт порівняйте оформлення: <a href="/ai-for-students/uk/#webbrain-vs-scribbr">WebBrain і Scribbr: цитування та бібліографія</a>.</p></div>
       <div class="feature-card"><h3>Знайти вихідне формулювання</h3><p>На підтримуваних сторінках знаходьте відповідну цитату з відповіді й читайте рядки довкола неї.</p></div>
       <div class="feature-card"><h3>Локально або в хмарі</h3><p>Оберіть модель, яка читатиме надіслані вами фрагменти. Щоб налаштувати локальну модель, дивіться <a href="/docs/ollama/">посібник з Ollama</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain для сайтів</strong>
       <p>Той самий рушій читання, вбудований у ваш власний сайт.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain і Mendeley Web Importer: збирання джерел</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Зібрати джерела</th>
+          <td>Відкрийте <strong>Переглянути посилання</strong>, позначте кілька публічних посилань і збережіть їх разом.</td>
+          <td>Імпортуйте описи джерел зі сторінки статті чи зі списку статей.</td>
+        </tr>
+        <tr>
+          <th scope="row">Зберегти докази</th>
+          <td>Зберігайте фрагмент із джерелом і, за можливості, номером сторінки PDF.</td>
+          <td>Додавайте описи джерел і доступні повнотекстові PDF до бібліотеки Mendeley.</td>
+        </tr>
+        <tr>
+          <th scope="row">Поділитися списком</th>
+          <td>Скопіюйте <strong>Збережені посилання</strong> як список Markdown.</td>
+          <td>Діліться джерелами та PDF із групою Mendeley.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain зберігає до 100 різних посилань на цьому пристрої. Збереження посилання записує його заголовок та адресу, не завантажуючи саму статтю.</p>
+    <p>Перегляньте <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> та <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">розширення Mendeley для Chrome</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

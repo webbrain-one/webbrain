@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">यह क्या करता है</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>सहेजे गए अंश</h3><p>एक ही चैट में दो से छह अंशों की तुलना कीजिए। WebBrain आपके मॉडल से हर स्रोत का नंबर वाला हवाला मांगता है।</p></div>
-      <div class="feature-card"><h3>स्रोत के साथ कॉपी करें</h3><p>कोटेशन मिलने पर पेज के टाइटल और लिंक के साथ रखिए। सादा टेक्स्ट या Markdown चुनिए।</p></div>
+      <div class="feature-card"><h3>स्रोत के साथ कॉपी करें</h3><p>कोटेशन उसके टाइटल और लिंक के साथ सादे टेक्स्ट या Markdown में रखिए। असाइनमेंट के लिए <a href="/ai-for-students/hi/#webbrain-vs-scribbr">WebBrain बनाम Scribbr: सिटेशन</a> देखिए।</p></div>
       <div class="feature-card"><h3>मूल शब्द खोजें</h3><p>सपोर्टेड पेजों पर जवाब के मिलते-जुलते कोटेशन को ढूंढिए और उसके आसपास की लाइनें पढ़िए।</p></div>
       <div class="feature-card"><h3>लोकल या क्लाउड</h3><p>मॉडल खुद तय कीजिए जो आपके भेजे अंश पढ़े। लोकल सेटअप के लिए <a href="/docs/hi/ollama/">Ollama गाइड</a> देखिए।</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain for websites</strong>
       <p>वही रीडिंग इंजन, अपनी साइट में एम्बेड।</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain बनाम Mendeley Web Importer: स्रोत इकट्ठा करना</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">काम</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">स्रोत इकट्ठा करें</th>
+          <td><strong>लिंक की झलक देखें</strong> खोलिए, कई पब्लिक लिंक चुनिए और एक साथ सेव कीजिए।</td>
+          <td>आर्टिकल पेज या पेपरों की लिस्ट से रेफरेंस इम्पोर्ट करें।</td>
+        </tr>
+        <tr>
+          <th scope="row">सबूत हाथ में रखें</th>
+          <td>अंश को उसके स्रोत और, मिलने पर, PDF पेज के साथ सेव कीजिए।</td>
+          <td>अपनी Mendeley लाइब्रेरी में रेफरेंस डिटेल और उपलब्ध फुल-टेक्स्ट PDF जोड़ें।</td>
+        </tr>
+        <tr>
+          <th scope="row">लिस्ट शेयर करें</th>
+          <td><strong>सहेजे गए लिंक</strong> को Markdown लिस्ट के रूप में कॉपी कीजिए।</td>
+          <td>Mendeley ग्रुप के साथ रेफरेंस और PDF शेयर करें।</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain इस डिवाइस पर 100 तक अलग-अलग लिंक रखता है। लिंक सेव करने से उसका टाइटल और पता दर्ज होता है, पेपर डाउनलोड नहीं होता।</p>
+    <p><a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> और Mendeley का <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">Chrome एक्सटेंशन</a> देखिए।</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

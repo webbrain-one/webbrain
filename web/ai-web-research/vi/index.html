@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">WebBrain làm được gì</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>Đoạn trích đã lưu</h3><p>So sánh từ hai đến sáu đoạn trong cùng một cuộc trò chuyện. WebBrain yêu cầu mô hình của bạn trích dẫn từng nguồn theo số thứ tự.</p></div>
-      <div class="feature-card"><h3>Sao chép kèm nguồn</h3><p>Giữ một trích dẫn kèm tiêu đề trang và một liên kết khi có. Chọn văn bản thuần hoặc Markdown.</p></div>
+      <div class="feature-card"><h3>Sao chép kèm nguồn</h3><p>Giữ một trích dẫn kèm tiêu đề và liên kết ở dạng văn bản thuần hoặc Markdown. Cho bài tập, hãy <a href="/ai-for-students/vi/#webbrain-vs-scribbr">so sánh trích dẫn giữa WebBrain và Scribbr</a>.</p></div>
       <div class="feature-card"><h3>Tìm câu chữ gốc</h3><p>Trên các trang được hỗ trợ, định vị một trích dẫn khớp với câu trả lời và đọc những dòng xung quanh nó.</p></div>
       <div class="feature-card"><h3>Cục bộ hay đám mây</h3><p>Chọn mô hình sẽ đọc các đoạn bạn gửi. Để thiết lập mô hình cục bộ, xem <a href="/docs/ollama/">hướng dẫn Ollama</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain cho website</strong>
       <p>Cùng engine đọc trang đó, nhúng ngay vào website của bạn.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">So sánh WebBrain và Mendeley Web Importer: thu thập nguồn tài liệu</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Nhiệm vụ</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Thu thập nguồn</th>
+          <td>Mở <strong>Xem trước liên kết</strong>, chọn vài liên kết công khai và lưu tất cả cùng lúc.</td>
+          <td>Nhập tài liệu tham khảo từ một trang bài viết hoặc một danh sách bài báo.</td>
+        </tr>
+        <tr>
+          <th scope="row">Giữ bằng chứng</th>
+          <td>Lưu một đoạn kèm nguồn và số trang PDF khi có.</td>
+          <td>Thêm thông tin tham khảo và PDF toàn văn khả dụng vào thư viện Mendeley.</td>
+        </tr>
+        <tr>
+          <th scope="row">Chia sẻ danh sách</th>
+          <td>Sao chép <strong>Liên kết đã lưu</strong> thành một danh sách Markdown.</td>
+          <td>Chia sẻ tài liệu tham khảo và PDF với một nhóm Mendeley.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain giữ tối đa 100 liên kết khác nhau trên thiết bị này. Lưu một liên kết chỉ ghi lại tiêu đề và địa chỉ của nó chứ không tải bài báo về.</p>
+    <p>Xem <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> và <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">tiện ích Chrome của Mendeley</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

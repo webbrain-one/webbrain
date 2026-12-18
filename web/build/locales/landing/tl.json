@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Mendeley Web Importer: pagtitipon ng mga source",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Magtipon ng mga source",
+              "Buksan ang **Silipin ang link**, pumili ng ilang pampublikong link at i-save ang mga ito nang sabay.",
+              "Mag-import ng mga sanggunian mula sa page ng artikulo o listahan ng mga papel."
+            ],
+            [
+              "Panatilihin ang patunay",
+              "I-save ang sipi kasama ang pinagmulan at ang pahina ng PDF kapag mayroon.",
+              "Idagdag ang mga detalye ng sanggunian at mga available na full-text PDF sa Mendeley library mo."
+            ],
+            [
+              "Ibahagi ang listahan",
+              "Kopyahin ang **Mga na-save na link** bilang Markdown list.",
+              "Ibahagi ang mga sanggunian at PDF sa isang Mendeley group."
+            ]
+          ],
+          "note": "Pinanatili ng WebBrain ang hanggang 100 hiwalay na link sa device na ito. Inirekord ng pag-save ng link ang pamagat at address nito nang hindi dinidownload ang papel.",
+          "sources": "Tingnan ang [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) at ang [Mendeley Chrome extension](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "AI na pananaliksik sa web",
@@ -500,7 +529,7 @@
         },
         {
           "title": "Kopyahin kasama ang pinagmulan",
-          "body": "Panatilihin ang sipi kasama ang pamagat ng page at isang link kapag mayroon. Pumili ng plain text o Markdown."
+          "body": "Panatilihin ang sipi kasama ang pamagat at link nito sa plain text o Markdown. Para sa takdang-aralin, [ihambing ang mga sipi ng WebBrain at Scribbr](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
           "title": "Hanapin ang orihinal na sinabi",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Scribbr Citation Generator: mga sipi sa takdang-aralin",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Tukuyin ang source",
+              "I-save ang sipi kasama ang pamagat, may-akda at petsa ng page o PDF.",
+              "Maghanap ng source ayon sa pamagat, URL, ISBN o DOI."
+            ],
+            [
+              "Sipiin ang talata",
+              "Kopyahin ang draft ng in-text na sipi sa APA o MLA kasama ang pahina ng PDF kapag mayroon.",
+              "Makabuo ng in-text citation sa mga estilo kabilang ang APA, MLA, Chicago at Harvard."
+            ],
+            [
+              "Ilista ang mga source",
+              "Piliin ang **Mga na-save na sipi → Kopyahin ang mga sanggunian** para kopyahin ang listahan nang walang uulit.",
+              "I-export ang reference list mo sa Word o Bib(La)TeX."
+            ]
+          ],
+          "note": "Nangangailangan ng pamagat, may-akda at taon ang mga APA, MLA at BibTeX na entry sa WebBrain. Pumili ng Markdown para isama ang mga hindi kumpletong source. Suriin ang mga pangalan, petsa at numero ng pahina bago isumite.",
+          "sources": "Tingnan ang [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "AI para sa mga estudyante",
       "title": "Isang libreng AI study assistant: pagpapaliwanag, flashcards, at self-quizzes",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "Magbasa nang mas mabilis",
-          "body": "Ibuod ang mahahabang artikulo at PDF bago magdeside kung ano ang malalim na babasahin."
+          "body": "Mag-skim ng papel, pagkatapos ay sundan ang patunay. [Ihambing ang pag-navigate sa PDF sa WebBrain at Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "Tingnan ang [listahan ng Citeasy sa Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (sa Korean)."
+        },
+        {
+          "heading": "WebBrain vs. Google Scholar PDF Reader: pag-navigate sa papel",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Sundan ang isang sipi",
+              "Tumalon mula sa numeradong sipi tulad ng [3] patungo sa katugmang sanggunian sa PDF.",
+              "Silipin ang siniping papel at hanapin ang link sa PDF nito."
+            ],
+            [
+              "Hanapin ang figure",
+              "Sundan ang katugmang numero ng figure o talahanayan. Piliin ang **Back to page** para ituloy ang pagbabasa.",
+              "I-click ang banggit sa figure para makita ito, pagkatapos ay bumalik sa teksto."
+            ],
+            [
+              "Bumalik sa talata",
+              "I-save ang mga sipi sa device at pumili ng dalawa hanggang anim para ihambing sa mga papel.",
+              "Mag-highlight ng mga talata at magdagdag ng komento. Hanapin ang highlights sa Scholar library mo."
+            ]
+          ],
+          "note": "Sinusundan ng PDF viewer ng WebBrain ang mga internal link. Sa mga text PDF na hanggang 100 pahina, maaari rin nitong itugma ang numeradong label sa natatanging puntahan. Ingles dapat ang mga label ng figure at table na walang link.",
+          "sources": "Tingnan ang [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) at ang [gabay sa pagbabasa ng Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "Mga kaugnay na papel at code",
-          "body": "Hanapin ang mga sinipi at nagsisiping papel, pagkatapos ay humanap ng data at code sa likod ng isang resulta."
+          "body": "Hanapin ang mga siniping papel, data at code. [Ihambing ang WebBrain at Mendeley Web Importer sa pag-save ng source](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [
