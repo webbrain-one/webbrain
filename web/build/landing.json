@@ -779,12 +779,38 @@
     },
     {
       "slug": "video-downloader",
+      "comparisons": [
+        {
+          "id": "cococut",
+          "product": "CocoCut",
+          "task": "video download options",
+          "rows": [
+            [
+              "Choose a video",
+              "Open a supported public video post and use the download suggestion in the side panel.",
+              "Open the toolbar icon and select a detected file. Some pages need playback first."
+            ],
+            [
+              "Set quality",
+              "Open **Download options** and set a maximum height of 360p or 720p.",
+              "Choose an available resolution from the detected streams."
+            ],
+            [
+              "Save audio",
+              "Choose **Audio only** to request the soundtrack.",
+              "Pick an audio format from the available options."
+            ]
+          ],
+          "note": "WebBrain sends the public URL and your choices to FreeSkillz.xyz. The menu requires this built-in service. The source determines available formats and quality, so a 720p limit can return a smaller video.",
+          "sources": "See [CocoCut’s download tutorial](https://cococut.net/tutorial.html) and [supported formats and resolutions](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "relatedGroup": "browser-tools",
       "intent": "Video downloader",
       "title": "Save a public video as an MP4",
       "metaTitle": "Video Downloader for Chrome, Edge and Firefox | WebBrain",
       "metaDescription": "Download a video from a supported public post as one MP4 with audio. Learn how to use WebBrain’s FreeSkillz.xyz integration and what it shares.",
-      "lede": "Open a public post and ask WebBrain to **download this video**. On supported sites, you’ll get one MP4 with the picture and sound together.",
+      "lede": "Open a public post and ask WebBrain to **download this video**. On supported sites, the default download is an MP4 with picture and sound. You can also request audio only or set a video resolution limit.",
       "media": {
         "type": "gallery",
         "items": [
@@ -803,10 +829,10 @@
         },
         {
           "title": "Ask WebBrain to save it",
-          "body": "In the side panel, select **Act** and type “Download this video.” Allow downloads when prompted."
+          "body": "Choose **Act** in a new chat. Ask “Download this video” for the default MP4, or use the arrow beside the suggestion for audio only or a resolution limit. Allow downloads when prompted."
         },
         {
-          "title": "Find the MP4",
+          "title": "Find the file",
           "body": "Once FreeSkillz.xyz finishes preparing the file, open your browser’s Downloads list to play it or find it on disk."
         }
       ],
@@ -1342,7 +1368,7 @@
       "capabilities": [
         { "title": "Explain it simply", "body": "Plain language, a concrete analogy, prerequisite terms defined, and the key takeaways." },
         { "title": "Flashcards & quizzes", "body": "Reveal one answer at a time. Switch to Table to review every question and answer, then return to the same card." },
-        { "title": "Lecture summaries", "body": "Summarize a recorded lecture or turn its transcript into flashcards." },
+        { "title": "Lecture summaries", "body": "Summarize a lecture or make flashcards from its transcript. For public lectures you have permission to save, [compare audio downloads in WebBrain and CocoCut](/video-downloader/#webbrain-vs-cococut)." },
         { "title": "Deadline-aware planning", "body": "Read Canvas, Google Classroom, Schoology or D2L and build a day-by-day plan." }
       ],
       "useCases": [
