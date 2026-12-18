@@ -1,13 +1,15 @@
 // Page selections and metadata are untrusted. This path formats plain text for
 // the clipboard or local storage only. It never calls a model or fetches a URL.
 const KEY = 'wbSavedSelections';
+const LINKS_KEY = 'wbSavedLinks';
+const LINK_WRITES = new Set(['saveLinks', 'removeLink', 'clearLinks']);
 const MESSAGE = 'WB_SELECTION_LOCAL';
 const MAX_ROWS = 100;
 const MAX_TEXT = 8000;
 const api = () => globalThis.browser || globalThis.chrome;
 
 export function isSelectionChange(changes) {
-  return Object.hasOwn(changes || {}, KEY);
+  return Object.hasOwn(changes || {}, KEY) || Object.hasOwn(changes || {}, LINKS_KEY);
 }
 
 // Use the sender's URL, never a page-supplied canonical URL. Drop fragments,
@@ -41,12 +43,36 @@ function field(value) {
     .replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]|\s+/g, ' ').trim();
 }
 
+// Keep only the citation fields that the selection menu already reads. Reapply
+// the same bounds on load, including for data from older extension builds.
+function citationMeta(raw) {
+  const meta = {};
+  if (Array.isArray(raw?.authors)) {
+    const authors = raw.authors.slice(0, 20).map(name => field(name).slice(0, 128)).filter(Boolean);
+    if (authors.length) meta.authors = authors;
+  }
+  for (const key of ['date', 'journal', 'site', 'volume', 'issue', 'firstPage', 'lastPage']) {
+    const value = field(raw?.[key]);
+    if (value) meta[key] = value;
+  }
+  const doi = typeof raw?.doi === 'string' && raw.doi.length <= 256
+    ? raw.doi.trim().replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i, '') : '';
+  if (/^10\.\d{4,9}\/[-._;()/:a-z0-9]+$/i.test(doi)) meta.doi = doi;
+  return meta;
+}
+
+function validId(id) {
+  return typeof id === 'string' && /^[a-f0-9-]{36}$/i.test(id);
+}
+
 function storedRow(row) {
-  if (!row || typeof row.id !== 'string' || !/^[a-f0-9-]{36}$/i.test(row.id)
+  if (!validId(row?.id)
       || typeof row.text !== 'string' || !row.text.trim() || row.text.length > MAX_TEXT) return null;
   const page = Number.isSafeInteger(row.page) && row.page > 0 ? row.page : undefined;
+  const meta = citationMeta(row.meta);
   return {
     id: row.id, text: row.text, title: field(row.title),
+    ...(Object.keys(meta).length ? { meta } : {}),
     url: selectionSourceUrl(row.url, page), ...(page ? { page } : {}),
     savedAt: Number.isFinite(row.savedAt) ? row.savedAt : 0,
   };
@@ -55,6 +81,81 @@ function storedRow(row) {
 export async function loadSelections() {
   const rows = (await api().storage.local.get(KEY))[KEY];
   return Array.isArray(rows) ? rows.slice(0, MAX_ROWS).map(storedRow).filter(Boolean) : [];
+}
+
+// Saving a different URL after stripping a query could change the resource or
+// turn a private link into a misleading public one. Reject such links outright.
+function savedLink(item) {
+  if (typeof item?.url !== 'string' || item.url.length > 1800) return null;
+  let parsed;
+  try { parsed = new URL(item.url); } catch { return null; }
+  parsed.hash = '';
+  if (selectionSourceUrl(parsed.href) !== parsed.href) return null;
+  return { title: field(item.title) || parsed.hostname, url: parsed.href };
+}
+
+export async function loadLinks() {
+  if (api().extension?.inIncognitoContext) return [];
+  const rows = (await api().storage.local.get(LINKS_KEY))[LINKS_KEY];
+  if (!Array.isArray(rows)) return [];
+  const links = new Map();
+  for (const row of rows.slice(0, MAX_ROWS)) {
+    if (!validId(row?.id)) continue;
+    const link = savedLink(row);
+    if (!link || links.has(link.url)) continue;
+    links.set(link.url, { ...link, id: row.id, savedAt: Number.isFinite(row.savedAt) ? row.savedAt : 0 });
+  }
+  return [...links.values()];
+}
+
+function linkError(code) {
+  return Object.assign(new Error('Could not update saved links: ' + code), { code, reason: code });
+}
+
+async function changeLinks(action, fields = {}) {
+  const { tabs, runtime, extension } = api();
+  if (extension?.inIncognitoContext) throw linkError('private');
+  const [tab] = await tabs.query({ active: true, currentWindow: true });
+  if (tab?.incognito !== false) throw linkError('private');
+  const result = await runtime.sendMessage({ type: MESSAGE, action, tabId: tab.id, ...fields });
+  if (!result?.ok) throw linkError(result?.reason || 'storage');
+  return result.added;
+}
+
+export async function saveLinks(items) {
+  return changeLinks('saveLinks', { items: items.map(savedLink).filter(Boolean) });
+}
+export async function removeLink(id) { await changeLinks('removeLink', { id }); }
+export async function clearLinks() { await changeLinks('clearLinks'); }
+
+async function writeLinks(msg, sender) {
+  const { tabs, storage } = api();
+  // A side panel usually has no sender.tab. Recheck the owning tab in the
+  // background so the privacy decision still holds after a queued write.
+  if (api().extension?.inIncognitoContext || sender.tab?.incognito || msg.incognito
+      || !Number.isInteger(msg.tabId) || msg.tabId < 0
+      || (await tabs.get(msg.tabId))?.incognito !== false) return { ok: false, reason: 'private' };
+  if (msg.action === 'clearLinks') {
+    await storage.local.remove(LINKS_KEY);
+    return { ok: true };
+  }
+  const rows = await loadLinks();
+  if (msg.action === 'removeLink') {
+    await storage.local.set({ [LINKS_KEY]: rows.filter(row => row.id !== msg.id) });
+    return { ok: true };
+  }
+  if (!Array.isArray(msg.items)) return { ok: false };
+  const seen = new Set(rows.map(row => row.url));
+  const additions = [];
+  for (const item of msg.items) {
+    const link = savedLink(item);
+    if (!link || seen.has(link.url)) continue;
+    if (seen.size >= MAX_ROWS) return { ok: false, reason: 'full' };
+    seen.add(link.url);
+    additions.push({ ...link, id: crypto.randomUUID(), savedAt: Date.now() });
+  }
+  if (additions.length) await storage.local.set({ [LINKS_KEY]: [...additions, ...rows] });
+  return { ok: true, added: additions.length };
 }
 
 async function changeList(action, id) {
@@ -68,36 +169,54 @@ export async function clearSelections() { await changeList('clear'); }
 function authorNames(name) {
   const comma = name.indexOf(',');
   const split = comma < 0 ? name.lastIndexOf(' ') : comma;
-  if (split <= 0 || split === name.length - 1) return { apa: name, mla: name, full: name };
-  const surname = comma < 0 ? name.slice(split + 1) : name.slice(0, split);
+  if (split <= 0 || split === name.length - 1) return { surname: name, apa: name, mla: name, full: name };
+  const surname = (comma < 0 ? name.slice(split + 1) : name.slice(0, split)).trim();
   const given = (comma < 0 ? name.slice(0, split) : name.slice(split + 1)).trim();
   const initials = given.split(/\s+/).map(part => Array.from(part)[0] + '.').join(' ');
-  return { apa: surname + ', ' + initials, mla: surname + ', ' + given, full: given + ' ' + surname };
+  return { surname, apa: surname + ', ' + initials, mla: surname + ', ' + given, full: given + ' ' + surname };
+}
+
+function publicationYear(meta) {
+  return meta.date?.match(/\b(?:1\d{3}|20\d{2})\b/)?.[0];
+}
+
+// A journal's page range doesn't locate a particular quote. Use only the
+// viewer's page for inline references. MLA omits the year.
+export function inlineCitation(style, row) {
+  if (style !== 'apa' && style !== 'mla') return '';
+  const meta = citationMeta(row?.meta);
+  const year = publicationYear(meta);
+  const names = (meta.authors || []).map(name => authorNames(name).surname);
+  if (!names.length || (style === 'apa' && !year)) return '';
+  const by = names.length > 2 ? names[0] + ' et al.' : names.join(style === 'apa' ? ' & ' : ' and ');
+  const page = Number.isSafeInteger(row.page) && row.page > 0 ? row.page : null;
+  if (style === 'apa') return '(' + by + ', ' + year + (page ? ', p. ' + page : '') + ')';
+  return '(' + by + (page ? ' ' + page : '') + ')';
 }
 
 // Bibliography entries come only from document metadata, never inferred from a URL.
-function citation(style, source, meta) {
-  const authors = Array.isArray(meta.authors) ? meta.authors.slice(0, 20).map(field).filter(Boolean) : [];
-  const year = field(meta.date).match(/\b(?:1\d{3}|20\d{2})\b/)?.[0];
-  const journal = field(meta.journal);
-  const volume = field(meta.volume);
-  const issue = field(meta.issue);
-  const pages = [...new Set([field(meta.firstPage), field(meta.lastPage)].filter(Boolean))];
-  const doi = /^10\.\d{4,9}\/[-._;()/:a-z0-9]+$/i.test(meta.doi || '') ? meta.doi : '';
+function citation(style, source, meta, bibKeys = new Set()) {
+  const { authors = [], journal, volume = '', issue = '', doi } = meta;
+  const year = publicationYear(meta);
+  const pages = [...new Set([meta.firstPage, meta.lastPage].filter(Boolean))];
   const link = doi ? 'https://doi.org/' + doi : source.url;
   const title = source.title;
   if (!title || !authors.length || !year) return '';
   if (style === 'bibtex') {
-    const key = authors[0].split(',')[0].split(' ').at(-1).replace(/[^a-z0-9]/gi, '') || 'source';
+    const surname = authorNames(authors[0]).surname.replace(/[^a-z0-9]/gi, '') || 'source';
+    const base = surname + year;
+    let key = base;
+    for (let index = 2; bibKeys.has(key); index++) key = base + '-' + index;
+    bibKeys.add(key);
     const fields = { title, author: authors.join(' and '), year, journal, volume, number: issue, pages: pages.join('--'), doi, url: source.url };
     const rows = Object.entries(fields).filter(([, value]) => value).map(([name, value]) => {
       const safe = value.replace(/[\\{}]/g, '').replace(/[%&#_$]/g, '\\$&');
       return '  ' + name + ' = {' + safe + '}';
     });
-    return '@' + (journal ? 'article' : 'misc') + '{' + key + year + ',\n' + rows.join(',\n') + '\n}';
+    return '@' + (journal ? 'article' : 'misc') + '{' + key + ',\n' + rows.join(',\n') + '\n}';
   }
   const names = authors.map(authorNames);
-  const publication = journal || field(meta.site);
+  const publication = journal || meta.site;
   const heading = /[.?!]$/.test(title) ? title : title + '.';
   if (style === 'apa') {
     const by = names.map(({ apa }, index) => index && index === names.length - 1 ? '& ' + apa : apa).join(', ');
@@ -114,8 +233,37 @@ function markdownText(value) {
   return value.replace(/[\\`*_[\]<>#!|~]/g, '\\$&');
 }
 
-export function formatSelection(action, source, meta = {}) {
-  if (['apa', 'mla', 'bibtex'].includes(action)) return citation(action, source, meta);
+export function formatBibliography(style, rows) {
+  if (!['markdown', 'apa', 'mla', 'bibtex'].includes(style) || !Array.isArray(rows)) return '';
+  const sources = new Set();
+  const bibKeys = new Set();
+  const entries = [];
+  for (const row of rows) {
+    const meta = citationMeta(row?.meta);
+    const title = field(row?.title);
+    const url = selectionSourceUrl(row?.url);
+    const doi = meta.doi || url.match(/^https?:\/\/(?:dx\.)?doi\.org\/(.+)$/i)?.[1];
+    const ids = [url, doi && 'doi:' + doi.toLowerCase()].filter(Boolean);
+    if (!ids.length) ids.push(JSON.stringify([title || row?.id, meta.authors, publicationYear(meta)]));
+    if (ids.some(id => sources.has(id))) continue;
+    let entry;
+    if (style === 'markdown') {
+      const label = markdownText(title || url || field(row?.text));
+      if (!label) continue;
+      entry = url ? '- [' + label + '](<' + url + '>)' : '- ' + label;
+    } else {
+      entry = citation(style, { title, url }, meta, bibKeys);
+      if (!entry) continue;
+    }
+    for (const id of ids) sources.add(id);
+    entries.push(entry);
+  }
+  if (style === 'apa' || style === 'mla') entries.sort((a, b) => a.localeCompare(b));
+  return entries.join(style === 'bibtex' ? '\n\n' : '\n');
+}
+
+export function formatSelection(action, source, meta = source.meta) {
+  if (['apa', 'mla', 'bibtex'].includes(action)) return citation(action, source, citationMeta(meta));
   const { text, url, title, page } = source;
   const label = [title, page && 'p. ' + page].filter(Boolean).join(', ');
   if (action === 'markdown') {
@@ -130,6 +278,10 @@ async function localAction(msg, sender) {
   const { runtime, storage, tabs } = api();
   const from = String(sender?.url || '').split(/[?#]/)[0];
   if (sender?.id !== runtime.id) return { ok: false };
+  if (LINK_WRITES.has(msg.action)) {
+    if (from !== runtime.getURL('src/ui/sidepanel.html') || sender.frameId > 0) return { ok: false };
+    return writeLinks(msg, sender);
+  }
   if (msg.action === 'remove' || msg.action === 'clear') {
     if (from !== runtime.getURL('src/ui/sidepanel.html')) return { ok: false };
     if (msg.action === 'clear') await storage.local.remove(KEY);
@@ -147,7 +299,9 @@ async function localAction(msg, sender) {
 
   const page = pdf && Number.isSafeInteger(msg.page) && msg.page > 0 ? msg.page : undefined;
   const url = selectionSourceUrl(pdf ? msg.originalUrl : sender.url, page);
-  const title = pdf ? (url && field(decodeURIComponent(new URL(url).pathname.split('/').at(-1)))) || 'PDF' : field(msg.meta?.title);
+  const title = field(msg.meta?.title) || (pdf
+    ? (url && field(decodeURIComponent(new URL(url).pathname.split('/').at(-1)))) || 'PDF'
+    : '');
   const text = typeof msg.text === 'string' ? msg.text.trim() : '';
   if (!text) return { ok: false };
   const source = { text, title, url, ...(page ? { page } : {}) };
@@ -161,7 +315,7 @@ async function localAction(msg, sender) {
   const rows = await loadSelections();
   const existing = rows.find(row => row.text === text && row.url === url && (url || row.title === title) && row.page === page);
   if (!existing && rows.length >= MAX_ROWS) return { ok: false, reason: 'full' };
-  const row = { ...source, id: existing?.id || crypto.randomUUID(), savedAt: Date.now() };
+  const row = storedRow({ ...source, meta: msg.meta, id: existing?.id || crypto.randomUUID(), savedAt: Date.now() });
   await storage.local.set({ [KEY]: [row, ...rows.filter(item => item !== existing)] });
   return { ok: true };
 }
@@ -173,10 +327,12 @@ export function registerSelectionSaving() {
   api().runtime.onMessage.addListener((msg, sender, respond) => {
     if (msg?.type !== MESSAGE) return;
     const task = () => localAction(msg, sender);
-    const write = ['save', 'remove', 'clear'].includes(msg.action);
+    const write = LINK_WRITES.has(msg.action) || ['save', 'remove', 'clear'].includes(msg.action);
     const result = write ? pending.then(task) : task();
     if (write) pending = result.catch(() => {});
-    result.then(respond, () => respond({ ok: false }));
+    result.then(respond, error => respond({
+      ok: false, reason: /quota|storage full|disk space/i.test(error?.message) ? 'full' : 'storage',
+    }));
     return true;
   });
 }

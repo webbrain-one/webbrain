@@ -2,7 +2,10 @@ import { t, getLocale } from './i18n.js';
 import { buildRecommendedActions, isDocumentTabUrl } from './recommended-actions.js';
 import { buildSelectionPrompt, buildFullContextSelectionPrompt, responseLanguageInstruction } from '../context-menu-storage.js';
 import { selectArea } from './explain-area.js';
-import { loadSelections, removeSelection, clearSelections, isSelectionChange, formatSelection } from './saved-selections.js';
+import {
+  loadSelections, removeSelection, clearSelections, isSelectionChange, formatSelection,
+  loadLinks, saveLinks, removeLink, clearLinks, formatBibliography, inlineCitation,
+} from './saved-selections.js';
 import { readDocument, answerPassages, publicLinks } from './page-sources.js';
 
 const api = globalThis.browser || globalThis.chrome;
@@ -82,7 +85,7 @@ export function installPageActions(host) {
     if (dialog.open && target?.id === id && (change.url || change.status === 'loading')) dialog.close();
   });
   api.storage.onChanged.addListener((changes, area) => {
-    if (dialog.open && view === 'saved' && area === 'local' && isSelectionChange(changes)) void open('saved');
+    if (dialog.open && ['saved', 'savedLinks'].includes(view) && area === 'local' && isSelectionChange(changes)) void open(view);
   });
 
   function note(text) {
@@ -161,6 +164,7 @@ export function installPageActions(host) {
       if (!tab.active || host.tab() !== id) return dialog.close();
       target = tab;
       if (view === 'saved') return await saved(n);
+      if (view === 'savedLinks') return await savedLinks(n);
       if (host.scoped()) {
         body.replaceChildren(note(t('sp.selection_scope.description')), row(label('saved'), () => open('saved'), '☆'));
         return;
@@ -227,47 +231,180 @@ export function installPageActions(host) {
     if (matches.length) body.querySelector('.pa-item').click();
   }
 
+  function copyButton(text, value) {
+    const copy = button(text, async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        copy.textContent = t('sp.copied');
+      } catch { copy.textContent = label('copyFail'); }
+      setTimeout(() => { copy.textContent = text; }, 1500);
+    });
+    copy.setAttribute('aria-live', 'polite');
+    return copy;
+  }
+
+  function citationChoices(item, rows) {
+    const details = element('details', '', 'pa-citations');
+    details.append(element('summary', label(item ? 'inText' : 'references')));
+    const styles = item ? ['APA', 'MLA'] : ['APA', 'MLA', 'BibTeX'];
+    for (const style of styles) {
+      const key = style.toLowerCase();
+      const value = item ? inlineCitation(key, item) : formatBibliography(key, rows);
+      if (!value) continue;
+      if (!item && details.children.length === 1) {
+        details.append(element('small', label('withMetadata') + ' (' + value.split('\n').length + ')'));
+      }
+      const copy = copyButton(style, value);
+      if (item) copy.title = value;
+      details.append(copy);
+    }
+    if (item) return details.children.length > 1 ? details : null;
+    const markdown = formatBibliography('markdown', rows);
+    if (markdown) details.append(copyButton('Markdown', markdown));
+    return details;
+  }
+
+  function linkTo(item, text) {
+    const a = element('a', text);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.href = item.url;
+    return a;
+  }
+
+  function savedLinksButton(count) {
+    return button(label('savedLinks') + ' (' + count + ')', () => open('savedLinks'));
+  }
+
+  async function savedLinks(n) {
+    if (target.incognito) return failure(label('private'));
+    const links = await loadLinks();
+    if (!current(n)) return;
+    const bar = element('div', '', 'pa-bar');
+    const erase = button(label('clear'), () => {
+      const confirm = button(label('clearLinks'), () => {
+        if (current(n)) void clearLinks().catch(() => { if (current(n)) failure(label('unavailable')); });
+      });
+      bar.replaceChildren(confirm, button(label('back'), () => bar.replaceChildren(copy, erase)));
+      confirm.focus();
+    });
+    const copy = copyButton(label('references'), formatBibliography('markdown', links));
+    copy.title = 'Markdown';
+    bar.append(copy, erase);
+    body.replaceChildren(links.length ? bar : note(label('savedLinks') + ' (0)'));
+    for (const link of links) {
+      const entry = element('div', '', 'pa-clip');
+      entry.append(linkTo(link, link.title), element('small', new URL(link.url).hostname),
+        button(label('remove'), () => {
+          if (current(n)) void removeLink(link.id).catch(() => { if (current(n)) failure(label('unavailable')); });
+        }));
+      body.append(entry);
+    }
+    body.append(row(label('saved'), () => open('saved'), '☆'));
+  }
+
   async function links(n) {
-    const result = await readDocument(target, 'links', crypto.randomUUID());
+    const canSave = !target.incognito && !api.extension?.inIncognitoContext;
+    const [result, saved] = await Promise.all([
+      readDocument(target, 'links', crypto.randomUUID()), canSave ? loadLinks() : [],
+    ]);
     if (!current(n)) return;
     const items = publicLinks(result?.links || []);
-    if (!items.length) return failure(label('noLinks'));
+    const known = new Set(saved.map(link => link.url));
+    const chosen = new Set();
     const filter = element('input');
     filter.type = 'search';
     filter.placeholder = label('filter');
     filter.setAttribute('aria-label', label('filter'));
     const list = element('div');
+    const hint = note(label('linkHint'));
+    const bar = element('div', '', 'pa-bar');
+    let saving = false;
+    const save = button(label('saveLinks'), async () => {
+      if (!current(n) || !canSave || saving || !chosen.size) return;
+      saving = true;
+      update();
+      try {
+        const added = await saveLinks(items.filter(item => chosen.has(item.url)));
+        if (!current(n)) return;
+        const fresh = await loadLinks();
+        if (!current(n)) return;
+        known.clear();
+        for (const link of fresh) known.add(link.url);
+        chosen.clear();
+        hint.textContent = t('sp.page.savedCount', { count: added });
+      } catch (error) {
+        hint.textContent = label(error.code === 'full' ? 'linksFull' : error.code === 'private' ? 'private' : 'unavailable');
+      } finally {
+        saving = false;
+        if (current(n)) update();
+      }
+    }, 'pa-primary');
+
+    function preview(link) {
+      const scroll = body.scrollTop;
+      body.replaceChildren(element('h3', link.title), note(link.url));
+      if (link.context) body.append(element('blockquote', link.context));
+      body.append(button(label('checkLink'), () => ask('checkLink', JSON.stringify(link),
+        'Use research_url or fetch_url to read the one public URL in the supplied link. ' +
+        'Summarize it with its URL and explain how it relates to the excerpt. Distinguish what the link actually supports ' +
+        'from what cannot be verified. Do not follow other links.'), 'pa-primary'),
+        button(label('links'), () => { showList(); body.scrollTop = scroll; }));
+      body.querySelector('button').focus();
+    }
+    function syncSave() {
+      save.textContent = label('saveLinks') + (chosen.size ? ' (' + chosen.size + ')' : '');
+      save.disabled = saving || !chosen.size;
+    }
     function update() {
+      syncSave();
+      bar.replaceChildren(save);
+      if (known.size) bar.append(savedLinksButton(known.size));
       list.replaceChildren();
       const term = filter.value.trim().toLowerCase();
       for (const link of items) {
         if (!(link.title + ' ' + link.url).toLowerCase().includes(term)) continue;
-        const item = row(link.title, () => {
-          body.replaceChildren(element('h3', link.title), note(link.url));
-          if (link.context) body.append(element('blockquote', link.context));
-          body.append(button(label('checkLink'), () => ask('checkLink', JSON.stringify(link),
-            'Use research_url or fetch_url to read the one public URL in the supplied link. ' +
-            'Summarize it with its URL and explain how it relates to the excerpt. Distinguish what the link actually supports ' +
-            'from what cannot be verified. Do not follow other links.'), 'pa-primary'),
-            button(label('links'), () => open('links')));
-          body.querySelector('button').focus();
-        });
-        item.append(element('small', new URL(link.url).hostname));
-        list.append(item);
+        const line = element('div', '', 'pa-link');
+        const url = new URL(link.url);
+        const item = row(link.title || url.hostname, () => preview(link));
+        item.append(element('small', url.hostname + (/\.pdf$/i.test(url.pathname) ? ' · PDF' : '')));
+        if (canSave) {
+          const box = element('input');
+          box.type = 'checkbox';
+          box.checked = known.has(link.url) || chosen.has(link.url);
+          box.disabled = saving || known.has(link.url);
+          box.setAttribute('aria-label', link.title || link.url);
+          if (known.has(link.url)) item.append(element('small', label('alreadySaved')));
+          box.addEventListener('change', () => {
+            if (box.checked) chosen.add(link.url);
+            else chosen.delete(link.url);
+            syncSave();
+          });
+          line.append(box);
+        }
+        line.append(item);
+        list.append(line);
       }
       if (!list.children.length) list.append(note(label('noLinks')));
     }
+    function showList() {
+      body.replaceChildren(filter);
+      if (canSave) body.append(hint, bar);
+      body.append(list);
+      filter.focus();
+    }
     filter.addEventListener('input', update);
-    body.replaceChildren(filter, list);
+    showList();
     update();
-    filter.focus();
   }
 
   async function saved(n) {
     if (target.incognito) return failure(label('private'));
-    const rows = await loadSelections();
+    const [rows, links] = await Promise.all([loadSelections(), loadLinks()]);
     if (!current(n)) return;
-    if (!rows.length) return failure(label('empty'));
+    body.replaceChildren();
+    if (links.length) body.append(savedLinksButton(links.length));
+    if (!rows.length) return body.append(note(label('empty')));
     const checked = new Set();
     const compare = button(label('compare'), () => {
       if (!current(n) || !checkDraft()) return;
@@ -288,7 +425,7 @@ export function installPageActions(host) {
       confirm.focus();
     });
     bar.append(compare, erase);
-    body.replaceChildren(note(label('savedHint')), bar);
+    body.append(note(label('savedHint')), citationChoices(null, rows), bar);
     for (const item of rows) {
       const line = element('div', '', 'pa-clip');
       const choice = element('label');
@@ -305,20 +442,10 @@ export function installPageActions(host) {
       const quote = element('blockquote', item.text);
       quote.tabIndex = 0;
       line.append(choice, quote);
-      if (item.url) {
-        const a = element('a', item.url);
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.href = item.url;
-        line.append(a);
-      }
-      const copy = button(label('copy'), async () => {
-        try {
-          await navigator.clipboard.writeText(formatSelection('copy', item));
-          copy.textContent = t('sp.copied');
-          setTimeout(() => { copy.textContent = label('copy'); }, 1500);
-        } catch { copy.textContent = label('copyFail'); }
-      });
+      if (item.url) line.append(linkTo(item, item.url));
+      const citations = citationChoices(item);
+      if (citations) line.append(citations);
+      const copy = copyButton(label('copy'), formatSelection('copy', item));
       line.append(copy, button(label('remove'), () => {
         if (current(n)) void removeSelection(item.id).catch(() => failure(label('unavailable')));
       }));

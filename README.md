@@ -102,6 +102,20 @@ text before asking WebBrain to read it.
   from different pages. Only the selections you choose and their source
   details go into the comparison. You can remove them individually or clear
   the list.
+- In **Preview a link**, check the links you want to keep, then choose
+  **Save selected links**. WebBrain saves up to 100 distinct public links on
+  this device. It reads the links already on the page without fetching the
+  targets. Open **Saved links** to copy the list as Markdown or remove entries.
+- **Saved selections → Copy references** builds a source list from saved
+  passages. APA, MLA and BibTeX drafts use sources with titles, authors and
+  years. Markdown includes sources with incomplete details. Choose **In-text
+  citation** on an eligible passage for an APA or MLA draft. Check the metadata
+  and page numbers before citing, especially when PDF and printed pages differ.
+- In WebBrain's PDF viewer, follow internal links and use **Back to page** to
+  resume reading. In PDFs up to 100 pages, WebBrain can also look for a unique
+  numbered figure, table or bracketed reference when you click its label.
+  This fallback needs readable text and recognizes English figure and table
+  labels. It leaves ambiguous matches alone.
 
 ## Pick a model
 

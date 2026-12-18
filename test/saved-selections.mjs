@@ -27,7 +27,10 @@ function background(t) {
       onMessage: { addListener: listener => { receive = listener; } },
       sendMessage: msg => send(msg, fromPanel),
     },
-    tabs: { get: async id => ({ id, incognito: id === 2 }) },
+    tabs: {
+      query: async () => [{ id: 1, incognito: false }],
+      get: async id => ({ id, incognito: id === 2 }),
+    },
     storage: { local: {
       get: async key => ({ [key]: structuredClone(data[key]) }),
       set: async patch => { Object.assign(data, structuredClone(patch)); },
@@ -100,7 +103,7 @@ test('saved passages are deduplicated, limited and changed only by the appropria
 
 test('PDF selections use the original source, tab privacy and first page', async t => {
   const send = background(t);
-  const options = { page: 5, originalUrl: 'https://example.org/study.pdf?token=secret', tabId: 1 };
+  const options = { page: 5, meta: {}, originalUrl: 'https://example.org/study.pdf?token=secret', tabId: 1 };
   assert.equal((await send('save', options, { id: 'wb', url: viewer + '?tabId=2' })).ok, false);
   assert.equal((await send('save', { ...options, tabId: 2 }, { id: 'wb', url: viewer })).reason, 'private');
   assert.equal((await send('save', options, { id: 'wb', url: viewer })).ok, true);
@@ -108,6 +111,127 @@ test('PDF selections use the original source, tab privacy and first page', async
   assert.equal(row.title, 'study.pdf');
   assert.equal(row.url, 'https://example.org/study.pdf#page=5');
   assert.equal(row.page, 5);
+  await send('save', { ...options, meta: metadata }, { id: 'wb', url: viewer });
+  const [paper] = await selections.loadSelections();
+  assert.equal(paper.title, metadata.title);
+  assert.equal(selections.inlineCitation('apa', paper), '(Lovelace & Turing, 2026, p. 5)');
+});
+
+test('saved metadata is bounded, sanitized on load and optional for existing rows', async t => {
+  const send = background(t);
+  await send('save', { meta: {
+    ...metadata, doi: 'https://doi.org/10.2345/research', site: 'Journal\u202ehttps://example.org/?secret=1',
+    authors: ['Ada Lovelace', 'https://example.org/', ...Array(30).fill('L'.repeat(500))],
+    volume: '1', issue: '2', firstPage: '8', lastPage: '19', unrelated: 'not needed',
+  } });
+  const [row] = await selections.loadSelections();
+  assert.deepEqual(row.meta, {
+    authors: ['Ada Lovelace', ...Array(18).fill('L'.repeat(128))],
+    site: 'Journal', journal: 'Studies', date: '2026-12-01', doi: '10.2345/research',
+    volume: '1', issue: '2', firstPage: '8', lastPage: '19',
+  });
+  assert.equal(row.title, 'Fresh evidence');
+  await browser.storage.local.set({ wbSavedSelections: [
+    { ...row, meta: { authors: ['Ada Lovelace'], doi: '10.1000/no?secret=1', custom: 'drop me' } },
+    { ...row, id: crypto.randomUUID(), meta: undefined },
+  ] });
+  const [loaded, legacy] = await selections.loadSelections();
+  assert.deepEqual(loaded.meta, { authors: ['Ada Lovelace'] });
+  assert.equal(Object.hasOwn(legacy, 'meta'), false);
+  assert.equal(selections.formatBibliography('apa', [loaded, legacy]), '');
+  assert.equal(selections.formatBibliography('markdown', [legacy]), '- [Fresh evidence](<https://example.org/paper>)');
+});
+
+test('only the panel in a non-private window can write saved links', async t => {
+  const send = background(t);
+  const payload = { tabId: 1, items: [{ url: 'https://example.org/page' }] };
+  for (const action of ['saveLinks', 'removeLink', 'clearLinks']) {
+    for (const sender of [fromTab, { ...fromPanel, id: 'other' }, { ...fromPanel, frameId: 1 }, { id: 'wb', url: viewer }]) {
+      assert.equal((await send(action, payload, sender)).ok, false);
+    }
+    assert.equal((await send(action, { ...payload, tabId: 2 }, fromPanel)).reason, 'private');
+    assert.equal((await send(action, payload, { ...fromPanel, tab: { incognito: true } })).reason, 'private');
+  }
+  browser.tabs.query = async () => [{ id: 2, incognito: true }];
+  await assert.rejects(selections.saveLinks(payload.items), { code: 'private' });
+  await assert.rejects(selections.removeLink('anything'), { code: 'private' });
+  await assert.rejects(selections.clearLinks(), { code: 'private' });
+  assert.deepEqual(await selections.loadLinks(), []);
+});
+
+test('saved links are local, distinct from selections and deduplicated across concurrent writes', async t => {
+  const send = background(t);
+  await send('save');
+  const link = { title: '[Title]\nhttps://example.org/?secret=1', url: 'https://Example.org:443/a#part', context: 'omit' };
+  const other = { url: 'https://example.org/b' };
+  const unsafe = [
+    'http://localhost/notes', 'https://example.org/share/123', 'https://user:secret@example.org/',
+    'https://example.org/signed?token=abc', 'javascript:alert(1)', 'file:///secret',
+  ].map(url => ({ url }));
+  assert.deepEqual(await Promise.all([
+    selections.saveLinks([link, ...unsafe, link]),
+    selections.saveLinks([{ url: 'https://example.org/a' }, other]),
+  ]), [1, 1]);
+  const [b, a] = await selections.loadLinks();
+  assert.equal(b.title, 'example.org');
+  assert.deepEqual(a, { title: '[Title]', url: 'https://example.org/a', id: a.id, savedAt: a.savedAt });
+  assert.ok(a.id && a.savedAt > 0);
+  assert.equal(selections.formatBibliography('markdown', [a]), '- [\\[Title\\]](<https://example.org/a>)');
+  assert.equal(selections.isSelectionChange({ wbSavedSelections: {} }), true);
+  assert.equal(selections.isSelectionChange({ wbSavedLinks: {} }), true);
+  assert.equal(selections.isSelectionChange({ unrelated: {} }), false);
+  await selections.removeLink(b.id);
+  assert.deepEqual(await selections.loadLinks(), [a]);
+  await selections.clearLinks();
+  assert.deepEqual(await selections.loadLinks(), []);
+  assert.equal((await selections.loadSelections()).length, 1);
+});
+
+test('link limits apply atomically and storage quota failures are reported', async t => {
+  background(t);
+  const links = Array.from({ length: 101 }, (_, i) => ({ url: 'https://example.org/' + i }));
+  assert.equal(await selections.saveLinks(links.slice(0, 99)), 99);
+  await assert.rejects(selections.saveLinks(links.slice(99)), { code: 'full' });
+  assert.equal((await selections.loadLinks()).length, 99);
+  assert.equal(await selections.saveLinks(links.slice(0, 100)), 1);
+  assert.equal(await selections.saveLinks(links.slice(0, 100)), 0);
+  await assert.rejects(selections.saveLinks([links.at(-1)]), { code: 'full' });
+  await selections.clearLinks();
+  browser.storage.local.set = async () => { throw new Error('QUOTA_BYTES exceeded'); };
+  await assert.rejects(selections.saveLinks([links[0]]), { code: 'full' });
+});
+
+test('bibliographies deduplicate sources and skip incomplete citations without losing richer records', async t => {
+  const send = background(t);
+  await send('save');
+  const [row] = await selections.loadSelections();
+  const link = { title: 'Link', url: row.url };
+  const page = { ...row, page: 2, url: row.url + '#page=2' };
+  const mirror = { ...row, url: 'https://site.org/paper', meta: { ...row.meta, doi: '10.2345/RESEARCH' } };
+  for (const style of ['apa', 'mla', 'bibtex']) {
+    assert.equal(selections.formatBibliography(style, [link, row, page, mirror]), (await send(style)).value);
+    assert.equal(selections.formatBibliography(style, [link, { ...row, title: '' }]), '');
+  }
+  const second = { ...row, title: 'Other', url: 'https://site.org/other', meta: { ...row.meta, doi: '' } };
+  assert.match(selections.formatBibliography('bibtex', [row, second]), /Lovelace2026,[\s\S]+\n\n@article\{Lovelace2026-2,/);
+  assert.equal(selections.formatBibliography('markdown', [page, row, link, mirror, second]),
+    '- [Fresh evidence](<https://example.org/paper>)\n- [Other](<https://site.org/other>)');
+  assert.equal(selections.formatBibliography('unknown', [row]), '');
+});
+
+test('inline citations use the known author, publication year and quote page only', () => {
+  const row = { meta: { ...metadata, firstPage: '10', lastPage: '21' }, page: 15 };
+  assert.equal(selections.inlineCitation('apa', row), '(Lovelace & Turing, 2026, p. 15)');
+  assert.equal(selections.inlineCitation('mla', row), '(Lovelace and Turing 15)');
+  delete row.page;
+  row.meta.authors = ['Ada Lovelace', 'Alan Turing', 'Person'];
+  assert.equal(selections.inlineCitation('apa', row), '(Lovelace et al., 2026)');
+  assert.equal(selections.inlineCitation('mla', row), '(Lovelace et al.)');
+  row.meta = { authors: ['Turing, Alan'] };
+  assert.equal(selections.inlineCitation('apa', row), '');
+  assert.equal(selections.inlineCitation('mla', row), '(Turing)');
+  assert.equal(selections.inlineCitation('mla', {}), '');
+  assert.equal(selections.inlineCitation('bibtex', row), '');
 });
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {

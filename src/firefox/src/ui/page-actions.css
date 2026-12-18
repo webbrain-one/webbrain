@@ -83,3 +83,12 @@
   .header-conversation .conversation-action-label { display: none; }
   .header-conversation .conversation-action { padding-inline: 0; width: 30px; }
 }
+.pa-link { display: flex; gap: 4px; padding-inline-start: 8px; align-items: center; }
+.pa-link input { flex: none; accent-color: var(--accent); cursor: pointer; }
+#page-actions .pa-link .pa-item { flex: 1; min-width: 0; display: block; }
+.pa-link small, .pa-citations small { display: block; margin-block: 3px; }
+.pa-clip > small { margin-inline-start: 10px; }
+.pa-citations { padding: 4px 10px; font-size: 13px; color: var(--text-secondary); }
+.pa-citations summary { cursor: pointer; padding: 5px 0; }
+.pa-citations summary:hover { color: var(--text-primary); }
+.pa-bar > button { min-width: 0; overflow-wrap: anywhere; }

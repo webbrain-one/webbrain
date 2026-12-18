@@ -1,5 +1,6 @@
 import { normalizePdfOcrResult, renderPdfOcrTextLayer } from '../agent/pdf-ocr.js';
 import { registerPdfReader } from './pdf-reader-actions.js';
+import { createPdfJumps } from './pdf-reference-jumps.js';
 import { readPdfResponseBytes } from '../agent/pdf-stream.js';
 import { trackViewerWindow } from './pdf-viewer-window.js';
 
@@ -29,6 +30,7 @@ const WINDOW_RENDER_DEBOUNCE_MS = 120;
 const state = {
   pdf: null,
   pdfjs: null,
+  jumps: null,
   streamInfo: null,
   currentPage: 1,
   requestedPage: 1,
@@ -327,6 +329,10 @@ async function renderPage(pageNumber, sequence, windowSequence = null) {
     const ocrLines = state.ocrCache.get(pageNumber);
     const rendered = renderPdfOcrTextLayer(textLayer, ocrLines, viewport.width, viewport.height);
     if (rendered) state.ocrTextLayerCount += 1;
+  }
+  if (!state.printing) {
+    // A broken link annotation must not prevent reading the document.
+    void state.jumps.decorate(page, pageView, textLayer, viewport).catch(() => {});
   }
   state.renderedPages.add(pageNumber);
   return pageView;
@@ -721,6 +727,36 @@ globalThis.addEventListener('keydown', event => {
   if (event.key === '-') elements['zoom-out'].click();
 });
 
+// Expose explicit XMP fields to the selection menu. PDF.js lowercases tag
+// names. File creation and modification dates say nothing about publication.
+async function publishPdfCitationMetadata(pdf) {
+  try {
+    const { metadata } = await pdf.getMetadata();
+    if (!metadata) return;
+    const add = (name, value, maxLength) => {
+      if (typeof value !== 'string') return;
+      const content = value.slice(0, maxLength)
+        .replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069\s]+/g, ' ').trim();
+      if (!content) return;
+      const tag = document.createElement('meta');
+      tag.name = name;
+      tag.content = content;
+      document.head.append(tag);
+    };
+    add('citation_title', metadata.get('dc:title'), 512);
+    const creators = metadata.get('dc:creator');
+    for (const author of Array.isArray(creators) ? creators.slice(0, 20) : [creators]) {
+      add('citation_author', author, 128);
+    }
+    const date = metadata.get('prism:publicationdate') || metadata.get('dc:date');
+    if (typeof date === 'string' && date.length <= 64 && /^\d{4}(?:-\d{2}(?:-\d{2}(?:T[\d:.+Z-]+)?)?)?$/.test(date)) {
+      add('citation_publication_date', date, 64);
+    }
+  } catch {
+    // Missing or malformed metadata must not prevent PDF viewing.
+  }
+}
+
 async function initialize() {
   const explicitUrl = (() => {
     try {
@@ -797,6 +833,11 @@ async function initialize() {
   if (state.pdf.numPages > MAX_PDF_PAGES) {
     throw new Error(`This PDF has more than ${MAX_PDF_PAGES} pages, so Chrome's native viewer will be used.`);
   }
+  void publishPdfCitationMetadata(state.pdf);
+  state.jumps = createPdfJumps({
+    pdf: state.pdf, stage: elements['pdf-stage'], back: document.getElementById('pdf-jump-back'),
+    renderedPage, scrollToPage, setStatus,
+  });
   enableViewerControls();
   await renderAllPages();
   // An explicit viewer's query string is not proof of the owning tab.
