@@ -132,92 +132,92 @@
       "hi": "पूरा का पूरा ब्राउज़र,<br><em>और उसके लिए एक दिमाग़ भी।</em>"
     },
     "carries.lede": {
-      "en": "Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.",
-      "hi": "Chrome से जो कुछ भी आप उम्मीद करते हैं, वह सब; बस WebBrain एजेंट ऊपर से जोड़ा नहीं गया, बल्कि बुनाई में समाय है।"
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "hi": "अपने टैब व्यवस्थित रखें और जिस पेज पर हैं, वहीं WebBrain की मदद लें।"
     },
     "card1.num": {
       "en": "#1 Browse",
       "hi": "#1 ब्राउज़ करें"
     },
     "card1.title": {
-      "en": "Chromium, your way",
-      "hi": "Chromium, आपके तरीके से"
+      "en": "Tabs your way",
+      "hi": "टैब अपने हिसाब से रखें"
     },
     "card1.text": {
-      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
-      "hi": "ड्रैग होने वाले टैब, टैब समूह, Peek प्रीव्यू और सेशन रीस्टोर — या एक क्लिक में वर्टिकल Arc साइडबार पर स्विच करें।"
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "hi": "टैब ऊपर रखें या बग़ल में ले जाएँ। एक ही विषय के पेजों को साथ रखें और जहाँ छोड़ा था, वहीं से काम फिर शुरू करें।"
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "hi": "#2 पूछें और करवाएँ"
     },
     "card2.title": {
-      "en": "WebBrain in side panel &amp; ⌘T",
-      "hi": "साइड पैनल और ⌘T में WebBrain"
+      "en": "Get help on any page",
+      "hi": "हर पेज पर मदद पाएँ"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
-      "hi": "किसी भी पेज, PDF या स्क्रीन के बारे में पूछें, या सीधे ⌘T में <code>@</code> और <code>/act</code> लिखें। एक-क्लिक Stop बटन के साथ आपके अपने टैब में काम करता है।"
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "hi": "WebBrain से किसी PDF का सारांश माँगें या फ़ॉर्म भरवाएँ। उसे काम करते देखें और जब चाहें, एक क्लिक में रोक दें।"
     },
     "card3.num": {
-      "en": "#3 Tray",
-      "hi": "#3 ट्रे"
+      "en": "#3 Subscriptions",
+      "hi": "#3 सब्सक्रिप्शन"
     },
     "card3.title": {
-      "en": "Your AI plans, from the tray",
-      "hi": "आपके AI प्लान, ट्रे से"
+      "en": "Use your existing AI plan",
+      "hi": "अपना मौजूदा AI प्लान इस्तेमाल करें"
     },
     "card3.text": {
-      "en": "WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.",
-      "hi": "WebBrain Companion सिस्टम ट्रे में रहता है और आपके Claude, ChatGPT, Gemini, Grok, Kimi, Muse और Devin सब्सक्रिप्शन 127.0.0.1 पर WebBrain को उपलब्ध कराता है। कोई API कीज़ नहीं।"
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "hi": "WebBrain Companion के ज़रिए ChatGPT, Claude या Gemini में साइन इन करें। टूलबार में देखें कि आप अपने प्लान का और कितना इस्तेमाल कर सकते हैं।"
     },
     "card4.num": {
       "en": "#4 Command bar",
       "hi": "#4 कमांड बार"
     },
     "card4.title": {
-      "en": "A bar that searches &amp; runs",
-      "hi": "जो खोजे भी और चलाए भी"
+      "en": "Find that tab again",
+      "hi": "वह टैब फिर से ढूँढें"
     },
     "card4.text": {
-      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
-      "hi": "WebBrain प्रॉम्प्ट (<code>@</code>, <code>?</code>), त्वरित कार्रवाइयाँ (<code>&gt;</code>), खुले टैब (<code>%</code>), Tab पर साइट खोज या आर्काइव के लिए ⌘T या ⌘L दबाएँ।"
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "hi": "खुला हुआ टैब ढूँढने के लिए कुछ शब्द टाइप करें। इसी बार से आप वेब पर खोज सकते हैं या WebBrain से सवाल पूछ सकते हैं।"
     },
     "card5.num": {
-      "en": "#5 Local",
-      "hi": "#5 लोकल"
+      "en": "#5 Local AI",
+      "hi": "#5 लोकल AI"
     },
     "card5.title": {
-      "en": "Models on your own machine",
-      "hi": "अपनी ही मशीन पर मॉडल"
+      "en": "Run AI on your computer",
+      "hi": "अपने कंप्यूटर पर AI चलाएँ"
     },
     "card5.text": {
-      "en": "The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.",
-      "hi": "Companion, PrismML के Bonsai 2 27B और WebBrain के d1 डिसीज़न मॉडल को लोकल चला सकता है; आपके GPU के हिसाब से नाप, और SHA-256 से जाँच।"
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "hi": "WebBrain Companion देखता है कि आपके कंप्यूटर में कितनी मेमोरी है और उसके हिसाब से AI मॉडल इंस्टॉल करने में मदद करता है।"
     },
     "card6.num": {
-      "en": "#6 Open",
-      "hi": "#6 ओपन"
+      "en": "#6 Open source",
+      "hi": "#6 ओपन सोर्स"
     },
     "card6.title": {
-      "en": "Open, all the way down",
-      "hi": "शुरू से आख़िर तक ओपन"
+      "en": "See how Murshid works",
+      "hi": "देखें कि Murshid कैसे काम करता है"
     },
     "card6.text": {
-      "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
-      "hi": "GPL-3.0; WebBrain के साथ सबकी निगाहों के सामने बना। ब्राउज़र में कोई टेलीमेट्री नहीं। आपके पेजों को छूने वाली हर लाइन पढ़िए।"
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "hi": "कोई भी कोड पढ़कर देख सकता है कि Murshid आपका डेटा कैसे सँभालता है। ब्राउज़र आपके इस्तेमाल की रिपोर्ट नहीं भेजता।"
     },
     "card7.num": {
       "en": "#7 Arc mode",
       "hi": "#7 Arc मोड"
     },
     "card7.title": {
-      "en": "Spaces, Boosts &amp; Easels",
-      "hi": "Spaces, Boosts और Easels"
+      "en": "A space for each project",
+      "hi": "हर प्रोजेक्ट के लिए अलग जगह"
     },
     "card7.text": {
-      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
-      "hi": "रंगीन Spaces, पसंदीदा, पिन किए गए URL और फ़ोल्डर, 24 घंटे का ऑटो-आर्काइव, कस्टम CSS/JS Boosts + एलिमेंट ज़ैपर और स्केच Easels वाला वैकल्पिक साइडबार।"
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "hi": "हर प्रोजेक्ट के लिए अलग रंग और अलग टैब रखें। नोट्स, लिंक और स्केच एक ही बोर्ड पर सहेजें।"
     },
     "card7.link": {
       "en": "Welcome, Arc users →",
@@ -228,28 +228,28 @@
       "hi": "#8 सुरक्षा"
     },
     "card8.title": {
-      "en": "Shielded, calm &amp; light on RAM",
-      "hi": "सुरक्षित, शांत और कम RAM"
+      "en": "A quieter web",
+      "hi": "कम विज्ञापन, कम रुकावटें"
     },
     "card8.text": {
-      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
-      "hi": "अंतर्निहित EasyList, EasyPrivacy और Strict विज्ञापन अवरोध, HTTPS-Only अपग्रेड, गैर-बाधा अनुमति पट्टी, गुप्त विंडो और स्वचालित टैब स्लीप।"
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "hi": "Murshid विज्ञापनों और ट्रैकर को ब्लॉक करता है। मेमोरी बचाने के लिए यह उन टैब को कुछ देर रोक सकता है जिनका आप इस्तेमाल नहीं कर रहे हैं।"
     },
     "card9.num": {
-      "en": "#9 Local MCP",
-      "hi": "#9 स्थानीय MCP"
+      "en": "#9 For developers",
+      "hi": "#9 डेवलपर के लिए"
     },
     "card9.title": {
-      "en": "Safe control for external agents",
-      "hi": "बाहरी एजेंट्स के लिए सुरक्षित नियंत्रण"
+      "en": "Connect your coding tools",
+      "hi": "अपने कोडिंग टूल जोड़ें"
     },
     "card9.text": {
-      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
-      "hi": "Claude Code और Cursor के लिए वैकल्पिक स्थानीय Unix सॉकेट / नेम्ड पाइप सर्वर (<code>--mcp</code>), प्रति-क्लाइंट स्वीकृति और पासवर्ड सुरक्षा के साथ।"
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "hi": "Claude Code या Cursor जैसे टूल आपकी अनुमति से ही पेज पढ़ सकते हैं और उन पर क्लिक कर सकते हैं। गुप्त टैब तक इनकी पहुँच नहीं होती।"
     },
     "card9.link": {
-      "en": "Read MCP guide →",
-      "hi": "MCP गाइड पढ़ें →"
+      "en": "Set up MCP →",
+      "hi": "MCP सेट अप करें →"
     },
     "way.eyebrow": {
       "en": "The way",

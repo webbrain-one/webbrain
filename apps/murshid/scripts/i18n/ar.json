@@ -133,92 +133,92 @@
       "ar": "متصفح كامل،<br><em>وعقلٌ يديره.</em>"
     },
     "carries.lede": {
-      "en": "Everything you expect from Chrome, with the WebBrain agent woven in instead of bolted on.",
-      "ar": "كل ما تنتظره من Chrome، مع وكيل WebBrain منسوجًا في داخله، لا مُلصقًا عليه."
+      "en": "Organize your tabs and ask WebBrain for help without leaving the page.",
+      "ar": "رتّب تبويباتك واستعن بـ<bdi>WebBrain</bdi> من الصفحة نفسها."
     },
     "card1.num": {
       "en": "#1 Browse",
       "ar": "#1 تصفّح"
     },
     "card1.title": {
-      "en": "Chromium, your way",
-      "ar": "<span lang=\"en\">Chromium</span>، على طريقتك"
+      "en": "Tabs your way",
+      "ar": "تبويباتك على طريقتك"
     },
     "card1.text": {
-      "en": "Classic horizontal tabs with drag, tab groups, Peek previews and session restore — or switch in one click to a vertical Arc sidebar.",
-      "ar": "تبويبات أفقية قابلة للسحب، ومجموعات تبويب، ومعاينة <bdi>Peek</bdi>، واستعادة الجلسات — أو بدّل بنقرة واحدة إلى شريط <bdi>Arc</bdi> الجانبي."
+      "en": "Keep tabs across the top or move them to the side. Group related pages and pick up where you left off.",
+      "ar": "ضع التبويبات في الأعلى أو على الجانب. اجمع الصفحات ذات الصلة معًا وتابع من حيث توقفت."
     },
     "card2.num": {
       "en": "#2 Ask &amp; act",
       "ar": "#2 اسأل ونفّذ"
     },
     "card2.title": {
-      "en": "WebBrain in side panel &amp; ⌘T",
-      "ar": "<span lang=\"en\">WebBrain</span> في اللوحة الجانبية و <bdi dir=\"ltr\">⌘T</bdi>"
+      "en": "Get help on any page",
+      "ar": "مساعدة في أي صفحة"
     },
     "card2.text": {
-      "en": "Ask about any page, PDF or screen, or type <code>@</code> and <code>/act</code> right in ⌘T. Runs in your own tabs beside a live one-click Stop pill.",
-      "ar": "اسأل عن أي صفحة أو <bdi>PDF</bdi> أو شاشة، أو اكتب <code>@</code> و <code>/act</code> مباشرة في <bdi dir=\"ltr\">⌘T</bdi>. يعمل في تبويباتك مع زر إيقاف فوري."
+      "en": "Ask WebBrain to summarize a PDF or fill out a form. Watch it work and stop it with one click.",
+      "ar": "اطلب من <bdi>WebBrain</bdi> تلخيص ملف <bdi>PDF</bdi> أو ملء استمارة. شاهد ما يفعله وأوقفه بنقرة واحدة متى شئت."
     },
     "card3.num": {
-      "en": "#3 Tray",
-      "ar": "#3 علبة النظام"
+      "en": "#3 Subscriptions",
+      "ar": "#3 الاشتراكات"
     },
     "card3.title": {
-      "en": "Your AI plans, from the tray",
-      "ar": "اشتراكاتك في الذكاء الاصطناعي، من علبة النظام"
+      "en": "Use your existing AI plan",
+      "ar": "استخدم اشتراكك الحالي"
     },
     "card3.text": {
-      "en": "WebBrain Companion sits in the system tray and serves your Claude, ChatGPT, Gemini, Grok, Kimi, Muse and Devin subscriptions to WebBrain on 127.0.0.1. No API keys.",
-      "ar": "يقيم WebBrain Companion في علبة النظام، ويقدّم اشتراكاتك في Claude وChatGPT وGemini وGrok وKimi وMuse وDevin إلى WebBrain على 127.0.0.1. بلا مفاتيح API."
+      "en": "Sign in to ChatGPT, Claude or Gemini through WebBrain Companion. The toolbar shows how much of your plan is left.",
+      "ar": "سجّل الدخول إلى <bdi>ChatGPT</bdi> أو <bdi>Claude</bdi> أو <bdi>Gemini</bdi> عبر <bdi>WebBrain Companion</bdi>. يعرض شريط الأدوات ما تبقّى لك من رصيد الاستخدام."
     },
     "card4.num": {
       "en": "#4 Command bar",
       "ar": "#4 شريط الأوامر"
     },
     "card4.title": {
-      "en": "A bar that searches &amp; runs",
-      "ar": "شريط يبحث وينفّذ"
+      "en": "Find that tab again",
+      "ar": "اعثر على تبويبك من جديد"
     },
     "card4.text": {
-      "en": "Press ⌘T or ⌘L for WebBrain prompts (<code>@</code>, <code>?</code>), quick actions (<code>&gt;</code>), open tabs (<code>%</code>), site search on Tab, or your Archive.",
-      "ar": "اضغط <bdi dir=\"ltr\">⌘T</bdi> أو <bdi dir=\"ltr\">⌘L</bdi> لمطالبات <bdi>WebBrain</bdi> (<code>@</code>، <code>?</code>)، والإجراءات السريعة (<code>&gt;</code>)، والتبويبات المفتوحة (<code>%</code>)، أو البحث في المواقع والأرشيف."
+      "en": "Type a few words to find an open tab, search the web or ask WebBrain a question.",
+      "ar": "اكتب بضع كلمات للعثور على تبويب مفتوح. ومن الشريط نفسه يمكنك البحث في الويب أو طرح سؤال على <bdi>WebBrain</bdi>."
     },
     "card5.num": {
-      "en": "#5 Local",
-      "ar": "#5 محلي"
+      "en": "#5 Local AI",
+      "ar": "#5 ذكاء اصطناعي محلي"
     },
     "card5.title": {
-      "en": "Models on your own machine",
-      "ar": "نماذج على جهازك أنت"
+      "en": "Run AI on your computer",
+      "ar": "شغّل الذكاء الاصطناعي على حاسوبك"
     },
     "card5.text": {
-      "en": "The Companion can run PrismML's Bonsai 2 27B and WebBrain's d1 decision model locally, sized to your GPU, checked by SHA-256.",
-      "ar": "يستطيع Companion تشغيل <bdi>Bonsai 2 27B</bdi> من PrismML ونموذج القرار d1 من WebBrain محليًا، بحجم يناسب بطاقة الرسوميات لديك، مع التحقق منهما بـ <bdi>SHA-256</bdi>."
+      "en": "WebBrain Companion checks your computer’s memory and helps you install a model that fits.",
+      "ar": "يتحقّق <bdi>WebBrain Companion</bdi> من حجم الذاكرة المتاحة ويساعدك على تثبيت نموذج ذكاء اصطناعي يناسبها."
     },
     "card6.num": {
-      "en": "#6 Open",
-      "ar": "#6 مفتوح"
+      "en": "#6 Open source",
+      "ar": "#6 مفتوح المصدر"
     },
     "card6.title": {
-      "en": "Open, all the way down",
-      "ar": "مفتوح حتى آخر سطر"
+      "en": "See how Murshid works",
+      "ar": "كيف يعمل <span lang=\"en\">Murshid</span>؟"
     },
     "card6.text": {
-      "en": "GPL-3.0, built in the open with WebBrain. No telemetry in the browser. Read every line that touches your pages.",
-      "ar": "برخصة <bdi>GPL-3.0</bdi>، ويُبنى علنًا مع WebBrain. لا يرسل المتصفح أي بيانات قياس عن بُعد. اقرأ كل سطر يلمس صفحاتك."
+      "en": "Read the code to see how Murshid handles your data. It sends no usage reports.",
+      "ar": "يمكن لأي شخص قراءة الكود ومعرفة كيف يتعامل <bdi>Murshid</bdi> مع بياناتك. لا يرسل المتصفح تقارير عن استخدامك له."
     },
     "card7.num": {
       "en": "#7 Arc mode",
       "ar": "#7 وضع <span lang=\"en\">Arc</span>"
     },
     "card7.title": {
-      "en": "Spaces, Boosts &amp; Easels",
-      "ar": "المساحات، <span lang=\"en\">Boosts</span> و <span lang=\"en\">Easels</span>"
+      "en": "A space for each project",
+      "ar": "مساحة لكل مشروع"
     },
     "card7.text": {
-      "en": "Optional vertical sidebar with color Spaces, Favorites, Pinned URLs, 24-hour Auto-Archive, custom CSS/JS Boosts + Element Zapper, and sketch Easels.",
-      "ar": "شريط جانبي اختياري مع مساحات ملونة، والمفضلة، والتبويبات المثبتة، والأرشفة التلقائية خلال ‏24 ساعة، وتخصيص <bdi>CSS/JS</bdi> وممحاة العناصر، ولوحات الرسم."
+      "en": "Give each project its own color and tabs. Collect notes, links and sketches on one board.",
+      "ar": "خصّص لكل مشروع لونًا ومجموعة تبويبات. اجمع ملاحظاتك وروابطك ورسوماتك في لوحة واحدة."
     },
     "card7.link": {
       "en": "Welcome, Arc users →",
@@ -229,28 +229,28 @@
       "ar": "#8 الحماية"
     },
     "card8.title": {
-      "en": "Shielded, calm &amp; light on RAM",
-      "ar": "محصّن، هادئ وخفيف على الذاكرة"
+      "en": "A quieter web",
+      "ar": "تصفّح أكثر هدوءًا"
     },
     "card8.text": {
-      "en": "Built-in EasyList, EasyPrivacy &amp; Strict ad blocking, HTTPS-Only upgrades, non-modal permission bar, Incognito windows, and automatic tab sleeping.",
-      "ar": "حظر مدمج مع <bdi>EasyList</bdi> و <bdi>EasyPrivacy</bdi> والوضع الصارم، وترقية <bdi>HTTPS-Only</bdi>، وأذونات غير معطّلة، وتصفح خفي، وإسبات تلقائي للتبويبات."
+      "en": "Murshid blocks ads and trackers. It can also pause tabs you’re not using to free up memory.",
+      "ar": "يحجب <bdi>Murshid</bdi> الإعلانات وأدوات التتبّع. ويمكنه إيقاف التبويبات التي لا تستخدمها مؤقتًا لتوفير الذاكرة."
     },
     "card9.num": {
-      "en": "#9 Local MCP",
-      "ar": "#9 <span lang=\"en\">MCP</span> محلي"
+      "en": "#9 For developers",
+      "ar": "#9 للمطوّرين"
     },
     "card9.title": {
-      "en": "Safe control for external agents",
-      "ar": "تحكّم آمن للوكلاء الخارجيين"
+      "en": "Connect your coding tools",
+      "ar": "اربط أدوات البرمجة"
     },
     "card9.text": {
-      "en": "Opt-in local Unix socket / named pipe server (<code>--mcp</code>) for Claude Code &amp; Cursor, with per-client consent, password redaction, and private-tab blocks.",
-      "ar": "خادم محلي اختياري عبر مقبس <bdi>Unix</bdi> / أنبوب <bdi>Windows</bdi> (<code>--mcp</code>) لـ <bdi>Claude Code</bdi> و <bdi>Cursor</bdi>، مع موافقة لكل عميل وحجب كلمات المرور."
+      "en": "You decide whether tools like Claude Code or Cursor can read and click through your pages. Private tabs stay off limits.",
+      "ar": "أنت من يقرّر إن كنت تسمح لأدوات مثل <bdi>Claude Code</bdi> أو <bdi>Cursor</bdi> بقراءة صفحاتك والنقر فيها. لا يمكنها الوصول إلى تبويبات التصفّح الخفي."
     },
     "card9.link": {
-      "en": "Read MCP guide →",
-      "ar": "اقرأ دليل <span lang=\"en\">MCP</span> ←"
+      "en": "Set up MCP →",
+      "ar": "إعداد <span lang=\"en\">MCP</span> ←"
     },
     "way.eyebrow": {
       "en": "The way",

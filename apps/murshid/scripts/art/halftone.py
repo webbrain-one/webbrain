@@ -4,7 +4,7 @@ paintings and photographs (listed, with their licences, in sources/README.md).
     pip install opencv-python-headless numpy pillow
     python scripts/art/halftone.py        (or: npm run art:pictures)
 
-Writes web/art/halftone/<slot>.webp: the hero, "The way" and the six feature
+Writes web/art/halftone/<slot>.webp: the hero, "The way" and the nine feature
 cards. Each is a printer's dot screen whose dots grow with the light. The ink
 colour is written with the dot coverage as alpha, so the crimson and night
 grounds of the page show between the dots.
@@ -43,6 +43,9 @@ SLOTS = {
     'card-newtab': ('dervishes-with-instruments-rijksmuseum-rp-f-00-6419.jpg', (0, 40, 640, 440), 800, 16 / 10, 6.5),
     'card-local': ('tortoise-trainer-osman-hamdi-1906.jpg', (0, 0, 1200, 750), 800, 16 / 10, 6.5),
     'card-open': ('dancing-dervishes-istanbul-rijksmuseum-rp-f-f01141-ch.jpg', (0, 0, 980, 612), 800, 16 / 10, 6.5),
+    'card-arc': ('osman-hamdi-painting-1907.jpg', (0, 145, 693, 578), 800, 16 / 10, 6.5),
+    'card-protection': ('tortoise-trainer-osman-hamdi-1906-960px.jpg', (64, 352, 960, 912), 800, 16 / 10, 6.5),
+    'card-mcp': ('dancing-dervishes-istanbul-rijksmuseum-rp-f-f01141-ch-1920px.jpg', (832, 600, 1664, 1120), 800, 16 / 10, 6.5),
 }
 # Tone curves (black point, white point, gamma): the two big figures are pushed
 # harder, so their backgrounds fall away into the page colour.
@@ -126,7 +129,11 @@ def main():
         h, w = rgb.shape[:2]
         figure = slot in ('hero', 'way')
         focus = vignette(h, w, .45, 1.0 if slot == 'way' else 1.1) if figure else None
-        save(halftone(rgb, cell, FIGURE_CURVE if figure else CARD_CURVE, focus), slot)
+        curve = FIGURE_CURVE if figure else CARD_CURVE
+        if slot == 'card-protection':
+            # Lower the white point to bring out the trainer in the shaded doorway.
+            curve = (.18, .58, 1.2)
+        save(halftone(rgb, cell, curve, focus), slot)
         if slot == 'hero':
             save(halftone(rgb, cell, DARK_CURVE, focus, dark=True), 'hero-yellow')
 
