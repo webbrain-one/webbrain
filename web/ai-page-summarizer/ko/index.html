@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI로 어떤 웹페이지든 요약 — 무료 오픈 소스 | WebBrain</title>
-  <meta name="description" content="브라우저 사이드패널에서 클릭 한 번으로: AI로 어떤 웹페이지, 기사, 보고서, PDF든 요약하세요. 읽기 전용 묻기 모드, 긴 문서 지원, 다국어 답변, 로컬 모델 지원. 무료 오픈 소스.">
+  <meta name="description" content="사이드패널에서 웹페이지와 PDF를 요약하세요. 제목을 따라 기사를 살펴보고, 인용된 구절을 찾고, 비전 모델에 그림 설명을 요청할 수도 있습니다.">
   <meta property="og:title" content="AI로 어떤 웹페이지든 요약 — 무료 오픈 소스 | WebBrain">
-  <meta property="og:description" content="브라우저 사이드패널에서 클릭 한 번으로: AI로 어떤 웹페이지, 기사, 보고서, PDF든 요약하세요. 읽기 전용 묻기 모드, 긴 문서 지원, 다국어 답변, 로컬 모델 지원. 무료 오픈 소스.">
+  <meta property="og:description" content="사이드패널에서 웹페이지와 PDF를 요약하세요. 제목을 따라 기사를 살펴보고, 인용된 구절을 찾고, 비전 모델에 그림 설명을 요청할 수도 있습니다.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-page-summarizer/ko/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI로 어떤 웹페이지든 요약 — 무료 오픈 소스 | WebBrain">
-  <meta name="twitter:description" content="브라우저 사이드패널에서 클릭 한 번으로: AI로 어떤 웹페이지, 기사, 보고서, PDF든 요약하세요. 읽기 전용 묻기 모드, 긴 문서 지원, 다국어 답변, 로컬 모델 지원. 무료 오픈 소스.">
+  <meta name="twitter:description" content="사이드패널에서 웹페이지와 PDF를 요약하세요. 제목을 따라 기사를 살펴보고, 인용된 구절을 찾고, 비전 모델에 그림 설명을 요청할 수도 있습니다.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "브라우저 사이드패널에서 클릭 한 번으로: AI로 어떤 웹페이지, 기사, 보고서, PDF든 요약하세요. 읽기 전용 묻기 모드, 긴 문서 지원, 다국어 답변, 로컬 모델 지원. 무료 오픈 소스.",
+      "description": "사이드패널에서 웹페이지와 PDF를 요약하세요. 제목을 따라 기사를 살펴보고, 인용된 구절을 찾고, 비전 모델에 그림 설명을 요청할 수도 있습니다.",
       "url": "https://webbrain.one/ai-page-summarizer/ko/",
       "inLanguage": "ko-KR",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -76,7 +76,7 @@
           "name": "PDF도 요약할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네 — 브라우저에서 PDF를 열고 물어보세요. WebBrain은 보이는 진행 상황과 함께 문서를 읽고, 특정 섹션에 대한 질문에도 답할 수 있습니다."
+            "text": "네, PDF에 읽을 수 있는 텍스트가 있을 때 가능합니다. 이미지나 스캔은 비전 모델이 보이는 영역을 설명하는 데 도움이 됩니다."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "아주 긴 기사는요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "똑똑한 컨텍스트 관리가 패스 단위로 읽습니다: 연속 읽기가 페이지 나머지를 가져오고, 토큰을 아끼는 정리가 대화를 모델 창 안에 유지합니다."
+            "text": "WebBrain은 긴 페이지를 나눠 읽습니다. 어떤 섹션을 다뤘는지 묻고, 놓친 섹션은 더 자세히 읽도록 요청하세요."
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "유료 페이지에서도 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "당신이 볼 수 있으면 WebBrain도 읽을 수 있습니다 — 로그인한 브라우저를 쓰니까요. 유료 월페이저가 본문을 막으면 그 사실을 정직하게 보고합니다."
+            "text": "WebBrain은 접근할 수 있는 텍스트만 요약합니다. 미리보기만 보인다면, 답변이 기사 전체를 다루는지 확인하세요."
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "요약하려고 페이지가 바뀌진 않나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 묻기 모드는 기본이 읽기 전용입니다: 아무것도 클릭하지 않고, 제출하지 않고, 수정하지 않습니다. 페이지를 보기 위해 쿠키 배너를 닫을 수는 있고, 그럴 때는 알립니다."
+            "text": "묻기 모드는 읽기 전용입니다. 양식을 제출하거나 페이지를 수정하지 않고 요약을 검토하고 후속 질문을 할 수 있습니다."
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "어떤 모델을 써야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아무거나요. 요약은 Ollama나 LM Studio의 작은 로컬 모델로도 충분할 만큼 가볍고, 여러 페이지에 걸친 종합이 필요할 때 클라우드 모델로 끌어올리세요."
+            "text": "Ollama나 LM Studio의 로컬 모델로도 텍스트를 요약할 수 있습니다. 잘라낸 그림에 대해 물어보려면 이미지를 받는 모델을 고르세요."
           }
         }
       ]
@@ -761,7 +761,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI 페이지 요약기</p>
       <h1 id="landing-title">어떤 웹페이지든 요약 — 기사, 보고서, PDF</h1>
-      <p class="lede">페이지를 열고 “이거 요약해 줘”라고 물어보세요. WebBrain은 스크롤하고, 펼치고, 구조를 따라가며 문서 전체를 읽고, 당신의 언어로 답합니다. 읽기 전용 묻기 모드이므로 읽는 동안 페이지의 아무것도 변하지 않습니다.</p>
+      <p class="lede">기사나 보고서의 핵심을 물어보세요. 세부 사항이 중요해지면 그 구절로 돌아가 주변 섹션을 읽거나, 그림을 선택해 자세히 보세요.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">확장 설치</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub에서 별표 주기</a>
@@ -844,9 +844,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">작동 방식</h2>
     <div class="steps">
-      <div class="step-card"><h3>페이지를 여세요</h3><p>기사, 보고서, 긴 글, PDF, 심지어 대시보드까지 — 읽을 시간 없는 것이면 됩니다.</p></div>
-      <div class="step-card"><h3>물어보세요</h3><p>“다섯 개 항목으로 요약해 줘.” 묻기 모드는 읽기 전용입니다: 클릭도, 제출도, 변경도 없이 페이지로 답합니다.</p></div>
-      <div class="step-card"><h3>더 깊이 들어가기</h3><p>같은 대화에서 후속 질문을 이어가세요: “가격에 대해선 뭐라고 되어 있어?” “다른 탭이랑 비교해 줘.” 컨텍스트는 다음 턱으로 이어집니다.</p></div>
+      <div class="step-card"><h3>페이지를 여세요</h3><p>브라우저에서 읽을 수 있는 기사, 보고서, PDF로 시작하세요.</p></div>
+      <div class="step-card"><h3>짧은 요약 요청</h3><p>“핵심 결과 세 가지를 말하고, 각각을 뒷받침하는 문장을 인용해 줘”라고 요청해 보세요.</p></div>
+      <div class="step-card"><h3>표현 확인하기</h3><p>지원되는 웹페이지에서 답변 아래 <strong>페이지에서 보기</strong>를 골라 일치하는 구절을 찾으세요. 그 앞뒤에 오는 내용도 읽어 보세요.</p></div>
     </div>
   </section>
 
@@ -861,20 +861,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">무엇을 할 수 있나요</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>긴 문서</h3><p>연속 읽기가 긴 페이지의 나머지를 여러 패스로 가져오고, 기록 정리가 모델 창 안에 유지시킵니다 — 작은 로컬 모델에서도요.</p></div>
-      <div class="feature-card"><h3>PDF도</h3><p>브라우저에서 PDF를 열고 같은 질문을 하세요 — 문서 읽기는 진행 상황을 알리며 해나갑니다.</p></div>
-      <div class="feature-card"><h3>다국어</h3><p>인터페이스는 22개 언어로 제공되고, 답변도 당신의 언어로 돌아옵니다 — 외국어 페이지 요약까지.</p></div>
-      <div class="feature-card"><h3>월페이저 인식</h3><p>유료 월페이저가 본문에 가려 있으면, 맛보기만 요약하지 않고 그 사실을 정직하게 말합니다.</p></div>
+      <div class="feature-card"><h3>읽기 안내</h3><p><strong>페이지 작업</strong>에서 <strong>페이지 내용 차례로 살펴보기</strong>를 고르면 제목 사이를 이동하며 특정 섹션에 대해 물어볼 수 있습니다.</p></div>
+      <div class="feature-card"><h3>PDF 요약</h3><p>텍스트를 추출할 수 있는 PDF에서 특정 페이지나 섹션에 대해 물어보세요.</p></div>
+      <div class="feature-card"><h3>영역 설명</h3><p>그림과 범례를 선택하고 잘라낸 영역을 확인한 뒤 비전 모델로 보내세요. 무엇이 바뀌었는지, 어떤 단위를 쓰는지 물어볼 수 있습니다.</p></div>
+      <div class="feature-card"><h3>다국어 요약</h3><p>당신의 언어로 요약을 요청하되 핵심 용어는 원문 표현으로 남기세요.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">사람들이 이렇게 사용합니다</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>긴 글과 뉴스레터</h3><p>당신의 주의를 줄 만한 것을 고르고, 그렇지 않은 것은 핵심만 챙기세요.</p></div>
-      <div class="feature-card"><h3>논문과 보고서</h3><p>실제 문서에서 방법론, 결과, 유의 사항을 항목으로 정리하세요.</p></div>
-      <div class="feature-card"><h3>약관, 정책, 계약</h3><p>이 페이지가 당신에게 무엇을 약속시키는지 찾으세요.</p></div>
-      <div class="feature-card"><h3>스레드와 댓글란</h3><p>게시물만이 아니라 토론을 요약하세요.</p></div>
+      <div class="feature-card"><h3>긴 글과 뉴스레터</h3><p>핵심 주장을 파악하고, 어느 섹션을 자세히 읽을지 정하세요.</p></div>
+      <div class="feature-card"><h3>논문과 보고서</h3><p>방법, 결과, 유의 사항을 확인하세요. <a href="/ai-research-assistant/ko/#webbrain-vs-moonlight">논문 읽기 비교: WebBrain과 Moonlight</a>를 보세요.</p></div>
+      <div class="feature-card"><h3>약관과 정책</h3><p>취소 기한을 찾고, 어떤 예외가 적용되는지 확인하세요.</p></div>
+      <div class="feature-card"><h3>스레드와 댓글</h3><p>작성자의 주장과 눈에 보이는 답글 속 반론을 구분하세요.</p></div>
     </div>
   </section>
 
@@ -892,23 +892,23 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="faq-list">
       <details class="faq-item">
         <summary>PDF도 요약할 수 있나요?</summary>
-        <div class="faq-a">네 — 브라우저에서 PDF를 열고 물어보세요. WebBrain은 보이는 진행 상황과 함께 문서를 읽고, 특정 섹션에 대한 질문에도 답할 수 있습니다.</div>
+        <div class="faq-a">네, PDF에 읽을 수 있는 텍스트가 있을 때 가능합니다. 이미지나 스캔은 비전 모델이 보이는 영역을 설명하는 데 도움이 됩니다.</div>
       </details>
       <details class="faq-item">
         <summary>아주 긴 기사는요?</summary>
-        <div class="faq-a">똑똑한 컨텍스트 관리가 패스 단위로 읽습니다: 연속 읽기가 페이지 나머지를 가져오고, 토큰을 아끼는 정리가 대화를 모델 창 안에 유지합니다.</div>
+        <div class="faq-a">WebBrain은 긴 페이지를 나눠 읽습니다. 어떤 섹션을 다뤘는지 묻고, 놓친 섹션은 더 자세히 읽도록 요청하세요.</div>
       </details>
       <details class="faq-item">
         <summary>유료 페이지에서도 되나요?</summary>
-        <div class="faq-a">당신이 볼 수 있으면 WebBrain도 읽을 수 있습니다 — 로그인한 브라우저를 쓰니까요. 유료 월페이저가 본문을 막으면 그 사실을 정직하게 보고합니다.</div>
+        <div class="faq-a">WebBrain은 접근할 수 있는 텍스트만 요약합니다. 미리보기만 보인다면, 답변이 기사 전체를 다루는지 확인하세요.</div>
       </details>
       <details class="faq-item">
         <summary>요약하려고 페이지가 바뀌진 않나요?</summary>
-        <div class="faq-a">아닙니다. 묻기 모드는 기본이 읽기 전용입니다: 아무것도 클릭하지 않고, 제출하지 않고, 수정하지 않습니다. 페이지를 보기 위해 쿠키 배너를 닫을 수는 있고, 그럴 때는 알립니다.</div>
+        <div class="faq-a">묻기 모드는 읽기 전용입니다. 양식을 제출하거나 페이지를 수정하지 않고 요약을 검토하고 후속 질문을 할 수 있습니다.</div>
       </details>
       <details class="faq-item">
         <summary>어떤 모델을 써야 하나요?</summary>
-        <div class="faq-a">아무거나요. 요약은 Ollama나 LM Studio의 작은 로컬 모델로도 충분할 만큼 가볍고, 여러 페이지에 걸친 종합이 필요할 때 클라우드 모델로 끌어올리세요.</div>
+        <div class="faq-a">Ollama나 LM Studio의 로컬 모델로도 텍스트를 요약할 수 있습니다. 잘라낸 그림에 대해 물어보려면 이미지를 받는 모델을 고르세요.</div>
       </details>
     </div>
   </section>

@@ -471,8 +471,8 @@
       "intent": "Nghiên cứu web bằng AI",
       "title": "Nghiên cứu website bằng AI — ngay từ chính các nguồn",
       "metaTitle": "Nghiên cứu website bằng AI — Câu trả lời có nguồn ngay trong trình duyệt | WebBrain",
-      "metaDescription": "Dùng WebBrain như một tác nhân nghiên cứu AI: mở nhiều trang, đọc đúng trang thật, theo các liên kết và nhận câu trả lời kèm URL nguồn — ngay trong trình duyệt đã đăng nhập của bạn, với mọi mô hình, cục bộ hay đám mây.",
-      "lede": "Hãy nói cho WebBrain điều bạn muốn tìm hiểu. Nó mở các nguồn, đọc chúng như một con người, theo liên kết qua nhiều tab và báo lại đúng những gì các trang nói — kèm URL nguồn. Sau đó bạn có thể phản biện, thu hẹp phạm vi hoặc tiếp tục trong cùng cuộc trò chuyện.",
+      "metaDescription": "So sánh các đoạn đã chọn từ nhiều website, giữ trích dẫn kèm URL và truy một khẳng định về tận nguồn gốc — ngay trong bảng điều khiển bên của WebBrain.",
+      "lede": "Tiệm thuê xe rẻ hơn có kèm mũ bảo hiểm không? Lưu những dòng liên quan trên trang của từng tiệm và nhờ WebBrain so sánh tổng chi phí. Kiểm tra điều khoản gốc trước khi đặt.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-web-research.mp4",
@@ -481,74 +481,74 @@
       },
       "steps": [
         {
-          "title": "Đặt câu hỏi nghiên cứu",
-          "body": "\"Các tin nổi bật trên Hacker News hôm nay đang khẳng định điều gì, và nguồn của chúng ở đâu?\" — chỉ một câu trong bảng điều khiển bên."
+          "title": "Lưu các điều khoản",
+          "body": "Chọn giá và điều kiện trên từng site. Trong menu của WebBrain, hãy chọn **Thêm… → Sao chép và lưu → Lưu phần đã chọn**."
         },
         {
-          "title": "Tác nhân đọc trang thật",
-          "body": "Nó điều hướng, mở tab, cuộn các bài viết dài, đóng banner cookie và đọc cây khả năng truy cập — không chỉ mấy đoạn cắt xén từ kết quả tìm kiếm."
+          "title": "So sánh các đoạn",
+          "body": "Mở **Thao tác trên trang → Đoạn trích đã lưu**. Chọn cả hai đoạn rồi nhấp **So sánh**."
         },
         {
-          "title": "Nhận câu trả lời có nguồn",
-          "body": "Kết quả trở về kèm liên kết tới đúng trang đã sinh ra chúng. Nhật ký chạy hiển thị mọi bước, nên bạn kiểm toán được cả quá trình nghiên cứu, không chỉ kết luận."
+          "title": "Kiểm tra tổng chi phí",
+          "body": "Hỏi “Một ngày thuê trọn vẹn kèm mũ bảo hiểm ở mỗi tiệm là bao nhiêu?” Đối chiếu các khoản tiền với điều khoản gốc."
         }
       ],
       "capabilities": [
         {
-          "title": "Đa trang, đa tab",
-          "body": "Khi trang hiện tại chưa đủ, tác nhân mở thêm các nguồn và sắp xếp chúng gọn gàng theo từng cuộc trò chuyện."
+          "title": "Đoạn trích đã lưu",
+          "body": "So sánh từ hai đến sáu đoạn trong cùng một cuộc trò chuyện. WebBrain yêu cầu mô hình của bạn trích dẫn từng nguồn theo số thứ tự."
         },
         {
-          "title": "Trích dẫn, không phải cảm tính",
-          "body": "Câu trả lời chỉ thẳng tới trang đã được đọc; những khẳng định không kiểm chứng được bị đánh dấu như vậy thay vì bị bịa ra."
+          "title": "Sao chép kèm nguồn",
+          "body": "Giữ một trích dẫn kèm tiêu đề trang và một liên kết khi có. Chọn văn bản thuần hoặc Markdown."
         },
         {
-          "title": "Nhận biết tường phí và banner đồng ý",
-          "body": "Banner đồng ý được đóng tự động; tường phí được phát hiện và báo cáo thẳng thắn — nó nói rõ phần nào không đọc được."
+          "title": "Tìm câu chữ gốc",
+          "body": "Trên các trang được hỗ trợ, định vị một trích dẫn khớp với câu trả lời và đọc những dòng xung quanh nó."
         },
         {
           "title": "Cục bộ hay đám mây",
-          "body": "Chạy toàn bộ quá trình quét trên mô hình cục bộ cho chủ đề nhạy cảm, hoặc mô hình hàng đầu cho phần tổng hợp khó."
+          "body": "Chọn mô hình sẽ đọc các đoạn bạn gửi. Để thiết lập mô hình cục bộ, xem [hướng dẫn Ollama](/docs/ollama/)."
         }
       ],
       "useCases": [
         {
-          "title": "Thẩm định",
-          "body": "Nhà cung cấp, sản phẩm, tin huy động vốn — đọc nguồn sơ cấp trước khi quyết định."
+          "title": "So sánh báo giá",
+          "body": "Kiểm tra những mức phí, mục loại trừ và điều khoản gia hạn nào làm thay đổi tổng chi phí."
         },
         {
-          "title": "Quét tài liệu và thư văn",
-          "body": "Đọc nhanh một đặc tả, một chuỗi changelog hay một chồng bài báo và lấy đúng phần liên quan tới câu hỏi của bạn."
+          "title": "Tổng quan tài liệu",
+          "body": "Lưu hai định nghĩa của cùng một thước đo và hỏi chúng khác nhau thế nào. Xem [So sánh WebBrain và Citeasy về trích dẫn](/ai-research-assistant/#webbrain-vs-citeasy)."
         },
         {
-          "title": "Bản tin tóm lược",
-          "body": "Biến một trang nhất thành bản tin có nguồn chỉ trong một lượt chạy."
+          "title": "Theo dõi một tin tức",
+          "body": "Chọn **Xem trước liên kết** để xem địa chỉ và văn bản lân cận của một nghiên cứu trước khi theo nguồn mà bài báo dẫn."
         },
         {
-          "title": "Kiểm chứng thông tin",
-          "body": "Truy một khẳng định về đúng trang nó xuất phát và xem trang đó thực sự nói gì."
+          "title": "Kiểm tra một thay đổi chính sách",
+          "body": "So sánh hai phiên bản đã công bố của một chính sách và chỉ ra những điều khoản đã thay đổi."
         }
       ],
       "faq": [
         {
-          "q": "Nghiên cứu web bằng AI khác gì hỏi một chatbot?",
-          "a": "Chatbot trả lời từ dữ liệu huấn luyện. WebBrain mở web sống, đọc các trang thật và trích dẫn chúng — nên câu trả lời phản ánh đúng nội dung trên các site hôm nay, kể cả những trang sau lớp đăng nhập của bạn."
+          "q": "Tôi có thể so sánh thông tin từ các website khác nhau không?",
+          "a": "Có. Lưu văn bản liên quan từ mỗi site, rồi chọn các đoạn cần so sánh. Hãy kèm đơn vị, ngày tháng và các ngoại lệ để mô hình nhận ra khi nào điều khoản khác nhau."
         },
         {
-          "q": "Nó có thể đọc nhiều site trong một tác vụ không?",
-          "a": "Có. Các lượt chạy Act điều hướng qua nhiều tab và tên miền, mở các nguồn được liên kết, và gắn kết quả với đúng trang đã sinh ra chúng."
+          "q": "WebBrain có cần đọc hết các tab của tôi không?",
+          "a": "Không. Bạn tự chọn thứ cần lưu. Bạn cũng có thể đặt câu hỏi về trang đang xem hoặc cung cấp một URL cụ thể."
         },
         {
-          "q": "Còn tường phí và banner cookie thì sao?",
-          "a": "Banner đồng ý được đóng tự động trước khi phân tích. Tường phí được phát hiện và báo cáo thẳng thắn — WebBrain cho bạn biết phần nào đọc được và không đọc được thay vì bịa nốt phần còn lại."
+          "q": "WebBrain lưu các đoạn ở đâu?",
+          "a": "WebBrain lưu các đoạn trong trình duyệt này. Khi so sánh, văn bản đã chọn và thông tin nguồn được gửi tới mô hình bạn đã cấu hình. Không lưu được trong cửa sổ ẩn danh."
         },
         {
-          "q": "Nó có chạy với mô hình cục bộ của tôi không?",
-          "a": "Có — Ollama, LM Studio hoặc llama.cpp. Việc đọc và ghi chú diễn ra trên phần cứng của bạn; nếu muốn, hãy đẩy bước tổng hợp cuối lên mô hình lớn hơn."
+          "q": "Tôi có thể dùng mô hình cục bộ không?",
+          "a": "Có. WebBrain hoạt động với Ollama, LM Studio và llama.cpp. Việc truy cập website và lấy các nguồn được liên kết vẫn dùng mạng."
         },
         {
-          "q": "Tôi có thể tin câu trả lời không?",
-          "a": "Mỗi khẳng định đều liên kết tới trang nguồn, và nhật ký chạy cho thấy từng bước đã thực hiện. Xem xét, xuất ra hoặc chạy lại — nghiên cứu mà bạn kiểm toán được."
+          "q": "Một trích dẫn khớp có chứng minh câu trả lời là đúng không?",
+          "a": "Không. Điểm khớp chỉ giúp bạn định vị lại văn bản. Hãy đọc đoạn xung quanh để biết kết luận có thực sự rút ra từ đó và những ngoại lệ nào được áp dụng."
         }
       ],
       "tutorial": {
@@ -654,8 +654,8 @@
       "intent": "Công cụ tóm tắt trang bằng AI",
       "title": "Tóm tắt mọi trang web — bài viết, báo cáo, PDF",
       "metaTitle": "Tóm tắt mọi trang web bằng AI — Miễn phí, mã nguồn mở | WebBrain",
-      "metaDescription": "Chỉ một cú nhấp trong bảng điều khiển bên của trình duyệt: tóm tắt mọi trang web, bài viết, báo cáo hay PDF bằng AI. Chế độ hỏi chỉ đọc, hỗ trợ tài liệu dài, trả lời đa ngôn ngữ và hỗ trợ mô hình cục bộ. Miễn phí và mã nguồn mở.",
-      "lede": "Mở một trang và hỏi \"tóm tắt trang này.\" WebBrain đọc toàn bộ tài liệu — cuộn, mở rộng, lần theo cấu trúc — và trả lời bằng ngôn ngữ của bạn. Chế độ hỏi chỉ đọc đồng nghĩa với việc không có gì trên trang thay đổi trong lúc nó đọc.",
+      "metaDescription": "Tóm tắt trang web và PDF trong bảng điều khiển bên. Lần theo bài viết từng mục, tìm một đoạn trích dẫn hoặc nhờ mô hình thị giác giải thích một biểu đồ.",
+      "lede": "Hỏi những ý chính của một bài viết hay báo cáo. Khi một chi tiết trở nên quan trọng, hãy quay lại đoạn đó, đọc phần xung quanh hoặc chọn một biểu đồ để xem kỹ hơn.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-page-summarizer.mp4",
@@ -665,73 +665,73 @@
       "steps": [
         {
           "title": "Mở trang",
-          "body": "Một bài viết, một báo cáo, một bài đọc dài, một PDF, thậm chí một dashboard — bất cứ thứ gì bạn không có thời gian đọc."
+          "body": "Bắt đầu với một bài viết, một báo cáo hay một PDF mà bạn đọc được trong trình duyệt."
         },
         {
-          "title": "Hỏi",
-          "body": "\"Tóm tắt trang này thành năm gạch đầu dòng.\" Chế độ hỏi chỉ đọc: nó trả lời từ trang mà không nhấp, không gửi, không thay đổi gì cả."
+          "title": "Xin bản tóm tắt ngắn",
+          "body": "Thử “Hãy cho tôi ba phát hiện chính và trích câu văn ủng hộ từng phát hiện.”"
         },
         {
-          "title": "Đi sâu hơn",
-          "body": "Hỏi tiếp trong cùng cuộc trò chuyện: \"Bài viết nói gì về giá cả?\" \"So sánh với tab kia.\" Ngữ cảnh được giữ nguyên qua nhiều lượt."
+          "title": "Kiểm tra câu chữ",
+          "body": "Chọn **Hiện trên trang** dưới một câu trả lời để tìm đoạn khớp trên trang web được hỗ trợ. Hãy đọc phần trước và sau đoạn đó."
         }
       ],
       "capabilities": [
         {
-          "title": "Tài liệu dài",
-          "body": "Các lượt đọc tiếp nối kéo phần còn lại của trang dài theo từng vòng, và việc cắt gọn lịch sử giữ mọi thứ trong cửa sổ ngữ cảnh của mô hình — kể cả mô hình cục bộ nhỏ."
+          "title": "Đọc có hướng dẫn",
+          "body": "Chọn **Hướng dẫn tôi xem từng phần của trang** trong **Thao tác trên trang** để di chuyển giữa các mục và hỏi về từng phần."
         },
         {
-          "title": "PDF cũng vậy",
-          "body": "Mở PDF trong trình duyệt và hỏi đúng câu hỏi đó; việc đọc tài liệu báo tiến trình khi thực hiện."
+          "title": "Tóm tắt PDF",
+          "body": "Hỏi về một trang hoặc một mục cụ thể của PDF có văn bản trích xuất được."
         },
         {
-          "title": "Đa ngôn ngữ",
-          "body": "Giao diện có mặt ở 22 ngôn ngữ, và câu trả lời đến bằng ngôn ngữ của bạn — gồm cả tóm tắt các trang viết bằng tiếng nước ngoài."
+          "title": "Giải thích vùng đã chọn",
+          "body": "Chọn một biểu đồ cùng chú thích của nó, xem lại phần cắt và gửi cho mô hình thị giác. Hỏi điều gì đã thay đổi và biểu đồ dùng đơn vị nào."
         },
         {
-          "title": "Nhận biết tường phí",
-          "body": "Nếu tường phí che mất nội dung, nó nói thẳng như vậy thay vì tóm tắt đoạn giới thiệu mồi."
+          "title": "Tóm tắt đa ngôn ngữ",
+          "body": "Xin bản tóm tắt bằng ngôn ngữ của bạn và giữ các thuật ngữ chính theo câu chữ gốc."
         }
       ],
       "useCases": [
         {
           "title": "Bài dài và bản tin",
-          "body": "Quyết định thứ gì xứng đáng với sự chú ý của bạn — và nắm ý chính của những thứ còn lại."
+          "body": "Tìm luận điểm chính và quyết định phần nào xứng đáng được xem kỹ."
         },
         {
           "title": "Bài báo và báo cáo",
-          "body": "Phương pháp, kết quả và lưu ý dưới dạng gạch đầu dòng, từ chính tài liệu."
+          "body": "Kiểm tra phương pháp, kết quả và các hạn chế. Xem [So sánh WebBrain và Moonlight để đọc bài nghiên cứu](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
-          "title": "Điều khoản, chính sách, hợp đồng",
-          "body": "Tìm xem trang đó ràng buộc bạn những gì."
+          "title": "Điều khoản và chính sách",
+          "body": "Tìm hạn chót hủy, rồi kiểm tra những ngoại lệ nào được áp dụng."
         },
         {
-          "title": "Thread và mục bình luận",
-          "body": "Tóm tắt cả cuộc thảo luận, không chỉ bài đăng."
+          "title": "Thread và bình luận",
+          "body": "Tách các khẳng định của tác giả khỏi những phản biện trong các lượt trả lời đang hiển thị."
         }
       ],
       "faq": [
         {
           "q": "Nó có tóm tắt được PDF không?",
-          "a": "Có — mở PDF trong trình duyệt và hỏi. WebBrain đọc tài liệu kèm tiến trình hiển thị rõ và có thể trả lời câu hỏi về từng mục cụ thể."
+          "a": "Có, khi PDF chứa văn bản đọc được. Với ảnh hoặc bản scan, một mô hình thị giác có thể giúp giải thích một vùng nhìn thấy."
         },
         {
           "q": "Còn bài viết cực dài thì sao?",
-          "a": "Quản lý ngữ cảnh thông minh đọc theo từng vòng: các lượt đọc tiếp nối kéo phần còn lại của trang, và việc cắt gọn tiết kiệm token giữ cuộc trò chuyện trong cửa sổ của mô hình."
+          "a": "WebBrain đọc trang dài theo từng phần. Hãy hỏi nó đã bao quát những mục nào, rồi yêu cầu đọc kỹ hơn bất kỳ mục nào nó bỏ sót."
         },
         {
           "q": "Nó có chạy trên trang có tường phí không?",
-          "a": "Nếu bạn nhìn thấy được, WebBrain đọc được — vì nó dùng trình duyệt đã đăng nhập của bạn. Khi tường phí chặn nội dung, nó báo cáo thẳng thắn."
+          "a": "WebBrain chỉ tóm tắt được văn bản nó truy cập được. Nếu bạn chỉ thấy bản xem trước, hãy kiểm tra xem câu trả lời có bao quát toàn bộ bài viết không."
         },
         {
           "q": "Việc tóm tắt có làm thay đổi trang không?",
-          "a": "Không. Chế độ hỏi mặc định chỉ đọc: không nhấp, không gửi, không sửa gì. Nó có thể đóng một banner cookie để nhìn thấy trang, và nói rõ điều đó."
+          "a": "Chế độ hỏi chỉ đọc. Bạn có thể xem lại bản tóm tắt và hỏi tiếp mà không gửi biểu mẫu hay chỉnh sửa trang."
         },
         {
           "q": "Tôi nên dùng mô hình nào?",
-          "a": "Mô hình nào cũng được. Tóm tắt đủ nhẹ để mô hình cục bộ nhỏ xử lý qua Ollama hay LM Studio; hãy dùng mô hình đám mây khi bạn cần tổng hợp qua nhiều trang."
+          "a": "Bạn có thể tóm tắt văn bản bằng mô hình cục bộ qua Ollama hay LM Studio. Muốn hỏi về một hình bị cắt, hãy chọn mô hình chấp nhận hình ảnh."
         }
       ],
       "tutorial": {
@@ -1561,79 +1561,133 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Moonlight: đọc bài nghiên cứu",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Đọc nhanh bài báo",
+              "Hỏi về câu hỏi nghiên cứu, phương pháp, số liệu chính và các giới hạn.",
+              "Bắt đầu bằng bản tóm tắt ba dòng và các chỗ tô sáng PDF tự động."
+            ],
+            [
+              "Xem một hình vẽ",
+              "Cắt một biểu đồ và hỏi mô hình thị giác xem các trục thể hiện gì.",
+              "Chọn hình, bảng hoặc công thức để được giải thích theo ngữ cảnh."
+            ],
+            [
+              "Theo dấu trích dẫn",
+              "Tra tài liệu tham khảo của bài và các nghiên cứu sau này trích dẫn nó.",
+              "Xem trước tóm tắt các bài được trích dẫn ngay khi đọc."
+            ]
+          ],
+          "sources": "Xem [các tính năng đọc của Moonlight](https://www.themoonlight.io/en), [hướng dẫn đọc bài báo](https://www.themoonlight.io/en/reading-guide) và [trang Moonlight trên Chrome Web Store](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "heading": "So sánh WebBrain và Citeasy: trích dẫn và tài liệu tham khảo",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Lưu một nguồn",
+              "Lưu đoạn văn bản đã chọn trong trình duyệt hoặc sao chép kèm nguồn.",
+              "Lưu tài liệu tham khảo cho bài báo, luận văn, sách và báo cáo vào Citeasy."
+            ],
+            [
+              "Lấy một trích dẫn",
+              "Sao chép bản nháp APA, MLA hoặc BibTeX khi trang có đủ siêu dữ liệu.",
+              "Sao chép trích dẫn APA hoặc MLA từ thông tin nguồn mà Citeasy nhận diện."
+            ],
+            [
+              "Viết bài tổng quan",
+              "So sánh các đoạn đã lưu để xem hai nguồn bất đồng ở đâu.",
+              "Chèn trích dẫn và sắp xếp tài liệu tham khảo bằng ứng dụng trên máy tính."
+            ]
+          ],
+          "sources": "Xem [trang Citeasy trên Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (bằng tiếng Hàn)."
+        }
+      ],
       "slug": "ai-research-assistant",
       "featuredGuide": "trace-news-sources",
       "intent": "Trợ lý nghiên cứu AI",
       "title": "Trợ lý nghiên cứu AI cho bài báo, bản thảo công bố sớm và PDF",
-      "metaTitle": "Trợ lý nghiên cứu AI — Đọc bài báo, kiểm rút bài, tìm công trình liên quan | WebBrain",
-      "metaDescription": "WebBrain là trợ lý nghiên cứu AI miễn phí, mã nguồn mở. Tóm tắt bài báo trên arXiv, PubMed và trang nhà xuất bản (kể cả PDF mở), tra cứu tác giả với h-index và LinkedIn, kiểm tra bài bị rút, lấy BibTeX, và tìm công trình liên quan cùng mã nguồn — chỉ đọc.",
-      "lede": "WebBrain đọc bài báo khoa học cùng bạn: tóm tắt bài báo, đào sâu h-index và hồ sơ tác giả, kiểm tra bài bị rút, lấy BibTeX, tìm công trình liên quan và trích dẫn, định vị mã nguồn — và vẫn chạy tốt khi bài báo chỉ là một PDF mở không trang nào scrape được.",
+      "metaTitle": "Trợ lý nghiên cứu AI cho bài báo, PDF & trích dẫn | WebBrain",
+      "metaDescription": "Đọc bài báo, kiểm tra thông báo rút bài và lấy BibTeX ngay trong trình duyệt. So sánh WebBrain với Moonlight về đọc PDF và với Citeasy về trích dẫn.",
+      "lede": "Mở một bài báo trên arXiv hoặc PubMed. Hỏi tác giả đã đo lường kết quả thế nào, tìm các bản đính chính và lấy trích dẫn cho ghi chú của bạn. WebBrain làm việc trong bảng điều khiển bên với mô hình cục bộ hay đám mây tùy bạn chọn.",
       "media": {
         "type": "use-case",
         "slug": "summarize-pubchem-compounds"
       },
       "steps": [
         {
-          "title": "Mở bài báo",
-          "body": "Một trang arXiv, PubMed, bioRxiv, Semantic Scholar hay trang nhà xuất bản, hoặc bài báo ở dạng PDF thuần."
+          "title": "Mở một bài báo",
+          "body": "Bắt đầu trên trang tạp chí hoặc bản thảo công bố sớm được hỗ trợ. Mở **Thao tác trên trang** trong bảng điều khiển bên để quay lại các công cụ bài báo giữa cuộc trò chuyện."
         },
         {
-          "title": "Chọn một hành động nghiên cứu",
-          "body": "Tóm tắt, tra cứu tác giả, kiểm tình trạng rút bài, lấy trích dẫn & BibTeX, tìm công trình liên quan, hoặc định vị mã nguồn và dữ liệu."
+          "title": "Kiểm chứng kết quả",
+          "body": "Chọn **Summarize this paper**. Sau đó hỏi “Kết quả nào ủng hộ khẳng định chính, và thí nghiệm có những giới hạn gì?”"
         },
         {
-          "title": "Xây trên API miễn phí",
-          "body": "Ưu tiên OpenAlex, Semantic Scholar làm dự phòng, thông tin rút bài qua OpenAlex — nó nói rõ khi một nguồn chưa đầy đủ."
+          "title": "Trước khi trích dẫn",
+          "body": "Dùng **Check retraction & status**, rồi **Get citation & BibTeX**. Đối chiếu tiêu đề, tác giả và DOI với phiên bản bạn đã đọc."
         }
       ],
       "capabilities": [
         {
-          "title": "Tóm tắt bài báo",
-          "body": "Câu hỏi, phương pháp, kết quả chính kèm số liệu, và hạn chế được nêu — đặt thông tin rút bài lên đầu nếu có."
+          "title": "Phương pháp và kết quả",
+          "body": "Hỏi cỡ mẫu, nhóm đối chứng và mức độ ảnh hưởng. Kiểm tra các con số trong bảng gốc."
         },
         {
           "title": "Tra cứu tác giả",
-          "body": "h-index, lượt trích dẫn, ORCID và đơn vị công tác, cùng liên kết Google Scholar, X và LinkedIn."
+          "body": "Tra đơn vị công tác, hồ sơ ORCID và số lượt trích dẫn. So sánh các tổ chức để phân biệt những tác giả trùng tên."
         },
         {
-          "title": "Rút bài & trạng thái",
-          "body": "Lấy cảm hứng từ Asta/Scite: gắn cờ bài bị rút, bản đính chính và tuyên bố quan ngại."
+          "title": "Đính chính và rút bài",
+          "body": "Kiểm tra OpenAlex và Crossref xem có thông báo nào không. Độ phủ khác nhau tùy nguồn, nên hãy kiểm tra cả trang của nhà xuất bản."
         },
         {
-          "title": "Trích dẫn, công trình liên quan & mã nguồn",
-          "body": "BibTeX, các bài trích dẫn và được tham chiếu, cùng liên kết mã nguồn/bộ dữ liệu."
+          "title": "Bài báo liên quan và mã nguồn",
+          "body": "Tìm các bài được trích dẫn và các bài trích dẫn nó, rồi tìm dữ liệu và mã nguồn đứng sau một kết quả."
         }
       ],
       "useCases": [
         {
-          "title": "Phân loại thư văn",
-          "body": "Quyết định bài nào đáng đọc toàn văn."
+          "title": "Chọn bài để đọc",
+          "body": "Nhờ WebBrain gom các bản trùng trên trang kết quả Google Scholar và gợi ý nên mở bài nào trước."
         },
         {
-          "title": "Thẩm định một nguồn",
-          "body": "Kiểm vị thế tác giả và bài báo có bị rút hay không."
+          "title": "Đọc một biểu đồ",
+          "body": "Chọn **Giải thích vùng đã chọn**, khoanh biểu đồ cùng chú thích của nó, rồi xem lại phần cắt trước khi gửi cho mô hình thị giác."
         },
         {
-          "title": "Trích dẫn cho đúng",
-          "body": "Lấy một mục BibTeX và danh mục tham khảo."
+          "title": "So sánh hai nghiên cứu",
+          "body": "Lưu một đoạn từ mỗi bài viết, rồi [so sánh các đoạn đã lưu](/ai-web-research/) để xem các tác giả có đo cùng một kết quả hay không."
         },
         {
-          "title": "Tìm mã nguồn",
-          "body": "Định vị repository và bộ dữ liệu đứng sau một kết quả."
+          "title": "Giữ trích dẫn đúng ngữ cảnh",
+          "body": "Dùng **Sao chép kèm nguồn** để giữ câu chữ gốc kèm tiêu đề trang và một liên kết khi có."
         }
       ],
       "faq": [
         {
-          "q": "Nó có chạy với PDF không?",
-          "a": "Có. Nó đọc PDF mở bằng công cụ trích xuất riêng, ngay cả khi tệp không có trang nào scrape được."
+          "q": "WebBrain có tóm tắt được PDF hoặc bài báo sau tường phí không?",
+          "a": "WebBrain có thể trích văn bản từ một PDF truy cập được. Trang scan có thể cần mô hình thị giác. Nếu chỉ xem được abstract của bài, hãy coi bản tóm tắt như một lượt đọc abstract đó."
         },
         {
-          "q": "Vì sao chọn OpenAlex thay vì Semantic Scholar?",
-          "a": "Bậc miễn phí của Semantic Scholar thường bị giới hạn tốc độ, nên WebBrain dùng OpenAlex trước và giữ Semantic Scholar để dự phòng."
+          "q": "WebBrain kiểm tra rút bài thế nào?",
+          "a": "Với các bài được hỗ trợ, hành động trạng thái tìm những thông báo gắn với định danh của bài. Một lượt tìm trống có thể nghĩa là hồ sơ còn thiếu hoặc chưa đầy đủ. Hãy kiểm tra trang tạp chí trước khi trích dẫn."
         },
         {
-          "q": "Nó có phải trình quản lý trích dẫn không?",
-          "a": "Nó tạo trích dẫn và BibTeX và tìm công trình liên quan; nó không lưu trữ một thư viện."
+          "q": "Tôi có thể sao chép trích dẫn APA, MLA hoặc BibTeX không?",
+          "a": "Có. Chọn văn bản trên trang có tiêu đề, tác giả và năm xuất bản. Chọn Thêm… → Sao chép và lưu để sao chép bản nháp trích dẫn. Đối chiếu tên, ngày và định dạng với bản gốc trước khi dùng."
         }
       ],
       "tutorial": {
@@ -1759,7 +1813,7 @@
         },
         {
           "title": "Thông tin hợp chất",
-          "body": "Danh tính, công thức và khối lượng, công dụng và mối nguy qua PubChem."
+          "body": "Đối chiếu mã hợp chất với hồ sơ trên PubChem. Chọn công thức và khối lượng, rồi chọn **Sao chép kèm nguồn** để giữ đơn vị và liên kết hồ sơ trong ghi chú của bạn."
         },
         {
           "title": "Tình trạng bệnh bằng lời giản dị",
@@ -1795,7 +1849,7 @@
         },
         {
           "q": "Dữ liệu đến từ đâu?",
-          "a": "Các trang mở mà bạn đọc cộng với API PubChem miễn phí; không có gì được bịa ra."
+          "a": "WebBrain đọc trang mở và yêu cầu các thuộc tính tính toán từ PubChem. Hãy đối chiếu mã hợp chất và đơn vị với hồ sơ gốc trước khi dùng các giá trị."
         }
       ],
       "tutorial": {

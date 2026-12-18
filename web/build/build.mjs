@@ -1010,9 +1010,10 @@ function applyTemplate(template, dict, locale, page = 'home', pageSlug = null) {
   return { html: out, missing };
 }
 
-// Identifiers, URLs and numbers are shared. Comparison sections are English-only.
+// Identifiers, brand names, URLs and numbers are shared; comparison copy is
+// translated in every locale file under locales/landing/.
 const LANDING_NON_TRANSLATABLE = new Set(['slug', 'featuredGuide', 'offlineGuide',
-  'comparisons', 'featureTools', 'chromeOnly', 'relatedGroup', 'type', 'src', 'poster', 'width', 'height', 'href']);
+  'id', 'product', 'featureTools', 'chromeOnly', 'relatedGroup', 'type', 'src', 'poster', 'width', 'height', 'href']);
 const USE_CASE_NON_TRANSLATABLE = new Set(['pr', 'slug', 'sourceUrl', 'date', 'duration']);
 
 /**

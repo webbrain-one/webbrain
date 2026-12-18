@@ -188,23 +188,29 @@ test('Apocalypse Mode has a dedicated guide, opt-in film and setup links distinc
   }
 });
 
-test('research comparisons have linked sources and reachable headings on the English research page', () => {
-  const html = read('../ai-research-assistant/index.html');
-  assert.ok(html.includes(read('./comparisons.css').trim()));
-  for (const [slug, product, storeId] of [
-    ['ai-page-summarizer', 'moonlight', 'lhipdkibljepmfojllcfflfflhflcbgi'],
-    ['ai-web-research', 'citeasy', 'odgmdojokcjkabaafmajcoacjkknlgnk'],
-  ]) {
-    const id = `webbrain-vs-${product}`;
-    const referringPage = read(`../${slug}/index.html`);
-    assert.ok(referringPage.includes(`href="/ai-research-assistant/#${id}"`));
-    const section = html.split(`id="${id}"`)[1]?.split('</section>')[0];
-    assert.ok(section?.includes(`<h2 id="${product}-title">`));
-    assert.ok(section.includes(`<table aria-labelledby="${product}-title">`));
-    const links = Array.from(section.matchAll(/href="([^"]+)"/g), ([, href]) => new URL(href, 'https://www.webbrain.one'));
-    assert.ok(links.some(url => url.origin === 'https://chromewebstore.google.com'
-      && url.pathname.startsWith('/detail/') && url.pathname.split('/').at(-1) === storeId));
-    assert.ok(!referringPage.includes(`id="${id}"`));
+test('research comparisons have linked sources and reachable headings in every locale', () => {
+  const locales = JSON.parse(read('./languages.json')).map(({ code }) => code);
+  const pageHtml = (slug, code) => read(`../${slug}/${code === 'en' ? '' : `${code}/`}index.html`);
+  for (const code of locales) {
+    const html = pageHtml('ai-research-assistant', code);
+    assert.ok(html.includes(read('./comparisons.css').trim()), `${code}: comparison styles`);
+    for (const [slug, product, storeId] of [
+      ['ai-page-summarizer', 'moonlight', 'lhipdkibljepmfojllcfflfflhflcbgi'],
+      ['ai-web-research', 'citeasy', 'odgmdojokcjkabaafmajcoacjkknlgnk'],
+    ]) {
+      const id = `webbrain-vs-${product}`;
+      const referringPage = pageHtml(slug, code);
+      assert.ok(referringPage.includes(`href="/ai-research-assistant/${code === 'en' ? '' : `${code}/`}#${id}"`),
+        `${code}: ${slug} comparison link`);
+      const section = html.split(`id="${id}"`)[1]?.split('</section>')[0];
+      assert.ok(section?.includes(`<h2 id="${product}-title">`), `${code}: ${product} heading`);
+      assert.ok(section.includes(`<table aria-labelledby="${product}-title">`), `${code}: ${product} table`);
+      const links = Array.from(section.matchAll(/href="([^"]+)"/g), ([, href]) => new URL(href, 'https://www.webbrain.one'));
+      assert.ok(links.some(url => url.origin === 'https://chromewebstore.google.com'
+        && url.pathname.startsWith('/detail/') && url.pathname.split('/').at(-1) === storeId),
+      `${code}: ${product} store link`);
+      assert.ok(!referringPage.includes(`id="${id}"`), `${code}: ${slug} carries the table itself`);
+    }
   }
 });
 

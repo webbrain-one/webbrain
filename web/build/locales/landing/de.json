@@ -471,8 +471,8 @@
       "intent": "KI-Webrecherche",
       "title": "Recherchieren Sie Websites mit KI — direkt aus den Quellen",
       "metaTitle": "Recherchieren Sie Websites mit KI — belegte Antworten in Ihrem Browser | WebBrain",
-      "metaDescription": "Nutzen Sie WebBrain als KI-Recherche-Agenten: Öffnen Sie mehrere Websites, lesen Sie die tatsächlichen Seiten, folgen Sie Links und erhalten Sie Antworten mit Quell-URLs — in Ihrem angemeldeten Browser, mit jedem Modell, lokal oder Cloud.",
-      "lede": "Sagen Sie WebBrain, was Sie herausfinden möchten. Es öffnet Quellen, liest sie wie eine Person, folgt Links über Tabs hinweg und berichtet, was die Seiten tatsächlich sagen — mit den URLs, von denen es sie hat. Fordern Sie es dann heraus, grenzen Sie es ein oder machen Sie in derselben Unterhaltung weiter.",
+      "metaDescription": "Vergleichen Sie ausgewählte Textstellen von verschiedenen Websites, bewahren Sie Zitate mit ihren URLs auf und verfolgen Sie eine Behauptung im Seitenpanel von WebBrain bis zur Originalquelle.",
+      "lede": "Beinhaltet der günstigere Fahrradverleih einen Helm? Speichern Sie die relevanten Zeilen von jeder Shop-Seite und lassen Sie WebBrain die Gesamtkosten vergleichen. Prüfen Sie die Originalbedingungen, bevor Sie buchen.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-web-research.mp4",
@@ -481,74 +481,74 @@
       },
       "steps": [
         {
-          "title": "Stellen Sie eine Recherchefrage",
-          "body": "„Was sind die wichtigsten Hacker-News-Geschichten von heute, und was sind ihre Quellen?“ — ein Satz im Seitenpanel."
+          "title": "Bedingungen speichern",
+          "body": "Markieren Sie Preis und Bedingungen auf jeder Seite. Wählen Sie im WebBrain-Menü **Mehr… → Kopieren und speichern → Auswahl speichern**."
         },
         {
-          "title": "Der Agent liest echte Seiten",
-          "body": "Er navigiert, öffnet Tabs, scrollt lange Artikel, weist Cookie-Banner zurück und liest den Accessibility Tree — nicht nur Such-Snippets."
+          "title": "Textstellen vergleichen",
+          "body": "Öffnen Sie **Seitenaktionen → Gespeicherte Textstellen**. Wählen Sie beide Textstellen aus und klicken Sie **Vergleichen**."
         },
         {
-          "title": "Erhalten Sie belegte Antworten",
-          "body": "Ergebnisse kommen mit Links zu den Seiten zurück, von denen sie stammen. Der Trace des Laufs zeigt jeden Schritt, sodass Sie die Recherche prüfen können, nicht nur die Schlussfolgerung."
+          "title": "Gesamtbetrag prüfen",
+          "body": "Fragen Sie „Was kostet ein ganzer Tag mit Helm bei jedem Shop?“ Prüfen Sie die Beträge anhand der Originalbedingungen."
         }
       ],
       "capabilities": [
         {
-          "title": "Mehrseitige, mehrtabige Recherche",
-          "body": "Die Recherche-Eskalation öffnet Quellen, wenn die aktuelle Seite nicht ausreicht, und hält sie pro Unterhaltung organisiert."
+          "title": "Gespeicherte Textstellen",
+          "body": "Vergleichen Sie zwei bis sechs Textstellen in einem Chat. WebBrain bittet Ihr Modell, jede Quelle anhand ihrer Nummer zu zitieren."
         },
         {
-          "title": "Zitate statt Bauchgefühl",
-          "body": "Antworten verweisen auf die Seiten, von denen sie gelesen wurden; nicht verifizierbare Behauptungen werden als solche markiert, statt erfunden zu werden."
+          "title": "Mit Quelle kopieren",
+          "body": "Bewahren Sie ein Zitat mit Seitentitel und Link auf, wenn verfügbar. Wählen Sie formatreinen Text oder Markdown."
         },
         {
-          "title": "Paywall- und Einwilligungsbewusst",
-          "body": "Einwilligungsbanner werden automatisch zurückgewiesen; Paywalls werden erkannt und ehrlich gemeldet — es sagt, was es nicht lesen konnte."
+          "title": "Originalwortlaut finden",
+          "body": "Auf unterstützten Seiten finden Sie ein passendes Zitat aus einer Antwort und lesen die Zeilen darum herum."
         },
         {
           "title": "Lokal oder Cloud",
-          "body": "Führen Sie den gesamten Durchlauf für sensible Themen auf einem lokalen Modell aus, oder auf einem Spitzenmodell für schwierige Synthese."
+          "body": "Wählen Sie das Modell, das die gesendeten Textstellen liest. Für die lokale Einrichtung siehe [den Ollama-Leitfaden](/docs/ollama/)."
         }
       ],
       "useCases": [
         {
-          "title": "Due Diligence",
-          "body": "Anbieter, Produkte, Finanzierungsnachrichten — lesen Sie die Primärquellen, bevor Sie entscheiden."
+          "title": "Angebote vergleichen",
+          "body": "Prüfen Sie, welche Gebühren, Ausschlüsse und Verlängerungsbedingungen die Gesamtkosten verändern."
         },
         {
-          "title": "Dokumenten- und Literaturdurchsichten",
-          "body": "Überfliegen Sie eine Spezifikation, eine Reihe von Changelogs oder einen Stapel Papers und erhalten Sie die Teile, die für Ihre Frage wichtig sind."
+          "title": "Literatur sichten",
+          "body": "Speichern Sie zwei Definitionen derselben Messgröße und fragen Sie, wie sie sich unterscheiden. Siehe [WebBrain und Citeasy im Vergleich: Zitieren](/ai-research-assistant/#webbrain-vs-citeasy)."
         },
         {
-          "title": "Nachrichten-Digests",
-          "body": "Verwandeln Sie eine Titelseite in einem Lauf in ein belegtes Briefing."
+          "title": "Nachrichtensache verfolgen",
+          "body": "Wählen Sie **Linkvorschau**, um Adresse und umgebenden Text einer Studie zu prüfen, bevor Sie dem Verweis eines Nachrichtenartikels folgen."
         },
         {
-          "title": "Faktencheck",
-          "body": "Verfolgen Sie eine Behauptung bis zu der Seite, von der sie stammt, und sehen Sie, was diese Seite tatsächlich sagte."
+          "title": "Richtlinienänderung prüfen",
+          "body": "Vergleichen Sie zwei veröffentlichte Fassungen einer Richtlinie und identifizieren Sie die geänderten Klauseln."
         }
       ],
       "faq": [
         {
-          "q": "Wie unterscheidet sich KI-Webrecherche vom Fragen an einen Chatbot?",
-          "a": "Ein Chatbot antwortet aus Trainingsdaten. WebBrain öffnet das Live-Web, liest die tatsächlichen Seiten und zitiert sie — Antworten spiegeln also wider, was heute auf den Websites steht, einschließlich Seiten hinter Ihren Logins."
+          "q": "Kann ich Informationen von verschiedenen Websites vergleichen?",
+          "a": "Ja. Speichern Sie den relevanten Text von jeder Seite und wählen Sie dann die Textstellen für den Vergleich aus. Schließen Sie Einheiten, Daten und Ausnahmen mit ein, damit das Modell erkennt, wann die Bedingungen abweichen."
         },
         {
-          "q": "Kann es mehrere Websites in einer Aufgabe lesen?",
-          "a": "Ja. Act-Läufe navigieren über Tabs und Domains hinweg, öffnen verlinkte Quellen und halten Ergebnisse an die Seite gebunden, von der sie stammen."
+          "q": "Muss WebBrain alle meine Tabs lesen?",
+          "a": "Nein. Sie entscheiden, was gespeichert wird. Sie können auch eine Frage zur aktuellen Seite stellen oder eine bestimmte URL angeben."
         },
         {
-          "q": "Wie ist es mit Paywalls und Cookie-Bannern?",
-          "a": "Einwilligungsbanner werden vor dem Nachdenken automatisch zurückgewiesen. Paywalls werden erkannt und ehrlich gemeldet — WebBrain sagt Ihnen, was es lesen konnte und was nicht, statt den Rest zu erfinden."
+          "q": "Wo speichert WebBrain die Textstellen?",
+          "a": "WebBrain speichert Textstellen in diesem Browser. Beim Vergleichen werden der gewählte Text und die Quelldetails an Ihr eingerichtetes Modell gesendet. In privaten Fenstern ist das Speichern nicht verfügbar."
         },
         {
-          "q": "Funktioniert es mit meinem lokalen Modell?",
-          "a": "Ja — Ollama, LM Studio oder llama.cpp. Das Lesen und Notieren bleibt auf Ihrer Hardware; eskalieren Sie die abschließende Synthese nach Wunsch an ein größeres Modell."
+          "q": "Kann ich ein lokales Modell nutzen?",
+          "a": "Ja. WebBrain funktioniert mit Ollama, LM Studio und llama.cpp. Websites besuchen und verlinkte Quellen abrufen nutzt weiterhin das Netzwerk."
         },
         {
-          "q": "Kann ich der Antwort vertrauen?",
-          "a": "Jede Behauptung verlinkt auf ihre Quellseite, und der Trace zeigt jeden Schritt. Prüfen, exportieren oder wiederholen Sie den Lauf — Recherche, die Sie auditieren können."
+          "q": "Beweist ein passendes Zitat, dass die Antwort korrekt ist?",
+          "a": "Nein. Eine Übereinstimmung hilft nur beim Auffinden des Textes. Lesen Sie den umgebenden Absatz, um zu sehen, ob die Schlussfolgerung trägt und welche Ausnahmen gelten."
         }
       ],
       "tutorial": {
@@ -654,8 +654,8 @@
       "intent": "KI-Seitenzusammenfasser",
       "title": "Fassen Sie jede Webseite zusammen — Artikel, Berichte, PDFs",
       "metaTitle": "Fassen Sie jede Webseite mit KI zusammen — kostenlos, Open Source | WebBrain",
-      "metaDescription": "Ein Klick im Seitenpanel Ihres Browsers: Fassen Sie jede Webseite, jeden Artikel, Bericht oder jedes PDF mit KI zusammen. Schreibgeschützter Ask Mode, Unterstützung für lange Dokumente, mehrsprachige Antworten und Unterstützung für lokale Modelle. Kostenlos und Open Source.",
-      "lede": "Öffnen Sie eine Seite und fragen Sie „fassen Sie dies zusammen“. WebBrain liest das gesamte Dokument — scrollt, erweitert, folgt der Struktur — und antwortet in Ihrer Sprache. Der schreibgeschützte Ask Mode bedeutet, dass sich beim Lesen nichts auf der Seite ändert.",
+      "metaDescription": "Fassen Sie Webseiten und PDFs im Seitenpanel zusammen. Arbeiten Sie einen Artikel Überschrift für Überschrift durch, finden Sie eine zitierte Textstelle oder lassen Sie ein Vision-Modell ein Diagramm erklären.",
+      "lede": "Fragen Sie nach den Kernpunkten eines Artikels oder Berichts. Wenn ein Detail zählt, kehren Sie zur Textstelle zurück, lesen Sie den umgebenden Abschnitt oder markieren Sie ein Diagramm für den genaueren Blick.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-page-summarizer.mp4",
@@ -665,73 +665,73 @@
       "steps": [
         {
           "title": "Öffnen Sie die Seite",
-          "body": "Ein Artikel, ein Bericht, ein langer Text, ein PDF, sogar ein Dashboard — alles, wofür Sie keine Zeit zum Lesen haben."
+          "body": "Beginnen Sie mit einem Artikel, Bericht oder PDF, das Sie im Browser lesen können."
         },
         {
-          "title": "Fragen Sie",
-          "body": "„Fassen Sie dies in fünf Stichpunkten zusammen.“ Der Ask Mode ist schreibgeschützt: Er antwortet von der Seite, ohne zu klicken, abzusenden oder etwas zu ändern."
+          "title": "Kurze Zusammenfassung anfragen",
+          "body": "Versuchen Sie „Nennen Sie die drei Hauptergebnisse und zitieren Sie den Satz, der jedes davon stützt.“"
         },
         {
-          "title": "Gehen Sie tiefer",
-          "body": "Fragen Sie in derselben Unterhaltung nach: „Was sagt es zu Preisen?“ „Vergleichen Sie mit dem anderen Tab.“ Der Kontext trägt über die Turns hinweg."
+          "title": "Wortlaut prüfen",
+          "body": "Wählen Sie unter einer Antwort **Auf der Seite zeigen**, um eine passende Textstelle auf einer unterstützten Webseite zu finden. Lesen Sie, was davor und danach steht."
         }
       ],
       "capabilities": [
         {
-          "title": "Lange Dokumente",
-          "body": "Fortsetzungs-Lesevorgänge ziehen den Rest einer langen Seite in Durchgängen herein, und Verlaufskürzung hält alles im Fenster des Modells — selbst bei kleinen lokalen Modellen."
+          "title": "Geführtes Lesen",
+          "body": "Wählen Sie **Führe mich durch diese Seite** in **Seitenaktionen**, um zwischen Überschriften zu wechseln und Fragen zu einem Abschnitt zu stellen."
         },
         {
-          "title": "Auch PDFs",
-          "body": "Öffnen Sie ein PDF im Browser und stellen Sie dieselbe Frage; das Dokumentenlesen meldet den Fortschritt unterwegs."
+          "title": "PDF-Zusammenfassungen",
+          "body": "Fragen Sie zu einer bestimmten Seite oder einem bestimmten Abschnitt eines PDFs mit extrahierbarem Text."
         },
         {
-          "title": "Mehrsprachig",
-          "body": "Die Oberfläche erscheint in 22 Sprachen, und Antworten kommen in Ihrer zurück — einschließlich Zusammenfassungen fremdsprachiger Seiten."
+          "title": "Bereich erklären",
+          "body": "Markieren Sie ein Diagramm samt Legende, prüfen Sie den Ausschnitt und senden Sie ihn an ein Vision-Modell. Fragen Sie, was sich geändert hat und welche Einheiten das Diagramm nutzt."
         },
         {
-          "title": "Paywall-bewusst",
-          "body": "Wenn eine Paywall den Text verbirgt, sagt es das ehrlich, statt den Teaser zusammenzufassen."
+          "title": "Mehrsprachige Zusammenfassungen",
+          "body": "Bitten Sie um eine Zusammenfassung in Ihrer Sprache und behalten Sie Schlüsselbegriffe im Originalwortlaut bei."
         }
       ],
       "useCases": [
         {
           "title": "Lange Texte und Newsletter",
-          "body": "Entscheiden Sie, was Ihre Aufmerksamkeit verdient — und erhalten Sie die Essenz dessen, was sie nicht verdient."
+          "body": "Finden Sie die Hauptaussage und entscheiden Sie, welche Abschnitte genauere Lektüre verdienen."
         },
         {
           "title": "Papers und Berichte",
-          "body": "Methodik, Ergebnisse und Einschränkungen in Stichpunkten, aus dem tatsächlichen Dokument."
+          "body": "Prüfen Sie Methode, Ergebnisse und Einschränkungen. Siehe [WebBrain und Moonlight im Vergleich: Forschungspaper lesen](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
-          "title": "AGB, Richtlinien, Verträge",
-          "body": "Finden Sie heraus, wozu die Seite Sie verpflichtet."
+          "title": "AGB und Richtlinien",
+          "body": "Finden Sie eine Kündigungsfrist und prüfen Sie dann, welche Ausnahmen gelten."
         },
         {
-          "title": "Threads und Kommentarbereiche",
-          "body": "Fassen Sie die Diskussion zusammen, nicht nur den Beitrag."
+          "title": "Threads und Kommentare",
+          "body": "Trennen Sie die Behauptungen des Autors von den Einwänden in den sichtbaren Antworten."
         }
       ],
       "faq": [
         {
           "q": "Kann es PDFs zusammenfassen?",
-          "a": "Ja — öffnen Sie ein PDF im Browser und fragen Sie. WebBrain liest das Dokument mit sichtbarem Fortschritt und kann Fragen zu bestimmten Abschnitten beantworten."
+          "a": "Ja, wenn das PDF lesbaren Text enthält. Bei einem Bild oder Scan kann ein Vision-Modell helfen, einen sichtbaren Bereich zu erklären."
         },
         {
           "q": "Wie steht es um sehr lange Artikel?",
-          "a": "Intelligentes Kontextmanagement liest in Durchgängen: Fortsetzungs-Lesevorgänge ziehen den Rest der Seite herein, und tokenbewusste Kürzung hält die Unterhaltung im Fenster des Modells."
+          "a": "WebBrain liest lange Seiten in Teilen. Fragen Sie, welche Abschnitte es erfasst hat, und bitten Sie dann um genauere Lektüre eines Abschnitts, den es übersehen hat."
         },
         {
           "q": "Funktioniert es auf Seiten hinter Paywalls?",
-          "a": "Wenn Sie es sehen können, kann WebBrain es lesen — es nutzt Ihren angemeldeten Browser. Wenn eine Paywall den Text blockiert, meldet es das ehrlich."
+          "a": "WebBrain kann nur Text zusammenfassen, auf den es zugreifen kann. Wenn Sie nur eine Vorschau sehen, prüfen Sie, ob die Antwort den vollständigen Artikel abdeckt."
         },
         {
           "q": "Ändert das Zusammenfassen die Seite?",
-          "a": "Nein. Der Ask Mode ist standardmäßig schreibgeschützt: Er klickt nichts an, sendet nichts ab und ändert nichts. Er kann ein Cookie-Banner entfernen, um die Seite zu sehen, und sagt das auch."
+          "a": "Der Ask Mode ist schreibgeschützt. Sie können eine Zusammenfassung prüfen und Rückfragen stellen, ohne ein Formular abzusenden oder die Seite zu bearbeiten."
         },
         {
           "q": "Welches Modell sollte ich verwenden?",
-          "a": "Jedes. Zusammenfassen ist leicht genug für kleine lokale Modelle über Ollama oder LM Studio; greifen Sie zu einem Cloud-Modell, wenn Sie Synthese über mehrere Seiten hinweg brauchen."
+          "a": "Sie können Text mit einem lokalen Modell über Ollama oder LM Studio zusammenfassen. Für Fragen zu einem Abbildungsausschnitt wählen Sie ein Modell, das Bilder verarbeitet."
         }
       ],
       "tutorial": {
@@ -1561,79 +1561,133 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain und Moonlight im Vergleich: Forschungspaper lesen",
+          "columns": [
+            "Aufgabe",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Paper überfliegen",
+              "Fragestellung, Methode, Kernzahlen und Grenzen erfragen.",
+              "Beginnt mit einer Dreizeilen-Zusammenfassung und automatischen PDF-Hervorhebungen."
+            ],
+            [
+              "Abbildung lesen",
+              "Diagramm ausschneiden und ein Vision-Modell fragen, was die Achsen zeigen.",
+              "Abbildung, Tabelle oder Formel auswählen und im Kontext erklären lassen."
+            ],
+            [
+              "Zitaten folgen",
+              "Referenzen des Papers und spätere zitierende Studien nachschlagen.",
+              "Zusammenfassungen zitierter Papers beim Lesen als Vorschau anzeigen."
+            ]
+          ],
+          "sources": "Siehe [Reader-Funktionen von Moonlight](https://www.themoonlight.io/en), den [Leitfaden zum Paper-Lesen](https://www.themoonlight.io/en/reading-guide) und den [Eintrag im Chrome Web Store](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "heading": "WebBrain und Citeasy im Vergleich: Zitieren und Quellenangaben",
+          "columns": [
+            "Aufgabe",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Quelle speichern",
+              "Markierten Text im Browser speichern oder mit Quelle kopieren.",
+              "Referenzen zu Papers, Abschlussarbeiten, Büchern und Berichten in Citeasy speichern."
+            ],
+            [
+              "Zitat erhalten",
+              "APA-, MLA- oder BibTeX-Entwurf kopieren, wenn die Seite genug Metadaten liefert.",
+              "APA- oder MLA-Zitate aus den erkannten Quelldetails von Citeasy kopieren."
+            ],
+            [
+              "Review schreiben",
+              "Gespeicherte Textstellen vergleichen und sehen, wo zwei Quellen auseinandergehen.",
+              "Zitate einfügen und Referenzen mit der Desktop-App sortieren."
+            ]
+          ],
+          "sources": "Siehe den [Citeasy-Eintrag im Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (auf Koreanisch)."
+        }
+      ],
       "slug": "ai-research-assistant",
       "featuredGuide": "trace-news-sources",
       "intent": "KI-Rechercheassistent",
       "title": "Ein KI-Rechercheassistent für Papers, Preprints und PDFs",
-      "metaTitle": "KI-Rechercheassistent — Papers lesen, Rücknahmen prüfen, Verwandtes finden | WebBrain",
-      "metaDescription": "WebBrain ist ein kostenloser Open-Source-KI-Rechercheassistent. Fassen Sie arXiv-, PubMed- und Verlags-Papers zusammen (auch offene PDFs), recherchieren Sie Autoren mit h-index und LinkedIn, prüfen Sie Rücknahmen, erhalten Sie BibTeX und finden Sie verwandte Arbeiten und Code — schreibgeschützt.",
-      "lede": "WebBrain liest wissenschaftliche Papers mit Ihnen: Fassen Sie ein Paper zusammen, vertiefen Sie sich in die h-Indizes und Profile der Autoren, prüfen Sie auf Rücknahmen, holen Sie das BibTeX, finden Sie verwandte und zitierende Arbeiten und lokalisieren Sie den Code — und es arbeitet weiter, wenn das Paper ein offenes PDF ohne scrapebare Seite ist.",
+      "metaTitle": "KI-Rechercheassistent für Papers, PDFs & Zitate | WebBrain",
+      "metaDescription": "Lesen Sie Papers, prüfen Sie Rücknahmen und holen Sie BibTeX in Ihrem Browser. Vergleichen Sie WebBrain mit Moonlight für das PDF-Lesen und mit Citeasy fürs Zitieren.",
+      "lede": "Öffnen Sie ein Paper auf arXiv oder PubMed. Fragen Sie, wie die Autoren das Ergebnis gemessen haben, suchen Sie nach Korrekturen und holen Sie ein Zitat für Ihre Notizen. WebBrain arbeitet im Seitenpanel mit dem Modell Ihrer Wahl – lokal oder aus der Cloud.",
       "media": {
         "type": "use-case",
         "slug": "summarize-pubchem-compounds"
       },
       "steps": [
         {
-          "title": "Öffnen Sie das Paper",
-          "body": "Eine arXiv-, PubMed-, bioRxiv-, Semantic-Scholar- oder Verlagsseite oder das Paper als bloßes PDF."
+          "title": "Paper öffnen",
+          "body": "Beginnen Sie auf einer unterstützten Journal- oder Preprint-Seite. Öffnen Sie **Seitenaktionen** im Seitenpanel, um während eines Chats zu den Paper-Werkzeugen zurückzukehren."
         },
         {
-          "title": "Wählen Sie eine Rechercheaktion",
-          "body": "Zusammenfassen, Autoren recherchieren, Rücknahme und Status prüfen, Zitat & BibTeX holen, verwandte Arbeiten finden oder Code und Daten lokalisieren."
+          "title": "Ergebnis prüfen",
+          "body": "Wählen Sie **Summarize this paper**. Fragen Sie dann „Welches Ergebnis stützt die Hauptaussage, und was waren die Grenzen des Experiments?“"
         },
         {
-          "title": "Gebaut auf kostenlosen APIs",
-          "body": "OpenAlex zuerst, Semantic Scholar als Backup, mit Rücknahmen über OpenAlex — es sagt, wenn eine Quelle unvollständig ist."
+          "title": "Bevor Sie zitieren",
+          "body": "Nutzen Sie **Check retraction & status**, dann **Get citation & BibTeX**. Prüfen Sie Titel, Autoren und DOI anhand der Fassung, die Sie gelesen haben."
         }
       ],
       "capabilities": [
         {
-          "title": "Paper-Zusammenfassungen",
-          "body": "Frage, Methode, Schlüsselergebnisse mit Zahlen und genannte Einschränkungen — angeführt von jeder Rücknahme."
+          "title": "Methoden und Ergebnisse",
+          "body": "Fragen Sie nach Stichprobengröße, Vergleichsgruppe und Effektstärke. Prüfen Sie die Zahlen in der Original-Tabelle."
         },
         {
           "title": "Autorenrecherche",
-          "body": "h-Index, Zitate, ORCID und Affiliationen plus Links zu Google Scholar, X und LinkedIn."
+          "body": "Schlagen Sie Affiliationen, ORCID-Profile und Zitationszahlen nach. Vergleichen Sie Institutionen, um Autoren mit ähnlichen Namen auseinanderzuhalten."
         },
         {
-          "title": "Rücknahme & Status",
-          "body": "Nach dem Vorbild von Asta/Scite: markiert Rücknahmen, Korrekturen und Expressions of Concern."
+          "title": "Korrekturen und Rücknahmen",
+          "body": "Prüfen Sie OpenAlex und Crossref auf Bekanntmachungen. Die Abdeckung variiert, sehen Sie deshalb auch auf der Verlagsseite nach."
         },
         {
-          "title": "Zitate, verwandte Arbeiten & Code",
-          "body": "BibTeX, zitierende und referenzierte Papers sowie Links zu Code und Datensätzen."
+          "title": "Verwandte Papers und Code",
+          "body": "Finden Sie zitierte und zitierende Papers und suchen Sie dann die Daten und den Code hinter einem Ergebnis."
         }
       ],
       "useCases": [
         {
-          "title": "Literatur-Triage",
-          "body": "Entscheiden Sie, welche Papers eine vollständige Lektüre wert sind."
+          "title": "Entscheiden, was Sie lesen",
+          "body": "Bitten Sie WebBrain, Duplikate auf einer Google-Scholar-Ergebnisseite zu gruppieren und vorzuschlagen, welches Paper Sie zuerst öffnen."
         },
         {
-          "title": "Eine Quelle prüfen",
-          "body": "Prüfen Sie den Stand der Autoren und ob ein Paper zurückgenommen wurde."
+          "title": "Diagramm lesen",
+          "body": "Wählen Sie **Bereich erklären**, markieren Sie das Diagramm samt Legende und prüfen Sie den Ausschnitt, bevor Sie ihn an ein Vision-Modell senden."
         },
         {
-          "title": "Richtig zitieren",
-          "body": "Holen Sie einen BibTeX-Eintrag und die Referenzliste."
+          "title": "Zwei Studien vergleichen",
+          "body": "Speichern Sie aus jedem Artikel eine Textstelle und [vergleichen Sie die Auswahl](/ai-web-research/), um zu sehen, ob die Autoren dasselbe Ergebnis gemessen haben."
         },
         {
-          "title": "Den Code finden",
-          "body": "Lokalisieren Sie Repositorien und Datensätze hinter einem Ergebnis."
+          "title": "Zitat im Kontext bewahren",
+          "body": "Nutzen Sie **Mit Quelle kopieren**, um den Originalwortlaut mit Seitentitel und Link aufzubewahren, wenn verfügbar."
         }
       ],
       "faq": [
         {
-          "q": "Funktioniert es mit PDFs?",
-          "a": "Ja. Es liest offene PDFs über seinen eigenen Extraktor, selbst wenn die Datei keine scrapebare Seite hat."
+          "q": "Kann WebBrain ein PDF oder ein Paper hinter einer Paywall zusammenfassen?",
+          "a": "WebBrain kann Text aus einem zugänglichen PDF extrahieren. Für eine gescannte Seite brauchen Sie möglicherweise ein Vision-Modell. Wenn nur das Abstract verfügbar ist, betrachten Sie die Zusammenfassung als Lektüre dieses Abstracts."
         },
         {
-          "q": "Warum OpenAlex statt Semantic Scholar?",
-          "a": "Die kostenlose Stufe von Semantic Scholar wird oft rate-limitiert, sodass WebBrain OpenAlex zuerst nutzt und Semantic Scholar als Backup behält."
+          "q": "Wie prüft WebBrain auf Rücknahmen?",
+          "a": "Bei unterstützten Papers sucht die Status-Aktion nach Bekanntmachungen, die mit der Kennung des Papers verknüpft sind. Eine leere Suche kann bedeuten, dass der Datensatz fehlt oder unvollständig ist. Prüfen Sie die Journal-Seite vor dem Zitieren."
         },
         {
-          "q": "Ist es ein Zitatmanager?",
-          "a": "Es produziert Zitate und BibTeX und findet verwandte Arbeiten; es speichert keine Bibliothek."
+          "q": "Kann ich ein APA-, MLA- oder BibTeX-Zitat kopieren?",
+          "a": "Ja. Markieren Sie Text auf einer Seite, die Titel, Autor und Erscheinungsjahr liefert. Wählen Sie Mehr… → Kopieren und speichern, um einen Zitatsentwurf zu kopieren. Prüfen Sie Namen, Daten und Formatierung anhand des Originals, bevor Sie ihn verwenden."
         }
       ],
       "tutorial": {
@@ -1759,7 +1813,7 @@
         },
         {
           "title": "Verbindungsfakten",
-          "body": "Identität, Formel und Gewicht, Verwendung und Gefahren über PubChem."
+          "body": "Gleichen Sie die Verbindungskennung mit dem PubChem-Datensatz ab. Markieren Sie Formel und Gewicht und wählen Sie **Mit Quelle kopieren**, um Einheiten und Datensatz-Link in Ihren Notizen zu behalten."
         },
         {
           "title": "Zustände in einfacher Sprache",
@@ -1795,7 +1849,7 @@
         },
         {
           "q": "Woher kommen die Daten?",
-          "a": "Aus den offenen Seiten, die Sie lesen, plus der kostenlosen PubChem-API; nichts wird erfunden."
+          "a": "WebBrain liest die offene Seite und fragt berechnete Eigenschaften bei PubChem ab. Prüfen Sie Verbindungskennung und Einheiten anhand des Original-Datensatzes, bevor Sie die Werte nutzen."
         }
       ],
       "tutorial": {
