@@ -16,19 +16,19 @@
       }
     },
     "win32-x64": {
-      "version": "0.1.10",
+      "version": "0.1.11",
       "installer": {
-        "url": "https://murshid.one/download/Murshid-0.1.10-windows-x64-setup.exe",
-        "size": 160287189,
-        "sha256": "779a4d0264ec01278873b5415f76ec47601f75e1cb0348999555db1eebe37fba"
+        "url": "https://murshid.one/download/Murshid-0.1.11-windows-x64-setup.exe",
+        "size": 160295792,
+        "sha256": "99bc275cc9b214a791f02df01139cf8f3f10a8fe8408f6c7fe2277ccf8158a56"
       }
     },
     "linux-x64": {
-      "version": "0.1.10",
+      "version": "0.1.11",
       "installer": {
-        "url": "https://murshid.one/download/Murshid-0.1.10-linux-x86_64.AppImage",
-        "size": 182964081,
-        "sha256": "b20d44f36cabaaee81e8e141c13fb6232241d57168cc8cbdb689e636b30b8074"
+        "url": "https://murshid.one/download/Murshid-0.1.11-linux-x86_64.AppImage",
+        "size": 182976228,
+        "sha256": "f85eb6980271f78d335dd1e5eaa432dd7ab7d41f0eac1de69fc9b4fbbeb50d5d"
       }
     }
   },

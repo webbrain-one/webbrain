@@ -402,7 +402,9 @@ Stage the installer assets and their `SHA256SUMS.txt` under `web/download/`,
 then run `npm run updates:feed`. This validates each selected asset and writes
 `web/updates/stable.json`, including the native macOS ZIP and each platform's
 own latest published version. Upload the feed and assets together with the
-localized website. The feed must never advertise files that have not been
+localized website. The top-level `currentRelease` and `releases` fields are
+for the native macOS updater. Windows and Linux read their own entries in
+`platforms`. The feed must never advertise files that have not been
 uploaded. `npm run test:updates` tests the real Updates page and IPC with an
 isolated profile and a simulated future release.
 
@@ -428,16 +430,18 @@ installer's architecture. The Windows uninstaller stops a running
 uninstalling Murshid takes the tray app with it. Signing depends on the
 available build identity.
 
-Murshid 0.1.10 bundles WebBrain 51.2.0 and WebBrain Companion 0.4.0.
+Murshid 0.1.11 bundles WebBrain 52.0.0 and WebBrain Companion 0.4.0.
 For this release, build each platform in its own directory and keep publishing
 disabled until the packages have been verified.
 
 ```sh
 node scripts/fetch-companion.mjs darwin-x64 darwin-arm64 win32-x64 linux-x64
-npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac010
-npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win010
-npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux010
+npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac011
+npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win011
+npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux011
 ```
+
+For the macOS build and update checks, see the [0.1.11 Mac handoff](docs/macos-0.1.11.md).
 
 ## The artwork
 
