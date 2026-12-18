@@ -90,7 +90,7 @@ const FULL_CONTEXT_SOURCE_CONTRACT =
 const CUSTOM_QUESTION_PREFIX = 'Please answer this user question about the selected text:\n';
 const GENERIC_CONTEXT_MENU_INSTRUCTION = 'Please answer about this selected text from the current page.';
 
-function responseLanguageInstruction(language) {
+export function responseLanguageInstruction(language) {
   const languageCode = String(language || '').trim().toLowerCase();
   const responseLanguage = Object.prototype.hasOwnProperty.call(SELECTION_TRANSLATION_LANGUAGES, languageCode)
     ? SELECTION_TRANSLATION_LANGUAGES[languageCode]

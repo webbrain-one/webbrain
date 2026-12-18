@@ -65,6 +65,8 @@
     'askQuestion', 'sendQuestion', 'includePageContext', 'hideShortcut', 'sentManual', 'sendFailed',
     'more', 'askFollowUp', 'sendFollowUp', 'working', 'autoDetect', 'inlineFailed', 'retry',
     'cutOff', 'continueInPanel',
+    'copySave', 'copySource', 'saveSelection', 'saved', 'copied', 'copyFailed', 'saveFailed',
+    'selectionFull', 'selectionLong', 'selectionPrivate',
   ]);
   // English copy for strings the card shows before the localization bundle
   // arrives (or when the background cannot be reached).
@@ -74,6 +76,16 @@
     inlineFailed: 'Could not get an answer.',
     cutOff: 'This answer was cut off.',
     continueInPanel: 'Continue in side panel',
+    copySave: 'Copy & save',
+    copySource: 'Copy with source',
+    saveSelection: 'Save selection',
+    saved: 'Selection saved on this device.',
+    copied: 'Copied.',
+    copyFailed: 'Could not copy.',
+    saveFailed: 'Could not save the selection.',
+    selectionFull: 'Remove a saved selection to make room.',
+    selectionLong: 'Select up to 8,000 characters to save.',
+    selectionPrivate: 'Saving is unavailable in private windows.',
   });
   // Language codes the browser's detector reports that differ from ours.
   const DETECTED_LANGUAGE_ALIASES = Object.freeze({ iw: 'he', fil: 'tl', in: 'id' });
@@ -376,7 +388,7 @@
     if (!response?.ok || !response.strings || typeof response.strings !== 'object') return null;
     const strings = {};
     for (const key of LOCALIZATION_KEYS) {
-      const value = response.strings[key];
+      const value = response.strings[key] || DEFAULT_STRINGS[key];
       if (typeof value !== 'string' || !value.trim()) return null;
       strings[key] = value;
     }
@@ -417,6 +429,9 @@
     if (contextOptionLabel) contextOptionLabel.textContent = strings.includePageContext;
     const hideButton = shadow.querySelector('.hide');
     if (hideButton) hideButton.textContent = strings.hideShortcut;
+    for (const control of shadow.querySelectorAll('[data-local-label]')) {
+      control.textContent = strings[control.dataset.localLabel];
+    }
     cardParts.followUp.placeholder = strings.askFollowUp;
     cardParts.followUp.setAttribute('aria-label', strings.askFollowUp);
     cardParts.send.setAttribute('aria-label', strings.sendFollowUp);
@@ -465,8 +480,12 @@
     const visibleRects = collectVisibleHighlightRects(rects);
     const rect = visibleRects[0] || rects[0] || range.getBoundingClientRect();
     if (!rect || (!rect.width && !rect.height)) return null;
+    const start = range.startContainer.nodeType === Node.ELEMENT_NODE
+      ? range.startContainer : range.startContainer.parentElement;
     return {
       text,
+      href: location.href,
+      page: shortcutConfig ? Number(start?.closest('.pdf-page')?.dataset.pageNumber) || undefined : undefined,
       rect: serializeRect(rect),
       rects: (visibleRects.length ? visibleRects : [rect]).map(serializeRect),
     };
@@ -567,6 +586,24 @@
         }
         .context-option input { margin:2px 0 0; accent-color:var(--accent); }
         .divider { height:1px; margin:10px 0 4px; background:var(--border); }
+        .local-actions {
+          margin-top:5px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px;
+        }
+        .local-actions button,.local-toggle {
+          padding:6px 8px; border:0; border-radius:8px; background:var(--field);
+          cursor:pointer; font-size:13px; color:var(--text); font-weight:500;
+        }
+        .local-toggle { background:transparent; color:var(--muted); }
+        .local-toggle::after {
+          display:inline-block; content:""; width:6px; height:6px; margin-inline-start:8px;
+          border-right:1.5px solid; border-bottom:1.5px solid; transform:translateY(-3px) rotate(45deg);
+        }
+        .local-toggle[aria-expanded="true"]::after { transform:rotate(225deg); }
+        .local-actions button { grid-column:span 2; overflow-wrap:anywhere; }
+        .local-actions [data-local="copy"],.local-actions [data-local="markdown"] { grid-column:span 3; }
+        .local-actions [data-local="save"] { grid-column:1/-1; font-weight:600; }
+        .local-actions button:hover,.local-toggle:hover { background:var(--hover); }
+        .local-actions button:disabled { color:var(--muted); cursor:default; }
         .hide-row { display:flex; }
         .hide {
           width:auto; margin-left:auto; padding:5px 8px;
@@ -658,6 +695,7 @@
         .followup-send svg { width:16px; height:16px; }
         :host([dir="rtl"]) .lang-arrow,:host([dir="rtl"]) .followup-send svg { transform:scaleX(-1); }
         .bar-item:focus-visible,.action:focus-visible,.hide:focus-visible,.send:focus-visible,textarea:focus-visible,.context-option input:focus-visible,
+        .local-toggle:focus-visible,.local-actions button:focus-visible,
         .lang-target:focus-visible,.card-retry:focus-visible,.followup-send:focus-visible {
           outline:3px solid rgba(108,99,255,.34); outline-offset:2px;
         }
@@ -724,7 +762,16 @@
           </label>
           <div class="divider"></div>
           <div class="hide-row">
+            <button class="local-toggle" data-local-label="copySave" type="button" aria-expanded="false" aria-controls="local-actions">Copy &amp; save</button>
             <button class="hide" type="button">Hide this</button>
+          </div>
+          <div class="local-actions" id="local-actions" hidden>
+            <button type="button" data-local="copy" data-local-label="copySource">Copy with source</button>
+            <button type="button" data-local="markdown">Markdown</button>
+            <button type="button" data-local="apa" hidden>APA</button>
+            <button type="button" data-local="mla" hidden>MLA</button>
+            <button type="button" data-local="bibtex" hidden>BibTeX</button>
+            <button type="button" data-local="save" data-local-label="saveSelection">Save selection</button>
           </div>
         </div>
       </div>
@@ -815,6 +862,20 @@
     shadow.querySelector('.hide').addEventListener('click', (event) => {
       if (event.isTrusted) disableShortcut();
     });
+    const toggle = shadow.querySelector('.local-toggle');
+    toggle.addEventListener('click', event => {
+      if (!event.isTrusted || !snapshot || submitting) return;
+      showLocalActions(toggle.getAttribute('aria-expanded') !== 'true');
+      positionPopup();
+      if (toggle.getAttribute('aria-expanded') === 'true') popup.scrollTop = popup.scrollHeight;
+    });
+    for (const button of shadow.querySelectorAll('[data-local]')) {
+      button.addEventListener('click', event => {
+        if (event.isTrusted && snapshot && !popup.hidden && !button.hidden && !button.parentElement.hidden) {
+          void localSelectionAction(button.dataset.local);
+        }
+      });
+    }
     cardParts.target.addEventListener('change', () => {
       if (!cardState || !isSupportedTranslationLanguage(cardParts.target.value)) return;
       cardState.target = cardParts.target.value;
@@ -988,11 +1049,13 @@
     ensureSurface();
     applyLocalization();
     if (!card.hidden) closeCard(false);
+    showLocalActions(false);
     popup.hidden = false;
     moreButton.setAttribute('aria-expanded', 'true');
     popup.style.visibility = 'hidden';
     positionPopup();
     popup.style.visibility = '';
+    popup.scrollTop = 0;
     showSelectionHighlight();
     shadow.querySelector('[data-action="summarize"]')?.focus();
   }
@@ -1006,6 +1069,89 @@
     sendButton.disabled = true;
     clearSelectionHighlight();
     if (restoreFocus && shortcut && !shortcut.hidden) moreButton.focus();
+  }
+
+  // Read the page's own citation fields only on demand. Do not consult the
+  // clipboard, network or language model to fill in missing bibliographic data.
+  function selectionMetadata() {
+    const field = selector => document.head?.querySelector(selector)?.content?.trim().slice(0, 512) || '';
+    const authors = [];
+    for (const tag of document.head?.querySelectorAll('meta[name="citation_author" i]') || []) {
+      if (tag.content.trim()) authors.push(tag.content.trim().slice(0, 128));
+      if (authors.length === 20) break;
+    }
+    const author = field('meta[name="author" i],meta[name="dc.creator" i]');
+    if (!authors.length && author) authors.push(author);
+    return {
+      title: field('meta[name="citation_title" i]') || field('meta[property="og:title" i]') || document.title.slice(0, 512),
+      authors,
+      date: field('meta[name="citation_publication_date" i],meta[name="citation_date" i],meta[property="article:published_time" i],meta[name="dc.date" i]'),
+      journal: field('meta[name="citation_journal_title" i]'),
+      site: field('meta[property="og:site_name" i]'),
+      volume: field('meta[name="citation_volume" i]'),
+      issue: field('meta[name="citation_issue" i]'),
+      firstPage: field('meta[name="citation_firstpage" i]'),
+      lastPage: field('meta[name="citation_lastpage" i]'),
+      doi: field('meta[name="citation_doi" i]'),
+    };
+  }
+
+  function showLocalActions(show) {
+    const actions = shadow.querySelector('.local-actions');
+    actions.hidden = !show;
+    shadow.querySelector('.local-toggle').setAttribute('aria-expanded', String(show));
+    if (!show) return;
+    const meta = snapshot.meta = selectionMetadata();
+    const cite = meta.title && meta.authors.length && /\b(?:1\d{3}|20\d{2})\b/.test(meta.date);
+    for (const style of ['apa', 'mla', 'bibtex']) actions.querySelector(`[data-local="${style}"]`).hidden = !cite;
+    const save = actions.querySelector('[data-local="save"]');
+    save.disabled = !!api.extension?.inIncognitoContext;
+    save.title = save.disabled ? str('selectionPrivate') : '';
+  }
+
+  async function writeSelectionCopy(value) {
+    if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(value);
+    // On HTTP pages the asynchronous clipboard API is absent. Set only plain
+    // text during the copy event, without moving focus or replacing the range.
+    let copied = false;
+    const onCopy = event => {
+      event.stopImmediatePropagation();
+      event.preventDefault();
+      event.clipboardData.setData('text/plain', value);
+      copied = true;
+    };
+    window.addEventListener('copy', onCopy, true);
+    try {
+      if (!document.execCommand('copy') || !copied) throw new Error('Copy unavailable');
+    } finally {
+      window.removeEventListener('copy', onCopy, true);
+    }
+  }
+
+  async function localSelectionAction(action) {
+    if (submitting || !snapshot?.text || suppressed) return;
+    const source = snapshot;
+    const saving = action === 'save';
+    submitting = true;
+    try {
+      if (source.href !== location.href) throw new Error('Page changed');
+      const result = await api.runtime.sendMessage({
+        ...currentSubmitFields(), type: 'WB_SELECTION_LOCAL', action, page: source.page,
+        text: source.text, meta: source.meta, incognito: !!api.extension?.inIncognitoContext,
+      });
+      if (snapshot !== source || suppressed || !enabled || location.href !== source.href) return;
+      if (!result?.ok) {
+        const key = { full: 'selectionFull', long: 'selectionLong', private: 'selectionPrivate' }[result?.reason];
+        showToast(str(key || (saving ? 'saveFailed' : 'copyFailed')));
+        return;
+      }
+      if (!saving) await writeSelectionCopy(result.value);
+      showToast(str(saving ? 'saved' : 'copied'));
+    } catch {
+      showToast(str(saving ? 'saveFailed' : 'copyFailed'));
+    } finally {
+      submitting = false;
+    }
   }
 
   // ---- Inline cards (Translate, Explain, Proofread) ----

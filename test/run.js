@@ -56162,6 +56162,8 @@ test('selection shortcut localizations cover every interface locale with browser
   ];
   const expectedKeys = [
     'addSelectionToChat', 'askAbout', 'askFollowUp', 'askHighlightedText', 'askQuestion', 'askSelection', 'autoDetect',
+    'copySave', 'copySource', 'saveSelection', 'saved', 'copied', 'copyFailed', 'saveFailed',
+    'selectionFull', 'selectionLong', 'selectionPrivate',
     'continueInPanel', 'cutOff', 'explain', 'hideShortcut', 'humanize', 'includePageContext', 'inlineFailed', 'more',
     'openChat', 'proofread', 'quiz', 'retry', 'sendFailed', 'sendFollowUp', 'sendQuestion', 'sentManual', 'summarize',
     'translate', 'translateTo', 'working',

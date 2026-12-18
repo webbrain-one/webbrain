@@ -199,6 +199,7 @@ button:focus-visible, input:focus-visible {
 .pdf-text-layer ::selection { background: rgba(92, 91, 242, .45); }
 
 @media print {
+  .pdf-reader-highlight { display: none; }
   body { overflow: visible; background: #fff; color: #000; }
   .pdf-header, .pdf-status { display: none !important; }
   .pdf-stage { height: auto; overflow: visible; padding: 0; background: #fff; }
