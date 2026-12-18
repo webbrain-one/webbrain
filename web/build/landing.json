@@ -412,6 +412,32 @@
     },
     {
       "slug": "ai-web-research",
+      "comparisons": [
+        {
+          "id": "mendeley-web-importer",
+          "product": "Mendeley Web Importer",
+          "task": "collecting sources",
+          "rows": [
+            [
+              "Collect sources",
+              "Open **Preview a link**, select several public links and save them together.",
+              "Import references from an article page or a list of papers."
+            ],
+            [
+              "Keep evidence",
+              "Save a passage with its source and PDF page when available.",
+              "Add reference details and available full-text PDFs to your Mendeley library."
+            ],
+            [
+              "Share a list",
+              "Copy **Saved links** as a Markdown list.",
+              "Share references and PDFs with a Mendeley group."
+            ]
+          ],
+          "note": "WebBrain keeps up to 100 distinct links on this device. Saving a link records its title and address without downloading the paper.",
+          "sources": "See [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) and [Mendeley’s Chrome extension](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "featuredGuide": "trace-news-sources",
       "intent": "AI web research",
       "title": "Research websites with AI — from the sources themselves",
@@ -445,7 +471,7 @@
         },
         {
           "title": "Copy with source",
-          "body": "Keep a quote with the page title and a link when available. Choose plain text or Markdown."
+          "body": "Keep a quote with its title and link in plain text or Markdown. For coursework, [compare WebBrain and Scribbr citations](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
           "title": "Find the original wording",
@@ -1328,6 +1354,32 @@
     },
     {
       "slug": "ai-for-students",
+      "comparisons": [
+        {
+          "id": "scribbr",
+          "product": "Scribbr Citation Generator",
+          "task": "coursework citations",
+          "rows": [
+            [
+              "Identify a source",
+              "Save a passage with the title, author and date provided by the page or PDF.",
+              "Find a source by title, URL, ISBN or DOI."
+            ],
+            [
+              "Cite a passage",
+              "Copy an APA or MLA in-text draft with the PDF page when available.",
+              "Generate in-text citations in styles including APA, MLA, Chicago and Harvard."
+            ],
+            [
+              "List sources",
+              "Choose **Saved selections → Copy references** to copy a list with duplicates removed.",
+              "Export your reference list to Word or Bib(La)TeX."
+            ]
+          ],
+          "note": "APA, MLA and BibTeX bibliography entries in WebBrain require a title, author and year. Choose Markdown to include incomplete sources. Check names, dates and printed page numbers before submitting.",
+          "sources": "See the [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "intent": "AI for students",
       "title": "A free AI study assistant: explain, flashcards, and self-quizzes",
       "metaTitle": "AI Study Assistant — Explain, Flashcards & Quiz from Any Page | WebBrain",
@@ -1349,7 +1401,7 @@
         { "title": "Exam revision", "body": "Convert a chapter or lecture into cards and a practice quiz." },
         { "title": "Understand a hard topic", "body": "Get a plain-language explanation with the prerequisites." },
         { "title": "Stay on top of due dates", "body": "See what is due and at risk across your courses." },
-        { "title": "Read faster", "body": "Summarize long articles and PDFs before deciding what to read closely." }
+        { "title": "Read faster", "body": "Skim a paper, then follow the evidence. [Compare PDF navigation in WebBrain and Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)." }
       ],
       "faq": [
         { "q": "Will it do my homework?", "a": "It explains and drills, but it does not submit or answer for you — the learning stays yours." },
@@ -1360,6 +1412,78 @@
     },
     {
       "slug": "ai-research-assistant",
+      "comparisons": [
+        {
+          "id": "moonlight",
+          "product": "Moonlight",
+          "task": "reading research papers",
+          "rows": [
+            [
+              "Skim a paper",
+              "Ask for the question, method, key numbers and limits.",
+              "Start with a three-line summary and automatic PDF highlights."
+            ],
+            [
+              "Read a figure",
+              "Crop a chart and ask a vision model what the axes show.",
+              "Select a figure, table or equation for an explanation in context."
+            ],
+            [
+              "Follow citations",
+              "Look up the paper’s references and later studies that cite it.",
+              "Preview summaries of cited papers as you read."
+            ]
+          ],
+          "sources": "See [Moonlight’s reader features](https://www.themoonlight.io/en), its [paper reading guide](https://www.themoonlight.io/en/reading-guide) and its [Chrome Web Store listing](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "id": "citeasy",
+          "product": "Citeasy",
+          "task": "citations and references",
+          "rows": [
+            [
+              "Save a source",
+              "Save selected text in your browser or copy it with its source.",
+              "Save references for papers, theses, books and reports to Citeasy."
+            ],
+            [
+              "Get a citation",
+              "Copy an APA, MLA or BibTeX draft when the page has enough metadata.",
+              "Copy APA or MLA citations from the source details Citeasy recognizes."
+            ],
+            [
+              "Write a review",
+              "Compare saved passages to see where two sources disagree.",
+              "Insert citations and sort references with the desktop app."
+            ]
+          ],
+          "sources": "See the [Citeasy Chrome Web Store listing](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (in Korean)."
+        },
+        {
+          "id": "google-scholar-pdf-reader",
+          "product": "Google Scholar PDF Reader",
+          "task": "navigating a paper",
+          "rows": [
+            [
+              "Follow a citation",
+              "Jump from a numbered citation such as [3] to its matching reference in the PDF.",
+              "Preview the cited paper and look for a link to its PDF."
+            ],
+            [
+              "Find a figure",
+              "Follow a matching figure or table number. Choose **Back to page** to resume reading.",
+              "Click a figure mention to see the figure, then go back to the text."
+            ],
+            [
+              "Revisit a passage",
+              "Save excerpts locally and select two to six to compare across papers.",
+              "Highlight passages and add comments. Find your highlights in your Scholar library."
+            ]
+          ],
+          "note": "WebBrain’s PDF viewer follows internal links. In text PDFs up to 100 pages, it can also match a numbered label to a unique destination. Unlinked figure and table labels must be in English.",
+          "sources": "See [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) and [Google Scholar’s reading guide](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        }
+      ],
       "featuredGuide": "trace-news-sources",
       "intent": "AI research assistant",
       "title": "An AI research assistant for papers, preprints and PDFs",
@@ -1376,7 +1500,7 @@
         { "title": "Methods and results", "body": "Ask for the sample size, the comparison group and the size of the effect. Check the numbers in the original table." },
         { "title": "Author research", "body": "Look up affiliations, ORCID profiles and citation counts. Compare institutions to tell authors with similar names apart." },
         { "title": "Corrections and retractions", "body": "Check OpenAlex and Crossref for notices. Coverage varies, so also check the publisher’s page." },
-        { "title": "Related papers and code", "body": "Find cited and citing papers, then look for the data and code behind a result." }
+        { "title": "Related papers and code", "body": "Find cited papers, data and code. [Compare WebBrain and Mendeley Web Importer for saving sources](/ai-web-research/#webbrain-vs-mendeley-web-importer)." }
       ],
       "useCases": [
         { "title": "Choose what to read", "body": "Ask WebBrain to group duplicates on a Google Scholar results page and suggest which paper to open first." },

@@ -190,8 +190,7 @@ test('Apocalypse Mode has a dedicated guide, opt-in film and setup links distinc
 
 test('research comparisons have linked sources and reachable headings on the English research page', () => {
   const html = read('../ai-research-assistant/index.html');
-  assert.ok(html.includes(read('./research-comparisons.html').trim()));
-  assert.ok(html.includes(read('./research-comparisons.css').trim()));
+  assert.ok(html.includes(read('./comparisons.css').trim()));
   for (const [slug, product, storeId] of [
     ['ai-page-summarizer', 'moonlight', 'lhipdkibljepmfojllcfflfflhflcbgi'],
     ['ai-web-research', 'citeasy', 'odgmdojokcjkabaafmajcoacjkknlgnk'],
@@ -205,7 +204,7 @@ test('research comparisons have linked sources and reachable headings on the Eng
     const links = Array.from(section.matchAll(/href="([^"]+)"/g), ([, href]) => new URL(href, 'https://www.webbrain.one'));
     assert.ok(links.some(url => url.origin === 'https://chromewebstore.google.com'
       && url.pathname.startsWith('/detail/') && url.pathname.split('/').at(-1) === storeId));
-    assert.doesNotMatch(referringPage, /class="landing-section research-comparison"/);
+    assert.ok(!referringPage.includes(`id="${id}"`));
   }
 });
 
