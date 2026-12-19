@@ -19,6 +19,12 @@ test('the preparedness guide is indexed and only loads its layout on the guide p
   }
 });
 
+test('Apocalypse Mode links to the preparedness guide and its illustrated setup section', () => {
+  assert.ok(html('/apocalypse-mode').includes('href="' + path + '"'));
+  assert.ok(html('/docs/apocalypse-mode').includes('href="' + path + '#apocalypse-mode"'));
+  assert.ok(guide.includes('<h2 id="apocalypse-mode">'));
+});
+
 test('all guide chapter links and print shortcuts reach a unique target', () => {
   const article = guide.match(/<article>([\s\S]*?)<\/article>/)[1];
   const targets = [...article.matchAll(/ id="([^"]+)"/g)].map(match => match[1]);
