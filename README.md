@@ -244,6 +244,10 @@ per-provider setting controlling how many tools a model sees — Compact suits
 small local models, Full unlocks hover, drag-drop, frames, and shadow DOM. Mode
 (`ask`, `act`, `dev`) controls what the user is allowing.
 
+In Ask mode, the model decides when it has enough evidence to answer.
+It can [search or continue reading long pages](docs/agent-tools.md#background-research)
+without loading the entire document into the conversation.
+
 The full tool-by-tier matrix, WebMCP notes, and Dev-mode diagnostics are in
 [agent tools](docs/agent-tools.md).
 
