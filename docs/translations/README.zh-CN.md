@@ -212,7 +212,7 @@ test/           Node 测试套件、LLM 场景基准、安全语料
 ## 浏览器一致性
 
 Firefox 构建在智能体本身方面与 Chrome 一致；差异在浏览器传输层（没有 CDP）。
-可信输入可通过可选的 [Firefox BiDi 伴生程序](../../firefox-companion/README.md)
+可信输入可通过可选的 [Firefox BiDi 伴生程序](../../src/firefox-companion/README.md)
 获得。完整且最新的对比：**[Firefox 一致性](../zh-CN/firefox-parity.md)**。
 
 ## 贡献

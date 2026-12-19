@@ -5,7 +5,7 @@ import { chromium, firefox } from 'playwright';
 import { CDPClient, cdpClient } from '../src/chrome/src/cdp/cdp-client.js';
 import { Agent } from '../src/chrome/src/agent/agent.js';
 import { installPageFeedback, pageFeedbackMethods } from '../src/chrome/src/agent/page-feedback.js';
-import { BidiSession, createNativeActionMarker } from '../firefox-companion/session.mjs';
+import { BidiSession, createNativeActionMarker } from '../src/firefox-companion/session.mjs';
 import { scaled } from './lib/time-budget.mjs';
 
 // How long a test waits for page feedback that must arrive: a MutationObserver

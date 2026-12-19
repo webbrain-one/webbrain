@@ -71,7 +71,7 @@ The copy is limited to 16 million pixels and 16,384 pixels per side.
 
 ### Firefox
 
-Install the [local companion](../firefox-companion/README.md) and enable Firefox trusted automation in Settings → Bridge before using either full-page option. Firefox captures the loaded document, including content outside the viewport. WebBrain then scrolls the panels inside it. Very large documents can exceed the companion's size limit.
+Install the [local companion](../src/firefox-companion/README.md) and enable Firefox trusted automation in Settings → Bridge before using either full-page option. Firefox captures the loaded document, including content outside the viewport. WebBrain then scrolls the panels inside it. Very large documents can exceed the companion's size limit.
 
 The capture stays local until you attach it to a message. If the privacy scan cannot verify sensitive-field positions, you can still save the PNG locally. Ordinary `/screenshot` needs no companion.
 

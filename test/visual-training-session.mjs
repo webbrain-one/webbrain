@@ -9,7 +9,7 @@ import { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
-import { BidiSession } from '../firefox-companion/session.mjs';
+import { BidiSession } from '../src/firefox-companion/session.mjs';
 import { firefoxBinary } from './firefox-binary.mjs';
 
 // Run the production queue inside an MV3 worker or Firefox background page.

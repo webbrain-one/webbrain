@@ -47967,7 +47967,7 @@ test('Edge hides the inert new-tab opt-out and never navigates to blocked local-
   assert.match(sidepanelJs, /import \{ isEdgeBrowser \} from '\.\/install\.js'/, 'sidepanel.js should import the Edge check');
   assert.match(sidepanelJs, /getElementById\('ob-newtab'\)\?\.toggleAttribute\('hidden', true\)/, 'onboarding should hide the new-tab opt-out on Edge');
   // The shipped new-tab gate must not hand Edge to the blocked chrome-search scheme.
-  const gate = fs.readFileSync(path.join(ROOT, 'newtab/src/lib/gate.js'), 'utf8');
+  const gate = fs.readFileSync(path.join(ROOT, 'src/newtab/src/lib/gate.js'), 'utf8');
   assert.doesNotMatch(gate, /EDGE_DEFAULT_NEWTAB/, 'the gate must not keep an Edge handover target');
   assert.match(gate, /if \(isEdge\(env\)\) return null/, 'the gate must skip the handover on Edge');
   for (const bundle of ['src/chrome', 'src/firefox']) {

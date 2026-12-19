@@ -347,7 +347,7 @@ they diverge.
 
 The Firefox build matches Chrome for the agent itself; the differences are at
 the browser-transport layer (no CDP). Trusted input is available via the
-optional [Firefox BiDi companion](firefox-companion/README.md). Full, current
+optional [Firefox BiDi companion](src/firefox-companion/README.md). Full, current
 comparison: **[Firefox parity](docs/firefox-parity.md)**.
 
 ## Contributing

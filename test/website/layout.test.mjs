@@ -18,7 +18,7 @@ test('suite-local configuration paths and production source root stay separate',
   await fs.copyFile(path.join(suiteRoot, 'config.example.json'), path.join(dir, '.env.authenticated.json'));
   const config = await loadConfig({ cwd: dir, env: {} });
   assert.equal(config.cwd, dir); assert.equal(config.artifacts, path.join(dir, 'artifacts'));
-  assert.equal(config.repositoryRoot, repositoryRoot); assert.equal(path.basename(suiteRoot), 'website-tests');
+  assert.equal(config.repositoryRoot, repositoryRoot); assert.equal(path.relative(repositoryRoot, suiteRoot), path.join('test', 'website'));
   assert.equal(JSON.parse(await fs.readFile(path.join(config.repositoryRoot, 'src/chrome/manifest.json'))).name, 'WebBrain');
 });
 
@@ -45,11 +45,11 @@ test('fixture execution uses repository code while every persistent result goes 
   assert.ok((await fs.stat(path.join(dir, 'fixture.private.log'))).isFile());
 });
 
-test('session ownership remains shared and stored under website-tests regardless of report directory', async () => {
+test('session ownership remains shared and stored under test/website regardless of report directory', async () => {
   const config = { artifacts: path.join(suiteRoot, 'artifacts'), actors: { A: { backend: 'cloud', sessionId: 'owned-fixture-selection', baseUrl: 'https://webbrain.cloud' } }, sites: {}, allowedActions: [], allowedRecipients: [], allowedDestinations: [] };
   const session = lockFiles(config).find(file => path.basename(file).startsWith('session-'));
   assert.equal(path.dirname(session), sessionLockDirectory());
-  assert.ok(session.includes(path.join('website-tests', 'artifacts')));
+  assert.ok(session.includes(path.join('test', 'website', 'artifacts')));
   const changed = { ...config, artifacts: path.join(suiteRoot, 'artifacts', 'another'), allowedActions: ['compose'] };
   assert.equal(lockFiles(changed).find(file => path.basename(file).startsWith('session-')), session);
 });

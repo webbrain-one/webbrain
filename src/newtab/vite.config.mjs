@@ -15,12 +15,12 @@ const bulletinFiles = {
       const name = (req.url || '').split('?')[0].slice(1);
       if (!BULLETIN_FILES.includes(name)) return next();
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.end(readFileSync(path.resolve(__dirname, '../web', name)));
+      res.end(readFileSync(path.resolve(__dirname, '../../web', name)));
     });
   },
 };
 
-// Output lands in ../src/chrome/newtab (scripts/build.mjs mirrors it to Firefox).
+// Output lands in ../chrome/newtab (scripts/build.mjs mirrors it to Firefox).
 // base './' keeps every asset URL relative: extension pages are served from
 // chrome-extension://<id>/newtab/ and moz-extension://<uuid>/newtab/.
 export default defineConfig({
@@ -29,7 +29,7 @@ export default defineConfig({
   // JSX goes through Vite's built-in esbuild: no SWC/Babel native addon needed.
   esbuild: { jsx: 'automatic' },
   build: {
-    outDir: path.resolve(__dirname, '../src/chrome/newtab'),
+    outDir: path.resolve(__dirname, '../chrome/newtab'),
     emptyOutDir: true,
     target: 'es2022',
     minify: 'esbuild',

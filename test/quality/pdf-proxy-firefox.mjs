@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { BidiSession } from '../../firefox-companion/session.mjs';
+import { BidiSession } from '../../src/firefox-companion/session.mjs';
 import { firefoxBinary } from '../firefox-binary.mjs';
 
 // Install the real PDF modules in a disposable Firefox profile behind a local

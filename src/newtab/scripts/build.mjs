@@ -2,7 +2,7 @@
 /**
  * Build the WebBrain new tab page and install it into both extensions.
  *
- *   npm --prefix newtab run build      (or: npm run build:newtab from the repo root)
+ *   npm --prefix src/newtab run build  (or: npm run build:newtab from the repo root)
  *
  * The extensions themselves have no build step and are loaded straight from
  * src/chrome and src/firefox, so the bundle is generated here and COMMITTED to
@@ -16,7 +16,7 @@ import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const newtabRoot = path.resolve(here, '..');
-const repoRoot = path.resolve(newtabRoot, '..');
+const repoRoot = path.resolve(newtabRoot, '../..');
 const chromeOut = path.join(repoRoot, 'src', 'chrome', 'newtab');
 const firefoxOut = path.join(repoRoot, 'src', 'firefox', 'newtab');
 
