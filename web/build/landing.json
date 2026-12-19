@@ -416,8 +416,8 @@
       "intent": "AI web research",
       "title": "Research websites with AI — from the sources themselves",
       "metaTitle": "Research Websites with AI — Sourced Answers in Your Browser | WebBrain",
-      "metaDescription": "Use WebBrain as an AI research agent: open multiple sites, read the actual pages, follow links, and get answers with source URLs — in your logged-in browser, with any model, local or cloud.",
-      "lede": "Tell WebBrain what you want to find out. It opens sources, reads them like a person would, follows links across tabs, and reports what the pages actually say — with the URLs it got them from. Then challenge it, narrow it, or continue in the same conversation.",
+      "metaDescription": "Compare selected passages from different websites, keep quotes with their URLs and trace a claim back to the original source in WebBrain’s side panel.",
+      "lede": "Does the cheaper bike rental include a helmet? Save the relevant lines from each shop’s page and ask WebBrain to compare the total cost. Check the original terms before you book.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-web-research.mp4",
@@ -426,74 +426,74 @@
       },
       "steps": [
         {
-          "title": "Ask a research question",
-          "body": "\"What are the top Hacker News stories claiming today, and what are their sources?\" — one sentence in the side panel."
+          "title": "Save the terms",
+          "body": "Select the price and conditions on each site. In the WebBrain menu, choose **More… → Copy & save → Save selection**."
         },
         {
-          "title": "The agent reads real pages",
-          "body": "It navigates, opens tabs, scrolls long articles, dismisses cookie banners, and reads the accessibility tree — not just search snippets."
+          "title": "Compare the passages",
+          "body": "Open **Page actions → Saved selections**. Choose both passages and click **Compare**."
         },
         {
-          "title": "Get sourced answers",
-          "body": "Findings come back with links to the pages they came from. The run's trace shows every step, so you can audit the research, not just the conclusion."
+          "title": "Check the total",
+          "body": "Ask “How much is a full day with a helmet at each shop?” Check the amounts against the original terms."
         }
       ],
       "capabilities": [
         {
-          "title": "Multi-page, multi-tab",
-          "body": "Research escalation opens sources when the current page isn't enough, and keeps them organized per conversation."
+          "title": "Saved selections",
+          "body": "Compare two to six passages in one chat. WebBrain asks your model to cite each source by number."
         },
         {
-          "title": "Citations, not vibes",
-          "body": "Answers point at the pages they were read from; unverifiable claims are marked as such instead of invented."
+          "title": "Copy with source",
+          "body": "Keep a quote with the page title and a link when available. Choose plain text or Markdown."
         },
         {
-          "title": "Paywall and consent aware",
-          "body": "Consent banners dismissed automatically; paywalls detected and reported honestly — it says what it couldn't read."
+          "title": "Find the original wording",
+          "body": "On supported pages, locate a matching quote from an answer and read the lines around it."
         },
         {
           "title": "Local or cloud",
-          "body": "Run the whole sweep on a local model for sensitive topics, or a frontier model for hard synthesis."
+          "body": "Choose the model that reads the passages you send. For local setup, see [the Ollama guide](/docs/ollama/)."
         }
       ],
       "useCases": [
         {
-          "title": "Due diligence",
-          "body": "Vendors, products, funding news — read the primary sources before you decide."
+          "title": "Compare offers",
+          "body": "Check which fees, exclusions and renewal terms change the total cost."
         },
         {
-          "title": "Docs and literature sweeps",
-          "body": "Skim a spec, a set of changelogs, or a stack of papers and get the parts that matter to your question."
+          "title": "Review the literature",
+          "body": "Save two definitions of the same measure and ask how they differ. See [WebBrain vs. Citeasy for citations](/ai-research-assistant/#webbrain-vs-citeasy)."
         },
         {
-          "title": "News digests",
-          "body": "Turn a front page into a sourced brief in one run."
+          "title": "Follow a news story",
+          "body": "Choose **Preview a link** to inspect a study’s address and nearby text before following a news article’s reference."
         },
         {
-          "title": "Fact-checking",
-          "body": "Trace a claim to the page it came from and see what that page actually said."
+          "title": "Check a policy change",
+          "body": "Compare two published versions of a policy and identify the clauses that changed."
         }
       ],
       "faq": [
         {
-          "q": "How is AI web research different from asking a chatbot?",
-          "a": "A chatbot answers from training data. WebBrain opens the live web, reads the actual pages, and cites them — so answers reflect what's on the sites today, including pages behind your logins."
+          "q": "Can I compare information from different websites?",
+          "a": "Yes. Save the relevant text from each site, then choose the passages to compare. Include units, dates and exceptions so the model can tell when the terms differ."
         },
         {
-          "q": "Can it read multiple sites in one task?",
-          "a": "Yes. Act runs navigate across tabs and domains, open linked sources, and keep findings tied to the page they came from."
+          "q": "Does WebBrain need to read all my tabs?",
+          "a": "No. You choose what to save. You can also ask a question about the current page or provide a specific URL."
         },
         {
-          "q": "What about paywalls and cookie banners?",
-          "a": "Consent banners are dismissed automatically before reasoning. Paywalls are detected and reported honestly — WebBrain tells you what it could and couldn't read instead of inventing the rest."
+          "q": "Where does WebBrain save the passages?",
+          "a": "WebBrain stores passages in this browser. Comparing them sends the chosen text and source details to your configured model. Saving is unavailable in private windows."
         },
         {
-          "q": "Does it work with my local model?",
-          "a": "Yes — Ollama, LM Studio, or llama.cpp. The reading and note-taking stay on your hardware; escalate the final synthesis to a bigger model if you want."
+          "q": "Can I use a local model?",
+          "a": "Yes. WebBrain works with Ollama, LM Studio and llama.cpp. Visiting websites and fetching linked sources still use the network."
         },
         {
-          "q": "Can I trust the answer?",
-          "a": "Every claim links to its source page, and the trace shows each step taken. Inspect it, export it, or replay the run — research you can audit."
+          "q": "Does a matching quote prove the answer is correct?",
+          "a": "No. A match helps you locate the text. Read the surrounding paragraph to see whether the conclusion follows and which exceptions apply."
         }
       ],
       "tutorial": {
@@ -599,8 +599,8 @@
       "intent": "AI page summarizer",
       "title": "Summarize any webpage — articles, reports, PDFs",
       "metaTitle": "Summarize Any Webpage with AI — Free, Open-Source | WebBrain",
-      "metaDescription": "One click in your browser's side panel: summarize any webpage, article, report, or PDF with AI. Read-only Ask Mode, long-document support, multilingual answers, and local-model support. Free and open-source.",
-      "lede": "Open a page and ask \"summarize this.\" WebBrain reads the whole document — scrolling, expanding, following the structure — and answers in your language. Read-only Ask Mode means nothing on the page changes while it reads.",
+      "metaDescription": "Summarize webpages and PDFs in the side panel. Walk through an article by heading, find a quoted passage or ask a vision model to explain a chart.",
+      "lede": "Ask for the main points of an article or report. When a detail matters, go back to the passage, read the surrounding section or select a chart for a closer look.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-page-summarizer.mp4",
@@ -610,73 +610,73 @@
       "steps": [
         {
           "title": "Open the page",
-          "body": "An article, a report, a long read, a PDF, even a dashboard — whatever you don't have time to read."
+          "body": "Start with an article, a report or a PDF you can read in your browser."
         },
         {
-          "title": "Ask",
-          "body": "\"Summarize this in five bullets.\" Ask Mode is read-only: it answers from the page without clicking, submitting, or changing anything."
+          "title": "Ask for a short summary",
+          "body": "Try “Give me the three main findings and quote the sentence that supports each one.”"
         },
         {
-          "title": "Go deeper",
-          "body": "Follow up in the same conversation: \"What does it say about pricing?\" \"Compare with the other tab.\" Context carries across turns."
+          "title": "Check the wording",
+          "body": "Choose **Show on page** under an answer to find a matching passage on a supported webpage. Read what comes before and after it."
         }
       ],
       "capabilities": [
         {
-          "title": "Long documents",
-          "body": "Continuation reads pull the rest of a long page in passes, and history trimming keeps it inside the model's window — even small local models."
+          "title": "Guided reading",
+          "body": "Choose **Walk me through this page** in **Page actions** to move between headings and ask about a section."
         },
         {
-          "title": "PDFs too",
-          "body": "Open a PDF in the browser and ask the same question; document reading reports progress as it goes."
+          "title": "PDF summaries",
+          "body": "Ask about a particular page or section of a PDF with extractable text."
         },
         {
-          "title": "Multilingual",
-          "body": "The interface ships in 22 languages, and answers come back in yours — including summaries of foreign-language pages."
+          "title": "Explain an area",
+          "body": "Select a chart and its legend, review the crop and send it to a vision model. Ask what changed and which units the chart uses."
         },
         {
-          "title": "Paywall aware",
-          "body": "If a paywall hides the text, it says so honestly instead of summarizing the teaser."
+          "title": "Multilingual summaries",
+          "body": "Ask for a summary in your language and keep key terms in the original wording."
         }
       ],
       "useCases": [
         {
           "title": "Long reads and newsletters",
-          "body": "Decide what deserves your attention — and get the gist of what doesn't."
+          "body": "Find the main argument and decide which sections deserve a closer look."
         },
         {
           "title": "Papers and reports",
-          "body": "Methodology, findings, and caveats in bullets, from the actual document."
+          "body": "Check the method, results and limitations. See [WebBrain vs. Moonlight for reading papers](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
-          "title": "Terms, policies, contracts",
-          "body": "Find what the page commits you to."
+          "title": "Terms and policies",
+          "body": "Find a cancellation deadline, then check which exceptions apply."
         },
         {
-          "title": "Threads and comment sections",
-          "body": "Summarize the discussion, not just the post."
+          "title": "Threads and comments",
+          "body": "Separate the author’s claims from the objections in visible replies."
         }
       ],
       "faq": [
         {
           "q": "Can it summarize PDFs?",
-          "a": "Yes — open a PDF in the browser and ask. WebBrain reads the document with visible progress and can answer questions about specific sections."
+          "a": "Yes, when the PDF contains readable text. For an image or a scan, a vision model can help explain a visible area."
         },
         {
           "q": "What about very long articles?",
-          "a": "Smart context management reads in passes: continuation reads pull the rest of the page, and token-conscious trimming keeps the conversation inside the model's window."
+          "a": "WebBrain reads long pages in parts. Ask which sections it covered, then request a closer reading of any section it missed."
         },
         {
           "q": "Does it work on paywalled pages?",
-          "a": "If you can see it, WebBrain can read it — it uses your logged-in browser. When a paywall blocks the text, it reports that honestly."
+          "a": "WebBrain can only summarize text it can access. If you see a preview, check whether the answer covers the full article."
         },
         {
           "q": "Will summarizing change the page?",
-          "a": "No. Ask Mode is read-only by default: it clicks nothing, submits nothing, and modifies nothing. It can dismiss a cookie banner to see the page, and says so."
+          "a": "Ask mode is read-only. You can review a summary and ask follow-up questions without submitting a form or editing the page."
         },
         {
           "q": "Which model should I use?",
-          "a": "Any. Summarization is light enough for small local models via Ollama or LM Studio; reach for a cloud model when you need synthesis across several pages."
+          "a": "You can summarize text with a local model through Ollama or LM Studio. To ask about a cropped figure, choose a model that accepts images."
         }
       ],
       "tutorial": {
@@ -1360,34 +1360,84 @@
     },
     {
       "slug": "ai-research-assistant",
+      "comparisons": [
+        {
+          "id": "moonlight",
+          "product": "Moonlight",
+          "heading": "WebBrain vs. Moonlight for reading research papers",
+          "columns": ["Task","WebBrain","Moonlight"],
+          "rows": [
+            [
+              "Skim a paper",
+              "Ask for the question, method, key numbers and limits.",
+              "Start with a three-line summary and automatic PDF highlights."
+            ],
+            [
+              "Read a figure",
+              "Crop a chart and ask a vision model what the axes show.",
+              "Select a figure, table or equation for an explanation in context."
+            ],
+            [
+              "Follow citations",
+              "Look up the paper’s references and later studies that cite it.",
+              "Preview summaries of cited papers as you read."
+            ]
+          ],
+          "sources": "See [Moonlight’s reader features](https://www.themoonlight.io/en), its [paper reading guide](https://www.themoonlight.io/en/reading-guide) and its [Chrome Web Store listing](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "id": "citeasy",
+          "product": "Citeasy",
+          "heading": "WebBrain vs. Citeasy for citations and references",
+          "columns": ["Task","WebBrain","Citeasy"],
+          "rows": [
+            [
+              "Save a source",
+              "Save selected text in your browser or copy it with its source.",
+              "Save references for papers, theses, books and reports to Citeasy."
+            ],
+            [
+              "Get a citation",
+              "Copy an APA, MLA or BibTeX draft when the page has enough metadata.",
+              "Copy APA or MLA citations from the source details Citeasy recognizes."
+            ],
+            [
+              "Write a review",
+              "Compare saved passages to see where two sources disagree.",
+              "Insert citations and sort references with the desktop app."
+            ]
+          ],
+          "sources": "See the [Citeasy Chrome Web Store listing](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (in Korean)."
+        }
+],
       "featuredGuide": "trace-news-sources",
       "intent": "AI research assistant",
       "title": "An AI research assistant for papers, preprints and PDFs",
-      "metaTitle": "AI Research Assistant — Read Papers, Check Retractions, Find Related Work | WebBrain",
-      "metaDescription": "WebBrain is a free, open-source AI research assistant. Summarize arXiv, PubMed and publisher papers (even open PDFs), research authors with h-index and LinkedIn, check retractions, get BibTeX, and find related work and code — read-only.",
-      "lede": "WebBrain reads scientific papers with you: summarize a paper, dig into the authors' h-indexes and profiles, check for retractions, grab the BibTeX, find related and citing work, and locate the code — and it keeps working when the paper is an open PDF with no scrapeable page.",
+      "metaTitle": "AI Research Assistant for Papers, PDFs & Citations | WebBrain",
+      "metaDescription": "Read papers, check retraction notices and get BibTeX in your browser. Compare WebBrain with Moonlight for PDF reading and Citeasy for citations.",
+      "lede": "Open a paper on arXiv or PubMed. Ask how the authors measured the result, look for corrections and get a citation for your notes. WebBrain works in the side panel with your choice of local or cloud model.",
       "media": { "type": "use-case", "slug": "summarize-pubchem-compounds" },
       "steps": [
-        { "title": "Open the paper", "body": "An arXiv, PubMed, bioRxiv, Semantic Scholar or publisher page, or the paper as a bare PDF." },
-        { "title": "Choose a research action", "body": "Summarize, research the authors, check retraction and status, get citation & BibTeX, find related work, or locate code and data." },
-        { "title": "Built on free APIs", "body": "OpenAlex first, Semantic Scholar as backup, with retractions via OpenAlex — it says when a source is incomplete." }
+        { "title": "Open a paper", "body": "Start on a supported journal or preprint page. Open **Page actions** in the side panel to return to the paper tools during a chat." },
+        { "title": "Check the finding", "body": "Choose **Summarize this paper**. Then ask “Which result supports the headline claim, and what were the limits of the experiment?”" },
+        { "title": "Before you cite it", "body": "Use **Check retraction & status**, then **Get citation & BibTeX**. Verify the title, authors and DOI against the version you read." }
       ],
       "capabilities": [
-        { "title": "Paper summaries", "body": "Question, method, headline results with numbers, and stated limitations — leading with any retraction." },
-        { "title": "Author research", "body": "h-index, citations, ORCID and affiliations, plus Google Scholar, X and LinkedIn links." },
-        { "title": "Retraction & status", "body": "Modeled on Asta/Scite: flags retractions, corrections and expressions of concern." },
-        { "title": "Citations, related work & code", "body": "BibTeX, citing and referenced papers, and code/dataset links." }
+        { "title": "Methods and results", "body": "Ask for the sample size, the comparison group and the size of the effect. Check the numbers in the original table." },
+        { "title": "Author research", "body": "Look up affiliations, ORCID profiles and citation counts. Compare institutions to tell authors with similar names apart." },
+        { "title": "Corrections and retractions", "body": "Check OpenAlex and Crossref for notices. Coverage varies, so also check the publisher’s page." },
+        { "title": "Related papers and code", "body": "Find cited and citing papers, then look for the data and code behind a result." }
       ],
       "useCases": [
-        { "title": "Literature triage", "body": "Decide which papers are worth a full read." },
-        { "title": "Vetting a source", "body": "Check authors' standing and whether a paper was retracted." },
-        { "title": "Cite it right", "body": "Grab a BibTeX entry and the reference list." },
-        { "title": "Find the code", "body": "Locate repositories and datasets behind a result." }
+        { "title": "Choose what to read", "body": "Ask WebBrain to group duplicates on a Google Scholar results page and suggest which paper to open first." },
+        { "title": "Read a chart", "body": "Choose **Explain an area**, select the chart and its legend, then review the crop before sending it to a vision model." },
+        { "title": "Compare two studies", "body": "Save a passage from each article, then [compare the selections](/ai-web-research/) to see whether the authors measured the same outcome." },
+        { "title": "Keep a quote in context", "body": "Use **Copy with source** to keep the original wording with the page title and a link when available." }
       ],
       "faq": [
-        { "q": "Does it work on PDFs?", "a": "Yes. It reads open PDFs through its own extractor, even when the file has no scrapeable page." },
-        { "q": "Why OpenAlex over Semantic Scholar?", "a": "Semantic Scholar's free tier is often rate-limited, so WebBrain uses OpenAlex first and keeps Semantic Scholar as a backup." },
-        { "q": "Is it a citation manager?", "a": "It produces citations and BibTeX and finds related work; it does not store a library." }
+        { "q": "Can WebBrain summarize a PDF or a paywalled paper?", "a": "WebBrain can extract text from an accessible PDF. A scanned page may need a vision model. If only the abstract is available, treat the summary as a reading of that abstract." },
+        { "q": "How does WebBrain check for retractions?", "a": "On supported papers, the status action looks for notices linked to the paper’s identifier. An empty search can mean the record is missing or incomplete. Check the journal’s page before citing." },
+        { "q": "Can I copy an APA, MLA or BibTeX citation?", "a": "Yes. Select text on a page that provides a title, author and publication year. Choose More… → Copy & save to copy a citation draft. Check names, dates and formatting against the original before using it." }
       ],
       "tutorial": { "title": "Read the research feature post", "href": "/blog/scientific-paper-suggested-actions", "body": "How WebBrain's paper actions detect sources and read open PDFs." }
     },
@@ -1439,7 +1489,7 @@
       "capabilities": [
         { "title": "Drug-label summaries", "body": "Indications, dosing, contraindications, warnings, interactions and special populations by section." },
         { "title": "Safety profile", "body": "Common and serious adverse reactions, boxed warnings, and key interactions." },
-        { "title": "Compound facts", "body": "Identity, formula and weight, uses and hazards via PubChem." },
+        { "title": "Compound facts", "body": "Match the compound ID to the PubChem record. Select the formula and weight, then choose **Copy with source** to keep the units and record link in your notes." },
         { "title": "Plain-language conditions", "body": "Causes, symptoms, treatment and when to seek care." }
       ],
       "useCases": [
@@ -1451,7 +1501,7 @@
       "faq": [
         { "q": "Is this medical advice?", "a": "No. Every action is labeled not medical advice and it never doses or diagnoses." },
         { "q": "Does it cover clinical trials?", "a": "ClinicalTrials.gov is handled by the research-paper actions; the medical slice covers labels, compounds, conditions and guidance." },
-        { "q": "Where does the data come from?", "a": "The open pages you read plus the free PubChem API; nothing is invented." }
+        { "q": "Where does the data come from?", "a": "WebBrain reads the open page and requests computed properties from PubChem. Check the compound ID and units against the original record before using the values." }
       ],
       "tutorial": { "title": "Check a compound on PubChem", "href": "/use-cases/summarize-pubchem-compounds", "body": "Follow the 30-second walkthrough to verify caffeine’s formula and molecular weight against its record." }
     },

@@ -1,3 +1,4 @@
+import { installPageActions } from './page-actions.js';
 import { requestVisualDataConsent } from '../trace/research-consent.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
 import { historyRecoveryMetadata } from '../chat-history-recovery.js';
@@ -2808,7 +2809,7 @@ function nodeHasAssistantRenderableContent(node) {
   if (node.nodeType !== 1) return false;
   // Copy controls accompany output; their invisible labels must not reveal
   // an empty reply after its text is cleared or its progress log is hidden.
-  if (node.matches?.('.msg-copy-btn, .code-copy-btn')) return false;
+  if (node.matches?.('.msg-copy-btn, .code-copy-btn, .pa-evidence')) return false;
   if (!progressContentNodeIsVisible(node)) return false;
   if (node.matches?.(ASSISTANT_RENDERABLE_ELEMENT_SELECTOR)) return true;
   for (const child of node.childNodes || []) {
@@ -11081,6 +11082,7 @@ function expirePlanReviewCards({
       if (isPlanReviewTimeoutTerminal(textEl.textContent)) {
         textEl.replaceChildren(historyNote);
         assistantEl.querySelector('.msg-copy-btn')?.remove();
+        assistantEl.querySelector('.pa-evidence')?.remove();
       } else {
         // Anything already streamed before the plan card is real output; keep it.
         textEl.appendChild(historyNote);
@@ -15233,6 +15235,14 @@ function addMessageCopyButton(msgEl) {
   btn.className = 'msg-copy-btn';
   btn.textContent = t('sp.copy');
   btn.title = t('sp.copy.message.title');
+  if (document.getElementById('page-actions') && msgEl.matches('.message.assistant') && !content.querySelector('.pa-evidence')) {
+    // The answer is matched only when the user asks. Restored buttons use delegation.
+    const evidence = document.createElement('button');
+    evidence.type = 'button';
+    evidence.className = 'pa-evidence';
+    evidence.textContent = t('sp.page.evidence');
+    content.append(evidence);
+  }
   bindMessageCopyButton(btn);
   content.appendChild(btn);
   return btn;
@@ -15460,6 +15470,7 @@ async function sendToBackground(action, data = {}) {
 }
 
 async function handleGlobalKeydown(e) {
+  if (e.target?.closest?.('dialog[open].explain-area, #page-actions[open]')) return;
   if (e.defaultPrevented) return;
 
   const scaleAction = uiScaleShortcutAction(e);
@@ -17184,6 +17195,36 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('wb-locale-changed', () => standaloneRagReadiness?.render());
 globalThis.addEventListener('pagehide', () => standaloneRagReadiness?.close(), { once: true });
 startInputPlaceholderRotation();
+if (!isStandaloneWindow) {
+  installPageActions({
+    tab: () => currentTabId,
+    busy: () => isProcessing || isConversationClearInProgress(currentTabId),
+    hasDraft: () => !!inputEl.value.trim() || isAttachmentReadPendingForTab(currentTabId)
+      || getPendingAttachmentsForTab(currentTabId, { create: false }).length > 0,
+    scoped: () => isSelectionGroundedForTab(),
+    toast: showComposerToast,
+    readInfo: tabId => sendToBackground('get_page_info', { tabId }),
+    run: runRecommendedAction,
+    compare: (tabId, label, prompt) => {
+      inputEl.value = label;
+      autoResizeInput();
+      return sendMessage({
+        __mode: 'ask', __agentTabId: tabId, __agentDisplayText: label, __agentPrompt: prompt,
+        sourceGrounding: SELECTION_ONLY_SOURCE_GROUNDING, selectionAction: 'custom',
+      });
+    },
+    stage: async (file, tabId) => {
+      const count = getPendingAttachmentsForTab(tabId).length;
+      await handleAttachedFiles([file], tabId);
+      if (tabId !== currentTabId || getPendingAttachmentsForTab(tabId).length <= count) return;
+      if (!inputEl.value.trim()) {
+        inputEl.value = '/ask ' + t('sp.page.explainDraft');
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      inputEl.focus();
+    },
+  });
+}
 init();
 
 

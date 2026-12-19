@@ -165,11 +165,11 @@
       },
       {
         "title": "Choose “Summarize this compound”",
-        "body": "Ask WebBrain to summarize the compound. Match the PubChem ID in the answer to the number on the record."
+        "body": "Choose the suggested action or reopen it under Page actions during a chat. Match the PubChem ID in the answer to the number on the record."
       },
       {
         "title": "Check the values against the source",
-        "body": "Look for C₈H₁₀N₄O₂ and 194.19 g/mol on the caffeine page. Keep the unit and the record link with the values in your notes."
+        "body": "Look for C₈H₁₀N₄O₂ and 194.19 g/mol on the caffeine page. Select a value with its unit, then choose More… → Copy & save → Copy with source to keep the record link."
       }
     ],
     "transcript": "What’s the molecular weight of caffeine? Open its record on PubChem.\nChoose “Summarize this compound” and check that the record numbers match.\nWebBrain lists the formula and a weight of 194.19 grams per mole.\nCompare both values with the original record. Keep the units with the number.",

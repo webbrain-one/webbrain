@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI でウェブサイト調査 — 出典つき回答をブラウザで | WebBrain</title>
-  <meta name="description" content="WebBrain を AI リサーチエージェントとして:複数のサイトを開き、実際のページを読み、リンクをたどり、出典 URL つきの回答を得ます——ログイン済みブラウザで、モデルはローカルでもクラウドでも。">
+  <meta name="description" content="別のサイトから選んだ箇所を比較し、引用を URL とともに保持し、主張を発信元の情報源まで遡れます——WebBrain のサイドパネルで。">
   <meta property="og:title" content="AI でウェブサイト調査 — 出典つき回答をブラウザで | WebBrain">
-  <meta property="og:description" content="WebBrain を AI リサーチエージェントとして:複数のサイトを開き、実際のページを読み、リンクをたどり、出典 URL つきの回答を得ます——ログイン済みブラウザで、モデルはローカルでもクラウドでも。">
+  <meta property="og:description" content="別のサイトから選んだ箇所を比較し、引用を URL とともに保持し、主張を発信元の情報源まで遡れます——WebBrain のサイドパネルで。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-web-research/ja/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI でウェブサイト調査 — 出典つき回答をブラウザで | WebBrain">
-  <meta name="twitter:description" content="WebBrain を AI リサーチエージェントとして:複数のサイトを開き、実際のページを読み、リンクをたどり、出典 URL つきの回答を得ます——ログイン済みブラウザで、モデルはローカルでもクラウドでも。">
+  <meta name="twitter:description" content="別のサイトから選んだ箇所を比較し、引用を URL とともに保持し、主張を発信元の情報源まで遡れます——WebBrain のサイドパネルで。">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain を AI リサーチエージェントとして:複数のサイトを開き、実際のページを読み、リンクをたどり、出典 URL つきの回答を得ます——ログイン済みブラウザで、モデルはローカルでもクラウドでも。",
+      "description": "別のサイトから選んだ箇所を比較し、引用を URL とともに保持し、主張を発信元の情報源まで遡れます——WebBrain のサイドパネルで。",
       "url": "https://webbrain.one/ai-web-research/ja/",
       "inLanguage": "ja-JP",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,42 +73,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "AI によるウェブ調査は、チャットボットへの質問と何が違う?",
+          "name": "別のサイトの情報を比較できる?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "チャットボットは学習データから答えます。WebBrain はライブのウェブを開き、実際のページを読み、引用します——だからログインの向こうのページも含め、今日のサイトの状況が回答に反映されます。"
+            "text": "はい。各サイトの関連テキストを保存し、比較する箇所を選んでください。単位、日付、例外条件も含めると、モデルが条件の違いを判別しやすくなります。"
           }
         },
         {
           "@type": "Question",
-          "name": "1 つのタスクで複数サイトを読める?",
+          "name": "WebBrain はタブを全部読む必要がある?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい。実行はタブやドメインをまたいで移動し、リンク先の情報源を開き、知見を出典ページに紐づけたまま保ちます。"
+            "text": "いいえ。保存するのはあなたが選びます。現在のページへの質問や、指定 URL の提示もできます。"
           }
         },
         {
           "@type": "Question",
-          "name": "課金ウォールや Cookie バナーは?",
+          "name": "保存した箇所はどこに残る?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "同意バナーは推論の前に自動的に閉じられます。課金ウォールは検出して正直に報告——WebBrain は残りを創作せず、読めたものと読めなかったものを伝えます。"
+            "text": "WebBrain は箇所をこのブラウザに保存します。比較では、選んだテキストと情報源の詳細が設定済みモデルに送信されます。シークレットウィンドウでは保存できません。"
           }
         },
         {
           "@type": "Question",
-          "name": "私のローカルモデルでも動く?",
+          "name": "ローカルモデルは使える?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい——Ollama、LM Studio、llama.cpp。読解とメモ取りはあなたのハードウェア内で完結し、最終的な統合だけ大きなモデルに任せることもできます。"
+            "text": "はい。WebBrain は Ollama、LM Studio、llama.cpp で動きます。ただしサイトの巡回とリンク先情報源の取得はネットワークを使います。"
           }
         },
         {
           "@type": "Question",
-          "name": "回答は信じられる?",
+          "name": "引用と原文が一致していれば、回答は正しい?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "すべての主張は出典ページにリンクし、トレースは各ステップを記録します。検査もエクスポートも再生もできる——監査できる調査です。"
+            "text": "いいえ。一致はテキストの所在を見つける助けになります。前後の段落を読んで、結論が妥当か、どの例外が適用されるかを確認してください。"
           }
         }
       ]
@@ -761,7 +761,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI ウェブ調査</p>
       <h1 id="landing-title">AI でウェブサイトを調査——情報源そのものから</h1>
-      <p class="lede">知りたいことを WebBrain に伝えましょう。情報源を開き、人間のように読み、タブをまたいでリンクを追い、ページが実際に何と言うかを報告します——得た URL とともに。その後、同じ会話で問い直し、絞り込み、続けられます。</p>
+      <p class="lede">安いレンタサイクルにヘルメットは含まれる?各ショップのページの該当行を保存して、WebBrain に総額を比較してもらいましょう。予約前に元の条件を確認してください。</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">拡張をインストール</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub でスター</a>
@@ -844,9 +844,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">仕組み</h2>
     <div class="steps">
-      <div class="step-card"><h3>調査の問いを投げる</h3><p>「今日 Hacker News のトップ記事は何を主張していて、その情報源は?」——サイドパネルに一文。</p></div>
-      <div class="step-card"><h3>エージェントは実際のページを読む</h3><p>移動し、タブを開き、長い記事をスクロールし、Cookie バナーを閉じ、アクセシビリティツリーを読みます——検索スニペットだけではありません。</p></div>
-      <div class="step-card"><h3>出典つきの回答を得る</h3><p>知見は、出典ページのリンクとともに返ります。実行のトレースはすべてのステップを示すので、結論だけでなく調査自体を監査できます。</p></div>
+      <div class="step-card"><h3>条件を保存</h3><p>各サイトで料金と条件を選択し、WebBrain のメニューで <strong>その他… → コピーと保存 → 選択範囲を保存</strong> を選びます。</p></div>
+      <div class="step-card"><h3>箇所を比較</h3><p><strong>ページ操作 → 保存した選択範囲</strong> を開き、2 つの箇所を選んで <strong>比較</strong> をクリックします。</p></div>
+      <div class="step-card"><h3>総額を確認</h3><p>「ヘルメット付きで 1 日借りると各ショップいくら?」と尋ね、金額を元の条件と照合してください。</p></div>
     </div>
   </section>
 
@@ -861,20 +861,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">何ができるか</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>複数ページ、複数タブ</h3><p>現在のページだけでは足りないとき、調査が情報源を開き、会話ごとに整理された状態で保ちます。</p></div>
-      <div class="feature-card"><h3>雰囲気ではなく引用</h3><p>回答は読んだページを指し示し、検証できない主張は創作せずその旨を明示します。</p></div>
-      <div class="feature-card"><h3>課金ウォールと同意への自覚</h3><p>同意バナーは自動的に閉じ、課金ウォールは検出して正直に報告——読めなかったものは読めなかったと言います。</p></div>
-      <div class="feature-card"><h3>ローカルでもクラウドでも</h3><p>機微なテーマはローカルモデルで丸ごと巡回、難しい統合はフロンティアモデルで。</p></div>
+      <div class="feature-card"><h3>保存した選択範囲</h3><p>1 つのチャットで 2〜6 件の箇所を比較。WebBrain はモデルに、各情報源を番号で引用するよう求めます。</p></div>
+      <div class="feature-card"><h3>出典付きでコピー</h3><p>引用を、可能ならページタイトルとリンクとともに保持します。プレーンテキストか Markdown を選べます。</p></div>
+      <div class="feature-card"><h3>原文を探す</h3><p>対応ページでは、回答中の引用と一致する箇所を探し出し、その前後の行を読めます。</p></div>
+      <div class="feature-card"><h3>ローカルでもクラウドでも</h3><p>送った箇所を読むモデルを選びましょう。ローカル設定は <a href="/docs/ollama/">Ollama ガイド</a> を参照してください。</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">みんなの使い方</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>デューデリジェンス</h3><p>ベンダー、製品、資金調達のニュース——決める前に一次情報源を読む。</p></div>
-      <div class="feature-card"><h3>ドキュメントと文献の巡回</h3><p>仕様、変更履歴の集まり、論文の山をなぞり、あなたの問いに関わる部分だけを得る。</p></div>
-      <div class="feature-card"><h3>ニュースダイジェスト</h3><p>トップページ 1 枚を実行 1 回で出典つきのブリーフに。</p></div>
-      <div class="feature-card"><h3>ファクトチェック</h3><p>主張を発信元のページまで遡り、そのページが本当に何と言ったかを確認。</p></div>
+      <div class="feature-card"><h3>オファーを比較</h3><p>手数料、除外項目、更新条件——総額を左右するポイントを確認。</p></div>
+      <div class="feature-card"><h3>文献レビュー</h3><p>同じ指標の定義を 2 つ保存し、違いを尋ねましょう。<a href="/ai-research-assistant/ja/#webbrain-vs-citeasy">引用と参考文献で Citeasy と比較</a>も参照してください。</p></div>
+      <div class="feature-card"><h3>ニュース記事を追う</h3><p><strong>リンクをプレビュー</strong> で、ニュース記事の参照先を開く前に、研究のアドレスと周囲のテキストを確認できます。</p></div>
+      <div class="feature-card"><h3>ポリシー変更を確認</h3><p>公開済みの 2 つのポリシー版を比較し、変わった条項を特定する。</p></div>
     </div>
   </section>
 
@@ -891,24 +891,24 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="faq-title">疑問に答えます</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>AI によるウェブ調査は、チャットボットへの質問と何が違う?</summary>
-        <div class="faq-a">チャットボットは学習データから答えます。WebBrain はライブのウェブを開き、実際のページを読み、引用します——だからログインの向こうのページも含め、今日のサイトの状況が回答に反映されます。</div>
+        <summary>別のサイトの情報を比較できる?</summary>
+        <div class="faq-a">はい。各サイトの関連テキストを保存し、比較する箇所を選んでください。単位、日付、例外条件も含めると、モデルが条件の違いを判別しやすくなります。</div>
       </details>
       <details class="faq-item">
-        <summary>1 つのタスクで複数サイトを読める?</summary>
-        <div class="faq-a">はい。実行はタブやドメインをまたいで移動し、リンク先の情報源を開き、知見を出典ページに紐づけたまま保ちます。</div>
+        <summary>WebBrain はタブを全部読む必要がある?</summary>
+        <div class="faq-a">いいえ。保存するのはあなたが選びます。現在のページへの質問や、指定 URL の提示もできます。</div>
       </details>
       <details class="faq-item">
-        <summary>課金ウォールや Cookie バナーは?</summary>
-        <div class="faq-a">同意バナーは推論の前に自動的に閉じられます。課金ウォールは検出して正直に報告——WebBrain は残りを創作せず、読めたものと読めなかったものを伝えます。</div>
+        <summary>保存した箇所はどこに残る?</summary>
+        <div class="faq-a">WebBrain は箇所をこのブラウザに保存します。比較では、選んだテキストと情報源の詳細が設定済みモデルに送信されます。シークレットウィンドウでは保存できません。</div>
       </details>
       <details class="faq-item">
-        <summary>私のローカルモデルでも動く?</summary>
-        <div class="faq-a">はい——Ollama、LM Studio、llama.cpp。読解とメモ取りはあなたのハードウェア内で完結し、最終的な統合だけ大きなモデルに任せることもできます。</div>
+        <summary>ローカルモデルは使える?</summary>
+        <div class="faq-a">はい。WebBrain は Ollama、LM Studio、llama.cpp で動きます。ただしサイトの巡回とリンク先情報源の取得はネットワークを使います。</div>
       </details>
       <details class="faq-item">
-        <summary>回答は信じられる?</summary>
-        <div class="faq-a">すべての主張は出典ページにリンクし、トレースは各ステップを記録します。検査もエクスポートも再生もできる——監査できる調査です。</div>
+        <summary>引用と原文が一致していれば、回答は正しい?</summary>
+        <div class="faq-a">いいえ。一致はテキストの所在を見つける助けになります。前後の段落を読んで、結論が妥当か、どの例外が適用されるかを確認してください。</div>
       </details>
     </div>
   </section>

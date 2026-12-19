@@ -1,3 +1,4 @@
+import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
@@ -5446,3 +5447,5 @@ chrome.commands.onCommand.addListener(async (command) => {
   });
   await uiScaleCommandQueue;
 });
+
+registerSelectionSaving();

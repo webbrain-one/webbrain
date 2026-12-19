@@ -91,7 +91,7 @@
     },
     {
       "matches": ["<all_urls>"],
-      "js": ["src/content/selection-shortcut.js"],
+      "js": ["src/content/page-reader.js", "src/content/selection-shortcut.js"],
       "run_at": "document_start"
     },
     {

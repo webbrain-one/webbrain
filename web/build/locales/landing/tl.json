@@ -471,8 +471,8 @@
       "intent": "AI na pananaliksik sa web",
       "title": "Magsaliksik sa mga website gamit ang AI — mula sa mismong mga source",
       "metaTitle": "Magsaliksik sa mga Website gamit ang AI — May Source na Sagot sa Browser Mo | WebBrain",
-      "metaDescription": "Gamitin ang WebBrain bilang AI research agent: magbukas ng maraming site, basahin ang aktwal na page, sundan ang mga link, at makakuha ng mga sagot na may source URL — sa naka-log in mong browser, gamit ang kahit anong model, lokal o cloud.",
-      "lede": "Sabihin sa WebBrain ang gusto mong malaman. Binubuksan nito ang mga source, binabasa ang mga ito na parang tao, sinusundan ang mga link sa mga tab, at iniuulat ang aktwal na sinasabi ng mga page — kasama ang URL kung saan ito nakuha. Pagkatapos, hamunin ito, liitín, o magpatuloy sa parehong usapan.",
+      "metaDescription": "Ihambing ang mga napiling sipi mula sa iba't ibang website, panatilihin ang mga sipi kasama ang URL nila at sundan ang isang pahayag pabalik sa orihinal na source sa side panel ng WebBrain.",
+      "lede": "Kasama ba ang helmet sa mas murang pag-upa ng bisikleta? I-save ang mga kaugnay na linya sa page ng bawat tindahan at hilingin sa WebBrain na ihambing ang kabuuang gastos. Suriin ang orihinal na mga tuntunin bago mag-book.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-web-research.mp4",
@@ -481,74 +481,74 @@
       },
       "steps": [
         {
-          "title": "Magtanong para sa pananaliksik",
-          "body": "\"Ano ang mga nangungunang Hacker News story ngayon, at ano ang mga source nila?\" — isang pangungusap sa side panel."
+          "title": "I-save ang mga tuntunin",
+          "body": "Piliin ang presyo at mga kondisyon sa bawat site. Sa menu ng WebBrain, piliin ang **Higit pa… → Kopyahin at i-save → I-save ang napili**."
         },
         {
-          "title": "Binabasa ng agent ang tunay na mga page",
-          "body": "Nagina-navigate ito, nagbubukas ng mga tab, nagse-scroll sa mahahabang artikulo, isinusara ang mga cookie banner, at binabasa ang accessibility tree — hindi lang snippet ng search."
+          "title": "Ihambing ang mga sipi",
+          "body": "Buksan ang **Mga aksyon sa pahina → Mga na-save na sipi**. Piliin ang dalawang sipi at i-click ang **Ihambing**."
         },
         {
-          "title": "Makakuha ng sagot na may source",
-          "body": "Nagbabalik ang mga natuklasan na may link sa mga page kung saan galing. Ipinapakita ng trace ng run ang bawat hakbang, kaya maaari mong i-audit ang pananaliksik, hindi lang ang konklusyon."
+          "title": "Suriin ang kabuuan",
+          "body": "Itanong ang “Magkano ang isang buong araw kasama ang helmet sa bawat tindahan?” Ihambing ang mga halaga sa orihinal na mga tuntunin."
         }
       ],
       "capabilities": [
         {
-          "title": "Multi-page, multi-tab",
-          "body": "Binubuksan ng research escalation ang mga source kapag hindi sapat ang kasalukuyang page, at pinapanatili ang mga itong maayos kada usapan."
+          "title": "Mga na-save na sipi",
+          "body": "Maghambing ng dalawa hanggang anim na sipi sa iisang chat. Hinihiling ng WebBrain sa model mo na banggitin ang bawat source ayon sa numero."
         },
         {
-          "title": "Mga sipi, hindi pakiramdam",
-          "body": "Tumuturo ang mga sagot sa mga page na binasa sa kanila; minamarkahan bilang hindi mapatutunayan ang mga hindi maberipikang pahayag sa halip na gawing gawa-gawa."
+          "title": "Kopyahin kasama ang pinagmulan",
+          "body": "Panatilihin ang sipi kasama ang pamagat ng page at isang link kapag mayroon. Pumili ng plain text o Markdown."
         },
         {
-          "title": "Mapagmasid sa paywall at consent",
-          "body": "Awtomatikong isinusara ang mga consent banner; natutukoy at tapat na iniuulat ang mga paywall — sinasabi nito ang hindi niya mabasa."
+          "title": "Hanapin ang orihinal na sinabi",
+          "body": "Sa mga supported page, lokahin ang katugmang sipi mula sa isang sagot at basahin ang mga linya sa paligid nito."
         },
         {
           "title": "Lokal o cloud",
-          "body": "Patakbuhin ang buong pag-ikot sa lokal na model para sa sensitibong paksa, o sa frontier model para sa mabigat na synthesis."
+          "body": "Piliin ang model na magbabasa ng mga siping ipinapadala mo. Para sa lokal na setup, tingnan ang [gabay sa Ollama](/docs/ollama/)."
         }
       ],
       "useCases": [
         {
-          "title": "Due diligence",
-          "body": "Vendor, produkto, balita sa funding — basahin ang primary source bago magdeside."
+          "title": "Ihambing ang mga alok",
+          "body": "Suriin kung aling mga bayarin, pagbubukod at tuntunin sa renewal ang nagpapalit sa kabuuang gastos."
         },
         {
-          "title": "Pag-ikot ng docs at literatura",
-          "body": "Mag-skim ng spec, bunton ng changelog, o stack ng mga papel at kunin ang mga bahaging may kinalaman sa tanong mo."
+          "title": "I-review ang literatura",
+          "body": "I-save ang dalawang kahulugan ng parehong sukat at itanong kung paano sila naiiba. Tingnan ang [WebBrain vs. Citeasy para sa mga sipi](/ai-research-assistant/#webbrain-vs-citeasy)."
         },
         {
-          "title": "Mga buod ng balita",
-          "body": "Gawing may source na briefing ang isang front page sa isang run."
+          "title": "Sundan ang isang balita",
+          "body": "Gamitin ang **Silipin ang link** para suriin ang address ng pag-aaral at ang teksto sa paligid nito bago sundan ang sanggunian ng isang balita."
         },
         {
-          "title": "Fact-checking",
-          "body": "Sundan ang isang pahayag hanggang sa page kung saan galing at tingnan ang aktwal na sinabi ng page na iyon."
+          "title": "Suriin ang pagbabago ng patakaran",
+          "body": "Ihambing ang dalawang nailathalang bersyon ng isang patakaran at tukuyin ang mga klousa na nagbago."
         }
       ],
       "faq": [
         {
-          "q": "Paano naiiba ang AI web research sa pagtatanong sa chatbot?",
-          "a": "Ang chatbot ay sumasagot mula sa training data. Binubuksan ng WebBrain ang live na web, binabasa ang aktwal na mga page, at nagsasipi sa mga ito — kaya ang mga sagot ay sumasalamin sa nasa mga site ngayon, kabilang ang mga page sa likod ng login mo."
+          "q": "Maaari ko bang ihambing ang impormasyon mula sa iba't ibang website?",
+          "a": "Oo. I-save ang kaugnay na teksto mula sa bawat site, pagkatapos ay piliin ang mga siping ihahambing. Isama ang mga yunit, petsa at exception para makita ng model kung kailan nagkakaiba ang mga tuntunin."
         },
         {
-          "q": "Kaya ba nitong basahin ang maraming site sa isang task?",
-          "a": "Oo. Ang mga Act run ay nagna-navigate sa mga tab at domain, nagbubukas ng mga ugnay na source, at pinapanatili ang ugnay ng mga natuklasan sa page kung saan galing."
+          "q": "Kailangan bang basahin ng WebBrain ang lahat ng tab ko?",
+          "a": "Hindi. Ikaw ang pumipili kung ano ang ie-save. Maaari ka ring magtanong tungkol sa kasalukuyang page o magbigay ng partikular na URL."
         },
         {
-          "q": "Paano naman ang mga paywall at cookie banner?",
-          "a": "Awtomatikong isinusara ang mga consent banner bago ang pag-iisip. Natutukoy at tapat na iniuulat ang mga paywall — sinasabi sa iyo ng WebBrain ang kayanin at hindi kayanin basahin sa halip na gawing gawa-gawa ang natira."
+          "q": "Saang ini-save ng WebBrain ang mga sipi?",
+          "a": "Iniimbak ng WebBrain ang mga sipi sa browser na ito. Ang paghahambing ay nagpapadala ng napiling teksto at mga detalye ng source sa model na iyong na-configure. Hindi available ang pag-save sa mga private window."
         },
         {
-          "q": "Gumagana ba ito sa lokal na model ko?",
-          "a": "Oo — Ollama, LM Studio, o llama.cpp. Nananatili sa hardware mo ang pagbabasa at pagtatala; ipataas sa mas malaking model ang huling synthesis kung gusto mo."
+          "q": "Maaari ko bang gamitin ang lokal na model?",
+          "a": "Oo. Gumagana ang WebBrain sa Ollama, LM Studio at llama.cpp. Ginagamit pa rin ang network sa pagbisita ng mga website at pagkuha ng mga ugnay na source."
         },
         {
-          "q": "Maaari ko bang pagkatiwalaan ang sagot?",
-          "a": "Ang bawat pahayag ay may link sa source page nito, at ipinapakita ng trace ang bawat hakbang na ginawa. Suriin, i-export, o i-replay ang run — pananaliksik na maaaring i-audit."
+          "q": "Nagpapatunay ba ang katugmang sipi na tama ang sagot?",
+          "a": "Hindi. Nakakatulong ang tugma sa paglokate ng teksto. Basahin ang talata sa paligid nito para makita kung nga ba sumusunod ang konklusyon at kung aling exception ang naaangkop."
         }
       ],
       "tutorial": {
@@ -654,8 +654,8 @@
       "intent": "AI na tagabuod ng page",
       "title": "Magbuod ng kahit anong webpage — artikulo, report, PDF",
       "metaTitle": "Magbuod ng Kahit Anong Webpage gamit ang AI — Libre, Open-Source | WebBrain",
-      "metaDescription": "Isang click sa side panel ng browser mo: magbuod ng kahit anong webpage, artikulo, report, o PDF gamit ang AI. Read-only na Mode ng Pagtatanong, suporta sa mahahabang dokumento, multilingual na mga sagot, at suporta sa lokal na model. Libre at open-source.",
-      "lede": "Buksan ang page at humingi ng \"ibuod ito.\" Binabasa ng WebBrain ang buong dokumento — nagse-scroll, nagbubukas, sinusundan ang istruktura — at sumasagot sa wika mo. Ang read-only na Mode ng Pagtatanong ay nangangahulugang walang nagbabago sa page habang binabasa ito.",
+      "metaDescription": "Magbuod ng webpage at PDF sa side panel. Sunurin ang artikulo ayon sa mga heading, hanapin ang isang sipi, o hilingin sa vision model na ipaliwanag ang chart.",
+      "lede": "Humingi ng mga pangunahing punto ng artikulo o report. Kapag may mahalagang detalye, bumalik sa sipi, basahin ang seksyon sa paligid nito o pumili ng chart para masuri ito nang mabuti.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-page-summarizer.mp4",
@@ -665,73 +665,73 @@
       "steps": [
         {
           "title": "Buksan ang page",
-          "body": "Artikulo, report, mahabang babasahin, PDF, kahit dashboard — kahit anong wala kang oras na basahin."
+          "body": "Magsimula sa artikulo, report o PDF na mababasa mo sa browser mo."
         },
         {
-          "title": "Magtanong",
-          "body": "\"Ibuod ito sa limang bullet.\" Read-only ang Mode ng Pagtatanong: sumasagot ito mula sa page nang hindi nagki-click, hindi nagsusumite, at hindi binabago ang kahit ano."
+          "title": "Humingi ng maiikling buod",
+          "body": "Subukan ang “Bigyan ako ng tatlong pangunahing natuklasan at sipiin ang pangungusap na sumusuporta sa bawat isa.”"
         },
         {
-          "title": "Lalimin pa",
-          "body": "Mag-follow up sa parehong usapan: \"Ano ang sinabi nito tungkol sa presyo?\" \"Ihambing sa kabilang tab.\" Pinapasa ang konteksto sa bawat turno."
+          "title": "Suriin ang sinabi",
+          "body": "Piliin ang **Ipakita sa pahina** sa ilalim ng sagot para hanapin ang katugmang sipi sa supported webpage. Basahin ang nauna at ang sumunod dito."
         }
       ],
       "capabilities": [
         {
-          "title": "Mahahabang dokumento",
-          "body": "Binabala ng continuation reads ang natitirang bahagi ng mahabang page sa mga pass, at pinapanatili ng history trimming ang lahat sa loob ng window ng model — kahit maliliit na lokal na model."
+          "title": "Ginagabayan na pagbabasa",
+          "body": "Sa **Mga aksyon sa pahina**, piliin ang **Ipaliwanag ang pahina nang sunod-sunod** para lumipat sa mga heading at magtanong tungkol sa isang seksyon."
         },
         {
-          "title": "PDF din",
-          "body": "Buksan ang PDF sa browser at itanong ang parehong bagay; iniuulat ng document reading ang progress habang ito nagpapatuloy."
+          "title": "Mga buod ng PDF",
+          "body": "Magtanong tungkol sa partikular na pahina o seksyon ng PDF na may maaaring kunin na teksto."
         },
         {
-          "title": "Multilingual",
-          "body": "Gumagana ang interface sa 22 wika, at bumabalik ang mga sagot sa wika mo — kabilang ang mga buod ng page sa dayuhang wika."
+          "title": "Ipaliwanag ang napiling bahagi",
+          "body": "Piliin ang chart at ang legend nito, suriin ang naka-crop na larawan, at ipadala sa vision model. Itanong kung ano ang nagbago at kung aling mga yunit ang ginagamit ng chart."
         },
         {
-          "title": "Mapagmasid sa paywall",
-          "body": "Kung nakatakpan ng paywall ang teksto, tapat nitong sinasabi iyon sa halip na ibuod ang teaser."
+          "title": "Mga buod sa maraming wika",
+          "body": "Humingi ng buod sa wika mo at panatilihin ang mga susi na termino sa orihinal na sinabi."
         }
       ],
       "useCases": [
         {
           "title": "Mahahabang artikulo at newsletter",
-          "body": "Magdeside kung ano ang karapat-dapat sa atensyon mo — at kunin ang diin ng mga hindi."
+          "body": "Hanapin ang pangunahing argumento at magdeside kung aling mga seksyon ang karapat-daptang masuri nang mas malalim."
         },
         {
           "title": "Mga papel at report",
-          "body": "Metholohiya, mga natuklasan, at mga paalala sa anyo ng bullet, mula sa aktwal na dokumento."
+          "body": "Suriin ang metholohiya, mga resulta at mga limitasyon. Tingnan ang [WebBrain vs. Moonlight para sa pagbabasa ng papel](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
-          "title": "Mga tuntunin, patakaran, kontrata",
-          "body": "Tukuyin ang mga tinatanggap mong compromiso ng page."
+          "title": "Mga tuntunin at patakaran",
+          "body": "Hanapin ang deadline sa pagkansela, pagkatapos ay suriin kung aling mga exception ang naaangkop."
         },
         {
-          "title": "Mga thread at seksyon ng komento",
-          "body": "Ibuod ang talakayan, hindi lang ang post."
+          "title": "Mga thread at komento",
+          "body": "Hiwalayin ang mga pahayag ng may-akda sa mga pagtutol sa nakikitang mga tugon."
         }
       ],
       "faq": [
         {
           "q": "Kaya ba nitong ibuod ang mga PDF?",
-          "a": "Oo — buksan ang PDF sa browser at magtanong. Binabasa ng WebBrain ang dokumento na may nakikitang progress at kayang sumagot ng mga tanong tungkol sa partikular na seksyon."
+          "a": "Oo, kapag may mababasang teksto ang PDF. Para sa larawan o scan, maaaring makatulong ang vision model sa pagpapaliwanag ng nakikitang bahagi."
         },
         {
           "q": "Paano naman ang mga napakahabang artikulo?",
-          "a": "Binabasa ng matalinong context management sa mga pass: hinahala ng continuation reads ang natitira sa page, at pinapanatili ng token-conscious na trimming ang usapan sa loob ng window ng model."
+          "a": "Binabasa ng WebBrain sa mga bahagi ang mahahabang page. Itanong kung aling mga seksyon ang nabasa nito, pagkatapos ay hilinging mas basahin ang anumang seksyon na hindi nito nasakop."
         },
         {
           "q": "Gumagana ba ito sa mga paywalled page?",
-          "a": "Kung nakikita mo ito, kayang basahin ng WebBrain — ginagamit nito ang naka-log in mong browser. Kapag hinarang ng paywall ang teksto, tapat nitong iniuulat iyon."
+          "a": "Maaari lang ibuod ng WebBrain ang teksto na ma-access niya. Kung may nakikita kang preview, suriin kung sakop ng sagot ang buong artikulo."
         },
         {
           "q": "Magbabago ba ang page dahil sa pagbuod?",
-          "a": "Hindi. Read-only ang Mode ng Pagtatanong bilang default: walang ni-click, walang nisumite, at walang binabago. Maaari nitong isara ang cookie banner para makita ang page, at sinasabi niyon."
+          "a": "Read-only ang mode ng pagtatanong. Maaari mong suriin ang buod at magtanong nang sunod-sunod nang hindi nagsusumite ng form o binabago ang page."
         },
         {
           "q": "Anong model ang dapat kong gamitin?",
-          "a": "Kahit ano. Sapat na magaan ang pagbuod para sa maliliit na lokal na model sa pamamagitan ng Ollama o LM Studio; pumunta sa cloud model kapag kailangan mo ng synthesis sa maraming page."
+          "a": "Maaari mong ibuod ang teksto sa lokal na model sa pamamagitan ng Ollama o LM Studio. Para magtanong tungkol sa naka-crop na figure, pumili ng model na tumatanggap ng larawan."
         }
       ],
       "tutorial": {
@@ -1561,79 +1561,133 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Moonlight: pagbabasa ng mga panaliksik na papel",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Mag-skim ng papel",
+              "Humingi ng tanong, metholohiya, mga pangunahing numero at limitasyon.",
+              "Nagsisimula sa tatlong linyang buod at awtomatikong highlight sa PDF."
+            ],
+            [
+              "Basahin ang figure",
+              "I-crop ang chart at itanong sa vision model kung ano ang ipinapakita ng mga axis.",
+              "Pumili ng figure, talahanayan o equation para sa paliwanag sa konteksto."
+            ],
+            [
+              "Sundan ang mga sipi",
+              "Hanapin ang mga sanggunian ng papel at ang mga susunod na pag-aaral na nag-si-sipi dito.",
+              "Silipin ang buod ng mga siniping papel habang nagbabasa ka."
+            ]
+          ],
+          "sources": "Tingnan ang [mga feature ng reader ng Moonlight](https://www.themoonlight.io/en), ang [gabay nito sa pagbabasa ng papel](https://www.themoonlight.io/en/reading-guide) at ang [listahan nito sa Chrome Web Store](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "heading": "WebBrain vs. Citeasy: mga sipi at sanggunian",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Mag-save ng source",
+              "I-save ang napiling teksto sa browser mo o kopyahin ito kasama ang pinagmulan.",
+              "I-save sa Citeasy ang mga sanggunian ng papel, tesis, libro at ulat."
+            ],
+            [
+              "Kumuha ng sipi",
+              "Kopyahin ang draft sa APA, MLA o BibTeX kapag sapat ang metadata ng page.",
+              "Kopyahin ang APA o MLA na sipi mula sa mga detalyeng kinikilala ng Citeasy."
+            ],
+            [
+              "Sumulat ng review",
+              "Ihambing ang mga na-save na sipi para makita kung saan nagkakaiba ang dalawang source.",
+              "Maglagay ng mga sipi at ayusin ang mga sanggunian sa desktop app."
+            ]
+          ],
+          "sources": "Tingnan ang [listahan ng Citeasy sa Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (sa Korean)."
+        }
+      ],
       "slug": "ai-research-assistant",
       "featuredGuide": "trace-news-sources",
       "intent": "AI na research assistant",
       "title": "Isang AI research assistant para sa mga papel, preprints at PDFs",
-      "metaTitle": "AI Research Assistant — Magbasa ng mga Papel, Suriin ang Retraction, Humanap ng Kaugnay na Gawa | WebBrain",
-      "metaDescription": "Ang WebBrain ay isang libreng open-source na AI research assistant. Magbuod ng mga papel sa arXiv, PubMed at publisher (kahit bukas na PDF), magsaliksik ng mga may-akda na may h-index at LinkedIn, suriin ang mga retraktion, kumuha ng BibTeX, at humanap ng kaugnay na gawa at code — read-only.",
-      "lede": "Binabasa ng WebBrain ang mga siyentipikong papel kasama mo: ibuod ang papel, galugarin ang mga h-index at profile ng may-akda, suriin ang mga retraktion, kunin ang BibTeX, humanap ng kaugnay at nag-si-sipi na gawa, at lokahin ang code — at nagpapatuloy pa rin ito kahit ang papel ay bukas na PDF na walang maaaring i-scrape na page.",
+      "metaTitle": "AI Research Assistant para sa mga Papel, PDF at Sipi | WebBrain",
+      "metaDescription": "Magbasa ng mga papel, suriin ang mga retraktion at kumuha ng BibTeX sa browser mo. Ihambing ang WebBrain sa Moonlight para sa pagbabasa ng PDF at sa Citeasy para sa mga sipi.",
+      "lede": "Magbukas ng papel sa arXiv o PubMed. Itanong kung paano sinusukat ng mga may-akda ang resulta, maghanap ng mga koreksyon at kumuha ng sipi para sa mga tala mo. Gumagana ang WebBrain sa side panel gamit ang pipili mong lokal o cloud model.",
       "media": {
         "type": "use-case",
         "slug": "summarize-pubchem-compounds"
       },
       "steps": [
         {
-          "title": "Buksan ang papel",
-          "body": "Page sa arXiv, PubMed, bioRxiv, Semantic Scholar, o publisher, o ang papel bilang hilaw na PDF."
+          "title": "Magbukas ng papel",
+          "body": "Magsimula sa supported page ng journal o preprint. Buksan ang **Mga aksyon sa pahina** sa side panel para bumalik sa mga tool ng papel sa gitna ng chat."
         },
         {
-          "title": "Pumili ng research action",
-          "body": "Magbuod, magsaliksik ng mga may-akda, suriin ang retraktion at katayuan, kumuha ng sipi at BibTeX, humanap ng kaugnay na gawa, o lokahin ang code at data."
+          "title": "Suriin ang natuklasan",
+          "body": "Piliin ang **Summarize this paper**. Pagkatapos ay itanong “Aling resulta ang sumusuporta sa pangunahing pahayag, at ano ang mga limitasyon ng eksperimento?”"
         },
         {
-          "title": "Itinatayo sa mga libreng API",
-          "body": "OpenAlex una, Semantic Scholar bilang backup, at ang mga retraction sa pamamagitan ng OpenAlex — sinasabi nito kapag hindi kumpleto ang source."
+          "title": "Bago ito i-sipi",
+          "body": "Gamitin ang **Check retraction & status**, pagkatapos ang **Get citation & BibTeX**. Beripikahin ang pamagat, mga may-akda at DOI laban sa bersyong binasa mo."
         }
       ],
       "capabilities": [
         {
-          "title": "Mga buod ng papel",
-          "body": "Tanong, metholohiya, pangunahing mga resulta na may numero, at mga kinikilalang limitasyon — nauuna ang anumang retraktion."
+          "title": "Metholohiya at mga resulta",
+          "body": "Itanong ang laki ng sample, ang pangkat ng paghahambing at ang laki ng epekto. Suriin ang mga numero sa orihinal na talahanayan."
         },
         {
           "title": "Pananaliksik sa may-akda",
-          "body": "h-index, sipi, ORCID at affilasyon, kasama ang mga link sa Google Scholar, X, at LinkedIn."
+          "body": "Hanapin ang mga affilasyon, profile sa ORCID at bilang ng mga sipi. Ihambing ang mga institusyon para mapag-iba ang mga may-akda na magkakahawig ang pangalan."
         },
         {
-          "title": "Retraction at katayuan",
-          "body": "Binuo batay sa Asta/Scite: minamarkahan ang mga retraktion, koreksyon, at expressions of concern."
+          "title": "Mga koreksyon at retraktion",
+          "body": "Suriin ang OpenAlex at Crossref para sa mga abiso. Iba-iba ang saklaw, kaya suriin din ang page ng publisher."
         },
         {
-          "title": "Sipi, kaugnay na gawa at code",
-          "body": "BibTeX, mga nag-si-sipi at siniping papel, at mga link ng code/dataset."
+          "title": "Mga kaugnay na papel at code",
+          "body": "Hanapin ang mga sinipi at nagsisiping papel, pagkatapos ay humanap ng data at code sa likod ng isang resulta."
         }
       ],
       "useCases": [
         {
-          "title": "Triage ng literatura",
-          "body": "Magdeside kung aling mga papel ang karapat-daptang basahin nang buo."
+          "title": "Piliin ang babasahin",
+          "body": "Hilingin sa WebBrain na grupuhin ang mga uulit sa page ng mga resulta ng Google Scholar at suhestiyon kung aling papel ang bubuksan una."
         },
         {
-          "title": "Pagsusuri ng source",
-          "body": "Suriin ang katayuan ng mga may-akda at kung na-retract ang papel."
+          "title": "Magbasa ng chart",
+          "body": "Piliin ang **Ipaliwanag ang napiling bahagi**, pumili ng chart at ng legend nito, pagkatapos ay suriin ang naka-crop na larawan bago ipadala sa vision model."
         },
         {
-          "title": "Tama ang pag-sipi",
-          "body": "Kunin ang BibTeX entry at reference list."
+          "title": "Ihambing ang dalawang pag-aaral",
+          "body": "Mag-save ng sipi mula sa bawat artikulo, pagkatapos ay [ihambing ang mga napili](/ai-web-research/) para makita kung parehong sukat ang sinusukat ng mga may-akda."
         },
         {
-          "title": "Hanapin ang code",
-          "body": "Lokahin ang repository at dataset sa likod ng isang resulta."
+          "title": "Panatilihin ang sipi sa konteksto",
+          "body": "Gamitin ang **Kopyahin kasama ang pinagmulan** para panatilihin ang orihinal na sinabi kasama ang pamagat ng page at isang link kapag mayroon."
         }
       ],
       "faq": [
         {
-          "q": "Gumagana ba ito sa mga PDF?",
-          "a": "Oo. Binabasa nito ang bukas na PDF sa pamamagitan ng sarili nitong extractor, kahit walang maaaring i-scrape na page ang file."
+          "q": "Maaari bang magbuod ang WebBrain ng PDF o ng paywalled na papel?",
+          "a": "Maaaring kumuha ng teksto ang WebBrain mula sa accessible na PDF. Maaaring kailanganin ng naka-scan na page ang vision model. Kung abstract lang ang available, tingnan ang buod bilang pagbasa ng abstract na iyon."
         },
         {
-          "q": "Bakit OpenAlex kaysa Semantic Scholar?",
-          "a": "Madalas rate-limited ang libreng tier ng Semantic Scholar, kaya gumagamit ang WebBrain ng OpenAlex muna at Semantic Scholar bilang backup."
+          "q": "Paano sinusuri ng WebBrain ang mga retraktion?",
+          "a": "Sa mga supported papel, hinahanap ng aksyon sa katayuan ang mga abiso na nakatali sa identifier ng papel. Ang walang resultang paghahanap ay maaaring mangahulugang wala o hindi kumpleto ang record. Suriin ang page ng journal bago mag-sipi."
         },
         {
-          "q": "Citation manager ba ito?",
-          "a": "Nagbubuo ito ng mga sipi at BibTeX at nakakahanap ng kaugnay na gawa; hindi ito nag-iimbak ng library."
+          "q": "Maaari ko bang kopyahin ang sipi sa APA, MLA o BibTeX?",
+          "a": "Oo. Pumili ng teksto sa page na nagbibigay ng pamagat, may-akda at taon ng paglalathala. Gamitin ang Higit pa… → Kopyahin at i-save para kopyahin ang draft ng sipi. Suriin ang mga pangalan, petsa at pag-format laban sa orihinal bago ito gamitin."
         }
       ],
       "tutorial": {
@@ -1759,7 +1813,7 @@
         },
         {
           "title": "Mga katotohanan ng compound",
-          "body": "Pagkakakilanlan, formula at timbang, mga paggamit at panganib sa pamamagitan ng PubChem."
+          "body": "Itugma ang compound ID sa record ng PubChem. Piliin ang formula at timbang, pagkatapos ay piliin ang **Kopyahin kasama ang pinagmulan** para panatilihin ang mga yunit at link ng record sa mga tala mo."
         },
         {
           "title": "Kondisyon sa simpleng wika",
@@ -1795,7 +1849,7 @@
         },
         {
           "q": "Saang galing ang data?",
-          "a": "Mula sa mga bukas na page na binabasa mo at sa libreng PubChem API; walang gawa-gawa."
+          "a": "Binabasa ng WebBrain ang bukas na page at humihiling ng mga computed property sa PubChem. Suriin ang compound ID at mga yunit laban sa orihinal na record bago gamitin ang mga halaga."
         }
       ],
       "tutorial": {

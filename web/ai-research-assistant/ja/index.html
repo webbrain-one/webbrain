@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI リサーチアシスタント — 論文読解、撤回確認、関連研究探索 | WebBrain</title>
-  <meta name="description" content="WebBrain は無料・オープンソースの AI リサーチアシスタント。arXiv、PubMed、出版社の論文(オープン PDF も)の要約、著者の h-index と LinkedIn 調査、撤回の確認、BibTeX 取得、関連研究とコードの探索——読み取り専用。">
-  <meta property="og:title" content="AI リサーチアシスタント — 論文読解、撤回確認、関連研究探索 | WebBrain">
-  <meta property="og:description" content="WebBrain は無料・オープンソースの AI リサーチアシスタント。arXiv、PubMed、出版社の論文(オープン PDF も)の要約、著者の h-index と LinkedIn 調査、撤回の確認、BibTeX 取得、関連研究とコードの探索——読み取り専用。">
+  <title>論文、PDF、引用のための AI リサーチアシスタント | WebBrain</title>
+  <meta name="description" content="ブラウザで論文を読み、撤回通知を確認し、BibTeX を取得。PDF 読解での Moonlight との比較、引用での Citeasy との比較も。">
+  <meta property="og:title" content="論文、PDF、引用のための AI リサーチアシスタント | WebBrain">
+  <meta property="og:description" content="ブラウザで論文を読み、撤回通知を確認し、BibTeX を取得。PDF 読解での Moonlight との比較、引用での Citeasy との比較も。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/ja/">
   <meta property="og:site_name" content="WebBrain">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI リサーチアシスタント — 論文読解、撤回確認、関連研究探索 | WebBrain">
-  <meta name="twitter:description" content="WebBrain は無料・オープンソースの AI リサーチアシスタント。arXiv、PubMed、出版社の論文(オープン PDF も)の要約、著者の h-index と LinkedIn 調査、撤回の確認、BibTeX 取得、関連研究とコードの探索——読み取り専用。">
+  <meta name="twitter:title" content="論文、PDF、引用のための AI リサーチアシスタント | WebBrain">
+  <meta name="twitter:description" content="ブラウザで論文を読み、撤回通知を確認し、BibTeX を取得。PDF 読解での Moonlight との比較、引用での Citeasy との比較も。">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain は無料・オープンソースの AI リサーチアシスタント。arXiv、PubMed、出版社の論文(オープン PDF も)の要約、著者の h-index と LinkedIn 調査、撤回の確認、BibTeX 取得、関連研究とコードの探索——読み取り専用。",
+      "description": "ブラウザで論文を読み、撤回通知を確認し、BibTeX を取得。PDF 読解での Moonlight との比較、引用での Citeasy との比較も。",
       "url": "https://webbrain.one/ai-research-assistant/ja/",
       "inLanguage": "ja-JP",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,26 +73,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "PDF にも対応?",
+          "name": "WebBrain は PDF や課金ウォール内の論文を要約できる?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい。スクレイプできるページのないファイルでも、自身のエクストラクターでオープン PDF を読みます。"
+            "text": "WebBrain はアクセス可能な PDF からテキストを抽出できます。スキャンページにはビジョンモデルが必要な場合も。要旨しかない場合、その要約は要旨の読み取りだと考えてください。"
           }
         },
         {
           "@type": "Question",
-          "name": "Semantic Scholar でなく OpenAlex?",
+          "name": "撤回はどう確認する?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Semantic Scholar の無料枠はレート制限されがちなので、WebBrain は OpenAlex を先に使い、Semantic Scholar をバックアップに保持します。"
+            "text": "対応論文では、状況確認の操作が論文の識別子に紐づいた通知を探します。検索が空でも、記録が存在しない・不完全なだけの可能性があります。引用前にジャーナルのページを確認してください。"
           }
         },
         {
           "@type": "Question",
-          "name": "文献管理ツール?",
+          "name": "APA、MLA、BibTeX の引用をコピーできる?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "引用と BibTeX を生成し関連研究を探しますが、ライブラリは保存しません。"
+            "text": "はい。タイトル・著者・出版年のそろうページでテキストを選択し、その他… → コピーと保存 で引用の下書きをコピーできます。使う前に、名前・日付・書式を原文と照合してください。"
           }
         }
       ]
@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -745,7 +768,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI リサーチアシスタント</p>
       <h1 id="landing-title">論文、プレプリント、PDF のための AI リサーチアシスタント</h1>
-      <p class="lede">WebBrain はあなたと科学論文を読みます:論文の要約、著者の h-index とプロフィールの深掘り、撤回チェック、BibTeX 取得、関連・引用研究の探索、コードの所在特定——スクレイプできるページのないオープン PDF でも働き続けます。</p>
+      <p class="lede">arXiv や PubMed で論文を開きましょう。著者が結果をどう測ったかを尋ね、訂正を探し、メモ用の引用を取得——WebBrain はサイドパネルで、ローカルでもクラウド、あなたのモデル選択で動きます。</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">拡張をインストール</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub でスター</a>
@@ -842,9 +865,9 @@ WebBrain は分子式と 194.19 グラム/モルの分子量を挙げます。
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">仕組み</h2>
     <div class="steps">
-      <div class="step-card"><h3>論文を開く</h3><p>arXiv、PubMed、bioRxiv、Semantic Scholar、出版社のページ、または生の PDF としての論文。</p></div>
-      <div class="step-card"><h3>研究操作を選択</h3><p>要約、著者調査、撤回と状況の確認、引用と BibTeX の取得、関連研究の探索、コードとデータの所在特定。</p></div>
-      <div class="step-card"><h3>無料 API 上に構築</h3><p>OpenAlex を主、Semantic Scholar を副、撤回も OpenAlex 経由——情報源が不完全なときはそう言います。</p></div>
+      <div class="step-card"><h3>論文を開く</h3><p>対応するジャーナルやプレプリントのページから始めます。チャット中でも、サイドパネルの <strong>ページ操作</strong> から論文ツールに戻れます。</p></div>
+      <div class="step-card"><h3>成果を確かめる</h3><p><strong>Summarize this paper</strong> を選び、「見出しの主張を支える結果はどれで、実験の限界は何だった?」と尋ねます。</p></div>
+      <div class="step-card"><h3>引用する前に</h3><p><strong>Check retraction &amp; status</strong> を使い、続いて <strong>Get citation &amp; BibTeX</strong>。タイトル・著者・DOI が、読んだ版と一致するか確認してください。</p></div>
     </div>
   </section>
 
@@ -859,20 +882,20 @@ WebBrain は分子式と 194.19 グラム/モルの分子量を挙げます。
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">何ができるか</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>論文の要約</h3><p>問い、手法、数値つきの主要結果、明記された限界——撤回があれば最初に告げます。</p></div>
-      <div class="feature-card"><h3>著者調査</h3><p>h-index、引用数、ORCID と所属、加えて Google Scholar、X、LinkedIn のリンク。</p></div>
-      <div class="feature-card"><h3>撤回と状況</h3><p>Asta/Scite をモデルに、撤回、訂正、懸念表明をフラグ。</p></div>
-      <div class="feature-card"><h3>引用、関連研究、コード</h3><p>BibTeX、引用元・参照先論文、コード/データセットのリンク。</p></div>
+      <div class="feature-card"><h3>手法と結果</h3><p>サンプル数、比較群、効果量を尋ねられます。数値は原文の表で確認しましょう。</p></div>
+      <div class="feature-card"><h3>著者調査</h3><p>所属、ORCID プロフィール、引用数を調査。類似名の著者は、所属機関の比較で見分けられます。</p></div>
+      <div class="feature-card"><h3>訂正と撤回</h3><p>OpenAlex と Crossref で通知を確認します。網羅性は変動するので、出版社のページも確かめてください。</p></div>
+      <div class="feature-card"><h3>関連論文とコード</h3><p>引用元・引用先の論文を探し、成果の裏にあるデータとコードを特定します。</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">みんなの使い方</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>文献のトリアージ</h3><p>全文を読む価値のある論文を見極める。</p></div>
-      <div class="feature-card"><h3>情報源の検証</h3><p>著者の評価と、論文が撤回されていないかを確認。</p></div>
-      <div class="feature-card"><h3>正しく引用</h3><p>BibTeX エントリと参考文献リストを取得。</p></div>
-      <div class="feature-card"><h3>コードを探す</h3><p>成果の裏のリポジトリとデータセットを特定。</p></div>
+      <div class="feature-card"><h3>読むものを選ぶ</h3><p>Google Scholar の検索結果ページで重複をグループ化し、どれから開くべきか WebBrain に提案してもらいましょう。</p></div>
+      <div class="feature-card"><h3>グラフを読む</h3><p><strong>範囲を指定して解説</strong> を選び、グラフと凡例を選択。切り抜きを確認してからビジョンモデルへ送ります。</p></div>
+      <div class="feature-card"><h3>2 つの研究を比較</h3><p>各記事から箇所を保存し、<a href="/ai-web-research/ja/">選択範囲を比較</a>して、著者が同じ結果を測ったか確かめられます。</p></div>
+      <div class="feature-card"><h3>引用を文脈ごと保持</h3><p><strong>出典付きでコピー</strong> を使えば、原文の表現を、可能ならページタイトルとリンクとともに保持できます。</p></div>
     </div>
   </section>
 
@@ -885,20 +908,74 @@ WebBrain は分子式と 194.19 グラム/モルの分子量を挙げます。
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-moonlight" aria-labelledby="moonlight-title">
+    <h2 id="moonlight-title">WebBrain と Moonlight を比較：論文の読み方</h2>
+    <table aria-labelledby="moonlight-title">
+      <thead>
+        <tr><th scope="col">タスク</th><th scope="col">WebBrain</th><th scope="col">Moonlight</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">論文をさっと読む</th>
+          <td>問い、手法、主要な数値、限界について尋ねます。</td>
+          <td>3 行の要約と PDF の自動ハイライトから始めます。</td>
+        </tr>
+        <tr>
+          <th scope="row">図を読む</th>
+          <td>グラフを切り抜き、ビジョンモデルに軸の意味を尋ねます。</td>
+          <td>図、表、数式を選択すると、文脈に沿った解説が得られます。</td>
+        </tr>
+        <tr>
+          <th scope="row">引用をたどる</th>
+          <td>論文の参考文献と、それを引用した後続研究を調べます。</td>
+          <td>読みながら、引用された論文の要約をプレビューできます。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Moonlight の<a href="https://www.themoonlight.io/en" target="_blank" rel="noopener">リーダー機能</a>、<a href="https://www.themoonlight.io/en/reading-guide" target="_blank" rel="noopener">論文の読み方ガイド</a>、<a href="https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi" target="_blank" rel="noopener">Chrome Web Store の掲載ページ</a>を参照してください。</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-citeasy" aria-labelledby="citeasy-title">
+    <h2 id="citeasy-title">WebBrain と Citeasy を比較：参考文献の保存と引用</h2>
+    <table aria-labelledby="citeasy-title">
+      <thead>
+        <tr><th scope="col">タスク</th><th scope="col">WebBrain</th><th scope="col">Citeasy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">情報源を保存</th>
+          <td>選択したテキストをブラウザに保存、または出典付きでコピーできます。</td>
+          <td>論文、学位論文、書籍、レポートの参考文献を Citeasy に保存します。</td>
+        </tr>
+        <tr>
+          <th scope="row">引用を取得</th>
+          <td>ページに十分なメタデータがあれば、APA、MLA、BibTeX の下書きをコピーできます。</td>
+          <td>Citeasy が認識した書誌情報から APA または MLA の引用をコピーします。</td>
+        </tr>
+        <tr>
+          <th scope="row">レビューを書く</th>
+          <td>保存した箇所を比較し、2 つの情報源の食い違いを確認できます。</td>
+          <td>デスクトップアプリで引用を挿入し、参考文献を整理できます。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><a href="https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk" target="_blank" rel="noopener">Citeasy の Chrome Web Store ページ</a>(韓国語)を参照してください。</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">疑問に答えます</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>PDF にも対応?</summary>
-        <div class="faq-a">はい。スクレイプできるページのないファイルでも、自身のエクストラクターでオープン PDF を読みます。</div>
+        <summary>WebBrain は PDF や課金ウォール内の論文を要約できる?</summary>
+        <div class="faq-a">WebBrain はアクセス可能な PDF からテキストを抽出できます。スキャンページにはビジョンモデルが必要な場合も。要旨しかない場合、その要約は要旨の読み取りだと考えてください。</div>
       </details>
       <details class="faq-item">
-        <summary>Semantic Scholar でなく OpenAlex?</summary>
-        <div class="faq-a">Semantic Scholar の無料枠はレート制限されがちなので、WebBrain は OpenAlex を先に使い、Semantic Scholar をバックアップに保持します。</div>
+        <summary>撤回はどう確認する?</summary>
+        <div class="faq-a">対応論文では、状況確認の操作が論文の識別子に紐づいた通知を探します。検索が空でも、記録が存在しない・不完全なだけの可能性があります。引用前にジャーナルのページを確認してください。</div>
       </details>
       <details class="faq-item">
-        <summary>文献管理ツール?</summary>
-        <div class="faq-a">引用と BibTeX を生成し関連研究を探しますが、ライブラリは保存しません。</div>
+        <summary>APA、MLA、BibTeX の引用をコピーできる?</summary>
+        <div class="faq-a">はい。タイトル・著者・出版年のそろうページでテキストを選択し、その他… → コピーと保存 で引用の下書きをコピーできます。使う前に、名前・日付・書式を原文と照合してください。</div>
       </details>
     </div>
   </section>

@@ -1,4 +1,5 @@
 import { normalizePdfOcrResult, renderPdfOcrTextLayer } from '../agent/pdf-ocr.js';
+import { registerPdfReader } from './pdf-reader-actions.js';
 
 const api = globalThis.browser || globalThis.chrome;
 const elements = Object.fromEntries([
@@ -464,11 +465,8 @@ function updateCurrentPageFromScroll() {
   });
 }
 
-async function ocrCurrentPage() {
-  const pageNumber = state.currentPage;
-  if (!state.pdf || !Number.isInteger(state.streamInfo?.tabId) || state.streamInfo.tabId < 0 || state.ocrInFlight) return;
-  // The current page should already be rendered by the visible window, but a
-  // fast scroll may have moved on before the debounced render ran. Ensure it.
+async function renderedPage(pageNumber) {
+  // A jump from the panel or a fast scroll can target a virtualized page.
   if (!state.renderedPages.has(pageNumber)) {
     clearTimeout(state.windowRenderTimer);
     state.windowRenderTimer = null;
@@ -476,7 +474,13 @@ async function ocrCurrentPage() {
     const rendered = await ensureWindowAround(pageNumber, state.renderSequence, windowSequence).catch(() => false);
     if (rendered) updatePageControls();
   }
-  const pageView = state.pageViews.get(pageNumber);
+  return state.renderedPages.has(pageNumber) ? state.pageViews.get(pageNumber) : null;
+}
+
+async function ocrCurrentPage() {
+  const pageNumber = state.currentPage;
+  if (!state.pdf || !Number.isInteger(state.streamInfo?.tabId) || state.streamInfo.tabId < 0 || state.ocrInFlight) return;
+  const pageView = await renderedPage(pageNumber);
   const canvas = pageView?.querySelector('.pdf-canvas');
   if (!pageView || !canvas) return;
   setStatus(`Capturing page ${pageNumber} for OCR…`);
@@ -734,6 +738,9 @@ async function initialize() {
   }
   enableViewerControls();
   await renderAllPages();
+  // An explicit viewer's query string is not proof of the owning tab.
+  if (explicitViewer && (await api.tabs.getCurrent().catch(() => null))?.id !== streamInfo.tabId) return;
+  registerPdfReader({ api, streamInfo, pdf: state.pdf, pageText, renderedPage, scrollToPage });
 }
 
 initialize().catch(error => {

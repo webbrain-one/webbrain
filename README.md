@@ -82,6 +82,27 @@ WebBrain picks the mode for each message: it stays in Ask unless your message
 asks it to do something in the browser. Start a message with `/ask`, `/act` or
 `/dev` to choose the mode yourself.
 
+### Read and compare sources
+
+Open **Page actions** beside History to revisit suggestions during a chat.
+The menu adapts to the page. Try **Walk me through this page** to step through
+headings or PDF pages, or **Preview a link** to inspect the address and nearby
+text before asking WebBrain to read it.
+
+- **Show on page** under an answer looks for exact, unique passages in the
+  current document. Use **Check these claims** to ask for supporting quotes.
+  A matching quote tells you where the words appear. Read the context before
+  relying on the conclusion.
+- **Explain an area** lets you crop a screenshot of the visible tab. Review
+  the crop, edit the question and send it to a model that accepts images.
+- Select text and choose **More… → Copy & save**. You can copy the passage
+  with its source, copy Markdown, or save it locally. Pages with bibliographic
+  metadata also offer APA, MLA and BibTeX drafts. Review names and dates.
+- Open **Page actions → Saved selections** to compare two to six passages
+  from different pages. Only the selections you choose and their source
+  details go into the comparison. You can remove them individually or clear
+  the list.
+
 ## Pick a model
 
 **WebBrain Compass 1.0** is the default and needs no API key or local setup.
