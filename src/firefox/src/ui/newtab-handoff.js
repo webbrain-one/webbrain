@@ -1,5 +1,5 @@
 /**
- * Receives a task typed into the WebBrain new tab (newtab/src/features/agent).
+ * Receives a task typed into the WebBrain new tab (src/newtab/src/features/agent).
  *
  * The new tab stores { id, tabId, text, mode, createdAt, target } under a per-tab key
  * (`wbNewtabHandoff:<tabId>`, so two submissions can never overwrite each other)

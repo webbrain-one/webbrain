@@ -18055,7 +18055,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         // for a vision click a same-origin frame that shares its host: the
         // content script dispatches synthetic events there, and trusted
         // companion input on an embedded frame is refused (content.js
-        // prepareBidiTarget, firefox-companion/session.mjs). Chrome's CDP input
+        // prepareBidiTarget, src/firefox-companion/session.mjs). Chrome's CDP input
         // does reach cross-origin frames, so its agent.js resolves the frame.
         // A model-supplied _inputFrameUrl is always overwritten.
         const receivingFrameInput = inputReachesReceivingFrame(fnName, fnArgs);

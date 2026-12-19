@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { WebBrainCloudClient } from '../../ci/lib/webbrain-client.mjs';
+import { WebBrainCloudClient } from '../../../ci/lib/webbrain-client.mjs';
 
 const ACTIVE = new Set(['running', 'aborting', 'needs_user_input']);
 const FINISHED = new Set(['completed', 'failed', 'aborted']);

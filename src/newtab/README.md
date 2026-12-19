@@ -14,8 +14,8 @@ zips are built from git HEAD.
 Requires Node 20+ and npm.
 
 ```sh
-npm --prefix newtab ci
-npm --prefix newtab run build     # writes src/chrome/newtab and src/firefox/newtab
+npm --prefix src/newtab ci
+npm --prefix src/newtab run build # writes src/chrome/newtab and src/firefox/newtab
 ```
 
 From the repo root: `npm run build:newtab`. Then `npm run test:newtab`.

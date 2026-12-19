@@ -30,7 +30,7 @@ CHROME_REFRESH_TOKEN=
 
 ### Firefox
 
-Get the issuer and secret in [Developer Hub](https://addons.mozilla.org/en-US/developers/addon/api/key/). The script generates a short-lived JWT per request, checks WebBrain's ID and published version, uploads to the listed channel and waits for [AMO validation](https://mozilla.github.io/addons-server/topics/api/addons.html#upload-detail). Upload alone stops after validation. Submission creates a version with the Firefox package and a matching source archive containing src/firefox, newtab and dist/corresponding-source. See [new tab build instructions](../newtab/README.md) and the runtime README in the source archive. AMO inherits the previous license.
+Get the issuer and secret in [Developer Hub](https://addons.mozilla.org/en-US/developers/addon/api/key/). The script generates a short-lived JWT per request, checks WebBrain's ID and published version, uploads to the listed channel and waits for [AMO validation](https://mozilla.github.io/addons-server/topics/api/addons.html#upload-detail). Upload alone stops after validation. Submission creates a version with the Firefox package and a matching source archive containing src/firefox, src/newtab and dist/corresponding-source. See [new tab build instructions](../src/newtab/README.md) and the runtime README in the source archive. AMO inherits the previous license.
 
 ### Edge
 

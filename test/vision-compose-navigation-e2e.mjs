@@ -10,7 +10,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { test } from 'node:test';
 import { chromium } from 'playwright';
-import { BidiSession } from '../firefox-companion/session.mjs';
+import { BidiSession } from '../src/firefox-companion/session.mjs';
 import { firefoxBinary } from './firefox-binary.mjs';
 import { fixtureFixedChoiceReply } from './semantic-decision-stub.mjs';
 

@@ -26,7 +26,7 @@ Firefox n'a pas accès au Chrome DevTools Protocol (CDP).
 La saisie Firefox standard utilise des événements synthétiques
 (`isTrusted=false`), donc quelques gestionnaires React/Vue qui exigent une
 saisie approuvée peuvent ne pas se déclencher. Le
-**[compagnon BiDi Firefox](../../firefox-companion/README.md)** facultatif et
+**[compagnon BiDi Firefox](../../src/firefox-companion/README.md)** facultatif et
 expérimental comble cet écart : il ajoute le clic, le survol, la saisie de
 texte, les touches prises en charge, la pièce jointe de champ de fichier et la
 gestion native des boîtes de dialogue JavaScript, via WebDriver BiDi. Il
@@ -68,4 +68,4 @@ content-script après une navigation côté client sur Firefox.
 ## Voir aussi
 
 - [Architecture — différences clés entre Chrome et Firefox](architecture.md#différences-clés-entre-chrome-et-firefox)
-- [Compagnon Firefox](../../firefox-companion/README.md)
+- [Compagnon Firefox](../../src/firefox-companion/README.md)

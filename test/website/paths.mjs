@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 export const suiteRoot = path.dirname(fileURLToPath(import.meta.url));
-export const repositoryRoot = path.dirname(suiteRoot);
+export const repositoryRoot = path.resolve(suiteRoot, '../..');
 
 // Linked worktrees must share durable session ownership, including attempts
 // whose process exited before the effect could be reconciled.
@@ -18,5 +18,5 @@ export function sessionLockDirectory() {
   } catch { /* A source archive has no other linked worktrees. */ }
   // The existing root .env.* ignore rule also protects this shared subtree
   // before the harness branch is installed in the primary checkout.
-  return sharedSessionDirectory = path.join(primary, 'website-tests', 'artifacts', '.env.session-locks');
+  return sharedSessionDirectory = path.join(primary, 'test', 'website', 'artifacts', '.env.session-locks');
 }

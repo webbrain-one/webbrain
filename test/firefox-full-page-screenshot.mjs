@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BidiSession } from '../firefox-companion/session.mjs';
-import { nativeReplyMessages } from '../firefox-companion/native-messages.mjs';
+import { BidiSession } from '../src/firefox-companion/session.mjs';
+import { nativeReplyMessages } from '../src/firefox-companion/native-messages.mjs';
 import { FirefoxBidiClient } from '../src/firefox/src/bidi/client.js';
 import { saveScreenshot } from '../src/firefox/src/ui/screenshot-download.js';
 

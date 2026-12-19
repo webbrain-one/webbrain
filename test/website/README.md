@@ -1,7 +1,7 @@
 # Website tests
 
-This self-contained suite lives in the repository's root-level `website-tests/`
-directory. Its `.env`, account configuration, harness, scenarios, tests, guide,
+This self-contained suite lives in `test/website/`
+within the repository. Its `.env`, account configuration, harness, scenarios, tests, guide,
 profiles and report artifacts live here.
 
 The opt-in runner tests WebBrain using an explicitly selected local browser or
@@ -18,7 +18,7 @@ The directory is organized as follows (private files and generated directories
 are ignored):
 
 ```text
-website-tests/
+test/website/
   .env                         # private settings
   .env.example                 # tracked placeholders
   .env.authenticated.json      # private accounts and mutation scope
@@ -39,7 +39,7 @@ From the repository root:
 ```powershell
 npm install
 npx playwright install chromium
-Set-Location website-tests
+Set-Location test/website
 if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
 if (-not (Test-Path -LiteralPath .env.authenticated.json)) { Copy-Item config.example.json .env.authenticated.json }
 ```
@@ -70,7 +70,7 @@ E.164 phone, or Telegram peer ID. A contact display label alone is insufficient.
 
 ## Commands
 
-Run these from `website-tests/`. All relative configuration/report/profile paths
+Run these from `test/website/`. All relative configuration/report/profile paths
 resolve from this directory.
 
 ```powershell
@@ -281,9 +281,9 @@ same configured scope. Shared private execution locks also bind the selected
 profile/CDP endpoint/Cloud session independently of permissions, account scope,
 worktree and artifact directory. A changed allowlist cannot acquire the same
 browser concurrently. Keep the original configuration for recovery. Session locks live in the primary
-checkout's `website-tests/artifacts/.env.session-locks/` so linked worktrees also
+checkout's `test/website/artifacts/.env.session-locks/` so linked worktrees also
 coordinate pending effects; individual reports stay in this checkout's
-`website-tests/artifacts/`. The suite writes no durable session-lock files to
+`test/website/artifacts/`. The suite writes no durable session-lock files to
 OS temporary storage.
 Do not solve that condition by rerunning or changing the account configuration.
 

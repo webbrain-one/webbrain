@@ -50,7 +50,7 @@ Reconciliation: --request-id ID --run-id ID (only when an ambiguous Cloud attemp
 
 Default run: one owned local installed-extension file-transfer fixture.
 Live runs require private explicit session, account, recipient and mutation configuration.
-Run from website-tests/. See README.md. No live cases run in ordinary npm test.
+Run from test/website/. See README.md. No live cases run in ordinary npm test.
 `;
 
 export async function main(argv = process.argv.slice(2), { cwd = suiteRoot, env = process.env, backendFactory = createBackend } = {}) {

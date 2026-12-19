@@ -51,7 +51,7 @@ export const DEFAULT_CONFIG_SETTINGS = Object.freeze({
   alwaysAllowApiMutations: true,
   apiMutationObserverEnabled: true,
   pdfViewerEnabled: true,
-  // Chrome's Settings → General → New tab switch (opt-in, newtab/src/lib/gate.js).
+  // Chrome's Settings → General → New tab switch (opt-in, src/newtab/src/lib/gate.js).
   // Firefox has no switch and never reads it, but carries it like
   // pdfViewerEnabled so both builds share one schema and a Chrome export keeps
   // the choice through a Firefox round trip.

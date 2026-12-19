@@ -112,7 +112,7 @@ test('attached browser disconnects and preserves its user-owned context', async 
 });
 
 test('installed Chrome loads WebBrain through the dedicated profile debugging pipe', async t => {
-  const extensionPath = fileURLToPath(new URL('../src/chrome', import.meta.url));
+  const extensionPath = fileURLToPath(new URL('../../src/chrome', import.meta.url));
   const { backend, calls, profile } = await rig(t, { role: { channel: 'chrome', extensionPath } });
   await backend.connect();
   const [, launchedProfile, settings] = calls.find(call => call[0] === 'launch');
@@ -559,7 +559,7 @@ test('installed MV3 extension reports real source and attached-browser detach pr
 }, async t => {
   const { chromium } = createRequire(import.meta.url)('playwright');
   const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'webbrain-auth-local-installed-'));
-  const extensionPath = fileURLToPath(new URL('../src/chrome/', import.meta.url));
+  const extensionPath = fileURLToPath(new URL('../../src/chrome/', import.meta.url));
   let providerRequests = 0;
   let observedActualPage = false;
   const server = http.createServer(async (request, response) => {

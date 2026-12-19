@@ -6,7 +6,7 @@ The optional local companion connects WebBrain to Firefox WebDriver BiDi. Standa
 
 Requires Node.js 22 or newer with the built-in WebSocket API, and a current Firefox. Tested on Firefox 155.0.1 on macOS. macOS and Linux installation is supported; Windows is not yet validated.
 
-1. From this checkout, run `node firefox-companion/install.mjs`. This installs a native-messaging manifest and launcher for the current user. Keep the checkout and Node executable in their installed locations; rerun the installer after moving either.
+1. From this checkout, run `node src/firefox-companion/install.mjs`. This installs a native-messaging manifest and launcher for the current user. Keep the checkout and Node executable in their installed locations; rerun the installer after moving either.
 2. Quit Firefox, then start it with remote automation enabled:
 
    - macOS: `/Applications/Firefox.app/Contents/MacOS/firefox --remote-debugging-port 9222`
