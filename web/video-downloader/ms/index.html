@@ -617,6 +617,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -753,7 +776,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Pemuat turun video</p>
       <h1 id="landing-title">Simpan video awam sebagai MP4</h1>
-      <p class="lede">Buka satu hantaran awam dan minta WebBrain <strong>memuat turun video ini</strong>. Pada laman yang disokong, anda akan mendapat satu MP4 dengan gambar dan suara bersama.</p>
+      <p class="lede">Buka satu hantaran awam dan minta WebBrain <strong>memuat turun video ini</strong>. Pada laman yang disokong, muat turun lalai ialah MP4 dengan gambar dan suara. Anda juga boleh meminta audio sahaja atau menetapkan had resolusi video.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Pasang Sambungan</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Beri bintang di GitHub</a>
@@ -838,9 +861,37 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">Cara ia berfungsi</h2>
     <div class="steps">
       <div class="step-card"><h3>Buka hantarannya</h3><p>Buka hantaran atau video individu itu dalam tab sendiri. Pilih video yang anda miliki atau yang anda ada kebenaran untuk memuat turunnya.</p></div>
-      <div class="step-card"><h3>Minta WebBrain menyimpannya</h3><p>Dalam panel sisi, pilih <strong>Bertindak</strong> dan taip “Muat turun video ini.” Benarkan muat turun apabila diminta.</p></div>
-      <div class="step-card"><h3>Cari fail MP4 itu</h3><p>Setelah FreeSkillz.xyz selesai menyediakan fail, buka senarai Muat Turun pelayar anda untuk memutarkannya atau mencarinya pada cakera.</p></div>
+      <div class="step-card"><h3>Minta WebBrain menyimpannya</h3><p>Pilih <strong>Bertindak</strong> dalam sembang baharu. Minta “Muat turun video ini” untuk MP4 lalai, atau gunakan anak panah di sebelah cadangan itu untuk audio sahaja atau had resolusi. Benarkan muat turun apabila diminta.</p></div>
+      <div class="step-card"><h3>Cari failnya</h3><p>Setelah FreeSkillz.xyz selesai menyediakan fail, buka senarai Muat Turun pelayar anda untuk memutarkannya atau mencarinya pada cakera.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-cococut" aria-labelledby="cococut-title">
+    <h2 id="cococut-title">Perbandingan WebBrain dan CocoCut: pilihan muat turun video</h2>
+    <table aria-labelledby="cococut-title">
+      <thead>
+        <tr><th scope="col">Tugasan</th><th scope="col">WebBrain</th><th scope="col">CocoCut</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Pilih video</th>
+          <td>Buka hantaran video awam yang disokong dan gunakan cadangan muat turun dalam panel sisi.</td>
+          <td>Buka ikon bar alat dan pilih fail yang dikesan. Sesetengah halaman perlu diputar dahulu.</td>
+        </tr>
+        <tr>
+          <th scope="row">Tetapkan kualiti</th>
+          <td>Buka <strong>Pilihan muat turun</strong> dan tetapkan ketinggian maksimum 360p atau 720p.</td>
+          <td>Pilih resolusi yang tersedia daripada strim yang dikesan.</td>
+        </tr>
+        <tr>
+          <th scope="row">Simpan audio</th>
+          <td>Pilih <strong>Audio sahaja</strong> untuk meminta runut bunyi.</td>
+          <td>Pilih format audio daripada pilihan yang tersedia.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain menghantar URL awam dan pilihan anda kepada FreeSkillz.xyz. Menu ini memerlukan perkhidmatan terbina dalam tersebut. Sumber menentukan format dan kualiti yang tersedia, jadi had 720p boleh menghasilkan video yang lebih kecil.</p>
+    <p>Lihat <a href="https://cococut.net/tutorial.html" target="_blank" rel="noopener">tutorial muat turun CocoCut</a> dan <a href="https://cococut.net/articles/supported-formats.html" target="_blank" rel="noopener">format serta resolusi yang disokong</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

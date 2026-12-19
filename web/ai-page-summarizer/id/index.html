@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ringkas Halaman Web Mana Pun dengan AI — Gratis &amp; Open-Source | WebBrain</title>
-  <meta name="description" content="Satu klik di panel samping peramban Anda: ringkas halaman web, artikel, laporan, atau PDF mana pun dengan AI. Mode Tanya hanya-baca, dukungan dokumen panjang, jawaban multibahasa, dan dukungan model lokal. Gratis dan open-source.">
+  <meta name="description" content="Ringkas halaman web dan PDF di panel samping. Telusuri artikel per judul bagian, temukan bagian yang dikutip, atau minta model visi menjelaskan sebuah grafik.">
   <meta property="og:title" content="Ringkas Halaman Web Mana Pun dengan AI — Gratis &amp; Open-Source | WebBrain">
-  <meta property="og:description" content="Satu klik di panel samping peramban Anda: ringkas halaman web, artikel, laporan, atau PDF mana pun dengan AI. Mode Tanya hanya-baca, dukungan dokumen panjang, jawaban multibahasa, dan dukungan model lokal. Gratis dan open-source.">
+  <meta property="og:description" content="Ringkas halaman web dan PDF di panel samping. Telusuri artikel per judul bagian, temukan bagian yang dikutip, atau minta model visi menjelaskan sebuah grafik.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-page-summarizer/id/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ringkas Halaman Web Mana Pun dengan AI — Gratis &amp; Open-Source | WebBrain">
-  <meta name="twitter:description" content="Satu klik di panel samping peramban Anda: ringkas halaman web, artikel, laporan, atau PDF mana pun dengan AI. Mode Tanya hanya-baca, dukungan dokumen panjang, jawaban multibahasa, dan dukungan model lokal. Gratis dan open-source.">
+  <meta name="twitter:description" content="Ringkas halaman web dan PDF di panel samping. Telusuri artikel per judul bagian, temukan bagian yang dikutip, atau minta model visi menjelaskan sebuah grafik.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Satu klik di panel samping peramban Anda: ringkas halaman web, artikel, laporan, atau PDF mana pun dengan AI. Mode Tanya hanya-baca, dukungan dokumen panjang, jawaban multibahasa, dan dukungan model lokal. Gratis dan open-source.",
+      "description": "Ringkas halaman web dan PDF di panel samping. Telusuri artikel per judul bagian, temukan bagian yang dikutip, atau minta model visi menjelaskan sebuah grafik.",
       "url": "https://webbrain.one/ai-page-summarizer/id/",
       "inLanguage": "id-ID",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -76,7 +76,7 @@
           "name": "Bisakah ia merangkum PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bisa — buka PDF di peramban dan minta. WebBrain membaca dokumen dengan progres terlihat dan bisa menjawab pertanyaan tentang bagian tertentu."
+            "text": "Bisa, jika PDF berisi teks yang terbaca. Untuk gambar atau hasil pindai, model visi bisa membantu menjelaskan area yang terlihat."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Bagaimana dengan artikel yang sangat panjang?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Manajemen konteks cerdas membaca dalam beberapa tahap: pembacaan lanjutan menarik sisa halaman, dan pemangkasan hemat token menjaga percakapan tetap di dalam jendela model."
+            "text": "WebBrain membaca halaman panjang secara bertahap. Tanyakan bagian mana saja yang sudah dicakup, lalu minta pembacaan lebih teliti atas bagian yang terlewat."
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "Bisakah ia bekerja di halaman berbayar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jika Anda bisa melihatnya, WebBrain bisa membacanya — ia memakai peramban Anda yang sudah login. Saat paywall menghalangi teks, ia melaporkannya apa adanya."
+            "text": "WebBrain hanya bisa merangkum teks yang bisa dijangkaunya. Jika yang Anda lihat hanya pratinjau, periksa apakah jawabannya mencakup artikel lengkapnya."
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "Akankah peringkasan mengubah halaman?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tidak. Mode Tanya hanya-baca secara bawaan: tidak mengklik apa pun, tidak mengirim apa pun, dan tidak mengubah apa pun. Ia bisa menutup banner cookie demi melihat halamannya, dan mengatakannya."
+            "text": "Mode Tanya bersifat hanya-baca. Anda bisa meninjau ringkasan dan mengajukan pertanyaan lanjutan tanpa mengirim formulir atau menyunting halaman."
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "Model mana yang sebaiknya saya pakai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Apa saja. Peringkasan cukup ringan untuk model lokal kecil lewat Ollama atau LM Studio; pakai model cloud saat Anda butuh sintesis lintas beberapa halaman."
+            "text": "Anda bisa meringkas teks dengan model lokal lewat Ollama atau LM Studio. Untuk bertanya tentang gambar yang dipotong, pilih model yang menerima gambar."
           }
         }
       ]
@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -761,7 +784,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Peringkas halaman AI</p>
       <h1 id="landing-title">Ringkas halaman web mana pun — artikel, laporan, PDF</h1>
-      <p class="lede">Buka sebuah halaman dan minta “ringkas ini”. WebBrain membaca seluruh dokumen — menggulir, memperluas, mengikuti strukturnya — dan menjawab dalam bahasa Anda. Mode Tanya hanya-baca berarti tidak ada yang berubah di halaman selama ia membaca.</p>
+      <p class="lede">Minta pokok-pokok sebuah artikel atau laporan. Ketika sebuah detail penting, kembali ke bagiannya, baca bagian di sekitarnya, atau pilih grafik untuk dilihat lebih dekat.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Pasang Ekstensi</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Beri bintang di GitHub</a>
@@ -844,9 +867,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Cara kerjanya</h2>
     <div class="steps">
-      <div class="step-card"><h3>Buka halamannya</h3><p>Artikel, laporan, bacaan panjang, PDF, bahkan dasbor — apa pun yang tidak sempat Anda baca.</p></div>
-      <div class="step-card"><h3>Tanya</h3><p>“Ringkas ini dalam lima poin.” Mode Tanya hanya-baca: ia menjawab dari halaman tanpa mengklik, mengirim, atau mengubah apa pun.</p></div>
-      <div class="step-card"><h3>Telusuri lebih jauh</h3><p>Lanjutkan di percakapan yang sama: “Apa katanya soal harga?” “Bandingkan dengan tab yang lain.” Konteks terbawa antar-giliran.</p></div>
+      <div class="step-card"><h3>Buka halamannya</h3><p>Mulai dari artikel, laporan, atau PDF yang bisa Anda baca di peramban.</p></div>
+      <div class="step-card"><h3>Minta ringkasan singkat</h3><p>Coba “Sebutkan tiga temuan utama dan kutip kalimat yang mendukung masing-masing.”</p></div>
+      <div class="step-card"><h3>Periksa redaksinya</h3><p>Pilih <strong>Tampilkan di halaman</strong> di bawah sebuah jawaban untuk menemukan bagian yang cocok di halaman web yang didukung. Baca apa yang mendahului dan mengikuti bagian itu.</p></div>
     </div>
   </section>
 
@@ -861,20 +884,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Apa yang dapat dilakukannya</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Dokumen panjang</h3><p>Pembacaan lanjutan menarik sisa halaman panjang dalam beberapa tahap, dan pemangkasan riwayat menjaganya tetap di dalam jendela model — bahkan model lokal kecil.</p></div>
-      <div class="feature-card"><h3>PDF juga</h3><p>Buka PDF di peramban dan ajukan pertanyaan yang sama; pembacaan dokumen melaporkan progres sambil jalan.</p></div>
-      <div class="feature-card"><h3>Multibahasa</h3><p>Antarmukanya hadir dalam 22 bahasa, dan jawabannya datang dalam bahasa Anda — termasuk ringkasan halaman berbahasa asing.</p></div>
-      <div class="feature-card"><h3>Sadar paywall</h3><p>Jika paywall menyembunyikan teksnya, ia mengatakannya apa adanya, bukan merangkum cuplikannya.</p></div>
+      <div class="feature-card"><h3>Bacaan terpandu</h3><p>Pilih <strong>Pandu saya menjelajahi halaman ini</strong> di <strong>Tindakan halaman</strong> untuk berpindah antar-judul bagian dan menanyakan sebuah bagian.</p></div>
+      <div class="feature-card"><h3>Ringkasan PDF</h3><p>Tanyakan tentang halaman atau bagian tertentu dari PDF yang teksnya bisa diekstrak.</p></div>
+      <div class="feature-card"><h3>Jelaskan area</h3><p>Pilih sebuah grafik dan keterangannya, tinjau potongannya, lalu kirim ke model visi. Tanyakan apa yang berubah dan satuan apa yang dipakai grafik itu.</p></div>
+      <div class="feature-card"><h3>Ringkasan multibahasa</h3><p>Minta ringkasan dalam bahasa Anda dan pertahankan istilah kunci dalam redaksi aslinya.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Untuk apa orang menggunakannya</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Bacaan panjang dan newsletter</h3><p>Tentukan apa yang layak mendapat perhatian Anda — dan dapatkan intisari dari yang tidak.</p></div>
-      <div class="feature-card"><h3>Paper dan laporan</h3><p>Metodologi, temuan, dan catatan penting dalam poin-poin, dari dokumen aslinya.</p></div>
-      <div class="feature-card"><h3>Ketentuan, kebijakan, kontrak</h3><p>Cari tahu apa yang mengikat Anda di halaman ini.</p></div>
-      <div class="feature-card"><h3>Thread dan kolom komentar</h3><p>Ringkas diskusinya, bukan hanya posting-annya.</p></div>
+      <div class="feature-card"><h3>Bacaan panjang dan newsletter</h3><p>Temukan argumen utamanya dan tentukan bagian mana yang layak dilihat lebih teliti.</p></div>
+      <div class="feature-card"><h3>Paper dan laporan</h3><p>Periksa metode, hasil, dan keterbatasannya. Lihat <a href="/ai-research-assistant/id/#webbrain-vs-moonlight">WebBrain vs. Moonlight untuk membaca paper</a>.</p></div>
+      <div class="feature-card"><h3>Ketentuan dan kebijakan</h3><p>Temukan batas waktu pembatalan, lalu periksa pengecualian yang berlaku.</p></div>
+      <div class="feature-card"><h3>Utas dan komentar</h3><p>Pisahkan klaim penulis dari bantahan dalam balasan yang terlihat.</p></div>
     </div>
   </section>
 
@@ -887,28 +910,56 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain vs. DeepL: menerjemahkan dan menyunting teks</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">Tugas</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Terjemahkan frasa</th>
+          <td>Pilih <strong>Terjemahkan → Gaya → Alternatif</strong> untuk meminta model Anda redaksi lain atas sebuah bagian.</td>
+          <td>Pilih teks, tentukan bahasa target, dan tinjau alternatif di jendela terjemahan.</td>
+        </tr>
+        <tr>
+          <th scope="row">Periksa istilah</th>
+          <td>Untuk pilihan hingga 120 karakter, <strong>Kamus</strong> meminta model Anda menjelaskan istilah itu.</td>
+          <td>Cari kata di kamus atau tinjau alternatif terjemahan.</td>
+        </tr>
+        <tr>
+          <th scope="row">Perbaiki balasan</th>
+          <td>Pilih <strong>Koreksi</strong> untuk versi yang lebih singkat, lebih jelas, formal, atau ramah. Salin hasilnya saat siap.</td>
+          <td>Gunakan DeepL Write untuk menyesuaikan tata bahasa dan gaya, lalu ganti teks di kolom itu.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain mengirim teks terpilih ke model yang Anda konfigurasikan. Draf asli tetap di tempatnya selama Anda meninjau sarannya.</p>
+    <p>Lihat <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">panduan terjemahan DeepL</a>, <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">panduan DeepL Write</a>, dan <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">ekstensi Chrome DeepL</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Pertanyaan, terjawab</h2>
     <div class="faq-list">
       <details class="faq-item">
         <summary>Bisakah ia merangkum PDF?</summary>
-        <div class="faq-a">Bisa — buka PDF di peramban dan minta. WebBrain membaca dokumen dengan progres terlihat dan bisa menjawab pertanyaan tentang bagian tertentu.</div>
+        <div class="faq-a">Bisa, jika PDF berisi teks yang terbaca. Untuk gambar atau hasil pindai, model visi bisa membantu menjelaskan area yang terlihat.</div>
       </details>
       <details class="faq-item">
         <summary>Bagaimana dengan artikel yang sangat panjang?</summary>
-        <div class="faq-a">Manajemen konteks cerdas membaca dalam beberapa tahap: pembacaan lanjutan menarik sisa halaman, dan pemangkasan hemat token menjaga percakapan tetap di dalam jendela model.</div>
+        <div class="faq-a">WebBrain membaca halaman panjang secara bertahap. Tanyakan bagian mana saja yang sudah dicakup, lalu minta pembacaan lebih teliti atas bagian yang terlewat.</div>
       </details>
       <details class="faq-item">
         <summary>Bisakah ia bekerja di halaman berbayar?</summary>
-        <div class="faq-a">Jika Anda bisa melihatnya, WebBrain bisa membacanya — ia memakai peramban Anda yang sudah login. Saat paywall menghalangi teks, ia melaporkannya apa adanya.</div>
+        <div class="faq-a">WebBrain hanya bisa merangkum teks yang bisa dijangkaunya. Jika yang Anda lihat hanya pratinjau, periksa apakah jawabannya mencakup artikel lengkapnya.</div>
       </details>
       <details class="faq-item">
         <summary>Akankah peringkasan mengubah halaman?</summary>
-        <div class="faq-a">Tidak. Mode Tanya hanya-baca secara bawaan: tidak mengklik apa pun, tidak mengirim apa pun, dan tidak mengubah apa pun. Ia bisa menutup banner cookie demi melihat halamannya, dan mengatakannya.</div>
+        <div class="faq-a">Mode Tanya bersifat hanya-baca. Anda bisa meninjau ringkasan dan mengajukan pertanyaan lanjutan tanpa mengirim formulir atau menyunting halaman.</div>
       </details>
       <details class="faq-item">
         <summary>Model mana yang sebaiknya saya pakai?</summary>
-        <div class="faq-a">Apa saja. Peringkasan cukup ringan untuk model lokal kecil lewat Ollama atau LM Studio; pakai model cloud saat Anda butuh sintesis lintas beberapa halaman.</div>
+        <div class="faq-a">Anda bisa meringkas teks dengan model lokal lewat Ollama atau LM Studio. Untuk bertanya tentang gambar yang dipotong, pilih model yang menerima gambar.</div>
       </details>
     </div>
   </section>

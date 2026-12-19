@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>در چند دقیقه WebBrain را راه‌اندازی کنید</strong>
       <p>نصب کنید، مدلی انتخاب کنید و اولین کارتان را اجرا کنید — با نماگرفت.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">مقایسه WebBrain و Monica: بازاستفاده از پرامپت در مرورگر</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">کار</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">ذخیره یک پرامپت</th>
+          <td>به پرامپت نام بدهید و متنش را ذخیره کنید؛ تا ۵۰ پرامپت روی این دستگاه.</td>
+          <td>پرامپت شخصی بسازید یا پرامپت‌های عمومی را به نشانک‌ها بیفزایید.</td>
+        </tr>
+        <tr>
+          <th scope="row">پیداکردن دوباره</th>
+          <td>با <code>/prompts review</code> در نام و متن پرامپت‌ها به دنبال «review» بگردید.</td>
+          <td><code>/</code> را تایپ کنید یا از دکمه کتابخانه پرامپت در جعبه چت استفاده کنید.</td>
+        </tr>
+        <tr>
+          <th scope="row">تطبیق با کار</th>
+          <td>پرامپت را به‌شکل پیش‌نویس جای‌گذاری کنید، برای صفحه فعلی ویرایشش کنید و آماده که شد بفرستید.</td>
+          <td>به پرسش‌های قالب پاسخ دهید؛ مثلاً کدام موضوع یا کدام زبان.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>مثلاً «تاریخ تمدید، مهلت لغو و هزینه‌ها را فهرست کن.» را ذخیره کنید؛ در صفحه هر تأمین‌کننده جای‌گذاریش کنید و شرایطی را که می‌خواهید بررسی شود بیفزایید.</p>
+    <p><a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">راهنمای چت و کتابخانه پرامپت Monica</a> و <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">قالب‌های پرامپت Monica</a> را ببینید.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

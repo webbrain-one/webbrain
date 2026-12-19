@@ -1,4 +1,6 @@
+import { installPageActions } from './page-actions.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
+import { openPromptLibrary } from './prompt-library.js';
 import { historyRecoveryMetadata } from '../chat-history-recovery.js';
 import { filenameInConfiguredDownloadDirectory } from '../download-directory.js';
 import { renderPageFeedbackNote } from './page-feedback-ui.js';
@@ -15,6 +17,7 @@ import { mountActivityBrain } from './activity-brain.js';
 import { createComposerModePins } from './composer-mode-pin.js';
 import { reportSidePanelPresence } from '../sidepanel-presence.js';
 import { t, getLocale, setLocale, LANGUAGES, applyDOMTranslations, translationsForKey } from './i18n.js';
+import { bindScreenshotMarkup } from './screenshot-markup.js';
 import { CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY, uploadApprovalCard } from '../agent/permission-gate.js';
 import { sanitizeMarkdownLinks, linkifyPlainUrls } from './markdown-link.js';
 import { installChatLinkIcons } from './chat-link-icons.js';
@@ -909,6 +912,7 @@ let selectionAskActionLocale = '';
 let selectionAskActionLabel = '';
 const SLASH_COMMANDS = [
   { value: '/help', usage: '/help', descriptionKey: 'sp.slash.help', action: 'show', outOfBand: true },
+  { value: '/prompts', usage: '/prompts [search]', descriptionKey: 'sp.slash.prompts', action: 'show', acceptsPayload: true },
   {
     value: '/schedule',
     usage: '/schedule [prompt] | /schedule --list',
@@ -3630,7 +3634,7 @@ function nodeHasAssistantRenderableContent(node) {
   if (node.nodeType !== 1) return false;
   // Copy controls accompany output; their invisible labels must not reveal
   // an empty reply after its text is cleared or its progress log is hidden.
-  if (node.matches?.('.msg-copy-btn, .code-copy-btn')) return false;
+  if (node.matches?.('.msg-copy-btn, .code-copy-btn, .pa-evidence')) return false;
   if (!progressContentNodeIsVisible(node)) return false;
   if (node.matches?.(ASSISTANT_RENDERABLE_ELEMENT_SELECTOR)) return true;
   for (const child of node.childNodes || []) {
@@ -6044,6 +6048,7 @@ async function switchToTab(newTabId) {
       captureInputDraftForTab(outgoingTabId);
     }
 
+    document.querySelector('dialog.prompt-library[open]')?.close();
     currentTabId = newTabId;
     currentAssistantEl = null;
     resetChatNavigation();
@@ -6828,6 +6833,26 @@ document.addEventListener('wb-locale-changed', () => {
   void refreshRecommendedActions();
 });
 
+function videoDownloadControl(button, options) {
+  const group = document.createElement('div');
+  group.className = 'recommended-video-download';
+  const select = document.createElement('select');
+  const label = t('sp.recommended.download_options');
+  select.title = label;
+  select.setAttribute('aria-label', label);
+  const placeholder = new Option(label, '');
+  placeholder.hidden = true;
+  select.appendChild(placeholder);
+  options.forEach((option, index) => select.add(new Option(option.label, String(index))));
+  select.addEventListener('change', () => {
+    const action = options[select.value];
+    select.value = '';
+    if (action && select.isConnected) void runRecommendedAction(action);
+  });
+  group.append(button, select);
+  return group;
+}
+
 async function refreshRecommendedActions() {
   const requestId = ++recommendationsRequestId;
   if (!recommendedActionsEl || !recommendedActionsListEl || !shouldShowRecommendedActions({
@@ -6861,6 +6886,9 @@ async function refreshRecommendedActions() {
     // tab the extra pill slots instead of silently dropping one.
     const maxActions = isDocumentTabUrl(sourceUrl) ? 6 : 4;
     const actions = buildRecommendedActions(pageInfo, { max: maxActions, webbrainPromotionVariant });
+    const videoOptionsAvailable = actions.some(action => action.videoOptions)
+      && await sendToBackground('video_download_options_available', { tabId }).catch(() => false);
+    if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     recommendedActionsListEl.replaceChildren();
     actions.forEach((action) => {
       const actionForClick = sourceUrl ? { ...action, sourceUrl } : action;
@@ -6875,7 +6903,8 @@ async function refreshRecommendedActions() {
       }
       btn.dataset.prompt = action.prompt;
       btn.addEventListener('click', () => runRecommendedAction(actionForClick));
-      recommendedActionsListEl.appendChild(btn);
+      recommendedActionsListEl.appendChild(videoOptionsAvailable === true && action.videoOptions
+        ? videoDownloadControl(btn, action.videoOptions) : btn);
     });
     recommendedActionsEl.classList.toggle('hidden', actions.length === 0);
     animateWebbrainPromotionOnce();
@@ -9825,6 +9854,7 @@ function bindScreenshotSaveButton(btn) {
 
 function rebindScreenshotSaveButtons(root = document) {
   root.querySelectorAll?.('.screenshot-save-btn').forEach(bindScreenshotSaveButton);
+  bindScreenshotMarkup(root);
 }
 
 function addScreenshotResultMessage(dataUrl, options = {}) {
@@ -10003,6 +10033,30 @@ async function parseSlashCommands(text, tabId = currentTabId, options = {}) {
 
   if (action === 'help') {
     addPersistentSlashMessage(systemHtml(buildSlashCommandDetailHtml(command)));
+    return '';
+  }
+
+  if (command.value === '/prompts') {
+    const active = () => tabSwitchTransitionId == null && sameTabId(tabId, currentTabId) && sameTabId(tabId, renderedTabId);
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!active()) return '';
+    if (!tab || tab.incognito !== false) {
+      showComposerToast(t('sp.prompts.private'));
+      return '';
+    }
+    await openPromptLibrary({
+      active, query: payload, toast: message => showComposerToast(message),
+      isCommand: value => value.trimStart().startsWith('/') || !!parseTrailingRunCaptureDirective(value),
+      insert(value) {
+        if (!active() || inputEl.value || isProcessing) return false;
+        resetComposerHistoryNavigation(tabId);
+        inputEl.value = value;
+        inputEl.setSelectionRange(value.length, value.length);
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        inputEl.focus();
+        return true;
+      },
+    });
     return '';
   }
 
@@ -11570,6 +11624,7 @@ function expirePlanReviewCards({
       if (isPlanReviewTimeoutTerminal(textEl.textContent)) {
         textEl.replaceChildren(historyNote);
         assistantEl.querySelector('.msg-copy-btn')?.remove();
+        assistantEl.querySelector('.pa-evidence')?.remove();
       } else {
         // Anything already streamed before the plan card is real output; keep it.
         textEl.appendChild(historyNote);
@@ -15584,6 +15639,14 @@ function addMessageCopyButton(msgEl) {
   btn.className = 'msg-copy-btn';
   btn.textContent = t('sp.copy');
   btn.title = t('sp.copy.message.title');
+  if (document.getElementById('page-actions') && msgEl.matches('.message.assistant') && !content.querySelector('.pa-evidence')) {
+    // The answer is matched only when the user asks. Restored buttons use delegation.
+    const evidence = document.createElement('button');
+    evidence.type = 'button';
+    evidence.className = 'pa-evidence';
+    evidence.textContent = t('sp.page.evidence');
+    content.append(evidence);
+  }
   bindMessageCopyButton(btn);
   content.appendChild(btn);
   return btn;
@@ -15833,8 +15896,11 @@ function handleRecordingEscapeKey(e) {
 }
 
 async function handleGlobalKeydown(e) {
+  if (e.target?.closest?.('dialog[open].explain-area, #page-actions[open]')) return;
   if (e.defaultPrevented) return;
+  if (e.target?.closest?.('dialog.screenshot-markup[open]')) return;
 
+  if (e.target?.closest?.('dialog.prompt-library[open]')) return;
   const scaleAction = uiScaleShortcutAction(e);
   if (scaleAction) {
     e.preventDefault();
@@ -17698,6 +17764,36 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('wb-locale-changed', () => standaloneRagReadiness?.render());
 globalThis.addEventListener('pagehide', () => standaloneRagReadiness?.close(), { once: true });
 startInputPlaceholderRotation();
+if (!isStandaloneWindow) {
+  installPageActions({
+    tab: () => currentTabId,
+    busy: () => isProcessing || isConversationClearInProgress(currentTabId),
+    hasDraft: () => !!inputEl.value.trim() || isAttachmentReadPendingForTab(currentTabId)
+      || getPendingAttachmentsForTab(currentTabId, { create: false }).length > 0,
+    scoped: () => isSelectionGroundedForTab(),
+    toast: showComposerToast,
+    readInfo: tabId => sendToBackground('get_page_info', { tabId }),
+    run: runRecommendedAction,
+    compare: (tabId, label, prompt) => {
+      inputEl.value = label;
+      autoResizeInput();
+      return sendMessage({
+        __mode: 'ask', __agentTabId: tabId, __agentDisplayText: label, __agentPrompt: prompt,
+        sourceGrounding: SELECTION_ONLY_SOURCE_GROUNDING, selectionAction: 'custom',
+      });
+    },
+    stage: async (file, tabId) => {
+      const count = getPendingAttachmentsForTab(tabId).length;
+      await handleAttachedFiles([file], tabId);
+      if (tabId !== currentTabId || getPendingAttachmentsForTab(tabId).length <= count) return;
+      if (!inputEl.value.trim()) {
+        inputEl.value = '/ask ' + t('sp.page.explainDraft');
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      inputEl.focus();
+    },
+  });
+}
 init();
 
 

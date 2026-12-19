@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { FirefoxBidiClient } from '../src/firefox/src/bidi/client.js';
-import { BidiSession } from '../firefox-companion/session.mjs';
+import { BidiSession } from '../src/firefox-companion/session.mjs';
 import { installPageFeedback, pageFeedbackMethods, validateNativePageDispatch } from '../src/firefox/src/agent/page-feedback.js';
 
 const id = () => crypto.randomUUID();
@@ -86,8 +86,8 @@ test('the companion reads a saved download only as the browser recorded it', asy
     assert.equal((await lstat(link)).isSymbolicLink(), true);
     await assert.rejects(session.readSavedDownload(runId, { ...record, filename: link }), /not a regular file/);
     // The largest file the companion returns still fits a native reply; a larger one is refused with the fallback marker.
-    const { nativeReplyMessages } = await import('../firefox-companion/native-messages.mjs');
-    const { SAVED_DOWNLOAD_TOO_LARGE } = await import('../firefox-companion/session.mjs');
+    const { nativeReplyMessages } = await import('../src/firefox-companion/native-messages.mjs');
+    const { SAVED_DOWNLOAD_TOO_LARGE } = await import('../src/firefox-companion/session.mjs');
     const limit = 24 * 1024 * 1024 - 64 * 1024;
     const largest = join(dir, 'largest.bin');
     await writeFile(largest, Buffer.alloc(limit, 1));
@@ -476,7 +476,7 @@ test('installer and native launcher preserve Firefox message framing and command
   const { spawnSync } = await import('node:child_process');
   const directory = await mkdtemp(join(tmpdir(), 'webbrain-native-test-'));
   try {
-    const install = spawnSync(process.execPath, ['firefox-companion/install.mjs', directory], { encoding: 'utf8' });
+    const install = spawnSync(process.execPath, ['src/firefox-companion/install.mjs', directory], { encoding: 'utf8' });
     assert.equal(install.status, 0, install.stderr);
     const manifest = JSON.parse(await readFile(join(directory, 'one.webbrain.bidi.json'), 'utf8'));
     // On Windows the wrapper is a .cmd batch file, which Node cannot spawn
@@ -798,7 +798,7 @@ test('release workflows run the full suite on the companion runtime', async () =
 // ── Vision mode's point input (point_input) ────────────────────────────────
 
 test('the companion reports point input when it connects', async () => {
-  const { COMPANION_CAPABILITIES } = await import('../firefox-companion/session.mjs');
+  const { COMPANION_CAPABILITIES } = await import('../src/firefox-companion/session.mjs');
   assert.deepEqual([...COMPANION_CAPABILITIES], ['point_input', 'saved_download']);
   const session = new BidiSession();
   session.socket = { readyState: 1 };

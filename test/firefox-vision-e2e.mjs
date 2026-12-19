@@ -15,7 +15,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BidiSession } from '../firefox-companion/session.mjs';
+import { BidiSession } from '../src/firefox-companion/session.mjs';
 import { firefoxBinary } from './firefox-binary.mjs';
 
 const temporaryRoot = await realpath(tmpdir());

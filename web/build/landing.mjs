@@ -194,6 +194,29 @@ function renderCards(page, key, heading, localizeHref) {
   </section>`;
 }
 
+function renderComparisons(comparisons, localizeHref) {
+  return comparisons.map(({ id, heading, columns, rows, note, sources }) => {
+    const title = `${esc(id)}-title`;
+    const body = rows.map(([label, webbrain, other]) => `        <tr>
+          <th scope="row">${esc(label)}</th>
+          <td>${inline(webbrain, localizeHref)}</td>
+          <td>${inline(other, localizeHref)}</td>
+        </tr>`).join('\n');
+    return `  <section class="landing-section product-comparison" id="webbrain-vs-${esc(id)}" aria-labelledby="${title}">
+    <h2 id="${title}">${esc(heading)}</h2>
+    <table aria-labelledby="${title}">
+      <thead>
+        <tr><th scope="col">${esc(columns[0])}</th><th scope="col">${esc(columns[1])}</th><th scope="col">${esc(columns[2])}</th></tr>
+      </thead>
+      <tbody>
+${body}
+      </tbody>
+    </table>${note ? `\n    <p>${inline(note, localizeHref)}</p>` : ''}
+    <p>${inline(sources, localizeHref)}</p>
+  </section>`;
+  }).join('\n\n');
+}
+
 function renderTutorial(page, chrome, localizeHref) {
   if (!page.tutorial) return '';
   const t = page.tutorial;
@@ -332,6 +355,7 @@ export function fillChrome(text, chrome, localeCode) {
 export function renderLandingPages(template, data, styles, {
   origin, useCasePages = [], apocalypse,
   localeCode = 'en', localeBcp47 = 'en-US', chrome = ENGLISH_CHROME,
+  comparisonStyles,
 }) {
   const missingChrome = LANDING_CHROME_KEYS.filter((key) => typeof chrome[key] !== 'string' || !chrome[key].trim());
   if (missingChrome.length) {
@@ -342,6 +366,7 @@ export function renderLandingPages(template, data, styles, {
   const localizeHref = makeLocalizeHref(localeCode, landingSlugs);
   const pathCode = localeCode === 'en' ? null : localeCode;
   return data.pages.map((page) => {
+    const productComparisons = page.comparisons?.length ? page.comparisons : null;
     const url = `${origin}${landingPathFor(page.slug, pathCode)}`;
     const offline = page.slug === 'apocalypse-mode';
     const ogImage = origin + (offline ? '/assets/landing/apocalypse-mode.webp' : '/og-image.png');
@@ -367,6 +392,7 @@ export function renderLandingPages(template, data, styles, {
       renderCards(page, 'capabilities', chrome.what_it_does, localizeHref),
       renderCards(page, 'useCases', chrome.what_people_use, localizeHref),
       renderTutorial(page, chrome, localizeHref),
+      productComparisons && renderComparisons(productComparisons, localizeHref),
       renderFaq(page, chrome, localizeHref),
       closing,
       renderRelated(page, data.pages, data.relatedTitle, pathCode),
@@ -380,7 +406,7 @@ export function renderLandingPages(template, data, styles, {
   <meta property="og:image:width" content="${offline ? 1942 : 1200}">
   <meta property="og:image:height" content="${offline ? 809 : 630}">`)
       .replace(/\{\{landing_jsonld\}\}/g, () => renderJsonLd(page, url, ogImage, localeBcp47))
-      .replace(/\{\{landing_styles\}\}/g, () => pageStyles)
+      .replace(/\{\{landing_styles\}\}/g, () => [pageStyles, productComparisons && comparisonStyles].filter(Boolean).join('\n'))
       .replace(/\{\{landing_nav_current\}\}/g, () => offline ? '' : ' aria-current="page"')
       .replace(/\{\{page_url\}\}/g, () => url)
       .replace(/\{\{landing_main\}\}/g, () => main);

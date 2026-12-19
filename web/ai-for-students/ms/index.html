@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -854,7 +877,7 @@ Tukar ke jadual untuk menyemak kedua-dua belah setiap kad.</p>
     <div class="card-grid">
       <div class="feature-card"><h3>Terangkan dengan mudah</h3><p>Bahasa mudah, analogi konkrit, terma prasyarat ditakrifkan dan intipati utama.</p></div>
       <div class="feature-card"><h3>Kad imbas &amp; kuiz</h3><p>Dedahkan satu jawapan pada satu masa. Tukar ke Jadual untuk menyemak semua soalan dan jawapan, kemudian kembali ke kad yang sama.</p></div>
-      <div class="feature-card"><h3>Ringkasan kuliah</h3><p>Ringkaskan kuliah yang dirakam atau tukar transkripnya kepada kad imbas.</p></div>
+      <div class="feature-card"><h3>Ringkasan kuliah</h3><p>Ringkaskan kuliah atau buat kad imbas daripada transkripnya. Untuk kuliah awam yang anda ada kebenaran untuk menyimpannya, <a href="/video-downloader/ms/#webbrain-vs-cococut">bandingkan muat turun audio dalam WebBrain dan CocoCut</a>.</p></div>
       <div class="feature-card"><h3>Perancangan sedar tarikh akhir</h3><p>Baca Canvas, Google Classroom, Schoology atau D2L dan bina pelan hari demi hari.</p></div>
     </div>
   </section>
@@ -865,7 +888,7 @@ Tukar ke jadual untuk menyemak kedua-dua belah setiap kad.</p>
       <div class="feature-card"><h3>Ulang kaji peperiksaan</h3><p>Tukar satu bab atau kuliah kepada kad dan kuiz latihan.</p></div>
       <div class="feature-card"><h3>Fahami topik sukar</h3><p>Dapatkan penerangan bahasa mudah bersama prasyaratnya.</p></div>
       <div class="feature-card"><h3>Kekal mengikuti tarikh akhir</h3><p>Lihat apa yang perlu dihantar dan apa yang berisiko merentas kelas anda.</p></div>
-      <div class="feature-card"><h3>Baca lebih laju</h3><p>Ringkaskan artikel dan PDF panjang sebelum memutuskan apa yang perlu dibaca teliti.</p></div>
+      <div class="feature-card"><h3>Baca lebih laju</h3><p>Imbas kertas itu, kemudian jejaki bukti-buktinya. <a href="/ai-research-assistant/ms/#webbrain-vs-google-scholar-pdf-reader">Bandingkan navigasi PDF dalam WebBrain dan Google Scholar PDF Reader</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ Tukar ke jadual untuk menyemak kedua-dua belah setiap kad.</p>
       <strong>Buat kad imbas daripada Wikipedia</strong>
       <p>Tukar artikel fotosintesis kepada kuiz pendek dan semak jawapan anda terhadap sumbernya.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">Perbandingan WebBrain dan Scribbr Citation Generator: sitasi kerja kursus</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Tugasan</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Kenal pasti sumber</th>
+          <td>Simpan satu petikan bersama tajuk, pengarang dan tarikh yang diberikan oleh halaman atau PDF itu.</td>
+          <td>Cari sumber mengikut tajuk, URL, ISBN atau DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">Mensitasi petikan</th>
+          <td>Salin draf sitasi dalam teks APA atau MLA bersama halaman PDF apabila tersedia.</td>
+          <td>Jana sitasi dalam teks dengan gaya termasuk APA, MLA, Chicago dan Harvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">Senaraikan sumber</th>
+          <td>Pilih <strong>Pilihan tersimpan → Salin rujukan</strong> untuk menyalin senarai yang penduanya dibuang.</td>
+          <td>Eksport senarai rujukan anda ke Word atau Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Entri bibliografi APA, MLA dan BibTeX dalam WebBrain memerlukan tajuk, pengarang dan tahun. Pilih Markdown untuk memasukkan sumber yang tidak lengkap. Semak nama, tarikh dan nombor halaman bercetak sebelum menghantar.</p>
+    <p>Lihat <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Configure o WebBrain em minutos</strong>
       <p>Instale, escolha um modelo e execute sua primeira tarefa — com capturas de tela.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">WebBrain vs. Monica: reutilização de prompts no navegador</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">Tarefa</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Salvar um prompt</th>
+          <td>Dê um nome a um prompt e salve seu texto. Guarde até 50 prompts neste dispositivo.</td>
+          <td>Cria prompts pessoais ou adiciona prompts públicos aos seus favoritos.</td>
+        </tr>
+        <tr>
+          <th scope="row">Encontrá-lo de novo</th>
+          <td>Digite <code>/prompts review</code> para buscar “review” em nomes e textos de prompts.</td>
+          <td>Basta digitar <code>/</code> ou usar o botão da biblioteca de prompts na caixa de chat.</td>
+        </tr>
+        <tr>
+          <th scope="row">Adaptá-lo</th>
+          <td>Insira o prompt como rascunho, edite-o para a página atual e envie quando estiver pronto.</td>
+          <td>Basta responder às perguntas do modelo, como qual tema abordar ou qual idioma usar.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Por exemplo, salve “Liste a data de renovação, o prazo de cancelamento e as taxas.” Insira-o na página de cada fornecedor e acrescente os termos que você quer conferir.</p>
+    <p>Consulte o <a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">guia do chat e da biblioteca de prompts da Monica</a> e os <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">modelos de prompts da Monica</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

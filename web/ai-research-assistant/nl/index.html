@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI-onderzoeksassistent — Lees papers, check intrekkingen, vind verwant werk | WebBrain</title>
-  <meta name="description" content="WebBrain is een gratis, open-source AI-onderzoeksassistent. Vat arXiv-, PubMed- en uitgeverspapers samen (zelfs open pdf&#39;s), onderzoek auteurs met h-index en LinkedIn, controleer intrekkingen, krijg BibTeX en vind verwant werk en code — alleen-lezen.">
-  <meta property="og:title" content="AI-onderzoeksassistent — Lees papers, check intrekkingen, vind verwant werk | WebBrain">
-  <meta property="og:description" content="WebBrain is een gratis, open-source AI-onderzoeksassistent. Vat arXiv-, PubMed- en uitgeverspapers samen (zelfs open pdf&#39;s), onderzoek auteurs met h-index en LinkedIn, controleer intrekkingen, krijg BibTeX en vind verwant werk en code — alleen-lezen.">
+  <title>AI-onderzoeksassistent voor papers, pdf&#39;s en citaten | WebBrain</title>
+  <meta name="description" content="Lees papers, controleer intrekkingen en krijg BibTeX in je browser. Vergelijk WebBrain met Moonlight voor pdf-lezen en met Citeasy voor citaten.">
+  <meta property="og:title" content="AI-onderzoeksassistent voor papers, pdf&#39;s en citaten | WebBrain">
+  <meta property="og:description" content="Lees papers, controleer intrekkingen en krijg BibTeX in je browser. Vergelijk WebBrain met Moonlight voor pdf-lezen en met Citeasy voor citaten.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/nl/">
   <meta property="og:site_name" content="WebBrain">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI-onderzoeksassistent — Lees papers, check intrekkingen, vind verwant werk | WebBrain">
-  <meta name="twitter:description" content="WebBrain is een gratis, open-source AI-onderzoeksassistent. Vat arXiv-, PubMed- en uitgeverspapers samen (zelfs open pdf&#39;s), onderzoek auteurs met h-index en LinkedIn, controleer intrekkingen, krijg BibTeX en vind verwant werk en code — alleen-lezen.">
+  <meta name="twitter:title" content="AI-onderzoeksassistent voor papers, pdf&#39;s en citaten | WebBrain">
+  <meta name="twitter:description" content="Lees papers, controleer intrekkingen en krijg BibTeX in je browser. Vergelijk WebBrain met Moonlight voor pdf-lezen en met Citeasy voor citaten.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain is een gratis, open-source AI-onderzoeksassistent. Vat arXiv-, PubMed- en uitgeverspapers samen (zelfs open pdf's), onderzoek auteurs met h-index en LinkedIn, controleer intrekkingen, krijg BibTeX en vind verwant werk en code — alleen-lezen.",
+      "description": "Lees papers, controleer intrekkingen en krijg BibTeX in je browser. Vergelijk WebBrain met Moonlight voor pdf-lezen en met Citeasy voor citaten.",
       "url": "https://webbrain.one/ai-research-assistant/nl/",
       "inLanguage": "nl-NL",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,26 +73,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Werkt het met pdf's?",
+          "name": "Kan WebBrain een pdf of een paper achter een betaalmuur samenvatten?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja. Het leest open pdf's via een eigen extractor, zelfs als het bestand geen scrapebare pagina heeft."
+            "text": "WebBrain kan tekst extraheren uit een toegankelijke pdf. Voor een gescande pagina is mogelijk een visiemodel nodig. Als alleen het abstract beschikbaar is, beschouw de samenvatting dan als een lezing van dat abstract."
           }
         },
         {
           "@type": "Question",
-          "name": "Waarom OpenAlex boven Semantic Scholar?",
+          "name": "Hoe controleert WebBrain op intrekkingen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Het gratis niveau van Semantic Scholar is vaak rate-limited, dus WebBrain gebruikt eerst OpenAlex en houdt Semantic Scholar als back-up."
+            "text": "Bij ondersteunde papers zoekt de statusactie naar meldingen die aan de identificator van het paper zijn gekoppeld. Een leeg resultaat kan betekenen dat de record ontbreekt of onvolledig is. Controleer de pagina van het tijdschrift voordat je citeert."
           }
         },
         {
           "@type": "Question",
-          "name": "Is het een citation manager?",
+          "name": "Kan ik een APA-, MLA- of BibTeX-citaat kopiëren?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Het produceert citaten en BibTeX en vindt verwant werk; het bewaart geen bibliotheek."
+            "text": "Ja. Selecteer tekst op een pagina met een titel, auteur en publicatiejaar. Kies Meer… → Kopiëren en opslaan om een citaatopzet te kopiëren. Controleer namen, datums en opmaak tegen het origineel voordat je het gebruikt."
           }
         }
       ]
@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -745,7 +768,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI-onderzoeksassistent</p>
       <h1 id="landing-title">Een AI-onderzoeksassistent voor papers, preprints en PDF&#39;s</h1>
-      <p class="lede">WebBrain leest wetenschappelijke papers met je mee: vat een paper samen, duik in de h-index en profielen van auteurs, controleer intrekkingen, pak de BibTeX, vind verwant en citerend werk en lokaliseer de code — en het blijft werken als het paper een open pdf is zonder scrapebare pagina.</p>
+      <p class="lede">Open een paper op arXiv of PubMed. Vraag hoe de auteurs het resultaat hebben gemeten, zoek naar correcties en maak een citaat voor je notities. WebBrain werkt in het zijpaneel met jouw keuze uit een lokaal of cloudmodel.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Extensie installeren</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Ster op GitHub</a>
@@ -842,9 +865,9 @@ Vergelijk beide waarden met het originele record. Houd de eenheden bij het getal
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Zo werkt het</h2>
     <div class="steps">
-      <div class="step-card"><h3>Open het paper</h3><p>Een arXiv-, PubMed-, bioRxiv-, Semantic Scholar- of uitgeverspagina, of het paper als kale pdf.</p></div>
-      <div class="step-card"><h3>Kies een onderzoeksactie</h3><p>Samenvatten, auteurs onderzoeken, intrekking en status controleren, citaat &amp; BibTeX halen, verwant werk vinden, of code en gegevens lokaliseren.</p></div>
-      <div class="step-card"><h3>Bouwt op gratis API&#39;s</h3><p>Eerst OpenAlex, Semantic Scholar als back-up, met intrekkingen via OpenAlex — het zegt wanneer een bron onvolledig is.</p></div>
+      <div class="step-card"><h3>Open een paper</h3><p>Begin op een ondersteunde tijdschrift- of preprintpagina. Open <strong>Pagina-acties</strong> in het zijpaneel om tijdens een chat terug te keren naar de papertools.</p></div>
+      <div class="step-card"><h3>Controleer de bevinding</h3><p>Kies <strong>Summarize this paper</strong>. Vraag daarna: “Welk resultaat ondersteunt de hoofdclaim, en wat waren de beperkingen van het experiment?”</p></div>
+      <div class="step-card"><h3>Voordat je het citeert</h3><p>Gebruik <strong>Check retraction &amp; status</strong> en daarna <strong>Get citation &amp; BibTeX</strong>. Controleer titel, auteurs en DOI tegen de versie die je las.</p></div>
     </div>
   </section>
 
@@ -859,20 +882,20 @@ Vergelijk beide waarden met het originele record. Houd de eenheden bij het getal
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Wat het doet</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Papersamenvattingen</h3><p>Vraag, methode, belangrijkste resultaten met cijfers en genoemde beperkingen — met een eventuele intrekking vooraan.</p></div>
-      <div class="feature-card"><h3>Auteursonderzoek</h3><p>h-index, citaten, ORCID en affiliaties, plus links naar Google Scholar, X en LinkedIn.</p></div>
-      <div class="feature-card"><h3>Intrekking &amp; status</h3><p>Gemodelleerd naar Asta/Scite: markeert intrekkingen, correcties en uitingen van bezorgdheid.</p></div>
-      <div class="feature-card"><h3>Citaten, verwant werk &amp; code</h3><p>BibTeX, citerende en refererende papers, en links naar code/datasets.</p></div>
+      <div class="feature-card"><h3>Methoden en resultaten</h3><p>Vraag naar de steekproefgrootte, de vergelijkingsgroep en de effectgrootte. Controleer de cijfers in de originele tabel.</p></div>
+      <div class="feature-card"><h3>Auteursonderzoek</h3><p>Zoek affiliaties, ORCID-profielen en aantal citaten op. Vergelijk instellingen om auteurs met vergelijkbare namen uit elkaar te houden.</p></div>
+      <div class="feature-card"><h3>Correcties en intrekkingen</h3><p>Controleer OpenAlex en Crossref op meldingen. De dekking verschilt, dus bekijk ook de pagina van de uitgever.</p></div>
+      <div class="feature-card"><h3>Verwante papers en code</h3><p>Vind aangehaalde papers, gegevens en code. <a href="/ai-web-research/nl/#webbrain-vs-mendeley-web-importer">Vergelijk WebBrain en Mendeley Web Importer voor het bewaren van bronnen</a>.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Waar mensen het voor gebruiken</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Literatuurtriage</h3><p>Beslis welke papers een volledige lezing waard zijn.</p></div>
-      <div class="feature-card"><h3>Een bron doorlichten</h3><p>Controleer de standing van auteurs en of een paper is ingetrokken.</p></div>
-      <div class="feature-card"><h3>Correct citeren</h3><p>Pak een BibTeX-entry en de referentielijst.</p></div>
-      <div class="feature-card"><h3>De code vinden</h3><p>Lokaliseer repositories en datasets achter een resultaat.</p></div>
+      <div class="feature-card"><h3>Kies wat je leest</h3><p>Vraag WebBrain duplicaten op een Google Scholar-resultatenpagina te groeperen en voor te stellen welk paper je eerst opent.</p></div>
+      <div class="feature-card"><h3>Een grafiek lezen</h3><p>Kies <strong>Gebied uitleggen</strong>, selecteer de grafiek en de legenda en bekijk de uitsnede voordat je die naar een visiemodel stuurt.</p></div>
+      <div class="feature-card"><h3>Twee studies vergelijken</h3><p>Bewaar uit elk artikel een passage en <a href="/ai-web-research/nl/">vergelijk de selecties</a> om te zien of de hetzelfde resultaat hebben gemeten.</p></div>
+      <div class="feature-card"><h3>Een citaat in context bewaren</h3><p>Gebruik <strong>Kopiëren met bron</strong> om de originele bewoording te bewaren met de paginatitel en een link wanneer beschikbaar.</p></div>
     </div>
   </section>
 
@@ -885,20 +908,102 @@ Vergelijk beide waarden met het originele record. Houd de eenheden bij het getal
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-moonlight" aria-labelledby="moonlight-title">
+    <h2 id="moonlight-title">WebBrain en Moonlight vergeleken: onderzoekspapers lezen</h2>
+    <table aria-labelledby="moonlight-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">Moonlight</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Een paper vluchten</th>
+          <td>Vraag naar de onderzoeksvraag, de methode, de belangrijkste cijfers en de beperkingen.</td>
+          <td>Start met een samenvatting in drie regels en automatische pdf-markeringen.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een figuur lezen</th>
+          <td>Snijd een grafiek uit en vraag een visiemodel wat de assen tonen.</td>
+          <td>Selecteer een figuur, tabel of formule voor uitleg in context.</td>
+        </tr>
+        <tr>
+          <th scope="row">Verwijzingen volgen</th>
+          <td>Zoek de referenties van het paper en latere studies die het citeren.</td>
+          <td>Bekijk tijdens het lezen samenvattingen van aangehaalde papers.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Zie de <a href="https://www.themoonlight.io/en" target="_blank" rel="noopener">lezerfuncties van Moonlight</a>, de <a href="https://www.themoonlight.io/en/reading-guide" target="_blank" rel="noopener">leesgids voor papers</a> en de <a href="https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi" target="_blank" rel="noopener">vermelding in de Chrome Web Store</a>.</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-citeasy" aria-labelledby="citeasy-title">
+    <h2 id="citeasy-title">WebBrain en Citeasy vergeleken: citeren en bronvermeldingen</h2>
+    <table aria-labelledby="citeasy-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">Citeasy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Een bron bewaren</th>
+          <td>Bewaar geselecteerde tekst in je browser of kopieer die met de bron.</td>
+          <td>Sla referenties van papers, scripties, boeken en rapporten op in Citeasy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een citaat maken</th>
+          <td>Kopieer een APA-, MLA- of BibTeX-opzet als de pagina genoeg metadata heeft.</td>
+          <td>Kopieer APA- of MLA-citaten uit de brongegevens die Citeasy herkent.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een literatuuroverzicht schrijven</th>
+          <td>Vergelijk bewaarde passages om te zien waar twee bronnen van elkaar afwijken.</td>
+          <td>Voeg citaten in en sorteer referenties met de desktop-app.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Zie de <a href="https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk" target="_blank" rel="noopener">Citeasy-vermelding in de Chrome Web Store</a> (in het Koreaans).</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-google-scholar-pdf-reader" aria-labelledby="google-scholar-pdf-reader-title">
+    <h2 id="google-scholar-pdf-reader-title">WebBrain en Google Scholar PDF Reader vergeleken: door een paper navigeren</h2>
+    <table aria-labelledby="google-scholar-pdf-reader-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">Google Scholar PDF Reader</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Een citaat volgen</th>
+          <td>Spring vanuit een genummerd citaat zoals [3] naar de bijbehorende referentie in de pdf.</td>
+          <td>Bekijk een voorvertoning van het aangehaalde paper en zoek een link naar de pdf.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een figuur vinden</th>
+          <td>Volg een bijbehorend figuur- of tabelnummer. Kies <strong>Back to page</strong> om verder te lezen.</td>
+          <td>Klik op een verwijzing naar een figuur om die te zien en ga dan terug naar de tekst.</td>
+        </tr>
+        <tr>
+          <th scope="row">Terug naar een passage</th>
+          <td>Bewaar fragmenten lokaal en selecteer er twee tot zes om ze over papers heen te vergelijken.</td>
+          <td>Markeer passages en voeg commentaar toe. Je markeringen vind je in je Scholar-bibliotheek.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>De pdf-viewer van WebBrain volgt interne links. Bij pdf&#39;s met tekst tot 100 pagina&#39;s kan het een genummerd label ook aan een unieke bestemming koppelen. Figuur- en tabellabels zonder link moeten in het Engels zijn.</p>
+    <p>Zie <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> en de <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">leesgids van Google Scholar</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Vragen, beantwoord</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>Werkt het met pdf&#39;s?</summary>
-        <div class="faq-a">Ja. Het leest open pdf&#39;s via een eigen extractor, zelfs als het bestand geen scrapebare pagina heeft.</div>
+        <summary>Kan WebBrain een pdf of een paper achter een betaalmuur samenvatten?</summary>
+        <div class="faq-a">WebBrain kan tekst extraheren uit een toegankelijke pdf. Voor een gescande pagina is mogelijk een visiemodel nodig. Als alleen het abstract beschikbaar is, beschouw de samenvatting dan als een lezing van dat abstract.</div>
       </details>
       <details class="faq-item">
-        <summary>Waarom OpenAlex boven Semantic Scholar?</summary>
-        <div class="faq-a">Het gratis niveau van Semantic Scholar is vaak rate-limited, dus WebBrain gebruikt eerst OpenAlex en houdt Semantic Scholar als back-up.</div>
+        <summary>Hoe controleert WebBrain op intrekkingen?</summary>
+        <div class="faq-a">Bij ondersteunde papers zoekt de statusactie naar meldingen die aan de identificator van het paper zijn gekoppeld. Een leeg resultaat kan betekenen dat de record ontbreekt of onvolledig is. Controleer de pagina van het tijdschrift voordat je citeert.</div>
       </details>
       <details class="faq-item">
-        <summary>Is het een citation manager?</summary>
-        <div class="faq-a">Het produceert citaten en BibTeX en vindt verwant werk; het bewaart geen bibliotheek.</div>
+        <summary>Kan ik een APA-, MLA- of BibTeX-citaat kopiëren?</summary>
+        <div class="faq-a">Ja. Selecteer tekst op een pagina met een titel, auteur en publicatiejaar. Kies Meer… → Kopiëren en opslaan om een citaatopzet te kopiëren. Controleer namen, datums en opmaak tegen het origineel voordat je het gebruikt.</div>
       </details>
     </div>
   </section>

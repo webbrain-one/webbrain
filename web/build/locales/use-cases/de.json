@@ -165,11 +165,11 @@
       },
       {
         "title": "Wählen Sie „Fasse diese Verbindung zusammen“",
-        "body": "Bitten Sie WebBrain, die Verbindung zusammenzufassen. Stimmen Sie die PubChem-ID in der Antwort mit der Nummer auf dem Datensatz ab."
+        "body": "Wählen Sie die vorgeschlagene Aktion oder öffnen Sie sie während eines Chats unter Seitenaktionen neu. Gleichen Sie die PubChem-ID in der Antwort mit der Nummer auf dem Datensatz ab."
       },
       {
         "title": "Prüfen Sie die Werte gegen die Quelle",
-        "body": "Suchen Sie auf der Koffein-Seite nach C₈H₁₀N₄O₂ und 194.19 g/mol. Behalten Sie Einheit und Datensatz-Link zusammen mit den Werten in Ihren Notizen."
+        "body": "Suchen Sie auf der Koffein-Seite nach C₈H₁₀N₄O₂ und 194.19 g/mol. Markieren Sie einen Wert samt Einheit und wählen Sie Mehr… → Kopieren und speichern → Mit Quelle kopieren, um den Datensatz-Link zu behalten."
       }
     ],
     "transcript": "Wie hoch ist das Molekulargewicht von Koffein? Öffnen Sie seinen Datensatz auf PubChem.\nWählen Sie „Fasse diese Verbindung zusammen“ und prüfen Sie, ob die Datensatznummern übereinstimmen.\nWebBrain listet die Formel und ein Gewicht von 194.19 Gramm pro Mol.\nVergleichen Sie beide Werte mit dem ursprünglichen Datensatz. Behalten Sie die Einheiten bei der Zahl.",

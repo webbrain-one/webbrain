@@ -146,8 +146,8 @@ incomplete. Ask mode is read-only, so if messages are still collapsed it reports
 that limitation and asks the user to expand them or switch to Act mode. Act/Dev
 can activate Expand all and then restart the trusted anchored read at page 1.
 Each newly accepted exact page counts as bounded completeness progress, so a
-long thread can exceed the ordinary eight-observation delivery checkpoint;
-repeated, skipped, stale, changed-tree, and wrong-scope reads still do not.
+long thread can exceed the ordinary [observation limit](agent-tools.md#background-research).
+Repeated, skipped, stale, changed-tree, and wrong-scope reads do not count as progress.
 When the latest user explicitly narrows a follow-up to a best-effort answer
 from evidence already seen or provided in the conversation, the semantic scope
 classifier uses `none`; an earlier complete-thread request must not force a new

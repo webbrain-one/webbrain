@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -854,7 +877,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="card-grid">
       <div class="feature-card"><h3>Объяснить просто</h3><p>Простой язык, конкретная аналогия, расшифрованные базовые термины и главные выводы.</p></div>
       <div class="feature-card"><h3>Карточки и тесты</h3><p>Ответы открываются по одному. Переключитесь в таблицу, чтобы просмотреть все вопросы и ответы, а потом вернитесь к той же карточке.</p></div>
-      <div class="feature-card"><h3>Резюме лекций</h3><p>Пересказ записанной лекции или карточки из её транскрипта.</p></div>
+      <div class="feature-card"><h3>Резюме лекций</h3><p>Перескажите лекцию или сделайте карточки из её транскрипта. Для публичных лекций, которые вам разрешено сохранять, сравните скачивание аудио: <a href="/video-downloader/ru/#webbrain-vs-cococut">WebBrain и CocoCut: скачивание видео и выбор качества</a>.</p></div>
       <div class="feature-card"><h3>Планирование с учётом дедлайнов</h3><p>Читает Canvas, Google Classroom, Schoology или D2L и строит план по дням.</p></div>
     </div>
   </section>
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>Повторение перед экзаменом</h3><p>Глава или лекция превращаются в карточки и тренировочный тест.</p></div>
       <div class="feature-card"><h3>Понять сложную тему</h3><p>Объяснение простым языком — с необходимой базой.</p></div>
       <div class="feature-card"><h3>Держать дедлайны в поле зрения</h3><p>Что пора сдавать и что под угрозой — по всем курсам.</p></div>
-      <div class="feature-card"><h3>Читать быстрее</h3><p>Резюме длинных статей и PDF — чтобы решить, что читать внимательно.</p></div>
+      <div class="feature-card"><h3>Читать быстрее</h3><p>Быстро просмотрите статью, а затем проверяйте доказательства. <a href="/ai-research-assistant/ru/#webbrain-vs-google-scholar-pdf-reader">WebBrain и Google Scholar PDF Reader: навигация по статье</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Карточки из Wikipedia</strong>
       <p>Превратите статью о фотосинтезе в короткий тест и сверьте ответы с источником.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain и Scribbr Citation Generator: цитирование для учёбы</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Определить источник</th>
+          <td>Сохраните фрагмент с названием, автором и датой, которые указаны на странице или в PDF.</td>
+          <td>Найдите источник по названию, URL, ISBN или DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">Цитировать фрагмент</th>
+          <td>Скопируйте черновик внутритекстовой ссылки в APA или MLA с страницей PDF, если она есть.</td>
+          <td>Создавайте внутритекстовые ссылки в стилях APA, MLA, Chicago и Harvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">Составить список источников</th>
+          <td>Выберите <strong>Сохранённые фрагменты → Скопировать список литературы</strong> — получите список без повторов.</td>
+          <td>Экспортируйте список литературы в Word или Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Для библиографических ссылок APA, MLA и BibTeX в WebBrain нужны название, автор и год. Выбирайте Markdown, чтобы включить и неполные источники. Перед сдачей работы проверьте фамилии, даты и номера страниц печатного издания.</p>
+    <p>Смотрите <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">генератор ссылок Scribbr</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

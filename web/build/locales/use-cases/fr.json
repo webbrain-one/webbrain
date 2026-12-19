@@ -165,11 +165,11 @@
       },
       {
         "title": "Choisissez « Résumer ce composé »",
-        "body": "Demandez à WebBrain de résumer le composé. Associez l’ID PubChem de la réponse au nombre de l’enregistrement."
+        "body": "Choisissez l’action suggérée ou rouvrez-la sous Actions de la page pendant une conversation. Associez l’ID PubChem de la réponse au numéro de l’enregistrement."
       },
       {
         "title": "Comparez les valeurs avec la source",
-        "body": "Cherchez C₈H₁₀N₄O₂ et 194.19 g/mol sur la page de la caféine. Gardez l’unité et le lien de l’enregistrement avec les valeurs dans vos notes."
+        "body": "Cherchez C₈H₁₀N₄O₂ et 194.19 g/mol sur la page de la caféine. Sélectionnez une valeur avec son unité, puis choisissez Plus… → Copier et enregistrer → Copier avec la source pour conserver le lien de l’enregistrement."
       }
     ],
     "transcript": "Quelle est la masse moléculaire de la caféine ? Ouvrez son enregistrement sur PubChem.\nChoisissez « Résumer ce composé » et vérifiez que les numéros d’enregistrement correspondent.\nWebBrain liste la formule et une masse de 194.19 grammes par mole.\nComparez les deux valeurs avec l’enregistrement original. Gardez les unités avec le nombre.",

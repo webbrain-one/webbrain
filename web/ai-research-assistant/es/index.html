@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asistente de investigación con IA — Lee artículos, comprueba retractaciones, encuentra trabajo relacionado | WebBrain</title>
-  <meta name="description" content="WebBrain es un asistente de investigación con IA gratuito y de código abierto. Resume artículos de arXiv, PubMed y editoriales (incluso PDF abiertos), investiga autores con h-index y LinkedIn, comprueba retractaciones, obtén BibTeX y encuentra trabajo relacionado y código, de solo lectura.">
-  <meta property="og:title" content="Asistente de investigación con IA — Lee artículos, comprueba retractaciones, encuentra trabajo relacionado | WebBrain">
-  <meta property="og:description" content="WebBrain es un asistente de investigación con IA gratuito y de código abierto. Resume artículos de arXiv, PubMed y editoriales (incluso PDF abiertos), investiga autores con h-index y LinkedIn, comprueba retractaciones, obtén BibTeX y encuentra trabajo relacionado y código, de solo lectura.">
+  <title>Asistente de investigación con IA para artículos, PDF y citas | WebBrain</title>
+  <meta name="description" content="Lee artículos, comprueba retractaciones y obtén BibTeX en tu navegador. Compara WebBrain con Moonlight para leer PDF y con Citeasy para las citas.">
+  <meta property="og:title" content="Asistente de investigación con IA para artículos, PDF y citas | WebBrain">
+  <meta property="og:description" content="Lee artículos, comprueba retractaciones y obtén BibTeX en tu navegador. Compara WebBrain con Moonlight para leer PDF y con Citeasy para las citas.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/es/">
   <meta property="og:site_name" content="WebBrain">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Asistente de investigación con IA — Lee artículos, comprueba retractaciones, encuentra trabajo relacionado | WebBrain">
-  <meta name="twitter:description" content="WebBrain es un asistente de investigación con IA gratuito y de código abierto. Resume artículos de arXiv, PubMed y editoriales (incluso PDF abiertos), investiga autores con h-index y LinkedIn, comprueba retractaciones, obtén BibTeX y encuentra trabajo relacionado y código, de solo lectura.">
+  <meta name="twitter:title" content="Asistente de investigación con IA para artículos, PDF y citas | WebBrain">
+  <meta name="twitter:description" content="Lee artículos, comprueba retractaciones y obtén BibTeX en tu navegador. Compara WebBrain con Moonlight para leer PDF y con Citeasy para las citas.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain es un asistente de investigación con IA gratuito y de código abierto. Resume artículos de arXiv, PubMed y editoriales (incluso PDF abiertos), investiga autores con h-index y LinkedIn, comprueba retractaciones, obtén BibTeX y encuentra trabajo relacionado y código, de solo lectura.",
+      "description": "Lee artículos, comprueba retractaciones y obtén BibTeX en tu navegador. Compara WebBrain con Moonlight para leer PDF y con Citeasy para las citas.",
       "url": "https://webbrain.one/ai-research-assistant/es/",
       "inLanguage": "es-ES",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,26 +73,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Funciona con PDF?",
+          "name": "¿Puede WebBrain resumir un PDF o un artículo tras un muro de pago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Lee PDF abiertos mediante su propio extractor, incluso cuando el archivo no tiene una página extraíble por scraping."
+            "text": "WebBrain puede extraer texto de un PDF accesible. Una página escaneada puede requerir un modelo de visión. Si solo está disponible el resumen del artículo, interpreta la síntesis como una lectura de ese resumen."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Por qué OpenAlex antes que Semantic Scholar?",
+          "name": "¿Cómo comprueba WebBrain las retractaciones?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El nivel gratuito de Semantic Scholar suele estar limitado en velocidad, así que WebBrain usa OpenAlex primero y mantiene Semantic Scholar como respaldo."
+            "text": "En los artículos admitidos, la acción de estado busca avisos vinculados al identificador del artículo. Una búsqueda vacía puede significar que el registro falta o está incompleto. Revisa la página de la revista antes de citar."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Es un gestor de citas?",
+          "name": "¿Puedo copiar una cita en APA, MLA o BibTeX?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Produce citas y BibTeX y encuentra trabajo relacionado; no almacena una biblioteca."
+            "text": "Sí. Selecciona texto en una página que ofrezca título, autor y año de publicación. Elige Más… → Copiar y guardar para copiar un borrador de cita. Revisa nombres, fechas y formato contra el original antes de usarlo."
           }
         }
       ]
@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -745,7 +768,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Asistente de investigación con IA</p>
       <h1 id="landing-title">Un asistente de investigación con IA para artículos, preprints y PDF</h1>
-      <p class="lede">WebBrain lee artículos científicos contigo: resume un artículo, profundiza en los h-index y perfiles de los autores, comprueba si hay retractaciones, captura el BibTeX, encuentra trabajo relacionado y que lo cita, y localiza el código, y sigue funcionando cuando el artículo es un PDF abierto sin página extraíble por scraping.</p>
+      <p class="lede">Abre un artículo en arXiv o PubMed. Pregunta cómo midieron los autores el resultado, busca correcciones y obtén una cita para tus notas. WebBrain funciona en el panel lateral con el modelo local o en la nube que elijas.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Instalar extensión</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Dale una estrella en GitHub</a>
@@ -842,9 +865,9 @@ Compara ambos valores con el registro original. Conserva las unidades junto al n
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Cómo funciona</h2>
     <div class="steps">
-      <div class="step-card"><h3>Abre el artículo</h3><p>Una página de arXiv, PubMed, bioRxiv, Semantic Scholar o de una editorial, o el artículo como PDF suelto.</p></div>
-      <div class="step-card"><h3>Elige una acción de investigación</h3><p>Resumir, investigar a los autores, comprobar retractación y estado, obtener cita y BibTeX, encontrar trabajo relacionado o localizar código y datos.</p></div>
-      <div class="step-card"><h3>Basado en API gratuitas</h3><p>OpenAlex primero, Semantic Scholar como respaldo, con retractaciones vía OpenAlex: dice cuando una fuente está incompleta.</p></div>
+      <div class="step-card"><h3>Abre un artículo</h3><p>Empieza en una página admitida de una revista o un preprint. Abre <strong>Acciones de la página</strong> en el panel lateral para volver a las herramientas de artículos durante un chat.</p></div>
+      <div class="step-card"><h3>Comprueba el hallazgo</h3><p>Elige <strong>Summarize this paper</strong>. Después pregunta «¿qué resultado respalda la afirmación principal y cuáles fueron los límites del experimento?».</p></div>
+      <div class="step-card"><h3>Antes de citarlo</h3><p>Usa <strong>Check retraction &amp; status</strong> y luego <strong>Get citation &amp; BibTeX</strong>. Verifica el título, los autores y el DOI contra la versión que leíste.</p></div>
     </div>
   </section>
 
@@ -859,20 +882,20 @@ Compara ambos valores con el registro original. Conserva las unidades junto al n
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Qué hace</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Resúmenes de artículos</h3><p>Pregunta, método, resultados principales con números y limitaciones declaradas, empezando por cualquier retractación.</p></div>
-      <div class="feature-card"><h3>Investigación de autores</h3><p>h-index, citas, ORCID y afiliaciones, además de enlaces a Google Scholar, X y LinkedIn.</p></div>
-      <div class="feature-card"><h3>Retractación y estado</h3><p>A la manera de Asta/Scite: marca retractaciones, correcciones y expresiones de preocupación.</p></div>
-      <div class="feature-card"><h3>Citas, trabajo relacionado y código</h3><p>BibTeX, artículos que citan y referenciados, y enlaces a código y conjuntos de datos.</p></div>
+      <div class="feature-card"><h3>Métodos y resultados</h3><p>Pide el tamaño de la muestra, el grupo de comparación y el tamaño del efecto. Contrasta las cifras con la tabla original.</p></div>
+      <div class="feature-card"><h3>Investigación de autores</h3><p>Consulta afiliaciones, perfiles ORCID y recuentos de citas. Compara las instituciones para distinguir a autores con nombres parecidos.</p></div>
+      <div class="feature-card"><h3>Correcciones y retractaciones</h3><p>Consulta avisos en OpenAlex y Crossref. La cobertura varía, así que revisa también la página de la editorial.</p></div>
+      <div class="feature-card"><h3>Artículos relacionados y código</h3><p>Encuentra artículos citados, datos y código. <a href="/ai-web-research/es/#webbrain-vs-mendeley-web-importer">Compara WebBrain y Mendeley Web Importer para guardar fuentes</a>.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Para qué lo usa la gente</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Clasificación de literatura</h3><p>Decide qué artículos merecen una lectura completa.</p></div>
-      <div class="feature-card"><h3>Evalúa una fuente</h3><p>Comprueba la trayectoria de los autores y si un artículo fue retractado.</p></div>
-      <div class="feature-card"><h3>Cita correctamente</h3><p>Captura una entrada BibTeX y la lista de referencias.</p></div>
-      <div class="feature-card"><h3>Encuentra el código</h3><p>Localiza repositorios y conjuntos de datos tras un resultado.</p></div>
+      <div class="feature-card"><h3>Elige qué leer</h3><p>Pide a WebBrain que agrupe los duplicados en una página de resultados de Google Scholar y sugiera qué artículo abrir primero.</p></div>
+      <div class="feature-card"><h3>Lee un gráfico</h3><p>Elige <strong>Explicar una zona</strong>, selecciona el gráfico y su leyenda y revisa el recorte antes de enviarlo a un modelo de visión.</p></div>
+      <div class="feature-card"><h3>Compara dos estudios</h3><p>Guarda un pasaje de cada artículo y después <a href="/ai-web-research/es/">compara las selecciones</a> para ver si los autores midieron el mismo resultado.</p></div>
+      <div class="feature-card"><h3>Conserva una cita en contexto</h3><p>Usa <strong>Copiar con fuente</strong> para conservar la redacción original con el título de la página y un enlace cuando estén disponibles.</p></div>
     </div>
   </section>
 
@@ -885,20 +908,102 @@ Compara ambos valores con el registro original. Conserva las unidades junto al n
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-moonlight" aria-labelledby="moonlight-title">
+    <h2 id="moonlight-title">WebBrain y Moonlight comparados: lectura de artículos científicos</h2>
+    <table aria-labelledby="moonlight-title">
+      <thead>
+        <tr><th scope="col">Tarea</th><th scope="col">WebBrain</th><th scope="col">Moonlight</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Vistazo rápido a un artículo</th>
+          <td>Pide la pregunta, el método, las cifras clave y los límites.</td>
+          <td>Empieza con un resumen de tres líneas y resaltados automáticos del PDF.</td>
+        </tr>
+        <tr>
+          <th scope="row">Leer una figura</th>
+          <td>Recorta un gráfico y pregunta a un modelo de visión qué muestran los ejes.</td>
+          <td>Selecciona una figura, tabla o ecuación para una explicación en contexto.</td>
+        </tr>
+        <tr>
+          <th scope="row">Seguir citas</th>
+          <td>Consulta las referencias del artículo y los estudios posteriores que lo citan.</td>
+          <td>Previsualiza resúmenes de los artículos citados mientras lees.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Consulta las <a href="https://www.themoonlight.io/en" target="_blank" rel="noopener">funciones de lectura de Moonlight</a>, su <a href="https://www.themoonlight.io/en/reading-guide" target="_blank" rel="noopener">guía para leer artículos</a> y su <a href="https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi" target="_blank" rel="noopener">ficha en Chrome Web Store</a>.</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-citeasy" aria-labelledby="citeasy-title">
+    <h2 id="citeasy-title">WebBrain y Citeasy comparados: citas y referencias</h2>
+    <table aria-labelledby="citeasy-title">
+      <thead>
+        <tr><th scope="col">Tarea</th><th scope="col">WebBrain</th><th scope="col">Citeasy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Guardar una fuente</th>
+          <td>Guarda el texto seleccionado en tu navegador o cópialo con su fuente.</td>
+          <td>Guarda referencias de artículos, tesis, libros e informes en Citeasy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Obtener una cita</th>
+          <td>Copia un borrador en APA, MLA o BibTeX cuando la página tenga suficientes metadatos.</td>
+          <td>Copia citas APA o MLA a partir de los datos de la fuente que Citeasy reconoce.</td>
+        </tr>
+        <tr>
+          <th scope="row">Escribir una revisión</th>
+          <td>Compara los pasajes guardados para ver en qué discrepan dos fuentes.</td>
+          <td>Inserta citas y ordena referencias con la aplicación de escritorio.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Consulta la <a href="https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk" target="_blank" rel="noopener">ficha de Citeasy en Chrome Web Store</a> (en coreano).</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-google-scholar-pdf-reader" aria-labelledby="google-scholar-pdf-reader-title">
+    <h2 id="google-scholar-pdf-reader-title">WebBrain y Google Scholar PDF Reader comparados: navegar por un artículo</h2>
+    <table aria-labelledby="google-scholar-pdf-reader-title">
+      <thead>
+        <tr><th scope="col">Tarea</th><th scope="col">WebBrain</th><th scope="col">Google Scholar PDF Reader</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Seguir una cita</th>
+          <td>Salta de una cita numerada como [3] a la referencia que le corresponde en el PDF.</td>
+          <td>Previsualiza el artículo citado y busca un enlace a su PDF.</td>
+        </tr>
+        <tr>
+          <th scope="row">Encontrar una figura</th>
+          <td>Sigue el número coincidente de una figura o tabla. Elige <strong>Back to page</strong> para retomar la lectura.</td>
+          <td>Haz clic en la mención de una figura para verla y vuelve al texto.</td>
+        </tr>
+        <tr>
+          <th scope="row">Revisitar un pasaje</th>
+          <td>Guarda extractos localmente y selecciona de dos a seis para compararlos entre artículos.</td>
+          <td>Resalta pasajes y añade comentarios. Encontrarás tus resaltados en tu biblioteca de Google Scholar.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>El visor de PDF de WebBrain sigue los enlaces internos. En PDF de texto de hasta 100 páginas, también puede hacer coincidir una etiqueta numerada con un destino único. Las etiquetas de figuras y tablas sin enlace deben estar en inglés.</p>
+    <p>Consulta <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> y la <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">guía de lectura de Google Scholar</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Preguntas, respondidas</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>¿Funciona con PDF?</summary>
-        <div class="faq-a">Sí. Lee PDF abiertos mediante su propio extractor, incluso cuando el archivo no tiene una página extraíble por scraping.</div>
+        <summary>¿Puede WebBrain resumir un PDF o un artículo tras un muro de pago?</summary>
+        <div class="faq-a">WebBrain puede extraer texto de un PDF accesible. Una página escaneada puede requerir un modelo de visión. Si solo está disponible el resumen del artículo, interpreta la síntesis como una lectura de ese resumen.</div>
       </details>
       <details class="faq-item">
-        <summary>¿Por qué OpenAlex antes que Semantic Scholar?</summary>
-        <div class="faq-a">El nivel gratuito de Semantic Scholar suele estar limitado en velocidad, así que WebBrain usa OpenAlex primero y mantiene Semantic Scholar como respaldo.</div>
+        <summary>¿Cómo comprueba WebBrain las retractaciones?</summary>
+        <div class="faq-a">En los artículos admitidos, la acción de estado busca avisos vinculados al identificador del artículo. Una búsqueda vacía puede significar que el registro falta o está incompleto. Revisa la página de la revista antes de citar.</div>
       </details>
       <details class="faq-item">
-        <summary>¿Es un gestor de citas?</summary>
-        <div class="faq-a">Produce citas y BibTeX y encuentra trabajo relacionado; no almacena una biblioteca.</div>
+        <summary>¿Puedo copiar una cita en APA, MLA o BibTeX?</summary>
+        <div class="faq-a">Sí. Selecciona texto en una página que ofrezca título, autor y año de publicación. Elige Más… → Copiar y guardar para copiar un borrador de cita. Revisa nombres, fechas y formato contra el original antes de usarlo.</div>
       </details>
     </div>
   </section>

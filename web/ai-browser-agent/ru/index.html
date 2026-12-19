@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Настройте WebBrain за считанные минуты</strong>
       <p>Установка, выбор модели и первый запуск — с скриншотами.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">WebBrain и Monica: сохранённые промпты в браузере</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Сохранить промпт</th>
+          <td>Дайте промпту имя и сохраните его текст. На этом устройстве хранится до 50 промптов.</td>
+          <td>Создавайте личные промпты или добавляйте публичные в избранное.</td>
+        </tr>
+        <tr>
+          <th scope="row">Найти его снова</th>
+          <td>Наберите <code>/prompts review</code>, чтобы искать «review» в названиях и текстах промптов.</td>
+          <td>Наберите <code>/</code> или нажмите кнопку библиотеки промптов в поле чата.</td>
+        </tr>
+        <tr>
+          <th scope="row">Подстроить под задачу</th>
+          <td>Вставьте промпт как черновик, поправьте его под текущую страницу и отправьте, когда будете готовы.</td>
+          <td>Отвечайте на вопросы шаблона: какую тему раскрыть, на каком языке писать.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Например, сохраните промпт «Перечисли дату продления, срок отмены и тарифы». Вставляйте его на странице каждого поставщика и дописывайте условия, которые хотите проверить.</p>
+    <p>Смотрите <a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">справку Monica о чате и библиотеке промптов</a> и <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">шаблоны промптов Monica</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

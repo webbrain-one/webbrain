@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pesquise Sites com IA — Respostas com Fontes no Seu Navegador | WebBrain</title>
-  <meta name="description" content="Use o WebBrain como um agente de pesquisa com IA: abra vários sites, leia as páginas reais, siga links e receba respostas com URLs das fontes — no seu navegador conectado, com qualquer modelo, local ou em nuvem.">
+  <meta name="description" content="Compare trechos selecionados de sites diferentes, guarde citações com suas URLs e rastreie uma afirmação até a fonte original no painel lateral do WebBrain.">
   <meta property="og:title" content="Pesquise Sites com IA — Respostas com Fontes no Seu Navegador | WebBrain">
-  <meta property="og:description" content="Use o WebBrain como um agente de pesquisa com IA: abra vários sites, leia as páginas reais, siga links e receba respostas com URLs das fontes — no seu navegador conectado, com qualquer modelo, local ou em nuvem.">
+  <meta property="og:description" content="Compare trechos selecionados de sites diferentes, guarde citações com suas URLs e rastreie uma afirmação até a fonte original no painel lateral do WebBrain.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-web-research/pt/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pesquise Sites com IA — Respostas com Fontes no Seu Navegador | WebBrain">
-  <meta name="twitter:description" content="Use o WebBrain como um agente de pesquisa com IA: abra vários sites, leia as páginas reais, siga links e receba respostas com URLs das fontes — no seu navegador conectado, com qualquer modelo, local ou em nuvem.">
+  <meta name="twitter:description" content="Compare trechos selecionados de sites diferentes, guarde citações com suas URLs e rastreie uma afirmação até a fonte original no painel lateral do WebBrain.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Use o WebBrain como um agente de pesquisa com IA: abra vários sites, leia as páginas reais, siga links e receba respostas com URLs das fontes — no seu navegador conectado, com qualquer modelo, local ou em nuvem.",
+      "description": "Compare trechos selecionados de sites diferentes, guarde citações com suas URLs e rastreie uma afirmação até a fonte original no painel lateral do WebBrain.",
       "url": "https://webbrain.one/ai-web-research/pt/",
       "inLanguage": "pt-BR",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,42 +73,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Como a pesquisa web com IA difere de perguntar a um chatbot?",
+          "name": "Posso comparar informações de sites diferentes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Um chatbot responde a partir dos dados de treinamento. O WebBrain abre a web ao vivo, lê as páginas reais e as cita — então as respostas refletem o que está nos sites hoje, incluindo páginas atrás dos seus logins."
+            "text": "Sim. Salve o texto relevante de cada site e depois escolha os trechos a comparar. Inclua unidades, datas e exceções para que o modelo perceba quando os termos diferem."
           }
         },
         {
           "@type": "Question",
-          "name": "Ele consegue ler vários sites em uma tarefa?",
+          "name": "O WebBrain precisa ler todas as minhas abas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. Execuções no Modo Act navegam entre abas e domínios, abrem fontes vinculadas e mantêm as descobertas ligadas à página de onde vieram."
+            "text": "Não. Você escolhe o que salvar. Também pode fazer uma pergunta sobre a página atual ou fornecer uma URL específica."
           }
         },
         {
           "@type": "Question",
-          "name": "E paywalls e banners de cookies?",
+          "name": "Onde o WebBrain salva os trechos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Banners de consentimento são dispensados automaticamente antes do raciocínio. Paywalls são detectados e relatados com honestidade — o WebBrain diz o que conseguiu e o que não conseguiu ler em vez de inventar o resto."
+            "text": "O WebBrain armazena os trechos neste navegador. Compará-los envia o texto escolhido e os detalhes da fonte ao modelo que você configurou. O salvamento não está disponível em janelas anônimas."
           }
         },
         {
           "@type": "Question",
-          "name": "Funciona com meu modelo local?",
+          "name": "Posso usar um modelo local?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim — Ollama, LM Studio ou llama.cpp. A leitura e as anotações ficam no seu hardware; escale a síntese final para um modelo maior se quiser."
+            "text": "Sim. O WebBrain funciona com Ollama, LM Studio e llama.cpp. Visitar sites e buscar as fontes vinculadas continua usando a rede."
           }
         },
         {
           "@type": "Question",
-          "name": "Posso confiar na resposta?",
+          "name": "Uma citação correspondente prova que a resposta está correta?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cada afirmação se liga à sua página-fonte, e o rastreamento mostra cada etapa executada. Inspecione, exporte ou reexecute — uma pesquisa que você pode auditar."
+            "text": "Não. A correspondência ajuda você a localizar o texto. Leia o parágrafo ao redor para ver se a conclusão se sustenta e quais exceções se aplicam."
           }
         }
       ]
@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -761,7 +784,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Pesquisa web com IA</p>
       <h1 id="landing-title">Pesquise sites com IA — a partir das próprias fontes</h1>
-      <p class="lede">Diga ao WebBrain o que você quer descobrir. Ele abre as fontes, lê-as como uma pessoa leria, segue links entre abas e relata o que as páginas realmente dizem — com as URLs de onde vieram. Depois desafie, refine ou continue na mesma conversa.</p>
+      <p class="lede">A locação de bicicleta mais barata inclui capacete? Salve as linhas relevantes da página de cada loja e peça ao WebBrain para comparar o custo total. Confira os termos originais antes de reservar.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Instalar extensão</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Estrela no GitHub</a>
@@ -844,9 +867,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Como funciona</h2>
     <div class="steps">
-      <div class="step-card"><h3>Faça uma pergunta de pesquisa</h3><p>“Quais são as principais histórias do Hacker News de hoje e quais são suas fontes?” — uma frase no painel lateral.</p></div>
-      <div class="step-card"><h3>O agente lê páginas reais</h3><p>Ele navega, abre abas, rola artigos longos, dispensa banners de cookies e lê a árvore de acessibilidade — não apenas trechos de busca.</p></div>
-      <div class="step-card"><h3>Receba respostas com fontes</h3><p>As descobertas voltam com links para as páginas de onde vieram. O rastreamento da execução mostra cada etapa, então você pode auditar a pesquisa, não só a conclusão.</p></div>
+      <div class="step-card"><h3>Salve os termos</h3><p>Selecione o preço e as condições em cada site. No menu do WebBrain, escolha <strong>Mais… → Copiar e salvar → Salvar seleção</strong>.</p></div>
+      <div class="step-card"><h3>Compare os trechos</h3><p>Abra <strong>Ações da página → Seleções salvas</strong>. Escolha os dois trechos e clique em <strong>Comparar</strong>.</p></div>
+      <div class="step-card"><h3>Confira o total</h3><p>Pergunte “Quanto custa um dia inteiro com capacete em cada loja?” Confira os valores nos termos originais.</p></div>
     </div>
   </section>
 
@@ -861,20 +884,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">O que ele faz</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Várias páginas, várias abas</h3><p>A escalada de pesquisa abre fontes quando a página atual não basta e as mantém organizadas por conversa.</p></div>
-      <div class="feature-card"><h3>Citações, não impressões</h3><p>As respostas apontam para as páginas de onde foram lidas; afirmações não verificáveis são marcadas como tal em vez de inventadas.</p></div>
-      <div class="feature-card"><h3>Ciente de paywall e consentimento</h3><p>Banners de consentimento dispensados automaticamente; paywalls detectados e relatados com honestidade — ele diz o que não conseguiu ler.</p></div>
-      <div class="feature-card"><h3>Local ou nuvem</h3><p>Rode toda a varredura em um modelo local para tópicos sensíveis ou em um modelo de ponta para sínteses difíceis.</p></div>
+      <div class="feature-card"><h3>Seleções salvas</h3><p>Compare de dois a seis trechos em um mesmo chat. O WebBrain pede ao seu modelo para citar cada fonte por número.</p></div>
+      <div class="feature-card"><h3>Copiar com fonte</h3><p>Guarde uma citação com título e link em texto simples ou Markdown. Para trabalhos de curso, <a href="/ai-for-students/pt/#webbrain-vs-scribbr">WebBrain vs. Scribbr: citações para trabalhos</a>.</p></div>
+      <div class="feature-card"><h3>Encontre a redação original</h3><p>Em páginas compatíveis, localize uma citação correspondente de uma resposta e leia as linhas ao redor dela.</p></div>
+      <div class="feature-card"><h3>Local ou nuvem</h3><p>Escolha o modelo que lê os trechos que você envia. Para a configuração local, consulte <a href="/docs/ollama/">o guia do Ollama</a>.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Para que as pessoas o usam</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Due diligence</h3><p>Fornecedores, produtos, notícias de investimento — leia as fontes primárias antes de decidir.</p></div>
-      <div class="feature-card"><h3>Varreduras de docs e literatura</h3><p>Percorra uma especificação, um conjunto de changelogs ou uma pilha de artigos e receba as partes que importam para sua pergunta.</p></div>
-      <div class="feature-card"><h3>Resumos de notícias</h3><p>Transforme uma página inicial em um briefing com fontes em uma única execução.</p></div>
-      <div class="feature-card"><h3>Checagem de fatos</h3><p>Rastreie uma afirmação até a página de onde veio e veja o que aquela página realmente disse.</p></div>
+      <div class="feature-card"><h3>Compare ofertas</h3><p>Confira quais taxas, exclusões e termos de renovação mudam o custo total.</p></div>
+      <div class="feature-card"><h3>Revise a literatura</h3><p>Salve duas definições da mesma medida e pergunte como elas diferem. Veja <a href="/ai-research-assistant/pt/#webbrain-vs-citeasy">WebBrain vs. Citeasy: citações e referências</a>.</p></div>
+      <div class="feature-card"><h3>Acompanhe uma notícia</h3><p>Escolha <strong>Pré-visualizar link</strong> para inspecionar o endereço de um estudo e o texto ao redor antes de seguir a referência de uma notícia.</p></div>
+      <div class="feature-card"><h3>Confira uma mudança de política</h3><p>Compare duas versões publicadas de uma política e identifique as cláusulas que mudaram.</p></div>
     </div>
   </section>
 
@@ -887,28 +910,56 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain vs. Mendeley Web Importer: coleta de fontes</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Tarefa</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Coletar fontes</th>
+          <td>Abra <strong>Pré-visualizar link</strong>, selecione vários links públicos e salve-os juntos.</td>
+          <td>Importa referências de uma página de artigo ou de uma lista de artigos.</td>
+        </tr>
+        <tr>
+          <th scope="row">Guardar evidências</th>
+          <td>Salve um trecho com a fonte e a página do PDF quando disponível.</td>
+          <td>Adiciona detalhes da referência e PDFs de texto completo disponíveis à sua biblioteca do Mendeley.</td>
+        </tr>
+        <tr>
+          <th scope="row">Compartilhar uma lista</th>
+          <td>Copie os <strong>Links salvos</strong> como uma lista em Markdown.</td>
+          <td>Compartilha referências e PDFs com um grupo do Mendeley.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>O WebBrain guarda até 100 links distintos neste dispositivo. Salvar um link registra seu título e endereço sem baixar o artigo.</p>
+    <p>Consulte o <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> e a <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">extensão do Mendeley para Chrome</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Perguntas, respondidas</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>Como a pesquisa web com IA difere de perguntar a um chatbot?</summary>
-        <div class="faq-a">Um chatbot responde a partir dos dados de treinamento. O WebBrain abre a web ao vivo, lê as páginas reais e as cita — então as respostas refletem o que está nos sites hoje, incluindo páginas atrás dos seus logins.</div>
+        <summary>Posso comparar informações de sites diferentes?</summary>
+        <div class="faq-a">Sim. Salve o texto relevante de cada site e depois escolha os trechos a comparar. Inclua unidades, datas e exceções para que o modelo perceba quando os termos diferem.</div>
       </details>
       <details class="faq-item">
-        <summary>Ele consegue ler vários sites em uma tarefa?</summary>
-        <div class="faq-a">Sim. Execuções no Modo Act navegam entre abas e domínios, abrem fontes vinculadas e mantêm as descobertas ligadas à página de onde vieram.</div>
+        <summary>O WebBrain precisa ler todas as minhas abas?</summary>
+        <div class="faq-a">Não. Você escolhe o que salvar. Também pode fazer uma pergunta sobre a página atual ou fornecer uma URL específica.</div>
       </details>
       <details class="faq-item">
-        <summary>E paywalls e banners de cookies?</summary>
-        <div class="faq-a">Banners de consentimento são dispensados automaticamente antes do raciocínio. Paywalls são detectados e relatados com honestidade — o WebBrain diz o que conseguiu e o que não conseguiu ler em vez de inventar o resto.</div>
+        <summary>Onde o WebBrain salva os trechos?</summary>
+        <div class="faq-a">O WebBrain armazena os trechos neste navegador. Compará-los envia o texto escolhido e os detalhes da fonte ao modelo que você configurou. O salvamento não está disponível em janelas anônimas.</div>
       </details>
       <details class="faq-item">
-        <summary>Funciona com meu modelo local?</summary>
-        <div class="faq-a">Sim — Ollama, LM Studio ou llama.cpp. A leitura e as anotações ficam no seu hardware; escale a síntese final para um modelo maior se quiser.</div>
+        <summary>Posso usar um modelo local?</summary>
+        <div class="faq-a">Sim. O WebBrain funciona com Ollama, LM Studio e llama.cpp. Visitar sites e buscar as fontes vinculadas continua usando a rede.</div>
       </details>
       <details class="faq-item">
-        <summary>Posso confiar na resposta?</summary>
-        <div class="faq-a">Cada afirmação se liga à sua página-fonte, e o rastreamento mostra cada etapa executada. Inspecione, exporte ou reexecute — uma pesquisa que você pode auditar.</div>
+        <summary>Uma citação correspondente prova que a resposta está correta?</summary>
+        <div class="faq-a">Não. A correspondência ajuda você a localizar o texto. Leia o parágrafo ao redor para ver se a conclusão se sustenta e quais exceções se aplicam.</div>
       </details>
     </div>
   </section>

@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>טענו את העמוד</h3><p>פתחו את העמוד והרחיבו כל אזור שתרצו לשמור. חכו לתמונות ולתוכן אחר שייטענו.</p></div>
       <div class="step-card"><h3>לכדו את האורך המלא</h3><p>הקלידו <code>/screenshot --full-page</code> ב-WebBrain. השאירו את הלשונית נייחת בזמן ש-WebBrain מגלל ומחזיר אתכם למיקום.</p></div>
-      <div class="step-card"><h3>בדקו את התצוגה המקדימה</h3><p>בחרו <strong>Save as…</strong> כדי לשמור את ה־PNG. אם אתם שולחים הודעה עם התמונה מצורפת, בדקו קודם פרטים אישיים.</p></div>
+      <div class="step-card"><h3>בדקו את התצוגה המקדימה</h3><p>בחרו <strong>שמירה בשם…</strong> עבור ה־PNG המקורי או <strong>הוספת סימונים</strong> לשמירת עותק ערוך. בדקו כל קובץ מצורף לשיח בנפרד לפני השליחה.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain מול Scrnli: סימון צילומי מסך</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">משימה</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">לכידת דף</th>
+          <td>לכדו את האזור הגלוי של הלשונית או את הדף המלא, כולל פאנלים מתגלגלים נתמכים.</td>
+          <td>בחירת הדף המלא, האזור הגלוי או אזור מסומן.</td>
+        </tr>
+        <tr>
+          <th scope="row">סימון פרט</th>
+          <td>פתחו את <strong>הוספת סימונים</strong> כדי לצייר חץ, להדגיש טקסט או לכסות פרט בתיבה אטומה.</td>
+          <td>הוספת חצים, הדגשות, ציורים או טקסט בעורך צילומי המסך.</td>
+        </tr>
+        <tr>
+          <th scope="row">שיתוף התוצאה</th>
+          <td>שמרו PNG נפרד עם הסימונים שלכם ושתפו את הקובץ.</td>
+          <td>הורדת צילום המסך הערוך או יצירת קישור שיתוף.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>תיבות כיסוי חלות רק על העותק המיוצא. המקור וכל תמונה שכבר מצורפת לשיח נשארים ללא שינוי.</p>
+    <p>עיינו ב<a href="https://scrnli.com/" target="_blank" rel="noopener">כלי צילום המסך של Scrnli</a> וב<a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">מדריך השימוש בתוסף Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

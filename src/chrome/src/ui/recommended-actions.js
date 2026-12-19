@@ -1,4 +1,4 @@
-import { isDirectPublicMediaUrl, isMastodonMediaPage } from '../agent/public-media-url.js';
+import { isDirectPublicMediaUrl, isMastodonMediaPage, publicVideoDownloadArgs } from '../agent/public-media-url.js';
 import { isCommunicationThreadContext } from '../agent/read-completeness.js';
 import { COUPON_MERCHANT_DOMAINS } from './coupon-domains.js';
 import { t } from './i18n.js';
@@ -694,6 +694,12 @@ function githubPullsContext(path = '') {
   return match ? { owner: match[1], repo: match[2] } : null;
 }
 
+const SOURCE_QUOTE_ACTIONS = new Set([
+  'summarize-page', 'summarize-paper', 'summarize-pdf', 'summarize-compound', 'summarize-filing',
+  'extract-financials', 'summarize-job', 'job-details', 'summarize-listing', 'explain-fare-rules',
+  'summarize-flag-claims', 'trace-claim-source', 'summarize-legal-case', 'summarize-patent',
+]);
+
 function addUnique(actions, action) {
   if (!action || !action.label || !action.prompt) return;
   if (actions.some((a) => a.label === action.label || a.prompt === action.prompt)) return;
@@ -742,6 +748,34 @@ function publicMediaKind(pageInfo = {}, path = '/') {
   if (/\b(photo|image|picture|pin)\b/i.test(`${path} ${pageInfo.title || ''}`)) return 'image';
   if ((media.imageCount || 0) > 0) return 'auto';
   return 'auto';
+}
+
+// A page title mentioning a video isn't evidence that a photo or feed is one.
+function hasDirectVideo(pageInfo, host, path) {
+  const url = new URL(pageInfo.url);
+  if (url.protocol !== 'https:' || url.username || url.password || url.port
+      || /(?:^|\.)fb\.com$/.test(host) || /\/photos?(?:\.php)?(?:\/|$)/i.test(path)) return false;
+  if (isYouTubeVideoPage(host, path, pageInfo.url) || /\/(?:videos?|reel|tv)\/[^/]+/i.test(path)) return true;
+  // The quick page summary also counts ordinary links to video files.
+  const media = pageInfo.media;
+  return Array.isArray(media?.videos) ? media.videos.some(item => item?.tag === 'video' || item?.tag === 'source')
+    : (media?.videoCount || 0) > 0;
+}
+
+function videoDownloadOptions(sourceUrl) {
+  return [360, 720, 'audio'].map(mediaChoice => {
+    const args = publicVideoDownloadArgs(mediaChoice);
+    const label = mediaChoice === 'audio' ? t('sp.recommended.audio_only')
+      : t('sp.recommended.video_max', { height: mediaChoice });
+    const request = 'Use download_public_media once on the current video with ' + JSON.stringify(args) + '.';
+    const report = 'Report the saved result or explain why it was unavailable. Do not substitute another format, resolution limit or download tool.';
+    return {
+      id: 'download-media', label, mode: 'act', sourceUrl,
+      prompt: [request, report, REMOTE_MEDIA_LOGIN_NOTE].join(' '),
+      runOptions: { id: 'download-media', tool: 'download_public_media', skipPlanner: true,
+        mediaChoice, sourceUrl, summary: label, steps: [request, report] },
+    };
+  });
 }
 
 function publicMediaDownloadPrompt(kind = 'auto', needsExplicitUrl = false) {
@@ -1349,7 +1383,7 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
     addUnique(actions, {
       id: 'summarize-compound',
       label: 'Summarize this compound',
-      prompt: 'Summarize this chemical compound. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the identity and uses, and call fetch_url on https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/<compound>/property/MolecularFormula,MolecularWeight,CanonicalSMILES/JSON for computed properties. Report the name and identifiers, molecular formula and weight, what it is used for, and its key hazards or safety notes from the page. Do not treat this as a substitute for a full safety data sheet. Do not modify anything.',
+      prompt: 'Summarize this chemical compound. This is a read-only Ask run: you cannot navigate or click. Use read_page on this tab for the identity and uses, and call fetch_url on https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/<compound>/property/MolecularFormula,MolecularWeight,CanonicalSMILES/JSON for computed properties. Compare the returned CID with the page CID before attributing properties to this record. If they differ, flag the discrepancy and keep the values separate. Link the PubChem record. Report the name and identifiers, molecular formula and weight, what it is used for, and its key hazards or safety notes from the page. Do not treat this as a substitute for a full safety data sheet. Do not modify anything.',
       mode: 'ask',
     });
   }
@@ -1903,6 +1937,8 @@ export function buildRecommendedActions(pageInfo = {}, options = {}) {
       prompt: publicMediaHost ? publicMediaDownloadPrompt(kind, needsExplicitUrl) : 'Download the video or photo from this post.',
       mode: 'act',
       ...(publicMediaHost ? { runOptions: publicMediaDownloadRunOptions(kind, needsExplicitUrl) } : {}),
+      ...(publicMediaHost && !needsExplicitUrl && hasDirectVideo(pageInfo, host, path)
+        ? { videoOptions: videoDownloadOptions(pageInfo.url) } : {}),
     });
   }
 
@@ -2059,7 +2095,15 @@ return { found, loop: state.video?.loop === true, intervalSet: Boolean(state.tim
   // keep it after every action derived from the active page.
   addUnique(actions, webbrainPromotion);
 
-  return actions.slice(0, Math.max(0, max));
+  // Short verbatim excerpts let the panel locate claims without guessing.
+  // Keep this out of unrelated tasks and the default provider prompt.
+  return actions.slice(0, Math.max(0, max)).map(action => {
+    if (!SOURCE_QUOTE_ACTIONS.has(action.id)) return action;
+    return {
+      ...action,
+      prompt: action.prompt + ' Support the key points with up to three short, distinctive, verbatim phrases from the page in double quotes. Preserve units and qualifiers. Link any external source used.',
+    };
+  });
 }
 
 /**

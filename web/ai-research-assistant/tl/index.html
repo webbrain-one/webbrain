@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Research Assistant — Magbasa ng mga Papel, Suriin ang Retraction, Humanap ng Kaugnay na Gawa | WebBrain</title>
-  <meta name="description" content="Ang WebBrain ay isang libreng open-source na AI research assistant. Magbuod ng mga papel sa arXiv, PubMed at publisher (kahit bukas na PDF), magsaliksik ng mga may-akda na may h-index at LinkedIn, suriin ang mga retraktion, kumuha ng BibTeX, at humanap ng kaugnay na gawa at code — read-only.">
-  <meta property="og:title" content="AI Research Assistant — Magbasa ng mga Papel, Suriin ang Retraction, Humanap ng Kaugnay na Gawa | WebBrain">
-  <meta property="og:description" content="Ang WebBrain ay isang libreng open-source na AI research assistant. Magbuod ng mga papel sa arXiv, PubMed at publisher (kahit bukas na PDF), magsaliksik ng mga may-akda na may h-index at LinkedIn, suriin ang mga retraktion, kumuha ng BibTeX, at humanap ng kaugnay na gawa at code — read-only.">
+  <title>AI Research Assistant para sa mga Papel, PDF at Sipi | WebBrain</title>
+  <meta name="description" content="Magbasa ng mga papel, suriin ang mga retraktion at kumuha ng BibTeX sa browser mo. Ihambing ang WebBrain sa Moonlight para sa pagbabasa ng PDF at sa Citeasy para sa mga sipi.">
+  <meta property="og:title" content="AI Research Assistant para sa mga Papel, PDF at Sipi | WebBrain">
+  <meta property="og:description" content="Magbasa ng mga papel, suriin ang mga retraktion at kumuha ng BibTeX sa browser mo. Ihambing ang WebBrain sa Moonlight para sa pagbabasa ng PDF at sa Citeasy para sa mga sipi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/tl/">
   <meta property="og:site_name" content="WebBrain">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Research Assistant — Magbasa ng mga Papel, Suriin ang Retraction, Humanap ng Kaugnay na Gawa | WebBrain">
-  <meta name="twitter:description" content="Ang WebBrain ay isang libreng open-source na AI research assistant. Magbuod ng mga papel sa arXiv, PubMed at publisher (kahit bukas na PDF), magsaliksik ng mga may-akda na may h-index at LinkedIn, suriin ang mga retraktion, kumuha ng BibTeX, at humanap ng kaugnay na gawa at code — read-only.">
+  <meta name="twitter:title" content="AI Research Assistant para sa mga Papel, PDF at Sipi | WebBrain">
+  <meta name="twitter:description" content="Magbasa ng mga papel, suriin ang mga retraktion at kumuha ng BibTeX sa browser mo. Ihambing ang WebBrain sa Moonlight para sa pagbabasa ng PDF at sa Citeasy para sa mga sipi.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Ang WebBrain ay isang libreng open-source na AI research assistant. Magbuod ng mga papel sa arXiv, PubMed at publisher (kahit bukas na PDF), magsaliksik ng mga may-akda na may h-index at LinkedIn, suriin ang mga retraktion, kumuha ng BibTeX, at humanap ng kaugnay na gawa at code — read-only.",
+      "description": "Magbasa ng mga papel, suriin ang mga retraktion at kumuha ng BibTeX sa browser mo. Ihambing ang WebBrain sa Moonlight para sa pagbabasa ng PDF at sa Citeasy para sa mga sipi.",
       "url": "https://webbrain.one/ai-research-assistant/tl/",
       "inLanguage": "fil-PH",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,26 +73,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Gumagana ba ito sa mga PDF?",
+          "name": "Maaari bang magbuod ang WebBrain ng PDF o ng paywalled na papel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oo. Binabasa nito ang bukas na PDF sa pamamagitan ng sarili nitong extractor, kahit walang maaaring i-scrape na page ang file."
+            "text": "Maaaring kumuha ng teksto ang WebBrain mula sa accessible na PDF. Maaaring kailanganin ng naka-scan na page ang vision model. Kung abstract lang ang available, tingnan ang buod bilang pagbasa ng abstract na iyon."
           }
         },
         {
           "@type": "Question",
-          "name": "Bakit OpenAlex kaysa Semantic Scholar?",
+          "name": "Paano sinusuri ng WebBrain ang mga retraktion?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Madalas rate-limited ang libreng tier ng Semantic Scholar, kaya gumagamit ang WebBrain ng OpenAlex muna at Semantic Scholar bilang backup."
+            "text": "Sa mga supported papel, hinahanap ng aksyon sa katayuan ang mga abiso na nakatali sa identifier ng papel. Ang walang resultang paghahanap ay maaaring mangahulugang wala o hindi kumpleto ang record. Suriin ang page ng journal bago mag-sipi."
           }
         },
         {
           "@type": "Question",
-          "name": "Citation manager ba ito?",
+          "name": "Maaari ko bang kopyahin ang sipi sa APA, MLA o BibTeX?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nagbubuo ito ng mga sipi at BibTeX at nakakahanap ng kaugnay na gawa; hindi ito nag-iimbak ng library."
+            "text": "Oo. Pumili ng teksto sa page na nagbibigay ng pamagat, may-akda at taon ng paglalathala. Gamitin ang Higit pa… → Kopyahin at i-save para kopyahin ang draft ng sipi. Suriin ang mga pangalan, petsa at pag-format laban sa orihinal bago ito gamitin."
           }
         }
       ]
@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -745,7 +768,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI na research assistant</p>
       <h1 id="landing-title">Isang AI research assistant para sa mga papel, preprints at PDFs</h1>
-      <p class="lede">Binabasa ng WebBrain ang mga siyentipikong papel kasama mo: ibuod ang papel, galugarin ang mga h-index at profile ng may-akda, suriin ang mga retraktion, kunin ang BibTeX, humanap ng kaugnay at nag-si-sipi na gawa, at lokahin ang code — at nagpapatuloy pa rin ito kahit ang papel ay bukas na PDF na walang maaaring i-scrape na page.</p>
+      <p class="lede">Magbukas ng papel sa arXiv o PubMed. Itanong kung paano sinusukat ng mga may-akda ang resulta, maghanap ng mga koreksyon at kumuha ng sipi para sa mga tala mo. Gumagana ang WebBrain sa side panel gamit ang pipili mong lokal o cloud model.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">I-install ang Extension</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Bigyan ng star sa GitHub</a>
@@ -842,9 +865,9 @@ Ihambing ang dalawang halaga sa orihinal na record. Isama ang mga yunit sa numer
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Paano ito gumagana</h2>
     <div class="steps">
-      <div class="step-card"><h3>Buksan ang papel</h3><p>Page sa arXiv, PubMed, bioRxiv, Semantic Scholar, o publisher, o ang papel bilang hilaw na PDF.</p></div>
-      <div class="step-card"><h3>Pumili ng research action</h3><p>Magbuod, magsaliksik ng mga may-akda, suriin ang retraktion at katayuan, kumuha ng sipi at BibTeX, humanap ng kaugnay na gawa, o lokahin ang code at data.</p></div>
-      <div class="step-card"><h3>Itinatayo sa mga libreng API</h3><p>OpenAlex una, Semantic Scholar bilang backup, at ang mga retraction sa pamamagitan ng OpenAlex — sinasabi nito kapag hindi kumpleto ang source.</p></div>
+      <div class="step-card"><h3>Magbukas ng papel</h3><p>Magsimula sa supported page ng journal o preprint. Buksan ang <strong>Mga aksyon sa pahina</strong> sa side panel para bumalik sa mga tool ng papel sa gitna ng chat.</p></div>
+      <div class="step-card"><h3>Suriin ang natuklasan</h3><p>Piliin ang <strong>Summarize this paper</strong>. Pagkatapos ay itanong “Aling resulta ang sumusuporta sa pangunahing pahayag, at ano ang mga limitasyon ng eksperimento?”</p></div>
+      <div class="step-card"><h3>Bago ito i-sipi</h3><p>Gamitin ang <strong>Check retraction &amp; status</strong>, pagkatapos ang <strong>Get citation &amp; BibTeX</strong>. Beripikahin ang pamagat, mga may-akda at DOI laban sa bersyong binasa mo.</p></div>
     </div>
   </section>
 
@@ -859,20 +882,20 @@ Ihambing ang dalawang halaga sa orihinal na record. Isama ang mga yunit sa numer
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Kung ano ang ginagawa nito</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Mga buod ng papel</h3><p>Tanong, metholohiya, pangunahing mga resulta na may numero, at mga kinikilalang limitasyon — nauuna ang anumang retraktion.</p></div>
-      <div class="feature-card"><h3>Pananaliksik sa may-akda</h3><p>h-index, sipi, ORCID at affilasyon, kasama ang mga link sa Google Scholar, X, at LinkedIn.</p></div>
-      <div class="feature-card"><h3>Retraction at katayuan</h3><p>Binuo batay sa Asta/Scite: minamarkahan ang mga retraktion, koreksyon, at expressions of concern.</p></div>
-      <div class="feature-card"><h3>Sipi, kaugnay na gawa at code</h3><p>BibTeX, mga nag-si-sipi at siniping papel, at mga link ng code/dataset.</p></div>
+      <div class="feature-card"><h3>Metholohiya at mga resulta</h3><p>Itanong ang laki ng sample, ang pangkat ng paghahambing at ang laki ng epekto. Suriin ang mga numero sa orihinal na talahanayan.</p></div>
+      <div class="feature-card"><h3>Pananaliksik sa may-akda</h3><p>Hanapin ang mga affilasyon, profile sa ORCID at bilang ng mga sipi. Ihambing ang mga institusyon para mapag-iba ang mga may-akda na magkakahawig ang pangalan.</p></div>
+      <div class="feature-card"><h3>Mga koreksyon at retraktion</h3><p>Suriin ang OpenAlex at Crossref para sa mga abiso. Iba-iba ang saklaw, kaya suriin din ang page ng publisher.</p></div>
+      <div class="feature-card"><h3>Mga kaugnay na papel at code</h3><p>Hanapin ang mga siniping papel, data at code. <a href="/ai-web-research/tl/#webbrain-vs-mendeley-web-importer">Ihambing ang WebBrain at Mendeley Web Importer sa pag-save ng source</a>.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Kung para saan ito ginagamit ng mga tao</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Triage ng literatura</h3><p>Magdeside kung aling mga papel ang karapat-daptang basahin nang buo.</p></div>
-      <div class="feature-card"><h3>Pagsusuri ng source</h3><p>Suriin ang katayuan ng mga may-akda at kung na-retract ang papel.</p></div>
-      <div class="feature-card"><h3>Tama ang pag-sipi</h3><p>Kunin ang BibTeX entry at reference list.</p></div>
-      <div class="feature-card"><h3>Hanapin ang code</h3><p>Lokahin ang repository at dataset sa likod ng isang resulta.</p></div>
+      <div class="feature-card"><h3>Piliin ang babasahin</h3><p>Hilingin sa WebBrain na grupuhin ang mga uulit sa page ng mga resulta ng Google Scholar at suhestiyon kung aling papel ang bubuksan una.</p></div>
+      <div class="feature-card"><h3>Magbasa ng chart</h3><p>Piliin ang <strong>Ipaliwanag ang napiling bahagi</strong>, pumili ng chart at ng legend nito, pagkatapos ay suriin ang naka-crop na larawan bago ipadala sa vision model.</p></div>
+      <div class="feature-card"><h3>Ihambing ang dalawang pag-aaral</h3><p>Mag-save ng sipi mula sa bawat artikulo, pagkatapos ay <a href="/ai-web-research/tl/">ihambing ang mga napili</a> para makita kung parehong sukat ang sinusukat ng mga may-akda.</p></div>
+      <div class="feature-card"><h3>Panatilihin ang sipi sa konteksto</h3><p>Gamitin ang <strong>Kopyahin kasama ang pinagmulan</strong> para panatilihin ang orihinal na sinabi kasama ang pamagat ng page at isang link kapag mayroon.</p></div>
     </div>
   </section>
 
@@ -885,20 +908,102 @@ Ihambing ang dalawang halaga sa orihinal na record. Isama ang mga yunit sa numer
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-moonlight" aria-labelledby="moonlight-title">
+    <h2 id="moonlight-title">WebBrain vs. Moonlight: pagbabasa ng mga panaliksik na papel</h2>
+    <table aria-labelledby="moonlight-title">
+      <thead>
+        <tr><th scope="col">Gawain</th><th scope="col">WebBrain</th><th scope="col">Moonlight</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Mag-skim ng papel</th>
+          <td>Humingi ng tanong, metholohiya, mga pangunahing numero at limitasyon.</td>
+          <td>Nagsisimula sa tatlong linyang buod at awtomatikong highlight sa PDF.</td>
+        </tr>
+        <tr>
+          <th scope="row">Basahin ang figure</th>
+          <td>I-crop ang chart at itanong sa vision model kung ano ang ipinapakita ng mga axis.</td>
+          <td>Pumili ng figure, talahanayan o equation para sa paliwanag sa konteksto.</td>
+        </tr>
+        <tr>
+          <th scope="row">Sundan ang mga sipi</th>
+          <td>Hanapin ang mga sanggunian ng papel at ang mga susunod na pag-aaral na nag-si-sipi dito.</td>
+          <td>Silipin ang buod ng mga siniping papel habang nagbabasa ka.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Tingnan ang <a href="https://www.themoonlight.io/en" target="_blank" rel="noopener">mga feature ng reader ng Moonlight</a>, ang <a href="https://www.themoonlight.io/en/reading-guide" target="_blank" rel="noopener">gabay nito sa pagbabasa ng papel</a> at ang <a href="https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi" target="_blank" rel="noopener">listahan nito sa Chrome Web Store</a>.</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-citeasy" aria-labelledby="citeasy-title">
+    <h2 id="citeasy-title">WebBrain vs. Citeasy: mga sipi at sanggunian</h2>
+    <table aria-labelledby="citeasy-title">
+      <thead>
+        <tr><th scope="col">Gawain</th><th scope="col">WebBrain</th><th scope="col">Citeasy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Mag-save ng source</th>
+          <td>I-save ang napiling teksto sa browser mo o kopyahin ito kasama ang pinagmulan.</td>
+          <td>I-save sa Citeasy ang mga sanggunian ng papel, tesis, libro at ulat.</td>
+        </tr>
+        <tr>
+          <th scope="row">Kumuha ng sipi</th>
+          <td>Kopyahin ang draft sa APA, MLA o BibTeX kapag sapat ang metadata ng page.</td>
+          <td>Kopyahin ang APA o MLA na sipi mula sa mga detalyeng kinikilala ng Citeasy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Sumulat ng review</th>
+          <td>Ihambing ang mga na-save na sipi para makita kung saan nagkakaiba ang dalawang source.</td>
+          <td>Maglagay ng mga sipi at ayusin ang mga sanggunian sa desktop app.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Tingnan ang <a href="https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk" target="_blank" rel="noopener">listahan ng Citeasy sa Chrome Web Store</a> (sa Korean).</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-google-scholar-pdf-reader" aria-labelledby="google-scholar-pdf-reader-title">
+    <h2 id="google-scholar-pdf-reader-title">WebBrain vs. Google Scholar PDF Reader: pag-navigate sa papel</h2>
+    <table aria-labelledby="google-scholar-pdf-reader-title">
+      <thead>
+        <tr><th scope="col">Gawain</th><th scope="col">WebBrain</th><th scope="col">Google Scholar PDF Reader</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Sundan ang isang sipi</th>
+          <td>Tumalon mula sa numeradong sipi tulad ng [3] patungo sa katugmang sanggunian sa PDF.</td>
+          <td>Silipin ang siniping papel at hanapin ang link sa PDF nito.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hanapin ang figure</th>
+          <td>Sundan ang katugmang numero ng figure o talahanayan. Piliin ang <strong>Back to page</strong> para ituloy ang pagbabasa.</td>
+          <td>I-click ang banggit sa figure para makita ito, pagkatapos ay bumalik sa teksto.</td>
+        </tr>
+        <tr>
+          <th scope="row">Bumalik sa talata</th>
+          <td>I-save ang mga sipi sa device at pumili ng dalawa hanggang anim para ihambing sa mga papel.</td>
+          <td>Mag-highlight ng mga talata at magdagdag ng komento. Hanapin ang highlights sa Scholar library mo.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Sinusundan ng PDF viewer ng WebBrain ang mga internal link. Sa mga text PDF na hanggang 100 pahina, maaari rin nitong itugma ang numeradong label sa natatanging puntahan. Ingles dapat ang mga label ng figure at table na walang link.</p>
+    <p>Tingnan ang <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> at ang <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">gabay sa pagbabasa ng Google Scholar</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Mga tanong, sinagot</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>Gumagana ba ito sa mga PDF?</summary>
-        <div class="faq-a">Oo. Binabasa nito ang bukas na PDF sa pamamagitan ng sarili nitong extractor, kahit walang maaaring i-scrape na page ang file.</div>
+        <summary>Maaari bang magbuod ang WebBrain ng PDF o ng paywalled na papel?</summary>
+        <div class="faq-a">Maaaring kumuha ng teksto ang WebBrain mula sa accessible na PDF. Maaaring kailanganin ng naka-scan na page ang vision model. Kung abstract lang ang available, tingnan ang buod bilang pagbasa ng abstract na iyon.</div>
       </details>
       <details class="faq-item">
-        <summary>Bakit OpenAlex kaysa Semantic Scholar?</summary>
-        <div class="faq-a">Madalas rate-limited ang libreng tier ng Semantic Scholar, kaya gumagamit ang WebBrain ng OpenAlex muna at Semantic Scholar bilang backup.</div>
+        <summary>Paano sinusuri ng WebBrain ang mga retraktion?</summary>
+        <div class="faq-a">Sa mga supported papel, hinahanap ng aksyon sa katayuan ang mga abiso na nakatali sa identifier ng papel. Ang walang resultang paghahanap ay maaaring mangahulugang wala o hindi kumpleto ang record. Suriin ang page ng journal bago mag-sipi.</div>
       </details>
       <details class="faq-item">
-        <summary>Citation manager ba ito?</summary>
-        <div class="faq-a">Nagbubuo ito ng mga sipi at BibTeX at nakakahanap ng kaugnay na gawa; hindi ito nag-iimbak ng library.</div>
+        <summary>Maaari ko bang kopyahin ang sipi sa APA, MLA o BibTeX?</summary>
+        <div class="faq-a">Oo. Pumili ng teksto sa page na nagbibigay ng pamagat, may-akda at taon ng paglalathala. Gamitin ang Higit pa… → Kopyahin at i-save para kopyahin ang draft ng sipi. Suriin ang mga pangalan, petsa at pag-format laban sa orihinal bago ito gamitin.</div>
       </details>
     </div>
   </section>

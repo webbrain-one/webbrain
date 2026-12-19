@@ -165,11 +165,11 @@
       },
       {
         "title": "Elige «Resumir este compuesto»",
-        "body": "Pide a WebBrain que resuma el compuesto. Relaciona el ID de PubChem de la respuesta con el número del registro."
+        "body": "Elige la acción sugerida o vuelve a abrirla en Acciones de la página durante un chat. Contrasta el ID de PubChem de la respuesta con el número del registro."
       },
       {
         "title": "Comprueba los valores frente a la fuente",
-        "body": "Busca C₈H₁₀N₄O₂ y 194.19 g/mol en la página de la cafeína. Conserva la unidad y el enlace al registro junto a los valores en tus notas."
+        "body": "Busca C₈H₁₀N₄O₂ y 194.19 g/mol en la página de la cafeína. Selecciona un valor con su unidad y elige Más… → Copiar y guardar → Copiar con fuente para conservar el enlace al registro."
       }
     ],
     "transcript": "¿Cuál es el peso molecular de la cafeína? Abre su registro en PubChem.\nElige «Resumir este compuesto» y comprueba que los números del registro coinciden.\nWebBrain enumera la fórmula y un peso de 194.19 gramos por mol.\nCompara ambos valores con el registro original. Conserva las unidades junto al número.",

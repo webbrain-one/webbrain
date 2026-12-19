@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vat elke webpagina samen met AI — Gratis, open-source | WebBrain</title>
-  <meta name="description" content="Eén klik in het zijpaneel van je browser: vat met AI elke webpagina, elk artikel, rapport of pdf samen. Alleen-lezen Vraag Modus, ondersteuning voor lange documenten, meertalige antwoorden en lokale-modellondersteuning. Gratis en open-source.">
+  <meta name="description" content="Vat webpagina&#39;s en pdf&#39;s samen in het zijpaneel. Loop een artikel kop voor kop door, vind een aangehaalde passage of laat een visiemodel een grafiek uitleggen.">
   <meta property="og:title" content="Vat elke webpagina samen met AI — Gratis, open-source | WebBrain">
-  <meta property="og:description" content="Eén klik in het zijpaneel van je browser: vat met AI elke webpagina, elk artikel, rapport of pdf samen. Alleen-lezen Vraag Modus, ondersteuning voor lange documenten, meertalige antwoorden en lokale-modellondersteuning. Gratis en open-source.">
+  <meta property="og:description" content="Vat webpagina&#39;s en pdf&#39;s samen in het zijpaneel. Loop een artikel kop voor kop door, vind een aangehaalde passage of laat een visiemodel een grafiek uitleggen.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-page-summarizer/nl/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vat elke webpagina samen met AI — Gratis, open-source | WebBrain">
-  <meta name="twitter:description" content="Eén klik in het zijpaneel van je browser: vat met AI elke webpagina, elk artikel, rapport of pdf samen. Alleen-lezen Vraag Modus, ondersteuning voor lange documenten, meertalige antwoorden en lokale-modellondersteuning. Gratis en open-source.">
+  <meta name="twitter:description" content="Vat webpagina&#39;s en pdf&#39;s samen in het zijpaneel. Loop een artikel kop voor kop door, vind een aangehaalde passage of laat een visiemodel een grafiek uitleggen.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Eén klik in het zijpaneel van je browser: vat met AI elke webpagina, elk artikel, rapport of pdf samen. Alleen-lezen Vraag Modus, ondersteuning voor lange documenten, meertalige antwoorden en lokale-modellondersteuning. Gratis en open-source.",
+      "description": "Vat webpagina's en pdf's samen in het zijpaneel. Loop een artikel kop voor kop door, vind een aangehaalde passage of laat een visiemodel een grafiek uitleggen.",
       "url": "https://webbrain.one/ai-page-summarizer/nl/",
       "inLanguage": "nl-NL",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -76,7 +76,7 @@
           "name": "Kan het pdf's samenvatten?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ja — open een pdf in de browser en vraag het. WebBrain leest het document met zichtbare voortgang en kan vragen over specifieke secties beantwoorden."
+            "text": "Ja, als de pdf leesbare tekst bevat. Voor een afbeelding of scan kan een visiemodel helpen een zichtbaar gebied uit te leggen."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "En hele lange artikelen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Slim contextbeheer leest in passes: vervolglezingen halen de rest van de pagina op, en token-bewust trimmen houdt het gesprek binnen het window van het model."
+            "text": "WebBrain leest lange pagina's in delen. Vraag welke secties het heeft behandeld en vraag daarna een nauwgezettere lezing van een sectie die het miste."
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "Werkt het op pagina's met een betaalmuur?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Als jij het kunt zien, kan WebBrain het lezen — het gebruikt je ingelogde browser. Wanneer een betaalmuur de tekst blokkeert, rapporteert het dat eerlijk."
+            "text": "WebBrain kan alleen tekst samenvatten die het kan benaderen. Als je een voorvertoning ziet, controleer dan of het antwoord het hele artikel dekt."
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "Verandert samenvatten de pagina?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nee. De Vraag Modus is standaard alleen-lezen: het klikt niets, verzendt niets en wijzigt niets. Het kan een cookiebanner weghalen om de pagina te zien, en zegt dat erbij."
+            "text": "De Vraag Modus is alleen-lezen. Je kunt een samenvatting bekijken en doorvragen zonder een formulier te verzenden of de pagina te bewerken."
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "Welk model moet ik gebruiken?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Elk. Samenvatten is licht genoeg voor kleine lokale modellen via Ollama of LM Studio; grijp naar een cloudmodel als je synthese over meerdere pagina's nodig hebt."
+            "text": "Je kunt tekst samenvatten met een lokaal model via Ollama of LM Studio. Kies een model dat afbeeldingen accepteert als je iets over een uitgesneden figuur wilt vragen."
           }
         }
       ]
@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -761,7 +784,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI-paginasamenvatter</p>
       <h1 id="landing-title">Vat elke webpagina samen — artikelen, rapporten, PDF&#39;s</h1>
-      <p class="lede">Open een pagina en vraag “vat dit samen”. WebBrain leest het hele document — scrollend, uitklappend, de structuur volgend — en antwoordt in jouw taal. De alleen-lezen Vraag Modus betekent dat er op de pagina niets verandert terwijl het leest.</p>
+      <p class="lede">Vraag naar de belangrijkste punten van een artikel of rapport. Als een detail ertoe doet, ga dan terug naar de passage, lees de omringende sectie of selecteer een grafiek voor een nadere blik.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Extensie installeren</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Ster op GitHub</a>
@@ -844,9 +867,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Zo werkt het</h2>
     <div class="steps">
-      <div class="step-card"><h3>Open de pagina</h3><p>Een artikel, een rapport, een lang stuk, een pdf, zelfs een dashboard — alles waar je geen tijd voor hebt om het te lezen.</p></div>
-      <div class="step-card"><h3>Vraag</h3><p>“Vat dit samen in vijf bullets.” De Vraag Modus is alleen-lezen: het antwoordt vanuit de pagina zonder te klikken, verzenden of iets te veranderen.</p></div>
-      <div class="step-card"><h3>Ga dieper</h3><p>Vraag door in hetzelfde gesprek: “Wat staat er over prijzen?” “Vergelijk met het andere tabblad.” Context gaat mee van beurt tot beurt.</p></div>
+      <div class="step-card"><h3>Open de pagina</h3><p>Begin met een artikel, een rapport of een pdf die je in je browser kunt lezen.</p></div>
+      <div class="step-card"><h3>Vraag een korte samenvatting</h3><p>Probeer: “Geef me de drie belangrijkste bevindingen en citeer de zin die elk ervan ondersteunt.”</p></div>
+      <div class="step-card"><h3>Controleer de bewoording</h3><p>Kies <strong>Op pagina tonen</strong> onder een antwoord om een passende passage op een ondersteunde webpagina te vinden. Lees wat ervoor en erna staat.</p></div>
     </div>
   </section>
 
@@ -861,20 +884,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Wat het doet</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Lange documenten</h3><p>Vervolglezingen halen de rest van een lange pagina in passes op, en history-trimming houdt het binnen het window van het model — zelfs kleine lokale modellen.</p></div>
-      <div class="feature-card"><h3>Pdf&#39;s ook</h3><p>Open een pdf in de browser en stel dezelfde vraag; documentlezen rapporteert voortgang onderweg.</p></div>
-      <div class="feature-card"><h3>Meertalig</h3><p>De interface verschijnt in 22 talen, en antwoorden komen in de jouwe terug — inclusief samenvattingen van pagina&#39;s in andere talen.</p></div>
-      <div class="feature-card"><h3>Betaalmuur-bewust</h3><p>Als een betaalmuur de tekst verbergt, zegt het dat eerlijk in plaats van de teaser samen te vatten.</p></div>
+      <div class="feature-card"><h3>Begeleid lezen</h3><p>Kies <strong>Leid me door deze pagina</strong> in <strong>Pagina-acties</strong> om tussen koppen te springen en vragen te stellen over een sectie.</p></div>
+      <div class="feature-card"><h3>Pdf-samenvattingen</h3><p>Vraag naar een specifieke pagina of sectie van een pdf met extraheerbare tekst.</p></div>
+      <div class="feature-card"><h3>Gebied uitleggen</h3><p>Selecteer een grafiek en de legenda, bekijk de uitsnede en stuur die naar een visiemodel. Vraag wat er veranderde en welke eenheden de grafiek gebruikt.</p></div>
+      <div class="feature-card"><h3>Meertalige samenvattingen</h3><p>Vraag een samenvatting in je eigen taal en houd sleuteltermen in de originele bewoording.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Waar mensen het voor gebruiken</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Lange stukken en nieuwsbrieven</h3><p>Beslis wat je aandacht verdient — en krijg de kern van wat dat niet doet.</p></div>
-      <div class="feature-card"><h3>Papers en rapporten</h3><p>Methodologie, bevindingen en kanttekeningen in bullets, vanuit het echte document.</p></div>
-      <div class="feature-card"><h3>Voorwaarden, beleid, contracten</h3><p>Vind waartoe de pagina je verplicht.</p></div>
-      <div class="feature-card"><h3>Threads en reacties</h3><p>Vat de discussie samen, niet alleen het bericht.</p></div>
+      <div class="feature-card"><h3>Lange stukken en nieuwsbrieven</h3><p>Vind het hoofdargument en beslis welke secties een nadere lezing verdienen.</p></div>
+      <div class="feature-card"><h3>Papers en rapporten</h3><p>Controleer de methode, de resultaten en de beperkingen. Zie <a href="/ai-research-assistant/nl/#webbrain-vs-moonlight">WebBrain en Moonlight vergeleken: papers lezen</a>.</p></div>
+      <div class="feature-card"><h3>Voorwaarden en beleid</h3><p>Vind een opzegtermijn en bekijk daarna welke uitzonderingen gelden.</p></div>
+      <div class="feature-card"><h3>Threads en reacties</h3><p>Scheid de beweringen van de auteur van de bezwaren in de zichtbare reacties.</p></div>
     </div>
   </section>
 
@@ -887,28 +910,56 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain versus DeepL: vertalen en teksten bewerken</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Een zin vertalen</th>
+          <td>Kies <strong>Vertalen → Stijl → Alternatieven</strong> om je model andere formuleringen van een passage te laten geven.</td>
+          <td>Selecteer tekst, kies de doeltaal en bekijk alternatieven in het vertaalvenster.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een term opzoeken</th>
+          <td>Bij selecties tot 120 tekens vraagt <strong>Woordenboek</strong> je model om de term uit te leggen.</td>
+          <td>Zoek een woord op in het woordenboek of bekijk alternatieve vertalingen.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een antwoord herschrijven</th>
+          <td>Kies <strong>Proeflezen</strong> voor een kortere, duidelijkere, formelere of vriendelijkere versie. Kopieer het resultaat wanneer je tevreden bent.</td>
+          <td>Gebruik DeepL Write om grammatica en toon aan te passen en vervang dan de tekst in het veld.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain stuurt de selectie naar het model dat je hebt ingesteld. Het oorspronkelijke concept blijft staan terwijl je de suggestie bekijkt.</p>
+    <p>Zie de <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">vertaalgids van DeepL</a>, de <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">DeepL Write-gids</a> en de <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">DeepL Chrome-extensie</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Vragen, beantwoord</h2>
     <div class="faq-list">
       <details class="faq-item">
         <summary>Kan het pdf&#39;s samenvatten?</summary>
-        <div class="faq-a">Ja — open een pdf in de browser en vraag het. WebBrain leest het document met zichtbare voortgang en kan vragen over specifieke secties beantwoorden.</div>
+        <div class="faq-a">Ja, als de pdf leesbare tekst bevat. Voor een afbeelding of scan kan een visiemodel helpen een zichtbaar gebied uit te leggen.</div>
       </details>
       <details class="faq-item">
         <summary>En hele lange artikelen?</summary>
-        <div class="faq-a">Slim contextbeheer leest in passes: vervolglezingen halen de rest van de pagina op, en token-bewust trimmen houdt het gesprek binnen het window van het model.</div>
+        <div class="faq-a">WebBrain leest lange pagina&#39;s in delen. Vraag welke secties het heeft behandeld en vraag daarna een nauwgezettere lezing van een sectie die het miste.</div>
       </details>
       <details class="faq-item">
         <summary>Werkt het op pagina&#39;s met een betaalmuur?</summary>
-        <div class="faq-a">Als jij het kunt zien, kan WebBrain het lezen — het gebruikt je ingelogde browser. Wanneer een betaalmuur de tekst blokkeert, rapporteert het dat eerlijk.</div>
+        <div class="faq-a">WebBrain kan alleen tekst samenvatten die het kan benaderen. Als je een voorvertoning ziet, controleer dan of het antwoord het hele artikel dekt.</div>
       </details>
       <details class="faq-item">
         <summary>Verandert samenvatten de pagina?</summary>
-        <div class="faq-a">Nee. De Vraag Modus is standaard alleen-lezen: het klikt niets, verzendt niets en wijzigt niets. Het kan een cookiebanner weghalen om de pagina te zien, en zegt dat erbij.</div>
+        <div class="faq-a">De Vraag Modus is alleen-lezen. Je kunt een samenvatting bekijken en doorvragen zonder een formulier te verzenden of de pagina te bewerken.</div>
       </details>
       <details class="faq-item">
         <summary>Welk model moet ik gebruiken?</summary>
-        <div class="faq-a">Elk. Samenvatten is licht genoeg voor kleine lokale modellen via Ollama of LM Studio; grijp naar een cloudmodel als je synthese over meerdere pagina&#39;s nodig hebt.</div>
+        <div class="faq-a">Je kunt tekst samenvatten met een lokaal model via Ollama of LM Studio. Kies een model dat afbeeldingen accepteert als je iets over een uitgesneden figuur wilt vragen.</div>
       </details>
     </div>
   </section>

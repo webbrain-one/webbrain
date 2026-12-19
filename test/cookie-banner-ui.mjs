@@ -31,7 +31,7 @@ import { createServer } from 'node:http';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { BidiSession } from '../firefox-companion/session.mjs';
+import { BidiSession } from '../src/firefox-companion/session.mjs';
 
 const BROWSERS = (process.env.COOKIE_BANNER_BROWSERS || 'chrome,firefox').split(',').map(name => name.trim());
 const CONSENT_HOST = 'consent.cmp-fixture.test';

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI-помічник у дослідженнях — статті, перевірка ретракцій, пошук пов’язаних робіт | WebBrain</title>
-  <meta name="description" content="WebBrain — безкоштовний open-source AI-помічник у дослідженнях. Резюме статей arXiv, PubMed і видавництв (навіть у відкритих PDF), дослідження авторів з h-індексом і LinkedIn, перевірка ретракцій, отримання BibTeX, пошук пов’язаних робіт і коду — лише читання.">
-  <meta property="og:title" content="AI-помічник у дослідженнях — статті, перевірка ретракцій, пошук пов’язаних робіт | WebBrain">
-  <meta property="og:description" content="WebBrain — безкоштовний open-source AI-помічник у дослідженнях. Резюме статей arXiv, PubMed і видавництв (навіть у відкритих PDF), дослідження авторів з h-індексом і LinkedIn, перевірка ретракцій, отримання BibTeX, пошук пов’язаних робіт і коду — лише читання.">
+  <title>AI-помічник у дослідженнях: статті, PDF і цитування | WebBrain</title>
+  <meta name="description" content="Читайте статті, перевіряйте ретракції й отримуйте BibTeX прямо в браузері. Порівняйте WebBrain із Moonlight для читання PDF і з Citeasy для цитування.">
+  <meta property="og:title" content="AI-помічник у дослідженнях: статті, PDF і цитування | WebBrain">
+  <meta property="og:description" content="Читайте статті, перевіряйте ретракції й отримуйте BibTeX прямо в браузері. Порівняйте WebBrain із Moonlight для читання PDF і з Citeasy для цитування.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/uk/">
   <meta property="og:site_name" content="WebBrain">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI-помічник у дослідженнях — статті, перевірка ретракцій, пошук пов’язаних робіт | WebBrain">
-  <meta name="twitter:description" content="WebBrain — безкоштовний open-source AI-помічник у дослідженнях. Резюме статей arXiv, PubMed і видавництв (навіть у відкритих PDF), дослідження авторів з h-індексом і LinkedIn, перевірка ретракцій, отримання BibTeX, пошук пов’язаних робіт і коду — лише читання.">
+  <meta name="twitter:title" content="AI-помічник у дослідженнях: статті, PDF і цитування | WebBrain">
+  <meta name="twitter:description" content="Читайте статті, перевіряйте ретракції й отримуйте BibTeX прямо в браузері. Порівняйте WebBrain із Moonlight для читання PDF і з Citeasy для цитування.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain — безкоштовний open-source AI-помічник у дослідженнях. Резюме статей arXiv, PubMed і видавництв (навіть у відкритих PDF), дослідження авторів з h-індексом і LinkedIn, перевірка ретракцій, отримання BibTeX, пошук пов’язаних робіт і коду — лише читання.",
+      "description": "Читайте статті, перевіряйте ретракції й отримуйте BibTeX прямо в браузері. Порівняйте WebBrain із Moonlight для читання PDF і з Citeasy для цитування.",
       "url": "https://webbrain.one/ai-research-assistant/uk/",
       "inLanguage": "uk-UA",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,26 +73,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Чи працює з PDF?",
+          "name": "Чи може WebBrain зробити резюме PDF чи статті за paywall?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Так. Відкриті PDF він читає власним екстрактором, навіть коли для файла немає скрейпінгової сторінки."
+            "text": "WebBrain вилучає текст із доступного PDF. Для сканованої сторінки може знадобитися візуальна модель. Якщо доступна лише анотація, вважайте резюме переказом саме анотації."
           }
         },
         {
           "@type": "Question",
-          "name": "Чому OpenAlex, а не Semantic Scholar?",
+          "name": "Як WebBrain перевіряє ретракції?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Безкоштовний тариф Semantic Scholar часто обмежений за запитами, тому WebBrain спершу бере OpenAlex, а Semantic Scholar тримає як резерв."
+            "text": "Для підтримуваних статей дія зі статусом шукає повідомлення, прив’язані до ідентифікатора роботи. Порожній результат може означати, що запис відсутній або неповний. Перш ніж цитувати, перевірте сторінку журналу."
           }
         },
         {
           "@type": "Question",
-          "name": "Чи це менеджер цитат?",
+          "name": "Чи можна скопіювати посилання в APA, MLA чи BibTeX?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Він створює цитати й BibTeX і шукає пов’язані роботи, але бібліотеку не зберігає."
+            "text": "Так. Виділіть текст на сторінці, де є назва, автор і рік публікації. Виберіть «Ще…» → «Копіювати й зберегти», щоб скопіювати чернетку посилання. Перед використанням звірте імена, дати й оформлення з оригіналом."
           }
         }
       ]
@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -745,7 +768,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI-помічник у дослідженнях</p>
       <h1 id="landing-title">AI-помічник у дослідженнях: статті, препринти й PDF</h1>
-      <p class="lede">WebBrain читає наукові статті разом із вами: резюме роботи, h-індекси і профілі авторів, перевірка ретракцій, BibTeX, пов’язані роботи й роботи, що цитують, пошук коду — і він не зупиняється, коли стаття існує лише як відкритий PDF без зручної для скрейпінгу сторінки.</p>
+      <p class="lede">Відкрийте статтю на arXiv чи PubMed. Запитайте, як автори вимірювали результат, знайдіть коректури та отримайте посилання для нотаток. WebBrain працює в бічній панелі — з локальною чи хмарною моделлю на ваш вибір.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Встановити розширення</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Поставити зірку на GitHub</a>
@@ -842,9 +865,9 @@ WebBrain наводить формулу й масу 194.19 грама на мо
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Як це працює</h2>
     <div class="steps">
-      <div class="step-card"><h3>Відкрийте статтю</h3><p>Сторінку на arXiv, PubMed, bioRxiv, Semantic Scholar чи сайті видавництва — або саму статтю у вигляді чистого PDF.</p></div>
-      <div class="step-card"><h3>Оберіть дослідницьку дію</h3><p>Резюме, профілі авторів, статус і ретракція, цитата й BibTeX, пов’язані роботи чи пошук коду й даних.</p></div>
-      <div class="step-card"><h3>Поверх безкоштовних API</h3><p>Спершу OpenAlex, Semantic Scholar як резерв, ретракції — через OpenAlex; про неповні джерела він каже прямо.</p></div>
+      <div class="step-card"><h3>Відкрийте статтю</h3><p>Почніть із підтримуваної сторінки журналу чи препринту. У бічній панелі відкрийте <strong>Дії на сторінці</strong>, щоб повернутися до інструментів для статті навіть під час чату.</p></div>
+      <div class="step-card"><h3>Перевірте висновок</h3><p>Виберіть <strong>Summarize this paper</strong>. Потім запитайте: «Який результат підтверджує головний тезис і якими були обмеження експерименту?»</p></div>
+      <div class="step-card"><h3>Перш ніж цитувати</h3><p>Скористайтеся <strong>Check retraction &amp; status</strong>, потім <strong>Get citation &amp; BibTeX</strong>. Звірте назву, авторів і DOI з версією, яку ви читали.</p></div>
     </div>
   </section>
 
@@ -859,20 +882,20 @@ WebBrain наводить формулу й масу 194.19 грама на мо
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Що він робить</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Резюме статей</h3><p>Питання, методика, головні результати з цифрами й зазначені обмеження — а ретракція, якщо є, на першому місці.</p></div>
-      <div class="feature-card"><h3>Профілі авторів</h3><p>h-індекс, цитованість, ORCID і афіліації, посилання на Google Scholar, X і LinkedIn.</p></div>
-      <div class="feature-card"><h3>Ретракції та статус</h3><p>За зразком Asta/Scite: позначає ретракції, корекції та вияви занепокоєння.</p></div>
-      <div class="feature-card"><h3>Цитати, пов’язані роботи й код</h3><p>BibTeX, роботи, що цитують і цитовані, посилання на код і датасети.</p></div>
+      <div class="feature-card"><h3>Методика та результати</h3><p>Запитайте про обсяг вибірки, групу порівняння та величину ефекту. Звірте цифри з початковою таблицею.</p></div>
+      <div class="feature-card"><h3>Профілі авторів</h3><p>Перевіряйте афіліації, профілі ORCID і цитованість. Порівнюйте організації, щоб розрізняти авторів із подібними іменами.</p></div>
+      <div class="feature-card"><h3>Коректури та ретракції</h3><p>Шукайте повідомлення в OpenAlex і Crossref. Покриття різне, тому заглядайте й на сторінку видавництва.</p></div>
+      <div class="feature-card"><h3>Пов’язані статті та код</h3><p>Знаходьте цитовані статті, дані й код. <a href="/ai-web-research/uk/#webbrain-vs-mendeley-web-importer">WebBrain і Mendeley Web Importer: збирання джерел</a>.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Для чого його використовують</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Розбір літератури</h3><p>Визначте, які статті варті повного прочитання.</p></div>
-      <div class="feature-card"><h3>Перевірка джерела</h3><p>Репутація авторів і чи не ретрактована стаття.</p></div>
-      <div class="feature-card"><h3>Цитуйте правильно</h3><p>Заберіть запис BibTeX і список літератури.</p></div>
-      <div class="feature-card"><h3>Знайдіть код</h3><p>Репозиторії й датасети за результатами роботи.</p></div>
+      <div class="feature-card"><h3>Оберіть, що читати</h3><p>Попросіть WebBrain згрупувати дублікати на сторінці результатів Google Scholar і підказати, яку статтю відкрити першою.</p></div>
+      <div class="feature-card"><h3>Розібрати графік</h3><p>Виберіть <strong>Пояснити фрагмент екрана</strong>, виділіть графік разом з його легендою й перегляньте обрізаний фрагмент, перш ніж надсилати його візуальній моделі.</p></div>
+      <div class="feature-card"><h3>Порівняти два дослідження</h3><p>Збережіть фрагмент із кожної статті, а потім <a href="/ai-web-research/uk/">порівняйте фрагменти</a>, щоб з’ясувати, той самий показник вимірювали автори чи ні.</p></div>
+      <div class="feature-card"><h3>Цитата в контексті</h3><p>Скористайтеся <strong>Копіювати із зазначенням джерела</strong>, щоб зберегти початкове формулювання із заголовком сторінки й посиланням, коли вони доступні.</p></div>
     </div>
   </section>
 
@@ -885,20 +908,102 @@ WebBrain наводить формулу й масу 194.19 грама на мо
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-moonlight" aria-labelledby="moonlight-title">
+    <h2 id="moonlight-title">WebBrain проти Moonlight: читання наукових статей</h2>
+    <table aria-labelledby="moonlight-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">Moonlight</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Швидко переглянути статтю</th>
+          <td>Запитайте про дослідницьке питання, методику, ключові цифри та обмеження.</td>
+          <td>Почніть із резюме в три рядки й автоматичних виділень у PDF.</td>
+        </tr>
+        <tr>
+          <th scope="row">Розібрати рисунок</th>
+          <td>Обріжте графік і запитайте в візуальної моделі, що показують осі.</td>
+          <td>Виберіть рисунок, таблицю чи формулу — пояснення прийде в контексті статті.</td>
+        </tr>
+        <tr>
+          <th scope="row">Пройти за посиланнями</th>
+          <td>Перегляньте список джерел статті та пізніші роботи, які на неї посилаються.</td>
+          <td>Під час читання переглядайте короткі резюме цитованих статей.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Перегляньте <a href="https://www.themoonlight.io/en" target="_blank" rel="noopener">можливості читання Moonlight</a>, <a href="https://www.themoonlight.io/en/reading-guide" target="_blank" rel="noopener">посібник з читання статей</a> та <a href="https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi" target="_blank" rel="noopener">сторінку в Chrome Web Store</a>.</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-citeasy" aria-labelledby="citeasy-title">
+    <h2 id="citeasy-title">WebBrain і Citeasy: цитування та оформлення джерел</h2>
+    <table aria-labelledby="citeasy-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">Citeasy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Зберегти джерело</th>
+          <td>Зберігайте виділений текст у браузері або копіюйте його з джерелом.</td>
+          <td>Зберігайте в Citeasy описи статей, дисертацій, книг і звітів.</td>
+        </tr>
+        <tr>
+          <th scope="row">Отримати посилання</th>
+          <td>Скопіюйте чернетку в APA, MLA чи BibTeX, якщо на сторінці вистачає метаданих.</td>
+          <td>Копіюйте посилання APA чи MLA з даних про джерело, які розпізнає Citeasy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Написати огляд літератури</th>
+          <td>Порівнюйте збережені фрагменти, щоб побачити, де два джерела суперечать одне одному.</td>
+          <td>Вставляйте посилання й сортуйте джерела у настільному застосунку.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Перегляньте <a href="https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk" target="_blank" rel="noopener">сторінку Citeasy в Chrome Web Store</a> (корейською).</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-google-scholar-pdf-reader" aria-labelledby="google-scholar-pdf-reader-title">
+    <h2 id="google-scholar-pdf-reader-title">WebBrain і Google Scholar PDF Reader: навігація статтею</h2>
+    <table aria-labelledby="google-scholar-pdf-reader-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">Google Scholar PDF Reader</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Перейти за посиланням</th>
+          <td>Перейдіть із нумерованого посилання на кшталт [3] до відповідного джерела в PDF.</td>
+          <td>Перегляньте статтю, на яку посилаються, і знайдіть посилання на її PDF.</td>
+        </tr>
+        <tr>
+          <th scope="row">Знайти рисунок</th>
+          <td>Перейдіть за відповідним номером рисунка чи таблиці. Щоб продовжити читання, виберіть <strong>Back to page</strong>.</td>
+          <td>Клацніть згадку рисунка, щоб його побачити, і поверніться до тексту.</td>
+        </tr>
+        <tr>
+          <th scope="row">Повернутися до фрагмента</th>
+          <td>Зберігайте уривки локально й вибирайте від двох до шести, щоб порівнювати їх між статтями.</td>
+          <td>Виділяйте фрагменти й додайте коментарі. Свої виділення шукайте в бібліотеці Scholar.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Переглядач PDF в WebBrain переходить за внутрішніми посиланнями. У текстових PDF до 100 сторінок він також зіставляє нумеровану мітку з єдиним місцем призначення. Мітки рисунків і таблиць без посилань мають бути англійською.</p>
+    <p>Перегляньте <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> та <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">посібник із читання Google Scholar</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Питання й відповіді</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>Чи працює з PDF?</summary>
-        <div class="faq-a">Так. Відкриті PDF він читає власним екстрактором, навіть коли для файла немає скрейпінгової сторінки.</div>
+        <summary>Чи може WebBrain зробити резюме PDF чи статті за paywall?</summary>
+        <div class="faq-a">WebBrain вилучає текст із доступного PDF. Для сканованої сторінки може знадобитися візуальна модель. Якщо доступна лише анотація, вважайте резюме переказом саме анотації.</div>
       </details>
       <details class="faq-item">
-        <summary>Чому OpenAlex, а не Semantic Scholar?</summary>
-        <div class="faq-a">Безкоштовний тариф Semantic Scholar часто обмежений за запитами, тому WebBrain спершу бере OpenAlex, а Semantic Scholar тримає як резерв.</div>
+        <summary>Як WebBrain перевіряє ретракції?</summary>
+        <div class="faq-a">Для підтримуваних статей дія зі статусом шукає повідомлення, прив’язані до ідентифікатора роботи. Порожній результат може означати, що запис відсутній або неповний. Перш ніж цитувати, перевірте сторінку журналу.</div>
       </details>
       <details class="faq-item">
-        <summary>Чи це менеджер цитат?</summary>
-        <div class="faq-a">Він створює цитати й BibTeX і шукає пов’язані роботи, але бібліотеку не зберігає.</div>
+        <summary>Чи можна скопіювати посилання в APA, MLA чи BibTeX?</summary>
+        <div class="faq-a">Так. Виділіть текст на сторінці, де є назва, автор і рік публікації. Виберіть «Ще…» → «Копіювати й зберегти», щоб скопіювати чернетку посилання. Перед використанням звірте імена, дати й оформлення з оригіналом.</div>
       </details>
     </div>
   </section>

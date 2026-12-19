@@ -245,7 +245,7 @@ La quasi-totalité du code de l'agent est partagée entre les deux builds. Voir
 Le build Firefox est à parité avec Chrome pour l'agent lui-même ; les
 différences portent sur la couche de transport du navigateur (pas de CDP). La
 saisie approuvée (trusted) est disponible via le
-[compagnon BiDi Firefox](../../firefox-companion/README.md) facultatif.
+[compagnon BiDi Firefox](../../src/firefox-companion/README.md) facultatif.
 Comparaison complète et à jour : **[parité Firefox](../fr/firefox-parity.md)**.
 
 ## Contribuer

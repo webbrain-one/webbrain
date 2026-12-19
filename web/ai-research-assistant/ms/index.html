@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pembantu Penyelidikan AI — Baca Kertas, Semak Penarikan &amp; Cari Kerja Berkaitan | WebBrain</title>
-  <meta name="description" content="WebBrain ialah pembantu penyelidikan AI percuma dan sumber terbuka. Ringkaskan kertas arXiv, PubMed dan penerbit (bahkan PDF terbuka), selidik pengarang dengan h-indeks dan LinkedIn, semak penarikan, dapatkan BibTeX, dan cari kerja berkaitan serta kod — baca-sahaja.">
-  <meta property="og:title" content="Pembantu Penyelidikan AI — Baca Kertas, Semak Penarikan &amp; Cari Kerja Berkaitan | WebBrain">
-  <meta property="og:description" content="WebBrain ialah pembantu penyelidikan AI percuma dan sumber terbuka. Ringkaskan kertas arXiv, PubMed dan penerbit (bahkan PDF terbuka), selidik pengarang dengan h-indeks dan LinkedIn, semak penarikan, dapatkan BibTeX, dan cari kerja berkaitan serta kod — baca-sahaja.">
+  <title>Pembantu Penyelidikan AI untuk Kertas, PDF &amp; Sitasi | WebBrain</title>
+  <meta name="description" content="Baca kertas, semak pemberitahuan penarikan dan dapatkan BibTeX dalam pelayar anda. Bandingkan WebBrain dengan Moonlight untuk membaca PDF dan Citeasy untuk sitasi.">
+  <meta property="og:title" content="Pembantu Penyelidikan AI untuk Kertas, PDF &amp; Sitasi | WebBrain">
+  <meta property="og:description" content="Baca kertas, semak pemberitahuan penarikan dan dapatkan BibTeX dalam pelayar anda. Bandingkan WebBrain dengan Moonlight untuk membaca PDF dan Citeasy untuk sitasi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/ms/">
   <meta property="og:site_name" content="WebBrain">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pembantu Penyelidikan AI — Baca Kertas, Semak Penarikan &amp; Cari Kerja Berkaitan | WebBrain">
-  <meta name="twitter:description" content="WebBrain ialah pembantu penyelidikan AI percuma dan sumber terbuka. Ringkaskan kertas arXiv, PubMed dan penerbit (bahkan PDF terbuka), selidik pengarang dengan h-indeks dan LinkedIn, semak penarikan, dapatkan BibTeX, dan cari kerja berkaitan serta kod — baca-sahaja.">
+  <meta name="twitter:title" content="Pembantu Penyelidikan AI untuk Kertas, PDF &amp; Sitasi | WebBrain">
+  <meta name="twitter:description" content="Baca kertas, semak pemberitahuan penarikan dan dapatkan BibTeX dalam pelayar anda. Bandingkan WebBrain dengan Moonlight untuk membaca PDF dan Citeasy untuk sitasi.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain ialah pembantu penyelidikan AI percuma dan sumber terbuka. Ringkaskan kertas arXiv, PubMed dan penerbit (bahkan PDF terbuka), selidik pengarang dengan h-indeks dan LinkedIn, semak penarikan, dapatkan BibTeX, dan cari kerja berkaitan serta kod — baca-sahaja.",
+      "description": "Baca kertas, semak pemberitahuan penarikan dan dapatkan BibTeX dalam pelayar anda. Bandingkan WebBrain dengan Moonlight untuk membaca PDF dan Citeasy untuk sitasi.",
       "url": "https://webbrain.one/ai-research-assistant/ms/",
       "inLanguage": "ms-MY",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,26 +73,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Adakah ia berfungsi pada PDF?",
+          "name": "Bolehkah WebBrain meringkas PDF atau kertas di sebalik paywall?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Boleh. Ia membaca PDF terbuka melalui pengekstraknya sendiri, walaupun fail itu tiada halaman boleh dikikis."
+            "text": "WebBrain boleh mengekstrak teks daripada PDF yang boleh diakses. Halaman imbas mungkin memerlukan model penglihatan. Jika hanya abstraknya tersedia, anggap ringkasan itu sebagai bacaan abstrak tersebut."
           }
         },
         {
           "@type": "Question",
-          "name": "Kenapa OpenAlex dan bukan Semantic Scholar?",
+          "name": "Bagaimana WebBrain memeriksa penarikan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tingkat percuma Semantic Scholar sering dicatu kadar, jadi WebBrain menggunakan OpenAlex dahulu dan menyimpan Semantic Scholar sebagai sandaran."
+            "text": "Pada kertas yang disokong, tindakan status mencari pemberitahuan yang dipautkan kepada pengenal pasti kertas itu. Carian yang kosong boleh bermakna rekodnya tiada atau tidak lengkap. Periksa halaman jurnal sebelum memetiknya."
           }
         },
         {
           "@type": "Question",
-          "name": "Adakah ia pengurus sitasi?",
+          "name": "Bolehkah saya menyalin sitasi APA, MLA atau BibTeX?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ia menghasilkan sitasi dan BibTeX serta mencari kerja berkaitan; ia tidak menyimpan pustaka."
+            "text": "Boleh. Pilih teks pada halaman yang memberikan tajuk, pengarang dan tahun penerbitan. Pilih Lagi… → Salin dan simpan untuk menyalin draf sitasi. Semak nama, tarikh dan formatnya berbanding sumber asal sebelum menggunakannya."
           }
         }
       ]
@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -745,7 +768,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Pembantu penyelidikan AI</p>
       <h1 id="landing-title">Pembantu penyelidikan AI untuk kertas, pracetak dan PDF</h1>
-      <p class="lede">WebBrain membaca kertas saintifik bersama anda: ringkaskan kertas, selami h-indeks dan profil pengarang, semak penarikan, capai BibTeX, cari kerja berkaitan dan yang memetik, serta temui kod — dan ia terus berfungsi apabila kertas itu ialah PDF terbuka yang tiada halaman boleh dikikis.</p>
+      <p class="lede">Buka kertas di arXiv atau PubMed. Tanya bagaimana pengarang mengukur hasilnya, cari koreksi dan dapatkan sitasi untuk nota anda. WebBrain berfungsi dalam panel sisi dengan model tempatan atau awan pilihan anda.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Pasang Sambungan</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Beri bintang di GitHub</a>
@@ -842,9 +865,9 @@ Bandingkan kedua-dua nilai dengan rekod asal. Kekalkan unit bersama nombor.</p>
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Cara ia berfungsi</h2>
     <div class="steps">
-      <div class="step-card"><h3>Buka kertasnya</h3><p>Halaman arXiv, PubMed, bioRxiv, Semantic Scholar atau penerbit, atau kertas itu sebagai PDF kosong.</p></div>
-      <div class="step-card"><h3>Pilih tindakan penyelidikan</h3><p>Ringkaskan, selidik pengarang, semak penarikan dan status, dapatkan sitasi &amp; BibTeX, cari kerja berkaitan, atau temui kod dan data.</p></div>
-      <div class="step-card"><h3>Dibina atas API percuma</h3><p>OpenAlex dahulu, Semantic Scholar sebagai sandaran, dengan penarikan melalui OpenAlex — ia memberitahu apabila sesuatu sumber tidak lengkap.</p></div>
+      <div class="step-card"><h3>Buka satu kertas</h3><p>Mulakan pada halaman jurnal atau pracetak yang disokong. Buka <strong>Tindakan halaman</strong> dalam panel sisi untuk kembali ke alat kertas semasa perbualan.</p></div>
+      <div class="step-card"><h3>Semak dapatan itu</h3><p>Pilih <strong>Summarize this paper</strong>. Kemudian tanya “Keputusan mana yang menyokong dakwaan utama, dan apakah batasan eksperimen itu?”</p></div>
+      <div class="step-card"><h3>Sebelum anda memetiknya</h3><p>Gunakan <strong>Check retraction &amp; status</strong>, kemudian <strong>Get citation &amp; BibTeX</strong>. Sahkan tajuk, pengarang dan DOI berbanding versi yang anda baca.</p></div>
     </div>
   </section>
 
@@ -859,20 +882,20 @@ Bandingkan kedua-dua nilai dengan rekod asal. Kekalkan unit bersama nombor.</p>
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Apa yang dilakukannya</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Ringkasan kertas</h3><p>Soalan, metodologi, hasil utama bersama angka, dan batasan yang dinyatakan — dengan sebarang penarikan didahulukan.</p></div>
-      <div class="feature-card"><h3>Penyelidikan pengarang</h3><p>h-indeks, sitasi, ORCID dan afiliasi, serta pautan Google Scholar, X dan LinkedIn.</p></div>
-      <div class="feature-card"><h3>Penarikan &amp; status</h3><p>Dimodelkan pada Asta/Scite: menanda penarikan, koreksi dan pernyataan kebimbangan.</p></div>
-      <div class="feature-card"><h3>Sitasi, kerja berkaitan &amp; kod</h3><p>BibTeX, kertas yang memetik dan dirujuk, serta pautan kod/set data.</p></div>
+      <div class="feature-card"><h3>Metodologi dan keputusan</h3><p>Tanya saiz sampel, kumpulan perbandingan dan saiz kesannya. Semak angka dalam jadual asal.</p></div>
+      <div class="feature-card"><h3>Penyelidikan pengarang</h3><p>Semak afiliasi, profil ORCID dan bilangan sitasi. Bandingkan institusi untuk membezakan pengarang yang namanya serupa.</p></div>
+      <div class="feature-card"><h3>Koreksi dan penarikan</h3><p>Periksa OpenAlex dan Crossref untuk pemberitahuan. Liputannya berbeza-beza, jadi periksa juga halaman penerbit.</p></div>
+      <div class="feature-card"><h3>Kertas berkaitan dan kod</h3><p>Cari kertas yang dipetik, data dan kod. <a href="/ai-web-research/ms/#webbrain-vs-mendeley-web-importer">Bandingkan WebBrain dan Mendeley Web Importer untuk menyimpan sumber</a>.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Cara orang menggunakannya</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Triaj literatur</h3><p>Tentukan kertas mana yang layak dibaca penuh.</p></div>
-      <div class="feature-card"><h3>Menapis sesuatu sumber</h3><p>Semak kedudukan pengarang dan sama ada kertas itu ditarik balik.</p></div>
-      <div class="feature-card"><h3>Sitasi dengan betul</h3><p>Capai entri BibTeX dan senarai rujukan.</p></div>
-      <div class="feature-card"><h3>Cari kodnya</h3><p>Temui repositori dan set data di sebalik sesuatu hasil.</p></div>
+      <div class="feature-card"><h3>Pilih apa yang perlu dibaca</h3><p>Minta WebBrain mengumpulkan pendua pada halaman keputusan Google Scholar dan mencadangkan kertas mana untuk dibuka dahulu.</p></div>
+      <div class="feature-card"><h3>Baca satu carta</h3><p>Pilih <strong>Terangkan kawasan</strong>, pilih carta dan keterangannya, kemudian semak potongan itu sebelum menghantarkannya kepada model penglihatan.</p></div>
+      <div class="feature-card"><h3>Bandingkan dua kajian</h3><p>Simpan satu petikan daripada setiap artikel, kemudian <a href="/ai-web-research/ms/">bandingkan pilihan-pilihan itu</a> untuk melihat sama ada pengarang mengukur hasil yang sama.</p></div>
+      <div class="feature-card"><h3>Simpan kutipan dengan konteksnya</h3><p>Gunakan <strong>Salin dengan sumber</strong> untuk menyimpan rangkaian asal bersama tajuk halaman dan pautan apabila tersedia.</p></div>
     </div>
   </section>
 
@@ -885,20 +908,102 @@ Bandingkan kedua-dua nilai dengan rekod asal. Kekalkan unit bersama nombor.</p>
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-moonlight" aria-labelledby="moonlight-title">
+    <h2 id="moonlight-title">Perbandingan WebBrain dan Moonlight: membaca kertas penyelidikan</h2>
+    <table aria-labelledby="moonlight-title">
+      <thead>
+        <tr><th scope="col">Tugasan</th><th scope="col">WebBrain</th><th scope="col">Moonlight</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Imbas kertas</th>
+          <td>Tanyakan soalan penyelidikannya, metodologi, angka utama dan batasannya.</td>
+          <td>Mulakan dengan ringkasan tiga baris dan serlahan PDF automatik.</td>
+        </tr>
+        <tr>
+          <th scope="row">Baca rajah</th>
+          <td>Potong satu carta dan tanya model penglihatan apa yang ditunjukkan pada paksinya.</td>
+          <td>Pilih rajah, jadual atau persamaan untuk penjelasan mengikut konteks.</td>
+        </tr>
+        <tr>
+          <th scope="row">Ikuti sitasi</th>
+          <td>Semak rujukan kertas itu dan kajian kemudian yang memetiknya.</td>
+          <td>Pratonton ringkasan kertas yang dipetik semasa anda membaca.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Lihat <a href="https://www.themoonlight.io/en" target="_blank" rel="noopener">ciri pembaca Moonlight</a>, <a href="https://www.themoonlight.io/en/reading-guide" target="_blank" rel="noopener">panduan membaca kertasnya</a> dan <a href="https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi" target="_blank" rel="noopener">senarai Chrome Web Store Moonlight</a>.</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-citeasy" aria-labelledby="citeasy-title">
+    <h2 id="citeasy-title">Perbandingan WebBrain dan Citeasy: sitasi dan rujukan</h2>
+    <table aria-labelledby="citeasy-title">
+      <thead>
+        <tr><th scope="col">Tugasan</th><th scope="col">WebBrain</th><th scope="col">Citeasy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Simpan sumber</th>
+          <td>Simpan teks terpilih dalam pelayar anda atau salin berserta sumbernya.</td>
+          <td>Simpan rujukan untuk kertas, tesis, buku dan laporan ke Citeasy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Dapatkan sitasi</th>
+          <td>Salin draf APA, MLA atau BibTeX apabila halaman mempunyai metadata yang mencukupi.</td>
+          <td>Salin sitasi APA atau MLA daripada butiran sumber yang dikesan Citeasy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Tulis tinjauan</th>
+          <td>Bandingkan petikan tersimpan untuk melihat di mana dua sumber berbeza pendapat.</td>
+          <td>Sisipkan sitasi dan isih rujukan dengan aplikasi desktop-nya.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Lihat <a href="https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk" target="_blank" rel="noopener">senarai Citeasy di Chrome Web Store</a> (dalam bahasa Korea).</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-google-scholar-pdf-reader" aria-labelledby="google-scholar-pdf-reader-title">
+    <h2 id="google-scholar-pdf-reader-title">Perbandingan WebBrain dan Google Scholar PDF Reader: menavigasi kertas</h2>
+    <table aria-labelledby="google-scholar-pdf-reader-title">
+      <thead>
+        <tr><th scope="col">Tugasan</th><th scope="col">WebBrain</th><th scope="col">Google Scholar PDF Reader</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Ikuti satu sitasi</th>
+          <td>Pergi daripada sitasi bernombor seperti [3] terus ke rujukan yang sepadan dalam PDF itu.</td>
+          <td>Pratonton kertas yang dipetik dan cari pautan ke PDF-nya.</td>
+        </tr>
+        <tr>
+          <th scope="row">Cari rajah</th>
+          <td>Ikuti nombor rajah atau jadual yang sepadan. Pilih <strong>Back to page</strong> untuk menyambung bacaan.</td>
+          <td>Klik sebutan rajah untuk melihat rajah itu, kemudian kembali ke teks.</td>
+        </tr>
+        <tr>
+          <th scope="row">Semak semula petikan</th>
+          <td>Simpan petikan secara setempat dan pilih dua hingga enam untuk dibandingkan merentas kertas.</td>
+          <td>Serlahkan petikan dan tambah komen. Cari serlahan anda dalam pustaka Scholar anda.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Pelihat PDF WebBrain mengikuti pautan dalaman. Dalam PDF berteks sehingga 100 halaman, ia juga boleh memadankan label bernombor dengan satu destinasi yang unik. Label rajah dan jadual yang tidak berpaut mestilah dalam bahasa Inggeris.</p>
+    <p>Lihat <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> dan <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">panduan membaca Google Scholar</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Soalan, dijawab</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>Adakah ia berfungsi pada PDF?</summary>
-        <div class="faq-a">Boleh. Ia membaca PDF terbuka melalui pengekstraknya sendiri, walaupun fail itu tiada halaman boleh dikikis.</div>
+        <summary>Bolehkah WebBrain meringkas PDF atau kertas di sebalik paywall?</summary>
+        <div class="faq-a">WebBrain boleh mengekstrak teks daripada PDF yang boleh diakses. Halaman imbas mungkin memerlukan model penglihatan. Jika hanya abstraknya tersedia, anggap ringkasan itu sebagai bacaan abstrak tersebut.</div>
       </details>
       <details class="faq-item">
-        <summary>Kenapa OpenAlex dan bukan Semantic Scholar?</summary>
-        <div class="faq-a">Tingkat percuma Semantic Scholar sering dicatu kadar, jadi WebBrain menggunakan OpenAlex dahulu dan menyimpan Semantic Scholar sebagai sandaran.</div>
+        <summary>Bagaimana WebBrain memeriksa penarikan?</summary>
+        <div class="faq-a">Pada kertas yang disokong, tindakan status mencari pemberitahuan yang dipautkan kepada pengenal pasti kertas itu. Carian yang kosong boleh bermakna rekodnya tiada atau tidak lengkap. Periksa halaman jurnal sebelum memetiknya.</div>
       </details>
       <details class="faq-item">
-        <summary>Adakah ia pengurus sitasi?</summary>
-        <div class="faq-a">Ia menghasilkan sitasi dan BibTeX serta mencari kerja berkaitan; ia tidak menyimpan pustaka.</div>
+        <summary>Bolehkah saya menyalin sitasi APA, MLA atau BibTeX?</summary>
+        <div class="faq-a">Boleh. Pilih teks pada halaman yang memberikan tajuk, pengarang dan tahun penerbitan. Pilih Lagi… → Salin dan simpan untuk menyalin draf sitasi. Semak nama, tarikh dan formatnya berbanding sumber asal sebelum menggunakannya.</div>
       </details>
     </div>
   </section>

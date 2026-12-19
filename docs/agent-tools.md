@@ -77,10 +77,35 @@ re-read the trusted conversation subtree from page 1.
 `read_page` returns a page's prose in windows of at most 6,000 characters and
 reports `hasMore` and `continuationArgs` for the rest. Reading further into the
 same page is progress through it: a window that adds unread text of the page
-does not count toward the eight-observation delivery checkpoint, so **Summarize
+does not count toward the observation limit, so **Summarize
 this page** can read a long article or README to its end. The first window of
 each page, rereads and other observations still count, and a run gets at most
 16 uncounted windows (`document-read-progress.js`).
+
+## Background research
+
+`fetch_url` reads a resource directly. `research_url` opens an inactive
+tab for pages that need JavaScript, reads it and requests that the browser
+close it. Both accept the same text controls.
+
+- Use `find` for a case-insensitive literal search across the document.
+  Matches include surrounding text, a line number and a character offset.
+- For sequential reading, pass the returned `nextOffset` as `offset` while
+  `hasMore` is true. `maxChars` defaults to 7,000. The 8,000-character JSON
+  limit can shorten a window to fit escaping and metadata.
+- The initial rendered read may include `highlights` from tables and scores
+  further down the page. These are samples. The next offset follows the
+  contiguous `text` field, so it never skips the intervening content.
+  Each rendered read loads the page again. If the page changes, use
+  `find` to locate the passage again.
+
+The model decides when it has enough evidence. WebBrain reminds it to
+finish every four counted observations. Where the runtime enforces a
+terminal answer, Ask stops at 24 counted observations and Act and Dev stop
+at eight. Ask can exempt up to eight successful background reads per run
+for new sources, unseen ranges or search hits in unread passages. Repeated
+reads, errors and empty searches count. Repetition detection can stop
+the run earlier.
 
 ## Tool matrix
 

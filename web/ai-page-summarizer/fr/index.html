@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Résumer n’importe quelle page web avec l’IA — gratuit et open source | WebBrain</title>
-  <meta name="description" content="Un clic dans le panneau latéral de votre navigateur : résumez n’importe quelle page web, article, rapport ou PDF avec l’IA. Mode Demander en lecture seule, prise en charge des longs documents, réponses multilingues et modèles locaux. Gratuit et open source.">
+  <meta name="description" content="Résumez pages web et PDF dans le panneau latéral. Parcourez un article rubrique par rubrique, retrouvez un passage cité ou demandez à un modèle de vision d’expliquer un graphique.">
   <meta property="og:title" content="Résumer n’importe quelle page web avec l’IA — gratuit et open source | WebBrain">
-  <meta property="og:description" content="Un clic dans le panneau latéral de votre navigateur : résumez n’importe quelle page web, article, rapport ou PDF avec l’IA. Mode Demander en lecture seule, prise en charge des longs documents, réponses multilingues et modèles locaux. Gratuit et open source.">
+  <meta property="og:description" content="Résumez pages web et PDF dans le panneau latéral. Parcourez un article rubrique par rubrique, retrouvez un passage cité ou demandez à un modèle de vision d’expliquer un graphique.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-page-summarizer/fr/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Résumer n’importe quelle page web avec l’IA — gratuit et open source | WebBrain">
-  <meta name="twitter:description" content="Un clic dans le panneau latéral de votre navigateur : résumez n’importe quelle page web, article, rapport ou PDF avec l’IA. Mode Demander en lecture seule, prise en charge des longs documents, réponses multilingues et modèles locaux. Gratuit et open source.">
+  <meta name="twitter:description" content="Résumez pages web et PDF dans le panneau latéral. Parcourez un article rubrique par rubrique, retrouvez un passage cité ou demandez à un modèle de vision d’expliquer un graphique.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Un clic dans le panneau latéral de votre navigateur : résumez n’importe quelle page web, article, rapport ou PDF avec l’IA. Mode Demander en lecture seule, prise en charge des longs documents, réponses multilingues et modèles locaux. Gratuit et open source.",
+      "description": "Résumez pages web et PDF dans le panneau latéral. Parcourez un article rubrique par rubrique, retrouvez un passage cité ou demandez à un modèle de vision d’expliquer un graphique.",
       "url": "https://webbrain.one/ai-page-summarizer/fr/",
       "inLanguage": "fr-FR",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -76,7 +76,7 @@
           "name": "Peut-il résumer des PDF ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui — ouvrez un PDF dans le navigateur et posez votre question. WebBrain lit le document avec une progression visible et peut répondre à des questions sur des sections précises."
+            "text": "Oui, quand le PDF contient du texte lisible. Pour une image ou un scan, un modèle de vision peut aider à expliquer une zone visible."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Et les très longs articles ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Une gestion intelligente du contexte lit par passes : les lectures en continuation récupèrent le reste de la page, et un élagage économe en tokens garde la conversation dans la fenêtre du modèle."
+            "text": "WebBrain lit les longues pages par parties. Demandez quelles sections il a couvertes, puis demandez une lecture plus fine de celles qu’il a laissées de côté."
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "Fonctionne-t-il sur les pages payantes ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Si vous pouvez le voir, WebBrain peut le lire — il utilise votre navigateur connecté. Quand un paywall bloque le texte, il le signale honnêtement."
+            "text": "WebBrain ne peut résumer que le texte auquel il accède. Si vous ne voyez qu’un aperçu, vérifiez si la réponse couvre l’article entier."
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "Le résumé modifie-t-il la page ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Non. Le Mode Demander est en lecture seule par défaut : il ne clique sur rien, n’envoie rien et ne modifie rien. Il peut rejeter un bandeau de cookies pour voir la page, et il le dit."
+            "text": "Le Mode Demander est en lecture seule. Vous pouvez relire un résumé et poser des questions de suivi sans envoyer de formulaire ni modifier la page."
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "Quel modèle dois-je utiliser ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "N’importe lequel. Le résumé est assez léger pour de petits modèles locaux via Ollama ou LM Studio ; passez à un modèle cloud quand vous avez besoin d’une synthèse sur plusieurs pages."
+            "text": "Vous pouvez résumer un texte avec un modèle local via Ollama ou LM Studio. Pour interroger une figure découpée, choisissez un modèle qui accepte les images."
           }
         }
       ]
@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -761,7 +784,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Résumé de page par IA</p>
       <h1 id="landing-title">Résumez n’importe quelle page web — articles, rapports, PDF</h1>
-      <p class="lede">Ouvrez une page et demandez « résume ceci ». WebBrain lit tout le document — en faisant défiler, en dépliant, en suivant la structure — et répond dans votre langue. Le Mode Demander, en lecture seule, garantit que rien sur la page ne change pendant qu’il lit.</p>
+      <p class="lede">Demandez l’essentiel d’un article ou d’un rapport. Quand un détail compte, revenez au passage, lisez la section alentour ou sélectionnez un graphique pour le regarder de plus près.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Installer l&#39;extension</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Mettre une étoile sur GitHub</a>
@@ -844,9 +867,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Comment ça marche</h2>
     <div class="steps">
-      <div class="step-card"><h3>Ouvrez la page</h3><p>Un article, un rapport, une longue lecture, un PDF, même un tableau de bord — tout ce que vous n’avez pas le temps de lire.</p></div>
-      <div class="step-card"><h3>Posez la question</h3><p>« Résume ceci en cinq points. » Le Mode Demander est en lecture seule : il répond depuis la page sans cliquer, sans envoyer et sans rien modifier.</p></div>
-      <div class="step-card"><h3>Allez plus loin</h3><p>Poursuivez dans la même conversation : « Qu’est-ce qu’il dit sur les tarifs ? » « Compare avec l’autre onglet. » Le contexte suit d’un tour à l’autre.</p></div>
+      <div class="step-card"><h3>Ouvrez la page</h3><p>Commencez avec un article, un rapport ou un PDF que vous pouvez lire dans votre navigateur.</p></div>
+      <div class="step-card"><h3>Demandez un résumé court</h3><p>Essayez « Donne-moi les trois résultats principaux et cite la phrase qui appuie chacun d’eux. »</p></div>
+      <div class="step-card"><h3>Vérifiez la formulation</h3><p>Choisissez <strong>Afficher sur la page</strong> sous une réponse pour retrouver un passage correspondant sur une page web prise en charge. Lisez ce qui précède et ce qui suit.</p></div>
     </div>
   </section>
 
@@ -861,20 +884,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Ce que ça fait</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Longs documents</h3><p>Les lectures en continuation récupèrent le reste d’une longue page par passes, et l’élagage de l’historique reste dans la fenêtre du modèle — même avec de petits modèles locaux.</p></div>
-      <div class="feature-card"><h3>Les PDF aussi</h3><p>Ouvrez un PDF dans le navigateur et posez la même question ; la lecture du document affiche sa progression au fil de l’eau.</p></div>
-      <div class="feature-card"><h3>Multilingue</h3><p>L’interface est livrée en 22 langues, et les réponses reviennent dans la vôtre — y compris les résumés de pages en langue étrangère.</p></div>
-      <div class="feature-card"><h3>Conscient des paywalls</h3><p>Si un paywall masque le texte, il le dit honnêtement au lieu de résumer l’accroche.</p></div>
+      <div class="feature-card"><h3>Lecture guidée</h3><p>Choisissez <strong>Visite guidée de la page</strong> dans <strong>Actions de la page</strong> pour passer d’une rubrique à l’autre et poser des questions sur une section.</p></div>
+      <div class="feature-card"><h3>Résumés de PDF</h3><p>Posez des questions sur une page ou une section précise d’un PDF contenant du texte extractible.</p></div>
+      <div class="feature-card"><h3>Expliquer une zone</h3><p>Sélectionnez un graphique et sa légende, vérifiez le découpage et envoyez-le à un modèle de vision. Demandez ce qui a changé et quelles unités utilise le graphique.</p></div>
+      <div class="feature-card"><h3>Résumés multilingues</h3><p>Demandez un résumé dans votre langue et gardez les termes clés dans leur formulation d’origine.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">À quoi ça sert</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Longues lectures et newsletters</h3><p>Décidez de ce qui mérite votre attention — et obtenez l’essentiel de ce qui ne le mérite pas.</p></div>
-      <div class="feature-card"><h3>Articles et rapports</h3><p>Méthodologie, résultats et réserves en points, depuis le document réel.</p></div>
-      <div class="feature-card"><h3>Conditions, politiques, contrats</h3><p>Trouvez ce à quoi la page vous engage.</p></div>
-      <div class="feature-card"><h3>Fils et sections de commentaires</h3><p>Résumez la discussion, pas seulement la publication.</p></div>
+      <div class="feature-card"><h3>Longues lectures et newsletters</h3><p>Repérez la thèse principale et décidez quelles sections méritent une lecture attentive.</p></div>
+      <div class="feature-card"><h3>Articles et rapports</h3><p>Vérifiez la méthode, les résultats et les limites. Voir <a href="/ai-research-assistant/fr/#webbrain-vs-moonlight">Comparatif WebBrain et Moonlight : lecture d’articles scientifiques</a>.</p></div>
+      <div class="feature-card"><h3>Conditions et politiques</h3><p>Trouvez une date limite d’annulation, puis vérifiez les exceptions qui s’appliquent.</p></div>
+      <div class="feature-card"><h3>Fils et commentaires</h3><p>Séparez les affirmations de l’auteur des objections formulées dans les réponses visibles.</p></div>
     </div>
   </section>
 
@@ -887,28 +910,56 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">Comparatif WebBrain et DeepL : traduction et reformulation</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">Tâche</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Traduire une phrase</th>
+          <td>Choisissez <strong>Traduire → Style → Variantes</strong> pour demander à votre modèle d’autres formulations d’un passage.</td>
+          <td>Sélectionnez le texte, choisissez la langue cible et examinez les variantes dans la fenêtre de traduction.</td>
+        </tr>
+        <tr>
+          <th scope="row">Vérifier un terme</th>
+          <td>Pour les sélections jusqu’à 120 caractères, <strong>Dictionnaire</strong> demande à votre modèle d’expliquer le terme.</td>
+          <td>Cherchez un mot dans le dictionnaire ou examinez les traductions alternatives.</td>
+        </tr>
+        <tr>
+          <th scope="row">Retoucher une réponse</th>
+          <td>Choisissez <strong>Relire</strong> pour une version plus courte, plus claire, formelle ou amicale. Copiez le résultat une fois prêt.</td>
+          <td>Utilisez DeepL Write pour ajuster la grammaire et le ton, puis remplacez le texte dans le champ.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain envoie la sélection au modèle que vous avez configuré. Le brouillon d’origine reste en place pendant que vous examinez la suggestion.</p>
+    <p>Voir le <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">guide de traduction de DeepL</a>, le <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">guide DeepL Write</a> et l’<a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">extension Chrome de DeepL</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Vos questions, nos réponses</h2>
     <div class="faq-list">
       <details class="faq-item">
         <summary>Peut-il résumer des PDF ?</summary>
-        <div class="faq-a">Oui — ouvrez un PDF dans le navigateur et posez votre question. WebBrain lit le document avec une progression visible et peut répondre à des questions sur des sections précises.</div>
+        <div class="faq-a">Oui, quand le PDF contient du texte lisible. Pour une image ou un scan, un modèle de vision peut aider à expliquer une zone visible.</div>
       </details>
       <details class="faq-item">
         <summary>Et les très longs articles ?</summary>
-        <div class="faq-a">Une gestion intelligente du contexte lit par passes : les lectures en continuation récupèrent le reste de la page, et un élagage économe en tokens garde la conversation dans la fenêtre du modèle.</div>
+        <div class="faq-a">WebBrain lit les longues pages par parties. Demandez quelles sections il a couvertes, puis demandez une lecture plus fine de celles qu’il a laissées de côté.</div>
       </details>
       <details class="faq-item">
         <summary>Fonctionne-t-il sur les pages payantes ?</summary>
-        <div class="faq-a">Si vous pouvez le voir, WebBrain peut le lire — il utilise votre navigateur connecté. Quand un paywall bloque le texte, il le signale honnêtement.</div>
+        <div class="faq-a">WebBrain ne peut résumer que le texte auquel il accède. Si vous ne voyez qu’un aperçu, vérifiez si la réponse couvre l’article entier.</div>
       </details>
       <details class="faq-item">
         <summary>Le résumé modifie-t-il la page ?</summary>
-        <div class="faq-a">Non. Le Mode Demander est en lecture seule par défaut : il ne clique sur rien, n’envoie rien et ne modifie rien. Il peut rejeter un bandeau de cookies pour voir la page, et il le dit.</div>
+        <div class="faq-a">Le Mode Demander est en lecture seule. Vous pouvez relire un résumé et poser des questions de suivi sans envoyer de formulaire ni modifier la page.</div>
       </details>
       <details class="faq-item">
         <summary>Quel modèle dois-je utiliser ?</summary>
-        <div class="faq-a">N’importe lequel. Le résumé est assez léger pour de petits modèles locaux via Ollama ou LM Studio ; passez à un modèle cloud quand vous avez besoin d’une synthèse sur plusieurs pages.</div>
+        <div class="faq-a">Vous pouvez résumer un texte avec un modèle local via Ollama ou LM Studio. Pour interroger une figure découpée, choisissez un modèle qui accepte les images.</div>
       </details>
     </div>
   </section>

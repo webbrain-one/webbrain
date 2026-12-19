@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Magbuod ng Kahit Anong Webpage gamit ang AI — Libre, Open-Source | WebBrain</title>
-  <meta name="description" content="Isang click sa side panel ng browser mo: magbuod ng kahit anong webpage, artikulo, report, o PDF gamit ang AI. Read-only na Mode ng Pagtatanong, suporta sa mahahabang dokumento, multilingual na mga sagot, at suporta sa lokal na model. Libre at open-source.">
+  <meta name="description" content="Magbuod ng webpage at PDF sa side panel. Sunurin ang artikulo ayon sa mga heading, hanapin ang isang sipi, o hilingin sa vision model na ipaliwanag ang chart.">
   <meta property="og:title" content="Magbuod ng Kahit Anong Webpage gamit ang AI — Libre, Open-Source | WebBrain">
-  <meta property="og:description" content="Isang click sa side panel ng browser mo: magbuod ng kahit anong webpage, artikulo, report, o PDF gamit ang AI. Read-only na Mode ng Pagtatanong, suporta sa mahahabang dokumento, multilingual na mga sagot, at suporta sa lokal na model. Libre at open-source.">
+  <meta property="og:description" content="Magbuod ng webpage at PDF sa side panel. Sunurin ang artikulo ayon sa mga heading, hanapin ang isang sipi, o hilingin sa vision model na ipaliwanag ang chart.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-page-summarizer/tl/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Magbuod ng Kahit Anong Webpage gamit ang AI — Libre, Open-Source | WebBrain">
-  <meta name="twitter:description" content="Isang click sa side panel ng browser mo: magbuod ng kahit anong webpage, artikulo, report, o PDF gamit ang AI. Read-only na Mode ng Pagtatanong, suporta sa mahahabang dokumento, multilingual na mga sagot, at suporta sa lokal na model. Libre at open-source.">
+  <meta name="twitter:description" content="Magbuod ng webpage at PDF sa side panel. Sunurin ang artikulo ayon sa mga heading, hanapin ang isang sipi, o hilingin sa vision model na ipaliwanag ang chart.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Isang click sa side panel ng browser mo: magbuod ng kahit anong webpage, artikulo, report, o PDF gamit ang AI. Read-only na Mode ng Pagtatanong, suporta sa mahahabang dokumento, multilingual na mga sagot, at suporta sa lokal na model. Libre at open-source.",
+      "description": "Magbuod ng webpage at PDF sa side panel. Sunurin ang artikulo ayon sa mga heading, hanapin ang isang sipi, o hilingin sa vision model na ipaliwanag ang chart.",
       "url": "https://webbrain.one/ai-page-summarizer/tl/",
       "inLanguage": "fil-PH",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -76,7 +76,7 @@
           "name": "Kaya ba nitong ibuod ang mga PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oo — buksan ang PDF sa browser at magtanong. Binabasa ng WebBrain ang dokumento na may nakikitang progress at kayang sumagot ng mga tanong tungkol sa partikular na seksyon."
+            "text": "Oo, kapag may mababasang teksto ang PDF. Para sa larawan o scan, maaaring makatulong ang vision model sa pagpapaliwanag ng nakikitang bahagi."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "Paano naman ang mga napakahabang artikulo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Binabasa ng matalinong context management sa mga pass: hinahala ng continuation reads ang natitira sa page, at pinapanatili ng token-conscious na trimming ang usapan sa loob ng window ng model."
+            "text": "Binabasa ng WebBrain sa mga bahagi ang mahahabang page. Itanong kung aling mga seksyon ang nabasa nito, pagkatapos ay hilinging mas basahin ang anumang seksyon na hindi nito nasakop."
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "Gumagana ba ito sa mga paywalled page?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kung nakikita mo ito, kayang basahin ng WebBrain — ginagamit nito ang naka-log in mong browser. Kapag hinarang ng paywall ang teksto, tapat nitong iniuulat iyon."
+            "text": "Maaari lang ibuod ng WebBrain ang teksto na ma-access niya. Kung may nakikita kang preview, suriin kung sakop ng sagot ang buong artikulo."
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "Magbabago ba ang page dahil sa pagbuod?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hindi. Read-only ang Mode ng Pagtatanong bilang default: walang ni-click, walang nisumite, at walang binabago. Maaari nitong isara ang cookie banner para makita ang page, at sinasabi niyon."
+            "text": "Read-only ang mode ng pagtatanong. Maaari mong suriin ang buod at magtanong nang sunod-sunod nang hindi nagsusumite ng form o binabago ang page."
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "Anong model ang dapat kong gamitin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kahit ano. Sapat na magaan ang pagbuod para sa maliliit na lokal na model sa pamamagitan ng Ollama o LM Studio; pumunta sa cloud model kapag kailangan mo ng synthesis sa maraming page."
+            "text": "Maaari mong ibuod ang teksto sa lokal na model sa pamamagitan ng Ollama o LM Studio. Para magtanong tungkol sa naka-crop na figure, pumili ng model na tumatanggap ng larawan."
           }
         }
       ]
@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -761,7 +784,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI na tagabuod ng page</p>
       <h1 id="landing-title">Magbuod ng kahit anong webpage — artikulo, report, PDF</h1>
-      <p class="lede">Buksan ang page at humingi ng &quot;ibuod ito.&quot; Binabasa ng WebBrain ang buong dokumento — nagse-scroll, nagbubukas, sinusundan ang istruktura — at sumasagot sa wika mo. Ang read-only na Mode ng Pagtatanong ay nangangahulugang walang nagbabago sa page habang binabasa ito.</p>
+      <p class="lede">Humingi ng mga pangunahing punto ng artikulo o report. Kapag may mahalagang detalye, bumalik sa sipi, basahin ang seksyon sa paligid nito o pumili ng chart para masuri ito nang mabuti.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">I-install ang Extension</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Bigyan ng star sa GitHub</a>
@@ -844,9 +867,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Paano ito gumagana</h2>
     <div class="steps">
-      <div class="step-card"><h3>Buksan ang page</h3><p>Artikulo, report, mahabang babasahin, PDF, kahit dashboard — kahit anong wala kang oras na basahin.</p></div>
-      <div class="step-card"><h3>Magtanong</h3><p>&quot;Ibuod ito sa limang bullet.&quot; Read-only ang Mode ng Pagtatanong: sumasagot ito mula sa page nang hindi nagki-click, hindi nagsusumite, at hindi binabago ang kahit ano.</p></div>
-      <div class="step-card"><h3>Lalimin pa</h3><p>Mag-follow up sa parehong usapan: &quot;Ano ang sinabi nito tungkol sa presyo?&quot; &quot;Ihambing sa kabilang tab.&quot; Pinapasa ang konteksto sa bawat turno.</p></div>
+      <div class="step-card"><h3>Buksan ang page</h3><p>Magsimula sa artikulo, report o PDF na mababasa mo sa browser mo.</p></div>
+      <div class="step-card"><h3>Humingi ng maiikling buod</h3><p>Subukan ang “Bigyan ako ng tatlong pangunahing natuklasan at sipiin ang pangungusap na sumusuporta sa bawat isa.”</p></div>
+      <div class="step-card"><h3>Suriin ang sinabi</h3><p>Piliin ang <strong>Ipakita sa pahina</strong> sa ilalim ng sagot para hanapin ang katugmang sipi sa supported webpage. Basahin ang nauna at ang sumunod dito.</p></div>
     </div>
   </section>
 
@@ -861,20 +884,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Kung ano ang ginagawa nito</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Mahahabang dokumento</h3><p>Binabala ng continuation reads ang natitirang bahagi ng mahabang page sa mga pass, at pinapanatili ng history trimming ang lahat sa loob ng window ng model — kahit maliliit na lokal na model.</p></div>
-      <div class="feature-card"><h3>PDF din</h3><p>Buksan ang PDF sa browser at itanong ang parehong bagay; iniuulat ng document reading ang progress habang ito nagpapatuloy.</p></div>
-      <div class="feature-card"><h3>Multilingual</h3><p>Gumagana ang interface sa 22 wika, at bumabalik ang mga sagot sa wika mo — kabilang ang mga buod ng page sa dayuhang wika.</p></div>
-      <div class="feature-card"><h3>Mapagmasid sa paywall</h3><p>Kung nakatakpan ng paywall ang teksto, tapat nitong sinasabi iyon sa halip na ibuod ang teaser.</p></div>
+      <div class="feature-card"><h3>Ginagabayan na pagbabasa</h3><p>Sa <strong>Mga aksyon sa pahina</strong>, piliin ang <strong>Ipaliwanag ang pahina nang sunod-sunod</strong> para lumipat sa mga heading at magtanong tungkol sa isang seksyon.</p></div>
+      <div class="feature-card"><h3>Mga buod ng PDF</h3><p>Magtanong tungkol sa partikular na pahina o seksyon ng PDF na may maaaring kunin na teksto.</p></div>
+      <div class="feature-card"><h3>Ipaliwanag ang napiling bahagi</h3><p>Piliin ang chart at ang legend nito, suriin ang naka-crop na larawan, at ipadala sa vision model. Itanong kung ano ang nagbago at kung aling mga yunit ang ginagamit ng chart.</p></div>
+      <div class="feature-card"><h3>Mga buod sa maraming wika</h3><p>Humingi ng buod sa wika mo at panatilihin ang mga susi na termino sa orihinal na sinabi.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Kung para saan ito ginagamit ng mga tao</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Mahahabang artikulo at newsletter</h3><p>Magdeside kung ano ang karapat-dapat sa atensyon mo — at kunin ang diin ng mga hindi.</p></div>
-      <div class="feature-card"><h3>Mga papel at report</h3><p>Metholohiya, mga natuklasan, at mga paalala sa anyo ng bullet, mula sa aktwal na dokumento.</p></div>
-      <div class="feature-card"><h3>Mga tuntunin, patakaran, kontrata</h3><p>Tukuyin ang mga tinatanggap mong compromiso ng page.</p></div>
-      <div class="feature-card"><h3>Mga thread at seksyon ng komento</h3><p>Ibuod ang talakayan, hindi lang ang post.</p></div>
+      <div class="feature-card"><h3>Mahahabang artikulo at newsletter</h3><p>Hanapin ang pangunahing argumento at magdeside kung aling mga seksyon ang karapat-daptang masuri nang mas malalim.</p></div>
+      <div class="feature-card"><h3>Mga papel at report</h3><p>Suriin ang metholohiya, mga resulta at mga limitasyon. Tingnan ang <a href="/ai-research-assistant/tl/#webbrain-vs-moonlight">WebBrain vs. Moonlight para sa pagbabasa ng papel</a>.</p></div>
+      <div class="feature-card"><h3>Mga tuntunin at patakaran</h3><p>Hanapin ang deadline sa pagkansela, pagkatapos ay suriin kung aling mga exception ang naaangkop.</p></div>
+      <div class="feature-card"><h3>Mga thread at komento</h3><p>Hiwalayin ang mga pahayag ng may-akda sa mga pagtutol sa nakikitang mga tugon.</p></div>
     </div>
   </section>
 
@@ -887,28 +910,56 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain vs. DeepL: pagsasalin at pag-edit ng teksto</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">Gawain</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Magsalin ng parirala</th>
+          <td>Piliin ang <strong>Isalin → Estilo → Mga alternatibo</strong> para hilingin sa model mo ang ibang pagkakataon ng isang talata.</td>
+          <td>Pumili ng teksto, itakda ang target language at suriin ang mga alternatibo sa translation window.</td>
+        </tr>
+        <tr>
+          <th scope="row">Suriin ang termino</th>
+          <td>Sa mga napiling hanggang 120 karakter, hinihiling ng <strong>Diksyunaryo</strong> sa model mo na ipaliwanag ang termino.</td>
+          <td>Hanapin ang salita sa diksyunaryo o suriin ang ibang pagsasalin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Ayusin ang tugon</th>
+          <td>Piliin ang <strong>I-proofread</strong> para sa mas maikli, mas malinaw, pormal o magiliw na bersyon. Kopyahin ang resulta kapag handa na.</td>
+          <td>Gamitin ang DeepL Write para ayusin ang grammar at tono, tapos palitan ang teksto sa field.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Ipinapadala ng WebBrain ang napili sa model na iyong na-configure. Nananatili ang orihinal na draft habang sinusuri ang mungkahi.</p>
+    <p>Tingnan ang <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">gabay sa pagsasalin ng DeepL</a>, ang <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">gabay sa DeepL Write</a> at ang <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">DeepL Chrome extension</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Mga tanong, sinagot</h2>
     <div class="faq-list">
       <details class="faq-item">
         <summary>Kaya ba nitong ibuod ang mga PDF?</summary>
-        <div class="faq-a">Oo — buksan ang PDF sa browser at magtanong. Binabasa ng WebBrain ang dokumento na may nakikitang progress at kayang sumagot ng mga tanong tungkol sa partikular na seksyon.</div>
+        <div class="faq-a">Oo, kapag may mababasang teksto ang PDF. Para sa larawan o scan, maaaring makatulong ang vision model sa pagpapaliwanag ng nakikitang bahagi.</div>
       </details>
       <details class="faq-item">
         <summary>Paano naman ang mga napakahabang artikulo?</summary>
-        <div class="faq-a">Binabasa ng matalinong context management sa mga pass: hinahala ng continuation reads ang natitira sa page, at pinapanatili ng token-conscious na trimming ang usapan sa loob ng window ng model.</div>
+        <div class="faq-a">Binabasa ng WebBrain sa mga bahagi ang mahahabang page. Itanong kung aling mga seksyon ang nabasa nito, pagkatapos ay hilinging mas basahin ang anumang seksyon na hindi nito nasakop.</div>
       </details>
       <details class="faq-item">
         <summary>Gumagana ba ito sa mga paywalled page?</summary>
-        <div class="faq-a">Kung nakikita mo ito, kayang basahin ng WebBrain — ginagamit nito ang naka-log in mong browser. Kapag hinarang ng paywall ang teksto, tapat nitong iniuulat iyon.</div>
+        <div class="faq-a">Maaari lang ibuod ng WebBrain ang teksto na ma-access niya. Kung may nakikita kang preview, suriin kung sakop ng sagot ang buong artikulo.</div>
       </details>
       <details class="faq-item">
         <summary>Magbabago ba ang page dahil sa pagbuod?</summary>
-        <div class="faq-a">Hindi. Read-only ang Mode ng Pagtatanong bilang default: walang ni-click, walang nisumite, at walang binabago. Maaari nitong isara ang cookie banner para makita ang page, at sinasabi niyon.</div>
+        <div class="faq-a">Read-only ang mode ng pagtatanong. Maaari mong suriin ang buod at magtanong nang sunod-sunod nang hindi nagsusumite ng form o binabago ang page.</div>
       </details>
       <details class="faq-item">
         <summary>Anong model ang dapat kong gamitin?</summary>
-        <div class="faq-a">Kahit ano. Sapat na magaan ang pagbuod para sa maliliit na lokal na model sa pamamagitan ng Ollama o LM Studio; pumunta sa cloud model kapag kailangan mo ng synthesis sa maraming page.</div>
+        <div class="faq-a">Maaari mong ibuod ang teksto sa lokal na model sa pamamagitan ng Ollama o LM Studio. Para magtanong tungkol sa naka-crop na figure, pumili ng model na tumatanggap ng larawan.</div>
       </details>
     </div>
   </section>

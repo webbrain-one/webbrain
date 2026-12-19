@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 리서치 어시스턴트 — 논문 읽기, 철회 확인, 관련 연구 찾기 | WebBrain</title>
-  <meta name="description" content="WebBrain은 무료 오픈 소스 AI 리서치 어시스턴트입니다. arXiv, PubMed, 출판사 논문(열린 PDF 포함)을 요약하고, 저자를 h-index와 LinkedIn으로 조사하고, 철회를 확인하고, BibTeX를 얻고, 관련 연구와 코드를 찾으세요 — 읽기 전용.">
-  <meta property="og:title" content="AI 리서치 어시스턴트 — 논문 읽기, 철회 확인, 관련 연구 찾기 | WebBrain">
-  <meta property="og:description" content="WebBrain은 무료 오픈 소스 AI 리서치 어시스턴트입니다. arXiv, PubMed, 출판사 논문(열린 PDF 포함)을 요약하고, 저자를 h-index와 LinkedIn으로 조사하고, 철회를 확인하고, BibTeX를 얻고, 관련 연구와 코드를 찾으세요 — 읽기 전용.">
+  <title>논문·PDF·인용을 위한 AI 리서치 어시스턴트 | WebBrain</title>
+  <meta name="description" content="브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.">
+  <meta property="og:title" content="논문·PDF·인용을 위한 AI 리서치 어시스턴트 | WebBrain">
+  <meta property="og:description" content="브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/ko/">
   <meta property="og:site_name" content="WebBrain">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI 리서치 어시스턴트 — 논문 읽기, 철회 확인, 관련 연구 찾기 | WebBrain">
-  <meta name="twitter:description" content="WebBrain은 무료 오픈 소스 AI 리서치 어시스턴트입니다. arXiv, PubMed, 출판사 논문(열린 PDF 포함)을 요약하고, 저자를 h-index와 LinkedIn으로 조사하고, 철회를 확인하고, BibTeX를 얻고, 관련 연구와 코드를 찾으세요 — 읽기 전용.">
+  <meta name="twitter:title" content="논문·PDF·인용을 위한 AI 리서치 어시스턴트 | WebBrain">
+  <meta name="twitter:description" content="브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain은 무료 오픈 소스 AI 리서치 어시스턴트입니다. arXiv, PubMed, 출판사 논문(열린 PDF 포함)을 요약하고, 저자를 h-index와 LinkedIn으로 조사하고, 철회를 확인하고, BibTeX를 얻고, 관련 연구와 코드를 찾으세요 — 읽기 전용.",
+      "description": "브라우저에서 논문을 읽고, 철회 공지를 확인하고, BibTeX를 얻으세요. PDF 읽기는 Moonlight과, 인용은 Citeasy와 비교해 보세요.",
       "url": "https://webbrain.one/ai-research-assistant/ko/",
       "inLanguage": "ko-KR",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,26 +73,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "PDF에서도 되나요?",
+          "name": "WebBrain이 PDF나 유료 월페이저 논문을 요약할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 스크레이핑 가능한 페이지가 없는 파일에서도 자체 추출기로 열린 PDF를 읽습니다."
+            "text": "WebBrain은 접근할 수 있는 PDF에서 텍스트를 추출합니다. 스캔한 페이지는 비전 모델이 필요할 수 있습니다. 초록만 볼 수 있다면 그 요약은 초록을 읽은 결과로 이해하세요."
           }
         },
         {
           "@type": "Question",
-          "name": "Semantic Scholar가 아니라 OpenAlex인 이유는요?",
+          "name": "WebBrain은 철회를 어떻게 확인하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Semantic Scholar의 무료 티어는 종종 속도 제한에 걸리기에, WebBrain은 OpenAlex를 우선하고 Semantic Scholar는 백업으로 둡니다."
+            "text": "지원되는 논문에서 상태 확인 동작은 논문 식별자와 연결된 공지를 찾습니다. 결과가 없으면 기록이 없거나 불완전하다는 뜻일 수 있습니다. 인용 전에 저널 페이지를 확인하세요."
           }
         },
         {
           "@type": "Question",
-          "name": "인용 관리 도구인가요?",
+          "name": "APA, MLA, BibTeX 인용문을 복사할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "인용과 BibTeX를 만들고 관련 연구를 찾지만, 라이브러리로 저장하지는 않습니다."
+            "text": "네. 제목, 저자, 출판 연도가 제공되는 페이지에서 텍스트를 선택하세요. 더보기… → 복사 및 저장을 고르면 인용문 초안이 복사됩니다. 쓰기 전에 이름, 날짜, 형식을 원문과 대조하세요."
           }
         }
       ]
@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -745,7 +768,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI 리서치 어시스턴트</p>
       <h1 id="landing-title">논문, 프리프린트, PDF를 위한 AI 리서치 어시스턴트</h1>
-      <p class="lede">WebBrain이 당신과 함께 과학 논문을 읽습니다: 논문 요약, 저자의 h-index와 프로필 파헤치기, 철회 확인, BibTeX 확보, 관련·인용 연구 찾기, 코드 위치 파악까지 — 그리고 논문이 스크레이핑 가능한 페이지 없는 맨 PDF일 때도 계속 동작합니다.</p>
+      <p class="lede">arXiv나 PubMed에서 논문을 여세요. 저자가 결과를 어떻게 측정했는지 묻고, 정정을 찾고, 메모용 인용문을 얻으세요. WebBrain은 사이드패널에서 로컬이든 클라우드든 당신이 고른 모델로 동작합니다.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">확장 설치</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub에서 별표 주기</a>
@@ -842,9 +865,9 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">작동 방식</h2>
     <div class="steps">
-      <div class="step-card"><h3>논문을 여세요</h3><p>arXiv, PubMed, bioRxiv, Semantic Scholar, 출판사 페이지, 또는 그냥 PDF인 논문.</p></div>
-      <div class="step-card"><h3>리서치 동작을 고르세요</h3><p>요약, 저자 조사, 철회·상태 확인, 인용 &amp; BibTeX, 관련 연구 찾기, 코드와 데이터 위치 파악.</p></div>
-      <div class="step-card"><h3>무료 API로 지었습니다</h3><p>OpenAlex를 우선으로, Semantic Scholar는 백업으로, 철회도 OpenAlex로 — 출처가 불완전할 때는 그렇게 말합니다.</p></div>
+      <div class="step-card"><h3>논문을 여세요</h3><p>지원되는 저널이나 프리프린트 페이지에서 시작하세요. 채팅 도중 사이드패널의 <strong>페이지 작업</strong>을 열면 논문 도구로 돌아올 수 있습니다.</p></div>
+      <div class="step-card"><h3>결과 확인하기</h3><p><strong>Summarize this paper</strong>를 고르세요. 그다음 “기사처럼 내세우는 주장을 뒷받침하는 결과는 무엇이고, 실험의 한계는 뭐였나요?”라고 물어보세요.</p></div>
+      <div class="step-card"><h3>인용하기 전에</h3><p><strong>Check retraction &amp; status</strong>를 쓴 뒤 <strong>Get citation &amp; BibTeX</strong>를 쓰세요. 제목, 저자, DOI를 당신이 읽은 버전과 대조해 확인하세요.</p></div>
     </div>
   </section>
 
@@ -859,20 +882,20 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">무엇을 할 수 있나요</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>논문 요약</h3><p>질문, 방법, 숫자가 담긴 핵심 결과, 명시된 한계 — 철회가 있으면 그것을 앞에.</p></div>
-      <div class="feature-card"><h3>저자 조사</h3><p>h-index, 인용 수, ORCID과 소속, 그리고 Google Scholar, X, LinkedIn 링크.</p></div>
-      <div class="feature-card"><h3>철회 &amp; 상태</h3><p>Asta/Scite를 모델로: 철회, 정정, 우려 표명을 깃발로 표시합니다.</p></div>
-      <div class="feature-card"><h3>인용, 관련 연구 &amp; 코드</h3><p>BibTeX, 인용하는 논문과 인용된 논문, 코드/데이터셋 링크.</p></div>
+      <div class="feature-card"><h3>방법과 결과</h3><p>표본 크기, 비교군, 효과 크기를 물어보세요. 숫자는 원문 표에서 확인하세요.</p></div>
+      <div class="feature-card"><h3>저자 조사</h3><p>소속, ORCID 프로필, 인용 수를 찾아보세요. 기관을 비교해 이름이 비슷한 저자를 구별하세요.</p></div>
+      <div class="feature-card"><h3>정정과 철회</h3><p>OpenAlex와 Crossref에서 공지를 확인하세요. 적용 범위가 제각각이므로 출판사 페이지도 함께 보세요.</p></div>
+      <div class="feature-card"><h3>관련 논문과 코드</h3><p>인용한 논문, 데이터, 코드를 찾으세요. <a href="/ai-web-research/ko/#webbrain-vs-mendeley-web-importer">출처 저장 비교: WebBrain과 Mendeley Web Importer</a>를 보세요.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">사람들이 이렇게 사용합니다</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>문헌 트리아지</h3><p>어떤 논문이 정독할 가치가 있는지 정하세요.</p></div>
-      <div class="feature-card"><h3>출처 검증</h3><p>저자의 위상과 논문 철회 여부를 확인하세요.</p></div>
-      <div class="feature-card"><h3>올바른 인용</h3><p>BibTeX 항목과 참고문헌 목록을 확보하세요.</p></div>
-      <div class="feature-card"><h3>코드 찾기</h3><p>성과 뒤의 저장소와 데이터셋을 찾으세요.</p></div>
+      <div class="feature-card"><h3>읽을 것 고르기</h3><p>Google Scholar 결과 페이지에서 중복을 묶고 어떤 논문부터 열지 제안해 달라고 WebBrain에 요청하세요.</p></div>
+      <div class="feature-card"><h3>그림 읽기</h3><p><strong>영역 설명</strong>을 고르고 그림과 범례를 선택한 뒤, 비전 모델로 보내기 전에 잘라낸 영역을 확인하세요.</p></div>
+      <div class="feature-card"><h3>두 연구 비교</h3><p>각 기사에서 구절을 저장한 뒤 <a href="/ai-web-research/ko/">선택 영역 비교</a>로 저자들이 같은 결과를 측정했는지 확인하세요.</p></div>
+      <div class="feature-card"><h3>맥락과 함께 인용 보관</h3><p><strong>출처와 함께 복사</strong>를 쓰면 가능하면 페이지 제목과 링크와 함께 원문 표현이 남습니다.</p></div>
     </div>
   </section>
 
@@ -885,20 +908,102 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-moonlight" aria-labelledby="moonlight-title">
+    <h2 id="moonlight-title">WebBrain과 Moonlight 비교: 논문 읽기</h2>
+    <table aria-labelledby="moonlight-title">
+      <thead>
+        <tr><th scope="col">작업</th><th scope="col">WebBrain</th><th scope="col">Moonlight</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">논문 훑어보기</th>
+          <td>연구 질문, 방법, 핵심 수치, 한계를 물어보세요.</td>
+          <td>3줄 요약과 자동 PDF 하이라이트로 시작합니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">그림 읽기</th>
+          <td>그림을 잘라 비전 모델에 축이 무엇을 나타내는지 물어보세요.</td>
+          <td>그림·표·수식을 선택해 문맥 속 설명을 얻습니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">인용 추적</th>
+          <td>이 논문의 참고문헌과 이후 이를 인용한 연구를 찾아보세요.</td>
+          <td>읽는 동안 인용된 논문의 요약을 미리봅니다.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Moonlight의 <a href="https://www.themoonlight.io/en" target="_blank" rel="noopener">리더 기능</a>, <a href="https://www.themoonlight.io/en/reading-guide" target="_blank" rel="noopener">논문 읽기 안내</a>, <a href="https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi" target="_blank" rel="noopener">Chrome Web Store 등록 페이지</a>를 참고하세요.</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-citeasy" aria-labelledby="citeasy-title">
+    <h2 id="citeasy-title">WebBrain과 Citeasy 비교: 인용과 참고문헌</h2>
+    <table aria-labelledby="citeasy-title">
+      <thead>
+        <tr><th scope="col">작업</th><th scope="col">WebBrain</th><th scope="col">Citeasy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">출처 저장</th>
+          <td>브라우저에서 선택한 텍스트를 저장하거나 출처와 함께 복사하세요.</td>
+          <td>논문·학위논문·도서·보고서의 참고문헌을 Citeasy에 저장합니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">인용문 얻기</th>
+          <td>페이지에 메타데이터가 충분하면 APA, MLA, BibTeX 초안을 복사하세요.</td>
+          <td>Citeasy가 인식한 출처 정보로 APA 또는 MLA 인용문을 복사합니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">리뷰 쓰기</th>
+          <td>저장한 구절들을 비교해 두 출처가 갈리는 지점을 확인하세요.</td>
+          <td>데스크톱 앱에서 인용을 삽입하고 참고문헌을 정렬합니다.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><a href="https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk" target="_blank" rel="noopener">Citeasy의 Chrome Web Store 등록 페이지</a>를 참고하세요(한국어 페이지입니다).</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-google-scholar-pdf-reader" aria-labelledby="google-scholar-pdf-reader-title">
+    <h2 id="google-scholar-pdf-reader-title">WebBrain과 Google Scholar PDF Reader 비교: 논문 탐색</h2>
+    <table aria-labelledby="google-scholar-pdf-reader-title">
+      <thead>
+        <tr><th scope="col">작업</th><th scope="col">WebBrain</th><th scope="col">Google Scholar PDF Reader</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">인용 따라가기</th>
+          <td>[3] 같은 번호 인용에서 PDF의 해당 참고문헌으로 이동하세요.</td>
+          <td>인용된 논문을 미리보고 PDF 링크를 찾습니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">그림 찾기</th>
+          <td>같은 번호의 그림·표로 따라간 뒤 <strong>Back to page</strong>로 읽기를 이어가세요.</td>
+          <td>그림 언급을 눌러 그림을 본 뒤 본문으로 돌아갑니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">구절 다시 보기</th>
+          <td>발췌를 기기에 저장하고 2~6개를 골라 논문끼리 비교하세요.</td>
+          <td>본문에 하이라이트와 댓글을 달고 Scholar 라이브러리에서 찾습니다.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain의 PDF 뷰어는 문서 내부 링크를 따라갑니다. 텍스트가 있는 100페이지 이하 PDF에서는 번호 라벨을 유일한 목적지와 일치시킬 수도 있습니다. 링크가 걸리지 않은 그림·표 라벨은 영어여야 합니다.</p>
+    <p><a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a>와 <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">Google Scholar 읽기 안내</a>를 참고하세요.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">질문에 답합니다</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>PDF에서도 되나요?</summary>
-        <div class="faq-a">네. 스크레이핑 가능한 페이지가 없는 파일에서도 자체 추출기로 열린 PDF를 읽습니다.</div>
+        <summary>WebBrain이 PDF나 유료 월페이저 논문을 요약할 수 있나요?</summary>
+        <div class="faq-a">WebBrain은 접근할 수 있는 PDF에서 텍스트를 추출합니다. 스캔한 페이지는 비전 모델이 필요할 수 있습니다. 초록만 볼 수 있다면 그 요약은 초록을 읽은 결과로 이해하세요.</div>
       </details>
       <details class="faq-item">
-        <summary>Semantic Scholar가 아니라 OpenAlex인 이유는요?</summary>
-        <div class="faq-a">Semantic Scholar의 무료 티어는 종종 속도 제한에 걸리기에, WebBrain은 OpenAlex를 우선하고 Semantic Scholar는 백업으로 둡니다.</div>
+        <summary>WebBrain은 철회를 어떻게 확인하나요?</summary>
+        <div class="faq-a">지원되는 논문에서 상태 확인 동작은 논문 식별자와 연결된 공지를 찾습니다. 결과가 없으면 기록이 없거나 불완전하다는 뜻일 수 있습니다. 인용 전에 저널 페이지를 확인하세요.</div>
       </details>
       <details class="faq-item">
-        <summary>인용 관리 도구인가요?</summary>
-        <div class="faq-a">인용과 BibTeX를 만들고 관련 연구를 찾지만, 라이브러리로 저장하지는 않습니다.</div>
+        <summary>APA, MLA, BibTeX 인용문을 복사할 수 있나요?</summary>
+        <div class="faq-a">네. 제목, 저자, 출판 연도가 제공되는 페이지에서 텍스트를 선택하세요. 더보기… → 복사 및 저장을 고르면 인용문 초안이 복사됩니다. 쓰기 전에 이름, 날짜, 형식을 원문과 대조하세요.</div>
       </details>
     </div>
   </section>

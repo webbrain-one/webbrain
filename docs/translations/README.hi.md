@@ -275,7 +275,7 @@ test/           Node test suite, LLM scenario benchmarks, security corpora
 
 Firefox बिल्ड एजेंट के स्वयं में Chrome से बराबरी पर है; अंतर ब्राउज़र-ट्रांसपोर्ट
 परत में हैं (कोई CDP नहीं). भरोसेमंद (trusted) इनपुट वैकल्पिक
-[Firefox BiDi companion](../../firefox-companion/README.md) से उपलब्ध है। पूरी और
+[Firefox BiDi companion](../../src/firefox-companion/README.md) से उपलब्ध है। पूरी और
 वर्तमान तुलना: **[Firefox समानता](../firefox-parity.md)**.
 
 ## कंट्रीब्यूट करें

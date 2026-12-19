@@ -1579,6 +1579,20 @@ See `docs/providers-and-models.md`.
 
 ### Loop Detection (`agent.js`)
 
+The delivery checkpoint is separate from loop detection and the configured
+agent step limit. It counts individual observations, including parallel reads.
+After every four counted observations it asks the model to deliver an answer
+if possible. Interactive runs with terminal enforcement stop at 24 counted
+observations in Ask and eight in Act or Dev. The dispatcher uses the same
+limit to split parallel batches before dispatch. Managed and Compass runs
+retain advisory checkpoints.
+
+Ask tracks up to eight useful background reads per run in
+`collection-read-progress.js`. A new source or an unseen passage can spare
+one observation without clearing the accumulated count. The loop detector
+still checks each call. Both network readers use the same
+[search and continuation controls](agent-tools.md#background-research).
+
 Three independent detectors run after every tool call:
 
 1. **General repeat** — last 6 tool calls by (name + args hash + outcome). Nudge at 3 identical or ABAB. Stop at 8 nudges without 2 healthy calls between.
