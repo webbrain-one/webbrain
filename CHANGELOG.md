@@ -23,6 +23,9 @@ This changelog was generated from the repository Git history and release tags. V
 - Fixed Arc navigation, tab discard, and session restoration in Murshid 0.1.10.
 - Fixed localized website routing and metadata: preserved URL fragments on unlocalized links, kept English `VideoObject` `inLanguage` on localized use-case pages, and replaced spread syntax in `web/middleware.js` `config.matcher` with static literals.
 
+### Changed
+- The **NotHoly** provider card now defaults to `notholy-vector` (NotHoly Vector Flash 1214; the older `notholy-vector-1214` ID still works as an alias). `notholy-wisp` is deprecated in NotHoly's model list and is no longer suggested. A saved model selection is not changed. Chrome and Firefox.
+
 ## [51.2.0] - 2026-12-16
 
 ### Added
