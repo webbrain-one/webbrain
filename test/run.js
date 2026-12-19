@@ -78738,7 +78738,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     kuae-cloud-coding-plan kunavo lebrel llama llmtr lucidquery lutheos lyber maple martllm meganova minimax-cn-coding-plan
     minimax-coding-plan moark modelscope morph morse nano-gpt nearai nebius niceai nodecode notholy nova novita-ai
     ollama-cloud onomeo opencode opencode-go openllm openuncensored opper orcarouter ovhcloud perplexity
-    perplexity-agent phala poe pollinations privatemode-ai qihang-ai qiniu-ai redpill refuseless requesty routerhub runcrate scaleway silkcompute siliconflow
+    perplexity-agent phala poe pollinations privatemode-ai qihang-ai qiniu-ai redpill refuseless requesty routerhub runcrate scaleway scrokroad silkcompute siliconflow
     siliconflow-cn stackit standardcompute stepfun straitly strata submodel synthetic teamorouter tencent-coding-plan
     uncensoredai uncensoredlabs uncensoredllm unlid unquant unrestrictable unrestricted-sh
     upstage v0 venice vercel vivgrid vultr wandb worldrouter xiaomi zai-coding-plan zenmux

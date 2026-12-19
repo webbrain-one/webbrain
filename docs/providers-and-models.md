@@ -571,7 +571,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `onomeo`                                                                                                                                                                                                                                                                                                                       |
 | `teamorouter`                                                                                                                                                                                                                                                                                                                  |
 | `maple`, `strata` |
-| `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
+| `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `scrokroad`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
 | `morse` |
 
 Most use the OpenAI-compatible Chat Completions contract and bearer API keys.
