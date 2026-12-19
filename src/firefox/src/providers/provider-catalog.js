@@ -150,6 +150,12 @@ const PROVIDERS = [
   provider('nano-gpt', 'NanoGPT', 'https://nano-gpt.com/api/v1', 'claude-opus-4-thinking:8192', 200000, { apiKeyUrl: 'https://docs.nano-gpt.com', supportsVision: true, inputCostPerMillionUsd: 14.994, outputCostPerMillionUsd: 75.004 }),
   provider('nearai', 'NEAR AI Cloud', 'https://cloud-api.near.ai/v1', 'z-ai/glm-5.3-flash', 1048576, { apiKeyUrl: 'https://cloud.near.ai/', supportsVision: true, inputCostPerMillionUsd: 0.15, cacheReadCostPerMillionUsd: 0.035, outputCostPerMillionUsd: 0.5, suggestions: ['z-ai/glm-5.3-flash', 'deepseek-ai/DeepSeek-V4.1-Flash-1017', 'deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated', 'Qwen/Qwen3.8-27B'] }),
   provider('nebius', 'Nebius Token Factory', 'https://api.tokenfactory.nebius.com/v1', 'meta-llama/Llama-3.3-70B-Instruct', 128000, { apiKeyUrl: 'https://docs.tokenfactory.nebius.com/', inputCostPerMillionUsd: 0.13, cacheReadCostPerMillionUsd: 0.013, cacheWriteCostPerMillionUsd: 0.16, outputCostPerMillionUsd: 0.4 }),
+  provider('niceai', 'NiceAI', 'https://api.niceai.dev/v1', 'gpt-6.2-sol', null, {
+    category: 'cloud',
+    apiKeyUrl: 'https://niceai.dev/keys',
+    supportsVision: true,
+    suggestions: ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-astra'],
+  }),
   provider('nodecode', 'Nodecode', 'https://api.nodecode.ai/v1', 'nodecode-cyber-v1', 1048576, { category: 'cloud', apiKeyUrl: 'https://nodecode.ai/account/keys', apiKeyPlaceholder: 'sk-nc-...', supportsVision: true, supportsStreamUsageOptions: true, maxOutputTokens: 131072, inputCostPerMillionUsd: 0.33, cacheReadCostPerMillionUsd: 0.009, outputCostPerMillionUsd: 1.32 }),
   provider('notholy', 'NotHoly', 'https://api.notholy.com/v1', 'notholy-wisp', 1048576, { category: 'cloud', apiKeyUrl: 'https://notholy.com/console/api-keys', apiKeyPlaceholder: 'nh_live_...', supportsVision: true, maxOutputTokens: 131072, inputCostPerMillionUsd: 0.14, cacheReadCostPerMillionUsd: 0.024, outputCostPerMillionUsd: 0.52, suggestions: ['notholy-wisp', 'notholy-specter', 'notholy-wraith', 'notholy-vector', 'notholy-pulse', 'notholy-shade'] }),
   provider('nova', 'Amazon Nova', 'https://api.nova.amazon.com/v1', 'nova-2-pro-v1', 1000000, { category: 'cloud', apiKeyUrl: 'https://nova.amazon.com/dev/documentation', supportsVision: true }),

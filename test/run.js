@@ -78736,7 +78736,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     evroc experientiallabs fastrouter freebuff2api friendli google-vertex google-vertex-anthropic heabsy helicone hopscotch
     iflowcn impact-relay inception inference io-net jiekou kilo kimi-for-coding
     kuae-cloud-coding-plan kunavo lebrel llama llmtr lucidquery lutheos lyber maple martllm meganova minimax-cn-coding-plan
-    minimax-coding-plan moark modelscope morph morse nano-gpt nearai nebius nodecode notholy nova novita-ai
+    minimax-coding-plan moark modelscope morph morse nano-gpt nearai nebius niceai nodecode notholy nova novita-ai
     ollama-cloud onomeo opencode opencode-go openllm openuncensored opper orcarouter ovhcloud perplexity
     perplexity-agent phala poe pollinations privatemode-ai qihang-ai qiniu-ai redpill refuseless requesty routerhub runcrate scaleway scrokroad silkcompute siliconflow
     siliconflow-cn stackit standardcompute stepfun straitly strata submodel synthetic teamorouter tencent-coding-plan
@@ -78746,7 +78746,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   `.trim().split(/\s+/);
   const excluded = ['github-models', 'github-copilot', 'gitlab', 'sap-ai-core'];
 
-  assert.equal(expectedIds.length, 126);
+  assert.equal(expectedIds.length, 127);
   assert.deepEqual(ProviderCatalogCh.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(ProviderCatalogFx.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(
@@ -78761,8 +78761,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 161/160 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 162 : 161;
+    // deliberately omitted from the 162/161 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 163 : 162;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,

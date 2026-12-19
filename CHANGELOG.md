@@ -4,6 +4,11 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [Unreleased]
+
+### Added
+- Added an opt-in NiceAI card under Settings → Models → LLM in Chrome and Firefox. It uses OpenAI-compatible Chat Completions at `https://api.niceai.dev/v1` and defaults to `gpt-6.2-sol`.
+
 ## [53.0.0] - 2026-12-19
 
 ### Added

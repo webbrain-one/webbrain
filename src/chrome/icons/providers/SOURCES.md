@@ -35,6 +35,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | impact-relay | Impact Relay logo mark (impact-relay.com/icons/favicon.svg; dark fill kept in both themes) |
 | straitly | Straitly logo mark (straitly.ai/straitly-mark.svg) |
 | kunavo | Generic proxy icon adapted from WebBrain’s `local_openai_proxy.svg` |
+| niceai | NiceAI logo mark (niceai.dev/brand/niceai-mark-v1.svg) |
 | atlara | Atlara logo mark (atlara.ai) |
 | abliteration | [Abliteration.ai official icon](https://abliteration.ai/icon.svg) |
 | aigrow | AIGROW "A" mark, white on black (aigrow.gg) |
