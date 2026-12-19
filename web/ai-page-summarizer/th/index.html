@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>การทำงานของการอ่านหน้าเว็บ</strong>
       <p>อธิบายโหมดถาม accessibility tree และบริบทของหน้าเว็บ</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">เปรียบเทียบ WebBrain กับ DeepL: แปลและแก้ไขข้อความ</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">งาน</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">แปลข้อความ</th>
+          <td>เลือก <strong>แปล → สำนวน → ตัวเลือกอื่น</strong> เพื่อให้โมเดลของคุณเสนอสำนวนอื่นสำหรับข้อความนั้น</td>
+          <td>เลือกข้อความ กำหนดภาษาเป้าหมาย แล้วดูสำนวนอื่นในหน้าต่างแปล</td>
+        </tr>
+        <tr>
+          <th scope="row">เช็คคำศัพท์</th>
+          <td>สำหรับข้อความที่เลือกไม่เกิน 120 ตัวอักษร <strong>พจนานุกรม</strong> จะให้โมเดลของคุณอธิบายคำนั้น</td>
+          <td>ค้นคำในพจนานุกรม หรือดูคำแปลอื่นที่เป็นทางเลือก</td>
+        </tr>
+        <tr>
+          <th scope="row">ปรับคำตอบ</th>
+          <td>เลือก <strong>พิสูจน์อักษร</strong> เพื่อให้ได้ฉบับที่สั้นขึ้น ชัดขึ้น เป็นทางการ หรือเป็นมิตร แล้วคัดลอกผลลัพธ์เมื่อพร้อม</td>
+          <td>ใช้ DeepL Write ปรับไวยากรณ์และน้ำเสียง จากนั้นแทนที่ข้อความในช่องนั้น</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain ส่งข้อความที่เลือกไปยังโมเดลที่คุณตั้งค่าไว้ ฉบับร่างเดิมจะยังอยู่ที่เดิมระหว่างที่คุณตรวจดูข้อเสนอ</p>
+    <p>ดู <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">คู่มือการแปลของ DeepL</a>, <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">คู่มือ DeepL Write</a> และ <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">ส่วนขยาย Chrome ของ DeepL</a></p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

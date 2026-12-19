@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Cara kerja pembacaan halaman</strong>
       <p>Mode Tanya, pohon aksesibilitas, dan konteks halaman, dijelaskan.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain vs. DeepL: menerjemahkan dan menyunting teks</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">Tugas</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Terjemahkan frasa</th>
+          <td>Pilih <strong>Terjemahkan → Gaya → Alternatif</strong> untuk meminta model Anda redaksi lain atas sebuah bagian.</td>
+          <td>Pilih teks, tentukan bahasa target, dan tinjau alternatif di jendela terjemahan.</td>
+        </tr>
+        <tr>
+          <th scope="row">Periksa istilah</th>
+          <td>Untuk pilihan hingga 120 karakter, <strong>Kamus</strong> meminta model Anda menjelaskan istilah itu.</td>
+          <td>Cari kata di kamus atau tinjau alternatif terjemahan.</td>
+        </tr>
+        <tr>
+          <th scope="row">Perbaiki balasan</th>
+          <td>Pilih <strong>Koreksi</strong> untuk versi yang lebih singkat, lebih jelas, formal, atau ramah. Salin hasilnya saat siap.</td>
+          <td>Gunakan DeepL Write untuk menyesuaikan tata bahasa dan gaya, lalu ganti teks di kolom itu.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain mengirim teks terpilih ke model yang Anda konfigurasikan. Draf asli tetap di tempatnya selama Anda meninjau sarannya.</p>
+    <p>Lihat <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">panduan terjemahan DeepL</a>, <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">panduan DeepL Write</a>, dan <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">ekstensi Chrome DeepL</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

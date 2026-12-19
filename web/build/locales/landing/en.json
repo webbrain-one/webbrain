@@ -680,6 +680,37 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "id": "deepl",
+          "product": "DeepL",
+          "heading": "WebBrain vs. DeepL for translating and editing selected text",
+          "columns": [
+            "Task",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Translate a phrase",
+              "Choose **Translate → Style → Alternatives** to ask your model for other phrasings of a passage.",
+              "Select text, choose the target language and review alternatives in the translation window."
+            ],
+            [
+              "Check a term",
+              "For selections up to 120 characters, **Dictionary** asks your model to explain the term.",
+              "Look up a word in the dictionary or review alternative translations."
+            ],
+            [
+              "Revise a reply",
+              "Choose **Proofread** for a shorter, clearer, formal or friendly version. Copy the result when ready.",
+              "Use DeepL Write to adjust grammar and tone, then replace the text in the field."
+            ]
+          ],
+          "note": "WebBrain sends the selection to the model you configured. The original draft stays in place while you review the suggestion.",
+          "sources": "See [DeepL’s translation guide](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [DeepL Write guide](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) and [DeepL Chrome extension](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI page summarizer",

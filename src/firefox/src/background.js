@@ -1739,7 +1739,9 @@ function inlineCostNotice(source) {
 }
 
 async function answerInlineSelection(msg) {
-  const messages = buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language);
+  const messages = msg.variant === undefined || msg.variant === ''
+    ? buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language)
+    : buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language, msg.variant, msg.locale);
   if (!messages) return { ok: false, error: 'Invalid selection request.' };
   const controller = new AbortController();
   const jobId = typeof msg.jobId === 'string' && INLINE_JOB_ID_PATTERN.test(msg.jobId) ? msg.jobId : '';

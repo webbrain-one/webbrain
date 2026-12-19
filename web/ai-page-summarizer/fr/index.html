@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Comment fonctionne la lecture de pages</strong>
       <p>Le Mode Demander, l’arbre d’accessibilité et le contexte de page, expliqués.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">Comparatif WebBrain et DeepL : traduction et reformulation</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">Tâche</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Traduire une phrase</th>
+          <td>Choisissez <strong>Traduire → Style → Variantes</strong> pour demander à votre modèle d’autres formulations d’un passage.</td>
+          <td>Sélectionnez le texte, choisissez la langue cible et examinez les variantes dans la fenêtre de traduction.</td>
+        </tr>
+        <tr>
+          <th scope="row">Vérifier un terme</th>
+          <td>Pour les sélections jusqu’à 120 caractères, <strong>Dictionnaire</strong> demande à votre modèle d’expliquer le terme.</td>
+          <td>Cherchez un mot dans le dictionnaire ou examinez les traductions alternatives.</td>
+        </tr>
+        <tr>
+          <th scope="row">Retoucher une réponse</th>
+          <td>Choisissez <strong>Relire</strong> pour une version plus courte, plus claire, formelle ou amicale. Copiez le résultat une fois prêt.</td>
+          <td>Utilisez DeepL Write pour ajuster la grammaire et le ton, puis remplacez le texte dans le champ.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain envoie la sélection au modèle que vous avez configuré. Le brouillon d’origine reste en place pendant que vous examinez la suggestion.</p>
+    <p>Voir le <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">guide de traduction de DeepL</a>, le <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">guide DeepL Write</a> et l’<a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">extension Chrome de DeepL</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

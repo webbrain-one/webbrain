@@ -63,6 +63,8 @@
     'askSelection', 'askHighlightedText', 'openChat', 'summarize', 'explain', 'quiz',
     'proofread', 'humanize', 'translate', 'translateTo', 'askAbout',
     'askQuestion', 'sendQuestion', 'includePageContext', 'hideShortcut', 'sentManual', 'sendFailed',
+    'languageStyle', 'standard', 'alternatives', 'dictionary', 'formal', 'casual',
+    'clear', 'shorter', 'friendly', 'copyAnswer', 'answerCopied',
     'more', 'askFollowUp', 'sendFollowUp', 'working', 'autoDetect', 'inlineFailed', 'retry',
     'cutOff', 'continueInPanel',
     'copySave', 'copySource', 'saveSelection', 'saved', 'copied', 'copyFailed', 'saveFailed',
@@ -71,6 +73,9 @@
   // English copy for strings the card shows before the localization bundle
   // arrives (or when the background cannot be reached).
   const DEFAULT_STRINGS = Object.freeze({
+    languageStyle: 'Style', standard: 'Standard', alternatives: 'Alternatives',
+    dictionary: 'Dictionary', formal: 'Formal', casual: 'Casual', clear: 'Clearer',
+    shorter: 'Shorter', friendly: 'Friendly', copyAnswer: 'Copy result', answerCopied: 'Copied',
     translateTo: 'Translate to',
     autoDetect: 'Auto-detect',
     inlineFailed: 'Could not get an answer.',
@@ -305,6 +310,46 @@
     return element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement;
   }
 
+  // Field metadata stays local. Treat a label or a form hint like an explicit
+  // input type, including when a site reveals a password as plain text.
+  function isPrivateField(field) {
+    if (field instanceof HTMLInputElement && !/^(?:text)?$/i.test(field.getAttribute('type') || '')) return true;
+    if (field.matches(':disabled, :read-only, :autofill, [list], [role="combobox"], [aria-autocomplete]')
+        || field.closest('[hidden], [inert], [aria-hidden="true"], [aria-disabled="true"], [aria-readonly="true"], [data-sensitive], [data-private]')) return true;
+    const autocomplete = field.getAttribute('autocomplete')?.trim();
+    if ((autocomplete && !/^off$/i.test(autocomplete)) || (field.inputMode && field.inputMode !== 'text')) return true;
+    const form = field.form;
+    if (form?.querySelector('input[type="password" i], [autocomplete*="password" i], [autocomplete*="one-time-code" i], [autocomplete*="cc-" i]')) return true;
+
+    const labels = Array.from(field.labels || [], label => label.textContent);
+    const references = (field.getAttribute('aria-labelledby') || '').split(/\s+/);
+    const hints = [
+      field.id, field.name, field.title, field.className, field.placeholder, field.getAttribute('aria-label'),
+      form?.id, form?.getAttribute('name'), form?.getAttribute('action'), ...labels,
+      ...references.map(id => id && document.getElementById(id)?.textContent),
+    ].join(' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' ');
+    const credential = /pass(?:word|wd|phrase|code)|pwd|secret|token|credential|(?:api|private|signing)\s*key|seed\s*phrase|mnemonic|parola|şifre|sifre|contraseña|mot de passe|passwort|парол|密码|密碼|パスワード/i;
+    const signIn = /\b(?:pin|otp|totp|2fa|mfa|ssn|captcha)\b|one\s*time|(?:security|auth|verification|backup|recovery|confirmation|access|sms)\s*code|log\s*in|sign\s*in|user\s*name|e\s*mail|phone|doğrulama|验证码/i;
+    const payment = /credit\s*card|debit\s*card|card\s*(?:no|num|holder|expiry)|\b(?:cc|card|cvv\d?|cvc\d?|iban|bic)\b|bank\s*account|routing\s*number|payment|checkout|billing|kredi kart|kart numara|信用卡/i;
+    return credential.test(hints) || signIn.test(hints) || payment.test(hints);
+  }
+
+  function readFieldSelection(field) {
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    if (!Number.isInteger(start) || !Number.isInteger(end) || end <= start || isPrivateField(field)) return null;
+    const mask = getComputedStyle(field).webkitTextSecurity;
+    if ((mask && mask !== 'none') || !field.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return null;
+    const bounds = field.getBoundingClientRect();
+    if (!bounds.width || !bounds.height || !collectVisibleHighlightRects([bounds]).length) return null;
+
+    // Native selections have offsets, not DOM Ranges. Anchor the toolbar to the
+    // control without copying its draft into a measurement node or the snapshot.
+    const text = field.value.slice(start, end).trim();
+    if (!text || /^(?:\d[ -]?){3,19}$/.test(text) || /(?:\d[ -]?){12,19}/.test(text)) return null;
+    return { text, rect: serializeRect(bounds), rects: [], fromTextField: true };
+  }
+
   function isSupportedTranslationLanguage(value) {
     return TRANSLATION_LANGUAGES.includes(value);
   }
@@ -464,7 +509,8 @@
   }
 
   function readSelection() {
-    if (!enabled || suppressed || submitting || isTextField(document.activeElement)) return null;
+    if (!enabled || suppressed || submitting) return null;
+    if (isTextField(document.activeElement)) return readFieldSelection(document.activeElement);
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed || selection.rangeCount === 0) return null;
     const text = selection.toString().trim();
@@ -637,7 +683,16 @@
           overflow-y:auto; border-inline-start:3px solid var(--border); color:var(--muted);
           font-size:14px; line-height:1.45; overflow-wrap:anywhere; white-space:pre-wrap;
         }
-        .card-result { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; overflow-wrap:anywhere; }
+        .card { overflow-y:auto; overscroll-behavior:contain; }
+        .card-options { display:flex; flex:none; gap:8px; align-items:center; margin-top:10px; font-size:13px; }
+        .card-style { display:flex; flex:1; align-items:center; min-width:0; gap:6px; color:var(--muted); }
+        .card-variant { min-width:0; max-width:100%; padding:5px 8px; border:0; border-radius:8px;
+          text-overflow:ellipsis; background:var(--field); color:var(--text); cursor:pointer; }
+        .card-copy { display:flex; align-items:center; gap:5px; color:var(--muted); margin-inline-start:auto;
+          font-size:13px; padding:5px 7px; border-radius:8px; max-width:48%; overflow-wrap:anywhere; }
+        .card-copy svg { flex:none; }
+        .card-copy:hover,.card-variant:hover { background:var(--hover); color:var(--text); }
+        .card-result { flex:1 1 auto; min-height:3em; overflow-y:auto; overscroll-behavior:contain; overflow-wrap:anywhere; }
         .card-result.fade {
           -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);
           mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);
@@ -694,6 +749,7 @@
         .followup-send:not(:disabled):hover { background:var(--accent-strong); }
         .followup-send svg { width:16px; height:16px; }
         :host([dir="rtl"]) .lang-arrow,:host([dir="rtl"]) .followup-send svg { transform:scaleX(-1); }
+        .card-variant:focus-visible,.card-copy:focus-visible,
         .bar-item:focus-visible,.action:focus-visible,.hide:focus-visible,.send:focus-visible,textarea:focus-visible,.context-option input:focus-visible,
         .local-toggle:focus-visible,.local-actions button:focus-visible,
         .lang-target:focus-visible,.card-retry:focus-visible,.followup-send:focus-visible {
@@ -787,7 +843,7 @@
         <blockquote class="card-quote" hidden></blockquote>
         <div class="card-result" aria-live="polite">
           <div class="card-skeleton" role="status" aria-label="Working…"><i></i><i></i><i></i></div>
-          <div class="card-text" hidden></div>
+          <div class="card-text" tabindex="-1" hidden></div>
           <div class="card-error" hidden>
             <span class="card-error-text">Could not get an answer.</span>
             <span class="card-error-detail" hidden></span>
@@ -799,6 +855,15 @@
           <button class="card-continue" type="button">Continue in side panel</button>
         </div>
         <div class="card-notice" role="status" hidden></div>
+        <div class="card-options" hidden>
+          <label class="card-style"><span>Style</span><select class="card-variant"></select></label>
+          <button type="button" class="card-copy">
+            <svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"/>
+            </svg>
+            <span aria-live="polite">Copy result</span>
+          </button>
+        </div>
         <div class="followup">
           <input class="followup-input" type="text" maxlength="2000" aria-label="Ask a follow-up" placeholder="Ask a follow-up">
           <button class="followup-send" type="button" aria-label="Send follow-up" disabled>
@@ -822,6 +887,10 @@
       source: shadow.querySelector('.lang-source'),
       target: shadow.querySelector('.lang-target'),
       quote: shadow.querySelector('.card-quote'),
+      options: shadow.querySelector('.card-options'),
+      style: shadow.querySelector('.card-style'),
+      variant: shadow.querySelector('.card-variant'),
+      copy: shadow.querySelector('.card-copy'),
       result: shadow.querySelector('.card-result'),
       skeleton: shadow.querySelector('.card-skeleton'),
       text: shadow.querySelector('.card-text'),
@@ -884,6 +953,32 @@
         return;
       }
       runInline();
+    });
+    cardParts.variant.addEventListener('change', event => {
+      if (!event.isTrusted || !cardState || !snapshot || cardParts.options.hidden) return;
+      cardState.variant = cardParts.variant.value;
+      runInline();
+    });
+    cardParts.copy.addEventListener('click', async event => {
+      if (!event.isTrusted || cardState?.status !== 'ready' || cardState.truncated) return;
+      const id = cardRequestId;
+      const status = cardParts.copy.querySelector('span');
+      try {
+        await navigator.clipboard.writeText(cardState.text);
+        if (id !== cardRequestId) return;
+        status.textContent = str('answerCopied');
+        setTimeout(() => { if (id === cardRequestId) status.textContent = str('copyAnswer'); }, 1600);
+      } catch {
+        if (id !== cardRequestId) return;
+        // On HTTP the Clipboard API may be unavailable. Select the rendered
+        // answer for manual copying without running a page copy command.
+        const range = document.createRange();
+        range.selectNodeContents(cardParts.text);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        cardParts.text.focus({ preventScroll: true });
+      }
     });
     cardParts.retry.addEventListener('click', (event) => {
       if (event.isTrusted) runInline();
@@ -978,7 +1073,8 @@
 
   function showSelectionHighlight() {
     clearSelectionHighlight();
-    if (!highlightLayer || !snapshot) return;
+    // Native text controls paint their own selection. The anchor is the entire field.
+    if (!highlightLayer || !snapshot || snapshot.fromTextField) return;
     const rects = snapshot.rects?.length ? snapshot.rects : [snapshot.rect];
     for (const rect of rects) {
       const highlight = document.createElement('span');
@@ -1051,6 +1147,7 @@
     if (!card.hidden) closeCard(false);
     showLocalActions(false);
     popup.hidden = false;
+    includePageContext.closest('.context-option').hidden = !!snapshot.fromTextField;
     moreButton.setAttribute('aria-expanded', 'true');
     popup.style.visibility = 'hidden';
     positionPopup();
@@ -1250,11 +1347,33 @@
   }
 
   // Draws the card from cardState alone, so every change goes through here.
+  function renderLanguageOptions(parts, kind, status) {
+    const canChoose = kind === 'translate' || kind === 'proofread';
+    const canCopy = status === 'ready' && !cardState.truncated;
+    parts.options.hidden = !canCopy && !(canChoose && (cardState.variant || status === 'ready'));
+    parts.copy.hidden = !canCopy;
+    parts.copy.querySelector('span').textContent = str('copyAnswer');
+    parts.style.hidden = !canChoose;
+    if (!canChoose || parts.options.hidden) return;
+    parts.style.querySelector('span').textContent = str('languageStyle');
+    const variants = kind === 'translate'
+      ? ['', 'alternatives', ...(snapshot.text.length <= 120 ? ['dictionary'] : []), 'formal', 'casual']
+      : ['', 'clear', 'shorter', 'formal', 'friendly'];
+    const signature = JSON.stringify(variants.map(value => [value, str(value || 'standard')]));
+    if (parts.variant.dataset.signature !== signature) {
+      parts.variant.replaceChildren(...variants.map(value => new Option(str(value || 'standard'), value)));
+      parts.variant.dataset.signature = signature;
+    }
+    parts.variant.value = cardState.variant;
+  }
+
   function renderCard() {
     if (!card || !cardState) return;
     const { kind, status } = cardState;
     const parts = cardParts;
     card.setAttribute('aria-label', localization?.strings?.[kind] || kind);
+    renderLanguageOptions(parts, kind, status);
+    parts.continueButton.hidden = !!cardState.variant;
     parts.lang.hidden = kind !== 'translate';
     parts.quote.hidden = kind !== 'translate';
     if (kind === 'translate') {
@@ -1315,6 +1434,8 @@
       status: 'loading',
       target: kind === 'translate' ? interfaceLanguage : '',
       sourceLabel: '',
+      variant: '',
+      answers: new Map(),
       quote: kind === 'translate' ? snapshot.text : '',
       text: '',
       truncated: false,
@@ -1378,6 +1499,14 @@
     // Retrying or retargeting replaces the call that is still running.
     cancelInline();
     const requestId = ++cardRequestId;
+    const key = JSON.stringify([cardState.target, cardState.variant, interfaceLanguage]);
+    cardParts.result.scrollTop = 0;
+    const previous = cardState.answers.get(key);
+    if (previous) {
+      Object.assign(cardState, { text: previous, status: 'ready', error: '', notice: '', truncated: false });
+      renderCard();
+      return;
+    }
     const jobId = newInlineJobId();
     cardJobId = jobId;
     const { kind, target } = cardState;
@@ -1393,6 +1522,7 @@
         type: INLINE_MESSAGE,
         jobId,
         action: kind,
+        ...(cardState.variant ? { variant: cardState.variant, locale: interfaceLanguage } : {}),
         selectionText,
         language: kind === 'translate' ? target : interfaceLanguage,
       });
@@ -1415,6 +1545,13 @@
       }
       cardState.status = 'ready';
       cardState.text = answer;
+      // Only the open card remembers completed results. A retry, a different
+      // selection, or an incomplete answer must never reuse an old draft.
+      if (!cardState.truncated && !cardState.notice) {
+        const cache = cardState.answers;
+        if (cache.size >= 10) cache.delete(cache.keys().next().value);
+        cache.set(key, answer);
+      }
     } catch (error) {
       if (requestId !== cardRequestId || !cardState) return;
       cardJobId = '';
@@ -1441,6 +1578,7 @@
   // same limit. With no text to resume from, it starts the action over.
   function continueInPanel() {
     if (!cardState?.truncated) return;
+    if (cardState.variant) return;
     const { kind, target } = cardState;
     submitSelection(kind, '', kind === 'translate' ? target : interfaceLanguage, {
       continueFrom: cardState.text || '',
@@ -1544,7 +1682,7 @@
       action,
       selectionText: snapshot.text,
       question: action === 'custom' ? String(customQuestion).trim() : undefined,
-      ...(action === 'custom' ? { includePageContext: includePageContext?.checked === true } : {}),
+      ...(action === 'custom' ? { includePageContext: !snapshot.fromTextField && includePageContext?.checked === true } : {}),
       // The earlier card answer a follow-up continues from; the background validates it.
       ...(action === 'custom' && extra.priorAnswer
         ? { priorAction: extra.priorAction, priorAnswer: extra.priorAnswer }
@@ -1588,6 +1726,9 @@
   }, true);
   document.addEventListener('pointerdown', (event) => {
     if (host && !event.composedPath?.().includes(host)) dismissSurface();
+  }, true);
+  document.addEventListener('input', event => {
+    if (snapshot?.fromTextField && isTextField(event.target)) dismissSurface();
   }, true);
   document.addEventListener('selectionchange', () => {
     if (!interacting && !shadow?.activeElement) refreshFromSelection();

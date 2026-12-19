@@ -678,6 +678,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. DeepL: pagsasalin at pag-edit ng teksto",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Magsalin ng parirala",
+              "Piliin ang **Isalin → Estilo → Mga alternatibo** para hilingin sa model mo ang ibang pagkakataon ng isang talata.",
+              "Pumili ng teksto, itakda ang target language at suriin ang mga alternatibo sa translation window."
+            ],
+            [
+              "Suriin ang termino",
+              "Sa mga napiling hanggang 120 karakter, hinihiling ng **Diksyunaryo** sa model mo na ipaliwanag ang termino.",
+              "Hanapin ang salita sa diksyunaryo o suriin ang ibang pagsasalin."
+            ],
+            [
+              "Ayusin ang tugon",
+              "Piliin ang **I-proofread** para sa mas maikli, mas malinaw, pormal o magiliw na bersyon. Kopyahin ang resulta kapag handa na.",
+              "Gamitin ang DeepL Write para ayusin ang grammar at tono, tapos palitan ang teksto sa field."
+            ]
+          ],
+          "note": "Ipinapadala ng WebBrain ang napili sa model na iyong na-configure. Nananatili ang orihinal na draft habang sinusuri ang mungkahi.",
+          "sources": "Tingnan ang [gabay sa pagsasalin ng DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), ang [gabay sa DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) at ang [DeepL Chrome extension](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI na tagabuod ng page",
@@ -2404,7 +2433,7 @@
         },
         {
           "title": "Gumawa ng draft ng tugon",
-          "body": "Makakuha ng teksto ng reply na maaari mong i-edit at ipadala."
+          "body": "Makakuha ng tugon na maaari mong i-edit at ipadala. [WebBrain vs. DeepL para sa mga tugon sa maraming wika](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Mas mabilis na onboarding",

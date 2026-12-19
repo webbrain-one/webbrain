@@ -191,6 +191,11 @@ required; turning the existing switch off also purges queued diagnostics.
 
 ## Features
 
+- **Translate and revise a selection** — choose alternatives, a short phrase
+  dictionary entry, or a different tone inside the selection card. Results come
+  from your chosen model. Switching back to a completed style within the card
+  reuses its answer. In supported text fields, WebBrain sends only the text you
+  choose and leaves the draft untouched. Copy the result to use it.
 - **Reads any page** — text, links, forms, tables, PDFs, and interactive
   elements, via the accessibility tree rather than brittle selectors
 - **Acts on it** — click, type, scroll, navigate, upload, download, and verify

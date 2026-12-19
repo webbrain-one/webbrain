@@ -56167,6 +56167,8 @@ test('selection shortcut localizations cover every interface locale with browser
     'continueInPanel', 'cutOff', 'explain', 'hideShortcut', 'humanize', 'includePageContext', 'inlineFailed', 'more',
     'openChat', 'proofread', 'quiz', 'retry', 'sendFailed', 'sendFollowUp', 'sendQuestion', 'sentManual', 'summarize',
     'translate', 'translateTo', 'working',
+    'languageStyle', 'standard', 'alternatives', 'dictionary', 'formal', 'casual', 'clear', 'shorter', 'friendly',
+    'copyAnswer', 'answerCopied',
   ].sort();
 
   for (const [label, locales, getLocalization, normalizeLocale] of [
@@ -59287,7 +59289,7 @@ test('selection shortcut is shipped, enabled by default, and keeps browser-speci
     assert.match(content, /submitSelection\(button\.dataset\.action, '', interfaceLanguage\)/, `${label}: every floating preset should submit directly in the plugin language`);
     assert.match(content, /const LOCALIZATION_MESSAGE = 'WB_SELECTION_SHORTCUT_LOCALIZATION';/, `${label}: floating shortcuts should request their labels from the extension background`);
     assert.match(content, /language: action === 'custom' \? undefined : \(language \|\| interfaceLanguage\)/, `${label}: fixed actions should carry the interface language while custom questions stay untouched`);
-    assert.match(content, /\.\.\.\(action === 'custom' \? \{ includePageContext: includePageContext\?\.checked === true \} : \{\}\)/, `${label}: only custom questions should submit the full-context choice`);
+    assert.match(content, /\.\.\.\(action === 'custom' \? \{ includePageContext: !snapshot\.fromTextField && includePageContext\?\.checked === true \} : \{\}\)/, `${label}: only custom questions should submit the full-context choice`);
     assert.match(content, /function applyLocalization\(\)[\s\S]*?host\.dir = localization\.dir;[\s\S]*?\.action-label`\);[\s\S]*?label\.textContent = strings\[action\];/, `${label}: localization should update action labels without replacing their icons`);
     assert.match(content, /shortcut\.setAttribute\('aria-label', strings\.askHighlightedText\);[\s\S]*?popup\.setAttribute\('aria-label', strings\.askHighlightedText\);/, `${label}: webpage shortcut localization should retain the selected-text prompt`);
     assert.match(content, /<div class="shortcut" role="toolbar" aria-label="Ask WebBrain about this" hidden>[\s\S]*?data-inline="translate"[\s\S]*?data-inline="explain"[\s\S]*?data-inline="proofread"[\s\S]*?data-more aria-haspopup="dialog" aria-expanded="false"[\s\S]*?<\/div>\s*<div class="popup"/, `${label}: the page shortcut should be a Translate | Explain | Proofread | More… bar`);

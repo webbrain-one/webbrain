@@ -678,6 +678,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain と DeepL の違い：翻訳とテキスト編集",
+          "columns": [
+            "タスク",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "フレーズを翻訳",
+              "**翻訳 → 文体 → 別の表現** を選ぶと、モデルが文章の別の言い回しを提案してくれます。",
+              "テキストを選択して対象言語を選び、翻訳ウィンドウで代替案を確認します。"
+            ],
+            [
+              "用語を確認",
+              "120 文字以下の選択範囲なら、**辞書** でモデルに用語の説明を頼めます。",
+              "辞書で単語を引くか、代替訳を確認できます。"
+            ],
+            [
+              "返信を練り直す",
+              "**校正** で、より短く、明確に、フォーマルに、親しみやすく。仕上がったら結果をコピーします。",
+              "DeepL Write で文法と語調を整え、入力欄のテキストを置き換えます。"
+            ]
+          ],
+          "note": "WebBrain は選択範囲を設定済みのモデルに送信します。提案を確認している間、元の文章はそのまま残ります。",
+          "sources": "[DeepL の翻訳ガイド](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions)、[DeepL Write ガイド](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions)、[DeepL の Chrome 拡張機能](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)を参照してください。"
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI ページ要約",
@@ -2404,7 +2433,7 @@
         },
         {
           "title": "返信を下書き",
-          "body": "編集して送れる返信テキストを取得。"
+          "body": "編集して送れる返信を取得。[DeepL との違い：翻訳とテキスト編集](/ai-page-summarizer/#webbrain-vs-deepl)もご覧ください。"
         },
         {
           "title": "オンボーディング高速化",

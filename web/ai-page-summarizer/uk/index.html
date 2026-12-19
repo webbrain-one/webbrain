@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Як працює читання сторінок</strong>
       <p>Пояснення режиму Ask, дерева доступності та контексту сторінки.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain і DeepL: порівняння перекладу та редагування тексту</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Перекласти фразу</th>
+          <td>Виберіть <strong>Перекласти → Стиль → Варіанти</strong>, щоб модель запропонувала інші формулювання фрагмента.</td>
+          <td>Виділіть текст, оберіть мову перекладу й перегляньте варіанти у вікні перекладу.</td>
+        </tr>
+        <tr>
+          <th scope="row">Перевірити термін</th>
+          <td>Для виділень до 120 символів <strong>Словник</strong> просить вашу модель пояснити термін.</td>
+          <td>Знайдіть слово в словнику чи перегляньте альтернативні переклади.</td>
+        </tr>
+        <tr>
+          <th scope="row">Поправити відповідь</th>
+          <td>Виберіть <strong>Вичитати</strong>, щоб отримати коротшу, зрозумілішу, офіційну чи дружню версію. Скопіюйте результат, коли він готовий.</td>
+          <td>Виправте граматику й тон у DeepL Write, а потім замініть текст у полі.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain надсилає виділене вашій налаштованій моделі. Поки ви переглядаєте пропозицію, початкова чернетка лишається на місці.</p>
+    <p>Перегляньте <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">посібник DeepL з перекладу</a>, <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">посібник DeepL Write</a> та <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">розширення DeepL для Chrome</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

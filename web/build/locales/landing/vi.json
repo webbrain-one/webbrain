@@ -678,6 +678,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và DeepL: dịch và chỉnh sửa văn bản",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Dịch một cụm từ",
+              "Chọn **Dịch → Văn phong → Cách diễn đạt khác** để nhờ mô hình gợi các cách diễn đạt khác cho một đoạn.",
+              "Chọn văn bản, chọn ngôn ngữ đích và xem các phương án trong cửa sổ dịch."
+            ],
+            [
+              "Tra một thuật ngữ",
+              "Với đoạn đã chọn tối đa 120 ký tự, **Từ điển** nhờ mô hình giải thích thuật ngữ.",
+              "Tra một từ trong từ điển hoặc xem các bản dịch thay thế."
+            ],
+            [
+              "Chỉnh lại câu trả lời",
+              "Chọn **Soát lỗi** để có bản ngắn hơn, rõ hơn, trang trọng hoặc thân thiện. Sao chép kết quả khi sẵn sàng.",
+              "Dùng DeepL Write để chỉnh ngữ pháp và giọng điệu, rồi thay văn bản trong ô nhập."
+            ]
+          ],
+          "note": "WebBrain gửi đoạn đã chọn đến mô hình bạn đã cấu hình. Bản nháp gốc vẫn giữ nguyên trong lúc bạn xem xét đề xuất.",
+          "sources": "Xem [hướng dẫn dịch của DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [hướng dẫn DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) và [tiện ích DeepL cho Chrome](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "Công cụ tóm tắt trang bằng AI",
@@ -2404,7 +2433,7 @@
         },
         {
           "title": "Phác phản hồi",
-          "body": "Nhận văn bản trả lời để bạn sửa rồi gửi."
+          "body": "Nhận câu trả lời để bạn sửa rồi gửi đi. [So sánh WebBrain và DeepL cho phản hồi đa ngôn ngữ](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Hòa nhập nhanh hơn",

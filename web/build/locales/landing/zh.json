@@ -678,6 +678,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 DeepL 对比：翻译与文本编辑",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "翻译句子",
+              "选择 **翻译 → 风格 → 其他表达**，让模型给出这段文字的其他译法。",
+              "选中文本，选择目标语言，在翻译窗口中查看其他译法。"
+            ],
+            [
+              "查询术语",
+              "选中不超过 120 个字符的内容时，**词典**会让你的模型解释该术语。",
+              "在词典中查词，或查看其他翻译选项。"
+            ],
+            [
+              "修改回复",
+              "选择 **校对**，得到更简短、更清晰、正式或友好的版本；满意后复制结果。",
+              "用 DeepL Write 调整语法和语气，再替换输入框中的文字。"
+            ]
+          ],
+          "note": "WebBrain 会把选中的内容发送给你配置的模型。审阅建议时，原稿保持不动。",
+          "sources": "查看 [DeepL 翻译指南](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions)、[DeepL Write 指南](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions)和 [DeepL Chrome 扩展](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)。"
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI 页面摘要",
@@ -2404,7 +2433,7 @@
         },
         {
           "title": "起草回复",
-          "body": "获得可编辑、可发送的回复文本。"
+          "body": "得到可直接编辑并发送的回复。参见 [WebBrain 与 DeepL 对比：多语言回复](/ai-page-summarizer/#webbrain-vs-deepl)。"
         },
         {
           "title": "更快上手",

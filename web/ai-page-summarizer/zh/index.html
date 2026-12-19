@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>页面阅读是如何工作的</strong>
       <p>询问模式、无障碍树和页面上下文，一一讲解。</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain 与 DeepL 对比：翻译与文本编辑</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">翻译句子</th>
+          <td>选择 <strong>翻译 → 风格 → 其他表达</strong>，让模型给出这段文字的其他译法。</td>
+          <td>选中文本，选择目标语言，在翻译窗口中查看其他译法。</td>
+        </tr>
+        <tr>
+          <th scope="row">查询术语</th>
+          <td>选中不超过 120 个字符的内容时，<strong>词典</strong>会让你的模型解释该术语。</td>
+          <td>在词典中查词，或查看其他翻译选项。</td>
+        </tr>
+        <tr>
+          <th scope="row">修改回复</th>
+          <td>选择 <strong>校对</strong>，得到更简短、更清晰、正式或友好的版本；满意后复制结果。</td>
+          <td>用 DeepL Write 调整语法和语气，再替换输入框中的文字。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain 会把选中的内容发送给你配置的模型。审阅建议时，原稿保持不动。</p>
+    <p>查看 <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">DeepL 翻译指南</a>、<a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">DeepL Write 指南</a>和 <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">DeepL Chrome 扩展</a>。</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

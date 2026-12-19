@@ -678,6 +678,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain ve DeepL karşılaştırması: Çeviri ve metin düzenleme",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "İfade çevirme",
+              "**Çevir → Üslup → Alternatifler** yolunu izleyerek modelinizden parçanın başka biçimde ifade edilmesini isteyin.",
+              "Metni seçin, hedef dili belirleyin ve alternatifleri çeviri penceresinde inceleyin."
+            ],
+            [
+              "Terim kontrolü",
+              "120 karaktere kadarki seçimlerde **Sözlük** terimi modelinize açıklatır.",
+              "Bir sözcüğü sözlükte arayın ya da alternatif çevirileri inceleyin."
+            ],
+            [
+              "Yanıtı düzeltme",
+              "Daha kısa, daha anlaşılır, resmî veya samimi bir sürüm için **Düzelt**'ü seçin; hazır olduğunda sonucu kopyalayın.",
+              "Dil bilgisi ve tonu DeepL Write ile ayarlayın, ardından alandaki metni değiştirin."
+            ]
+          ],
+          "note": "WebBrain seçimi yapılandırdığınız modele gönderir. Öneriyi incelerken orijinal taslak yerinde kalır.",
+          "sources": "DeepL'ın [çeviri rehberine](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [DeepL Write rehberine](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) ve [DeepL Chrome uzantısına](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en) bakın."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI sayfa özetleyici",
@@ -2404,7 +2433,7 @@
         },
         {
           "title": "Yanıtı taslaklayın",
-          "body": "Düzenleyip gönderebileceğiniz yanıt metni alın."
+          "body": "Düzenleyip gönderebileceğiniz bir yanıt alın. [Çok dilli yanıtlarda WebBrain ve DeepL karşılaştırması](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Daha hızlı alışın",

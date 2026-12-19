@@ -678,6 +678,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Comparatif WebBrain et DeepL : traduction et reformulation",
+          "columns": [
+            "Tâche",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Traduire une phrase",
+              "Choisissez **Traduire → Style → Variantes** pour demander à votre modèle d’autres formulations d’un passage.",
+              "Sélectionnez le texte, choisissez la langue cible et examinez les variantes dans la fenêtre de traduction."
+            ],
+            [
+              "Vérifier un terme",
+              "Pour les sélections jusqu’à 120 caractères, **Dictionnaire** demande à votre modèle d’expliquer le terme.",
+              "Cherchez un mot dans le dictionnaire ou examinez les traductions alternatives."
+            ],
+            [
+              "Retoucher une réponse",
+              "Choisissez **Relire** pour une version plus courte, plus claire, formelle ou amicale. Copiez le résultat une fois prêt.",
+              "Utilisez DeepL Write pour ajuster la grammaire et le ton, puis remplacez le texte dans le champ."
+            ]
+          ],
+          "note": "WebBrain envoie la sélection au modèle que vous avez configuré. Le brouillon d’origine reste en place pendant que vous examinez la suggestion.",
+          "sources": "Voir le [guide de traduction de DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), le [guide DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) et l’[extension Chrome de DeepL](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "Résumé de page par IA",
@@ -2404,7 +2433,7 @@
         },
         {
           "title": "Rédiger la réponse",
-          "body": "Obtenez un texte de réponse à modifier et envoyer."
+          "body": "Obtenez une réponse que vous pouvez modifier et envoyer. [Comparatif WebBrain et DeepL : traduction et reformulation](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Onboarder plus vite",

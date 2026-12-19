@@ -678,6 +678,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "เปรียบเทียบ WebBrain กับ DeepL: แปลและแก้ไขข้อความ",
+          "columns": [
+            "งาน",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "แปลข้อความ",
+              "เลือก **แปล → สำนวน → ตัวเลือกอื่น** เพื่อให้โมเดลของคุณเสนอสำนวนอื่นสำหรับข้อความนั้น",
+              "เลือกข้อความ กำหนดภาษาเป้าหมาย แล้วดูสำนวนอื่นในหน้าต่างแปล"
+            ],
+            [
+              "เช็คคำศัพท์",
+              "สำหรับข้อความที่เลือกไม่เกิน 120 ตัวอักษร **พจนานุกรม** จะให้โมเดลของคุณอธิบายคำนั้น",
+              "ค้นคำในพจนานุกรม หรือดูคำแปลอื่นที่เป็นทางเลือก"
+            ],
+            [
+              "ปรับคำตอบ",
+              "เลือก **พิสูจน์อักษร** เพื่อให้ได้ฉบับที่สั้นขึ้น ชัดขึ้น เป็นทางการ หรือเป็นมิตร แล้วคัดลอกผลลัพธ์เมื่อพร้อม",
+              "ใช้ DeepL Write ปรับไวยากรณ์และน้ำเสียง จากนั้นแทนที่ข้อความในช่องนั้น"
+            ]
+          ],
+          "note": "WebBrain ส่งข้อความที่เลือกไปยังโมเดลที่คุณตั้งค่าไว้ ฉบับร่างเดิมจะยังอยู่ที่เดิมระหว่างที่คุณตรวจดูข้อเสนอ",
+          "sources": "ดู [คู่มือการแปลของ DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [คู่มือ DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) และ [ส่วนขยาย Chrome ของ DeepL](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)"
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "สรุปหน้าเว็บด้วย AI",
@@ -2404,7 +2433,7 @@
         },
         {
           "title": "ร่างคำตอบส่งลูกค้า",
-          "body": "ได้ข้อความตอบกลับที่แก้ไขต่อแล้วส่งได้เลย"
+          "body": "ได้ข้อความตอบกลับที่แก้ไขต่อแล้วส่งได้เลย ดู [เปรียบเทียบ WebBrain กับ DeepL สำหรับคำตอบหลายภาษา](/ai-page-summarizer/#webbrain-vs-deepl)"
         },
         {
           "title": "อบรมพนักงานใหม่เร็วขึ้น",
