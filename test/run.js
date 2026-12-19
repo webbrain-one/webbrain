@@ -78746,7 +78746,7 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   `.trim().split(/\s+/);
   const excluded = ['github-models', 'github-copilot', 'gitlab', 'sap-ai-core'];
 
-  assert.equal(expectedIds.length, 125);
+  assert.equal(expectedIds.length, 126);
   assert.deepEqual(ProviderCatalogCh.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(ProviderCatalogFx.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(
@@ -78761,8 +78761,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 160/159 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 161 : 160;
+    // deliberately omitted from the 161/160 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 162 : 161;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,
