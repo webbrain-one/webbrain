@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const asset = path => new URL('..' + path, import.meta.url);
@@ -19,9 +19,18 @@ test('the preparedness guide is indexed and only loads its layout on the guide p
   }
 });
 
-test('Apocalypse Mode links to the preparedness guide and its illustrated setup section', () => {
-  assert.ok(html('/apocalypse-mode').includes('href="' + path + '"'));
-  assert.ok(html('/docs/apocalypse-mode').includes('href="' + path + '#apocalypse-mode"'));
+test('every Apocalypse Mode locale links to the English guide and its illustrated setup section', () => {
+  const languages = JSON.parse(readFileSync(asset('/build/languages.json'), 'utf8'));
+  for (const { code, isDefault } of languages) {
+    const suffix = isDefault ? '' : '/' + code;
+    const landing = '/apocalypse-mode' + suffix;
+    assert.ok(html(landing).includes('href="' + path + '"'), landing);
+    const docs = '/docs' + suffix + '/apocalypse-mode';
+    if (isDefault || existsSync(asset(docs + '/index.html'))) {
+      assert.ok(html(docs).includes('href="' + path + '#apocalypse-mode"'), docs);
+    }
+  }
+  assert.ok(guide.includes('<html lang="en">'));
   assert.ok(guide.includes('<h2 id="apocalypse-mode">'));
 });
 
