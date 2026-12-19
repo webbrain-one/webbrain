@@ -170,6 +170,23 @@ for (const browser of ['chrome', 'firefox']) {
     ['qwen/qwen3.8-flash', 'qwen/qwen3.8-max', 'mistral/mistral-large-4', 'qwen/qwen3.8-27b-free'],
   );
 
+  const hopscotch = ADDITIONAL_PROVIDER_DEFAULTS.hopscotch;
+  assert.equal(hopscotch.type, 'openai', `${browser}: Hopscotch must use the OpenAI-compatible adapter`);
+  assert.equal(hopscotch.baseUrl, 'https://api.hopscotchlabs.ai/v1', `${browser}: Hopscotch endpoint changed`);
+  assert.equal(hopscotch.model, 'z-ai/glm-5.3');
+  assert.equal(hopscotch.contextWindow, 1000000);
+  assert.equal(hopscotch.enabled, false);
+  assert.equal(hopscotch.apiKey, '');
+  assert.equal(hopscotch.supportsVision, false);
+  assert.equal(hopscotch.supportsTools, true);
+  assert.equal(hopscotch.supportsAskStreaming, true);
+  assert.equal(hopscotch.apiKeyUrl, 'https://platform.hopscotchlabs.ai/keys');
+  assert.ok(providerIconUrl('hopscotch').endsWith('/hopscotch.svg'));
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.hopscotch.suggestions,
+    ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon', 'anthropic/claude-sonnet-4-6', 'anthropic/claude-haiku-4-5-20251001'],
+  );
+
   const aigrow = ADDITIONAL_PROVIDER_DEFAULTS.aigrow;
   assert.equal(aigrow.type, 'openai', `${browser}: AIGROW must use the OpenAI-compatible adapter`);
   assert.equal(aigrow.baseUrl, 'https://aigrow.gg/v1', `${browser}: AIGROW endpoint changed`);
@@ -428,6 +445,28 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(llmtrRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(llmtrRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(llmtrResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('hopscotch', { apiKey: 'synthetic-hopscotch-key' });
+    const hopscotchProvider = providers.providers.get('hopscotch');
+    const hopscotchRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.hopscotchlabs.ai/v1/chat/completions');
+      const body = JSON.parse(options.body);
+      hopscotchRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    for (const model of ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon']) {
+      await providers.updateProvider('hopscotch', { model });
+      const result = await providers.testProvider('hopscotch');
+      assert.equal(result.ok, true, `${browser}: Hopscotch connection probe must succeed`);
+      assert.equal(hopscotchRequests.at(-1).model, model);
+      assert.equal(hopscotchRequests.at(-1).max_tokens, 5);
+    }
+    const hopscotchResult = await hopscotchProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(hopscotchRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(hopscotchRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(hopscotchResult.toolCalls, [morseToolCall]);
 
     await providers.updateProvider('impact-relay', { apiKey: 'synthetic-impact-relay-key' });
     const impactRelayProvider = providers.providers.get('impact-relay');
