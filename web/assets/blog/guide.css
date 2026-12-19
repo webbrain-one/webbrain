@@ -1,0 +1,73 @@
+/* Long-form guides use the usual blog layout and theme. */
+article :is(h2, h3, [id]) { scroll-margin-top: 88px; }
+article h1, article h2 { text-wrap: balance; }
+article h2 { line-height: 1.3; }
+article a:not(.tag-pill) { color: color-mix(in srgb, var(--accent2) 64%, var(--text)); }
+:root[data-theme="light"] article .tag-pill { color: color-mix(in srgb, var(--tag-c) 32%, var(--text)); }
+article p a, figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+article .guide-index, .plan-sheet {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 32px 0;
+  padding: clamp(16px, 4vw, 28px);
+}
+.guide-index h2, .plan-sheet h3 { margin: 0 0 16px; }
+.guide-index ol { margin: 0; list-style: none; columns: 2; column-gap: 28px; counter-reset: chapter; }
+.guide-index li { break-inside: avoid; margin: 0; border-top: 1px solid var(--border); }
+.guide-index li a {
+  display: flex;
+  align-items: baseline;
+  padding: 10px 0;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.guide-index li a::before {
+  counter-increment: chapter;
+  content: counter(chapter, decimal-leading-zero);
+  color: var(--text-dim);
+  font: 12px monospace;
+}
+.guide-index p { margin: 16px 0 0; font-size: 14px; }
+.quick-kit { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin: 24px 0; padding: 16px 20px; }
+.quick-kit summary { font-weight: 600; cursor: pointer; }
+.quick-kit summary::marker { color: var(--accent2); }
+.quick-kit p { margin-top: 12px; }
+.quick-kit li { margin-bottom: 10px; }
+.plan-sheet dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+.plan-sheet dt { font-size: 14px; font-weight: 600; }
+.plan-sheet dd { height: 2.5em; border-bottom: 1px solid var(--text-dim); }
+.plan-sheet p, article figcaption { color: var(--text-dim); font-size: 14px; line-height: 1.55; }
+.plan-sheet p { margin: 16px 0 0; }
+.plan-sheet .no-print { margin: 0 0 22px; }
+article figure { margin: 28px 0; }
+article figure img { width: 100%; margin: 0 0 10px; }
+article figure a { display: block; cursor: zoom-in; }
+article table { min-width: 0; }
+article td:first-child { font-weight: 600; }
+@media screen and (max-width: 660px) {
+  .guide-index ol { columns: 1; }
+  .plan-sheet dl { grid-template-columns: 1fr; gap: 12px; }
+  article td, article th { padding: 10px 5px; font-size: 13px; line-height: 1.5; hyphens: auto; }
+  article th { text-transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media screen and (max-width: 380px) {
+  article :is(h2, h3, [id]) { scroll-margin-top: 110px; }
+}
+@media print {
+  html, body, article { color: #111; background: white; }
+  body > :not(article), .post-tags, .no-print { display: none; }
+  article { max-width: none; padding: 0; font: 11pt/1.45 sans-serif; }
+  article * { color: #111 !important; box-shadow: none; }
+  article h2, article h3 { break-after: avoid; }
+  figure, tr, .plan-sheet { break-inside: avoid; }
+  .guide-index, .plan-sheet { background: white; padding: 12pt; border: 1px solid #777; }
+  .plan-sheet { margin: 0; }
+  .plan-sheet dd { height: 32pt; border-color: #555; }
+  article:has(.plan-sheet:target) > :not(.plan-sheet:target) { display: none; }
+}
