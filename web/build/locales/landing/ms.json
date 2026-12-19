@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan Monica: menggunakan semula gesaan dalam pelayar",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Simpan gesaan",
+              "Beri nama pada sesuatu gesaan dan simpan teksnya. Simpan sehingga 50 gesaan pada peranti ini.",
+              "Cipta gesaan peribadi atau tambah gesaan awam ke kegemaran anda."
+            ],
+            [
+              "Cari semula",
+              "Taip `/prompts review` untuk mencari “review” dalam nama dan teks gesaan.",
+              "Taip `/` atau gunakan butang pustaka gesaan dalam kotak sembang."
+            ],
+            [
+              "Sesuaikan",
+              "Sisipkan gesaan itu sebagai draf, suntingnya untuk halaman semasa dan hantarkannya apabila siap.",
+              "Jawab soalan templat itu, contohnya topik mana yang perlu diceritakan atau bahasa mana yang perlu digunakan."
+            ]
+          ],
+          "note": "Contohnya, simpan “Senaraikan tarikh pembaharuan, tempoh pembatalan dan yafnya.” Sisipkan gesaan itu pada halaman setiap pembekal dan tambah sebarang terma yang anda mahu periksa.",
+          "sources": "Lihat [panduan sembang dan pustaka gesaan Monica](https://monica.im/help/Features/Chat) dan [templat gesaan Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1360,7 +1389,7 @@
       "useCases": [
         {
           "title": "Laporan mingguan",
-          "body": "Tarik angka daripada papan pemuka ke satu ringkasan, mengikut jadual."
+          "body": "Jadualkan ringkasan papan pemuka atau guna semula gesaan tersimpan untuk laporan sekali sahaja. [Bandingkan pustaka gesaan dalam WebBrain dan Monica](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Entri berulang",

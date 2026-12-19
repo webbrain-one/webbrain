@@ -1,6 +1,7 @@
 import { installPageActions } from './page-actions.js';
 import { requestVisualDataConsent } from '../trace/research-consent.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
+import { openPromptLibrary } from './prompt-library.js';
 import { historyRecoveryMetadata } from '../chat-history-recovery.js';
 import { renderPageFeedbackNote } from './page-feedback-ui.js';
 import { appendGeneratedMedia, restoreGeneratedMedia } from './generated-media-view.js';
@@ -790,6 +791,7 @@ let selectionAskActionLocale = '';
 let selectionAskActionLabel = '';
 const SLASH_COMMANDS = [
   { value: '/help', usage: '/help', descriptionKey: 'sp.slash.help', action: 'show', outOfBand: true },
+  { value: '/prompts', usage: '/prompts [search]', descriptionKey: 'sp.slash.prompts', action: 'show', acceptsPayload: true },
   {
     value: '/schedule',
     usage: '/schedule [prompt] | /schedule --list',
@@ -5896,6 +5898,7 @@ async function switchToTab(newTabId) {
       captureInputDraftForTab(outgoingTabId);
     }
 
+    document.querySelector('dialog.prompt-library[open]')?.close();
     currentTabId = newTabId;
     currentAssistantEl = null;
     resetChatNavigation();
@@ -9781,6 +9784,30 @@ async function parseSlashCommands(text, tabId = currentTabId, options = {}) {
 
   if (action === 'help') {
     addPersistentSlashMessage(systemHtml(buildSlashCommandDetailHtml(command)));
+    return '';
+  }
+
+  if (command.value === '/prompts') {
+    const active = () => tabSwitchTransitionId == null && sameTabId(tabId, currentTabId) && sameTabId(tabId, renderedTabId);
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!active()) return '';
+    if (!tab || tab.incognito !== false) {
+      showComposerToast(t('sp.prompts.private'));
+      return '';
+    }
+    await openPromptLibrary({
+      active, query: payload, toast: message => showComposerToast(message),
+      isCommand: value => value.trimStart().startsWith('/') || !!parseTrailingRunCaptureDirective(value),
+      insert(value) {
+        if (!active() || inputEl.value || isProcessing) return false;
+        resetComposerHistoryNavigation(tabId);
+        inputEl.value = value;
+        inputEl.setSelectionRange(value.length, value.length);
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        inputEl.focus();
+        return true;
+      },
+    });
     return '';
   }
 
@@ -15476,6 +15503,7 @@ async function handleGlobalKeydown(e) {
   if (e.defaultPrevented) return;
   if (e.target?.closest?.('dialog.screenshot-markup[open]')) return;
 
+  if (e.target?.closest?.('dialog.prompt-library[open]')) return;
   const scaleAction = uiScaleShortcutAction(e);
   if (scaleAction) {
     e.preventDefault();

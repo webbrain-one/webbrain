@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "Comparatif WebBrain et Monica : réutiliser ses prompts dans le navigateur",
+          "columns": [
+            "Tâche",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Enregistrer un prompt",
+              "Donnez un nom à un prompt et enregistrez son texte. Jusqu’à 50 prompts sur cet appareil.",
+              "Créez des prompts personnels ou ajoutez des prompts publics à vos favoris."
+            ],
+            [
+              "Le retrouver",
+              "Tapez `/prompts review` pour chercher « review » dans les noms et les textes des prompts.",
+              "Tapez `/` ou utilisez le bouton de la bibliothèque de prompts dans la zone de chat."
+            ],
+            [
+              "L’adapter",
+              "Insérez le prompt comme brouillon, adaptez-le à la page en cours, puis envoyez-le une fois prêt.",
+              "Répondez aux questions du modèle, par exemple le sujet à traiter ou la langue à utiliser."
+            ]
+          ],
+          "note": "Enregistrez par exemple « Liste la date de renouvellement, le délai d’annulation et les frais. » Insérez-le sur la page de chaque fournisseur et ajoutez les clauses que vous voulez vérifier.",
+          "sources": "Voir le [guide du chat et de la bibliothèque de prompts de Monica](https://monica.im/help/Features/Chat) et les [modèles de prompts de Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1360,7 +1389,7 @@
       "useCases": [
         {
           "title": "Rapports hebdomadaires",
-          "body": "Extrayez des chiffres de tableaux de bord dans un résumé unique, selon un calendrier."
+          "body": "Planifiez le résumé d’un tableau de bord ou réutilisez un prompt enregistré pour un rapport ponctuel. [Comparatif WebBrain et Monica : réutiliser ses prompts dans le navigateur](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Saisie répétitive",

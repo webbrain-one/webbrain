@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 Monica 对比：浏览器中复用提示词",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "保存提示词",
+              "给提示词命名并保存其文本，本机最多保存 50 条提示词。",
+              "创建个人提示词，或把公开提示词加入收藏。"
+            ],
+            [
+              "快速找回",
+              "输入 `/prompts review`，在提示词名称和正文中搜索“review”。",
+              "输入 `/`，或使用聊天框中的提示词库按钮。"
+            ],
+            [
+              "调整使用",
+              "把提示词作为草稿插入，针对当前页面修改，就绪后发送。",
+              "回答模板的提问，例如要写哪个主题、用哪种语言。"
+            ]
+          ],
+          "note": "例如，保存“列出续约日期、取消期限和费用。”这条提示词，在每家供应商的页面插入它，再补充你想核对的条款。",
+          "sources": "查看 [Monica 聊天与提示词库指南](https://monica.im/help/Features/Chat)和 [Monica 提示词模板](https://monica.im/help/Features/Prompt/Prompt_template)。"
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -1360,7 +1389,7 @@
       "useCases": [
         {
           "title": "每周报告",
-          "body": "按计划从各个仪表板汇总数字，生成一份摘要。"
+          "body": "定时生成仪表板摘要，或复用已保存的提示词完成一次性报告。参见 [WebBrain 与 Monica 对比：浏览器中复用提示词](/ai-browser-agent/#webbrain-vs-monica)。"
         },
         {
           "title": "重复录入",
