@@ -703,6 +703,7 @@ async function buildPost(filePath, args) {
   return {
     filePath,
     gallery: meta.layout === 'gallery',
+    guide: meta.layout === 'guide',
     title,
     slug,
     date: published.iso,
@@ -1882,7 +1883,10 @@ function renderPostPage(post, args) {
     twitterTitle: post.twitterTitle,
     twitterDescription: post.twitterDescription,
     keywords: post.keywords,
-    extraHead: post.introHtml.includes('class="intro-video"') ? introVideoStyle() : '',
+    extraHead: [
+      post.introHtml.includes('class="intro-video"') && introVideoStyle(),
+      post.guide && '<link rel="stylesheet" href="/assets/blog/guide.css">',
+    ].filter(Boolean).join('\n  '),
     jsonLd,
   }, args.site);
 
