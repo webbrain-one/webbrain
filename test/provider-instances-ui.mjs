@@ -162,6 +162,36 @@ try {
           await page.unroute(endpoint);
           await providerCard.locator('.provider-header').click();
         }
+        const xinduCard = card('xindu');
+        await xinduCard.locator('.provider-header').click();
+        const groupKey = xinduCard.locator('input[data-key="apiKey"]');
+        const groupModel = xinduCard.locator('input[data-key="model"]');
+        assert.equal(await groupModel.inputValue(), '');
+        const groupEndpoint = 'https://xindu.xyz/v1/**';
+        await page.route(groupEndpoint, async route => {
+          const request = route.request();
+          assert.equal(await request.headerValue('Authorization'), 'Bearer fixture-xindu');
+          if (request.url().endsWith('/models')) {
+            await route.fulfill({ json: { data: [{ id: 'gpt-6.1-sol' }, { id: 'gpt-image-1' }] } });
+          } else {
+            assert.ok(request.url().endsWith('/responses'));
+            assert.equal(request.postDataJSON().model, 'gpt-6.1-sol');
+            await route.fulfill({ json: { status: 'completed', output: [
+              { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Hi' }] },
+            ] } });
+          }
+        });
+        await groupKey.fill('fixture-xindu');
+        await xinduCard.locator('.btn-load-models').click();
+        await xinduCard.getByRole('option', { name: 'gpt-6.1-sol', exact: true }).click();
+        assert.equal(await groupModel.inputValue(), 'gpt-6.1-sol');
+        assert.equal(await xinduCard.locator('datalist option').count(), 1);
+        await xinduCard.locator('.btn-test').click();
+        await xinduCard.locator('.test-result.ok.show').waitFor();
+        await groupKey.fill('fixture-other-group');
+        assert.equal(await xinduCard.locator('datalist option').count(), 0);
+        await page.unroute(groupEndpoint);
+        await xinduCard.locator('.provider-header').click();
         const aigrowCard = card('aigrow');
         await aigrowCard.locator('.provider-header').click();
         const aigrowPicker = aigrowCard.locator('.model-select');

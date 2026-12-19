@@ -78741,12 +78741,12 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
     perplexity-agent phala poe pollinations privatemode-ai qihang-ai qiniu-ai redpill refuseless requesty routerhub runcrate scaleway scrokroad silkcompute siliconflow
     siliconflow-cn stackit standardcompute stepfun straitly strata submodel synthetic teamorouter tencent-coding-plan
     uncensoredai uncensoredlabs uncensoredllm unlid unquant unrestrictable unrestricted-sh
-    upstage v0 venice vercel vivgrid vultr wandb worldrouter xiaomi zai-coding-plan zenmux
+    upstage v0 venice vercel vivgrid vultr wandb worldrouter xiaomi xindu zai-coding-plan zenmux
     zhipuai zhipuai-coding-plan
   `.trim().split(/\s+/);
   const excluded = ['github-models', 'github-copilot', 'gitlab', 'sap-ai-core'];
 
-  assert.equal(expectedIds.length, 127);
+  assert.equal(expectedIds.length, 128);
   assert.deepEqual(ProviderCatalogCh.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(ProviderCatalogFx.ADDITIONAL_PROVIDER_IDS, expectedIds);
   assert.deepEqual(
@@ -78761,8 +78761,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
   ]) {
     const defaults = new PM()._defaultConfigs();
     // Includes the sidepanel-only WebBrain Compass XL runtime profile, which is
-    // deliberately omitted from the 162/161 Settings provider cards.
-    const expectedDefaultCount = label === 'chrome' ? 163 : 162;
+    // deliberately omitted from the 163/162 Settings provider cards.
+    const expectedDefaultCount = label === 'chrome' ? 164 : 163;
     assert.equal(
       Object.keys(defaults).length,
       expectedDefaultCount,
@@ -78781,8 +78781,8 @@ test('extended provider catalog is complete, mirrored, safe, and excluded-provid
       );
       assert.ok(config.model || config.requiresModel === true || id === 'azure-cognitive-services', `${label}: ${id} missing model`);
 
-      if (id === 'api-route') {
-        const icon = fs.readFileSync(path.join(ROOT, prefix, 'icons/providers/api-route.png'));
+      if (id === 'api-route' || id === 'xindu') {
+        const icon = fs.readFileSync(path.join(ROOT, prefix, 'icons/providers', `${id}.png`));
         assert.deepEqual([...icon.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
         continue;
       }

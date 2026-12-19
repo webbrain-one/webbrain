@@ -606,6 +606,121 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(niceaiRequests.at(-1).stream, true);
     assert.equal(niceaiChunks.join(''), 'Ready');
 
+    // Model availability depends on the key's group. Do not guess one for
+    // existing installations, perform automatic discovery or cache across keys.
+    const { xindu } = allProviders;
+    assert.equal(xindu.enabled, false);
+    assert.equal(xindu.configured, false);
+    assert.equal(xindu.apiFormat, 'responses');
+    assert.equal(xindu.model, '');
+    assert.equal(xindu.supportsTools, false);
+    assert.equal(xindu.supportsVision, false);
+    assert.equal(xindu.keyScopedModels, true);
+    assert.equal(xindu.strictBaseUrlProbe, true);
+    assert.equal(xindu.requiresExplicitModelLoad, true);
+    assert.deepEqual(ADDITIONAL_PROVIDER_UI.xindu.suggestions, []);
+    assert.ok(providerIconUrl('xindu').endsWith('/xindu.png'));
+    const settings = fs.readFileSync(path.join(prefix, 'ui', 'settings.js'), 'utf8');
+    const managerSrc = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
+    assert.doesNotMatch(settings, /xindu/i, `${browser}: settings.js must use catalog capabilities rather than hardcoding xindu`);
+    assert.doesNotMatch(managerSrc, /xindu/i, `${browser}: manager.js must use catalog capabilities rather than hardcoding xindu`);
+    assert.match(settings, /keyScopedModelProviders/);
+    const xinduRequests = [];
+    globalThis.fetch = async (url, options) => {
+      xinduRequests.push({ url, options });
+      return Response.json({ data: [
+        { id: 'gpt-6.1-sol', supported_endpoint_types: [] },
+        { id: 'gpt-6.1-sol' }, { id: 'gpt-6' }, { id: 'gpt-5.6' },
+        { id: 'o4-mini' }, { id: 'codex-mini' }, { id: 'openai/gpt-5-codex' },
+        null, { id: 2 },
+        { id: 'gpt-5-chat', supported_endpoint_types: ['openai'] },
+        { id: 'gpt-4o-realtime-preview' }, { id: 'gpt-image-1' }, { id: 'gpt-5<invalid>' },
+        { id: 'group/model', supported_endpoint_types: ['OpenAI-Response'] },
+        { id: 'text-embedding-3-small' }, { id: 'Qwen/Qwen3-Coder' },
+      ] });
+    };
+    assert.match((await providers.listProviderModels('xindu')).error, /key is required/);
+    await providers.updateProvider('xindu', { apiKey: 'fixture-a', baseUrl: '' });
+    assert.deepEqual(await providers.listProviderModels('xindu', { detectServerIdentity: true }), { ok: true, models: [] });
+    assert.equal(xinduRequests.length, 0);
+    assert.deepEqual(
+      await providers.listProviderModels('xindu'),
+      { ok: true, models: ['gpt-6.1-sol', 'gpt-6', 'gpt-5.6', 'o4-mini', 'codex-mini', 'openai/gpt-5-codex', 'group/model'] },
+    );
+    assert.equal(xinduRequests.length, 1);
+    assert.equal(xinduRequests[0].url, 'https://xindu.xyz/v1/models');
+    assert.equal(xinduRequests[0].options.headers.Authorization, 'Bearer fixture-a');
+    assert.equal(xinduRequests[0].options.cache, 'no-store');
+    assert.equal(xinduRequests[0].options.redirect, 'error');
+    assert.equal(xinduRequests[0].options.credentials, 'omit');
+    assert.equal((await providers.testProvider('xindu')).ok, false);
+    assert.equal(xinduRequests.length, 1, 'missing model should block the probe locally');
+    let finishCatalog;
+    let inFlightSignal;
+    globalThis.fetch = (_url, options) => {
+      inFlightSignal = options?.signal;
+      return new Promise(resolve => { finishCatalog = resolve; });
+    };
+    const pendingCatalog = providers.listProviderModels('xindu');
+    await providers.updateProvider('xindu', { apiKey: 'fixture-b' });
+    assert.equal(inFlightSignal?.aborted, true, 'changing key must abort in-flight discovery via AbortController');
+    finishCatalog(Response.json({ data: [{ id: 'gpt-6.1-sol' }] }));
+    assert.match((await pendingCatalog).error, /settings changed/);
+    globalThis.fetch = async (_url, options) => {
+      assert.equal(options.headers.Authorization, 'Bearer fixture-b');
+      return Response.json({ data: [{ id: 'openai/gpt-5.5' }] });
+    };
+    assert.deepEqual(await providers.listProviderModels('xindu'), { ok: true, models: ['openai/gpt-5.5'] });
+    globalThis.fetch = async () => Response.json({ message: 'fixture-b' }, { status: 401 });
+    const denied = await providers.listProviderModels('xindu');
+    assert.match(denied.error, /401/);
+    assert.doesNotMatch(denied.error, /fixture-b/);
+    globalThis.fetch = async () => Response.json({ data: [] });
+    assert.equal((await providers.listProviderModels('xindu')).ok, false);
+    globalThis.fetch = async () => new Response('not json');
+    assert.equal((await providers.listProviderModels('xindu')).ok, false);
+    // Same-origin baseUrl update preserves apiKey; cross-origin baseUrl update clears apiKey.
+    await providers.updateProvider('xindu', { baseUrl: 'https://xindu.xyz/v1/' });
+    assert.equal(providers.getAll().xindu.apiKey, 'fixture-b');
+    await providers.updateProvider('xindu', { baseUrl: 'https://example.org/v1' });
+    assert.equal(providers.getAll().xindu.apiKey, '', 'cross-origin baseUrl change must clear previous apiKey');
+    await providers.updateProvider('xindu', { baseUrl: 'https://example.org/v1', apiKey: 'other-host-key' });
+    assert.match((await providers.listProviderModels('xindu')).error, /base URL/);
+    await providers.updateProvider('xindu', { model: 'openai/gpt-5.5', baseUrl: 'https://xindu.xyz/v1', apiKey: 'fixture-b' });
+    let probeCount = 0;
+    globalThis.fetch = async () => {
+      probeCount++;
+      return Response.json({ error: { message: 'Rejected' } }, { status: 403 });
+    };
+    assert.equal((await providers.testProvider('xindu')).ok, false);
+    assert.equal(probeCount, 1, 'a rejected Xindu probe should not retry different URL paths');
+    const xinduBody = { status: 'completed', output: [
+      { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Ready' }] },
+    ] };
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://xindu.xyz/v1/responses');
+      assert.equal(options.headers.Authorization, 'Bearer fixture-b');
+      const body = JSON.parse(options.body);
+      assert.equal(body.model, 'openai/gpt-5.5');
+      assert.ok(Array.isArray(body.input));
+      assert.equal(body.store, false);
+      assert.ok(!('messages' in body) && !('tools' in body));
+      if (!body.stream) return Response.json(xinduBody);
+      const events = [
+        { type: 'response.output_text.delta', delta: 'Ready' },
+        { type: 'response.completed', response: xinduBody },
+      ];
+      return new Response(events.map(event => 'data: ' + JSON.stringify(event) + '\n\n').join(''),
+        { headers: { 'Content-Type': 'text/event-stream' } });
+    };
+    const xinduProvider = providers.providers.get('xindu');
+    assert.equal((await providers.testProvider('xindu')).ok, true);
+    assert.equal((await xinduProvider.chat(morseMessages)).content, 'Ready');
+    const xinduChunks = [];
+    for await (const chunk of xinduProvider.chatStream(morseMessages)) xinduChunks.push(chunk);
+    assert.deepEqual(xinduChunks.map(chunk => chunk.type), ['text', 'done']);
+    assert.equal(xinduChunks[0].content, 'Ready');
+
     const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {
       assert.equal(config.configured, false, `${browser}: ${id} starts unconfigured`);

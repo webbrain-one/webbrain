@@ -545,11 +545,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 127 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 128 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **162 built-in providers on Chromium** and **161
+Settings → Models → LLM lists **163 built-in providers on Chromium** and **162
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -563,7 +563,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
 | `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
-| `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
+| `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `xindu`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
 | `standardcompute`                                                                                                                                                                                                                                                                                                              |
 | `openllm`                                                                                                                                                                                                                                                                                                                      |
@@ -914,6 +914,27 @@ the pricing page.
 This is an **opt-in cloud provider**, not local inference. Prompts, page
 context and, when enabled, screenshots leave the browser and are sent to
 WorldRouter and the upstream model provider.
+
+#### Xindu
+
+The Xindu card is for text models that accept OpenAI Responses. Under
+**Settings → Models → LLM → Xindu**, paste a key for a GPT group and click
+**Load models**. The extension fetches only that key's catalog from
+`https://xindu.xyz/v1/models`. Select a model before testing the connection.
+Changing keys clears the suggestions. Load them again to choose a model
+available to the new group.
+
+Discovery respects explicit Responses endpoint metadata. When entries have
+only IDs, it suggests numbered GPT text models. Enter the exact ID manually
+for other Responses aliases. A listed model can still lack routing or
+billing access. Check the [group documentation](https://xindu.xyz/docs)
+before using **Test Connection**, which sends a potentially billable
+request to `/v1/responses`.
+
+The card starts disabled, with no model selected, vision and tools off,
+and a conservative 32,768-token working budget. Adjust the context budget
+and pricing to your model and group. Using the card sends prompts and
+included page context to Xindu and its upstream provider.
 
 #### Impact Relay
 
