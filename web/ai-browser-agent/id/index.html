@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Siapkan WebBrain dalam hitungan menit</strong>
       <p>Pasang, pilih model, dan jalankan tugas pertama Anda — lengkap dengan tangkapan layar.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">WebBrain vs. Monica: memakai ulang prompt di peramban</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">Tugas</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Simpan prompt</th>
+          <td>Beri nama prompt dan simpan teksnya. Simpan hingga 50 prompt di perangkat ini.</td>
+          <td>Buat prompt pribadi atau tambahkan prompt publik ke favorit Anda.</td>
+        </tr>
+        <tr>
+          <th scope="row">Temukan lagi</th>
+          <td>Ketik <code>/prompts review</code> untuk mencari “review” di nama dan teks prompt.</td>
+          <td>Ketik <code>/</code> atau pakai tombol pustaka prompt di kotak obrolan.</td>
+        </tr>
+        <tr>
+          <th scope="row">Sesuaikan</th>
+          <td>Sisipkan prompt sebagai draf, sunting untuk halaman saat ini, lalu kirim saat siap.</td>
+          <td>Jawab pertanyaan templat, misalnya topik atau bahasa yang dipakai.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Misalnya, simpan “Cantumkan tanggal perpanjangan, batas pembatalan, dan biayanya.” Sisipkan di halaman setiap penyedia dan tambahkan syarat yang ingin Anda periksa.</p>
+    <p>Lihat <a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">panduan obrolan dan pustaka prompt Monica</a> dan <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">templat prompt Monica</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

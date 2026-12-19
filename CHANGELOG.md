@@ -4,6 +4,26 @@ All notable changes to WebBrain are documented in this file.
 
 This changelog was generated from the repository Git history and release tags. Versions without a Git tag are inferred from version-bump commits and the current `package.json` / browser manifest versions.
 
+## [53.0.0] - 2026-12-19
+
+### Added
+- **Page actions & source-aware reading tools**: added a **Page actions** menu beside History in the Chrome and Firefox side panel with **Walk me through this page** (stepping through headings or PDF pages), **Explain an area** (cropping a visible-tab region into a draft for image-capable models), **Show on page** / **Check these claims** (locating exact unique passages on the current document), **Preview a link** with local **Saved links** collection (up to 100 public links, Markdown export), **Saved selections** cross-page comparison (2–6 passages in a selection-only chat) and citation drafts (**Copy references** in APA, MLA, BibTeX, and Markdown plus **In-text citation**), and PDF **Back to page** navigation with figure/table/bracketed-reference lookup in PDFs up to 100 pages. Chrome and Firefox.
+- **Screenshot markup editor**: added **Mark up** on screenshot previews with **Arrow**, **Highlight**, and **Cover** tools, keyboard arrow-key drawing and `Ctrl+Z` / `Cmd+Z` undo, and **Save PNG copy** (capped at 16 million pixels and 16,384 pixels per side) while leaving chat attachments and original screenshots unchanged. Chrome and Firefox.
+- **Selection card language tools**: inline selection cards now offer **Alternatives** and **Dictionary** views for translations, writing-style rewrites (**Standard**, **Formal**, **Casual**, **Clearer**, **Shorter**, **Friendly**) with per-card cached reuse and **Copy result**, and selection support inside ordinary non-private text inputs and textareas (excluding credential, sign-in, payment, autocomplete, and masked fields). Chrome and Firefox.
+- **Local prompt library**: added `/prompts [search]` to the slash menu to store, search, edit, and insert up to 50 local plain prompts (names up to 80 characters, prompts up to 8,000 characters; unavailable in private windows). Chrome and Firefox.
+- **Video download options**: supported public video pages now offer a download options menu (**Video up to 360p**, **Video up to 720p**, and **Audio only**) alongside the FreeSkillz `download_public_media` suggestion. Chrome and Firefox.
+- **Website comparison guides & docs**: added localized comparison sections across all 22 landing locales for Moonlight, Citeasy, DeepL, CocoCut, Mendeley, Google Scholar, Scribbr, Scrnli, and Monica on a shared landing renderer, updated the reading and PubChem guides, and refreshed Byteful and Swiftproxy sponsor banners in the READMEs.
+
+### Changed
+- **Help Improve WebBrain is now opt-in**: disabled **Help Improve WebBrain** by default across Chrome, Firefox, and Murshid, requiring explicit `true` consent during onboarding or in Settings → Advanced. Restoring a settings backup cannot grant consent, disabling sharing discards pending outbox records locally without uploading, and the privacy policy and localized website and store disclosures were updated to match.
+- **Unmasked visual training & whole-page sensitive exclusion**: eligible visual-training captures are now stored unmasked (`masked: false`, 1 MiB WebP frame budget) instead of repainting controls, while skipping captures whole whenever a password, PIN, authentication code, payment detail, or private conversation is detected anywhere in the light DOM, reachable closed shadow roots (including inside readable iframes across realms), readable same-origin/`srcdoc` embedded documents, `contenteditable` labels, `aria-labelledby`, or `autocomplete` attributes.
+- **Murshid 0.1.11 published**: published Murshid 0.1.11 (bundled with WebBrain 52.0.0 and Companion 0.4.0) for Windows, Linux, and macOS Universal on `murshid.one` and the stable update feed, with updated feature illustrations and localized download pages.
+
+### Fixed
+- **Chrome Dev-mode `execute_js` syntax error**: terminated trailing single-line comments (such as `//# sourceURL=webbrain-dev-execute.js`) with a newline in `_executeDevJavaScript`, `CDPClient.evaluateFunction`, and `callFunctionOn` so `Runtime.callFunctionOn`'s closing parenthesis is no longer commented out (`SyntaxError: Unexpected end of input`, issue #3528).
+- **Visual training pixel-freshness guards**: tracked attribute and `characterData` mutations across all inspected trees and `pointermove` events in a paint counter, prevented stale canvas borrowing on live self-painting surfaces (canvas, video, embed, running animations, animated GIF/WebP/APNG, SVG SMIL) and writable-field DOM steps, and marked the Wikipedia suggestion-dropdown live case advisory.
+- **Murshid 0.1.11 fixes**: fixed private browsing isolation, prompt handling, workspace tab pinning/auto-archive data loss (preserving folder assignments on existing pins and skipping dirty-input or saved pinned/favorite tabs), Windows MCP behavior, dropped characters during native MCP typing, mobile download routing, and page layout.
+
 ## [52.0.0] - 2026-12-17
 
 ### Added

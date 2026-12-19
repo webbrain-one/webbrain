@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain in enkele minuten ingesteld</strong>
       <p>Installeer, kies een model en draai je eerste taak — met screenshots.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">WebBrain versus Monica: prompts hergebruiken in de browser</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Een prompt bewaren</th>
+          <td>Geef een prompt een naam en bewaar de tekst. Maximaal 50 prompts op dit apparaat.</td>
+          <td>Maak persoonlijke prompts of voeg openbare prompts toe aan je favorieten.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hem terugvinden</th>
+          <td>Typ <code>/prompts review</code> om te zoeken naar “review” in promptnamen en -teksten.</td>
+          <td>Typ <code>/</code> of gebruik de knop voor de promptbibliotheek in het chatvenster.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hem aanpassen</th>
+          <td>Voeg de prompt in als concept, pas hem aan voor de huidige pagina en verzend hem wanneer je klaar bent.</td>
+          <td>Beantwoord de vragen van de template, zoals welk onderwerp of welke taal je wilt gebruiken.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Bewaar bijvoorbeeld “Vermeld de hernieuwingsdatum, de opzegtermijn en de kosten.” Voeg hem in op elke leverancierspagina en voeg voorwaarden toe die je wilt controleren.</p>
+    <p>Zie de <a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">gids voor chat en promptbibliotheek van Monica</a> en de <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">prompttemplates van Monica</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

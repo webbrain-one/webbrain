@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>몇 분 만에 WebBrain 설정</strong>
       <p>설치하고, 모델을 고르고, 첫 작업을 실행하세요 — 스크린샷과 함께.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">WebBrain과 Monica 비교: 브라우저 프롬프트 재사용</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">작업</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">프롬프트 저장</th>
+          <td>프롬프트에 이름을 붙여 텍스트를 저장하세요. 이 기기에는 최대 50개.</td>
+          <td>개인 프롬프트를 만들거나 공개 프롬프트를 즐겨찾기에 추가합니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">다시 찾기</th>
+          <td><code>/prompts review</code>를 입력해 프롬프트 이름과 본문에서 “review”를 검색하세요.</td>
+          <td><code>/</code>를 입력하거나 채팅창의 프롬프트 라이브러리 버튼을 누릅니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">맞춰 쓰기</th>
+          <td>프롬프트를 초안으로 넣고 현재 페이지에 맞게 고친 뒤 보내세요.</td>
+          <td>템플릿의 질문에 답합니다. 다룰 주제나 쓸 언어 같은 항목입니다.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>예를 들어 “갱신일, 취소 가능 기간, 요금을 적어 줘.”를 저장해 두면, 각 업체 페이지에 삽입하고 확인하고 싶은 조건을 덧붙일 수 있습니다.</p>
+    <p><a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">Monica의 채팅·프롬프트 라이브러리 안내</a>와 <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">Monica의 프롬프트 템플릿</a>을 참고하세요.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

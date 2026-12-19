@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y Monica comparados: reutilizar prompts en el navegador",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Guardar un prompt",
+              "Nombra un prompt y guarda su texto. Conserva hasta 50 prompts en este dispositivo.",
+              "Crea prompts personales o añade prompts públicos a tus favoritos."
+            ],
+            [
+              "Volver a encontrarlo",
+              "Escribe `/prompts review` para buscar «review» en nombres y textos de prompts.",
+              "Escribe `/` o usa el botón de la biblioteca de prompts en el cuadro de chat."
+            ],
+            [
+              "Adaptarlo",
+              "Inserta el prompt como borrador, edítalo para la página actual y envíalo cuando esté listo.",
+              "Responde las preguntas de la plantilla, como qué tema tratar o qué idioma usar."
+            ]
+          ],
+          "note": "Por ejemplo, guarda «Enumera la fecha de renovación, el plazo de cancelación y las tarifas». Insértalo en la página de cada proveedor y añade las condiciones que quieras revisar.",
+          "sources": "Consulta la [guía de chat y biblioteca de prompts de Monica](https://monica.im/help/Features/Chat) y las [plantillas de prompts de Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -466,13 +495,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y Mendeley Web Importer comparados: recopilación de fuentes",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Recopilar fuentes",
+              "Abre **Vista previa de un enlace**, selecciona varios enlaces públicos y guárdalos juntos.",
+              "Importa referencias desde una página de artículo o una lista de artículos."
+            ],
+            [
+              "Conservar pruebas",
+              "Guarda un pasaje con su fuente y la página del PDF cuando esté disponible.",
+              "Añade los datos de la referencia y los PDF de texto completo disponibles a tu biblioteca de Mendeley."
+            ],
+            [
+              "Compartir una lista",
+              "Copia **Enlaces guardados** como lista en Markdown.",
+              "Comparte referencias y PDF con un grupo de Mendeley."
+            ]
+          ],
+          "note": "WebBrain guarda hasta 100 enlaces distintos en este dispositivo. Al guardar un enlace se registran su título y dirección sin descargar el artículo.",
+          "sources": "Consulta [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) y la [extensión de Mendeley para Chrome](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "Investigación web con IA",
       "title": "Investiga sitios web con IA, desde las propias fuentes",
       "metaTitle": "Investiga sitios web con IA — Respuestas con fuentes en tu navegador | WebBrain",
-      "metaDescription": "Usa WebBrain como agente de investigación con IA: abre varios sitios, lee las páginas reales, sigue enlaces y obtén respuestas con URL de las fuentes, en tu navegador con sesión iniciada, con cualquier modelo, local o en la nube.",
-      "lede": "Di a WebBrain qué quieres descubrir. Abre fuentes, las lee como lo haría una persona, sigue enlaces entre pestañas e informa de lo que las páginas dicen realmente, con las URL de donde lo obtuvo. Luego cuestiona, acota o continúa en la misma conversación.",
+      "metaDescription": "Compara pasajes seleccionados de distintos sitios web, conserva citas con sus URL y rastrea una afirmación hasta su fuente original en el panel lateral de WebBrain.",
+      "lede": "¿El alquiler de bicis más barato incluye el casco? Guarda las líneas relevantes de la página de cada tienda y pide a WebBrain que compare el coste total. Revisa las condiciones originales antes de reservar.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-web-research.mp4",
@@ -481,74 +539,74 @@
       },
       "steps": [
         {
-          "title": "Haz una pregunta de investigación",
-          "body": "«¿Cuáles son las principales historias de Hacker News hoy y cuáles son sus fuentes?». Una frase en el panel lateral."
+          "title": "Guarda las condiciones",
+          "body": "Selecciona el precio y las condiciones en cada sitio. En el menú de WebBrain, elige **Más… → Copiar y guardar → Guardar selección**."
         },
         {
-          "title": "El agente lee páginas reales",
-          "body": "Navega, abre pestañas, desplaza artículos largos, descarta banners de cookies y lee el árbol de accesibilidad, no solo fragmentos de búsqueda."
+          "title": "Compara los pasajes",
+          "body": "Abre **Acciones de la página → Selecciones guardadas**. Elige ambos pasajes y haz clic en **Comparar**."
         },
         {
-          "title": "Obtén respuestas con fuentes",
-          "body": "Los hallazgos vuelven con enlaces a las páginas de donde salieron. La traza de la ejecución muestra cada paso, así que puedes auditar la investigación, no solo la conclusión."
+          "title": "Revisa el total",
+          "body": "Pregunta «¿cuánto cuesta un día completo con casco en cada tienda?». Contrasta las cantidades con las condiciones originales."
         }
       ],
       "capabilities": [
         {
-          "title": "Varias páginas, varias pestañas",
-          "body": "La escalada de investigación abre fuentes cuando la página actual no basta y las mantiene organizadas por conversación."
+          "title": "Selecciones guardadas",
+          "body": "Compara de dos a seis pasajes en un mismo chat. WebBrain pide a tu modelo que cite cada fuente por su número."
         },
         {
-          "title": "Citas, no impresiones",
-          "body": "Las respuestas apuntan a las páginas de donde se leyeron; las afirmaciones no verificables se marcan como tales en lugar de inventarse."
+          "title": "Copiar con fuente",
+          "body": "Conserva una cita con su título y enlace en texto sin formato o Markdown. Para trabajos de clase, [compara las citas de WebBrain y Scribbr](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
-          "title": "Consciente de muros de pago y consentimiento",
-          "body": "Banners de consentimiento descartados automáticamente; muros de pago detectados e informados con honestidad: dice lo que no pudo leer."
+          "title": "Encuentra la redacción original",
+          "body": "En páginas admitidas, localiza una cita coincidente de una respuesta y lee las líneas que la rodean."
         },
         {
           "title": "Local o en la nube",
-          "body": "Ejecuta todo el barrido con un modelo local para temas sensibles o con un modelo de última generación para síntesis difíciles."
+          "body": "Elige el modelo que lee los pasajes que envíes. Para la configuración local, consulta la [guía de Ollama](/docs/ollama/)."
         }
       ],
       "useCases": [
         {
-          "title": "Debida diligencia",
-          "body": "Proveedores, productos, noticias de financiación: lee las fuentes primarias antes de decidir."
+          "title": "Compara ofertas",
+          "body": "Comprueba qué tarifas, exclusiones y condiciones de renovación cambian el coste total."
         },
         {
-          "title": "Barridos de documentación y literatura",
-          "body": "Revisa una especificación, un conjunto de registros de cambios o un montón de artículos y obtén las partes que importan a tu pregunta."
+          "title": "Revisa la literatura",
+          "body": "Guarda dos definiciones de la misma métrica y pregunta en qué se diferencian. Consulta [WebBrain y Citeasy comparados: citas](/ai-research-assistant/#webbrain-vs-citeasy)."
         },
         {
-          "title": "Resúmenes de noticias",
-          "body": "Convierte una portada en un informe con fuentes en una sola ejecución."
+          "title": "Sigue una noticia",
+          "body": "Elige **Vista previa de un enlace** para inspeccionar la dirección de un estudio y el texto cercano antes de seguir la referencia de una noticia."
         },
         {
-          "title": "Verificación de hechos",
-          "body": "Rastrea una afirmación hasta la página de donde salió y mira lo que esa página dijo realmente."
+          "title": "Comprueba un cambio de política",
+          "body": "Compara dos versiones publicadas de una política e identifica las cláusulas que cambiaron."
         }
       ],
       "faq": [
         {
-          "q": "¿En qué se diferencia la investigación web con IA de preguntar a un chatbot?",
-          "a": "Un chatbot responde desde datos de entrenamiento. WebBrain abre la web en vivo, lee las páginas reales y las cita, así que las respuestas reflejan lo que hay hoy en los sitios, incluidas páginas tras tus sesiones."
+          "q": "¿Puedo comparar información de distintos sitios web?",
+          "a": "Sí. Guarda el texto relevante de cada sitio y elige los pasajes que quieras comparar. Incluye unidades, fechas y excepciones para que el modelo note cuándo difieren las condiciones."
         },
         {
-          "q": "¿Puede leer varios sitios en una tarea?",
-          "a": "Sí. Las ejecuciones en Modo Actuar navegan entre pestañas y dominios, abren fuentes enlazadas y mantienen los hallazgos vinculados a la página de donde salieron."
+          "q": "¿WebBrain necesita leer todas mis pestañas?",
+          "a": "No. Tú eliges qué guardar. También puedes hacer una pregunta sobre la página actual o indicar una URL concreta."
         },
         {
-          "q": "¿Qué pasa con muros de pago y banners de cookies?",
-          "a": "Los banners de consentimiento se descartan automáticamente antes de razonar. Los muros de pago se detectan y se informan con honestidad: WebBrain te dice lo que pudo y no pudo leer en lugar de inventar el resto."
+          "q": "¿Dónde guarda WebBrain los pasajes?",
+          "a": "WebBrain guarda los pasajes en este navegador. Al compararlos, el texto elegido y los datos de la fuente se envían al modelo configurado. Guardar no está disponible en ventanas privadas."
         },
         {
-          "q": "¿Funciona con mi modelo local?",
-          "a": "Sí: Ollama, LM Studio o llama.cpp. La lectura y la toma de notas se quedan en tu hardware; escala la síntesis final a un modelo más grande si quieres."
+          "q": "¿Puedo usar un modelo local?",
+          "a": "Sí. WebBrain funciona con Ollama, LM Studio y llama.cpp. Visitar sitios web y obtener fuentes enlazadas sigue usando la red."
         },
         {
-          "q": "¿Puedo confiar en la respuesta?",
-          "a": "Cada afirmación enlaza a su página de origen y la traza muestra cada paso realizado. Inspecciónala, expórtala o repite la ejecución: investigación que puedes auditar."
+          "q": "¿Una cita coincidente demuestra que la respuesta es correcta?",
+          "a": "No. La coincidencia te ayuda a localizar el texto. Lee el párrafo que la rodea para ver si la conclusión se sostiene y qué excepciones se aplican."
         }
       ],
       "tutorial": {
@@ -649,13 +707,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y DeepL comparados: traducción y redacción",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Traducir una frase",
+              "Elige **Traducir → Estilo → Alternativas** para pedir a tu modelo otras redacciones de un pasaje.",
+              "Selecciona el texto, elige el idioma de destino y revisa las alternativas en la ventana de traducción."
+            ],
+            [
+              "Consultar un término",
+              "Con selecciones de hasta 120 caracteres, **Diccionario** pide a tu modelo que explique el término.",
+              "Busca una palabra en el diccionario o revisa traducciones alternativas."
+            ],
+            [
+              "Revisar una respuesta",
+              "Elige **Revisar** para una versión más breve, más clara, formal o amable. Copia el resultado cuando esté listo.",
+              "Usa DeepL Write para ajustar la gramática y el tono, y sustituye el texto del campo."
+            ]
+          ],
+          "note": "WebBrain envía la selección al modelo que hayas configurado. El borrador original permanece en su sitio mientras revisas la sugerencia.",
+          "sources": "Consulta la [guía de traducción de DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), la [guía de DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) y la [extensión de DeepL para Chrome](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "Resumidor de páginas con IA",
       "title": "Resume cualquier página web: artículos, informes, PDF",
       "metaTitle": "Resume cualquier página web con IA — Gratis, de código abierto | WebBrain",
-      "metaDescription": "Un clic en el panel lateral de tu navegador: resume cualquier página web, artículo, informe o PDF con IA. Modo Preguntar de solo lectura, soporte de documentos largos, respuestas multilingües y soporte de modelos locales. Gratis y de código abierto.",
-      "lede": "Abre una página y pide «resume esto». WebBrain lee el documento completo —desplazándose, expandiendo, siguiendo la estructura— y responde en tu idioma. El Modo Preguntar de solo lectura significa que nada en la página cambia mientras lee.",
+      "metaDescription": "Resume páginas web y PDF en el panel lateral. Recorre un artículo por títulos, encuentra un pasaje citado o pide a un modelo de visión que explique un gráfico.",
+      "lede": "Pide lo esencial de un artículo o informe. Cuando un detalle importa, vuelve al pasaje, lee la sección que lo rodea o selecciona un gráfico para mirarlo de cerca.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-page-summarizer.mp4",
@@ -665,73 +752,73 @@
       "steps": [
         {
           "title": "Abre la página",
-          "body": "Un artículo, un informe, una lectura larga, un PDF, incluso un panel: lo que no tienes tiempo de leer."
+          "body": "Empieza con un artículo, un informe o un PDF que puedas leer en tu navegador."
         },
         {
-          "title": "Pregunta",
-          "body": "«Resume esto en cinco viñetas». El Modo Preguntar es de solo lectura: responde desde la página sin hacer clic, enviar ni cambiar nada."
+          "title": "Pide un resumen breve",
+          "body": "Prueba con «Dame los tres hallazgos principales y cita la frase que respalda cada uno»."
         },
         {
-          "title": "Profundiza más",
-          "body": "Sigue en la misma conversación: «¿Qué dice sobre precios?». «Compara con la otra pestaña». El contexto se mantiene entre turnos."
+          "title": "Comprueba la redacción",
+          "body": "Elige **Mostrar en la página** bajo una respuesta para encontrar un pasaje coincidente en una página web admitida. Lee lo que viene antes y después."
         }
       ],
       "capabilities": [
         {
-          "title": "Documentos largos",
-          "body": "Las lecturas por continuación extraen el resto de una página larga por pasadas, y el recorte del historial lo mantiene dentro de la ventana del modelo, incluso con modelos locales pequeños."
+          "title": "Lectura guiada",
+          "body": "Elige **Guíame por esta página** en **Acciones de la página** para moverte entre títulos y preguntar por una sección."
         },
         {
-          "title": "También PDF",
-          "body": "Abre un PDF en el navegador y haz la misma pregunta; la lectura de documentos informa del progreso sobre la marcha."
+          "title": "Resúmenes de PDF",
+          "body": "Pregunta por una página o sección concreta de un PDF con texto extraíble."
         },
         {
-          "title": "Multilingüe",
-          "body": "La interfaz se distribuye en 22 idiomas y las respuestas vuelven en el tuyo, incluidos resúmenes de páginas en otros idiomas."
+          "title": "Explicar una zona",
+          "body": "Selecciona un gráfico y su leyenda, revisa el recorte y envíalo a un modelo de visión. Pregunta qué cambió y qué unidades usa el gráfico."
         },
         {
-          "title": "Consciente de muros de pago",
-          "body": "Si un muro de pago oculta el texto, lo dice con honestidad en lugar de resumir el adelanto."
+          "title": "Resúmenes multilingües",
+          "body": "Pide un resumen en tu idioma y conserva los términos clave con la redacción original."
         }
       ],
       "useCases": [
         {
           "title": "Lecturas largas y boletines",
-          "body": "Decide qué merece tu atención —y capta lo esencial de lo que no—."
+          "body": "Encuentra el argumento principal y decide qué secciones merecen una lectura a fondo."
         },
         {
           "title": "Artículos e informes",
-          "body": "Metodología, hallazgos y salvedades en viñetas, desde el documento real."
+          "body": "Comprueba el método, los resultados y las limitaciones. Consulta [WebBrain y Moonlight comparados: lectura de artículos](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
-          "title": "Términos, políticas, contratos",
-          "body": "Descubre a qué te compromete la página."
+          "title": "Términos y políticas",
+          "body": "Encuentra el plazo de cancelación y comprueba qué excepciones se aplican."
         },
         {
-          "title": "Hilos y secciones de comentarios",
-          "body": "Resume la discusión, no solo la publicación."
+          "title": "Hilos y comentarios",
+          "body": "Separa las afirmaciones del autor de las objeciones en las respuestas visibles."
         }
       ],
       "faq": [
         {
           "q": "¿Puede resumir PDF?",
-          "a": "Sí: abre un PDF en el navegador y pregunta. WebBrain lee el documento con progreso visible y puede responder preguntas sobre secciones concretas."
+          "a": "Sí, cuando el PDF contiene texto legible. Para una imagen o un escaneado, un modelo de visión puede ayudar a explicar un área visible."
         },
         {
           "q": "¿Qué pasa con artículos muy largos?",
-          "a": "La gestión inteligente del contexto lee por pasadas: las lecturas por continuación extraen el resto de la página y el recorte consciente de tokens mantiene la conversación dentro de la ventana del modelo."
+          "a": "WebBrain lee las páginas largas por partes. Pregunta qué secciones ha cubierto y pide una lectura más detenida de las que haya omitido."
         },
         {
           "q": "¿Funciona en páginas con muro de pago?",
-          "a": "Si tú puedes verlo, WebBrain puede leerlo: usa tu navegador con sesión iniciada. Cuando un muro de pago bloquea el texto, lo informa con honestidad."
+          "a": "WebBrain solo puede resumir el texto al que tiene acceso. Si ves un adelanto, comprueba si la respuesta cubre el artículo completo."
         },
         {
           "q": "¿Resumir cambiará la página?",
-          "a": "No. El Modo Preguntar es de solo lectura por defecto: no hace clic en nada, no envía nada y no modifica nada. Puede descartar un banner de cookies para ver la página, y lo dice."
+          "a": "El Modo Preguntar es de solo lectura. Puedes revisar un resumen y hacer preguntas de seguimiento sin enviar formularios ni editar la página."
         },
         {
           "q": "¿Qué modelo debería usar?",
-          "a": "Cualquiera. Resumir es lo bastante ligero para modelos locales pequeños vía Ollama o LM Studio; recurre a un modelo en la nube cuando necesites síntesis entre varias páginas."
+          "a": "Puedes resumir texto con un modelo local a través de Ollama o LM Studio. Para preguntar por una figura recortada, elige un modelo que acepte imágenes."
         }
       ],
       "tutorial": {
@@ -833,13 +920,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y CocoCut comparados: opciones de descarga de vídeo",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Elegir un vídeo",
+              "Abre una publicación pública de vídeo admitida y usa la sugerencia de descarga del panel lateral.",
+              "Abre el icono de la barra de herramientas y selecciona un archivo detectado. Algunas páginas requieren reproducirlo primero."
+            ],
+            [
+              "Ajustar la calidad",
+              "Abre **Opciones de descarga** y define una altura máxima de 360p o 720p.",
+              "Elige una resolución disponible entre los flujos detectados."
+            ],
+            [
+              "Guardar el audio",
+              "Elige **Solo audio** para pedir la banda sonora.",
+              "Elige un formato de audio entre las opciones disponibles."
+            ]
+          ],
+          "note": "WebBrain envía la URL pública y tus opciones a FreeSkillz.xyz. El menú requiere este servicio integrado. La fuente determina los formatos y la calidad disponibles, así que un límite de 720p puede devolver un vídeo de menor tamaño.",
+          "sources": "Consulta el [tutorial de descarga de CocoCut](https://cococut.net/tutorial.html) y los [formatos y resoluciones admitidos](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Descargador de vídeo",
       "title": "Guarda un vídeo público como MP4",
       "metaTitle": "Descargador de vídeo para Chrome, Edge y Firefox | WebBrain",
       "metaDescription": "Descarga un vídeo de una publicación pública admitida como un único MP4 con audio. Aprende cómo usar la integración FreeSkillz.xyz de WebBrain y qué comparte.",
-      "lede": "Abre una publicación pública y pide a WebBrain que **descargue este vídeo**. En sitios admitidos obtendrás un único MP4 con imagen y sonido juntos.",
+      "lede": "Abre una publicación pública y pide a WebBrain que **descargue este vídeo**. En sitios admitidos, la descarga predeterminada es un MP4 con imagen y sonido. También puedes pedir solo el audio o limitar la resolución del vídeo.",
       "media": {
         "type": "gallery",
         "items": [
@@ -858,10 +974,10 @@
         },
         {
           "title": "Pide a WebBrain que lo guarde",
-          "body": "En el panel lateral, selecciona **Actuar** y escribe «Descarga este vídeo». Permite las descargas cuando se te pida."
+          "body": "Elige **Actuar** en un chat nuevo. Pide «Descarga este vídeo» para el MP4 predeterminado, o usa la flecha junto a la sugerencia para obtener solo audio o limitar la resolución. Permite las descargas cuando se te pida."
         },
         {
-          "title": "Encuentra el MP4",
+          "title": "Encuentra el archivo",
           "body": "Cuando FreeSkillz.xyz termine de preparar el archivo, abre la lista de descargas de tu navegador para reproducirlo o encontrarlo en el disco."
         }
       ],
@@ -885,6 +1001,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y Scrnli comparados: anotar capturas de pantalla",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Capturar una página",
+              "Captura la pestaña visible o la página completa, incluidos los paneles con desplazamiento admitidos.",
+              "Elige la página entera, el área visible o una región seleccionada."
+            ],
+            [
+              "Anotar un detalle",
+              "Abre **Anotar** para dibujar una flecha, resaltar texto o cubrir un detalle con un recuadro opaco.",
+              "Añade flechas, resaltados, dibujos o texto en el editor de capturas."
+            ],
+            [
+              "Compartir el resultado",
+              "Guarda un PNG aparte con tus ediciones y comparte ese archivo.",
+              "Descarga la captura editada o crea un enlace para compartirla."
+            ]
+          ],
+          "note": "Los recuadros de cobertura se aplican solo a la copia exportada. El original y cualquier imagen ya adjuntada a tu chat permanecen intactos.",
+          "sources": "Consulta las [herramientas de captura de pantalla de Scrnli](https://scrnli.com/) y el [tutorial de la extensión de Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Captura de pantalla completa",
@@ -914,7 +1059,7 @@
         },
         {
           "title": "Revisa la vista previa",
-          "body": "Elige **Guardar como…** para conservar el PNG. Si envías un mensaje con la imagen adjunta, revísala antes por si contiene datos privados."
+          "body": "Elige **Guardar como…** para el PNG original o **Anotar** para guardar una copia editada. Revisa por separado cualquier adjunto del chat antes de enviarlo."
         }
       ],
       "faq": [
@@ -1273,7 +1418,7 @@
       "useCases": [
         {
           "title": "Informes semanales",
-          "body": "Extrae números de paneles a un único resumen, con programación."
+          "body": "Programa un resumen de un panel o reutiliza un prompt guardado para un informe puntual. [Compara las bibliotecas de prompts de WebBrain y Monica](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Entrada repetitiva",
@@ -1370,7 +1515,7 @@
         },
         {
           "title": "Clasifica issues y CI",
-          "body": "Lee un informe de error o una compilación fallida y obtén la siguiente acción."
+          "body": "Revisa un informe de error o una compilación fallida. Para mostrar el problema, [compara las anotaciones de capturas en WebBrain y Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Aprende una API nueva",
@@ -1480,6 +1625,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y Scribbr Citation Generator comparados: citas para trabajos académicos",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Identificar una fuente",
+              "Guarda un pasaje con el título, el autor y la fecha que indican la página o el PDF.",
+              "Encuentra una fuente por título, URL, ISBN o DOI."
+            ],
+            [
+              "Citar un pasaje",
+              "Copia un borrador de cita en el texto en APA o MLA con la página del PDF cuando esté disponible.",
+              "Genera citas en el texto en estilos como APA, MLA, Chicago y Harvard."
+            ],
+            [
+              "Listar fuentes",
+              "Elige **Selecciones guardadas → Copiar referencias** para copiar una lista sin duplicados.",
+              "Exporta tu lista de referencias a Word o Bib(La)TeX."
+            ]
+          ],
+          "note": "Las entradas bibliográficas en APA, MLA y BibTeX de WebBrain requieren título, autor y año. Elige Markdown para incluir fuentes incompletas. Revisa nombres, fechas y números de página impresos antes de entregar.",
+          "sources": "Consulta el [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "IA para estudiantes",
       "title": "Un asistente de estudio con IA gratuito: explicaciones, tarjetas y autoevaluaciones",
@@ -1515,7 +1689,7 @@
         },
         {
           "title": "Resúmenes de clases",
-          "body": "Resume una clase grabada o convierte su transcripción en tarjetas."
+          "body": "Resume una clase o crea tarjetas a partir de su transcripción. Para clases públicas que tengas permiso para guardar, [compara las descargas de audio en WebBrain y CocoCut](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Planificación consciente de plazos",
@@ -1537,7 +1711,7 @@
         },
         {
           "title": "Lee más rápido",
-          "body": "Resume artículos largos y PDF antes de decidir qué leer a fondo."
+          "body": "Échale un vistazo a un artículo y sigue después la evidencia. [Compara la navegación de PDF en WebBrain y Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1561,79 +1735,160 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain y Moonlight comparados: lectura de artículos científicos",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Vistazo rápido a un artículo",
+              "Pide la pregunta, el método, las cifras clave y los límites.",
+              "Empieza con un resumen de tres líneas y resaltados automáticos del PDF."
+            ],
+            [
+              "Leer una figura",
+              "Recorta un gráfico y pregunta a un modelo de visión qué muestran los ejes.",
+              "Selecciona una figura, tabla o ecuación para una explicación en contexto."
+            ],
+            [
+              "Seguir citas",
+              "Consulta las referencias del artículo y los estudios posteriores que lo citan.",
+              "Previsualiza resúmenes de los artículos citados mientras lees."
+            ]
+          ],
+          "sources": "Consulta las [funciones de lectura de Moonlight](https://www.themoonlight.io/en), su [guía para leer artículos](https://www.themoonlight.io/en/reading-guide) y su [ficha en Chrome Web Store](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "heading": "WebBrain y Citeasy comparados: citas y referencias",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Guardar una fuente",
+              "Guarda el texto seleccionado en tu navegador o cópialo con su fuente.",
+              "Guarda referencias de artículos, tesis, libros e informes en Citeasy."
+            ],
+            [
+              "Obtener una cita",
+              "Copia un borrador en APA, MLA o BibTeX cuando la página tenga suficientes metadatos.",
+              "Copia citas APA o MLA a partir de los datos de la fuente que Citeasy reconoce."
+            ],
+            [
+              "Escribir una revisión",
+              "Compara los pasajes guardados para ver en qué discrepan dos fuentes.",
+              "Inserta citas y ordena referencias con la aplicación de escritorio."
+            ]
+          ],
+          "sources": "Consulta la [ficha de Citeasy en Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (en coreano)."
+        },
+        {
+          "heading": "WebBrain y Google Scholar PDF Reader comparados: navegar por un artículo",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Seguir una cita",
+              "Salta de una cita numerada como [3] a la referencia que le corresponde en el PDF.",
+              "Previsualiza el artículo citado y busca un enlace a su PDF."
+            ],
+            [
+              "Encontrar una figura",
+              "Sigue el número coincidente de una figura o tabla. Elige **Back to page** para retomar la lectura.",
+              "Haz clic en la mención de una figura para verla y vuelve al texto."
+            ],
+            [
+              "Revisitar un pasaje",
+              "Guarda extractos localmente y selecciona de dos a seis para compararlos entre artículos.",
+              "Resalta pasajes y añade comentarios. Encontrarás tus resaltados en tu biblioteca de Google Scholar."
+            ]
+          ],
+          "note": "El visor de PDF de WebBrain sigue los enlaces internos. En PDF de texto de hasta 100 páginas, también puede hacer coincidir una etiqueta numerada con un destino único. Las etiquetas de figuras y tablas sin enlace deben estar en inglés.",
+          "sources": "Consulta [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) y la [guía de lectura de Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        }
+      ],
       "slug": "ai-research-assistant",
       "featuredGuide": "trace-news-sources",
       "intent": "Asistente de investigación con IA",
       "title": "Un asistente de investigación con IA para artículos, preprints y PDF",
-      "metaTitle": "Asistente de investigación con IA — Lee artículos, comprueba retractaciones, encuentra trabajo relacionado | WebBrain",
-      "metaDescription": "WebBrain es un asistente de investigación con IA gratuito y de código abierto. Resume artículos de arXiv, PubMed y editoriales (incluso PDF abiertos), investiga autores con h-index y LinkedIn, comprueba retractaciones, obtén BibTeX y encuentra trabajo relacionado y código, de solo lectura.",
-      "lede": "WebBrain lee artículos científicos contigo: resume un artículo, profundiza en los h-index y perfiles de los autores, comprueba si hay retractaciones, captura el BibTeX, encuentra trabajo relacionado y que lo cita, y localiza el código, y sigue funcionando cuando el artículo es un PDF abierto sin página extraíble por scraping.",
+      "metaTitle": "Asistente de investigación con IA para artículos, PDF y citas | WebBrain",
+      "metaDescription": "Lee artículos, comprueba retractaciones y obtén BibTeX en tu navegador. Compara WebBrain con Moonlight para leer PDF y con Citeasy para las citas.",
+      "lede": "Abre un artículo en arXiv o PubMed. Pregunta cómo midieron los autores el resultado, busca correcciones y obtén una cita para tus notas. WebBrain funciona en el panel lateral con el modelo local o en la nube que elijas.",
       "media": {
         "type": "use-case",
         "slug": "summarize-pubchem-compounds"
       },
       "steps": [
         {
-          "title": "Abre el artículo",
-          "body": "Una página de arXiv, PubMed, bioRxiv, Semantic Scholar o de una editorial, o el artículo como PDF suelto."
+          "title": "Abre un artículo",
+          "body": "Empieza en una página admitida de una revista o un preprint. Abre **Acciones de la página** en el panel lateral para volver a las herramientas de artículos durante un chat."
         },
         {
-          "title": "Elige una acción de investigación",
-          "body": "Resumir, investigar a los autores, comprobar retractación y estado, obtener cita y BibTeX, encontrar trabajo relacionado o localizar código y datos."
+          "title": "Comprueba el hallazgo",
+          "body": "Elige **Summarize this paper**. Después pregunta «¿qué resultado respalda la afirmación principal y cuáles fueron los límites del experimento?»."
         },
         {
-          "title": "Basado en API gratuitas",
-          "body": "OpenAlex primero, Semantic Scholar como respaldo, con retractaciones vía OpenAlex: dice cuando una fuente está incompleta."
+          "title": "Antes de citarlo",
+          "body": "Usa **Check retraction & status** y luego **Get citation & BibTeX**. Verifica el título, los autores y el DOI contra la versión que leíste."
         }
       ],
       "capabilities": [
         {
-          "title": "Resúmenes de artículos",
-          "body": "Pregunta, método, resultados principales con números y limitaciones declaradas, empezando por cualquier retractación."
+          "title": "Métodos y resultados",
+          "body": "Pide el tamaño de la muestra, el grupo de comparación y el tamaño del efecto. Contrasta las cifras con la tabla original."
         },
         {
           "title": "Investigación de autores",
-          "body": "h-index, citas, ORCID y afiliaciones, además de enlaces a Google Scholar, X y LinkedIn."
+          "body": "Consulta afiliaciones, perfiles ORCID y recuentos de citas. Compara las instituciones para distinguir a autores con nombres parecidos."
         },
         {
-          "title": "Retractación y estado",
-          "body": "A la manera de Asta/Scite: marca retractaciones, correcciones y expresiones de preocupación."
+          "title": "Correcciones y retractaciones",
+          "body": "Consulta avisos en OpenAlex y Crossref. La cobertura varía, así que revisa también la página de la editorial."
         },
         {
-          "title": "Citas, trabajo relacionado y código",
-          "body": "BibTeX, artículos que citan y referenciados, y enlaces a código y conjuntos de datos."
+          "title": "Artículos relacionados y código",
+          "body": "Encuentra artículos citados, datos y código. [Compara WebBrain y Mendeley Web Importer para guardar fuentes](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [
         {
-          "title": "Clasificación de literatura",
-          "body": "Decide qué artículos merecen una lectura completa."
+          "title": "Elige qué leer",
+          "body": "Pide a WebBrain que agrupe los duplicados en una página de resultados de Google Scholar y sugiera qué artículo abrir primero."
         },
         {
-          "title": "Evalúa una fuente",
-          "body": "Comprueba la trayectoria de los autores y si un artículo fue retractado."
+          "title": "Lee un gráfico",
+          "body": "Elige **Explicar una zona**, selecciona el gráfico y su leyenda y revisa el recorte antes de enviarlo a un modelo de visión."
         },
         {
-          "title": "Cita correctamente",
-          "body": "Captura una entrada BibTeX y la lista de referencias."
+          "title": "Compara dos estudios",
+          "body": "Guarda un pasaje de cada artículo y después [compara las selecciones](/ai-web-research/) para ver si los autores midieron el mismo resultado."
         },
         {
-          "title": "Encuentra el código",
-          "body": "Localiza repositorios y conjuntos de datos tras un resultado."
+          "title": "Conserva una cita en contexto",
+          "body": "Usa **Copiar con fuente** para conservar la redacción original con el título de la página y un enlace cuando estén disponibles."
         }
       ],
       "faq": [
         {
-          "q": "¿Funciona con PDF?",
-          "a": "Sí. Lee PDF abiertos mediante su propio extractor, incluso cuando el archivo no tiene una página extraíble por scraping."
+          "q": "¿Puede WebBrain resumir un PDF o un artículo tras un muro de pago?",
+          "a": "WebBrain puede extraer texto de un PDF accesible. Una página escaneada puede requerir un modelo de visión. Si solo está disponible el resumen del artículo, interpreta la síntesis como una lectura de ese resumen."
         },
         {
-          "q": "¿Por qué OpenAlex antes que Semantic Scholar?",
-          "a": "El nivel gratuito de Semantic Scholar suele estar limitado en velocidad, así que WebBrain usa OpenAlex primero y mantiene Semantic Scholar como respaldo."
+          "q": "¿Cómo comprueba WebBrain las retractaciones?",
+          "a": "En los artículos admitidos, la acción de estado busca avisos vinculados al identificador del artículo. Una búsqueda vacía puede significar que el registro falta o está incompleto. Revisa la página de la revista antes de citar."
         },
         {
-          "q": "¿Es un gestor de citas?",
-          "a": "Produce citas y BibTeX y encuentra trabajo relacionado; no almacena una biblioteca."
+          "q": "¿Puedo copiar una cita en APA, MLA o BibTeX?",
+          "a": "Sí. Selecciona texto en una página que ofrezca título, autor y año de publicación. Elige Más… → Copiar y guardar para copiar un borrador de cita. Revisa nombres, fechas y formato contra el original antes de usarlo."
         }
       ],
       "tutorial": {
@@ -1759,7 +2014,7 @@
         },
         {
           "title": "Datos del compuesto",
-          "body": "Identidad, fórmula y peso, usos y peligros vía PubChem."
+          "body": "Contrasta el ID del compuesto con el registro de PubChem. Selecciona la fórmula y el peso y elige **Copiar con fuente** para conservar en tus notas las unidades y el enlace al registro."
         },
         {
           "title": "Afecciones en lenguaje sencillo",
@@ -1795,7 +2050,7 @@
         },
         {
           "q": "¿De dónde salen los datos?",
-          "a": "De las páginas abiertas que lees más la API gratuita de PubChem; nada se inventa."
+          "a": "WebBrain lee la página abierta y solicita propiedades calculadas a PubChem. Verifica el ID del compuesto y las unidades contra el registro original antes de usar los valores."
         }
       ],
       "tutorial": {
@@ -2265,7 +2520,7 @@
         },
         {
           "title": "Redacta la respuesta",
-          "body": "Obtén un texto de respuesta que puedes editar y enviar."
+          "body": "Obtén una respuesta que puedes editar y enviar. [Compara WebBrain y DeepL para responder en varios idiomas](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Incorpora más rápido",

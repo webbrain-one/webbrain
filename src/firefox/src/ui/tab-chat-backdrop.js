@@ -4,7 +4,7 @@
 // The chat is a centred column (styles/sidepanel.css, html[data-tab-chat]). Around it, it shows
 // the background the new tab was showing, so asking feels like the new tab opening up rather
 // than a jump to another page. The new tab leaves a description of that background in this
-// tab's sessionStorage right before it navigates (newtab/src/features/background/api/
+// tab's sessionStorage right before it navigates (src/newtab/src/features/background/api/
 // chatBackdrop.js); sessionStorage is per tab and per origin, so it survives the navigation and
 // reloads and no other tab sees it. Without one (backgrounds off, a video, opened some other way)
 // the column sits on a plain surround.

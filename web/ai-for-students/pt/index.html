@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -854,7 +877,7 @@ Mude para a tabela para revisar os dois lados de cada card.</p>
     <div class="card-grid">
       <div class="feature-card"><h3>Explique de forma simples</h3><p>Linguagem simples, uma analogia concreta, termos pré-requisito definidos e os pontos principais.</p></div>
       <div class="feature-card"><h3>Flashcards e quizzes</h3><p>Revele uma resposta por vez. Mude para Tabela para revisar todas as perguntas e respostas e depois volte ao mesmo card.</p></div>
-      <div class="feature-card"><h3>Resumos de palestras</h3><p>Resuma uma palestra gravada ou transforme sua transcrição em flashcards.</p></div>
+      <div class="feature-card"><h3>Resumos de palestras</h3><p>Resuma uma palestra ou crie flashcards a partir da transcrição. Para palestras públicas que você tem permissão para salvar, <a href="/video-downloader/pt/#webbrain-vs-cococut">WebBrain vs. CocoCut: opções de download de vídeo</a>.</p></div>
       <div class="feature-card"><h3>Planejamento ciente de prazos</h3><p>Leia Canvas, Google Classroom, Schoology ou D2L e monte um plano dia a dia.</p></div>
     </div>
   </section>
@@ -865,7 +888,7 @@ Mude para a tabela para revisar os dois lados de cada card.</p>
       <div class="feature-card"><h3>Revisão para provas</h3><p>Converta um capítulo ou palestra em cards e um quiz prático.</p></div>
       <div class="feature-card"><h3>Entenda um tema difícil</h3><p>Receba uma explicação em linguagem simples com os pré-requisitos.</p></div>
       <div class="feature-card"><h3>Fique por dentro dos prazos</h3><p>Veja o que vence e o que está em risco em seus cursos.</p></div>
-      <div class="feature-card"><h3>Leia mais rápido</h3><p>Resuma artigos longos e PDFs antes de decidir o que ler de perto.</p></div>
+      <div class="feature-card"><h3>Leia mais rápido</h3><p>Leia um artigo por alto e siga as evidências. <a href="/ai-research-assistant/pt/#webbrain-vs-google-scholar-pdf-reader">WebBrain vs. Google Scholar PDF Reader: navegação em artigos</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ Mude para a tabela para revisar os dois lados de cada card.</p>
       <strong>Faça flashcards da Wikipedia</strong>
       <p>Transforme o artigo de fotossíntese em um quiz curto e confira suas respostas na fonte.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain vs. Scribbr Citation Generator: citações para trabalhos</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Tarefa</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Identificar uma fonte</th>
+          <td>Salve um trecho com o título, o autor e a data fornecidos pela página ou pelo PDF.</td>
+          <td>Encontra uma fonte por título, URL, ISBN ou DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">Citar um trecho</th>
+          <td>Copie um rascunho de citação no texto em APA ou MLA com a página do PDF quando disponível.</td>
+          <td>Gera citações no texto em estilos como APA, MLA, Chicago e Harvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">Listar fontes</th>
+          <td>Escolha <strong>Seleções salvas → Copiar referências</strong> para copiar uma lista sem duplicatas.</td>
+          <td>Exporta sua lista de referências para Word ou Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>As entradas de bibliografia em APA, MLA e BibTeX no WebBrain exigem título, autor e ano. Escolha Markdown para incluir fontes incompletas. Confira nomes, datas e números de página impressos antes de entregar o trabalho.</p>
+    <p>Consulte o <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

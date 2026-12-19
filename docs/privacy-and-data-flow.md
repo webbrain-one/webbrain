@@ -4,6 +4,30 @@
 
 ## What Leaves the Browser
 
+### Page actions and saved selections
+
+**Show on page**, section navigation, link previews, citation formatting and
+copying use local document data. Previewing a link does not request its target.
+Asking about a section, checking a claim or requesting a link summary starts
+a read-only Ask turn. These requests can send the selected context to the
+configured provider and access sources through the usual permission checks.
+
+**Explain an area** uses the viewport screenshot path, including the user's
+redaction preference. The preview stays in the panel. Only the accepted
+crop is attached to the draft. Sending it uses the usual image attachment
+and conversation history rules.
+
+**Save selection** stores up to 100 passages of 8,000 characters each under
+`wbSavedSelections` in browser local storage. Records include the selection,
+title, timestamp, and a source URL and PDF page when available. Private
+windows cannot save or browse selections. Source links omit credentials,
+most query parameters and some private addresses. Selected text and titles
+can still contain sensitive information.
+
+**Compare** sends the chosen passages and their source details to the model
+in a selection-only Ask turn. The saved list is separate from chat history.
+Deleting an entry does not remove earlier chats or clipboard copies.
+
 ### LLM Provider Requests
 
 The user's message, the current page content (AX tree, screenshot, or extracted text), and the tool-call history are sent to the **configured LLM provider** on every turn.

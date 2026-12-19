@@ -175,18 +175,25 @@ for (const build of ['chrome', 'firefox']) {
   for (const scenario of ['ask', 'read-only', 'unknown intent', 'drifted', 'replaced task', 'missing binding']) {
     test(`${build}: ${scenario} retains the ordinary cutoff`, () => {
       const agent = new Agent({}), tab = scenario;
-      const guard = bindTask(agent, tab, scenario === 'ask' ? 'ask' : 'act', {
+      const mode = scenario === 'ask' ? 'ask' : 'act';
+      agent.conversationModes.set(tab, mode);
+      const guard = bindTask(agent, tab, mode, {
         requiresStateChange: scenario === 'read-only' ? false : scenario === 'unknown intent' ? null : true,
       });
       if (scenario === 'drifted') guard.taskDrifted = true;
       if (scenario === 'missing binding') guard.taskKey = '';
       if (scenario === 'replaced task') agent.conversations.get(tab).push({ role: 'user', content: 'Read another website.' });
+      // These responses lack window metadata. Neither API preparation nor
+      // tracked research coverage should grant them an allowance here.
+      const limit = mode === 'ask' ? 24 : 8;
       let check;
-      for (let n = 0; n < 8; n++) {
+      for (let n = 0; n < limit; n++) {
         const request = args(`/api/schema-${n}`);
         check = agent._checkDeliveryObservationStreak(tab, 'fetch_url', request, json(request), enforced);
       }
       assert.equal(check.kind, 'deliver');
+      assert.equal(check.count, limit);
+      assert.equal(agent.deliveryApiReads.has(tab), false);
     });
   }
 

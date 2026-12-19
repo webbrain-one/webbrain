@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>הגדירו את WebBrain תוך דקות</strong>
       <p>התקינו, בחרו מודל והריצו את המשימה הראשונה — עם צילומי מסך.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">WebBrain מול Monica: שימוש חוזר בהנחיות בדפדפן</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">משימה</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">שמירת הנחיה</th>
+          <td>תנו שם להנחיה ושמרו את הטקסט שלה. עד 50 הנחיות נשמרות במכשיר זה.</td>
+          <td>יצירת הנחיות אישיות או הוספת הנחיות ציבוריות למועדפים.</td>
+        </tr>
+        <tr>
+          <th scope="row">מציאתה מחדש</th>
+          <td>הקלידו <code>/prompts review</code> כדי לחפש את “review” בשמות ההנחיות ובטקסט שלהן.</td>
+          <td>הקלדת <code>/</code> או שימוש בלחצן ספריית ההנחיות בתיבת הצ׳אט.</td>
+        </tr>
+        <tr>
+          <th scope="row">התאמתה</th>
+          <td>הכניסו את ההנחיה כטיוטה, ערכו אותה לדף הנוכחי ושלחו כשהיא מוכנה.</td>
+          <td>ענו על שאלות התבנית, למשל איזה נושא להקיף או באיזו שפה להשתמש.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>למשל, שמרו את ההנחיה “רשמו את תאריך החידוש, חלון הביטול והעמלות.” הכניסו אותה בדף של כל ספק והוסיפו תנאים שתרצו לבדוק.</p>
+    <p>עיינו ב<a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">מדריך הצ׳אט וספריית ההנחיות של Monica</a> וב<a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">תבניות ההנחיות של Monica</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

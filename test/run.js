@@ -17821,9 +17821,9 @@ test('active WebBrain Compass provider keeps delivery checkpoints advisory', asy
   }
 });
 
-test('eighth Ask or Act observation stops the tool batch for done-only delivery', async () => {
+test('the active mode’s observation limit stops the tool batch for done-only delivery', async () => {
   for (const [label, AgentClass] of [['chrome', AgentCh], ['firefox', AgentFx]]) {
-    for (const mode of ['ask', 'act']) {
+    for (const [mode, limit] of [['ask', 24], ['act', 8], ['dev', 8]]) {
       const agent = new AgentClass({ getVisionProvider: async () => null });
       const tabId = `${label}-${mode}-delivery`;
       const messages = [];
@@ -17838,9 +17838,9 @@ test('eighth Ask or Act observation stops the tool batch for done-only delivery'
       agent._persist = () => { };
       agent.executeTool = async (_tabId, name, args) => {
         executed.push(args.url);
-        return { success: true, content: `Evidence from ${args.url}` };
+        return { success: false, error: `No evidence at ${args.url}` };
       };
-      const toolCalls = Array.from({ length: 9 }, (_, index) => ({
+      const toolCalls = Array.from({ length: limit + 1 }, (_, index) => ({
         id: `${mode}_research_${index + 1}`,
         function: {
           name: 'research_url',
@@ -17859,12 +17859,12 @@ test('eighth Ask or Act observation stops the tool batch for done-only delivery'
         8,
       );
 
-      assert.equal(result.action, 'deliver', `${label}/${mode}: eighth observation did not leave the browser loop`);
+      assert.equal(result.action, 'deliver', `${label}/${mode}: observation ${limit} did not leave the browser loop`);
       assert.equal(result.status, 'delivery_required', `${label}/${mode}: delivery status missing`);
-      assert.equal(executed.length, 8, `${label}/${mode}: calls after the second checkpoint should not execute`);
-      const eighthResult = messages.find(message => message.tool_call_id === `${mode}_research_8`);
-      assert.match(eighthResult?.content || '', /DELIVERY REQUIRED/, `${label}/${mode}: terminal delivery instruction missing from the eighth result`);
-      const skipped = JSON.parse(messages.find(message => message.tool_call_id === `${mode}_research_9`)?.content || '{}');
+      assert.equal(executed.length, limit, `${label}/${mode}: calls past the observation limit should not execute`);
+      const terminalResult = messages.find(message => message.tool_call_id === `${mode}_research_${limit}`);
+      assert.match(terminalResult?.content || '', /DELIVERY REQUIRED/, `${label}/${mode}: terminal delivery instruction missing at the limit`);
+      const skipped = JSON.parse(messages.find(message => message.tool_call_id === `${mode}_research_${limit + 1}`)?.content || '{}');
       assert.equal(skipped.skipped, true, `${label}/${mode}: sibling call after escalation was not closed`);
       assert.match(skipped.error || '', /terminal done turn/i, `${label}/${mode}: sibling skip reason mismatch`);
     }
@@ -47967,7 +47967,7 @@ test('Edge hides the inert new-tab opt-out and never navigates to blocked local-
   assert.match(sidepanelJs, /import \{ isEdgeBrowser \} from '\.\/install\.js'/, 'sidepanel.js should import the Edge check');
   assert.match(sidepanelJs, /getElementById\('ob-newtab'\)\?\.toggleAttribute\('hidden', true\)/, 'onboarding should hide the new-tab opt-out on Edge');
   // The shipped new-tab gate must not hand Edge to the blocked chrome-search scheme.
-  const gate = fs.readFileSync(path.join(ROOT, 'newtab/src/lib/gate.js'), 'utf8');
+  const gate = fs.readFileSync(path.join(ROOT, 'src/newtab/src/lib/gate.js'), 'utf8');
   assert.doesNotMatch(gate, /EDGE_DEFAULT_NEWTAB/, 'the gate must not keep an Edge handover target');
   assert.match(gate, /if \(isEdge\(env\)\) return null/, 'the gate must skip the handover on Edge');
   for (const bundle of ['src/chrome', 'src/firefox']) {
@@ -56162,9 +56162,13 @@ test('selection shortcut localizations cover every interface locale with browser
   ];
   const expectedKeys = [
     'addSelectionToChat', 'askAbout', 'askFollowUp', 'askHighlightedText', 'askQuestion', 'askSelection', 'autoDetect',
+    'copySave', 'copySource', 'saveSelection', 'saved', 'copied', 'copyFailed', 'saveFailed',
+    'selectionFull', 'selectionLong', 'selectionPrivate',
     'continueInPanel', 'cutOff', 'explain', 'hideShortcut', 'humanize', 'includePageContext', 'inlineFailed', 'more',
     'openChat', 'proofread', 'quiz', 'retry', 'sendFailed', 'sendFollowUp', 'sendQuestion', 'sentManual', 'summarize',
     'translate', 'translateTo', 'working',
+    'languageStyle', 'standard', 'alternatives', 'dictionary', 'formal', 'casual', 'clear', 'shorter', 'friendly',
+    'copyAnswer', 'answerCopied',
   ].sort();
 
   for (const [label, locales, getLocalization, normalizeLocale] of [
@@ -59285,7 +59289,7 @@ test('selection shortcut is shipped, enabled by default, and keeps browser-speci
     assert.match(content, /submitSelection\(button\.dataset\.action, '', interfaceLanguage\)/, `${label}: every floating preset should submit directly in the plugin language`);
     assert.match(content, /const LOCALIZATION_MESSAGE = 'WB_SELECTION_SHORTCUT_LOCALIZATION';/, `${label}: floating shortcuts should request their labels from the extension background`);
     assert.match(content, /language: action === 'custom' \? undefined : \(language \|\| interfaceLanguage\)/, `${label}: fixed actions should carry the interface language while custom questions stay untouched`);
-    assert.match(content, /\.\.\.\(action === 'custom' \? \{ includePageContext: includePageContext\?\.checked === true \} : \{\}\)/, `${label}: only custom questions should submit the full-context choice`);
+    assert.match(content, /\.\.\.\(action === 'custom' \? \{ includePageContext: !snapshot\.fromTextField && includePageContext\?\.checked === true \} : \{\}\)/, `${label}: only custom questions should submit the full-context choice`);
     assert.match(content, /function applyLocalization\(\)[\s\S]*?host\.dir = localization\.dir;[\s\S]*?\.action-label`\);[\s\S]*?label\.textContent = strings\[action\];/, `${label}: localization should update action labels without replacing their icons`);
     assert.match(content, /shortcut\.setAttribute\('aria-label', strings\.askHighlightedText\);[\s\S]*?popup\.setAttribute\('aria-label', strings\.askHighlightedText\);/, `${label}: webpage shortcut localization should retain the selected-text prompt`);
     assert.match(content, /<div class="shortcut" role="toolbar" aria-label="Ask WebBrain about this" hidden>[\s\S]*?data-inline="translate"[\s\S]*?data-inline="explain"[\s\S]*?data-inline="proofread"[\s\S]*?data-more aria-haspopup="dialog" aria-expanded="false"[\s\S]*?<\/div>\s*<div class="popup"/, `${label}: the page shortcut should be a Translate | Explain | Proofread | More… bar`);

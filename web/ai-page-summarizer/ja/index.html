@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI でどんなウェブページも要約 — 無料・オープンソース | WebBrain</title>
-  <meta name="description" content="ブラウザのサイドパネルでワンクリック:あらゆるウェブページ、記事、レポート、PDF を AI で要約。読み取り専用の質問モード、長文書対応、多言語回答、ローカルモデル対応。無料でオープンソース。">
+  <meta name="description" content="サイドパネルでウェブページと PDF を要約。見出しをたどって記事の案内を受けたり、引用箇所を探したり、ビジョンモデルにグラフを解説させたりできます。">
   <meta property="og:title" content="AI でどんなウェブページも要約 — 無料・オープンソース | WebBrain">
-  <meta property="og:description" content="ブラウザのサイドパネルでワンクリック:あらゆるウェブページ、記事、レポート、PDF を AI で要約。読み取り専用の質問モード、長文書対応、多言語回答、ローカルモデル対応。無料でオープンソース。">
+  <meta property="og:description" content="サイドパネルでウェブページと PDF を要約。見出しをたどって記事の案内を受けたり、引用箇所を探したり、ビジョンモデルにグラフを解説させたりできます。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-page-summarizer/ja/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI でどんなウェブページも要約 — 無料・オープンソース | WebBrain">
-  <meta name="twitter:description" content="ブラウザのサイドパネルでワンクリック:あらゆるウェブページ、記事、レポート、PDF を AI で要約。読み取り専用の質問モード、長文書対応、多言語回答、ローカルモデル対応。無料でオープンソース。">
+  <meta name="twitter:description" content="サイドパネルでウェブページと PDF を要約。見出しをたどって記事の案内を受けたり、引用箇所を探したり、ビジョンモデルにグラフを解説させたりできます。">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "ブラウザのサイドパネルでワンクリック:あらゆるウェブページ、記事、レポート、PDF を AI で要約。読み取り専用の質問モード、長文書対応、多言語回答、ローカルモデル対応。無料でオープンソース。",
+      "description": "サイドパネルでウェブページと PDF を要約。見出しをたどって記事の案内を受けたり、引用箇所を探したり、ビジョンモデルにグラフを解説させたりできます。",
       "url": "https://webbrain.one/ai-page-summarizer/ja/",
       "inLanguage": "ja-JP",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -76,7 +76,7 @@
           "name": "PDF は要約できる?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい——ブラウザで PDF を開いて頼んでください。WebBrain は進捗を見せながら文書を読み、特定のセクションについての質問にも答えられます。"
+            "text": "はい、PDF に読めるテキストが含まれていれば。画像やスキャンは、ビジョンモデルが見える範囲の解説を手伝ってくれます。"
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "非常に長い記事は?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "賢いコンテキスト管理が分割して読み進めます:続き読みでページの残りを取得し、トークンに配慮した切り詰めが会話をモデルのウィンドウ内に保ちます。"
+            "text": "WebBrain は長いページを分割して読みます。どのセクションを読んだか尋ね、読み飛ばしたセクションの精読を頼みましょう。"
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "課金ページでも動く?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "あなたに見えるものは WebBrain にも読めます——ログイン済みブラウザを使うからです。課金ウォールが本文を塞いでいるときは、それを正直に報告します。"
+            "text": "WebBrain が要約できるのは、アクセスできるテキストだけです。プレビューしか見えない場合、回答が全文をカバーしているか確認してください。"
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "要約でページは変わる?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "変わりません。質問モードは既定で読み取り専用:何もクリックせず、何も送信せず、何も変更しません。ページを見るために Cookie バナーを閉じることがあり、その際はそう伝えます。"
+            "text": "質問モードは読み取り専用です。フォームの送信やページの変更なしに、要約の確認と追加の質問ができます。"
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "どのモデルを使うべき?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "どれでも。要約は Ollama や LM Studio 経由の小型ローカルモデルでも十分な軽さ。複数ページにまたがる統合が必要ならクラウドモデルを。"
+            "text": "Ollama や LM Studio 経由なら、ローカルモデルでテキストを要約できます。切り抜いた図について尋ねるには、画像を入力できるモデルを選んでください。"
           }
         }
       ]
@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -761,7 +784,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI ページ要約</p>
       <h1 id="landing-title">どんなウェブページも要約——記事、レポート、PDF</h1>
-      <p class="lede">ページを開いて「これを要約して」と頼むだけ。WebBrain はスクロールし、展開し、構造をたどりながら文書全体を読み、あなたの言語で答えます。読み取り専用の質問モードなので、読んでいる間にページ上の何も変わりません。</p>
+      <p class="lede">記事やレポートの要点を尋ねましょう。詳細が大事なら、その箇所に戻り、周囲のセクションを読むか、グラフを選んで詳しく確かめられます。</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">拡張をインストール</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub でスター</a>
@@ -844,9 +867,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">仕組み</h2>
     <div class="steps">
-      <div class="step-card"><h3>ページを開く</h3><p>記事、レポート、長文読み物、PDF、ダッシュボードでも——読む時間のないものなら何でも。</p></div>
-      <div class="step-card"><h3>質問する</h3><p>「これを 5 箇条で要約して。」質問モードは読み取り専用:クリックも送信も変更もせず、ページから答えます。</p></div>
-      <div class="step-card"><h3>深掘りする</h3><p>同じ会話で続けられます:「価格については何て書いてある?」「もう 1 つのタブと比較して。」コンテキストはターンをまたいで引き継がれます。</p></div>
+      <div class="step-card"><h3>ページを開く</h3><p>ブラウザで読める記事、レポート、PDF から始めます。</p></div>
+      <div class="step-card"><h3>短い要約を頼む</h3><p>「3 つの主要な発見を、それぞれを支える文の引用つきで教えて」と試してみてください。</p></div>
+      <div class="step-card"><h3>表現を確かめる</h3><p>回答の下で <strong>ページ上で表示</strong> を選ぶと、対応ウェブページ上の一致箇所を探せます。その前後も読みましょう。</p></div>
     </div>
   </section>
 
@@ -861,20 +884,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">何ができるか</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>長い文書</h3><p>続き読みが長いページの残りを分割して取得し、履歴の切り詰めがモデルのウィンドウ内に保ちます——小型のローカルモデルでも。</p></div>
-      <div class="feature-card"><h3>PDF も</h3><p>ブラウザで PDF を開いて同じ質問を——文書読み取りは進捗を表示しながら進みます。</p></div>
-      <div class="feature-card"><h3>多言語</h3><p>インターフェースは 22 言語で提供され、回答もあなたの言語で——外国語ページの要約も含めて。</p></div>
-      <div class="feature-card"><h3>課金ウォールに注意</h3><p>課金ウォールが本文を隠しているなら、ティーザーの要約で誤魔化さずその旨を正直に伝えます。</p></div>
+      <div class="feature-card"><h3>ガイド付き読解</h3><p><strong>ページ操作</strong> で <strong>ページの内容を順に案内</strong> を選べば、見出しを移動しながらセクションについて質問できます。</p></div>
+      <div class="feature-card"><h3>PDF の要約</h3><p>テキスト抽出可能な PDF の、特定のページやセクションについて尋ねられます。</p></div>
+      <div class="feature-card"><h3>範囲を指定して解説</h3><p>グラフと凡例を選択し、切り抜きを確認してビジョンモデルへ送ります。何が変わったのか、グラフの単位は何かを尋ねましょう。</p></div>
+      <div class="feature-card"><h3>多言語の要約</h3><p>自分の言語で要約を頼み、重要用語は原文のまま残せます。</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">みんなの使い方</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>長文記事とニュースレター</h3><p>注目すべきものを見極め、そうでないものは概要だけ得る。</p></div>
-      <div class="feature-card"><h3>論文とレポート</h3><p>実際の文書から、方法、発見、留意点を箇条書きで。</p></div>
-      <div class="feature-card"><h3>規約、ポリシー、契約書</h3><p>そのページがあなたに何を約束させるかを見つける。</p></div>
-      <div class="feature-card"><h3>スレッドとコメント欄</h3><p>投稿だけでなく、議論を要約。</p></div>
+      <div class="feature-card"><h3>長文記事とニュースレター</h3><p>主張の骨格をつかみ、精読すべきセクションを見極める。</p></div>
+      <div class="feature-card"><h3>論文とレポート</h3><p>手法、結果、限界を確認。<a href="/ai-research-assistant/ja/#webbrain-vs-moonlight">Moonlight との比較：論文の読み方</a>もご覧ください。</p></div>
+      <div class="feature-card"><h3>規約とポリシー</h3><p>解約の締切を見つけ、どんな例外が適用されるかを確認。</p></div>
+      <div class="feature-card"><h3>スレッドとコメント</h3><p>投稿者の主張と、表示される返信中の反論を切り分ける。</p></div>
     </div>
   </section>
 
@@ -887,28 +910,56 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain と DeepL の違い：翻訳とテキスト編集</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">タスク</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">フレーズを翻訳</th>
+          <td><strong>翻訳 → 文体 → 別の表現</strong> を選ぶと、モデルが文章の別の言い回しを提案してくれます。</td>
+          <td>テキストを選択して対象言語を選び、翻訳ウィンドウで代替案を確認します。</td>
+        </tr>
+        <tr>
+          <th scope="row">用語を確認</th>
+          <td>120 文字以下の選択範囲なら、<strong>辞書</strong> でモデルに用語の説明を頼めます。</td>
+          <td>辞書で単語を引くか、代替訳を確認できます。</td>
+        </tr>
+        <tr>
+          <th scope="row">返信を練り直す</th>
+          <td><strong>校正</strong> で、より短く、明確に、フォーマルに、親しみやすく。仕上がったら結果をコピーします。</td>
+          <td>DeepL Write で文法と語調を整え、入力欄のテキストを置き換えます。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain は選択範囲を設定済みのモデルに送信します。提案を確認している間、元の文章はそのまま残ります。</p>
+    <p><a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">DeepL の翻訳ガイド</a>、<a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">DeepL Write ガイド</a>、<a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">DeepL の Chrome 拡張機能</a>を参照してください。</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">疑問に答えます</h2>
     <div class="faq-list">
       <details class="faq-item">
         <summary>PDF は要約できる?</summary>
-        <div class="faq-a">はい——ブラウザで PDF を開いて頼んでください。WebBrain は進捗を見せながら文書を読み、特定のセクションについての質問にも答えられます。</div>
+        <div class="faq-a">はい、PDF に読めるテキストが含まれていれば。画像やスキャンは、ビジョンモデルが見える範囲の解説を手伝ってくれます。</div>
       </details>
       <details class="faq-item">
         <summary>非常に長い記事は?</summary>
-        <div class="faq-a">賢いコンテキスト管理が分割して読み進めます:続き読みでページの残りを取得し、トークンに配慮した切り詰めが会話をモデルのウィンドウ内に保ちます。</div>
+        <div class="faq-a">WebBrain は長いページを分割して読みます。どのセクションを読んだか尋ね、読み飛ばしたセクションの精読を頼みましょう。</div>
       </details>
       <details class="faq-item">
         <summary>課金ページでも動く?</summary>
-        <div class="faq-a">あなたに見えるものは WebBrain にも読めます——ログイン済みブラウザを使うからです。課金ウォールが本文を塞いでいるときは、それを正直に報告します。</div>
+        <div class="faq-a">WebBrain が要約できるのは、アクセスできるテキストだけです。プレビューしか見えない場合、回答が全文をカバーしているか確認してください。</div>
       </details>
       <details class="faq-item">
         <summary>要約でページは変わる?</summary>
-        <div class="faq-a">変わりません。質問モードは既定で読み取り専用:何もクリックせず、何も送信せず、何も変更しません。ページを見るために Cookie バナーを閉じることがあり、その際はそう伝えます。</div>
+        <div class="faq-a">質問モードは読み取り専用です。フォームの送信やページの変更なしに、要約の確認と追加の質問ができます。</div>
       </details>
       <details class="faq-item">
         <summary>どのモデルを使うべき?</summary>
-        <div class="faq-a">どれでも。要約は Ollama や LM Studio 経由の小型ローカルモデルでも十分な軽さ。複数ページにまたがる統合が必要ならクラウドモデルを。</div>
+        <div class="faq-a">Ollama や LM Studio 経由なら、ローカルモデルでテキストを要約できます。切り抜いた図について尋ねるには、画像を入力できるモデルを選んでください。</div>
       </details>
     </div>
   </section>

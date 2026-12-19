@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Carga la página</h3><p>Abre la página y expande las secciones que quieras conservar. Espera a que se carguen las imágenes y demás contenido.</p></div>
       <div class="step-card"><h3>Captura la página completa</h3><p>Escribe <code>/screenshot --full-page</code> en WebBrain. Deja la pestaña quieta mientras WebBrain se desplaza y restaura tu posición.</p></div>
-      <div class="step-card"><h3>Revisa la vista previa</h3><p>Elige <strong>Guardar como…</strong> para conservar el PNG. Si envías un mensaje con la imagen adjunta, revísala antes por si contiene datos privados.</p></div>
+      <div class="step-card"><h3>Revisa la vista previa</h3><p>Elige <strong>Guardar como…</strong> para el PNG original o <strong>Anotar</strong> para guardar una copia editada. Revisa por separado cualquier adjunto del chat antes de enviarlo.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain y Scrnli comparados: anotar capturas de pantalla</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Tarea</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Capturar una página</th>
+          <td>Captura la pestaña visible o la página completa, incluidos los paneles con desplazamiento admitidos.</td>
+          <td>Elige la página entera, el área visible o una región seleccionada.</td>
+        </tr>
+        <tr>
+          <th scope="row">Anotar un detalle</th>
+          <td>Abre <strong>Anotar</strong> para dibujar una flecha, resaltar texto o cubrir un detalle con un recuadro opaco.</td>
+          <td>Añade flechas, resaltados, dibujos o texto en el editor de capturas.</td>
+        </tr>
+        <tr>
+          <th scope="row">Compartir el resultado</th>
+          <td>Guarda un PNG aparte con tus ediciones y comparte ese archivo.</td>
+          <td>Descarga la captura editada o crea un enlace para compartirla.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Los recuadros de cobertura se aplican solo a la copia exportada. El original y cualquier imagen ya adjuntada a tu chat permanecen intactos.</p>
+    <p>Consulta las <a href="https://scrnli.com/" target="_blank" rel="noopener">herramientas de captura de pantalla de Scrnli</a> y el <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">tutorial de la extensión de Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

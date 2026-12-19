@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Muat halamannya</h3><p>Buka halaman dan perluas bagian mana pun yang ingin Anda simpan. Tunggu hingga gambar dan konten lain termuat.</p></div>
       <div class="step-card"><h3>Tangkap sepanjang halaman</h3><p>Ketik <code>/screenshot --full-page</code> di WebBrain. Biarkan tab tetap selama WebBrain menggulir dan mengembalikan posisi Anda.</p></div>
-      <div class="step-card"><h3>Periksa pratinjau</h3><p>Pilih <strong>Simpan sebagai…</strong> untuk menyimpan PNG-nya. Jika Anda mengirim pesan dengan gambar terlampir, periksa dulu detail pribadinya.</p></div>
+      <div class="step-card"><h3>Periksa pratinjau</h3><p>Pilih <strong>Simpan sebagai…</strong> untuk PNG asli atau <strong>Tandai</strong> untuk menyimpan salinan hasil suntingan. Periksa setiap lampiran obrolan secara terpisah sebelum mengirim.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain vs. Scrnli: anotasi tangkapan layar</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Tugas</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Tangkap halaman</th>
+          <td>Tangkap tab yang terlihat atau seluruh halaman, termasuk panel gulir yang didukung.</td>
+          <td>Pilih seluruh halaman, area yang terlihat, atau area terpilih.</td>
+        </tr>
+        <tr>
+          <th scope="row">Tandai detail</th>
+          <td>Buka <strong>Tandai</strong> untuk menggambar panah, menyorot teks, atau menutupi detail dengan kotak pejal.</td>
+          <td>Tambahkan panah, sorotan, coretan, atau teks di editor tangkapan layar.</td>
+        </tr>
+        <tr>
+          <th scope="row">Bagikan hasilnya</th>
+          <td>Simpan PNG terpisah berisi suntingan Anda dan bagikan berkas itu.</td>
+          <td>Unduh tangkapan layar yang diedit atau buat tautan berbagi.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Kotak penutup hanya berlaku pada salinan hasil ekspor. Gambar asli dan gambar yang sudah terlampir di obrolan Anda tetap tidak berubah.</p>
+    <p>Lihat <a href="https://scrnli.com/" target="_blank" rel="noopener">alat tangkapan layar Scrnli</a> dan <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">tutorial ekstensi Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

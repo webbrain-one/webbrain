@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>โหลดหน้า</h3><p>เปิดหน้าเว็บและขยายส่วนที่ต้องการเก็บไว้ รอให้รูปภาพและเนื้อหาอื่นโหลดเสร็จ</p></div>
       <div class="step-card"><h3>จับภาพทั้งหน้า</h3><p>พิมพ์ <code>/screenshot --full-page</code> ใน WebBrain ปล่อยแท็บนิ่งไว้ขณะ WebBrain เลื่อนหน้าและคืนตำแหน่งให้คุณ</p></div>
-      <div class="step-card"><h3>ตรวจดูตัวอย่าง</h3><p>เลือก <strong>บันทึกเป็น…</strong> เพื่อเก็บ PNG ไว้ ถ้าจะส่งข้อความแนบภาพนี้ ตรวจหารายละเอียดส่วนตัวก่อน</p></div>
+      <div class="step-card"><h3>ตรวจดูตัวอย่าง</h3><p>เลือก <strong>บันทึกเป็น…</strong> เพื่อเก็บ PNG ต้นฉบับ หรือ <strong>ทำเครื่องหมาย</strong> เพื่อบันทึกสำเนาที่แก้ไขแล้ว ตรวจไฟล์ที่แนบในแชตแยกอีกชั้นก่อนส่ง</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">เปรียบเทียบ WebBrain กับ Scrnli: การใส่เครื่องหมายบนภาพหน้าจอ</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">งาน</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">จับภาพหน้าเว็บ</th>
+          <td>จับภาพเฉพาะที่เห็นในแท็บหรือทั้งหน้า รวมถึงแผงเลื่อนที่รองรับ</td>
+          <td>เลือกทั้งหน้า เฉพาะที่เห็นบนจอ หรือพื้นที่ที่ลากครอบ</td>
+        </tr>
+        <tr>
+          <th scope="row">ทำเครื่องหมายจุดที่ต้องการ</th>
+          <td>เปิด <strong>ทำเครื่องหมาย</strong> เพื่อวาดลูกศร ไฮไลต์ข้อความ หรือปิดทับรายละเอียดด้วยกล่องสีทึบ</td>
+          <td>เพิ่มลูกศร ไฮไลต์ ภาพวาด หรือข้อความในตัวแก้ไขภาพหน้าจอ</td>
+        </tr>
+        <tr>
+          <th scope="row">แชร์ผลลัพธ์</th>
+          <td>บันทึก PNG แยกอีกไฟล์พร้อมงานแก้ไขของคุณ แล้วแชร์ไฟล์นั้น</td>
+          <td>ดาวน์โหลดภาพหน้าจอที่แก้ไขแล้ว หรือสร้างลิงก์สำหรับแชร์</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>กล่องปิดทับมีผลกับสำเนาที่ส่งออกเท่านั้น ภาพต้นฉบับและภาพที่แนบไว้ในแชตอยู่แล้วจะคงเดิมไม่เปลี่ยน</p>
+    <p>ดู <a href="https://scrnli.com/" target="_blank" rel="noopener">เครื่องมือจับภาพหน้าจอของ Scrnli</a> และ <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">บทเรียนใช้ส่วนขยาย Scrnli</a></p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { firefox } from 'playwright';
 import { build } from 'esbuild';
-import { BidiSession } from '../firefox-companion/session.mjs';
+import { BidiSession } from '../src/firefox-companion/session.mjs';
 
 // Exercise production BiDi declarations against real Firefox DOM and trusted
 // keyboard input. The transport shim changes only how native keys are delivered;

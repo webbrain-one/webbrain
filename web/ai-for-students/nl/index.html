@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -854,7 +877,7 @@ Schakel over naar de tabel om beide kanten van elke kaart te bekijken.</p>
     <div class="card-grid">
       <div class="feature-card"><h3>Leg het eenvoudig uit</h3><p>Gewone taal, een concrete analogie, benodigde voorkennis uitgelegd en de belangrijkste leerpunten.</p></div>
       <div class="feature-card"><h3>Flashcards &amp; quizzen</h3><p>Onthul één antwoord tegelijk. Schakel over naar Tabel om alle vragen en antwoorden te bekijken en keer daarna terug naar dezelfde kaart.</p></div>
-      <div class="feature-card"><h3>Collegesamenvattingen</h3><p>Vat een opgenomen college samen of zet zijn transcript om in flashcards.</p></div>
+      <div class="feature-card"><h3>Collegesamenvattingen</h3><p>Vat een college samen of maak flashcards van het transcript. Voor openbare colleges die je mag opslaan, <a href="/video-downloader/nl/#webbrain-vs-cococut">vergelijk audiodownloads van WebBrain en CocoCut</a>.</p></div>
       <div class="feature-card"><h3>Deadline-bewust plannen</h3><p>Lees Canvas, Google Classroom, Schoology of D2L en bouw een dag-voor-dagplanning.</p></div>
     </div>
   </section>
@@ -865,7 +888,7 @@ Schakel over naar de tabel om beide kanten van elke kaart te bekijken.</p>
       <div class="feature-card"><h3>Tentamenherhaling</h3><p>Zet een hoofdstuk of college om in kaarten en een oefenquiz.</p></div>
       <div class="feature-card"><h3>Een moeilijk onderwerp begrijpen</h3><p>Krijg een uitleg in gewone taal met de benodigde voorkennis.</p></div>
       <div class="feature-card"><h3>Op de hoogte blijven van deadlines</h3><p>Zie wat moet worden ingeleverd en risico loopt, over al je vakken heen.</p></div>
-      <div class="feature-card"><h3>Sneller lezen</h3><p>Vat lange artikelen en pdf&#39;s samen voordat je beslist wat je nauwkeurig leest.</p></div>
+      <div class="feature-card"><h3>Sneller lezen</h3><p>Vlucht een paper en volg dan het bewijs. <a href="/ai-research-assistant/nl/#webbrain-vs-google-scholar-pdf-reader">Vergelijk de pdf-navigatie van WebBrain en Google Scholar PDF Reader</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ Schakel over naar de tabel om beide kanten van elke kaart te bekijken.</p>
       <strong>Maak flashcards van Wikipedia</strong>
       <p>Zet het artikel over fotosynthese om in een korte quiz en controleer je antwoorden tegen de bron.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain en Scribbr: citeren en literatuurlijst</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Een bron herkennen</th>
+          <td>Bewaar een passage met de titel, auteur en datum die de pagina of pdf biedt.</td>
+          <td>Vind een bron op titel, URL, ISBN of DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een passage citeren</th>
+          <td>Kopieer een opzet voor een in-tekstcitaat (APA of MLA) met de pdf-pagina wanneer beschikbaar.</td>
+          <td>Genereer in-tekstcitaten in stijlen zoals APA, MLA, Chicago en Harvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een literatuurlijst maken</th>
+          <td>Kies <strong>Opgeslagen selecties → Bronvermeldingen kopiëren</strong> voor een lijst zonder duplicaten.</td>
+          <td>Exporteer je literatuurlijst naar Word of Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>APA-, MLA- en BibTeX-literatuurvermeldingen in WebBrain vereisen een titel, auteur en jaar. Kies Markdown om onvolledige bronnen op te nemen. Controleer namen, datums en gedrukte paginanummers voordat je inlevert.</p>
+    <p>Zie de <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

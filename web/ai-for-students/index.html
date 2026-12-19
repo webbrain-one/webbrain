@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -854,7 +877,7 @@ Switch to the table to review both sides of every card.</p>
     <div class="card-grid">
       <div class="feature-card"><h3>Explain it simply</h3><p>Plain language, a concrete analogy, prerequisite terms defined, and the key takeaways.</p></div>
       <div class="feature-card"><h3>Flashcards &amp; quizzes</h3><p>Reveal one answer at a time. Switch to Table to review every question and answer, then return to the same card.</p></div>
-      <div class="feature-card"><h3>Lecture summaries</h3><p>Summarize a recorded lecture or turn its transcript into flashcards.</p></div>
+      <div class="feature-card"><h3>Lecture summaries</h3><p>Summarize a lecture or make flashcards from its transcript. For public lectures you have permission to save, <a href="/video-downloader/#webbrain-vs-cococut">compare audio downloads in WebBrain and CocoCut</a>.</p></div>
       <div class="feature-card"><h3>Deadline-aware planning</h3><p>Read Canvas, Google Classroom, Schoology or D2L and build a day-by-day plan.</p></div>
     </div>
   </section>
@@ -865,7 +888,7 @@ Switch to the table to review both sides of every card.</p>
       <div class="feature-card"><h3>Exam revision</h3><p>Convert a chapter or lecture into cards and a practice quiz.</p></div>
       <div class="feature-card"><h3>Understand a hard topic</h3><p>Get a plain-language explanation with the prerequisites.</p></div>
       <div class="feature-card"><h3>Stay on top of due dates</h3><p>See what is due and at risk across your courses.</p></div>
-      <div class="feature-card"><h3>Read faster</h3><p>Summarize long articles and PDFs before deciding what to read closely.</p></div>
+      <div class="feature-card"><h3>Read faster</h3><p>Skim a paper, then follow the evidence. <a href="/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader">Compare PDF navigation in WebBrain and Google Scholar PDF Reader</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ Switch to the table to review both sides of every card.</p>
       <strong>Make flashcards from Wikipedia</strong>
       <p>Turn the photosynthesis article into a short quiz and check your answers against the source.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain vs. Scribbr Citation Generator for coursework citations</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Task</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Identify a source</th>
+          <td>Save a passage with the title, author and date provided by the page or PDF.</td>
+          <td>Find a source by title, URL, ISBN or DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">Cite a passage</th>
+          <td>Copy an APA or MLA in-text draft with the PDF page when available.</td>
+          <td>Generate in-text citations in styles including APA, MLA, Chicago and Harvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">List sources</th>
+          <td>Choose <strong>Saved selections → Copy references</strong> to copy a list with duplicates removed.</td>
+          <td>Export your reference list to Word or Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>APA, MLA and BibTeX bibliography entries in WebBrain require a title, author and year. Choose Markdown to include incomplete sources. Check names, dates and printed page numbers before submitting.</p>
+    <p>See the <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

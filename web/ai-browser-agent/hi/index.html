@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>मिनटों में WebBrain सेट करें</strong>
       <p>इंस्टॉल करें, मॉडल चुनें और अपना पहला काम चलाएं — स्क्रीनशॉट्स के साथ।</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">WebBrain बनाम Monica: ब्राउज़र में प्रॉम्प्ट दोबारा इस्तेमाल करना</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">काम</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">प्रॉम्प्ट सेव करें</th>
+          <td>प्रॉम्प्ट को नाम दीजिए और उसका टेक्स्ट सेव कीजिए। इस डिवाइस पर 50 तक प्रॉम्प्ट रख सकते हैं।</td>
+          <td>अपने पर्सनल प्रॉम्प्ट बनाएं या पब्लिक प्रॉम्प्ट फ़ेवरिट में जोड़ें।</td>
+        </tr>
+        <tr>
+          <th scope="row">दोबारा खोजें</th>
+          <td><code>/prompts review</code> टाइप कीजिए — प्रॉम्प्ट के नाम और टेक्स्ट में “review” ढूंढने के लिए।</td>
+          <td><code>/</code> टाइप करें या चैट बॉक्स में प्रॉम्प्ट लाइब्रेरी बटन दबाएं।</td>
+        </tr>
+        <tr>
+          <th scope="row">ज़रूरत के हिसाब से ढालें</th>
+          <td>प्रॉम्प्ट ड्राफ्ट के रूप में डालिए, मौजूदा पेज के लिए एडिट कीजिए और तैयार हो भेजिए।</td>
+          <td>टेम्पलेट के सवालों के जवाब दें — कौन सा टॉपिक रखना है, कौन सी भाषा इस्तेमाल करनी है।</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>मिसाल के तौर पर “रिन्यूअल की तारीख़, कैंसिलेशन की विंडो और फ़ीस बताइए।” सेव कीजिए। हर सप्लायर के पेज पर इसे डालिए और जो शर्तें जांचनी हों जोड़ दीजिए।</p>
+    <p>Monica की <a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">चैट और प्रॉम्प्ट लाइब्रेरी गाइड</a> और <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">प्रॉम्प्ट टेम्पलेट्स</a> देखिए।</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

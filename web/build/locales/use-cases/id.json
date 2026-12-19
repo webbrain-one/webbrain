@@ -165,11 +165,11 @@
       },
       {
         "title": "Pilih “Ringkas senyawa ini”",
-        "body": "Minta WebBrain meringkas senyawa itu. Cocokkan ID PubChem dalam jawaban dengan angka pada rekaman."
+        "body": "Pilih aksi yang disarankan atau buka lagi di Tindakan halaman saat obrolan. Cocokkan ID PubChem dalam jawaban dengan angka pada rekaman."
       },
       {
         "title": "Periksa nilainya terhadap sumbernya",
-        "body": "Cari C₈H₁₀N₄O₂ dan 194,19 g/mol di halaman kafeina. Sertakan satuan dan tautan rekaman bersama nilainya di catatan Anda."
+        "body": "Cari C₈H₁₀N₄O₂ dan 194,19 g/mol di halaman kafeina. Pilih sebuah nilai beserta satuannya, lalu pilih Lainnya… → Salin dan simpan → Salin dengan sumber untuk menyimpan tautan rekaman."
       }
     ],
     "transcript": "Berapa bobot molekul kafeina? Buka rekamannya di PubChem.\nPilih “Ringkas senyawa ini” dan pastikan nomor rekamannya cocok.\nWebBrain mencantumkan rumusnya dan bobot 194,19 gram per mol.\nBandingkan kedua nilai dengan rekaman aslinya. Sertakan satuannya bersama angkanya.",

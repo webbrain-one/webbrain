@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resume cualquier página web con IA — Gratis, de código abierto | WebBrain</title>
-  <meta name="description" content="Un clic en el panel lateral de tu navegador: resume cualquier página web, artículo, informe o PDF con IA. Modo Preguntar de solo lectura, soporte de documentos largos, respuestas multilingües y soporte de modelos locales. Gratis y de código abierto.">
+  <meta name="description" content="Resume páginas web y PDF en el panel lateral. Recorre un artículo por títulos, encuentra un pasaje citado o pide a un modelo de visión que explique un gráfico.">
   <meta property="og:title" content="Resume cualquier página web con IA — Gratis, de código abierto | WebBrain">
-  <meta property="og:description" content="Un clic en el panel lateral de tu navegador: resume cualquier página web, artículo, informe o PDF con IA. Modo Preguntar de solo lectura, soporte de documentos largos, respuestas multilingües y soporte de modelos locales. Gratis y de código abierto.">
+  <meta property="og:description" content="Resume páginas web y PDF en el panel lateral. Recorre un artículo por títulos, encuentra un pasaje citado o pide a un modelo de visión que explique un gráfico.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-page-summarizer/es/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Resume cualquier página web con IA — Gratis, de código abierto | WebBrain">
-  <meta name="twitter:description" content="Un clic en el panel lateral de tu navegador: resume cualquier página web, artículo, informe o PDF con IA. Modo Preguntar de solo lectura, soporte de documentos largos, respuestas multilingües y soporte de modelos locales. Gratis y de código abierto.">
+  <meta name="twitter:description" content="Resume páginas web y PDF en el panel lateral. Recorre un artículo por títulos, encuentra un pasaje citado o pide a un modelo de visión que explique un gráfico.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "Un clic en el panel lateral de tu navegador: resume cualquier página web, artículo, informe o PDF con IA. Modo Preguntar de solo lectura, soporte de documentos largos, respuestas multilingües y soporte de modelos locales. Gratis y de código abierto.",
+      "description": "Resume páginas web y PDF en el panel lateral. Recorre un artículo por títulos, encuentra un pasaje citado o pide a un modelo de visión que explique un gráfico.",
       "url": "https://webbrain.one/ai-page-summarizer/es/",
       "inLanguage": "es-ES",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -76,7 +76,7 @@
           "name": "¿Puede resumir PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí: abre un PDF en el navegador y pregunta. WebBrain lee el documento con progreso visible y puede responder preguntas sobre secciones concretas."
+            "text": "Sí, cuando el PDF contiene texto legible. Para una imagen o un escaneado, un modelo de visión puede ayudar a explicar un área visible."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "¿Qué pasa con artículos muy largos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La gestión inteligente del contexto lee por pasadas: las lecturas por continuación extraen el resto de la página y el recorte consciente de tokens mantiene la conversación dentro de la ventana del modelo."
+            "text": "WebBrain lee las páginas largas por partes. Pregunta qué secciones ha cubierto y pide una lectura más detenida de las que haya omitido."
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "¿Funciona en páginas con muro de pago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Si tú puedes verlo, WebBrain puede leerlo: usa tu navegador con sesión iniciada. Cuando un muro de pago bloquea el texto, lo informa con honestidad."
+            "text": "WebBrain solo puede resumir el texto al que tiene acceso. Si ves un adelanto, comprueba si la respuesta cubre el artículo completo."
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "¿Resumir cambiará la página?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. El Modo Preguntar es de solo lectura por defecto: no hace clic en nada, no envía nada y no modifica nada. Puede descartar un banner de cookies para ver la página, y lo dice."
+            "text": "El Modo Preguntar es de solo lectura. Puedes revisar un resumen y hacer preguntas de seguimiento sin enviar formularios ni editar la página."
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "¿Qué modelo debería usar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cualquiera. Resumir es lo bastante ligero para modelos locales pequeños vía Ollama o LM Studio; recurre a un modelo en la nube cuando necesites síntesis entre varias páginas."
+            "text": "Puedes resumir texto con un modelo local a través de Ollama o LM Studio. Para preguntar por una figura recortada, elige un modelo que acepte imágenes."
           }
         }
       ]
@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -761,7 +784,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Resumidor de páginas con IA</p>
       <h1 id="landing-title">Resume cualquier página web: artículos, informes, PDF</h1>
-      <p class="lede">Abre una página y pide «resume esto». WebBrain lee el documento completo —desplazándose, expandiendo, siguiendo la estructura— y responde en tu idioma. El Modo Preguntar de solo lectura significa que nada en la página cambia mientras lee.</p>
+      <p class="lede">Pide lo esencial de un artículo o informe. Cuando un detalle importa, vuelve al pasaje, lee la sección que lo rodea o selecciona un gráfico para mirarlo de cerca.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Instalar extensión</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Dale una estrella en GitHub</a>
@@ -844,9 +867,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Cómo funciona</h2>
     <div class="steps">
-      <div class="step-card"><h3>Abre la página</h3><p>Un artículo, un informe, una lectura larga, un PDF, incluso un panel: lo que no tienes tiempo de leer.</p></div>
-      <div class="step-card"><h3>Pregunta</h3><p>«Resume esto en cinco viñetas». El Modo Preguntar es de solo lectura: responde desde la página sin hacer clic, enviar ni cambiar nada.</p></div>
-      <div class="step-card"><h3>Profundiza más</h3><p>Sigue en la misma conversación: «¿Qué dice sobre precios?». «Compara con la otra pestaña». El contexto se mantiene entre turnos.</p></div>
+      <div class="step-card"><h3>Abre la página</h3><p>Empieza con un artículo, un informe o un PDF que puedas leer en tu navegador.</p></div>
+      <div class="step-card"><h3>Pide un resumen breve</h3><p>Prueba con «Dame los tres hallazgos principales y cita la frase que respalda cada uno».</p></div>
+      <div class="step-card"><h3>Comprueba la redacción</h3><p>Elige <strong>Mostrar en la página</strong> bajo una respuesta para encontrar un pasaje coincidente en una página web admitida. Lee lo que viene antes y después.</p></div>
     </div>
   </section>
 
@@ -861,20 +884,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Qué hace</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Documentos largos</h3><p>Las lecturas por continuación extraen el resto de una página larga por pasadas, y el recorte del historial lo mantiene dentro de la ventana del modelo, incluso con modelos locales pequeños.</p></div>
-      <div class="feature-card"><h3>También PDF</h3><p>Abre un PDF en el navegador y haz la misma pregunta; la lectura de documentos informa del progreso sobre la marcha.</p></div>
-      <div class="feature-card"><h3>Multilingüe</h3><p>La interfaz se distribuye en 22 idiomas y las respuestas vuelven en el tuyo, incluidos resúmenes de páginas en otros idiomas.</p></div>
-      <div class="feature-card"><h3>Consciente de muros de pago</h3><p>Si un muro de pago oculta el texto, lo dice con honestidad en lugar de resumir el adelanto.</p></div>
+      <div class="feature-card"><h3>Lectura guiada</h3><p>Elige <strong>Guíame por esta página</strong> en <strong>Acciones de la página</strong> para moverte entre títulos y preguntar por una sección.</p></div>
+      <div class="feature-card"><h3>Resúmenes de PDF</h3><p>Pregunta por una página o sección concreta de un PDF con texto extraíble.</p></div>
+      <div class="feature-card"><h3>Explicar una zona</h3><p>Selecciona un gráfico y su leyenda, revisa el recorte y envíalo a un modelo de visión. Pregunta qué cambió y qué unidades usa el gráfico.</p></div>
+      <div class="feature-card"><h3>Resúmenes multilingües</h3><p>Pide un resumen en tu idioma y conserva los términos clave con la redacción original.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Para qué lo usa la gente</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Lecturas largas y boletines</h3><p>Decide qué merece tu atención —y capta lo esencial de lo que no—.</p></div>
-      <div class="feature-card"><h3>Artículos e informes</h3><p>Metodología, hallazgos y salvedades en viñetas, desde el documento real.</p></div>
-      <div class="feature-card"><h3>Términos, políticas, contratos</h3><p>Descubre a qué te compromete la página.</p></div>
-      <div class="feature-card"><h3>Hilos y secciones de comentarios</h3><p>Resume la discusión, no solo la publicación.</p></div>
+      <div class="feature-card"><h3>Lecturas largas y boletines</h3><p>Encuentra el argumento principal y decide qué secciones merecen una lectura a fondo.</p></div>
+      <div class="feature-card"><h3>Artículos e informes</h3><p>Comprueba el método, los resultados y las limitaciones. Consulta <a href="/ai-research-assistant/es/#webbrain-vs-moonlight">WebBrain y Moonlight comparados: lectura de artículos</a>.</p></div>
+      <div class="feature-card"><h3>Términos y políticas</h3><p>Encuentra el plazo de cancelación y comprueba qué excepciones se aplican.</p></div>
+      <div class="feature-card"><h3>Hilos y comentarios</h3><p>Separa las afirmaciones del autor de las objeciones en las respuestas visibles.</p></div>
     </div>
   </section>
 
@@ -887,28 +910,56 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain y DeepL comparados: traducción y redacción</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">Tarea</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Traducir una frase</th>
+          <td>Elige <strong>Traducir → Estilo → Alternativas</strong> para pedir a tu modelo otras redacciones de un pasaje.</td>
+          <td>Selecciona el texto, elige el idioma de destino y revisa las alternativas en la ventana de traducción.</td>
+        </tr>
+        <tr>
+          <th scope="row">Consultar un término</th>
+          <td>Con selecciones de hasta 120 caracteres, <strong>Diccionario</strong> pide a tu modelo que explique el término.</td>
+          <td>Busca una palabra en el diccionario o revisa traducciones alternativas.</td>
+        </tr>
+        <tr>
+          <th scope="row">Revisar una respuesta</th>
+          <td>Elige <strong>Revisar</strong> para una versión más breve, más clara, formal o amable. Copia el resultado cuando esté listo.</td>
+          <td>Usa DeepL Write para ajustar la gramática y el tono, y sustituye el texto del campo.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain envía la selección al modelo que hayas configurado. El borrador original permanece en su sitio mientras revisas la sugerencia.</p>
+    <p>Consulta la <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">guía de traducción de DeepL</a>, la <a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">guía de DeepL Write</a> y la <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">extensión de DeepL para Chrome</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Preguntas, respondidas</h2>
     <div class="faq-list">
       <details class="faq-item">
         <summary>¿Puede resumir PDF?</summary>
-        <div class="faq-a">Sí: abre un PDF en el navegador y pregunta. WebBrain lee el documento con progreso visible y puede responder preguntas sobre secciones concretas.</div>
+        <div class="faq-a">Sí, cuando el PDF contiene texto legible. Para una imagen o un escaneado, un modelo de visión puede ayudar a explicar un área visible.</div>
       </details>
       <details class="faq-item">
         <summary>¿Qué pasa con artículos muy largos?</summary>
-        <div class="faq-a">La gestión inteligente del contexto lee por pasadas: las lecturas por continuación extraen el resto de la página y el recorte consciente de tokens mantiene la conversación dentro de la ventana del modelo.</div>
+        <div class="faq-a">WebBrain lee las páginas largas por partes. Pregunta qué secciones ha cubierto y pide una lectura más detenida de las que haya omitido.</div>
       </details>
       <details class="faq-item">
         <summary>¿Funciona en páginas con muro de pago?</summary>
-        <div class="faq-a">Si tú puedes verlo, WebBrain puede leerlo: usa tu navegador con sesión iniciada. Cuando un muro de pago bloquea el texto, lo informa con honestidad.</div>
+        <div class="faq-a">WebBrain solo puede resumir el texto al que tiene acceso. Si ves un adelanto, comprueba si la respuesta cubre el artículo completo.</div>
       </details>
       <details class="faq-item">
         <summary>¿Resumir cambiará la página?</summary>
-        <div class="faq-a">No. El Modo Preguntar es de solo lectura por defecto: no hace clic en nada, no envía nada y no modifica nada. Puede descartar un banner de cookies para ver la página, y lo dice.</div>
+        <div class="faq-a">El Modo Preguntar es de solo lectura. Puedes revisar un resumen y hacer preguntas de seguimiento sin enviar formularios ni editar la página.</div>
       </details>
       <details class="faq-item">
         <summary>¿Qué modelo debería usar?</summary>
-        <div class="faq-a">Cualquiera. Resumir es lo bastante ligero para modelos locales pequeños vía Ollama o LM Studio; recurre a un modelo en la nube cuando necesites síntesis entre varias páginas.</div>
+        <div class="faq-a">Puedes resumir texto con un modelo local a través de Ollama o LM Studio. Para preguntar por una figura recortada, elige un modelo que acepte imágenes.</div>
       </details>
     </div>
   </section>

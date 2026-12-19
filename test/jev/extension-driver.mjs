@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import { BidiSession } from '../../firefox-companion/session.mjs';
+import { BidiSession } from '../../src/firefox-companion/session.mjs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';

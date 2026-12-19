@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Chargez la page</h3><p>Ouvrez la page et dépliez les sections que vous souhaitez conserver. Attendez que les images et les autres contenus se chargent.</p></div>
       <div class="step-card"><h3>Capturez toute la longueur</h3><p>Tapez <code>/screenshot --full-page</code> dans WebBrain. Laissez l’onglet immobile pendant que WebBrain fait défiler et restaure votre position.</p></div>
-      <div class="step-card"><h3>Vérifiez l’aperçu</h3><p>Choisissez <strong>Enregistrer sous…</strong> pour conserver le PNG. Si vous envoyez un message avec l’image jointe, vérifiez d’abord qu’elle ne contient pas d’informations privées.</p></div>
+      <div class="step-card"><h3>Vérifiez l’aperçu</h3><p>Choisissez <strong>Enregistrer sous…</strong> pour le PNG d’origine ou <strong>Annoter</strong> pour enregistrer une copie modifiée. Vérifiez séparément toute image jointe à votre conversation avant l’envoi.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">Comparatif WebBrain et Scrnli : annoter une capture d’écran</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Tâche</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Capturer une page</th>
+          <td>Capturez l’onglet visible ou la page entière, y compris les panneaux défilants pris en charge.</td>
+          <td>Choisissez la page entière, la zone visible ou une région sélectionnée.</td>
+        </tr>
+        <tr>
+          <th scope="row">Annoter un détail</th>
+          <td>Ouvrez <strong>Annoter</strong> pour tracer une flèche, surligner du texte ou masquer un détail avec un cadre opaque.</td>
+          <td>Ajoutez des flèches, des surlignages, des dessins ou du texte dans l’éditeur de capture d’écran.</td>
+        </tr>
+        <tr>
+          <th scope="row">Partager le résultat</th>
+          <td>Enregistrez un PNG distinct reprenant vos annotations, puis partagez ce fichier.</td>
+          <td>Téléchargez la capture modifiée ou créez un lien de partage.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Les cadres de masquage ne s’appliquent qu’à la copie exportée. L’original et toute image déjà jointe à votre conversation restent inchangés.</p>
+    <p>Voir les <a href="https://scrnli.com/" target="_blank" rel="noopener">outils de capture d’écran de Scrnli</a> et le <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">tutoriel de l’extension Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

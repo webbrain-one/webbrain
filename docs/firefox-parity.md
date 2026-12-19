@@ -23,7 +23,7 @@ access to the Chrome DevTools Protocol (CDP).
 
 Standard Firefox input uses synthetic events (`isTrusted=false`), so a few
 React/Vue handlers that insist on trusted input may not fire. The optional,
-experimental **[Firefox BiDi companion](../firefox-companion/README.md)** closes
+experimental **[Firefox BiDi companion](../src/firefox-companion/README.md)** closes
 that gap: it adds trusted click, hover, text entry, supported keys, file-input
 attachment, and native JavaScript-dialog handling through WebDriver BiDi. It
 needs a small local helper and Firefox remote automation, and it is a
@@ -63,4 +63,4 @@ client-side navigation on Firefox.
 ## See also
 
 - [Architecture — Chrome vs Firefox Key Differences](architecture.md#chrome-vs-firefox-key-differences)
-- [Firefox companion](../firefox-companion/README.md)
+- [Firefox companion](../src/firefox-companion/README.md)

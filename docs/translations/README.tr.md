@@ -266,7 +266,7 @@ bölümüne bakın.
 
 Firefox derlemesi ajanın kendisinde Chrome ile aynıdır; farklar tarayıcı
 taşıma katmanındadır (CDP yok). Güvenilir (trusted) girdi, isteğe bağlı
-[Firefox BiDi companion](../../firefox-companion/README.md) ile sağlanır. Güncel
+[Firefox BiDi companion](../../src/firefox-companion/README.md) ile sağlanır. Güncel
 ve tam karşılaştırma: **[Firefox eşdeğerliği](../firefox-parity.md)**.
 
 ## Katkıda bulunma

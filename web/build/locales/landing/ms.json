@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan Monica: menggunakan semula gesaan dalam pelayar",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Simpan gesaan",
+              "Beri nama pada sesuatu gesaan dan simpan teksnya. Simpan sehingga 50 gesaan pada peranti ini.",
+              "Cipta gesaan peribadi atau tambah gesaan awam ke kegemaran anda."
+            ],
+            [
+              "Cari semula",
+              "Taip `/prompts review` untuk mencari “review” dalam nama dan teks gesaan.",
+              "Taip `/` atau gunakan butang pustaka gesaan dalam kotak sembang."
+            ],
+            [
+              "Sesuaikan",
+              "Sisipkan gesaan itu sebagai draf, suntingnya untuk halaman semasa dan hantarkannya apabila siap.",
+              "Jawab soalan templat itu, contohnya topik mana yang perlu diceritakan atau bahasa mana yang perlu digunakan."
+            ]
+          ],
+          "note": "Contohnya, simpan “Senaraikan tarikh pembaharuan, tempoh pembatalan dan yafnya.” Sisipkan gesaan itu pada halaman setiap pembekal dan tambah sebarang terma yang anda mahu periksa.",
+          "sources": "Lihat [panduan sembang dan pustaka gesaan Monica](https://monica.im/help/Features/Chat) dan [templat gesaan Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -466,13 +495,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan Mendeley Web Importer: mengumpul sumber",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Kumpul sumber",
+              "Buka **Pratonton pautan**, pilih beberapa pautan awam dan simpannya sekali gus.",
+              "Import rujukan daripada halaman artikel atau senarai kertas."
+            ],
+            [
+              "Simpan bukti",
+              "Simpan satu petikan bersama sumber dan halaman PDF-nya apabila tersedia.",
+              "Tambah butiran rujukan dan PDF teks penuh yang tersedia ke pustaka Mendeley anda."
+            ],
+            [
+              "Kongsi senarai",
+              "Salin **Pautan tersimpan** sebagai senarai Markdown.",
+              "Kongsi rujukan dan PDF dengan kumpulan Mendeley."
+            ]
+          ],
+          "note": "WebBrain menyimpan sehingga 100 pautan berbeza pada peranti ini. Menyimpan satu pautan merekodkan tajuk dan alamatnya tanpa memuat turun kertas itu.",
+          "sources": "Lihat [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) dan [sambungan Chrome Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "Penyelidikan web AI",
       "title": "Selidik laman web dengan AI — daripada sumbernya sendiri",
       "metaTitle": "Selidik Laman Web dengan AI — Jawapan Bersumber dalam Pelayar Anda | WebBrain",
-      "metaDescription": "Gunakan WebBrain sebagai ejen penyelidikan AI: buka pelbagai laman, baca halaman sebenar, ikuti pautan dan dapatkan jawapan dengan URL sumber — dalam pelayar anda yang sudah log masuk, dengan mana-mana model, tempatan atau awan.",
-      "lede": "Beritahu WebBrain apa yang anda mahu ketahui. Ia membuka sumber, membacanya seperti manusia, mengikuti pautan merentas tab dan melaporkan apa yang sebenarnya tertulis pada halaman — dengan URL tempat ia memperolehnya. Kemudian anda boleh membantahnya, mempersempit skop atau meneruskan dalam perbualan yang sama.",
+      "metaDescription": "Bandingkan petikan terpilih daripada pelbagai laman web, simpan kutipan bersama URL-nya dan jejaki sesuatu dakwaan kembali kepada sumber asalnya dalam panel sisi WebBrain.",
+      "lede": "Adakah sewa basikal yang lebih murah termasuk helm? Simpan baris yang berkaitan daripada halaman setiap kedai dan minta WebBrain membandingkan jumlah kosnya. Semak terma asal sebelum anda membuat tempahan.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-web-research.mp4",
@@ -481,74 +539,74 @@
       },
       "steps": [
         {
-          "title": "Ajukan soalan penyelidikan",
-          "body": "“Apakah cerita teratas Hacker News hari ini, dan apakah sumbernya?” — satu ayat dalam panel sisi."
+          "title": "Simpan termanya",
+          "body": "Pilih harga dan syarat pada setiap laman. Dalam menu WebBrain, pilih **Lagi… → Salin dan simpan → Simpan pilihan**."
         },
         {
-          "title": "Ejen membaca halaman sebenar",
-          "body": "Ia menavigasi, membuka tab, menatal artikel panjang, menutup sepanduk kuki dan membaca pepohon kebolehcapaian — bukan sekadar petikan carian."
+          "title": "Bandingkan petikannya",
+          "body": "Buka **Tindakan halaman → Pilihan tersimpan**. Pilih kedua-dua petikan dan klik **Bandingkan**."
         },
         {
-          "title": "Dapatkan jawapan bersumber",
-          "body": "Dapatan dikembalikan dengan pautan ke halaman tempat ia berasal. Jejak larian menunjukkan setiap langkah, jadi anda boleh mengaudit penyelidikannya, bukan hanya kesimpulannya."
+          "title": "Semak jumlahnya",
+          "body": "Tanya “Berapa kos sehari penuh bersama helm di setiap kedai?” Sahkan jumlah itu dengan merujuk terma asal."
         }
       ],
       "capabilities": [
         {
-          "title": "Berbilang halaman, berbilang tab",
-          "body": "Eskalasi penyelidikan membuka sumber apabila halaman semasa tidak mencukupi, dan mengaturnya mengikut perbualan."
+          "title": "Pilihan tersimpan",
+          "body": "Bandingkan dua hingga enam petikan dalam satu sembang. WebBrain meminta model anda memetik setiap sumber mengikut nombor."
         },
         {
-          "title": "Petikan sumber, bukan tebakan",
-          "body": "Jawapan menunjuk ke halaman tempat ia dibaca; dakwaan yang tidak boleh disahkan ditanda sebagai demikian dan bukan direka-reka."
+          "title": "Salin dengan sumber",
+          "body": "Simpan kutipan bersama tajuk dan pautannya dalam teks biasa atau Markdown. Untuk kerja kursus, [bandingkan sitasi WebBrain dan Scribbr](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
-          "title": "Sedar paywall dan persetujuan",
-          "body": "Sepanduk persetujuan ditutup secara automatik; paywall dikesan dan dilaporkan dengan jujur — ia mengatakan apa yang tidak dapat dibacanya."
+          "title": "Cari rangkaian asal",
+          "body": "Pada halaman yang disokong, cari kutipan yang sepadan daripada sesuatu jawapan dan baca baris di sekitarnya."
         },
         {
           "title": "Tempatan atau awan",
-          "body": "Jalankan seluruh sapuan pada model tempatan untuk topik sensitif, atau model frontier untuk sintesis yang sukar."
+          "body": "Pilih model yang membaca petikan yang anda hantar. Untuk persediaan setempat, lihat [panduan Ollama](/docs/ollama/)."
         }
       ],
       "useCases": [
         {
-          "title": "Due diligence",
-          "body": "Vendor, produk, berita pendanaan — baca sumber utama sebelum anda membuat keputusan."
+          "title": "Bandingkan tawaran",
+          "body": "Periksa bayaran, pengecualian dan terma pembaharuan mana yang mengubah jumlah kos."
         },
         {
-          "title": "Sapuan dokumentasi dan literatur",
-          "body": "Imbas satu spesifikasi, set changelog atau timbunan kertas dan dapatkan bahagian yang penting untuk soalan anda."
+          "title": "Tinjau literatur",
+          "body": "Simpan dua definisi bagi ukuran yang sama dan tanya bagaimana keduanya berbeza. Lihat [Perbandingan WebBrain dan Citeasy: sitasi](/ai-research-assistant/#webbrain-vs-citeasy)."
         },
         {
-          "title": "Ringkasan berita",
-          "body": "Tukarkan halaman depan kepada ringkasan bersumber dalam satu larian."
+          "title": "Ikuti sesuatu berita",
+          "body": "Pilih **Pratonton pautan** untuk memeriksa alamat sesuatu kajian dan teks berdekatan sebelum mengikuti rujukan dalam artikel berita."
         },
         {
-          "title": "Pemeriksaan fakta",
-          "body": "Jejaki satu dakwaan ke halaman tempat ia berasal dan lihat apa yang halaman itu sebenarnya katakan."
+          "title": "Semak perubahan polisi",
+          "body": "Bandingkan dua versi polisi yang diterbitkan dan kenal pasti klausa yang berubah."
         }
       ],
       "faq": [
         {
-          "q": "Apa bezanya penyelidikan web AI dengan bertanya pada chatbot?",
-          "a": "Chatbot menjawab daripada data latihan. WebBrain membuka web langsung, membaca halaman sebenar dan memetik sumbernya — jadi jawapan mencerminkan apa yang ada pada laman hari ini, termasuk halaman di sebalik log masuk anda."
+          "q": "Bolehkah saya membandingkan maklumat daripada laman web yang berbeza?",
+          "a": "Boleh. Simpan teks yang berkaitan daripada setiap laman, kemudian pilih petikan untuk dibandingkan. Sertakan unit, tarikh dan pengecualian supaya model dapat melihat bila termanya berbeza."
         },
         {
-          "q": "Bolehkah ia membaca pelbagai laman dalam satu tugas?",
-          "a": "Boleh. Larian Bertindak menavigasi merentas tab dan domain, membuka sumber berpaut, dan mengikat dapatan kepada halaman tempat ia berasal."
+          "q": "Perlukah WebBrain membaca semua tab saya?",
+          "a": "Tidak. Anda yang memilih apa untuk disimpan. Anda juga boleh mengemukakan soalan tentang halaman semasa atau memberikan URL tertentu."
         },
         {
-          "q": "Bagaimana dengan paywall dan sepanduk kuki?",
-          "a": "Sepanduk persetujuan ditutup secara automatik sebelum penaakulan. Paywall dikesan dan dilaporkan dengan jujur — WebBrain memberitahu anda apa yang dapat dan tidak dapat dibacanya, bukan mereka yang selebihnya."
+          "q": "Di mana WebBrain menyimpan petikan itu?",
+          "a": "WebBrain menyimpan petikan dalam pelayar ini. Membandingkannya akan menghantar teks terpilih dan butiran sumber kepada model yang anda konfigurasikan. Penyimpanan tidak tersedia dalam tetingkap peribadi."
         },
         {
-          "q": "Adakah ia berfungsi dengan model tempatan saya?",
-          "a": "Boleh — Ollama, LM Studio atau llama.cpp. Membaca dan membuat nota kekal pada perkakasan anda; serahkan sintesis akhir kepada model yang lebih besar jika anda mahu."
+          "q": "Bolehkah saya menggunakan model tempatan?",
+          "a": "Boleh. WebBrain berfungsi dengan Ollama, LM Studio dan llama.cpp. Melawat laman web dan mengambil sumber berpaut masih menggunakan rangkaian."
         },
         {
-          "q": "Bolehkah saya mempercayai jawapannya?",
-          "a": "Setiap dakwaan dipautkan ke halaman sumbernya, dan jejak menunjukkan setiap langkah yang diambil. Periksa, eksport atau main semula larian — penyelidikan yang boleh diaudit."
+          "q": "Adakah kutipan yang sepadan membuktikan jawapannya betul?",
+          "a": "Tidak. Kecocokan membantu anda mencari teks itu. Baca perenggan di sekitarnya untuk melihat sama ada kesimpulannya memang mengikuti dan pengecualian mana yang terpakai."
         }
       ],
       "tutorial": {
@@ -649,13 +707,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan DeepL: menerjemah dan menyunting teks",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Terjemah frasa",
+              "Pilih **Terjemah → Gaya → Pilihan lain** untuk meminta model anda memberikan rangkaian lain bagi satu petikan.",
+              "Pilih teks, tentukan bahasa sasaran dan semak pilihan lain dalam tetingkap terjemahan."
+            ],
+            [
+              "Semak istilah",
+              "Untuk pilihan sehingga 120 aksara, **Kamus** meminta model anda menjelaskan istilah itu.",
+              "Cari perkataan dalam kamus atau semak terjemahan alternatif."
+            ],
+            [
+              "Baiki balasan",
+              "Pilih **Semak pruf** untuk versi yang lebih ringkas, lebih jelas, rasmi atau mesra. Salin hasilnya apabila siap.",
+              "Gunakan DeepL Write untuk melaraskan tatabahasa dan nada, kemudian gantikan teks dalam medan itu."
+            ]
+          ],
+          "note": "WebBrain menghantar pilihan itu kepada model yang anda konfigurasikan. Draf asal kekal di tempatnya semasa anda meneliti cadangan tersebut.",
+          "sources": "Lihat [panduan terjemahan DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), [panduan DeepL Write](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) dan [sambungan Chrome DeepL](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "Peringkasan halaman AI",
       "title": "Ringkaskan mana-mana halaman web — artikel, laporan, PDF",
       "metaTitle": "Ringkaskan Mana-mana Halaman Web dengan AI — Percuma & Sumber Terbuka | WebBrain",
-      "metaDescription": "Satu klik dalam panel sisi pelayar anda: ringkaskan mana-mana halaman web, artikel, laporan atau PDF dengan AI. Mod Tanya baca-sahaja, sokongan dokumen panjang, jawapan berbilang bahasa dan sokongan model tempatan. Percuma dan sumber terbuka.",
-      "lede": "Buka halaman dan tanya “ringkaskan ini”. WebBrain membaca keseluruhan dokumen — menatal, mengembangkan dan mengikuti strukturnya — lalu menjawab dalam bahasa anda. Mod Tanya baca-sahaja bermakna tiada apa pada halaman berubah semasa ia membaca.",
+      "metaDescription": "Ringkaskan halaman web dan PDF dalam panel sisi. Telusuri artikel mengikut tajuk, cari petikan yang dikutip, atau minta model penglihatan menjelaskan satu carta.",
+      "lede": "Minta mata utama sesuatu artikel atau laporan. Apabila sesuatu butiran penting, kembali ke petikan itu, baca bahagian di sekitarnya atau pilih carta untuk dilihat lebih dekat.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-page-summarizer.mp4",
@@ -665,73 +752,73 @@
       "steps": [
         {
           "title": "Buka halamannya",
-          "body": "Artikel, laporan, bacaan panjang, PDF, malah papan pemuka — apa sahaja yang anda tiada masa untuk membacanya."
+          "body": "Mulakan dengan artikel, laporan atau PDF yang boleh anda baca dalam pelayar anda."
         },
         {
-          "title": "Tanya",
-          "body": "“Ringkaskan ini dalam lima mata.” Mod Tanya adalah baca-sahaja: ia menjawab daripada halaman tanpa mengklik, menghantar atau mengubah apa-apa."
+          "title": "Minta ringkasan pendek",
+          "body": "Cuba “Berikan saya tiga dapatan utama dan petik ayat yang menyokong setiap satunya.”"
         },
         {
-          "title": "Terokai lebih mendalam",
-          "body": "Sambung dalam perbualan yang sama: “Apa katanya tentang harga?” “Bandingkan dengan tab yang lain.” Konteks dibawa merentas giliran."
+          "title": "Semak rangkaiannya",
+          "body": "Pilih **Tunjukkan pada halaman** di bawah sesuatu jawapan untuk mencari petikan yang sepadan pada halaman web yang disokong. Baca apa yang sebelum dan selepasnya."
         }
       ],
       "capabilities": [
         {
-          "title": "Dokumen panjang",
-          "body": "Bacaan sambungan mengambil baki halaman panjang secara berperingkat, dan pemangkasan sejarah mengekalkannya dalam tingkap model — malah model tempatan kecil."
+          "title": "Bacaan berpandu",
+          "body": "Pilih **Bimbing saya meneroka halaman ini** dalam **Tindakan halaman** untuk bergerak antara tajuk dan bertanya tentang sesuatu bahagian."
         },
         {
-          "title": "PDF juga",
-          "body": "Buka PDF dalam pelayar dan ajukan soalan yang sama; pembacaan dokumen melaporkan kemajuan semasa ia berjalan."
+          "title": "Ringkasan PDF",
+          "body": "Tanya tentang halaman atau bahagian tertentu dalam PDF yang teksnya boleh diekstrak."
         },
         {
-          "title": "Berbilang bahasa",
-          "body": "Antaramuka tersedia dalam 22 bahasa, dan jawapan datang dalam bahasa anda — termasuk ringkasan halaman berbahasa asing."
+          "title": "Terangkan kawasan",
+          "body": "Pilih satu carta dan keterangannya, semak potongan itu, kemudian hantarkannya kepada model penglihatan. Tanya apa yang berubah dan unit apa yang digunakan carta itu."
         },
         {
-          "title": "Sedar paywall",
-          "body": "Jika paywall menyembunyikan teksnya, ia memberitahu dengan jujur dan bukan meringkas teaser sahaja."
+          "title": "Ringkasan berbilang bahasa",
+          "body": "Minta ringkasan dalam bahasa anda dan kekalkan terma kunci dalam rangkaian asalnya."
         }
       ],
       "useCases": [
         {
           "title": "Bacaan panjang dan surat berita",
-          "body": "Tentukan apa yang layak mendapat perhatian anda — dan dapatkan intipati bagi yang tidak."
+          "body": "Cari hujah utamanya dan tentukan bahagian mana yang wajar dilihat lebih teliti."
         },
         {
           "title": "Kertas dan laporan",
-          "body": "Metodologi, dapatan dan amaran dalam bentuk mata, daripada dokumen sebenar."
+          "body": "Periksa metodologi, keputusan dan batasannya. Lihat [Perbandingan WebBrain dan Moonlight: membaca kertas](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
-          "title": "Terma, polisi, kontrak",
-          "body": "Cari apa yang halaman itu komit anda kepadanya."
+          "title": "Terma dan polisi",
+          "body": "Cari tarikh akhir pembatalan, kemudian semak pengecualian mana yang terpakai."
         },
         {
-          "title": "Thread dan ruangan komen",
-          "body": "Ringkaskan perbincangan, bukan hanya hantarannya."
+          "title": "Thread dan komen",
+          "body": "Pisahkan dakwaan penulis daripada bantahan dalam balasan yang kelihatan."
         }
       ],
       "faq": [
         {
           "q": "Bolehkah ia meringkas PDF?",
-          "a": "Boleh — buka PDF dalam pelayar dan tanya. WebBrain membaca dokumen dengan kemajuan yang kelihatan dan boleh menjawab soalan tentang bahagian tertentu."
+          "a": "Boleh, apabila PDF itu mengandungi teks yang boleh dibaca. Bagi imej atau dokumen imbas, model penglihatan boleh membantu menjelaskan kawasan yang kelihatan."
         },
         {
           "q": "Bagaimana dengan artikel yang sangat panjang?",
-          "a": "Pengurusan konteks pintar membaca secara berperingkat: bacaan sambungan mengambil baki halaman, dan pemangkasan sedar token mengekalkan perbualan dalam tingkap model."
+          "a": "WebBrain membaca halaman panjang secara berperingkat. Tanya bahagian mana yang telah diliputinya, kemudian minta bacaan lebih teliti bagi bahagian yang terlepas."
         },
         {
           "q": "Adakah ia berfungsi pada halaman berpaywall?",
-          "a": "Jika anda boleh melihatnya, WebBrain boleh membacanya — ia menggunakan pelayar anda yang sudah log masuk. Apabila paywall menghalang teks, ia melaporkannya dengan jujur."
+          "a": "WebBrain hanya boleh meringkas teks yang boleh diaksesnya. Jika anda hanya melihat pratonton, semak sama ada jawapan itu merangkumi artikel penuh."
         },
         {
           "q": "Adakah meringkas akan mengubah halaman?",
-          "a": "Tidak. Mod Tanya adalah baca-sahaja secara lalai: ia tidak mengklik apa-apa, tidak menghantar apa-apa dan tidak mengubah apa-apa. Ia boleh menutup sepanduk kuki untuk melihat halaman, dan ia memberitahu anda."
+          "a": "Mod Tanya bersifat baca-sahaja. Anda boleh meneliti ringkasan dan mengemukakan soalan susulan tanpa menghantar borang atau menyunting halaman."
         },
         {
           "q": "Model mana yang patut saya guna?",
-          "a": "Mana-mana. Peringkasan cukup ringan untuk model tempatan kecil melalui Ollama atau LM Studio; gunakan model awan apabila anda perlu mensintesis merentas beberapa halaman."
+          "a": "Anda boleh meringkas teks dengan model tempatan melalui Ollama atau LM Studio. Untuk bertanya tentang rajah yang dipotong, pilih model yang menerima imej."
         }
       ],
       "tutorial": {
@@ -833,13 +920,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan CocoCut: pilihan muat turun video",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Pilih video",
+              "Buka hantaran video awam yang disokong dan gunakan cadangan muat turun dalam panel sisi.",
+              "Buka ikon bar alat dan pilih fail yang dikesan. Sesetengah halaman perlu diputar dahulu."
+            ],
+            [
+              "Tetapkan kualiti",
+              "Buka **Pilihan muat turun** dan tetapkan ketinggian maksimum 360p atau 720p.",
+              "Pilih resolusi yang tersedia daripada strim yang dikesan."
+            ],
+            [
+              "Simpan audio",
+              "Pilih **Audio sahaja** untuk meminta runut bunyi.",
+              "Pilih format audio daripada pilihan yang tersedia."
+            ]
+          ],
+          "note": "WebBrain menghantar URL awam dan pilihan anda kepada FreeSkillz.xyz. Menu ini memerlukan perkhidmatan terbina dalam tersebut. Sumber menentukan format dan kualiti yang tersedia, jadi had 720p boleh menghasilkan video yang lebih kecil.",
+          "sources": "Lihat [tutorial muat turun CocoCut](https://cococut.net/tutorial.html) dan [format serta resolusi yang disokong](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Pemuat turun video",
       "title": "Simpan video awam sebagai MP4",
       "metaTitle": "Pemuat Turun Video untuk Chrome, Edge dan Firefox | WebBrain",
       "metaDescription": "Muat turun video daripada hantaran awam yang disokong sebagai satu MP4 dengan audio. Ketahui cara menggunakan integrasi FreeSkillz.xyz dalam WebBrain dan apa yang dikongsikannya.",
-      "lede": "Buka satu hantaran awam dan minta WebBrain **memuat turun video ini**. Pada laman yang disokong, anda akan mendapat satu MP4 dengan gambar dan suara bersama.",
+      "lede": "Buka satu hantaran awam dan minta WebBrain **memuat turun video ini**. Pada laman yang disokong, muat turun lalai ialah MP4 dengan gambar dan suara. Anda juga boleh meminta audio sahaja atau menetapkan had resolusi video.",
       "media": {
         "type": "gallery",
         "items": [
@@ -858,10 +974,10 @@
         },
         {
           "title": "Minta WebBrain menyimpannya",
-          "body": "Dalam panel sisi, pilih **Bertindak** dan taip “Muat turun video ini.” Benarkan muat turun apabila diminta."
+          "body": "Pilih **Bertindak** dalam sembang baharu. Minta “Muat turun video ini” untuk MP4 lalai, atau gunakan anak panah di sebelah cadangan itu untuk audio sahaja atau had resolusi. Benarkan muat turun apabila diminta."
         },
         {
-          "title": "Cari fail MP4 itu",
+          "title": "Cari failnya",
           "body": "Setelah FreeSkillz.xyz selesai menyediakan fail, buka senarai Muat Turun pelayar anda untuk memutarkannya atau mencarinya pada cakera."
         }
       ],
@@ -885,6 +1001,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan Scrnli: anotasi tangkapan skrin",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Tangkap halaman",
+              "Tangkap tab yang kelihatan atau keseluruhan halaman, termasuk panel tatal yang disokong.",
+              "Pilih keseluruhan halaman, kawasan yang kelihatan atau kawasan terpilih."
+            ],
+            [
+              "Tandai butiran",
+              "Buka **Tandakan** untuk melukis anak panah, menyerlahkan teks atau menutup butiran dengan kotak padu.",
+              "Tambah anak panah, serlahan, lukisan atau teks dalam penyunting tangkapan skrin."
+            ],
+            [
+              "Kongsi hasilnya",
+              "Simpan PNG berasingan yang mengandungi suntingan anda dan kongsi fail itu.",
+              "Muat turun tangkapan skrin yang disunting atau cipta pautan perkongsian."
+            ]
+          ],
+          "note": "Kotak penutup hanya terpakai pada salinan yang dieksport. Imej asal dan sebarang imej yang sudah dilampirkan pada sembang anda kekal tidak berubah.",
+          "sources": "Lihat [alat tangkapan skrin Scrnli](https://scrnli.com/) dan [tutorial sambungan Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Tangkapan skrin penuh halaman",
@@ -914,7 +1059,7 @@
         },
         {
           "title": "Semak pratontonnya",
-          "body": "Pilih **Simpan sebagai…** untuk menyimpan PNG itu. Jika anda menghantar mesej dengan imej dilampirkan, periksa dahulu butiran privasi di dalamnya."
+          "body": "Pilih **Simpan sebagai…** untuk PNG asal atau **Tandakan** untuk menyimpan salinan yang disunting. Periksa setiap lampiran sembang secara berasingan sebelum menghantar."
         }
       ],
       "faq": [
@@ -1273,7 +1418,7 @@
       "useCases": [
         {
           "title": "Laporan mingguan",
-          "body": "Tarik angka daripada papan pemuka ke satu ringkasan, mengikut jadual."
+          "body": "Jadualkan ringkasan papan pemuka atau guna semula gesaan tersimpan untuk laporan sekali sahaja. [Bandingkan pustaka gesaan dalam WebBrain dan Monica](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Entri berulang",
@@ -1370,7 +1515,7 @@
         },
         {
           "title": "Triaj isu & CI",
-          "body": "Baca satu laporan pepijat atau binaan gagal dan dapatkan tindakan seterusnya."
+          "body": "Teliti laporan pepijat atau binaan yang gagal. Untuk menunjukkan masalahnya, [bandingkan penandaan tangkapan skrin dalam WebBrain dan Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Belajar API baharu",
@@ -1480,6 +1625,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan Scribbr Citation Generator: sitasi kerja kursus",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Kenal pasti sumber",
+              "Simpan satu petikan bersama tajuk, pengarang dan tarikh yang diberikan oleh halaman atau PDF itu.",
+              "Cari sumber mengikut tajuk, URL, ISBN atau DOI."
+            ],
+            [
+              "Mensitasi petikan",
+              "Salin draf sitasi dalam teks APA atau MLA bersama halaman PDF apabila tersedia.",
+              "Jana sitasi dalam teks dengan gaya termasuk APA, MLA, Chicago dan Harvard."
+            ],
+            [
+              "Senaraikan sumber",
+              "Pilih **Pilihan tersimpan → Salin rujukan** untuk menyalin senarai yang penduanya dibuang.",
+              "Eksport senarai rujukan anda ke Word atau Bib(La)TeX."
+            ]
+          ],
+          "note": "Entri bibliografi APA, MLA dan BibTeX dalam WebBrain memerlukan tajuk, pengarang dan tahun. Pilih Markdown untuk memasukkan sumber yang tidak lengkap. Semak nama, tarikh dan nombor halaman bercetak sebelum menghantar.",
+          "sources": "Lihat [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "AI untuk pelajar",
       "title": "Pembantu belajar AI percuma: penerangan, kad imbas dan kuiz kendiri",
@@ -1515,7 +1689,7 @@
         },
         {
           "title": "Ringkasan kuliah",
-          "body": "Ringkaskan kuliah yang dirakam atau tukar transkripnya kepada kad imbas."
+          "body": "Ringkaskan kuliah atau buat kad imbas daripada transkripnya. Untuk kuliah awam yang anda ada kebenaran untuk menyimpannya, [bandingkan muat turun audio dalam WebBrain dan CocoCut](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Perancangan sedar tarikh akhir",
@@ -1537,7 +1711,7 @@
         },
         {
           "title": "Baca lebih laju",
-          "body": "Ringkaskan artikel dan PDF panjang sebelum memutuskan apa yang perlu dibaca teliti."
+          "body": "Imbas kertas itu, kemudian jejaki bukti-buktinya. [Bandingkan navigasi PDF dalam WebBrain dan Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1561,79 +1735,160 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Perbandingan WebBrain dan Moonlight: membaca kertas penyelidikan",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Imbas kertas",
+              "Tanyakan soalan penyelidikannya, metodologi, angka utama dan batasannya.",
+              "Mulakan dengan ringkasan tiga baris dan serlahan PDF automatik."
+            ],
+            [
+              "Baca rajah",
+              "Potong satu carta dan tanya model penglihatan apa yang ditunjukkan pada paksinya.",
+              "Pilih rajah, jadual atau persamaan untuk penjelasan mengikut konteks."
+            ],
+            [
+              "Ikuti sitasi",
+              "Semak rujukan kertas itu dan kajian kemudian yang memetiknya.",
+              "Pratonton ringkasan kertas yang dipetik semasa anda membaca."
+            ]
+          ],
+          "sources": "Lihat [ciri pembaca Moonlight](https://www.themoonlight.io/en), [panduan membaca kertasnya](https://www.themoonlight.io/en/reading-guide) dan [senarai Chrome Web Store Moonlight](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "heading": "Perbandingan WebBrain dan Citeasy: sitasi dan rujukan",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Simpan sumber",
+              "Simpan teks terpilih dalam pelayar anda atau salin berserta sumbernya.",
+              "Simpan rujukan untuk kertas, tesis, buku dan laporan ke Citeasy."
+            ],
+            [
+              "Dapatkan sitasi",
+              "Salin draf APA, MLA atau BibTeX apabila halaman mempunyai metadata yang mencukupi.",
+              "Salin sitasi APA atau MLA daripada butiran sumber yang dikesan Citeasy."
+            ],
+            [
+              "Tulis tinjauan",
+              "Bandingkan petikan tersimpan untuk melihat di mana dua sumber berbeza pendapat.",
+              "Sisipkan sitasi dan isih rujukan dengan aplikasi desktop-nya."
+            ]
+          ],
+          "sources": "Lihat [senarai Citeasy di Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (dalam bahasa Korea)."
+        },
+        {
+          "heading": "Perbandingan WebBrain dan Google Scholar PDF Reader: menavigasi kertas",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Ikuti satu sitasi",
+              "Pergi daripada sitasi bernombor seperti [3] terus ke rujukan yang sepadan dalam PDF itu.",
+              "Pratonton kertas yang dipetik dan cari pautan ke PDF-nya."
+            ],
+            [
+              "Cari rajah",
+              "Ikuti nombor rajah atau jadual yang sepadan. Pilih **Back to page** untuk menyambung bacaan.",
+              "Klik sebutan rajah untuk melihat rajah itu, kemudian kembali ke teks."
+            ],
+            [
+              "Semak semula petikan",
+              "Simpan petikan secara setempat dan pilih dua hingga enam untuk dibandingkan merentas kertas.",
+              "Serlahkan petikan dan tambah komen. Cari serlahan anda dalam pustaka Scholar anda."
+            ]
+          ],
+          "note": "Pelihat PDF WebBrain mengikuti pautan dalaman. Dalam PDF berteks sehingga 100 halaman, ia juga boleh memadankan label bernombor dengan satu destinasi yang unik. Label rajah dan jadual yang tidak berpaut mestilah dalam bahasa Inggeris.",
+          "sources": "Lihat [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) dan [panduan membaca Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        }
+      ],
       "slug": "ai-research-assistant",
       "featuredGuide": "trace-news-sources",
       "intent": "Pembantu penyelidikan AI",
       "title": "Pembantu penyelidikan AI untuk kertas, pracetak dan PDF",
-      "metaTitle": "Pembantu Penyelidikan AI — Baca Kertas, Semak Penarikan & Cari Kerja Berkaitan | WebBrain",
-      "metaDescription": "WebBrain ialah pembantu penyelidikan AI percuma dan sumber terbuka. Ringkaskan kertas arXiv, PubMed dan penerbit (bahkan PDF terbuka), selidik pengarang dengan h-indeks dan LinkedIn, semak penarikan, dapatkan BibTeX, dan cari kerja berkaitan serta kod — baca-sahaja.",
-      "lede": "WebBrain membaca kertas saintifik bersama anda: ringkaskan kertas, selami h-indeks dan profil pengarang, semak penarikan, capai BibTeX, cari kerja berkaitan dan yang memetik, serta temui kod — dan ia terus berfungsi apabila kertas itu ialah PDF terbuka yang tiada halaman boleh dikikis.",
+      "metaTitle": "Pembantu Penyelidikan AI untuk Kertas, PDF & Sitasi | WebBrain",
+      "metaDescription": "Baca kertas, semak pemberitahuan penarikan dan dapatkan BibTeX dalam pelayar anda. Bandingkan WebBrain dengan Moonlight untuk membaca PDF dan Citeasy untuk sitasi.",
+      "lede": "Buka kertas di arXiv atau PubMed. Tanya bagaimana pengarang mengukur hasilnya, cari koreksi dan dapatkan sitasi untuk nota anda. WebBrain berfungsi dalam panel sisi dengan model tempatan atau awan pilihan anda.",
       "media": {
         "type": "use-case",
         "slug": "summarize-pubchem-compounds"
       },
       "steps": [
         {
-          "title": "Buka kertasnya",
-          "body": "Halaman arXiv, PubMed, bioRxiv, Semantic Scholar atau penerbit, atau kertas itu sebagai PDF kosong."
+          "title": "Buka satu kertas",
+          "body": "Mulakan pada halaman jurnal atau pracetak yang disokong. Buka **Tindakan halaman** dalam panel sisi untuk kembali ke alat kertas semasa perbualan."
         },
         {
-          "title": "Pilih tindakan penyelidikan",
-          "body": "Ringkaskan, selidik pengarang, semak penarikan dan status, dapatkan sitasi & BibTeX, cari kerja berkaitan, atau temui kod dan data."
+          "title": "Semak dapatan itu",
+          "body": "Pilih **Summarize this paper**. Kemudian tanya “Keputusan mana yang menyokong dakwaan utama, dan apakah batasan eksperimen itu?”"
         },
         {
-          "title": "Dibina atas API percuma",
-          "body": "OpenAlex dahulu, Semantic Scholar sebagai sandaran, dengan penarikan melalui OpenAlex — ia memberitahu apabila sesuatu sumber tidak lengkap."
+          "title": "Sebelum anda memetiknya",
+          "body": "Gunakan **Check retraction & status**, kemudian **Get citation & BibTeX**. Sahkan tajuk, pengarang dan DOI berbanding versi yang anda baca."
         }
       ],
       "capabilities": [
         {
-          "title": "Ringkasan kertas",
-          "body": "Soalan, metodologi, hasil utama bersama angka, dan batasan yang dinyatakan — dengan sebarang penarikan didahulukan."
+          "title": "Metodologi dan keputusan",
+          "body": "Tanya saiz sampel, kumpulan perbandingan dan saiz kesannya. Semak angka dalam jadual asal."
         },
         {
           "title": "Penyelidikan pengarang",
-          "body": "h-indeks, sitasi, ORCID dan afiliasi, serta pautan Google Scholar, X dan LinkedIn."
+          "body": "Semak afiliasi, profil ORCID dan bilangan sitasi. Bandingkan institusi untuk membezakan pengarang yang namanya serupa."
         },
         {
-          "title": "Penarikan & status",
-          "body": "Dimodelkan pada Asta/Scite: menanda penarikan, koreksi dan pernyataan kebimbangan."
+          "title": "Koreksi dan penarikan",
+          "body": "Periksa OpenAlex dan Crossref untuk pemberitahuan. Liputannya berbeza-beza, jadi periksa juga halaman penerbit."
         },
         {
-          "title": "Sitasi, kerja berkaitan & kod",
-          "body": "BibTeX, kertas yang memetik dan dirujuk, serta pautan kod/set data."
+          "title": "Kertas berkaitan dan kod",
+          "body": "Cari kertas yang dipetik, data dan kod. [Bandingkan WebBrain dan Mendeley Web Importer untuk menyimpan sumber](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [
         {
-          "title": "Triaj literatur",
-          "body": "Tentukan kertas mana yang layak dibaca penuh."
+          "title": "Pilih apa yang perlu dibaca",
+          "body": "Minta WebBrain mengumpulkan pendua pada halaman keputusan Google Scholar dan mencadangkan kertas mana untuk dibuka dahulu."
         },
         {
-          "title": "Menapis sesuatu sumber",
-          "body": "Semak kedudukan pengarang dan sama ada kertas itu ditarik balik."
+          "title": "Baca satu carta",
+          "body": "Pilih **Terangkan kawasan**, pilih carta dan keterangannya, kemudian semak potongan itu sebelum menghantarkannya kepada model penglihatan."
         },
         {
-          "title": "Sitasi dengan betul",
-          "body": "Capai entri BibTeX dan senarai rujukan."
+          "title": "Bandingkan dua kajian",
+          "body": "Simpan satu petikan daripada setiap artikel, kemudian [bandingkan pilihan-pilihan itu](/ai-web-research/) untuk melihat sama ada pengarang mengukur hasil yang sama."
         },
         {
-          "title": "Cari kodnya",
-          "body": "Temui repositori dan set data di sebalik sesuatu hasil."
+          "title": "Simpan kutipan dengan konteksnya",
+          "body": "Gunakan **Salin dengan sumber** untuk menyimpan rangkaian asal bersama tajuk halaman dan pautan apabila tersedia."
         }
       ],
       "faq": [
         {
-          "q": "Adakah ia berfungsi pada PDF?",
-          "a": "Boleh. Ia membaca PDF terbuka melalui pengekstraknya sendiri, walaupun fail itu tiada halaman boleh dikikis."
+          "q": "Bolehkah WebBrain meringkas PDF atau kertas di sebalik paywall?",
+          "a": "WebBrain boleh mengekstrak teks daripada PDF yang boleh diakses. Halaman imbas mungkin memerlukan model penglihatan. Jika hanya abstraknya tersedia, anggap ringkasan itu sebagai bacaan abstrak tersebut."
         },
         {
-          "q": "Kenapa OpenAlex dan bukan Semantic Scholar?",
-          "a": "Tingkat percuma Semantic Scholar sering dicatu kadar, jadi WebBrain menggunakan OpenAlex dahulu dan menyimpan Semantic Scholar sebagai sandaran."
+          "q": "Bagaimana WebBrain memeriksa penarikan?",
+          "a": "Pada kertas yang disokong, tindakan status mencari pemberitahuan yang dipautkan kepada pengenal pasti kertas itu. Carian yang kosong boleh bermakna rekodnya tiada atau tidak lengkap. Periksa halaman jurnal sebelum memetiknya."
         },
         {
-          "q": "Adakah ia pengurus sitasi?",
-          "a": "Ia menghasilkan sitasi dan BibTeX serta mencari kerja berkaitan; ia tidak menyimpan pustaka."
+          "q": "Bolehkah saya menyalin sitasi APA, MLA atau BibTeX?",
+          "a": "Boleh. Pilih teks pada halaman yang memberikan tajuk, pengarang dan tahun penerbitan. Pilih Lagi… → Salin dan simpan untuk menyalin draf sitasi. Semak nama, tarikh dan formatnya berbanding sumber asal sebelum menggunakannya."
         }
       ],
       "tutorial": {
@@ -1759,7 +2014,7 @@
         },
         {
           "title": "Fakta sebatian",
-          "body": "Identiti, formula dan berat, kegunaan dan bahaya melalui PubChem."
+          "body": "Padankan ID sebatian dengan rekod PubChem. Pilih formula dan beratnya, kemudian pilih **Salin dengan sumber** untuk menyimpan unit dan pautan rekod itu dalam nota anda."
         },
         {
           "title": "Kondisi dalam bahasa mudah",
@@ -1795,7 +2050,7 @@
         },
         {
           "q": "Dari mana datanya?",
-          "a": "Halaman terbuka yang anda baca serta API PubChem yang percuma; tiada apa direka-reka."
+          "a": "WebBrain membaca halaman terbuka dan meminta sifat yang dihitung oleh PubChem. Periksa ID sebatian dan unitnya berbanding rekod asal sebelum menggunakan nilai itu."
         }
       ],
       "tutorial": {
@@ -2265,7 +2520,7 @@
         },
         {
           "title": "Draf responsnya",
-          "body": "Dapatkan teks balasan yang boleh anda sunting dan hantar."
+          "body": "Dapatkan balasan yang boleh anda sunting dan hantar. [Perbandingan WebBrain dan DeepL: balasan berbilang bahasa](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Latih ejen lebih laju",

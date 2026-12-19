@@ -63,6 +63,35 @@
   },
   "pages": [
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain versus Monica: prompts hergebruiken in de browser",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "Een prompt bewaren",
+              "Geef een prompt een naam en bewaar de tekst. Maximaal 50 prompts op dit apparaat.",
+              "Maak persoonlijke prompts of voeg openbare prompts toe aan je favorieten."
+            ],
+            [
+              "Hem terugvinden",
+              "Typ `/prompts review` om te zoeken naar “review” in promptnamen en -teksten.",
+              "Typ `/` of gebruik de knop voor de promptbibliotheek in het chatvenster."
+            ],
+            [
+              "Hem aanpassen",
+              "Voeg de prompt in als concept, pas hem aan voor de huidige pagina en verzend hem wanneer je klaar bent.",
+              "Beantwoord de vragen van de template, zoals welk onderwerp of welke taal je wilt gebruiken."
+            ]
+          ],
+          "note": "Bewaar bijvoorbeeld “Vermeld de hernieuwingsdatum, de opzegtermijn en de kosten.” Voeg hem in op elke leverancierspagina en voeg voorwaarden toe die je wilt controleren.",
+          "sources": "Zie de [gids voor chat en promptbibliotheek van Monica](https://monica.im/help/Features/Chat) en de [prompttemplates van Monica](https://monica.im/help/Features/Prompt/Prompt_template)."
+        }
+      ],
       "slug": "ai-browser-agent",
       "featuredGuide": "make-flashcards-from-wikipedia",
       "featureTools": true,
@@ -466,13 +495,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain en Mendeley Web Importer vergeleken: bronnen verzamelen",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Bronnen verzamelen",
+              "Open **Link vooraf bekijken**, selecteer meerdere openbare links en bewaar ze samen.",
+              "Importeer referenties van een artikelpagina of een lijst met papers."
+            ],
+            [
+              "Bewijs bewaren",
+              "Bewaar een passage met de bron en de pdf-pagina wanneer beschikbaar.",
+              "Voeg referentiegegevens en beschikbare fulltext-pdf's toe aan je Mendeley-bibliotheek."
+            ],
+            [
+              "Een lijst delen",
+              "Kopieer **Opgeslagen links** als Markdown-lijst.",
+              "Deel referenties en pdf's met een Mendeley-groep."
+            ]
+          ],
+          "note": "WebBrain bewaart tot 100 verschillende links op dit apparaat. Een link opslaan registreert de titel en het adres zonder het paper te downloaden.",
+          "sources": "Zie [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) en de [Chrome-extensie van Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "AI-webonderzoek",
       "title": "Doorzoek websites met AI — vanuit de bronnen zelf",
       "metaTitle": "Doorzoek websites met AI — Antwoorden met bronvermelding in je browser | WebBrain",
-      "metaDescription": "Gebruik WebBrain als AI-onderzoeksagent: open meerdere sites, lees de echte pagina's, volg links en krijg antwoorden met bron-URL's — in je ingelogde browser, met elk model, lokaal of cloud.",
-      "lede": "Zeg tegen WebBrain wat je wilt uitvogelen. Het opent bronnen, leest ze zoals een persoon dat doet, volgt links over tabbladen heen en rapporteert wat de pagina's echt zeggen — met de URL's waarvandaan. Daag het daarna uit, verfijn of ga door in hetzelfde gesprek.",
+      "metaDescription": "Vergelijk geselecteerde passages van verschillende websites, bewaar citaten met hun URL's en traceer een bewering in het zijpaneel van WebBrain terug naar de originele bron.",
+      "lede": "Is de helm inbegrepen bij de goedkopere fietsverhuur? Bewaar de relevante regels van elke winkelpagina en vraag WebBrain de totale kosten te vergelijken. Controleer de originele voorwaarden voordat je boekt.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-web-research.mp4",
@@ -481,74 +539,74 @@
       },
       "steps": [
         {
-          "title": "Stel een onderzoeksvraag",
-          "body": "“Wat zijn vandaag de belangrijkste Hacker News-stories, en wat zijn hun bronnen?” — één zin in het zijpaneel."
+          "title": "Bewaar de voorwaarden",
+          "body": "Selecteer de prijs en de voorwaarden op elke site. Kies in het WebBrain-menu **Meer… → Kopiëren en opslaan → Selectie opslaan**."
         },
         {
-          "title": "De agent leest echte pagina's",
-          "body": "Het navigeert, opent tabbladen, scrollt door lange artikelen, klikt cookiebanners weg en leest de toegankelijkheidsboom — niet alleen zoeksnippets."
+          "title": "Vergelijk de passages",
+          "body": "Open **Pagina-acties → Opgeslagen selecties**. Kies beide passages en klik op **Vergelijken**."
         },
         {
-          "title": "Krijg antwoorden met bronnen",
-          "body": "Vindkomsten komen terug met links naar de pagina's waarvandaan ze komen. De trace van de run toont elke stap, dus je kunt het onderzoek auditeren, niet alleen de conclusie."
+          "title": "Controleer het totaal",
+          "body": "Vraag: “Wat kost een hele dag inclusief helm bij elke winkel?” Controleer de bedragen aan de hand van de originele voorwaarden."
         }
       ],
       "capabilities": [
         {
-          "title": "Multi-pagina, multi-tab",
-          "body": "Onderzoeksescalatie opent bronnen wanneer de huidige pagina niet genoeg is, en houdt ze per gesprek netjes geordend."
+          "title": "Opgeslagen selecties",
+          "body": "Vergelijk twee tot zes passages in één chat. WebBrain vraagt je model elke bron met een nummer te citeren."
         },
         {
-          "title": "Citaten, niet op gevoel",
-          "body": "Antwoorden wijzen naar de pagina's waarvan ze werden gelezen; oncontroleerbare beweringen worden als zodanig gemarkeerd in plaats van verzonnen."
+          "title": "Kopiëren met bron",
+          "body": "Bewaar een citaat met titel en link in platte tekst of Markdown. Voor een schoolopdracht zie [WebBrain en Scribbr: citeren en literatuurlijst](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
-          "title": "Betaalmuur- en consent-bewust",
-          "body": "Consentbanners worden automatisch weggeklikt; betaalmuren worden herkend en eerlijk gerapporteerd — het zegt wat het niet kon lezen."
+          "title": "De originele bewoording vinden",
+          "body": "Op ondersteunde pagina's zoek je een passend citaat uit een antwoord en lees je de regels eromheen."
         },
         {
           "title": "Lokaal of cloud",
-          "body": "Draai de hele sweep op een lokaal model voor gevoelige onderwerpen, of op een frontiermodel voor moeilijke synthese."
+          "body": "Kies het model dat de passages leest die je stuurt. Voor een lokale setup zie de [Ollama-gids](/docs/ollama/)."
         }
       ],
       "useCases": [
         {
-          "title": "Due diligence",
-          "body": "Leveranciers, producten, fundingnieuws — lees de primaire bronnen voordat je beslist."
+          "title": "Aanbiedingen vergelijken",
+          "body": "Bekijk welke kosten, uitzonderingen en hernieuwingsvoorwaarden het totaalbedrag veranderen."
         },
         {
-          "title": "Documentatie- en literatuursweeps",
-          "body": "Vlieg door een specificatie, een reeks changelogs of een stapel papers en krijg de delen die er voor je vraag toe doen."
+          "title": "De literatuur doorlopen",
+          "body": "Bewaar twee definities van dezelfde maat en vraag hoe ze verschillen. Zie [WebBrain en Citeasy vergeleken: citeren](/ai-research-assistant/#webbrain-vs-citeasy)."
         },
         {
-          "title": "Nieuwsdigesten",
-          "body": "Maak van een voorpagina in één run een beknopt nieuwsbericht met bronnen."
+          "title": "Een nieuwsstory volgen",
+          "body": "Kies **Link vooraf bekijken** om het adres en de omringende tekst van een studie te bekijken voordat je een verwijzing in een nieuwsartikel volgt."
         },
         {
-          "title": "Feitenchecken",
-          "body": "Traceer een bewering naar de pagina waarvandaan ze kwam en bekijk wat die pagina echt zei."
+          "title": "Een beleidswijziging controleren",
+          "body": "Vergelijk twee gepubliceerde versies van een beleid en wijs de clausules aan die zijn gewijzigd."
         }
       ],
       "faq": [
         {
-          "q": "Hoe verschilt AI-webonderzoek van iets vragen aan een chatbot?",
-          "a": "Een chatbot antwoordt vanuit trainingsdata. WebBrain opent het live web, leest de echte pagina's en citeert ze — dus antwoorden weerspiegelen wat er vandaag op de sites staat, inclusief pagina's achter je logins."
+          "q": "Kan ik informatie van verschillende websites vergelijken?",
+          "a": "Ja. Bewaar de relevante tekst van elke site en kies dan de passages die je wilt vergelijken. Neem eenheden, datums en uitzonderingen op, zodat het model ziet wanneer de voorwaarden afwijken."
         },
         {
-          "q": "Kan het meerdere sites in één taak lezen?",
-          "a": "Ja. Actie-runs navigeren over tabbladen en domeinen, openen gelinkte bronnen en houden bevindingen gekoppeld aan de pagina waarvandaan ze komen."
+          "q": "Moet WebBrain al mijn tabbladen lezen?",
+          "a": "Nee. Jij kiest wat je bewaart. Je kunt ook een vraag stellen over de huidige pagina of een specifieke URL opgeven."
         },
         {
-          "q": "En wat te doen met betaalmuren en cookiebanners?",
-          "a": "Consentbanners worden automatisch weggeklikt vóór het redeneren. Betaalmuren worden herkend en eerlijk gerapporteerd — WebBrain vertelt wat het wel en niet kon lezen in plaats van de rest te verzinnen."
+          "q": "Waar bewaart WebBrain de passages?",
+          "a": "WebBrain slaat passages op in deze browser. Bij het vergelijken gaan de gekozen tekst en de brongegevens naar het model dat je hebt ingesteld. Opslaan is niet beschikbaar in privévensters."
         },
         {
-          "q": "Werkt het met mijn lokale model?",
-          "a": "Ja — Ollama, LM Studio of llama.cpp. Het lezen en noteren blijft op je hardware; escaleer de eindsynthese naar een groter model als je wil."
+          "q": "Kan ik een lokaal model gebruiken?",
+          "a": "Ja. WebBrain werkt met Ollama, LM Studio en llama.cpp. Websites bezoeken en gelinkte bronnen ophalen gebruiken nog steeds het netwerk."
         },
         {
-          "q": "Kan ik het antwoord vertrouwen?",
-          "a": "Elke bewering linkt naar haar bronpagina, en de trace toont elke gezette stap. Inspecteer, exporteer of speel de run opnieuw af — onderzoek dat je kunt auditeren."
+          "q": "Bewijst een passend citaat dat het antwoord klopt?",
+          "a": "Nee. Een overeenkomst helpt je de tekst te vinden. Lees de omliggende alinea om te zien of de conclusie inderdaad volgt en welke uitzonderingen gelden."
         }
       ],
       "tutorial": {
@@ -649,13 +707,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain versus DeepL: vertalen en teksten bewerken",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "Een zin vertalen",
+              "Kies **Vertalen → Stijl → Alternatieven** om je model andere formuleringen van een passage te laten geven.",
+              "Selecteer tekst, kies de doeltaal en bekijk alternatieven in het vertaalvenster."
+            ],
+            [
+              "Een term opzoeken",
+              "Bij selecties tot 120 tekens vraagt **Woordenboek** je model om de term uit te leggen.",
+              "Zoek een woord op in het woordenboek of bekijk alternatieve vertalingen."
+            ],
+            [
+              "Een antwoord herschrijven",
+              "Kies **Proeflezen** voor een kortere, duidelijkere, formelere of vriendelijkere versie. Kopieer het resultaat wanneer je tevreden bent.",
+              "Gebruik DeepL Write om grammatica en toon aan te passen en vervang dan de tekst in het veld."
+            ]
+          ],
+          "note": "WebBrain stuurt de selectie naar het model dat je hebt ingesteld. Het oorspronkelijke concept blijft staan terwijl je de suggestie bekijkt.",
+          "sources": "Zie de [vertaalgids van DeepL](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions), de [DeepL Write-gids](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions) en de [DeepL Chrome-extensie](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)."
+        }
+      ],
       "slug": "ai-page-summarizer",
       "featuredGuide": "check-hotel-cancellation-rules",
       "intent": "AI-paginasamenvatter",
       "title": "Vat elke webpagina samen — artikelen, rapporten, PDF's",
       "metaTitle": "Vat elke webpagina samen met AI — Gratis, open-source | WebBrain",
-      "metaDescription": "Eén klik in het zijpaneel van je browser: vat met AI elke webpagina, elk artikel, rapport of pdf samen. Alleen-lezen Vraag Modus, ondersteuning voor lange documenten, meertalige antwoorden en lokale-modellondersteuning. Gratis en open-source.",
-      "lede": "Open een pagina en vraag “vat dit samen”. WebBrain leest het hele document — scrollend, uitklappend, de structuur volgend — en antwoordt in jouw taal. De alleen-lezen Vraag Modus betekent dat er op de pagina niets verandert terwijl het leest.",
+      "metaDescription": "Vat webpagina's en pdf's samen in het zijpaneel. Loop een artikel kop voor kop door, vind een aangehaalde passage of laat een visiemodel een grafiek uitleggen.",
+      "lede": "Vraag naar de belangrijkste punten van een artikel of rapport. Als een detail ertoe doet, ga dan terug naar de passage, lees de omringende sectie of selecteer een grafiek voor een nadere blik.",
       "media": {
         "type": "video",
         "src": "/assets/landing/ai-page-summarizer.mp4",
@@ -665,73 +752,73 @@
       "steps": [
         {
           "title": "Open de pagina",
-          "body": "Een artikel, een rapport, een lang stuk, een pdf, zelfs een dashboard — alles waar je geen tijd voor hebt om het te lezen."
+          "body": "Begin met een artikel, een rapport of een pdf die je in je browser kunt lezen."
         },
         {
-          "title": "Vraag",
-          "body": "“Vat dit samen in vijf bullets.” De Vraag Modus is alleen-lezen: het antwoordt vanuit de pagina zonder te klikken, verzenden of iets te veranderen."
+          "title": "Vraag een korte samenvatting",
+          "body": "Probeer: “Geef me de drie belangrijkste bevindingen en citeer de zin die elk ervan ondersteunt.”"
         },
         {
-          "title": "Ga dieper",
-          "body": "Vraag door in hetzelfde gesprek: “Wat staat er over prijzen?” “Vergelijk met het andere tabblad.” Context gaat mee van beurt tot beurt."
+          "title": "Controleer de bewoording",
+          "body": "Kies **Op pagina tonen** onder een antwoord om een passende passage op een ondersteunde webpagina te vinden. Lees wat ervoor en erna staat."
         }
       ],
       "capabilities": [
         {
-          "title": "Lange documenten",
-          "body": "Vervolglezingen halen de rest van een lange pagina in passes op, en history-trimming houdt het binnen het window van het model — zelfs kleine lokale modellen."
+          "title": "Begeleid lezen",
+          "body": "Kies **Leid me door deze pagina** in **Pagina-acties** om tussen koppen te springen en vragen te stellen over een sectie."
         },
         {
-          "title": "Pdf's ook",
-          "body": "Open een pdf in de browser en stel dezelfde vraag; documentlezen rapporteert voortgang onderweg."
+          "title": "Pdf-samenvattingen",
+          "body": "Vraag naar een specifieke pagina of sectie van een pdf met extraheerbare tekst."
         },
         {
-          "title": "Meertalig",
-          "body": "De interface verschijnt in 22 talen, en antwoorden komen in de jouwe terug — inclusief samenvattingen van pagina's in andere talen."
+          "title": "Gebied uitleggen",
+          "body": "Selecteer een grafiek en de legenda, bekijk de uitsnede en stuur die naar een visiemodel. Vraag wat er veranderde en welke eenheden de grafiek gebruikt."
         },
         {
-          "title": "Betaalmuur-bewust",
-          "body": "Als een betaalmuur de tekst verbergt, zegt het dat eerlijk in plaats van de teaser samen te vatten."
+          "title": "Meertalige samenvattingen",
+          "body": "Vraag een samenvatting in je eigen taal en houd sleuteltermen in de originele bewoording."
         }
       ],
       "useCases": [
         {
           "title": "Lange stukken en nieuwsbrieven",
-          "body": "Beslis wat je aandacht verdient — en krijg de kern van wat dat niet doet."
+          "body": "Vind het hoofdargument en beslis welke secties een nadere lezing verdienen."
         },
         {
           "title": "Papers en rapporten",
-          "body": "Methodologie, bevindingen en kanttekeningen in bullets, vanuit het echte document."
+          "body": "Controleer de methode, de resultaten en de beperkingen. Zie [WebBrain en Moonlight vergeleken: papers lezen](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
-          "title": "Voorwaarden, beleid, contracten",
-          "body": "Vind waartoe de pagina je verplicht."
+          "title": "Voorwaarden en beleid",
+          "body": "Vind een opzegtermijn en bekijk daarna welke uitzonderingen gelden."
         },
         {
           "title": "Threads en reacties",
-          "body": "Vat de discussie samen, niet alleen het bericht."
+          "body": "Scheid de beweringen van de auteur van de bezwaren in de zichtbare reacties."
         }
       ],
       "faq": [
         {
           "q": "Kan het pdf's samenvatten?",
-          "a": "Ja — open een pdf in de browser en vraag het. WebBrain leest het document met zichtbare voortgang en kan vragen over specifieke secties beantwoorden."
+          "a": "Ja, als de pdf leesbare tekst bevat. Voor een afbeelding of scan kan een visiemodel helpen een zichtbaar gebied uit te leggen."
         },
         {
           "q": "En hele lange artikelen?",
-          "a": "Slim contextbeheer leest in passes: vervolglezingen halen de rest van de pagina op, en token-bewust trimmen houdt het gesprek binnen het window van het model."
+          "a": "WebBrain leest lange pagina's in delen. Vraag welke secties het heeft behandeld en vraag daarna een nauwgezettere lezing van een sectie die het miste."
         },
         {
           "q": "Werkt het op pagina's met een betaalmuur?",
-          "a": "Als jij het kunt zien, kan WebBrain het lezen — het gebruikt je ingelogde browser. Wanneer een betaalmuur de tekst blokkeert, rapporteert het dat eerlijk."
+          "a": "WebBrain kan alleen tekst samenvatten die het kan benaderen. Als je een voorvertoning ziet, controleer dan of het antwoord het hele artikel dekt."
         },
         {
           "q": "Verandert samenvatten de pagina?",
-          "a": "Nee. De Vraag Modus is standaard alleen-lezen: het klikt niets, verzendt niets en wijzigt niets. Het kan een cookiebanner weghalen om de pagina te zien, en zegt dat erbij."
+          "a": "De Vraag Modus is alleen-lezen. Je kunt een samenvatting bekijken en doorvragen zonder een formulier te verzenden of de pagina te bewerken."
         },
         {
           "q": "Welk model moet ik gebruiken?",
-          "a": "Elk. Samenvatten is licht genoeg voor kleine lokale modellen via Ollama of LM Studio; grijp naar een cloudmodel als je synthese over meerdere pagina's nodig hebt."
+          "a": "Je kunt tekst samenvatten met een lokaal model via Ollama of LM Studio. Kies een model dat afbeeldingen accepteert als je iets over een uitgesneden figuur wilt vragen."
         }
       ],
       "tutorial": {
@@ -833,13 +920,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain en CocoCut vergeleken: downloadopties voor video's",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Een video kiezen",
+              "Open een ondersteunde openbare videopost en gebruik de downloadsuggestie in het zijpaneel.",
+              "Open het toolbarpictogram en selecteer een gedetecteerd bestand. Sommige pagina's vereisen eerst afspelen."
+            ],
+            [
+              "Kwaliteit instellen",
+              "Open **Downloadopties** en stel een maximale hoogte van 360p of 720p in.",
+              "Kies een beschikbare resolutie uit de gedetecteerde streams."
+            ],
+            [
+              "Audio opslaan",
+              "Kies **Alleen audio** om de geluidsband op te vragen.",
+              "Kies een audioformaat uit de beschikbare opties."
+            ]
+          ],
+          "note": "WebBrain stuurt de openbare URL en je keuzes naar FreeSkillz.xyz. Het menu heeft deze ingebouwde service nodig. De bron bepaalt welke formaten en kwaliteit beschikbaar zijn, dus een limiet van 720p kan een kleinere video opleveren.",
+          "sources": "Zie de [downloadtutorial van CocoCut](https://cococut.net/tutorial.html) en de [ondersteunde formaten en resoluties](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Videodownloader",
       "title": "Sla een openbare video op als MP4",
       "metaTitle": "Videodownloader voor Chrome, Edge en Firefox | WebBrain",
       "metaDescription": "Download een video van een ondersteunde openbare post als één MP4 met geluid. Lees hoe je de FreeSkillz.xyz-integratie van WebBrain gebruikt en wat het deelt.",
-      "lede": "Open een openbare post en vraag WebBrain om **deze video te downloaden**. Op ondersteunde sites krijg je één MP4 met beeld en geluid samen.",
+      "lede": "Open een openbare post en vraag WebBrain om **deze video te downloaden**. Op ondersteunde sites is de standaarddownload een MP4 met beeld en geluid. Je kunt ook alleen audio opvragen of een resolutielimiet instellen.",
       "media": {
         "type": "gallery",
         "items": [
@@ -858,10 +974,10 @@
         },
         {
           "title": "Vraag WebBrain om hem op te slaan",
-          "body": "Selecteer in het zijpaneel **Actie** en typ “Download deze video”. Sta downloads toe wanneer daarom wordt gevraagd."
+          "body": "Kies **Actie** in een nieuwe chat. Vraag “Download deze video” voor de standaard-MP4, of gebruik het pijltje naast de suggestie voor alleen audio of een resolutielimiet. Sta downloads toe wanneer daarom wordt gevraagd."
         },
         {
-          "title": "Vind de MP4",
+          "title": "Vind het bestand",
           "body": "Zodra FreeSkillz.xyz het bestand heeft voorbereid, open je de downloadslijst van je browser om het af te spelen of op schijf te vinden."
         }
       ],
@@ -885,6 +1001,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain versus Scrnli: screenshots annoteren",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Een pagina vastleggen",
+              "Leg het zichtbare tabblad of de hele pagina vast, inclusief ondersteunde scrollende panelen.",
+              "Kies de hele pagina, het zichtbare gebied of een geselecteerd gebied."
+            ],
+            [
+              "Een detail markeren",
+              "Open **Markeren** om een pijl te tekenen, tekst te arcen of een detail af te dekken met een effen vak.",
+              "Voeg pijlen, markeringen, tekeningen of tekst toe in de screenshot-editor."
+            ],
+            [
+              "Het resultaat delen",
+              "Sla een aparte PNG op met je bewerkingen en deel dat bestand.",
+              "Download de bewerkte screenshot of maak een deellink."
+            ]
+          ],
+          "note": "Afdekvakken gelden alleen voor de geëxporteerde kopie. Het origineel en elke afbeelding die al aan je chat is toegevoegd, blijven onveranderd.",
+          "sources": "Zie de [screenshottools van Scrnli](https://scrnli.com/) en de [extensietutorial van Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Volledige-pagina-screenshot",
@@ -914,7 +1059,7 @@
         },
         {
           "title": "Bekijk de voorvertoning",
-          "body": "Kies **Opslaan als…** om de PNG te bewaren. Als je een bericht met de afbeelding als bijlage verstuurt, controleer hem dan eerst op privédetails."
+          "body": "Kies **Opslaan als…** voor de originele PNG of **Markeren** om een bewerkte kopie op te slaan. Controleer een bijlage in je chat apart voordat je verzendt."
         }
       ],
       "faq": [
@@ -1273,7 +1418,7 @@
       "useCases": [
         {
           "title": "Wekelijkse rapporten",
-          "body": "Trek cijfers uit dashboards naar één samenvatting, op een schema."
+          "body": "Plan een dashboardsamenvatting of hergebruik een bewaarde prompt voor een eenmalige rapportage. [Vergelijk de promptbibliotheken van WebBrain en Monica](/ai-browser-agent/#webbrain-vs-monica)."
         },
         {
           "title": "Repititieve invoer",
@@ -1370,7 +1515,7 @@
         },
         {
           "title": "Issues & CI triëren",
-          "body": "Lees een bugrapport of een mislukte build en krijg de volgende actie."
+          "body": "Bekijk een bugrapport of een mislukte build. Om het probleem te tonen, [vergelijk de screenshotmarkering van WebBrain en Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Een nieuwe API leren",
@@ -1480,6 +1625,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain en Scribbr: citeren en literatuurlijst",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Een bron herkennen",
+              "Bewaar een passage met de titel, auteur en datum die de pagina of pdf biedt.",
+              "Vind een bron op titel, URL, ISBN of DOI."
+            ],
+            [
+              "Een passage citeren",
+              "Kopieer een opzet voor een in-tekstcitaat (APA of MLA) met de pdf-pagina wanneer beschikbaar.",
+              "Genereer in-tekstcitaten in stijlen zoals APA, MLA, Chicago en Harvard."
+            ],
+            [
+              "Een literatuurlijst maken",
+              "Kies **Opgeslagen selecties → Bronvermeldingen kopiëren** voor een lijst zonder duplicaten.",
+              "Exporteer je literatuurlijst naar Word of Bib(La)TeX."
+            ]
+          ],
+          "note": "APA-, MLA- en BibTeX-literatuurvermeldingen in WebBrain vereisen een titel, auteur en jaar. Kies Markdown om onvolledige bronnen op te nemen. Controleer namen, datums en gedrukte paginanummers voordat je inlevert.",
+          "sources": "Zie de [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "AI voor studenten",
       "title": "Een gratis AI-studieassistent: uitleggen, flashcards en zelfquizzen",
@@ -1515,7 +1689,7 @@
         },
         {
           "title": "Collegesamenvattingen",
-          "body": "Vat een opgenomen college samen of zet zijn transcript om in flashcards."
+          "body": "Vat een college samen of maak flashcards van het transcript. Voor openbare colleges die je mag opslaan, [vergelijk audiodownloads van WebBrain en CocoCut](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Deadline-bewust plannen",
@@ -1537,7 +1711,7 @@
         },
         {
           "title": "Sneller lezen",
-          "body": "Vat lange artikelen en pdf's samen voordat je beslist wat je nauwkeurig leest."
+          "body": "Vlucht een paper en volg dan het bewijs. [Vergelijk de pdf-navigatie van WebBrain en Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1561,79 +1735,160 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain en Moonlight vergeleken: onderzoekspapers lezen",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "Een paper vluchten",
+              "Vraag naar de onderzoeksvraag, de methode, de belangrijkste cijfers en de beperkingen.",
+              "Start met een samenvatting in drie regels en automatische pdf-markeringen."
+            ],
+            [
+              "Een figuur lezen",
+              "Snijd een grafiek uit en vraag een visiemodel wat de assen tonen.",
+              "Selecteer een figuur, tabel of formule voor uitleg in context."
+            ],
+            [
+              "Verwijzingen volgen",
+              "Zoek de referenties van het paper en latere studies die het citeren.",
+              "Bekijk tijdens het lezen samenvattingen van aangehaalde papers."
+            ]
+          ],
+          "sources": "Zie de [lezerfuncties van Moonlight](https://www.themoonlight.io/en), de [leesgids voor papers](https://www.themoonlight.io/en/reading-guide) en de [vermelding in de Chrome Web Store](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)."
+        },
+        {
+          "heading": "WebBrain en Citeasy vergeleken: citeren en bronvermeldingen",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "Een bron bewaren",
+              "Bewaar geselecteerde tekst in je browser of kopieer die met de bron.",
+              "Sla referenties van papers, scripties, boeken en rapporten op in Citeasy."
+            ],
+            [
+              "Een citaat maken",
+              "Kopieer een APA-, MLA- of BibTeX-opzet als de pagina genoeg metadata heeft.",
+              "Kopieer APA- of MLA-citaten uit de brongegevens die Citeasy herkent."
+            ],
+            [
+              "Een literatuuroverzicht schrijven",
+              "Vergelijk bewaarde passages om te zien waar twee bronnen van elkaar afwijken.",
+              "Voeg citaten in en sorteer referenties met de desktop-app."
+            ]
+          ],
+          "sources": "Zie de [Citeasy-vermelding in de Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (in het Koreaans)."
+        },
+        {
+          "heading": "WebBrain en Google Scholar PDF Reader vergeleken: door een paper navigeren",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Een citaat volgen",
+              "Spring vanuit een genummerd citaat zoals [3] naar de bijbehorende referentie in de pdf.",
+              "Bekijk een voorvertoning van het aangehaalde paper en zoek een link naar de pdf."
+            ],
+            [
+              "Een figuur vinden",
+              "Volg een bijbehorend figuur- of tabelnummer. Kies **Back to page** om verder te lezen.",
+              "Klik op een verwijzing naar een figuur om die te zien en ga dan terug naar de tekst."
+            ],
+            [
+              "Terug naar een passage",
+              "Bewaar fragmenten lokaal en selecteer er twee tot zes om ze over papers heen te vergelijken.",
+              "Markeer passages en voeg commentaar toe. Je markeringen vind je in je Scholar-bibliotheek."
+            ]
+          ],
+          "note": "De pdf-viewer van WebBrain volgt interne links. Bij pdf's met tekst tot 100 pagina's kan het een genummerd label ook aan een unieke bestemming koppelen. Figuur- en tabellabels zonder link moeten in het Engels zijn.",
+          "sources": "Zie [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) en de [leesgids van Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        }
+      ],
       "slug": "ai-research-assistant",
       "featuredGuide": "trace-news-sources",
       "intent": "AI-onderzoeksassistent",
       "title": "Een AI-onderzoeksassistent voor papers, preprints en PDF's",
-      "metaTitle": "AI-onderzoeksassistent — Lees papers, check intrekkingen, vind verwant werk | WebBrain",
-      "metaDescription": "WebBrain is een gratis, open-source AI-onderzoeksassistent. Vat arXiv-, PubMed- en uitgeverspapers samen (zelfs open pdf's), onderzoek auteurs met h-index en LinkedIn, controleer intrekkingen, krijg BibTeX en vind verwant werk en code — alleen-lezen.",
-      "lede": "WebBrain leest wetenschappelijke papers met je mee: vat een paper samen, duik in de h-index en profielen van auteurs, controleer intrekkingen, pak de BibTeX, vind verwant en citerend werk en lokaliseer de code — en het blijft werken als het paper een open pdf is zonder scrapebare pagina.",
+      "metaTitle": "AI-onderzoeksassistent voor papers, pdf's en citaten | WebBrain",
+      "metaDescription": "Lees papers, controleer intrekkingen en krijg BibTeX in je browser. Vergelijk WebBrain met Moonlight voor pdf-lezen en met Citeasy voor citaten.",
+      "lede": "Open een paper op arXiv of PubMed. Vraag hoe de auteurs het resultaat hebben gemeten, zoek naar correcties en maak een citaat voor je notities. WebBrain werkt in het zijpaneel met jouw keuze uit een lokaal of cloudmodel.",
       "media": {
         "type": "use-case",
         "slug": "summarize-pubchem-compounds"
       },
       "steps": [
         {
-          "title": "Open het paper",
-          "body": "Een arXiv-, PubMed-, bioRxiv-, Semantic Scholar- of uitgeverspagina, of het paper als kale pdf."
+          "title": "Open een paper",
+          "body": "Begin op een ondersteunde tijdschrift- of preprintpagina. Open **Pagina-acties** in het zijpaneel om tijdens een chat terug te keren naar de papertools."
         },
         {
-          "title": "Kies een onderzoeksactie",
-          "body": "Samenvatten, auteurs onderzoeken, intrekking en status controleren, citaat & BibTeX halen, verwant werk vinden, of code en gegevens lokaliseren."
+          "title": "Controleer de bevinding",
+          "body": "Kies **Summarize this paper**. Vraag daarna: “Welk resultaat ondersteunt de hoofdclaim, en wat waren de beperkingen van het experiment?”"
         },
         {
-          "title": "Bouwt op gratis API's",
-          "body": "Eerst OpenAlex, Semantic Scholar als back-up, met intrekkingen via OpenAlex — het zegt wanneer een bron onvolledig is."
+          "title": "Voordat je het citeert",
+          "body": "Gebruik **Check retraction & status** en daarna **Get citation & BibTeX**. Controleer titel, auteurs en DOI tegen de versie die je las."
         }
       ],
       "capabilities": [
         {
-          "title": "Papersamenvattingen",
-          "body": "Vraag, methode, belangrijkste resultaten met cijfers en genoemde beperkingen — met een eventuele intrekking vooraan."
+          "title": "Methoden en resultaten",
+          "body": "Vraag naar de steekproefgrootte, de vergelijkingsgroep en de effectgrootte. Controleer de cijfers in de originele tabel."
         },
         {
           "title": "Auteursonderzoek",
-          "body": "h-index, citaten, ORCID en affiliaties, plus links naar Google Scholar, X en LinkedIn."
+          "body": "Zoek affiliaties, ORCID-profielen en aantal citaten op. Vergelijk instellingen om auteurs met vergelijkbare namen uit elkaar te houden."
         },
         {
-          "title": "Intrekking & status",
-          "body": "Gemodelleerd naar Asta/Scite: markeert intrekkingen, correcties en uitingen van bezorgdheid."
+          "title": "Correcties en intrekkingen",
+          "body": "Controleer OpenAlex en Crossref op meldingen. De dekking verschilt, dus bekijk ook de pagina van de uitgever."
         },
         {
-          "title": "Citaten, verwant werk & code",
-          "body": "BibTeX, citerende en refererende papers, en links naar code/datasets."
+          "title": "Verwante papers en code",
+          "body": "Vind aangehaalde papers, gegevens en code. [Vergelijk WebBrain en Mendeley Web Importer voor het bewaren van bronnen](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [
         {
-          "title": "Literatuurtriage",
-          "body": "Beslis welke papers een volledige lezing waard zijn."
+          "title": "Kies wat je leest",
+          "body": "Vraag WebBrain duplicaten op een Google Scholar-resultatenpagina te groeperen en voor te stellen welk paper je eerst opent."
         },
         {
-          "title": "Een bron doorlichten",
-          "body": "Controleer de standing van auteurs en of een paper is ingetrokken."
+          "title": "Een grafiek lezen",
+          "body": "Kies **Gebied uitleggen**, selecteer de grafiek en de legenda en bekijk de uitsnede voordat je die naar een visiemodel stuurt."
         },
         {
-          "title": "Correct citeren",
-          "body": "Pak een BibTeX-entry en de referentielijst."
+          "title": "Twee studies vergelijken",
+          "body": "Bewaar uit elk artikel een passage en [vergelijk de selecties](/ai-web-research/) om te zien of de hetzelfde resultaat hebben gemeten."
         },
         {
-          "title": "De code vinden",
-          "body": "Lokaliseer repositories en datasets achter een resultaat."
+          "title": "Een citaat in context bewaren",
+          "body": "Gebruik **Kopiëren met bron** om de originele bewoording te bewaren met de paginatitel en een link wanneer beschikbaar."
         }
       ],
       "faq": [
         {
-          "q": "Werkt het met pdf's?",
-          "a": "Ja. Het leest open pdf's via een eigen extractor, zelfs als het bestand geen scrapebare pagina heeft."
+          "q": "Kan WebBrain een pdf of een paper achter een betaalmuur samenvatten?",
+          "a": "WebBrain kan tekst extraheren uit een toegankelijke pdf. Voor een gescande pagina is mogelijk een visiemodel nodig. Als alleen het abstract beschikbaar is, beschouw de samenvatting dan als een lezing van dat abstract."
         },
         {
-          "q": "Waarom OpenAlex boven Semantic Scholar?",
-          "a": "Het gratis niveau van Semantic Scholar is vaak rate-limited, dus WebBrain gebruikt eerst OpenAlex en houdt Semantic Scholar als back-up."
+          "q": "Hoe controleert WebBrain op intrekkingen?",
+          "a": "Bij ondersteunde papers zoekt de statusactie naar meldingen die aan de identificator van het paper zijn gekoppeld. Een leeg resultaat kan betekenen dat de record ontbreekt of onvolledig is. Controleer de pagina van het tijdschrift voordat je citeert."
         },
         {
-          "q": "Is het een citation manager?",
-          "a": "Het produceert citaten en BibTeX en vindt verwant werk; het bewaart geen bibliotheek."
+          "q": "Kan ik een APA-, MLA- of BibTeX-citaat kopiëren?",
+          "a": "Ja. Selecteer tekst op een pagina met een titel, auteur en publicatiejaar. Kies Meer… → Kopiëren en opslaan om een citaatopzet te kopiëren. Controleer namen, datums en opmaak tegen het origineel voordat je het gebruikt."
         }
       ],
       "tutorial": {
@@ -1759,7 +2014,7 @@
         },
         {
           "title": "Verbindingsfeiten",
-          "body": "Identiteit, formule en gewicht, toepassingen en gevaren via PubChem."
+          "body": "Koppel het compound-ID aan de PubChem-record. Selecteer de formule en het gewicht en kies daarna **Kopiëren met bron** om de eenheden en de link naar de record in je notities te bewaren."
         },
         {
           "title": "Aandoeningen in gewone taal",
@@ -1795,7 +2050,7 @@
         },
         {
           "q": "Waar komen de gegevens vandaan?",
-          "a": "De open pagina's die je leest plus de gratis PubChem API; er wordt niets verzonnen."
+          "a": "WebBrain leest de openbare pagina en vraagt berekende eigenschappen op bij PubChem. Controleer het compound-ID en de eenheden tegen de originele record voordat je de waarden gebruikt."
         }
       ],
       "tutorial": {
@@ -2265,7 +2520,7 @@
         },
         {
           "title": "Maak het antwoord",
-          "body": "Krijg antwoordtekst die je kunt bewerken en verzenden."
+          "body": "Krijg een antwoord dat je kunt bewerken en verzenden. [Vergelijk WebBrain en DeepL voor meertalige antwoorden](/ai-page-summarizer/#webbrain-vs-deepl)."
         },
         {
           "title": "Sneller inwerken",
