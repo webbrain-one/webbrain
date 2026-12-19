@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebBrain",
-  "version": "52.0.0",
+  "version": "53.0.1",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
   "permissions": [
@@ -91,7 +91,7 @@
     },
     {
       "matches": ["<all_urls>"],
-      "js": ["src/content/selection-shortcut.js"],
+      "js": ["src/content/page-reader.js", "src/content/selection-shortcut.js"],
       "run_at": "document_start"
     },
     {

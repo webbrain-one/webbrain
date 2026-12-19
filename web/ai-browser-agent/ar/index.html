@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>جهّز WebBrain في دقائق</strong>
       <p>ثبّت، واختر نموذجًا، وشغّل مهمتك الأولى — مع لقطات شاشة.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">مقارنة بين WebBrain وMonica: إعادة استخدام الموجّهات في المتصفح</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">المهمة</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">احفظ موجّهًا</th>
+          <td>امنح الموجّه اسمًا واحفظ نصه. واحتفظ بما يصل إلى 50 موجّهًا على هذا الجهاز.</td>
+          <td>أنشئ موجّهات شخصية أو أضِف الموجّهات العامة إلى مفضّلتك.</td>
+        </tr>
+        <tr>
+          <th scope="row">اعثر عليه لاحقًا</th>
+          <td>اكتب <code>/prompts review</code> للبحث عن «review» في أسماء الموجّهات ونصوصها.</td>
+          <td>اكتب <code>/</code> أو استخدم زر مكتبة الموجّهات في صندوق المحادثة.</td>
+        </tr>
+        <tr>
+          <th scope="row">كيّفه</th>
+          <td>أدرج الموجّه كمسوّدة، وعدّله بما يناسب الصفحة الحالية، وأرسله حين تجهز.</td>
+          <td>أجب عن أسئلة القالب، مثل الموضوع الذي تغطّيه أو اللغة المستخدمة.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>مثلًا، احفظ موجّه: «اذكر تاريخ التجديد، ومهلة الإلغاء، والرسوم.» ثم أدرجه في صفحة كل مورّد، وأضِف إليه أي شروط تريد التحقق منها.</p>
+    <p>اطّلع على <a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">دليل المحادثة ومكتبة الموجّهات في Monica</a> و<a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">قوالب الموجّهات في Monica</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

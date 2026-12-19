@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -854,7 +877,7 @@ Her kartın iki yüzünü de gözden geçirmek için tabloya geç.</p>
     <div class="card-grid">
       <div class="feature-card"><h3>Basitçe açıklar</h3><p>Sade bir dil, somut bir benzetme, tanımlanmış ön koşul terimleri ve kilit çıkarımlar.</p></div>
       <div class="feature-card"><h3>Kartlar ve testler</h3><p>Her seferinde bir yanıt açın. Her soru ve yanıtı gözden geçirmek için Tablo&#39;ya geçin, sonra aynı karta dönün.</p></div>
-      <div class="feature-card"><h3>Ders özetleri</h3><p>Kaydedilmiş bir dersi özetleyin ya da transkriptini kartlara dönüştürün.</p></div>
+      <div class="feature-card"><h3>Ders özetleri</h3><p>Bir dersi özetleyin veya transkriptinden kartlar çıkarın. Kaydetme izninizin olduğu herkese açık dersler için <a href="/video-downloader/tr/#webbrain-vs-cococut">ses indirmede WebBrain ve CocoCut karşılaştırması</a>.</p></div>
       <div class="feature-card"><h3>Süreleri gözeten planlama</h3><p>Canvas, Google Classroom, Schoology ya da D2L&#39;i okuyun ve gün gün bir plan oluşturun.</p></div>
     </div>
   </section>
@@ -865,7 +888,7 @@ Her kartın iki yüzünü de gözden geçirmek için tabloya geç.</p>
       <div class="feature-card"><h3>Sınav tekrarı</h3><p>Bir bölümü ya da dersi kartlara ve bir alıştırma testine dönüştürün.</p></div>
       <div class="feature-card"><h3>Zor bir konuyu anlayın</h3><p>Ön koşullarıyla birlikte sade bir açıklama alın.</p></div>
       <div class="feature-card"><h3>Teslim tarihlerini kaçırmayın</h3><p>Dersleriniz genelinde neyin yaklaştığını ve riskte olduğunu görün.</p></div>
-      <div class="feature-card"><h3>Daha hızlı okuyun</h3><p>Neyi dikkatle okuyacağınıza karar vermeden önce uzun makaleleri ve PDF&#39;leri özetleyin.</p></div>
+      <div class="feature-card"><h3>Daha hızlı okuyun</h3><p>Bir makaleye göz atın, ardından kanıtı izleyin. <a href="/ai-research-assistant/tr/#webbrain-vs-google-scholar-pdf-reader">PDF&#39;te gezinmede WebBrain ve Google Scholar PDF Reader karşılaştırması</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ Her kartın iki yüzünü de gözden geçirmek için tabloya geç.</p>
       <strong>Wikipedia&#39;dan kart oluşturun</strong>
       <p>Fotosentez makalesini kısa bir teste dönüştürün ve yanıtlarınızı kaynakla karşılaştırın.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain ve Scribbr Citation Generator karşılaştırması: Ödev atıfları</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Görev</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Kaynağı tanıma</th>
+          <td>Bir paragrafı sayfanın veya PDF&#39;in sunduğu başlık, yazar ve tarihle kaydedin.</td>
+          <td>Başlık, URL, ISBN veya DOI ile kaynak bulun.</td>
+        </tr>
+        <tr>
+          <th scope="row">Alıntıya atıf</th>
+          <td>APA veya MLA metin içi atıf taslağını, varsa PDF sayfasıyla birlikte kopyalayın.</td>
+          <td>APA, MLA, Chicago ve Harvard dahil stillerde metin içi atıf üretin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Kaynakça listeleme</th>
+          <td><strong>Kaydedilen seçimler → Kaynakçayı kopyala</strong> yolunu izleyip yinelenenleri silinmiş bir liste kopyalayın.</td>
+          <td>Kaynakçanızı Word veya Bib(La)TeX&#39;e aktarın.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain&#39;de APA, MLA ve BibTeX kaynakça kayıtları başlık, yazar ve yıl ister. Eksik kaynakları da dahil etmek için Markdown&#39;ı seçin. Teslim etmeden önce adları, tarihleri ve basılı sayfa numaralarını kontrol edin.</p>
+    <p><a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a> sayfasına bakın.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

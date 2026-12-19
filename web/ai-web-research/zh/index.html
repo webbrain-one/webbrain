@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>用 AI 调研网站 — 在浏览器中获得有来源的答案 | WebBrain</title>
-  <meta name="description" content="把 WebBrain 当作 AI 调研代理：打开多个网站，阅读真实页面，追踪链接，获得带来源 URL 的答案——在你已登录的浏览器中，支持任意模型，本地或云端。">
+  <meta name="description" content="在不同网站之间比较选中的段落，保存引文及其 URL，并在 WebBrain 侧边栏里把一条主张追溯到原始来源。">
   <meta property="og:title" content="用 AI 调研网站 — 在浏览器中获得有来源的答案 | WebBrain">
-  <meta property="og:description" content="把 WebBrain 当作 AI 调研代理：打开多个网站，阅读真实页面，追踪链接，获得带来源 URL 的答案——在你已登录的浏览器中，支持任意模型，本地或云端。">
+  <meta property="og:description" content="在不同网站之间比较选中的段落，保存引文及其 URL，并在 WebBrain 侧边栏里把一条主张追溯到原始来源。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-web-research/zh/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="用 AI 调研网站 — 在浏览器中获得有来源的答案 | WebBrain">
-  <meta name="twitter:description" content="把 WebBrain 当作 AI 调研代理：打开多个网站，阅读真实页面，追踪链接，获得带来源 URL 的答案——在你已登录的浏览器中，支持任意模型，本地或云端。">
+  <meta name="twitter:description" content="在不同网站之间比较选中的段落，保存引文及其 URL，并在 WebBrain 侧边栏里把一条主张追溯到原始来源。">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "把 WebBrain 当作 AI 调研代理：打开多个网站，阅读真实页面，追踪链接，获得带来源 URL 的答案——在你已登录的浏览器中，支持任意模型，本地或云端。",
+      "description": "在不同网站之间比较选中的段落，保存引文及其 URL，并在 WebBrain 侧边栏里把一条主张追溯到原始来源。",
       "url": "https://webbrain.one/ai-web-research/zh/",
       "inLanguage": "zh-CN",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,42 +73,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "AI 网页调研和直接问聊天机器人有什么不同？",
+          "name": "能比较不同网站上的信息吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "聊天机器人从训练数据里回答。WebBrain 打开实时网页，阅读真实页面并引用它们——所以答案反映的是网站今天的内容，包括登录后的页面。"
+            "text": "可以。把每个网站上的相关文字保存下来，再选择要比较的选段。保留单位、日期和例外条款，模型才能判断条款何时不同。"
           }
         },
         {
           "@type": "Question",
-          "name": "它能在一次任务中阅读多个网站吗？",
+          "name": "WebBrain 需要读取我的所有标签页吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以。执行运行会跨标签页和域名导航，打开链接来源，并让发现始终绑定到其来源页面。"
+            "text": "不需要。保存什么由你决定。你也可以就当前页面提问，或提供一个具体 URL。"
           }
         },
         {
           "@type": "Question",
-          "name": "付费墙和 Cookie 横幅怎么办？",
+          "name": "WebBrain 把选段保存在哪里？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "同意横幅会在分析前自动关闭。付费墙会被检测并如实告知——WebBrain 会告诉你它能读到什么、读不到什么，而不是编造其余内容。"
+            "text": "WebBrain 把选段存储在此浏览器中。比较时，所选文字和来源信息会发送给你配置的模型。隐身窗口中无法保存。"
           }
         },
         {
           "@type": "Question",
-          "name": "它能配合我的本地模型吗？",
+          "name": "可以使用本地模型吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以——Ollama、LM Studio 或 llama.cpp。阅读和笔记都留在你的硬件上；需要时可以把最终综合升级到更大的模型。"
+            "text": "可以。WebBrain 支持 Ollama、LM Studio 和 llama.cpp。访问网站和抓取链接来源仍需联网。"
           }
         },
         {
           "@type": "Question",
-          "name": "我可以相信答案吗？",
+          "name": "引文匹配就能证明答案正确吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "每个主张都链接到来源页面，轨迹展示每一步操作。你可以检查、导出或回放整个运行过程——可审计的调研。"
+            "text": "不能。匹配只是帮你定位文字。请阅读上下文段落，判断结论是否成立、哪些例外适用。"
           }
         }
       ]
@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -761,7 +784,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI 网页调研</p>
       <h1 id="landing-title">用 AI 调研网站——直接从来源本身出发</h1>
-      <p class="lede">告诉 WebBrain 你想查什么。它会打开来源，像人一样阅读，跨标签页追踪链接，并汇报页面实际写的内容——附上来源 URL。然后你可以在同一对话中追问、收窄范围或继续深入。</p>
+      <p class="lede">便宜的自行车租赁含头盔吗？把各车行页面上的相关文字保存下来，让 WebBrain 比较总费用。下单前先核对原始条款。</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">安装扩展</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">在 GitHub 上加星</a>
@@ -844,9 +867,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">工作原理</h2>
     <div class="steps">
-      <div class="step-card"><h3>提出调研问题</h3><p>“今天 Hacker News 排名靠前的故事在主张什么？它们的来源是什么？”——侧边栏里一句话。</p></div>
-      <div class="step-card"><h3>代理阅读真实页面</h3><p>它会导航、打开标签页、滚动长文、关闭 Cookie 横幅，并读取无障碍树——而不只是搜索摘要。</p></div>
-      <div class="step-card"><h3>获得有来源的答案</h3><p>调研结果会附上来源页面的链接。运行轨迹展示每一步，因此你可以审计调研过程，而不只是结论。</p></div>
+      <div class="step-card"><h3>保存条款</h3><p>在每个网站上选中价格与条款，然后在 WebBrain 菜单中选择 <strong>“更多…” → “复制和保存” → “保存选中内容”</strong>。</p></div>
+      <div class="step-card"><h3>比较选段</h3><p>打开 <strong>页面操作 → 已保存的选段</strong>，选中两段文字，然后点击 <strong>比较</strong>。</p></div>
+      <div class="step-card"><h3>核对总额</h3><p>提问“每家车行一整天含头盔要多少钱？”对照原始条款核对金额。</p></div>
     </div>
   </section>
 
@@ -861,20 +884,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">它能做什么</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>多页、多标签</h3><p>当当前页面不够时，调研升级会打开新来源，并按对话整理好。</p></div>
-      <div class="feature-card"><h3>要有引用，不要感觉</h3><p>答案指向真正读过的页面；无法核实的主张会被标注出来，而不是编造。</p></div>
-      <div class="feature-card"><h3>感知付费墙与同意横幅</h3><p>同意横幅自动关闭；付费墙会被检测并如实告知——它会说明哪些内容读不到。</p></div>
-      <div class="feature-card"><h3>本地或云端</h3><p>敏感话题可用本地模型完成整个调研，困难综合则交给前沿模型。</p></div>
+      <div class="feature-card"><h3>已保存的选段</h3><p>在一次对话中比较两到六段选段。WebBrain 会要求模型按编号标注每个来源。</p></div>
+      <div class="feature-card"><h3>复制并附上来源</h3><p>以纯文本或 Markdown 保存引文及其标题和链接。课程作业可参见 <a href="/ai-for-students/zh/#webbrain-vs-scribbr">WebBrain 与 Scribbr Citation Generator 对比：作业引用</a>。</p></div>
+      <div class="feature-card"><h3>找到原文表述</h3><p>在受支持的页面上，定位答案中匹配的引文，并阅读其前后文字。</p></div>
+      <div class="feature-card"><h3>本地或云端</h3><p>选择阅读你发送的选段的模型。本地配置见 <a href="/docs/zh/ollama/">Ollama 指南</a>。</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">用户如何使用它</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>尽职调查</h3><p>供应商、产品、融资新闻——在做决定前阅读一手来源。</p></div>
-      <div class="feature-card"><h3>文档与文献扫读</h3><p>快速浏览规范、一组变更日志或一叠论文，拿到与你问题相关的部分。</p></div>
-      <div class="feature-card"><h3>新闻摘要</h3><p>一次运行就把首页变成有来源的简报。</p></div>
-      <div class="feature-card"><h3>事实核查</h3><p>把一个主张追溯到它出自的页面，看看那页实际写了什么。</p></div>
+      <div class="feature-card"><h3>比较报价</h3><p>看清哪些费用、除外条款和续约条款会改变总费用。</p></div>
+      <div class="feature-card"><h3>梳理文献</h3><p>保存同一个指标的两种定义，再问它们有何差异。参见 <a href="/ai-research-assistant/zh/#webbrain-vs-citeasy">WebBrain 与 Citeasy 对比：引用</a>。</p></div>
+      <div class="feature-card"><h3>追踪一则新闻</h3><p>在跟进新闻报道引用的链接前，先用 <strong>预览链接</strong> 查看该研究的地址和周边文字。</p></div>
+      <div class="feature-card"><h3>核对政策变化</h3><p>比较一份政策的两个发布版本，找出发生变化的条款。</p></div>
     </div>
   </section>
 
@@ -887,28 +910,56 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain 与 Mendeley Web Importer 对比：收集文献来源</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">收集来源</th>
+          <td>打开 <strong>预览链接</strong>，选中多个公开链接，一起保存。</td>
+          <td>从文章页面或论文列表导入参考文献。</td>
+        </tr>
+        <tr>
+          <th scope="row">保存依据</th>
+          <td>保存选段时附上来源，PDF 可用时还包括页码。</td>
+          <td>把文献详情和可获取的全文 PDF 加入你的 Mendeley 文库。</td>
+        </tr>
+        <tr>
+          <th scope="row">分享清单</th>
+          <td>将 <strong>已保存的链接</strong> 复制为 Markdown 列表。</td>
+          <td>与 Mendeley 小组共享文献和 PDF。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain 在本机最多保存 100 个不重复的链接。保存链接只记录标题和地址，不会下载论文。</p>
+    <p>查看 <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a>和 <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">Mendeley 的 Chrome 扩展</a>。</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">常见问题解答</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>AI 网页调研和直接问聊天机器人有什么不同？</summary>
-        <div class="faq-a">聊天机器人从训练数据里回答。WebBrain 打开实时网页，阅读真实页面并引用它们——所以答案反映的是网站今天的内容，包括登录后的页面。</div>
+        <summary>能比较不同网站上的信息吗？</summary>
+        <div class="faq-a">可以。把每个网站上的相关文字保存下来，再选择要比较的选段。保留单位、日期和例外条款，模型才能判断条款何时不同。</div>
       </details>
       <details class="faq-item">
-        <summary>它能在一次任务中阅读多个网站吗？</summary>
-        <div class="faq-a">可以。执行运行会跨标签页和域名导航，打开链接来源，并让发现始终绑定到其来源页面。</div>
+        <summary>WebBrain 需要读取我的所有标签页吗？</summary>
+        <div class="faq-a">不需要。保存什么由你决定。你也可以就当前页面提问，或提供一个具体 URL。</div>
       </details>
       <details class="faq-item">
-        <summary>付费墙和 Cookie 横幅怎么办？</summary>
-        <div class="faq-a">同意横幅会在分析前自动关闭。付费墙会被检测并如实告知——WebBrain 会告诉你它能读到什么、读不到什么，而不是编造其余内容。</div>
+        <summary>WebBrain 把选段保存在哪里？</summary>
+        <div class="faq-a">WebBrain 把选段存储在此浏览器中。比较时，所选文字和来源信息会发送给你配置的模型。隐身窗口中无法保存。</div>
       </details>
       <details class="faq-item">
-        <summary>它能配合我的本地模型吗？</summary>
-        <div class="faq-a">可以——Ollama、LM Studio 或 llama.cpp。阅读和笔记都留在你的硬件上；需要时可以把最终综合升级到更大的模型。</div>
+        <summary>可以使用本地模型吗？</summary>
+        <div class="faq-a">可以。WebBrain 支持 Ollama、LM Studio 和 llama.cpp。访问网站和抓取链接来源仍需联网。</div>
       </details>
       <details class="faq-item">
-        <summary>我可以相信答案吗？</summary>
-        <div class="faq-a">每个主张都链接到来源页面，轨迹展示每一步操作。你可以检查、导出或回放整个运行过程——可审计的调研。</div>
+        <summary>引文匹配就能证明答案正确吗？</summary>
+        <div class="faq-a">不能。匹配只是帮你定位文字。请阅读上下文段落，判断结论是否成立、哪些例外适用。</div>
       </details>
     </div>
   </section>

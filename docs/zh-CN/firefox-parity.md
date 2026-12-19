@@ -20,7 +20,7 @@ Protocol（CDP）。
 
 标准 Firefox 输入使用合成事件（`isTrusted=false`），因此一些坚持要求可信输入的
 React/Vue 处理器可能不会触发。可选且实验性的
-**[Firefox BiDi 伴生程序](../../firefox-companion/README.md)** 弥补了这一差距：
+**[Firefox BiDi 伴生程序](../../src/firefox-companion/README.md)** 弥补了这一差距：
 它通过 WebDriver BiDi 增加可信的点击、悬停、文本输入、受支持的按键、文件输入
 附加以及原生 JavaScript 对话框处理。它需要一个本地小助手和 Firefox 远程自动化，
 并且它是 Firefox 专用的传输方式——而非 CDP 适配器——因此其他工具保留其现有实现。
@@ -54,4 +54,4 @@ PDF 查看器设置不适用于 Firefox。Firefox 的路由基于 URL/GET，无�
 ## 另见
 
 - [架构——Chrome 与 Firefox 主要差异](architecture.md#chrome-与-firefox-主要差异)
-- [Firefox 伴生程序](../../firefox-companion/README.md)
+- [Firefox 伴生程序](../../src/firefox-companion/README.md)

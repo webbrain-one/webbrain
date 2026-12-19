@@ -617,6 +617,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -753,7 +776,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">비디오 다운로더</p>
       <h1 id="landing-title">공개 영상을 MP4로 저장하세요</h1>
-      <p class="lede">공개 게시물을 열고 WebBrain에게 <strong>이 영상 다운로드해 줘</strong>라고 요청하세요. 지원되는 사이트에서는 화면과 소리가 함께 담긴 MP4 하나를 얻게 됩니다.</p>
+      <p class="lede">공개 게시물을 열고 WebBrain에게 <strong>이 영상 다운로드해 줘</strong>라고 요청하세요. 지원되는 사이트에서는 기본 다운로드가 화면과 소리가 함께 담긴 MP4입니다. 오디오만 요청하거나 해상도 상한을 정할 수도 있습니다.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">확장 설치</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub에서 별표 주기</a>
@@ -838,9 +861,37 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">작동 방식</h2>
     <div class="steps">
       <div class="step-card"><h3>게시물을 여세요</h3><p>개별 게시물이나 영상을 별도 탭에서 여세요. 당신이 소유하거나 다운로드 권한이 있는 영상을 고르세요.</p></div>
-      <div class="step-card"><h3>WebBrain에게 저장해 달라고 하세요</h3><p>사이드패널에서 <strong>실행</strong>을 선택하고 “이 영상 다운로드해 줘”라고 입력하세요. 다운로드를 허용하라는 메시지가 나오면 승인하세요.</p></div>
-      <div class="step-card"><h3>MP4를 찾으세요</h3><p>FreeSkillz.xyz가 파일 준비를 마치면 브라우저의 다운로드 목록에서 재생하거나 디스크에서 찾으세요.</p></div>
+      <div class="step-card"><h3>WebBrain에게 저장해 달라고 하세요</h3><p>새 채팅에서 <strong>실행</strong>을 고르세요. 기본 MP4는 “이 영상 다운로드해 줘”라고 요청하고, 제안 옆 화살표로 오디오만이나 해상도 상한을 선택할 수 있습니다. 다운로드를 허용하라는 메시지가 나오면 승인하세요.</p></div>
+      <div class="step-card"><h3>파일 찾기</h3><p>FreeSkillz.xyz가 파일 준비를 마치면 브라우저의 다운로드 목록에서 재생하거나 디스크에서 찾으세요.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-cococut" aria-labelledby="cococut-title">
+    <h2 id="cococut-title">WebBrain과 CocoCut 비교: 비디오 다운로드 옵션</h2>
+    <table aria-labelledby="cococut-title">
+      <thead>
+        <tr><th scope="col">작업</th><th scope="col">WebBrain</th><th scope="col">CocoCut</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">영상 고르기</th>
+          <td>지원되는 공개 영상 게시물을 열고 사이드패널의 다운로드 제안을 쓰세요.</td>
+          <td>툴바 아이콘을 열고 감지된 파일을 고릅니다. 페이지에 따라 먼저 재생해야 할 수 있습니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">화질 설정</th>
+          <td><strong>다운로드 옵션</strong>을 열고 최대 높이를 360p 또는 720p로 정하세요.</td>
+          <td>감지된 스트림에서 이용 가능한 해상도를 고릅니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">오디오 저장</th>
+          <td><strong>오디오만</strong>을 골라 사운드트랙을 요청하세요.</td>
+          <td>이용 가능한 오디오 형식을 선택합니다.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain은 공개 URL과 당신의 선택을 FreeSkillz.xyz로 보냅니다. 이 메뉴에는 내장 서비스가 필요합니다. 형식과 화질은 출처가 정하므로, 720p로 정해도 더 작은 영상이 내려받을 수 있습니다.</p>
+    <p><a href="https://cococut.net/tutorial.html" target="_blank" rel="noopener">CocoCut 다운로드 안내</a>와 <a href="https://cococut.net/articles/supported-formats.html" target="_blank" rel="noopener">지원 형식·해상도</a>를 참고하세요.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

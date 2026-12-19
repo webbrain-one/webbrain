@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>ตั้งค่า WebBrain ได้ในไม่กี่นาที</strong>
       <p>ติดตั้ง เลือกโมเดล แล้วรันงานแรกของคุณ — พร้อมภาพหน้าจอประกอบ</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">เปรียบเทียบ WebBrain กับ Monica: การใช้พรอมต์ซ้ำในเบราว์เซอร์</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">งาน</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">บันทึกพรอมต์</th>
+          <td>ตั้งชื่อให้พรอมต์แล้วบันทึกข้อความ เก็บได้สูงสุด 50 พรอมต์บนอุปกรณ์นี้</td>
+          <td>สร้างพรอมต์ส่วนตัว หรือเพิ่มพรอมต์สาธารณะเข้ารายการโปรด</td>
+        </tr>
+        <tr>
+          <th scope="row">ค้นหาอีกครั้ง</th>
+          <td>พิมพ์ <code>/prompts review</code> เพื่อค้นหาคำว่า “review” ทั้งในชื่อและข้อความของพรอมต์</td>
+          <td>พิมพ์ <code>/</code> หรือใช้ปุ่มคลังพรอมต์ในช่องแชต</td>
+        </tr>
+        <tr>
+          <th scope="row">ปรับให้เข้ากับหน้า</th>
+          <td>แทรกพรอมต์เป็นฉบับร่าง แก้ให้เข้ากับหน้าปัจจุบัน แล้วส่งเมื่อพร้อม</td>
+          <td>ตอบคำถามของเทมเพลต เช่น ว่าจะเขียนเรื่องไหนหรือใช้ภาษาใด</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>ตัวอย่างเช่น บันทึก “ให้แจ้งวันที่ต่ออายุ ช่วงเวลาที่ยกเลิกได้ และค่าธรรมเนียม” แล้วแทรกพรอมต์นั้นบนหน้าของผู้ขายแต่ละราย พร้อมเพิ่มข้อกำหนดที่คุณอยากตรวจ</p>
+    <p>ดู <a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">คู่มือแชตและคลังพรอมต์ของ Monica</a> และ <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">เทมเพลตพรอมต์ของ Monica</a></p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

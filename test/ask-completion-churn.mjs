@@ -364,6 +364,7 @@ for (const build of ['chrome', 'firefox']) {
     f.agent._skipPermissionGate = true;
     f.agent._ensureGateSetting = async () => true;
     const scopes = [], answer = 'The external article was retrieved.';
+    const body = 'SECRET_BODY'.repeat(1200);
     const destinations = { article: 'https://publisher.example/story', same: pageUrl + 'status', invalid: 'bad-url' };
     const keys = parallel ? Object.keys(destinations) : ['article'];
     let requests = 0;
@@ -381,7 +382,7 @@ for (const build of ['chrome', 'firefox']) {
     const execute = f.agent.executeTool;
     f.agent.executeTool = async (tab, name, args) => name === 'research_url' ? {
       success: true, retrieval: 'background_tab', activeTabChanged: false, backgroundTabActivated: false,
-      url: destinations[new URL(args.url).pathname.slice(1)], text: 'SECRET_BODY'.repeat(1200),
+      url: destinations[new URL(args.url).pathname.slice(1)], text: body,
       links: Array.from({ length: 30 }, () => ({ href: 'https://links.example/' + 'x'.repeat(500) })),
     } : execute(tab, name, args);
     try {
@@ -390,7 +391,14 @@ for (const build of ['chrome', 'firefox']) {
       assert.equal(result, answer);
       assert.equal(requests, 2);
       const history = f.agent.getConversation(f.tab, 'ask');
-      assert.match(history.find(m => m.tool_call_id === 'article').content, /result truncated/);
+      const article = history.find(m => m.tool_call_id === 'article').content;
+      assert.ok(f.agent._hasUntrustedWrapper(article));
+      const window = JSON.parse(f.agent._unwrapUntrusted(article));
+      assert.equal(window.truncated, true);
+      assert.equal(window.hasMore, true);
+      assert.equal(window.originalLength, body.length);
+      assert.equal(window.text, body.slice(0, window.nextOffset));
+      assert.equal(window.nextOffset, window.text.length);
       assert.equal(scopes.length, 1);
       assert.deepEqual(JSON.parse(scopes[0].prior_context).filter(entry => entry.role === 'tool'), [
         { role: 'tool', tool: 'research_url', detached: true, url: destinations.article, success: true },

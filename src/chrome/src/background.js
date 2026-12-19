@@ -1,3 +1,4 @@
+import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
@@ -2014,7 +2015,9 @@ function inlineCostNotice(source) {
 }
 
 async function answerInlineSelection(msg) {
-  const messages = buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language);
+  const messages = msg.variant === undefined || msg.variant === ''
+    ? buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language)
+    : buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language, msg.variant, msg.locale);
   if (!messages) return { ok: false, error: 'Invalid selection request.' };
   const controller = new AbortController();
   const jobId = typeof msg.jobId === 'string' && INLINE_JOB_ID_PATTERN.test(msg.jobId) ? msg.jobId : '';
@@ -5404,6 +5407,10 @@ async function handleMessage(msg, sender) {
     }
 
     // --- Page Info (quick, no agent loop) ---
+    case 'video_download_options_available':
+      await customSkillsReady;
+      return agent.canOfferVideoDownloadOptions(msg.tabId || sender.tab?.id);
+
     case 'get_page_info': {
       const tabId = msg.tabId || sender.tab?.id;
       try {
@@ -5446,3 +5453,5 @@ chrome.commands.onCommand.addListener(async (command) => {
   });
   await uiScaleCommandQueue;
 });
+
+registerSelectionSaving();

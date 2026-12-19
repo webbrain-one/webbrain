@@ -10,6 +10,7 @@ for its available flags.
 | Command | What it does |
 |---------|--------------|
 | `/help` | Show the list of available commands |
+| `/prompts [search]` | Search, insert and manage saved prompts on this device |
 | `/ask` | Switch to Ask mode before sending |
 | `/act` | Switch to Act mode before sending |
 | `/dev` | Switch to Dev mode before sending |
@@ -49,15 +50,42 @@ for its available flags.
 | `/profile` | Toggle profile auto-fill on/off without opening Settings |
 | `/vision` | Toggle vision mode (screenshot understanding) on the active provider |
 
+## Mark up a screenshot
+
+On a screenshot result, choose **Mark up**. Select **Arrow**, **Highlight** or
+**Cover**, then drag across the preview. You can also move the cursor with the
+arrow keys, hold Shift for single-pixel steps, and press Enter at the start and
+end. Undo the last mark with Ctrl+Z or Cmd+Z.
+
+**Save PNG copy** downloads a flat image with your marks. Only the downloaded
+copy changes. The original in chat and any attachment queued for your next
+message still contain the original pixels. To share the covered copy, remove
+the original attachment and select the saved PNG.
+
+For large captures, the editor shows the original and output dimensions.
+The copy is limited to 16 million pixels and 16,384 pixels per side.
+
 ## Full-page screenshots
 
 `/screenshot --full-screen` and `/screenshot --full-page` produce one PNG. WebBrain scrolls independent vertical panels such as chat histories, combines their contents with the surrounding page, and restores the scroll positions. Leave the tab unchanged during capture. A warning appears if the content keeps growing or the capture reaches its limit. Very long conversations may be scaled down to fit one image.
 
 ### Firefox
 
-Install the [local companion](../firefox-companion/README.md) and enable Firefox trusted automation in Settings → Bridge before using either full-page option. Firefox captures the loaded document, including content outside the viewport. WebBrain then scrolls the panels inside it. Very large documents can exceed the companion's size limit.
+Install the [local companion](../src/firefox-companion/README.md) and enable Firefox trusted automation in Settings → Bridge before using either full-page option. Firefox captures the loaded document, including content outside the viewport. WebBrain then scrolls the panels inside it. Very large documents can exceed the companion's size limit.
 
 The capture stays local until you attach it to a message. If the privacy scan cannot verify sensitive-field positions, you can still save the PNG locally. Ordinary `/screenshot` needs no companion.
+
+## Saved prompts
+
+Type `/prompts` to create or manage reusable prompts. Add a search term, such
+as `/prompts meeting`, to filter by name or text. **Insert** puts a copy in
+the current conversation's empty composer. Edit the draft and send it when
+you are ready. Inserting a prompt leaves the saved version unchanged.
+
+WebBrain keeps up to 50 prompts in local extension storage. A name can contain
+up to 80 characters and a prompt up to 8,000. Keep secrets out of saved text.
+The library is unavailable in private windows. It accepts plain prompts and
+rejects slash commands and trailing recording or screenshot instructions.
 
 ## `/watch`
 

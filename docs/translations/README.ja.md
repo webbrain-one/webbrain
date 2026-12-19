@@ -274,7 +274,7 @@ test/           Node test suite, LLM scenario benchmarks, security corpora
 
 Firefox ビルドはエージェント本体では Chrome と同等です。違いはブラウザの転送
 レイヤーにあります（CDP がない）。信頼された（trusted）入力力は、オプションの
-[Firefox BiDi コンパニオン](../../firefox-companion/README.md)で利用できます。
+[Firefox BiDi コンパニオン](../../src/firefox-companion/README.md)で利用できます。
 完全で最新の比較は **[Firefox の同等性](../firefox-parity.md)** をご覧ください。
 
 ## コントリビュート

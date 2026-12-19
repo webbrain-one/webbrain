@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Завантажте сторінку</h3><p>Відкрийте сторінку й розгорніть розділи, які хочете зберегти. Дочекайтеся завантаження зображень та іншого вмісту.</p></div>
       <div class="step-card"><h3>Схопіть повну довжину</h3><p>Наберіть <code>/screenshot --full-page</code> у WebBrain. Не чіпайте вкладку, поки WebBrain прокручує та відновлює вашу позицію.</p></div>
-      <div class="step-card"><h3>Перевірте попередній перегляд</h3><p>Виберіть <strong>Зберегти як…</strong>, щоб зберегти PNG. Якщо збираєтеся надіслати повідомлення з долученим зображенням, спершу перевірте його на приватні деталі.</p></div>
+      <div class="step-card"><h3>Перевірте попередній перегляд</h3><p>Виберіть <strong>Зберегти як…</strong> для початкового PNG або <strong>Розмітка</strong>, щоб зберегти відредаговану копію. Перед надсиланням окремо перевірте будь-яке долучення чату.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain і Scrnli: анотування знімків екрана</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Схопити сторінку</th>
+          <td>Схопіть видиму вкладку чи всю сторінку — включно з підтримуваними панелями, що прокручуються.</td>
+          <td>Оберіть усю сторінку, видиму область чи виділений фрагмент.</td>
+        </tr>
+        <tr>
+          <th scope="row">Позначити деталь</th>
+          <td>Відкрийте <strong>Розмітка</strong>, щоб намалювати стрілку, виділити текст або закрити деталь суцільною плашкою.</td>
+          <td>Додавайте стрілки, виділення, малюнки чи текст у редакторі знімків.</td>
+        </tr>
+        <tr>
+          <th scope="row">Поділитися результатом</th>
+          <td>Збережіть окремий PNG із вашими правками й поділіться цим файлом.</td>
+          <td>Завантажте редагований знімок або створіть посилання для спільного доступу.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Суцільні плашки застосовуються лише до експортованої копії. Оригінал і зображення, вже долучене до чату, лишаються без змін.</p>
+    <p>Перегляньте <a href="https://scrnli.com/" target="_blank" rel="noopener">інструменти Scrnli для знімків екрана</a> та <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">посібник із розширення Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

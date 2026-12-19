@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Carregue a página</h3><p>Abra a página e expanda as seções que deseja manter. Aguarde imagens e outros conteúdos carregarem.</p></div>
       <div class="step-card"><h3>Capture a página inteira</h3><p>Digite <code>/screenshot --full-page</code> no WebBrain. Deixe a aba parada enquanto o WebBrain rola e restaura sua posição.</p></div>
-      <div class="step-card"><h3>Confira a prévia</h3><p>Escolha <strong>Salvar como…</strong> para manter o PNG. Se enviar uma mensagem com a imagem anexada, confira detalhes privados antes.</p></div>
+      <div class="step-card"><h3>Confira a prévia</h3><p>Escolha <strong>Salvar como…</strong> para o PNG original ou <strong>Anotar</strong> para salvar uma cópia editada. Confira separadamente qualquer imagem anexada ao chat antes de enviar.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain vs. Scrnli: anotações em capturas de tela</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Tarefa</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Capturar uma página</th>
+          <td>Captura a aba visível ou a página inteira, incluindo painéis de rolagem compatíveis.</td>
+          <td>Escolhe a página inteira, a área visível ou uma região selecionada.</td>
+        </tr>
+        <tr>
+          <th scope="row">Marcar um detalhe</th>
+          <td>Abra <strong>Anotar</strong> para desenhar uma seta, destacar texto ou cobrir um detalhe com uma caixa opaca.</td>
+          <td>Adiciona setas, destaques, desenhos ou texto no editor de capturas de tela.</td>
+        </tr>
+        <tr>
+          <th scope="row">Compartilhar o resultado</th>
+          <td>Salve um PNG separado com suas edições e compartilhe esse arquivo.</td>
+          <td>Baixa a captura editada ou cria um link de compartilhamento.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>As caixas de cobertura valem apenas para a cópia exportada. O original e qualquer imagem já anexada ao seu chat permanecem inalterados.</p>
+    <p>Consulte as <a href="https://scrnli.com/" target="_blank" rel="noopener">ferramentas de captura de tela do Scrnli</a> e o <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">tutorial da extensão do Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

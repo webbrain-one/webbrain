@@ -198,7 +198,52 @@ button:focus-visible, input:focus-visible {
 
 .pdf-text-layer ::selection { background: rgba(92, 91, 242, .45); }
 
+.pdf-reference {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-bottom: 1px dotted #5a52d5;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.pdf-reference.hovered, .pdf-reference:focus-visible {
+  background: rgb(108 99 255 / .17);
+  border-bottom-style: solid;
+}
+
+.pdf-jump-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgb(108 99 255 / .2);
+  pointer-events: none;
+}
+
+#pdf-jump-back {
+  position: fixed;
+  z-index: 3;
+  inset-inline-start: 18px;
+  bottom: 16px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--toolbar-border);
+  background: var(--toolbar-bg);
+  color: var(--toolbar-text);
+  box-shadow: var(--page-shadow);
+  cursor: pointer;
+}
+
+#pdf-jump-back:hover { background: #34343b; }
+
 @media print {
+  .pdf-reference, .pdf-jump-target, #pdf-jump-back { display: none; }
+  .pdf-reader-highlight { display: none; }
   body { overflow: visible; background: #fff; color: #000; }
   .pdf-header, .pdf-status { display: none !important; }
   .pdf-stage { height: auto; overflow: visible; padding: 0; background: #fff; }

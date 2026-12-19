@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trợ lý nghiên cứu AI — Đọc bài báo, kiểm rút bài, tìm công trình liên quan | WebBrain</title>
-  <meta name="description" content="WebBrain là trợ lý nghiên cứu AI miễn phí, mã nguồn mở. Tóm tắt bài báo trên arXiv, PubMed và trang nhà xuất bản (kể cả PDF mở), tra cứu tác giả với h-index và LinkedIn, kiểm tra bài bị rút, lấy BibTeX, và tìm công trình liên quan cùng mã nguồn — chỉ đọc.">
-  <meta property="og:title" content="Trợ lý nghiên cứu AI — Đọc bài báo, kiểm rút bài, tìm công trình liên quan | WebBrain">
-  <meta property="og:description" content="WebBrain là trợ lý nghiên cứu AI miễn phí, mã nguồn mở. Tóm tắt bài báo trên arXiv, PubMed và trang nhà xuất bản (kể cả PDF mở), tra cứu tác giả với h-index và LinkedIn, kiểm tra bài bị rút, lấy BibTeX, và tìm công trình liên quan cùng mã nguồn — chỉ đọc.">
+  <title>Trợ lý nghiên cứu AI cho bài báo, PDF &amp; trích dẫn | WebBrain</title>
+  <meta name="description" content="Đọc bài báo, kiểm tra thông báo rút bài và lấy BibTeX ngay trong trình duyệt. So sánh WebBrain với Moonlight về đọc PDF và với Citeasy về trích dẫn.">
+  <meta property="og:title" content="Trợ lý nghiên cứu AI cho bài báo, PDF &amp; trích dẫn | WebBrain">
+  <meta property="og:description" content="Đọc bài báo, kiểm tra thông báo rút bài và lấy BibTeX ngay trong trình duyệt. So sánh WebBrain với Moonlight về đọc PDF và với Citeasy về trích dẫn.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-research-assistant/vi/">
   <meta property="og:site_name" content="WebBrain">
@@ -15,8 +15,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Trợ lý nghiên cứu AI — Đọc bài báo, kiểm rút bài, tìm công trình liên quan | WebBrain">
-  <meta name="twitter:description" content="WebBrain là trợ lý nghiên cứu AI miễn phí, mã nguồn mở. Tóm tắt bài báo trên arXiv, PubMed và trang nhà xuất bản (kể cả PDF mở), tra cứu tác giả với h-index và LinkedIn, kiểm tra bài bị rút, lấy BibTeX, và tìm công trình liên quan cùng mã nguồn — chỉ đọc.">
+  <meta name="twitter:title" content="Trợ lý nghiên cứu AI cho bài báo, PDF &amp; trích dẫn | WebBrain">
+  <meta name="twitter:description" content="Đọc bài báo, kiểm tra thông báo rút bài và lấy BibTeX ngay trong trình duyệt. So sánh WebBrain với Moonlight về đọc PDF và với Citeasy về trích dẫn.">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "WebBrain là trợ lý nghiên cứu AI miễn phí, mã nguồn mở. Tóm tắt bài báo trên arXiv, PubMed và trang nhà xuất bản (kể cả PDF mở), tra cứu tác giả với h-index và LinkedIn, kiểm tra bài bị rút, lấy BibTeX, và tìm công trình liên quan cùng mã nguồn — chỉ đọc.",
+      "description": "Đọc bài báo, kiểm tra thông báo rút bài và lấy BibTeX ngay trong trình duyệt. So sánh WebBrain với Moonlight về đọc PDF và với Citeasy về trích dẫn.",
       "url": "https://webbrain.one/ai-research-assistant/vi/",
       "inLanguage": "vi-VN",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -73,26 +73,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Nó có chạy với PDF không?",
+          "name": "WebBrain có tóm tắt được PDF hoặc bài báo sau tường phí không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Có. Nó đọc PDF mở bằng công cụ trích xuất riêng, ngay cả khi tệp không có trang nào scrape được."
+            "text": "WebBrain có thể trích văn bản từ một PDF truy cập được. Trang scan có thể cần mô hình thị giác. Nếu chỉ xem được abstract của bài, hãy coi bản tóm tắt như một lượt đọc abstract đó."
           }
         },
         {
           "@type": "Question",
-          "name": "Vì sao chọn OpenAlex thay vì Semantic Scholar?",
+          "name": "WebBrain kiểm tra rút bài thế nào?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bậc miễn phí của Semantic Scholar thường bị giới hạn tốc độ, nên WebBrain dùng OpenAlex trước và giữ Semantic Scholar để dự phòng."
+            "text": "Với các bài được hỗ trợ, hành động trạng thái tìm những thông báo gắn với định danh của bài. Một lượt tìm trống có thể nghĩa là hồ sơ còn thiếu hoặc chưa đầy đủ. Hãy kiểm tra trang tạp chí trước khi trích dẫn."
           }
         },
         {
           "@type": "Question",
-          "name": "Nó có phải trình quản lý trích dẫn không?",
+          "name": "Tôi có thể sao chép trích dẫn APA, MLA hoặc BibTeX không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nó tạo trích dẫn và BibTeX và tìm công trình liên quan; nó không lưu trữ một thư viện."
+            "text": "Có. Chọn văn bản trên trang có tiêu đề, tác giả và năm xuất bản. Chọn Thêm… → Sao chép và lưu để sao chép bản nháp trích dẫn. Đối chiếu tên, ngày và định dạng với bản gốc trước khi dùng."
           }
         }
       ]
@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -745,7 +768,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Trợ lý nghiên cứu AI</p>
       <h1 id="landing-title">Trợ lý nghiên cứu AI cho bài báo, bản thảo công bố sớm và PDF</h1>
-      <p class="lede">WebBrain đọc bài báo khoa học cùng bạn: tóm tắt bài báo, đào sâu h-index và hồ sơ tác giả, kiểm tra bài bị rút, lấy BibTeX, tìm công trình liên quan và trích dẫn, định vị mã nguồn — và vẫn chạy tốt khi bài báo chỉ là một PDF mở không trang nào scrape được.</p>
+      <p class="lede">Mở một bài báo trên arXiv hoặc PubMed. Hỏi tác giả đã đo lường kết quả thế nào, tìm các bản đính chính và lấy trích dẫn cho ghi chú của bạn. WebBrain làm việc trong bảng điều khiển bên với mô hình cục bộ hay đám mây tùy bạn chọn.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Cài đặt tiện ích mở rộng</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Tặng sao trên GitHub</a>
@@ -842,9 +865,9 @@ So sánh cả hai giá trị với hồ sơ gốc. Giữ đơn vị kèm con s�
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">Cách hoạt động</h2>
     <div class="steps">
-      <div class="step-card"><h3>Mở bài báo</h3><p>Một trang arXiv, PubMed, bioRxiv, Semantic Scholar hay trang nhà xuất bản, hoặc bài báo ở dạng PDF thuần.</p></div>
-      <div class="step-card"><h3>Chọn một hành động nghiên cứu</h3><p>Tóm tắt, tra cứu tác giả, kiểm tình trạng rút bài, lấy trích dẫn &amp; BibTeX, tìm công trình liên quan, hoặc định vị mã nguồn và dữ liệu.</p></div>
-      <div class="step-card"><h3>Xây trên API miễn phí</h3><p>Ưu tiên OpenAlex, Semantic Scholar làm dự phòng, thông tin rút bài qua OpenAlex — nó nói rõ khi một nguồn chưa đầy đủ.</p></div>
+      <div class="step-card"><h3>Mở một bài báo</h3><p>Bắt đầu trên trang tạp chí hoặc bản thảo công bố sớm được hỗ trợ. Mở <strong>Thao tác trên trang</strong> trong bảng điều khiển bên để quay lại các công cụ bài báo giữa cuộc trò chuyện.</p></div>
+      <div class="step-card"><h3>Kiểm chứng kết quả</h3><p>Chọn <strong>Summarize this paper</strong>. Sau đó hỏi “Kết quả nào ủng hộ khẳng định chính, và thí nghiệm có những giới hạn gì?”</p></div>
+      <div class="step-card"><h3>Trước khi trích dẫn</h3><p>Dùng <strong>Check retraction &amp; status</strong>, rồi <strong>Get citation &amp; BibTeX</strong>. Đối chiếu tiêu đề, tác giả và DOI với phiên bản bạn đã đọc.</p></div>
     </div>
   </section>
 
@@ -859,20 +882,20 @@ So sánh cả hai giá trị với hồ sơ gốc. Giữ đơn vị kèm con s�
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">WebBrain làm được gì</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Tóm tắt bài báo</h3><p>Câu hỏi, phương pháp, kết quả chính kèm số liệu, và hạn chế được nêu — đặt thông tin rút bài lên đầu nếu có.</p></div>
-      <div class="feature-card"><h3>Tra cứu tác giả</h3><p>h-index, lượt trích dẫn, ORCID và đơn vị công tác, cùng liên kết Google Scholar, X và LinkedIn.</p></div>
-      <div class="feature-card"><h3>Rút bài &amp; trạng thái</h3><p>Lấy cảm hứng từ Asta/Scite: gắn cờ bài bị rút, bản đính chính và tuyên bố quan ngại.</p></div>
-      <div class="feature-card"><h3>Trích dẫn, công trình liên quan &amp; mã nguồn</h3><p>BibTeX, các bài trích dẫn và được tham chiếu, cùng liên kết mã nguồn/bộ dữ liệu.</p></div>
+      <div class="feature-card"><h3>Phương pháp và kết quả</h3><p>Hỏi cỡ mẫu, nhóm đối chứng và mức độ ảnh hưởng. Kiểm tra các con số trong bảng gốc.</p></div>
+      <div class="feature-card"><h3>Tra cứu tác giả</h3><p>Tra đơn vị công tác, hồ sơ ORCID và số lượt trích dẫn. So sánh các tổ chức để phân biệt những tác giả trùng tên.</p></div>
+      <div class="feature-card"><h3>Đính chính và rút bài</h3><p>Kiểm tra OpenAlex và Crossref xem có thông báo nào không. Độ phủ khác nhau tùy nguồn, nên hãy kiểm tra cả trang của nhà xuất bản.</p></div>
+      <div class="feature-card"><h3>Bài báo liên quan và mã nguồn</h3><p>Tìm các bài được trích dẫn, dữ liệu và mã nguồn. <a href="/ai-web-research/vi/#webbrain-vs-mendeley-web-importer">So sánh WebBrain và Mendeley Web Importer về lưu nguồn</a>.</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Mọi người dùng để làm gì</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Phân loại thư văn</h3><p>Quyết định bài nào đáng đọc toàn văn.</p></div>
-      <div class="feature-card"><h3>Thẩm định một nguồn</h3><p>Kiểm vị thế tác giả và bài báo có bị rút hay không.</p></div>
-      <div class="feature-card"><h3>Trích dẫn cho đúng</h3><p>Lấy một mục BibTeX và danh mục tham khảo.</p></div>
-      <div class="feature-card"><h3>Tìm mã nguồn</h3><p>Định vị repository và bộ dữ liệu đứng sau một kết quả.</p></div>
+      <div class="feature-card"><h3>Chọn bài để đọc</h3><p>Nhờ WebBrain gom các bản trùng trên trang kết quả Google Scholar và gợi ý nên mở bài nào trước.</p></div>
+      <div class="feature-card"><h3>Đọc một biểu đồ</h3><p>Chọn <strong>Giải thích vùng đã chọn</strong>, khoanh biểu đồ cùng chú thích của nó, rồi xem lại phần cắt trước khi gửi cho mô hình thị giác.</p></div>
+      <div class="feature-card"><h3>So sánh hai nghiên cứu</h3><p>Lưu một đoạn từ mỗi bài viết, rồi <a href="/ai-web-research/vi/">so sánh các đoạn đã lưu</a> để xem các tác giả có đo cùng một kết quả hay không.</p></div>
+      <div class="feature-card"><h3>Giữ trích dẫn đúng ngữ cảnh</h3><p>Dùng <strong>Sao chép kèm nguồn</strong> để giữ câu chữ gốc kèm tiêu đề trang và một liên kết khi có.</p></div>
     </div>
   </section>
 
@@ -885,20 +908,102 @@ So sánh cả hai giá trị với hồ sơ gốc. Giữ đơn vị kèm con s�
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-moonlight" aria-labelledby="moonlight-title">
+    <h2 id="moonlight-title">So sánh WebBrain và Moonlight: đọc bài nghiên cứu</h2>
+    <table aria-labelledby="moonlight-title">
+      <thead>
+        <tr><th scope="col">Nhiệm vụ</th><th scope="col">WebBrain</th><th scope="col">Moonlight</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Đọc nhanh bài báo</th>
+          <td>Hỏi về câu hỏi nghiên cứu, phương pháp, số liệu chính và các giới hạn.</td>
+          <td>Bắt đầu bằng bản tóm tắt ba dòng và các chỗ tô sáng PDF tự động.</td>
+        </tr>
+        <tr>
+          <th scope="row">Xem một hình vẽ</th>
+          <td>Cắt một biểu đồ và hỏi mô hình thị giác xem các trục thể hiện gì.</td>
+          <td>Chọn hình, bảng hoặc công thức để được giải thích theo ngữ cảnh.</td>
+        </tr>
+        <tr>
+          <th scope="row">Theo dấu trích dẫn</th>
+          <td>Tra tài liệu tham khảo của bài và các nghiên cứu sau này trích dẫn nó.</td>
+          <td>Xem trước tóm tắt các bài được trích dẫn ngay khi đọc.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Xem <a href="https://www.themoonlight.io/en" target="_blank" rel="noopener">các tính năng đọc của Moonlight</a>, <a href="https://www.themoonlight.io/en/reading-guide" target="_blank" rel="noopener">hướng dẫn đọc bài báo</a> và <a href="https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi" target="_blank" rel="noopener">trang Moonlight trên Chrome Web Store</a>.</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-citeasy" aria-labelledby="citeasy-title">
+    <h2 id="citeasy-title">So sánh WebBrain và Citeasy: trích dẫn và tài liệu tham khảo</h2>
+    <table aria-labelledby="citeasy-title">
+      <thead>
+        <tr><th scope="col">Nhiệm vụ</th><th scope="col">WebBrain</th><th scope="col">Citeasy</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Lưu một nguồn</th>
+          <td>Lưu đoạn văn bản đã chọn trong trình duyệt hoặc sao chép kèm nguồn.</td>
+          <td>Lưu tài liệu tham khảo cho bài báo, luận văn, sách và báo cáo vào Citeasy.</td>
+        </tr>
+        <tr>
+          <th scope="row">Lấy một trích dẫn</th>
+          <td>Sao chép bản nháp APA, MLA hoặc BibTeX khi trang có đủ siêu dữ liệu.</td>
+          <td>Sao chép trích dẫn APA hoặc MLA từ thông tin nguồn mà Citeasy nhận diện.</td>
+        </tr>
+        <tr>
+          <th scope="row">Viết bài tổng quan</th>
+          <td>So sánh các đoạn đã lưu để xem hai nguồn bất đồng ở đâu.</td>
+          <td>Chèn trích dẫn và sắp xếp tài liệu tham khảo bằng ứng dụng trên máy tính.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Xem <a href="https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk" target="_blank" rel="noopener">trang Citeasy trên Chrome Web Store</a> (bằng tiếng Hàn).</p>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-google-scholar-pdf-reader" aria-labelledby="google-scholar-pdf-reader-title">
+    <h2 id="google-scholar-pdf-reader-title">So sánh WebBrain và Google Scholar PDF Reader: điều hướng trong bài báo</h2>
+    <table aria-labelledby="google-scholar-pdf-reader-title">
+      <thead>
+        <tr><th scope="col">Nhiệm vụ</th><th scope="col">WebBrain</th><th scope="col">Google Scholar PDF Reader</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Theo một trích dẫn</th>
+          <td>Nhảy từ trích dẫn đánh số như [3] đến tài liệu tham khảo tương ứng trong PDF.</td>
+          <td>Xem trước bài được trích dẫn và tìm liên kết tới PDF của nó.</td>
+        </tr>
+        <tr>
+          <th scope="row">Tìm một hình vẽ</th>
+          <td>Lần theo số hình hoặc bảng tương ứng. Chọn <strong>Back to page</strong> để tiếp tục đọc.</td>
+          <td>Nhấp vào chỗ nhắc đến hình để xem hình, rồi quay lại văn bản.</td>
+        </tr>
+        <tr>
+          <th scope="row">Quay lại một đoạn</th>
+          <td>Lưu các đoạn trích trên máy và chọn từ hai đến sáu đoạn để so sánh giữa các bài báo.</td>
+          <td>Tô sáng đoạn và thêm bình luận. Tìm các chỗ tô sáng trong thư viện Scholar của bạn.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Trình xem PDF của WebBrain lần theo các liên kết nội bộ. Với PDF chứa văn bản dài tối đa 100 trang, nó còn có thể ghép một nhãn đánh số với một vị trí đích duy nhất. Nhãn hình và bảng không gắn liên kết phải bằng tiếng Anh.</p>
+    <p>Xem <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> và <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">hướng dẫn đọc của Google Scholar</a>.</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Giải đáp thắc mắc</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>Nó có chạy với PDF không?</summary>
-        <div class="faq-a">Có. Nó đọc PDF mở bằng công cụ trích xuất riêng, ngay cả khi tệp không có trang nào scrape được.</div>
+        <summary>WebBrain có tóm tắt được PDF hoặc bài báo sau tường phí không?</summary>
+        <div class="faq-a">WebBrain có thể trích văn bản từ một PDF truy cập được. Trang scan có thể cần mô hình thị giác. Nếu chỉ xem được abstract của bài, hãy coi bản tóm tắt như một lượt đọc abstract đó.</div>
       </details>
       <details class="faq-item">
-        <summary>Vì sao chọn OpenAlex thay vì Semantic Scholar?</summary>
-        <div class="faq-a">Bậc miễn phí của Semantic Scholar thường bị giới hạn tốc độ, nên WebBrain dùng OpenAlex trước và giữ Semantic Scholar để dự phòng.</div>
+        <summary>WebBrain kiểm tra rút bài thế nào?</summary>
+        <div class="faq-a">Với các bài được hỗ trợ, hành động trạng thái tìm những thông báo gắn với định danh của bài. Một lượt tìm trống có thể nghĩa là hồ sơ còn thiếu hoặc chưa đầy đủ. Hãy kiểm tra trang tạp chí trước khi trích dẫn.</div>
       </details>
       <details class="faq-item">
-        <summary>Nó có phải trình quản lý trích dẫn không?</summary>
-        <div class="faq-a">Nó tạo trích dẫn và BibTeX và tìm công trình liên quan; nó không lưu trữ một thư viện.</div>
+        <summary>Tôi có thể sao chép trích dẫn APA, MLA hoặc BibTeX không?</summary>
+        <div class="faq-a">Có. Chọn văn bản trên trang có tiêu đề, tác giả và năm xuất bản. Chọn Thêm… → Sao chép và lưu để sao chép bản nháp trích dẫn. Đối chiếu tên, ngày và định dạng với bản gốc trước khi dùng.</div>
       </details>
     </div>
   </section>

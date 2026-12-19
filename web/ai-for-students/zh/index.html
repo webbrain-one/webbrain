@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -854,7 +877,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="card-grid">
       <div class="feature-card"><h3>通俗讲解</h3><p>大白话、具体类比、前置术语解释，以及关键要点。</p></div>
       <div class="feature-card"><h3>闪卡与测验</h3><p>一次揭示一个答案。切到表格模式复习所有问答，再回到同一张卡片。</p></div>
-      <div class="feature-card"><h3>讲座摘要</h3><p>汇总录制的讲座，或把其字幕变成闪卡。</p></div>
+      <div class="feature-card"><h3>讲座摘要</h3><p>汇总讲座，或把其字幕变成闪卡。对于你有权保存的公开讲座，参见 <a href="/video-downloader/zh/#webbrain-vs-cococut">WebBrain 与 CocoCut 对比：音频下载</a>。</p></div>
       <div class="feature-card"><h3>考虑截止日期的规划</h3><p>读取 Canvas、Google Classroom、Schoology 或 D2L，生成逐日计划。</p></div>
     </div>
   </section>
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>考试复习</h3><p>把一章或一节课变成卡片和练习测验。</p></div>
       <div class="feature-card"><h3>理解难题</h3><p>获得含前置知识的通俗讲解。</p></div>
       <div class="feature-card"><h3>掌握截止日期</h3><p>一览各课程的到期任务和风险项。</p></div>
-      <div class="feature-card"><h3>更快阅读</h3><p>在决定精读什么之前，先汇总长文章和 PDF。</p></div>
+      <div class="feature-card"><h3>更快阅读</h3><p>先快速浏览论文，再追踪证据。参见 <a href="/ai-research-assistant/zh/#webbrain-vs-google-scholar-pdf-reader">WebBrain 与 Google Scholar PDF Reader 对比：论文内导航</a>。</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>从 Wikipedia 制作闪卡</strong>
       <p>把光合作用文章变成小测验，并对照原文核对答案。</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain 与 Scribbr Citation Generator 对比：作业引用</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">识别来源</th>
+          <td>保存选段时附上页面或 PDF 提供的标题、作者和日期。</td>
+          <td>按标题、URL、ISBN 或 DOI 查找来源。</td>
+        </tr>
+        <tr>
+          <th scope="row">引用选段</th>
+          <td>复制 APA 或 MLA 文内引注草稿，PDF 可用时附上页码。</td>
+          <td>生成 APA、MLA、Chicago、Harvard 等格式的文内引注。</td>
+        </tr>
+        <tr>
+          <th scope="row">列出文献</th>
+          <td>选择 <strong>已保存的选段 → 复制参考文献</strong>，复制去重后的列表。</td>
+          <td>把参考文献列表导出为 Word 或 Bib(La)TeX。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain 中的 APA、MLA 和 BibTeX 文献条目需要标题、作者和年份。若要纳入信息不全的来源，请选择 Markdown。提交前核对姓名、日期和纸质页码。</p>
+    <p>参见 <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>。</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

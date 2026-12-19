@@ -64,7 +64,7 @@ function build(store, dir) {
   if (store === 'firefox' && manifest.browser_specific_settings?.gecko?.id !== firefoxId) {
     throw new Error('Unexpected Firefox ID');
   }
-  const inputs = store === 'firefox' ? [source, 'newtab', 'dist/corresponding-source'] : [source];
+  const inputs = store === 'firefox' ? [source, 'src/newtab', 'dist/corresponding-source'] : [source];
   if (git('status', '--porcelain', '--', ...inputs)) {
     throw new Error('Commit release inputs first. Packages are built from HEAD.');
   }

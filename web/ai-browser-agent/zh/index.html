@@ -657,6 +657,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       .feature-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
       .feature-tools a { justify-content: flex-start; gap: 8px; font-size: 14px; }
     }
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -945,6 +968,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>几分钟内完成 WebBrain 设置</strong>
       <p>安装、选择模型、运行第一个任务——附带截图。</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-monica" aria-labelledby="monica-title">
+    <h2 id="monica-title">WebBrain 与 Monica 对比：浏览器中复用提示词</h2>
+    <table aria-labelledby="monica-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">Monica</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">保存提示词</th>
+          <td>给提示词命名并保存其文本，本机最多保存 50 条提示词。</td>
+          <td>创建个人提示词，或把公开提示词加入收藏。</td>
+        </tr>
+        <tr>
+          <th scope="row">快速找回</th>
+          <td>输入 <code>/prompts review</code>，在提示词名称和正文中搜索“review”。</td>
+          <td>输入 <code>/</code>，或使用聊天框中的提示词库按钮。</td>
+        </tr>
+        <tr>
+          <th scope="row">调整使用</th>
+          <td>把提示词作为草稿插入，针对当前页面修改，就绪后发送。</td>
+          <td>回答模板的提问，例如要写哪个主题、用哪种语言。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>例如，保存“列出续约日期、取消期限和费用。”这条提示词，在每家供应商的页面插入它，再补充你想核对的条款。</p>
+    <p>查看 <a href="https://monica.im/help/Features/Chat" target="_blank" rel="noopener">Monica 聊天与提示词库指南</a>和 <a href="https://monica.im/help/Features/Prompt/Prompt_template" target="_blank" rel="noopener">Monica 提示词模板</a>。</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

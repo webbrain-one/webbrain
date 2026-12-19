@@ -617,6 +617,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -753,7 +776,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Video downloader</p>
       <h1 id="landing-title">Save a public video as an MP4</h1>
-      <p class="lede">Open a public post and ask WebBrain to <strong>download this video</strong>. On supported sites, you’ll get one MP4 with the picture and sound together.</p>
+      <p class="lede">Open a public post and ask WebBrain to <strong>download this video</strong>. On supported sites, the default download is an MP4 with picture and sound. You can also request audio only or set a video resolution limit.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Add to Chrome — free</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Star on GitHub</a>
@@ -838,9 +861,37 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">How it works</h2>
     <div class="steps">
       <div class="step-card"><h3>Open the post</h3><p>Open the individual post or video in its own tab. Choose a video you own or have permission to download.</p></div>
-      <div class="step-card"><h3>Ask WebBrain to save it</h3><p>In the side panel, select <strong>Act</strong> and type “Download this video.” Allow downloads when prompted.</p></div>
-      <div class="step-card"><h3>Find the MP4</h3><p>Once FreeSkillz.xyz finishes preparing the file, open your browser’s Downloads list to play it or find it on disk.</p></div>
+      <div class="step-card"><h3>Ask WebBrain to save it</h3><p>Choose <strong>Act</strong> in a new chat. Ask “Download this video” for the default MP4, or use the arrow beside the suggestion for audio only or a resolution limit. Allow downloads when prompted.</p></div>
+      <div class="step-card"><h3>Find the file</h3><p>Once FreeSkillz.xyz finishes preparing the file, open your browser’s Downloads list to play it or find it on disk.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-cococut" aria-labelledby="cococut-title">
+    <h2 id="cococut-title">WebBrain vs. CocoCut for video download options</h2>
+    <table aria-labelledby="cococut-title">
+      <thead>
+        <tr><th scope="col">Task</th><th scope="col">WebBrain</th><th scope="col">CocoCut</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Choose a video</th>
+          <td>Open a supported public video post and use the download suggestion in the side panel.</td>
+          <td>Open the toolbar icon and select a detected file. Some pages need playback first.</td>
+        </tr>
+        <tr>
+          <th scope="row">Set quality</th>
+          <td>Open <strong>Download options</strong> and set a maximum height of 360p or 720p.</td>
+          <td>Choose an available resolution from the detected streams.</td>
+        </tr>
+        <tr>
+          <th scope="row">Save audio</th>
+          <td>Choose <strong>Audio only</strong> to request the soundtrack.</td>
+          <td>Pick an audio format from the available options.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain sends the public URL and your choices to FreeSkillz.xyz. The menu requires this built-in service. The source determines available formats and quality, so a 720p limit can return a smaller video.</p>
+    <p>See <a href="https://cococut.net/tutorial.html" target="_blank" rel="noopener">CocoCut’s download tutorial</a> and <a href="https://cococut.net/articles/supported-formats.html" target="_blank" rel="noopener">supported formats and resolutions</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

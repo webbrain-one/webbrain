@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>I-load ang page</h3><p>Buksan ang page at palawakin ang mga seksyong gusto mong itago. Hintaying mag-load ang mga larawan at iba pang content.</p></div>
       <div class="step-card"><h3>Kunan ang buong haba</h3><p>I-type ang <code>/screenshot --full-page</code> sa WebBrain. Huwag galawin ang tab habang nagse-scroll ang WebBrain at ibinabalik ang posisyon mo.</p></div>
-      <div class="step-card"><h3>Suriin ang preview</h3><p>Piliin ang <strong>I-save bilang…</strong> para itago ang PNG. Kung magpapadala ka ng mensahe na kalakip ang larawan, suriin muna ito para sa mga pribadong detalye.</p></div>
+      <div class="step-card"><h3>Suriin ang preview</h3><p>Piliin ang <strong>I-save bilang…</strong> para sa orihinal na PNG o <strong>Markahan</strong> para mag-save ng in-edit na kopya. Suriin nang hiwalay ang anumang kalakip sa chat bago ipadala.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain vs. Scrnli: pag-marka ng screenshot</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Gawain</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Kunin ang page</th>
+          <td>Kunin ang nakikitang tab o ang buong page, kabilang ang mga supported scrolling panel.</td>
+          <td>Piliin ang buong page, ang nakikitang area o isang napiling rehiyon.</td>
+        </tr>
+        <tr>
+          <th scope="row">Markahan ang detalye</th>
+          <td>Buksan ang <strong>Markahan</strong> para gumuhit ng palaso, i-highlight ang teksto o takpan ang detalye ng solidong kahon.</td>
+          <td>Magdagdag ng palaso, highlight, guhit o teksto sa screenshot editor.</td>
+        </tr>
+        <tr>
+          <th scope="row">Ibahagi ang resulta</th>
+          <td>Mag-save ng hiwalay na PNG na may mga edit mo at ibahagi ang file na iyon.</td>
+          <td>I-download ang in-edit na screenshot o gumawa ng sharing link.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Nailalapat lang ang mga kahong pantakop sa na-export na kopya. Nananatiling hindi binago ang orihinal at ang anumang larawan na kalakip na sa chat mo.</p>
+    <p>Tingnan ang <a href="https://scrnli.com/" target="_blank" rel="noopener">mga tool sa screenshot ng Scrnli</a> at ang <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">tutorial sa extension ng Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

@@ -561,7 +561,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | IDs                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
-| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
+| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
 | `nano-gpt`, `nearai`, `nebius`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
@@ -1022,6 +1022,29 @@ switching models.
 This cloud provider starts disabled. When you enable and use it, prompts,
 page context and any screenshots you include go to Kunavo and the upstream
 model provider. See the [privacy policy](https://kunavo.com/legal/privacy).
+
+#### Hopscotch
+
+[Hopscotch](https://hopscotchlabs.ai) is an OpenAI-compatible LLM router at
+`https://api.hopscotchlabs.ai/v1`, with a Bearer API key from the
+[Keys page](https://platform.hopscotchlabs.ai/keys). Model IDs are pinned as
+`provider/model` (`z-ai/glm-5.3`, `google-aistudio/gemini-4-neon`,
+`anthropic/claude-sonnet-4-6` and others); `GET /v1/models` with your key
+returns the live list. Bare IDs without the provider prefix are rejected.
+
+In WebBrain, open **Settings → Models → LLM → Hopscotch**, paste your API key,
+keep the default `z-ai/glm-5.3` model (1 million tokens of context, text only),
+then click **Test Connection**. Interactive Ask streaming and tool calls work
+through the existing OpenAI-compatible path. The card starts with vision off;
+turn it on if you switch to a model that accepts images, such as
+`google-aistudio/gemini-4-neon`. WebBrain sends `temperature`, which the Claude 5.5
+and Kimi K3.1 Pro IDs refuse, so the suggested models are ones that accept it. Hopscotch has no embeddings endpoint. See the
+[integration docs](https://docs.hopscotchlabs.ai/integrations/overview).
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+Hopscotch and the upstream model provider. See the
+[privacy policy](https://hopscotchlabs.ai/privacy).
 
 #### Private and Uncensored providers
 

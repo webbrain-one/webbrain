@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>用 AI 汇总任何网页 — 免费开源 | WebBrain</title>
-  <meta name="description" content="浏览器侧边栏一点即得：用 AI 汇总任何网页、文章、报告或 PDF。只读的询问模式、支持长文档、多语言回答，并支持本地模型。免费且开源。">
+  <meta name="description" content="在侧边栏中汇总网页和 PDF。按标题逐节浏览文章、定位引用的段落，或让视觉模型讲解图表。">
   <meta property="og:title" content="用 AI 汇总任何网页 — 免费开源 | WebBrain">
-  <meta property="og:description" content="浏览器侧边栏一点即得：用 AI 汇总任何网页、文章、报告或 PDF。只读的询问模式、支持长文档、多语言回答，并支持本地模型。免费且开源。">
+  <meta property="og:description" content="在侧边栏中汇总网页和 PDF。按标题逐节浏览文章、定位引用的段落，或让视觉模型讲解图表。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://webbrain.one/ai-page-summarizer/zh/">
   <meta property="og:site_name" content="WebBrain">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="用 AI 汇总任何网页 — 免费开源 | WebBrain">
-  <meta name="twitter:description" content="浏览器侧边栏一点即得：用 AI 汇总任何网页、文章、报告或 PDF。只读的询问模式、支持长文档、多语言回答，并支持本地模型。免费且开源。">
+  <meta name="twitter:description" content="在侧边栏中汇总网页和 PDF。按标题逐节浏览文章、定位引用的段落，或让视觉模型讲解图表。">
   <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -59,7 +59,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "description": "浏览器侧边栏一点即得：用 AI 汇总任何网页、文章、报告或 PDF。只读的询问模式、支持长文档、多语言回答，并支持本地模型。免费且开源。",
+      "description": "在侧边栏中汇总网页和 PDF。按标题逐节浏览文章、定位引用的段落，或让视觉模型讲解图表。",
       "url": "https://webbrain.one/ai-page-summarizer/zh/",
       "inLanguage": "zh-CN",
       "downloadUrl": "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
@@ -76,7 +76,7 @@
           "name": "它能汇总 PDF 吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以——在浏览器中打开 PDF 再提问。WebBrain 会带着可见进度阅读文档，并能回答关于特定章节的问题。"
+            "text": "可以——前提是 PDF 包含可读文本。若是图片或扫描件，视觉模型可以帮你讲解可见的区域。"
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "很长的文章怎么办？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "智能上下文管理会分段阅读：续读拉取页面剩余内容，节省 token 的裁剪让对话保持在模型窗口内。"
+            "text": "WebBrain 会分段阅读长页面。可以问它覆盖了哪些章节，再要求细读它遗漏的部分。"
           }
         },
         {
@@ -92,7 +92,7 @@
           "name": "它在付费墙页面上工作吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "只要你看得到，WebBrain 就能读到——它使用你已登录的浏览器。当付费墙挡住文字时，它会如实告知。"
+            "text": "WebBrain 只能汇总它能访问的文本。如果你看到的是预览，请确认答案是否覆盖全文。"
           }
         },
         {
@@ -100,7 +100,7 @@
           "name": "汇总会改变页面吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不会。询问模式默认只读：不点击、不提交、不修改。它可能关闭 Cookie 横幅以便看清页面，并会说明这一点。"
+            "text": "询问模式是只读的。你可以查看摘要并追问，不会提交表单或改动页面。"
           }
         },
         {
@@ -108,7 +108,7 @@
           "name": "我该用哪个模型？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "都可以。摘要对通过 Ollama 或 LM Studio 运行的小型本地模型来说足够轻量；需要跨多个页面综合时再用云端模型。"
+            "text": "通过 Ollama 或 LM Studio，本地模型就能汇总文本。要就截取的区域提问，请选择支持图像的模型。"
           }
         }
       ]
@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -761,7 +784,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">AI 页面摘要</p>
       <h1 id="landing-title">汇总任何网页——文章、报告、PDF</h1>
-      <p class="lede">打开页面并说“总结一下”。WebBrain 会阅读整份文档——滚动、展开、顺着结构走——并用你的语言作答。只读的询问模式意味着阅读过程中页面不会有任何改变。</p>
+      <p class="lede">要求给出文章或报告的要点。某个细节重要时，回到对应段落、阅读所在章节，或选中图表细看。</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">安装扩展</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">在 GitHub 上加星</a>
@@ -844,9 +867,9 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="how-title">
     <h2 id="how-title">工作原理</h2>
     <div class="steps">
-      <div class="step-card"><h3>打开页面</h3><p>一篇文章、一份报告、一篇长读、一个 PDF，甚至一个仪表板——任何你没时间读的东西。</p></div>
-      <div class="step-card"><h3>提问</h3><p>“用五条要点总结。”询问模式是只读的：它从页面作答，不点击、不提交、不改变任何东西。</p></div>
-      <div class="step-card"><h3>继续深入</h3><p>在同一对话中追问：“关于定价它说了什么？”“和另一个标签页对比一下。”上下文会跨轮次延续。</p></div>
+      <div class="step-card"><h3>打开页面</h3><p>从一篇可以在浏览器中阅读的文章、报告或 PDF 开始。</p></div>
+      <div class="step-card"><h3>索要简短摘要</h3><p>试试：“给出三个主要发现，并为每个发现引用支撑原句。”</p></div>
+      <div class="step-card"><h3>核对原文表述</h3><p>在答案下方选择 <strong>在页面上显示</strong>，即可在受支持的网页上找到匹配的段落，并阅读其前后内容。</p></div>
     </div>
   </section>
 
@@ -861,20 +884,20 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">它能做什么</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>长文档</h3><p>续读会分段拉取长页面的剩余内容，历史裁剪让内容保持在模型窗口内——连小型本地模型也能胜任。</p></div>
-      <div class="feature-card"><h3>PDF 也行</h3><p>在浏览器中打开 PDF 问同样的问题；文档阅读会实时报告进度。</p></div>
-      <div class="feature-card"><h3>多语言</h3><p>界面支持 22 种语言，回答用你的语言给出——包括外语页面的摘要。</p></div>
-      <div class="feature-card"><h3>感知付费墙</h3><p>如果付费墙遮住了正文，它会如实说明，而不是去总结那段预览。</p></div>
+      <div class="feature-card"><h3>引导阅读</h3><p>在 <strong>页面操作</strong> 中选择 <strong>带我逐步了解此页面</strong>，在各标题之间跳转，并就某一节提问。</p></div>
+      <div class="feature-card"><h3>PDF 摘要</h3><p>就含可提取文本的 PDF，询问特定页码或章节。</p></div>
+      <div class="feature-card"><h3>解释选定区域</h3><p>选中图表及其图例，确认截取范围后发给视觉模型。询问发生了什么变化、图表使用哪些单位。</p></div>
+      <div class="feature-card"><h3>多语言摘要</h3><p>用你的语言获取摘要，关键术语保留原文表述。</p></div>
     </div>
   </section>
 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">用户如何使用它</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>长文与通讯</h3><p>判断哪些值得你细看——不看的也能抓住要点。</p></div>
-      <div class="feature-card"><h3>论文与报告</h3><p>从原文本身提取方法、发现和注意事项，以要点呈现。</p></div>
-      <div class="feature-card"><h3>条款、政策、合同</h3><p>找出页面让你承担了什么。</p></div>
-      <div class="feature-card"><h3>帖子与评论区</h3><p>总结讨论本身，而不只是主帖。</p></div>
+      <div class="feature-card"><h3>长文与通讯</h3><p>抓住主要论点，决定哪些部分值得细读。</p></div>
+      <div class="feature-card"><h3>论文与报告</h3><p>核对方法、结果和局限。参见 <a href="/ai-research-assistant/zh/#webbrain-vs-moonlight">WebBrain 与 Moonlight 对比：阅读论文</a>。</p></div>
+      <div class="feature-card"><h3>条款与政策</h3><p>找到取消期限，再核对哪些例外适用。</p></div>
+      <div class="feature-card"><h3>帖子与评论</h3><p>把作者的主张与可见回复中的反驳区分开。</p></div>
     </div>
   </section>
 
@@ -887,28 +910,56 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     </a>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-deepl" aria-labelledby="deepl-title">
+    <h2 id="deepl-title">WebBrain 与 DeepL 对比：翻译与文本编辑</h2>
+    <table aria-labelledby="deepl-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">DeepL</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">翻译句子</th>
+          <td>选择 <strong>翻译 → 风格 → 其他表达</strong>，让模型给出这段文字的其他译法。</td>
+          <td>选中文本，选择目标语言，在翻译窗口中查看其他译法。</td>
+        </tr>
+        <tr>
+          <th scope="row">查询术语</th>
+          <td>选中不超过 120 个字符的内容时，<strong>词典</strong>会让你的模型解释该术语。</td>
+          <td>在词典中查词，或查看其他翻译选项。</td>
+        </tr>
+        <tr>
+          <th scope="row">修改回复</th>
+          <td>选择 <strong>校对</strong>，得到更简短、更清晰、正式或友好的版本；满意后复制结果。</td>
+          <td>用 DeepL Write 调整语法和语气，再替换输入框中的文字。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain 会把选中的内容发送给你配置的模型。审阅建议时，原稿保持不动。</p>
+    <p>查看 <a href="https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions" target="_blank" rel="noopener">DeepL 翻译指南</a>、<a href="https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions" target="_blank" rel="noopener">DeepL Write 指南</a>和 <a href="https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en" target="_blank" rel="noopener">DeepL Chrome 扩展</a>。</p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">常见问题解答</h2>
     <div class="faq-list">
       <details class="faq-item">
         <summary>它能汇总 PDF 吗？</summary>
-        <div class="faq-a">可以——在浏览器中打开 PDF 再提问。WebBrain 会带着可见进度阅读文档，并能回答关于特定章节的问题。</div>
+        <div class="faq-a">可以——前提是 PDF 包含可读文本。若是图片或扫描件，视觉模型可以帮你讲解可见的区域。</div>
       </details>
       <details class="faq-item">
         <summary>很长的文章怎么办？</summary>
-        <div class="faq-a">智能上下文管理会分段阅读：续读拉取页面剩余内容，节省 token 的裁剪让对话保持在模型窗口内。</div>
+        <div class="faq-a">WebBrain 会分段阅读长页面。可以问它覆盖了哪些章节，再要求细读它遗漏的部分。</div>
       </details>
       <details class="faq-item">
         <summary>它在付费墙页面上工作吗？</summary>
-        <div class="faq-a">只要你看得到，WebBrain 就能读到——它使用你已登录的浏览器。当付费墙挡住文字时，它会如实告知。</div>
+        <div class="faq-a">WebBrain 只能汇总它能访问的文本。如果你看到的是预览，请确认答案是否覆盖全文。</div>
       </details>
       <details class="faq-item">
         <summary>汇总会改变页面吗？</summary>
-        <div class="faq-a">不会。询问模式默认只读：不点击、不提交、不修改。它可能关闭 Cookie 横幅以便看清页面，并会说明这一点。</div>
+        <div class="faq-a">询问模式是只读的。你可以查看摘要并追问，不会提交表单或改动页面。</div>
       </details>
       <details class="faq-item">
         <summary>我该用哪个模型？</summary>
-        <div class="faq-a">都可以。摘要对通过 Ollama 或 LM Studio 运行的小型本地模型来说足够轻量；需要跨多个页面综合时再用云端模型。</div>
+        <div class="faq-a">通过 Ollama 或 LM Studio，本地模型就能汇总文本。要就截取的区域提问，请选择支持图像的模型。</div>
       </details>
     </div>
   </section>

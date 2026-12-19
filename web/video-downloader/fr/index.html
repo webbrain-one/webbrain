@@ -617,6 +617,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -753,7 +776,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Téléchargeur de vidéo</p>
       <h1 id="landing-title">Enregistrez une vidéo publique en MP4</h1>
-      <p class="lede">Ouvrez une publication publique et demandez à WebBrain de <strong>télécharger cette vidéo</strong>. Sur les sites pris en charge, vous obtiendrez un seul MP4 avec l’image et le son ensemble.</p>
+      <p class="lede">Ouvrez une publication publique et demandez à WebBrain de <strong>télécharger cette vidéo</strong>. Sur les sites pris en charge, le téléchargement par défaut est un MP4 avec l’image et le son. Vous pouvez aussi demander l’audio seul ou fixer une limite de résolution vidéo.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Installer l&#39;extension</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Mettre une étoile sur GitHub</a>
@@ -838,9 +861,37 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">Comment ça marche</h2>
     <div class="steps">
       <div class="step-card"><h3>Ouvrez la publication</h3><p>Ouvrez la publication ou la vidéo individuelle dans son propre onglet. Choisissez une vidéo que vous possédez ou que vous avez le droit de télécharger.</p></div>
-      <div class="step-card"><h3>Demandez à WebBrain de l’enregistrer</h3><p>Dans le panneau latéral, sélectionnez <strong>Agir</strong> et tapez « Télécharger cette vidéo. » Autorisez les téléchargements quand on vous le demande.</p></div>
-      <div class="step-card"><h3>Retrouvez le MP4</h3><p>Une fois que FreeSkillz.xyz a terminé de préparer le fichier, ouvrez la liste des Téléchargements de votre navigateur pour la lire ou la retrouver sur le disque.</p></div>
+      <div class="step-card"><h3>Demandez à WebBrain de l’enregistrer</h3><p>Choisissez <strong>Agir</strong> dans une nouvelle conversation. Demandez « Télécharger cette vidéo » pour obtenir le MP4 par défaut, ou utilisez la flèche à côté de la suggestion pour n’avoir que l’audio ou limiter la résolution. Autorisez les téléchargements quand on vous le demande.</p></div>
+      <div class="step-card"><h3>Retrouvez le fichier</h3><p>Une fois que FreeSkillz.xyz a terminé de préparer le fichier, ouvrez la liste des Téléchargements de votre navigateur pour la lire ou la retrouver sur le disque.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-cococut" aria-labelledby="cococut-title">
+    <h2 id="cococut-title">Comparatif WebBrain et CocoCut : options de téléchargement vidéo</h2>
+    <table aria-labelledby="cococut-title">
+      <thead>
+        <tr><th scope="col">Tâche</th><th scope="col">WebBrain</th><th scope="col">CocoCut</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Choisir une vidéo</th>
+          <td>Ouvrez une publication vidéo publique prise en charge et utilisez la suggestion de téléchargement dans le panneau latéral.</td>
+          <td>Ouvrez l’icône de la barre d’outils et sélectionnez un fichier détecté. Certaines pages nécessitent une lecture préalable.</td>
+        </tr>
+        <tr>
+          <th scope="row">Définir la qualité</th>
+          <td>Ouvrez <strong>Options de téléchargement</strong> et fixez une hauteur maximale de 360p ou 720p.</td>
+          <td>Choisissez une résolution disponible parmi les flux détectés.</td>
+        </tr>
+        <tr>
+          <th scope="row">Enregistrer l’audio</th>
+          <td>Choisissez <strong>Audio uniquement</strong> pour demander la piste son.</td>
+          <td>Choisissez un format audio parmi les options disponibles.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain envoie l’URL publique et vos choix à FreeSkillz.xyz. Le menu nécessite ce service intégré. La source détermine les formats et la qualité disponibles : une limite de 720p peut donc renvoyer une vidéo plus petite.</p>
+    <p>Voir le <a href="https://cococut.net/tutorial.html" target="_blank" rel="noopener">tutoriel de téléchargement de CocoCut</a> et les <a href="https://cococut.net/articles/supported-formats.html" target="_blank" rel="noopener">formats et résolutions pris en charge</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

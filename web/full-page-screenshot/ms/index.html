@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Muatkan halamannya</h3><p>Buka halaman dan kembangkan mana-mana bahagian yang anda mahu simpan. Tunggu sehingga imej dan kandungan lain dimuatkan.</p></div>
       <div class="step-card"><h3>Tangkap sepanjang halaman</h3><p>Taip <code>/screenshot --full-page</code> dalam WebBrain. Biarkan tab tidak bergerak semasa WebBrain menatal dan memulihkan kedudukan anda.</p></div>
-      <div class="step-card"><h3>Semak pratontonnya</h3><p>Pilih <strong>Simpan sebagai…</strong> untuk menyimpan PNG itu. Jika anda menghantar mesej dengan imej dilampirkan, periksa dahulu butiran privasi di dalamnya.</p></div>
+      <div class="step-card"><h3>Semak pratontonnya</h3><p>Pilih <strong>Simpan sebagai…</strong> untuk PNG asal atau <strong>Tandakan</strong> untuk menyimpan salinan yang disunting. Periksa setiap lampiran sembang secara berasingan sebelum menghantar.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">Perbandingan WebBrain dan Scrnli: anotasi tangkapan skrin</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Tugasan</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Tangkap halaman</th>
+          <td>Tangkap tab yang kelihatan atau keseluruhan halaman, termasuk panel tatal yang disokong.</td>
+          <td>Pilih keseluruhan halaman, kawasan yang kelihatan atau kawasan terpilih.</td>
+        </tr>
+        <tr>
+          <th scope="row">Tandai butiran</th>
+          <td>Buka <strong>Tandakan</strong> untuk melukis anak panah, menyerlahkan teks atau menutup butiran dengan kotak padu.</td>
+          <td>Tambah anak panah, serlahan, lukisan atau teks dalam penyunting tangkapan skrin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Kongsi hasilnya</th>
+          <td>Simpan PNG berasingan yang mengandungi suntingan anda dan kongsi fail itu.</td>
+          <td>Muat turun tangkapan skrin yang disunting atau cipta pautan perkongsian.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Kotak penutup hanya terpakai pada salinan yang dieksport. Imej asal dan sebarang imej yang sudah dilampirkan pada sembang anda kekal tidak berubah.</p>
+    <p>Lihat <a href="https://scrnli.com/" target="_blank" rel="noopener">alat tangkapan skrin Scrnli</a> dan <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">tutorial sambungan Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">
