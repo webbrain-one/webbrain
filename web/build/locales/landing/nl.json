@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain en Mendeley Web Importer vergeleken: bronnen verzamelen",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Bronnen verzamelen",
+              "Open **Link vooraf bekijken**, selecteer meerdere openbare links en bewaar ze samen.",
+              "Importeer referenties van een artikelpagina of een lijst met papers."
+            ],
+            [
+              "Bewijs bewaren",
+              "Bewaar een passage met de bron en de pdf-pagina wanneer beschikbaar.",
+              "Voeg referentiegegevens en beschikbare fulltext-pdf's toe aan je Mendeley-bibliotheek."
+            ],
+            [
+              "Een lijst delen",
+              "Kopieer **Opgeslagen links** als Markdown-lijst.",
+              "Deel referenties en pdf's met een Mendeley-groep."
+            ]
+          ],
+          "note": "WebBrain bewaart tot 100 verschillende links op dit apparaat. Een link opslaan registreert de titel en het adres zonder het paper te downloaden.",
+          "sources": "Zie [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) en de [Chrome-extensie van Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "AI-webonderzoek",
@@ -500,7 +529,7 @@
         },
         {
           "title": "Kopiëren met bron",
-          "body": "Bewaar een citaat met de paginatitel en een link wanneer beschikbaar. Kies platte tekst of Markdown."
+          "body": "Bewaar een citaat met titel en link in platte tekst of Markdown. Voor een schoolopdracht zie [WebBrain en Scribbr: citeren en literatuurlijst](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
           "title": "De originele bewoording vinden",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain en Scribbr: citeren en literatuurlijst",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Een bron herkennen",
+              "Bewaar een passage met de titel, auteur en datum die de pagina of pdf biedt.",
+              "Vind een bron op titel, URL, ISBN of DOI."
+            ],
+            [
+              "Een passage citeren",
+              "Kopieer een opzet voor een in-tekstcitaat (APA of MLA) met de pdf-pagina wanneer beschikbaar.",
+              "Genereer in-tekstcitaten in stijlen zoals APA, MLA, Chicago en Harvard."
+            ],
+            [
+              "Een literatuurlijst maken",
+              "Kies **Opgeslagen selecties → Bronvermeldingen kopiëren** voor een lijst zonder duplicaten.",
+              "Exporteer je literatuurlijst naar Word of Bib(La)TeX."
+            ]
+          ],
+          "note": "APA-, MLA- en BibTeX-literatuurvermeldingen in WebBrain vereisen een titel, auteur en jaar. Kies Markdown om onvolledige bronnen op te nemen. Controleer namen, datums en gedrukte paginanummers voordat je inlevert.",
+          "sources": "Zie de [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "AI voor studenten",
       "title": "Een gratis AI-studieassistent: uitleggen, flashcards en zelfquizzen",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "Sneller lezen",
-          "body": "Vat lange artikelen en pdf's samen voordat je beslist wat je nauwkeurig leest."
+          "body": "Vlucht een paper en volg dan het bewijs. [Vergelijk de pdf-navigatie van WebBrain en Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "Zie de [Citeasy-vermelding in de Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (in het Koreaans)."
+        },
+        {
+          "heading": "WebBrain en Google Scholar PDF Reader vergeleken: door een paper navigeren",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Een citaat volgen",
+              "Spring vanuit een genummerd citaat zoals [3] naar de bijbehorende referentie in de pdf.",
+              "Bekijk een voorvertoning van het aangehaalde paper en zoek een link naar de pdf."
+            ],
+            [
+              "Een figuur vinden",
+              "Volg een bijbehorend figuur- of tabelnummer. Kies **Back to page** om verder te lezen.",
+              "Klik op een verwijzing naar een figuur om die te zien en ga dan terug naar de tekst."
+            ],
+            [
+              "Terug naar een passage",
+              "Bewaar fragmenten lokaal en selecteer er twee tot zes om ze over papers heen te vergelijken.",
+              "Markeer passages en voeg commentaar toe. Je markeringen vind je in je Scholar-bibliotheek."
+            ]
+          ],
+          "note": "De pdf-viewer van WebBrain volgt interne links. Bij pdf's met tekst tot 100 pagina's kan het een genummerd label ook aan een unieke bestemming koppelen. Figuur- en tabellabels zonder link moeten in het Engels zijn.",
+          "sources": "Zie [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) en de [leesgids van Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "Verwante papers en code",
-          "body": "Vind aangehaalde en citerende papers en zoek dan naar de gegevens en code achter een resultaat."
+          "body": "Vind aangehaalde papers, gegevens en code. [Vergelijk WebBrain en Mendeley Web Importer voor het bewaren van bronnen](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [

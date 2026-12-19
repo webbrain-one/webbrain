@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>試験対策</h3><p>章や講義をカードと模擬クイズに変換。</p></div>
       <div class="feature-card"><h3>難しいテーマの理解</h3><p>前提知識込みの平易な説明を得る。</p></div>
       <div class="feature-card"><h3>締切を把握</h3><p>科目横断で、何がいつ締切で、どれが危ないかを確認。</p></div>
-      <div class="feature-card"><h3>速く読む</h3><p>精読すべきものを決める前に、長い記事と PDF を要約。</p></div>
+      <div class="feature-card"><h3>速く読む</h3><p>論文をさっと読み、根拠をたどる。<a href="/ai-research-assistant/ja/#webbrain-vs-google-scholar-pdf-reader">Google Scholar PDF Reader 比較：論文内の移動</a>も参照してください。</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Wikipedia からフラッシュカード</strong>
       <p>光合成の記事を短いクイズに変え、答えを出典と照合。</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain と Scribbr 比較：引用と参考文献</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">タスク</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">情報源を特定</th>
+          <td>ページや PDF が示すタイトル・著者・日付とともに、箇所を保存します。</td>
+          <td>タイトル、URL、ISBN、DOI で情報源を検索します。</td>
+        </tr>
+        <tr>
+          <th scope="row">本文を引用</th>
+          <td>APA または MLA の文中引用の下書きをコピー。分かれば PDF のページ番号も添えます。</td>
+          <td>APA、MLA、Chicago、Harvard など複数のスタイルで文中引用を生成します。</td>
+        </tr>
+        <tr>
+          <th scope="row">参考文献リスト</th>
+          <td><strong>保存した選択範囲 → 参考文献をコピー</strong> で、重複を除いたリストをコピーできます。</td>
+          <td>参考文献リストを Word または Bib(La)TeX にエクスポートします。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain で APA、MLA、BibTeX の文献エントリを作るには、タイトル・著者・年が必要です。不完全な情報源も含める場合は Markdown を選んでください。提出前に、名前・日付・印刷版のページ番号を確認しましょう。</p>
+    <p><a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>を参照してください。</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

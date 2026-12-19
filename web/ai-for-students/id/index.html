@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ Beralih ke tabel untuk meninjau kedua sisi setiap kartu.</p>
       <div class="feature-card"><h3>Mengulang ujian</h3><p>Ubah sebuah bab atau kuliah menjadi kartu dan kuis latihan.</p></div>
       <div class="feature-card"><h3>Pahami topik sulit</h3><p>Dapatkan penjelasan bahasa sederhana beserta prasyaratnya.</p></div>
       <div class="feature-card"><h3>Kejar tanggal jatuh tempo</h3><p>Lihat apa yang jatuh tempo dan berisiko di seluruh mata kuliah Anda.</p></div>
-      <div class="feature-card"><h3>Baca lebih cepat</h3><p>Ringkas artikel dan PDF panjang sebelum memutuskan apa yang dibaca teliti.</p></div>
+      <div class="feature-card"><h3>Baca lebih cepat</h3><p>Pratinjau paper, lalu telusuri bukti-buktinya. <a href="/ai-research-assistant/id/#webbrain-vs-google-scholar-pdf-reader">Bandingkan navigasi PDF di WebBrain dan Google Scholar PDF Reader</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ Beralih ke tabel untuk meninjau kedua sisi setiap kartu.</p>
       <strong>Buat kartu flash dari Wikipedia</strong>
       <p>Ubah artikel fotosintesis menjadi kuis singkat dan periksa jawaban Anda terhadap sumbernya.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain vs. Scribbr: kutipan dan daftar rujukan</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Tugas</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Kenali sumber</th>
+          <td>Simpan sebuah bagian beserta judul, penulis, dan tanggal yang diberikan halaman atau PDF.</td>
+          <td>Temukan sumber lewat judul, URL, ISBN, atau DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">Kutip sebuah bagian</th>
+          <td>Salin draf kutipan dalam teks APA atau MLA beserta halaman PDF-nya bila tersedia.</td>
+          <td>Hasilkan kutipan dalam teks untuk gaya termasuk APA, MLA, Chicago, dan Harvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">Susun daftar sumber</th>
+          <td>Pilih <strong>Pilihan tersimpan → Salin daftar pustaka</strong> untuk menyalin daftar tanpa duplikat.</td>
+          <td>Ekspor daftar referensi Anda ke Word atau Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Entri daftar pustaka APA, MLA, dan BibTeX di WebBrain memerlukan judul, penulis, dan tahun. Pilih Markdown untuk menyertakan sumber yang tidak lengkap. Periksa nama, tanggal, dan nomor halaman cetakan sebelum mengumpulkan tugas.</p>
+    <p>Lihat <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

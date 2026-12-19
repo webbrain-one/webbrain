@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ Chuyển sang bảng để xem cả hai mặt của mọi thẻ.</p>
       <div class="feature-card"><h3>Ôn thi</h3><p>Biến một chương hay một bài giảng thành thẻ ghi nhớ và bài kiểm tra thử.</p></div>
       <div class="feature-card"><h3>Hiểu một chủ đề khó</h3><p>Nhận lời giải thích giản dị kèm các kiến thức nền.</p></div>
       <div class="feature-card"><h3>Nắm chắc hạn nộp</h3><p>Xem môn nào sắp đến hạn và đang có rủi ro.</p></div>
-      <div class="feature-card"><h3>Đọc nhanh hơn</h3><p>Tóm tắt bài viết dài và PDF trước khi quyết định đọc kỹ thứ gì.</p></div>
+      <div class="feature-card"><h3>Đọc nhanh hơn</h3><p>Đọc nhanh một bài báo, rồi lần theo bằng chứng. <a href="/ai-research-assistant/vi/#webbrain-vs-google-scholar-pdf-reader">So sánh điều hướng PDF trong WebBrain và Google Scholar PDF Reader</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ Chuyển sang bảng để xem cả hai mặt của mọi thẻ.</p>
       <strong>Tạo thẻ ghi nhớ từ Wikipedia</strong>
       <p>Biến bài viết về quang hợp thành một bài kiểm tra ngắn và đối chiếu đáp án với nguồn.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">So sánh WebBrain và Scribbr Citation Generator: trích dẫn và tài liệu tham khảo</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">Nhiệm vụ</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Nhận diện một nguồn</th>
+          <td>Lưu một đoạn kèm tiêu đề, tác giả và ngày do trang hoặc PDF cung cấp.</td>
+          <td>Tìm nguồn theo tiêu đề, URL, ISBN hoặc DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">Trích dẫn một đoạn</th>
+          <td>Sao chép bản nháp trích dẫn trong bài theo APA hoặc MLA kèm số trang PDF khi có.</td>
+          <td>Tạo trích dẫn trong bài theo các kiểu gồm APA, MLA, Chicago và Harvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">Lập danh mục nguồn</th>
+          <td>Chọn <strong>Đoạn trích đã lưu → Sao chép tài liệu tham khảo</strong> để sao chép danh sách đã loại bỏ trùng lặp.</td>
+          <td>Xuất danh mục tài liệu tham khảo sang Word hoặc Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Mục tài liệu tham khảo APA, MLA và BibTeX trong WebBrain cần có tiêu đề, tác giả và năm. Chọn Markdown để bao gồm cả nguồn chưa đầy đủ. Hãy kiểm tra tên, ngày và số trang in trước khi nộp bài.</p>
+    <p>Xem <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

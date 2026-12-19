@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">무엇을 할 수 있나요</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>저장한 선택 영역</h3><p>한 채팅에서 2~6개 구절을 비교하세요. WebBrain은 모델이 각 출처를 번호로 인용하도록 요청합니다.</p></div>
-      <div class="feature-card"><h3>출처와 함께 복사</h3><p>인용문을 가능하면 페이지 제목과 링크와 함께 보관하세요. 일반 텍스트 또는 Markdown을 고를 수 있습니다.</p></div>
+      <div class="feature-card"><h3>출처와 함께 복사</h3><p>인용문을 제목과 링크와 함께 일반 텍스트나 Markdown으로 보관하세요. 과제 인용은 <a href="/ai-for-students/ko/#webbrain-vs-scribbr">인용 비교: WebBrain과 Scribbr</a>를 보세요.</p></div>
       <div class="feature-card"><h3>원문 찾기</h3><p>지원되는 페이지에서는 답변의 인용문과 일치하는 지점을 찾아 그 주변 문장을 읽어 보세요.</p></div>
       <div class="feature-card"><h3>로컬이든 클라우드든</h3><p>보낸 구절을 읽을 모델을 고르세요. 로컬 설정은 <a href="/docs/ollama/">Ollama 안내</a>를 보세요.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>웹사이트용 WebBrain</strong>
       <p>같은 읽기 엔진을 당신의 사이트에 직접 심어 보세요.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain과 Mendeley Web Importer 비교: 출처 모으기</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">작업</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">출처 모으기</th>
+          <td><strong>링크 미리보기</strong>를 열고 공개 링크 여러 개를 골라 한 번에 저장하세요.</td>
+          <td>논문 페이지나 논문 목록에서 참고문헌을 가져옵니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">근거 보관</th>
+          <td>구절을 출처와 함께, 가능하면 PDF 페이지 번호까지 저장하세요.</td>
+          <td>참고문헌 정보와 확보된 본문 PDF를 Mendeley 라이브러리에 추가합니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">목록 공유</th>
+          <td><strong>저장한 링크</strong>를 Markdown 목록으로 복사하세요.</td>
+          <td>Mendeley 그룹과 참고문헌·PDF를 공유합니다.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain은 이 기기에서 최대 100개의 서로 다른 링크를 보관합니다. 링크를 저장하면 논문을 내려받지 않고 제목과 주소만 기록합니다.</p>
+    <p><a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a>와 <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">Mendeley의 Chrome 확장 프로그램</a>을 참고하세요.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

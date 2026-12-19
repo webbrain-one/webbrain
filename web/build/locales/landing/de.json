@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain und Mendeley Web Importer im Vergleich: Quellen sammeln",
+          "columns": [
+            "Aufgabe",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Quellen sammeln",
+              "**Linkvorschau** öffnen, mehrere öffentliche Links auswählen und gemeinsam speichern.",
+              "Referenzen von einer Artikelseite oder einer Paper-Liste importieren."
+            ],
+            [
+              "Belege sichern",
+              "Textstelle mit Quelle und PDF-Seite speichern, wenn verfügbar.",
+              "Referenzdetails und verfügbare Volltext-PDFs zur Mendeley-Bibliothek hinzufügen."
+            ],
+            [
+              "Liste teilen",
+              "**Gespeicherte Links** als Markdown-Liste kopieren.",
+              "Referenzen und PDFs mit einer Mendeley-Gruppe teilen."
+            ]
+          ],
+          "note": "WebBrain speichert bis zu 100 verschiedene Links auf diesem Gerät. Beim Speichern eines Links werden Titel und Adresse erfasst, ohne das Paper herunterzuladen.",
+          "sources": "Siehe [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) und die [Chrome-Erweiterung von Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "KI-Webrecherche",
@@ -500,7 +529,7 @@
         },
         {
           "title": "Mit Quelle kopieren",
-          "body": "Bewahren Sie ein Zitat mit Seitentitel und Link auf, wenn verfügbar. Wählen Sie formatreinen Text oder Markdown."
+          "body": "Bewahren Sie ein Zitat samt Titel und Link als formatreinen Text oder Markdown auf. Für Studienarbeiten: [WebBrain und Scribbr im Vergleich: Zitieren](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
           "title": "Originalwortlaut finden",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain und Scribbr im Vergleich: Zitieren und Literaturverzeichnis",
+          "columns": [
+            "Aufgabe",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Quelle identifizieren",
+              "Textstelle mit Titel, Autor und Datum der Seite oder PDF speichern.",
+              "Quelle über Titel, URL, ISBN oder DOI finden."
+            ],
+            [
+              "Textstelle zitieren",
+              "APA- oder MLA-Zitat im Fließtext als Entwurf kopieren, mit PDF-Seite, wenn verfügbar.",
+              "Zitate im Fließtext in Stilen wie APA, MLA, Chicago und Harvard erzeugen."
+            ],
+            [
+              "Quellen auflisten",
+              "**Gespeicherte Textstellen → Quellenangaben kopieren** wählen, um eine Liste ohne Duplikate zu kopieren.",
+              "Literaturverzeichnis nach Word oder Bib(La)TeX exportieren."
+            ]
+          ],
+          "note": "APA-, MLA- und BibTeX-Literatureinträge in WebBrain erfordern Titel, Autor und Jahr. Wählen Sie Markdown, um unvollständige Quellen einzubeziehen. Prüfen Sie Namen, Daten und Seitenzahlen vor der Abgabe.",
+          "sources": "Siehe den [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "KI für Studierende",
       "title": "Ein kostenloser KI-Lernassistent: erklären, Karteikarten und Selbsttests",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "Schneller lesen",
-          "body": "Fassen Sie lange Artikel und PDFs zusammen, bevor Sie entscheiden, was Sie aufmerksam lesen."
+          "body": "Überfliegen Sie ein Paper und folgen Sie dann den Belegen. [WebBrain und Google Scholar PDF Reader im Vergleich: In Papers navigieren](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "Siehe den [Citeasy-Eintrag im Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (auf Koreanisch)."
+        },
+        {
+          "heading": "WebBrain und Google Scholar PDF Reader im Vergleich: In Papers navigieren",
+          "columns": [
+            "Aufgabe",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Zitat verfolgen",
+              "Von einem nummerierten Zitat wie [3] zur passenden Referenz im PDF springen.",
+              "Zitiertes Paper in einer Vorschau zeigen und nach einem PDF-Link suchen."
+            ],
+            [
+              "Abbildung finden",
+              "Passender Abbildungs- oder Tabellennummer folgen. **Back to page** setzt die Lektüre fort.",
+              "Abbildungsverweis anklicken, die Abbildung ansehen und zum Text zurückkehren."
+            ],
+            [
+              "Textstelle erneut ansehen",
+              "Auszüge lokal speichern und zwei bis sechs zum papersübergreifenden Vergleich auswählen.",
+              "Textstellen markieren und Kommentare hinzufügen. Markierungen liegen in der Scholar-Bibliothek."
+            ]
+          ],
+          "note": "Der PDF-Viewer von WebBrain folgt internen Links. In PDFs mit extrahierbarem Text bis 100 Seiten kann er auch eine nummerierte Beschriftung einem eindeutigen Ziel zuordnen. Nicht verlinkte Abbildungs- und Tabellenbeschriftungen müssen auf Englisch sein.",
+          "sources": "Siehe [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) und den [Leseleitfaden von Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "Verwandte Papers und Code",
-          "body": "Finden Sie zitierte und zitierende Papers und suchen Sie dann die Daten und den Code hinter einem Ergebnis."
+          "body": "Finden Sie zitierte Papers, Daten und Code. [WebBrain und Mendeley Web Importer im Vergleich: Quellen sammeln](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [

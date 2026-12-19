@@ -79,12 +79,45 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     }, msg));
     await page.evaluate(async () => {
       const noop = { addListener() {} };
-      const tab = { id: 10, url: 'https://arxiv.org/abs/1706.03762', active: true, windowId: 1 };
+      const tab = { id: 10, url: 'https://arxiv.org/abs/1706.03762', active: true, windowId: 1, incognito: false };
+      window.privateWindow = value => { tab.incognito = value; };
+      window.copies = [];
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: async text => { window.copies.push(text); } },
+      });
       const entries = ['A passage', 'Another passage'].map(text => ({ id: crypto.randomUUID(), text, title: text }));
-      window.browser = {
-        tabs: {get: async () => tab, onActivated: noop, onUpdated: noop, sendMessage: (_, msg) => window.dispatchToPage(msg)},
-        storage: {onChanged: noop, local: { get: async () => ({wbSavedSelections: entries}) }},
+      Object.assign(entries[0], {
+        title: 'Annual report', url: 'https://example.org/annual-report', page: 7,
+        meta: { authors: ['Ada Lovelace'], date: '2026-04-30', journal: 'Studies', doi: '10.2345/annual' },
+      });
+      const data = window.store = { wbSavedSelections: entries };
+      const listeners = [];
+      const change = (key, value) => {
+        const oldValue = data[key];
+        if (value === undefined) delete data[key];
+        else data[key] = structuredClone(value);
+        for (const listener of listeners) listener({ [key]: { oldValue, newValue: value } }, 'local');
       };
+      let receive;
+      window.browser = {
+        tabs: {
+          get: async () => ({ ...tab }), query: async () => [{ ...tab }],
+          onActivated: noop, onUpdated: noop, sendMessage: (_, msg) => window.dispatchToPage(msg),
+        },
+        storage: { onChanged: { addListener(fn) { listeners.push(fn); } }, local: {
+          get: async key => typeof key === 'string' ? { [key]: structuredClone(data[key]) } : key,
+          set: async patch => { for (const [key, value] of Object.entries(patch)) change(key, value); },
+          remove: async key => change(key),
+        } },
+        runtime: {
+          id: 'test', getURL: path => location.origin + '/' + path,
+          onMessage: { addListener(fn) { receive = fn; } },
+          sendMessage: msg => new Promise((resolve, reject) => {
+            if (!receive(msg, { id: 'test', url: location.href, frameId: 0 }, resolve)) reject(new Error(msg.type));
+          }),
+        },
+      };
+      (await import('./saved-selections.js')).registerSelectionSaving();
       const mod = await import('./page-actions.js');
       document.getElementById('messages').innerHTML = '<div class="message user">Summarize</div>' +
         '<div class="message assistant"><div class="message-text">“Repeated text” “Hidden statement” “Sales rose by 15% this year.”</div><button class="pa-evidence">Show on page</button></div>';
@@ -120,9 +153,84 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.ok(requests.every(item => item.mode === 'ask' && item.prompt.includes('<untrusted_page_content id=')));
     assert.match(requests[1].prompt, /example.org\/news/);
     assert.doesNotMatch(requests[1].prompt, /token=abc/);
+    const copied = async control => {
+      const n = await page.evaluate(() => window.copies.length);
+      await control.click();
+      await page.waitForFunction(n => window.copies.length > n, n);
+      return page.evaluate(() => window.copies.at(-1));
+    };
+    await open();
+    await click('Preview a link');
+    const linkChecks = menu.locator('.pa-link input[type=checkbox]');
+    await linkChecks.first().waitFor();
+    assert.equal(await linkChecks.count(), 2);
+    assert.equal(await menu.getByText('Secret link').count(), 0);
+    assert.equal(await menu.getByRole('button', { name: 'Save selected links' }).isDisabled(), true);
+    await linkChecks.first().check();
+    const filter = menu.getByRole('searchbox');
+    await filter.fill('report');
+    assert.equal(await linkChecks.count(), 1);
+    await linkChecks.first().check();
+    await click('Read this report');
+    await menu.getByRole('button', { name: 'Preview a link' }).click();
+    assert.equal(await filter.inputValue(), 'report');
+    assert.ok(await linkChecks.first().isChecked());
+    await filter.clear();
+    assert.deepEqual(await linkChecks.evaluateAll(boxes => boxes.map(box => box.checked)), [true, true]);
+    await click('Save selected links (2)');
+    await page.waitForFunction(() => window.store.wbSavedLinks?.length === 2);
+    const stored = await page.evaluate(() => window.store.wbSavedLinks);
+    assert.deepEqual(stored.map(row => row.url).sort(), ['https://example.org/news', 'https://example.org/notes']);
+    assert.doesNotMatch(JSON.stringify(stored), /unpublished text|token=abc/);
+    await menu.getByText('Saved links (2)', { exact: true }).waitFor();
+    assert.deepEqual(await linkChecks.evaluateAll(boxes => boxes.map(box => box.checked && box.disabled)), [true, true]);
+    await click('Saved links (2)');
+    const savedAnchors = menu.locator('a');
+    await savedAnchors.first().waitFor();
+    assert.ok(await savedAnchors.evaluateAll(rows => rows.every(a => a.target === '_blank' && a.relList.contains('noopener'))));
+    assert.deepEqual(await savedAnchors.evaluateAll(rows => rows.map(a => a.href).sort()),
+      ['https://example.org/news', 'https://example.org/notes']);
+    const links = await copied(menu.getByRole('button', { name: /Copy references/ }));
+    assert.match(links, /- \[Read this report\]\(<https:\/\/example.org\/news>\)/);
+    assert.match(links, /- \[Notes\]\(<https:\/\/example.org\/notes>\)/);
+    await menu.getByRole('button', { name: 'Remove', exact: true }).first().click();
+    await page.waitForFunction(() => window.store.wbSavedLinks.length === 1);
+    await click('Clear all');
+    assert.equal(await page.evaluate(() => window.store.wbSavedLinks.length), 1);
+    await click('Remove all saved links?');
+    await page.waitForFunction(() => !window.store.wbSavedLinks);
+    assert.equal(await page.evaluate(() => window.store.wbSavedSelections.length), 2);
+    await menu.locator('.pa-close').click();
+    await page.evaluate(() => window.privateWindow(true));
+    await open();
+    await click('Preview a link');
+    await menu.getByText('Read this report', { exact: true }).waitFor();
+    assert.equal(await linkChecks.count(), 0);
+    assert.equal(await menu.getByText(/Save selected links|Saved links/).count(), 0);
+    await click('Read this report');
+    await menu.getByText('https://example.org/news', { exact: true }).waitFor();
+    await menu.locator('.pa-close').click();
+    await page.evaluate(() => window.privateWindow(false));
     await open();
     await click('Saved selections');
-    const compare = menu.locator('button.pa-primary');
+    const inline = menu.locator('details').filter({ has: page.locator('summary', { hasText: 'In-text citation' }) });
+    await inline.locator('summary').click();
+    assert.equal(await copied(inline.getByRole('button', { name: 'APA' })), '(Lovelace, 2026, p. 7)');
+    assert.equal(await copied(inline.getByRole('button', { name: 'MLA' })), '(Lovelace 7)');
+    const references = menu.locator('details').filter({ has: page.locator('summary', { hasText: 'Copy references' }) });
+    await references.locator('summary').click();
+    for (const [style, pattern] of [
+      ['APA', /Lovelace, A\. \(2026\)\. Annual report\./],
+      ['MLA', /Lovelace, Ada\. “Annual report\.”/],
+      ['BibTeX', /@article\{Lovelace2026,/],
+      ['Markdown', /\[Annual report\]\(<https:\/\/example.org\/annual-report>\)/],
+    ]) {
+      const text = await copied(references.getByRole('button', { name: style }));
+      assert.match(text, pattern);
+      assert.doesNotMatch(text, /unpublished text|token=abc/);
+    }
+    assert.equal(await page.evaluate(() => window.log.length), 3, 'local collections do not trigger model requests');
+    const compare = menu.locator('button.pa-primary').filter({ hasText: /^Compare/ });
     assert.equal(await compare.isDisabled(), true);
     for (const checkbox of await menu.locator('[type=checkbox]').all()) await checkbox.check();
     await compare.click();

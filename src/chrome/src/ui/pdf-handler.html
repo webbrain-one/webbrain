@@ -42,10 +42,11 @@
       <button id="disable-pdf-viewer" type="button" title="Turn off WebBrain PDF viewer in Settings and use Chrome's built-in viewer" hidden>Always use Chrome viewer</button>
     </div>
   </header>
-  <main id="pdf-stage" class="pdf-stage">
+  <main id="pdf-stage" class="pdf-stage" tabindex="-1">
     <div id="pdf-status" class="pdf-status" role="status" aria-live="polite">Loading PDF…</div>
     <div id="pdf-pages" class="pdf-pages"></div>
   </main>
+  <button id="pdf-jump-back" type="button" hidden>Back to reading</button>
   <script type="module" src="pdf-handler.js"></script>
 </body>
 </html>

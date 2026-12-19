@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>시험 대비</h3><p>한 챕터나 강의를 카드와 연습 퀴즈로 바꾸세요.</p></div>
       <div class="feature-card"><h3>어려운 개념 이해</h3><p>선행 지식을 포함한 평이한 설명을 얻으세요.</p></div>
       <div class="feature-card"><h3>기한 관리</h3><p>수업 전체에서 무엇이 다가오고 무엇이 위험한지 보세요.</p></div>
-      <div class="feature-card"><h3>더 빠르게 읽기</h3><p>정독할 것을 정하기 전에 긴 기사와 PDF를 요약하세요.</p></div>
+      <div class="feature-card"><h3>더 빠르게 읽기</h3><p>논문을 훑은 뒤 근거를 따라가세요. <a href="/ai-research-assistant/ko/#webbrain-vs-google-scholar-pdf-reader">PDF 탐색 비교: WebBrain과 Google Scholar PDF Reader</a>를 보세요.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Wikipedia로 플래시카드 만들기</strong>
       <p>광합성 기사를 짧은 퀴즈로 바꾸고 답을 출처와 대조해 보세요.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain과 Scribbr Citation Generator 비교: 과제 인용</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">작업</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">출처 확인</th>
+          <td>페이지나 PDF가 제공하는 제목, 저자, 날짜와 함께 구절을 저장하세요.</td>
+          <td>제목, URL, ISBN, DOI로 출처를 찾습니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">구절 인용</th>
+          <td>가능하면 PDF 페이지를 넣은 APA 또는 MLA 본문 인용 초안을 복사하세요.</td>
+          <td>APA, MLA, Chicago, Harvard 등 형식으로 본문 인용문을 생성합니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">참고문헌 목록</th>
+          <td><strong>저장한 선택 영역 → 참고문헌 복사</strong>로 중복을 없앤 목록을 복사하세요.</td>
+          <td>참고문헌 목록을 Word 또는 Bib(La)TeX로 내보냅니다.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain에서 APA, MLA, BibTeX 참고문헌 항목을 만들려면 제목, 저자, 연도가 필요합니다. 정보가 부족한 출처도 넣으려면 Markdown을 선택하세요. 제출 전에 이름, 날짜, 인쇄본 페이지 번호를 확인하세요.</p>
+    <p><a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>를 참고하세요.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

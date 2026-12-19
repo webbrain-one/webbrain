@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">Apa yang dilakukannya</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>Pilihan tersimpan</h3><p>Bandingkan dua hingga enam petikan dalam satu sembang. WebBrain meminta model anda memetik setiap sumber mengikut nombor.</p></div>
-      <div class="feature-card"><h3>Salin dengan sumber</h3><p>Simpan kutipan bersama tajuk halaman dan pautannya apabila tersedia. Pilih teks biasa atau Markdown.</p></div>
+      <div class="feature-card"><h3>Salin dengan sumber</h3><p>Simpan kutipan bersama tajuk dan pautannya dalam teks biasa atau Markdown. Untuk kerja kursus, <a href="/ai-for-students/ms/#webbrain-vs-scribbr">bandingkan sitasi WebBrain dan Scribbr</a>.</p></div>
       <div class="feature-card"><h3>Cari rangkaian asal</h3><p>Pada halaman yang disokong, cari kutipan yang sepadan daripada sesuatu jawapan dan baca baris di sekitarnya.</p></div>
       <div class="feature-card"><h3>Tempatan atau awan</h3><p>Pilih model yang membaca petikan yang anda hantar. Untuk persediaan setempat, lihat <a href="/docs/ollama/">panduan Ollama</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain untuk laman web</strong>
       <p>Enjin pembacaan yang sama, tertanam dalam laman anda sendiri.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">Perbandingan WebBrain dan Mendeley Web Importer: mengumpul sumber</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Tugasan</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Kumpul sumber</th>
+          <td>Buka <strong>Pratonton pautan</strong>, pilih beberapa pautan awam dan simpannya sekali gus.</td>
+          <td>Import rujukan daripada halaman artikel atau senarai kertas.</td>
+        </tr>
+        <tr>
+          <th scope="row">Simpan bukti</th>
+          <td>Simpan satu petikan bersama sumber dan halaman PDF-nya apabila tersedia.</td>
+          <td>Tambah butiran rujukan dan PDF teks penuh yang tersedia ke pustaka Mendeley anda.</td>
+        </tr>
+        <tr>
+          <th scope="row">Kongsi senarai</th>
+          <td>Salin <strong>Pautan tersimpan</strong> sebagai senarai Markdown.</td>
+          <td>Kongsi rujukan dan PDF dengan kumpulan Mendeley.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain menyimpan sehingga 100 pautan berbeza pada peranti ini. Menyimpan satu pautan merekodkan tajuk dan alamatnya tanpa memuat turun kertas itu.</p>
+    <p>Lihat <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> dan <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">sambungan Chrome Mendeley</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

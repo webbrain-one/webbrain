@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">What it does</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>Saved selections</h3><p>Compare two to six passages in one chat. WebBrain asks your model to cite each source by number.</p></div>
-      <div class="feature-card"><h3>Copy with source</h3><p>Keep a quote with the page title and a link when available. Choose plain text or Markdown.</p></div>
+      <div class="feature-card"><h3>Copy with source</h3><p>Keep a quote with its title and link in plain text or Markdown. For coursework, <a href="/ai-for-students/#webbrain-vs-scribbr">compare WebBrain and Scribbr citations</a>.</p></div>
       <div class="feature-card"><h3>Find the original wording</h3><p>On supported pages, locate a matching quote from an answer and read the lines around it.</p></div>
       <div class="feature-card"><h3>Local or cloud</h3><p>Choose the model that reads the passages you send. For local setup, see <a href="/docs/ollama/">the Ollama guide</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain for websites</strong>
       <p>The same reading engine, embedded in your own site.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain vs. Mendeley Web Importer for collecting sources</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Task</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Collect sources</th>
+          <td>Open <strong>Preview a link</strong>, select several public links and save them together.</td>
+          <td>Import references from an article page or a list of papers.</td>
+        </tr>
+        <tr>
+          <th scope="row">Keep evidence</th>
+          <td>Save a passage with its source and PDF page when available.</td>
+          <td>Add reference details and available full-text PDFs to your Mendeley library.</td>
+        </tr>
+        <tr>
+          <th scope="row">Share a list</th>
+          <td>Copy <strong>Saved links</strong> as a Markdown list.</td>
+          <td>Share references and PDFs with a Mendeley group.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain keeps up to 100 distinct links on this device. Saving a link records its title and address without downloading the paper.</p>
+    <p>See <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> and <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">Mendeley’s Chrome extension</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

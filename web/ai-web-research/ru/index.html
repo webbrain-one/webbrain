@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">Что он делает</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>Сохранённые фрагменты</h3><p>Сравнивайте от двух до шести фрагментов в одном чате. WebBrain просит вашу модель указывать на каждый источник по номеру.</p></div>
-      <div class="feature-card"><h3>Копировать с указанием источника</h3><p>Сохраняйте цитату с заголовком страницы и ссылкой, если они доступны. Выбирайте обычный текст или Markdown.</p></div>
+      <div class="feature-card"><h3>Копировать с указанием источника</h3><p>Сохраняйте цитату с её заголовком и ссылкой — обычным текстом или в Markdown. Для учебных работ сравните оформление: <a href="/ai-for-students/ru/#webbrain-vs-scribbr">WebBrain и Scribbr: цитирование для учёбы</a>.</p></div>
       <div class="feature-card"><h3>Найти исходную формулировку</h3><p>На поддерживаемых страницах находите совпадающую цитату из ответа и читайте строки вокруг неё.</p></div>
       <div class="feature-card"><h3>Локально или в облаке</h3><p>Выбирайте модель, которая читает отправленные вами фрагменты. Как настроить локальную модель — в <a href="/docs/ollama/">руководстве по Ollama</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain для сайтов</strong>
       <p>Тот же движок чтения, встроенный в ваш собственный сайт.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain и Mendeley Web Importer: сбор источников</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Собрать источники</th>
+          <td>Откройте <strong>Просмотреть ссылку</strong>, выделите несколько публичных ссылок и сохраните их разом.</td>
+          <td>Импортируйте описания источников со страницы статьи или из списка статей.</td>
+        </tr>
+        <tr>
+          <th scope="row">Сохранить доказательства</th>
+          <td>Сохраняйте фрагмент с источником и страницей PDF, если она определена.</td>
+          <td>Добавляйте данные источника и доступные полнотекстовые PDF в библиотеку Mendeley.</td>
+        </tr>
+        <tr>
+          <th scope="row">Поделиться списком</th>
+          <td>Скопируйте <strong>Сохранённые ссылки</strong> списком в Markdown.</td>
+          <td>Делитесь источниками и PDF с группой Mendeley.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain хранит до 100 разных ссылок на этом устройстве. При сохранении ссылки записываются её заголовок и адрес, а сама статья не скачивается.</p>
+    <p>Смотрите <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> и <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">расширение Mendeley для Chrome</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>חזרה לבחינות</h3><p>הפכו פרק או הרצאה לכרטיסים ולחידון תרגול.</p></div>
       <div class="feature-card"><h3>הבנת נושא קשה</h3><p>קבלו הסבר בשפה פשוטה עם היסודות הנדרשים.</p></div>
       <div class="feature-card"><h3>מעקב אחרי מועדים</h3><p>ראו מה צריך להגיש ומה בסיכון על פני הקורסים שלכם.</p></div>
-      <div class="feature-card"><h3>קריאה מהירה</h3><p>סכמו מאמרים ארוכים ו־PDF לפני שמחליטים מה לקרוא לעומק.</p></div>
+      <div class="feature-card"><h3>קריאה מהירה</h3><p>סרקו מאמר, ואז עקבו אחר הראיות. ראו <a href="/ai-research-assistant/he/#webbrain-vs-google-scholar-pdf-reader">WebBrain מול Google Scholar PDF Reader: ניווט במאמר</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>כרטיסי זיכרון מוויקיפדיה</strong>
       <p>הפכו את מאמר הפוטוסינתזה לחידון קצר ובדקו את התשובות מול המקור.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain ו-Scribbr: ציטוטים לעבודות קורס</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">משימה</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">זיהוי מקור</th>
+          <td>שמרו קטע עם הכותרת, המחבר והתאריך שמופיעים בדף או ב־PDF.</td>
+          <td>איתור מקור לפי כותרת, URL, ISBN או DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">ציטוט קטע</th>
+          <td>העתיקו טיוטת ציטוט בגוף הטקסט ב-APA או MLA עם מספר העמוד ב־PDF כשהוא זמין.</td>
+          <td>יצירת ציטוטים בגוף הטקסט בסגנונות ובהם APA, MLA, Chicago ו-Harvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">רשימת מקורות</th>
+          <td>בחרו <strong>קטעים שמורים ← העתקת רשימת המקורות</strong> כדי להעתיק רשימה בלי כפילויות.</td>
+          <td>ייצוא רשימת המקורות ל-Word או ל-Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>רשומות ביבליוגרפיה ב-APA, MLA או BibTeX ב-WebBrain דורשות כותרת, מחבר ושנה. בחרו Markdown כדי לכלול מקורות חלקיים. בדקו שמות, תאריכים ומספרי עמודים דפוס לפני ההגשה.</p>
+    <p>עיינו ב<a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">מחולל הציטוטים של Scribbr</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 Mendeley Web Importer 비교: 출처 모으기",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "출처 모으기",
+              "**링크 미리보기**를 열고 공개 링크 여러 개를 골라 한 번에 저장하세요.",
+              "논문 페이지나 논문 목록에서 참고문헌을 가져옵니다."
+            ],
+            [
+              "근거 보관",
+              "구절을 출처와 함께, 가능하면 PDF 페이지 번호까지 저장하세요.",
+              "참고문헌 정보와 확보된 본문 PDF를 Mendeley 라이브러리에 추가합니다."
+            ],
+            [
+              "목록 공유",
+              "**저장한 링크**를 Markdown 목록으로 복사하세요.",
+              "Mendeley 그룹과 참고문헌·PDF를 공유합니다."
+            ]
+          ],
+          "note": "WebBrain은 이 기기에서 최대 100개의 서로 다른 링크를 보관합니다. 링크를 저장하면 논문을 내려받지 않고 제목과 주소만 기록합니다.",
+          "sources": "[Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer)와 [Mendeley의 Chrome 확장 프로그램](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)을 참고하세요."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "AI 웹 리서치",
@@ -500,7 +529,7 @@
         },
         {
           "title": "출처와 함께 복사",
-          "body": "인용문을 가능하면 페이지 제목과 링크와 함께 보관하세요. 일반 텍스트 또는 Markdown을 고를 수 있습니다."
+          "body": "인용문을 제목과 링크와 함께 일반 텍스트나 Markdown으로 보관하세요. 과제 인용은 [인용 비교: WebBrain과 Scribbr](/ai-for-students/#webbrain-vs-scribbr)를 보세요."
         },
         {
           "title": "원문 찾기",
@@ -1482,6 +1511,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain과 Scribbr Citation Generator 비교: 과제 인용",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "출처 확인",
+              "페이지나 PDF가 제공하는 제목, 저자, 날짜와 함께 구절을 저장하세요.",
+              "제목, URL, ISBN, DOI로 출처를 찾습니다."
+            ],
+            [
+              "구절 인용",
+              "가능하면 PDF 페이지를 넣은 APA 또는 MLA 본문 인용 초안을 복사하세요.",
+              "APA, MLA, Chicago, Harvard 등 형식으로 본문 인용문을 생성합니다."
+            ],
+            [
+              "참고문헌 목록",
+              "**저장한 선택 영역 → 참고문헌 복사**로 중복을 없앤 목록을 복사하세요.",
+              "참고문헌 목록을 Word 또는 Bib(La)TeX로 내보냅니다."
+            ]
+          ],
+          "note": "WebBrain에서 APA, MLA, BibTeX 참고문헌 항목을 만들려면 제목, 저자, 연도가 필요합니다. 정보가 부족한 출처도 넣으려면 Markdown을 선택하세요. 제출 전에 이름, 날짜, 인쇄본 페이지 번호를 확인하세요.",
+          "sources": "[Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)를 참고하세요."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "학생을 위한 AI",
       "title": "무료 AI 학습 도우미: 설명, 플래시카드, 자가 퀴즈",
@@ -1539,7 +1597,7 @@
         },
         {
           "title": "더 빠르게 읽기",
-          "body": "정독할 것을 정하기 전에 긴 기사와 PDF를 요약하세요."
+          "body": "논문을 훑은 뒤 근거를 따라가세요. [PDF 탐색 비교: WebBrain과 Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)를 보세요."
         }
       ],
       "faq": [
@@ -1615,6 +1673,33 @@
             ]
           ],
           "sources": "[Citeasy의 Chrome Web Store 등록 페이지](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk)를 참고하세요(한국어 페이지입니다)."
+        },
+        {
+          "heading": "WebBrain과 Google Scholar PDF Reader 비교: 논문 탐색",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "인용 따라가기",
+              "[3] 같은 번호 인용에서 PDF의 해당 참고문헌으로 이동하세요.",
+              "인용된 논문을 미리보고 PDF 링크를 찾습니다."
+            ],
+            [
+              "그림 찾기",
+              "같은 번호의 그림·표로 따라간 뒤 **Back to page**로 읽기를 이어가세요.",
+              "그림 언급을 눌러 그림을 본 뒤 본문으로 돌아갑니다."
+            ],
+            [
+              "구절 다시 보기",
+              "발췌를 기기에 저장하고 2~6개를 골라 논문끼리 비교하세요.",
+              "본문에 하이라이트와 댓글을 달고 Scholar 라이브러리에서 찾습니다."
+            ]
+          ],
+          "note": "WebBrain의 PDF 뷰어는 문서 내부 링크를 따라갑니다. 텍스트가 있는 100페이지 이하 PDF에서는 번호 라벨을 유일한 목적지와 일치시킬 수도 있습니다. 링크가 걸리지 않은 그림·표 라벨은 영어여야 합니다.",
+          "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB)와 [Google Scholar 읽기 안내](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)를 참고하세요."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1657,7 +1742,7 @@
         },
         {
           "title": "관련 논문과 코드",
-          "body": "인용한 논문과 인용하는 논문을 찾고, 그 결과 뒤의 데이터와 코드를 찾아보세요."
+          "body": "인용한 논문, 데이터, 코드를 찾으세요. [출처 저장 비교: WebBrain과 Mendeley Web Importer](/ai-web-research/#webbrain-vs-mendeley-web-importer)를 보세요."
         }
       ],
       "useCases": [

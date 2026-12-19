@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "مقارنة بين WebBrain وMendeley Web Importer: جمع المصادر",
+          "columns": [
+            "المهمة",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "اجمع المصادر",
+              "افتح **معاينة رابط**، وحدّد عدة روابط عامة واحفظها معًا.",
+              "استورد المراجع من صفحة مقال أو قائمة أوراق."
+            ],
+            [
+              "احتفظ بالدليل",
+              "احفظ مقطعًا مع مصدره وصفحة PDF التي ورد فيها عند التوفّر.",
+              "أضِف تفاصيل المراجع وملفات PDF الكاملة المتوفرة إلى مكتبتك في Mendeley."
+            ],
+            [
+              "شارك قائمة",
+              "انسخ **الروابط المحفوظة** في شكل قائمة Markdown.",
+              "شارك المراجع وملفات PDF مع مجموعة في Mendeley."
+            ]
+          ],
+          "note": "يحتفظ WebBrain بما يصل إلى 100 رابط مختلف على هذا الجهاز. وحفظ الرابط يسجّل اسم الصفحة وعنوانها دون تنزيل الورقة.",
+          "sources": "اطّلع على [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) و[إضافة Mendeley لـ Chrome](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "بحث الويب بالذكاء الاصطناعي",
@@ -500,7 +529,7 @@
         },
         {
           "title": "نسخ مع المصدر",
-          "body": "احتفظ باقتباس مع عنوان الصفحة ورابطها عند التوفّر. واختر نصًا عاديًا أو Markdown."
+          "body": "احتفظ باقتباس مع عنوانه ورابطه بنص عادي أو Markdown. ولواجبات المقررات، [قارن استشهادات WebBrain وScribbr](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
           "title": "اعثر على الصياغة الأصلية",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "مقارنة بين WebBrain وScribbr Citation Generator: التوثيق وقائمة المراجع",
+          "columns": [
+            "المهمة",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "حدّد مصدرًا",
+              "احفظ مقطعًا مع العنوان والمؤلف والتاريخ الواردَين في الصفحة أو ملف PDF.",
+              "اعثر على مصدر بالعنوان أو الرابط أو ISBN أو DOI."
+            ],
+            [
+              "استشهد بمقطع",
+              "انسخ مسوّدة استشهاد داخل النص بصيغة APA أو MLA مع صفحة PDF عند التوفّر.",
+              "أنشئ استشهادات داخل النص بأنماط تشمل APA وMLA وChicago وHarvard."
+            ],
+            [
+              "أعدّ قائمة المراجع",
+              "اختر **المقاطع المحفوظة ← نسخ المراجع** لنسخ قائمة مُزالًا منها التكرار.",
+              "صدّر قائمة مراجعك إلى Word أو Bib(La)TeX."
+            ]
+          ],
+          "note": "تتطلب مداخل المراجع بصيغ APA وMLA وBibTeX في WebBrain عنوانًا ومؤلفًا وسنة نشر. اختر Markdown لتضمين المصادر الناقصة. وتحقّق من الأسماء والتواريخ وأرقام الصفحات المطبوعة قبل التسليم.",
+          "sources": "اطّلع على [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "ذكاء اصطناعي للطلاب",
       "title": "مساعد دراسة ذكي مجاني: شرح وبطاقات دراسية واختبارات ذاتية",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "اقرأ أسرع",
-          "body": "لخّص المقالات وملفات PDF الطويلة قبل أن تقرّر ما تقرأه بتأنٍّ."
+          "body": "تصفّح ورقة سريعًا، ثم تتبّع الأدلة. اطّلع على [مقارنة التنقّل في ملفات PDF بين WebBrain وGoogle Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "اطّلع على [صفحة Citeasy في Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (بالكورية)."
+        },
+        {
+          "heading": "مقارنة بين WebBrain وGoogle Scholar PDF Reader: التنقّل داخل الأوراق",
+          "columns": [
+            "المهمة",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "اتبع استشهادًا",
+              "انتقل من استشهاد مرقّم مثل [3] إلى مرجعه المطابق في ملف PDF.",
+              "عايِن الورقة المستشهد بها وابحث عن رابط لملف PDF الخاص بها."
+            ],
+            [
+              "اعثر على شكل توضيحي",
+              "اتبع رقم الشكل أو الجدول المطابق. واختر **Back to page** لاستئناف القراءة.",
+              "انقر على إشارة إلى شكل لترى الشكل، ثم عُد إلى النص."
+            ],
+            [
+              "عُد إلى مقطع",
+              "احفظ مقتطفات محليًا، ثم حدّد من اثنين إلى ستة منها لمقارنتها عبر الأوراق.",
+              "ميّز المقاطع وأضِف تعليقات، وستجد تمييزك في مكتبة Google Scholar."
+            ]
+          ],
+          "note": "يتبع عارض PDF في WebBrain الروابط الداخلية. وفي ملفات PDF النصية حتى 100 صفحة، يستطيع كذلك مطابقة تسمية مرقّمة بوجهة وحيدة. ويجب أن تكون تسميات الأشكال والجداول غير المرتبطة بالإنجليزية.",
+          "sources": "اطّلع على [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) و[دليل القراءة في Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "الأوراق ذات الصلة والأكواد",
-          "body": "اعثر على الأوراق المرجعية والمستشهدة، ثم ابحث عن البيانات والأكواد وراء أي نتيجة."
+          "body": "اعثر على الأوراق المرجعية والبيانات والأكواد. اطّلع على [مقارنة WebBrain وMendeley Web Importer في حفظ المصادر](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [

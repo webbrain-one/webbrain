@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>مراجعة الامتحانات</h3><p>حوّل فصلًا أو محاضرة إلى بطاقات واختبار تدريبي.</p></div>
       <div class="feature-card"><h3>افهم موضوعًا صعبًا</h3><p>احصل على شرح بلغة بسيطة مع المتطلبات السابقة.</p></div>
       <div class="feature-card"><h3>راقب مواعيد الاستحقاق</h3><p>اعرف ما يستحق وما يتهدده عبر مقرراتك.</p></div>
-      <div class="feature-card"><h3>اقرأ أسرع</h3><p>لخّص المقالات وملفات PDF الطويلة قبل أن تقرّر ما تقرأه بتأنٍّ.</p></div>
+      <div class="feature-card"><h3>اقرأ أسرع</h3><p>تصفّح ورقة سريعًا، ثم تتبّع الأدلة. اطّلع على <a href="/ai-research-assistant/ar/#webbrain-vs-google-scholar-pdf-reader">مقارنة التنقّل في ملفات PDF بين WebBrain وGoogle Scholar PDF Reader</a>.</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>اصنع بطاقات دراسية من ويكيبيديا</strong>
       <p>حوّل مقال البناء الضوئي إلى اختبار قصير ودقّق إجاباتك مقابل المصدر.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">مقارنة بين WebBrain وScribbr Citation Generator: التوثيق وقائمة المراجع</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">المهمة</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">حدّد مصدرًا</th>
+          <td>احفظ مقطعًا مع العنوان والمؤلف والتاريخ الواردَين في الصفحة أو ملف PDF.</td>
+          <td>اعثر على مصدر بالعنوان أو الرابط أو ISBN أو DOI.</td>
+        </tr>
+        <tr>
+          <th scope="row">استشهد بمقطع</th>
+          <td>انسخ مسوّدة استشهاد داخل النص بصيغة APA أو MLA مع صفحة PDF عند التوفّر.</td>
+          <td>أنشئ استشهادات داخل النص بأنماط تشمل APA وMLA وChicago وHarvard.</td>
+        </tr>
+        <tr>
+          <th scope="row">أعدّ قائمة المراجع</th>
+          <td>اختر <strong>المقاطع المحفوظة ← نسخ المراجع</strong> لنسخ قائمة مُزالًا منها التكرار.</td>
+          <td>صدّر قائمة مراجعك إلى Word أو Bib(La)TeX.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>تتطلب مداخل المراجع بصيغ APA وMLA وBibTeX في WebBrain عنوانًا ومؤلفًا وسنة نشر. اختر Markdown لتضمين المصادر الناقصة. وتحقّق من الأسماء والتواريخ وأرقام الصفحات المطبوعة قبل التسليم.</p>
+    <p>اطّلع على <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

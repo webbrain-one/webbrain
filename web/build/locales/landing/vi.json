@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Mendeley Web Importer: thu thập nguồn tài liệu",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "Thu thập nguồn",
+              "Mở **Xem trước liên kết**, chọn vài liên kết công khai và lưu tất cả cùng lúc.",
+              "Nhập tài liệu tham khảo từ một trang bài viết hoặc một danh sách bài báo."
+            ],
+            [
+              "Giữ bằng chứng",
+              "Lưu một đoạn kèm nguồn và số trang PDF khi có.",
+              "Thêm thông tin tham khảo và PDF toàn văn khả dụng vào thư viện Mendeley."
+            ],
+            [
+              "Chia sẻ danh sách",
+              "Sao chép **Liên kết đã lưu** thành một danh sách Markdown.",
+              "Chia sẻ tài liệu tham khảo và PDF với một nhóm Mendeley."
+            ]
+          ],
+          "note": "WebBrain giữ tối đa 100 liên kết khác nhau trên thiết bị này. Lưu một liên kết chỉ ghi lại tiêu đề và địa chỉ của nó chứ không tải bài báo về.",
+          "sources": "Xem [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) và [tiện ích Chrome của Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "Nghiên cứu web bằng AI",
@@ -500,7 +529,7 @@
         },
         {
           "title": "Sao chép kèm nguồn",
-          "body": "Giữ một trích dẫn kèm tiêu đề trang và một liên kết khi có. Chọn văn bản thuần hoặc Markdown."
+          "body": "Giữ một trích dẫn kèm tiêu đề và liên kết ở dạng văn bản thuần hoặc Markdown. Cho bài tập, hãy [so sánh trích dẫn giữa WebBrain và Scribbr](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
           "title": "Tìm câu chữ gốc",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Scribbr Citation Generator: trích dẫn và tài liệu tham khảo",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "Nhận diện một nguồn",
+              "Lưu một đoạn kèm tiêu đề, tác giả và ngày do trang hoặc PDF cung cấp.",
+              "Tìm nguồn theo tiêu đề, URL, ISBN hoặc DOI."
+            ],
+            [
+              "Trích dẫn một đoạn",
+              "Sao chép bản nháp trích dẫn trong bài theo APA hoặc MLA kèm số trang PDF khi có.",
+              "Tạo trích dẫn trong bài theo các kiểu gồm APA, MLA, Chicago và Harvard."
+            ],
+            [
+              "Lập danh mục nguồn",
+              "Chọn **Đoạn trích đã lưu → Sao chép tài liệu tham khảo** để sao chép danh sách đã loại bỏ trùng lặp.",
+              "Xuất danh mục tài liệu tham khảo sang Word hoặc Bib(La)TeX."
+            ]
+          ],
+          "note": "Mục tài liệu tham khảo APA, MLA và BibTeX trong WebBrain cần có tiêu đề, tác giả và năm. Chọn Markdown để bao gồm cả nguồn chưa đầy đủ. Hãy kiểm tra tên, ngày và số trang in trước khi nộp bài.",
+          "sources": "Xem [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "AI cho sinh viên",
       "title": "Trợ lý học tập AI miễn phí: giải thích, thẻ ghi nhớ và tự kiểm tra",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "Đọc nhanh hơn",
-          "body": "Tóm tắt bài viết dài và PDF trước khi quyết định đọc kỹ thứ gì."
+          "body": "Đọc nhanh một bài báo, rồi lần theo bằng chứng. [So sánh điều hướng PDF trong WebBrain và Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "Xem [trang Citeasy trên Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (bằng tiếng Hàn)."
+        },
+        {
+          "heading": "So sánh WebBrain và Google Scholar PDF Reader: điều hướng trong bài báo",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "Theo một trích dẫn",
+              "Nhảy từ trích dẫn đánh số như [3] đến tài liệu tham khảo tương ứng trong PDF.",
+              "Xem trước bài được trích dẫn và tìm liên kết tới PDF của nó."
+            ],
+            [
+              "Tìm một hình vẽ",
+              "Lần theo số hình hoặc bảng tương ứng. Chọn **Back to page** để tiếp tục đọc.",
+              "Nhấp vào chỗ nhắc đến hình để xem hình, rồi quay lại văn bản."
+            ],
+            [
+              "Quay lại một đoạn",
+              "Lưu các đoạn trích trên máy và chọn từ hai đến sáu đoạn để so sánh giữa các bài báo.",
+              "Tô sáng đoạn và thêm bình luận. Tìm các chỗ tô sáng trong thư viện Scholar của bạn."
+            ]
+          ],
+          "note": "Trình xem PDF của WebBrain lần theo các liên kết nội bộ. Với PDF chứa văn bản dài tối đa 100 trang, nó còn có thể ghép một nhãn đánh số với một vị trí đích duy nhất. Nhãn hình và bảng không gắn liên kết phải bằng tiếng Anh.",
+          "sources": "Xem [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) và [hướng dẫn đọc của Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "Bài báo liên quan và mã nguồn",
-          "body": "Tìm các bài được trích dẫn và các bài trích dẫn nó, rồi tìm dữ liệu và mã nguồn đứng sau một kết quả."
+          "body": "Tìm các bài được trích dẫn, dữ liệu và mã nguồn. [So sánh WebBrain và Mendeley Web Importer về lưu nguồn](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [

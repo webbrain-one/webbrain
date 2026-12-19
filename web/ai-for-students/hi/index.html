@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>एग्ज़ाम रिवीज़न</h3><p>चैप्टर या लेक्चर को कार्ड्स और प्रैक्टिस क्विज़ में बदलें।</p></div>
       <div class="feature-card"><h3>कठिन टॉपिक समझें</h3><p>पूर्वापेक्षाओं समेत सादी भाषा में व्याख्या पाएं।</p></div>
       <div class="feature-card"><h3>डेडलाइन से आगे रहें</h3><p>सभी कोर्स में क्या बाक़ी है और क्या रिस्क पर है, एक नज़र में दिखे।</p></div>
-      <div class="feature-card"><h3>तेज़ पढ़ें</h3><p>तय करने से पहले कि ग़ौर से क्या पढ़ना है, लंबे आर्टिकल और PDF का सारांश ले लीजिए।</p></div>
+      <div class="feature-card"><h3>तेज़ पढ़ें</h3><p>पेपर की झलक लीजिए, फिर उसके सबूत फॉलो कीजिए। PDF नेविगेशन के लिए <a href="/ai-research-assistant/hi/#webbrain-vs-google-scholar-pdf-reader">WebBrain बनाम Google Scholar PDF Reader</a> देखिए।</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Wikipedia से फ़्लैशकार्ड बनाएं</strong>
       <p>प्रकाश-संश्लेषण के आर्टिकल को छोटा क्विज़ बनाइए, और अपने जवाब स्रोत से मैच कीजिए।</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain बनाम Scribbr Citation Generator: असाइनमेंट के सिटेशन</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">काम</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">स्रोत पहचानें</th>
+          <td>अंश को पेज या PDF के टाइटल, ऑथर और डेट के साथ सेव कीजिए।</td>
+          <td>टाइटल, URL, ISBN या DOI से स्रोत खोजें।</td>
+        </tr>
+        <tr>
+          <th scope="row">अंश का सिटेशन दें</th>
+          <td>मिलने पर PDF पेज के साथ APA या MLA इन-टेक्स्ट ड्राफ्ट कॉपी कीजिए।</td>
+          <td>APA, MLA, Chicago और Harvard जैसी स्टाइल्स में इन-टेक्स्ट सिटेशन बनाएं।</td>
+        </tr>
+        <tr>
+          <th scope="row">स्रोतों की लिस्ट बनाएं</th>
+          <td><strong>सहेजे गए अंश → संदर्भ कॉपी करें</strong> चुनकर डुप्लिकेट हटाई गई लिस्ट कॉपी कीजिए।</td>
+          <td>अपनी रेफरेंस लिस्ट Word या Bib(La)TeX में एक्सपोर्ट करें।</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain में APA, MLA और BibTeX बाइब्लियोग्राफ़ी एंट्री के लिए टाइटल, ऑथर और साल ज़रूरी हैं। अधूरे स्रोत भी रखने हों तो Markdown चुनिए। सबमिट करने से पहले नाम, तारीख़ें और छपी पेज संख्या जांच लीजिए।</p>
+    <p><a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a> देखिए।</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

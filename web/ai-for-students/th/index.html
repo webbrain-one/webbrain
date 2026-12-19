@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>ทบทวนสอบ</h3><p>เปลี่ยนบทเรียนหรือเลกเชอร์เป็นบัตรคำและควิซซ้อมมือ</p></div>
       <div class="feature-card"><h3>เข้าใจหัวข้อยาก</h3><p>ได้คำอธิบายภาษาคนทั่วไปพร้อมความรู้พื้นฐานที่ต้องมี</p></div>
       <div class="feature-card"><h3>ตามให้ทันกำหนดส่ง</h3><p>เห็นว่ามีอะไรใกล้ส่งและเสี่ยงพลาดบ้างทั่วทุกวิชา</p></div>
-      <div class="feature-card"><h3>อ่านเร็วขึ้น</h3><p>สรุปบทความและ PDF ยาว ๆ ก่อนตัดสินใจว่าจะอ่านละเอียดชิ้นไหน</p></div>
+      <div class="feature-card"><h3>อ่านเร็วขึ้น</h3><p>อ่านเปเปอร์ผ่าน ๆ แล้วตามรอยหลักฐาน ดู <a href="/ai-research-assistant/th/#webbrain-vs-google-scholar-pdf-reader">เปรียบเทียบการนำทางใน PDF ของ WebBrain กับ Google Scholar PDF Reader</a></p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>ทำบัตรคำจาก Wikipedia</strong>
       <p>เปลี่ยนบทความการสังเคราะห์ด้วยแสงเป็นควิซสั้น แล้วตรวจคำตอบเทียบกับต้นทาง</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">เปรียบเทียบ WebBrain กับ Scribbr Citation Generator: การอ้างอิงสำหรับงานเรียน</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">งาน</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">ระบุแหล่งข้อมูล</th>
+          <td>บันทึกข้อความพร้อมชื่อเรื่อง ผู้เขียน และวันที่ที่หน้าเว็บหรือ PDF ระบุไว้</td>
+          <td>ค้นหาแหล่งข้อมูลจากชื่อเรื่อง URL ISBN หรือ DOI</td>
+        </tr>
+        <tr>
+          <th scope="row">อ้างอิงข้อความ</th>
+          <td>คัดลอกร่างการอ้างอิงในเนื้อหาแบบ APA หรือ MLA พร้อมเลขหน้า PDF เมื่อมีให้</td>
+          <td>สร้างการอ้างอิงในเนื้อหาได้หลายรูปแบบ รวมถึง APA, MLA, Chicago และ Harvard</td>
+        </tr>
+        <tr>
+          <th scope="row">ทำรายการแหล่งข้อมูล</th>
+          <td>เลือก <strong>ข้อความที่บันทึกไว้ → คัดลอกรายการอ้างอิง</strong> เพื่อคัดลอกรายการที่ตัดรายการซ้ำออกแล้ว</td>
+          <td>ส่งออกบรรณานุกรมของคุณเป็นไฟล์ Word หรือ Bib(La)TeX</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>รายการบรรณานุกรม APA, MLA และ BibTeX ใน WebBrain ต้องมีชื่อเรื่อง ผู้เขียน และปีพิมพ์ เลือก Markdown หากต้องการรวมแหล่งข้อมูลที่ข้อมูลไม่ครบ ตรวจชื่อ วันที่ และเลขหน้าของฉบับพิมพ์จริงก่อนส่งงาน</p>
+    <p>ดู <a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a></p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

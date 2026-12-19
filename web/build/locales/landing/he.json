@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain מול Mendeley Web Importer: איסוף מקורות",
+          "columns": [
+            "משימה",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "איסוף מקורות",
+              "פתחו את **תצוגה מקדימה של קישור**, סמנו כמה קישורים ציבוריים ושמרו אותם יחד.",
+              "ייבוא מקורות מדף מאמר או מרשימת מאמרים."
+            ],
+            [
+              "שמירת ראיות",
+              "שמרו קטע עם המקור שלו ועם מספר העמוד ב־PDF כשהוא זמין.",
+              "הוספת פרטי מקור ו־PDF מלאים זמינים לספריית Mendeley שלכם."
+            ],
+            [
+              "שיתוף רשימה",
+              "העתיקו את **קישורים שמורים** כרשימת Markdown.",
+              "שיתוף מקורות ו־PDF בקבוצת Mendeley."
+            ]
+          ],
+          "note": "WebBrain שומר עד 100 קישורים שונים במכשיר זה. שמירת קישור רושמת את כותרתו ואת כתובתו בלי להוריד את המאמר.",
+          "sources": "עיינו ב-[Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) וב[תוסף ה-Chrome של Mendeley](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)."
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "מחקר AI ברשת",
@@ -500,7 +529,7 @@
         },
         {
           "title": "העתקה עם המקור",
-          "body": "שמרו ציטוט עם כותרת הדף והקישור כשהם זמינים. בחרו טקסט רגיל או Markdown."
+          "body": "שמרו ציטוט עם הכותרת והקישור שלו, כטקסט רגיל או Markdown. לעבודות קורס, ראו [WebBrain ו-Scribbr: ציטוטים לעבודות קורס](/ai-for-students/#webbrain-vs-scribbr)."
         },
         {
           "title": "מצאו את הניסוח המקורי",
@@ -1481,6 +1510,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain ו-Scribbr: ציטוטים לעבודות קורס",
+          "columns": [
+            "משימה",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "זיהוי מקור",
+              "שמרו קטע עם הכותרת, המחבר והתאריך שמופיעים בדף או ב־PDF.",
+              "איתור מקור לפי כותרת, URL, ISBN או DOI."
+            ],
+            [
+              "ציטוט קטע",
+              "העתיקו טיוטת ציטוט בגוף הטקסט ב-APA או MLA עם מספר העמוד ב־PDF כשהוא זמין.",
+              "יצירת ציטוטים בגוף הטקסט בסגנונות ובהם APA, MLA, Chicago ו-Harvard."
+            ],
+            [
+              "רשימת מקורות",
+              "בחרו **קטעים שמורים ← העתקת רשימת המקורות** כדי להעתיק רשימה בלי כפילויות.",
+              "ייצוא רשימת המקורות ל-Word או ל-Bib(La)TeX."
+            ]
+          ],
+          "note": "רשומות ביבליוגרפיה ב-APA, MLA או BibTeX ב-WebBrain דורשות כותרת, מחבר ושנה. בחרו Markdown כדי לכלול מקורות חלקיים. בדקו שמות, תאריכים ומספרי עמודים דפוס לפני ההגשה.",
+          "sources": "עיינו ב[מחולל הציטוטים של Scribbr](https://www.scribbr.com/citation/generator/)."
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "AI לסטודנטים",
       "title": "עוזר לימודי AI חינמי: הסברים, כרטיסי זיכרון וחידונים עצמיים",
@@ -1538,7 +1596,7 @@
         },
         {
           "title": "קריאה מהירה",
-          "body": "סכמו מאמרים ארוכים ו־PDF לפני שמחליטים מה לקרוא לעומק."
+          "body": "סרקו מאמר, ואז עקבו אחר הראיות. ראו [WebBrain מול Google Scholar PDF Reader: ניווט במאמר](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1614,6 +1672,33 @@
             ]
           ],
           "sources": "עיינו ב[הרשמת Citeasy ב-Chrome Web Store](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk) (בקוריאנית)."
+        },
+        {
+          "heading": "WebBrain מול Google Scholar PDF Reader: ניווט במאמר",
+          "columns": [
+            "משימה",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "מעקב אחר ציטוט",
+              "קפצו מציטוט ממוספר כמו [3] לרשומת המקור התואמת ב־PDF.",
+              "תצוגה מקדימה של המאמר המצוטט וחיפוש קישור ל־PDF שלו."
+            ],
+            [
+              "איתור איור",
+              "עקבו אחר מספר איור או טבלה תואם. בחרו **Back to page** כדי לשוב לקריאה.",
+              "לחיצה על אזכור איור כדי לראות אותו, ואז חזרה לטקסט."
+            ],
+            [
+              "חזרה לקטע",
+              "שמרו קטעים מקומית ובחרו שניים עד שישה להשוואה בין מאמרים.",
+              "הדגשת קטעים והוספת הערות. ההדגשות נמצאות בספריית Google Scholar."
+            ]
+          ],
+          "note": "מציג ה־PDF של WebBrain עוקב אחר קישורים פנימיים. ב־PDF טקסטואלי של עד 100 עמודים הוא יכול גם להתאים תווית ממוספרת ליעד יחיד. תוויות איורים וטבלאות ללא קישור חייבות להיות באנגלית.",
+          "sources": "עיינו ב-[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) וב[מדריך הקריאה של Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
         }
       ],
       "slug": "ai-research-assistant",
@@ -1656,7 +1741,7 @@
         },
         {
           "title": "מאמרים קשורים וקוד",
-          "body": "מצאו מאמרים מצוטטים ומצטטים, ואז חפשו את הנתונים והקוד שמאחורי תוצאה."
+          "body": "מצאו מאמרים מצוטטים, נתונים וקוד. ראו [WebBrain מול Mendeley Web Importer: איסוף מקורות](/ai-web-research/#webbrain-vs-mendeley-web-importer)."
         }
       ],
       "useCases": [

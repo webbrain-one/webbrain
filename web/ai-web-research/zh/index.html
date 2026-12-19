@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">它能做什么</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>已保存的选段</h3><p>在一次对话中比较两到六段选段。WebBrain 会要求模型按编号标注每个来源。</p></div>
-      <div class="feature-card"><h3>复制并附上来源</h3><p>保存引文时附上页面标题，可用时加上链接。可选纯文本或 Markdown。</p></div>
+      <div class="feature-card"><h3>复制并附上来源</h3><p>以纯文本或 Markdown 保存引文及其标题和链接。课程作业可参见 <a href="/ai-for-students/zh/#webbrain-vs-scribbr">WebBrain 与 Scribbr Citation Generator 对比：作业引用</a>。</p></div>
       <div class="feature-card"><h3>找到原文表述</h3><p>在受支持的页面上，定位答案中匹配的引文，并阅读其前后文字。</p></div>
       <div class="feature-card"><h3>本地或云端</h3><p>选择阅读你发送的选段的模型。本地配置见 <a href="/docs/zh/ollama/">Ollama 指南</a>。</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain 网站版</strong>
       <p>同一套阅读引擎，嵌入到你自己的网站。</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain 与 Mendeley Web Importer 对比：收集文献来源</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">收集来源</th>
+          <td>打开 <strong>预览链接</strong>，选中多个公开链接，一起保存。</td>
+          <td>从文章页面或论文列表导入参考文献。</td>
+        </tr>
+        <tr>
+          <th scope="row">保存依据</th>
+          <td>保存选段时附上来源，PDF 可用时还包括页码。</td>
+          <td>把文献详情和可获取的全文 PDF 加入你的 Mendeley 文库。</td>
+        </tr>
+        <tr>
+          <th scope="row">分享清单</th>
+          <td>将 <strong>已保存的链接</strong> 复制为 Markdown 列表。</td>
+          <td>与 Mendeley 小组共享文献和 PDF。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain 在本机最多保存 100 个不重复的链接。保存链接只记录标题和地址，不会下载论文。</p>
+    <p>查看 <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a>和 <a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">Mendeley 的 Chrome 扩展</a>。</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

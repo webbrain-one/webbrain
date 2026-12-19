@@ -1083,7 +1083,7 @@
     const author = field('meta[name="author" i],meta[name="dc.creator" i]');
     if (!authors.length && author) authors.push(author);
     return {
-      title: field('meta[name="citation_title" i]') || field('meta[property="og:title" i]') || document.title.slice(0, 512),
+      title: field('meta[name="citation_title" i]') || field('meta[property="og:title" i]') || (shortcutConfig ? '' : document.title.slice(0, 512)),
       authors,
       date: field('meta[name="citation_publication_date" i],meta[name="citation_date" i],meta[property="article:published_time" i],meta[name="dc.date" i]'),
       journal: field('meta[name="citation_journal_title" i]'),

@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 Mendeley Web Importer 对比：收集文献来源",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "收集来源",
+              "打开 **预览链接**，选中多个公开链接，一起保存。",
+              "从文章页面或论文列表导入参考文献。"
+            ],
+            [
+              "保存依据",
+              "保存选段时附上来源，PDF 可用时还包括页码。",
+              "把文献详情和可获取的全文 PDF 加入你的 Mendeley 文库。"
+            ],
+            [
+              "分享清单",
+              "将 **已保存的链接** 复制为 Markdown 列表。",
+              "与 Mendeley 小组共享文献和 PDF。"
+            ]
+          ],
+          "note": "WebBrain 在本机最多保存 100 个不重复的链接。保存链接只记录标题和地址，不会下载论文。",
+          "sources": "查看 [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer)和 [Mendeley 的 Chrome 扩展](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)。"
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "AI 网页调研",
@@ -500,7 +529,7 @@
         },
         {
           "title": "复制并附上来源",
-          "body": "保存引文时附上页面标题，可用时加上链接。可选纯文本或 Markdown。"
+          "body": "以纯文本或 Markdown 保存引文及其标题和链接。课程作业可参见 [WebBrain 与 Scribbr Citation Generator 对比：作业引用](/ai-for-students/#webbrain-vs-scribbr)。"
         },
         {
           "title": "找到原文表述",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 Scribbr Citation Generator 对比：作业引用",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "识别来源",
+              "保存选段时附上页面或 PDF 提供的标题、作者和日期。",
+              "按标题、URL、ISBN 或 DOI 查找来源。"
+            ],
+            [
+              "引用选段",
+              "复制 APA 或 MLA 文内引注草稿，PDF 可用时附上页码。",
+              "生成 APA、MLA、Chicago、Harvard 等格式的文内引注。"
+            ],
+            [
+              "列出文献",
+              "选择 **已保存的选段 → 复制参考文献**，复制去重后的列表。",
+              "把参考文献列表导出为 Word 或 Bib(La)TeX。"
+            ]
+          ],
+          "note": "WebBrain 中的 APA、MLA 和 BibTeX 文献条目需要标题、作者和年份。若要纳入信息不全的来源，请选择 Markdown。提交前核对姓名、日期和纸质页码。",
+          "sources": "参见 [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)。"
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "面向学生的 AI",
       "title": "免费的 AI 学习助手：讲解、闪卡与自测",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "更快阅读",
-          "body": "在决定精读什么之前，先汇总长文章和 PDF。"
+          "body": "先快速浏览论文，再追踪证据。参见 [WebBrain 与 Google Scholar PDF Reader 对比：论文内导航](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)。"
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "参见 [Citeasy 的 Chrome Web Store 页面](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk)（韩文）。"
+        },
+        {
+          "heading": "WebBrain 与 Google Scholar PDF Reader 对比：论文内导航",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "跳转引注",
+              "从 [3] 这样的编号引注跳到 PDF 中对应的参考文献。",
+              "预览被引论文，并寻找其 PDF 链接。"
+            ],
+            [
+              "定位图表",
+              "跳到匹配的图号或表号。选择 **Back to page** 返回正文继续阅读。",
+              "点击图表提及处查看图表，然后返回正文。"
+            ],
+            [
+              "回看选段",
+              "在本地保存摘录，选两到六段跨论文比较。",
+              "高亮段落并添加批注，在 Scholar 文库中查找你的高亮。"
+            ]
+          ],
+          "note": "WebBrain 的 PDF 阅读器可跟随内部链接。在不超过 100 页的文本型 PDF 中，它还能把编号标签匹配到唯一的目标位置。未加链接的图和表标签须为英文。",
+          "sources": "查看 [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB)和 [Google Scholar 阅读指南](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)。"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "相关论文与代码",
-          "body": "查找被引论文和引用它的论文，再寻找结果背后的数据和代码。"
+          "body": "查找被引论文、数据和代码。参见 [WebBrain 与 Mendeley Web Importer 对比：收集文献来源](/ai-web-research/#webbrain-vs-mendeley-web-importer)。"
         }
       ],
       "useCases": [

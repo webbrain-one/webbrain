@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -865,7 +888,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <div class="feature-card"><h3>পরীক্ষার পুনরালোচনা</h3><p>অধ্যায় বা লেকচারকে কার্ড ও অনুশীলন কুইজে বদলান।</p></div>
       <div class="feature-card"><h3>কঠিন বিষয় বুঝে নিন</h3><p>পূর্বশর্তসহ সহজ ভাষার ব্যাখ্যা পান।</p></div>
       <div class="feature-card"><h3>জমা তারিখ মাথায় রাখুন</h3><p>আপনার সব কোর্সে কী জমার বাকি আর কোনটি ঝুঁকিতে, দেখে নিন।</p></div>
-      <div class="feature-card"><h3>দ্রুত পড়ুন</h3><p>মন দিয়ে কী পড়বেন ঠিক করার আগে লম্বা নিবন্ধ ও PDF-এর সারাংশ নিন।</p></div>
+      <div class="feature-card"><h3>দ্রুত পড়ুন</h3><p>প্রথমে প্রবন্ধটি ঘুরে দেখুন, তারপর প্রমাণ ধরে যান। PDF-এ চলাচলে <a href="/ai-research-assistant/bn/#webbrain-vs-google-scholar-pdf-reader">WebBrain বনাম Google Scholar PDF Reader</a> তুলনা করুন।</p></div>
     </div>
   </section>
 
@@ -876,6 +899,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>Wikipedia থেকে ফ্ল্যাশকার্ড বানান</strong>
       <p>সালোকসংশ্লেষণের নিবন্ধটিকে ছোট কুইজে বদলান আর সূত্রের বিপরীতে নিজের উত্তর যাচাই করুন।</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scribbr" aria-labelledby="scribbr-title">
+    <h2 id="scribbr-title">WebBrain বনাম Scribbr Citation Generator: উদ্ধৃতি ও তালিকা</h2>
+    <table aria-labelledby="scribbr-title">
+      <thead>
+        <tr><th scope="col">কাজ</th><th scope="col">WebBrain</th><th scope="col">Scribbr Citation Generator</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">সূত্র চিহ্নিত করুন</th>
+          <td>পেজ বা PDF-এ থাকা শিরোনাম, লেখক ও তারিখসহ অংশ সংরক্ষণ করুন।</td>
+          <td>শিরোনাম, URL, ISBN বা DOI দিয়ে সূত্র খুঁজুন।</td>
+        </tr>
+        <tr>
+          <th scope="row">অংশ উদ্ধৃত করুন</th>
+          <td>সম্ভব হলে PDF পৃষ্ঠানম্বরসহ APA বা MLA ইন-টেক্সট খসড়া কপি করুন।</td>
+          <td>APA, MLA, Chicago ও Harvard-সহ অনেক স্টাইলে ইন-টেক্সট উদ্ধৃতি বানান।</td>
+        </tr>
+        <tr>
+          <th scope="row">সূত্রের তালিকা</th>
+          <td><strong>সংরক্ষিত অংশ → তথ্যসূত্র কপি করুন</strong> বেছে নিন; তালিকায় একই সূত্র দুবার থাকে না।</td>
+          <td>রেফারেন্সের তালিকা Word বা Bib(La)TeX-এ এক্সপোর্ট করুন।</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain-এ APA, MLA ও BibTeX তালিকার এন্ট্রির জন্য শিরোনাম, লেখক ও বছর লাগে। অসম্পূর্ণ সূত্রও রাখতে চাইলে Markdown বেছে নিন। জমার আগে নাম, তারিখ ও ছাপা পৃষ্ঠানম্বর যাচাই করুন।</p>
+    <p><a href="https://www.scribbr.com/citation/generator/" target="_blank" rel="noopener">Scribbr Citation Generator</a> দেখুন।</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

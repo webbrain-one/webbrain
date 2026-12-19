@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">מה זה עושה</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>קטעים שמורים</h3><p>השוו שניים עד שישה קטעים בשיח אחד. WebBrain מבקש מהמודל לצטט כל מקור לפי המספר שלו.</p></div>
-      <div class="feature-card"><h3>העתקה עם המקור</h3><p>שמרו ציטוט עם כותרת הדף והקישור כשהם זמינים. בחרו טקסט רגיל או Markdown.</p></div>
+      <div class="feature-card"><h3>העתקה עם המקור</h3><p>שמרו ציטוט עם הכותרת והקישור שלו, כטקסט רגיל או Markdown. לעבודות קורס, ראו <a href="/ai-for-students/he/#webbrain-vs-scribbr">WebBrain ו-Scribbr: ציטוטים לעבודות קורס</a>.</p></div>
       <div class="feature-card"><h3>מצאו את הניסוח המקורי</h3><p>בדפים נתמכים איתרו ציטוט תואם מתוך תשובה וקראו את השורות סביבו.</p></div>
       <div class="feature-card"><h3>מקומי או ענני</h3><p>בחרו את המודל שקורא את הקטעים שאתם שולחים. להגדרה מקומית, עיינו ב<a href="/docs/ollama/">מדריך Ollama</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain לאתרים</strong>
       <p>אותו מנוע קריאה, מוטמע באתר שלכם.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">WebBrain מול Mendeley Web Importer: איסוף מקורות</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">משימה</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">איסוף מקורות</th>
+          <td>פתחו את <strong>תצוגה מקדימה של קישור</strong>, סמנו כמה קישורים ציבוריים ושמרו אותם יחד.</td>
+          <td>ייבוא מקורות מדף מאמר או מרשימת מאמרים.</td>
+        </tr>
+        <tr>
+          <th scope="row">שמירת ראיות</th>
+          <td>שמרו קטע עם המקור שלו ועם מספר העמוד ב־PDF כשהוא זמין.</td>
+          <td>הוספת פרטי מקור ו־PDF מלאים זמינים לספריית Mendeley שלכם.</td>
+        </tr>
+        <tr>
+          <th scope="row">שיתוף רשימה</th>
+          <td>העתיקו את <strong>קישורים שמורים</strong> כרשימת Markdown.</td>
+          <td>שיתוף מקורות ו־PDF בקבוצת Mendeley.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain שומר עד 100 קישורים שונים במכשיר זה. שמירת קישור רושמת את כותרתו ואת כתובתו בלי להוריד את המאמר.</p>
+    <p>עיינו ב-<a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> וב<a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">תוסף ה-Chrome של Mendeley</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

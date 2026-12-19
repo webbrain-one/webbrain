@@ -625,6 +625,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -862,7 +885,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="capabilities-title">Ce que ça fait</h2>
     <div class="card-grid">
       <div class="feature-card"><h3>Sélections enregistrées</h3><p>Comparez deux à six passages dans une même conversation. WebBrain demande à votre modèle de citer chaque source par son numéro.</p></div>
-      <div class="feature-card"><h3>Copier avec la source</h3><p>Conservez une citation avec le titre de la page et un lien quand il est disponible. Choisissez du texte brut ou du Markdown.</p></div>
+      <div class="feature-card"><h3>Copier avec la source</h3><p>Conservez une citation avec son titre et son lien, en texte brut ou en Markdown. Pour un travail universitaire, <a href="/ai-for-students/fr/#webbrain-vs-scribbr">Comparatif WebBrain et Scribbr : citations et bibliographie</a>.</p></div>
       <div class="feature-card"><h3>Retrouver le texte d’origine</h3><p>Sur les pages prises en charge, repérez une citation correspondant à une réponse et lisez les lignes autour.</p></div>
       <div class="feature-card"><h3>Local ou cloud</h3><p>Choisissez le modèle qui lit les passages que vous envoyez. Pour la configuration locale, voir <a href="/docs/fr/ollama/">le guide Ollama</a>.</p></div>
     </div>
@@ -885,6 +908,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <strong>WebBrain pour sites web</strong>
       <p>Le même moteur de lecture, embarqué dans votre propre site.</p>
     </a>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-mendeley-web-importer" aria-labelledby="mendeley-web-importer-title">
+    <h2 id="mendeley-web-importer-title">Comparatif WebBrain et Mendeley Web Importer : collecte de sources</h2>
+    <table aria-labelledby="mendeley-web-importer-title">
+      <thead>
+        <tr><th scope="col">Tâche</th><th scope="col">WebBrain</th><th scope="col">Mendeley Web Importer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Collecter des sources</th>
+          <td>Ouvrez <strong>Aperçu d’un lien</strong>, sélectionnez plusieurs liens publics et enregistrez-les ensemble.</td>
+          <td>Importez des références depuis une page d’article ou une liste d’articles.</td>
+        </tr>
+        <tr>
+          <th scope="row">Conserver les preuves</th>
+          <td>Enregistrez un passage avec sa source et la page du PDF quand elle est disponible.</td>
+          <td>Ajoutez les détails de la référence et les PDF en texte intégral disponibles à votre bibliothèque Mendeley.</td>
+        </tr>
+        <tr>
+          <th scope="row">Partager une liste</th>
+          <td>Copiez les <strong>Liens enregistrés</strong> sous forme de liste Markdown.</td>
+          <td>Partagez les références et les PDF avec un groupe Mendeley.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain conserve jusqu’à 100 liens distincts sur cet appareil. L’enregistrement d’un lien capture son titre et son adresse sans télécharger l’article.</p>
+    <p>Voir <a href="https://www.mendeley.com/reference-management/web-importer" target="_blank" rel="noopener">Mendeley Web Importer</a> et l’<a href="https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB" target="_blank" rel="noopener">extension Chrome de Mendeley</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

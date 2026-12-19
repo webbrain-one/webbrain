@@ -466,6 +466,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain と Mendeley Web Importer 比較：情報源の収集",
+          "columns": [
+            "タスク",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "情報源を集める",
+              "**リンクをプレビュー** を開き、複数の公開リンクを選んでまとめて保存できます。",
+              "記事ページや論文リストから参考文献をインポートします。"
+            ],
+            [
+              "根拠を残す",
+              "出典と PDF のページ番号を、分かる範囲で添えて保存します。",
+              "参考文献の詳細と入手可能な本文 PDF を Mendeley ライブラリに追加します。"
+            ],
+            [
+              "リストを共有",
+              "**保存したリンク** を Markdown のリストとしてコピーできます。",
+              "Mendeley のグループで参考文献と PDF を共有します。"
+            ]
+          ],
+          "note": "WebBrain はこのデバイスに重複を除く最大 100 件のリンクを保持します。リンク保存は論文をダウンロードせず、タイトルとアドレスを記録するだけです。",
+          "sources": "[Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer) と [Mendeley の Chrome 拡張機能](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)を参照してください。"
+        }
+      ],
       "slug": "ai-web-research",
       "featuredGuide": "trace-news-sources",
       "intent": "AI ウェブ調査",
@@ -500,7 +529,7 @@
         },
         {
           "title": "出典付きでコピー",
-          "body": "引用を、可能ならページタイトルとリンクとともに保持します。プレーンテキストか Markdown を選べます。"
+          "body": "引用をタイトルとリンクとともに、プレーンテキストか Markdown で保持。課題には [Scribbr 比較：引用と参考文献](/ai-for-students/#webbrain-vs-scribbr)も参照してください。"
         },
         {
           "title": "原文を探す",
@@ -1480,6 +1509,35 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain と Scribbr 比較：引用と参考文献",
+          "columns": [
+            "タスク",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "情報源を特定",
+              "ページや PDF が示すタイトル・著者・日付とともに、箇所を保存します。",
+              "タイトル、URL、ISBN、DOI で情報源を検索します。"
+            ],
+            [
+              "本文を引用",
+              "APA または MLA の文中引用の下書きをコピー。分かれば PDF のページ番号も添えます。",
+              "APA、MLA、Chicago、Harvard など複数のスタイルで文中引用を生成します。"
+            ],
+            [
+              "参考文献リスト",
+              "**保存した選択範囲 → 参考文献をコピー** で、重複を除いたリストをコピーできます。",
+              "参考文献リストを Word または Bib(La)TeX にエクスポートします。"
+            ]
+          ],
+          "note": "WebBrain で APA、MLA、BibTeX の文献エントリを作るには、タイトル・著者・年が必要です。不完全な情報源も含める場合は Markdown を選んでください。提出前に、名前・日付・印刷版のページ番号を確認しましょう。",
+          "sources": "[Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)を参照してください。"
+        }
+      ],
       "slug": "ai-for-students",
       "intent": "学生のための AI",
       "title": "無料の AI 学習アシスタント:説明、フラッシュカード、自己クイズ",
@@ -1537,7 +1595,7 @@
         },
         {
           "title": "速く読む",
-          "body": "精読すべきものを決める前に、長い記事と PDF を要約。"
+          "body": "論文をさっと読み、根拠をたどる。[Google Scholar PDF Reader 比較：論文内の移動](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)も参照してください。"
         }
       ],
       "faq": [
@@ -1613,6 +1671,33 @@
             ]
           ],
           "sources": "[Citeasy の Chrome Web Store ページ](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk)(韓国語)を参照してください。"
+        },
+        {
+          "heading": "WebBrain と Google Scholar PDF Reader 比較：論文内の移動",
+          "columns": [
+            "タスク",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "引用をたどる",
+              "[3] のような番号付き引用から、PDF 内の該当参考文献へジャンプできます。",
+              "引用された論文をプレビューし、PDF へのリンクを探します。"
+            ],
+            [
+              "図を探す",
+              "一致する図・表の番号をたどれます。**Back to page** で本文に戻ります。",
+              "図への言及をクリックして図を表示し、本文に戻れます。"
+            ],
+            [
+              "箇所を読み返す",
+              "抜粋をこの端末に保存し、2〜6 件選んで論文横断で比較できます。",
+              "本文にハイライトとコメントを追加。ハイライトは Scholar ライブラリで確認できます。"
+            ]
+          ],
+          "note": "WebBrain の PDF ビューアは内部リンクをたどります。テキスト抽出可能な PDF(最大 100 ページ)では、番号付きラベルを一意の移動先に一致させることも可能。リンクされていない図・表のラベルは英語である必要があります。",
+          "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) と [Google Scholar の読書ガイド](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)を参照してください。"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1655,7 +1740,7 @@
         },
         {
           "title": "関連論文とコード",
-          "body": "引用元・引用先の論文を探し、成果の裏にあるデータとコードを特定します。"
+          "body": "引用元論文、データ、コードを探す。[Mendeley Web Importer 比較：情報源の保存](/ai-web-research/#webbrain-vs-mendeley-web-importer)もご覧ください。"
         }
       ],
       "useCases": [
