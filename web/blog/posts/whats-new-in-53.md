@@ -190,37 +190,6 @@ lede: Explore six changes in WebBrain for Chrome and Firefox. Select a screensho
   </section>
 </section>
 
-<section class="web" id="guides" aria-labelledby="guide-title">
-  <h2 id="guide-title">On the website</h2>
-  <div class="grid">
-    <section class="card">
-      <img src="/assets/blog/53/compare-prices.png" width="1316" height="435" alt="How to save rental terms from two shops and compare the total cost" loading="lazy">
-      <div class="site-txt">
-        <h3>Compare rental prices</h3>
-        <p>Which bike rental costs less once you add a helmet? Save both shops’ terms and check the daily total.</p>
-        <a href="/ai-web-research/">Read the guide ↗</a>
-      </div>
-    </section>
-    <section class="card">
-      <img src="/assets/blog/53/read-paper.png" width="1316" height="464" alt="Three steps to review a finding and verify its citation" loading="lazy">
-      <div class="site-txt">
-        <h3>Check a paper’s findings</h3>
-        <p>Trace a headline claim to the result that supports it and check the paper’s status before citing it.</p>
-        <a href="/ai-research-assistant/">Read the guide ↗</a>
-      </div>
-    </section>
-    <section class="card">
-      <img class="before" src="/assets/blog/53/compound-before.png" width="1316" height="560" alt="Earlier instructions for checking a compound record" loading="lazy">
-      <img src="/assets/blog/53/compound.png" width="1316" height="632" alt="Updated steps for returning to a compound summary and copying a value with its source" loading="lazy">
-      <div class="site-txt">
-        <h3>Look up a compound</h3>
-        <p>Reopen the caffeine summary from Page actions and copy a value with its unit and the original record link.</p>
-        <a href="/use-cases/summarize-pubchem-compounds/">Read the guide ↗</a>
-      </div>
-    </section>
-  </div>
-</section>
-
 <section class="notes" aria-labelledby="privacy-title">
   <h2 id="privacy-title">A change to sharing</h2>
   <p>Help Improve WebBrain is off by default. You can opt in during setup or in Settings → Advanced. If you opt in, eligible screenshots are stored without masking. WebBrain skips captures when it detects sensitive fields or private conversations. <a href="/privacy">Read the privacy policy</a>.</p>

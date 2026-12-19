@@ -24,6 +24,7 @@ test('the release gallery is one English post in both the archive and release ta
 test('each gallery slide has a preceding view, readable caption and real image', () => {
   const cards = page.match(/<section class="card" id="[^"]+"[^>]*>[\s\S]*?<\/section>/g);
   assert.equal(cards.length, 6);
+  assert.doesNotMatch(page, /id="guides"|href="#guides"|On the website/);
   for (const card of cards) {
     const figures = card.match(/<figure[^>]*>[\s\S]*?<\/figure>/g);
     assert.match(figures[0], /^<figure class="before">/);
@@ -34,7 +35,7 @@ test('each gallery slide has a preceding view, readable caption and real image',
     }
   }
   const images = [...page.matchAll(/<img[^>]* src="(\/assets\/blog\/[^"]+)"[^>]*>/g)];
-  assert.equal(images.length, 37);
+  assert.equal(images.length, 33);
   for (const [tag, src] of images) {
     const bytes = readFileSync(new URL('..' + src, import.meta.url));
     assert.match(tag, / alt="[^"]+"/);

@@ -1893,7 +1893,7 @@ ${head}
 <body id="top">
   <header class="bar wrap">
     <a class="brand" href="/"><img src="/favicon.png" alt="">WebBrain</a>
-    <nav aria-label="Blog"><a href="/blog">All posts</a><a href="#extension">Extension</a><a href="#guides">Guides</a></nav>
+    <nav aria-label="Blog"><a href="/blog">All posts</a><a href="#extension">Extension</a></nav>
   </header>
   <main class="wrap">
     <article>

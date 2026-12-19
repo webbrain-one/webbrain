@@ -6,7 +6,6 @@
     right: 'M9 5l7 7-7 7',
     compare: 'M2 4h20v16H2z M12 4v16',
     flip: 'M4 8a9 9 0 1 1 0 8M4 3v6h6M12 7v5l3 2',
-    expand: 'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',
     close: 'M6 6l12 12M18 6 6 18',
   };
 
@@ -245,35 +244,5 @@
   for (const link of document.querySelectorAll('nav a[href^="#"]')) {
     const count = document.querySelector(link.hash).querySelectorAll('.card').length;
     link.append(element('span', '', count));
-  }
-
-  for (const card of document.querySelectorAll('#guides .card')) {
-    const image = card.querySelector('img:not(.before)');
-    const old = card.querySelector('.before');
-    const title = card.querySelector('h3').textContent;
-    function preview() {
-      if (!old) return openZoom(image);
-      const body = showDetails(title, 'Select an image to enlarge it.');
-      const duo = element('div', 'duo');
-      for (const [source, label] of [[old, 'Before'], [image, 'After']]) {
-        const panel = element('div', source === old ? 'prior' : 'after');
-        const enlarge = button('guide-zoom', 'Enlarge ' + label, () => openZoom(enlarge.firstChild));
-        const copy = source.cloneNode();
-        copy.classList.remove('before');
-        enlarge.append(copy);
-        panel.append(element('h3', '', label), enlarge);
-        duo.append(panel);
-      }
-      body.append(duo);
-      details.showModal();
-    }
-    const label = old ? 'Side by side' : 'Enlarge';
-    const view = button('site-img', label + ' — ' + title, preview);
-    image.replaceWith(view);
-    view.append(image);
-    const link = card.querySelector('a');
-    const actions = element('div', 'site-links');
-    link.replaceWith(actions);
-    actions.append(button('', label + ' — ' + title, preview, old ? 'compare' : 'expand', label), link);
   }
 })();
