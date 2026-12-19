@@ -153,6 +153,21 @@ for (const browser of ['chrome', 'firefox']) {
   assert.deepEqual(ADDITIONAL_PROVIDER_UI.kunavo.suggestions, ['claude-haiku-4-5', 'claude-sonnet-4-6']);
   assert.ok(providerIconUrl('kunavo').endsWith('/kunavo.svg'));
 
+  const niceai = ADDITIONAL_PROVIDER_DEFAULTS.niceai;
+  assert.equal(niceai.type, 'openai');
+  assert.equal(niceai.baseUrl, 'https://api.niceai.dev/v1');
+  assert.equal(niceai.model, 'gpt-6.2-sol');
+  assert.equal(niceai.enabled, false);
+  assert.equal(niceai.apiKey, '');
+  assert.equal(niceai.apiKeyUrl, 'https://niceai.dev/keys');
+  assert.equal(niceai.supportsVision, true);
+  assert.equal(niceai.supportsTools, true);
+  assert.equal(niceai.supportsAskStreaming, true);
+  assert.equal(niceai.inputCostPerMillionUsd, undefined);
+  assert.equal(niceai.outputCostPerMillionUsd, undefined);
+  assert.deepEqual(ADDITIONAL_PROVIDER_UI.niceai.suggestions, ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-astra']);
+  assert.ok(providerIconUrl('niceai').endsWith('/niceai.svg'));
+
   const llmtr = ADDITIONAL_PROVIDER_DEFAULTS.llmtr;
   assert.equal(llmtr.type, 'openai', `${browser}: LLMTR must use the OpenAI-compatible adapter`);
   assert.equal(llmtr.baseUrl, 'https://llmtr.com/v1', `${browser}: LLMTR endpoint changed`);
@@ -168,6 +183,23 @@ for (const browser of ['chrome', 'firefox']) {
   assert.deepEqual(
     ADDITIONAL_PROVIDER_UI.llmtr.suggestions,
     ['qwen/qwen3.8-flash', 'qwen/qwen3.8-max', 'mistral/mistral-large-4', 'qwen/qwen3.8-27b-free'],
+  );
+
+  const hopscotch = ADDITIONAL_PROVIDER_DEFAULTS.hopscotch;
+  assert.equal(hopscotch.type, 'openai', `${browser}: Hopscotch must use the OpenAI-compatible adapter`);
+  assert.equal(hopscotch.baseUrl, 'https://api.hopscotchlabs.ai/v1', `${browser}: Hopscotch endpoint changed`);
+  assert.equal(hopscotch.model, 'z-ai/glm-5.3');
+  assert.equal(hopscotch.contextWindow, 1000000);
+  assert.equal(hopscotch.enabled, false);
+  assert.equal(hopscotch.apiKey, '');
+  assert.equal(hopscotch.supportsVision, false);
+  assert.equal(hopscotch.supportsTools, true);
+  assert.equal(hopscotch.supportsAskStreaming, true);
+  assert.equal(hopscotch.apiKeyUrl, 'https://platform.hopscotchlabs.ai/keys');
+  assert.ok(providerIconUrl('hopscotch').endsWith('/hopscotch.svg'));
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.hopscotch.suggestions,
+    ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon', 'anthropic/claude-sonnet-4-6', 'anthropic/claude-haiku-4-5-20251001'],
   );
 
   const aigrow = ADDITIONAL_PROVIDER_DEFAULTS.aigrow;
@@ -260,6 +292,7 @@ for (const browser of ['chrome', 'firefox']) {
     ['redpill', 'https://api.redpill.ai/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['router', 'private', 'uncensored']],
     ['refuseless', 'https://api.refuseless.com/v1', 'deepseek-v4.1-flash-abliterated', ['cloud', 'uncensored']],
     ['routerhub', 'https://api.routerhub.ai/v1', 'deepseek/deepseek-v4.1-flash', ['router', 'uncensored']],
+    ['scrokroad', 'https://api.scrokroad.com/v1', 'deepseek-v4.1-flash-uncensored', ['cloud', 'uncensored']],
     ['silkcompute', 'https://api.silkcompute.com/v1', 'deepseek-v4.1-flash-1017-uncensored', ['cloud', 'private', 'uncensored']],
     ['uncensoredai', 'https://uncensoredai.click/v1', 'DeepSeek_V4.1_Flash_1017_Fast_Uncensored', ['cloud', 'uncensored']],
     ['uncensoredlabs', 'https://uncensoredlabs.dev/v1', 'deepseek-v4.1-flash-1017-abliterated', ['cloud', 'uncensored']],
@@ -299,6 +332,9 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.cacheReadCostPerMillionUsd, 0.024, `${browser}: NotHoly cache-read pricing mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.outputCostPerMillionUsd, 0.52, `${browser}: NotHoly output pricing mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_UI.notholy.apiKeyPlaceholder, 'nh_live_...', `${browser}: NotHoly key placeholder mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.supportsStreamUsageOptions, true, `${browser}: Scrokroad stream usage options mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.maxOutputTokens, 131072, `${browser}: Scrokroad maxOutputTokens mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_UI.scrokroad.apiKeyPlaceholder, 'sk_sr_...', `${browser}: Scrokroad key placeholder mismatch`);
 
   const manager = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
   assert.match(manager, /LOCAL_MODEL_LIST_PROVIDER_IDS = \[[^\]]*'freebuff2api'/, `${browser}: Freebuff2API model discovery is not enabled`);
@@ -429,6 +465,28 @@ for (const browser of ['chrome', 'firefox']) {
     assert.deepEqual(llmtrRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(llmtrResult.toolCalls, [morseToolCall]);
 
+    await providers.updateProvider('hopscotch', { apiKey: 'synthetic-hopscotch-key' });
+    const hopscotchProvider = providers.providers.get('hopscotch');
+    const hopscotchRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.hopscotchlabs.ai/v1/chat/completions');
+      const body = JSON.parse(options.body);
+      hopscotchRequests.push(body);
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    for (const model of ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon']) {
+      await providers.updateProvider('hopscotch', { model });
+      const result = await providers.testProvider('hopscotch');
+      assert.equal(result.ok, true, `${browser}: Hopscotch connection probe must succeed`);
+      assert.equal(hopscotchRequests.at(-1).model, model);
+      assert.equal(hopscotchRequests.at(-1).max_tokens, 5);
+    }
+    const hopscotchResult = await hopscotchProvider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(hopscotchRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(hopscotchRequests.at(-1).tools, [morseTool]);
+    assert.deepEqual(hopscotchResult.toolCalls, [morseToolCall]);
+
     await providers.updateProvider('impact-relay', { apiKey: 'synthetic-impact-relay-key' });
     const impactRelayProvider = providers.providers.get('impact-relay');
     const impactRelayRequests = [];
@@ -517,6 +575,36 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(kunavoRequests.at(-1).model, 'claude-sonnet-4-6');
     assert.equal(kunavoRequests.at(-1).stream, true);
     assert.equal(kunavoChunks.join(''), 'Ready');
+
+    await providers.updateProvider('niceai', { apiKey: 'synthetic-niceai-key' });
+    const niceaiRequests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.niceai.dev/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-niceai-key');
+      const body = JSON.parse(options.body);
+      niceaiRequests.push(body);
+      if (body.stream) {
+        return new Response('data: {"choices":[{"delta":{"content":"Ready"}}]}\n\ndata: [DONE]\n\n', {
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      }
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    assert.equal((await providers.testProvider('niceai')).ok, true);
+    assert.equal(niceaiRequests.at(-1).model, 'gpt-6.2-sol');
+    const niceaiResult = await providers.providers.get('niceai').chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.deepEqual(niceaiRequests.at(-1).tools, [morseTool]);
+    assert.equal(niceaiRequests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(niceaiResult.toolCalls, [morseToolCall]);
+    await providers.updateProvider('niceai', { model: 'gpt-6.3-astra' });
+    const niceaiChunks = [];
+    for await (const chunk of providers.providers.get('niceai').chatStream(morseMessages)) {
+      if (chunk.type === 'text') niceaiChunks.push(chunk.content);
+    }
+    assert.equal(niceaiRequests.at(-1).model, 'gpt-6.3-astra');
+    assert.equal(niceaiRequests.at(-1).stream, true);
+    assert.equal(niceaiChunks.join(''), 'Ready');
 
     const { maple, strata } = allProviders;
     for (const [id, config] of Object.entries({ maple, strata })) {

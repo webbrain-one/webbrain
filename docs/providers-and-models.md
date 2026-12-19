@@ -545,11 +545,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 124 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 127 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **159 built-in providers on Chromium** and **158
+Settings → Models → LLM lists **162 built-in providers on Chromium** and **161
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -561,8 +561,8 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | IDs                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-route`, `302ai`, `abacus`, `abliteration`, `aihubmix`, `alibaba-coding-plan`, `alibaba-coding-plan-cn`, `atlara`, `atlascloud`, `azure-cognitive-services`, `bailing`, `baseten`, `berget`, `cerebras`, `cheaperinference`, `chutes`, `clarifai`, `cloudferro-sherlock`, `cohere`, `cortecs`, `deepinfra`, `digitalocean`, `dinference`, `drun`, `evroc`, `fastrouter`, `friendli` |
-| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
-| `nano-gpt`, `nearai`, `nebius`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
+| `freebuff2api`, `google-vertex`, `google-vertex-anthropic`, `helicone`, `hopscotch`, `iflowcn`, `impact-relay`, `inception`, `inference`, `io-net`, `jiekou`, `kilo`, `kimi-for-coding`, `kuae-cloud-coding-plan`, `kunavo`, `llama`, `llmtr`, `lucidquery`, `meganova`, `minimax-cn-coding-plan`, `minimax-coding-plan`, `moark`, `modelscope`, `morph`       |
+| `nano-gpt`, `nearai`, `nebius`, `niceai`, `nova`, `novita-ai`, `ollama-cloud`, `opencode`, `opencode-go`, `opper`, `orcarouter`, `ovhcloud`, `perplexity`, `perplexity-agent`, `poe`, `pollinations`, `privatemode-ai`, `qihang-ai`, `qiniu-ai`, `requesty`, `runcrate`, `scaleway`, `siliconflow`, `siliconflow-cn`, `stackit`        |
 | `stepfun`, `straitly`, `submodel`, `synthetic`, `tencent-coding-plan`, `upstage`, `v0`, `venice`, `vercel`, `vivgrid`, `vultr`, `wandb`, `worldrouter`, `xiaomi`, `zai-coding-plan`, `zenmux`, `zhipuai`, `zhipuai-coding-plan`                                                                                                        |
 | `cloudgpu`                                                                                                                                                                                                                                                                                                                     |
 | `standardcompute`                                                                                                                                                                                                                                                                                                              |
@@ -571,7 +571,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `onomeo`                                                                                                                                                                                                                                                                                                                       |
 | `teamorouter`                                                                                                                                                                                                                                                                                                                  |
 | `maple`, `strata` |
-| `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
+| `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `scrokroad`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
 | `morse` |
 
 Most use the OpenAI-compatible Chat Completions contract and bearer API keys.
@@ -1022,6 +1022,46 @@ switching models.
 This cloud provider starts disabled. When you enable and use it, prompts,
 page context and any screenshots you include go to Kunavo and the upstream
 model provider. See the [privacy policy](https://kunavo.com/legal/privacy).
+
+#### Hopscotch
+
+[Hopscotch](https://hopscotchlabs.ai) is an OpenAI-compatible LLM router at
+`https://api.hopscotchlabs.ai/v1`, with a Bearer API key from the
+[Keys page](https://platform.hopscotchlabs.ai/keys). Model IDs are pinned as
+`provider/model` (`z-ai/glm-5.3`, `google-aistudio/gemini-4-neon`,
+`anthropic/claude-sonnet-4-6` and others); `GET /v1/models` with your key
+returns the live list. Bare IDs without the provider prefix are rejected.
+
+In WebBrain, open **Settings → Models → LLM → Hopscotch**, paste your API key,
+keep the default `z-ai/glm-5.3` model (1 million tokens of context, text only),
+then click **Test Connection**. Interactive Ask streaming and tool calls work
+through the existing OpenAI-compatible path. The card starts with vision off;
+turn it on if you switch to a model that accepts images, such as
+`google-aistudio/gemini-4-neon`. WebBrain sends `temperature`, which the Claude 5.5
+and Kimi K3.1 Pro IDs refuse, so the suggested models are ones that accept it. Hopscotch has no embeddings endpoint. See the
+[integration docs](https://docs.hopscotchlabs.ai/integrations/overview).
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+Hopscotch and the upstream model provider. See the
+[privacy policy](https://hopscotchlabs.ai/privacy).
+
+#### NiceAI
+
+In **Settings → Models → LLM → NiceAI**, enter a NiceAI API key from the
+[NiceAI console](https://niceai.dev/keys) and choose a group that includes the
+model you want. The card uses OpenAI-compatible Chat Completions at
+`https://api.niceai.dev/v1`. **Test Connection** sends a short request
+that is billed to your NiceAI balance.
+
+Use the model ID exactly as listed by `GET https://api.niceai.dev/v1/models`
+with your key, for example `gpt-6.2-sol` (the default) or `gpt-6.3-astra`.
+The list only shows models available to that key's group. Setup guides are in
+the [NiceAI docs](https://wiki.niceai.dev).
+
+This cloud provider starts disabled. When you enable and use it, prompts,
+page context and any screenshots you include go to [NiceAI](https://niceai.dev)
+and the upstream model provider.
 
 #### Private and Uncensored providers
 

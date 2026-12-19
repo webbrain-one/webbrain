@@ -110,6 +110,7 @@ export const UNCENSORED_PROVIDER_IDS = new Set([
   'redpill',
   'refuseless',
   'routerhub',
+  'scrokroad',
   'silkcompute',
   'uncensoredai',
   'uncensoredlabs',
