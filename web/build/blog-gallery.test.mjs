@@ -12,6 +12,7 @@ test('the release gallery is one English post in both the archive and release ta
   assert.equal(post.headline, "What's new in 53.0.0");
   assert.equal(post.mainEntityOfPage['@id'], 'https://webbrain.one' + path);
   assert.ok(page.includes('<html lang="en">'));
+  assert.ok(page.includes('<nav aria-label="Blog"><a href="/blog">All posts</a></nav>'));
   assert.ok(page.includes('<script defer src="/assets/blog/gallery.js"></script>'));
   for (const file of ['/blog/index.html', '/blog/tag/release/index.html']) {
     const index = read(file);

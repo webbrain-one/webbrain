@@ -55,7 +55,6 @@ h1, h2, h3, p, figure { margin: 0; }
 .brand img { width: 37px; height: 37px; object-fit: contain; }
 nav { gap: 26px; font-size: 14px; font-weight: 600; }
 nav a { padding: 12px 0; }
-nav span, .num { color: var(--accent); font: 500 12px Geist, monospace; margin-inline-start: 6px; }
 .intro { gap: 24px; padding: 38px 0 28px; align-items: end; }
 h1 { font: 400 clamp(44px, 4.8vw, 69px)/1 Display, Georgia, serif; letter-spacing: -.036em; }
 .intro p { font-size: 16px; color: var(--muted); margin-top: 11px; }
@@ -114,7 +113,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .step { padding: 10px 17px 0; gap: 8px; }
 .step h3 { display: flex; align-items: center; gap: 9px; font-size: 14px; line-height: 1.25; font-weight: 650; }
-.num { margin: 0; font-size: 11px; white-space: nowrap; }
+.num { color: var(--accent); font: 500 11px Geist, monospace; white-space: nowrap; }
 .pager { gap: 4px; }
 .circle {
   width: 33px;
@@ -211,7 +210,6 @@ dialog::backdrop { background: #12121dba; backdrop-filter: blur(5px); }
   :root { --rail: min(93%, 580px); --shot-height: clamp(245px, 79vw, 375px); }
   .grid, .duo { grid-template-columns: minmax(0, 1fr); }
   nav { gap: 14px; font-size: 13px; }
-  nav span { display: none; }
   .bar { min-height: 61px; }
   .brand { font-size: 20px; gap: 6px; }
   .brand img { width: 31px; height: 31px; }

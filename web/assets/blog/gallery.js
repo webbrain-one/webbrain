@@ -240,9 +240,4 @@
     });
   }
   document.querySelector('.switch').hidden = false;
-
-  for (const link of document.querySelectorAll('nav a[href^="#"]')) {
-    const count = document.querySelector(link.hash).querySelectorAll('.card').length;
-    link.append(element('span', '', count));
-  }
 })();
