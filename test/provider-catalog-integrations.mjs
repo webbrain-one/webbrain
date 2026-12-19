@@ -254,7 +254,7 @@ for (const browser of ['chrome', 'firefox']) {
     ['martllm', 'https://api.martllm.com/v1', 'deepseek/deepseek-v4-1-flash-1017-uncensored', ['router', 'uncensored']],
     ['morse', 'https://inference.trymorse.ai/v1', 'deepseek-ai/deepseek-v4.1-flash-uncensored', ['router', 'private', 'uncensored']],
     ['nodecode', 'https://api.nodecode.ai/v1', 'nodecode-cyber-v1', ['cloud', 'private', 'uncensored']],
-    ['notholy', 'https://api.notholy.com/v1', 'notholy-vector-1214', ['cloud', 'private', 'uncensored']],
+    ['notholy', 'https://api.notholy.com/v1', 'notholy-vector', ['cloud', 'private', 'uncensored']],
     ['openuncensored', 'https://api.openuncensored.com/v1', 'deepseek-v4.1-flash-1017-uncensored', ['router', 'uncensored']],
     ['phala', 'https://inference.phala.com/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['cloud', 'private', 'uncensored']],
     ['redpill', 'https://api.redpill.ai/v1', 'phala/deepseek-v4.1-flash-1017-uncensored', ['router', 'private', 'uncensored']],
