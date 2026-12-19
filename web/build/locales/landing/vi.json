@@ -943,6 +943,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và Scrnli: chú thích ảnh chụp màn hình",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Chụp một trang",
+              "Chụp tab đang hiển thị hoặc toàn trang, gồm cả các panel cuộn được hỗ trợ.",
+              "Chọn toàn trang, vùng hiển thị hoặc một vùng tự khoanh."
+            ],
+            [
+              "Đánh dấu một chi tiết",
+              "Mở **Đánh dấu** để vẽ mũi tên, tô sáng văn bản hoặc che một chi tiết bằng khung đặc.",
+              "Thêm mũi tên, chỗ tô sáng, hình vẽ hoặc văn bản trong trình chỉnh sửa ảnh chụp."
+            ],
+            [
+              "Chia sẻ kết quả",
+              "Lưu một tệp PNG riêng chứa các chỉnh sửa của bạn và chia sẻ tệp đó.",
+              "Tải ảnh chụp đã chỉnh sửa hoặc tạo liên kết chia sẻ."
+            ]
+          ],
+          "note": "Khung che chỉ áp dụng cho bản xuất ra. Ảnh gốc và mọi ảnh đã đính sẵn trong cuộc trò chuyện của bạn vẫn giữ nguyên.",
+          "sources": "Xem [công cụ chụp màn hình của Scrnli](https://scrnli.com/) và [hướng dẫn dùng tiện ích Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Chụp toàn trang",
@@ -972,7 +1001,7 @@
         },
         {
           "title": "Kiểm tra bản xem trước",
-          "body": "Chọn **Save as…** để lưu PNG. Nếu bạn gửi tin nhắn kèm ảnh đính kèm, hãy kiểm tra ảnh xem có chi tiết riêng tư trước đã."
+          "body": "Chọn **Lưu dưới dạng…** cho tệp PNG gốc hoặc **Đánh dấu** để lưu một bản đã chỉnh sửa. Hãy kiểm tra riêng mọi ảnh đính kèm trong cuộc trò chuyện trước khi gửi."
         }
       ],
       "faq": [
@@ -1428,7 +1457,7 @@
         },
         {
           "title": "Phân loại issue & CI",
-          "body": "Đọc một báo cáo lỗi hay một bản build hỏng và nhận hành động tiếp theo."
+          "body": "Xem lại một báo cáo lỗi hay một bản build thất bại. Để làm rõ vấn đề, hãy [so sánh chú thích ảnh chụp màn hình trong WebBrain và Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Học một API mới",

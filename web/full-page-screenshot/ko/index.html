@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>페이지를 불러오세요</h3><p>페이지를 열고 남기고 싶은 섹션을 펼쳐 두세요. 이미지 등 콘텐츠가 로드되기를 기다리세요.</p></div>
       <div class="step-card"><h3>전체 길이를 캡처하세요</h3><p>WebBrain에 <code>/screenshot --full-page</code>를 입력하세요. WebBrain이 스크롤하고 위치를 되돌리는 동안 탭을 건드리지 마세요.</p></div>
-      <div class="step-card"><h3>미리보기를 확인하세요</h3><p><strong>다른 이름으로 저장…</strong>을 골라 PNG를 보관하세요. 이미지를 첨부해 메시지를 보내려면 먼저 개인 정보가 섞였는지 확인하세요.</p></div>
+      <div class="step-card"><h3>미리보기를 확인하세요</h3><p><strong>다른 이름으로 저장…</strong>으로 원본 PNG를 보관하거나 <strong>표시 추가</strong>로 편집한 사본을 저장하세요. 채팅에 첨부된 이미지는 보내기 전에 따로 확인하세요.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain과 Scrnli 비교: 스크린샷에 표시 추가</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">작업</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">페이지 캡처</th>
+          <td>보이는 탭이나 전체 페이지를, 지원되는 스크롤 패널까지 캡처하세요.</td>
+          <td>전체 페이지, 보이는 영역, 지정한 영역 중 하나를 고릅니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">세부 표시</th>
+          <td><strong>표시 추가</strong>에서 화살표를 그리고, 텍스트를 강조하고, 사각형으로 세부 정보를 가리세요.</td>
+          <td>스크린샷 편집기에서 화살표·강조·그림·텍스트를 추가합니다.</td>
+        </tr>
+        <tr>
+          <th scope="row">결과 공유</th>
+          <td>편집을 담은 별도 PNG를 저장해 그 파일을 공유하세요.</td>
+          <td>편집한 스크린샷을 내려받거나 공유 링크를 만듭니다.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>가리기 사각형은 내보낸 사본에만 적용됩니다. 원본과 채팅에 이미 첨부된 이미지는 그대로 남습니다.</p>
+    <p><a href="https://scrnli.com/" target="_blank" rel="noopener">Scrnli 스크린샷 도구</a>와 <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">Scrnli 확장 프로그램 사용법</a>을 참고하세요.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

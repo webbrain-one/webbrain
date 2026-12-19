@@ -943,6 +943,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Scrnli: anotações em capturas de tela",
+          "columns": [
+            "Tarefa",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Capturar uma página",
+              "Captura a aba visível ou a página inteira, incluindo painéis de rolagem compatíveis.",
+              "Escolhe a página inteira, a área visível ou uma região selecionada."
+            ],
+            [
+              "Marcar um detalhe",
+              "Abra **Anotar** para desenhar uma seta, destacar texto ou cobrir um detalhe com uma caixa opaca.",
+              "Adiciona setas, destaques, desenhos ou texto no editor de capturas de tela."
+            ],
+            [
+              "Compartilhar o resultado",
+              "Salve um PNG separado com suas edições e compartilhe esse arquivo.",
+              "Baixa a captura editada ou cria um link de compartilhamento."
+            ]
+          ],
+          "note": "As caixas de cobertura valem apenas para a cópia exportada. O original e qualquer imagem já anexada ao seu chat permanecem inalterados.",
+          "sources": "Consulte as [ferramentas de captura de tela do Scrnli](https://scrnli.com/) e o [tutorial da extensão do Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Captura de página inteira",
@@ -972,7 +1001,7 @@
         },
         {
           "title": "Confira a prévia",
-          "body": "Escolha **Salvar como…** para manter o PNG. Se enviar uma mensagem com a imagem anexada, confira detalhes privados antes."
+          "body": "Escolha **Salvar como…** para o PNG original ou **Anotar** para salvar uma cópia editada. Confira separadamente qualquer imagem anexada ao chat antes de enviar."
         }
       ],
       "faq": [
@@ -1428,7 +1457,7 @@
         },
         {
           "title": "Triagem de issues e CI",
-          "body": "Leia um relatório de bug ou uma build com falha e receba a próxima ação."
+          "body": "Analise um relatório de bug ou uma build com falha. Para mostrar o problema, [WebBrain vs. Scrnli: anotações em capturas de tela](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Aprenda uma API nova",

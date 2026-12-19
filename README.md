@@ -267,6 +267,10 @@ suppresses repeated alerts for the same stable event key.
 Full reference, including `/dangerously-skip-permissions` and the run-capture
 suffixes: [slash commands](docs/slash-commands.md).
 
+Choose **Mark up** on a screenshot to add arrows, highlights or opaque boxes
+and save a [separate PNG copy](docs/slash-commands.md#mark-up-a-screenshot).
+The original and any queued chat attachment stay unchanged.
+
 ## Keyboard Shortcuts
 
 Chrome side panel shortcuts work when the WebBrain side panel has focus.

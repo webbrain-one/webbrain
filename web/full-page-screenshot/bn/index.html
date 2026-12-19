@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>পেজ লোড করুন</h3><p>পেজ খুলুন আর রাখতে চাওয়া সেকশনগুলো প্রসারিত করুন। ছবি ও বাকি কনটেন্ট লোড হতে দিন।</p></div>
       <div class="step-card"><h3>পুরো লম্বা অংশ ক্যাপচার করুন</h3><p>WebBrain-এ <code>/screenshot --full-page</code> লিখুন। WebBrain যখন স্ক্রল করল এবং আপনার অবস্থান ফিরিয়ে দিল, তখন ট্যাবটি অচল রাখুন।</p></div>
-      <div class="step-card"><h3>প্রিভিউ দেখে নিন</h3><p>PNG রাখতে <strong>Save as…</strong> বেছে নিন। ছবি সংযুক্ত করে মেসেজ পাঠানোর আগে তাতে গোপন তথ্য আছে কি না দেখে নিন।</p></div>
+      <div class="step-card"><h3>প্রিভিউ দেখে নিন</h3><p>মূল PNG রাখতে <strong>হিসাবে সংরক্ষণ করুন...</strong> বেছে নিন, আর সম্পাদিত কপি রাখতে <strong>চিহ্ন দিন</strong>। পাঠানোর আগে চ্যাটে যুক্ত ছবি আলাদাভাবে দেখে নিন।</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain বনাম Scrnli: স্ক্রিনশটে চিহ্ন যোগ</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">কাজ</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">পেজ ক্যাপচার</th>
+          <td>দৃশ্যমান ট্যাব বা পুরো পেজ ক্যাপচার করুন, সাপোর্টেড স্ক্রলিং প্যানেলসহ।</td>
+          <td>পুরো পেজ, দৃশ্যমান অংশ বা বেছে নেওয়া এলাকা নিন।</td>
+        </tr>
+        <tr>
+          <th scope="row">কোনো বিষয় চিহ্নিত করুন</th>
+          <td><strong>চিহ্ন দিন</strong> খুলে তীর আঁকুন, লেখা হাইলাইট করুন বা কোনো অংশ সলিড বক্সে ঢেকে দিন।</td>
+          <td>স্ক্রিনশট এডিটরে তীর, হাইলাইট, আঁকি বা লেখা যোগ করুন।</td>
+        </tr>
+        <tr>
+          <th scope="row">ফল শেয়ার করুন</th>
+          <td>আপনার এডিটসহ আলাদা PNG সংরক্ষণ করুন ও সেই ফাইল শেয়ার করুন।</td>
+          <td>সম্পাদিত স্ক্রিনশট ডাউনলোড করুন বা শেয়ারিং লিঙ্ক বানান।</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>ঢেকে দেওয়ার বক্স শুধু এক্সপোর্ট করা কপিতে লাগে। মূল ছবি আর চ্যাটে আগে থেকে যুক্ত থাকা ইমেজ যেমন ছিল তেমনই থাকে।</p>
+    <p>Scrnli-এর <a href="https://scrnli.com/" target="_blank" rel="noopener">স্ক্রিনশট টুল</a> ও <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">এক্সটেনশন টিউটোরিয়াল</a> দেখুন।</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

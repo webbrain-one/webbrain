@@ -885,6 +885,33 @@
     },
     {
       "slug": "full-page-screenshot",
+      "comparisons": [
+        {
+          "id": "scrnli",
+          "product": "Scrnli",
+          "heading": "WebBrain vs. Scrnli for annotating screenshots",
+          "columns": ["Task","WebBrain","Scrnli"],
+          "rows": [
+            [
+              "Capture a page",
+              "Capture the visible tab or the full page, including supported scrolling panels.",
+              "Choose the entire page, the visible area or a selected region."
+            ],
+            [
+              "Mark a detail",
+              "Open **Mark up** to draw an arrow, highlight text or cover a detail with a solid box.",
+              "Add arrows, highlights, drawings or text in the screenshot editor."
+            ],
+            [
+              "Share the result",
+              "Save a separate PNG with your edits and share that file.",
+              "Download the edited screenshot or create a sharing link."
+            ]
+          ],
+          "note": "Cover boxes apply only to the exported copy. The original and any image already attached to your chat stay unchanged.",
+          "sources": "See [Scrnli’s screenshot tools](https://scrnli.com/) and [Scrnli’s extension tutorial](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "relatedGroup": "browser-tools",
       "intent": "Full-page screenshot",
       "title": "Capture a whole page in one PNG",
@@ -913,7 +940,7 @@
         },
         {
           "title": "Check the preview",
-          "body": "Choose **Save as…** to keep the PNG. If you send a message with the image attached, check it for private details first."
+          "body": "Choose **Save as…** for the original PNG or **Mark up** to save an edited copy. Check any chat attachment separately before sending."
         }
       ],
       "faq": [
@@ -1337,7 +1364,7 @@
       "useCases": [
         { "title": "Evaluate a dependency", "body": "Decide whether a library is maintained, licensed and safe before you add it." },
         { "title": "Debug faster", "body": "Turn a wall of red stack-trace text into a cause and fix steps." },
-        { "title": "Triage issues & CI", "body": "Read a bug report or a failed build and get the next action." },
+        { "title": "Triage issues & CI", "body": "Review a bug report or failed build. To show the problem, [compare screenshot markup in WebBrain and Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)." },
         { "title": "Learn a new API", "body": "Pull real usage examples and docs without leaving the tab." }
       ],
       "faq": [

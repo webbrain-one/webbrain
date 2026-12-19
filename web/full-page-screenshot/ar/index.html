@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>حمّل الصفحة</h3><p>افتح الصفحة ووسّع الأقسام التي تريد الاحتفاظ بها. وانتظر تحميل الصور وغيرها من المحتوى.</p></div>
       <div class="step-card"><h3>التقط كامل الطول</h3><p>اكتب <code>/screenshot --full-page</code> في WebBrain. واترك التبويب ثابتًا بينما يمرّر WebBrain ويعيدك إلى موضعك.</p></div>
-      <div class="step-card"><h3>راجع المعاينة</h3><p>اختر <strong>حفظ باسم…</strong> للاحتفاظ بملف PNG. وإن أرسلت رسالة مرفقًا بها الصورة، فراجعها أولًا بحثًا عن تفاصيل خاصة.</p></div>
+      <div class="step-card"><h3>راجع المعاينة</h3><p>اختر <strong>حفظ باسم…</strong> للاحتفاظ بملف PNG الأصلي، أو <strong>إضافة علامات</strong> لحفظ نسخة محرّرة. وراجع أي مرفق في المحادثة على حدة قبل الإرسال.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">مقارنة بين WebBrain وScrnli: التعليق على لقطات الشاشة</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">المهمة</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">التقط صفحة</th>
+          <td>التقط التبويب المرئي أو الصفحة كاملة، بما فيها المناطق القابلة للتمرير المدعومة.</td>
+          <td>اختر الصفحة كاملة، أو المنطقة المرئية، أو منطقة محدّدة.</td>
+        </tr>
+        <tr>
+          <th scope="row">أشِر إلى تفصيل</th>
+          <td>افتح <strong>إضافة علامات</strong> لترسم سهمًا أو تميّز نصًا أو تغطي تفصيلًا بمربع مصمت.</td>
+          <td>أضِف أسهمًا وتمايزات ورسومات أو نصًا في محرّر لقطات الشاشة.</td>
+        </tr>
+        <tr>
+          <th scope="row">شارك النتيجة</th>
+          <td>احفظ ملف PNG منفصلًا بتعديلاتك وشاركه.</td>
+          <td>نزّل اللقطة بعد تحريرها أو أنشئ رابط مشاركة.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>تُطبَّق مربعات التغطية على النسخة المصدَّرة فقط. ويبقى الأصل وأي صورة مرفقة أصلًا بمحادثتك دون تغيير.</p>
+    <p>اطّلع على <a href="https://scrnli.com/" target="_blank" rel="noopener">أدوات لقطات الشاشة في Scrnli</a> و<a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">دليل استخدام إضافة Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

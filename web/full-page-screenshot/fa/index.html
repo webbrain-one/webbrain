@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>صفحه را بارگذاری کنید</h3><p>صفحه را باز کنید و هر بخشی را که می‌خواهید نگه دارید بازش کنید. صبر کنید تصویرها و سایر محتوا بارگذاری شوند.</p></div>
       <div class="step-card"><h3>کل طول صفحه را ثبت کنید</h3><p>در WebBrain تایپ کنید <code>/screenshot --full-page</code>. تا وقتی WebBrain اسکرول می‌کند و موقعیت شما را بازمی‌گرداند، برگه را بی‌حرکت نگه دارید.</p></div>
-      <div class="step-card"><h3>پیش‌نمایش را بررسی کنید</h3><p>برای نگه‌داشتن PNG گزینهٔ <strong>ذخیره به عنوان…</strong> را انتخاب کنید. اگر پیامی با تصویر پیوست می‌فرستید، اول آن را از نظر جزئیات خصوصی بررسی کنید.</p></div>
+      <div class="step-card"><h3>پیش‌نمایش را بررسی کنید</h3><p>برای PNG اصلی <strong>ذخیره به عنوان…</strong> را انتخاب کنید یا برای ذخیرهٔ نسخهٔ ویرایش‌شده <strong>نشانه‌گذاری</strong> را بزنید. پیش از فرستادن، هر پیوست چت را جداگانه از نظر جزئیات خصوصی بررسی کنید.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">مقایسه WebBrain و Scrnli: نشانه‌گذاری نماگرفت</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">کار</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">گرفتن نماگرفت صفحه</th>
+          <td>از برگه قابل‌مشاهده یا کل صفحه، شامل پنل‌های اسکرول‌شدنی پشتیبانی‌شده، نماگرفت بگیرید.</td>
+          <td>کل صفحه، ناحیه قابل‌مشاهده یا یک ناحیه انتخابی را برگزینید.</td>
+        </tr>
+        <tr>
+          <th scope="row">نشانه‌گذاری یک جزئیات</th>
+          <td>با <strong>نشانه‌گذاری</strong> پیکان بکشید، متن را برجسته کنید یا جزئیات را با کادر توپُر بپوشانید.</td>
+          <td>در ویرایشگر نماگرفت، پیکان، برجسته‌سازی، طرح یا متن بیفزایید.</td>
+        </tr>
+        <tr>
+          <th scope="row">اشتراک نتیجه</th>
+          <td>نسخهٔ PNG جدا با ویرایش‌هایتان ذخیره و همان فایل را به اشتراک بگذارید.</td>
+          <td>نماگرفت ویرایش‌شده را دانلود کنید یا پیوند اشتراک بسازید.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>کادرهای پوشاننده فقط روی نسخه برون‌رفته اثر می‌گذارند. تصویر اصلی و هر تصویرِ پیوست‌شده به چت دست‌نخورده می‌ماند.</p>
+    <p>به <a href="https://scrnli.com/" target="_blank" rel="noopener">ابزارهای نماگرفت Scrnli</a> و <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">آموزش افزونه Scrnli</a> سر بزنید.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

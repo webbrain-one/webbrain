@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Laad de pagina</h3><p>Open de pagina en klap secties uit die je wilt behouden. Wacht tot afbeeldingen en andere inhoud zijn geladen.</p></div>
       <div class="step-card"><h3>Leg de volledige lengte vast</h3><p>Typ <code>/screenshot --full-page</code> in WebBrain. Laat het tabblad met rust terwijl WebBrain scrollt en je positie herstelt.</p></div>
-      <div class="step-card"><h3>Bekijk de voorvertoning</h3><p>Kies <strong>Opslaan als…</strong> om de PNG te bewaren. Als je een bericht met de afbeelding als bijlage verstuurt, controleer hem dan eerst op privédetails.</p></div>
+      <div class="step-card"><h3>Bekijk de voorvertoning</h3><p>Kies <strong>Opslaan als…</strong> voor de originele PNG of <strong>Markeren</strong> om een bewerkte kopie op te slaan. Controleer een bijlage in je chat apart voordat je verzendt.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain versus Scrnli: screenshots annoteren</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Een pagina vastleggen</th>
+          <td>Leg het zichtbare tabblad of de hele pagina vast, inclusief ondersteunde scrollende panelen.</td>
+          <td>Kies de hele pagina, het zichtbare gebied of een geselecteerd gebied.</td>
+        </tr>
+        <tr>
+          <th scope="row">Een detail markeren</th>
+          <td>Open <strong>Markeren</strong> om een pijl te tekenen, tekst te arcen of een detail af te dekken met een effen vak.</td>
+          <td>Voeg pijlen, markeringen, tekeningen of tekst toe in de screenshot-editor.</td>
+        </tr>
+        <tr>
+          <th scope="row">Het resultaat delen</th>
+          <td>Sla een aparte PNG op met je bewerkingen en deel dat bestand.</td>
+          <td>Download de bewerkte screenshot of maak een deellink.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Afdekvakken gelden alleen voor de geëxporteerde kopie. Het origineel en elke afbeelding die al aan je chat is toegevoegd, blijven onveranderd.</p>
+    <p>Zie de <a href="https://scrnli.com/" target="_blank" rel="noopener">screenshottools van Scrnli</a> en de <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">extensietutorial van Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

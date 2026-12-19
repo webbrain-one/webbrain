@@ -943,6 +943,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain und Scrnli im Vergleich: Screenshots annotieren",
+          "columns": [
+            "Aufgabe",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Seite erfassen",
+              "Sichtbaren Tab oder ganze Seite erfassen, einschließlich unterstützter Scroll-Panels.",
+              "Ganze Seite, sichtbarer Bereich oder ausgewählter Ausschnitt."
+            ],
+            [
+              "Detail markieren",
+              "**Markieren** öffnen, um einen Pfeil zu zeichnen, Text hervorzuheben oder ein Detail mit einem blickdichten Kasten abzudecken.",
+              "Pfeile, Hervorhebungen, Zeichnungen oder Text im Screenshot-Editor hinzufügen."
+            ],
+            [
+              "Ergebnis teilen",
+              "Eigenes PNG mit den Bearbeitungen speichern und diese Datei teilen.",
+              "Bearbeiteten Screenshot herunterladen oder Freigabelink erstellen."
+            ]
+          ],
+          "note": "Abdeckkästen gelten nur für die exportierte Kopie. Das Original und bereits im Chat angehängte Bilder bleiben unverändert.",
+          "sources": "Siehe die [Screenshot-Tools von Scrnli](https://scrnli.com/) und das [Erweiterungs-Tutorial von Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Ganzseiten-Screenshot",
@@ -972,7 +1001,7 @@
         },
         {
           "title": "Prüfen Sie die Vorschau",
-          "body": "Wählen Sie **Speichern unter…**, um das PNG zu behalten. Wenn Sie eine Nachricht mit dem angehängten Bild senden, prüfen Sie es zuerst auf private Details."
+          "body": "Wählen Sie **Speichern unter…** für das Original-PNG oder **Markieren**, um eine bearbeitete Kopie zu speichern. Prüfen Sie Chat-Anhänge vor dem Senden separat."
         }
       ],
       "faq": [
@@ -1428,7 +1457,7 @@
         },
         {
           "title": "Issues & CI triagieren",
-          "body": "Lesen Sie einen Bug-Report oder einen fehlgeschlagenen Build und erhalten Sie die nächste Aktion."
+          "body": "Prüfen Sie einen Bug-Report oder einen fehlgeschlagenen Build. Um das Problem zu zeigen: [WebBrain und Scrnli im Vergleich: Screenshots annotieren](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Eine neue API lernen",

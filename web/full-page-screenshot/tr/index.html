@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Sayfayı yükleyin</h3><p>Sayfayı açın ve saklamak istediğiniz bölümleri genişletin. Görsellerin ve diğer içeriğin yüklenmesini bekleyin.</p></div>
       <div class="step-card"><h3>Tüm uzunluğu yakalayın</h3><p>WebBrain&#39;de <code>/screenshot --full-page</code> yazın. WebBrain kaydırıp konumunuzu geri yüklerken sekmeyi hareketsiz bırakın.</p></div>
-      <div class="step-card"><h3>Önizlemeyi kontrol edin</h3><p>PNG&#39;yi saklamak için <strong>Farklı kaydet…</strong> seçin. Görüntü ekli bir mesaj gönderirseniz, önce gizli ayrıntılar için kontrol edin.</p></div>
+      <div class="step-card"><h3>Önizlemeyi kontrol edin</h3><p>Orijinal PNG için <strong>Farklı kaydet…</strong> seçin ya da düzenlenmiş bir kopya kaydetmek için <strong>İşaretle</strong>&#39;yi kullanın. Göndermeden önce sohbete eklenen dosyaları ayrıca kontrol edin.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain ve Scrnli karşılaştırması: Ekran görüntüsü işaretleme</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Görev</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Sayfa yakalama</th>
+          <td>Görünen sekmeyi veya desteklenen kaydırılabilir paneller dahil tüm sayfayı yakalayın.</td>
+          <td>Tüm sayfayı, görünen alanı veya seçili bir bölgeyi yakalamayı seçin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Ayrıntı işaretleme</th>
+          <td><strong>İşaretle</strong>&#39;yi açın; ok çizin, metni vurgulayın veya bir ayrıntıyı dolu bir kutuyla kapatın.</td>
+          <td>Ekran görüntüsü düzenleyicisinde ok, vurgu, çizim veya metin ekleyin.</td>
+        </tr>
+        <tr>
+          <th scope="row">Sonucu paylaşma</th>
+          <td>Düzenlemelerinizi ayrı bir PNG olarak kaydedin ve o dosyayı paylaşın.</td>
+          <td>Düzenlenmiş ekran görüntüsünü indirin veya paylaşım bağlantısı oluşturun.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Kapatma kutuları yalnızca dışa aktarılan kopyaya uygulanır. Orijinal ve sohbete zaten eklenmiş görseller değişmeden kalır.</p>
+    <p>Scrnli&#39;nin <a href="https://scrnli.com/" target="_blank" rel="noopener">ekran görüntüsü araçlarına</a> ve <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">uzantı eğitimine</a> bakın.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

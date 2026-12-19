@@ -943,6 +943,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "Comparatif WebBrain et Scrnli : annoter une capture d’écran",
+          "columns": [
+            "Tâche",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Capturer une page",
+              "Capturez l’onglet visible ou la page entière, y compris les panneaux défilants pris en charge.",
+              "Choisissez la page entière, la zone visible ou une région sélectionnée."
+            ],
+            [
+              "Annoter un détail",
+              "Ouvrez **Annoter** pour tracer une flèche, surligner du texte ou masquer un détail avec un cadre opaque.",
+              "Ajoutez des flèches, des surlignages, des dessins ou du texte dans l’éditeur de capture d’écran."
+            ],
+            [
+              "Partager le résultat",
+              "Enregistrez un PNG distinct reprenant vos annotations, puis partagez ce fichier.",
+              "Téléchargez la capture modifiée ou créez un lien de partage."
+            ]
+          ],
+          "note": "Les cadres de masquage ne s’appliquent qu’à la copie exportée. L’original et toute image déjà jointe à votre conversation restent inchangés.",
+          "sources": "Voir les [outils de capture d’écran de Scrnli](https://scrnli.com/) et le [tutoriel de l’extension Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Capture d’écran pleine page",
@@ -972,7 +1001,7 @@
         },
         {
           "title": "Vérifiez l’aperçu",
-          "body": "Choisissez **Enregistrer sous…** pour conserver le PNG. Si vous envoyez un message avec l’image jointe, vérifiez d’abord qu’elle ne contient pas d’informations privées."
+          "body": "Choisissez **Enregistrer sous…** pour le PNG d’origine ou **Annoter** pour enregistrer une copie modifiée. Vérifiez séparément toute image jointe à votre conversation avant l’envoi."
         }
       ],
       "faq": [
@@ -1428,7 +1457,7 @@
         },
         {
           "title": "Trier issues & CI",
-          "body": "Lisez un rapport de bug ou un build en échec et obtenez la prochaine action."
+          "body": "Lisez un rapport de bug ou un build en échec. Pour montrer le problème, [Comparatif WebBrain et Scrnli : annoter une capture d’écran](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Apprendre une nouvelle API",

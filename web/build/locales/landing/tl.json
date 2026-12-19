@@ -943,6 +943,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. Scrnli: pag-marka ng screenshot",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Kunin ang page",
+              "Kunin ang nakikitang tab o ang buong page, kabilang ang mga supported scrolling panel.",
+              "Piliin ang buong page, ang nakikitang area o isang napiling rehiyon."
+            ],
+            [
+              "Markahan ang detalye",
+              "Buksan ang **Markahan** para gumuhit ng palaso, i-highlight ang teksto o takpan ang detalye ng solidong kahon.",
+              "Magdagdag ng palaso, highlight, guhit o teksto sa screenshot editor."
+            ],
+            [
+              "Ibahagi ang resulta",
+              "Mag-save ng hiwalay na PNG na may mga edit mo at ibahagi ang file na iyon.",
+              "I-download ang in-edit na screenshot o gumawa ng sharing link."
+            ]
+          ],
+          "note": "Nailalapat lang ang mga kahong pantakop sa na-export na kopya. Nananatiling hindi binago ang orihinal at ang anumang larawan na kalakip na sa chat mo.",
+          "sources": "Tingnan ang [mga tool sa screenshot ng Scrnli](https://scrnli.com/) at ang [tutorial sa extension ng Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Screenshot ng buong page",
@@ -972,7 +1001,7 @@
         },
         {
           "title": "Suriin ang preview",
-          "body": "Piliin ang **I-save bilang…** para itago ang PNG. Kung magpapadala ka ng mensahe na kalakip ang larawan, suriin muna ito para sa mga pribadong detalye."
+          "body": "Piliin ang **I-save bilang…** para sa orihinal na PNG o **Markahan** para mag-save ng in-edit na kopya. Suriin nang hiwalay ang anumang kalakip sa chat bago ipadala."
         }
       ],
       "faq": [
@@ -1428,7 +1457,7 @@
         },
         {
           "title": "Triage ng issue at CI",
-          "body": "Basahin ang bug report o nabigong build at makuha ang susunod na aksyon."
+          "body": "Suriin ang ulat ng bug o ang nabigong build. Para ipakita ang problema, [ihambing ang pag-marka ng screenshot sa WebBrain at Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Matuto ng bagong API",

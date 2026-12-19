@@ -609,6 +609,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -831,8 +854,36 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div class="steps">
       <div class="step-card"><h3>Laden Sie die Seite</h3><p>Öffnen Sie die Seite und erweitern Sie alle Abschnitte, die Sie behalten möchten. Warten Sie, bis Bilder und andere Inhalte geladen sind.</p></div>
       <div class="step-card"><h3>Erfassen Sie die volle Länge</h3><p>Tippen Sie <code>/screenshot --full-page</code> in WebBrain. Lassen Sie den Tab still stehen, während WebBrain scrollt und Ihre Position wiederherstellt.</p></div>
-      <div class="step-card"><h3>Prüfen Sie die Vorschau</h3><p>Wählen Sie <strong>Speichern unter…</strong>, um das PNG zu behalten. Wenn Sie eine Nachricht mit dem angehängten Bild senden, prüfen Sie es zuerst auf private Details.</p></div>
+      <div class="step-card"><h3>Prüfen Sie die Vorschau</h3><p>Wählen Sie <strong>Speichern unter…</strong> für das Original-PNG oder <strong>Markieren</strong>, um eine bearbeitete Kopie zu speichern. Prüfen Sie Chat-Anhänge vor dem Senden separat.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-scrnli" aria-labelledby="scrnli-title">
+    <h2 id="scrnli-title">WebBrain und Scrnli im Vergleich: Screenshots annotieren</h2>
+    <table aria-labelledby="scrnli-title">
+      <thead>
+        <tr><th scope="col">Aufgabe</th><th scope="col">WebBrain</th><th scope="col">Scrnli</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Seite erfassen</th>
+          <td>Sichtbaren Tab oder ganze Seite erfassen, einschließlich unterstützter Scroll-Panels.</td>
+          <td>Ganze Seite, sichtbarer Bereich oder ausgewählter Ausschnitt.</td>
+        </tr>
+        <tr>
+          <th scope="row">Detail markieren</th>
+          <td><strong>Markieren</strong> öffnen, um einen Pfeil zu zeichnen, Text hervorzuheben oder ein Detail mit einem blickdichten Kasten abzudecken.</td>
+          <td>Pfeile, Hervorhebungen, Zeichnungen oder Text im Screenshot-Editor hinzufügen.</td>
+        </tr>
+        <tr>
+          <th scope="row">Ergebnis teilen</th>
+          <td>Eigenes PNG mit den Bearbeitungen speichern und diese Datei teilen.</td>
+          <td>Bearbeiteten Screenshot herunterladen oder Freigabelink erstellen.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Abdeckkästen gelten nur für die exportierte Kopie. Das Original und bereits im Chat angehängte Bilder bleiben unverändert.</p>
+    <p>Siehe die <a href="https://scrnli.com/" target="_blank" rel="noopener">Screenshot-Tools von Scrnli</a> und das <a href="https://scrnli.com/how-to-use-scrnli-extension" target="_blank" rel="noopener">Erweiterungs-Tutorial von Scrnli</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

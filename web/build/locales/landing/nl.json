@@ -943,6 +943,35 @@
       ]
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain versus Scrnli: screenshots annoteren",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "Een pagina vastleggen",
+              "Leg het zichtbare tabblad of de hele pagina vast, inclusief ondersteunde scrollende panelen.",
+              "Kies de hele pagina, het zichtbare gebied of een geselecteerd gebied."
+            ],
+            [
+              "Een detail markeren",
+              "Open **Markeren** om een pijl te tekenen, tekst te arcen of een detail af te dekken met een effen vak.",
+              "Voeg pijlen, markeringen, tekeningen of tekst toe in de screenshot-editor."
+            ],
+            [
+              "Het resultaat delen",
+              "Sla een aparte PNG op met je bewerkingen en deel dat bestand.",
+              "Download de bewerkte screenshot of maak een deellink."
+            ]
+          ],
+          "note": "Afdekvakken gelden alleen voor de geëxporteerde kopie. Het origineel en elke afbeelding die al aan je chat is toegevoegd, blijven onveranderd.",
+          "sources": "Zie de [screenshottools van Scrnli](https://scrnli.com/) en de [extensietutorial van Scrnli](https://scrnli.com/how-to-use-scrnli-extension)."
+        }
+      ],
       "slug": "full-page-screenshot",
       "relatedGroup": "browser-tools",
       "intent": "Volledige-pagina-screenshot",
@@ -972,7 +1001,7 @@
         },
         {
           "title": "Bekijk de voorvertoning",
-          "body": "Kies **Opslaan als…** om de PNG te bewaren. Als je een bericht met de afbeelding als bijlage verstuurt, controleer hem dan eerst op privédetails."
+          "body": "Kies **Opslaan als…** voor de originele PNG of **Markeren** om een bewerkte kopie op te slaan. Controleer een bijlage in je chat apart voordat je verzendt."
         }
       ],
       "faq": [
@@ -1428,7 +1457,7 @@
         },
         {
           "title": "Issues & CI triëren",
-          "body": "Lees een bugrapport of een mislukte build en krijg de volgende actie."
+          "body": "Bekijk een bugrapport of een mislukte build. Om het probleem te tonen, [vergelijk de screenshotmarkering van WebBrain en Scrnli](/full-page-screenshot/#webbrain-vs-scrnli)."
         },
         {
           "title": "Een nieuwe API leren",
