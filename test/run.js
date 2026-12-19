@@ -46829,9 +46829,23 @@ test('every webbrain.one page shares one footer', () => {
     // The homepage adds a no-JavaScript language list.
     return block[0].replace(/\n\s*<div class="wb-footer-languages">[\s\S]*?<\/div>/, '');
   };
-  const blogPosts = fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(ROOT, 'web/blog', entry.name, 'index.html')))
-    .map((entry) => `web/blog/${entry.name}/index.html`);
+  // Blog pages include the English archive plus every /blog/<lang>/ tree.
+  const blogLocales = new Set(
+    JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/languages.json'), 'utf8')).map((l) => l.code),
+  );
+  const blogPosts = [];
+  for (const entry of fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name === 'posts' || entry.name === 'tag') continue;
+    const base = path.join(ROOT, 'web/blog', entry.name);
+    if (fs.existsSync(path.join(base, 'index.html'))) blogPosts.push(`web/blog/${entry.name}/index.html`);
+    if (!blogLocales.has(entry.name)) continue;
+    for (const sub of fs.readdirSync(base, { withFileTypes: true })) {
+      if (sub.isDirectory() && sub.name !== 'tag'
+          && fs.existsSync(path.join(base, sub.name, 'index.html'))) {
+        blogPosts.push(`web/blog/${entry.name}/${sub.name}/index.html`);
+      }
+    }
+  }
   const docsPages = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -46855,7 +46869,7 @@ test('every webbrain.one page shares one footer', () => {
     ...blogPosts,
     ...docsPages,
   ]) {
-    const locale = rel.match(/^web\/docs\/([a-z]{2})\//)?.[1];
+    const locale = rel.match(/^web\/(?:docs|blog)\/([a-z]{2})\//)?.[1];
     const localizedHome = locale && `web/${locale}/index.html`;
     const expectedFooter = localizedHome && fs.existsSync(path.join(ROOT, localizedHome)) ? footerOf(localizedHome) : reference;
     assert.equal(footerOf(rel), expectedFooter, `${rel}: footer differs from its homepage footer`);
@@ -46895,6 +46909,46 @@ test('the Desktop page moves its language options into a top select box', () => 
     assert.match(html, /window\.location\.assign\(route\)/, `${rel}: the select should navigate on change`);
     // The header wraps on narrow viewports so the picker and link fit.
     assert.match(html, /@media \(max-width: 520px\)[\s\S]*?\.desktop-nav \{ flex-wrap: wrap/, `${rel}: header should wrap on narrow screens`);
+  }
+});
+
+test('the blog is localized into every site language with a top language picker', () => {
+  const locales = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/build/languages.json'), 'utf8'));
+  const codes = locales.map((l) => l.code);
+  const optionPattern = new RegExp(
+    codes.map((code) => `<option value="${code}"`).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'g',
+  );
+  // The blog index and every locale's blog index exist and carry the picker.
+  const blogIndexPages = ['web/blog/index.html'].concat(
+    codes.filter((code) => code !== 'en').map((code) => `web/blog/${code}/index.html`),
+  );
+  for (const rel of blogIndexPages) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const optionCodes = [...html.matchAll(/<select class="lang-dropdown"[\s\S]*?<\/select>/g)]
+      .flatMap((m) => [...m[0].matchAll(/<option value="([a-z]{2})"/g)].map((o) => o[1]));
+    assert.ok(optionCodes.length, `${rel}: top language select missing`);
+    assert.deepEqual([...new Set(optionCodes)].sort(), [...codes].sort(), `${rel}: picker should list every site language`);
+  }
+  // Every English post exists in every locale with matching hreflang alternates.
+  const englishPosts = fs.readdirSync(path.join(ROOT, 'web/blog'), { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !['posts', 'tag', ...codes].includes(e.name)
+      && fs.existsSync(path.join(ROOT, 'web/blog', e.name, 'index.html')))
+    .map((e) => e.name);
+  assert.ok(englishPosts.length > 10, 'blog: English posts should be found');
+  for (const slug of englishPosts) {
+    for (const code of codes) {
+      const rel = code === 'en' ? `web/blog/${slug}/index.html` : `web/blog/${code}/${slug}/index.html`;
+      assert.ok(fs.existsSync(path.join(ROOT, rel)), `blog: ${slug} missing in ${code}`);
+      const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      const language = locales.find((l) => l.code === code);
+      assert.ok(html.startsWith('<!DOCTYPE html>\n<html lang="' + code + '"'), `${rel}: wrong html lang`);
+      if (language.dir === 'rtl') assert.ok(html.includes(`<html lang="${code}" dir="rtl">`), `${rel}: RTL locale should set dir="rtl"`);
+      const hreflangs = [...html.matchAll(/<link rel="alternate" hreflang="([a-z-]+)"/g)].map((m) => m[1]);
+      assert.ok(hreflangs.includes('en') && hreflangs.includes(code) && hreflangs.includes('x-default'),
+        `${rel}: hreflang alternates incomplete`);
+      assert.ok(html.includes(`"inLanguage": "${language.bcp47}"`), `${rel}: JSON-LD inLanguage missing`);
+    }
   }
 });
 

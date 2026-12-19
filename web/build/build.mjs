@@ -412,6 +412,16 @@ function faqUrlFor(locale) {
   return `${SITE_ORIGIN}${faqPathFor(locale)}`;
 }
 
+// Localized blog archives live under /blog/<code>/ like /docs/<code>/; the
+// English archive stays at /blog/. Mirror blogPath() in scripts/build-blog.mjs.
+function blogPathFor(locale) {
+  return locale.isDefault ? '/blog/' : `/blog/${locale.code}/`;
+}
+
+function blogUrlFor(locale) {
+  return `${SITE_ORIGIN}${blogPathFor(locale)}`;
+}
+
 // Locales that have a full translated user-guide set under /docs/<code>/.
 const TRANSLATED_DOCS_LANGS = ['zh', 'hi', 'fr', 'es', 'de', 'ar', 'tr', 'nl', 'id', 'tl'];
 const TRANSLATED_DOCS = Object.fromEntries(TRANSLATED_DOCS_LANGS.map((code) => [code, `/docs/${code}/`]));
@@ -1312,7 +1322,7 @@ async function main() {
     ...LOCALES.map((l) => ({ loc: faqUrlFor(l), alternates: 'faq' })),
     { loc: `${SITE_ORIGIN}/privacy` },
     { loc: `${SITE_ORIGIN}/subscribe/` },
-    { loc: `${SITE_ORIGIN}/blog/` },
+    ...LOCALES.map((l) => ({ loc: blogUrlFor(l), alternates: 'blog' })),
     { loc: `${SITE_ORIGIN}/ambassadors/` },
     { loc: `${SITE_ORIGIN}/docs/` },
     { loc: `${SITE_ORIGIN}/docs/settings/` },
@@ -1347,6 +1357,7 @@ async function main() {
         desktop: desktopUrlFor,
         faq: faqUrlFor,
         home: homeUrlFor,
+        blog: blogUrlFor,
         websites: websitesUrlFor,
         landing: (l) => `${SITE_ORIGIN}${landingPathFor(u.slug, l.isDefault ? null : l.code)}`,
         'use-case': (l) => `${SITE_ORIGIN}${useCasePathFor(u.slug, l.isDefault ? null : l.code)}`,

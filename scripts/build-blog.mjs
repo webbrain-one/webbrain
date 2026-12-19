@@ -7,6 +7,13 @@
  *   web/blog/<slug>/index.html
  *   web/blog/tag/<tag-slug>/index.html
  *
+ * Translations live in web/blog/posts/<lang>/<slug>.md for every locale in
+ * web/build/languages.json and build to web/blog/<lang>/... with the same
+ * layout (the /docs/<lang>/ convention). A translated post keeps the English
+ * slug, date, tags, and keywords; its title, description, excerpt, lede,
+ * intro, and body are translated. Blog chrome strings come from
+ * web/build/locales/blog/<lang>.json.
+ *
  * Markdown files use a small front-matter block:
  *
  * ---
@@ -44,7 +51,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PLAUSIBLE_ANALYTICS } from '../web/build/plausible.mjs';
-import { SITE_FOOTER_STYLES, siteFooter } from '../web/build/site-footer.mjs';
+import { SITE_FOOTER_STYLES, USE_CASES, WEBSITES_LAUNCHED, siteFooter } from '../web/build/site-footer.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -57,28 +64,101 @@ const SOCIAL_IMAGE_PATH = '/og-image.png';
 const TWITTER_IMAGE_PATH = '/twitter-image.png';
 const SOCIAL_IMAGE_WIDTH = 1200;
 const SOCIAL_IMAGE_HEIGHT = 630;
-// The blog is English-only; its footer uses the English site strings.
-const ENGLISH_STRINGS = JSON.parse(readFileSync(path.join(REPO_ROOT, 'web', 'build', 'locales', 'en.json'), 'utf8'));
+const LOCALES_DIR = path.join(REPO_ROOT, 'web', 'build', 'locales');
+const BLOG_UI_DIR = path.join(LOCALES_DIR, 'blog');
 
-// Labels use each language's own script, matching web/build/template.html's
-// dropdown — keep the two lists in sync when adding a new locale.
-const LOCALES = [
-  { code: 'en', label: 'English', path: '/' },
-  { code: 'es', label: 'Español', path: '/es/' },
-  { code: 'fr', label: 'Français', path: '/fr/' },
-  { code: 'tr', label: 'Türkçe', path: '/tr/' },
-  { code: 'zh', label: '中文', path: '/zh/' },
-  { code: 'ru', label: 'Русский', path: '/ru/' },
-  { code: 'uk', label: 'Українська', path: '/uk/' },
-  { code: 'ar', label: 'العربية', path: '/ar/' },
-  { code: 'ja', label: '日本語', path: '/ja/' },
-  { code: 'ko', label: '한국어', path: '/ko/' },
-  { code: 'id', label: 'Bahasa Indonesia', path: '/id/' },
-  { code: 'th', label: 'ไทย', path: '/th/' },
-  { code: 'ms', label: 'Bahasa Melayu', path: '/ms/' },
-  { code: 'tl', label: 'Filipino', path: '/tl/' },
-  { code: 'he', label: 'עברית', path: '/he/' },
-];
+// The blog is localized into every language the site supports; the language
+// picker labels use each language's own script, matching the dropdown in
+// web/build/template.html. languages.json is the single source of truth.
+const SITE_LANGUAGES = JSON.parse(readFileSync(path.join(REPO_ROOT, 'web', 'build', 'languages.json'), 'utf8'));
+const DEFAULT_LOCALE = SITE_LANGUAGES.find((l) => l.isDefault) || SITE_LANGUAGES[0];
+const LOCALE_CODES = SITE_LANGUAGES.map((l) => l.code);
+
+// Locales that have a full translated user-guide set under /docs/<code>/.
+// Mirror TRANSLATED_DOCS_LANGS in web/build/build.mjs.
+const TRANSLATED_DOCS_LANGS = new Set(['zh', 'hi', 'fr', 'es', 'de', 'ar', 'tr', 'nl', 'id', 'tl']);
+// Locales with a localized /websites/ page. Mirror WEBSITES_LANGS in build.mjs.
+const WEBSITES_LANGS = new Set(['tr', 'fr', 'zh']);
+
+function readJson(file) {
+  return JSON.parse(readFileSync(file, 'utf8'));
+}
+
+// Shared site dictionary (footer, nav labels) for a locale, with English
+// fallback for keys the locale file has not translated yet.
+const SITE_DICTS = new Map();
+function siteDict(code) {
+  if (!SITE_DICTS.has(code)) {
+    const en = readJson(path.join(LOCALES_DIR, 'en.json'));
+    SITE_DICTS.set(code, code === 'en' ? en : { ...en, ...readJson(path.join(LOCALES_DIR, `${code}.json`)) });
+  }
+  return SITE_DICTS.get(code);
+}
+
+// Blog-only chrome strings for a locale.
+const BLOG_UI = new Map();
+function blogUi(code) {
+  if (!BLOG_UI.has(code)) {
+    const en = readJson(path.join(BLOG_UI_DIR, 'en.json'));
+    BLOG_UI.set(code, code === 'en' || !existsSync(path.join(BLOG_UI_DIR, `${code}.json`))
+      ? en
+      : { ...en, ...readJson(path.join(BLOG_UI_DIR, `${code}.json`)) });
+  }
+  return BLOG_UI.get(code);
+}
+
+// Per-locale rendering context: language metadata plus both dictionaries.
+const LOCALE_DATA = new Map();
+for (const language of SITE_LANGUAGES) {
+  LOCALE_DATA.set(language.code, {
+    code: language.code,
+    bcp47: language.bcp47,
+    label: language.label,
+    dir: language.dir,
+    isDefault: language.isDefault,
+    ui: blogUi(language.code),
+    dict: siteDict(language.code),
+  });
+}
+function localeData(code) {
+  const data = LOCALE_DATA.get(code);
+  if (!data) throw new Error(`Unknown blog locale: ${code}`);
+  return data;
+}
+
+// Localized use-case links for the shared footer, matching the localized
+// homepage footers built by web/build/build.mjs. English returns null so the
+// siteFooter default (identical to the English homepage) is used.
+const USE_CASE_LINKS = new Map();
+function useCaseLinks(code) {
+  if (code === 'en') return null;
+  if (!USE_CASE_LINKS.has(code)) {
+    const file = path.join(LOCALES_DIR, 'use-cases', `${code}.json`);
+    const titles = existsSync(file) ? new Map(readJson(file).map((u) => [u.slug, u.title])) : new Map();
+    USE_CASE_LINKS.set(code, USE_CASES.map((u) => ({
+      slug: u.slug,
+      title: titles.get(u.slug) || u.title,
+      href: `/use-cases/${u.slug}/${code}/`,
+      lang: code,
+    })));
+  }
+  return USE_CASE_LINKS.get(code);
+}
+
+// Blog URL path for a locale. The default locale keeps the English layout;
+// every other locale mirrors it under /blog/<code>/ like /docs/<code>/.
+function blogPath(code, suffix = '') {
+  const base = code === DEFAULT_LOCALE.code ? '/blog' : `/blog/${code}`;
+  return suffix ? `${base}/${suffix}` : base;
+}
+
+function homePath(code) {
+  return code === DEFAULT_LOCALE.code ? '/' : `/${code}/`;
+}
+
+function docsPath(code) {
+  return code === DEFAULT_LOCALE.code ? '/docs/' : (TRANSLATED_DOCS_LANGS.has(code) ? `/docs/${code}/` : '/docs/');
+}
 
 function parseArgs(argv) {
   const args = {
@@ -198,21 +278,13 @@ function truncateText(value, max = 180) {
 
 async function listMarkdownFiles(dir) {
   if (!existsSync(dir)) return [];
-
-  const files = [];
-  async function walk(current) {
-    const entries = await readdir(current, { withFileTypes: true });
-    for (const entry of entries) {
-      const full = path.join(current, entry.name);
-      if (entry.isDirectory()) {
-        await walk(full);
-      } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) {
-        files.push(full);
-      }
-    }
-  }
-  await walk(dir);
-  return files.sort((a, b) => a.localeCompare(b));
+  // Only the directory's own files count as posts of this locale; each
+  // subdirectory is a locale's translation set, discovered separately.
+  const entries = await readdir(dir, { withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.md'))
+    .map((entry) => path.join(dir, entry.name))
+    .sort((a, b) => a.localeCompare(b));
 }
 
 function parseFrontMatter(raw, filePath) {
@@ -665,22 +737,27 @@ function tagIconFile(slug) {
 
 function tagPillsHtml(post, className = 'post-tags') {
   if (!post.tags || !post.tags.length) return '';
+  const ui = post.ui;
   const pills = post.tags.map((label, index) => {
     const slug = post.tagSlugs[index];
     const icon = tagIconFile(slug);
     const iconHtml = icon
       ? `<img class="tag-pill-icon" src="/assets/providers/${escAttr(icon)}" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">`
       : '';
-    return `      <li><a class="tag-pill" data-shade="${tagShade(slug)}" href="/blog/tag/${escAttr(slug)}" aria-label="Posts tagged ${escAttr(label)}">${iconHtml}${escHtml(label)}</a></li>`;
+    const tagHref = blogPath(post.locale, `tag/${slug}`);
+    const aria = String(ui.tag_posts_aria).replace('{tag}', label);
+    return `      <li><a class="tag-pill" data-shade="${tagShade(slug)}" href="${escAttr(tagHref)}" aria-label="${escAttr(aria)}">${iconHtml}${escHtml(label)}</a></li>`;
   }).join('\n');
-  return `    <ul class="${escAttr(className)}" aria-label="Tags">\n${pills}\n    </ul>`;
+  return `    <ul class="${escAttr(className)}" aria-label="${escAttr(ui.tags_aria)}">\n${pills}\n    </ul>`;
 }
 
-async function buildPost(filePath, args) {
+async function buildPost(filePath, args, code = DEFAULT_LOCALE.code) {
   const raw = await readFile(filePath, 'utf8');
   const { meta, markdown } = parseFrontMatter(raw, filePath);
   if (meta.draft === true && !args.includeDrafts) return null;
 
+  const data = localeData(code);
+  const ui = data.ui;
   const extracted = extractTitleAndLede(markdown, meta);
   const title = extracted.title || path.basename(filePath, '.md');
   const slug = String(meta.slug || slugify(title)).trim();
@@ -691,8 +768,13 @@ async function buildPost(filePath, args) {
   const description = String(meta.description || truncateText(ledeText || htmlToPlain(bodyHtml), 180));
   const excerpt = String(meta.excerpt || description);
   const rawDate = meta.date ? String(meta.date) : (await stat(filePath)).mtime.toISOString().slice(0, 10);
-  const published = normalizeDate(rawDate);
-  const readTime = String(meta.readTime || meta.read_time || estimateReadTime(`${ledeText} ${htmlToPlain(bodyHtml)}`));
+  const published = normalizeDate(rawDate, data.bcp47);
+  // readTime front matter carries the English "N min read" form in every
+  // locale's file; rebuild it from the minute count so the unit is localized.
+  const rawReadTime = String(meta.readTime || meta.read_time || '');
+  const minutes = /^\s*(\d+)/.exec(rawReadTime)?.[1]
+    || String(estimateReadTime(`${ledeText} ${htmlToPlain(bodyHtml)}`));
+  const readTime = `${minutes} ${ui.min_read}`;
   const keywords = Array.isArray(meta.keywords)
     ? meta.keywords.map(String)
     : (typeof meta.keywords === 'string' ? meta.keywords.split(',').map((s) => s.trim()).filter(Boolean) : []);
@@ -702,6 +784,8 @@ async function buildPost(filePath, args) {
 
   return {
     filePath,
+    locale: code,
+    ui,
     gallery: meta.layout === 'gallery',
     title,
     slug,
@@ -720,8 +804,8 @@ async function buildPost(filePath, args) {
     ledeHtml,
     introHtml: typeof meta.intro === 'string' ? renderMarkdown(meta.intro, { allowHtml }) : '',
     bodyHtml,
-    urlPath: `/blog/${slug}`,
-    titleTag: String(meta.titleTag || meta.title_tag || `${title} - WebBrain Blog`),
+    urlPath: blogPath(code, slug),
+    titleTag: String(meta.titleTag || meta.title_tag || `${title} - ${ui.blog_title}`),
     ogTitle: String(meta.ogTitle || meta.og_title || title),
     ogDescription: String(meta.ogDescription || meta.og_description || description),
     twitterTitle: String(meta.twitterTitle || meta.twitter_title || meta.ogTitle || meta.og_title || title),
@@ -729,7 +813,7 @@ async function buildPost(filePath, args) {
   };
 }
 
-function normalizeDate(value) {
+function normalizeDate(value, bcp47 = 'en-US') {
   const raw = String(value || '').trim();
   const iso = /^\d{4}-\d{2}-\d{2}$/.test(raw)
     ? raw
@@ -737,7 +821,7 @@ function normalizeDate(value) {
   const date = new Date(`${iso}T00:00:00Z`);
   return {
     iso,
-    display: new Intl.DateTimeFormat('en-US', {
+    display: new Intl.DateTimeFormat(bcp47, {
       month: 'long',
       day: 'numeric',
       year: 'numeric',
@@ -748,7 +832,7 @@ function normalizeDate(value) {
 
 function estimateReadTime(text) {
   const words = String(text || '').trim().split(/\s+/).filter(Boolean).length;
-  return `${Math.max(1, Math.round(words / 220))} min read`;
+  return Math.max(1, Math.round(words / 220));
 }
 
 function sortPosts(posts) {
@@ -923,6 +1007,14 @@ function blogStyle() {
     }
     .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
     .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
     .theme-toggle {
       appearance: none;
       -webkit-appearance: none;
@@ -1196,7 +1288,7 @@ function blogStyle() {
       body { font-size: 16px; }
       .nav-inner { padding: 14px 20px; align-items: flex-start; }
       .nav-links { gap: 12px; flex-wrap: wrap; }
-      .lang-dropdown { display: none; }
+      .lang-dropdown { max-width: 104px; }
       h1 { font-size: 28px; }
       .lede { font-size: 16px; }
       main, article { padding: 48px 20px 64px; }
@@ -1544,27 +1636,47 @@ function themeToggleScript() {
   </script>`;
 }
 
-function languageScript() {
-  const localeCodes = JSON.stringify(LOCALES.map((locale) => locale.code));
+// The top language picker swaps the current page for its translated twin:
+// routes maps every site language to the same page in that language. A
+// language without this exact page gets its localized blog index, and a
+// language without a localized blog at all gets the localized homepage.
+function languageScript(routes) {
   return `<script>
     (function () {
-      const LOCALES = ${localeCodes};
+      const ROUTES = ${JSON.stringify(routes)};
       const sel = document.getElementById('lang-dropdown');
       if (!sel) return;
-      sel.value = sel.dataset.current || 'en';
       sel.addEventListener('change', function () {
-        const target = sel.value;
-        if (!LOCALES.includes(target)) return;
-        window.location.href = target === 'en' ? '/' : '/' + target + '/';
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
       });
     })();
   </script>`;
 }
 
-function blogIndexScript(pageSize = 24) {
+// Reveals the footer's language list when scripting is off, the same
+// progressive enhancement the Desktop page's picker uses.
+const LANG_NOSCRIPT = '<noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>';
+
+function blogIndexScript(pageSize, ui) {
+  const strings = JSON.stringify({
+    noteOne: ui.results_note_one,
+    noteOther: ui.results_note_other,
+    foundOne: ui.results_found_one,
+    foundOther: ui.results_found_other,
+    pageOf: ui.page_of,
+    goToPage: ui.go_to_page,
+  });
   return `<script>
     (function () {
       const PAGE_SIZE = ${pageSize};
+      const UI = ${strings};
+      function fmt(template, values) {
+        return Object.entries(values).reduce(
+          (text, [key, value]) => text.replaceAll('{' + key + '}', String(value)),
+          template,
+        );
+      }
       const searchInput = document.getElementById('blog-search');
       const clearButton = document.getElementById('search-clear');
       const emptyClearButton = document.getElementById('empty-clear');
@@ -1647,7 +1759,7 @@ function blogIndexScript(pageSize = 24) {
           button.type = 'button';
           button.className = 'page-button';
           button.textContent = String(entry);
-          button.setAttribute('aria-label', 'Go to page ' + entry);
+          button.setAttribute('aria-label', fmt(UI.goToPage, { n: entry }));
           if (entry === currentPage) button.setAttribute('aria-current', 'page');
           button.addEventListener('click', function () { goToPage(entry); });
           pageNumbers.appendChild(button);
@@ -1672,9 +1784,9 @@ function blogIndexScript(pageSize = 24) {
         previousButton.disabled = currentPage === 1;
         nextButton.disabled = currentPage === totalPages;
         resultsCount.textContent = query
-          ? matches.length + (matches.length === 1 ? ' note found' : ' notes found')
-          : matches.length + (matches.length === 1 ? ' note' : ' notes');
-        pageStatus.textContent = matches.length ? 'Page ' + currentPage + ' of ' + totalPages : '';
+          ? fmt(matches.length === 1 ? UI.foundOne : UI.foundOther, { n: matches.length })
+          : fmt(matches.length === 1 ? UI.noteOne : UI.noteOther, { n: matches.length });
+        pageStatus.textContent = matches.length ? fmt(UI.pageOf, { page: currentPage, total: totalPages }) : '';
         renderPageButtons(totalPages);
         writeUrl(historyMode);
       }
@@ -1719,20 +1831,21 @@ function blogIndexScript(pageSize = 24) {
   </script>`;
 }
 
-function navHtml() {
-  const options = LOCALES.map((locale) => (
-    `<option value="${escAttr(locale.code)}">${escHtml(locale.label)}</option>`
+function navHtml(data) {
+  const ui = data.ui;
+  const options = SITE_LANGUAGES.map((locale) => (
+    `<option value="${escAttr(locale.code)}"${locale.code === data.code ? ' selected' : ''}>${escHtml(locale.label)}</option>`
   )).join('');
 
   return `<nav>
     <div class="nav-inner">
-      <a href="/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <a href="${escAttr(homePath(data.code))}" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
       <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/docs/">Docs</a>
-        <a href="/blog" aria-current="page">Blog</a>
-        <select class="lang-dropdown" id="lang-dropdown" aria-label="Select language" data-current="en">${options}</select>
-        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
+        <a href="${escAttr(homePath(data.code))}">${escHtml(ui.nav_home)}</a>
+        <a href="${escAttr(docsPath(data.code))}">${escHtml(ui.nav_docs)}</a>
+        <a href="${escAttr(blogPath(data.code))}" aria-current="page">${escHtml(ui.nav_blog)}</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="${escAttr(ui.select_language)}">${options}</select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="${escAttr(ui.toggle_theme)}" title="${escAttr(ui.toggle_theme)}">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
@@ -1747,15 +1860,18 @@ function navHtml() {
   </nav>`;
 }
 
-function hreflangLinks(site) {
-  const links = LOCALES.map((locale) => (
-    `  <link rel="alternate" hreflang="${escAttr(locale.code)}" href="${escAttr(site + locale.path)}">`
+// hreflang alternates for one page: every locale that carries this exact
+// page, plus x-default pointing at the English original.
+function hreflangLinks(site, alternates) {
+  const links = alternates.map((a) => (
+    `  <link rel="alternate" hreflang="${escAttr(a.code)}" href="${escAttr(site + a.path)}">`
   ));
-  links.push(`  <link rel="alternate" hreflang="x-default" href="${escAttr(site)}/">`);
+  const english = alternates.find((a) => a.code === DEFAULT_LOCALE.code) || alternates[0];
+  links.push(`  <link rel="alternate" hreflang="x-default" href="${escAttr(site + english.path)}">`);
   return links.join('\n');
 }
 
-function sharedHead({ title, description, canonical, ogType = 'website', ogTitle, ogDescription, twitterTitle, twitterDescription, keywords, jsonLd, extraHead = '', gallery = false }, site) {
+function sharedHead({ title, description, canonical, ogType = 'website', ogTitle, ogDescription, twitterTitle, twitterDescription, keywords, jsonLd, extraHead = '', gallery = false, alternates = [] }, site) {
   const keywordsTag = keywords && keywords.length
     ? `\n  <meta name="keywords" content="${escAttr(keywords.join(', '))}">`
     : '';
@@ -1784,8 +1900,7 @@ function sharedHead({ title, description, canonical, ogType = 'website', ogTitle
   <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="canonical" href="${escAttr(canonical)}">
-  <!-- Blog is English-only; alternates point to locale homepages. -->
-${hreflangLinks(site)}
+${hreflangLinks(site, alternates)}
   ${gallery ? '<link rel="stylesheet" href="/assets/blog/gallery.css">' : blogStyle()}${extraHead ? `\n  ${extraHead}` : ''}
 ${SITE_FOOTER_STYLES}
   ${gallery ? '<script defer src="/assets/blog/gallery.js"></script>' : themeBootstrapScript()}
@@ -1842,14 +1957,53 @@ function introVideoStyle() {
   </style>`;
 }
 
-function renderPostPage(post, args) {
+// Dropdown + no-JS footer routes for one page: the exact translated page
+// when it exists, else that locale's blog index, else its homepage.
+function buildRoutes(ctx, exactFor) {
+  const routes = {};
+  for (const language of SITE_LANGUAGES) {
+    routes[language.code] = exactFor(language.code)
+      || (ctx.builtCodes.has(language.code) ? blogPath(language.code) : homePath(language.code));
+  }
+  return routes;
+}
+
+// hreflang alternates: only locales that carry this exact page.
+function buildAlternates(ctx, pathFor) {
+  const alternates = [];
+  for (const language of SITE_LANGUAGES) {
+    const p = pathFor(language.code);
+    if (p) alternates.push({ code: language.code, path: p });
+  }
+  return alternates;
+}
+
+function authorBoxHtml(post) {
+  const authorLink = `<a href="${escAttr(post.authorUrl)}" target="_blank" rel="noopener">${escHtml(post.author)}</a>`;
+  const githubLink = '<a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>';
+  return String(post.ui.author_box).replace('{author}', authorLink).replace('{github}', githubLink);
+}
+
+function htmlOpenTag(data) {
+  return `<html lang="${escAttr(data.code)}"${data.dir === 'rtl' ? ' dir="rtl"' : ''}>`;
+}
+
+function renderPostPage(post, args, ctx) {
+  const data = localeData(post.locale);
   const canonical = `${args.site}${post.urlPath}`;
   const socialImageUrl = `${args.site}${SOCIAL_IMAGE_PATH}`;
+  const routes = buildRoutes(ctx, (code) => (
+    ctx.availability.get(post.slug)?.has(code) ? blogPath(code, post.slug) : null
+  ));
+  const alternates = buildAlternates(ctx, (code) => (
+    ctx.availability.get(post.slug)?.has(code) ? blogPath(code, post.slug) : null
+  ));
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
+    inLanguage: data.bcp47,
     author: {
       '@type': 'Person',
       name: post.author,
@@ -1884,16 +2038,21 @@ function renderPostPage(post, args) {
     keywords: post.keywords,
     extraHead: post.introHtml.includes('class="intro-video"') ? introVideoStyle() : '',
     jsonLd,
+    alternates,
   }, args.site);
 
   if (post.gallery) {
     return `<!DOCTYPE html>
-<html lang="en">
+${htmlOpenTag(data)}
 ${head}
 <body id="top">
   <header class="bar wrap">
-    <a class="brand" href="/"><img src="/favicon.png" alt="">WebBrain</a>
-    <nav aria-label="Blog"><a href="/blog">All posts</a></nav>
+    <a class="brand" href="${escAttr(homePath(data.code))}"><img src="/favicon.png" alt="">WebBrain</a>
+    <nav aria-label="${escAttr(data.ui.nav_blog)}"><a href="${escAttr(blogPath(data.code))}">${escHtml(data.ui.all_posts)}</a>
+      <select class="lang-dropdown" id="lang-dropdown" aria-label="${escAttr(data.ui.select_language)}">${SITE_LANGUAGES.map((locale) => (
+        `<option value="${escAttr(locale.code)}"${locale.code === data.code ? ' selected' : ''}>${escHtml(locale.label)}</option>`
+      )).join('')}</select>
+    </nav>
   </header>
   <main class="wrap">
     <article>
@@ -1902,7 +2061,7 @@ ${head}
           <h1>${escHtml(post.title)}</h1>
           <p>${post.ledeHtml}</p>
         </div>
-        <div class="switch" role="group" aria-label="All screenshots" hidden>
+        <div class="switch" role="group" aria-label="${escAttr(data.ui.all_screenshots)}" hidden>
           <button data-view="before" aria-pressed="false">Before</button>
           <button data-view="after" aria-pressed="true">After</button>
         </div>
@@ -1910,53 +2069,63 @@ ${head}
 ${post.bodyHtml}
       <div class="credits">
         <span><a href="${escAttr(post.authorUrl)}">${escHtml(post.author)}</a> &middot; <time datetime="${post.date}">${escHtml(post.displayDate)}</time></span>
-        <a href="#top">Back to top ↑</a>
+        <a href="#top">${escHtml(data.ui.back_to_top)}</a>
       </div>
     </article>
   </main>
-  ${footerHtml()}
+  ${footerHtml(data, routes)}
+  ${LANG_NOSCRIPT}
+  ${languageScript(routes)}
 </body>
 </html>
 `;
   }
 
   return `<!DOCTYPE html>
-<html lang="en">
+${htmlOpenTag(data)}
 ${head}
 <body>
   <div class="glow-bg"></div>
-  ${navHtml()}
+  ${navHtml(data)}
 
   <article>
-    <div class="meta">${escHtml(post.displayDate)} &middot; ${escHtml(post.readTime)} &middot; <a href="/blog">&larr; All posts</a></div>
+    <div class="meta">${escHtml(post.displayDate)} &middot; ${escHtml(post.readTime)} &middot; <a href="${escAttr(blogPath(data.code))}">&larr; ${escHtml(data.ui.all_posts)}</a></div>
     <h1>${escHtml(post.title)}</h1>
     ${post.ledeHtml ? `<p class="lede">${post.ledeHtml}</p>` : ''}
 ${post.introHtml ? post.introHtml + '\n' : ''}${tagPillsHtml(post, 'post-tags post-tags--page')}
 ${post.bodyHtml}
 
     <div class="author-box">
-      Written by <a href="${escAttr(post.authorUrl)}" target="_blank" rel="noopener">${escHtml(post.author)}</a>. WebBrain is GPL-3.0-or-later and open on <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+      ${authorBoxHtml(post)}
     </div>
   </article>
 
-  ${footerHtml()}
+  ${footerHtml(data, routes)}
+  ${LANG_NOSCRIPT}
   ${themeToggleScript()}
-  ${languageScript()}
+  ${languageScript(routes)}
 </body>
 </html>
 `;
 }
 
-function renderIndexPage(posts, args) {
-  const canonical = `${args.site}/blog`;
+function renderIndexPage(posts, args, ctx, code) {
+  const data = localeData(code);
+  const ui = data.ui;
+  const canonical = `${args.site}${blogPath(code)}`;
   const socialImageUrl = `${args.site}${SOCIAL_IMAGE_PATH}`;
-  const description = 'Engineering notes from WebBrain - the open-source AI browser agent.';
+  const description = ui.blog_description;
+  const routes = buildRoutes(ctx, (c) => (ctx.builtCodes.has(c) ? blogPath(c) : null));
+  const alternates = buildAlternates(ctx, (c) => (ctx.builtCodes.has(c) ? blogPath(c) : null));
   const cards = posts.map(postCardHtml).join('\n');
+  const countLabel = String(posts.length === 1 ? ui.results_note_one : ui.results_note_other)
+    .replace('{n}', String(posts.length));
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'WebBrain Blog',
+    name: ui.blog_title,
+    inLanguage: data.bcp47,
     description,
     url: canonical,
     image: socialImageUrl,
@@ -1971,38 +2140,39 @@ function renderIndexPage(posts, args) {
   };
 
   return `<!DOCTYPE html>
-<html lang="en">
+${htmlOpenTag(data)}
 ${sharedHead({
-    title: 'WebBrain Blog',
+    title: ui.blog_title,
     description,
     canonical,
-    ogTitle: 'WebBrain Blog',
+    ogTitle: ui.blog_title,
     ogDescription: description,
-    twitterTitle: 'WebBrain Blog',
-    twitterDescription: 'Engineering notes from WebBrain.',
+    twitterTitle: ui.blog_title,
+    twitterDescription: ui.blog_description,
     jsonLd,
     extraHead: blogIndexStyle(),
+    alternates,
   }, args.site)}
 <body class="blog-index">
   <div class="glow-bg"></div>
-  ${navHtml()}
+  ${navHtml(data)}
 
   <main>
-    <h1 class="sr-only">WebBrain Blog</h1>
+    <h1 class="sr-only">${escHtml(ui.blog_title)}</h1>
 
-    <section class="blog-tools" id="blog-tools" aria-label="Search the blog archive">
-      <label class="archive-search-label" for="blog-search">Search the archive</label>
+    <section class="blog-tools" id="blog-tools" aria-label="${escAttr(ui.search_aria)}">
+      <label class="archive-search-label" for="blog-search">${escHtml(ui.search_label)}</label>
       <div class="search-shell">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-4-4"></path>
         </svg>
-        <input class="blog-search" id="blog-search" type="search" placeholder="Models, benchmarks, tools…" autocomplete="off" spellcheck="false" aria-controls="post-list">
-        <button class="search-clear" id="search-clear" type="button" hidden>Clear</button>
+        <input class="blog-search" id="blog-search" type="search" placeholder="${escAttr(ui.search_placeholder)}" autocomplete="off" spellcheck="false" aria-controls="post-list">
+        <button class="search-clear" id="search-clear" type="button" hidden>${escHtml(ui.search_clear)}</button>
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="archive-status" role="status" aria-live="polite" aria-atomic="true">
-        <span id="results-count">${posts.length} notes</span>
+        <span id="results-count">${escHtml(countLabel)}</span>
         <span class="archive-status-rule" aria-hidden="true"></span>
         <span id="page-status"></span>
       </div>
@@ -2013,22 +2183,23 @@ ${sharedHead({
     </div>
 
     <div class="empty-state" id="empty-state" hidden>
-      <strong>No notes match “<span id="empty-query"></span>”</strong>
-      Try a model name, benchmark, or tool instead.
-      <div><button class="empty-clear" id="empty-clear" type="button">Clear search</button></div>
+      <strong>${escHtml(ui.empty_title)} “<span id="empty-query"></span>”</strong>
+      ${escHtml(ui.empty_hint)}
+      <div><button class="empty-clear" id="empty-clear" type="button">${escHtml(ui.empty_clear)}</button></div>
     </div>
 
-    <div class="pagination" id="pagination" role="navigation" aria-label="Blog pages" hidden>
-      <button class="page-button page-direction" id="page-previous" type="button">Previous</button>
+    <div class="pagination" id="pagination" role="navigation" aria-label="${escAttr(ui.pages_aria)}" hidden>
+      <button class="page-button page-direction" id="page-previous" type="button">${escHtml(ui.previous)}</button>
       <div class="page-numbers" id="page-numbers"></div>
-      <button class="page-button page-direction" id="page-next" type="button">Next</button>
+      <button class="page-button page-direction" id="page-next" type="button">${escHtml(ui.next)}</button>
     </div>
   </main>
 
-  ${footerHtml()}
+  ${footerHtml(data, routes)}
+  ${LANG_NOSCRIPT}
   ${themeToggleScript()}
-  ${languageScript()}
-  ${blogIndexScript()}
+  ${languageScript(routes)}
+  ${blogIndexScript(24, ui)}
 </body>
 </html>
 `;
@@ -2055,17 +2226,28 @@ function buildTagIndex(posts) {
   }).sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
-function renderTagPage(tag, args) {
-  const canonical = `${args.site}/blog/tag/${tag.slug}`;
+function renderTagPage(tag, args, ctx, code) {
+  const data = localeData(code);
+  const ui = data.ui;
+  const canonical = `${args.site}${blogPath(code, `tag/${tag.slug}`)}`;
   const socialImageUrl = `${args.site}${SOCIAL_IMAGE_PATH}`;
-  const title = `Posts tagged ${tag.label} - WebBrain Blog`;
-  const description = `WebBrain blog posts tagged ${tag.label}.`;
+  const taggedLabel = String(ui.posts_tagged).replace('{tag}', tag.label);
+  const title = `${taggedLabel} - ${ui.blog_title}`;
+  const description = String(ui.tag_description).replace('{tag}', tag.label);
+  const routes = buildRoutes(ctx, (c) => (
+    ctx.taggedCodes.has(tag.slug) && ctx.taggedCodes.get(tag.slug).has(c) ? blogPath(c, `tag/${tag.slug}`) : null
+  ));
+  const alternates = buildAlternates(ctx, (c) => (
+    ctx.taggedCodes.has(tag.slug) && ctx.taggedCodes.get(tag.slug).has(c) ? blogPath(c, `tag/${tag.slug}`) : null
+  ));
   const cards = tag.posts.map(postCardHtml).join('\n');
-  const count = tag.posts.length === 1 ? '1 note' : `${tag.posts.length} notes`;
+  const count = String(tag.posts.length === 1 ? ui.results_note_one : ui.results_note_other)
+    .replace('{n}', String(tag.posts.length));
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: `WebBrain Blog - ${tag.label}`,
+    name: `${ui.blog_title} - ${tag.label}`,
+    inLanguage: data.bcp47,
     description,
     url: canonical,
     image: socialImageUrl,
@@ -2080,7 +2262,7 @@ function renderTagPage(tag, args) {
   };
 
   return `<!DOCTYPE html>
-<html lang="en">
+${htmlOpenTag(data)}
 ${sharedHead({
     title,
     description,
@@ -2091,14 +2273,15 @@ ${sharedHead({
     twitterDescription: description,
     jsonLd,
     extraHead: blogIndexStyle(),
+    alternates,
   }, args.site)}
 <body class="blog-index blog-tag">
   <div class="glow-bg"></div>
-  ${navHtml()}
+  ${navHtml(data)}
 
   <main>
-    <p class="tag-back"><a href="/blog">&larr; All posts</a></p>
-    <h1 class="tag-title">Posts tagged ${escHtml(tag.label)}</h1>
+    <p class="tag-back"><a href="${escAttr(blogPath(code))}">&larr; ${escHtml(ui.all_posts)}</a></p>
+    <h1 class="tag-title">${escHtml(taggedLabel)}</h1>
     <p class="tag-count">${count}</p>
 
     <div class="post-list">
@@ -2106,16 +2289,30 @@ ${sharedHead({
     </div>
   </main>
 
-  ${footerHtml()}
+  ${footerHtml(data, routes)}
+  ${LANG_NOSCRIPT}
   ${themeToggleScript()}
-  ${languageScript()}
+  ${languageScript(routes)}
 </body>
 </html>
 `;
 }
 
-function footerHtml() {
-  return siteFooter(ENGLISH_STRINGS, { desktopPath: '/desktop/' });
+function footerHtml(data, routes) {
+  const code = data.code;
+  const paths = code === 'en'
+    ? { desktopPath: '/desktop/' }
+    : {
+        browserPath: homePath(code),
+        websitesPath: WEBSITES_LAUNCHED ? (WEBSITES_LANGS.has(code) ? `/websites/${code}/` : '/websites/') : null,
+        companionPath: `/companion/${code}/`,
+        desktopPath: `/desktop/${code}/`,
+        docsPath: docsPath(code),
+        faqPath: `/docs/${code}/faq/`,
+        useCases: useCaseLinks(code),
+      };
+  paths.languages = SITE_LANGUAGES.map((l) => ({ code: l.code, label: l.label, href: routes[l.code] }));
+  return siteFooter(data.dict, paths);
 }
 
 async function writeOutput(filePath, content, dryRun) {
@@ -2131,15 +2328,15 @@ async function main() {
     return;
   }
 
-  const files = await listMarkdownFiles(args.src);
-  if (!files.length) {
+  const englishFiles = await listMarkdownFiles(args.src);
+  if (!englishFiles.length) {
     console.log(`No Markdown posts found in ${path.relative(process.cwd(), args.src) || args.src}.`);
     console.log('Create files in web/blog/posts/*.md, then run npm run build:blog.');
     return;
   }
 
   const posts = [];
-  for (const file of files) {
+  for (const file of englishFiles) {
     const post = await buildPost(file, args);
     if (post) posts.push(post);
   }
@@ -2147,24 +2344,73 @@ async function main() {
   const slugs = new Set();
   for (const post of posts) {
     if (slugs.has(post.slug)) throw new Error(`Duplicate blog slug: ${post.slug}`);
+    if (LOCALE_CODES.includes(post.slug)) {
+      throw new Error(`Blog slug collides with a locale code: ${post.slug}`);
+    }
     slugs.add(post.slug);
   }
 
-  const sorted = sortPosts(posts);
-  for (const post of sorted) {
-    const outFile = path.join(args.out, post.slug, 'index.html');
-    await writeOutput(outFile, renderPostPage(post, args), args.dryRun);
-    console.log(`${args.dryRun ? 'would write' : 'wrote'} ${path.relative(process.cwd(), outFile)}`);
+  // slug -> locales that carry this exact post.
+  const availability = new Map();
+  for (const post of posts) availability.set(post.slug, new Set([DEFAULT_LOCALE.code]));
+
+  const trees = [{ code: DEFAULT_LOCALE.code, posts: sortPosts(posts) }];
+  const builtCodes = new Set([DEFAULT_LOCALE.code]);
+  for (const language of SITE_LANGUAGES) {
+    if (language.isDefault) continue;
+    const files = await listMarkdownFiles(path.join(args.src, language.code));
+    if (!files.length) continue;
+    const translated = [];
+    for (const file of files) {
+      const post = await buildPost(file, args, language.code);
+      if (!post) continue;
+      if (!availability.has(post.slug)) {
+        throw new Error(
+          `${language.code}/${path.basename(file)} has slug "${post.slug}" with no English post; `
+          + 'translated front matter must keep the English slug.',
+        );
+      }
+      if (availability.get(post.slug).has(language.code)) {
+        throw new Error(`Duplicate blog slug: ${post.slug} in ${language.code}`);
+      }
+      availability.get(post.slug).add(language.code);
+      translated.push(post);
+    }
+    trees.push({ code: language.code, posts: sortPosts(translated) });
+    builtCodes.add(language.code);
   }
 
-  const indexFile = path.join(args.out, 'index.html');
-  await writeOutput(indexFile, renderIndexPage(sorted, args), args.dryRun);
-  console.log(`${args.dryRun ? 'would write' : 'wrote'} ${path.relative(process.cwd(), indexFile)}`);
+  // Tag indexes per locale, and which locales carry each tag page.
+  const tagPosts = new Map();
+  const taggedCodes = new Map();
+  for (const tree of trees) {
+    const bySlug = new Map();
+    for (const entry of buildTagIndex(tree.posts)) {
+      bySlug.set(entry.slug, entry);
+      if (!taggedCodes.has(entry.slug)) taggedCodes.set(entry.slug, new Set());
+      taggedCodes.get(entry.slug).add(tree.code);
+    }
+    tagPosts.set(tree.code, bySlug);
+  }
 
-  for (const tag of buildTagIndex(sorted)) {
-    const tagFile = path.join(args.out, 'tag', tag.slug, 'index.html');
-    await writeOutput(tagFile, renderTagPage(tag, args), args.dryRun);
-    console.log(`${args.dryRun ? 'would write' : 'wrote'} ${path.relative(process.cwd(), tagFile)}`);
+  const ctx = { availability, builtCodes, taggedCodes };
+  for (const tree of trees) {
+    const localeDir = tree.code === DEFAULT_LOCALE.code
+      ? args.out
+      : path.join(args.out, tree.code);
+    for (const post of tree.posts) {
+      const outFile = path.join(localeDir, post.slug, 'index.html');
+      await writeOutput(outFile, renderPostPage(post, args, ctx), args.dryRun);
+      console.log(`${args.dryRun ? 'would write' : 'wrote'} ${path.relative(process.cwd(), outFile)}`);
+    }
+    const indexFile = path.join(localeDir, 'index.html');
+    await writeOutput(indexFile, renderIndexPage(tree.posts, args, ctx, tree.code), args.dryRun);
+    console.log(`${args.dryRun ? 'would write' : 'wrote'} ${path.relative(process.cwd(), indexFile)}`);
+    for (const entry of tagPosts.get(tree.code).values()) {
+      const tagFile = path.join(localeDir, 'tag', entry.slug, 'index.html');
+      await writeOutput(tagFile, renderTagPage(entry, args, ctx, tree.code), args.dryRun);
+      console.log(`${args.dryRun ? 'would write' : 'wrote'} ${path.relative(process.cwd(), tagFile)}`);
+    }
   }
 }
 
