@@ -8,6 +8,7 @@ This changelog was generated from the repository Git history and release tags. V
 
 ### Added
 - Added an opt-in NiceAI card under Settings → Models → LLM in Chrome and Firefox. It uses OpenAI-compatible Chat Completions at `https://api.niceai.dev/v1` and defaults to `gpt-6.2-sol`.
+- Xindu users can load models for their key's group and use text chat through the Responses API in Chrome and Firefox.
 
 ## [53.0.0] - 2026-12-19
 

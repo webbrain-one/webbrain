@@ -68,7 +68,7 @@ import {
   PROVIDER_SHORT_LABELS,
   sniffProviderIdFromBaseUrl,
 } from './provider-icons.js';
-import { ADDITIONAL_PROVIDER_UI, aigrowDefaultContextWindow } from '../providers/provider-catalog.js';
+import { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI, aigrowDefaultContextWindow } from '../providers/provider-catalog.js';
 import { providerCategories } from '../providers/provider-categories.js';
 import { AUTO_VISION_PROVIDER_IDS, visionDetectionMatches } from '../providers/vision-capabilities.js';
 import { canonicalizeOllamaBaseUrl } from '../providers/context-windows.js';
@@ -4328,10 +4328,13 @@ function renderProviders() {
       .sort((a, b) => a.rank - b.rank || a.index - b.index)
       .map(({ entry }) => entry);
   }
+  const keyScopedModelProviders = Object.entries(ADDITIONAL_PROVIDER_DEFAULTS)
+    .filter(([, def]) => def.keyScopedModels)
+    .map(([providerId]) => providerId);
   const modelLoadingProviders = [
     'llamacpp', 'ollama', 'ods', 'lmstudio', 'osaurus', 'jan', 'rapidmlx', 'vllm',
     'sglang', 'localai', 'gpt4all', 'webbrain_companion', 'local_openai_proxy',
-    'unsloth', 'maple', 'strata',
+    'unsloth', 'maple', 'strata', ...keyScopedModelProviders,
   ];
   let visibleCount = 0;
   for (const [id, config] of entries) {
@@ -4618,6 +4621,32 @@ function renderProviders() {
     const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
     input.addEventListener(eventName, () => {
       markProviderDirty(input.dataset.provider);
+      const { provider: id, key } = input.dataset;
+      const defId = providerDefinitionId(id, providersData[id]);
+      const catalogDef = ADDITIONAL_PROVIDER_DEFAULTS[defId];
+      if ((key === 'apiKey' || key === 'baseUrl') && catalogDef?.keyScopedModels) {
+        if (key === 'baseUrl') {
+          const prevBase = String(providersData[id]?.baseUrl || catalogDef.baseUrl || '').trim();
+          const nextBase = String(input.value || '').trim();
+          if (prevBase && nextBase) {
+            let clearKey = false;
+            try {
+              clearKey = new URL(prevBase).origin !== new URL(nextBase).origin;
+            } catch {
+              clearKey = true;
+            }
+            if (clearKey) {
+              const keyInput = document.querySelector(`input[data-provider="${id}"][data-key="apiKey"]`);
+              if (keyInput && keyInput.value) keyInput.value = '';
+              if (providersData[id]) providersData[id].apiKey = '';
+            }
+          }
+        }
+        // Discard the previous group's list even if its request is still in flight.
+        providerModelLoadGenerations.set(id, (providerModelLoadGenerations.get(id) || 0) + 1);
+        clearProviderLoadedModels(id);
+        setProviderLoadModelsStatus(id, '');
+      }
       if (input.dataset.key === 'contextWindow') {
         input.dataset.manuallyEdited = 'true';
         input.dataset.editVersion = String((Number(input.dataset.editVersion) || 0) + 1);

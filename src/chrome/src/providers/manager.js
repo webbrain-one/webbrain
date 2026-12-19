@@ -40,6 +40,7 @@ import {
   webgpuCompassVldModelFor,
 } from './webgpu.js';
 import { hasWebgpuTextModelCache, webgpuChatVisionReadiness } from './webgpu-model-cache.js';
+import { listKeyScopedCatalogModels } from './key-scoped-models.js';
 import { ADDITIONAL_PROVIDER_DEFAULTS, aigrowDefaultContextWindow } from './provider-catalog.js';
 import {
   CORE_ROUTER_PROVIDER_IDS,
@@ -1440,6 +1441,11 @@ export class ProviderManager {
         'vertex_anthropic',
       ].includes(config.type),
     };
+    const catalogDefaults = ADDITIONAL_PROVIDER_DEFAULTS[definitionId];
+    if (catalogDefaults?.keyScopedModels) {
+      // Never let a cleared URL send a group key to the adapter's OpenAI fallback.
+      normalizedConfig.baseUrl = String(config.baseUrl || '').trim() || catalogDefaults.baseUrl;
+    }
     if (definitionId === 'aigrow' && config.manualContextWindow !== true) {
       const contextWindow = aigrowDefaultContextWindow(config.model, config.baseUrl);
       if (contextWindow != null) normalizedConfig.contextWindow = contextWindow;
@@ -2226,6 +2232,30 @@ export class ProviderManager {
     }
     const current = this.providers.get(id).config;
     const updates = this._storedDefaultOverride(current, config);
+    const updateDefId = this._providerDefinitionId(id, current);
+    const updateCatalogDefaults = ADDITIONAL_PROVIDER_DEFAULTS[updateDefId];
+    if (updateCatalogDefaults?.keyScopedModels && (Object.hasOwn(updates, 'apiKey') || Object.hasOwn(updates, 'baseUrl'))) {
+      this._modelListAborters?.get(id)?.abort();
+      this._modelListAborters?.delete(id);
+    }
+    if (
+      updateCatalogDefaults?.keyScopedModels
+      && Object.hasOwn(updates, 'baseUrl')
+      && !Object.hasOwn(updates, 'apiKey')
+      && String(current.apiKey || '').trim()
+    ) {
+      const prevBase = String(current.baseUrl || updateCatalogDefaults.baseUrl || '').trim();
+      const nextBase = String(updates.baseUrl || '').trim() || updateCatalogDefaults.baseUrl;
+      if (prevBase && nextBase) {
+        try {
+          if (new URL(prevBase).origin !== new URL(nextBase).origin) {
+            updates.apiKey = '';
+          }
+        } catch {
+          updates.apiKey = '';
+        }
+      }
+    }
     if (Object.hasOwn(updates, 'label')) {
       if (typeof updates.label !== 'string' || !updates.label.trim() || updates.label.trim().length > 120) {
         throw new Error('Provider title must contain between 1 and 120 characters.');
@@ -2659,15 +2689,53 @@ export class ProviderManager {
   }
 
   /**
-   * Fetch selectable models for local providers. Ollama uses its native
+   * Fetch selectable models for local providers or an explicit key-scoped catalog request. Ollama uses its native
    * /api/tags endpoint; ODS, llama.cpp, LM Studio, Osaurus, Jan, Rapid-MLX, vLLM, SGLang, LocalAI,
    * GPT4All, Unsloth Studio, Strata, Maple Proxy, and generic local proxies use
    * OpenAI-compatible /v1/models.
    */
-  async listProviderModels(id, { detectServerIdentity = false } = {}) {
+  async listProviderModels(id, { detectServerIdentity = false, signal } = {}) {
     const provider = this.providers.get(id);
     if (!provider) return { ok: false, error: 'Provider not found' };
     const definitionId = this._providerDefinitionId(id, provider.config);
+    const catalogDefaults = ADDITIONAL_PROVIDER_DEFAULTS[definitionId];
+    if (catalogDefaults?.keyScopedModels) {
+      // Only an explicit Load models action may contact a hosted key-scoped catalog.
+      if (detectServerIdentity && catalogDefaults.requiresExplicitModelLoad) {
+        return { ok: true, models: [] };
+      }
+      this._modelListAborters ??= new Map();
+      this._modelListAborters.get(id)?.abort();
+      const controller = new AbortController();
+      if (signal) {
+        if (signal.aborted) controller.abort(signal.reason);
+        else signal.addEventListener('abort', () => controller.abort(signal.reason), { once: true });
+      }
+      this._modelListAborters.set(id, controller);
+      const snapshotKey = provider.config.apiKey;
+      const snapshotBaseUrl = provider.config.baseUrl;
+      try {
+        const result = await listKeyScopedCatalogModels(definitionId, provider.config, {
+          defaultBaseUrl: catalogDefaults.baseUrl,
+          label: catalogDefaults.label || provider.config.label || definitionId,
+          apiFormat: provider.config.apiFormat || catalogDefaults.apiFormat,
+          signal: controller.signal,
+        });
+        const current = this.providers.get(id)?.config;
+        if (controller.signal.aborted || !current || current.apiKey !== snapshotKey || current.baseUrl !== snapshotBaseUrl) {
+          return {
+            ok: false,
+            aborted: true,
+            error: `${catalogDefaults.label || 'Provider'} settings changed. Load models again.`,
+          };
+        }
+        return result;
+      } finally {
+        if (this._modelListAborters.get(id) === controller) {
+          this._modelListAborters.delete(id);
+        }
+      }
+    }
     if (!LOCAL_MODEL_LIST_PROVIDER_IDS.includes(definitionId)) {
       return { ok: false, error: 'Model loading is only supported for local providers' };
     }
@@ -2872,6 +2940,10 @@ export class ProviderManager {
     const withTerminalV1 = /\/v1$/i.test(noTrailingSlash)
       ? noTrailingSlash
       : `${noTrailingSlash}/v1`;
+    // A rejected group or model should not retry a potentially billable probe.
+    if (config?.strictBaseUrlProbe || ADDITIONAL_PROVIDER_DEFAULTS[config?.providerName]?.strictBaseUrlProbe) {
+      return [trimmed];
+    }
     const rootBaseProviders = new Set(['llamacpp', 'anthropic']);
     const primary = rootBaseProviders.has(config?.type)
       ? [withoutTerminalV1, noTrailingSlash, trimmed, withTerminalV1]

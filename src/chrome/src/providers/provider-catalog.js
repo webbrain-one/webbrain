@@ -218,6 +218,13 @@ const PROVIDERS = [
   provider('wandb', 'Weights & Biases', 'https://api.inference.wandb.ai/v1', 'ibm-granite/granite-4.1-8b', 131072, { apiKeyUrl: 'https://wandb.ai/authorize', inputCostPerMillionUsd: 0.05, cacheReadCostPerMillionUsd: 0.05, outputCostPerMillionUsd: 0.1 }),
   provider('worldrouter', 'WorldRouter', 'https://inference-api.worldrouter.ai/v1', 'claude-opus-5-5:value-lite', 1000000, { apiKeyUrl: 'https://router.worldclaw.ai', supportsVision: true, testConnectionMaxTokens: 48, suggestions: ['claude-opus-5-5:value-lite', 'claude-sonnet-4-6:value-lite', 'deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3', 'kimi-k3'] }),
   provider('xiaomi', 'Xiaomi MiMo', 'https://api.xiaomimimo.com/v1', 'mimo-v2.5-pro-ultraspeed', 1048576, { category: 'cloud', apiKeyUrl: 'https://platform.xiaomimimo.com/', inputCostPerMillionUsd: 1.305, cacheReadCostPerMillionUsd: 0.0108, outputCostPerMillionUsd: 2.61 }),
+  // Each Xindu key has its own group. Require an explicit selection rather
+  // than assuming access to a particular GPT model or billing rate.
+  provider('xindu', 'Xindu', 'https://xindu.xyz/v1', '', 32768, {
+    apiKeyUrl: 'https://xindu.xyz/docs', apiFormat: 'responses',
+    requiresApiKey: true, requiresModel: true, supportsTools: false,
+    keyScopedModels: true, strictBaseUrlProbe: true, requiresExplicitModelLoad: true,
+  }),
   provider('zai-coding-plan', 'Z.AI Coding Plan', 'https://api.z.ai/api/coding/paas/v4', 'glm-5.3', 1000000, { category: 'cloud', apiKeyUrl: 'https://docs.z.ai/devpack/overview', suggestions: ['glm-5.3', 'glm-5.2'] }),
   provider('zenmux', 'ZenMux', 'https://zenmux.ai/api/v1', 'inclusionai/ling-1t', 128000, { apiKeyUrl: 'https://docs.zenmux.ai', inputCostPerMillionUsd: 0.56, cacheReadCostPerMillionUsd: 0.11, outputCostPerMillionUsd: 2.24 }),
   provider('zhipuai', 'Zhipu AI', 'https://open.bigmodel.cn/api/paas/v4', 'glm-5.3', 1000000, { category: 'cloud', apiKeyUrl: 'https://open.bigmodel.cn/usercenter/apikeys', inputCostPerMillionUsd: 1.4, cacheReadCostPerMillionUsd: 0.26, outputCostPerMillionUsd: 4.4, suggestions: ['glm-5.3', 'glm-5.2', 'glm-5.1'] }),
