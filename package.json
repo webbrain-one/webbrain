@@ -110,7 +110,7 @@
     "test:quality:browser": "node test/quality/browser-live.mjs",
     "test:quality:watch": "node test/quality/watch-mv3.mjs",
     "test:quality:workflow": "node test/quality/workflow-replay-mv3.mjs",
-    "test:quality:media": "node test/quality/generative-media-mv3.mjs",
+    "test:quality:media": "node --test test/video-download-options.mjs && node test/quality/generative-media-mv3.mjs",
     "test:quality:whatsapp": "node test/quality/whatsapp-contact-matrix.mjs",
     "test:chat-draft-recovery": "node --test test/native-chat-pre-enter-draft.mjs test/chat-draft-dispatch-ownership.mjs && node test/quality/native-chat-presubmit-mv3.mjs",
     "test:upload-owner": "node --test test/page-monitor-upload-owner.mjs test/page-monitor-upload-release.mjs",

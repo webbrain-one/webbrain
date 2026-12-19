@@ -920,13 +920,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. CocoCut: opsi unduhan video",
+          "columns": [
+            "Tugas",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Pilih video",
+              "Buka kiriman video publik yang didukung dan pakai saran unduhan di panel samping.",
+              "Buka ikon bilah alat dan pilih berkas yang terdeteksi. Beberapa halaman perlu diputar dulu."
+            ],
+            [
+              "Atur kualitas",
+              "Buka **Opsi unduhan** dan atur tinggi maksimum 360p atau 720p.",
+              "Pilih resolusi yang tersedia dari stream yang terdeteksi."
+            ],
+            [
+              "Simpan audio",
+              "Pilih **Audio saja** untuk meminta jalur suara.",
+              "Pilih format audio dari opsi yang tersedia."
+            ]
+          ],
+          "note": "WebBrain mengirim URL publik dan pilihan Anda ke FreeSkillz.xyz. Menu ini memerlukan layanan bawaan tersebut. Sumber menentukan format dan kualitas yang tersedia, sehingga batas 720p bisa menghasilkan video yang lebih kecil.",
+          "sources": "Lihat [tutorial unduhan CocoCut](https://cococut.net/tutorial.html) dan [format serta resolusi yang didukung](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Pengunduh video",
       "title": "Simpan video publik sebagai MP4",
       "metaTitle": "Pengunduh Video untuk Chrome, Edge, dan Firefox | WebBrain",
       "metaDescription": "Unduh video dari kiriman publik yang didukung menjadi satu MP4 dengan audio. Pelajari cara memakai integrasi WebBrain dengan FreeSkillz.xyz dan apa saja yang dibagikannya.",
-      "lede": "Buka kiriman publik dan minta WebBrain untuk **unduh video ini**. Di situs yang didukung, Anda akan mendapat satu MP4 dengan gambar dan suara menyatu.",
+      "lede": "Buka kiriman publik dan minta WebBrain untuk **unduh video ini**. Di situs yang didukung, unduhan bawaannya adalah MP4 dengan gambar dan suara. Anda juga bisa meminta audio saja atau mengatur batas resolusi video.",
       "media": {
         "type": "gallery",
         "items": [
@@ -945,10 +974,10 @@
         },
         {
           "title": "Minta WebBrain menyimpannya",
-          "body": "Di panel samping, pilih **Aksi** dan ketik “Unduh video ini.” Izinkan unduhan saat diminta."
+          "body": "Pilih **Aksi** di obrolan baru. Minta “Unduh video ini” untuk MP4 bawaan, atau pakai panah di samping sarannya untuk audio saja atau batas resolusi. Izinkan unduhan saat diminta."
         },
         {
-          "title": "Temukan MP4-nya",
+          "title": "Temukan berkasnya",
           "body": "Setelah FreeSkillz.xyz selesai menyiapkan berkasnya, buka daftar Downloads di peramban Anda untuk memutarnya atau mencari berkasnya di disk."
         }
       ],
@@ -1660,7 +1689,7 @@
         },
         {
           "title": "Ringkasan kuliah",
-          "body": "Ringkas kuliah terekam atau ubah transkripnya menjadi kartu flash."
+          "body": "Ringkas kuliah atau buat kartu flash dari transkripnya. Untuk kuliah publik yang Anda punya izin untuk menyimpannya, [bandingkan unduhan audio di WebBrain dan CocoCut](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Perencanaan sadar tenggat",

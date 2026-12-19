@@ -920,13 +920,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain ve CocoCut karşılaştırması: Video indirme seçenekleri",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Video seçme",
+              "Desteklenen herkese açık bir video gönderisi açın ve yan paneldeki indirme önerisini kullanın.",
+              "Araç çubuğu simgesini açıp algılanan bir dosya seçin. Bazı sayfalarda önce oynatma gerekir."
+            ],
+            [
+              "Kalite belirleme",
+              "**İndirme seçenekleri**'ni açın ve azami yüksekliği 360p veya 720p olarak belirleyin.",
+              "Algılanan akışlardan kullanılabilir bir çözünürlük seçin."
+            ],
+            [
+              "Ses kaydetme",
+              "Yalnızca sesi istemek için **Yalnızca ses** seçeneğini seçin.",
+              "Kullanılabilir seçeneklerden bir ses biçimi seçin."
+            ]
+          ],
+          "note": "WebBrain herkese açık URL'yi ve tercihlerinizi FreeSkillz.xyz'e gönderir. Menü bu yerleşik hizmeti gerektirir. Kullanılabilir biçimleri ve kaliteyi kaynak belirlediğinden, 720p sınırı daha küçük bir video döndürebilir.",
+          "sources": "CocoCut'un [indirme eğitimine](https://cococut.net/tutorial.html) ve [desteklenen biçimler ve çözünürlükler](https://cococut.net/articles/supported-formats.html) sayfasına bakın."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Video indirici",
       "title": "Herkese açık bir videoyu MP4 olarak kaydedin",
       "metaTitle": "Chrome, Edge ve Firefox için Video İndirici | WebBrain",
       "metaDescription": "Desteklenen herkese açık bir gönderideki videoyu sesli tek bir MP4 olarak indirin. WebBrain'in FreeSkillz.xyz entegrasyonunu nasıl kullanacağınızı ve neleri paylaştığını öğrenin.",
-      "lede": "Herkese açık bir gönderi açın ve WebBrain'den **bu videoyu indirmesini** isteyin. Desteklenen sitelerde görüntü ve sesin bir arada olduğu tek bir MP4 alırsınız.",
+      "lede": "Herkese açık bir gönderi açın ve WebBrain'den **bu videoyu indirmesini** isteyin. Desteklenen sitelerde varsayılan indirme, görüntü ve sesin bir arada olduğu bir MP4'tür. Yalnızca sesi de isteyebilir veya bir video çözünürlüğü sınırı belirleyebilirsiniz.",
       "media": {
         "type": "gallery",
         "items": [
@@ -945,10 +974,10 @@
         },
         {
           "title": "WebBrain'den kaydetmesini isteyin",
-          "body": "Yan panelde **Uygula**'yı seçin ve “Bu videoyu indir.” yazın. İstendiğinde indirmelere izin verin."
+          "body": "Yeni bir sohbette **Uygula**'yı seçin. Varsayılan MP4 için “Bu videoyu indir” deyin; yalnızca ses veya çözünürlük sınırı için önerinin yanındaki oku kullanın. İstendiğinde indirmelere izin verin."
         },
         {
-          "title": "MP4'ü bulun",
+          "title": "Dosyayı bulun",
           "body": "FreeSkillz.xyz dosyayı hazırlamayı bitirdiğinde, oynatmak ya da diskte bulmak için tarayıcınızın İndirilenler listesini açın."
         }
       ],
@@ -1660,7 +1689,7 @@
         },
         {
           "title": "Ders özetleri",
-          "body": "Kaydedilmiş bir dersi özetleyin ya da transkriptini kartlara dönüştürün."
+          "body": "Bir dersi özetleyin veya transkriptinden kartlar çıkarın. Kaydetme izninizin olduğu herkese açık dersler için [ses indirmede WebBrain ve CocoCut karşılaştırması](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Süreleri gözeten planlama",

@@ -920,13 +920,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain vs. CocoCut: mga opsyon sa pag-download ng video",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Pumili ng video",
+              "Buksan ang supported na pampublikong video post at gamitin ang mungkahi sa pag-download sa side panel.",
+              "Buksan ang icon ng toolbar at pumili ng nakitang file. May mga page na kailangan munang i-play."
+            ],
+            [
+              "Itakda ang kalidad",
+              "Buksan ang **Mga opsyon sa pag-download** at itakda ang pinakamataas na taas na 360p o 720p.",
+              "Pumili ng available na resolution mula sa mga nakitang stream."
+            ],
+            [
+              "I-save ang audio",
+              "Piliin ang **Audio lang** para hilingin ang tunog lamang.",
+              "Pumili ng audio format mula sa mga available na opsyon."
+            ]
+          ],
+          "note": "Ipinapadala ng WebBrain ang pampublikong URL at ang mga pinili mo sa FreeSkillz.xyz. Kailangan ng menu ang built-in service na ito. Ang source ang humuhukom sa available na format at kalidad, kaya maaaring mas maliit na video ang ibalik kahit 720p ang limitasyon.",
+          "sources": "Tingnan ang [tutorial sa pag-download ng CocoCut](https://cococut.net/tutorial.html) at ang [mga supported format at resolution](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Video downloader",
       "title": "I-save ang pampublikong video bilang isang MP4",
       "metaTitle": "Video Downloader para sa Chrome, Edge at Firefox | WebBrain",
       "metaDescription": "I-download ang video mula sa supported public post bilang isang MP4 na may audio. Alamin kung paano gamitin ang FreeSkillz.xyz integration ng WebBrain at kung ano ang ibinabahagi nito.",
-      "lede": "Buksan ang pampublikong post at hilingin sa WebBrain na **i-download ang video na ito**. Sa mga supported site, makakakuha ka ng isang MP4 na magkasama ang larawan at tunog.",
+      "lede": "Buksan ang pampublikong post at hilingin sa WebBrain na **i-download ang video na ito**. Sa mga supported site, ang default na download ay isang MP4 na magkasama ang larawan at tunog. Maaari ka ring humiling ng audio lang o magtakda ng limitasyon sa resolution ng video.",
       "media": {
         "type": "gallery",
         "items": [
@@ -945,10 +974,10 @@
         },
         {
           "title": "Hilingin sa WebBrain na i-save ito",
-          "body": "Sa side panel, piliin ang **Act** at i-type ang “I-download ang video na ito.” Payagan ang download kapag hinilingan."
+          "body": "Piliin ang **Act** sa bagong chat. Itanong ang “I-download ang video na ito” para sa default na MP4, o gamitin ang palaso sa tabi ng mungkahi para sa audio lang o limitasyon sa resolution. Payagan ang download kapag hinilingan."
         },
         {
-          "title": "Hanapin ang MP4",
+          "title": "Hanapin ang file",
           "body": "Kapag tapos nang ihanda ng FreeSkillz.xyz ang file, buksan ang listahan ng Downloads ng browser mo para i-play o hanapin ito sa disk."
         }
       ],
@@ -1660,7 +1689,7 @@
         },
         {
           "title": "Mga buod ng lecture",
-          "body": "Ibuod ang naka-record na lecture o gawing flashcards ang transcript nito."
+          "body": "Magbuod ng lecture o gumawa ng flashcards mula sa transcript nito. Para sa mga pampublikong lecture na may pahintulot kang i-save, [ihambing ang pag-download ng audio sa WebBrain at CocoCut](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Planong may disiplina sa deadline",

@@ -3357,6 +3357,56 @@ html[dir="rtl"] .language-picker-menu {
   transform: scale(0.98);
 }
 
+.recommended-video-download {
+  display: flex;
+  position: relative;
+}
+
+.recommended-video-download .recommended-action-chip {
+  min-width: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.recommended-video-download select {
+  flex: none;
+  width: 36px;
+  appearance: none;
+  border: 1px solid var(--border);
+  margin-inline-start: -1px;
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+  color: transparent;
+  background: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.recommended-video-download select:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.recommended-video-download select option {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+
+.recommended-video-download::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset-inline-end: 15px;
+  top: calc(50% - 5px);
+  width: 6px;
+  height: 6px;
+  color: var(--text-secondary);
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
+}
+
 .recommended-action-chip-promotion {
   align-items: center;
   display: inline-flex;

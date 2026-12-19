@@ -617,6 +617,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -753,7 +776,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">视频下载器</p>
       <h1 id="landing-title">将公开视频保存为 MP4</h1>
-      <p class="lede">打开一条公开帖子，让 WebBrain <strong>下载这个视频</strong>。在受支持的网站上，你会得到一个画面与声音合在一起的 MP4。</p>
+      <p class="lede">打开一条公开帖子，让 WebBrain <strong>下载这个视频</strong>。在受支持的网站上，默认下载为画面与声音合在一起的 MP4。你也可以只要音频，或设置视频分辨率上限。</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">安装扩展</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">在 GitHub 上加星</a>
@@ -838,9 +861,37 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">工作原理</h2>
     <div class="steps">
       <div class="step-card"><h3>打开帖子</h3><p>在独立标签页中打开单条帖子或视频。请选择你拥有或已获授权下载的视频。</p></div>
-      <div class="step-card"><h3>让 WebBrain 保存它</h3><p>在侧边栏中选择 <strong>执行</strong> 并输入“下载这个视频”。在提示时允许下载。</p></div>
-      <div class="step-card"><h3>找到 MP4</h3><p>FreeSkillz.xyz 准备好文件后，打开浏览器的下载列表即可播放，或在磁盘上找到它。</p></div>
+      <div class="step-card"><h3>让 WebBrain 保存它</h3><p>在新对话中选择 <strong>执行</strong>。提问“下载这个视频”即可得到默认的 MP4；或使用建议旁的箭头，选择仅音频或分辨率上限。在提示时允许下载。</p></div>
+      <div class="step-card"><h3>找到文件</h3><p>FreeSkillz.xyz 准备好文件后，打开浏览器的下载列表即可播放，或在磁盘上找到它。</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-cococut" aria-labelledby="cococut-title">
+    <h2 id="cococut-title">WebBrain 与 CocoCut 对比：视频下载选项</h2>
+    <table aria-labelledby="cococut-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">CocoCut</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">选择视频</th>
+          <td>打开受支持的公开视频帖子，使用侧边栏中的下载建议。</td>
+          <td>点击工具栏图标，选择检测到的文件。有些页面需先播放。</td>
+        </tr>
+        <tr>
+          <th scope="row">设置画质</th>
+          <td>打开 <strong>下载选项</strong>，将最大高度设为 360p 或 720p。</td>
+          <td>从检测到的流中选择可用分辨率。</td>
+        </tr>
+        <tr>
+          <th scope="row">保存音频</th>
+          <td>选择 <strong>仅音频</strong> 来获取声音轨道。</td>
+          <td>从可用选项中选择音频格式。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain 会把公开 URL 和你的选择发送给 FreeSkillz.xyz。此菜单依赖这一内置服务。可用格式和画质由来源决定，因此 720p 上限可能返回更小的视频。</p>
+    <p>查看 <a href="https://cococut.net/tutorial.html" target="_blank" rel="noopener">CocoCut 下载教程</a>和 <a href="https://cococut.net/articles/supported-formats.html" target="_blank" rel="noopener">支持的格式与分辨率</a>。</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

@@ -617,6 +617,29 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.product-comparison { scroll-margin-top: 72px; }
+.product-comparison table {
+  width: 100%; margin-block: 20px 12px; table-layout: fixed;
+  border-spacing: 0; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg-card); overflow: hidden;
+  font-size: 15px; line-height: 1.5; text-align: start;
+}
+.product-comparison :is(th, td) {
+  padding: 14px 18px; vertical-align: top; text-align: inherit; overflow-wrap: anywhere;
+}
+.product-comparison thead { background: var(--surface); }
+.product-comparison thead th:first-child { width: 22%; }
+.product-comparison thead th:nth-child(2) { color: var(--accent-text); }
+.product-comparison tbody :is(th, td) { border-top: 1px solid var(--border); }
+.product-comparison p { font-size: 14px; color: var(--text-dim); }
+.product-comparison p + p { margin-top: 8px; }
+.product-comparison a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .product-comparison table { font-size: 14px; }
+  .product-comparison :is(th, td) { padding: 10px 7px; }
+  .product-comparison thead th:first-child { width: 27%; }
+}
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -753,7 +776,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <div>
       <p class="kicker">Công cụ tải video</p>
       <h1 id="landing-title">Lưu một video công khai thành MP4</h1>
-      <p class="lede">Mở một bài đăng công khai và yêu cầu WebBrain <strong>tải video này</strong>. Trên các trang được hỗ trợ, bạn sẽ nhận một tệp MP4 có cả hình lẫn tiếng.</p>
+      <p class="lede">Mở một bài đăng công khai và yêu cầu WebBrain <strong>tải video này</strong>. Trên các trang được hỗ trợ, bản tải xuống mặc định là một tệp MP4 có cả hình lẫn tiếng. Bạn cũng có thể chỉ lấy âm thanh hoặc đặt giới hạn độ phân giải video.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" data-install href="https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb" target="_blank" rel="noopener noreferrer">Cài đặt tiện ích mở rộng</a>
         <a class="btn btn-secondary" href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">Tặng sao trên GitHub</a>
@@ -838,9 +861,37 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">Cách hoạt động</h2>
     <div class="steps">
       <div class="step-card"><h3>Mở bài đăng</h3><p>Mở riêng bài đăng hoặc video trong một tab. Chọn video bạn sở hữu hoặc được phép tải xuống.</p></div>
-      <div class="step-card"><h3>Nhờ WebBrain lưu lại</h3><p>Trong bảng điều khiển bên, chọn <strong>Act</strong> và gõ “Tải video này.” Cho phép tải xuống khi được hỏi.</p></div>
-      <div class="step-card"><h3>Tìm tệp MP4</h3><p>Khi FreeSkillz.xyz chuẩn bị tệp xong, mở danh sách Tải xuống của trình duyệt để phát hoặc tìm tệp trên ổ đĩa.</p></div>
+      <div class="step-card"><h3>Nhờ WebBrain lưu lại</h3><p>Chọn <strong>Act</strong> trong một cuộc trò chuyện mới. Hỏi “Tải video này” để có MP4 mặc định, hoặc dùng mũi tên bên cạnh gợi ý để chỉ lấy âm thanh hay đặt giới hạn độ phân giải. Cho phép tải xuống khi được hỏi.</p></div>
+      <div class="step-card"><h3>Tìm tệp</h3><p>Khi FreeSkillz.xyz chuẩn bị tệp xong, mở danh sách Tải xuống của trình duyệt để phát hoặc tìm tệp trên ổ đĩa.</p></div>
     </div>
+  </section>
+
+  <section class="landing-section product-comparison" id="webbrain-vs-cococut" aria-labelledby="cococut-title">
+    <h2 id="cococut-title">So sánh WebBrain và CocoCut: tùy chọn tải video</h2>
+    <table aria-labelledby="cococut-title">
+      <thead>
+        <tr><th scope="col">Nhiệm vụ</th><th scope="col">WebBrain</th><th scope="col">CocoCut</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Chọn một video</th>
+          <td>Mở một bài đăng video công khai được hỗ trợ và dùng gợi ý tải xuống trong bảng điều khiển bên.</td>
+          <td>Mở biểu tượng trên thanh công cụ và chọn một tệp được phát hiện. Một số trang cần phát video trước.</td>
+        </tr>
+        <tr>
+          <th scope="row">Đặt chất lượng</th>
+          <td>Mở <strong>Tùy chọn tải xuống</strong> và đặt chiều cao tối đa 360p hoặc 720p.</td>
+          <td>Chọn một độ phân giải khả dụng từ các luồng đã phát hiện.</td>
+        </tr>
+        <tr>
+          <th scope="row">Lưu âm thanh</th>
+          <td>Chọn <strong>Chỉ âm thanh</strong> để chỉ lấy phần tiếng.</td>
+          <td>Chọn một định dạng âm thanh trong các tùy chọn khả dụng.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>WebBrain gửi URL công khai và các lựa chọn của bạn tới FreeSkillz.xyz. Menu này cần đến dịch vụ tích hợp sẵn đó. Nguồn quyết định định dạng và chất lượng khả dụng, nên giới hạn 720p vẫn có thể trả về video nhỏ hơn.</p>
+    <p>Xem <a href="https://cococut.net/tutorial.html" target="_blank" rel="noopener">hướng dẫn tải xuống của CocoCut</a> và <a href="https://cococut.net/articles/supported-formats.html" target="_blank" rel="noopener">các định dạng cùng độ phân giải được hỗ trợ</a>.</p>
   </section>
 
   <section class="landing-section" aria-labelledby="faq-title">

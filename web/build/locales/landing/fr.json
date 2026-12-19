@@ -920,13 +920,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "Comparatif WebBrain et CocoCut : options de téléchargement vidéo",
+          "columns": [
+            "Tâche",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Choisir une vidéo",
+              "Ouvrez une publication vidéo publique prise en charge et utilisez la suggestion de téléchargement dans le panneau latéral.",
+              "Ouvrez l’icône de la barre d’outils et sélectionnez un fichier détecté. Certaines pages nécessitent une lecture préalable."
+            ],
+            [
+              "Définir la qualité",
+              "Ouvrez **Options de téléchargement** et fixez une hauteur maximale de 360p ou 720p.",
+              "Choisissez une résolution disponible parmi les flux détectés."
+            ],
+            [
+              "Enregistrer l’audio",
+              "Choisissez **Audio uniquement** pour demander la piste son.",
+              "Choisissez un format audio parmi les options disponibles."
+            ]
+          ],
+          "note": "WebBrain envoie l’URL publique et vos choix à FreeSkillz.xyz. Le menu nécessite ce service intégré. La source détermine les formats et la qualité disponibles : une limite de 720p peut donc renvoyer une vidéo plus petite.",
+          "sources": "Voir le [tutoriel de téléchargement de CocoCut](https://cococut.net/tutorial.html) et les [formats et résolutions pris en charge](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Téléchargeur de vidéo",
       "title": "Enregistrez une vidéo publique en MP4",
       "metaTitle": "Téléchargeur de vidéo pour Chrome, Edge et Firefox | WebBrain",
       "metaDescription": "Téléchargez une vidéo depuis une publication publique prise en charge, en un seul MP4 avec le son. Découvrez comment utiliser l’intégration FreeSkillz.xyz de WebBrain et ce qu’elle partage.",
-      "lede": "Ouvrez une publication publique et demandez à WebBrain de **télécharger cette vidéo**. Sur les sites pris en charge, vous obtiendrez un seul MP4 avec l’image et le son ensemble.",
+      "lede": "Ouvrez une publication publique et demandez à WebBrain de **télécharger cette vidéo**. Sur les sites pris en charge, le téléchargement par défaut est un MP4 avec l’image et le son. Vous pouvez aussi demander l’audio seul ou fixer une limite de résolution vidéo.",
       "media": {
         "type": "gallery",
         "items": [
@@ -945,10 +974,10 @@
         },
         {
           "title": "Demandez à WebBrain de l’enregistrer",
-          "body": "Dans le panneau latéral, sélectionnez **Agir** et tapez « Télécharger cette vidéo. » Autorisez les téléchargements quand on vous le demande."
+          "body": "Choisissez **Agir** dans une nouvelle conversation. Demandez « Télécharger cette vidéo » pour obtenir le MP4 par défaut, ou utilisez la flèche à côté de la suggestion pour n’avoir que l’audio ou limiter la résolution. Autorisez les téléchargements quand on vous le demande."
         },
         {
-          "title": "Retrouvez le MP4",
+          "title": "Retrouvez le fichier",
           "body": "Une fois que FreeSkillz.xyz a terminé de préparer le fichier, ouvrez la liste des Téléchargements de votre navigateur pour la lire ou la retrouver sur le disque."
         }
       ],
@@ -1660,7 +1689,7 @@
         },
         {
           "title": "Résumés de cours",
-          "body": "Résumez un cours enregistré ou transformez sa transcription en flashcards."
+          "body": "Résumez un cours enregistré ou créez des flashcards à partir de sa transcription. Pour les cours publics que vous avez le droit d’enregistrer, [Comparatif WebBrain et CocoCut : options de téléchargement vidéo](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Planification tenant compte des échéances",

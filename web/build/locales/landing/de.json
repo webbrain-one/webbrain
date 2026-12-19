@@ -920,13 +920,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "WebBrain und CocoCut im Vergleich: Optionen für Video-Downloads",
+          "columns": [
+            "Aufgabe",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Video wählen",
+              "Unterstützten öffentlichen Videobeitrag öffnen und den Download-Vorschlag im Seitenpanel nutzen.",
+              "Symbol in der Symbolleiste öffnen und eine erkannte Datei wählen. Manche Seiten brauchen vorherige Wiedergabe."
+            ],
+            [
+              "Qualität festlegen",
+              "**Downloadoptionen** öffnen und maximale Höhe auf 360p oder 720p setzen.",
+              "Verfügbare Auflösung aus den erkannten Streams wählen."
+            ],
+            [
+              "Audio speichern",
+              "**Nur Audio** wählen, um den Ton anzufordern.",
+              "Audioformat aus den verfügbaren Optionen wählen."
+            ]
+          ],
+          "note": "WebBrain sendet die öffentliche URL und Ihre Auswahl an FreeSkillz.xyz. Das Menü benötigt diesen eingebauten Dienst. Die Quelle bestimmt verfügbare Formate und Qualität – eine 720p-Grenze kann daher ein kleineres Video liefern.",
+          "sources": "Siehe das [Download-Tutorial von CocoCut](https://cococut.net/tutorial.html) und die [unterstützten Formate und Auflösungen](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Video-Downloader",
       "title": "Speichern Sie ein öffentliches Video als MP4",
       "metaTitle": "Video-Downloader für Chrome, Edge und Firefox | WebBrain",
       "metaDescription": "Laden Sie ein Video aus einem unterstützten öffentlichen Beitrag als ein MP4 mit Ton herunter. Erfahren Sie, wie Sie die FreeSkillz.xyz-Integration von WebBrain nutzen und was sie teilt.",
-      "lede": "Öffnen Sie einen öffentlichen Beitrag und bitten Sie WebBrain, **dieses Video herunterzuladen**. Auf unterstützten Websites erhalten Sie ein MP4 mit Bild und Ton zusammen.",
+      "lede": "Öffnen Sie einen öffentlichen Beitrag und bitten Sie WebBrain, **dieses Video herunterzuladen**. Auf unterstützten Websites ist der Standard-Download ein MP4 mit Bild und Ton. Sie können auch nur das Audio anfordern oder eine Auflösungsgrenze setzen.",
       "media": {
         "type": "gallery",
         "items": [
@@ -945,10 +974,10 @@
         },
         {
           "title": "Bitten Sie WebBrain, es zu speichern",
-          "body": "Wählen Sie im Seitenpanel **Act** und tippen Sie „Dieses Video herunterladen“. Erlauben Sie Downloads, wenn Sie dazu aufgefordert werden."
+          "body": "Wählen Sie **Act** in einem neuen Chat. Fragen Sie nach „Dieses Video herunterladen“ für das Standard-MP4, oder nutzen Sie den Pfeil neben dem Vorschlag für Nur Audio oder eine Auflösungsgrenze. Erlauben Sie Downloads, wenn Sie dazu aufgefordert werden."
         },
         {
-          "title": "Finden Sie das MP4",
+          "title": "Datei finden",
           "body": "Sobald FreeSkillz.xyz die Datei vorbereitet hat, öffnen Sie die Download-Liste Ihres Browsers, um sie abzuspielen oder auf der Festplatte zu finden."
         }
       ],
@@ -1660,7 +1689,7 @@
         },
         {
           "title": "Vorlesungszusammenfassungen",
-          "body": "Fassen Sie eine aufgezeichnete Vorlesung zusammen oder verwandeln Sie ihr Transkript in Karteikarten."
+          "body": "Fassen Sie eine Vorlesung zusammen oder erstellen Sie Karteikarten aus ihrem Transkript. Für öffentliche Vorlesungen, die Sie speichern dürfen: [WebBrain und CocoCut im Vergleich: Audio-Downloads](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Fristenbewusste Planung",

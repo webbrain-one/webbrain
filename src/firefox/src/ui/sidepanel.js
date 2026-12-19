@@ -6672,6 +6672,26 @@ document.addEventListener('wb-locale-changed', () => {
   void refreshRecommendedActions();
 });
 
+function videoDownloadControl(button, options) {
+  const group = document.createElement('div');
+  group.className = 'recommended-video-download';
+  const select = document.createElement('select');
+  const label = t('sp.recommended.download_options');
+  select.title = label;
+  select.setAttribute('aria-label', label);
+  const placeholder = new Option(label, '');
+  placeholder.hidden = true;
+  select.appendChild(placeholder);
+  options.forEach((option, index) => select.add(new Option(option.label, String(index))));
+  select.addEventListener('change', () => {
+    const action = options[select.value];
+    select.value = '';
+    if (action && select.isConnected) void runRecommendedAction(action);
+  });
+  group.append(button, select);
+  return group;
+}
+
 async function refreshRecommendedActions() {
   const requestId = ++recommendationsRequestId;
   if (!recommendedActionsEl || !recommendedActionsListEl || !shouldShowRecommendedActions({
@@ -6705,6 +6725,9 @@ async function refreshRecommendedActions() {
     // tab the extra pill slots instead of silently dropping one.
     const maxActions = isDocumentTabUrl(sourceUrl) ? 6 : 4;
     const actions = buildRecommendedActions(pageInfo, { max: maxActions, webbrainPromotionVariant });
+    const videoOptionsAvailable = actions.some(action => action.videoOptions)
+      && await sendToBackground('video_download_options_available', { tabId }).catch(() => false);
+    if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     recommendedActionsListEl.replaceChildren();
     actions.forEach((action) => {
       const actionForClick = sourceUrl ? { ...action, sourceUrl } : action;
@@ -6719,7 +6742,8 @@ async function refreshRecommendedActions() {
       }
       btn.dataset.prompt = action.prompt;
       btn.addEventListener('click', () => runRecommendedAction(actionForClick));
-      recommendedActionsListEl.appendChild(btn);
+      recommendedActionsListEl.appendChild(videoOptionsAvailable === true && action.videoOptions
+        ? videoDownloadControl(btn, action.videoOptions) : btn);
     });
     recommendedActionsEl.classList.toggle('hidden', actions.length === 0);
     animateWebbrainPromotionOnce();

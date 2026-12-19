@@ -920,13 +920,42 @@
       }
     },
     {
+      "comparisons": [
+        {
+          "heading": "So sánh WebBrain và CocoCut: tùy chọn tải video",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "Chọn một video",
+              "Mở một bài đăng video công khai được hỗ trợ và dùng gợi ý tải xuống trong bảng điều khiển bên.",
+              "Mở biểu tượng trên thanh công cụ và chọn một tệp được phát hiện. Một số trang cần phát video trước."
+            ],
+            [
+              "Đặt chất lượng",
+              "Mở **Tùy chọn tải xuống** và đặt chiều cao tối đa 360p hoặc 720p.",
+              "Chọn một độ phân giải khả dụng từ các luồng đã phát hiện."
+            ],
+            [
+              "Lưu âm thanh",
+              "Chọn **Chỉ âm thanh** để chỉ lấy phần tiếng.",
+              "Chọn một định dạng âm thanh trong các tùy chọn khả dụng."
+            ]
+          ],
+          "note": "WebBrain gửi URL công khai và các lựa chọn của bạn tới FreeSkillz.xyz. Menu này cần đến dịch vụ tích hợp sẵn đó. Nguồn quyết định định dạng và chất lượng khả dụng, nên giới hạn 720p vẫn có thể trả về video nhỏ hơn.",
+          "sources": "Xem [hướng dẫn tải xuống của CocoCut](https://cococut.net/tutorial.html) và [các định dạng cùng độ phân giải được hỗ trợ](https://cococut.net/articles/supported-formats.html)."
+        }
+      ],
       "slug": "video-downloader",
       "relatedGroup": "browser-tools",
       "intent": "Công cụ tải video",
       "title": "Lưu một video công khai thành MP4",
       "metaTitle": "Công cụ tải video cho Chrome, Edge và Firefox | WebBrain",
       "metaDescription": "Tải video từ một bài đăng công khai được hỗ trợ thành một tệp MP4 kèm âm thanh. Tìm hiểu cách dùng tích hợp FreeSkillz.xyz của WebBrain và những gì nó chia sẻ.",
-      "lede": "Mở một bài đăng công khai và yêu cầu WebBrain **tải video này**. Trên các trang được hỗ trợ, bạn sẽ nhận một tệp MP4 có cả hình lẫn tiếng.",
+      "lede": "Mở một bài đăng công khai và yêu cầu WebBrain **tải video này**. Trên các trang được hỗ trợ, bản tải xuống mặc định là một tệp MP4 có cả hình lẫn tiếng. Bạn cũng có thể chỉ lấy âm thanh hoặc đặt giới hạn độ phân giải video.",
       "media": {
         "type": "gallery",
         "items": [
@@ -945,10 +974,10 @@
         },
         {
           "title": "Nhờ WebBrain lưu lại",
-          "body": "Trong bảng điều khiển bên, chọn **Act** và gõ “Tải video này.” Cho phép tải xuống khi được hỏi."
+          "body": "Chọn **Act** trong một cuộc trò chuyện mới. Hỏi “Tải video này” để có MP4 mặc định, hoặc dùng mũi tên bên cạnh gợi ý để chỉ lấy âm thanh hay đặt giới hạn độ phân giải. Cho phép tải xuống khi được hỏi."
         },
         {
-          "title": "Tìm tệp MP4",
+          "title": "Tìm tệp",
           "body": "Khi FreeSkillz.xyz chuẩn bị tệp xong, mở danh sách Tải xuống của trình duyệt để phát hoặc tìm tệp trên ổ đĩa."
         }
       ],
@@ -1660,7 +1689,7 @@
         },
         {
           "title": "Tóm tắt bài giảng",
-          "body": "Tóm tắt một bài giảng ghi hình hoặc biến bản chép lời của nó thành thẻ ghi nhớ."
+          "body": "Tóm tắt một bài giảng hoặc tạo thẻ ghi nhớ từ bản chép lời của nó. Với các bài giảng công khai mà bạn có quyền lưu, hãy [so sánh tải âm thanh trong WebBrain và CocoCut](/video-downloader/#webbrain-vs-cococut)."
         },
         {
           "title": "Lên kế hoạch theo hạn nộp",
