@@ -17821,9 +17821,9 @@ test('active WebBrain Compass provider keeps delivery checkpoints advisory', asy
   }
 });
 
-test('eighth Ask or Act observation stops the tool batch for done-only delivery', async () => {
+test('the active mode’s observation limit stops the tool batch for done-only delivery', async () => {
   for (const [label, AgentClass] of [['chrome', AgentCh], ['firefox', AgentFx]]) {
-    for (const mode of ['ask', 'act']) {
+    for (const [mode, limit] of [['ask', 24], ['act', 8], ['dev', 8]]) {
       const agent = new AgentClass({ getVisionProvider: async () => null });
       const tabId = `${label}-${mode}-delivery`;
       const messages = [];
@@ -17838,9 +17838,9 @@ test('eighth Ask or Act observation stops the tool batch for done-only delivery'
       agent._persist = () => { };
       agent.executeTool = async (_tabId, name, args) => {
         executed.push(args.url);
-        return { success: true, content: `Evidence from ${args.url}` };
+        return { success: false, error: `No evidence at ${args.url}` };
       };
-      const toolCalls = Array.from({ length: 9 }, (_, index) => ({
+      const toolCalls = Array.from({ length: limit + 1 }, (_, index) => ({
         id: `${mode}_research_${index + 1}`,
         function: {
           name: 'research_url',
@@ -17859,12 +17859,12 @@ test('eighth Ask or Act observation stops the tool batch for done-only delivery'
         8,
       );
 
-      assert.equal(result.action, 'deliver', `${label}/${mode}: eighth observation did not leave the browser loop`);
+      assert.equal(result.action, 'deliver', `${label}/${mode}: observation ${limit} did not leave the browser loop`);
       assert.equal(result.status, 'delivery_required', `${label}/${mode}: delivery status missing`);
-      assert.equal(executed.length, 8, `${label}/${mode}: calls after the second checkpoint should not execute`);
-      const eighthResult = messages.find(message => message.tool_call_id === `${mode}_research_8`);
-      assert.match(eighthResult?.content || '', /DELIVERY REQUIRED/, `${label}/${mode}: terminal delivery instruction missing from the eighth result`);
-      const skipped = JSON.parse(messages.find(message => message.tool_call_id === `${mode}_research_9`)?.content || '{}');
+      assert.equal(executed.length, limit, `${label}/${mode}: calls past the observation limit should not execute`);
+      const terminalResult = messages.find(message => message.tool_call_id === `${mode}_research_${limit}`);
+      assert.match(terminalResult?.content || '', /DELIVERY REQUIRED/, `${label}/${mode}: terminal delivery instruction missing at the limit`);
+      const skipped = JSON.parse(messages.find(message => message.tool_call_id === `${mode}_research_${limit + 1}`)?.content || '{}');
       assert.equal(skipped.skipped, true, `${label}/${mode}: sibling call after escalation was not closed`);
       assert.match(skipped.error || '', /terminal done turn/i, `${label}/${mode}: sibling skip reason mismatch`);
     }
