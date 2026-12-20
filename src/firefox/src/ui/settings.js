@@ -1558,9 +1558,13 @@ researchEscalationToggle?.addEventListener('change', async () => {
 const dictationEngine = document.getElementById('dictation-engine');
 const revokeDictation = document.getElementById('dictation-revoke');
 if (dictationEngine && revokeDictation) {
+  const install = document.getElementById('dictation-install');
+  const renderEngine = () => { install.hidden = dictationEngine.value !== 'companion'; };
+  dictationEngine.addEventListener('change', renderEngine);
   const local = browser.storage.local;
   local.get(['dictationEngine', 'dictationPermission']).then(saved => {
     dictationEngine.value = saved.dictationEngine || 'auto';
+    renderEngine();
     revokeDictation.hidden = !saved.dictationPermission;
   });
   dictationEngine.addEventListener('change', () => local.set({ dictationEngine: dictationEngine.value }));

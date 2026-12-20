@@ -19,7 +19,34 @@ export function speechDestination(config) {
   };
 }
 
+// Only the port is configurable. A synced remote provider address cannot
+// redirect offline recordings outside the machine.
+export function companionOrigin(address = 'http://127.0.0.1:8327/v1') {
+  const url = new URL(address);
+  if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(url.hostname)
+      || url.username || url.password || url.search || url.hash
+      || !['/', '/v1', '/v1/'].includes(url.pathname)) throw new Error('loopback');
+  return 'http://127.0.0.1:' + (url.port || '80');
+}
+
+export async function localSpeech(address, signal) {
+  const origin = companionOrigin(address);
+  const target = {
+    local: true, rate: 16000, label: 'Companion · Whisper', model: 'whisper-large-v3-turbo',
+    url: origin + '/v1/audio/transcriptions',
+  };
+  const response = await fetch(origin + '/v1/audio/status', {
+    signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+    credentials: 'omit', cache: 'no-store', redirect: 'error', headers: speechHeaders(target),
+  });
+  if (!response.ok) throw new Error('offline');
+  const status = await response.json();
+  if (status.ready !== true || status.model !== target.model) throw new Error('offline');
+  return target;
+}
+
 export function speechHeaders(target) {
+  if (target.local) return { 'X-WebBrain-Client': 'extension' };
   if (!target.cloud) return target.key ? { Authorization: 'Bearer ' + target.key } : {};
   if (!target.device) throw new Error('device');
   return {
@@ -54,7 +81,7 @@ export async function transcribe(target, chunks, signal) {
   body.append('file', wav(chunks, target.rate), 'dictation.wav');
   if (target.cloud) {
     for (const word of ['WebBrain', 'Murshid', 'Companion']) body.append('keywords[]', word);
-  } else {
+  } else if (!target.local) {
     body.append('model', target.model);
     body.append('response_format', 'json');
   }
