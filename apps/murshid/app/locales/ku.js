@@ -257,7 +257,7 @@ module.exports = {
   'page.error.ERR_INTERNET_DISCONNECTED': 'Vî komputerê offline e.',
   'page.error.ERR_CONNECTION_REFUSED': 'Server girêdanê red kir.',
   'page.error.ERR_CONNECTION_TIMED_OUT': 'Server zêde dirêj dereng ma bersiv bide.',
-  'page.error.ERR_CERT_AUTHORITY_INVALID': 'Sertîfîka ewlekariya wê tê bawerkirin, loma Murshid rawestiya.',
+  'page.error.ERR_CERT_AUTHORITY_INVALID': 'Sertîfîka ewlekariya wê nayê bawerkirin, loma Murshid rawestiya.',
   'page.error.ERR_CERT_COMMON_NAME_INVALID': 'Sertîfîka ewlekariya wê ji bo malperkareke din e, loma Murshid rawestiya.',
   'page.error.ERR_CERT_DATE_INVALID': 'Sertîfîka ewlekariya wê derbas bûye an hê ne derbasdar e.',
   'page.newtab.title': 'Taba Nû',
