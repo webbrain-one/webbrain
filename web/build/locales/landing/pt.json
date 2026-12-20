@@ -2581,5 +2581,57 @@
         "href": "/docs/",
         "body": "Somente leitura por padrão, ações com aprovação e cada execução mostra suas etapas — por que é seguro ao lado da sua fila de tickets."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Assistente para e-mails de suporte",
+      "title": "Coloque em prática as orientações do suporte",
+      "metaTitle": "Siga as instruções de um e-mail de suporte com IA | WebBrain",
+      "metaDescription": "Siga as instruções do suporte recebidas no Gmail ou Outlook com o WebBrain. Encontre a configuração da conta, insira o novo limite de pagamento e confira antes de salvar.",
+      "lede": "O suporte explicou como mudar uma configuração. Agora, peça ao WebBrain que a encontre no site e prepare a alteração para você.",
+      "example": {
+        "type": "support-reply",
+        "label": "Exemplo de resposta do suporte",
+        "reply": "Você pode alterar o valor mínimo de pagamento nas configurações da conta. O menor valor permitido é 0.11 XMR. Você vai precisar da senha para salvar.",
+        "requestLabel": "Seu pedido",
+        "prompt": "Pode seguir a orientação do suporte e reduzir meu limite de pagamento para 0.11 XMR? Pare antes de salvar. Se as alterações forem salvas automaticamente, só me mostre o campo.",
+        "copy": "Copiar pedido",
+        "copied": "Copiado",
+        "fallback": "Selecione o texto para copiá-lo",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Abra o site por conta própria",
+          "body": "Use um favorito de confiança, faça login e confira se está na conta certa. Abra o WebBrain ao lado da página de configurações."
+        },
+        {
+          "title": "Dê uma única instrução",
+          "body": "Copie do Gmail ou Outlook para o WebBrain apenas a frase relevante e acrescente seu pedido. Omita nomes, números de chamados e dados da conta."
+        },
+        {
+          "title": "Confira o novo limite",
+          "body": "Neste exemplo, o limite cai de 1 para 0.11 XMR. Confira o valor, a unidade e a faixa permitida no site. Digite a senha e salve a alteração por conta própria."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Um e-mail pode autorizar uma alteração?",
+          "a": "Não. Você escolhe a ação. Se uma mensagem pedir uma senha ou um link desconhecido parecer suspeito, confirme as informações na página oficial de ajuda do serviço."
+        },
+        {
+          "q": "E se a configuração não aparecer?",
+          "a": "Peça ao WebBrain que mostre o que encontrou. Se a sua conta tiver outros limites, deixe a configuração como está e consulte o suporte."
+        },
+        {
+          "q": "Preciso compartilhar o e-mail inteiro?",
+          "a": "Não. Basta resumir a orientação com suas palavras. Não insira senhas, endereços de carteiras ou códigos de verificação no chat. Saiba mais sobre [permissões e acesso às páginas](/docs/safety/)."
+        }
+      ]
     }
   ]}

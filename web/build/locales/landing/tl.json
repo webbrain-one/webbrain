@@ -2581,6 +2581,58 @@
         "href": "/docs/",
         "body": "Read-only bilang default, may pahintulot na mga aksyon, at ipinapakita ng bawat run ang mga hakbang nito — kung bakit ligtas ito sa tabi ng ticket queue mo."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Katulong para sa mga email ng support",
+      "title": "Sundin ang mga tagubilin sa email ng support",
+      "metaTitle": "Sundin ang payo ng support sa email gamit ang AI | WebBrain",
+      "metaDescription": "Sundin ang payo ng support sa Gmail o Outlook gamit ang WebBrain. Hanapin ang setting ng account, ilagay ang bagong minimum na payout at suriin bago mag-save.",
+      "lede": "Ipinaliwanag na ng support kung paano baguhin ang isang setting. Ngayon, hilingin sa WebBrain na hanapin ito sa site at ihanda ang pagbabago para sa iyo.",
+      "example": {
+        "type": "support-reply",
+        "label": "Halimbawang sagot ng support",
+        "reply": "Puwede mong baguhin ang minimum na payout sa mga setting ng account mo. Ang pinakamababang halaga ay 0.11 XMR. Kailangan ang password mo para mag-save.",
+        "requestLabel": "Ang hiling mo",
+        "prompt": "Puwede mo bang sundin ang payo ng support at ibaba sa 0.11 XMR ang minimum na payout ko? Huminto ka bago mag-save. Kung awtomatikong nase-save ang mga pagbabago, ituro mo lang sa akin ang field.",
+        "copy": "Kopyahin ang hiling",
+        "copied": "Nakopya na",
+        "fallback": "Piliin ang teksto para makopya ito",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Ikaw mismo ang magbukas ng site",
+          "body": "Gumamit ng pinagkakatiwalaang bookmark, mag-sign in at tiyaking nasa tamang account ka. Buksan ang WebBrain sa tabi ng page ng mga setting."
+        },
+        {
+          "title": "Magbigay ng iisang utos",
+          "body": "Kopyahin lang sa WebBrain ang kailangang pangungusap mula sa Gmail o Outlook, saka idagdag ang hiling mo. Alisin ang mga pangalan, numero ng ticket at detalye ng account."
+        },
+        {
+          "title": "Suriin ang bagong minimum",
+          "body": "Sa halimbawang ito, bababa ang minimum mula 1 tungong 0.11 XMR. Suriin ang halaga, yunit at saklaw na pinapayagan sa site. Ikaw mismo ang maglagay ng password at mag-save."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Puwede bang magbigay ng pahintulot ang isang email na baguhin ang setting?",
+          "a": "Hindi. Ikaw ang pipili ng gagawin. Kung hinihingi sa mensahe ang password mo o may kahina-hinalang link na hindi mo kilala, tiyakin muna ito sa opisyal na help page ng serbisyo."
+        },
+        {
+          "q": "Paano kung wala ang setting?",
+          "a": "Hilingin sa WebBrain na ipakita kung ano ang nahanap nito. Kung iba ang mga limitasyon ng account mo, huwag baguhin ang setting at magtanong sa support."
+        },
+        {
+          "q": "Kailangan ko bang ibahagi ang buong email?",
+          "a": "Hindi. Sapat na ang maikling buod sa sarili mong pananalita. Huwag ilagay sa chat ang mga password, wallet address o verification code. Basahin ang tungkol sa [mga pahintulot at pag-access sa page](/docs/safety/)."
+        }
+      ]
     }
   ]
 }

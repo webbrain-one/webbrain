@@ -75,6 +75,7 @@ import {
   USE_CASES,
   WEBSITES_LAUNCHED,
   siteFooter,
+  useCaseLinks,
   withSiteFooter,
 } from './site-footer.mjs';
 import { renderResearchPages, researchPathFor } from './research.mjs';
@@ -434,10 +435,6 @@ function validateFooterLanguageOrder() {
   }
 }
 
-// Localized use-case footer links, filled in by main() once every locale's
-// use-case data is loaded: { <code>: [{ slug, title, href, lang }] }.
-let USE_CASE_LINKS_BY_LOCALE = null;
-
 function siteFooterFor(dict, locale, page, slug = null) {
   const languagePathFor = { home: homePathFor, desktop: desktopPathFor }[page];
   const languages = languagePathFor
@@ -466,7 +463,7 @@ function siteFooterFor(dict, locale, page, slug = null) {
     docsPath: docsPathFor(locale),
     faqPath: faqPathFor(locale),
     languages,
-    useCases: USE_CASE_LINKS_BY_LOCALE?.[locale.code] ?? null,
+    locale: locale.code,
   });
 }
 
@@ -846,6 +843,16 @@ const FEATURED_CASES = [
   { key: 'patent', slug: 'read-patent-claims', site: 'Google Patents' },
 ];
 
+function buildInteractiveCases(locale) {
+  const guides = useCaseLinks(locale.code).filter(link => link.sites);
+  return guides.map(({ title, href, sites }) => `
+    <li><a href="${escHtml(href)}">
+      <strong>${escHtml(title)}</strong>
+      <span dir="auto">${escHtml(sites)}</span>
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+    </a></li>`).join('');
+}
+
 function buildUseCasesSection() {
   const slides = [];
   const picks = [];
@@ -956,6 +963,7 @@ function applyTemplate(template, dict, locale, page = 'home', pageSlug = null) {
     .replace(/\{\{mockup_panel_composer(?::(\/[a-z -]+))?\}\}/g, (_, command) => mockupPanelComposer(command))
     .replace(/\{\{home_title_size\}\}/g, homeTitleSize(dict))
     .replace(/\{\{use_cases_section\}\}/g, buildUseCasesSection)
+    .replace(/\{\{interactive_cases\}\}/g, () => buildInteractiveCases(locale))
     .replace(/\{\{feature_tools_styles\}\}/g, () => FEATURE_TOOLS_STYLES)
     .replace(/\{\{feature_tools\}\}/g, () => FEATURE_TOOLS)
     .replace(/\{\{tool_path:([\w-]+)\}\}/g, (_, toolSlug) => landingPathFor(toolSlug, locale.isDefault ? null : locale.code))
@@ -1012,7 +1020,7 @@ function applyTemplate(template, dict, locale, page = 'home', pageSlug = null) {
 
 // Identifiers, brand names, URLs and numbers are shared; comparison copy is
 // translated in every locale file under locales/landing/.
-const LANDING_NON_TRANSLATABLE = new Set(['slug', 'featuredGuide', 'offlineGuide',
+const LANDING_NON_TRANSLATABLE = new Set(['slug', 'featuredGuide', 'offlineGuide', 'relatedSlugs',
   'id', 'product', 'featureTools', 'chromeOnly', 'relatedGroup', 'type', 'src', 'poster', 'width', 'height', 'href']);
 const USE_CASE_NON_TRANSLATABLE = new Set(['pr', 'slug', 'sourceUrl', 'date', 'duration']);
 
@@ -1110,6 +1118,7 @@ async function main() {
   const landingData = JSON.parse(await readFile(LANDING_DATA_PATH, 'utf8'));
   const landingStyles = await readFile(LANDING_STYLES_PATH, 'utf8');
   const comparisonStyles = await readFile(path.join(BUILD_DIR, 'comparisons.css'), 'utf8');
+  const exampleStyles = await readFile(path.join(BUILD_DIR, 'landing-examples.css'), 'utf8');
   const useCasesStyles = await readFile(USE_CASES_STYLES_PATH, 'utf8');
   assertUseCaseAssets();
   // Landing + use-case translations: one JSON file per locale under
@@ -1136,12 +1145,6 @@ async function main() {
     const useCaseFile = JSON.parse(await readFile(path.join(LOCALES_DIR, 'use-cases', `${locale.code}.json`), 'utf8'));
     useCasesByLocale[locale.code] = mergeLocalizedData(USE_CASES, useCaseFile, USE_CASE_NON_TRANSLATABLE, locale.code, 'use-cases');
   }
-  USE_CASE_LINKS_BY_LOCALE = Object.fromEntries(LOCALES.map((l) => [l.code, useCasesByLocale[l.code].map((u) => ({
-    slug: u.slug,
-    title: u.title,
-    href: (() => { const p = useCasePathFor(u.slug, l.isDefault ? null : l.code); return p.endsWith('/') ? p : `${p}/`; })(),
-    lang: l.code,
-  }))])); 
   const englishLocale = LOCALES[0];
   const englishUseCasePages = await renderUseCasesForLocale(landingTemplate, USE_CASES, useCasesStyles, ENGLISH_CHROME, englishLocale);
   const apocalypseContent = await readFile(path.join(BUILD_DIR, 'apocalypse.html'), 'utf8');
@@ -1224,6 +1227,7 @@ async function main() {
       localeBcp47: locale.bcp47,
       chrome: localeChrome,
       comparisonStyles,
+      exampleStyles,
     });
     for (const landing of localizedLandingPages) {
       pages.push({

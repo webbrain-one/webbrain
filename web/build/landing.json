@@ -1920,6 +1920,58 @@
         { "q": "Will it fire on an inbox list?", "a": "No — only an open conversation with an identifier qualifies." }
       ],
       "tutorial": { "title": "How WebBrain runs safely", "href": "/docs/", "body": "Read-only by default, approval-gated actions, and every run shows its steps — why it is safe next to your ticket queue." }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Support email assistant",
+      "title": "Put a support email into action",
+      "metaTitle": "Follow support email instructions with AI | WebBrain",
+      "metaDescription": "Follow support instructions from Gmail or Outlook with WebBrain. Find an account setting, prepare a new payout limit and review it before saving.",
+      "lede": "Support explained how to change a setting. Now ask WebBrain to find it on the site and prepare the change for you.",
+      "example": {
+        "type": "support-reply",
+        "label": "Example support reply",
+        "reply": "You can change the payout threshold in your account settings. The lowest value is 0.11 XMR. You’ll need your password to save.",
+        "requestLabel": "Your prompt",
+        "prompt": "Can you do what support suggested and lower my payout limit to 0.11 XMR? Stop before saving. If changes save automatically, just show me the field.",
+        "copy": "Copy prompt",
+        "copied": "Copied",
+        "fallback": "Select the text to copy it",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Open the site yourself",
+          "body": "Use a trusted bookmark, sign in and check that you’re in the right account. Open WebBrain beside the settings page."
+        },
+        {
+          "title": "Give it one instruction",
+          "body": "Copy just the relevant sentence from Gmail or Outlook into WebBrain, then add your own request. Omit names, ticket numbers and account details."
+        },
+        {
+          "title": "Check the new limit",
+          "body": "In this example the limit goes from 1 to 0.11 XMR. Verify the amount, unit and allowed range. Enter your password directly on the site and click Save."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can an email authorize a change?",
+          "a": "No. You choose the action. If a message asks for a password or an unfamiliar link looks suspicious, verify it through the service’s official help page."
+        },
+        {
+          "q": "What if the setting is missing?",
+          "a": "Ask WebBrain to show you what it found. If the account has different limits, leave the setting alone and check with support."
+        },
+        {
+          "q": "Do I need to share the whole email?",
+          "a": "No. A short paraphrase is enough. Keep passwords, wallet addresses and verification codes out of chat. Read about [permissions and page access](/docs/safety/)."
+        }
+      ]
     }
   ]
 }

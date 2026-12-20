@@ -2581,6 +2581,58 @@
         "href": "/docs/",
         "body": "Standardmäßig schreibgeschützt, freigabepflichtige Aktionen und jeder Lauf zeigt seine Schritte — warum es neben Ihrer Ticket-Warteschlange sicher ist."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Assistent für Support-E-Mails",
+      "title": "So setzt du die Anleitung aus einer Support-Mail um",
+      "metaTitle": "Anleitung aus einer Support-Mail mit KI umsetzen | WebBrain",
+      "metaDescription": "Folge mit WebBrain der Support-Anleitung aus Gmail oder Outlook. Finde die Kontoeinstellung, trage die neue Auszahlungsschwelle ein und prüfe sie vor dem Speichern.",
+      "lede": "Der Support hat dir erklärt, wie du eine Einstellung änderst. Bitte WebBrain, sie auf der Website zu finden und die Änderung für dich vorzubereiten.",
+      "example": {
+        "type": "support-reply",
+        "label": "Beispielantwort vom Support",
+        "reply": "Du kannst die Auszahlungsschwelle in deinen Kontoeinstellungen ändern. Der niedrigste zulässige Wert liegt bei 0.11 XMR. Zum Speichern brauchst du dein Passwort.",
+        "requestLabel": "Deine Anweisung",
+        "prompt": "Kannst du meine Auszahlungsschwelle wie vom Support vorgeschlagen auf 0.11 XMR senken? Halte vor dem Speichern an. Falls die Website Änderungen automatisch speichert, zeig mir nur das Feld.",
+        "copy": "Anweisung kopieren",
+        "copied": "Kopiert",
+        "fallback": "Markiere den Text, um ihn zu kopieren",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Öffne die Website selbst",
+          "body": "Nutze ein vertrauenswürdiges Lesezeichen, melde dich an und prüfe, ob du im richtigen Konto bist. Öffne WebBrain neben der Seite mit den Einstellungen."
+        },
+        {
+          "title": "Gib eine einzige Anweisung",
+          "body": "Kopiere nur den relevanten Satz aus Gmail oder Outlook in WebBrain und ergänze deine eigene Bitte. Lass Namen, Ticketnummern und Kontodaten weg."
+        },
+        {
+          "title": "Prüfe die neue Schwelle",
+          "body": "In diesem Beispiel sinkt die Schwelle von 1 auf 0.11 XMR. Prüfe Betrag, Einheit und zulässigen Bereich auf der Website. Gib dein Passwort selbst ein und speichere die Änderung."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kann eine E-Mail eine Änderung autorisieren?",
+          "a": "Nein. Du entscheidest, was passieren soll. Wenn eine Nachricht nach deinem Passwort fragt oder dir ein unbekannter Link verdächtig vorkommt, prüfe die Angaben auf der offiziellen Hilfeseite des Dienstes."
+        },
+        {
+          "q": "Was ist, wenn die Einstellung fehlt?",
+          "a": "Lass dir von WebBrain zeigen, was es gefunden hat. Falls für dein Konto andere Grenzwerte gelten, lass die Einstellung unverändert und frag beim Support nach."
+        },
+        {
+          "q": "Muss ich die ganze E-Mail teilen?",
+          "a": "Nein. Eine kurze Zusammenfassung in eigenen Worten genügt. Gib keine Passwörter, Wallet-Adressen oder Bestätigungscodes in den Chat ein. Mehr über [Berechtigungen und Seitenzugriff](/docs/safety/)."
+        }
+      ]
     }
   ]
 }

@@ -195,3 +195,48 @@ test('homepage demo tabs match their scenes and type the commands shown in chat'
     }
   }
 });
+
+test('interactive landing examples have localized two-way links and indexed routes', async () => {
+  const read = file => readFile(new URL(file, import.meta.url), 'utf8');
+  const { pages } = JSON.parse(await read('./landing.json'));
+  const languages = JSON.parse(await read('./languages.json'));
+  const sitemap = await read('../sitemap.xml');
+  const routes = JSON.parse(await read('../vercel.json')).rewrites;
+  for (const { slug, relatedSlugs, example } of pages.filter(page => page.example)) {
+    for (const source of [`/${slug}`, `/${slug}/`]) {
+      assert.equal(routes.find(route => route.source === source)?.destination, `/${slug}/index.html`);
+    }
+    for (const { code, isDefault } of languages) {
+      const href = target => `/${target}/${isDefault ? '' : code + '/'}`;
+      const url = 'https://webbrain.one' + href(slug);
+      const html = await read('..' + href(slug) + 'index.html');
+      assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
+      assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
+      const home = await read(isDefault ? '../index.html' : `../${code}/index.html`);
+      const section = home.split('id="use-cases"')[1].split('</section>')[0];
+      const menu = home.split('class="wb-footer-usecases-list"')[1].split('</div>')[0];
+      const link = `href="${href(slug)}"`;
+      assert.ok(section.includes(link) && menu.includes(link), url);
+      const title = html.match(/<h1 id="landing-title">([^<]+)<\/h1>/)[1];
+      assert.ok(section.includes(`<strong>${title}</strong>`), url);
+      const brands = section.split(link)[1].split('</a>')[0].match(/<span dir="auto">([^<]+)<\/span>/)[1];
+      for (const brand of brands.split(' · ')) {
+        assert.ok(html.split('<main')[1].split('</main>')[0].includes(brand), `${url} missing ${brand}`);
+      }
+      const hero = html.match(/<figure class="hero-media media-frame landing-example[^"]*">([\s\S]*?)<\/figure>/)?.[1];
+      assert.ok(hero, url);
+      assert.doesNotMatch(hero, /\{\{|undefined|https?:\/\//, url);
+      if (example.type === 'support-reply') {
+        assert.match(hero, /<blockquote>[^<]+<\/blockquote>/);
+        assert.match(hero, /1 XMR.*0\.11 XMR/);
+        assert.doesNotMatch(hero, /@|<img\b|<a\b/i);
+        assert.ok(hero.includes('src="/assets/landing/copy-prompt.js"'));
+      }
+      for (const neighbor of relatedSlugs) {
+        const other = await read('..' + href(neighbor) + 'index.html');
+        assert.ok(html.includes(`class="related-card" href="${href(neighbor)}"`), url);
+        assert.ok(other.includes(`class="related-card" href="${href(slug)}"`), href(neighbor));
+      }
+    }
+  }
+});

@@ -17195,6 +17195,578 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/ai-customer-support/"/>
   </url>
   <url>
+    <loc>https://webbrain.one/support-email-actions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/uk/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/th/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/ms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/tl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/he/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/bn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/fa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/nl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
+    <loc>https://webbrain.one/support-email-actions/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/support-email-actions/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/support-email-actions/hi/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webbrain.one/support-email-actions/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webbrain.one/support-email-actions/fr/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webbrain.one/support-email-actions/tr/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://webbrain.one/support-email-actions/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webbrain.one/support-email-actions/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://webbrain.one/support-email-actions/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://webbrain.one/support-email-actions/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://webbrain.one/support-email-actions/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://webbrain.one/support-email-actions/ko/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://webbrain.one/support-email-actions/id/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://webbrain.one/support-email-actions/th/"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://webbrain.one/support-email-actions/ms/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://webbrain.one/support-email-actions/tl/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://webbrain.one/support-email-actions/he/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://webbrain.one/support-email-actions/pt/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://webbrain.one/support-email-actions/vi/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://webbrain.one/support-email-actions/bn/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://webbrain.one/support-email-actions/fa/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webbrain.one/support-email-actions/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webbrain.one/support-email-actions/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webbrain.one/support-email-actions/"/>
+  </url>
+  <url>
     <loc>https://webbrain.one/use-cases/summarize-python-packages</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://webbrain.one/use-cases/summarize-python-packages"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://webbrain.one/use-cases/summarize-python-packages/hi/"/>

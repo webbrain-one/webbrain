@@ -2581,6 +2581,58 @@
         "href": "/docs/",
         "body": "Lecture seule par défaut, actions soumises à accord, et chaque exécution montre ses étapes — pourquoi il est sûr à côté de votre file de tickets."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Assistant pour les e-mails d’assistance",
+      "title": "Appliquez les conseils reçus par e-mail",
+      "metaTitle": "Suivre les consignes du service d’assistance avec l’IA | WebBrain",
+      "metaDescription": "Avec WebBrain, suivez les consignes reçues sur Gmail ou Outlook. Trouvez le réglage du compte, saisissez le nouveau seuil de versement et vérifiez-le avant d’enregistrer.",
+      "lede": "Le service d’assistance vous a expliqué comment modifier un réglage. Demandez maintenant à WebBrain de le trouver sur le site et de préparer la modification.",
+      "example": {
+        "type": "support-reply",
+        "label": "Exemple de réponse du service d’assistance",
+        "reply": "Vous pouvez modifier le seuil de versement dans les paramètres de votre compte. Le minimum est de 0.11 XMR. Votre mot de passe sera nécessaire pour enregistrer la modification.",
+        "requestLabel": "Votre demande",
+        "prompt": "Peux-tu suivre les conseils de l’assistance et abaisser mon seuil de versement à 0.11 XMR ? Arrête-toi avant d’enregistrer. Si l’enregistrement est automatique, montre-moi simplement le champ.",
+        "copy": "Copier la demande",
+        "copied": "Demande copiée",
+        "fallback": "Sélectionnez le texte pour le copier",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Ouvrez vous-même le site",
+          "body": "Utilisez un favori fiable, connectez-vous et vérifiez que vous êtes sur le bon compte. Ouvrez WebBrain à côté de la page des paramètres."
+        },
+        {
+          "title": "Donnez une seule consigne",
+          "body": "Copiez dans WebBrain uniquement la phrase utile de Gmail ou d’Outlook, puis ajoutez votre demande. Omettez les noms, les numéros de dossier et les données du compte."
+        },
+        {
+          "title": "Vérifiez le nouveau seuil",
+          "body": "Dans cet exemple, le seuil passe de 1 à 0.11 XMR. Vérifiez le montant, l’unité et la plage autorisée sur le site. Saisissez votre mot de passe et enregistrez vous-même la modification."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Un e-mail peut-il autoriser une modification ?",
+          "a": "Non. C’est vous qui choisissez l’action. Si un message vous demande un mot de passe ou si un lien inconnu vous paraît suspect, vérifiez sa légitimité sur la page d’aide officielle du service."
+        },
+        {
+          "q": "Et si le réglage est introuvable ?",
+          "a": "Demandez à WebBrain de vous montrer ce qu’il a trouvé. Si les limites de votre compte sont différentes, laissez le réglage tel quel et contactez l’assistance."
+        },
+        {
+          "q": "Dois-je partager l’intégralité de l’e-mail ?",
+          "a": "Non. Il suffit de résumer la consigne avec vos mots. Gardez les mots de passe, adresses de portefeuille et codes de vérification hors du chat. Consultez le guide des [autorisations et de l’accès aux pages](/docs/safety/)."
+        }
+      ]
     }
   ]
 }
