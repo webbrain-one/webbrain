@@ -1639,7 +1639,7 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
 }
 
 /* Compact language picker: the closed trigger is a plain header icon, matching
-   the other header buttons; flags, codes and names live in the open menu. */
+   the other header buttons; codes and names live in the open menu. */
 .language-picker {
   position: relative;
   display: flex;
@@ -1659,22 +1659,19 @@ html[dir="rtl"] .permission-gate-input:checked + .permission-gate-switch::before
   outline-offset: 1px;
 }
 
-.language-picker-option-flag {
-  display: block;
-  flex: 0 0 auto;
-  object-fit: cover;
-  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
-  background: var(--bg-input);
-}
-
 /* Opens inward from the start of the header. The menu itself is always
-   LTR, so its side follows the document direction explicitly. */
+   LTR, so its side follows the document direction explicitly. The options
+   flow in two columns without flags so the full list fits in a shorter menu. */
 .language-picker-menu {
   left: 0;
   right: auto;
-  min-width: 224px;
-  max-width: min(272px, calc(100vw / var(--ui-scale-zoom, 1) - 16px));
+  width: 320px;
+  min-width: 0;
+  max-width: min(320px, calc(100vw / var(--ui-scale-zoom, 1) - 16px));
   max-height: min(352px, calc(60vh / var(--ui-scale-zoom, 1)));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2px;
   direction: ltr;
 }
 
@@ -1686,12 +1683,9 @@ html[dir="rtl"] .language-picker-menu {
 .language-picker-option {
   direction: ltr;
   text-align: left;
-}
-
-.language-picker-option-flag {
-  width: 24px;
-  height: 18px;
-  border-radius: 3px;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 8px;
 }
 
 .language-picker-option-code {
@@ -1747,6 +1741,7 @@ html[dir="rtl"] .language-picker-menu {
 }
 
 .language-picker-separator {
+  grid-column: 1 / -1;
   height: 1px;
   margin: 4px 6px;
   background: var(--border);
