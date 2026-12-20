@@ -25,7 +25,8 @@
   overflow: auto;
   overflow-wrap: anywhere;
   max-height: 6em;
-  margin: 4px 6px;
+  /* Match the composer's 10px top padding above the live transcript. */
+  margin: 0 6px 10px;
   color: var(--text-secondary);
   font-size: 12px;
 }
