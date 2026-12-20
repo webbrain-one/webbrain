@@ -2632,6 +2632,58 @@
           "a": "No. Basta con resumirlo en tus propias palabras. No escribas contraseñas, direcciones de billeteras ni códigos de verificación en el chat. Consulta la guía sobre [permisos y acceso a las páginas](/docs/safety/)."
         }
       ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Buscador de cupones para compras en línea",
+      "title": "Encuentra códigos de descuento con un clic",
+      "metaTitle": "Buscador de cupones con un clic para Chrome y Firefox | WebBrain",
+      "metaDescription": "Haz clic en Find coupon codes en una tienda compatible. WebBrain busca ofertas y, si hay un campo para el código, comprueba cuánto te ahorras al aplicarlo.",
+      "lede": "¿Compras en línea? Busca cupones desde el panel lateral de WebBrain. Antes de pagar, mira qué códigos acepta la tienda y cuánto ahorras.",
+      "example": {
+        "type": "coupon",
+        "label": "Ejemplo de carrito",
+        "item": "Mochila de lona",
+        "shipping": "Envío",
+        "action": "Buscar códigos de descuento",
+        "expired": "Caducado",
+        "discount": "10 % de descuento en el artículo",
+        "total": "Total",
+        "saving": "Ahorras 6 US$"
+      },
+      "steps": [
+        {
+          "title": "Abre una página de la tienda",
+          "body": "Prueba con la página de un producto, el carrito o la página de pago de una tienda compatible como Best Buy, Etsy o Trendyol. Inicia un chat nuevo en WebBrain."
+        },
+        {
+          "title": "Haz clic en Find coupon codes",
+          "body": "Busca la opción en «Acciones sugeridas». WebBrain revisa primero las ofertas de la tienda y luego busca hasta cinco códigos más. Concede los permisos que te solicite."
+        },
+        {
+          "title": "Revisa el precio final",
+          "body": "Si el campo del código promocional está visible, WebBrain puede probar los códigos uno por uno. Comprueba que la tienda acepte el código y cambie el descuento o el total."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Por qué no veo el acceso directo?",
+          "a": "Depende de la tienda y de la página. Abre un carrito con algún producto e inicia un chat nuevo o escribe «Busca códigos promocionales públicos para esta tienda»."
+        },
+        {
+          "q": "¿Y si no hay un campo para cupones?",
+          "a": "WebBrain puede mostrarte códigos sin verificar. No añadirá productos ni iniciará el proceso de pago solo para probar un código."
+        },
+        {
+          "q": "¿Cambiará un descuento o comprará algo?",
+          "a": "Solo debería sustituir un código si puede volver a aplicarlo. Revisa los descuentos vigentes antes de pagar. La búsqueda de cupones se detiene antes de hacer el pedido."
+        }
+      ]
     }
   ]
 }

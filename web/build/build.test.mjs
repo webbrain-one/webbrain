@@ -215,6 +215,11 @@ test('interactive landing examples have localized two-way links and indexed rout
       const hero = html.match(/<figure class="hero-media media-frame landing-example[^"]*">([\s\S]*?)<\/figure>/)?.[1];
       assert.ok(hero, url);
       assert.doesNotMatch(hero, /\{\{|undefined|https?:\/\//, url);
+      if (example.type === 'coupon') {
+        assert.match(hero, /<details>\s*<summary>[^<]+/);
+        assert.match(hero, /SAVE10[\s\S]*<s>\$64<\/s> \$58/);
+        assert.doesNotMatch(hero, /<script|<form|<a\b/);
+      }
       if (example.type === 'support-reply') {
         assert.match(hero, /<blockquote>[^<]+<\/blockquote>/);
         assert.match(hero, /1 XMR.*0\.11 XMR/);

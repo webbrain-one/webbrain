@@ -139,6 +139,25 @@ function renderPrompt(prompt, labels) {
 }
 
 function renderExample(example) {
+  if (example.type === 'coupon') {
+    return `<figure class="hero-media media-frame landing-example coupon-demo">
+      <figcaption>
+        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.4"/></svg>
+        ${esc(example.label)}
+      </figcaption>
+      <div class="price-line"><span>${esc(example.item)}</span><bdi>$60</bdi></div>
+      <div class="price-line"><span>${esc(example.shipping)}</span><bdi>$4</bdi></div>
+      <div class="price-line basket-total"><span>${esc(example.total)}</span><bdi>$64</bdi></div>
+      <details>
+        <summary>${esc(example.action)}
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="price-line"><s>WELCOME</s><span>${esc(example.expired)}</span></div>
+        <div class="price-line coupon-success"><bdi>SAVE10</bdi><span>${esc(example.discount)}</span></div>
+        <div class="price-line basket-total"><span>${esc(example.saving)}</span><bdi><s>$64</s> $58</bdi></div>
+      </details>
+    </figure>`;
+  }
   if (example.type === 'support-reply') {
     return `<figure class="hero-media media-frame landing-example">
       <figcaption>

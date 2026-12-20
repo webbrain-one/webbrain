@@ -2632,6 +2632,58 @@
           "a": "Tidak. Cukup ringkas dengan kata-kata sendiri. Jangan masukkan kata sandi, alamat dompet, atau kode verifikasi ke dalam obrolan. Baca tentang [izin dan akses halaman](/docs/safety/)."
         }
       ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Pencari kupon untuk belanja online",
+      "title": "Temukan kode kupon dengan sekali klik",
+      "metaTitle": "Pencari kupon sekali klik untuk Chrome dan Firefox | WebBrain",
+      "metaDescription": "Klik Find coupon codes di halaman belanja yang didukung. WebBrain mencari penawaran dan memeriksa berapa banyak yang bisa Anda hemat jika toko menampilkan kolom kode promo.",
+      "lede": "Sedang belanja online? Cari kupon dari panel samping WebBrain. Sebelum membayar, lihat kode mana yang diterima toko dan berapa banyak yang Anda hemat.",
+      "example": {
+        "type": "coupon",
+        "label": "Contoh keranjang",
+        "item": "Ransel kanvas",
+        "shipping": "Ongkos kirim",
+        "action": "Cari kode kupon",
+        "expired": "Kedaluwarsa",
+        "discount": "Diskon 10% untuk produk ini",
+        "total": "Total",
+        "saving": "Anda hemat US$6"
+      },
+      "steps": [
+        {
+          "title": "Buka halaman belanja",
+          "body": "Buka halaman produk, keranjang, atau pembayaran di toko yang didukung seperti Best Buy, Etsy, atau Trendyol. Mulai obrolan baru di WebBrain."
+        },
+        {
+          "title": "Klik Find coupon codes",
+          "body": "Cari tombolnya di bagian Tindakan yang disarankan. WebBrain memeriksa penawaran toko terlebih dahulu, lalu mencari hingga lima kode tambahan. Berikan izin jika diminta."
+        },
+        {
+          "title": "Periksa harga akhir",
+          "body": "Jika kolom kode promo terlihat, WebBrain bisa mencoba kode satu per satu. Pastikan toko menerima kode dan jumlah diskon atau total pembayaran berubah."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mengapa pintasannya tidak muncul?",
+          "a": "Tampilannya bergantung pada toko dan halaman yang Anda buka. Buka keranjang yang sudah berisi produk dan mulai obrolan baru, atau ketik “Cari kode promo yang tersedia untuk umum di toko ini.”"
+        },
+        {
+          "q": "Bagaimana jika tidak ada kolom kupon?",
+          "a": "WebBrain bisa menampilkan daftar kode yang belum diverifikasi. WebBrain tidak akan menambahkan produk atau memulai proses pembayaran hanya untuk menguji kode."
+        },
+        {
+          "q": "Apakah WebBrain akan mengganti diskon atau membeli sesuatu?",
+          "a": "WebBrain seharusnya hanya mengganti kode jika kode lama bisa dipasang kembali. Periksa diskon yang berlaku sebelum membayar. Pencarian kupon berhenti sebelum pesanan dibuat."
+        }
+      ]
     }
   ]
 }

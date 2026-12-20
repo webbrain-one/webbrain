@@ -2632,5 +2632,57 @@
           "a": "Não. Basta resumir a orientação com suas palavras. Não insira senhas, endereços de carteiras ou códigos de verificação no chat. Saiba mais sobre [permissões e acesso às páginas](/docs/safety/)."
         }
       ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Buscador de cupons para compras online",
+      "title": "Encontre cupons de desconto com um clique",
+      "metaTitle": "Buscador de cupons com um clique para Chrome e Firefox | WebBrain",
+      "metaDescription": "Clique em Find coupon codes em uma página de compras compatível. O WebBrain busca ofertas e, se a loja exibir um campo de cupom, verifica quanto você realmente economiza.",
+      "lede": "Vai comprar online? Busque cupons no painel lateral do WebBrain. Veja quais códigos a loja aceita e quanto você economiza antes de pagar.",
+      "example": {
+        "type": "coupon",
+        "label": "Exemplo de carrinho",
+        "item": "Mochila de lona",
+        "shipping": "Frete",
+        "action": "Buscar cupons de desconto",
+        "expired": "Expirado",
+        "discount": "10% de desconto no produto",
+        "total": "Total",
+        "saving": "Você economiza US$ 6"
+      },
+      "steps": [
+        {
+          "title": "Abra uma página de compras",
+          "body": "Abra a página de um produto, o carrinho ou a página de pagamento em uma loja compatível como Best Buy, Etsy ou Trendyol. Inicie uma nova conversa no WebBrain."
+        },
+        {
+          "title": "Clique em Find coupon codes",
+          "body": "Procure o botão em Ações sugeridas. O WebBrain verifica primeiro as ofertas da loja e depois procura até cinco códigos adicionais. Conceda as permissões solicitadas."
+        },
+        {
+          "title": "Confira o preço final",
+          "body": "Se o campo de cupom estiver visível, o WebBrain pode testar um código por vez. Confira se a loja aceitou o código e se o desconto ou o total mudou."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Por que não vejo o atalho?",
+          "a": "Depende da loja e da página. Abra um carrinho com algum produto e inicie uma nova conversa ou peça “Encontre cupons públicos para esta loja.”"
+        },
+        {
+          "q": "E se não houver um campo de cupom?",
+          "a": "O WebBrain pode listar códigos ainda não verificados. Ele não adiciona produtos nem inicia o pagamento só para testar um código."
+        },
+        {
+          "q": "Ele vai substituir um desconto ou comprar algo?",
+          "a": "O WebBrain só deve trocar um código se puder restaurar o anterior. Confira os descontos aplicados antes de pagar. A busca por cupons termina antes da confirmação do pedido."
+        }
+      ]
     }
   ]}

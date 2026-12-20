@@ -2632,6 +2632,58 @@
           "a": "Non. Il suffit de résumer la consigne avec vos mots. Gardez les mots de passe, adresses de portefeuille et codes de vérification hors du chat. Consultez le guide des [autorisations et de l’accès aux pages](/docs/safety/)."
         }
       ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Recherche de codes promo pour vos achats en ligne",
+      "title": "Trouvez des codes promo en un clic",
+      "metaTitle": "Codes promo en un clic pour Chrome et Firefox | WebBrain",
+      "metaDescription": "Sur une page d’achat compatible, cliquez sur Find coupon codes. WebBrain cherche les offres et vérifie l’économie réelle si la boutique affiche un champ pour le code promo.",
+      "lede": "Vous faites vos achats en ligne ? Lancez la recherche de codes promo dans le panneau latéral de WebBrain. Avant de payer, voyez quels codes la boutique accepte et combien vous économisez.",
+      "example": {
+        "type": "coupon",
+        "label": "Exemple de panier",
+        "item": "Sac à dos en toile",
+        "shipping": "Livraison",
+        "action": "Chercher des codes promo",
+        "expired": "Expiré",
+        "discount": "10 % de remise sur l’article",
+        "total": "Total",
+        "saving": "Vous économisez 6 $ US"
+      },
+      "steps": [
+        {
+          "title": "Ouvrez la page d’une boutique",
+          "body": "Sur un site compatible comme Best Buy, Etsy ou Trendyol, ouvrez une fiche produit, le panier ou la page de paiement. Lancez une nouvelle discussion dans WebBrain."
+        },
+        {
+          "title": "Cliquez sur Find coupon codes",
+          "body": "Vous trouverez ce bouton dans « Actions suggérées ». WebBrain vérifie d’abord les offres de la boutique, puis cherche jusqu’à cinq autres codes. Accordez les autorisations demandées."
+        },
+        {
+          "title": "Vérifiez le prix final",
+          "body": "Si le champ du code promo est visible, WebBrain peut essayer les codes un par un. Vérifiez que la boutique accepte le code et que la remise ou le total change."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Pourquoi le raccourci n’apparaît-il pas ?",
+          "a": "Sa présence dépend de la boutique et de la page. Ouvrez un panier contenant au moins un article et lancez une nouvelle discussion ou demandez « Trouve des codes promo publics pour cette boutique. »"
+        },
+        {
+          "q": "Et s’il n’y a pas de champ pour le code promo ?",
+          "a": "WebBrain peut afficher des codes non vérifiés. Il n’ajoute pas d’article au panier et ne lance pas le paiement juste pour tester un code."
+        },
+        {
+          "q": "WebBrain risque-t-il de modifier une remise ou de passer commande ?",
+          "a": "Il ne devrait remplacer un code que s’il peut le rétablir. Vérifiez les remises en cours avant de payer. La recherche de codes s’arrête avant la validation de la commande."
+        }
+      ]
     }
   ]
 }
