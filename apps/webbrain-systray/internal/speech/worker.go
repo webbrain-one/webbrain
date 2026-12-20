@@ -21,6 +21,7 @@ type worker struct {
 	send  *json.Encoder
 	read  *json.Decoder
 	timer *time.Timer
+	ready bool // startup greeting consumed
 }
 
 func startWorker(ctx context.Context) (*worker, error) {
@@ -53,50 +54,42 @@ func (m *Manager) closeWorker() {
 	}
 }
 
-// One caller (install or transcription) at a time. A separate, disposable
-// process isolates the native framework. Release its GPU memory after idle.
-func (m *Manager) apple(ctx context.Context, req *job) (string, error) {
-	m.mu.Lock()
-	w := m.worker
-	if w != nil && w.timer != nil {
-		w.timer.Stop()
-		w.timer = nil
-	}
-	fresh := w == nil
-	if fresh {
-		var err error
-		w, err = startWorker(m.parent)
-		if err != nil {
-			m.mu.Unlock()
-			return "", errors.New("could not start the local Whisper worker")
-		}
-		m.worker = w
-	}
-	m.mu.Unlock()
-	stop := context.AfterFunc(ctx, func() { _ = w.cmd.Process.Kill() })
-	var text string
-	var err error
-	if fresh {
-		err = w.read.Decode(&text)
-		if err == nil && text != "ready" {
-			err = ErrMissing
-		}
-	}
-	if req != nil && err == nil {
-		if err = w.send.Encode(req); err == nil {
-			err = w.read.Decode(&text)
-		}
+// Prepare overlaps model loading with push-to-talk on Apple Silicon. This
+// is an optional head start; the next transcription owns the pipe handshake.
+// Never tie the shared worker to a shortcut that might be disabled while
+// another caller (such as browser dictation) is using it.
+func (m *Manager) Prepare(ctx context.Context) {
+	if !appleSilicon {
+		return
 	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	if !stop() || ctx.Err() != nil || err != nil {
-		m.closeWorker()
-		if ctx.Err() != nil {
-			return "", ctx.Err()
-		}
-		return "", errors.New("local Whisper worker failed. Check macOS and available memory")
+	if m.running || m.cancel != nil || m.failure != "" || ctx.Err() != nil || m.parent.Err() != nil || !ready() {
+		return
 	}
-	// A stale timer must never interrupt a new recording.
+	if w, err := m.takeWorker(); err == nil {
+		m.idleWorker(w)
+	}
+}
+
+// takeWorker and idleWorker require m.mu. Invalidate the old timer even if
+// its callback has already started and is waiting for the lock.
+func (m *Manager) takeWorker() (*worker, error) {
+	if m.worker == nil {
+		w, err := startWorker(m.parent)
+		if err != nil {
+			return nil, errors.New("could not start the local Whisper worker")
+		}
+		m.worker = w
+	}
+	if w := m.worker; w.timer != nil {
+		w.timer.Stop()
+		w.timer = nil
+	}
+	return m.worker, nil
+}
+
+func (m *Manager) idleWorker(w *worker) {
 	var timer *time.Timer
 	timer = time.AfterFunc(2*time.Minute, func() {
 		m.mu.Lock()
@@ -106,5 +99,63 @@ func (m *Manager) apple(ctx context.Context, req *job) (string, error) {
 		}
 	})
 	w.timer = timer
+}
+
+// Only the current installation or transcription reads from the worker.
+// The "ready" message may already be buffered from Prepare.
+func (w *worker) exchange(req *job) (string, error) {
+	var text string
+	if !w.ready {
+		if err := w.read.Decode(&text); err != nil {
+			return "", err
+		}
+		if text != "ready" {
+			return "", ErrMissing
+		}
+	}
+	if req != nil {
+		if err := w.send.Encode(req); err != nil {
+			return "", err
+		}
+		if err := w.read.Decode(&text); err != nil {
+			return "", err
+		}
+	}
 	return strings.TrimSpace(text), nil
+}
+
+func (m *Manager) apple(ctx context.Context, req *job) (string, error) {
+	for {
+		m.mu.Lock()
+		if err := ctx.Err(); err != nil {
+			m.mu.Unlock()
+			return "", err
+		}
+		prepared := m.worker != nil && !m.worker.ready
+		w, err := m.takeWorker()
+		m.mu.Unlock()
+		if err != nil {
+			return "", err
+		}
+
+		stop := context.AfterFunc(ctx, func() { _ = w.cmd.Process.Kill() })
+		text, err := w.exchange(req)
+		m.mu.Lock()
+		if stop() && ctx.Err() == nil && err == nil {
+			w.ready = true
+			m.idleWorker(w)
+			m.mu.Unlock()
+			return text, nil
+		}
+		m.closeWorker()
+		m.mu.Unlock()
+		if err := ctx.Err(); err != nil {
+			return "", err
+		}
+		// If speculative startup failed, fall back once to a normal cold
+		// start. This caller owns the manager until apple returns.
+		if !prepared {
+			return "", errors.New("local Whisper worker failed. Check macOS and available memory")
+		}
+	}
 }
