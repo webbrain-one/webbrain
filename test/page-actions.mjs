@@ -5,18 +5,38 @@ import { chromium, firefox } from 'playwright';
 import { answerPassages, publicLinks } from '../src/chrome/src/ui/page-sources.js';
 import { comparisonPrompt, pageRecommendations } from '../src/chrome/src/ui/page-actions.js';
 
+const analysisIds = ['paper-baselines', 'paper-reproduction', 'paper-reading-path', 'paper-followups'];
 const read = (build, file) => readFile(new URL('../src/' + build + '/' + file, import.meta.url), 'utf8');
 test('page actions share their implementation and preserve the existing paper menu', async () => {
   for (const path of ['src/content/page-reader.js', 'src/ui/page-actions.js', 'src/ui/page-sources.js', 'src/ui/page-actions.css']) {
     assert.equal(await read('chrome', path), await read('firefox', path));
   }
   const paper = pageRecommendations({ url: 'https://arxiv.org/abs/1706.03762' });
-  assert.equal(paper.length, 6);
+  assert.deepEqual(paper.slice(0, 6).map(a => a.id), [
+    'summarize-paper', 'paper-authors', 'paper-status', 'cite-paper', 'related-papers', 'paper-code-data',
+  ]);
+  assert.deepEqual(paper.slice(6).map(a => a.id), analysisIds);
   assert.ok(paper.every(action => action.mode === 'ask'));
   assert.match(paper[0].prompt, /verbatim/);
   const compound = pageRecommendations({ url: 'https://pubchem.ncbi.nlm.nih.gov/compound/2519' });
   assert.deepEqual(compound.map(item => item.id), ['summarize-compound']);
   assert.match(compound[0].prompt, /returned CID/);
+});
+
+test('paper analysis separates comparable results, reproducibility, reading order and evidence', () => {
+  const actions = pageRecommendations({ url: 'https://www.nature.com/articles/s41467-026-12345-x' });
+  const [chart, checklist, path, tests] = actions.filter(a => a.group === 'paper-analysis');
+  assert.match(chart.prompt, /strongest comparable baseline/);
+  assert.match(chart.prompt, /exact values, units/);
+  assert.match(checklist.prompt, /reproduction checklist/);
+  assert.match(checklist.prompt, /mark unspecified details/);
+  assert.match(path.prompt, /five distinct papers/);
+  assert.match(path.prompt, /fewer than five/);
+  assert.match(tests.prompt, /Separate mere citations from direct tests/);
+  for (const a of [path, tests]) {
+    assert.match(a.prompt, /public bibliographic identifiers/);
+    assert.match(a.prompt, /link the primary sources/);
+  }
 });
 
 test('quotes take priority, unsafe links are excluded, comparisons are bounded and wrapped', () => {
@@ -130,6 +150,24 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     const menu = page.locator('#page-actions');
     const open = () => page.locator('#btn-page-actions').click();
     const click = text => menu.getByText(text, {exact: true}).click();
+    for (const [index, id] of analysisIds.entries()) {
+      await open();
+      const more = menu.locator('.paper-actions-more');
+      const toggle = more.locator('summary');
+      await toggle.waitFor();
+      assert.equal(await menu.locator('.pa-list > button:visible').count(), 6);
+      assert.equal(await more.locator('button:visible').count(), 0);
+      await toggle.press('Enter');
+      assert.equal(await more.locator('button:visible').count(), 4);
+      await more.locator('button').nth(index).click();
+      await menu.waitFor({ state: 'hidden' });
+      const action = await page.evaluate(() => window.log.pop());
+      assert.equal(action.id, id);
+      assert.equal(action.mode, 'ask');
+      assert.equal(action.sourceUrl, 'https://arxiv.org/abs/1706.03762');
+      assert.equal(action.runOptions.tool, 'read_page');
+      assert.match(action.prompt, /arxiv\.org\/pdf\/1706\.03762/);
+    }
     await open();
     await click('Check retraction & status');
     assert.deepEqual(await page.evaluate(() => window.log.map(a => [a.id, a.mode])), [['paper-status', 'ask']]);

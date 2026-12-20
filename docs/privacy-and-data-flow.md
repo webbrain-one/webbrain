@@ -12,6 +12,11 @@ Asking about a section, checking a claim or requesting a link summary starts
 a read-only Ask turn. These requests can send the selected context to the
 configured provider and access sources through the usual permission checks.
 
+Expanding **More paper actions** only reveals the available prompts. Choosing
+one starts a read-only Ask turn. The reading path and follow-up prompts ask the
+model to search public indexes such as OpenAlex using published titles or
+public identifiers. Paper recognition uses the tab URL locally.
+
 **Explain an area** uses the viewport screenshot path, including the user's
 redaction preference. The preview stays in the panel. Only the accepted
 crop is attached to the draft. Sending it uses the usual image attachment

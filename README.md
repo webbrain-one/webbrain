@@ -99,6 +99,12 @@ text before asking WebBrain to read it.
   current document. Use **Check these claims** to ask for supporting quotes.
   A matching quote tells you where the words appear. Read the context before
   relying on the conclusion.
+- On research papers, including arXiv, alphaXiv and PubMed, expand **More
+  paper actions** in Suggested actions or **Page actions**. Compare results
+  against the strongest reported baselines, make a reproduction checklist,
+  build a five-paper reading path or look for later studies that tested the
+  main claim. These read-only prompts use the available text. Literature
+  searches can send a published title or identifier to public research indexes.
 - **Explain an area** lets you crop a screenshot of the visible tab. Review
   the crop, edit the question and send it to a model that accepts images.
 - Select text and choose **More… → Copy & save**. You can copy the passage

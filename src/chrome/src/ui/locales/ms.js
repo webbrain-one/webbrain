@@ -862,6 +862,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': 'Tindakan yang dicadangkan',
+  'sp.recommended.paper_more': 'Tindakan lain untuk makalah',
+  'sp.recommended.paper_baselines': 'Bandingkan hasil dengan penanda aras terbaik dalam graf',
+  'sp.recommended.paper_reproduction': 'Buat senarai semak untuk menghasilkan semula keputusan',
+  'sp.recommended.paper_reading_path': 'Susun urutan bacaan lima makalah',
+  'sp.recommended.paper_followups': 'Siapa yang menguji atau mencabar dakwaan utama?',
   'sp.recommended.collapse': 'Minimumkan tindakan yang dicadangkan',
   'sp.recommended.expand': 'Tunjukkan tindakan yang dicadangkan',
   'sp.recommended.download_options': 'Pilihan muat turun',

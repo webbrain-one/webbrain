@@ -839,6 +839,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': 'الإجراءات المقترحة',
+  'sp.recommended.paper_more': 'إجراءات إضافية للورقة البحثية',
+  'sp.recommended.paper_baselines': 'قارِن النتائج بأفضل الطرق المرجعية في رسم بياني',
+  'sp.recommended.paper_reproduction': 'أنشئ قائمة تحقق لإعادة إنتاج النتائج',
+  'sp.recommended.paper_reading_path': 'رتّب خمس أوراق بحثية للقراءة',
+  'sp.recommended.paper_followups': 'من اختبر الادعاء الرئيسي أو شكّك فيه؟',
   'sp.recommended.collapse': 'تصغير الإجراءات المقترحة',
   'sp.recommended.expand': 'عرض الإجراءات المقترحة',
   'sp.recommended.download_options': 'خيارات التنزيل',

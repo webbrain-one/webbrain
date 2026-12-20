@@ -13699,6 +13699,10 @@ export class Agent extends LoopDetector {
     // both paper pages and open PDF documents.
     'summarize-paper': new Set(['read_page']),
     'paper-authors': new Set(['read_page']),
+    'paper-baselines': new Set(['read_page']),
+    'paper-reproduction': new Set(['read_page']),
+    'paper-reading-path': new Set(['read_page']),
+    'paper-followups': new Set(['read_page']),
     'summarize-pdf': new Set(['read_page']),
     // Programmer page-content reads (issue body, CI log, Q&A thread, stack
     // trace) all start from the current tab, so read_page is the first tool.
