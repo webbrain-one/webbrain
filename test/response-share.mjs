@@ -229,9 +229,12 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await dialog.waitFor({ state: 'visible' });
     // Wait for async page/trace/screenshot loaders to settle.
     await page.locator('#rs-opt-screenshot:not(:disabled)').waitFor({ state: 'attached' });
-    assert.equal(await page.locator('#rs-opt-page').isChecked(), true);
-    assert.equal(await page.locator('#rs-opt-trace').isChecked(), true);
-    assert.equal(await page.locator('#rs-opt-screenshot').isChecked(), true);
+    // Loading context makes it available, but only explicit choices add it.
+    for (const option of ['page', 'prompt', 'trace', 'screenshot']) {
+      const checkbox = page.locator('#rs-opt-' + option);
+      assert.equal(await checkbox.isChecked(), false, option + ' must default off');
+      await checkbox.check();
+    }
     assert.equal(await page.locator('.rs-shot-preview').isVisible(), true);
 
     await page.locator('.rs-primary').click();
@@ -291,16 +294,20 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await selShareBtn.click();
     await dialog.waitFor({ state: 'visible' });
     assert.equal(await page.locator('.rs-excerpt').inputValue(), 'Operating margin improved by 240 bps.');
-    // Uncheck screenshot for this excerpt share.
+    // Loaded context and opt-ins from a previous link must not follow an excerpt.
     await page.locator('#rs-opt-screenshot:not(:disabled)').waitFor({ state: 'attached' });
-    await page.locator('#rs-opt-screenshot').uncheck();
+    for (const option of ['page', 'prompt', 'trace', 'screenshot']) {
+      assert.equal(await page.locator('#rs-opt-' + option).isChecked(), false);
+    }
+    assert.equal(await page.locator('.rs-shot-preview').isVisible(), false);
     await page.locator('.rs-primary').click();
     await page.locator('.rs-url-input').waitFor({ state: 'visible' });
 
     const excerptReq = await page.evaluate(() => window.__requests[2]);
-    assert.equal(excerptReq.body.scope, 'excerpt');
-    assert.equal(excerptReq.body.response_text, 'Operating margin improved by 240 bps.');
-    assert.equal(excerptReq.body.screenshot, undefined);
+    assert.deepEqual(excerptReq.body, {
+      scope: 'excerpt',
+      response_text: 'Operating margin improved by 240 bps.',
+    });
     await page.locator('.rs-close').click();
 
     // 3. Real DOM .step-item fallback works when recorded trace is unavailable (preserving ok and fail statuses).
@@ -308,7 +315,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.locator('.msg-share-btn').click({ force: true });
     await dialog.waitFor({ state: 'visible' });
     await page.locator('#rs-opt-screenshot:not(:disabled)').waitFor({ state: 'attached' });
-    assert.equal(await page.locator('#rs-opt-trace').isChecked(), true);
+    assert.equal(await page.locator('#rs-opt-trace').isChecked(), false);
+    await page.locator('#rs-opt-trace').check();
     await page.locator('.rs-primary').click();
     await page.locator('.rs-url-input').waitFor({ state: 'visible' });
     const domTraceReq = await page.evaluate(() => window.__requests[3]);
@@ -336,7 +344,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     });
     await page.locator('.rs-url-input').waitFor({ state: 'visible' });
     const raceReq = await page.evaluate(() => window.__requests[4]);
-    assert.equal(raceReq.body.screenshot, undefined, 'unreviewed screenshot resolving after Create click must not be uploaded');
+    assert.deepEqual(Object.keys(raceReq.body).sort(), ['response_text', 'scope'],
+      'a whole response should not send any unselected context, even when a screenshot resolves mid-request');
     await page.locator('.rs-close').click();
 
     // 5. Closing the dialog during deviceId() lookup aborts publication before fetch runs.
