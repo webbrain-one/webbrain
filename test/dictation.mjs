@@ -34,6 +34,7 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     const modules = new Map();
     for (const file of [
       'ui/dictation.js', 'ui/dictation-audio.js', 'ui/dictation-worklet.js',
+      'ui/dictation-live.js',
       'providers/provider-compatibility.js', 'providers/deepseek-config.js',
     ]) {
       const url = '/src/' + name + '/src/' + file;
@@ -116,5 +117,86 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     await page.evaluate(() => complete());
     assert.equal(await page.locator('textarea').inputValue(), 'Edited Merhaba WebBrain');
     assert.equal(await page.evaluate(() => stream.active), false);
+    // Switch to Compass. A new destination needs a new grant. The mock
+    // checks that audio is sent *before* the second click.
+    await page.evaluate(() => {
+      delete data.transcriptionModel;
+      window.fetch = async (url, { headers }) => {
+        if (!url.endsWith('/transcriptions/live') || headers.Authorization
+            || headers['X-WebBrain-Audio-Consent'] !== '1') throw new Error('wrong upstream');
+        return Response.json({ ticket: 'once', max_seconds: 10 });
+      };
+      window.framesSent = 0;
+      window.WebSocket = class {
+        readyState = 1;
+        constructor(url) {
+          if (url !== 'wss://api.webbrain.one/v1/audio/transcriptions/stream') throw new Error('unexpected');
+          setTimeout(() => this.onopen());
+        }
+        close() { this.readyState = 3; }
+        emit(message) { setTimeout(() => this.onmessage({ data: JSON.stringify(message) })); }
+        send(value) {
+          if (typeof value === 'string') {
+            if (JSON.parse(value).ticket === 'once') this.emit({ type: 'ready' });
+            else if (JSON.parse(value).type === 'commit') this.emit({ type: 'completed', text: 'final' });
+          } else if (++window.framesSent === 1) this.emit({ type: 'delta', delta: 'partial' });
+        }
+      };
+    });
+    await mic.click();
+    await page.locator('dialog button').nth(1).click();
+    await page.waitForFunction(() => document.querySelector('output').textContent.includes('partial'));
+    assert.equal(await page.locator('textarea').inputValue(), 'Edited Merhaba WebBrain');
+    await mic.click();
+    await page.waitForFunction(() => document.querySelector('textarea').value === 'Edited Merhaba WebBrain final');
+    assert.equal(await page.evaluate(() => stream.active), false);
+    assert.deepEqual(await page.evaluate(() => errors), []);
   });
 }
+
+test('early stop queues audio before commit and accepts a single corrected final result', async t => {
+  const { liveDictation } = await import('../src/chrome/src/ui/dictation-live.js');
+  const controller = new AbortController();
+  let socket;
+  const sent = [];
+  const original = { WebSocket, fetch };
+  t.after(() => Object.assign(globalThis, original));
+  globalThis.WebSocket = class {
+    constructor() { socket = this; }
+    readyState = 1;
+    send(value) { sent.push(typeof value === 'string' ? JSON.parse(value) : value.length); }
+    close() {}
+    event(message) { this.onmessage({ data: JSON.stringify(message) }); }
+  };
+  globalThis.fetch = async () => Response.json({ ticket: 'test', max_seconds: 1 });
+  const stream = liveDictation({ cloud: true, device: 'device' }, controller.signal, {
+    preview() {}, failed: assert.fail, limit: assert.fail,
+  });
+  stream.send(new Int16Array(2400));
+  const text = stream.finish();
+  await new Promise(resolve => setImmediate(resolve));
+  socket.onopen();
+  assert.deepEqual(sent, [{ ticket: 'test' }]);
+  socket.event({ type: 'ready' });
+  assert.deepEqual(sent, [{ ticket: 'test' }, 2400, { type: 'commit' }]);
+  socket.event({ type: 'completed', text: 'Hello' });
+  assert.equal(await text, 'Hello');
+  socket.onclose();
+});
+
+test('only missing or disabled live route permits a batch request', async t => {
+  const { liveDictation } = await import('../src/chrome/src/ui/dictation-live.js');
+  const original = fetch;
+  t.after(() => { globalThis.fetch = original; });
+  for (const [status, code, expected] of [[404, 'missing', true],
+    [503, 'webbrain_cloud_live_unavailable', true], [429, 'limit', false], [402, 'quota', false]]) {
+    let failed = false;
+    const controller = new AbortController();
+    globalThis.fetch = async () => Response.json({ error: { code } }, { status });
+    const stream = liveDictation({ cloud: true, device: 'device' }, controller.signal, {
+      failed() { failed = true; controller.abort(); },
+    });
+    assert.equal(await stream.finish(), null);
+    assert.equal(!failed, expected);
+  }
+});

@@ -1,3 +1,4 @@
+import { liveDictation } from './dictation-live.js';
 import { capture, MAX_SECONDS, speechDestination, transcribe } from './dictation-audio.js';
 
 const audioTypes = ['personallyIdentifyingInfo', 'personalCommunications'];
@@ -102,7 +103,9 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
       session.signal.throwIfAborted();
       const { target, chunks, signal } = session;
       if (session.samples < target.rate / 10) throw new Error('short');
-      const text = await transcribe(target, chunks, signal);
+      const liveText = await session.live?.finish();
+      signal.throwIfAborted();
+      const text = liveText ?? await transcribe(target, chunks, signal);
       if (active !== session) return;
       cancel();
       if (session.tab !== tabId() || document.hidden) return;
@@ -142,12 +145,27 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
       if (part.length) {
         session.samples += part.length;
         session.chunks.push(part);
+        session.live?.send(part);
       }
       if (session.samples >= target.rate * MAX_SECONDS) void finish(session);
     }, () => fail(session));
     await session.source.ready;
     signal.throwIfAborted();
     session.state = 'recording';
+    if (target.cloud) {
+      let interim = '';
+      session.live = liveDictation(target, signal, {
+        limit: () => void finish(session),
+        failed: error => fail(session, error),
+        preview: delta => {
+          if (session !== active) return;
+          interim = (interim + delta).slice(-4096);
+          status.textContent = '● ' + interim;
+          status.scrollTop = status.scrollHeight;
+        },
+      });
+      for (const chunk of session.chunks) session.live.send(chunk);
+    }
     clearTimeout(session.timeout);
     session.timeout = setTimeout(() => void finish(session), MAX_SECONDS * 1000);
     status.hidden = false;

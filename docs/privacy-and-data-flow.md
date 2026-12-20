@@ -16,6 +16,13 @@ audio consent header. Cloud sends the audio and static product vocabulary to
 OpenAI for transcription. Compass usage applies. Firefox also requests the
 optional identifying information and communications permissions when supported.
 
+Cloud dictation opens a single-use ticket and streams 100 ms PCM frames over
+WSS through Compass to OpenAI while you speak. The service meters forwarded
+audio even if cancelled. Partial words appear only in the preview. If the live
+route is absent or explicitly disabled, the same destination gets one WAV
+after stop. No fallback after a stream starts. Custom endpoints receive the
+WAV only after recording.
+
 Recordings are bounded to two minutes in memory. Press the microphone again
 to finish, or Escape to cancel. Closing the panel or switching tabs cancels.
 Only the final text enters the editable draft. Review it before sending.
