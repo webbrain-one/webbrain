@@ -195,6 +195,25 @@ the shortcut remains off until enabled again.
   poll. Polls and replies are signed with HMAC-SHA256 using a new nonce each
   time. Only a live poll can receive a command. There is no history or queue.
 
+### Natural voice requests
+
+Whisper detects the language locally. Exact shortcuts still work without a
+language model. Explicit Ask, Act and Desktop requests go directly to their
+review flows. For anything else, try **Bir sonraki sekmeye geçebilir misin?**
+or **Pasa el resumen de esta página a Notas**.
+
+The first unmatched request lets you choose a connected language model.
+Until you stop voice commands, the model automatically receives the text of
+unmatched requests. Choose a local model to keep that text on your Mac.
+It receives no audio, screenshots or app catalog during classification.
+Sensitive or very long transcripts can be refused before classification.
+If the model cannot tell what to do, Companion stops. A missing model needs
+a new choice. Stop and re-enable the shortcut to change your choice.
+
+Check a proposed tab change, scroll or app launch before approving it.
+For Ask, Act and desktop tasks, review the original request in the
+corresponding interface. Desktop control has its own vision model picker.
+
 ### Desktop control on macOS 14 and later
 
 In a blank TextEdit window, hold **Control + Shift + Space** and say

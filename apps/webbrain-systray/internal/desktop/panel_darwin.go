@@ -97,8 +97,14 @@ func show(c card, cancel context.CancelFunc) *panel {
 		}
 		label := cls("NSTextField").Send(sel("wrappingLabelWithString:"), ns(c.body))
 		size := objc.Send[point](label, sel("sizeThatFits:"), point{X: w - 40, Y: 10000})
-		if size.Y > 270 || size.Y <= 0 {
-			p.selection <- -1
+		// A 500-character CJK transcript and consent text can exceed
+		// 270 points. Text-only cards have room without the image.
+		maxHeight := 400.0
+		if c.preview != nil {
+			maxHeight = 270
+		}
+		if size.Y > maxHeight || size.Y <= 0 {
+			p.selection <- -3
 			return
 		}
 		bodyHeight := size.Y + 10
@@ -204,6 +210,9 @@ func ask(ctx context.Context, c card) (int, error) {
 	case <-ctx.Done():
 		return 0, ctx.Err()
 	case idx := <-p.selection:
+		if idx == -3 {
+			return 0, errors.New(tr("Too much text to review. Try a shorter command.", "Metin incelemek için çok uzun. Daha kısa bir komut dene."))
+		}
 		if idx == -2 && c.canSwitch {
 			return 0, errChooseTarget
 		}

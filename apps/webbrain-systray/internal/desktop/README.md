@@ -1,6 +1,6 @@
 # Companion desktop control on macOS
 
-Use the Companion voice shortcut with the first window in front. Start the request with “Desktop” or “Masaüstü”. Try “Desktop, type hello in this document” in a blank TextEdit window.
+Use the Companion voice shortcut with the first window in front. For a direct desktop request, start with “Desktop” or “Masaüstü”. A natural-language command can also reach this workflow after [text classification](../../README.md#natural-voice-requests). Try “Desktop, type hello in this document” in a blank TextEdit window.
 
 1. Check the recognized task and select a model that accepts images from your connected Companion models. The list comes from the local proxy and may include text-only models. Choose a local vision model if the task and screenshots must stay on the Mac.
 2. Choose **Preview window**. macOS 14 or newer needs Accessibility and Screen & System Audio Recording permissions for WebBrain Companion. After granting them in System Settings, restart Companion if requested and repeat the command.

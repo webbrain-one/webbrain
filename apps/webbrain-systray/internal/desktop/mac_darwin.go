@@ -63,14 +63,13 @@ var (
 	finalize                                         func(id) bool
 )
 
-var setup = sync.OnceValue(func() error {
-	for _, fw := range []string{"AppKit", "ApplicationServices", "Carbon", "ImageIO", "ScreenCaptureKit"} {
+// Text routing and launching apps need native review panels, even on Macs
+// that cannot capture a window with ScreenCaptureKit.
+var setupPanels = sync.OnceValue(func() error {
+	for _, fw := range []string{"AppKit", "ApplicationServices", "Carbon", "ImageIO"} {
 		if _, err := purego.Dlopen("/System/Library/Frameworks/"+fw+".framework/"+fw, purego.RTLD_GLOBAL|purego.RTLD_NOW); err != nil {
 			return errUnavailable
 		}
-	}
-	if cls("SCScreenshotManager") == 0 {
-		return errUnavailable
 	}
 	for name, fn := range map[string]any{
 		"AXIsProcessTrusted": &trusted, "IsSecureEventInputEnabled": &secureInput,
@@ -90,6 +89,16 @@ var setup = sync.OnceValue(func() error {
 		purego.RegisterFunc(fn, p)
 	}
 	return installButtons()
+})
+
+var setup = sync.OnceValue(func() error {
+	if err := setupPanels(); err != nil {
+		return err
+	}
+	if _, err := purego.Dlopen("/System/Library/Frameworks/ScreenCaptureKit.framework/ScreenCaptureKit", purego.RTLD_GLOBAL|purego.RTLD_NOW); err != nil || cls("SCScreenshotManager") == 0 {
+		return errUnavailable
+	}
+	return nil
 })
 
 type mac struct {

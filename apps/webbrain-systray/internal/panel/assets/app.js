@@ -82,6 +82,7 @@
       starting: "Loading into memory…",
       stopping: "Stopping…",
       loading: "Loading…",
+      voiceModelHint: "Speak naturally in your language. When a shortcut doesn’t match, choose a model once. It receives unrecognized command text until you turn voice commands off. Audio stays on your Mac.",
       voiceEnable: "Enable until quit",
       voiceDisable: "Stop commands",
       voiceTitle: "Voice commands · ⌃⇧Space",
@@ -295,6 +296,7 @@
       starting: "Belleğe yükleniyor…",
       stopping: "Durduruluyor…",
       loading: "Yükleniyor…",
+      voiceModelHint: "Kendi dilinizde konuşabilirsiniz. İlk tanınmayan komutta bir model seçin. Sesli komutları kapatana kadar tanınmayan komutların metni bu modele gider. Ses Mac’inizde kalır.",
       voiceEnable: "Uygulama kapanana kadar aç",
       voiceDisable: "Komutları durdur",
       voiceTitle: "Sesli komutlar · ⌃⇧Boşluk",
@@ -873,6 +875,7 @@
       <p class="sheet-note">${t("voiceHint")}</p>
       ${V.enabled ? `<div role="status">${esc(t("voice_" + V.phase))}</div>` : ""}
       ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
+      <p class="sheet-note">${t("voiceModelHint")}</p>
       <div class="sheet-actions">${V.enabled
         ? `<button class="btn small danger" data-act="voice-disable">${t("voiceDisable")}</button>`
         : `<button class="btn small primary" data-act="voice-enable" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>

@@ -28,16 +28,9 @@ func (m *mac) pickTarget(ctx context.Context, a action, checkSource bool) error 
 		return errUnsafe
 	}
 	choices := make([]string, len(targets))
-	selected := 0
+	selected := uniqueApp(targets, a.App) + 1
 	for i, t := range targets {
 		choices[i] = t.label
-		if t.matchesApp(a.App) {
-			if selected != 0 {
-				selected = -1
-			} else {
-				selected = i + 1
-			}
-		}
 	}
 	body := tr("Choose a window to focus or an app to open. The list stays on this Mac. You can review the next image before sharing it.",
 		"Geçiş yapılacak pencereyi veya açılacak uygulamayı seç. Liste bu Mac’te kalır. Yeni görüntüyü paylaşmadan önce inceleyebilirsin.")
@@ -74,4 +67,18 @@ func (m *mac) pickTarget(ctx context.Context, a action, checkSource bool) error 
 		}
 	}
 	return m.activate(ctx, dst)
+}
+
+// A missing or ambiguous suggestion must leave the picker unselected.
+func uniqueApp(targets []macTarget, suggestion string) int {
+	found := -1
+	for idx, t := range targets {
+		if t.matchesApp(suggestion) {
+			if found >= 0 {
+				return -1
+			}
+			found = idx
+		}
+	}
+	return found
 }

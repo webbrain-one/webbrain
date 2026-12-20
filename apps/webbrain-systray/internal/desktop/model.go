@@ -50,7 +50,7 @@ func (c *client) request(ctx context.Context, path string, payload any, result a
 	req.Header.Set("Content-Type", "application/json")
 	resp, err := c.http.Do(req)
 	if err != nil {
-		return errors.New("Companion vision connection failed")
+		return errors.New("Companion model connection failed")
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
@@ -87,7 +87,7 @@ func (c *client) models(ctx context.Context) ([]string, error) {
 		}
 	}
 	if len(models) == 0 {
-		return nil, errors.New("connect a vision model to Companion first")
+		return nil, errors.New("connect a model to Companion first")
 	}
 	slices.Sort(models)
 	return slices.Compact(models), nil

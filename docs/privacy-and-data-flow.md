@@ -54,8 +54,19 @@ or revoke it in Companion to invalidate all copies. The extension uses this
 key to authenticate loopback polls and replies. Neither the key nor the
 shortcut recording is sent over this connection.
 
-Hold **Control + Shift + Space** and release after speaking. Tab changes
-and page scrolling run immediately in a focused, non-private browser window.
+Hold **Control + Shift + Space** and release after speaking. Whisper runs
+locally. Exact tab and scroll shortcuts run immediately in a focused,
+non-private browser window. Explicit Ask, Act and Desktop requests go
+straight to their respective review flows.
+
+For unrecognized commands, Companion asks you to select a language model
+once per shortcut session. After approval, the chosen provider automatically
+receives unmatched command text for classification. It can be a remote
+service. The classifier receives no audio, app inventory or screenshots.
+Stop voice commands to clear the model choice. Inferred tab changes,
+scrolling and app launches require confirmation. An unclear result stops
+without executing a command.
+
 Ask and Act requests need a visible WebBrain panel with an empty draft.
 Review or edit the request before sending it to the normal chat flow. Changing
 tabs, navigating or leaving the panel dismisses the review. Browser pairing

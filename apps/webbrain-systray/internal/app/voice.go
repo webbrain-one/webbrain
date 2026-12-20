@@ -16,8 +16,9 @@ import (
 // The microphone is only armed for the current process, never by polling,
 // by a remote model, by a browser message, or on Companion startup.
 type voiceSession struct {
-	ctx  context.Context
-	stop context.CancelFunc
+	ctx         context.Context
+	stop        context.CancelFunc
+	interpreter desktop.Interpreter // Only the active processing worker can use this session.
 }
 
 type voiceControl struct {
@@ -243,7 +244,12 @@ func (a *App) runVoice(s *voiceSession, pcm []byte) error {
 	if s.ctx.Err() != nil {
 		return s.ctx.Err()
 	}
-	command := parseVoice(text)
+	command, err := resolveVoice(s.ctx, text, func(ctx context.Context, transcript string) (string, error) {
+		return s.interpreter.Interpret(ctx, a.Proxy.Port(), transcript)
+	})
+	if err != nil {
+		return err
+	}
 	switch command.Type {
 	case "":
 		return errors.New("command not recognized. Try “next tab” or “open Finder”")
@@ -251,6 +257,10 @@ func (a *App) runVoice(s *voiceSession, pcm []byte) error {
 		if osutil.CommandContext(s.ctx, "/usr/bin/open", "-b", command.Text).Run() != nil {
 			return errors.New("could not open this application")
 		}
+		return nil
+	case "open_app":
+		// The native reviewer already opened the verified app. Never pass
+		// a model-proposed display name to /usr/bin/open or the browser.
 		return nil
 	case "desktop":
 		return a.runVoiceDesktop(s.ctx, command.Text)
@@ -261,4 +271,36 @@ func (a *App) runVoice(s *voiceSession, pcm []byte) error {
 
 func (a *App) runVoiceDesktop(ctx context.Context, task string) error {
 	return desktop.Run(ctx, task, a.Proxy.Port())
+}
+
+// Resolve exact shortcuts and explicitly addressed tasks locally. No substring
+// or fuzzy matches: an unmatched utterance goes straight to the interpreter.
+func resolveVoice(ctx context.Context, text string, interpret func(context.Context, string) (string, error)) (voiceCommand, error) {
+	if err := ctx.Err(); err != nil {
+		return voiceCommand{}, err
+	}
+	if command := parseVoice(text); command.Type != "" {
+		return command, nil
+	}
+	text = strings.TrimSpace(text)
+	switch strings.ToUpper(text) {
+	case "", "...", "…", "[BLANK_AUDIO]", "[SILENCE]", "(SILENCE)", "[MUSIC]", "(MUSIC)":
+		return voiceCommand{}, nil
+	}
+	kind, err := interpret(ctx, text)
+	if err != nil {
+		return voiceCommand{}, err
+	}
+	if err := ctx.Err(); err != nil {
+		return voiceCommand{}, err
+	}
+	switch kind {
+	case "next_tab", "prev_tab", "scroll_down", "scroll_up", "open_app":
+		return voiceCommand{Type: kind}, nil
+	case "ask", "act", "desktop":
+		// Keep the user's words intact for the existing review flow.
+		return voiceCommand{Type: kind, Text: text}, nil
+	default:
+		return voiceCommand{}, errors.New("no voice action selected")
+	}
 }
