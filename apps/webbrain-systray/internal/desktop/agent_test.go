@@ -60,7 +60,7 @@ func fixture(t *testing.T, c color.Gray) frame {
 	if err := jpeg.Encode(&b, img, nil); err != nil {
 		t.Fatal(err)
 	}
-	return frame{b.Bytes(), img.Bounds().Size()}
+	return frame{image: b.Bytes(), size: img.Bounds().Size(), bundle: "test.source"}
 }
 
 func TestPreviewAndStaleArea(t *testing.T) {

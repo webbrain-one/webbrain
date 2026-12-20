@@ -61,6 +61,14 @@ Review or edit the request before sending it to the normal chat flow. Changing
 tabs, navigating or leaving the panel dismisses the review. Browser pairing
 does not enable the microphone, install a model or authorize desktop control.
 
+On macOS 14 or later, desktop control uses a separate vision model and
+requires Accessibility and screen recording permission. **Send once** shares
+one window image, the app identifier, the task and the action history
+(including inserted text and approved notes) with the selected provider.
+**Switch window** skips sending the current preview. The picker lists apps
+and windows locally. Switching requires approval and a fresh preview before
+the next image can be shared.
+
 ### Page actions and saved selections
 
 **Show on page**, section navigation, link previews, citation formatting and

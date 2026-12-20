@@ -1,0 +1,77 @@
+package desktop
+
+import (
+	"context"
+	"fmt"
+)
+
+func (m *mac) changeTarget(ctx context.Context, a action) error {
+	if err := m.check(); err != nil {
+		return err
+	}
+	return m.pickTarget(ctx, a, true)
+}
+
+// The proposal may highlight one exact app name. It never chooses a path or a
+// window. The native picker, including all its titles, stays on this Mac.
+func (m *mac) pickTarget(ctx context.Context, a action, checkSource bool) error {
+	targets, err := m.targets(ctx)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		for _, t := range targets {
+			t.close()
+		}
+	}()
+	if len(targets) == 0 {
+		return errUnsafe
+	}
+	choices := make([]string, len(targets))
+	selected := 0
+	for i, t := range targets {
+		choices[i] = t.label
+		if t.matchesApp(a.App) {
+			if selected != 0 {
+				selected = -1
+			} else {
+				selected = i + 1
+			}
+		}
+	}
+	body := tr("Choose a window to focus or an app to open. The list stays on this Mac. You can review the next image before sharing it.",
+		"Geçiş yapılacak pencereyi veya açılacak uygulamayı seç. Liste bu Mac’te kalır. Yeni görüntüyü paylaşmadan önce inceleyebilirsin.")
+	if a.App != "" {
+		body += fmt.Sprintf("\n%s %q", tr("Suggested app", "Önerilen uygulama"), a.App)
+	}
+	if a.Text != "" {
+		body += fmt.Sprintf("\n%s %q", tr("Keep this note in model history", "Model geçmişinde tutulacak not"), a.Text)
+	}
+	idx, err := ask(ctx, card{title: tr("Switch apps or windows", "Uygulama veya pencere değiştir"), body: body,
+		choices: choices, suggested: selected, prompt: tr("Choose an app or window…", "Uygulama veya pencere seç…"),
+		button: tr("Switch once", "Bir kez geç")})
+	if err != nil {
+		return err
+	}
+	if idx < 0 || idx >= len(targets) {
+		return errPlan
+	}
+	dst := targets[idx]
+	if dst.describesLaunch() {
+		// The full executable location must be visible even if the menu elided it.
+		_, err = ask(ctx, card{title: tr("Open application", "Uygulamayı aç"), body: fmt.Sprintf("%s\n%s", dst.app.bundle, dst.app.path),
+			button: tr("Open once", "Bir kez aç")})
+		if err != nil {
+			return err
+		}
+	}
+	if checkSource {
+		if err := m.check(); err != nil {
+			return err
+		}
+		if r, err := windowBounds(m.window); err != nil || r != m.bounds {
+			return errChanged
+		}
+	}
+	return m.activate(ctx, dst)
+}

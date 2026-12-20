@@ -47,7 +47,15 @@ func TestDarwinBindings(t *testing.T) {
 			t.Fatalf("unsupported configuration %s", name)
 		}
 	}
-	if permitted("com.apple.Terminal") || permitted("one.webbrain.companion") || !permitted("com.apple.finder") {
-		t.Fatal("incorrect app scope")
+	for name, methods := range map[string][]string{
+		"NSWorkspace":                  {"runningApplications", "frontmostApplication", "openApplicationAtURL:configuration:completionHandler:"},
+		"NSWorkspaceOpenConfiguration": {"setAddsToRecentItems:", "setPromptsUserIfNeeded:"},
+		"NSRunningApplication":         {"activationPolicy", "activateWithOptions:", "executableURL", "bundleURL"},
+	} {
+		for _, method := range methods {
+			if !objc.Send[bool](cls(name), sel("instancesRespondToSelector:"), sel(method)) {
+				t.Fatalf("missing %s.%s", name, method)
+			}
+		}
 	}
 }

@@ -230,6 +230,9 @@ func (p *Proxy) Start(opts Options) error {
 		WithConfigPath(paths.ProxyConfig()).
 		WithLocalManagementPassword(pass).
 		WithServerOptions(
+			// With request-log disabled the SDK can still spill large bodies
+			// and record failing requests. Keep speech and images out of both.
+			api.WithRequestLoggerFactory(nil),
 			api.WithMiddleware(opts.Middleware...),
 			api.WithRouterConfigurator(func(e *gin.Engine, _ *handlers.BaseAPIHandler, _ *sdkconfig.Config) {
 				e.GET("/healthz-companion", func(c *gin.Context) { c.String(http.StatusOK, healthToken) })

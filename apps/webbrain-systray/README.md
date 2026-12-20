@@ -202,8 +202,11 @@ In a blank TextEdit window, hold **Control + Shift + Space** and say
 Choose a connected vision model. The Mac needs Accessibility and screen
 recording permission for Companion. Review each single-window preview before
 sharing it with the selected provider, then approve or decline each action.
-A hosted model receives the task, approved screenshots and recent actions
-even when speech recognition is local. Choose **Stop** to end the session.
+Choose **Switch window** to skip the current upload and select another
+window or launch an app. You can also review a model-suggested switch and
+a short note to carry between windows. A hosted model receives the task,
+approved screenshots, app IDs and reviewed actions including those notes.
+The list of available windows and apps stays local. Choose **Stop** to end.
 See [supported apps, permissions and limitations](internal/desktop/README.md).
 
 ## Local model: Bonsai 2.5 27B

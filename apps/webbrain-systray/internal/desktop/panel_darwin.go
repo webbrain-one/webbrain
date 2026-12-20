@@ -15,14 +15,17 @@ import (
 type card struct {
 	title, body, button string
 	preview             []byte
-	models              []string
+	choices             []string
+	prompt              string
+	suggested           int // one-based, zero starts with the prompt
+	canSwitch           bool
 	dismiss             bool
 }
 
 type panel struct {
-	win, picker, accept, stop id
-	selection                 chan int
-	cancel                    context.CancelFunc
+	win, picker, accept, stop, change id
+	selection                         chan int
+	cancel                            context.CancelFunc
 }
 
 // Accessed on AppKit's main thread only. Run serializes sessions.
@@ -58,6 +61,8 @@ func answer(_ id, _ objc.SEL, sender id) {
 		if p.cancel != nil {
 			p.cancel()
 		}
+	case p.change:
+		result = -2
 	case p.accept:
 		result = 0
 		if p.picker != 0 {
@@ -70,6 +75,7 @@ func answer(_ id, _ objc.SEL, sender id) {
 	case p.selection <- result:
 		p.accept.Send(sel("setEnabled:"), false)
 		p.stop.Send(sel("setEnabled:"), false)
+		p.change.Send(sel("setEnabled:"), false)
 	default:
 	}
 }
@@ -100,7 +106,7 @@ func show(c card, cancel context.CancelFunc) *panel {
 		if c.preview != nil {
 			bottom += 280
 		}
-		if c.models != nil {
+		if c.choices != nil {
 			bottom += 40
 		}
 		h := bottom + bodyHeight + 12
@@ -131,18 +137,22 @@ func show(c card, cancel context.CancelFunc) *panel {
 			view.Send(sel("setImageScaling:"), int64(0))
 			add(view, box(20, 65, w-40, 265))
 		}
-		if c.models != nil {
+		if c.choices != nil {
 			p.picker = cls("NSPopUpButton").Send(sel("alloc")).Send(sel("initWithFrame:pullsDown:"), box(20, 60, w-40, 30), false)
-			p.picker.Send(sel("addItemWithTitle:"), ns(tr("Choose a vision model…", "Bir görüntü modeli seç…")))
-			for _, model := range c.models {
-				p.picker.Send(sel("addItemWithTitle:"), ns(model))
+			p.picker.Send(sel("addItemWithTitle:"), ns(c.prompt))
+			for _, choice := range c.choices {
+				p.picker.Send(sel("addItemWithTitle:"), ns(choice))
 			}
 			content.Send(sel("addSubview:"), p.picker)
 			p.picker.Send(sel("release"))
 		}
 		button := func(title string, x float64) id {
 			btn := cls("NSButton").Send(sel("buttonWithTitle:target:action:"), ns(title), buttons, sel("answer:"))
-			add(btn, box(x, 14, 200, 34))
+			width := float64(200)
+			if c.canSwitch {
+				width = 170
+			}
+			add(btn, box(x, 14, width, 34))
 			return btn
 		}
 		stop := tr("Stop", "Durdur")
@@ -151,10 +161,19 @@ func show(c card, cancel context.CancelFunc) *panel {
 		}
 		p.stop = button(stop, 15)
 		if c.button != "" {
-			p.accept = button(c.button, w-215)
+			if c.canSwitch {
+				p.change = button(tr("Switch window…", "Pencere değiştir…"), 195)
+				p.accept = button(c.button, w-185)
+			} else {
+				p.accept = button(c.button, w-215)
+			}
 		}
 		if p.picker != 0 {
-			p.accept.Send(sel("setEnabled:"), false)
+			chosen := c.suggested > 0 && c.suggested <= len(c.choices)
+			if chosen {
+				p.picker.Send(sel("selectItemAtIndex:"), c.suggested)
+			}
+			p.accept.Send(sel("setEnabled:"), chosen)
 			p.picker.Send(sel("setTarget:"), buttons)
 			p.picker.Send(sel("setAction:"), sel("modelPicked:"))
 		}
@@ -185,6 +204,9 @@ func ask(ctx context.Context, c card) (int, error) {
 	case <-ctx.Done():
 		return 0, ctx.Err()
 	case idx := <-p.selection:
+		if idx == -2 && c.canSwitch {
+			return 0, errChooseTarget
+		}
 		if idx < 0 {
 			return 0, context.Canceled
 		}
@@ -193,15 +215,16 @@ func ask(ctx context.Context, c card) (int, error) {
 }
 
 func (m *mac) choose(ctx context.Context, task string, models []string) (string, error) {
-	if !permitted(m.bundle) {
-		return "", errUnsafe
+	initial := m.bundle
+	if !permitted(initial) {
+		initial = tr("Choose a starting window", "Başlangıç penceresini seç")
 	}
 	idx, err := ask(ctx, card{
 		title: tr("Desktop control", "Masaüstü denetimi"),
-		body: fmt.Sprintf("%s\n%q\n\n%s", m.bundle, task, tr(
+		body: fmt.Sprintf("%s\n%q\n\n%s", initial, task, tr(
 			"Preview the active window locally. Each image and the task go to your chosen model only after review. Its provider may be remote and charge for use. Never share secrets. Each action needs your permission.",
 			"Etkin pencereyi yerel olarak önizle. Her görüntü ve görev yalnızca onayınla seçtiğin modele gider. Sağlayıcı uzak olabilir ve ücret alabilir. Gizli bilgi paylaşma. Her adım için onayın gerekir.")),
-		models: models, button: tr("Preview window", "Pencereyi önizle"),
+		choices: models, prompt: tr("Choose a vision model…", "Bir görüntü modeli seç…"), button: tr("Preview window", "Pencereyi önizle"),
 	})
 	if err != nil {
 		return "", err
@@ -227,6 +250,11 @@ func (m *mac) choose(ctx context.Context, task string, models []string) (string,
 		mainThread(func() { requestCapture() })
 		return "", errPermission
 	}
+	if !permitted(m.bundle) || m.check() != nil {
+		if err := m.pickTarget(ctx, action{Kind: "switch_window"}, false); err != nil {
+			return "", err
+		}
+	}
 	return models[idx], nil
 }
 
@@ -234,9 +262,9 @@ func (m *mac) share(ctx context.Context, f frame, model string, step int) error 
 	_, err := ask(ctx, card{
 		title: fmt.Sprintf("%s %d/%d", tr("Share preview", "Önizlemeyi paylaş"), step, maxSteps),
 		body: fmt.Sprintf("%s  →  %s\n%s", m.bundle, model, tr(
-			"Send this window image and task to the selected provider? Stop if any sensitive information is visible.",
-			"Bu pencere görüntüsü ve görev seçili sağlayıcıya gönderilsin mi? Gizli bilgi görünüyorsa durdur.")),
-		preview: f.image, button: tr("Send once", "Bir kez gönder"),
+			"Share this window, app ID, task and reviewed history? Switching skips this image. Stop if sensitive information is visible.",
+			"Pencere, uygulama kimliği, görev ve onaylı geçmiş gönderilsin mi? Pencere değiştirirsen bu görüntü gönderilmez. Gizli bilgi varsa durdur.")),
+		preview: f.image, canSwitch: true, button: tr("Send once", "Bir kez gönder"),
 	})
 	if err != nil {
 		return err

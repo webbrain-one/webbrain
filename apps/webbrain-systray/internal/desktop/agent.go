@@ -1,4 +1,4 @@
-// Package desktop implements the interactive, single-window voice agent.
+// Package desktop implements the interactive, cross-application voice agent.
 // It intentionally exposes no HTTP handlers, tool registry or unattended mode.
 package desktop
 
@@ -25,18 +25,20 @@ func tr(en, turkish string) string {
 }
 
 var (
-	running        atomic.Bool
-	errUnavailable = errors.New("desktop control requires macOS 14 or newer")
-	errChanged     = errors.New("desktop target changed, stopped without retry")
-	errUnsafe      = errors.New("desktop target is protected or unsupported")
-	errPlan        = errors.New("vision model did not return a supported desktop action")
+	running         atomic.Bool
+	errChooseTarget = errors.New("choose another application or window")
+	errUnavailable  = errors.New("desktop control requires macOS 14 or newer")
+	errChanged      = errors.New("desktop target changed, stopped without retry")
+	errUnsafe       = errors.New("desktop target is protected or unsupported")
+	errPlan         = errors.New("vision model did not return a supported desktop action")
 )
 
-const maxSteps = 8
+const maxSteps = 16
 
 type frame struct {
-	image []byte // exact image previewed locally and sent on explicit approval
-	size  image.Point
+	image  []byte // exact image previewed locally and sent on explicit approval
+	size   image.Point
+	bundle string // only the identifier shown in the approved preview
 }
 
 type pilot interface {
@@ -44,6 +46,9 @@ type pilot interface {
 	capture(context.Context) (frame, error)
 	share(context.Context, frame, string, int) error
 	progress(context.Context, context.CancelFunc, string) func()
+	// changeTarget requires a local choice or confirmation. It never accepts
+	// model-supplied OS identifiers, paths, commands or arguments.
+	changeTarget(context.Context, action) error
 	// act must resolve the target, ask for one approval, revalidate the
 	// approved window and control, then dispatch to that exact control.
 	act(context.Context, frame, action) error
@@ -111,19 +116,26 @@ func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, tas
 		if err != nil {
 			return err
 		}
-		if err := p.share(ctx, f, model, step); err != nil {
-			return err
+		var a action
+		shareErr := p.share(ctx, f, model, step)
+		switch {
+		case errors.Is(shareErr, errChooseTarget):
+			// The local Switch button expressly declines this image upload.
+			a = action{Kind: "switch_window"}
+		case shareErr != nil:
+			return shareErr
+		default:
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			stop := p.progress(ctx, cancel, model)
+			a, err = c.propose(ctx, task, model, f, history)
+			stop()
+			if err != nil {
+				return err
+			}
 		}
 		if err := ctx.Err(); err != nil {
-			return err
-		}
-		stop := p.progress(ctx, cancel, model)
-		a, err := c.propose(ctx, task, model, f, history)
-		stop()
-		if ctx.Err() != nil {
-			return ctx.Err()
-		}
-		if err != nil {
 			return err
 		}
 		switch a.Kind {
@@ -131,9 +143,17 @@ func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, tas
 			return nil
 		case "stop":
 			return errors.New("vision model could not continue safely")
-		}
-		if err := p.act(ctx, f, a); err != nil {
-			return err
+		case "switch_app", "switch_window":
+			if err := p.changeTarget(ctx, a); err != nil {
+				return err
+			}
+			// The user may have chosen a different target. The next approved
+			// frame identifies it. Never echo a suggestion as the actual app.
+			a.App = ""
+		default:
+			if err := p.act(ctx, f, a); err != nil {
+				return err
+			}
 		}
 		history = append(history, a)
 		// Give the app time to paint. Never queue a second action from one frame.
