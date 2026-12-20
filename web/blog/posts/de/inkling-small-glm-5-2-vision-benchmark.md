@@ -224,7 +224,7 @@ Die Modelle behandelten `Unknowns` stattdessen als ein Feld, das man abhakt. Die
 
 **GLM-5.2 Vision besteht dennoch den entscheidenden Test.** Eine offene Ableitung eines Drittanbieters gab einem textfirst-744B-Backbone funktionierendes Screenshot-Verständnis. Der Community-Hybrid war hier nicht so visuell präzise wie Inkling Small, aber genau genug, um einem Browser-Planer zu helfen: exakter Text, korrekter Seitenzweck, korrekter Fehler, korrekter Blocker, keine erfundenen Labels.
 
-Die breitere Schlussfolgerung ist für beide Seiten des offenen Modell-Ökosystems ermutigend. Amerikanische Veröffentlichungen werden wirklich wettbewerbsfähig und nativ multimodal. Chinesische offene Backbones sind zunehmend stark genug—and open enough—und offen genug—um Plattformen für Fähigkeiten zu werden, die ihre ursprünglichen API-Wege nicht offenlegen. Die Lücke schließt sich, aber der Weg zählt: natives multimodales Training hervorbrachte heute die bessere Antwort; offene Komposition machte die überraschende Antwort überhaupt erst möglich.
+Die breitere Schlussfolgerung ist für beide Seiten des offenen Modell-Ökosystems ermutigend. Amerikanische Veröffentlichungen werden wirklich wettbewerbsfähig und nativ multimodal. Chinesische offene Backbones sind zunehmend stark genug—and offen genug—um Plattformen für Fähigkeiten zu werden, die ihre ursprünglichen API-Wege nicht offenlegen. Die Lücke schließt sich, aber der Weg zählt: natives multimodales Training hat heute die bessere Antwort hervorgebracht; offene Komposition machte die überraschende Antwort überhaupt erst möglich.
 
 Roh-Artefakte:
 

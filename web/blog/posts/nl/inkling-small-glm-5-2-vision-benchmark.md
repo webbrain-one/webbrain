@@ -77,7 +77,7 @@ Dit is een overwinning voor Inkling Small op deze fixture. Het is geen universel
 
 ### Inkling Small: native multimodaliteit
 
-[Thinking Machines beschrijft Inkling Small](https://thinkingmachines.ai/news/introducing-inkling/#inkling-small) als een **MoE met 276B totaal en 12B actief**, getraind met een vergelijkbaar recept en dezelfde schaalbare post-training-stack als de 975B Inkling. De officiële preview rapporteert resultaten voor tekst-, vision- en audi taken. De bredere Inkling-architectuur is encoder-vrij in de gebruikelijke zin van specialistentorens: image-patches en audioweergaven gaan een gedeeld autoregressief model in, in plaats van op een al afgerond tekstmodel geplakt te worden.
+[Thinking Machines beschrijft Inkling Small](https://thinkingmachines.ai/news/introducing-inkling/#inkling-small) als een **MoE met 276B totaal en 12B actief**, getraind met een vergelijkbaar recept en dezelfde schaalbare post-training-stack als de 975B Inkling. De officiële preview rapporteert resultaten voor tekst-, vision- en audiotaken. De bredere Inkling-architectuur is encoder-vrij in de gebruikelijke zin van specialistentorens: image-patches en audioweergaven gaan een gedeeld autoregressief model in, in plaats van op een al afgerond tekstmodel geplakt te worden.
 
 We testten exact dit OpenRouter-model-id:
 
@@ -224,7 +224,7 @@ De modellen behandelden `Unknowns` in plaats daarvan als een vakje dat je afvink
 
 **GLM-5.2 Vision slaagt nog steeds voor de beslissende test.** Een open afgeleide van derden gaf een tekstgerichte 744B-ruggengraat werkend screenshot-begrip. De community-hybride was hier niet zo visueel precies als Inkling Small, maar was nauwkeurig genoeg om een browserplanner te helpen: exacte tekst, correct paginadoel, correcte fout, correcte blokkade, geen verzonnen labels.
 
-De bredere conclusie is bemoedigend voor beide kanten van het open-model-ecosysteem. Amerikaanse releases worden echt concurrerend en native multimodaal. Chinese open ruggengraten zijn steeds sterk genoeg—and open genoeg—en open genoeg—om platforms te worden voor mogelijkheden die hun oorspronkelijke API-routes niet blootstellen. De kloof wordt kleiner, maar de route doet ertoe: native multimodale training produceerde vandaag het betere antwoord; open samenstelling maakte het verrassende antwoord überhaupt mogelijk.
+De bredere conclusie is bemoedigend voor beide kanten van het open-model-ecosysteem. Amerikaanse releases worden echt concurrerend en native multimodaal. Chinese open ruggengraten zijn steeds sterk genoeg—and open genoeg—om platforms te worden voor mogelijkheden die hun oorspronkelijke API-routes niet blootstellen. De kloof wordt kleiner, maar de route doet ertoe: native multimodale training produceerde vandaag het betere antwoord; open samenstelling maakte het verrassende antwoord überhaupt mogelijk.
 
 Ruwe artefacten:
 
