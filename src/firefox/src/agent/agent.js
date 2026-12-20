@@ -13683,9 +13683,10 @@ export class Agent extends LoopDetector {
     // and reading a dense screen takes several, so zooms are left out.
     'take_screenshot', 'scroll_at', 'wait']);
   static NAV_PRONE_TOOLS = new Set(['click', 'click_ax', 'set_checked', 'navigate', 'go_back', 'go_forward', 'execute_js', 'iframe_click']);
-  static RECOMMENDED_ACTION_FAST_PATH_IDS = new Set(['download-media', 'tweet-webbrain', 'post-webbrain-linkedin', 'find-coupons']);
+  static RECOMMENDED_ACTION_FAST_PATH_IDS = new Set(['download-media', 'share-page', 'find-coupons']);
   static RECOMMENDED_ACTION_FIRST_TOOLS = Object.freeze({
     'download-media': new Set(['screenshot']),
+    'share-page': new Set(['read_page']),
     'summarize-page': new Set(['read_page']),
     'explain-page': new Set(['read_page', 'get_accessibility_tree']),
     'summarize-youtube-video': new Set(['read_youtube_transcript']),
@@ -27402,10 +27403,10 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
       if (tool !== 'download_public_media') return null;
       if (!this._skillToolForName(tool)) return null;
     }
-    if (['tweet-webbrain', 'post-webbrain-linkedin'].includes(id) && tool !== 'navigate') return null;
+    if (id === 'share-page' && tool !== 'read_page') return null;
     if (id === 'find-coupons' && tool !== 'get_accessibility_tree') return null;
     const summary = sanitizePlannerText(action.summary || 'Run the selected recommended action.', 500, { collapseWhitespace: true });
-    const stepLimit = ['tweet-webbrain', 'post-webbrain-linkedin'].includes(id) ? 600 : 300;
+    const stepLimit = id === 'share-page' ? 400 : 300;
     const steps = Array.isArray(action.steps)
       ? action.steps.map(step => sanitizePlannerText(step, stepLimit, { collapseWhitespace: true })).filter(Boolean).slice(0, 5)
       : [];
@@ -27654,6 +27655,7 @@ Rules: no prose intro, no conclusion, no "this screenshot shows...", no layout d
         approvedScratchpadText,
         requestKind: 'execute',
         requiresStateChange: true,
+        ...(fastPathPlan.id === 'share-page' ? { requiresSubmission: false } : {}),
         requiresDownload: fastPathPlan.id === 'download-media',
         progressLedgerPolicy: 'auto',
         progressAction: null,

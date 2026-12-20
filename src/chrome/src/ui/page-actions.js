@@ -27,7 +27,7 @@ function button(text, action, cls) {
 
 export function pageRecommendations(info) {
   return buildRecommendedActions(info, { max: recommendedActionLimit(info.url) })
-    .filter(action => !['tweet-webbrain', 'post-webbrain-linkedin'].includes(action.id));
+    .filter(action => action.id !== 'share-page');
 }
 
 // Use the same keyboard-accessible disclosure in the empty chat and Page actions.
