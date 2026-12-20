@@ -14,6 +14,7 @@ import (
 type job struct {
 	WAV      []byte
 	Language string
+	Command  bool
 }
 
 type worker struct {

@@ -275,7 +275,7 @@ func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentTo
 	if wav == nil {
 		return false, errors.New("no speech detected")
 	}
-	text, err := a.Speech.Transcribe(ctx, wav, "auto")
+	text, err := a.Speech.TranscribeCommand(ctx, wav)
 	if err != nil {
 		return false, err
 	}
