@@ -2592,7 +2592,7 @@
       "intent": "Assistant pour les e-mails d’assistance",
       "title": "Appliquez les conseils reçus par e-mail",
       "metaTitle": "Suivre les consignes du service d’assistance avec l’IA | WebBrain",
-      "metaDescription": "Préparez une modification à partir d’un e-mail d’assistance et vérifiez-la. Demandez à WebBrain de trouver le seuil de versement, de saisir la nouvelle valeur et de s’arrêter avant l’enregistrement.",
+      "metaDescription": "Avec WebBrain, suivez les consignes reçues sur Gmail ou Outlook. Trouvez le réglage du compte, saisissez le nouveau seuil de versement et vérifiez-le avant d’enregistrer.",
       "lede": "Le service d’assistance vous a expliqué comment modifier un réglage. Demandez maintenant à WebBrain de le trouver sur le site et de préparer la modification.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Peux-tu suivre les conseils de l’assistance et abaisser mon seuil de versement à 0.11 XMR ? Arrête-toi avant d’enregistrer. Si l’enregistrement est automatique, montre-moi simplement le champ.",
         "copy": "Copier la demande",
         "copied": "Demande copiée",
-        "fallback": "Sélectionnez le texte pour le copier"
+        "fallback": "Sélectionnez le texte pour le copier",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Donnez une seule consigne",
-          "body": "Collez uniquement la phrase utile de la réponse, puis ajoutez votre demande. Omettez les noms, les numéros de dossier et les données du compte."
+          "body": "Copiez dans WebBrain uniquement la phrase utile de Gmail ou d’Outlook, puis ajoutez votre demande. Omettez les noms, les numéros de dossier et les données du compte."
         },
         {
           "title": "Vérifiez le nouveau seuil",
@@ -2643,7 +2644,7 @@
       "intent": "Recherche de codes promo pour vos achats en ligne",
       "title": "Trouvez des codes promo en un clic",
       "metaTitle": "Codes promo en un clic pour Chrome et Firefox | WebBrain",
-      "metaDescription": "Sur une page d’achat compatible, cliquez sur Find coupon codes. WebBrain cherche les offres et vérifie l’économie réelle si la boutique affiche un champ pour le code promo.",
+      "metaDescription": "Trouvez des codes promo sur Amazon, Hepsiburada et Trendyol avec WebBrain. Sur les paniers compatibles, vérifiez vos économies avant de payer.",
       "lede": "Vous faites vos achats en ligne ? Lancez la recherche de codes promo dans le panneau latéral de WebBrain. Avant de payer, voyez quels codes la boutique accepte et combien vous économisez.",
       "example": {
         "type": "coupon",
@@ -2654,7 +2655,8 @@
         "expired": "Expiré",
         "discount": "10 % de remise sur l’article",
         "total": "Total",
-        "saving": "Vous économisez 6 $ US"
+        "saving": "Vous économisez 6 $ US",
+        "sites": "Amazon · Hepsiburada · Trendyol"
       },
       "steps": [
         {
@@ -2671,6 +2673,10 @@
         }
       ],
       "faq": [
+        {
+          "q": "Comment vérifier un code promo sur Amazon, Hepsiburada ou Trendyol ?",
+          "a": "Sur Amazon, vérifiez que l’offre s’applique au modèle et au vendeur choisis. Sur Hepsiburada ou Trendyol, comparez le total du panier au montant obtenu avec la remise précédente. Le raccourci dépend de la page."
+        },
         {
           "q": "Pourquoi le raccourci n’apparaît-il pas ?",
           "a": "Sa présence dépend de la boutique et de la page. Ouvrez un panier contenant au moins un article et lancez une nouvelle discussion ou demandez « Trouve des codes promo publics pour cette boutique. »"
@@ -2695,7 +2701,7 @@
       "intent": "Assistant de courses IA",
       "title": "De l’idée de repas au panier de courses",
       "metaTitle": "Faites vos courses à partir d’une recette avec l’IA | WebBrain",
-      "metaDescription": "Demandez à WebBrain de trouver les ingrédients sur le site d’un magasin qui livre chez vous. Choisissez des marques de distributeur ou des produits haut de gamme, vérifiez le panier et passez vous-même la commande.",
+      "metaDescription": "Faites vos courses à partir d’une recette sur Walmart ou Getir. Indiquez à WebBrain votre budget et vos marques préférées, puis vérifiez le panier avant de payer.",
       "lede": "Dites à WebBrain ce que vous cuisinez et comment vous aimez faire vos courses. Pour les mêmes sandwichs grillés au fromage, comparez un panier économique avec un panier de vos marques préférées.",
       "example": {
         "type": "groceries",
@@ -2723,7 +2729,8 @@
         "subtotal": "Sous-total hors frais",
         "copy": "Copier la consigne",
         "copied": "Copiée",
-        "fallback": "Sélectionnez le texte pour le copier"
+        "fallback": "Sélectionnez le texte pour le copier",
+        "sites": "Walmart · Getir"
       },
       "steps": [
         {
@@ -2746,7 +2753,7 @@
         },
         {
           "q": "Est-ce compatible avec les services de livraison locaux ?",
-          "a": "Essayez le supermarché du quartier ou un service comme Getir si la commande en ligne est possible. Les stocks varient selon la zone. Vous devrez réaliser les étapes réservées à l’application."
+          "a": "Définissez d’abord la zone de livraison. Essayez une épicerie de quartier, Walmart, Getir ou Yemeksepeti Mahalle si la commande en ligne est possible. En Inde, essayez Swiggy Instamart. Vous devrez effectuer les étapes réservées à l’application."
         },
         {
           "q": "Et si ma marque est en rupture de stock ?",

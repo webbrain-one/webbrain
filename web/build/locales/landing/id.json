@@ -2592,7 +2592,7 @@
       "intent": "Asisten email dukungan",
       "title": "Jalankan petunjuk dari email tim dukungan",
       "metaTitle": "Ikuti petunjuk email dukungan dengan AI | WebBrain",
-      "metaDescription": "Siapkan perubahan berdasarkan balasan tim dukungan, lalu tinjau hasilnya. Pelajari cara meminta WebBrain menemukan pengaturan ambang pembayaran, mengisi nilai baru, dan berhenti sebelum menyimpan.",
+      "metaDescription": "Ikuti petunjuk tim dukungan dari Gmail atau Outlook dengan WebBrain. Cari pengaturan akun, isi ambang pembayaran baru, lalu periksa sebelum menyimpan.",
       "lede": "Tim dukungan sudah menjelaskan cara mengubah pengaturan. Sekarang minta WebBrain mencarinya di situs dan menyiapkan perubahan untuk Anda.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Bisa turunkan ambang pembayaran saya ke 0.11 XMR sesuai saran tim dukungan? Berhenti sebelum menyimpan. Kalau perubahan tersimpan otomatis, cukup tunjukkan kolomnya.",
         "copy": "Salin permintaan",
         "copied": "Disalin",
-        "fallback": "Pilih teks untuk menyalinnya"
+        "fallback": "Pilih teks untuk menyalinnya",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Beri satu instruksi",
-          "body": "Tempel hanya kalimat yang relevan dari balasan tim dukungan, lalu tambahkan permintaan Anda. Hapus nama, nomor tiket, dan detail akun."
+          "body": "Salin hanya kalimat yang relevan dari Gmail atau Outlook ke WebBrain, lalu tambahkan permintaan Anda. Hapus nama, nomor tiket, dan detail akun."
         },
         {
           "title": "Periksa ambang pembayaran baru",
@@ -2643,7 +2644,7 @@
       "intent": "Pencari kupon untuk belanja online",
       "title": "Temukan kode kupon dengan sekali klik",
       "metaTitle": "Pencari kupon sekali klik untuk Chrome dan Firefox | WebBrain",
-      "metaDescription": "Klik Find coupon codes di halaman belanja yang didukung. WebBrain mencari penawaran dan memeriksa berapa banyak yang bisa Anda hemat jika toko menampilkan kolom kode promo.",
+      "metaDescription": "Cari kode kupon di Amazon, Hepsiburada, dan Trendyol dengan WebBrain. Cek penghematan sebenarnya sebelum membayar di keranjang yang didukung.",
       "lede": "Sedang belanja online? Cari kupon dari panel samping WebBrain. Sebelum membayar, lihat kode mana yang diterima toko dan berapa banyak yang Anda hemat.",
       "example": {
         "type": "coupon",
@@ -2654,7 +2655,8 @@
         "expired": "Kedaluwarsa",
         "discount": "Diskon 10% untuk produk ini",
         "total": "Total",
-        "saving": "Anda hemat US$6"
+        "saving": "Anda hemat US$6",
+        "sites": "Amazon · Hepsiburada · Trendyol"
       },
       "steps": [
         {
@@ -2671,6 +2673,10 @@
         }
       ],
       "faq": [
+        {
+          "q": "Bagaimana cara memeriksa kupon di Amazon, Hepsiburada, atau Trendyol?",
+          "a": "Di Amazon, pastikan penawaran berlaku untuk model dan penjual pilihan Anda. Di Hepsiburada atau Trendyol, bandingkan total akhir keranjang dengan total setelah diskon sebelumnya. Tampilan pintasan bergantung pada halaman."
+        },
         {
           "q": "Mengapa pintasannya tidak muncul?",
           "a": "Tampilannya bergantung pada toko dan halaman yang Anda buka. Buka keranjang yang sudah berisi produk dan mulai obrolan baru, atau ketik “Cari kode promo yang tersedia untuk umum di toko ini.”"
@@ -2695,7 +2701,7 @@
       "intent": "Asisten belanja bahan makanan AI",
       "title": "Dari ide masakan ke keranjang belanja",
       "metaTitle": "Belanja bahan resep dengan AI | WebBrain",
-      "metaDescription": "Minta WebBrain mencari bahan di situs belanja yang melayani pengantaran di sekitar Anda. Pilih merek toko atau bahan premium, periksa keranjang, lalu pesan sendiri.",
+      "metaDescription": "Belanja sesuai resep di situs seperti Walmart atau Getir. Beri tahu WebBrain anggaran dan merek favorit Anda, lalu periksa bahan sebelum membayar.",
       "lede": "Beri tahu WebBrain menu dan kebiasaan belanja Anda. Coba buat roti panggang isi keju yang sama dengan bahan hemat atau merek favorit Anda.",
       "example": {
         "type": "groceries",
@@ -2723,7 +2729,8 @@
         "subtotal": "Subtotal sebelum biaya tambahan",
         "copy": "Salin perintah",
         "copied": "Disalin",
-        "fallback": "Pilih teks untuk menyalinnya"
+        "fallback": "Pilih teks untuk menyalinnya",
+        "sites": "Walmart · Getir"
       },
       "steps": [
         {
@@ -2746,7 +2753,7 @@
         },
         {
           "q": "Apakah bisa digunakan untuk layanan lokal?",
-          "a": "Coba supermarket sekitar atau layanan seperti Getir jika menerima pesanan lewat web. Stok berbeda di tiap wilayah. Langkah khusus aplikasi harus Anda lakukan sendiri."
+          "a": "Atur dulu area pengantaran. Coba toko sekitar, Walmart, Getir, atau Yemeksepeti Mahalle jika menerima pesanan lewat web. Di India, coba Swiggy Instamart. Langkah khusus aplikasi harus Anda lakukan sendiri."
         },
         {
           "q": "Bagaimana jika merek pilihan habis?",

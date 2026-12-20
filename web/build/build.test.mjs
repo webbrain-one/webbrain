@@ -212,6 +212,17 @@ test('interactive landing examples have localized two-way links and indexed rout
       const html = await read('..' + href(slug) + 'index.html');
       assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
       assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
+      const home = await read(isDefault ? '../index.html' : `../${code}/index.html`);
+      const section = home.split('id="use-cases"')[1].split('</section>')[0];
+      const menu = home.split('class="wb-footer-usecases-list"')[1].split('</div>')[0];
+      const link = `href="${href(slug)}"`;
+      assert.ok(section.includes(link) && menu.includes(link), url);
+      const title = html.match(/<h1 id="landing-title">([^<]+)<\/h1>/)[1];
+      assert.ok(section.includes(`<strong>${title}</strong>`), url);
+      const brands = section.split(link)[1].split('</a>')[0].match(/<span dir="auto">([^<]+)<\/span>/)[1];
+      for (const brand of brands.split(' · ')) {
+        assert.ok(html.split('<main')[1].split('</main>')[0].includes(brand), `${url} missing ${brand}`);
+      }
       const hero = html.match(/<figure class="hero-media media-frame landing-example[^"]*">([\s\S]*?)<\/figure>/)?.[1];
       assert.ok(hero, url);
       assert.doesNotMatch(hero, /\{\{|undefined|https?:\/\//, url);

@@ -65,7 +65,8 @@ test('every locale pairs featured covers with playable demos and keeps the full 
       assert.ok(body.includes(`src="/assets/use-cases/${slug}.webp"`));
       assert.ok(body.includes(`href="/assets/use-cases/${slug}.mp4"`));
     }
-    for (const { slug } of catalog) assert.ok(footer.includes(`href="/use-cases/${slug}/"`));
+    const suffix = language.isDefault ? '' : `${language.code}/`;
+    for (const { slug } of catalog) assert.ok(footer.includes(`href="/use-cases/${slug}/${suffix}"`));
   }
 });
 

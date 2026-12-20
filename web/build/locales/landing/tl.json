@@ -2592,7 +2592,7 @@
       "intent": "Katulong para sa mga email ng support",
       "title": "Sundin ang mga tagubilin sa email ng support",
       "metaTitle": "Sundin ang payo ng support sa email gamit ang AI | WebBrain",
-      "metaDescription": "Ihanda at suriin ang pagbabago ayon sa sagot ng support. Alamin kung paano hilingin sa WebBrain na hanapin ang setting ng minimum na payout, ilagay ang bagong halaga at huminto bago mag-save.",
+      "metaDescription": "Sundin ang payo ng support sa Gmail o Outlook gamit ang WebBrain. Hanapin ang setting ng account, ilagay ang bagong minimum na payout at suriin bago mag-save.",
       "lede": "Ipinaliwanag na ng support kung paano baguhin ang isang setting. Ngayon, hilingin sa WebBrain na hanapin ito sa site at ihanda ang pagbabago para sa iyo.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Puwede mo bang sundin ang payo ng support at ibaba sa 0.11 XMR ang minimum na payout ko? Huminto ka bago mag-save. Kung awtomatikong nase-save ang mga pagbabago, ituro mo lang sa akin ang field.",
         "copy": "Kopyahin ang hiling",
         "copied": "Nakopya na",
-        "fallback": "Piliin ang teksto para makopya ito"
+        "fallback": "Piliin ang teksto para makopya ito",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Magbigay ng iisang utos",
-          "body": "I-paste lang ang kailangang pangungusap mula sa sagot ng support, saka idagdag ang sarili mong hiling. Alisin ang mga pangalan, numero ng ticket at detalye ng account."
+          "body": "Kopyahin lang sa WebBrain ang kailangang pangungusap mula sa Gmail o Outlook, saka idagdag ang hiling mo. Alisin ang mga pangalan, numero ng ticket at detalye ng account."
         },
         {
           "title": "Suriin ang bagong minimum",
@@ -2643,7 +2644,7 @@
       "intent": "Tagahanap ng kupon para sa online shopping",
       "title": "Maghanap ng coupon code sa isang click",
       "metaTitle": "Maghanap ng kupon sa isang click sa Chrome at Firefox | WebBrain",
-      "metaDescription": "I-click ang Find coupon codes sa shopping page na sinusuportahan. Maghahanap ang WebBrain ng mga alok at titingnan kung magkano talaga ang matitipid mo kapag may kahon para sa promo code.",
+      "metaDescription": "Maghanap ng coupon code sa Amazon, Hepsiburada at Trendyol gamit ang WebBrain. Sa mga suportadong cart, tingnan ang tunay na matitipid bago magbayad.",
       "lede": "Namimili online? Maghanap ng kupon mula sa side panel ng WebBrain. Bago magbayad, tingnan kung aling mga code ang tinatanggap ng tindahan at kung magkano ang matitipid mo.",
       "example": {
         "type": "coupon",
@@ -2654,7 +2655,8 @@
         "expired": "Paso na",
         "discount": "10% diskuwento sa produkto",
         "total": "Kabuuan",
-        "saving": "Nakatipid ka ng $6"
+        "saving": "Nakatipid ka ng $6",
+        "sites": "Amazon · Hepsiburada · Trendyol"
       },
       "steps": [
         {
@@ -2671,6 +2673,10 @@
         }
       ],
       "faq": [
+        {
+          "q": "Paano ko susuriin ang kupon sa Amazon, Hepsiburada o Trendyol?",
+          "a": "Sa Amazon, tiyaking sakop ng alok ang napili mong modelo at nagbebenta. Sa Hepsiburada o Trendyol, ihambing ang huling halaga sa cart sa halaga matapos ang naunang diskuwento. Depende sa pahina kung lalabas ang shortcut."
+        },
         {
           "q": "Bakit hindi ko makita ang shortcut?",
           "a": "Depende ito sa tindahan at sa pahina. Magbukas ng cart na may laman at magsimula ng bagong chat, o i-type ang “Maghanap ng mga promo code para sa tindahang ito na puwedeng gamitin ng kahit sino.”"
@@ -2695,7 +2701,7 @@
       "intent": "AI na katulong sa pamimili ng grocery",
       "title": "Mula sa naisip mong lutuin hanggang sa cart",
       "metaTitle": "Mamili ng mga sangkap gamit ang AI | WebBrain",
-      "metaDescription": "Ipahanap sa WebBrain ang mga sangkap sa website ng grocery na nagde-deliver sa inyo. Pumili ng sariling tatak ng tindahan o mga premium na sangkap, tingnan ang cart, at ikaw ang umorder.",
+      "metaDescription": "Punuin ang cart ayon sa recipe sa mga site gaya ng Walmart o Getir. Sabihin sa WebBrain ang badyet at mga paboritong tatak mo. Suriin ang mga sangkap bago mag-checkout.",
       "lede": "Sabihin sa WebBrain ang lulutuin mo at kung paano ka mamili. Subukan ang parehong grilled cheese sandwich gamit ang mga produktong tipid o mga paborito mong tatak.",
       "example": {
         "type": "groceries",
@@ -2723,7 +2729,8 @@
         "subtotal": "Subtotal bago ang mga bayarin",
         "copy": "Kopyahin ang prompt",
         "copied": "Nakopya",
-        "fallback": "Piliin ang teksto para makopya"
+        "fallback": "Piliin ang teksto para makopya",
+        "sites": "Walmart · Getir"
       },
       "steps": [
         {
@@ -2746,7 +2753,7 @@
         },
         {
           "q": "Gumagana ba ito sa mga lokal na delivery service?",
-          "a": "Subukan ang kalapit na supermarket o serbisyong gaya ng Getir kung tumatanggap ng order sa web. Iba-iba ang stock sa bawat lugar. Ikaw ang gagawa ng mga hakbang na sa app lang puwede."
+          "a": "Itakda muna ang lugar ng paghahatiran. Subukan ang grocery sa inyo, Walmart, Getir o Yemeksepeti Mahalle kung tumatanggap ng order sa web. Sa India, subukan ang Swiggy Instamart. Ikaw ang gagawa ng mga hakbang na sa app lang puwede."
         },
         {
           "q": "Paano kung ubos na ang gusto kong tatak?",
