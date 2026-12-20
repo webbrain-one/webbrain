@@ -907,8 +907,8 @@
     const usesCompass = language === voiceCompass || (V.vision_model ?? voiceCompass) === voiceCompass;
     const sharing = language ? t("voiceSharing", { name: language === voiceCompass ? t("compass") : language }) : t("voiceLocalOnly");
     return `<h4>${t("voiceTitle")}</h4>
-      <p class="sheet-note">${t("voiceHint")}</p>
       <p class="sheet-note voice-sharing" id="voice-sharing">${esc(sharing)}${usesCompass ? " " + t("voiceQuota") : ""}</p>
+      <p class="sheet-note">${t("voiceHint")}</p>
       ${V.enabled ? `<div role="status">${esc(t("voice_" + V.phase))}</div>` : ""}
       ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
       <div class="sheet-actions">${V.enabled
