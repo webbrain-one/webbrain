@@ -341,27 +341,34 @@ func installedApplications(ctx context.Context) []application {
 	return list
 }
 
+// Give each process its own AX budget. A slow earlier process must not
+// prevent a responsive window later in the list from being selectable.
+func scanRunning(ctx context.Context, count int, scan func(context.Context, int) []macTarget) []macTarget {
+	var list []macTarget
+	for i := 0; i < count && ctx.Err() == nil; i++ {
+		processCtx, cancel := context.WithTimeout(ctx, 500*time.Millisecond)
+		list = append(list, scan(processCtx, i)...)
+		cancel()
+	}
+	return list
+}
+
 func (m *mac) targets(ctx context.Context) ([]macTarget, error) {
 	if err := targetAccess(ctx); err != nil {
 		return nil, err
 	}
 	pool := cls("NSAutoreleasePool").Send(sel("new"))
 	defer pool.Send(sel("drain"))
-	var list []macTarget
 	open := map[string]bool{}
-	// Keep unresponsive apps from blocking discovery of installed apps.
-	scan, cancel := context.WithTimeout(ctx, 2*time.Second)
-	defer cancel()
 	apps := cls("NSWorkspace").Send(sel("sharedWorkspace")).Send(sel("runningApplications"))
-	for i, n := 0, objc.Send[int](apps, sel("count")); i < n && ctx.Err() == nil; i++ {
+	list := scanRunning(ctx, objc.Send[int](apps, sel("count")), func(scan context.Context, i int) []macTarget {
 		process := apps.Send(sel("objectAtIndex:"), i)
 		open[str(process.Send(sel("bundleIdentifier")))] = true
-		if scan.Err() == nil {
-			if app, pid := runningInfo(process); pid > 0 {
-				list = append(list, runningTargets(scan, process, app, pid)...)
-			}
+		if app, pid := runningInfo(process); pid > 0 {
+			return runningTargets(scan, process, app, pid)
 		}
-	}
+		return nil
+	})
 
 	for _, app := range installedApplications(ctx) {
 		if !open[app.bundle] {

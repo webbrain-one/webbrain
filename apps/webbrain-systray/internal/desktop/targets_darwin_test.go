@@ -179,3 +179,27 @@ func TestCancelledSwitchPreservesBinding(t *testing.T) {
 		t.Fatal("stale target geometry remained")
 	}
 }
+
+func TestSlowProcessDoesNotHideLaterWindows(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	seen := 0
+	list := scanRunning(ctx, 3, func(scan context.Context, i int) []macTarget {
+		seen++
+		if i == 0 {
+			if _, ok := scan.Deadline(); !ok {
+				t.Fatal("unbounded process scan")
+			}
+			<-scan.Done()
+			return nil
+		}
+		if scan.Err() != nil {
+			t.Fatal("second process inherited an expired budget")
+		}
+		cancel()
+		return []macTarget{{name: "responsive"}}
+	})
+	if seen != 2 || len(list) != 1 || list[0].name != "responsive" {
+		t.Fatalf("unexpected discovery %d, %+v", seen, list)
+	}
+}
