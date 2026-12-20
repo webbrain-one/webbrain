@@ -862,6 +862,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': '추천 작업',
+  'sp.recommended.paper_more': '논문 관련 작업 더 보기',
+  'sp.recommended.paper_baselines': '주요 베이스라인과 결과를 그래프로 비교하기',
+  'sp.recommended.paper_reproduction': '재현 실험 체크리스트 만들기',
+  'sp.recommended.paper_reading_path': '논문 다섯 편의 읽기 순서 정하기',
+  'sp.recommended.paper_followups': '누가 핵심 주장을 검증하거나 반박했나요?',
   'sp.recommended.collapse': '추천 작업 최소화',
   'sp.recommended.expand': '추천 작업 표시',
   'sp.recommended.download_options': '다운로드 옵션',

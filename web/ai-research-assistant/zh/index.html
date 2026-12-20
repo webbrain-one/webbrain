@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "可以。在提供标题、作者和出版年份的页面上选中文字，选择“更多…” → “复制和保存”，即可复制引注草稿。使用前对照原文核对姓名、日期和格式。"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "哪些网站提供这四项额外的论文操作？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可在 alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、PubMed Central、Europe PMC、PLOS、Semantic Scholar 和受支持的出版商网站上打开单篇论文查看。菜单取决于页面网址。Google Scholar 搜索结果、临床试验记录和普通 PDF 的菜单各不相同。"
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ WebBrain 列出分子式和每摩尔 194.19 克的分子量。
     <h2 id="how-title">工作原理</h2>
     <div class="steps">
       <div class="step-card"><h3>打开论文</h3><p>从受支持的期刊或预印本页面开始。聊天时打开侧边栏中的 <strong>页面操作</strong>，即可回到论文工具。</p></div>
-      <div class="step-card"><h3>核实结论</h3><p>选择 <strong>Summarize this paper</strong>。然后提问：“哪个结果支撑了核心主张？实验有哪些局限？”</p></div>
+      <div class="step-card"><h3>核实结论</h3><p>展开六个快捷操作下方的 <strong>更多论文操作</strong>。比较论文报告的数据，或生成一份标明缺失细节的复现清单。</p></div>
       <div class="step-card"><h3>引用之前</h3><p>使用 <strong>Check retraction &amp; status</strong>，再使用 <strong>Get citation &amp; BibTeX</strong>。对照你阅读的版本核实标题、作者和 DOI。</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ WebBrain 列出分子式和每摩尔 194.19 克的分子量。
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">它能做什么</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>方法与结果</h3><p>询问样本量、对照组和效应大小。在原始表格中核对数字。</p></div>
+      <div class="feature-card"><h3>方法与结果</h3><p>用图表对比主要结果与相同条件下测得的最强基线结果。对照原表核实数值和单位。</p></div>
       <div class="feature-card"><h3>作者调研</h3><p>查找所属机构、ORCID 主页和引用次数。对比机构，区分同名作者。</p></div>
       <div class="feature-card"><h3>勘误与撤稿</h3><p>在 OpenAlex 和 Crossref 中查找公告。覆盖范围不一，因此也要查看出版商页面。</p></div>
       <div class="feature-card"><h3>相关论文与代码</h3><p>查找被引论文、数据和代码。参见 <a href="/ai-web-research/zh/#webbrain-vs-mendeley-web-importer">WebBrain 与 Mendeley Web Importer 对比：收集文献来源</a>。</p></div>
@@ -892,7 +900,7 @@ WebBrain 列出分子式和每摩尔 194.19 克的分子量。
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">用户如何使用它</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>决定读什么</h3><p>让 WebBrain 在 Google Scholar 结果页上归类重复条目，并建议先打开哪篇论文。</p></div>
+      <div class="feature-card"><h3>规划文献综述</h3><p>请另推荐五篇论文，按从奠基性研究到后续验证的顺序排列。每条推荐都会说明阅读重点。</p></div>
       <div class="feature-card"><h3>看懂图表</h3><p>选择 <strong>解释选定区域</strong>，框选图表及其图例，确认截取范围后再发给视觉模型。</p></div>
       <div class="feature-card"><h3>比较两项研究</h3><p>从每篇文章保存一段选段，再<a href="/ai-web-research/zh/">比较这些选段</a>，看作者测量的是否是同一指标。</p></div>
       <div class="feature-card"><h3>保留引文上下文</h3><p>使用 <strong>复制并附上来源</strong>，保留原文表述，并附上页面标题和可用时的链接。</p></div>
@@ -990,6 +998,34 @@ WebBrain 列出分子式和每摩尔 194.19 克的分子量。
     <p>查看 <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a>和 <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">Google Scholar 阅读指南</a>。</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">阅读科研论文时，WebBrain 和 alphaXiv 有何不同？</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">任务</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">比较研究结果</th>
+          <td>请用文本图表展示可比的基线结果和准确数值。</td>
+          <td>在聊天中用 @ 提及其他论文，比较基准测试结果。</td>
+        </tr>
+        <tr>
+          <th scope="row">核查证据</th>
+          <td>询问哪些后续研究检验或质疑了论文的核心论点。</td>
+          <td>将鼠标悬停在参考文献条目上即可预览引用的论文，还可以将其保存以便日后阅读。</td>
+        </tr>
+        <tr>
+          <th scope="row">决定接下来读什么</th>
+          <td>请按阅读顺序推荐五篇论文，并逐一说明理由。</td>
+          <td>关注作者和实验室，了解他们的最新研究。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>两款助手都可以将结果与基线对比、列出复现清单、推荐五篇论文的阅读顺序，并查找后续研究。</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">Chrome Web Store 上的 alphaXiv</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">关于 alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">常见问题解答</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ WebBrain 列出分子式和每摩尔 194.19 克的分子量。
       <details class="faq-item">
         <summary>能复制 APA、MLA 或 BibTeX 引注吗？</summary>
         <div class="faq-a">可以。在提供标题、作者和出版年份的页面上选中文字，选择“更多…” → “复制和保存”，即可复制引注草稿。使用前对照原文核对姓名、日期和格式。</div>
+      </details>
+      <details class="faq-item">
+        <summary>哪些网站提供这四项额外的论文操作？</summary>
+        <div class="faq-a">可在 alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、PubMed Central、Europe PMC、PLOS、Semantic Scholar 和受支持的出版商网站上打开单篇论文查看。菜单取决于页面网址。Google Scholar 搜索结果、临床试验记录和普通 PDF 的菜单各不相同。</div>
       </details>
     </div>
   </section>

@@ -1,4 +1,4 @@
-import { installPageActions } from './page-actions.js';
+import { appendRecommendations, installPageActions } from './page-actions.js';
 import { requestVisualDataConsent } from '../trace/research-consent.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
 import { openPromptLibrary } from './prompt-library.js';
@@ -35,7 +35,7 @@ import {
   saveUiScale,
   uiScaleShortcutAction,
 } from './ui-scale.js';
-import { buildRecommendedActions, isDocumentTabUrl, shouldShowRecommendedActions } from './recommended-actions.js';
+import { buildRecommendedActions, isDocumentTabUrl, recommendedActionLimit, shouldShowRecommendedActions } from './recommended-actions.js';
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
 import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js'; // @firefox-only
 import {
@@ -6721,15 +6721,13 @@ async function refreshRecommendedActions() {
     if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     const sourceUrl = typeof pageInfo?.url === 'string' ? pageInfo.url : '';
     const webbrainPromotionVariant = Math.random() < 0.5 ? 'linkedin' : 'x';
-    // Paper and PDF contexts carry up to six useful actions; give a document
-    // tab the extra pill slots instead of silently dropping one.
-    const maxActions = isDocumentTabUrl(sourceUrl) ? 6 : 4;
+    const maxActions = recommendedActionLimit(sourceUrl);
     const actions = buildRecommendedActions(pageInfo, { max: maxActions, webbrainPromotionVariant });
     const videoOptionsAvailable = actions.some(action => action.videoOptions)
       && await sendToBackground('video_download_options_available', { tabId }).catch(() => false);
     if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     recommendedActionsListEl.replaceChildren();
-    actions.forEach((action) => {
+    appendRecommendations(recommendedActionsListEl, actions, (action) => {
       const actionForClick = sourceUrl ? { ...action, sourceUrl } : action;
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -6742,8 +6740,8 @@ async function refreshRecommendedActions() {
       }
       btn.dataset.prompt = action.prompt;
       btn.addEventListener('click', () => runRecommendedAction(actionForClick));
-      recommendedActionsListEl.appendChild(videoOptionsAvailable === true && action.videoOptions
-        ? videoDownloadControl(btn, action.videoOptions) : btn);
+      return videoOptionsAvailable === true && action.videoOptions
+        ? videoDownloadControl(btn, action.videoOptions) : btn;
     });
     recommendedActionsEl.classList.toggle('hidden', actions.length === 0);
     animateWebbrainPromotionOnce();

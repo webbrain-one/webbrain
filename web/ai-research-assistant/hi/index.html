@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "हाँ। ऐसे पेज पर टेक्स्ट चुनिए जहां टाइटल, ऑथर और पब्लिकेशन का साल दिया हो। सिटेशन ड्राफ्ट कॉपी करने के लिए और… → कॉपी करें और सहेजें चुनिए। इस्तेमाल से पहले नाम, तारीख़ें और फ़ॉर्मैटिंग मूल से मिलाकर जांच लीजिए।"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "शोधपत्र के लिए चार अतिरिक्त विकल्प किन साइटों पर मिलते हैं?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ये विकल्प alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar और समर्थित प्रकाशकों की साइटों पर किसी एक शोधपत्र के पेज पर मिलते हैं। मेन्यू पेज के URL पर निर्भर करता है। Google Scholar के नतीजों, क्लिनिकल ट्रायल के रिकॉर्ड और सामान्य PDF फ़ाइलों के मेन्यू अलग होते हैं।"
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ WebBrain फ़ॉर्मूला और 194.19 ग्राम प्रत�
     <h2 id="how-title">यह कैसे काम करता है</h2>
     <div class="steps">
       <div class="step-card"><h3>पेपर खोलें</h3><p>किसी सपोर्टेड जर्नल या प्रीप्रिंट पेज से शुरुआत कीजिए। चैट के दौरान पेपर टूल्स पर लौटने के लिए साइड पैनल में <strong>पेज की कार्रवाइयाँ</strong> खोलिए।</p></div>
-      <div class="step-card"><h3>नतीजे की जांच करें</h3><p><strong>Summarize this paper</strong> चुनिए। फिर पूछिए “मुख्य दावे का समर्थन कौन सा नतीजा करता है, और एक्सपेरिमेंट की सीमाएं क्या थीं?”</p></div>
+      <div class="step-card"><h3>नतीजे की जांच करें</h3><p>छह शॉर्टकट के नीचे <strong>शोधपत्र के लिए और विकल्प</strong> खोलें। शोधपत्र के आँकड़ों की तुलना करें या नतीजे दोहराने के लिए ऐसी चेकलिस्ट बनाएँ जो बताए कि कौन सी जानकारी नहीं दी गई है।</p></div>
       <div class="step-card"><h3>सिट करने से पहले</h3><p><strong>Check retraction &amp; status</strong> इस्तेमाल कीजिए, फिर <strong>Get citation &amp; BibTeX</strong>। पढ़े गए वर्ज़न से टाइटल, ऑथर्स और DOI मिलाकर जांच लीजिए।</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ WebBrain फ़ॉर्मूला और 194.19 ग्राम प्रत�
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">यह क्या करता है</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>मेथड और नतीजे</h3><p>सैंपल साइज़, तुलना समूह और इफ़ेक्ट का साइज़ पूछिए। आंकड़े मूल टेबल से जांचिए।</p></div>
+      <div class="feature-card"><h3>मेथड और नतीजे</h3><p>मुख्य नतीजे और उन्हीं परिस्थितियों में परखी गई सबसे अच्छी बेसलाइन की तुलना ग्राफ़ में दिखाएँ। मान और इकाइयाँ मूल तालिका से मिलाएँ।</p></div>
       <div class="feature-card"><h3>ऑथर रिसर्च</h3><p>एफ़िलिएशन, ORCID प्रोफ़ाइल और सिटेशन काउंट देखिए। संस्थानों की तुलना करके एक जैसे नाम वाले ऑथर्स में फ़र्क कीजिए।</p></div>
       <div class="feature-card"><h3>करेक्शन और रिट्रैक्शन</h3><p>नोटिस के लिए OpenAlex और Crossref जांचिए। कवरेज अलग-अलग होता है, इसलिए पब्लिशर का पेज भी देख लीजिए।</p></div>
       <div class="feature-card"><h3>रिलेटेड पेपर और कोड</h3><p>सिट किए पेपर, डेटा और कोड खोजिए। स्रोत सेव करने के लिए <a href="/ai-web-research/hi/#webbrain-vs-mendeley-web-importer">WebBrain बनाम Mendeley Web Importer</a> देखिए।</p></div>
@@ -892,7 +900,7 @@ WebBrain फ़ॉर्मूला और 194.19 ग्राम प्रत�
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">लोग इसका इस्तेमाल किसके लिए करते हैं</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>पढ़ने को क्या, यह चुनें</h3><p>Google Scholar के रिज़ल्ट पेज पर डुप्लिकेट को एक साथ जोड़ने और पहले कौन सा पेपर खोलें, यह सुझाव WebBrain से मांगिए।</p></div>
+      <div class="feature-card"><h3>साहित्य समीक्षा की योजना बनाएँ</h3><p>बुनियादी शोध से लेकर बाद के परीक्षणों तक के पाँच अन्य शोधपत्रों को पढ़ने का क्रम पूछें। हर सुझाव बताता है कि पढ़ते समय किस पर ध्यान दें।</p></div>
       <div class="feature-card"><h3>चार्ट पढ़ें</h3><p><strong>किसी हिस्से को समझाएँ</strong> चुनिए, चार्ट और उसकी लीजेंड सेलेक्ट कीजिए, फिर विज़न मॉडल को भेजने से पहले क्रॉप देख लीजिए।</p></div>
       <div class="feature-card"><h3>दो स्टडीज़ की तुलना</h3><p>हर आर्टिकल से एक अंश सेव कीजिए, फिर <a href="/ai-web-research/hi/">अंशों की तुलना</a> कीजिए और देखिए कि दोनों ऑथर्स ने एक ही नतीजा मापा या नहीं।</p></div>
       <div class="feature-card"><h3>कोटेशन संदर्भ के साथ रखें</h3><p>मूल शब्द पेज के टाइटल और, मिलने पर, लिंक के साथ रखने के लिए <strong>स्रोत के साथ कॉपी करें</strong> इस्तेमाल कीजिए।</p></div>
@@ -990,6 +998,34 @@ WebBrain फ़ॉर्मूला और 194.19 ग्राम प्रत�
     <p><a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> और Google Scholar की <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">रीडिंग गाइड</a> देखिए।</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">शोधपत्र पढ़ने के लिए WebBrain और alphaXiv की तुलना</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">काम</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">नतीजों की तुलना करें</th>
+          <td>ऐसा टेक्स्ट चार्ट माँगें जिसमें तुलना के लिए उपयुक्त बेसलाइन और सटीक मान दिखें।</td>
+          <td>बेंचमार्क के नतीजों की तुलना करने के लिए चैट में @ से अन्य शोधपत्रों का ज़िक्र करें।</td>
+        </tr>
+        <tr>
+          <th scope="row">प्रमाण जाँचें</th>
+          <td>पूछें कि बाद के किन अध्ययनों ने मुख्य दावे को परखा या चुनौती दी।</td>
+          <td>संदर्भ पर कर्सर ले जाकर उद्धृत शोधपत्र की झलक देखें और उसे बाद में पढ़ने के लिए सहेजें।</td>
+        </tr>
+        <tr>
+          <th scope="row">चुनें कि आगे क्या पढ़ें</th>
+          <td>पढ़ने के क्रम में पाँच शोधपत्र सुझाने और हर सुझाव का कारण बताने को कहें।</td>
+          <td>नए शोध की जानकारी के लिए लेखकों और प्रयोगशालाओं को फ़ॉलो करें।</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>दोनों सहायक बेसलाइन से नतीजों की तुलना कर सकते हैं, अध्ययन दोहराने की चेकलिस्ट बना सकते हैं, पाँच शोधपत्र पढ़ने का क्रम सुझा सकते हैं और बाद के अध्ययन खोज सकते हैं।</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">Chrome Web Store पर alphaXiv</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">alphaXiv के बारे में</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">सवालों के जवाब</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ WebBrain फ़ॉर्मूला और 194.19 ग्राम प्रत�
       <details class="faq-item">
         <summary>क्या मैं APA, MLA या BibTeX सिटेशन कॉपी कर सकता हूँ?</summary>
         <div class="faq-a">हाँ। ऐसे पेज पर टेक्स्ट चुनिए जहां टाइटल, ऑथर और पब्लिकेशन का साल दिया हो। सिटेशन ड्राफ्ट कॉपी करने के लिए और… → कॉपी करें और सहेजें चुनिए। इस्तेमाल से पहले नाम, तारीख़ें और फ़ॉर्मैटिंग मूल से मिलाकर जांच लीजिए।</div>
+      </details>
+      <details class="faq-item">
+        <summary>शोधपत्र के लिए चार अतिरिक्त विकल्प किन साइटों पर मिलते हैं?</summary>
+        <div class="faq-a">ये विकल्प alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar और समर्थित प्रकाशकों की साइटों पर किसी एक शोधपत्र के पेज पर मिलते हैं। मेन्यू पेज के URL पर निर्भर करता है। Google Scholar के नतीजों, क्लिनिकल ट्रायल के रिकॉर्ड और सामान्य PDF फ़ाइलों के मेन्यू अलग होते हैं।</div>
       </details>
     </div>
   </section>

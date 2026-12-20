@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "Ja. Selecteer tekst op een pagina met een titel, auteur en publicatiejaar. Kies Meer… → Kopiëren en opslaan om een citaatopzet te kopiëren. Controleer namen, datums en opmaak tegen het origineel voordat je het gebruikt."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Op welke sites vind ik de vier extra acties voor papers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Je vindt ze op de pagina’s van afzonderlijke papers op alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar en ondersteunde uitgeverssites. De URL van de pagina bepaalt welk menu je ziet. Zoekresultaten van Google Scholar, registraties van klinische studies en gewone pdf’s hebben andere menu’s."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ Vergelijk beide waarden met het originele record. Houd de eenheden bij het getal
     <h2 id="how-title">Zo werkt het</h2>
     <div class="steps">
       <div class="step-card"><h3>Open een paper</h3><p>Begin op een ondersteunde tijdschrift- of preprintpagina. Open <strong>Pagina-acties</strong> in het zijpaneel om tijdens een chat terug te keren naar de papertools.</p></div>
-      <div class="step-card"><h3>Controleer de bevinding</h3><p>Kies <strong>Summarize this paper</strong>. Vraag daarna: “Welk resultaat ondersteunt de hoofdclaim, en wat waren de beperkingen van het experiment?”</p></div>
+      <div class="step-card"><h3>Controleer de bevinding</h3><p>Klap <strong>Meer acties voor dit artikel</strong> onder de zes snelkoppelingen uit. Vergelijk de gerapporteerde cijfers of maak een checklist die aangeeft welke informatie ontbreekt om de resultaten te reproduceren.</p></div>
       <div class="step-card"><h3>Voordat je het citeert</h3><p>Gebruik <strong>Check retraction &amp; status</strong> en daarna <strong>Get citation &amp; BibTeX</strong>. Controleer titel, auteurs en DOI tegen de versie die je las.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ Vergelijk beide waarden met het originele record. Houd de eenheden bij het getal
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Wat het doet</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Methoden en resultaten</h3><p>Vraag naar de steekproefgrootte, de vergelijkingsgroep en de effectgrootte. Controleer de cijfers in de originele tabel.</p></div>
+      <div class="feature-card"><h3>Methoden en resultaten</h3><p>Zet het hoofdresultaat in een grafiek af tegen het beste referentieresultaat dat onder dezelfde omstandigheden is behaald. Controleer de waarden en eenheden in de oorspronkelijke tabel.</p></div>
       <div class="feature-card"><h3>Auteursonderzoek</h3><p>Zoek affiliaties, ORCID-profielen en aantal citaten op. Vergelijk instellingen om auteurs met vergelijkbare namen uit elkaar te houden.</p></div>
       <div class="feature-card"><h3>Correcties en intrekkingen</h3><p>Controleer OpenAlex en Crossref op meldingen. De dekking verschilt, dus bekijk ook de pagina van de uitgever.</p></div>
       <div class="feature-card"><h3>Verwante papers en code</h3><p>Vind aangehaalde papers, gegevens en code. <a href="/ai-web-research/nl/#webbrain-vs-mendeley-web-importer">Vergelijk WebBrain en Mendeley Web Importer voor het bewaren van bronnen</a>.</p></div>
@@ -892,7 +900,7 @@ Vergelijk beide waarden met het originele record. Houd de eenheden bij het getal
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Waar mensen het voor gebruiken</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Kies wat je leest</h3><p>Vraag WebBrain duplicaten op een Google Scholar-resultatenpagina te groeperen en voor te stellen welk paper je eerst opent.</p></div>
+      <div class="feature-card"><h3>Een literatuuronderzoek plannen</h3><p>Vraag om een leesroute met vijf andere papers, van baanbrekend onderzoek tot latere studies die de bevindingen toetsten. Bij elke aanbeveling staat waar je tijdens het lezen op moet letten.</p></div>
       <div class="feature-card"><h3>Een grafiek lezen</h3><p>Kies <strong>Gebied uitleggen</strong>, selecteer de grafiek en de legenda en bekijk de uitsnede voordat je die naar een visiemodel stuurt.</p></div>
       <div class="feature-card"><h3>Twee studies vergelijken</h3><p>Bewaar uit elk artikel een passage en <a href="/ai-web-research/nl/">vergelijk de selecties</a> om te zien of de hetzelfde resultaat hebben gemeten.</p></div>
       <div class="feature-card"><h3>Een citaat in context bewaren</h3><p>Gebruik <strong>Kopiëren met bron</strong> om de originele bewoording te bewaren met de paginatitel en een link wanneer beschikbaar.</p></div>
@@ -990,6 +998,34 @@ Vergelijk beide waarden met het originele record. Houd de eenheden bij het getal
     <p>Zie <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> en de <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">leesgids van Google Scholar</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">WebBrain en alphaXiv vergelijken voor het lezen van wetenschappelijke papers</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">Taak</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Resultaten vergelijken</th>
+          <td>Vraag om een grafiek in tekstvorm met vergelijkbare referentieresultaten en exacte waarden.</td>
+          <td>Vermeld andere papers met @ in de chat om benchmarkresultaten te vergelijken.</td>
+        </tr>
+        <tr>
+          <th scope="row">Het bewijs beoordelen</th>
+          <td>Vraag welke latere studies de centrale stelling hebben getoetst of in twijfel getrokken.</td>
+          <td>Beweeg de muis over een bronverwijzing om de geciteerde paper alvast te bekijken en sla de paper op voor later.</td>
+        </tr>
+        <tr>
+          <th scope="row">Kiezen wat je hierna leest</th>
+          <td>Vraag om vijf papers in de aanbevolen leesvolgorde, met een reden voor elke keuze.</td>
+          <td>Volg auteurs en onderzoekslabs om hun nieuwe werk te zien.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Beide assistenten kunnen resultaten vergelijken met referentiewaarden, een checklist voor reproductie maken, vijf artikelen in leesvolgorde voorstellen en vervolgonderzoek zoeken.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv in de Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">Over alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Vragen, beantwoord</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ Vergelijk beide waarden met het originele record. Houd de eenheden bij het getal
       <details class="faq-item">
         <summary>Kan ik een APA-, MLA- of BibTeX-citaat kopiëren?</summary>
         <div class="faq-a">Ja. Selecteer tekst op een pagina met een titel, auteur en publicatiejaar. Kies Meer… → Kopiëren en opslaan om een citaatopzet te kopiëren. Controleer namen, datums en opmaak tegen het origineel voordat je het gebruikt.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Op welke sites vind ik de vier extra acties voor papers?</summary>
+        <div class="faq-a">Je vindt ze op de pagina’s van afzonderlijke papers op alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar en ondersteunde uitgeverssites. De URL van de pagina bepaalt welk menu je ziet. Zoekresultaten van Google Scholar, registraties van klinische studies en gewone pdf’s hebben andere menu’s.</div>
       </details>
     </div>
   </section>

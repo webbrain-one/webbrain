@@ -839,6 +839,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': 'Рекомендовані дії',
+  'sp.recommended.paper_more': 'Інші дії зі статтею',
+  'sp.recommended.paper_baselines': 'Порівняти результати з найкращими базовими методами на графіку',
+  'sp.recommended.paper_reproduction': 'Скласти контрольний список для відтворення результатів',
+  'sp.recommended.paper_reading_path': 'Запропонувати порядок читання п’яти статей',
+  'sp.recommended.paper_followups': 'Хто перевірив або оскаржив основну тезу?',
   'sp.recommended.collapse': 'Згорнути рекомендовані дії',
   'sp.recommended.expand': 'Показати рекомендовані дії',
   'sp.recommended.download_options': 'Параметри завантаження',

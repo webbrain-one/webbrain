@@ -839,6 +839,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': 'การดำเนินการที่แนะนำ',
+  'sp.recommended.paper_more': 'ตัวเลือกเพิ่มเติมสำหรับบทความวิจัย',
+  'sp.recommended.paper_baselines': 'เปรียบเทียบผลกับวิธีอ้างอิงที่ดีที่สุดในกราฟ',
+  'sp.recommended.paper_reproduction': 'สร้างรายการตรวจสอบเพื่อทำซ้ำงานวิจัย',
+  'sp.recommended.paper_reading_path': 'จัดลำดับการอ่านบทความวิจัย 5 เรื่อง',
+  'sp.recommended.paper_followups': 'ใครทดสอบหรือโต้แย้งข้ออ้างหลัก?',
   'sp.recommended.collapse': 'ย่อการดำเนินการที่แนะนำ',
   'sp.recommended.expand': 'แสดงการดำเนินการที่แนะนำ',
   'sp.recommended.download_options': 'ตัวเลือกการดาวน์โหลด',

@@ -862,6 +862,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': 'おすすめのアクション',
+  'sp.recommended.paper_more': '論文のその他の操作',
+  'sp.recommended.paper_baselines': '上位のベースラインと結果をグラフで比較',
+  'sp.recommended.paper_reproduction': '再現実験のチェックリストを作成',
+  'sp.recommended.paper_reading_path': '論文5本を読む順番を提案',
+  'sp.recommended.paper_followups': '中心的な主張を検証・批判したのは誰？',
   'sp.recommended.collapse': 'おすすめのアクションを折りたたむ',
   'sp.recommended.expand': 'おすすめのアクションを表示',
   'sp.recommended.download_options': 'ダウンロードオプション',

@@ -1,3 +1,5 @@
+import { paperLinkFromQuery } from './paper-links.js';
+
 // Page selections and metadata are untrusted. This path formats plain text for
 // the clipboard or local storage only. It never calls a model or fetches a URL.
 const KEY = 'wbSavedSelections';
@@ -27,11 +29,12 @@ export function selectionSourceUrl(value, page) {
         || /(?:^|\/)(?:[a-zA-Z0-9_]{32,}|[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})(?:\/|\.|$)/i.test(path)
         || /^(?:docs|drive)\.google\.com$/.test(host) && /\/(?:d|folders)\//.test(path)) return '';
     const idKey = /^(?:www\.)?youtube\.com$/.test(host) && path === '/watch' ? 'v'
-      : host === 'openreview.net' && path === '/forum' ? 'id'
       : host === 'ieeexplore.ieee.org' ? 'arnumber' : '';
     const id = idKey && url.searchParams.get(idKey);
+    const paper = paperLinkFromQuery(url);
     url.username = url.password = url.search = url.hash = '';
     if (id && /^[\w-]{1,32}$/.test(id)) url.searchParams.set(idKey, id);
+    if (paper) url.search = new URLSearchParams(paper.params).toString();
     if (Number.isSafeInteger(page) && page > 0) url.hash = 'page=' + page;
     return url.href;
   } catch { return ''; }
