@@ -8,6 +8,7 @@ This changelog was generated from the repository Git history and release tags. V
 
 ### Fixed
 - Aligned the assistant-message **Copy** and **Share** buttons, with **Show on page**, on a single footer row in Chrome and Firefox. Share floated while Copy was a block, so the two could land on different lines.
+- Response sharing is now opt-in in Chrome and Firefox: the share dialog's page, prompt, trace, and screenshot options start unchecked, and the screenshot preview stays hidden until you include it.
 
 ## [54.0.0] - 2026-12-20
 
