@@ -1,6 +1,7 @@
 package app
 
 import (
+	"errors"
 	"strings"
 	"testing"
 	"time"
@@ -9,6 +10,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/i18n"
 	"github.com/esokullu/webbrain-systray/internal/quota"
+	"github.com/esokullu/webbrain-systray/internal/tray"
 )
 
 func TestTightest(t *testing.T) {
@@ -136,5 +138,74 @@ func TestCompassItem(t *testing.T) {
 	s.Compass = compass.State{Status: "error"}
 	if got := compassItem(act, s).Title; !strings.Contains(got, "usage unavailable") {
 		t.Fatalf("error line %q", got)
+	}
+}
+
+func TestVoiceMenu(t *testing.T) {
+	original := i18n.Lang()
+	t.Cleanup(func() { i18n.Set(original) })
+	for _, lang := range []string{"en", "tr"} {
+		t.Run(lang, func(t *testing.T) {
+			i18n.Set(lang)
+			var s Snapshot
+			var opened string
+			var starts, stops int
+			var err error
+			items := func() []tray.Item {
+				return voiceItems(s, MenuActions{OpenPanel: func(view string) { opened = view }}, func() error { starts++; return err }, func() { stops++ })
+			}
+			if len(items()) != 0 {
+				t.Fatal("no global shortcut support")
+			}
+			s.Voice.Available = true
+			setup := items()
+			if len(setup) != 1 || setup[0].Title != i18n.T("voice_setup") {
+				t.Fatal("missing Whisper setup")
+			}
+			setup[0].OnClick()
+			if opened != "speech" || starts != 0 {
+				t.Fatal("setup must open speech settings without arming")
+			}
+			opened = ""
+			s.Speech.Ready = true
+			off := items()
+			if len(off) != 2 || off[0].Title != i18n.T("voice_start") || !strings.Contains(off[0].Title, "⌃⇧") || off[1].Title != i18n.T("voice_settings") {
+				t.Fatal("missing start and settings items")
+			}
+			off[0].OnClick()
+			if starts != 1 || stops != 0 || opened != "" {
+				t.Fatal("enable should not take focus from the target window")
+			}
+			off[1].OnClick()
+			if opened != "speech" || starts != 1 {
+				t.Fatal("settings should open the speech sheet")
+			}
+			opened = ""
+			s.Voice.Enabled = true
+			on := items()
+			if len(on) != 2 || on[0].Title != i18n.T("voice_stop") {
+				t.Fatal("missing stop")
+			}
+			s.Voice.Enabled = false
+			on[0].OnClick()
+			if stops != 1 || starts != 1 {
+				t.Fatal("stale stop must not enable voice")
+			}
+			err = errors.New("Whisper removed before click")
+			off[0].OnClick()
+			if opened != "speech" || starts != 2 {
+				t.Fatal("startup failure should open setup")
+			}
+			opened = ""
+			s.Voice.Error = "microphone denied"
+			failed := items()
+			if failed[1].Title != i18n.T("voice_issue") {
+				t.Fatal("asynchronous error needs a link to details")
+			}
+			failed[1].OnClick()
+			if opened != "speech" || starts != 2 {
+				t.Fatal("error details must not retry the shortcut")
+			}
+		})
 	}
 }

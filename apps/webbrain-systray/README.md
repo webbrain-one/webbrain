@@ -171,12 +171,16 @@ service. LAN access stays disabled for speech even with network sharing on.
 
 ### Global voice commands on macOS
 
-In the packaged Mac app, open **Local models → Offline dictation**. Install
-Whisper, select **Enable until quit**, then grant microphone access. Hold
+Install Whisper in **Local models → Offline dictation** in the packaged Mac app.
+Then choose **Enable voice commands** from the Companion menu bar icon or
+**Enable until quit** in Offline dictation. Grant microphone access when asked.
+The menu also opens voice settings for installation, pairing and errors. Hold
 **Control + Shift + Space**, speak, and release. A dot in the menu bar marks
 recording. The recording stays in memory and is discarded if the key is
 held for 60 seconds. Stop from the panel or the tray menu. After a restart
-the shortcut remains off until enabled again.
+the shortcut remains off until enabled again. This global shortcut belongs
+to Companion on macOS. The browser microphone button starts dictation
+independently and does not register a global shortcut on Windows or Linux.
 
 - **Open Finder** / **Finder aç** activates a listed app by its bundle ID.
   Finder, Safari, Notes, Mail, Calendar, Spotify, Chrome, Firefox and Murshid

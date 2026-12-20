@@ -16,6 +16,12 @@ import (
 
 func TestParseVoice(t *testing.T) {
 	for text, want := range map[string]voiceCommand{
+		"Notları aç.":                        {"open", "com.apple.Notes"},
+		"Notlar’ı aç.":                       {"open", "com.apple.Notes"},
+		"Takvimi aç":                         {"open", "com.apple.iCal"},
+		"Notları aç ve sil":                  {},
+		"Fying the rush.":                    {},
+		"Masaüstü, bu belgeye merhaba yaz.":  {"desktop", "bu belgeye merhaba yaz."},
 		"Open Finder.":                       {"open", "com.apple.finder"},
 		"Spotify’ı aç!":                      {"open", "com.spotify.client"},
 		"Sonraki sekmeye geç.":               {"next_tab", ""},

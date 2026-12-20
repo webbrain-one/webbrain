@@ -85,8 +85,9 @@
       voiceEnable: "Enable until quit",
       voiceDisable: "Stop commands",
       voiceTitle: "Voice commands · ⌃⇧Space",
-      voiceHint: "Hold Control + Shift + Space to speak for up to 60 seconds. Release to run. “Open Finder” and “next tab” run immediately. “Ask” and “Act” open a draft for review.",
-      voicePairHint: "Pair one browser. Copy the key into WebBrain’s Speech settings. Keep it private. Leave WebBrain open with an empty draft to review Ask or Act.",
+      voiceOff: "Shortcut off. Enable it here or from the menu bar each time Companion starts.",
+      voiceHint: "Hold Control + Shift + Space while speaking, then release within 60 seconds. Try “Open Finder”. Start with “Desktop” to review actions in the front window.",
+      voicePairHint: "To use “next tab” or “scroll down”, pair one browser. Copy the private key into WebBrain’s Speech settings. Keep WebBrain open with an empty draft to review Ask or Act.",
       voicePair: "Create pairing key",
       voiceUnpair: "Unpair browser",
       voiceCopy: "Copy pairing key",
@@ -298,8 +299,9 @@
       voiceEnable: "Uygulama kapanana kadar aç",
       voiceDisable: "Komutları durdur",
       voiceTitle: "Sesli komutlar · ⌃⇧Boşluk",
-      voiceHint: "Control + Shift + Boşluk tuşlarını basılı tutup en fazla 60 saniye konuşun. Bıraktığınızda “Finder aç” ve “sonraki sekme” hemen çalışır. “Sor” ve “Yap” için onayınıza sunulan bir taslak açılır.",
-      voicePairHint: "Bir tarayıcı eşleştirin. Anahtarı WebBrain’in konuşma ayarlarına kopyalayın ve gizli tutun. Sor veya Yap komutları için WebBrain açık, yazı alanı boş olmalı.",
+      voiceOff: "Kısayol kapalı. Companion her başladığında buradan veya menü çubuğundan açabilirsiniz.",
+      voiceHint: "Control + Shift + Boşluk tuşlarını konuşurken basılı tutun ve 60 saniye içinde bırakın. “Notları aç” diyebilirsiniz. Ön plandaki pencerede işlem yapmak için komuta “Masaüstü” ile başlayın.",
+      voicePairHint: "“Sonraki sekme” veya “aşağı kaydır” için bir tarayıcı eşleştirin. Gizli anahtarı WebBrain’in konuşma ayarlarına kopyalayın. Sor veya Yap komutları için WebBrain açık, yazı alanı boş olmalı.",
       voicePair: "Eşleştirme anahtarı oluştur",
       voiceUnpair: "Eşleştirmeyi kaldır",
       voiceCopy: "Anahtarı kopyala",
@@ -461,7 +463,7 @@
     [/^recording cancelled at 60 seconds$/, () => "60 saniye dolduğu için kayıt iptal edildi."],
     [/^no speech detected$/, () => "Konuşma algılanmadı."],
     [/^no paired browser listening$/, () => "Eşleştirilmiş bir tarayıcı beklemiyor."],
-    [/^command not recognized/, () => "Komut tanınmadı. “Sonraki sekme” ya da “Finder aç” diyebilirsiniz."],
+    [/^command not recognized/, () => "Komut tanınmadı. “Sonraki sekme” ya da “Notları aç” diyebilirsiniz."],
     [/^could not open this application$/, () => "Uygulama açılamadı."],
     [/^Model files$/, () => "Model dosyaları"],
     [/^uv \(Python manager\)$/, () => "uv (Python yöneticisi)"],
@@ -871,7 +873,7 @@
     const secret = ui.sheet.voiceKey;
     return `<h4>${t("voiceTitle")}</h4>
       <p class="sheet-note">${t("voiceHint")}</p>
-      ${V.enabled ? `<div role="status">${esc(t("voice_" + V.phase))}</div>` : ""}
+      <div role="status">${esc(t(V.enabled ? "voice_" + V.phase : "voiceOff"))}</div>
       ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
       <div class="sheet-actions">${V.enabled
         ? `<button class="btn small danger" data-act="voice-disable">${t("voiceDisable")}</button>`
@@ -1556,6 +1558,7 @@
     if (view === "add") openSheet({ view: "pick" }, "btn-add");
     else if (view === "settings") openSheet({ view: "settings" }, "btn-settings");
     else if (view === "compass") openSheet({ view: "compass" }, "row-compass");
+    else if (view === "speech") openSheet({ view: "speech" }, "row-speech");
     else if (view === "local") openSheet({ view: "local" }, "row-local");
     else if (view === "decision") openSheet({ view: "decision" }, "row-d1");
     else if (view.startsWith("account:")) {

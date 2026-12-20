@@ -113,7 +113,7 @@ type recording struct {
 	failed bool
 }
 
-// PushToTalk starts from an authenticated panel gesture. The system prompt
+// PushToTalk starts from a tray click or authenticated panel gesture. The system prompt
 // must run in the signed Companion bundle with NSMicrophoneUsageDescription.
 // Releasing the registration, including during permission UI, disarms it.
 func PushToTalk(ctx context.Context, ready func(error), begin func() bool, finish func([]byte, error)) {
