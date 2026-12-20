@@ -1,7 +1,7 @@
 import { isDirectPublicMediaUrl, isMastodonMediaPage, publicVideoDownloadArgs } from '../agent/public-media-url.js';
 import { isCommunicationThreadContext } from '../agent/read-completeness.js';
 import { COUPON_MERCHANT_DOMAINS } from './coupon-domains.js';
-import { paperLinkFromQuery } from './paper-links.js';
+import { matchesPaperRoute, paperLinkFromQuery } from './paper-links.js';
 import { t } from './i18n.js';
 
 const SOCIAL_HOST_RE = /(^|\.)(instagram\.com|tiktok\.com|x\.com|twitter\.com|facebook\.com|fb\.com|threads\.net|youtube\.com|youtu\.be|reddit\.com|pinterest\.com|snapchat\.com)$/i;
@@ -509,6 +509,7 @@ function paperContextFromUrl(url = '') {
   }
   const queryLink = paperLinkFromQuery(parsed);
   if (queryLink) return { kind: queryLink.kind };
+  if (matchesPaperRoute(host, path)) return path.includes('/pdf/') ? { kind: 'pdf' } : article;
   // PLOS supplements and metrics also sit under /article/. Only the paper
   // DOI or its printable version qualifies for the paper menu.
   if (host === 'journals.plos.org') {

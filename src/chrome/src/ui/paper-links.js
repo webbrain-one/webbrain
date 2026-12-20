@@ -1,3 +1,24 @@
+// Proceedings sites also host volumes, author indexes and supplementary PDFs.
+// Only opt in the individual work or its primary PDF on these exact hosts.
+const NEURIPS = /^\/(?:paper_files\/)?paper\/\d{4}\/(?:hash\/[a-f0-9]{32}-Abstract(?:-[\w-]+)?\.html|file\/[a-f0-9]{32}-Paper(?:-[\w-]+)?\.pdf)$/i;
+const PAPER_ROUTES = new Map([
+  // Legacy volumes use x000. Newer volumes reserve paper number zero.
+  ['aclanthology.org', /^\/(?:[A-Z]\d{2}-\d(?!000)\d{3}|\d{4}\.[\w-]+\.[1-9]\d*)(?:\.pdf|\/?)$/i],
+  ['proceedings.mlr.press', /^\/v\d+\/([\w-]+\d{2}[a-z]+)(?:\.html|\/\1\.pdf)$/i],
+  ['proceedings.neurips.cc', NEURIPS],
+  ['papers.nips.cc', NEURIPS],
+  ['openaccess.thecvf.com', /^\/content[\/_](?:CVPR|ICCV|WACV)_?\d{4}\/(?:html\/[^/]+_paper\.html|papers\/[^/]+_paper\.pdf)$/i],
+  ['researchsquare.com', /^\/article\/rs-\d+\/v[1-9]\d*(?:\.pdf|\/?)$/i],
+  ['preprints.org', /^\/manuscript\/\d{4}(?:0[1-9]|1[0-2])\.\d+(?:\/v[1-9]\d*)?\/?$/i],
+  ['nber.org', /^\/(?:papers\/w\d+\/?|system\/files\/working_papers\/(w\d+)\/\1\.pdf)$/i],
+  ['jamanetwork.com', /^\/journals\/[a-z]+\/fullarticle\/\d+\/?$/i],
+  ['journals.aps.org', /^\/[a-z]+\/(?:abstract|pdf)\/10\.1103\/[\w.-]+$/i],
+]);
+
+export function matchesPaperRoute(host, path) {
+  return PAPER_ROUTES.get(host)?.test(path) ?? false;
+}
+
 // Some article URLs lose their identity when the query is removed. Share
 // the same allowlist between paper detection and locally saved source links.
 export function paperLinkFromQuery(url) {
@@ -5,6 +26,10 @@ export function paperLinkFromQuery(url) {
   const host = url.hostname.replace(/^www\./, '');
   const path = url.pathname;
   const params = url.searchParams;
+  if (host === 'papers.ssrn.com' && path === '/sol3/papers.cfm') {
+    const id = params.get('abstract_id');
+    if (/^[1-9]\d{0,9}$/.test(id)) return { kind: 'publisher', params: { abstract_id: id } };
+  }
   if (host === 'journals.plos.org' && /^\/plos[a-z]+\/article(?:\/file)?\/?$/i.test(path)) {
     const id = params.get('id');
     if (!/^10\.1371\/journal\.[a-z]{2,16}\.\d{1,10}$/i.test(id)) return null;

@@ -72,6 +72,9 @@ test('saved research links keep validated article identifiers and drop other que
   assert.equal(safe('https://openreview.net/profile?id=fp6t3F669F'), 'https://openreview.net/profile');
   const scielo = 'https://ve.scielo.org/scielo.php?script=sci_arttext&pid=S0798-97922005000100003';
   assert.equal(safe(scielo + '&session=secret'), scielo);
+  const ssrn = 'https://papers.ssrn.com/sol3/papers.cfm';
+  assert.equal(safe(ssrn + '?abstract_id=3116417&token=secret'), ssrn + '?abstract_id=3116417');
+  assert.equal(safe(ssrn + '?abstract_id=secret'), ssrn);
 });
 
 test('clipboard formats handle untrusted text literally and only use available metadata', async t => {

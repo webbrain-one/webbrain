@@ -103,6 +103,55 @@ test('publisher-specific abstracts, preprints and direct PDF routes exclude inde
   ]);
 });
 
+test('proceedings hosts distinguish primary papers from volumes and supplemental files', () => {
+  const neurips = 'https://proceedings.neurips.cc/paper_files/paper/2024/';
+  const cvf = 'https://openaccess.thecvf.com/content/CVPR2024/';
+  checkPaperRoutes([
+    'https://aclanthology.org/N19-1423/',
+    'https://aclanthology.org/2025.acl-long.1223.pdf',
+    'https://proceedings.mlr.press/v119/chen20j.html',
+    'https://proceedings.mlr.press/v119/chen20j/chen20j.pdf',
+    'https://papers.nips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html',
+    neurips + 'hash/40b9196c25fe1d64d87ca3a80a91d0ce-Abstract-Datasets_and_Benchmarks_Track.html',
+    neurips + 'file/b1a72c79ac7512df8d7b573f38143ac4-Paper-Conference.pdf',
+    cvf + 'html/Bai_Sequential_Modeling_Enables_Scalable_Learning_for_Large_Vision_Models_CVPR_2024_paper.html',
+    cvf + 'papers/Bai_Sequential_Modeling_Enables_Scalable_Learning_for_Large_Vision_Models_CVPR_2024_paper.pdf',
+  ], [
+    'https://aclanthology.org/N19-1000/',
+    'https://aclanthology.org/volumes/2025.acl-long/',
+    'https://aclanthology.org/2025.acl-long.0/',
+    'https://proceedings.mlr.press/v119/',
+    'https://proceedings.mlr.press/v119/chen20j/chen20j-supp.pdf',
+    'https://papers.nips.cc/paper/2017/',
+    neurips + 'file/b1a72c79ac7512df8d7b573f38143ac4-Supplemental-Conference.pdf',
+    cvf + 'supplemental/Bai_Sequential_Modeling_CVPR_2024_supplemental.pdf',
+  ]);
+});
+
+test('working papers, preprints and journal URLs require a specific record on the correct host', () => {
+  checkPaperRoutes([
+    'https://www.researchsquare.com/article/rs-3214718/v1.pdf',
+    'https://www.researchsquare.com/article/rs-3214718/v1',
+    'https://www.preprints.org/manuscript/202507.1747/v1',
+    'https://www.preprints.org/manuscript/202509.1562',
+    'https://www.nber.org/papers/w25719',
+    'https://www.nber.org/system/files/working_papers/w31010/w31010.pdf',
+    'https://papers.ssrn.com/sol3/papers.cfm?utm=private-marker&abstract_id=3116417',
+    'https://jamanetwork.com/journals/jama/fullarticle/2827429',
+    'https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.061102',
+    'https://journals.aps.org/prxquantum/pdf/10.1103/jsr3-2r5t',
+  ], [
+    'https://www.researchsquare.com/article/rs-3214718/v1/supplements',
+    'https://www.preprints.org/manuscript/202507',
+    'https://www.nber.org/papers',
+    'https://www.nber.org/system/files/working_papers/w31010/appendix.pdf',
+    'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=bogus',
+    'https://papers.ssrn.com.example.org/sol3/papers.cfm?abstract_id=3116417',
+    'https://jamanetwork.com/journals/jama/issue',
+    'https://journals.aps.org/prl/issues/116/6',
+  ]);
+});
+
 test('paper analysis separates comparable results, reproducibility, reading order and evidence', () => {
   const actions = pageRecommendations({ url: 'https://www.nature.com/articles/s41467-026-12345-x' });
   const [chart, checklist, path, tests] = actions.filter(a => a.group === 'paper-analysis');
@@ -236,6 +285,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       ['https://pmc.ncbi.nlm.nih.gov/articles/PMC8692462/', 0],
       ['https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0089172', 1],
       ['https://openreview.net/pdf?id=fp6t3F669F', 2],
+      ['https://proceedings.mlr.press/v119/chen20j.html', 3],
       ...analysisIds.map((_, i) => [arxiv, i]),
     ]) {
       await page.evaluate(value => window.setTabUrl(value), url);
