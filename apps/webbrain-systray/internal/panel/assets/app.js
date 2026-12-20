@@ -82,6 +82,18 @@
       starting: "Loading into memory…",
       stopping: "Stopping…",
       loading: "Loading…",
+      voiceEnable: "Enable until quit",
+      voiceDisable: "Stop commands",
+      voiceTitle: "Voice commands · ⌃⇧Space",
+      voiceHint: "Hold Control + Shift + Space to speak for up to 60 seconds. Release to run. “Open Finder” and “next tab” run immediately. “Ask” and “Act” open a draft for review.",
+      voicePairHint: "Pair one browser. Copy the key into WebBrain’s Speech settings. Keep it private. Leave WebBrain open with an empty draft to review Ask or Act.",
+      voicePair: "Create pairing key",
+      voiceUnpair: "Unpair browser",
+      voiceCopy: "Copy pairing key",
+      voice_recording: "Recording…",
+      voice_processing: "Working…",
+      voice_ready: "Shortcut enabled",
+      voice_starting: "Waiting for microphone access…",
       speechName: "Offline dictation",
       speechHint: "Download whisper.cpp and multilingual Whisper Large V3 Turbo (Q5). Select Companion in WebBrain’s Speech settings. Audio is processed on this computer.",
       speechMac: "Apple Silicon requires macOS 13.3 or later. Intel Macs need whisper-cpp from Homebrew.",
@@ -283,6 +295,18 @@
       starting: "Belleğe yükleniyor…",
       stopping: "Durduruluyor…",
       loading: "Yükleniyor…",
+      voiceEnable: "Uygulama kapanana kadar aç",
+      voiceDisable: "Komutları durdur",
+      voiceTitle: "Sesli komutlar · ⌃⇧Boşluk",
+      voiceHint: "Control + Shift + Boşluk tuşlarını basılı tutup en fazla 60 saniye konuşun. Bıraktığınızda “Finder aç” ve “sonraki sekme” hemen çalışır. “Sor” ve “Yap” için onayınıza sunulan bir taslak açılır.",
+      voicePairHint: "Bir tarayıcı eşleştirin. Anahtarı WebBrain’in konuşma ayarlarına kopyalayın ve gizli tutun. Sor veya Yap komutları için WebBrain açık, yazı alanı boş olmalı.",
+      voicePair: "Eşleştirme anahtarı oluştur",
+      voiceUnpair: "Eşleştirmeyi kaldır",
+      voiceCopy: "Anahtarı kopyala",
+      voice_recording: "Kaydediliyor…",
+      voice_processing: "Çalışıyor…",
+      voice_ready: "Kısayol açık",
+      voice_starting: "Mikrofon izni bekleniyor…",
       speechName: "Çevrimdışı dikte",
       speechHint: "whisper.cpp ve çok dilli Whisper Large V3 Turbo (Q5) modelini indirin. WebBrain’in konuşma ayarlarında Companion’ı seçin. Sesiniz bu bilgisayarda işlenir.",
       speechMac: "Apple Silicon için macOS 13.3 veya üstü gerekir. Intel Mac’lerde Homebrew üzerinden whisper-cpp kurun.",
@@ -431,6 +455,14 @@
     [/^llama\.cpp runtime \((.+)\)$/, (m) => `llama.cpp çalışma ortamı (${m[1]})`],
     [/^Unpacking llama\.cpp runtime$/, () => "llama.cpp çalışma ortamı açılıyor"],
     [/^(Bonsai .+) MLX pack$/, (m) => `${m[1]} MLX paketi`],
+    [/^allow microphone access in System Settings/, () => "Sistem Ayarları → Gizlilik ve Güvenlik bölümünden mikrofona erişime izin verin."],
+    [/^could not open the microphone$/, () => "Mikrofon açılamadı."],
+    [/^Control Shift Space is unavailable$/, () => "Control + Shift + Boşluk kullanılamıyor."],
+    [/^recording cancelled at 60 seconds$/, () => "60 saniye dolduğu için kayıt iptal edildi."],
+    [/^no speech detected$/, () => "Konuşma algılanmadı."],
+    [/^no paired browser listening$/, () => "Eşleştirilmiş bir tarayıcı beklemiyor."],
+    [/^command not recognized/, () => "Komut tanınmadı. “Sonraki sekme” ya da “Finder aç” diyebilirsiniz."],
+    [/^could not open this application$/, () => "Uygulama açılamadı."],
     [/^Model files$/, () => "Model dosyaları"],
     [/^uv \(Python manager\)$/, () => "uv (Python yöneticisi)"],
     [/^Creating Python (\S+) environment$/, (m) => `Python ${m[1]} ortamı hazırlanıyor`],
@@ -834,12 +866,31 @@
     return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install")] };
   }
 
+  function voiceControls(V) {
+    if (!V?.available || (!state.speech.ready && !V.enabled && !V.paired)) return "";
+    const secret = ui.sheet.voiceKey;
+    return `<h4>${t("voiceTitle")}</h4>
+      <p class="sheet-note">${t("voiceHint")}</p>
+      ${V.enabled ? `<div role="status">${esc(t("voice_" + V.phase))}</div>` : ""}
+      ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
+      <div class="sheet-actions">${V.enabled
+        ? `<button class="btn small danger" data-act="voice-disable">${t("voiceDisable")}</button>`
+        : `<button class="btn small primary" data-act="voice-enable" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>
+      <p class="sheet-note">${t("voicePairHint")}</p>
+      <div class="sheet-actions">
+        ${secret ? `<button class="btn small" data-act="voice-copy">${t("voiceCopy")}</button>` : ""}
+        ${V.paired || secret ? `<button class="btn small danger" data-act="voice-unpair">${t("voiceUnpair")}</button>`
+          : `<button class="btn small" data-act="voice-pair">${t("voicePair")}</button>`}
+      </div>`;
+  }
+
   function speechSheet() {
     const S = state.speech;
     return sheetHead(t("speechName"), t("speechHint"))
       + statusBlock(speechInfo(S))
       + (state.os === "darwin" ? `<p class="sheet-note">${t("speechMac")}</p>` : "")
-      + (S.has_files && !S.installing && !S.running ? (confirming("speech-remove")
+      + voiceControls(state.voice)
+      + (S.has_files && !S.installing && !S.running && !state.voice?.enabled ? (confirming("speech-remove")
         ? confirmRow(t("speechRemove"), "speech-remove", t("delete"))
         : `<div class="sheet-actions end"><button class="btn small danger" data-act="ask-speech-remove">${t("removeFiles")}</button></div>`) : "");
   }
@@ -1374,6 +1425,22 @@
       case "local-quant": run(api("PATCH", "/local", { quant: el.dataset.quant })); break;
       case "ask-local-remove": ui.confirm = { type: "local-remove" }; reRender(); break;
       case "local-remove": ui.confirm = null; run(api("POST", "/local/remove", { format: state.local.format })); reRender(); break;
+      case "voice-enable": run(api("POST", "/voice/enable")); break;
+      case "voice-disable": run(api("POST", "/voice/disable")); break;
+      case "voice-pair": {
+        const sheet = ui.sheet;
+        el.disabled = true;
+        try {
+          const result = await api("POST", "/voice/pair");
+          if (ui.sheet === sheet) { sheet.voiceKey = result.key; renderSheet(); }
+        } catch (e) { toast(e.message); el.disabled = false; }
+        break;
+      }
+      case "voice-copy": if (ui.sheet?.voiceKey) copy(ui.sheet.voiceKey); break;
+      case "voice-unpair":
+        delete ui.sheet.voiceKey;
+        run(api("POST", "/voice/unpair"));
+        reRender(); break;
       case "speech-open": openSheet({ view: "speech" }, "row-speech"); break;
       case "speech-install": run(api("POST", "/speech/install")); break;
       case "speech-cancel": run(api("POST", "/speech/cancel")); break;

@@ -1,0 +1,263 @@
+package app
+
+import (
+	"context"
+	"encoding/binary"
+	"errors"
+	"runtime"
+	"strings"
+	"sync"
+
+	"github.com/esokullu/webbrain-systray/internal/osutil"
+	"github.com/esokullu/webbrain-systray/internal/tray"
+)
+
+// The microphone is only armed for the current process, never by polling,
+// by a remote model, by a browser message, or on Companion startup.
+type voiceSession struct {
+	ctx  context.Context
+	stop context.CancelFunc
+}
+
+type voiceControl struct {
+	mu       sync.Mutex
+	active   *voiceSession
+	phase    string
+	failure  string
+	receiver *voiceReceiver
+	nonces   map[string]struct{}
+}
+
+type voiceStatus struct {
+	Available bool   `json:"available"`
+	Enabled   bool   `json:"enabled"`
+	Paired    bool   `json:"paired"`
+	Phase     string `json:"phase"`
+	Error     string `json:"error,omitempty"`
+}
+
+func (a *App) voiceStatus() voiceStatus {
+	v := &a.voice
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	return voiceStatus{
+		Available: runtime.GOOS == "darwin" && !a.Headless,
+		Enabled:   v.active != nil, Paired: a.Store.Get().VoiceKey != "",
+		Phase: v.phase, Error: v.failure,
+	}
+}
+
+func (a *App) disableVoice() {
+	v := &a.voice
+	v.mu.Lock()
+	if v.active != nil {
+		v.active.stop()
+	}
+	v.active = nil
+	v.phase = ""
+	v.failure = ""
+	v.mu.Unlock()
+	a.changed()
+}
+
+func (a *App) enableVoice() error {
+	if a.Headless || runtime.GOOS != "darwin" {
+		return errors.New("use WebBrain Companion for macOS")
+	}
+	v := &a.voice
+	v.mu.Lock()
+	if v.active != nil {
+		v.mu.Unlock()
+		return nil
+	}
+	if !a.Speech.Status().Ready {
+		v.mu.Unlock()
+		return errors.New("install offline dictation first")
+	}
+	ctx, cancel := context.WithCancel(a.ctx)
+	s := &voiceSession{ctx: ctx, stop: cancel}
+	v.active = s
+	v.phase = "starting"
+	v.failure = ""
+	v.mu.Unlock()
+	a.changed()
+	tray.PushToTalk(ctx, func(err error) {
+		if err != nil {
+			s.stop()
+		}
+		a.voicePhase(s, "ready", err)
+	}, func() bool {
+		v.mu.Lock()
+		if v.active != s || ctx.Err() != nil || v.phase != "ready" {
+			v.mu.Unlock()
+			return false
+		}
+		v.phase = "recording"
+		v.failure = ""
+		v.mu.Unlock()
+		a.changed()
+		return true
+	}, func(pcm []byte, err error) {
+		if ctx.Err() != nil {
+			return
+		}
+		if err != nil {
+			a.voicePhase(s, "ready", err)
+			return
+		}
+		a.voicePhase(s, "processing", nil)
+		go func() { a.voicePhase(s, "ready", a.runVoice(s, pcm)) }()
+	})
+	return nil
+}
+
+func (a *App) voicePhase(s *voiceSession, phase string, err error) {
+	v := &a.voice
+	v.mu.Lock()
+	if v.active == s {
+		if s.ctx.Err() != nil {
+			v.active = nil
+			phase = ""
+		}
+		v.phase = phase
+		v.failure = ""
+		if err != nil {
+			v.failure = err.Error()
+		}
+	}
+	v.mu.Unlock()
+	a.changed()
+}
+
+// Require at least 250 ms of audio and 40 ms of non-quiet samples. Avoid
+// treating silence, a tap or Whisper's typical silence tags as commands.
+func voiceWAV(pcm []byte) []byte {
+	if len(pcm) < 8000 || len(pcm) > 32000*60 || len(pcm)%2 != 0 {
+		return nil
+	}
+	loud := 0
+	for i := 0; i < len(pcm); i += 2 {
+		x := int16(binary.LittleEndian.Uint16(pcm[i:]))
+		if x > 220 || x < -220 {
+			loud++
+		}
+	}
+	if loud < 640 {
+		return nil
+	}
+	wav := make([]byte, 44+len(pcm))
+	copy(wav, "RIFF")
+	binary.LittleEndian.PutUint32(wav[4:], uint32(len(wav)-8))
+	copy(wav[8:], "WAVEfmt ")
+	binary.LittleEndian.PutUint32(wav[16:], 16)
+	binary.LittleEndian.PutUint16(wav[20:], 1)
+	binary.LittleEndian.PutUint16(wav[22:], 1)
+	binary.LittleEndian.PutUint32(wav[24:], 16000)
+	binary.LittleEndian.PutUint32(wav[28:], 32000)
+	binary.LittleEndian.PutUint16(wav[32:], 2)
+	binary.LittleEndian.PutUint16(wav[34:], 16)
+	copy(wav[36:], "data")
+	binary.LittleEndian.PutUint32(wav[40:], uint32(len(pcm)))
+	copy(wav[44:], pcm)
+	return wav
+}
+
+type voiceCommand struct {
+	Type string `json:"type"`
+	Text string `json:"text"`
+}
+
+// The operating system only sees a fixed bundle ID. Dictated text never
+// becomes a path, URL, script, command line, or option to /usr/bin/open.
+var allowedApps = map[string]string{
+	"finder":   "com.apple.finder",
+	"safari":   "com.apple.Safari",
+	"notes":    "com.apple.Notes",
+	"notlar":   "com.apple.Notes",
+	"mail":     "com.apple.mail",
+	"calendar": "com.apple.iCal",
+	"takvim":   "com.apple.iCal",
+	"spotify":  "com.spotify.client",
+	"chrome":   "com.google.Chrome",
+	"firefox":  "org.mozilla.firefox",
+	"murshid":  "one.webbrain.murshid",
+}
+
+func parseVoice(text string) voiceCommand {
+	fields := strings.Fields(text)
+	if len(fields) == 0 || len(text) > 4000 {
+		return voiceCommand{}
+	}
+	plain := strings.ToLower(strings.TrimRight(strings.Join(fields, " "), ".!?"))
+	switch plain {
+	case "next tab", "sonraki sekme", "sonraki sekmeye geç":
+		return voiceCommand{Type: "next_tab"}
+	case "previous tab", "önceki sekme", "önceki sekmeye geç":
+		return voiceCommand{Type: "prev_tab"}
+	case "scroll down", "aşağı kaydır":
+		return voiceCommand{Type: "scroll_down"}
+	case "scroll up", "yukarı kaydır":
+		return voiceCommand{Type: "scroll_up"}
+	}
+	var app string
+	switch {
+	case strings.HasPrefix(plain, "open "):
+		app = strings.TrimPrefix(plain, "open ")
+	case strings.HasSuffix(plain, " aç"):
+		app = strings.ReplaceAll(strings.TrimSuffix(plain, " aç"), "’", "'")
+		for _, suffix := range []string{"'ı", "'i", "'u", "'ü", "'yı", "'yi", "'yu", "'yü"} {
+			app = strings.TrimSuffix(app, suffix)
+		}
+	}
+	if id := allowedApps[app]; id != "" {
+		return voiceCommand{Type: "open", Text: id}
+	}
+	if len(fields) < 2 {
+		return voiceCommand{}
+	}
+	arg := strings.Join(fields[1:], " ")
+	if strings.HasPrefix(arg, "/") {
+		return voiceCommand{}
+	}
+	switch strings.ToLower(strings.TrimRight(fields[0], ":,")) {
+	case "ask", "sor":
+		return voiceCommand{Type: "ask", Text: arg}
+	case "act", "yap":
+		return voiceCommand{Type: "act", Text: arg}
+	case "desktop", "masaüstü":
+		return voiceCommand{Type: "desktop", Text: arg}
+	}
+	return voiceCommand{}
+}
+
+func (a *App) runVoice(s *voiceSession, pcm []byte) error {
+	wav := voiceWAV(pcm)
+	if wav == nil {
+		return errors.New("no speech detected")
+	}
+	text, err := a.Speech.Transcribe(s.ctx, wav, "auto")
+	if err != nil {
+		return err
+	}
+	if s.ctx.Err() != nil {
+		return s.ctx.Err()
+	}
+	command := parseVoice(text)
+	switch command.Type {
+	case "":
+		return errors.New("command not recognized. Try “next tab” or “open Finder”")
+	case "open":
+		if osutil.CommandContext(s.ctx, "/usr/bin/open", "-b", command.Text).Run() != nil {
+			return errors.New("could not open this application")
+		}
+		return nil
+	case "desktop":
+		return a.runVoiceDesktop(s.ctx, command.Text)
+	default:
+		return a.sendVoice(s, command)
+	}
+}
+
+func (a *App) runVoiceDesktop(ctx context.Context, task string) error {
+	return errors.New("desktop agent unavailable")
+}

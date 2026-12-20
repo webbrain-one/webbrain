@@ -57,6 +57,7 @@ type Snapshot struct {
 	Logins        []login             `json:"logins"`
 	Models        []string            `json:"models"`
 	Local         localmodel.Status   `json:"local"`
+	Voice         voiceStatus         `json:"voice"`
 	Speech        speech.Status       `json:"speech"`
 	Decision      d1.Status           `json:"decision"`
 	Autostart     bool                `json:"autostart"`
@@ -94,6 +95,7 @@ func (a *App) Snapshot() Snapshot {
 		Local:        a.Local.Status(),
 		Decision:     a.D1.Status(),
 		Speech:       a.Speech.Status(),
+		Voice:        a.voiceStatus(),
 		Autostart:    osutil.AutostartEnabled(),
 		Language:     i18n.Lang(),
 		LogPath:      logx.Path(),

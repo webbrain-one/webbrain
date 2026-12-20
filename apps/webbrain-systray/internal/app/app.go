@@ -44,6 +44,7 @@ type App struct {
 	Local     *localmodel.Manager
 	D1        *d1.Manager
 	Speech    *speech.Manager
+	voice     voiceControl
 	restartMu sync.Mutex // serializes settings changes and their proxy restarts
 	queueMu   sync.Mutex // orders restarts requested by the panel before they run
 	queueTail chan struct{}

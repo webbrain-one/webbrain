@@ -211,6 +211,9 @@ func (a *App) Menu(act MenuActions) []tray.Item {
 		status = i18n.T("running")
 	}
 	items := []tray.Item{{Title: "WebBrain Companion — " + status, Disabled: true, Secondary: true}}
+	if s.Voice.Enabled {
+		items = append(items, tray.Item{Title: i18n.T("voice_stop"), OnClick: a.disableVoice})
+	}
 	if s.Running {
 		url := s.BaseURL + "/v1"
 		items = append(items, tray.Item{Title: i18n.T("copy") + "  " + url, Tooltip: i18n.T("copy_hint"), OnClick: func() { _ = osutil.Copy(url) }})
