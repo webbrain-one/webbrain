@@ -33,7 +33,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/update"
 )
 
-var version = "0.1.0-dev"
+var version = "0.5.0-dev"
 
 type runtimeInfo struct {
 	PID  int `json:"pid"`
