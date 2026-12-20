@@ -4,6 +4,24 @@
 
 ## What Leaves the Browser
 
+### Microphone dictation
+
+Clicking the microphone asks permission for the chosen destination before
+recording. Settings → Speech can forget that permission, choose browser
+speech recognition (provider and offline behavior depend on the browser),
+or set an OpenAI-compatible speech URL, model and optional key. Use HTTPS
+except for loopback. A failed custom provider never forwards audio elsewhere.
+If unset, dictation uses WebBrain Cloud with the device ID and an explicit
+audio consent header. Cloud sends the audio and static product vocabulary to
+OpenAI for transcription. Compass usage applies. Firefox also requests the
+optional identifying information and communications permissions when supported.
+
+Recordings are bounded to two minutes in memory. Press the microphone again
+to finish, or Escape to cancel. Closing the panel or switching tabs cancels.
+Only the final text enters the editable draft. Review it before sending.
+No microphone data goes to chat, research or trace uploads through dictation.
+Submitted text follows the normal chat and history settings.
+
 ### Page actions and saved selections
 
 **Show on page**, section navigation, link previews, citation formatting and

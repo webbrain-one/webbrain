@@ -1631,6 +1631,21 @@ if (researchEscalationToggle) {
   });
 }
 
+const dictationEngine = document.getElementById('dictation-engine');
+const revokeDictation = document.getElementById('dictation-revoke');
+if (dictationEngine && revokeDictation) {
+  const local = chrome.storage.local;
+  local.get(['dictationEngine', 'dictationPermission']).then(saved => {
+    dictationEngine.value = saved.dictationEngine || 'auto';
+    revokeDictation.hidden = !saved.dictationPermission;
+  });
+  dictationEngine.addEventListener('change', () => local.set({ dictationEngine: dictationEngine.value }));
+  revokeDictation.addEventListener('click', () => local.remove('dictationPermission'));
+  chrome.storage.onChanged.addListener(changes => {
+    if (changes.dictationPermission) revokeDictation.hidden = !changes.dictationPermission.newValue;
+  });
+}
+
 if (voiceInputToggle) {
   voiceInputToggle.addEventListener('change', async () => {
     await chrome.storage.local.set({ voiceInputEnabled: voiceInputToggle.checked }).catch(() => {});

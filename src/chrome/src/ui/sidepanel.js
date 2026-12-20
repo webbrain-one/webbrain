@@ -1,3 +1,4 @@
+import { installDictation } from './dictation.js';
 import { appendRecommendations, installPageActions } from './page-actions.js';
 import { installResponseShare } from './response-share.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
@@ -5982,6 +5983,7 @@ async function waitForHistoryRecovery(tabId) {
 }
 
 async function switchToTab(newTabId) {
+  if (newTabId !== currentTabId) dictation?.cancel();
   // Reserve the user's latest tab intent before any lookup can yield. Returning
   // to the already-rendered tab must also invalidate an older pending switch.
   const switchGeneration = ++tabSwitchGeneration;
@@ -16306,13 +16308,16 @@ async function abortRunForConversationClear(tabId, requestId = localRunRequestId
 
 stopBtn.addEventListener('click', () => abortRun());
 
-// --- Voice input (mic dictation, issue #210) ---
-// Web Speech API: well-supported in Chrome, absent in stock Firefox (which
-// lacks window.SpeechRecognition entirely). The mic button stays visible
-// either way — a hidden button gives the user no signal as to WHY voice
-// input doesn't work. Instead it's shown grayed out with a tooltip and an
-// in-chat message on click explaining the reason: unsupported browser, or
-// disabled via the "Voice input" toggle in Settings.
+// --- Voice input (mic dictation) ---
+// SpeechRecognition is available as an explicit legacy browser preference.
+let browserSpeech = false;
+const dictation = micBtn && inputEl && installDictation({
+  api: chrome, mic: micBtn, input: inputEl, tabId: () => currentTabId,
+  onInput: handleInput, t, report: message => addMessage('system', message),
+  device: async () => webbrainCloudDeviceGuid
+    || (await sendToBackground('get_providers'))?.providers?.webbrain_cloud?.deviceGuid,
+  askPermission: openMicPermissionPopup,
+});
 const SpeechRecognitionImpl = window.SpeechRecognition || window.webkitSpeechRecognition;
 let speechRecognition = null;
 let isListening = false;
@@ -16329,7 +16334,7 @@ function setMicIdleIcon() {
 
 function updateMicButtonState() {
   if (!micBtn) return;
-  micDisabledReason = !SpeechRecognitionImpl ? 'unsupported'
+  micDisabledReason = (browserSpeech ? !SpeechRecognitionImpl : !navigator.mediaDevices?.getUserMedia) ? 'unsupported'
     : !voiceInputSettingEnabled ? 'settings'
     : micPermissionDenied ? 'permission_denied'
     : null;
@@ -16341,6 +16346,7 @@ function updateMicButtonState() {
 }
 
 function stopListening() {
+  dictation?.cancel();
   if (!isListening) return;
   isListening = false;
   if (micBtn) {
@@ -16500,11 +16506,17 @@ async function requestMicAndStart() {
 }
 
 if (micBtn) {
-  chrome.storage.local.get('voiceInputEnabled').then((stored) => {
+  chrome.storage.local.get(['voiceInputEnabled', 'dictationEngine']).then((stored) => {
+    browserSpeech = stored?.dictationEngine === 'browser';
     voiceInputSettingEnabled = stored?.voiceInputEnabled ?? true;
     updateMicButtonState();
   }).catch(() => {});
   chrome.storage.onChanged.addListener((changes) => {
+    if (changes.dictationEngine) {
+      stopListening();
+      browserSpeech = changes.dictationEngine.newValue === 'browser';
+      updateMicButtonState();
+    }
     if (changes.voiceInputEnabled) {
       voiceInputSettingEnabled = changes.voiceInputEnabled.newValue ?? true;
       if (!voiceInputSettingEnabled) stopListening();
@@ -16521,6 +16533,7 @@ if (micBtn) {
       return;
     }
     if (micDisabledReason === 'permission_denied') return; // tooltip already explains; no spam
+    if (!browserSpeech) return dictation.toggle();
     if (isListening) stopListening();
     else await requestMicAndStart();
   });
@@ -17192,6 +17205,7 @@ document.addEventListener('wb-locale-changed', () => {
 });
 
 async function startNewConversationForTab(tabId) {
+  dictation?.cancel();
   if (isConversationClearInProgress(tabId) || newConversationConfirmationState) return false;
   if (!await requestNewConversationConfirmation(tabId)) return false;
   if (!sameTabId(currentTabId, tabId)) return false;
