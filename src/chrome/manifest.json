@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WebBrain",
-  "version": "54.0.1",
+  "version": "54.0.2",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
   "permissions": [
