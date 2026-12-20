@@ -14,6 +14,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/localmodel"
 	"github.com/esokullu/webbrain-systray/internal/logx"
 	"github.com/esokullu/webbrain-systray/internal/osutil"
+	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 )
 
@@ -56,6 +57,7 @@ type Snapshot struct {
 	Logins        []login             `json:"logins"`
 	Models        []string            `json:"models"`
 	Local         localmodel.Status   `json:"local"`
+	Speech        speech.Status       `json:"speech"`
 	Decision      d1.Status           `json:"decision"`
 	Autostart     bool                `json:"autostart"`
 	Language      string              `json:"language"`
@@ -91,6 +93,7 @@ func (a *App) Snapshot() Snapshot {
 		Providers:    accounts.Catalog,
 		Local:        a.Local.Status(),
 		Decision:     a.D1.Status(),
+		Speech:       a.Speech.Status(),
 		Autostart:    osutil.AutostartEnabled(),
 		Language:     i18n.Lang(),
 		LogPath:      logx.Path(),

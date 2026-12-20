@@ -82,6 +82,11 @@
       starting: "Loading into memory…",
       stopping: "Stopping…",
       loading: "Loading…",
+      speechName: "Offline dictation",
+      speechHint: "Download whisper.cpp and multilingual Whisper Large V3 Turbo (Q5). Select Companion in WebBrain’s Speech settings. Audio is processed on this computer.",
+      speechMac: "Apple Silicon requires macOS 13.3 or later. Intel Macs need whisper-cpp from Homebrew.",
+      speechRemove: "Delete the downloaded speech model and runtime?",
+      speechWarm: "Preparing Whisper…",
       ready: "Ready",
       readyServed: "Ready, {n} decisions served",
       notSupported: "Not available for this platform yet",
@@ -278,6 +283,11 @@
       starting: "Belleğe yükleniyor…",
       stopping: "Durduruluyor…",
       loading: "Yükleniyor…",
+      speechName: "Çevrimdışı dikte",
+      speechHint: "whisper.cpp ve çok dilli Whisper Large V3 Turbo (Q5) modelini indirin. WebBrain’in konuşma ayarlarında Companion’ı seçin. Sesiniz bu bilgisayarda işlenir.",
+      speechMac: "Apple Silicon için macOS 13.3 veya üstü gerekir. Intel Mac’lerde Homebrew üzerinden whisper-cpp kurun.",
+      speechRemove: "İndirilen ses modeli ve motoru silinsin mi?",
+      speechWarm: "Whisper hazırlanıyor…",
       ready: "Hazır",
       readyServed: "Hazır, {n} karar verildi",
       notSupported: "Bu platformda henüz yok",
@@ -817,11 +827,29 @@
     </li>`;
   }
 
+  function speechInfo(S) {
+    if (S.installing) return { dot: "busy", text: progressText(S.progress) || t("speechWarm"), act: ["speech-cancel", t("cancel")], prog: progressOf(S.progress) };
+    if (S.ready) return { dot: S.running ? "busy" : "on", text: t(S.running ? "running" : "ready") };
+    if (S.error) return { dot: "warn", tone: "warn", text: S.error, act: ["speech-install", t("retry")] };
+    return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install")] };
+  }
+
+  function speechSheet() {
+    const S = state.speech;
+    return sheetHead(t("speechName"), t("speechHint"))
+      + statusBlock(speechInfo(S))
+      + (state.os === "darwin" ? `<p class="sheet-note">${t("speechMac")}</p>` : "")
+      + (S.has_files && !S.installing && !S.running ? (confirming("speech-remove")
+        ? confirmRow(t("speechRemove"), "speech-remove", t("delete"))
+        : `<div class="sheet-actions end"><button class="btn small danger" data-act="ask-speech-remove">${t("removeFiles")}</button></div>`) : "");
+  }
+
   function modelsSection() {
     return `<section aria-labelledby="h-models">
       <div class="sec-head"><h2 id="h-models">${t("models")}</h2></div>
       <ul class="rows">
         ${modelRow("row-local", "local-open", state.local.engine === "lingloop" ? "L" : "B", state.local.engine === "lingloop" ? "--h:205;--s:45%;--l:36%" : "--h:150;--s:42%;--l:34%", state.local.model_name, localInfo(state.local))}
+        ${modelRow("row-speech", "speech-open", "W", "--h:205;--s:45%;--l:36%", t("speechName"), speechInfo(state.speech))}
         ${modelRow("row-d1", "d1-open", state.decision.id === "d1" ? "d1" : "C", "--h:336;--s:58%;--l:46%", decisionName(state.decision), d1Info(state.decision))}
       </ul>
     </section>`;
@@ -1216,6 +1244,7 @@
       case "account": html = accountSheet(s.name); break;
       case "compass": html = compassSheet(); break;
       case "local": html = localSheet(); break;
+      case "speech": html = speechSheet(); break;
       case "decision": html = decisionSheet(); break;
       case "settings": html = settingsSheet(); break;
       default: html = addSheet(s);
@@ -1345,6 +1374,11 @@
       case "local-quant": run(api("PATCH", "/local", { quant: el.dataset.quant })); break;
       case "ask-local-remove": ui.confirm = { type: "local-remove" }; reRender(); break;
       case "local-remove": ui.confirm = null; run(api("POST", "/local/remove", { format: state.local.format })); reRender(); break;
+      case "speech-open": openSheet({ view: "speech" }, "row-speech"); break;
+      case "speech-install": run(api("POST", "/speech/install")); break;
+      case "speech-cancel": run(api("POST", "/speech/cancel")); break;
+      case "ask-speech-remove": ui.confirm = { type: "speech-remove" }; reRender(); break;
+      case "speech-remove": ui.confirm = null; run(api("POST", "/speech/remove")); reRender(); break;
       case "d1-install": run(api("POST", "/decision/install")); break;
       case "d1-cancel": run(api("POST", "/decision/cancel")); break;
       case "d1-load": run(api("POST", "/decision/load")); break;

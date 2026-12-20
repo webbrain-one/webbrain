@@ -25,6 +25,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/osutil"
 	"github.com/esokullu/webbrain-systray/internal/quota"
 	"github.com/esokullu/webbrain-systray/internal/settings"
+	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/esokullu/webbrain-systray/internal/update"
 )
 
@@ -42,6 +43,7 @@ type App struct {
 	Proxy     *core.Proxy
 	Local     *localmodel.Manager
 	D1        *d1.Manager
+	Speech    *speech.Manager
 	restartMu sync.Mutex // serializes settings changes and their proxy restarts
 	queueMu   sync.Mutex // orders restarts requested by the panel before they run
 	queueTail chan struct{}
@@ -121,6 +123,7 @@ func New(version string, store *settings.Store) *App {
 	a.lastActive.Store(time.Now().UnixNano())
 	a.Local = localmodel.NewManager(store, a.registerLocal, a.changed)
 	a.D1 = d1.NewManager(store, a.changed)
+	a.Speech = speech.New(a.ctx, a.changed)
 	return a
 }
 
