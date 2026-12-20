@@ -60,6 +60,7 @@ Most brand marks come from [Lobe Icons](https://github.com/lobehub/lobe-icons)
 | nodecode | [Nodecode official axolotl mark](https://nodecode.ai/docs) |
 | notholy | [NotHoly official icon](https://notholy.com/favicon.svg) |
 | scrokroad | [Scrokroad official mark](https://scrokroad.com/icon.svg) |
+| bf16 | [bf16.ai official icon](https://bf16.ai/favicon.svg) |
 | bitcoin-com-ai, dagon, lutheos, refuseless, routerhub | WebBrain-authored geometric brand marks |
 | morse | [Morse official icon](https://trymorse.ai/brand/favicon.svg) |
 

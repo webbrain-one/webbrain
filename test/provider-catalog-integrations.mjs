@@ -115,6 +115,41 @@ for (const browser of ['chrome', 'firefox']) {
   );
   assert.ok(providerIconUrl('straitly').endsWith('/straitly.svg'));
 
+  const bf16 = ADDITIONAL_PROVIDER_DEFAULTS.bf16;
+  assert.equal(bf16.type, 'openai', `${browser}: bf16.ai must use the OpenAI-compatible adapter`);
+  assert.equal(bf16.baseUrl, 'https://api.bf16.ai/v1', `${browser}: bf16.ai endpoint changed`);
+  assert.equal(bf16.model, 'deepseek/deepseek-v4.1-flash-uncensored');
+  assert.equal(bf16.contextWindow, 1048576);
+  assert.equal(bf16.maxOutputTokens, 131072);
+  assert.equal(bf16.testConnectionMaxTokens, 48);
+  assert.equal(bf16.enabled, false);
+  assert.equal(bf16.apiKey, '');
+  assert.equal(bf16.supportsVision, true);
+  assert.equal(bf16.supportsTools, true);
+  assert.equal(bf16.supportsAskStreaming, true);
+  assert.equal(bf16.supportsStreamUsageOptions, false);
+  assert.equal(bf16.apiKeyUrl, 'https://bf16.ai/dashboard/keys');
+  assert.equal(ADDITIONAL_PROVIDER_UI.bf16.apiKeyPlaceholder, 'sk-bf16-v1-...');
+  assert.equal(bf16.inputCostPerMillionUsd, 0.24);
+  assert.equal(bf16.cacheReadCostPerMillionUsd, 0.045);
+  assert.equal(bf16.outputCostPerMillionUsd, 0.9);
+  assert.deepEqual(
+    ADDITIONAL_PROVIDER_UI.bf16.suggestions,
+    [
+      'deepseek/deepseek-v4.1-flash-uncensored',
+      'deepseek/deepseek-v4.1-flash-uncensored-fast',
+      'qwen/qwen4-35b-a3b-uncensored',
+      'zai-org/glm-5.3-flash-uncensored',
+      'zai-org/glm-5.3-uncensored',
+      'moonshotai/kimi-k3.1-pro-uncensored',
+      'bf16/auto',
+      'bf16/auto:fast',
+      'bf16/auto:coding',
+      'bf16/auto:reasoning',
+    ],
+  );
+  assert.ok(providerIconUrl('bf16').endsWith('/bf16.svg'));
+
   const atlara = ADDITIONAL_PROVIDER_DEFAULTS.atlara;
   assert.equal(atlara.type, 'openai', `${browser}: Atlara must use the OpenAI-compatible adapter`);
   assert.equal(atlara.baseUrl, 'https://api.atlara.ai/v1', `${browser}: Atlara endpoint changed`);
@@ -276,6 +311,7 @@ for (const browser of ['chrome', 'firefox']) {
   assert.deepEqual(providerCategories('privatemode-ai', ADDITIONAL_PROVIDER_DEFAULTS['privatemode-ai']), ['local', 'private']);
 
   const uncensoredCatalogExpectations = [
+    ['bf16', 'https://api.bf16.ai/v1', 'deepseek/deepseek-v4.1-flash-uncensored', ['router', 'private', 'uncensored']],
     ['bitcoin-com-ai', 'https://ai.bitcoin.com/api/v1', 'deepseek/deepseek-v4.1-flash-abliterated', ['router', 'uncensored']],
     ['dagon', 'https://inference.dagon.so/v1', 'deepseek-v4.1-flash-abliterated', ['router', 'private', 'uncensored']],
     ['experientiallabs', 'https://api.experientiallabs.ai/v1', 'gpt-6-luna', ['router', 'private', 'uncensored']],
@@ -401,6 +437,28 @@ for (const browser of ['chrome', 'firefox']) {
         `${browser}: resolve Impact Relay vision for ${model}`);
     }
     await providers.updateProvider('impact-relay', { model: impactRelayCard.model });
+    const bf16Card = providers.providers.get('bf16');
+    assert.equal(bf16Card.supportsVision, true, `${browser}: bf16.ai's default supports images`);
+    for (const model of [
+      bf16Card.model,
+      'deepseek/deepseek-v4.1-flash-uncensored-fast',
+      'qwen/qwen4-35b-a3b-uncensored',
+      'zai-org/glm-5.3-flash-uncensored',
+      'zai-org/glm-5.3-uncensored',
+      'moonshotai/kimi-k3.1-pro-uncensored',
+      'bf16/auto',
+      'bf16/auto:fast',
+      'bf16/auto:coding',
+      'bf16/auto:reasoning',
+    ]) {
+      await providers.updateProvider('bf16', { apiKey: 'synthetic-bf16-key', model });
+      assert.equal(
+        providers.providers.get('bf16').supportsVision,
+        model !== 'zai-org/glm-5.3-uncensored',
+        `${browser}: resolve bf16.ai vision for ${model}`,
+      );
+    }
+    await providers.updateProvider('bf16', { model: bf16Card.model });
     const morseProvider = providers.providers.get('morse');
     const morseTool = {
       type: 'function',
@@ -526,6 +584,39 @@ for (const browser of ['chrome', 'firefox']) {
     assert.equal(straitlyRequests.at(-1).tool_choice, 'auto');
     assert.deepEqual(straitlyRequests.at(-1).tools, [morseTool]);
     assert.deepEqual(straitlyResult.toolCalls, [morseToolCall]);
+
+    await providers.updateProvider('bf16', { apiKey: 'synthetic-bf16-key' });
+    const bf16Provider = providers.providers.get('bf16');
+    const bf16Requests = [];
+    globalThis.fetch = async (url, options) => {
+      assert.equal(String(url), 'https://api.bf16.ai/v1/chat/completions');
+      assert.equal(new Headers(options.headers).get('Authorization'), 'Bearer synthetic-bf16-key');
+      const body = JSON.parse(options.body);
+      bf16Requests.push(body);
+      if (body.stream) {
+        return new Response('data: {"choices":[{"delta":{"content":"Ready"}}]}\n\ndata: [DONE]\n\n', {
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
+      }
+      const message = body.tools ? { content: null, tool_calls: [morseToolCall] } : { content: 'Hi' };
+      return Response.json({ choices: [{ message, finish_reason: body.tools ? 'tool_calls' : 'stop' }] });
+    };
+    const bf16Probe = await providers.testProvider('bf16');
+    assert.equal(bf16Probe.ok, true, `${browser}: bf16.ai connection probe must succeed`);
+    assert.equal(bf16Requests.at(-1).model, 'deepseek/deepseek-v4.1-flash-uncensored');
+    assert.equal(bf16Requests.at(-1).max_tokens, 48);
+    const bf16Result = await bf16Provider.chat(morseMessages, { tools: [morseTool], toolChoice: 'auto' });
+    assert.equal(bf16Requests.at(-1).tool_choice, 'auto');
+    assert.deepEqual(bf16Requests.at(-1).tools, [morseTool]);
+    assert.deepEqual(bf16Result.toolCalls, [morseToolCall]);
+    const bf16Chunks = [];
+    for await (const chunk of bf16Provider.chatStream(morseMessages)) {
+      if (chunk.type === 'text') bf16Chunks.push(chunk.content);
+    }
+    assert.equal(bf16Requests.at(-1).model, 'deepseek/deepseek-v4.1-flash-uncensored');
+    assert.equal(bf16Requests.at(-1).stream, true);
+    assert.equal(Object.hasOwn(bf16Requests.at(-1), 'stream_options'), false);
+    assert.equal(bf16Chunks.join(''), 'Ready');
 
     await providers.updateProvider('atlara', { apiKey: 'synthetic-atlara-key' });
     const atlaraProvider = providers.providers.get('atlara');

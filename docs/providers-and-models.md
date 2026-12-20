@@ -545,11 +545,11 @@ times the standard rate.
 
 ### Extended provider catalog
 
-WebBrain also ships 128 disabled-by-default provider cards. Most are sourced
+WebBrain also ships 129 disabled-by-default provider cards. Most are sourced
 from the OpenCode provider catalog snapshot at commit
 `62e4641235d7847dadc60da37cca8a023dd54fc1`; provider-specific additions use
 their official API documentation. Together with the original cards,
-Settings → Models → LLM lists **163 built-in providers on Chromium** and **162
+Settings → Models → LLM lists **164 built-in providers on Chromium** and **163
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
@@ -571,7 +571,7 @@ TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 | `onomeo`                                                                                                                                                                                                                                                                                                                       |
 | `teamorouter`                                                                                                                                                                                                                                                                                                                  |
 | `maple`, `strata` |
-| `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `scrokroad`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
+| `bf16`, `bitcoin-com-ai`, `dagon`, `experientiallabs`, `heabsy`, `lebrel`, `lutheos`, `lyber`, `martllm`, `nodecode`, `notholy`, `openuncensored`, `phala`, `redpill`, `refuseless`, `routerhub`, `scrokroad`, `silkcompute`, `uncensoredai`, `uncensoredlabs`, `uncensoredllm`, `unlid`, `unquant`, `unrestrictable`, `unrestricted-sh` |
 | `morse` |
 
 Most use the OpenAI-compatible Chat Completions contract and bearer API keys.
@@ -1084,6 +1084,40 @@ This cloud provider starts disabled. When you enable and use it, prompts,
 page context and any screenshots you include go to [NiceAI](https://niceai.dev)
 and the upstream model provider.
 
+#### bf16.ai
+
+[bf16.ai](https://bf16.ai) is an OpenAI-compatible gateway for uncensored
+open-weight models (DeepSeek, Qwen, GLM and Kimi) behind one endpoint,
+`https://api.bf16.ai/v1`, with a Bearer key (`sk-bf16-v1-...`) from the
+[API keys page](https://bf16.ai/dashboard/keys). Model IDs use vendor prefixes
+(`deepseek/deepseek-v4.1-flash-uncensored`,
+`deepseek/deepseek-v4.1-flash-uncensored-fast`,
+`qwen/qwen4-35b-a3b-uncensored`, `zai-org/glm-5.3-flash-uncensored`,
+`zai-org/glm-5.3-uncensored`, `moonshotai/kimi-k3.1-pro-uncensored`) alongside
+smart-router aliases (`bf16/auto`, `bf16/auto:fast`, `bf16/auto:coding`,
+`bf16/auto:reasoning`); `GET https://api.bf16.ai/v1/models` returns the live
+list with context windows, capabilities and prices, and the
+[models page](https://bf16.ai/models) shows the same. Usage is billed per token
+from prepaid credit.
+
+In WebBrain, open **Settings → Models → LLM → bf16.ai**, paste your API key,
+keep the default `deepseek/deepseek-v4.1-flash-uncensored` model (1,048,576
+tokens of context, up to 131,072 output tokens), then click **Test Connection**.
+Interactive Ask streaming and tool calls work through the existing
+OpenAI-compatible path. The default model accepts images, so the card starts
+with vision on; `zai-org/glm-5.3-uncensored` is text-only and automatically
+skips screenshots even when the card's vision switch is on. The default model
+reasons before it answers, so the card probes with 48 output tokens instead of
+5. The initial cost estimates per million tokens are $0.24 input, $0.045 cached
+input and $0.90 output for the default model; update them from the
+[models page](https://bf16.ai/models) if you switch to a model with different
+prices.
+
+This is an **opt-in cloud provider**, not local inference. Prompts, page
+context and, when enabled, screenshots leave the browser and are sent to
+bf16.ai and its upstream zero-training inference providers. See the
+[privacy policy](https://bf16.ai/privacy).
+
 #### Private and Uncensored providers
 
 WebBrain classifies providers by primary topology (`local`, `cloud`, `router`)
@@ -1095,16 +1129,16 @@ plus **Private** and **Uncensored** capability traits in Settings → Models →
   encrypted proxy, and explicit zero-data-retention / no-logs endpoints
   (`privatemode-ai`, `maple`, `nearai`, `venice`, `phala`, `redpill`, `dagon`,
   `lebrel`, `unrestricted-sh`, `lutheos`, `lyber`, `silkcompute`,
-  `experientiallabs`, `heabsy`, `morse`, `nodecode`, `notholy`).
+  `experientiallabs`, `heabsy`, `morse`, `nodecode`, `notholy`, `bf16`).
 - **Uncensored** covers abliterated / low-refusal providers and gateways,
   including existing cards (`abliteration`, `nano-gpt`, `nearai`, `venice`) and
   the dedicated additions below:
-  - **OpenUncensored** (`https://api.openuncensored.com/v1`, `deepseek-v4.1-flash-1017-uncensored`), **UncensoredLLM.ai** (`https://api.uncensoredllm.ai/v1`), **Unrestrictable** (`https://api.unrestrictable.ai/v1`), **Unlid** (`https://api.unlid.ai/v1`), **MartLLM** (`https://api.martllm.com/v1`), **RouterHub** (`https://api.routerhub.ai/v1`), **UncensoredAI** (`https://uncensoredai.click/v1`), **Heabsy** (`https://api.heabsy.com/v1`), **RedPill** (`https://api.redpill.ai/v1`), **Dagon Inference** (`https://inference.dagon.so/v1`), **Refuseless** (`https://api.refuseless.com/v1`), **UncensoredLabs** (`https://uncensoredlabs.dev/v1`), **Phala Private Inference** (`https://inference.phala.com/v1`), **Bitcoin.com AI** (`https://ai.bitcoin.com/api/v1`), **unrestricted.sh** (`https://api.unrestricted.sh/v1`), **Silk Compute** (`https://api.silkcompute.com/v1`), **Lutheos** (`https://lutheos.com/v1`), **Experiential Labs** (`https://api.experientiallabs.ai/v1`), **Lyber** (`https://api.lyber.ai/v1`), **Lebrel** (`https://attested.lebrel.ai/v1`), [**Nodecode**](https://nodecode.ai/docs/cyber) (`https://api.nodecode.ai/v1`, `nodecode-cyber-v1`; memory-only [zero data retention](https://nodecode.ai/zero-data-retention)), [**NotHoly**](https://docs.notholy.com) (`https://api.notholy.com/v1`, `notholy-wisp`; the API keeps request metadata only, not prompts or responses), and **Morse** (`https://inference.trymorse.ai/v1`, `deepseek-ai/deepseek-v4.1-flash-uncensored`; zero data retention on every model).
+  - **OpenUncensored** (`https://api.openuncensored.com/v1`, `deepseek-v4.1-flash-1017-uncensored`), **UncensoredLLM.ai** (`https://api.uncensoredllm.ai/v1`), **Unrestrictable** (`https://api.unrestrictable.ai/v1`), **Unlid** (`https://api.unlid.ai/v1`), **MartLLM** (`https://api.martllm.com/v1`), **RouterHub** (`https://api.routerhub.ai/v1`), **UncensoredAI** (`https://uncensoredai.click/v1`), **Heabsy** (`https://api.heabsy.com/v1`), **RedPill** (`https://api.redpill.ai/v1`), **Dagon Inference** (`https://inference.dagon.so/v1`), **Refuseless** (`https://api.refuseless.com/v1`), **UncensoredLabs** (`https://uncensoredlabs.dev/v1`), **Phala Private Inference** (`https://inference.phala.com/v1`), **Bitcoin.com AI** (`https://ai.bitcoin.com/api/v1`), **unrestricted.sh** (`https://api.unrestricted.sh/v1`), **Silk Compute** (`https://api.silkcompute.com/v1`), **Lutheos** (`https://lutheos.com/v1`), **Experiential Labs** (`https://api.experientiallabs.ai/v1`), **Lyber** (`https://api.lyber.ai/v1`), **Lebrel** (`https://attested.lebrel.ai/v1`), [**Nodecode**](https://nodecode.ai/docs/cyber) (`https://api.nodecode.ai/v1`, `nodecode-cyber-v1`; memory-only [zero data retention](https://nodecode.ai/zero-data-retention)), [**NotHoly**](https://docs.notholy.com) (`https://api.notholy.com/v1`, `notholy-wisp`; the API keeps request metadata only, not prompts or responses), [**bf16.ai**](https://bf16.ai/docs) (`https://api.bf16.ai/v1`, `deepseek/deepseek-v4.1-flash-uncensored`; memory-only processing with zero prompt/completion storage, keeping non-content operational telemetry only), and **Morse** (`https://inference.trymorse.ai/v1`, `deepseek-ai/deepseek-v4.1-flash-uncensored`; zero data retention on every model).
   - Multi-model gateways (`experientiallabs`, `heabsy`, `routerhub`, `nano-gpt`, `venice`, `nearai`) may ship with a standard default model; select an uncensored / abliterated model ID in the card's model picker when needed.
 - **Unquant AI** (`https://api.unquant-ai.com/v1`) is also included as an opt-in
   private-access developer `cloud` endpoint (not tagged `uncensored`).
 
-All 22 new cards start disabled, use the OpenAI-compatible Chat Completions
+All of these cards start disabled, use the OpenAI-compatible Chat Completions
 contract with Bearer API keys, and send prompts, page context, and (when
 enabled) screenshots to the selected service rather than running locally.
 
