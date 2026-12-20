@@ -16,6 +16,15 @@ audio consent header. Cloud sends the audio and static product vocabulary to
 OpenAI for transcription. Compass usage applies. Firefox also requests the
 optional identifying information and communications permissions when supported.
 
+With remembered Cloud consent, hovering over the microphone or focusing it
+with the keyboard for 150 ms can prepare a connection to Cloud and OpenAI.
+Cloud receives the device ID, consent header and product vocabulary. The
+microphone stays off and no audio is sent until you start dictation. An idle
+connection closes after six seconds. A ticket counts toward the request limit
+and can temporarily reserve quota (up to 30 seconds for an unredeemed ticket).
+There is no audio charge for an unused connection. Forgetting the permission
+in Settings → Speech cancels preparation.
+
 Select **WebBrain Companion · Whisper** to use a model installed in
 Companion → Models → Offline dictation. This choice always uses the local
 service even if a custom transcription URL is saved. Only the configured

@@ -70,7 +70,11 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
       window.calls = [];
       window.errors = [];
       window.data = { transcriptionModel: { baseUrl: 'https://stt.example', model: 'speech', apiKey: 'private' } };
-      navigator.mediaDevices.getUserMedia = async () => (window.stream = out.stream.clone());
+      window.recordings = 0;
+      navigator.mediaDevices.getUserMedia = async () => {
+        ++recordings;
+        return window.stream = out.stream.clone();
+      };
       window.fetch = async (url, { headers, body, signal }) => {
         const file = body.get('file');
         const binary = new DataView(await file.arrayBuffer());
@@ -78,8 +82,11 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
         if (window.delay) await new Promise(resolve => { window.complete = resolve; });
         return Response.json({ text: 'Merhaba WebBrain' });
       };
-      const api = { storage: { local: { get: async () => data, set: async obj => Object.assign(data, obj) },
-        onChanged: { addListener() {} } } };
+      const api = {
+        storage: { local: { get: async () => data, set: async obj => Object.assign(data, obj) },
+          onChanged: { addListener(fn) { window.changed = fn; } } },
+        permissions: { getAll: async () => window.grants || {} },
+      };
       const input = document.querySelector('textarea');
       const controller = installDictation({
         api, mic, input, tabId: () => 7, onInput() {}, device: async () => 'device',
@@ -121,7 +128,9 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     // checks that audio is sent *before* the second click.
     await page.evaluate(() => {
       delete data.transcriptionModel;
+      window.tickets = window.sockets = window.closedSockets = 0;
       window.fetch = async (url, { headers }) => {
+        tickets++;
         if (!url.endsWith('/transcriptions/live') || headers.Authorization
             || headers['X-WebBrain-Audio-Consent'] !== '1') throw new Error('wrong upstream');
         return Response.json({ ticket: 'once', max_seconds: 10 });
@@ -130,10 +139,11 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
       window.WebSocket = class {
         readyState = 1;
         constructor(url) {
+          sockets++;
           if (url !== 'wss://api.webbrain.one/v1/audio/transcriptions/stream') throw new Error('unexpected');
           setTimeout(() => this.onopen());
         }
-        close() { this.readyState = 3; }
+        close() { this.readyState = 3; closedSockets++; }
         emit(message) { setTimeout(() => this.onmessage({ data: JSON.stringify(message) })); }
         send(value) {
           if (typeof value === 'string') {
@@ -143,6 +153,10 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
         }
       };
     });
+    await page.mouse.move(300, 60);
+    await mic.hover();
+    await page.waitForTimeout(240);
+    assert.deepEqual(await page.evaluate(() => [tickets, sockets]), [0, 0], 'custom consent does not allow Cloud');
     await mic.click();
     await page.locator('dialog button').nth(1).click();
     await page.waitForFunction(() => document.querySelector('output').textContent.includes('partial'));
@@ -150,6 +164,47 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     await mic.click();
     await page.waitForFunction(() => document.querySelector('textarea').value === 'Edited Merhaba WebBrain final');
     assert.equal(await page.evaluate(() => stream.active), false);
+    assert.deepEqual(await page.evaluate(() => errors), []);
+
+    const counts = () => page.evaluate(() => [tickets, sockets, recordings, framesSent]);
+    const before = await counts();
+    const hover = async () => {
+      await page.mouse.move(300, 60);
+      await mic.hover();
+      await page.waitForTimeout(250);
+    };
+    await hover();
+    assert.deepEqual(await counts(), before, 'a one-time grant cannot preconnect');
+    await page.evaluate(() => {
+      data.dictationPermission = 'https://api.webbrain.one/v1/audio/transcriptions';
+      window.grants = { data_collection: [] };
+    });
+    await hover();
+    assert.deepEqual(await counts(), before, 'missing Firefox grant');
+    await page.evaluate(() => { window.grants = {}; });
+    for (const override of [{ dictationEngine: 'companion' }, { dictationEngine: 'browser' },
+      { voiceInputEnabled: false }, { strictSecretMode: true }, { transcriptionModel: { model: 'custom' } }]) {
+      await page.evaluate(override => Object.assign(data, override), override);
+      await hover();
+      assert.deepEqual(await counts(), before, JSON.stringify(override));
+      await page.evaluate(key => { delete data[key]; }, Object.keys(override)[0]);
+    }
+    await page.mouse.move(300, 60);
+    await page.locator('textarea').focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.waitForFunction(() => sockets === 2);
+    assert.deepEqual(await counts(), [2, 2, before[2], before[3]], 'keyboard focus sends no audio');
+    await mic.click();
+    await page.locator('#mic.listening').waitFor();
+    await page.waitForFunction(n => framesSent > n, before[3]);
+    assert.deepEqual((await counts()).slice(0, 3), [2, 2, before[2] + 1], 'reuse the prepared session once');
+    await mic.click();
+    await page.waitForFunction(() => document.querySelector('textarea').value.endsWith('final final'));
+    await hover();
+    await page.waitForFunction(() => tickets === 3);
+    assert.equal((await counts())[0], 3);
+    await page.evaluate(() => changed({ dictationPermission: { newValue: undefined } }));
+    assert.equal(await page.evaluate(() => closedSockets), 3, 'revocation closes the idle socket');
     assert.deepEqual(await page.evaluate(() => errors), []);
   });
 }
@@ -189,8 +244,9 @@ test('early stop queues audio before commit and accepts a single corrected final
 
 test('only missing or disabled live route permits a batch request', async t => {
   const { liveDictation } = await import('../src/chrome/src/ui/dictation-live.js');
-  const original = fetch;
-  t.after(() => { globalThis.fetch = original; });
+  const original = { fetch, WebSocket };
+  t.after(() => Object.assign(globalThis, original));
+  globalThis.WebSocket = class { close() {} };
   for (const [status, code, expected] of [[404, 'missing', true],
     [503, 'webbrain_cloud_live_unavailable', true], [429, 'limit', false], [402, 'quota', false]]) {
     let failed = false;
