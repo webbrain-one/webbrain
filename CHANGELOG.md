@@ -6,6 +6,15 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+## [55.0.0] - 2026-12-20
+
+### Added
+- **Voice dictation & live Compass streaming**: Chrome and Firefox now support dictation using configured speech services or Compass, streaming live transcripts while speaking, and preconnecting consented live dictation sessions to reduce startup latency. (#795, #796, #805)
+- **Offline Whisper dictation in Companion**: WebBrain Companion can install and run offline Whisper locally, offered as an offline dictation option in Chrome, Firefox, and Murshid. (#797, #798)
+- **macOS voice commands & desktop control**: added macOS push-to-talk and authenticated Companion voice commands, reviewed Companion voice requests with tab control in Chrome and Firefox, reviewed single-window desktop control for macOS voice commands, and bundled the voice-enabled Companion with microphone entitlements in Murshid for Mac. (#799, #800, #801, #802)
+- **Murshid languages**: added Kurdish, Bulgarian, Romanian, and Georgian to Murshid. (#804)
+- **Blog**: added Nemotron 3.5 Decision 8B architecture coverage. (#803)
+
 ### Fixed
 - Aligned the assistant-message **Copy** and **Share** buttons, with **Show on page**, on a single footer row in Chrome and Firefox. Share floated while Copy was a block, so the two could land on different lines.
 - Response sharing is now opt-in in Chrome and Firefox: the share dialog's page, prompt, trace, and screenshot options start unchecked, and the screenshot preview stays hidden until you include it.
