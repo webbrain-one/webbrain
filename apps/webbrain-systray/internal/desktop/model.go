@@ -69,6 +69,9 @@ var appSuggestion = regexp.MustCompile(`^[\pL\pN][\pL\pM\pN .&'’+()_-]{0,63}$`
 
 var modelName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_:.+/-]{0,127}$`)
 
+// ValidModelName is shared by voice settings and model discovery.
+func ValidModelName(s string) bool { return modelName.MatchString(s) }
+
 // Best-effort local rejection in addition to Secure Input, AX role checks,
 // app restrictions and per-frame human review. Never OCR a screenshot locally.
 var sensitive = regexp.MustCompile(`(?i)(?:pass(word|code)|private[ _-]?key|recovery phrase|api[ _-]?key|otp\b|one[- ]time code|authenticator|seed phrase|parola|şifre|doğrulama kodu|sk-[\w-]{16,}|gh[pousr]_[\w-]{16,}|\b[0-9]{13,19}\b)`)
@@ -82,7 +85,7 @@ func (c *client) models(ctx context.Context) ([]string, error) {
 	}
 	var models []string
 	for _, m := range list.Data {
-		if modelName.MatchString(m.ID) {
+		if ValidModelName(m.ID) {
 			models = append(models, m.ID)
 		}
 	}

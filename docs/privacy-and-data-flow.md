@@ -59,13 +59,14 @@ locally. Exact tab and scroll shortcuts run immediately in a focused,
 non-private browser window. Explicit Ask, Act and Desktop requests go
 straight to their respective review flows.
 
-For unrecognized commands, Companion asks you to select a language model
-once per shortcut session. After approval, the chosen provider automatically
-receives unmatched command text for classification. It can be a remote
-service. The classifier receives no audio, app inventory or screenshots.
-Stop voice commands to clear the model choice. Inferred tab changes,
-scrolling and app launches require confirmation. An unclear result stops
-without executing a command.
+In **Offline dictation → Command models**, both language and vision model
+choices start off. Saving a language model enables automatic classification
+of unmatched command text by that provider. It can be remote. The classifier
+receives no audio, app inventory or screenshots. Preferences persist across
+restarts. Save **Off** to disable either model. An unavailable model stops
+the request without automatic substitution. Tab changes, scrolling and
+unambiguous launches of regular apps in standard locations can run
+immediately. An unclear classification stops without executing a command.
 
 Ask and Act requests need a visible WebBrain panel with an empty draft.
 Review or edit the request before sending it to the normal chat flow. Changing
@@ -77,8 +78,11 @@ requires Accessibility and screen recording permission. **Send once** shares
 one window image, the app identifier, the task and the action history
 (including inserted text and approved notes) with the selected provider.
 **Switch window** skips sending the current preview. The picker lists apps
-and windows locally. Switching requires approval and a fresh preview before
-the next image can be shared.
+and windows locally. A unique open window can gain focus automatically.
+Sharing its contents always requires a new preview and approval. Verified
+scrolling can run directly. Pressing buttons, changing text and carrying
+a note between windows require separate approval. Use **×** or **Escape**
+to stop the current command.
 
 ### Page actions and saved selections
 

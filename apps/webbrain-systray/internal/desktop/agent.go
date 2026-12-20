@@ -30,6 +30,8 @@ var (
 	errUnavailable  = errors.New("desktop control requires macOS 14 or newer")
 	errChanged      = errors.New("desktop target changed, stopped without retry")
 	errUnsafe       = errors.New("desktop target is protected or unsupported")
+	errVisionModel  = errors.New("choose an available vision model in Offline dictation settings")
+	errVoiceModel   = errors.New("choose an available language model in Offline dictation settings")
 	errPlan         = errors.New("vision model did not return a supported desktop action")
 )
 
@@ -42,23 +44,22 @@ type frame struct {
 }
 
 type pilot interface {
-	choose(context.Context, string, []string) (string, error)
+	prepare(context.Context) error
 	capture(context.Context) (frame, error)
-	share(context.Context, frame, string, int) error
+	share(context.Context, frame, string, string, int) error
 	progress(context.Context, context.CancelFunc, string) func()
-	// changeTarget requires a local choice or confirmation. It never accepts
+	// changeTarget resolves a unique running window or asks locally. It never accepts
 	// model-supplied OS identifiers, paths, commands or arguments.
 	changeTarget(context.Context, action) error
-	// act must resolve the target, ask for one approval, revalidate the
+	// act must resolve the target, review changes, revalidate the
 	// approved window and control, then dispatch to that exact control.
 	act(context.Context, frame, action) error
-	finish(context.Context, error)
 	close()
 }
 
 // Run must be called on a worker goroutine by the local tray shortcut only.
 // port is the live Companion proxy's own listening port, never a user URL.
-func Run(ctx context.Context, task string, port int) error {
+func Run(ctx context.Context, task string, port int, model string) error {
 	if !running.CompareAndSwap(false, true) {
 		return errors.New("a desktop task is already active")
 	}
@@ -79,11 +80,7 @@ func Run(ctx context.Context, task string, port int) error {
 	defer p.close()
 	c := newClient(port)
 	defer c.http.CloseIdleConnections()
-	err = run(ctx, cancel, p, c, task)
-	if ctx.Err() == nil {
-		p.finish(ctx, err)
-	}
-	return err
+	return run(ctx, cancel, p, c, task, model)
 }
 
 func plain(s string, limit int) bool {
@@ -95,17 +92,19 @@ func plain(s string, limit int) bool {
 	}) < 0
 }
 
-func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, task string) error {
+func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, task, model string) error {
+	if !ValidModelName(model) {
+		return errVisionModel
+	}
 	models, err := c.models(ctx)
 	if err != nil {
 		return err
 	}
-	model, err := p.choose(ctx, task, models)
-	if err != nil {
-		return err
-	}
 	if !slices.Contains(models, model) {
-		return errPlan
+		return errVisionModel
+	}
+	if err := p.prepare(ctx); err != nil {
+		return err
 	}
 	var history []action
 	for step := 1; step <= maxSteps; step++ {
@@ -117,7 +116,7 @@ func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, tas
 			return err
 		}
 		var a action
-		shareErr := p.share(ctx, f, model, step)
+		shareErr := p.share(ctx, f, model, task, step)
 		switch {
 		case errors.Is(shareErr, errChooseTarget):
 			// The local Switch button expressly declines this image upload.

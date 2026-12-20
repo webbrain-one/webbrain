@@ -69,8 +69,12 @@ type Settings struct {
 	APIKey string `json:"api_key"`
 	// Network listens on 0.0.0.0 so other devices on the network can connect
 	// with the API key. Off by default: 127.0.0.1 only.
-	Network             bool     `json:"network,omitempty"`
-	VoiceKey            string   `json:"voice_key,omitempty"`
+	Network  bool   `json:"network,omitempty"`
+	VoiceKey string `json:"voice_key,omitempty"`
+	// Empty disables each model independently. Saving a model never enables
+	// the microphone shortcut, which only runs for the current session.
+	VoiceModel          string   `json:"voice_model,omitempty"`
+	VoiceVisionModel    string   `json:"voice_vision_model,omitempty"`
 	PanelToken          string   `json:"panel_token"`
 	Autostart           bool     `json:"autostart"`
 	QuotaRefreshMinutes int      `json:"quota_refresh_minutes"`
