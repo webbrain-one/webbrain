@@ -862,6 +862,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': 'Actions suggérées',
+  'sp.recommended.paper_more': 'Plus d’actions pour l’article',
+  'sp.recommended.paper_baselines': 'Comparer les résultats aux meilleures références sur un graphique',
+  'sp.recommended.paper_reproduction': 'Créer une checklist pour reproduire les résultats',
+  'sp.recommended.paper_reading_path': 'Proposer un parcours de lecture en cinq articles',
+  'sp.recommended.paper_followups': 'Qui a testé ou contesté la thèse principale ?',
   'sp.recommended.collapse': 'Réduire les actions suggérées',
   'sp.recommended.expand': 'Afficher les actions suggérées',
   'sp.recommended.download_options': 'Options de téléchargement',

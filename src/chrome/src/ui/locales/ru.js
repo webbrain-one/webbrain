@@ -862,6 +862,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': 'Рекомендуемые действия',
+  'sp.recommended.paper_more': 'Другие действия со статьёй',
+  'sp.recommended.paper_baselines': 'Сравнить результаты с лучшими базовыми методами на графике',
+  'sp.recommended.paper_reproduction': 'Составить чек-лист для воспроизведения результатов',
+  'sp.recommended.paper_reading_path': 'Предложить порядок чтения пяти статей',
+  'sp.recommended.paper_followups': 'Кто проверил или оспорил главный тезис?',
   'sp.recommended.collapse': 'Свернуть рекомендуемые действия',
   'sp.recommended.expand': 'Показать рекомендуемые действия',
   'sp.recommended.download_options': 'Параметры скачивания',

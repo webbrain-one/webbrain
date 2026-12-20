@@ -839,6 +839,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': '建议操作',
+  'sp.recommended.paper_more': '更多论文操作',
+  'sp.recommended.paper_baselines': '绘图对比研究结果与最优基线',
+  'sp.recommended.paper_reproduction': '生成实验复现清单',
+  'sp.recommended.paper_reading_path': '规划五篇论文的阅读顺序',
+  'sp.recommended.paper_followups': '谁检验或质疑过核心论点？',
   'sp.recommended.collapse': '收起建议操作',
   'sp.recommended.expand': '展开建议操作',
   'sp.recommended.download_options': '下载选项',

@@ -548,6 +548,10 @@
         {
           "q": "Does a matching quote prove the answer is correct?",
           "a": "No. A match helps you locate the text. Read the surrounding paragraph to see whether the conclusion follows and which exceptions apply."
+        },
+        {
+          "q": "Can I find studies that challenged a paper’s conclusion?",
+          "a": "On a supported paper, open **More paper actions** and ask who tested the main claim. Check which studies ran a direct test and which only cited the paper. [Compare WebBrain and alphaXiv for research](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -727,7 +731,7 @@
         },
         {
           "title": "Papers and reports",
-          "body": "Check the method, results and limitations. See [WebBrain vs. Moonlight for reading papers](/ai-research-assistant/#webbrain-vs-moonlight)."
+          "body": "On supported papers, ask for a reproduction checklist and check which methods or settings are missing. See [WebBrain vs. Moonlight for reading papers](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
           "title": "Terms and policies",
@@ -1511,7 +1515,7 @@
         { "title": "Exam revision", "body": "Convert a chapter or lecture into cards and a practice quiz." },
         { "title": "Understand a hard topic", "body": "Get a plain-language explanation with the prerequisites." },
         { "title": "Stay on top of due dates", "body": "See what is due and at risk across your courses." },
-        { "title": "Read faster", "body": "Skim a paper, then follow the evidence. [Compare PDF navigation in WebBrain and Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)." }
+        { "title": "Plan your reading", "body": "Start with one paper and ask for five related papers in a suggested reading order. [Compare PDF navigation in WebBrain and Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)." }
       ],
       "faq": [
         { "q": "Will it do my homework?", "a": "It explains and drills, but it does not submit or answer for you — the learning stays yours." },
@@ -1595,6 +1599,35 @@
           ],
           "note": "WebBrain’s PDF viewer follows internal links. In text PDFs up to 100 pages, it can also match a numbered label to a unique destination. Unlinked figure and table labels must be in English.",
           "sources": "See [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) and [Google Scholar’s reading guide](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "id": "alphaxiv",
+          "product": "alphaXiv",
+          "heading": "WebBrain vs. alphaXiv for reading research papers",
+          "columns": [
+            "Task",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Compare results",
+              "Ask for a text chart with comparable baselines and exact values.",
+              "Mention other papers with @ in the chat to compare benchmarks."
+            ],
+            [
+              "Check the evidence",
+              "Ask which later studies tested or challenged the main claim.",
+              "Preview a cited paper by hovering over its reference and save it for later."
+            ],
+            [
+              "Choose what to read next",
+              "Ask for five papers in reading order, with a reason for each.",
+              "Follow authors and labs to see their new work."
+            ]
+          ],
+          "note": "Both assistants can compare baselines, draft a reproduction checklist, suggest a five-paper reading path and look for follow-up studies.",
+          "sources": "[alphaXiv on the Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [About alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "featuredGuide": "trace-news-sources",
@@ -1606,17 +1639,17 @@
       "media": { "type": "use-case", "slug": "summarize-pubchem-compounds" },
       "steps": [
         { "title": "Open a paper", "body": "Start on a supported journal or preprint page. Open **Page actions** in the side panel to return to the paper tools during a chat." },
-        { "title": "Check the finding", "body": "Choose **Summarize this paper**. Then ask “Which result supports the headline claim, and what were the limits of the experiment?”" },
+        { "title": "Check the finding", "body": "Expand **More paper actions** below the six shortcuts. Compare the reported numbers or make a reproduction checklist that flags missing details." },
         { "title": "Before you cite it", "body": "Use **Check retraction & status**, then **Get citation & BibTeX**. Verify the title, authors and DOI against the version you read." }
       ],
       "capabilities": [
-        { "title": "Methods and results", "body": "Ask for the sample size, the comparison group and the size of the effect. Check the numbers in the original table." },
+        { "title": "Methods and results", "body": "Chart the main result against the strongest baseline tested under the same conditions. Check the values and units against the original table." },
         { "title": "Author research", "body": "Look up affiliations, ORCID profiles and citation counts. Compare institutions to tell authors with similar names apart." },
         { "title": "Corrections and retractions", "body": "Check OpenAlex and Crossref for notices. Coverage varies, so also check the publisher’s page." },
         { "title": "Related papers and code", "body": "Find cited papers, data and code. [Compare WebBrain and Mendeley Web Importer for saving sources](/ai-web-research/#webbrain-vs-mendeley-web-importer)." }
       ],
       "useCases": [
-        { "title": "Choose what to read", "body": "Ask WebBrain to group duplicates on a Google Scholar results page and suggest which paper to open first." },
+        { "title": "Plan a literature review", "body": "Ask for five related papers in reading order, from foundational work to later tests. Each recommendation explains what to look for in the paper." },
         { "title": "Read a chart", "body": "Choose **Explain an area**, select the chart and its legend, then review the crop before sending it to a vision model." },
         { "title": "Compare two studies", "body": "Save a passage from each article, then [compare the selections](/ai-web-research/) to see whether the authors measured the same outcome." },
         { "title": "Keep a quote in context", "body": "Use **Copy with source** to keep the original wording with the page title and a link when available." }
@@ -1624,7 +1657,11 @@
       "faq": [
         { "q": "Can WebBrain summarize a PDF or a paywalled paper?", "a": "WebBrain can extract text from an accessible PDF. A scanned page may need a vision model. If only the abstract is available, treat the summary as a reading of that abstract." },
         { "q": "How does WebBrain check for retractions?", "a": "On supported papers, the status action looks for notices linked to the paper’s identifier. An empty search can mean the record is missing or incomplete. Check the journal’s page before citing." },
-        { "q": "Can I copy an APA, MLA or BibTeX citation?", "a": "Yes. Select text on a page that provides a title, author and publication year. Choose More… → Copy & save to copy a citation draft. Check names, dates and formatting against the original before using it." }
+        { "q": "Can I copy an APA, MLA or BibTeX citation?", "a": "Yes. Select text on a page that provides a title, author and publication year. Choose More… → Copy & save to copy a citation draft. Check names, dates and formatting against the original before using it." },
+        {
+          "q": "Which sites show the four extra paper actions?",
+          "a": "Look for them on individual papers on alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar and supported publisher sites. The page URL matters. Google Scholar results, trial records and ordinary PDFs have different menus."
+        }
       ],
       "tutorial": { "title": "Read the research feature post", "href": "/blog/scientific-paper-suggested-actions", "body": "How WebBrain's paper actions detect sources and read open PDFs." }
     },
@@ -1687,7 +1724,7 @@
       ],
       "faq": [
         { "q": "Is this medical advice?", "a": "No. Every action is labeled not medical advice and it never doses or diagnoses." },
-        { "q": "Does it cover clinical trials?", "a": "ClinicalTrials.gov is handled by the research-paper actions; the medical slice covers labels, compounds, conditions and guidance." },
+        { "q": "Does it cover clinical trials?", "a": "ClinicalTrials.gov records have citation and status tools. Open the published study on PubMed to look for follow-up studies or request a reproduction checklist." },
         { "q": "Where does the data come from?", "a": "WebBrain reads the open page and requests computed properties from PubChem. Check the compound ID and units against the original record before using the values." }
       ],
       "tutorial": { "title": "Check a compound on PubChem", "href": "/use-cases/summarize-pubchem-compounds", "body": "Follow the 30-second walkthrough to verify caffeine’s formula and molecular weight against its record." }
