@@ -1,14 +1,18 @@
-import { liveDictation } from './dictation-live.js';
+import { createLiveConnection } from './dictation-live.js';
 import { capture, localSpeech, MAX_SECONDS, speechDestination, transcribe } from './dictation-audio.js';
 
 const audioTypes = ['personallyIdentifyingInfo', 'personalCommunications'];
 
-async function allow(target, api, signal, t) {
-  const storage = api.storage.local;
+async function needsAudioGrant(api) {
   const permissions = await api.permissions?.getAll?.();
-  const needsGrant = permissions?.data_collection && !audioTypes.every(
+  return permissions?.data_collection && !audioTypes.every(
     type => permissions.data_collection.includes(type),
   );
+}
+
+async function allow(target, api, signal, t) {
+  const storage = api.storage.local;
+  const needsGrant = await needsAudioGrant(api);
   const saved = await storage.get('dictationPermission');
   signal.throwIfAborted();
   if (!needsGrant && saved.dictationPermission === target.url) return true;
@@ -58,9 +62,51 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
   status.hidden = true;
   document.getElementById('input-wrapper').before(status);
   const idleIcon = mic.innerHTML;
+  const connection = createLiveConnection();
   let active;
+  let intentTimer, intentVersion = 0;
+
+  function clearIntent() {
+    ++intentVersion;
+    clearTimeout(intentTimer);
+  }
+
+  async function prepare(version, tab) {
+    const eligible = () => version === intentVersion && !active && tabId() === tab
+      && !document.hidden && !mic.disabled && !mic.classList.contains('mic-disabled');
+    if (!eligible()) return;
+    const stored = await api.storage.local.get(['transcriptionModel', 'voiceInputEnabled',
+      'dictationEngine', 'dictationPermission', 'strictSecretMode']);
+    const target = speechDestination(null);
+    if (!eligible() || stored.voiceInputEnabled === false || stored.strictSecretMode
+        || stored.transcriptionModel || (stored.dictationEngine && stored.dictationEngine !== 'auto')
+        || stored.dictationPermission !== target.url || await needsAudioGrant(api)) return;
+    if (!eligible()) return;
+    target.device = await device();
+    if (eligible()) connection.prepare(target);
+  }
+
+  // Ignore incidental pointer crossings. No microphone permission prompt
+  // or recording until the existing click handler calls toggle().
+  function intent(event) {
+    if (!event.isTrusted || active || document.hidden || event.pointerType === 'touch'
+        || (event.type === 'focus' && !mic.matches(':focus-visible'))) return;
+    clearIntent();
+    const version = intentVersion, tab = tabId();
+    intentTimer = setTimeout(() => { void prepare(version, tab).catch(() => {}); }, 150);
+  }
+  mic.addEventListener('pointerenter', intent);
+  mic.addEventListener('focus', intent);
+  mic.addEventListener('pointerleave', clearIntent);
+  mic.addEventListener('blur', clearIntent);
+
+  function discardIdle() {
+    clearIntent();
+    connection.discard();
+  }
 
   function cancel() {
+    discardIdle();
     const session = active;
     if (!session) return;
     active = null;
@@ -168,7 +214,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     session.state = 'recording';
     if (target.cloud) {
       let interim = '';
-      session.live = liveDictation(target, signal, {
+      session.live = connection.start(target, signal, {
         limit: () => void finish(session),
         failed: error => fail(session, error),
         preview: delta => {
@@ -191,6 +237,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
   }
 
   document.addEventListener('keydown', event => {
+    if (!active && event.key === 'Escape') discardIdle();
     if (active && event.key === 'Escape') {
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -203,6 +250,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     if (removed.data_collection?.some(type => audioTypes.includes(type))) cancel();
   });
   api.storage.onChanged.addListener(changes => {
+    if (changes.dictationPermission || changes.strictSecretMode || changes.webbrainDeviceGuid) discardIdle();
     if (changes.voiceInputEnabled || changes.transcriptionModel || changes.dictationEngine
         || (changes.dictationPermission && !changes.dictationPermission.newValue)) cancel();
   });
@@ -211,6 +259,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     toggle() {
       if (active?.state === 'recording') return void finish(active);
       if (active) return cancel();
+      clearIntent();
       const controller = new AbortController();
       const session = active = {
         controller, signal: controller.signal, tab: tabId(), samples: 0, chunks: [], state: 'starting',
