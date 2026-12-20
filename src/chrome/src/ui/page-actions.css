@@ -30,6 +30,17 @@
 .pa-top h2 { flex: 1; font-size: 14px; margin: 0 6px; font-weight: 600; }
 .pa-body { padding: 6px; overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
 .pa-list:not(:empty) { border-bottom: 1px solid var(--border); margin-bottom: 4px; padding-bottom: 4px; }
+.paper-actions-more summary {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.paper-actions-more summary:hover { color: var(--text-primary); background: var(--accent-dim); }
+.paper-actions-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.paper-actions-more .recommended-action-chip { margin-block-start: 6px; }
 #page-actions button, #page-actions input[type=search] {
   color: var(--text-primary);
   text-align: start;

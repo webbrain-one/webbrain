@@ -66,22 +66,31 @@ intro: |
 
 ## Suggested actions are context, not clutter
 
-When the WebBrain side panel opens on a fresh conversation, it reads the current tab and offers suggested actions as pills — up to four, or six on a paper or PDF tab so nothing useful gets dropped. A Google Meet call gets *Record this meeting*. A GitHub pull request gets *Review this pull request*. A product page on a known merchant gets *Find coupon codes*. A LinkedIn profile gets *Research this person*.
+When you start a chat, WebBrain uses the current tab to suggest actions. Recognized papers show six shortcuts and a collapsed **More paper actions** menu with four additional questions. During a conversation, open **Page actions** to find them again.
 
 That context-awareness is the subject of [issue #335](https://github.com/webbrain-one/webbrain/issues/335), and the scientific slice of it is now in the tree. A paper page is one of the most common places where "what would I do with this page?" has a rich answer, and the browser is already sitting on the only copy of the document.
 
 ## What counts as a paper
 
-The detection is URL-shaped, so it works before anything is scraped:
+WebBrain checks the tab URL before it reads the paper. The domain and the path both matter. A search page and a paper on the same site can have different menus.
 
-- **arXiv**: `/abs/`, `/pdf/` (with or without the `.pdf` suffix, versioned ids included) and the HTML renderings under `/html/`.
-- **Preprints and indexes**: bioRxiv and medRxiv, PubMed in both its canonical `pubmed.ncbi.nlm.nih.gov/<pmid>/` form and the legacy `/pubmed/<pmid>` path, Europe PMC, Semantic Scholar paper pages, DOIs resolved through `doi.org`.
-- **Publishers**: Nature, Science, ScienceDirect, Springer, PLOS, MDPI, Frontiers, the ACM Digital Library, IEEE Xplore, OpenReview, ResearchGate, Cell, The Lancet, NEJM, BMJ, Oxford and Cambridge University Press, Hindawi, Copernicus, SAGE, Taylor & Francis, Wiley, Academia.edu, eLife, ACS, PNAS, Karger, SPIE, BioMed Central, SciELO, APA PsycNet and Lens. Plus ClinicalTrials.gov study records and Connected Papers graphs.
-- **People**: Google Scholar profiles (`citations?user=…`), ORCID records, Semantic Scholar author pages, ResearchGate profiles.
+- **alphaXiv** supports individual paper pages, including localized views, versioned arXiv papers and native alphaXiv preprints. The prompts ask the model to distinguish the original paper from reader comments and AI summaries.
+- **arXiv** supports abstract, PDF and HTML views under `/abs/`, `/pdf/` and `/html/`, including version numbers.
+- **PubMed and PubMed Central** both work. Open a [PubMed record](https://pubmed.ncbi.nlm.nih.gov/9500320/) for the abstract or a [PMC article](https://pmc.ncbi.nlm.nih.gov/articles/PMC8692462/) for the full text. WebBrain also recognizes PMC article PDFs, older NCBI links under `/pmc/articles/` and `/pubmed/`, and Europe PMC records.
+- **Preprints** include bioRxiv and medRxiv papers with either DOI prefix (`10.1101` or `10.64898`), eLife reviewed preprints, Copernicus preprints, Research Square and Preprints.org.
+- **Research platforms** include OpenReview forums and paper PDFs, Semantic Scholar papers, ResearchGate publications, Academia.edu papers, Connected Papers graphs, APA PsycNet records and DOI links on `doi.org`.
+- **Conference proceedings** include [ACL Anthology](https://aclanthology.org/N19-1423/), [PMLR](https://proceedings.mlr.press/v119/chen20j.html), NeurIPS and CVF Open Access. Open the paper or its main PDF. Conference programs and supplementary files have different menus.
+- **Working papers** include [NBER papers](https://www.nber.org/papers/w25719) and SSRN records. On SSRN, keep the numeric `abstract_id` in the link.
+- **Medical journals** include JAMA Network full articles, The Lancet, NEJM, BMJ and BioMed Central.
+- **Other publishers and repositories** include Nature, Science, ScienceDirect, Springer, PLOS, MDPI, Frontiers, ACM Digital Library, IEEE Xplore, Physical Review (APS), Cell, Oxford and Cambridge University Press, Hindawi, Copernicus, SAGE, Taylor & Francis, Wiley, eLife, ACS, PNAS, Karger, SPIE, SciELO and Lens. WebBrain recognizes specific article, full-text, DOI and PDF paths on these sites.
 
-Lookalike hosts (`arxiv.org.evil.test`) and non-paper routes (an arXiv `/list/` index, a bare publisher root) are deliberately rejected, and every paper action is verified by regression tests that run identically against the Chrome and Firefox copies of the module.
+On **PLOS**, open the article or its printable PDF. Keep the `?id=10.1371/…` part of the address when sharing a link. It tells WebBrain which paper you mean. The menu also recognizes Oxford Academic abstract pages, MDPI articles with an X in the journal identifier, and both classic and Brazilian SciELO article links.
 
-## The six actions on a paper page
+If you opened a single figure on PMC or a supplementary file on PLOS, go back to the main article for all ten actions. A publisher may show only an abstract. WebBrain can work with the text you can access.
+
+Google Scholar search results and author profiles have separate suggestions. ClinicalTrials.gov study records retain the six original shortcuts. PubChem compound records and PDFs from unrelated sites have their own actions.
+
+## The six main actions on a paper page
 
 | Pill | What it does |
 | --- | --- |
@@ -93,6 +102,17 @@ Lookalike hosts (`arxiv.org.evil.test`) and non-paper routes (an arXiv `/list/` 
 | **Find code & datasets** | On-page links first — GitHub, Papers with Code, Hugging Face, supplementary archives — then the Papers with Code API by arXiv id. Every link is checked against the paper before it is reported. |
 
 Researcher profile pages get **Summarize this researcher**: affiliation, areas, h-index and citation totals as shown, the most-cited papers, and the same OpenAlex/Scholar/X/LinkedIn profile links. A Google Scholar search page gets **Rank these search results**, which folds preprint/journal duplicates together and recommends what to read first.
+
+## Four more ways to check a paper
+
+Expand **More paper actions** under the six shortcuts. Each option starts a read-only question.
+
+- **Chart results against top baselines** asks for a compact text chart using the strongest comparable result for each benchmark. Check that the methods used the same dataset, split and metric. A table can show values that would make a misleading bar chart.
+- **Make a reproduction checklist** identifies the data, code, settings, controls and expected results. It flags details the authors left out. It does not run the experiment.
+- **Build a five-paper reading path** asks for five other papers in a useful order, with a reason to read each. You may get fewer if the model cannot verify enough distinct sources.
+- **Who tested or challenged the main claim?** looks for later work that examined the claim directly. A citation alone tells you very little about whether the result held up.
+
+The last two questions can use a public identifier or published title to query research indexes. Check the linked evidence yourself, especially when only abstracts are available. See [WebBrain and alphaXiv compared for research reading](/ai-research-assistant/#webbrain-vs-alphaxiv).
 
 ## Why OpenAlex first, not just Semantic Scholar
 

@@ -35,6 +35,15 @@ test('response share modules, styles, and locale copy stay byte-identical across
     }
     assert.ok(dict['sp.share.trace_steps'].includes('{count}'), `${code}: trace_steps must preserve {count}`);
   }
+
+  for (const build of ['chrome', 'firefox']) {
+    const sidepanel = await read(build, 'src/ui/sidepanel.js');
+    const start = sidepanel.indexOf('responseShareController = installResponseShare(');
+    assert.ok(start > 0, `${build}: sidepanel should install response share`);
+    const slice = sidepanel.slice(start, start + 2200);
+    assert.match(slice, /readTrace:\s*async\s*\(tabId,\s*runId\)\s*=>\s*\{\s*if\s*\(!runId\)\s*return null;/, `${build}: readTrace must return null when runId is absent`);
+    assert.doesNotMatch(slice, /listRuns/, `${build}: readTrace must not fall back to unrelated runs in the conversation`);
+  }
 });
 
 test('response share destination URLs paste only the generated link without prewritten post copy', () => {
@@ -176,6 +185,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         },
         getMessageText: (assistantEl) => assistantEl.querySelector('.message-text').innerText,
         readTrace: async (_tabId, runId) => {
+          window.__readTraceCalls = (window.__readTraceCalls || 0) + 1;
           if (window.__mode === 'dom-fallback') return null;
           return {
             run: { runId, mode: 'ask', model: 'WebBrain Compass', status: 'completed', durationMs: 1200, stepCount: 1, toolCallCount: 1 },
@@ -335,6 +345,22 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     });
     await page.evaluate(() => new Promise((r) => setTimeout(r, 30)));
     assert.equal(await page.evaluate(() => window.__requests.length), countBeforeCancel, 'closing dialog during deviceId() await must prevent publication');
+
+    // 6. Recovered / runless responses (no data-run-id) must never invoke readTrace or attach another run's trace.
+    const callsBeforeRunless = await page.evaluate(() => window.__readTraceCalls || 0);
+    await page.evaluate(() => {
+      window.__mode = 'normal';
+      const assistant = document.querySelector('.message.assistant');
+      delete assistant.dataset.runId;
+      assistant.querySelector('.steps-container')?.remove();
+    });
+    await page.locator('.msg-share-btn').click({ force: true });
+    await dialog.waitFor({ state: 'visible' });
+    await page.locator('#rs-opt-screenshot:not(:disabled)').waitFor({ state: 'attached' });
+    assert.equal(await page.evaluate(() => window.__readTraceCalls || 0), callsBeforeRunless, 'runless response must not call host.readTrace');
+    assert.equal(await page.locator('#rs-opt-trace').isDisabled(), true);
+    assert.equal(await page.locator('#rs-opt-trace').isChecked(), false);
+    await page.locator('.rs-close').click();
 
     assert.deepEqual(errors, []);
   });

@@ -16,7 +16,6 @@
   --accent: #6c63ff;
   --accent-hover: #5a52d5;
   --accent-dim: rgba(108, 99, 255, 0.15);
-  --promotion-action-accent: #4db5f9;
   --success: #4caf50;
   --warning: #ff9800;
   --error: #f44336;
@@ -56,7 +55,6 @@
   --accent: #5b52e8;           /* slightly deepened purple for contrast on cream */
   --accent-hover: #4a42c4;
   --accent-dim: rgba(91, 82, 232, 0.12);
-  --promotion-action-accent: #116f9f;
   --success: #2d8866;
   --warning: #b97a00;
   --error: #c5363c;
@@ -3524,18 +3522,21 @@ html[dir="rtl"] .language-picker-menu {
   transform: scale(0.98);
 }
 
-.recommended-video-download {
+.recommended-video-download,
+.recommended-share-page {
   display: flex;
   position: relative;
 }
 
-.recommended-video-download .recommended-action-chip {
+.recommended-video-download .recommended-action-chip,
+.recommended-share-page .recommended-action-chip {
   min-width: 0;
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }
 
-.recommended-video-download select {
+.recommended-video-download select,
+.recommended-share-page select {
   flex: none;
   width: 36px;
   appearance: none;
@@ -3550,17 +3551,20 @@ html[dir="rtl"] .language-picker-menu {
   font-size: 12px;
 }
 
-.recommended-video-download select:is(:hover, :focus-visible) {
+.recommended-video-download select:is(:hover, :focus-visible),
+.recommended-share-page select:is(:hover, :focus-visible) {
   border-color: var(--accent);
   background: var(--accent-dim);
 }
 
-.recommended-video-download select option {
+.recommended-video-download select option,
+.recommended-share-page select option {
   color: var(--text-primary);
   background: var(--bg-secondary);
 }
 
-.recommended-video-download::after {
+.recommended-video-download::after,
+.recommended-share-page::after {
   content: '';
   position: absolute;
   pointer-events: none;
@@ -3572,56 +3576,6 @@ html[dir="rtl"] .language-picker-menu {
   border-right: 1.5px solid;
   border-bottom: 1.5px solid;
   transform: rotate(45deg);
-}
-
-.recommended-action-chip-promotion {
-  align-items: center;
-  display: inline-flex;
-  gap: 6px;
-  border-color: color-mix(in srgb, var(--promotion-action-accent) 48%, var(--border));
-  background: color-mix(in srgb, var(--promotion-action-accent) 13%, var(--bg-secondary));
-  color: var(--text-primary);
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--promotion-action-accent) 14%, transparent);
-}
-
-.recommended-action-chip-promotion:hover {
-  border-color: var(--promotion-action-accent);
-  background: color-mix(in srgb, var(--promotion-action-accent) 20%, var(--bg-secondary));
-  box-shadow: 0 3px 12px color-mix(in srgb, var(--promotion-action-accent) 22%, transparent);
-}
-
-.recommended-action-chip-promotion:focus-visible {
-  outline: 2px solid var(--promotion-action-accent);
-  outline-offset: 2px;
-}
-
-.recommended-action-icon {
-  width: 11px;
-  height: 11px;
-  flex: 0 0 auto;
-  fill: currentColor;
-  color: var(--promotion-action-accent);
-}
-
-.recommended-action-chip-promotion-enter {
-  animation: recommended-promotion-action-glow 850ms cubic-bezier(0.2, 0.75, 0.25, 1);
-}
-
-@keyframes recommended-promotion-action-glow {
-  0%, 100% {
-    box-shadow: 0 1px 4px color-mix(in srgb, var(--promotion-action-accent) 14%, transparent);
-  }
-  45% {
-    box-shadow:
-      0 3px 12px color-mix(in srgb, var(--promotion-action-accent) 24%, transparent),
-      0 0 0 5px color-mix(in srgb, var(--promotion-action-accent) 18%, transparent);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .recommended-action-chip-promotion-enter {
-    animation: none;
-  }
 }
 
 /* Store review prompt (#208) — sticky card at bottom of chat */

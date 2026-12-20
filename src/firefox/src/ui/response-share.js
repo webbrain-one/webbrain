@@ -635,7 +635,7 @@ export function installResponseShare(host) {
 
     const traceTask = (async () => {
       try {
-        const loaded = typeof host.readTrace === 'function' ? await host.readTrace(tabId, runId) : null;
+        const loaded = runId && typeof host.readTrace === 'function' ? await host.readTrace(tabId, runId) : null;
         if (seq !== openSeq || !dialog.open || state.creating) return;
         const summary = loaded ? buildShareTraceSummary({ ...loaded, domSteps }) : state.trace;
         if (summary) {

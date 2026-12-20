@@ -70,6 +70,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         'let recommendationsRequestId = 0;',
         'function animateWebbrainPromotionOnce() {} function autoResizeInput() {} function conversationHasUserMessages() { return false; }',
         'function isDocumentTabUrl() { return false; } function hideRecommendedActions() { recommendedActionsListEl.replaceChildren(); }',
+        'function recommendedActionLimit() { return 4; } function appendRecommendations(container, actions, render) { for (const action of actions) container.append(render(action)); }',
         'async function sendToBackground(name) { return name === "get_page_info" ? info : installed; }',
         'async function ensureActMode() { approvals++; if(window.changeDuringApproval) activeUrl += "/changed"; return granted; }',
         'function sendMessage(params) { calls.push(params); }',

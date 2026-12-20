@@ -607,6 +607,10 @@
         {
           "q": "Apakah kutipan yang cocok membuktikan jawabannya benar?",
           "a": "Tidak. Kecocokan membantu Anda menemukan teksnya. Baca paragraf di sekitarnya untuk melihat apakah kesimpulannya memang mengikuti dan pengecualian apa yang berlaku."
+        },
+        {
+          "q": "Bisakah saya menemukan penelitian yang mempertanyakan kesimpulan suatu artikel?",
+          "a": "Di halaman artikel yang didukung, buka **Tindakan lain untuk makalah** dan tanyakan siapa yang menguji klaim utama. Periksa penelitian mana yang mengujinya secara langsung dan mana yang hanya mengutip artikel tersebut. [Bandingkan WebBrain dan alphaXiv untuk penelitian](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -788,7 +792,7 @@
         },
         {
           "title": "Paper dan laporan",
-          "body": "Periksa metode, hasil, dan keterbatasannya. Lihat [WebBrain vs. Moonlight untuk membaca paper](/ai-research-assistant/#webbrain-vs-moonlight)."
+          "body": "Di halaman artikel yang didukung, minta daftar periksa untuk mereproduksi penelitian dan lihat metode atau pengaturan apa yang belum dicantumkan. Lihat [WebBrain vs. Moonlight untuk membaca paper](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
           "title": "Ketentuan dan kebijakan",
@@ -1710,8 +1714,8 @@
           "body": "Lihat apa yang jatuh tempo dan berisiko di seluruh mata kuliah Anda."
         },
         {
-          "title": "Baca lebih cepat",
-          "body": "Pratinjau paper, lalu telusuri bukti-buktinya. [Bandingkan navigasi PDF di WebBrain dan Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+          "title": "Rencanakan bacaan Anda",
+          "body": "Mulai dari satu artikel dan minta rekomendasi lima artikel terkait sesuai urutan baca yang disarankan. [Bandingkan navigasi PDF di WebBrain dan Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1814,6 +1818,33 @@
           ],
           "note": "Penampil PDF WebBrain mengikuti tautan internal. Pada PDF berteks hingga 100 halaman, ia juga bisa mencocokkan label bernomor ke satu tujuan unik. Label gambar dan tabel tanpa tautan harus berbahasa Inggris.",
           "sources": "Lihat [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) dan [panduan membaca Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "heading": "Perbandingan WebBrain dan alphaXiv untuk membaca artikel ilmiah",
+          "columns": [
+            "Tugas",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Bandingkan hasil",
+              "Minta grafik berbasis teks yang menunjukkan tolok ukur yang setara dan nilai persisnya.",
+              "Sebut artikel lain dengan @ di obrolan untuk membandingkan hasil uji tolok ukur."
+            ],
+            [
+              "Periksa bukti",
+              "Tanyakan penelitian lanjutan mana yang menguji atau mempertanyakan klaim utama.",
+              "Arahkan kursor ke entri daftar pustaka untuk melihat pratinjau artikel yang dikutip, lalu simpan untuk dibaca nanti."
+            ],
+            [
+              "Pilih bacaan berikutnya",
+              "Minta rekomendasi lima artikel sesuai urutan baca beserta alasan untuk setiap pilihan.",
+              "Ikuti penulis dan laboratorium untuk melihat karya terbaru mereka."
+            ]
+          ],
+          "note": "Kedua asisten dapat membandingkan hasil dengan acuan, menyusun daftar periksa untuk mengulang penelitian, menyarankan urutan baca lima makalah, dan mencari studi lanjutan.",
+          "sources": "[alphaXiv di Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Tentang alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1834,7 +1865,7 @@
         },
         {
           "title": "Periksa temuannya",
-          "body": "Pilih **Summarize this paper**. Lalu tanyakan “Hasil mana yang mendukung klaim utama, dan apa batas eksperimennya?”"
+          "body": "Buka **Tindakan lain untuk makalah** di bawah enam pintasan. Bandingkan angka yang dilaporkan atau buat daftar periksa untuk mereproduksi penelitian dengan menandai detail yang belum dicantumkan."
         },
         {
           "title": "Sebelum Anda mengutipnya",
@@ -1844,7 +1875,7 @@
       "capabilities": [
         {
           "title": "Metode dan hasil",
-          "body": "Tanyakan ukuran sampel, kelompok pembanding, dan besar efeknya. Cocokkan angkanya di tabel aslinya."
+          "body": "Buat grafik yang membandingkan hasil utama dengan metode pembanding terbaik yang diuji dalam kondisi yang sama. Cocokkan nilai dan satuannya dengan tabel asli."
         },
         {
           "title": "Penelusuran penulis",
@@ -1861,8 +1892,8 @@
       ],
       "useCases": [
         {
-          "title": "Pilih apa yang dibaca",
-          "body": "Minta WebBrain mengelompokkan duplikat di halaman hasil Google Scholar dan menyarankan paper mana yang dibuka lebih dulu."
+          "title": "Rencanakan tinjauan pustaka",
+          "body": "Minta urutan bacaan untuk lima artikel lain, mulai dari penelitian dasar hingga pengujian lanjutan. Setiap rekomendasi menjelaskan hal yang perlu diperhatikan saat membaca."
         },
         {
           "title": "Baca sebuah grafik",
@@ -1889,6 +1920,10 @@
         {
           "q": "Bisakah saya menyalin kutipan APA, MLA, atau BibTeX?",
           "a": "Bisa. Pilih teks di halaman yang menyediakan judul, penulis, dan tahun terbit. Pilih Lainnya… → Salin dan simpan untuk menyalin draf kutipan. Cocokkan nama, tanggal, dan formatnya dengan sumber aslinya sebelum dipakai."
+        },
+        {
+          "q": "Situs mana yang menampilkan empat tindakan tambahan untuk artikel ilmiah?",
+          "a": "Buka halaman masing-masing artikel di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar, atau situs penerbit yang didukung. Menu bergantung pada URL halaman. Hasil pencarian Google Scholar, catatan uji klinis, dan PDF biasa memiliki menu yang berbeda."
         }
       ],
       "tutorial": {
@@ -2046,7 +2081,7 @@
         },
         {
           "q": "Apakah ia mencakup uji klinis?",
-          "a": "ClinicalTrials.gov ditangani oleh aksi paper riset; bagian medis mencakup label, senyawa, kondisi, dan pedoman."
+          "a": "Catatan uji klinis di ClinicalTrials.gov dilengkapi alat untuk mengutip dan memeriksa status uji. Buka penelitian yang telah diterbitkan di PubMed untuk mencari penelitian lanjutan atau meminta daftar periksa untuk mereproduksi penelitian."
         },
         {
           "q": "Dari mana datanya berasal?",

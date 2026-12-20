@@ -1,4 +1,4 @@
-import { installPageActions } from './page-actions.js';
+import { appendRecommendations, installPageActions } from './page-actions.js';
 import { installResponseShare } from './response-share.js';
 import { requestVisualDataConsent } from '../trace/research-consent.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
@@ -36,7 +36,7 @@ import {
   saveUiScale,
   uiScaleShortcutAction,
 } from './ui-scale.js';
-import { buildRecommendedActions, isDocumentTabUrl, shouldShowRecommendedActions } from './recommended-actions.js';
+import { buildRecommendedActions, isDocumentTabUrl, recommendedActionLimit, shouldShowRecommendedActions } from './recommended-actions.js';
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
 import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js'; // @firefox-only
 import {
@@ -776,7 +776,6 @@ const storeReviewFeedbackEl = document.getElementById('store-review-feedback');
 const scheduledJobsEl = document.getElementById('scheduled-jobs');
 const stopBtn = document.getElementById('btn-stop');
 const RECOMMENDED_ACTIONS_COLLAPSED_KEY = 'recommendedActionsCollapsed';
-const WEBBRAIN_PROMOTION_ACTION_IDS = new Set(['tweet-webbrain', 'post-webbrain-linkedin']);
 const PLACEHOLDER_ROTATION_INTERVAL_MS = 10_000;
 const ASK_PLACEHOLDER_KEYS = [
   'sp.input.ask_placeholder',
@@ -1239,7 +1238,6 @@ const standaloneRagReadiness = isStandaloneWindow && standaloneRagReadinessRoot
   : null;
 standaloneRagReadinessRoot?.classList.add('hidden');
 let recommendedActionsCollapsed = false;
-let webbrainPromotionHasAnimated = false;
 let slashCommandMatches = [];
 let slashCommandSelectedIndex = 0;
 let busySlashNoticeLastShownAt = 0;
@@ -6604,29 +6602,6 @@ function hideRecommendedActions() {
   recommendedActionsEl.classList.add('hidden');
 }
 
-function createWebbrainPromotionIcon(actionId) {
-  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  icon.classList.add('recommended-action-icon');
-  icon.setAttribute('viewBox', '0 0 24 24');
-  icon.setAttribute('aria-hidden', 'true');
-  icon.setAttribute('focusable', 'false');
-
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', actionId === 'post-webbrain-linkedin'
-    ? 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9H7.12v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z'
-    : 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z');
-  icon.appendChild(path);
-  return icon;
-}
-
-function animateWebbrainPromotionOnce() {
-  if (webbrainPromotionHasAnimated || recommendedActionsCollapsed) return;
-  const promotionAction = recommendedActionsListEl?.querySelector('.recommended-action-chip-promotion');
-  if (!promotionAction) return;
-  promotionAction.classList.add('recommended-action-chip-promotion-enter');
-  webbrainPromotionHasAnimated = true;
-}
-
 function updateRecommendedActionsCollapsedState() {
   if (!recommendedActionsEl) return;
   recommendedActionsEl.classList.toggle('collapsed', recommendedActionsCollapsed);
@@ -6644,7 +6619,6 @@ function updateRecommendedActionsCollapsedState() {
 function setRecommendedActionsCollapsed(collapsed, { persist = true } = {}) {
   recommendedActionsCollapsed = Boolean(collapsed);
   updateRecommendedActionsCollapsedState();
-  animateWebbrainPromotionOnce();
   if (persist) {
     void browser.storage.local.set({ [RECOMMENDED_ACTIONS_COLLAPSED_KEY]: recommendedActionsCollapsed }).catch(() => {});
   }
@@ -6694,6 +6668,34 @@ function videoDownloadControl(button, options) {
   return group;
 }
 
+function sharePageControl(button, options, sourceUrl = '') {
+  const group = document.createElement('div');
+  group.className = 'recommended-share-page';
+  const select = document.createElement('select');
+  const label = t('sp.recommended.share.options');
+  select.title = label;
+  select.setAttribute('aria-label', label);
+  const placeholder = new Option(label, '');
+  placeholder.hidden = true;
+  select.appendChild(placeholder);
+  const resolved = options.map((option) => (sourceUrl && !option.sourceUrl ? { ...option, sourceUrl } : option));
+  resolved.forEach((option, index) => select.add(new Option(option.optionLabel || option.label, String(index))));
+  select.addEventListener('change', () => {
+    const action = resolved[select.value];
+    select.value = '';
+    if (action && select.isConnected) void runRecommendedAction(action);
+  });
+  button.setAttribute('aria-haspopup', 'listbox');
+  button.addEventListener('click', () => {
+    select.focus();
+    try {
+      if (typeof select.showPicker === 'function') select.showPicker();
+    } catch { /* focus stays on the outlet picker when showPicker is unavailable */ }
+  });
+  group.append(button, select);
+  return group;
+}
+
 async function refreshRecommendedActions() {
   const requestId = ++recommendationsRequestId;
   if (!recommendedActionsEl || !recommendedActionsListEl || !shouldShowRecommendedActions({
@@ -6722,33 +6724,28 @@ async function refreshRecommendedActions() {
     }
     if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     const sourceUrl = typeof pageInfo?.url === 'string' ? pageInfo.url : '';
-    const webbrainPromotionVariant = Math.random() < 0.5 ? 'linkedin' : 'x';
-    // Paper and PDF contexts carry up to six useful actions; give a document
-    // tab the extra pill slots instead of silently dropping one.
-    const maxActions = isDocumentTabUrl(sourceUrl) ? 6 : 4;
-    const actions = buildRecommendedActions(pageInfo, { max: maxActions, webbrainPromotionVariant });
+    const maxActions = recommendedActionLimit(sourceUrl);
+    const actions = buildRecommendedActions(pageInfo, { max: maxActions });
     const videoOptionsAvailable = actions.some(action => action.videoOptions)
       && await sendToBackground('video_download_options_available', { tabId }).catch(() => false);
     if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     recommendedActionsListEl.replaceChildren();
-    actions.forEach((action) => {
+    appendRecommendations(recommendedActionsListEl, actions, (action) => {
       const actionForClick = sourceUrl ? { ...action, sourceUrl } : action;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'recommended-action-chip';
       btn.textContent = action.label;
       btn.dataset.actionId = action.id;
-      if (WEBBRAIN_PROMOTION_ACTION_IDS.has(action.id)) {
-        btn.classList.add('recommended-action-chip-promotion');
-        btn.prepend(createWebbrainPromotionIcon(action.id));
+      if (action.shareOptions?.length) {
+        return sharePageControl(btn, action.shareOptions, sourceUrl);
       }
       btn.dataset.prompt = action.prompt;
       btn.addEventListener('click', () => runRecommendedAction(actionForClick));
-      recommendedActionsListEl.appendChild(videoOptionsAvailable === true && action.videoOptions
-        ? videoDownloadControl(btn, action.videoOptions) : btn);
+      return videoOptionsAvailable === true && action.videoOptions
+        ? videoDownloadControl(btn, action.videoOptions) : btn;
     });
     recommendedActionsEl.classList.toggle('hidden', actions.length === 0);
-    animateWebbrainPromotionOnce();
   } catch {
     if (requestId === recommendationsRequestId) hideRecommendedActions();
   }
@@ -17326,14 +17323,13 @@ if (!isStandaloneWindow) {
       return result?.providers?.webbrain_cloud?.deviceGuid || '';
     },
     readTrace: async (tabId, runId) => {
+      if (!runId) return null;
       try {
-        const res = tabId != null ? await sendToBackground('export_traces', { tabId, full: true }) : null;
-        const store = await import('../trace/recorder.js');
-        let run = runId ? await store.getRun(runId) : null;
-        if (!run && res?.sessionId) {
-          const runs = await store.listRuns({ limit: 50, conversationId: res.sessionId });
-          run = runs.find((entry) => entry.conversationId === res.sessionId) || null;
+        if (tabId != null) {
+          await sendToBackground('export_traces', { tabId, full: true }).catch(() => null);
         }
+        const store = await import('../trace/recorder.js');
+        const run = await store.getRun(runId);
         if (!run?.runId) return null;
         const events = await store.getRunEvents(run.runId);
         return { run, events };

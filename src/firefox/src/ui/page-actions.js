@@ -1,5 +1,5 @@
 import { t, getLocale } from './i18n.js';
-import { buildRecommendedActions, isDocumentTabUrl } from './recommended-actions.js';
+import { buildRecommendedActions, recommendedActionLimit } from './recommended-actions.js';
 import { buildSelectionPrompt, buildFullContextSelectionPrompt, responseLanguageInstruction } from '../context-menu-storage.js';
 import { selectArea } from './explain-area.js';
 import {
@@ -26,8 +26,25 @@ function button(text, action, cls) {
 }
 
 export function pageRecommendations(info) {
-  return buildRecommendedActions(info, { max: isDocumentTabUrl(info.url) ? 6 : 4 })
-    .filter(action => !['tweet-webbrain', 'post-webbrain-linkedin'].includes(action.id));
+  return buildRecommendedActions(info, { max: recommendedActionLimit(info.url) })
+    .filter(action => action.id !== 'share-page');
+}
+
+// Use the same keyboard-accessible disclosure in the empty chat and Page actions.
+export function appendRecommendations(container, actions, render) {
+  let more;
+  for (const action of actions) {
+    if (action.group !== 'paper-analysis') {
+      container.append(render(action));
+      continue;
+    }
+    if (!more) {
+      more = element('details', '', 'paper-actions-more');
+      more.append(element('summary', t('sp.recommended.paper_more')));
+      container.append(more);
+    }
+    more.append(render(action));
+  }
 }
 
 export function comparisonPrompt(rows, locale) {
@@ -182,7 +199,7 @@ export function installPageActions(host) {
       try { info = await host.readInfo(id); } catch { /* e.g. PDF viewer */ }
       if (!current(n) || (info?.url && info.url !== tab.url)) return;
       const actions = pageRecommendations({ ...info, url: tab.url, title: tab.title });
-      for (const action of actions) group.append(row(action.label, () => perform(action)));
+      appendRecommendations(group, actions, action => row(action.label, () => perform(action)));
     } catch {
       if (dialog.open && n === version) failure(label('unavailable'));
     }

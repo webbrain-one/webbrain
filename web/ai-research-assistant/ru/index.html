@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "Да. Выделите текст на странице, где есть название, автор и год публикации. Выберите «Ещё…» → «Копировать и сохранить», чтобы скопировать черновик ссылки. Перед использованием сверьте фамилии, даты и оформление с оригиналом."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "На каких сайтах доступны четыре дополнительных действия для научных статей?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Они доступны на страницах отдельных статей на alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar и поддерживаемых сайтах издательств. Меню зависит от адреса страницы. Для результатов поиска в Google Scholar, записей в реестрах клинических испытаний и обычных PDF-файлов предусмотрены другие меню."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ WebBrain называет формулу и массу 194,19 грамма на 
     <h2 id="how-title">Как это работает</h2>
     <div class="steps">
       <div class="step-card"><h3>Откройте статью</h3><p>Начните с поддерживаемой страницы журнала или препринта. В боковой панели откройте <strong>Действия на странице</strong>, чтобы вернуться к инструментам для статьи прямо во время чата.</p></div>
-      <div class="step-card"><h3>Проверьте вывод</h3><p>Выберите действие <strong>Summarize this paper</strong>. Затем спросите: «Какой результат подтверждает главный тезис и каковы были ограничения эксперимента?»</p></div>
+      <div class="step-card"><h3>Проверьте вывод</h3><p>Раскройте <strong>Другие действия со статьёй</strong> под шестью кнопками быстрых действий. Сравните приведённые числа или составьте контрольный список, в котором отмечено, каких данных не хватает для воспроизведения результатов.</p></div>
       <div class="step-card"><h3>Прежде чем цитировать</h3><p>Используйте <strong>Check retraction &amp; status</strong>, затем <strong>Get citation &amp; BibTeX</strong>. Сверьте название, авторов и DOI с той версией, которую вы читали.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ WebBrain называет формулу и массу 194,19 грамма на 
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Что он делает</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Методика и результаты</h3><p>Спросите про объём выборки, группу сравнения и величину эффекта. Сверьте цифры с исходной таблицей.</p></div>
+      <div class="feature-card"><h3>Методика и результаты</h3><p>Сравните на графике основной результат с лучшим результатом базовых методов, испытанных в тех же условиях. Сверьте значения и единицы измерения с исходной таблицей.</p></div>
       <div class="feature-card"><h3>Профили авторов</h3><p>Смотрите аффилиации, профили ORCID и цитируемость. Сравнивайте организации, чтобы различать авторов с похожими именами.</p></div>
       <div class="feature-card"><h3>Коррективы и ретракции</h3><p>Проверяйте уведомления в OpenAlex и Crossref. Покрытие разное, поэтому заглядывайте и на страницу издательства.</p></div>
       <div class="feature-card"><h3>Связанные статьи и код</h3><p>Находите цитируемые статьи, данные и код. <a href="/ai-web-research/ru/#webbrain-vs-mendeley-web-importer">WebBrain и Mendeley Web Importer: сбор источников</a>.</p></div>
@@ -892,7 +900,7 @@ WebBrain называет формулу и массу 194,19 грамма на 
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Для чего его используют</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Выбрать, что читать</h3><p>Попросите WebBrain сгруппировать дубликаты на странице результатов Google Scholar и подсказать, какую статью открыть первой.</p></div>
+      <div class="feature-card"><h3>Спланировать обзор литературы</h3><p>Попросите составить план чтения ещё пяти статей, от основополагающих работ до более поздних исследований, в которых проверяли их выводы. В каждой рекомендации указано, на что обратить внимание.</p></div>
       <div class="feature-card"><h3>Разобрать график</h3><p>Выберите <strong>Объяснить фрагмент экрана</strong>, выделите график вместе с легендой и проверьте обрезку, прежде чем отправлять её визуальной модели.</p></div>
       <div class="feature-card"><h3>Сравнить два исследования</h3><p>Сохраните фрагмент из каждой статьи, а затем <a href="/ai-web-research/ru/">сравните фрагменты</a>, чтобы понять, один и тот же ли результат измеряли авторы.</p></div>
       <div class="feature-card"><h3>Цитата в контексте</h3><p>Используйте <strong>Копировать с указанием источника</strong>, чтобы сохранить исходную формулировку с заголовком страницы и ссылкой, если они доступны.</p></div>
@@ -990,6 +998,34 @@ WebBrain называет формулу и массу 194,19 грамма на 
     <p>Смотрите <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> и <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">обзор чтения в Google Scholar</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">Сравнение WebBrain и alphaXiv для чтения научных статей</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Сравнить результаты</th>
+          <td>Попросите построить текстовую диаграмму с сопоставимыми базовыми результатами и точными значениями.</td>
+          <td>Упомяните другие статьи в чате с помощью @, чтобы сравнить результаты тестов.</td>
+        </tr>
+        <tr>
+          <th scope="row">Проверить доказательства</th>
+          <td>Спросите, в каких последующих исследованиях проверяли или ставили под сомнение основной тезис.</td>
+          <td>Наведите курсор на ссылку, чтобы открыть предварительный просмотр цитируемой статьи, и сохраните её на потом.</td>
+        </tr>
+        <tr>
+          <th scope="row">Выбрать, что читать дальше</th>
+          <td>Попросите подборку из пяти статей в рекомендуемом порядке чтения с пояснением каждого выбора.</td>
+          <td>Подпишитесь на авторов и лаборатории, чтобы видеть их новые работы.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Оба помощника могут сравнить результаты с базовыми методами, составить список шагов для воспроизведения исследования, предложить порядок чтения пяти статей и найти последующие работы.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv в Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">Об alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Ответы на вопросы</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ WebBrain называет формулу и массу 194,19 грамма на 
       <details class="faq-item">
         <summary>Можно ли скопировать ссылку в APA, MLA или BibTeX?</summary>
         <div class="faq-a">Да. Выделите текст на странице, где есть название, автор и год публикации. Выберите «Ещё…» → «Копировать и сохранить», чтобы скопировать черновик ссылки. Перед использованием сверьте фамилии, даты и оформление с оригиналом.</div>
+      </details>
+      <details class="faq-item">
+        <summary>На каких сайтах доступны четыре дополнительных действия для научных статей?</summary>
+        <div class="faq-a">Они доступны на страницах отдельных статей на alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar и поддерживаемых сайтах издательств. Меню зависит от адреса страницы. Для результатов поиска в Google Scholar, записей в реестрах клинических испытаний и обычных PDF-файлов предусмотрены другие меню.</div>
       </details>
     </div>
   </section>

@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "Có. Chọn văn bản trên trang có tiêu đề, tác giả và năm xuất bản. Chọn Thêm… → Sao chép và lưu để sao chép bản nháp trích dẫn. Đối chiếu tên, ngày và định dạng với bản gốc trước khi dùng."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Bốn thao tác bổ sung cho bài báo xuất hiện trên những trang nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hãy mở từng bài báo trên alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar hoặc trang của nhà xuất bản được hỗ trợ. Trình đơn tùy thuộc vào URL của trang. Kết quả tìm kiếm trên Google Scholar, hồ sơ thử nghiệm lâm sàng và tệp PDF thông thường có trình đơn khác nhau."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ So sánh cả hai giá trị với hồ sơ gốc. Giữ đơn vị kèm con s�
     <h2 id="how-title">Cách hoạt động</h2>
     <div class="steps">
       <div class="step-card"><h3>Mở một bài báo</h3><p>Bắt đầu trên trang tạp chí hoặc bản thảo công bố sớm được hỗ trợ. Mở <strong>Thao tác trên trang</strong> trong bảng điều khiển bên để quay lại các công cụ bài báo giữa cuộc trò chuyện.</p></div>
-      <div class="step-card"><h3>Kiểm chứng kết quả</h3><p>Chọn <strong>Summarize this paper</strong>. Sau đó hỏi “Kết quả nào ủng hộ khẳng định chính, và thí nghiệm có những giới hạn gì?”</p></div>
+      <div class="step-card"><h3>Kiểm chứng kết quả</h3><p>Mở rộng <strong>Thêm thao tác với bài báo</strong> bên dưới sáu lối tắt. So sánh các số liệu đã công bố hoặc lập danh sách kiểm tra để tái lập nghiên cứu, có đánh dấu những chi tiết còn thiếu.</p></div>
       <div class="step-card"><h3>Trước khi trích dẫn</h3><p>Dùng <strong>Check retraction &amp; status</strong>, rồi <strong>Get citation &amp; BibTeX</strong>. Đối chiếu tiêu đề, tác giả và DOI với phiên bản bạn đã đọc.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ So sánh cả hai giá trị với hồ sơ gốc. Giữ đơn vị kèm con s�
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">WebBrain làm được gì</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Phương pháp và kết quả</h3><p>Hỏi cỡ mẫu, nhóm đối chứng và mức độ ảnh hưởng. Kiểm tra các con số trong bảng gốc.</p></div>
+      <div class="feature-card"><h3>Phương pháp và kết quả</h3><p>Vẽ biểu đồ so sánh kết quả chính với phương pháp đối chứng đạt kết quả tốt nhất trong cùng điều kiện thử nghiệm. Đối chiếu số liệu và đơn vị với bảng gốc.</p></div>
       <div class="feature-card"><h3>Tra cứu tác giả</h3><p>Tra đơn vị công tác, hồ sơ ORCID và số lượt trích dẫn. So sánh các tổ chức để phân biệt những tác giả trùng tên.</p></div>
       <div class="feature-card"><h3>Đính chính và rút bài</h3><p>Kiểm tra OpenAlex và Crossref xem có thông báo nào không. Độ phủ khác nhau tùy nguồn, nên hãy kiểm tra cả trang của nhà xuất bản.</p></div>
       <div class="feature-card"><h3>Bài báo liên quan và mã nguồn</h3><p>Tìm các bài được trích dẫn, dữ liệu và mã nguồn. <a href="/ai-web-research/vi/#webbrain-vs-mendeley-web-importer">So sánh WebBrain và Mendeley Web Importer về lưu nguồn</a>.</p></div>
@@ -892,7 +900,7 @@ So sánh cả hai giá trị với hồ sơ gốc. Giữ đơn vị kèm con s�
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Mọi người dùng để làm gì</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Chọn bài để đọc</h3><p>Nhờ WebBrain gom các bản trùng trên trang kết quả Google Scholar và gợi ý nên mở bài nào trước.</p></div>
+      <div class="feature-card"><h3>Lên kế hoạch tổng quan tài liệu</h3><p>Yêu cầu đề xuất thứ tự đọc năm bài báo khác, từ nghiên cứu nền tảng đến các nghiên cứu kiểm chứng sau này. Mỗi đề xuất đều nêu rõ điểm cần chú ý khi đọc.</p></div>
       <div class="feature-card"><h3>Đọc một biểu đồ</h3><p>Chọn <strong>Giải thích vùng đã chọn</strong>, khoanh biểu đồ cùng chú thích của nó, rồi xem lại phần cắt trước khi gửi cho mô hình thị giác.</p></div>
       <div class="feature-card"><h3>So sánh hai nghiên cứu</h3><p>Lưu một đoạn từ mỗi bài viết, rồi <a href="/ai-web-research/vi/">so sánh các đoạn đã lưu</a> để xem các tác giả có đo cùng một kết quả hay không.</p></div>
       <div class="feature-card"><h3>Giữ trích dẫn đúng ngữ cảnh</h3><p>Dùng <strong>Sao chép kèm nguồn</strong> để giữ câu chữ gốc kèm tiêu đề trang và một liên kết khi có.</p></div>
@@ -990,6 +998,34 @@ So sánh cả hai giá trị với hồ sơ gốc. Giữ đơn vị kèm con s�
     <p>Xem <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> và <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">hướng dẫn đọc của Google Scholar</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">So sánh WebBrain và alphaXiv khi đọc bài báo khoa học</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">Nhiệm vụ</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">So sánh kết quả</th>
+          <td>Yêu cầu vẽ biểu đồ bằng văn bản, kèm các mốc đối chứng có thể so sánh và số liệu chính xác.</td>
+          <td>Dùng @ trong cuộc trò chuyện để nhắc đến các bài báo khác và so sánh kết quả trên các bộ đánh giá chuẩn.</td>
+        </tr>
+        <tr>
+          <th scope="row">Kiểm tra bằng chứng</th>
+          <td>Hỏi xem những nghiên cứu nào sau đó đã kiểm chứng hoặc đặt nghi vấn về luận điểm chính.</td>
+          <td>Di chuột lên mục tài liệu tham khảo để xem trước bài báo được trích dẫn và lưu lại để đọc sau.</td>
+        </tr>
+        <tr>
+          <th scope="row">Chọn bài đọc tiếp theo</th>
+          <td>Yêu cầu đề xuất năm bài báo theo thứ tự đọc, kèm lý do cho từng bài.</td>
+          <td>Theo dõi tác giả và phòng thí nghiệm để cập nhật các công trình mới.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Cả hai trợ lý đều có thể so sánh kết quả với phương pháp cơ sở, lập danh sách kiểm tra để tái lập nghiên cứu, gợi ý thứ tự đọc năm bài báo và tìm các nghiên cứu tiếp theo.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv trên Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">Giới thiệu về alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Giải đáp thắc mắc</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ So sánh cả hai giá trị với hồ sơ gốc. Giữ đơn vị kèm con s�
       <details class="faq-item">
         <summary>Tôi có thể sao chép trích dẫn APA, MLA hoặc BibTeX không?</summary>
         <div class="faq-a">Có. Chọn văn bản trên trang có tiêu đề, tác giả và năm xuất bản. Chọn Thêm… → Sao chép và lưu để sao chép bản nháp trích dẫn. Đối chiếu tên, ngày và định dạng với bản gốc trước khi dùng.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Bốn thao tác bổ sung cho bài báo xuất hiện trên những trang nào?</summary>
+        <div class="faq-a">Hãy mở từng bài báo trên alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar hoặc trang của nhà xuất bản được hỗ trợ. Trình đơn tùy thuộc vào URL của trang. Kết quả tìm kiếm trên Google Scholar, hồ sơ thử nghiệm lâm sàng và tệp PDF thông thường có trình đơn khác nhau.</div>
       </details>
     </div>
   </section>
