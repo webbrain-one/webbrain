@@ -45934,7 +45934,7 @@ test('web language dropdowns pin English, Hindi and Chinese before alphabetical 
   }
 });
 
-test('sidepanel language picker uses the provider-style accessible listbox with bundled SVG flags', async () => {
+test('sidepanel language picker uses the provider-style accessible listbox in two columns without flags', async () => {
   const expectedFlagCodes = {
     en: 'us', zh: 'cn', ar: 'sa', bn: 'bd', nl: 'nl', tl: 'ph', fr: 'fr', de: 'de',
     he: 'il', hi: 'in', id: 'id', ja: 'jp', ko: 'kr', ms: 'my', fa: 'ir', pl: 'pl',
@@ -45959,12 +45959,13 @@ test('sidepanel language picker uses the provider-style accessible listbox with 
     assert.match(panel, /function focusLanguagePickerByPrefix\(key\)/, `${label}: language picker should support typeahead`);
     assert.match(panel, /moveLanguagePickerFocus\(1\)[\s\S]*?moveLanguagePickerFocus\(-1\)[\s\S]*?activateFocusedLanguagePickerOption\(\)[\s\S]*?event\.key === 'Escape'/, `${label}: language picker should support arrow, activation, and Escape keys`);
     assert.match(panel, /btn\.setAttribute\('aria-selected', btn\.dataset\.value === code \? 'true' : 'false'\)/, `${label}: current language should stay selected in the custom list`);
-    assert.match(panel, /function languageFlagSrc\(flagCode\) \{[\s\S]*?`..\/..\/icons\/flags\/\$\{flagCode\}\.svg`/, `${label}: flag assets should resolve locally inside the extension`);
-    assert.match(panel, /flag\.className = 'language-picker-option-flag';[\s\S]*?flag\.setAttribute\('aria-hidden', 'true'\)/, `${label}: each option should render a decorative SVG flag`);
+    assert.doesNotMatch(panel, /languageFlagSrc|language-picker-option-flag/, `${label}: language options should render without flags`);
+    assert.match(css, /\.language-picker-menu \{[\s\S]*?display: grid;[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/, `${label}: the language menu should lay its options out in two columns`);
+    assert.match(css, /\.language-picker-separator \{[\s\S]*?grid-column: 1 \/ -1;/, `${label}: the separator should span both columns`);
     assert.match(css, /\.language-picker-menu \{[\s\S]*?right: 0;[\s\S]*?left: auto;/, `${label}: menu should open inward from the right header edge`);
     assert.match(css, /\.language-picker-menu \{[\s\S]*?direction: ltr;/, `${label}: RTL locales should not reverse the picker row layout`);
     assert.match(css, /\.language-picker-option-native \{[\s\S]*?unicode-bidi: plaintext;/, `${label}: RTL native names should retain correct script shaping`);
-    assert.match(css, /\.language-picker-option-flag \{[\s\S]*?width: 24px;[\s\S]*?height: 18px;/, `${label}: option flags should keep the library's 4:3 ratio`);
+    assert.doesNotMatch(css, /\.language-picker-option-flag\b/, `${label}: the menu should not keep flag image styles`);
     assert.doesNotMatch(`${html}\n${panel}\n${css}`, /[\u{1F1E6}-\u{1F1FF}]/u, `${label}: language picker should not use flag emoji`);
 
     const languageNames = i18n.LANGUAGES.map(({ englishLabel }) => englishLabel);

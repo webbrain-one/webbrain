@@ -8939,10 +8939,6 @@ function focusLanguagePickerByPrefix(key) {
   return !!match;
 }
 
-function languageFlagSrc(flagCode) {
-  return `../../icons/flags/${flagCode}.svg`;
-}
-
 function syncLanguagePicker() {
   if (!languageSelect) return;
   const code = languageSelect.value || getLocale();
@@ -8977,13 +8973,6 @@ function appendLanguagePickerOption(language) {
     .filter(Boolean)
     .map((part) => String(part).toLocaleLowerCase())
     .join('\n');
-
-  const flag = document.createElement('img');
-  flag.className = 'language-picker-option-flag';
-  flag.src = languageFlagSrc(language.flagCode);
-  flag.alt = '';
-  flag.setAttribute('aria-hidden', 'true');
-  btn.appendChild(flag);
 
   const copy = document.createElement('span');
   copy.className = 'language-picker-option-copy';
