@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"io"
 	"strings"
+
+	"github.com/esokullu/webbrain-systray/internal/compass"
 )
 
 // Intent is a proposal for human review. The model cannot supply a new task.
@@ -36,6 +38,13 @@ func (c *client) classify(ctx context.Context, model, transcript string) (Intent
 	}
 	if !modelName.MatchString(model) {
 		return Intent{}, errPlan
+	}
+	if model == compass.ModelID {
+		raw, err := c.compassCommand(ctx, map[string]string{"kind": "intent", "transcript": transcript})
+		if err != nil {
+			return Intent{}, err
+		}
+		return parseIntent(raw)
 	}
 	nonce := rand.Text()
 	// JSON encoding escapes angle brackets, including any spoken boundary markers.

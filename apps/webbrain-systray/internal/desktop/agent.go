@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"image"
-	"slices"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -59,7 +58,7 @@ type pilot interface {
 
 // Run must be called on a worker goroutine by the local tray shortcut only.
 // port is the live Companion proxy's own listening port, never a user URL.
-func Run(ctx context.Context, task string, port int, model string) error {
+func Run(ctx context.Context, task string, port int, model, deviceID string) error {
 	if !running.CompareAndSwap(false, true) {
 		return errors.New("a desktop task is already active")
 	}
@@ -79,6 +78,7 @@ func Run(ctx context.Context, task string, port int, model string) error {
 	}
 	defer p.close()
 	c := newClient(port)
+	c.deviceID = deviceID
 	defer c.http.CloseIdleConnections()
 	return run(ctx, cancel, p, c, task, model)
 }
@@ -93,15 +93,8 @@ func plain(s string, limit int) bool {
 }
 
 func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, task, model string) error {
-	if !ValidModelName(model) {
-		return errVisionModel
-	}
-	models, err := c.models(ctx)
-	if err != nil {
+	if err := c.requireModel(ctx, model, errVisionModel); err != nil {
 		return err
-	}
-	if !slices.Contains(models, model) {
-		return errVisionModel
 	}
 	if err := p.prepare(ctx); err != nil {
 		return err

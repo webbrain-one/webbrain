@@ -202,15 +202,18 @@ language model. Explicit Ask, Act and Desktop requests go directly to their
 review flows. For anything else, try **Bir sonraki sekmeye geçebilir misin?**
 or **Pasa el resumen de esta página a Notas**.
 
-In **Local models → Offline dictation → Command models**, choose a language
-model to interpret other requests. Select a vision model for desktop tasks.
-Save your choices. Both start off and persist across launches. Select **Off**
-and save to clear either choice. If a model is missing, the pointer indicator
-links to settings. Companion never substitutes a different model.
+WebBrain Compass is the default for language and vision. With voice commands
+enabled, unmatched command text goes to Compass and uses this device's
+weekly allowance, including on Free. Approved desktop tasks use the same
+allowance. The dedicated voice endpoint cannot serve arbitrary chat and
+does not enable the paid **Serve WebBrain Compass** option for other apps.
 
-The language model receives unmatched command text automatically. Choose a
-local model to keep that text on your Mac. The classifier receives no audio,
-screenshots or app list. Long or sensitive text can be rejected locally.
+Use **Local models → Offline dictation → Command models** to change the
+language or vision model, or turn either **Off**. Save your choices. They
+survive restarts. Choose a local model to keep unmatched request text on
+your Mac. Companion never substitutes another model when one is unavailable.
+
+The classifier receives no audio, screenshots or app list. Long or sensitive text can be rejected locally.
 If the model cannot tell what to do, Companion stops. Tab changes, scrolling
 and unambiguous launches from standard app directories can run immediately.
 Choose among ambiguous apps and check nonstandard paths before launch.

@@ -3,7 +3,6 @@ package desktop
 import (
 	"context"
 	"errors"
-	"slices"
 	"time"
 )
 
@@ -15,7 +14,7 @@ type voiceReview interface {
 
 // Interpret runs on the shortcut's worker. It never records audio, captures
 // a window, or gives the classifier the local app inventory.
-func Interpret(ctx context.Context, port int, transcript, model string) (string, error) {
+func Interpret(ctx context.Context, port int, transcript, model, deviceID string) (string, error) {
 	if err := ctx.Err(); err != nil {
 		return "", err
 	}
@@ -35,6 +34,7 @@ func Interpret(ctx context.Context, port int, transcript, model string) (string,
 	}
 	defer review.close()
 	c := newClient(port)
+	c.deviceID = deviceID
 	defer c.http.CloseIdleConnections()
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
 	defer cancel()
@@ -42,15 +42,8 @@ func Interpret(ctx context.Context, port int, transcript, model string) (string,
 }
 
 func interpret(ctx context.Context, cancel context.CancelFunc, c *client, review voiceReview, transcript, model string) (string, error) {
-	if !ValidModelName(model) {
-		return "", errVoiceModel
-	}
-	models, err := c.models(ctx)
-	if err != nil {
+	if err := c.requireModel(ctx, model, errVoiceModel); err != nil {
 		return "", err
-	}
-	if !slices.Contains(models, model) {
-		return "", errVoiceModel
 	}
 	if err := ctx.Err(); err != nil {
 		return "", err

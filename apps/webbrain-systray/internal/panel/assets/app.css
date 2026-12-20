@@ -369,6 +369,7 @@ li.model .bar { grid-column: 1 / -1; margin: -2px 6px 9px 47px; }
 .setting, .kv { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; font-size: 13px; }
 .setting > span, .kv .k { color: var(--muted); }
 .setting select { justify-self: start; }
+.voice-sharing { margin-top: 8px; color: var(--ink); overflow-wrap: anywhere; }
 .voice-models select { width: 100%; min-width: 0; }
 .voice-models .setting { grid-template-columns: 104px minmax(0, 1fr); }
 .voice-models .btn { justify-self: start; }

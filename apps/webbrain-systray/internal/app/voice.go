@@ -274,7 +274,7 @@ func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) error {
 	}
 	prefs := a.Store.Get()
 	command, err := resolveVoice(ctx, text, func(ctx context.Context, transcript string) (string, error) {
-		return desktop.Interpret(ctx, a.Proxy.Port(), transcript, prefs.VoiceModel)
+		return desktop.Interpret(ctx, a.Proxy.Port(), transcript, prefs.VoiceModel, prefs.CompassGuid)
 	})
 	if err != nil {
 		return err
@@ -292,7 +292,7 @@ func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) error {
 		// a model-proposed display name to /usr/bin/open or the browser.
 		return nil
 	case "desktop":
-		return desktop.Run(ctx, command.Text, a.Proxy.Port(), prefs.VoiceVisionModel)
+		return desktop.Run(ctx, command.Text, a.Proxy.Port(), prefs.VoiceVisionModel, prefs.CompassGuid)
 	default:
 		return a.sendVoice(ctx, s, command)
 	}

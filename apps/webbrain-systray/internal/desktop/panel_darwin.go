@@ -147,6 +147,9 @@ func (m *mac) prepare(ctx context.Context) error {
 }
 
 func (m *mac) share(ctx context.Context, f frame, model, task string, step int) error {
+	if model == "compass" {
+		model = "WebBrain Compass"
+	}
 	_, err := ask(ctx, card{
 		title: fmt.Sprintf("%s · %d/%d", tr("Share window?", "Pencere paylaşılsın mı?"), step, maxSteps),
 		body: fmt.Sprintf("%s → %s\n%q\n%s", m.bundle, model, task, tr(

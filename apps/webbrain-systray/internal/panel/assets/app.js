@@ -83,12 +83,15 @@
       stopping: "Stopping…",
       loading: "Loading…",
       voiceModels: "Command models",
+      voiceCompass: "WebBrain Compass (default)",
+      voiceSharing: "Companion automatically sends unrecognized command text to {name}. Audio stays on your Mac.",
+      voiceLocalOnly: "No language model receives unrecognized commands. Audio stays on your Mac.",
+      voiceQuota: "WebBrain Compass runs in the cloud and uses your quota.",
       voiceModel: "Language model",
-      voiceModelHint: "Saving a language model lets Companion automatically send it unrecognized command text. Apps can open, tabs can switch and pages can scroll immediately. Audio stays on your Mac.",
+      voiceModelHint: "Interprets commands beyond the built-in shortcuts. Apps can open, tabs can switch and pages can scroll immediately.",
       voiceVision: "Vision model",
-      voiceVisionHint: "Choose a model that accepts images. You approve every screenshot before sharing it. Scrolling and switching to an open window may happen automatically.",
-      voiceProviderHint: "These choices persist across restarts. To stop sharing, select Off and save. Cloud providers may charge for use.",
-      voiceNoModels: "Connect an account or start a local model to see more choices.",
+      voiceVisionHint: "Desktop tasks need a model that accepts images. You approve every screenshot before sharing it. Scrolling and switching to an open window may happen automatically.",
+      voiceProviderHint: "These choices persist across restarts. To disable either model, select Off and save. Other providers may charge for use.",
       voiceUnavailable: "Unavailable",
       voiceSave: "Save choices",
       voiceSaved: "Model choices saved",
@@ -307,12 +310,15 @@
       stopping: "Durduruluyor…",
       loading: "Yükleniyor…",
       voiceModels: "Komut modelleri",
+      voiceCompass: "WebBrain Compass (varsayılan)",
+      voiceSharing: "Companion, tanınmayan komutların metnini otomatik olarak {name} modeline gönderir. Sesiniz Mac’inizde kalır.",
+      voiceLocalOnly: "Tanınmayan komutlar hiçbir dil modeline gönderilmez. Sesiniz Mac’inizde kalır.",
+      voiceQuota: "WebBrain Compass bulutta çalışır ve kotanızı kullanır.",
       voiceModel: "Dil modeli",
-      voiceModelHint: "Bir dil modeli kaydettiğinizde Companion, tanınmayan komutların metnini otomatik olarak bu modele gönderir. Uygulama açma, sekme değiştirme ve sayfayı kaydırma komutları hemen çalışabilir. Sesiniz Mac’inizde kalır.",
+      voiceModelHint: "Yerleşik kısayolların dışındaki komutları yorumlar. Uygulama açma, sekme değiştirme ve sayfayı kaydırma komutları hemen çalışabilir.",
       voiceVision: "Görüntü modeli",
-      voiceVisionHint: "Görüntü kabul eden bir model seçin. Her ekran görüntüsünü paylaşmadan önce onaylarsınız. Kaydırma ve açık pencereye geçiş otomatik olabilir.",
-      voiceProviderHint: "Seçimleriniz yeniden başlattıktan sonra da geçerlidir. Paylaşımı durdurmak için “Kapalı” seçeneğini kaydedin. Bulut sağlayıcıları kullanım ücreti alabilir.",
-      voiceNoModels: "Diğer seçenekleri görmek için bir hesap bağlayın veya yerel bir model başlatın.",
+      voiceVisionHint: "Masaüstü görevleri için görüntü kabul eden bir model gerekir. Her ekran görüntüsünü paylaşmadan önce onaylarsınız. Kaydırma ve açık pencereye geçiş otomatik olabilir.",
+      voiceProviderHint: "Seçimleriniz yeniden başlattıktan sonra da geçerlidir. Bir modeli devre dışı bırakmak için “Kapalı” seçeneğini kaydedin. Diğer sağlayıcılar kullanım ücreti alabilir.",
       voiceUnavailable: "Kullanılamıyor",
       voiceSave: "Seçimleri kaydet",
       voiceSaved: "Model seçimleri kaydedildi",
@@ -892,16 +898,22 @@
     return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install")] };
   }
 
+  // Voice uses Compass directly, even when it is absent from the proxy's model list.
+  const voiceCompass = "compass";
   function voiceControls(V) {
-    if (!V?.available || (!state.speech.ready && !V.enabled && !V.paired && !V.model && !V.vision_model)) return "";
+    if (!V?.available) return "";
     const secret = ui.sheet.voiceKey;
+    const language = V.model ?? voiceCompass;
+    const usesCompass = language === voiceCompass || (V.vision_model ?? voiceCompass) === voiceCompass;
+    const sharing = language ? t("voiceSharing", { name: language === voiceCompass ? t("compass") : language }) : t("voiceLocalOnly");
     return `<h4>${t("voiceTitle")}</h4>
       <p class="sheet-note">${t("voiceHint")}</p>
+      <p class="sheet-note voice-sharing" id="voice-sharing">${esc(sharing)}${usesCompass ? " " + t("voiceQuota") : ""}</p>
       ${V.enabled ? `<div role="status">${esc(t("voice_" + V.phase))}</div>` : ""}
       ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
       <div class="sheet-actions">${V.enabled
         ? `<button class="btn small danger" data-act="voice-disable">${t("voiceDisable")}</button>`
-        : `<button class="btn small primary" data-act="voice-enable" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>
+        : `<button class="btn small primary" data-act="voice-enable" aria-describedby="voice-sharing" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>
       ${voiceModelControls(V)}
       <h4>${t("voiceBrowser")}</h4>
       <p class="sheet-note">${t("voicePairHint")}</p>
@@ -913,23 +925,22 @@
   }
 
   function voiceModelControls(V) {
-    const models = new Set((state.models || []).filter((id) => /^[A-Za-z0-9][A-Za-z0-9_:.+/-]{0,127}$/.test(id)));
+    const models = new Set([voiceCompass, ...(state.models || []).filter((id) => /^[A-Za-z0-9][A-Za-z0-9_:.+/-]{0,127}$/.test(id))]);
     const draft = ui.sheet.voiceDraft || {};
     const busy = ui.sheet.voiceSaving || V.phase === "recording" || V.phase === "processing";
     const choice = (field, label) => {
-      const value = draft[field] ?? V[field] ?? "";
+      const value = draft[field] ?? V[field] ?? voiceCompass;
       const missing = value && !models.has(value);
       return `<label class="setting"><span>${t(label)}</span>
-        <select data-change="voice-model" data-id="${field}" aria-describedby="${label}-hint voice-provider" ${busy || (!models.size && !value) ? "disabled" : ""}>
-          <option value="">${t("off")}</option>
+        <select data-change="voice-model" data-id="${field}" aria-describedby="${label}-hint voice-provider" ${busy ? "disabled" : ""}>
+          ${[...models].map((id) => `<option value="${esc(id)}" ${id === value ? "selected" : ""}>${id === voiceCompass ? t("voiceCompass") : esc(id)}</option>`).join("")}
           ${missing ? `<option selected disabled value="${esc(value)}">${t("voiceUnavailable")} · ${esc(value)}</option>` : ""}
-          ${[...models].map((id) => `<option value="${esc(id)}" ${id === value ? "selected" : ""}>${esc(id)}</option>`).join("")}
+          <option value="" ${!value ? "selected" : ""}>${t("off")}</option>
         </select></label>
         <p id="${label}-hint" class="sheet-note">${t(label + "Hint")}</p>`;
     };
     return `<h4>${t("voiceModels")}</h4>
       <div class="opts voice-models">
-        ${!models.size ? `<p class="sheet-note">${t("voiceNoModels")}</p>` : ""}
         ${choice("model", "voiceModel")}
         ${choice("vision_model", "voiceVision")}
         <p id="voice-provider" class="sheet-note">${t("voiceProviderHint")}</p>
@@ -1569,7 +1580,7 @@
         const field = el.dataset.id;
         delete ui.sheet.voiceSaveError;
         const draft = ui.sheet.voiceDraft ||= {};
-        if (v === (state.voice[field] || "")) delete draft[field];
+        if (v === (state.voice[field] ?? voiceCompass)) delete draft[field];
         else draft[field] = v;
         el.blur();
         renderSheet();

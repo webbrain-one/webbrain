@@ -12,6 +12,7 @@ import (
 	"slices"
 	"time"
 
+	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/desktop"
 	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/gin-gonic/gin"
@@ -73,7 +74,9 @@ func (a *App) updateVoiceModels(c *gin.Context) {
 	}
 	a.mu.Lock()
 	available := func(id *string) bool {
-		return id == nil || *id == "" || (desktop.ValidModelName(*id) && slices.Contains(a.models, *id))
+		// Native Compass requests don't need the optional proxy upstream.
+		return id == nil || *id == "" || *id == compass.ModelID ||
+			(desktop.ValidModelName(*id) && slices.Contains(a.models, *id))
 	}
 	valid := available(req.Model) && available(req.VisionModel)
 	a.mu.Unlock()

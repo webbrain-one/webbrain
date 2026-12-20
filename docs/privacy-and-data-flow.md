@@ -59,12 +59,17 @@ locally. Exact tab and scroll shortcuts run immediately in a focused,
 non-private browser window. Explicit Ask, Act and Desktop requests go
 straight to their respective review flows.
 
-In **Offline dictation → Command models**, both language and vision model
-choices start off. Saving a language model enables automatic classification
-of unmatched command text by that provider. It can be remote. The classifier
-receives no audio, app inventory or screenshots. Preferences persist across
-restarts. Save **Off** to disable either model. An unavailable model stops
-the request without automatic substitution. Tab changes, scrolling and
+WebBrain Compass is the default language and vision model. When the
+shortcut is enabled, Companion automatically sends unmatched command text
+to Compass for classification. The classifier receives no audio, screenshots
+or list of installed apps. Requests to the dedicated Compass voice endpoint
+include the device ID and count against the device's weekly quota. This
+works on Free without exposing general chat to other apps. Choose another
+provider, a local model or **Off** under **Offline dictation → Command models**.
+The two preferences persist independently across restarts. Companion never
+falls back to another provider automatically.
+
+Tab changes, scrolling and
 unambiguous launches of regular apps in standard locations can run
 immediately. An unclear classification stops without executing a command.
 
