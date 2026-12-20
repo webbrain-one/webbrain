@@ -2592,7 +2592,7 @@
       "intent": "Assistent für Support-E-Mails",
       "title": "So setzt du die Anleitung aus einer Support-Mail um",
       "metaTitle": "Anleitung aus einer Support-Mail mit KI umsetzen | WebBrain",
-      "metaDescription": "Bereite eine Änderung anhand der Support-Antwort vor und prüfe sie selbst. Lass WebBrain die Auszahlungsschwelle finden, den neuen Wert eintragen und vor dem Speichern anhalten.",
+      "metaDescription": "Folge mit WebBrain der Support-Anleitung aus Gmail oder Outlook. Finde die Kontoeinstellung, trage die neue Auszahlungsschwelle ein und prüfe sie vor dem Speichern.",
       "lede": "Der Support hat dir erklärt, wie du eine Einstellung änderst. Bitte WebBrain, sie auf der Website zu finden und die Änderung für dich vorzubereiten.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Kannst du meine Auszahlungsschwelle wie vom Support vorgeschlagen auf 0.11 XMR senken? Halte vor dem Speichern an. Falls die Website Änderungen automatisch speichert, zeig mir nur das Feld.",
         "copy": "Anweisung kopieren",
         "copied": "Kopiert",
-        "fallback": "Markiere den Text, um ihn zu kopieren"
+        "fallback": "Markiere den Text, um ihn zu kopieren",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Gib eine einzige Anweisung",
-          "body": "Füge nur den relevanten Satz aus der Support-Antwort ein und ergänze deine eigene Bitte. Lass Namen, Ticketnummern und Kontodaten weg."
+          "body": "Kopiere nur den relevanten Satz aus Gmail oder Outlook in WebBrain und ergänze deine eigene Bitte. Lass Namen, Ticketnummern und Kontodaten weg."
         },
         {
           "title": "Prüfe die neue Schwelle",
@@ -2643,7 +2644,7 @@
       "intent": "Gutscheinfinder fürs Onlineshopping",
       "title": "Gutscheincodes mit einem Klick finden",
       "metaTitle": "Gutscheinfinder mit einem Klick für Chrome und Firefox | WebBrain",
-      "metaDescription": "Klicke auf einer unterstützten Shopseite auf „Find coupon codes“. WebBrain sucht nach Angeboten und prüft, wie viel du tatsächlich sparst, wenn ein Gutscheinfeld sichtbar ist.",
+      "metaDescription": "Suche mit WebBrain Gutscheincodes für Amazon, Hepsiburada und Trendyol. Prüfe in unterstützten Warenkörben vor dem Bezahlen, wie viel du wirklich sparst.",
       "lede": "Du kaufst gerade online ein? Starte die Gutscheinsuche in der Seitenleiste von WebBrain. Sieh vor dem Bezahlen, welche Codes der Shop akzeptiert und wie viel du sparst.",
       "example": {
         "type": "coupon",
@@ -2654,7 +2655,8 @@
         "expired": "Abgelaufen",
         "discount": "10 % Rabatt auf den Artikel",
         "total": "Gesamt",
-        "saving": "Du sparst 6 US-Dollar"
+        "saving": "Du sparst 6 US-Dollar",
+        "sites": "Amazon · Hepsiburada · Trendyol"
       },
       "steps": [
         {
@@ -2671,6 +2673,10 @@
         }
       ],
       "faq": [
+        {
+          "q": "Wie prüfe ich einen Gutschein bei Amazon, Hepsiburada oder Trendyol?",
+          "a": "Prüfe bei Amazon, ob das Angebot für dein Modell und den gewählten Händler gilt. Vergleiche bei Hepsiburada oder Trendyol den Endbetrag im Warenkorb mit dem Preis nach dem bisherigen Rabatt. Die Schaltfläche erscheint je nach Seite."
+        },
         {
           "q": "Warum sehe ich die Schaltfläche nicht?",
           "a": "Das hängt vom Shop und der jeweiligen Seite ab. Öffne einen Warenkorb mit Artikeln und starte einen neuen Chat oder frage „Welche öffentlichen Gutscheincodes gibt es für diesen Shop?“"

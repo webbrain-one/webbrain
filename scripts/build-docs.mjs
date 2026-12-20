@@ -173,6 +173,7 @@ function withDocsFooter(html, file, dictionaries) {
   if (lang !== 'en') {
     const { overview, faq } = GUIDE_LANGUAGES[lang];
     return withSiteFooter(html, dictionaries[lang], {
+      locale: lang,
       browserPath: `/${lang}/`,
       companionPath: `/companion/${lang}/`,
       desktopPath: `/desktop/${lang}/`,

@@ -2462,6 +2462,32 @@
       margin-bottom: 26px;
     }
     .use-cases-section svg { flex: none; }
+    .interactive-cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      column-gap: 24px;
+      margin-top: 12px;
+      list-style: none;
+    }
+    .interactive-cases a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: center;
+      gap: 4px 12px;
+      height: 100%;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--tint-stronger);
+      color: var(--text);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .interactive-cases span { color: var(--text-dim); font-size: 14px; }
+    [dir="rtl"] .interactive-cases span { text-align: right; }
+    .interactive-cases svg { grid-area: 1 / 2 / span 2; align-self: center; color: var(--accent2); }
+    .interactive-cases a:hover { text-decoration: none; border-color: var(--accent2); }
+    .interactive-cases a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+    .interactive-cases a:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+    [dir="rtl"] .interactive-cases svg { transform: scaleX(-1); }
     .case-arrows:not([hidden]), .case-picks:not([hidden]) { display: flex; gap: 10px; }
     .case-arrows button {
       display: grid;
@@ -5841,6 +5867,18 @@
         <img loading="lazy" src="/assets/use-cases/read-patent-claims.webp" alt="">
       </button>
     </div></div>
+  <ul class="interactive-cases">
+    <li><a href="/support-email-actions/bn/">
+      <strong>সহায়তা দলের ইমেলে দেওয়া নির্দেশনা মেনে কাজ করুন</strong>
+      <span dir="auto">Gmail · Outlook</span>
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+    </a></li>
+    <li><a href="/ai-coupon-finder/bn/">
+      <strong>এক ক্লিকে কুপন কোড খুঁজুন</strong>
+      <span dir="auto">Amazon · Hepsiburada · Trendyol</span>
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+    </a></li>
+  </ul>
 </section>
 
 <!-- 5. FEATURES -->
@@ -6332,6 +6370,8 @@
       <details class="wb-footer-usecases">
         <summary>ব্যবহারের উদাহরণ<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
         <div class="wb-footer-usecases-list">
+          <a href="/support-email-actions/bn/" lang="bn" dir="auto">সহায়তা দলের ইমেলে দেওয়া নির্দেশনা মেনে কাজ করুন</a>
+          <a href="/ai-coupon-finder/bn/" lang="bn" dir="auto">এক ক্লিকে কুপন কোড খুঁজুন</a>
           <a href="/use-cases/summarize-python-packages/bn/" lang="bn" dir="auto">PyPI-তে একটি Python প্যাকেজের সারাংশ নিন</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/bn/" lang="bn" dir="auto">Wikipedia নিবন্ধ থেকে ফ্ল্যাশকার্ড বানান</a>
           <a href="/use-cases/summarize-court-opinions/bn/" lang="bn" dir="auto">Justia-তে আদালতের রায়ের সারাংশ নিন</a>
@@ -6566,6 +6606,7 @@
     next.addEventListener('click', () => show(current + 1));
     picks.forEach((pick, index) => pick.addEventListener('click', () => show(index)));
     section.addEventListener('keydown', event => {
+      if (!stage.contains(event.target) && !arrows.contains(event.target)) return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();

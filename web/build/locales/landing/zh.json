@@ -2592,7 +2592,7 @@
       "intent": "客服邮件助手",
       "title": "按客服邮件里的说明操作",
       "metaTitle": "用 AI 按客服邮件里的说明操作 | WebBrain",
-      "metaDescription": "根据客服回复准备好要修改的内容，方便你核对。看看如何让 WebBrain 找到付款门槛设置、填入新数值并在保存前停下。",
+      "metaDescription": "用 WebBrain 按 Gmail 或 Outlook 里的客服回复操作。找到账户设置，填入新的付款门槛，在保存前核对。",
       "lede": "客服已经告诉你如何修改设置。现在可以让 WebBrain 在网站上找到该设置，帮你准备好这次修改。",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "能按客服的建议把我的付款门槛降到 0.11 XMR 吗？保存前先停下。如果修改会自动保存，只要告诉我输入框在哪里就行。",
         "copy": "复制提示词",
         "copied": "已复制",
-        "fallback": "选中文字即可复制"
+        "fallback": "选中文字即可复制",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "给出一条指令",
-          "body": "只粘贴客服回复中相关的那句话，再写上你的要求。去掉姓名、工单编号和账户信息。"
+          "body": "从 Gmail 或 Outlook 中只复制相关的那句话，粘贴到 WebBrain 并写上你的要求。去掉姓名、工单编号和账户信息。"
         },
         {
           "title": "核对新门槛",
@@ -2643,7 +2644,7 @@
       "intent": "网购优惠码查找工具",
       "title": "一键查找优惠码",
       "metaTitle": "Chrome 和 Firefox 一键查找优惠码 | WebBrain",
-      "metaDescription": "在支持的购物页面上点击「Find coupon codes」。WebBrain 会查找优惠活动。如果商家提供了优惠码输入框，还能核实实际能省多少钱。",
+      "metaDescription": "用 WebBrain 在 Amazon、Hepsiburada 和 Trendyol 上查找优惠码。在支持的购物车页面，付款前就能核实实际省了多少钱。",
       "lede": "正在网购？打开 WebBrain 侧边栏查找优惠码。付款前就能看到商家接受哪些优惠码，以及能省多少钱。",
       "example": {
         "type": "coupon",
@@ -2654,7 +2655,8 @@
         "expired": "已过期",
         "discount": "商品立减 10%",
         "total": "合计",
-        "saving": "节省 6 美元"
+        "saving": "节省 6 美元",
+        "sites": "Amazon · Hepsiburada · Trendyol"
       },
       "steps": [
         {
@@ -2671,6 +2673,10 @@
         }
       ],
       "faq": [
+        {
+          "q": "如何在 Amazon、Hepsiburada 或 Trendyol 上验证优惠码？",
+          "a": "在 Amazon 上，先确认优惠是否适用于选定的型号和卖家。在 Hepsiburada 或 Trendyol 上，将购物车的最终金额与原先享受折扣后的金额进行比较。快捷按钮是否显示取决于当前页面。"
+        },
         {
           "q": "为什么看不到快捷按钮？",
           "a": "按钮是否显示取决于商家和当前页面。打开已有商品的购物车并新建对话，或直接输入「帮我找这家店公开的优惠码」。"

@@ -2592,7 +2592,7 @@
       "intent": "Destek e-postası asistanı",
       "title": "Destek e-postasındaki adımları uygulayın",
       "metaTitle": "Destek e-postasındaki adımları yapay zekâyla uygulayın | WebBrain",
-      "metaDescription": "Destek ekibinin yanıtına göre değişikliği hazırlayıp gözden geçirin. WebBrain’den ödeme eşiğini bulmasını, yeni değeri girmesini ve kaydetmeden önce durmasını nasıl isteyeceğinizi öğrenin.",
+      "metaDescription": "Gmail veya Outlook’a gelen destek önerilerini WebBrain ile uygulayın. Hesap ayarını bulun, yeni ödeme eşiğini girin ve kaydetmeden önce kontrol edin.",
       "lede": "Destek ekibi bir ayarı nasıl değiştireceğinizi açıkladı. Şimdi WebBrain’den bu ayarı sitede bulup değişikliği hazırlamasını isteyin.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Destek ekibinin dediği gibi ödeme eşiğimi 0.11 XMR’ye düşürür müsün? Kaydetmeden önce dur. Değişiklikler otomatik kaydediliyorsa alanı göstermen yeterli.",
         "copy": "İsteği kopyala",
         "copied": "Kopyalandı",
-        "fallback": "Kopyalamak için metni seçin"
+        "fallback": "Kopyalamak için metni seçin",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Tek bir talimat verin",
-          "body": "Destek yanıtından yalnızca ilgili cümleyi yapıştırıp kendi isteğinizi ekleyin. Adları, destek talebi numaralarını ve hesap bilgilerini çıkarın."
+          "body": "Gmail veya Outlook’tan yalnızca ilgili cümleyi WebBrain’e kopyalayıp kendi isteğinizi ekleyin. Adları, destek talebi numaralarını ve hesap bilgilerini çıkarın."
         },
         {
           "title": "Yeni eşiği kontrol edin",
@@ -2643,7 +2644,7 @@
       "intent": "İnternetten alışveriş için kupon bulucu",
       "title": "Tek tıkla indirim kodu bulun",
       "metaTitle": "Chrome ve Firefox için tek tıkla kupon bulucu | WebBrain",
-      "metaDescription": "Desteklenen alışveriş sayfalarında Find coupon codes düğmesine tıklayın. WebBrain kampanyaları arar ve sitede kod alanı görünüyorsa kodun ne kadar indirim sağladığını kontrol eder.",
+      "metaDescription": "WebBrain ile Amazon, Hepsiburada ve Trendyol’da indirim kodu arayın. Desteklenen sepetlerde ödeme yapmadan önce ne kadar tasarruf ettiğinizi görün.",
       "lede": "İnternetten alışveriş mi yapıyorsunuz? WebBrain’in yan panelinden kupon arayın. Ödeme yapmadan önce mağazanın hangi kodları kabul ettiğini ve ne kadar tasarruf edeceğinizi görün.",
       "example": {
         "type": "coupon",
@@ -2654,7 +2655,8 @@
         "expired": "Süresi dolmuş",
         "discount": "Üründe %10 indirim",
         "total": "Toplam",
-        "saving": "6 $ tasarruf ettiniz"
+        "saving": "6 $ tasarruf ettiniz",
+        "sites": "Amazon · Hepsiburada · Trendyol"
       },
       "steps": [
         {
@@ -2671,6 +2673,10 @@
         }
       ],
       "faq": [
+        {
+          "q": "Amazon, Hepsiburada veya Trendyol’da kuponu nasıl kontrol ederim?",
+          "a": "Amazon’da kampanyanın seçtiğiniz model ve satıcı için geçerli olup olmadığına bakın. Hepsiburada veya Trendyol’da sepetin son tutarını önceki indirimli tutarla karşılaştırın. Kısayolun görünmesi sayfaya bağlıdır."
+        },
         {
           "q": "Kısayolu neden göremiyorum?",
           "a": "Kısayolun görünmesi mağazaya ve sayfaya bağlıdır. İçinde ürün olan bir sepet açıp yeni bir sohbet başlatın veya “Bu mağaza için herkese açık indirim kodlarını bul” yazın."

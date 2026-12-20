@@ -2592,7 +2592,7 @@
       "intent": "Assistent voor supportmails",
       "title": "Ga aan de slag met de instructies uit je supportmail",
       "metaTitle": "Volg de instructies uit een supportmail met AI | WebBrain",
-      "metaDescription": "Bereid een wijziging voor op basis van een supportmail en controleer die zelf. Vraag WebBrain om de uitbetalingsdrempel op te zoeken, de nieuwe waarde in te vullen en te stoppen vóór het opslaan.",
+      "metaDescription": "Volg met WebBrain de instructies van de klantenservice uit Gmail of Outlook. Zoek de accountinstelling, vul de nieuwe uitbetalingsdrempel in en controleer die voor je opslaat.",
       "lede": "De klantenservice heeft uitgelegd hoe je een instelling wijzigt. Vraag WebBrain nu om de instelling op de site te vinden en de wijziging voor te bereiden.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Kun je mijn uitbetalingsdrempel verlagen naar 0.11 XMR zoals de klantenservice voorstelt? Stop voordat je de wijziging opslaat. Als de site wijzigingen automatisch opslaat, laat me dan alleen het veld zien.",
         "copy": "Opdracht kopiëren",
         "copied": "Gekopieerd",
-        "fallback": "Selecteer de tekst om deze te kopiëren"
+        "fallback": "Selecteer de tekst om deze te kopiëren",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Geef één opdracht",
-          "body": "Plak alleen de relevante zin uit het antwoord en voeg je eigen verzoek toe. Laat namen, ticketnummers en accountgegevens weg."
+          "body": "Kopieer alleen de relevante zin uit Gmail of Outlook naar WebBrain en voeg je eigen verzoek toe. Laat namen, ticketnummers en accountgegevens weg."
         },
         {
           "title": "Controleer de nieuwe drempel",
@@ -2643,7 +2644,7 @@
       "intent": "Kortingscodes zoeken voor online aankopen",
       "title": "Vind kortingscodes met één klik",
       "metaTitle": "Kortingscodes zoeken met één klik in Chrome en Firefox | WebBrain",
-      "metaDescription": "Klik op Find coupon codes op een ondersteunde winkelpagina. WebBrain zoekt aanbiedingen en controleert hoeveel je echt bespaart als de webshop een veld voor een kortingscode toont.",
+      "metaDescription": "Zoek met WebBrain kortingscodes op Amazon, Hepsiburada en Trendyol. Bekijk in ondersteunde winkelwagens hoeveel je echt bespaart voordat je betaalt.",
       "lede": "Online aan het winkelen? Zoek kortingscodes via het zijpaneel van WebBrain. Bekijk vóór het afrekenen welke codes de winkel accepteert en hoeveel je bespaart.",
       "example": {
         "type": "coupon",
@@ -2654,7 +2655,8 @@
         "expired": "Verlopen",
         "discount": "10% korting op het artikel",
         "total": "Totaal",
-        "saving": "Je bespaart US$ 6"
+        "saving": "Je bespaart US$ 6",
+        "sites": "Amazon · Hepsiburada · Trendyol"
       },
       "steps": [
         {
@@ -2671,6 +2673,10 @@
         }
       ],
       "faq": [
+        {
+          "q": "Hoe controleer ik een kortingscode op Amazon, Hepsiburada of Trendyol?",
+          "a": "Controleer op Amazon of de aanbieding geldt voor het gekozen model en de verkoper. Vergelijk op Hepsiburada of Trendyol het eindbedrag in je winkelwagen met het bedrag na de eerdere korting. De snelkoppeling verschilt per pagina."
+        },
         {
           "q": "Waarom zie ik de snelkoppeling niet?",
           "a": "Dat hangt af van de winkel en de pagina. Open een winkelwagen met artikelen en start een nieuwe chat of typ ‘Zoek openbare kortingscodes voor deze winkel.’"
