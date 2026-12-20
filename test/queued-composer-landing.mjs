@@ -44,6 +44,7 @@ function panel(build, { currentTabId = 1, renderedTabId = currentTabId, queue = 
   const context = vm.createContext({
     console, Promise, Map, Set, Number, String, Symbol, setTimeout, clearTimeout,
     sent, background, restoreGates,
+    dictation: { cancelled: false, cancel() { this.cancelled = true; } },
     currentTabId, renderedTabId, isProcessing: false, abortRequested: false,
     processingTabs: new Set(), abortRequestedTabs: new Set(),
     tabSwitchGeneration: 0, tabSwitchTransitionId: null, queuedTabSwitchMessages: [],
@@ -51,7 +52,7 @@ function panel(build, { currentTabId = 1, renderedTabId = currentTabId, queue = 
     currentAssistantEl: null, TAB_CHAT_LOAD_FAILED: Symbol('tab-chat-load-failed'),
     visibleStateRefreshPending: false, visibleStateRefreshInProgress: false,
     visibleStateRefreshGeneration: 0, visibleStateRefreshPromise: Promise.resolve(),
-    document: { visibilityState: 'visible' },
+    document: { visibilityState: 'visible', querySelector: () => null },
     messagesEl: { innerHTML: '', querySelectorAll: () => [] },
     inputEl: { value: '' },
     tabInputDrafts: new Map(), permissionSkipCommandContextsByTab: new Map(),
@@ -133,6 +134,7 @@ for (const build of ['chrome', 'firefox']) {
   test(`${build}: switching back to the tab starts its queued message`, async () => {
     const h = panel(build, { currentTabId: 2 });
     await h.context.switchToTab(1);
+    assert.ok(h.context.dictation.cancelled, 'cancel dictation before landing on another tab');
     await settle();
     assert.deepEqual(h.sent, [{ tabId: 1, text: QUEUED }]);
     assert.deepEqual(h.queue(), []);
