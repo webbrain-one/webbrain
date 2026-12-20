@@ -8,6 +8,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/esokullu/webbrain-systray/internal/desktop"
 	"github.com/esokullu/webbrain-systray/internal/osutil"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 )
@@ -259,5 +260,5 @@ func (a *App) runVoice(s *voiceSession, pcm []byte) error {
 }
 
 func (a *App) runVoiceDesktop(ctx context.Context, task string) error {
-	return errors.New("desktop agent unavailable")
+	return desktop.Run(ctx, task, a.Proxy.Port())
 }

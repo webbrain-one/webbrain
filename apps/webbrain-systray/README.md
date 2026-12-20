@@ -195,6 +195,17 @@ the shortcut remains off until enabled again.
   poll. Polls and replies are signed with HMAC-SHA256 using a new nonce each
   time. Only a live poll can receive a command. There is no history or queue.
 
+### Desktop control on macOS 14 and later
+
+In a blank TextEdit window, hold **Control + Shift + Space** and say
+**Desktop, type hello in this document** or **Masaüstü, bu belgeye merhaba yaz**.
+Choose a connected vision model. The Mac needs Accessibility and screen
+recording permission for Companion. Review each single-window preview before
+sharing it with the selected provider, then approve or decline each action.
+A hosted model receives the task, approved screenshots and recent actions
+even when speech recognition is local. Choose **Stop** to end the session.
+See [supported apps, permissions and limitations](internal/desktop/README.md).
+
 ## Local model: Bonsai 2.5 27B
 
 Click **Bonsai 2.5 27B** in the panel to see the runtime and download size.
