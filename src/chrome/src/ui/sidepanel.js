@@ -1,4 +1,5 @@
 import { installPageActions } from './page-actions.js';
+import { installResponseShare } from './response-share.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
 import { openPromptLibrary } from './prompt-library.js';
 import { historyRecoveryMetadata } from '../chat-history-recovery.js';
@@ -906,6 +907,7 @@ const ASK_PLACEHOLDER_KEYS = [
 const AUTO_PLACEHOLDER_KEYS = [ASK_PLACEHOLDER_KEYS[0], 'sp.input.act_placeholder', ...ASK_PLACEHOLDER_KEYS.slice(1)];
 const PERMISSION_REMINDER_PLACEHOLDER_KEY = 'sp.input.placeholder_tip.skip_permissions';
 let pendingAnswerSelection = null;
+let responseShareController = null;
 let selectionAskActionRefreshFrame = null;
 let selectionAskActionRefreshTimer = null;
 let selectionAskActionLocale = '';
@@ -3634,7 +3636,7 @@ function nodeHasAssistantRenderableContent(node) {
   if (node.nodeType !== 1) return false;
   // Copy controls accompany output; their invisible labels must not reveal
   // an empty reply after its text is cleared or its progress log is hidden.
-  if (node.matches?.('.msg-copy-btn, .code-copy-btn, .pa-evidence')) return false;
+  if (node.matches?.('.msg-copy-btn, .msg-share-btn, .code-copy-btn, .pa-evidence')) return false;
   if (!progressContentNodeIsVisible(node)) return false;
   if (node.matches?.(ASSISTANT_RENDERABLE_ELEMENT_SELECTOR)) return true;
   for (const child of node.childNodes || []) {
@@ -3759,7 +3761,7 @@ function extractChatHistoryMessages(root = messagesEl) {
     msgEl.querySelector('.message-text')?.dataset.responseIncomplete !== 'true'
   )).map((msgEl, index) => {
     const clone = msgEl.cloneNode(true);
-    clone.querySelectorAll('button, input, textarea, select, .msg-copy-btn, .code-copy-btn, .error-retry-btn')
+    clone.querySelectorAll('button, input, textarea, select, .msg-copy-btn, .msg-share-btn, .code-copy-btn, .error-retry-btn')
       .forEach((el) => el.remove());
     const textEl = clone.querySelector('.message-text') || clone.querySelector('.slash-command-text')
       || clone.querySelector('.message-content') || clone;
@@ -11624,6 +11626,7 @@ function expirePlanReviewCards({
       if (isPlanReviewTimeoutTerminal(textEl.textContent)) {
         textEl.replaceChildren(historyNote);
         assistantEl.querySelector('.msg-copy-btn')?.remove();
+        assistantEl.querySelector('.msg-share-btn')?.remove();
         assistantEl.querySelector('.pa-evidence')?.remove();
       } else {
         // Anything already streamed before the plan card is real output; keep it.
@@ -14552,7 +14555,7 @@ function selectedAssistantAnswer() {
   const endTextElement = assistantAnswerElementForSelectionNode(range.endContainer);
   const text = selectionTextFromRange(range) || String(range.toString?.() || '').trim();
   if (!selectionIsQuoteable({ startTextElement, endTextElement, text })) return null;
-  return { range, text };
+  return { range, text, assistantEl: startTextElement };
 }
 
 function ensureSelectionAskActionEl() {
@@ -14582,6 +14585,7 @@ function dismissSelectionAskAction() {
   }
   pendingAnswerSelection = null;
   selectionAskActionEl?.classList.add('hidden');
+  responseShareController?.hideSelection();
 }
 
 function positionSelectionAskAction(range) {
@@ -14639,6 +14643,7 @@ function showSelectionAskAction(selected) {
   if (!selected?.text || !ensureSelectionAskActionEl()) return;
   pendingAnswerSelection = {
     text: selected.text,
+    assistantEl: selected.assistantEl || null,
     range: typeof selected.range?.cloneRange === 'function'
       ? selected.range.cloneRange()
       : selected.range,
@@ -14646,6 +14651,7 @@ function showSelectionAskAction(selected) {
   applySelectionAskActionLabel();
   selectionAskActionEl.classList.remove('hidden');
   positionSelectionAskAction(pendingAnswerSelection.range);
+  responseShareController?.syncSelection(pendingAnswerSelection, selectionAskActionEl);
 }
 
 function scheduleSelectionAskActionRefresh() {
@@ -14662,6 +14668,7 @@ function scheduleSelectionAskActionRefresh() {
 
 function handleSelectionAskPointerDown(event) {
   if (selectionAskActionEl?.contains(event.target)) return;
+  if (event.target?.closest?.('#selection-share-action')) return;
   dismissSelectionAskAction();
 }
 
@@ -15632,6 +15639,14 @@ function addMessageCopyButton(msgEl) {
   if (!content) return;
   const existing = content.querySelector('.msg-copy-btn:not(.scratchpad-copy-btn)');
   if (existing) {
+    if (document.getElementById('response-share') && msgEl.matches('.message.assistant') && !content.querySelector('.msg-share-btn')) {
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'msg-share-btn';
+      share.textContent = t('sp.share.btn');
+      share.title = t('sp.share.message.title');
+      content.insertBefore(share, existing);
+    }
     bindMessageCopyButton(existing);
     return existing;
   }
@@ -15646,6 +15661,14 @@ function addMessageCopyButton(msgEl) {
     evidence.className = 'pa-evidence';
     evidence.textContent = t('sp.page.evidence');
     content.append(evidence);
+  }
+  if (document.getElementById('response-share') && msgEl.matches('.message.assistant') && !content.querySelector('.msg-share-btn')) {
+    const share = document.createElement('button');
+    share.type = 'button';
+    share.className = 'msg-share-btn';
+    share.textContent = t('sp.share.btn');
+    share.title = t('sp.share.message.title');
+    content.append(share);
   }
   bindMessageCopyButton(btn);
   content.appendChild(btn);
@@ -15896,7 +15919,7 @@ function handleRecordingEscapeKey(e) {
 }
 
 async function handleGlobalKeydown(e) {
-  if (e.target?.closest?.('dialog[open].explain-area, #page-actions[open]')) return;
+  if (e.target?.closest?.('dialog[open].explain-area, #page-actions[open], #response-share[open]')) return;
   if (e.defaultPrevented) return;
   if (e.target?.closest?.('dialog.screenshot-markup[open]')) return;
 
@@ -17791,6 +17814,56 @@ if (!isStandaloneWindow) {
         inputEl.dispatchEvent(new Event('input', { bubbles: true }));
       }
       inputEl.focus();
+    },
+  });
+  responseShareController = installResponseShare({
+    tab: () => currentTabId,
+    toast: showComposerToast,
+    uiScaleZoom,
+    model: () => providerPickerLabel?.textContent?.trim() || '',
+    mode: () => agentMode,
+    dismissSelection: dismissSelectionAskAction,
+    selectedTextForAssistant: (assistantEl) => {
+      const sel = selectedAssistantAnswer();
+      return sel && sel.assistantEl === assistantEl ? sel.text : '';
+    },
+    getMessageText: (assistantEl) => {
+      const textEl = assistantEl?.querySelector('.message-text');
+      if (!textEl) return '';
+      if (textEl.querySelector('.flashcard-deck')) return historyTextFromElement(textEl).trim();
+      return textEl.innerText || textEl.textContent || '';
+    },
+    getTab: (tabId) => chrome.tabs.get(tabId),
+    deviceId: async () => {
+      if (webbrainCloudDeviceGuid) return webbrainCloudDeviceGuid;
+      const result = await sendToBackground('get_providers').catch(() => null);
+      return result?.providers?.webbrain_cloud?.deviceGuid || '';
+    },
+    readTrace: async (tabId, runId) => {
+      try {
+        const res = tabId != null ? await sendToBackground('export_traces', { tabId, full: true }) : null;
+        const store = await import('../trace/recorder.js');
+        let run = runId ? await store.getRun(runId) : null;
+        if (!run && res?.sessionId) {
+          const runs = await store.listRuns({ limit: 50, conversationId: res.sessionId });
+          run = runs.find((entry) => entry.conversationId === res.sessionId) || null;
+        }
+        if (!run?.runId) return null;
+        const events = await store.getRunEvents(run.runId);
+        return { run, events };
+      } catch {
+        return null;
+      }
+    },
+    captureScreenshot: async (tabId) => {
+      if (tabId == null) return null;
+      try {
+        const res = await sendToBackground('capture_viewport_screenshot', { tabId });
+        if (!res?.ok) return null;
+        return res.modelDataUrl || res.dataUrl || null;
+      } catch {
+        return null;
+      }
     },
   });
 }
