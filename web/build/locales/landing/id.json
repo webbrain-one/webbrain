@@ -2581,6 +2581,57 @@
         "href": "/docs/",
         "body": "Hanya-baca secara bawaan, aksi berpintu persetujuan, dan setiap eksekusi menampilkan langkahnya — mengapa ia aman di samping antrean tiket Anda."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Asisten email dukungan",
+      "title": "Jalankan petunjuk dari email tim dukungan",
+      "metaTitle": "Ikuti petunjuk email dukungan dengan AI | WebBrain",
+      "metaDescription": "Siapkan perubahan berdasarkan balasan tim dukungan, lalu tinjau hasilnya. Pelajari cara meminta WebBrain menemukan pengaturan ambang pembayaran, mengisi nilai baru, dan berhenti sebelum menyimpan.",
+      "lede": "Tim dukungan sudah menjelaskan cara mengubah pengaturan. Sekarang minta WebBrain mencarinya di situs dan menyiapkan perubahan untuk Anda.",
+      "example": {
+        "type": "support-reply",
+        "label": "Contoh balasan tim dukungan",
+        "reply": "Anda bisa mengubah ambang pembayaran di pengaturan akun. Nilai terendahnya 0.11 XMR. Anda perlu memasukkan kata sandi untuk menyimpan perubahan.",
+        "requestLabel": "Permintaan Anda",
+        "prompt": "Bisa turunkan ambang pembayaran saya ke 0.11 XMR sesuai saran tim dukungan? Berhenti sebelum menyimpan. Kalau perubahan tersimpan otomatis, cukup tunjukkan kolomnya.",
+        "copy": "Salin permintaan",
+        "copied": "Disalin",
+        "fallback": "Pilih teks untuk menyalinnya"
+      },
+      "steps": [
+        {
+          "title": "Buka sendiri situsnya",
+          "body": "Buka situs dari bookmark tepercaya, masuk, lalu pastikan akun yang Anda buka sudah benar. Buka WebBrain di samping halaman pengaturan."
+        },
+        {
+          "title": "Beri satu instruksi",
+          "body": "Tempel hanya kalimat yang relevan dari balasan tim dukungan, lalu tambahkan permintaan Anda. Hapus nama, nomor tiket, dan detail akun."
+        },
+        {
+          "title": "Periksa ambang pembayaran baru",
+          "body": "Dalam contoh ini, ambang pembayaran turun dari 1 menjadi 0.11 XMR. Periksa jumlah, satuan, dan rentang yang diizinkan di situs. Masukkan kata sandi dan simpan sendiri perubahan tersebut."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bisakah email memberi izin untuk mengubah pengaturan?",
+          "a": "Tidak. Anda yang menentukan tindakannya. Jika pesan meminta kata sandi atau tautan asing tampak mencurigakan, periksa melalui halaman bantuan resmi layanan tersebut."
+        },
+        {
+          "q": "Bagaimana jika pengaturannya tidak ada?",
+          "a": "Minta WebBrain menunjukkan hasil pencariannya. Jika batas di akun Anda berbeda, biarkan pengaturannya dan hubungi tim dukungan."
+        },
+        {
+          "q": "Apakah saya perlu membagikan seluruh email?",
+          "a": "Tidak. Cukup ringkas dengan kata-kata sendiri. Jangan masukkan kata sandi, alamat dompet, atau kode verifikasi ke dalam obrolan. Baca tentang [izin dan akses halaman](/docs/safety/)."
+        }
+      ]
     }
   ]
 }

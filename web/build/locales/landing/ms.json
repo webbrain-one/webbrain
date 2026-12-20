@@ -2581,6 +2581,57 @@
         "href": "/docs/",
         "body": "Baca-sahaja secara lalai, tindakan berkelulusan, dan setiap larian menunjukkan langkahnya — kenapa ia selamat di sisi giliran tiket anda."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Pembantu e-mel sokongan",
+      "title": "Ikuti arahan dalam e-mel sokongan",
+      "metaTitle": "Ikuti arahan e-mel sokongan dengan AI | WebBrain",
+      "metaDescription": "Sediakan perubahan berdasarkan balasan pasukan sokongan dan semak sendiri. Ketahui cara meminta WebBrain mencari tetapan ambang pembayaran, memasukkan nilai baharu dan berhenti sebelum menyimpan.",
+      "lede": "Pasukan sokongan sudah menerangkan cara mengubah tetapan. Sekarang minta WebBrain mencarinya di laman web dan menyediakan perubahan untuk anda.",
+      "example": {
+        "type": "support-reply",
+        "label": "Contoh balasan pasukan sokongan",
+        "reply": "Anda boleh mengubah ambang pembayaran dalam tetapan akaun. Nilai terendah ialah 0.11 XMR. Anda memerlukan kata laluan untuk menyimpan perubahan.",
+        "requestLabel": "Permintaan anda",
+        "prompt": "Boleh turunkan ambang pembayaran saya kepada 0.11 XMR seperti yang dicadangkan oleh pasukan sokongan? Berhenti sebelum menyimpan. Jika perubahan disimpan secara automatik, tunjukkan sahaja medan itu kepada saya.",
+        "copy": "Salin permintaan",
+        "copied": "Disalin",
+        "fallback": "Pilih teks untuk menyalinnya"
+      },
+      "steps": [
+        {
+          "title": "Buka laman web sendiri",
+          "body": "Gunakan penanda halaman yang dipercayai, log masuk dan pastikan akaun yang dibuka betul. Buka WebBrain di sebelah halaman tetapan."
+        },
+        {
+          "title": "Beri satu arahan",
+          "body": "Tampal ayat yang berkaitan sahaja daripada balasan pasukan sokongan, kemudian tambah permintaan anda. Buang nama, nombor tiket dan butiran akaun."
+        },
+        {
+          "title": "Semak ambang baharu",
+          "body": "Dalam contoh ini, ambang pembayaran turun daripada 1 kepada 0.11 XMR. Semak jumlah, unit dan julat yang dibenarkan di laman web. Masukkan kata laluan dan simpan perubahan sendiri."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bolehkah e-mel memberikan kebenaran untuk membuat perubahan?",
+          "a": "Tidak. Anda yang menentukan tindakannya. Jika mesej meminta kata laluan atau pautan yang asing kelihatan mencurigakan, semak melalui halaman bantuan rasmi perkhidmatan itu."
+        },
+        {
+          "q": "Bagaimana jika tetapan itu tiada?",
+          "a": "Minta WebBrain menunjukkan perkara yang ditemuinya. Jika had akaun anda berbeza, biarkan tetapan seperti sedia ada dan hubungi pasukan sokongan."
+        },
+        {
+          "q": "Perlukah saya berkongsi keseluruhan e-mel?",
+          "a": "Tidak. Cukup sekadar merumuskan isinya dengan kata-kata sendiri. Jangan masukkan kata laluan, alamat dompet atau kod pengesahan dalam sembang. Baca tentang [kebenaran dan akses halaman](/docs/safety/)."
+        }
+      ]
     }
   ]
 }

@@ -1012,7 +1012,7 @@ function applyTemplate(template, dict, locale, page = 'home', pageSlug = null) {
 
 // Identifiers, brand names, URLs and numbers are shared; comparison copy is
 // translated in every locale file under locales/landing/.
-const LANDING_NON_TRANSLATABLE = new Set(['slug', 'featuredGuide', 'offlineGuide',
+const LANDING_NON_TRANSLATABLE = new Set(['slug', 'featuredGuide', 'offlineGuide', 'relatedSlugs',
   'id', 'product', 'featureTools', 'chromeOnly', 'relatedGroup', 'type', 'src', 'poster', 'width', 'height', 'href']);
 const USE_CASE_NON_TRANSLATABLE = new Set(['pr', 'slug', 'sourceUrl', 'date', 'duration']);
 
@@ -1110,6 +1110,7 @@ async function main() {
   const landingData = JSON.parse(await readFile(LANDING_DATA_PATH, 'utf8'));
   const landingStyles = await readFile(LANDING_STYLES_PATH, 'utf8');
   const comparisonStyles = await readFile(path.join(BUILD_DIR, 'comparisons.css'), 'utf8');
+  const exampleStyles = await readFile(path.join(BUILD_DIR, 'landing-examples.css'), 'utf8');
   const useCasesStyles = await readFile(USE_CASES_STYLES_PATH, 'utf8');
   assertUseCaseAssets();
   // Landing + use-case translations: one JSON file per locale under
@@ -1224,6 +1225,7 @@ async function main() {
       localeBcp47: locale.bcp47,
       chrome: localeChrome,
       comparisonStyles,
+      exampleStyles,
     });
     for (const landing of localizedLandingPages) {
       pages.push({

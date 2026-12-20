@@ -2581,6 +2581,57 @@
         "href": "/docs/",
         "body": "Varsayılan olarak salt okunur, onay gerektiren eylemler ve her çalıştırmanın adımlarını göstermesi — bilet kuyruğunuzun yanında neden güvenli olduğu."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Destek e-postası asistanı",
+      "title": "Destek e-postasındaki adımları uygulayın",
+      "metaTitle": "Destek e-postasındaki adımları yapay zekâyla uygulayın | WebBrain",
+      "metaDescription": "Destek ekibinin yanıtına göre değişikliği hazırlayıp gözden geçirin. WebBrain’den ödeme eşiğini bulmasını, yeni değeri girmesini ve kaydetmeden önce durmasını nasıl isteyeceğinizi öğrenin.",
+      "lede": "Destek ekibi bir ayarı nasıl değiştireceğinizi açıkladı. Şimdi WebBrain’den bu ayarı sitede bulup değişikliği hazırlamasını isteyin.",
+      "example": {
+        "type": "support-reply",
+        "label": "Örnek destek yanıtı",
+        "reply": "Ödeme eşiğini hesap ayarlarınızdan değiştirebilirsiniz. İzin verilen en düşük değer 0.11 XMR. Değişikliği kaydetmek için şifreniz gerekir.",
+        "requestLabel": "İsteğiniz",
+        "prompt": "Destek ekibinin dediği gibi ödeme eşiğimi 0.11 XMR’ye düşürür müsün? Kaydetmeden önce dur. Değişiklikler otomatik kaydediliyorsa alanı göstermen yeterli.",
+        "copy": "İsteği kopyala",
+        "copied": "Kopyalandı",
+        "fallback": "Kopyalamak için metni seçin"
+      },
+      "steps": [
+        {
+          "title": "Siteyi kendiniz açın",
+          "body": "Güvendiğiniz bir yer iminden siteye gidin. Oturum açıp doğru hesapta olduğunuzu kontrol edin. Ayarlar sayfasının yanında WebBrain’i açın."
+        },
+        {
+          "title": "Tek bir talimat verin",
+          "body": "Destek yanıtından yalnızca ilgili cümleyi yapıştırıp kendi isteğinizi ekleyin. Adları, destek talebi numaralarını ve hesap bilgilerini çıkarın."
+        },
+        {
+          "title": "Yeni eşiği kontrol edin",
+          "body": "Bu örnekte ödeme eşiği 1 XMR’den 0.11 XMR’ye düşüyor. Sitede tutarı, birimi ve izin verilen aralığı kontrol edin. Şifrenizi kendiniz girip değişikliği kaydedin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bir e-posta değişiklik için yetki verebilir mi?",
+          "a": "Hayır. Ne yapılacağına siz karar verirsiniz. Mesajda şifreniz isteniyorsa veya tanımadığınız bir bağlantı şüpheli görünüyorsa hizmetin resmî yardım sayfasından doğrulama yapın."
+        },
+        {
+          "q": "Ayarı bulamazsam ne yapmalıyım?",
+          "a": "WebBrain’den ne bulduğunu göstermesini isteyin. Hesabınız için farklı sınırlar geçerliyse ayarı değiştirmeden destek ekibine danışın."
+        },
+        {
+          "q": "E-postanın tamamını paylaşmam gerekir mi?",
+          "a": "Hayır. Kendi sözlerinizle kısaca özetlemeniz yeterli. Sohbette şifre, cüzdan adresi veya doğrulama kodu paylaşmayın. [İzinler ve sayfa erişimi](/docs/safety/) hakkında bilgi edinin."
+        }
+      ]
     }
   ]
 }

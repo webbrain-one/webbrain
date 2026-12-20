@@ -128,6 +128,35 @@ export function landingPathFor(slug, localeCode = null) {
   return localeCode && localeCode !== 'en' ? `/${slug}/${localeCode}/` : `/${slug}/`;
 }
 
+function renderPrompt(prompt, labels) {
+  return `<div class="example-prompt">
+      <p>${esc(prompt)}</p>
+      <button type="button" hidden data-copied="${esc(labels.copied)}" data-fallback="${esc(labels.fallback)}">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">${esc(labels.copy)}</span>
+      </button>
+    </div>`;
+}
+
+function renderExample(example) {
+  if (example.type === 'support-reply') {
+    return `<figure class="hero-media media-frame landing-example">
+      <figcaption>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        ${esc(example.label)}
+      </figcaption>
+      <blockquote>${esc(example.reply)}</blockquote>
+      <div class="example-change" dir="ltr"><s>1 XMR</s> → <strong>0.11 XMR</strong></div>
+      <div class="example-request">
+        <strong>${esc(example.requestLabel)}</strong>
+        ${renderPrompt(example.prompt, example)}
+      </div>
+      <script defer src="/assets/landing/copy-prompt.js"></script>
+    </figure>`;
+  }
+  throw new Error(`Unknown landing example: ${example.type}`);
+}
+
 function renderMedia(media, recordings, localizeHref) {
   if (!media) return '';
   if (media.type === 'use-case') {
@@ -168,7 +197,7 @@ function renderHero(page, recordings, chrome, localizeHref) {
       </div>
 {{hero_proof}}
     </div>
-    ${renderMedia(page.media, recordings, localizeHref)}
+    ${page.example ? renderExample(page.example) : renderMedia(page.media, recordings, localizeHref)}
   </section>`;
 }
 
@@ -267,8 +296,14 @@ function renderSpotlight(page, guides, chrome, localeCode, localizeHref) {
 }
 
 function renderRelated(page, pages, relatedTitle, localeCode) {
-  const others = pages.filter((other) => other.slug !== page.slug &&
-    (!page.relatedGroup || other.relatedGroup === page.relatedGroup));
+  // Focused guides link both ways with their neighbors, without joining every catalog.
+  const others = pages.filter((other) => {
+    if (other.slug === page.slug) return false;
+    if (page.relatedSlugs || other.relatedSlugs) {
+      return page.relatedSlugs?.includes(other.slug) || other.relatedSlugs?.includes(page.slug);
+    }
+    return !page.relatedGroup || other.relatedGroup === page.relatedGroup;
+  });
   const cards = others.map((other) => `<a class="related-card" href="${landingPathFor(other.slug, localeCode)}">
         <strong>${esc(other.title)}</strong>
         <span>${esc(other.intent)}</span>
@@ -355,7 +390,7 @@ export function fillChrome(text, chrome, localeCode) {
 export function renderLandingPages(template, data, styles, {
   origin, useCasePages = [], apocalypse,
   localeCode = 'en', localeBcp47 = 'en-US', chrome = ENGLISH_CHROME,
-  comparisonStyles,
+  comparisonStyles, exampleStyles,
 }) {
   const missingChrome = LANDING_CHROME_KEYS.filter((key) => typeof chrome[key] !== 'string' || !chrome[key].trim());
   if (missingChrome.length) {
@@ -370,7 +405,8 @@ export function renderLandingPages(template, data, styles, {
     const url = `${origin}${landingPathFor(page.slug, pathCode)}`;
     const offline = page.slug === 'apocalypse-mode';
     const ogImage = origin + (offline ? '/assets/landing/apocalypse-mode.webp' : '/og-image.png');
-    const pageStyles = [styles, offline && apocalypse.styles, page.featureTools && '{{feature_tools_styles}}'].filter(Boolean).join('\n');
+    const pageStyles = [styles, offline && apocalypse.styles, page.featureTools && '{{feature_tools_styles}}',
+      page.example && exampleStyles].filter(Boolean).join('\n');
     const closing = renderClosing({ ...data.closing, ...page.closing }, localizeHref);
     const apocalypseContent = offline ? fillChrome(apocalypse.content, chrome, localeCode)
       .replace('{{kit_title}}', esc(page.title))

@@ -16,7 +16,7 @@ export const config = {
     '/ai-for-students', '/ai-research-assistant', '/ai-for-investors',
     '/ai-for-doctors', '/ai-patent-search', '/ai-job-search',
     '/ai-real-estate', '/ai-news-digest', '/ai-travel-planning',
-    '/ai-customer-support',
+    '/ai-customer-support', '/support-email-actions',
   ],
 };
 const LANDING_SLUGS = new Set(

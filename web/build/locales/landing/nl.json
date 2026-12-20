@@ -2581,6 +2581,57 @@
         "href": "/docs/",
         "body": "Standaard alleen-lezen, acties met goedkeuringsdrempel, en elke run toont zijn stappen — waarom het veilig is naast je ticketwachtrij."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Assistent voor supportmails",
+      "title": "Ga aan de slag met de instructies uit je supportmail",
+      "metaTitle": "Volg de instructies uit een supportmail met AI | WebBrain",
+      "metaDescription": "Bereid een wijziging voor op basis van een supportmail en controleer die zelf. Vraag WebBrain om de uitbetalingsdrempel op te zoeken, de nieuwe waarde in te vullen en te stoppen vóór het opslaan.",
+      "lede": "De klantenservice heeft uitgelegd hoe je een instelling wijzigt. Vraag WebBrain nu om de instelling op de site te vinden en de wijziging voor te bereiden.",
+      "example": {
+        "type": "support-reply",
+        "label": "Voorbeeld van een antwoord van de klantenservice",
+        "reply": "Je kunt de uitbetalingsdrempel wijzigen in je accountinstellingen. De laagst mogelijke waarde is 0.11 XMR. Je hebt je wachtwoord nodig om de wijziging op te slaan.",
+        "requestLabel": "Je opdracht",
+        "prompt": "Kun je mijn uitbetalingsdrempel verlagen naar 0.11 XMR zoals de klantenservice voorstelt? Stop voordat je de wijziging opslaat. Als de site wijzigingen automatisch opslaat, laat me dan alleen het veld zien.",
+        "copy": "Opdracht kopiëren",
+        "copied": "Gekopieerd",
+        "fallback": "Selecteer de tekst om deze te kopiëren"
+      },
+      "steps": [
+        {
+          "title": "Open de site zelf",
+          "body": "Gebruik een vertrouwde bladwijzer, log in en controleer of je in het juiste account zit. Open WebBrain naast de pagina met instellingen."
+        },
+        {
+          "title": "Geef één opdracht",
+          "body": "Plak alleen de relevante zin uit het antwoord en voeg je eigen verzoek toe. Laat namen, ticketnummers en accountgegevens weg."
+        },
+        {
+          "title": "Controleer de nieuwe drempel",
+          "body": "In dit voorbeeld gaat de drempel van 1 naar 0.11 XMR. Controleer het bedrag, de eenheid en het toegestane bereik op de site. Vul zelf je wachtwoord in en sla de wijziging op."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kan een e-mail toestemming geven voor een wijziging?",
+          "a": "Nee. Jij bepaalt wat er gebeurt. Vraagt een bericht om een wachtwoord of lijkt een onbekende link verdacht? Controleer dit dan via de officiële helppagina van de dienst."
+        },
+        {
+          "q": "Wat als de instelling ontbreekt?",
+          "a": "Vraag WebBrain om te laten zien wat het heeft gevonden. Gelden er andere limieten voor jouw account? Laat de instelling dan ongewijzigd en neem contact op met de klantenservice."
+        },
+        {
+          "q": "Moet ik de hele e-mail delen?",
+          "a": "Nee. Een korte samenvatting in je eigen woorden is genoeg. Deel geen wachtwoorden, walletadressen of verificatiecodes in de chat. Lees meer over [machtigingen en toegang tot pagina’s](/docs/safety/)."
+        }
+      ]
     }
   ]
 }
