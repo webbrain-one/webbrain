@@ -1923,7 +1923,7 @@
         },
         {
           "q": "เว็บไซต์ใดบ้างที่มีคำสั่งเพิ่มเติม 4 รายการสำหรับบทความวิจัย",
-          "a": "เปิดหน้าบทความแต่ละเรื่องบน alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar หรือเว็บไซต์สำนักพิมพ์ที่รองรับ เมนูจะเปลี่ยนตาม URL ของหน้า ผลการค้นหาใน Google Scholar ข้อมูลการทดลองทางคลินิก และไฟล์ PDF ทั่วไปมีเมนูต่างกัน"
+          "a": "เปิดหน้าบทความแต่ละเรื่องบน alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar หรือเว็บไซต์สำนักพิมพ์ที่รองรับ เมนูจะเปลี่ยนตาม URL ของหน้า ผลการค้นหาใน Google Scholar ข้อมูลการทดลองทางคลินิก และไฟล์ PDF ทั่วไปมีเมนูต่างกัน"
         }
       ],
       "tutorial": {

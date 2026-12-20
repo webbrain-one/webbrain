@@ -1660,7 +1660,7 @@
         { "q": "Can I copy an APA, MLA or BibTeX citation?", "a": "Yes. Select text on a page that provides a title, author and publication year. Choose More… → Copy & save to copy a citation draft. Check names, dates and formatting against the original before using it." },
         {
           "q": "Which sites show the four extra paper actions?",
-          "a": "Look for them on individual papers on alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar and supported publisher sites. The page URL matters. Google Scholar results, trial records and ordinary PDFs have different menus."
+          "a": "Look for them on individual papers on alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar and supported publisher sites. The page URL matters. Google Scholar results, trial records and ordinary PDFs have different menus."
         }
       ],
       "tutorial": { "title": "Read the research feature post", "href": "/blog/scientific-paper-suggested-actions", "body": "How WebBrain's paper actions detect sources and read open PDFs." }

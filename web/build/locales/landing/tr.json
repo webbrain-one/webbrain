@@ -1923,7 +1923,7 @@
         },
         {
           "q": "Makale sayfalarındaki dört ek işlem hangi sitelerde kullanılabilir?",
-          "a": "Bu işlemleri alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar ve desteklenen yayınevi sitelerinde tek bir makaleyi açtığınızda bulabilirsiniz. Menü sayfanın adresine göre değişir. Google Scholar sonuçlarında, klinik araştırma kayıtlarında ve standart PDF dosyalarında farklı menüler görünür."
+          "a": "Bu işlemleri alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar ve desteklenen yayınevi sitelerinde tek bir makaleyi açtığınızda bulabilirsiniz. Menü sayfanın adresine göre değişir. Google Scholar sonuçlarında, klinik araştırma kayıtlarında ve standart PDF dosyalarında farklı menüler görünür."
         }
       ],
       "tutorial": {

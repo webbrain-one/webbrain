@@ -1923,7 +1923,7 @@
         },
         {
           "q": "Quais sites oferecem as quatro ações extras para artigos científicos?",
-          "a": "Elas aparecem nas páginas de artigos individuais no alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar e nos sites de editoras compatíveis. O menu depende da URL da página. Os resultados do Google Scholar, os registros de ensaios clínicos e os PDFs comuns têm outros menus."
+          "a": "Elas aparecem nas páginas de artigos individuais no alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar e nos sites de editoras compatíveis. O menu depende da URL da página. Os resultados do Google Scholar, os registros de ensaios clínicos e os PDFs comuns têm outros menus."
         }
       ],
       "tutorial": {

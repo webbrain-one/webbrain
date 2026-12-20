@@ -1925,7 +1925,7 @@
         },
         {
           "q": "논문용 추가 기능 4가지는 어느 사이트에서 쓸 수 있나요?",
-          "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar 및 지원되는 출판사 사이트에서 개별 논문을 열어 보세요. 메뉴는 페이지 URL에 따라 달라집니다. Google Scholar 검색 결과, 임상시험 등록 정보, 일반 PDF에는 각각 다른 메뉴가 표시됩니다."
+          "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar 및 지원되는 출판사 사이트에서 개별 논문을 열어 보세요. 메뉴는 페이지 URL에 따라 달라집니다. Google Scholar 검색 결과, 임상시험 등록 정보, 일반 PDF에는 각각 다른 메뉴가 표시됩니다."
         }
       ],
       "tutorial": {

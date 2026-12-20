@@ -1943,7 +1943,7 @@
         },
         {
           "q": "Which sites show the four extra paper actions?",
-          "a": "Look for them on individual papers on alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar and supported publisher sites. The page URL matters. Google Scholar results, trial records and ordinary PDFs have different menus."
+          "a": "Look for them on individual papers on alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar and supported publisher sites. The page URL matters. Google Scholar results, trial records and ordinary PDFs have different menus."
         }
       ],
       "tutorial": {

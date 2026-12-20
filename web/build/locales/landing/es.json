@@ -1923,7 +1923,7 @@
         },
         {
           "q": "¿En qué sitios aparecen las cuatro acciones adicionales para artículos?",
-          "a": "Las encontrarás en las páginas de artículos individuales de alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar y las editoriales compatibles. El menú depende de la URL de la página. Los resultados de Google Scholar, las fichas de ensayos clínicos y los PDF comunes tienen otros menús."
+          "a": "Las encontrarás en las páginas de artículos individuales de alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar y las editoriales compatibles. El menú depende de la URL de la página. Los resultados de Google Scholar, las fichas de ensayos clínicos y los PDF comunes tienen otros menús."
         }
       ],
       "tutorial": {

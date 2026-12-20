@@ -1,6 +1,7 @@
 import { isDirectPublicMediaUrl, isMastodonMediaPage, publicVideoDownloadArgs } from '../agent/public-media-url.js';
 import { isCommunicationThreadContext } from '../agent/read-completeness.js';
 import { COUPON_MERCHANT_DOMAINS } from './coupon-domains.js';
+import { paperLinkFromQuery } from './paper-links.js';
 import { t } from './i18n.js';
 
 const SOCIAL_HOST_RE = /(^|\.)(instagram\.com|tiktok\.com|x\.com|twitter\.com|facebook\.com|fb\.com|threads\.net|youtube\.com|youtu\.be|reddit\.com|pinterest\.com|snapchat\.com)$/i;
@@ -45,9 +46,10 @@ const REMOTE_MEDIA_LOGIN_NOTE = 'FreeSkillz runs on a separate server: signing i
 // generic paper-path check.
 const SCIENTIFIC_HOST_RE = /(^|\.)(arxiv\.org|biorxiv\.org|medrxiv\.org|europepmc\.org|ncbi\.nlm\.nih\.gov|semanticscholar\.org|doi\.org|nature\.com|science\.org|sciencedirect\.com|link\.springer\.com|plos\.org|mdpi\.com|frontiersin\.org|dl\.acm\.org|ieeexplore\.ieee\.org|openreview\.net|researchgate\.net|academia\.edu|academic\.oup\.com|oup\.com|hindawi\.com|copernicus\.org|cambridge\.org|sagepub\.com|tandfonline\.com|onlinelibrary\.wiley\.com|cell\.com|thelancet\.com|nejm\.org|bmj\.com|elifesciences\.org|pubs\.acs\.org|pnas\.org|karger\.com|spiedigitallibrary\.org|biomedcentral\.com|scielo\.org|psycnet\.apa\.org|lens\.org|connectedpapers\.com|clinicaltrials\.gov)$/i;
 const ARXIV_PAPER_PATH_RE = /^\/(?:abs|pdf|html)\/((?:\d{4}\.\d{4,5}(?:v\d+)?|[a-z][a-z0-9-]*(?:\.[A-Z]{2})?\/\d{7}(?:v\d+)?))(?:\.pdf)?(?:[/?#]|$)/i;
-const PUBMED_ARTICLE_PATH_RE = /^\/pubmed\/\d{4,}(?:[/?#]|$)/i;
-const EUROPEPMC_ARTICLE_PATH_RE = /^\/article\/[^/?#]+\/[^/?#]+(?:[/?#]|$)/i;
-const BIORXIV_PAPER_PATH_RE = /^\/(?:content|abstract|doi)\/(?:10\.1101\/|doi\/|[^/?#]+\/\d{4}\/)/i;
+const PMC_ARTICLE_PATH_RE = /^\/articles\/PMC[1-9]\d*(?:\/pdf(?:\/[^/]+\.pdf)?)?\/?$/i;
+const EUROPEPMC_ARTICLE_PATH_RE = /^\/(?:article\/[^/]+\/[^/]+|articles\/PMC[1-9]\d*)\/?$/i;
+// Both servers switched DOI prefixes in December 2025. Older versions keep 10.1101.
+const BIORXIV_PAPER_PATH_RE = /^\/(?:content|abstract|doi)\/(?:10\.(?:1101|64898)\/\d|doi\/|[^/]+\/\d{4}\/)/i;
 const DOI_PATH_RE = /^\/10\.\d{4,9}\/[^?#]+/i;
 const PUBLISHER_PAPER_PATH_RE = /\/(?:article|articles|abstract|fulltext|full-text|chapter|doi|content)\/|\/10\.\d{4,9}\//i;
 const PDF_PATH_RE = /\.pdf$/i;
@@ -467,7 +469,6 @@ const LEGACY_ARXIV_ARCHIVES = new Set([
 ]);
 
 function alphaXivPaperContext(parsed) {
-  if (!/^https?:$/.test(parsed.protocol) || parsed.username || parsed.password || parsed.port) return null;
   // /overview and /html redirect to /abs. /pdf is a reader, distinct
   // from the raw PDF and Markdown exports linked from the abstract.
   const route = /^\/(?:([a-z]{2}|zh-[Tt][Ww])\/)?(abs|pdf|overview|html|audio)\/([^/]+(?:\/[^/]+)?)\/?$/.exec(parsed.pathname);
@@ -497,25 +498,48 @@ function paperContextFromUrl(url = '') {
   }
   const inner = viewerWrappedUrl(parsed);
   if (inner) return paperContextFromUrl(inner);
+  if (!/^https?:$/.test(parsed.protocol) || parsed.username || parsed.password || parsed.port) return null;
   const host = parsed.hostname.replace(/^www\./i, '');
   const path = parsed.pathname || '/';
   const isPdf = PDF_PATH_RE.test(path);
+  const article = { kind: isPdf ? 'pdf' : 'publisher' };
   if (host === 'alphaxiv.org') return alphaXivPaperContext(parsed);
   if (host === 'arxiv.org' || host.endsWith('.arxiv.org')) {
     const match = ARXIV_PAPER_PATH_RE.exec(path);
     return match ? arxivPaperContext(match[1]) : null;
   }
+  const queryLink = paperLinkFromQuery(parsed);
+  if (queryLink) return { kind: queryLink.kind };
+  // PLOS supplements and metrics also sit under /article/. Only the paper
+  // DOI or its printable version qualifies for the paper menu.
+  if (host === 'journals.plos.org') {
+    return /^\/plos[a-z]+\/article\/(?:info:doi\/)?10\.1371\/journal\.[a-z]+\.\d+\/?$/i.test(path) ? article : null;
+  }
+  if (host === 'scielo.br' || host === 'scielo.org' || host.endsWith('.scielo.org')) {
+    if (/^\/j\/[\w-]+\/a\/[a-z0-9]{10,}\/?$/i.test(path)) {
+      return parsed.searchParams.get('format') === 'pdf' ? { kind: 'pdf' } : article;
+    }
+    if (host === 'scielo.br') return null;
+  }
   if (!SCIENTIFIC_HOST_RE.test(host)) return null;
   if (host === 'pubmed.ncbi.nlm.nih.gov') {
     // The canonical PubMed article URL is just the PMID under the subdomain;
     // the legacy /pubmed/<pmid> shape lives on www.ncbi.nlm.nih.gov.
-    return /^\/\d{4,}(?:[/?#]|$)/.test(path) ? { kind: 'pubmed' } : null;
+    return /^\/[1-9]\d*\/?$/.test(path) ? { kind: 'pubmed' } : null;
+  }
+  if (host === 'pmc.ncbi.nlm.nih.gov' || (host === 'ncbi.nlm.nih.gov' && path.startsWith('/pmc/'))) {
+    // The old NCBI site has the same URL layout under /pmc. Exclude
+    // figure, table and supplementary file pages below the same PMCID.
+    const route = host === 'ncbi.nlm.nih.gov' ? path.slice(4) : path;
+    if (!PMC_ARTICLE_PATH_RE.test(route)) return null;
+    return /\/pdf(?:\/|$)/i.test(route) ? { kind: 'pdf' } : article;
   }
   if (host === 'ncbi.nlm.nih.gov' || host.endsWith('.ncbi.nlm.nih.gov')) {
-    return PUBMED_ARTICLE_PATH_RE.test(path) ? { kind: 'pubmed' } : null;
+    return host === 'ncbi.nlm.nih.gov' && /^\/pubmed\/[1-9]\d*\/?$/i.test(path) ? { kind: 'pubmed' } : null;
   }
   if (host === 'europepmc.org') {
-    return EUROPEPMC_ARTICLE_PATH_RE.test(path) ? { kind: 'publisher' } : null;
+    if (!EUROPEPMC_ARTICLE_PATH_RE.test(path)) return null;
+    return parsed.searchParams.get('pdf') === 'render' ? { kind: 'pdf' } : article;
   }
   if (host === 'biorxiv.org' || host === 'medrxiv.org') {
     return (BIORXIV_PAPER_PATH_RE.test(path) || DOI_PATH_RE.test(path) || isPdf) ? { kind: 'preprint' } : null;
@@ -527,7 +551,7 @@ function paperContextFromUrl(url = '') {
     return /^\/publication\//i.test(path) ? { kind: 'publisher' } : null;
   }
   if (host === 'openreview.net') {
-    return path === '/forum' && parsed.searchParams.get('id') ? { kind: 'publisher' } : null;
+    return /^\/pdf\/[0-9a-f]{40}\.pdf$/i.test(path) ? { kind: 'pdf' } : null;
   }
   if (host === 'doi.org') {
     if (!DOI_PATH_RE.test(path)) return null;
@@ -541,7 +565,8 @@ function paperContextFromUrl(url = '') {
   if (host === 'mdpi.com') {
     // MDPI uses keyword-free numeric paths like /1424-8220/21/2/432, plus
     // /pdf, /htm and /xml resource routes.
-    return /^\/\d{4}-\d{3,4}\/\d{1,3}\/[\dA-Za-z-]+\/\d{1,4}(?:\/|$)|\/(?:pdf|htm|xml)$/i.test(path) ? { kind: 'publisher' } : null;
+    if (!/^\/\d{4}-\d{3}[\dX]\/\d+\/[\w-]+\/\d+(?:\/(?:pdf|htm|xml))?\/?$/i.test(path)) return null;
+    return /\/pdf\/?$/i.test(path) ? { kind: 'pdf' } : article;
   }
   if (host === 'bmj.com' || host.endsWith('.bmj.com')) {
     // BMJ and its titles serve articles under /content/<volume>/… and expose
@@ -561,8 +586,12 @@ function paperContextFromUrl(url = '') {
     // APA PsycNet article landing pages use /record/<id>; /doi/ resolves too.
     return /^\/(?:record|doi)\/[0-9A-Za-z.()\/-]+/i.test(path) ? { kind: 'publisher' } : null;
   }
-  if (isPdf) return { kind: 'pdf' };
-  return PUBLISHER_PAPER_PATH_RE.test(path) ? { kind: 'publisher' } : null;
+  if (host === 'academia.edu' && /^\/\d+\/[^/]+\/?$/.test(path)) return article;
+  if (host === 'academic.oup.com' && /^\/[\w-]+\/article-abstract\/(?:[^/]+\/)*\d+\/?$/i.test(path)) return article;
+  if (host === 'elifesciences.org' && /^\/reviewed-preprints\/\d+(?:v\d+)?\/?$/i.test(path)) return article;
+  if (host.endsWith('.copernicus.org') && /^\/preprints\/(\d{4})\/[\w-]+-\1-\d+\/?$/.test(path)) return article;
+  if (host === 'hindawi.com' && /^\/journals\/[\w-]+\/\d{4}\/\d+\/?$/i.test(path)) return article;
+  return isPdf || PUBLISHER_PAPER_PATH_RE.test(path) ? article : null;
 }
 
 function researcherProfileContext(url = '') {

@@ -1923,7 +1923,7 @@
         },
         {
           "q": "論文向けの追加機能4つはどのサイトで使えますか？",
-          "a": "alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、Europe PMC、Semantic Scholar、対応する出版社のサイトで個別の論文を開いてください。メニューはページのURLによって変わります。Google Scholar の検索結果、臨床試験の登録情報、通常のPDFには別のメニューが表示されます。"
+          "a": "alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、PubMed Central、Europe PMC、PLOS、Semantic Scholar、対応する出版社のサイトで個別の論文を開いてください。メニューはページのURLによって変わります。Google Scholar の検索結果、臨床試験の登録情報、通常のPDFには別のメニューが表示されます。"
         }
       ],
       "tutorial": {

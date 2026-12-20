@@ -1923,7 +1923,7 @@
         },
         {
           "q": "Laman manakah yang memaparkan empat tindakan tambahan untuk makalah?",
-          "a": "Cari tindakan ini pada halaman makalah individu di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar dan laman penerbit yang disokong. Menu bergantung pada URL halaman. Hasil carian Google Scholar, rekod percubaan klinikal dan fail PDF biasa mempunyai menu yang berbeza."
+          "a": "Cari tindakan ini pada halaman makalah individu di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar dan laman penerbit yang disokong. Menu bergantung pada URL halaman. Hasil carian Google Scholar, rekod percubaan klinikal dan fail PDF biasa mempunyai menu yang berbeza."
         }
       ],
       "tutorial": {

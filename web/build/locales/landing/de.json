@@ -1923,7 +1923,7 @@
         },
         {
           "q": "Auf welchen Websites gibt es die vier zusätzlichen Aktionen für Papers?",
-          "a": "Sie finden sie auf den Seiten einzelner Papers bei alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar und unterstützten Verlagen. Entscheidend ist die Seitenadresse. Für Suchergebnisse bei Google Scholar, Einträge in Studienregistern und gewöhnliche PDFs gibt es andere Menüs."
+          "a": "Sie finden sie auf den Seiten einzelner Papers bei alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar und unterstützten Verlagen. Entscheidend ist die Seitenadresse. Für Suchergebnisse bei Google Scholar, Einträge in Studienregistern und gewöhnliche PDFs gibt es andere Menüs."
         }
       ],
       "tutorial": {

@@ -1923,7 +1923,7 @@
         },
         {
           "q": "Situs mana yang menampilkan empat tindakan tambahan untuk artikel ilmiah?",
-          "a": "Buka halaman masing-masing artikel di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar, atau situs penerbit yang didukung. Menu bergantung pada URL halaman. Hasil pencarian Google Scholar, catatan uji klinis, dan PDF biasa memiliki menu yang berbeda."
+          "a": "Buka halaman masing-masing artikel di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar, atau situs penerbit yang didukung. Menu bergantung pada URL halaman. Hasil pencarian Google Scholar, catatan uji klinis, dan PDF biasa memiliki menu yang berbeda."
         }
       ],
       "tutorial": {

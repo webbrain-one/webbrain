@@ -193,6 +193,7 @@ test('research comparisons have linked sources and reachable headings in every l
   const pageHtml = (slug, code) => read(`../${slug}/${code === 'en' ? '' : `${code}/`}index.html`);
   for (const code of locales) {
     const html = pageHtml('ai-research-assistant', code);
+    assert.match(html, /PubMed Central.{1,12}Europe PMC.{1,12}PLOS/, code);
     assert.ok(html.includes(read('./comparisons.css').trim()), `${code}: comparison styles`);
     for (const [slug, product, storeId] of [
       ['ai-page-summarizer', 'moonlight', 'lhipdkibljepmfojllcfflfflhflcbgi'],

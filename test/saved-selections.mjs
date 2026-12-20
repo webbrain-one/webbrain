@@ -45,7 +45,7 @@ function background(t) {
 }
 
 test('the two selection builds stay identical', async () => {
-  for (const path of ['ui/saved-selections.js', 'content/selection-shortcut.js', 'selection-shortcut-i18n.js']) {
+  for (const path of ['ui/saved-selections.js', 'ui/paper-links.js', 'content/selection-shortcut.js', 'selection-shortcut-i18n.js']) {
     assert.equal(await readFile('src/chrome/src/' + path, 'utf8'), await readFile('src/firefox/src/' + path, 'utf8'));
   }
 });
@@ -59,6 +59,19 @@ test('source links omit credentials, sensitive paths, non-public hosts and track
   assert.equal(selections.selectionSourceUrl('https://me:secret@site.org/study?token=abc#secret'), 'https://site.org/study');
   assert.equal(selections.selectionSourceUrl('https://openreview.net/forum?id=abcd&utm=test'), 'https://openreview.net/forum?id=abcd');
   assert.equal(selections.selectionSourceUrl(pageUrl, 4), 'https://example.org/paper#page=4');
+});
+
+test('saved research links keep validated article identifiers and drop other query data', () => {
+  const safe = selections.selectionSourceUrl;
+  const plos = 'https://journals.plos.org/plosone/article';
+  const doi = '10.1371%2Fjournal.pone.0089172';
+  assert.equal(safe(plos + '?token=secret&id=10.1371/journal.pone.0089172#text'), plos + '?id=' + doi);
+  assert.equal(safe(plos + '/file?id=' + doi + '&type=printable&token=secret'), plos + '/file?id=' + doi + '&type=printable');
+  assert.equal(safe(plos + '?id=' + doi + '%26token=secret'), plos);
+  assert.equal(safe('https://openreview.net/pdf?id=fp6t3F669F&token=secret'), 'https://openreview.net/pdf?id=fp6t3F669F');
+  assert.equal(safe('https://openreview.net/profile?id=fp6t3F669F'), 'https://openreview.net/profile');
+  const scielo = 'https://ve.scielo.org/scielo.php?script=sci_arttext&pid=S0798-97922005000100003';
+  assert.equal(safe(scielo + '&session=secret'), scielo);
 });
 
 test('clipboard formats handle untrusted text literally and only use available metadata', async t => {

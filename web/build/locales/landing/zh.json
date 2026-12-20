@@ -1923,7 +1923,7 @@
         },
         {
           "q": "哪些网站提供这四项额外的论文操作？",
-          "a": "可在 alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、Europe PMC、Semantic Scholar 和受支持的出版商网站上打开单篇论文查看。菜单取决于页面网址。Google Scholar 搜索结果、临床试验记录和普通 PDF 的菜单各不相同。"
+          "a": "可在 alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、PubMed Central、Europe PMC、PLOS、Semantic Scholar 和受支持的出版商网站上打开单篇论文查看。菜单取决于页面网址。Google Scholar 搜索结果、临床试验记录和普通 PDF 的菜单各不相同。"
         }
       ],
       "tutorial": {

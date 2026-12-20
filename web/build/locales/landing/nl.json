@@ -1923,7 +1923,7 @@
         },
         {
           "q": "Op welke sites vind ik de vier extra acties voor papers?",
-          "a": "Je vindt ze op de pagina’s van afzonderlijke papers op alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar en ondersteunde uitgeverssites. De URL van de pagina bepaalt welk menu je ziet. Zoekresultaten van Google Scholar, registraties van klinische studies en gewone pdf’s hebben andere menu’s."
+          "a": "Je vindt ze op de pagina’s van afzonderlijke papers op alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar en ondersteunde uitgeverssites. De URL van de pagina bepaalt welk menu je ziet. Zoekresultaten van Google Scholar, registraties van klinische studies en gewone pdf’s hebben andere menu’s."
         }
       ],
       "tutorial": {

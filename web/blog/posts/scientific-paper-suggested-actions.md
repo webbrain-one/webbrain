@@ -76,11 +76,14 @@ WebBrain checks the tab URL before it reads the paper. The domain and the path b
 
 - **alphaXiv** supports individual paper pages, including localized views, versioned arXiv papers and native alphaXiv preprints. The prompts ask the model to distinguish the original paper from reader comments and AI summaries.
 - **arXiv** supports abstract, PDF and HTML views under `/abs/`, `/pdf/` and `/html/`, including version numbers.
-- **Preprints and indexes**: bioRxiv and medRxiv, PubMed in both its canonical `pubmed.ncbi.nlm.nih.gov/<pmid>/` form and the legacy `/pubmed/<pmid>` path, Europe PMC, Semantic Scholar paper pages, DOIs resolved through `doi.org`.
-- **Research platforms** include OpenReview forums with a paper ID, ResearchGate publication pages, Connected Papers graphs and APA PsycNet records.
+- **PubMed and PubMed Central** both work. Open a [PubMed record](https://pubmed.ncbi.nlm.nih.gov/9500320/) for the abstract or a [PMC article](https://pmc.ncbi.nlm.nih.gov/articles/PMC8692462/) for the full text. WebBrain also recognizes PMC article PDFs, older NCBI links under `/pmc/articles/` and `/pubmed/`, and Europe PMC records.
+- **Preprints and indexes** include bioRxiv and medRxiv papers with either DOI prefix (`10.1101` or `10.64898`), eLife reviewed preprints, Copernicus preprints, Semantic Scholar papers and DOI links on `doi.org`.
+- **Research platforms** include OpenReview forums and paper PDFs, ResearchGate publications, Academia.edu papers, Connected Papers graphs and APA PsycNet records.
 - **Publisher and repository sites** include Nature, Science, ScienceDirect, Springer, PLOS, MDPI, Frontiers, ACM Digital Library, IEEE Xplore, Cell, The Lancet, NEJM, BMJ, Oxford and Cambridge University Press, Hindawi, Copernicus, SAGE, Taylor & Francis, Wiley, Academia.edu, eLife, ACS, PNAS, Karger, SPIE, BioMed Central, SciELO and Lens. WebBrain recognizes specific article, full-text, DOI and PDF paths on these sites.
 
-For example, a PubMed record at `pubmed.ncbi.nlm.nih.gov/9500320/` gets all ten actions. PubMed Central links under `pmc.ncbi.nlm.nih.gov/articles/` and the PLOS `/plosone/article?id=…` route fall outside the current rules. When available, try the corresponding PubMed record or preprint.
+On **PLOS**, open the article or its printable PDF. Keep the `?id=10.1371/…` part of the address when sharing a link. It tells WebBrain which paper you mean. The menu also recognizes Oxford Academic abstract pages, MDPI articles with an X in the journal identifier, and both classic and Brazilian SciELO article links.
+
+If you opened a single figure on PMC or a supplementary file on PLOS, go back to the main article for all ten actions. A publisher may show only an abstract. WebBrain can work with the text you can access.
 
 Google Scholar search results and author profiles have separate suggestions. ClinicalTrials.gov study records retain the six original shortcuts. PubChem compound records and PDFs from unrelated sites have their own actions.
 
