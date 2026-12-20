@@ -36,6 +36,22 @@ Only the final text enters the editable draft. Review it before sending.
 No microphone data goes to chat, research or trace uploads through dictation.
 Submitted text follows the normal chat and history settings.
 
+### Companion voice commands
+
+On macOS, enable the offline shortcut in Companion for the current session.
+Copy a pairing key from Companion into **Settings → Speech** in one profile.
+The extension keeps the key in local storage. Clear it there to stop polling
+or revoke it in Companion to invalidate all copies. The extension uses this
+key to authenticate loopback polls and replies. Neither the key nor the
+shortcut recording is sent over this connection.
+
+Hold **Control + Shift + Space** and release after speaking. Tab changes
+and page scrolling run immediately in a focused, non-private browser window.
+Ask and Act requests need a visible WebBrain panel with an empty draft.
+Review or edit the request before sending it to the normal chat flow. Changing
+tabs, navigating or leaving the panel dismisses the review. Browser pairing
+does not enable the microphone, install a model or authorize desktop control.
+
 ### Page actions and saved selections
 
 **Show on page**, section navigation, link previews, citation formatting and

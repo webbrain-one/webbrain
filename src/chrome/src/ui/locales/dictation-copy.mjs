@@ -27,6 +27,10 @@ const labels = {
 export function dictationCopy(code) {
   const [consent, remember, revoke, description, auto] = labels[code] || labels.en;
   return {
+    'dictation.pair': code === 'tr'
+      ? 'Companion’da çevrimdışı dikte kısayolunu açıp eşleme anahtarını buraya yapıştırın. Sekme ve kaydırma komutları hemen çalışır. Ask ve Act için WebBrain panelini açık ve mesaj kutusunu boş bırakın.'
+      : 'Enable the offline dictation shortcut in Companion, then paste its pairing key here. Tab and scroll commands run immediately. For Ask and Act, keep the panel open with an empty draft to review requests.',
+    'dictation.paired': code === 'tr' ? 'Anahtar kaydedildi' : 'Key saved',
     'dictation.install': code === 'tr'
       ? 'WebBrain Companion’ı açıp Modeller → Çevrimdışı dikte bölümünden Whisper’ı yükleyin. Ses bu cihazda kalır.'
       : 'Open WebBrain Companion and install Whisper under Models → Offline dictation. Audio stays on this computer.',

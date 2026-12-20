@@ -164,6 +164,7 @@ test('early stop queues audio before commit and accepts a single corrected final
   globalThis.WebSocket = class {
     constructor() { socket = this; }
     readyState = 1;
+    bufferedAmount = 0;
     send(value) { sent.push(typeof value === 'string' ? JSON.parse(value) : value.length); }
     close() {}
     event(message) { this.onmessage({ data: JSON.stringify(message) }); }
@@ -177,6 +178,8 @@ test('early stop queues audio before commit and accepts a single corrected final
   await new Promise(resolve => setImmediate(resolve));
   socket.onopen();
   assert.deepEqual(sent, [{ ticket: 'test' }]);
+  // A slow but successful connection can have over 10s queued before ready.
+  socket.bufferedAmount = 24000 * 2 * 12;
   socket.event({ type: 'ready' });
   assert.deepEqual(sent, [{ ticket: 'test' }, 2400, { type: 'commit' }]);
   socket.event({ type: 'completed', text: 'Hello' });

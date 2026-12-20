@@ -2,6 +2,7 @@ import { CLOUD_URL, MAX_SECONDS, RATE, speechHeaders } from './dictation-audio.j
 
 // Buffer only while the ticket and upstream session are negotiated. A
 // provider error after admission never replays the recording or bills twice.
+const CONNECT_SECONDS = 15;
 export function liveDictation(target, signal, { preview, failed, limit }) {
   let socket;
   let state = 'connecting';
@@ -10,7 +11,7 @@ export function liveDictation(target, signal, { preview, failed, limit }) {
   let pending = [];
   let resolve;
   const result = new Promise(done => { resolve = done; });
-  const timer = setTimeout(() => fail(new Error('timeout')), 15000);
+  const timer = setTimeout(() => fail(new Error('timeout')), CONNECT_SECONDS * 1000);
 
   function close() {
     state = 'closed';
@@ -34,7 +35,7 @@ export function liveDictation(target, signal, { preview, failed, limit }) {
     }
     if (state === 'batch') return;
     try {
-      if (socket.readyState !== 1 || socket.bufferedAmount > RATE * 2 * 10) throw new Error('slow');
+      if (socket.readyState !== 1 || socket.bufferedAmount > RATE * 2 * CONNECT_SECONDS) throw new Error('slow');
       const part = chunk.subarray(0, remaining);
       socket.send(part);
       remaining -= part.length;
