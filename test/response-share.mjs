@@ -57,26 +57,48 @@ test('response share destination URLs paste only the generated link without prew
   );
 });
 
-test('buildShareTraceSummary projects sanitized events and falls back to DOM steps', () => {
-  const fromRecorded = buildShareTraceSummary({
-    run: { runId: 'run_123', mode: 'ask', model: 'WebBrain Compass', status: 'completed', durationMs: 1850, stepCount: 2, toolCallCount: 1 },
+test('buildShareTraceSummary preserves already-projected tool outcomes and falls back to real DOM steps', () => {
+  // Default metadata-only recorded events have resultStatus/resultErrorCode without raw result.
+  const fromMetadataOnly = buildShareTraceSummary({
+    run: { runId: 'run_123', mode: 'act', model: 'WebBrain Compass', status: 'partial', durationMs: 1850, stepCount: 2, toolCallCount: 2 },
     events: [
       { seq: 1, ts: 1000, kind: 'tool', data: { name: 'read_page', resultStatus: 'ok', latencyMs: 240, args: { secret: 'should-be-stripped' } } },
-      { seq: 2, ts: 1200, kind: 'screenshot', data: { screenshot_base64: PNG_1X1 } },
+      { seq: 2, ts: 1200, kind: 'tool', data: { name: 'click_ax', resultStatus: 'error', resultErrorCode: 'target_not_found', latencyMs: 185 } },
+      { seq: 3, ts: 1300, kind: 'screenshot', data: { screenshot_base64: PNG_1X1 } },
     ],
   });
-  assert.equal(fromRecorded.runId, 'run_123');
-  assert.equal(fromRecorded.steps.length, 1);
-  assert.equal(fromRecorded.steps[0].tool, 'read_page');
-  assert.equal(fromRecorded.steps[0].summary, '240 ms');
-  assert.equal(JSON.stringify(fromRecorded).includes('should-be-stripped'), false);
-  assert.equal(JSON.stringify(fromRecorded).includes('data:image/png'), false);
+  assert.equal(fromMetadataOnly.runId, 'run_123');
+  assert.equal(fromMetadataOnly.steps.length, 2);
+  assert.equal(fromMetadataOnly.steps[0].tool, 'read_page');
+  assert.equal(fromMetadataOnly.steps[0].status, 'ok');
+  assert.equal(fromMetadataOnly.steps[0].summary, '240 ms');
+  assert.equal(fromMetadataOnly.steps[1].tool, 'click_ax');
+  assert.equal(fromMetadataOnly.steps[1].status, 'error');
+  assert.equal(fromMetadataOnly.steps[1].summary, 'target_not_found · 185 ms');
+  assert.equal(JSON.stringify(fromMetadataOnly).includes('should-be-stripped'), false);
+  assert.equal(JSON.stringify(fromMetadataOnly).includes('data:image/png'), false);
+
+  // Lossless recorded events with raw result still project status/error safely.
+  const fromLossless = buildShareTraceSummary({
+    run: { runId: 'run_456', status: 'completed' },
+    events: [
+      { seq: 1, ts: 1000, kind: 'tool', data: { name: 'navigate', latencyMs: 90, result: { error: 'blocked', code: 'permission_denied', rawSecret: 'never-leak' } } },
+    ],
+  });
+  assert.equal(fromLossless.steps[0].status, 'error');
+  assert.equal(fromLossless.steps[0].summary, 'permission_denied · 90 ms');
+  assert.equal(JSON.stringify(fromLossless).includes('never-leak'), false);
 
   const fromDom = buildShareTraceSummary({
-    domSteps: [{ label: 'Read page', status: 'done' }, { label: 'Summarize', status: 'ok' }],
+    domSteps: [
+      { label: 'Read page', tool: 'read_page', status: 'done' },
+      { label: 'Click Submit', tool: 'click_ax', status: 'error' },
+    ],
   });
   assert.equal(fromDom.steps.length, 2);
   assert.equal(fromDom.steps[0].label, 'Read page');
+  assert.equal(fromDom.steps[0].tool, 'read_page');
+  assert.equal(fromDom.steps[1].status, 'error');
 });
 
 for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
@@ -123,13 +145,20 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         <div class="message user"><div class="message-content"><div class="message-text">Summarize the quarterly report</div></div></div>
         <div class="message assistant" data-run-id="run_test_1">
           <div class="message-content">
-            <div class="progress-log"><div class="progress-step done"><span class="step-label">Read page</span></div></div>
+            <div class="steps-container">
+              <div class="step-item done" data-tool="read_page"><span class="step-icon check">✓</span><span class="step-label">Read page</span><button class="step-details-toggle">Details</button></div>
+              <div class="step-item done" data-tool="click_ax"><span class="step-icon fail">✗</span><span class="step-label">Click Submit</span><button class="step-details-toggle">Details</button></div>
+            </div>
             <div class="message-text"><p>Revenue grew 18% year over year.</p><p>Operating margin improved by 240 bps.</p></div>
             <button type="button" class="msg-share-btn">Share</button>
             <button type="button" class="msg-copy-btn">Copy</button>
           </div>
         </div>
       `;
+
+      window.__mode = 'normal';
+      window.__resolveShot = null;
+      window.__resolveDevice = null;
 
       const { installResponseShare } = await import('/src/ui/response-share.js');
       const controller = installResponseShare({
@@ -139,13 +168,26 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         model: () => 'WebBrain Compass',
         mode: () => 'ask',
         getTab: async () => ({ id: 42, url: 'https://alice:pw@example.org/q4-report', title: 'Q4 Report' }),
-        deviceId: async () => 'device-guid-test-1234',
+        deviceId: async () => {
+          if (window.__mode === 'race' || window.__mode === 'close-during-device') {
+            return await new Promise((resolve) => { window.__resolveDevice = resolve; });
+          }
+          return 'device-guid-test-1234';
+        },
         getMessageText: (assistantEl) => assistantEl.querySelector('.message-text').innerText,
-        readTrace: async (_tabId, runId) => ({
-          run: { runId, mode: 'ask', model: 'WebBrain Compass', status: 'completed', durationMs: 1200, stepCount: 1, toolCallCount: 1 },
-          events: [{ seq: 1, ts: 1000, kind: 'tool', data: { tool: 'read_page', resultStatus: 'ok' } }],
-        }),
-        captureScreenshot: async () => png,
+        readTrace: async (_tabId, runId) => {
+          if (window.__mode === 'dom-fallback') return null;
+          return {
+            run: { runId, mode: 'ask', model: 'WebBrain Compass', status: 'completed', durationMs: 1200, stepCount: 1, toolCallCount: 1 },
+            events: [{ seq: 1, ts: 1000, kind: 'tool', data: { name: 'read_page', resultStatus: 'ok', latencyMs: 150 } }],
+          };
+        },
+        captureScreenshot: async () => {
+          if (window.__mode === 'race') {
+            return await new Promise((resolve) => { window.__resolveShot = resolve; });
+          }
+          return png;
+        },
         openUrl: async (url) => { window.__openedUrls.push(url); },
         fetchImpl: async (url, init) => {
           const entry = { url, method: init.method, headers: init.headers, body: init.body ? JSON.parse(init.body) : null };
@@ -245,6 +287,54 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.equal(excerptReq.body.scope, 'excerpt');
     assert.equal(excerptReq.body.response_text, 'Operating margin improved by 240 bps.');
     assert.equal(excerptReq.body.screenshot, undefined);
+    await page.locator('.rs-close').click();
+
+    // 3. Real DOM .step-item fallback works when recorded trace is unavailable (preserving ok and fail statuses).
+    await page.evaluate(() => { window.__mode = 'dom-fallback'; });
+    await page.locator('.msg-share-btn').click({ force: true });
+    await dialog.waitFor({ state: 'visible' });
+    await page.locator('#rs-opt-screenshot:not(:disabled)').waitFor({ state: 'attached' });
+    assert.equal(await page.locator('#rs-opt-trace').isChecked(), true);
+    await page.locator('.rs-primary').click();
+    await page.locator('.rs-url-input').waitFor({ state: 'visible' });
+    const domTraceReq = await page.evaluate(() => window.__requests[3]);
+    assert.deepEqual(domTraceReq.body.trace.steps, [
+      { seq: 1, kind: 'tool', label: 'Read page', tool: 'read_page', status: 'done' },
+      { seq: 2, kind: 'tool', label: 'Click Submit', tool: 'click_ax', status: 'error' },
+    ]);
+    await page.locator('.rs-close').click();
+
+    // 4. Snapshot reviewed options before deviceId() await: a late-resolving screenshot must never be uploaded unreviewed.
+    await page.evaluate(() => { window.__mode = 'race'; });
+    await page.locator('.msg-share-btn').click({ force: true });
+    await dialog.waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#rs-opt-screenshot').isDisabled(), true);
+    await page.locator('.rs-primary').click();
+    // Screenshot finishes AFTER user clicked Create while deviceId() is still pending.
+    await page.evaluate((png) => {
+      window.__resolveShot(png);
+    }, PNG_1X1);
+    await page.evaluate(() => new Promise((r) => setTimeout(r, 20)));
+    await page.evaluate(() => {
+      window.__resolveDevice('device-late-1');
+    });
+    await page.locator('.rs-url-input').waitFor({ state: 'visible' });
+    const raceReq = await page.evaluate(() => window.__requests[4]);
+    assert.equal(raceReq.body.screenshot, undefined, 'unreviewed screenshot resolving after Create click must not be uploaded');
+    await page.locator('.rs-close').click();
+
+    // 5. Closing the dialog during deviceId() lookup aborts publication before fetch runs.
+    const countBeforeCancel = await page.evaluate(() => window.__requests.length);
+    await page.evaluate(() => { window.__mode = 'close-during-device'; });
+    await page.locator('.msg-share-btn').click({ force: true });
+    await dialog.waitFor({ state: 'visible' });
+    await page.locator('.rs-primary').click();
+    await page.locator('.rs-close').click();
+    await page.evaluate(() => {
+      window.__resolveDevice('device-cancelled-2');
+    });
+    await page.evaluate(() => new Promise((r) => setTimeout(r, 30)));
+    assert.equal(await page.evaluate(() => window.__requests.length), countBeforeCancel, 'closing dialog during deviceId() await must prevent publication');
 
     assert.deepEqual(errors, []);
   });

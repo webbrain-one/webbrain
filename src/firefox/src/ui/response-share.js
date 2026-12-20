@@ -55,14 +55,30 @@ function cleanText(value, maxChars = MAX_RESPONSE_CHARS) {
 function summarizeTraceStep(event) {
   if (!event || typeof event !== 'object') return null;
   const kind = String(event.kind || '').trim();
-  const data = projectTraceEventData(kind, event.data || {});
+  const rawData = event.data && typeof event.data === 'object' && !Array.isArray(event.data) ? event.data : {};
+  const data = projectTraceEventData(kind, rawData);
   if (kind === 'tool' || kind === 'tool_call' || kind === 'tool_result') {
-    const tool = String(data.tool || data.name || event.data?.tool || event.data?.name || '').trim();
-    const status = String(data.resultStatus || data.status || (data.error || data.resultErrorCode ? 'error' : 'ok')).trim();
+    const tool = String(data.tool || data.name || rawData.tool || rawData.name || '').trim();
+    // Default metadata-only traces already projected raw tool results into
+    // resultStatus/resultErrorCode; re-projecting without rawData.result turns
+    // resultStatus into 'unknown' and drops resultErrorCode.
+    const rawResultAbsent = rawData.result === undefined;
+    const preservedStatus = rawResultAbsent && typeof rawData.resultStatus === 'string' && rawData.resultStatus.trim()
+      ? rawData.resultStatus.trim()
+      : '';
+    const projectedStatus = typeof data.resultStatus === 'string' && data.resultStatus.trim()
+      ? data.resultStatus.trim()
+      : (typeof data.status === 'string' && data.status.trim() ? data.status.trim() : '');
+    const rawErrorCode = rawData.resultErrorCode || rawData.errorCode;
+    const errorCode = rawResultAbsent && typeof rawErrorCode === 'string' && rawErrorCode.trim()
+      ? rawErrorCode.trim()
+      : String(data.resultErrorCode || data.errorCode || '').trim();
+    const status = preservedStatus || projectedStatus || (errorCode ? 'error' : 'ok');
     const summaryParts = [];
-    if (data.resultErrorCode) summaryParts.push(String(data.resultErrorCode));
-    if (Number.isFinite(Number(data.latencyMs)) && Number(data.latencyMs) > 0) {
-      summaryParts.push(`${Math.round(Number(data.latencyMs))} ms`);
+    if (errorCode) summaryParts.push(errorCode);
+    const latencyMs = Number(data.latencyMs ?? rawData.latencyMs);
+    if (Number.isFinite(latencyMs) && latencyMs > 0) {
+      summaryParts.push(`${Math.round(latencyMs)} ms`);
     }
     return {
       seq: Number(event.seq) || 0,
@@ -75,13 +91,14 @@ function summarizeTraceStep(event) {
     };
   }
   if (kind === 'error') {
+    const code = String(data.code || rawData.errorCode || rawData.code || '').trim();
     return {
       seq: Number(event.seq) || 0,
       ts: Number(event.ts) || 0,
       kind: 'error',
       label: 'Error',
       status: 'error',
-      summary: String(data.errorCode || data.code || 'Run error').slice(0, 240),
+      summary: (code || 'Run error').slice(0, 240),
     };
   }
   if (kind === 'plan' || kind === 'decision' || kind === 'clarify') {
@@ -104,23 +121,30 @@ function summarizeTraceStep(event) {
 export function buildShareTraceSummary({ run = null, events = [], domSteps = [] } = {}) {
   let steps = [];
   if (Array.isArray(events) && events.length > 0) {
-    const sanitized = sanitizeTraceExport({ runs: [{ run: run || {}, events }] }, { allRuns: true });
-    const cleanEntry = sanitized?.runs?.[0] || { run: run || {}, events };
-    steps = (cleanEntry.events || [])
+    // Project safe metadata before export sanitization so keys like result.code
+    // are read as resultErrorCode instead of being masked as generic "code"
+    // fields, while raw args/results never enter the shared payload.
+    steps = events
       .map(summarizeTraceStep)
       .filter(Boolean)
       .slice(0, MAX_TRACE_STEPS);
-    run = cleanEntry.run || run;
   }
 
   if (steps.length === 0 && Array.isArray(domSteps) && domSteps.length > 0) {
     steps = domSteps.slice(0, MAX_TRACE_STEPS).map((step, index) => ({
       seq: index + 1,
-      kind: 'step',
+      kind: step.tool ? 'tool' : 'step',
       label: cleanText(step.label || step.text || 'Step', 180) || 'Step',
+      ...(step.tool ? { tool: cleanText(step.tool, 80) } : {}),
       status: cleanText(step.status || 'done', 40) || 'done',
       ...(step.summary ? { summary: cleanText(step.summary, 240) } : {}),
     }));
+  }
+
+  if (steps.length > 0 || run) {
+    const sanitized = sanitizeTraceExport({ runs: [{ run: run || {}, events: steps }] }, { allRuns: true });
+    run = sanitized?.runs?.[0]?.run || run;
+    steps = sanitized?.runs?.[0]?.events || steps;
   }
 
   if (!run && steps.length === 0) return null;
@@ -142,17 +166,35 @@ export function buildShareTraceSummary({ run = null, events = [], domSteps = [] 
 
 export function extractDomProgressSteps(assistantEl) {
   if (!assistantEl) return [];
-  const items = assistantEl.querySelectorAll('.progress-step');
+  const compactItems = assistantEl.querySelectorAll('.step-item');
   const out = [];
-  for (const item of items) {
-    const label = cleanText(item.querySelector('.step-label, .progress-step-label')?.textContent || item.textContent || '', 180);
+  if (compactItems.length > 0) {
+    for (const item of compactItems) {
+      const tool = cleanText(item.dataset?.tool || '', 80);
+      const label = cleanText(item.querySelector('.step-label')?.textContent || tool || '', 180);
+      if (!label) continue;
+      const failed = Boolean(item.querySelector('.step-icon.fail'))
+        || item.dataset?.rejectedCompletion === 'true'
+        || item.dataset?.doneLabelKey === 'sp.tool.done.failed'
+        || item.classList.contains('error')
+        || item.classList.contains('failed');
+      const status = failed
+        ? 'error'
+        : (item.querySelector('.step-icon.check') || item.classList.contains('done') ? 'done' : 'ok');
+      out.push({ label, ...(tool ? { tool } : {}), status });
+      if (out.length >= MAX_TRACE_STEPS) break;
+    }
+    return out;
+  }
+
+  const verboseItems = assistantEl.querySelectorAll('.tool-call');
+  for (const item of verboseItems) {
+    const tool = cleanText(item.dataset?.toolName || '', 80);
+    const label = cleanText(item.querySelector('.tool-call-name')?.textContent || tool || '', 180);
     if (!label) continue;
-    const status = item.classList.contains('error') || item.classList.contains('failed')
-      ? 'error'
-      : item.classList.contains('done') || item.classList.contains('completed')
-        ? 'done'
-        : 'ok';
-    out.push({ label, status });
+    const failed = item.dataset?.rejectedCompletion === 'true'
+      || Boolean(item.querySelector('.tool-result.error, .tool-result.failed'));
+    out.push({ label, ...(tool ? { tool } : {}), status: failed ? 'error' : 'done' });
     if (out.length >= MAX_TRACE_STEPS) break;
   }
   return out;
@@ -222,6 +264,7 @@ export async function createSharePage(payload, {
   endpoint = SHARE_API_ENDPOINT,
   deviceId = '',
   fetchImpl = globalThis.fetch,
+  signal = undefined,
 } = {}) {
   if (typeof fetchImpl !== 'function') throw new Error('Fetch unavailable.');
   const headers = {
@@ -229,13 +272,17 @@ export async function createSharePage(payload, {
     'X-WebBrain-Client': 'extension',
   };
   if (deviceId) headers['X-WebBrain-Device-Id'] = deviceId;
+  const timeoutSignal = typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(20000) : undefined;
+  const effectiveSignal = signal && timeoutSignal && typeof AbortSignal?.any === 'function'
+    ? AbortSignal.any([signal, timeoutSignal])
+    : (signal || timeoutSignal);
   const response = await fetchImpl(endpoint, {
     method: 'POST',
     credentials: 'omit',
     cache: 'no-store',
     headers,
     body: JSON.stringify(payload),
-    signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(20000) : undefined,
+    signal: effectiveSignal,
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data?.url) {
@@ -280,7 +327,7 @@ export function installResponseShare(host) {
   const titleEl = el('h2', '', 'rs-title');
   titleEl.id = 'response-share-title';
   dialog.setAttribute('aria-labelledby', titleEl.id);
-  const closeBtn = btn('×', () => dialog.close(), 'rs-close');
+  const closeBtn = btn('×', () => closeDialog(), 'rs-close');
   const top = el('div', '', 'rs-top');
   top.append(titleEl, closeBtn);
   const body = el('div', '', 'rs-body');
@@ -295,6 +342,7 @@ export function installResponseShare(host) {
 
   let activeSelection = null;
   let openSeq = 0;
+  let activeCreateAbort = null;
 
   function applySelectionShareLabel() {
     const label = t('sp.share.selection');
@@ -357,13 +405,31 @@ export function installResponseShare(host) {
     }
   });
 
+  function closeDialog() {
+    openSeq++;
+    activeCreateAbort?.abort();
+    activeCreateAbort = null;
+    if (dialog.open) dialog.close();
+    body.replaceChildren();
+  }
+
   dialog.addEventListener('click', (e) => {
     if (e.target !== dialog) return;
     const { left, right, top: tEdge, bottom } = dialog.getBoundingClientRect();
-    if (e.clientX < left || e.clientX > right || e.clientY < tEdge || e.clientY > bottom) dialog.close();
+    if (e.clientX < left || e.clientX > right || e.clientY < tEdge || e.clientY > bottom) closeDialog();
+  });
+  dialog.addEventListener('cancel', () => {
+    openSeq++;
+    activeCreateAbort?.abort();
+    activeCreateAbort = null;
   });
   dialog.addEventListener('close', () => {
+    // HTMLDialogElement.close() queues the 'close' event asynchronously; if
+    // the dialog was reopened before that task ran, leave the new session intact.
+    if (dialog.open) return;
     openSeq++;
+    activeCreateAbort?.abort();
+    activeCreateAbort = null;
     body.replaceChildren();
   });
 
@@ -393,10 +459,13 @@ export function installResponseShare(host) {
   }
 
   async function openDialog(assistantEl, { selectedText = '' } = {}) {
-    const seq = ++openSeq;
     const fullText = cleanText(host.getMessageText?.(assistantEl) || '');
     const initialExcerpt = cleanText(selectedText);
     if (!fullText && !initialExcerpt) return;
+
+    const seq = ++openSeq;
+    activeCreateAbort?.abort();
+    activeCreateAbort = null;
 
     const promptText = extractPrecedingUserPrompt(assistantEl);
     const runId = String(assistantEl?.dataset?.runId || '').trim();
@@ -461,20 +530,32 @@ export function installResponseShare(host) {
       return { row, input, main, sub };
     }
 
-    const pageOpt = makeOptionRow('rs-opt-page', t('sp.share.include.page'), (v) => { state.includePage = v; });
+    const userToggled = { page: false, prompt: false, trace: false, screenshot: false };
+
+    const pageOpt = makeOptionRow('rs-opt-page', t('sp.share.include.page'), (v) => {
+      userToggled.page = true;
+      state.includePage = v;
+    });
     pageOpt.input.disabled = true;
     pageOpt.sub.textContent = t('sp.share.loading');
 
-    const promptOpt = makeOptionRow('rs-opt-prompt', t('sp.share.include.prompt'), (v) => { state.includePrompt = v; });
+    const promptOpt = makeOptionRow('rs-opt-prompt', t('sp.share.include.prompt'), (v) => {
+      userToggled.prompt = true;
+      state.includePrompt = v;
+    });
     promptOpt.input.checked = state.includePrompt;
     promptOpt.input.disabled = !promptText;
     promptOpt.sub.textContent = promptText ? promptText.slice(0, 80) + (promptText.length > 80 ? '…' : '') : t('sp.share.unavailable');
 
-    const traceOpt = makeOptionRow('rs-opt-trace', t('sp.share.include.trace'), (v) => { state.includeTrace = v; });
+    const traceOpt = makeOptionRow('rs-opt-trace', t('sp.share.include.trace'), (v) => {
+      userToggled.trace = true;
+      state.includeTrace = v;
+    });
     traceOpt.input.checked = state.includeTrace;
     traceOpt.sub.textContent = state.trace ? t('sp.share.trace_steps', { count: state.trace.steps.length }) : t('sp.share.loading');
 
     const shotOpt = makeOptionRow('rs-opt-screenshot', t('sp.share.include.screenshot'), (v) => {
+      userToggled.screenshot = true;
       state.includeScreenshot = v;
       shotPreview.hidden = !v || !state.screenshot;
     });
@@ -528,22 +609,25 @@ export function installResponseShare(host) {
     const tabTask = (async () => {
       try {
         const tab = tabId != null && host.getTab ? await host.getTab(tabId) : (tabId != null && api?.tabs?.get ? await api.tabs.get(tabId) : null);
-        if (seq !== openSeq || !dialog.open) return;
+        if (seq !== openSeq || !dialog.open || state.creating) return;
         const cleanUrl = sanitizeHttpUrl(tab?.url || '');
         if (cleanUrl) {
           state.sourceUrl = cleanUrl;
           state.sourceTitle = cleanText(tab?.title || '', 300);
-          state.includePage = true;
           pageOpt.input.disabled = false;
-          pageOpt.input.checked = true;
+          if (!userToggled.page) {
+            state.includePage = true;
+            pageOpt.input.checked = true;
+          }
           pageOpt.sub.textContent = state.sourceTitle || cleanUrl;
         } else {
           pageOpt.input.disabled = true;
           pageOpt.input.checked = false;
+          state.includePage = false;
           pageOpt.sub.textContent = t('sp.share.unavailable');
         }
       } catch {
-        if (seq !== openSeq || !dialog.open) return;
+        if (seq !== openSeq || !dialog.open || state.creating) return;
         pageOpt.input.disabled = true;
         pageOpt.sub.textContent = t('sp.share.unavailable');
       }
@@ -552,13 +636,15 @@ export function installResponseShare(host) {
     const traceTask = (async () => {
       try {
         const loaded = typeof host.readTrace === 'function' ? await host.readTrace(tabId, runId) : null;
-        if (seq !== openSeq || !dialog.open) return;
+        if (seq !== openSeq || !dialog.open || state.creating) return;
         const summary = loaded ? buildShareTraceSummary({ ...loaded, domSteps }) : state.trace;
         if (summary) {
           state.trace = summary;
-          state.includeTrace = true;
           traceOpt.input.disabled = false;
-          traceOpt.input.checked = true;
+          if (!userToggled.trace) {
+            state.includeTrace = true;
+            traceOpt.input.checked = true;
+          }
           const count = summary.steps?.length || 0;
           traceOpt.sub.textContent = count > 0
             ? t('sp.share.trace_steps', { count })
@@ -566,10 +652,11 @@ export function installResponseShare(host) {
         } else {
           traceOpt.input.disabled = true;
           traceOpt.input.checked = false;
+          state.includeTrace = false;
           traceOpt.sub.textContent = t('sp.share.unavailable');
         }
       } catch {
-        if (seq !== openSeq || !dialog.open) return;
+        if (seq !== openSeq || !dialog.open || state.creating) return;
         if (!state.trace) {
           traceOpt.input.disabled = true;
           traceOpt.input.checked = false;
@@ -583,25 +670,28 @@ export function installResponseShare(host) {
         const rawShot = typeof host.captureScreenshot === 'function' && tabId != null
           ? await host.captureScreenshot(tabId)
           : null;
-        if (seq !== openSeq || !dialog.open) return;
+        if (seq !== openSeq || !dialog.open || state.creating) return;
         const prepared = rawShot ? await prepareShareScreenshot(rawShot) : null;
-        if (seq !== openSeq || !dialog.open) return;
+        if (seq !== openSeq || !dialog.open || state.creating) return;
         if (prepared) {
           state.screenshot = prepared;
           state.screenshotReady = true;
-          state.includeScreenshot = true;
           shotOpt.input.disabled = false;
-          shotOpt.input.checked = true;
+          if (!userToggled.screenshot) {
+            state.includeScreenshot = true;
+            shotOpt.input.checked = true;
+          }
           shotOpt.sub.textContent = t('sp.share.screenshot_ready');
           shotPreview.src = prepared;
-          shotPreview.hidden = false;
+          shotPreview.hidden = !state.includeScreenshot;
         } else {
           shotOpt.input.disabled = true;
           shotOpt.input.checked = false;
+          state.includeScreenshot = false;
           shotOpt.sub.textContent = t('sp.share.unavailable');
         }
       } catch {
-        if (seq !== openSeq || !dialog.open) return;
+        if (seq !== openSeq || !dialog.open || state.creating) return;
         shotOpt.input.disabled = true;
         shotOpt.input.checked = false;
         shotOpt.sub.textContent = t('sp.share.unavailable');
@@ -613,28 +703,34 @@ export function installResponseShare(host) {
     async function handleCreate() {
       const responseText = activeResponseText();
       if (!responseText || state.creating) return;
+      // Snapshot the exact user-reviewed options synchronously before any await
+      // so background loaders cannot include unreviewed media or metadata.
+      const payload = {
+        scope: state.scope,
+        response_text: responseText,
+        ...(state.includePage && state.sourceTitle ? { title: state.sourceTitle.slice(0, 200) } : {}),
+        ...(state.includePrompt && promptText ? { prompt: promptText } : {}),
+        ...(state.includePage && state.sourceUrl ? { source_url: state.sourceUrl } : {}),
+        ...(state.includePage && state.sourceTitle ? { source_title: state.sourceTitle } : {}),
+        ...(modelLabel ? { model: modelLabel } : {}),
+        ...(modeLabel && ['ask', 'act', 'dev'].includes(modeLabel) ? { mode: modeLabel } : {}),
+        ...(state.includeTrace && state.trace ? { trace: state.trace } : {}),
+        ...(state.includeScreenshot && state.screenshot ? { screenshot: state.screenshot } : {}),
+      };
       state.creating = true;
       errorNote.hidden = true;
       createBtn.disabled = true;
       createBtn.textContent = t('sp.share.creating');
+      const abortController = typeof AbortController === 'function' ? new AbortController() : null;
+      activeCreateAbort = abortController;
       try {
         const deviceId = typeof host.deviceId === 'function' ? await host.deviceId().catch(() => '') : '';
-        const payload = {
-          scope: state.scope,
-          response_text: responseText,
-          ...(state.includePage && state.sourceTitle ? { title: state.sourceTitle.slice(0, 200) } : {}),
-          ...(state.includePrompt && promptText ? { prompt: promptText } : {}),
-          ...(state.includePage && state.sourceUrl ? { source_url: state.sourceUrl } : {}),
-          ...(state.includePage && state.sourceTitle ? { source_title: state.sourceTitle } : {}),
-          ...(modelLabel ? { model: modelLabel } : {}),
-          ...(modeLabel && ['ask', 'act', 'dev'].includes(modeLabel) ? { mode: modeLabel } : {}),
-          ...(state.includeTrace && state.trace ? { trace: state.trace } : {}),
-          ...(state.includeScreenshot && state.screenshot ? { screenshot: state.screenshot } : {}),
-        };
+        if (seq !== openSeq || !dialog.open) return;
         const created = await createSharePage(payload, {
           endpoint: host.endpoint || SHARE_API_ENDPOINT,
           deviceId,
           fetchImpl: host.fetchImpl || globalThis.fetch,
+          signal: abortController?.signal,
         });
         if (seq !== openSeq || !dialog.open) return;
         renderShareDestinations(created);
@@ -645,6 +741,8 @@ export function installResponseShare(host) {
         updateCreateButton();
         errorNote.textContent = err?.message || t('sp.share.error_create');
         errorNote.hidden = false;
+      } finally {
+        if (activeCreateAbort === abortController) activeCreateAbort = null;
       }
     }
 
