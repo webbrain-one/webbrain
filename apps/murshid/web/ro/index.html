@@ -1,0 +1,408 @@
+<!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/index.html and scripts/i18n/ro.json: edit those, then run npm run web:i18n. -->
+<html lang="ro" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murshid (previzualizare de dezvoltare) — browserul care știe drumul</title>
+<meta name="description" content="Previzualizare de dezvoltare. Murshid este un browser Chromium cu agentul WebBrain inclus: întreabă despre orice pagină, dă-i o sarcină și lasă-ți planurile tale de AI să o execute din tray-ul sistemului. Open source.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  // The top of the page is yellow unless this visitor chose red with the
+  // circle in the nav (site.js); set it before the first paint.
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Murshid — browserul care știe drumul">
+<meta property="og:description" content="Un browser Chromium cu WebBrain inclus. Întreabă, planifică, acționează — în filele tale.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/ro/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Murshid">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Murshid — browserul care știe drumul">
+<meta name="twitter:description" content="Un browser Chromium cu WebBrain inclus. Întreabă, planifică, acționează — în filele tale.">
+<meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
+<meta name="twitter:image:alt" content="Murshid">
+<link rel="canonical" href="https://murshid.one/ro/">
+<!-- the same page in each language (scripts/i18n/build.mjs writes the tr/, ar/, fa/, hi/, az/, he/, el/, ru/ and uk/ pages) -->
+<link rel="alternate" hreflang="en" href="https://murshid.one/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://157.230.3.9.sslip.io/js/pa-bjHnACahqEnYd2rajQW2D.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- the Ottoman ogee arch, in the units of whatever it frames -->
+    <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
+      <path d="M0 1 L0 .40 C0 .23 .16 .13 .34 .07 C.43 .04 .47 .03 .5 0 C.53 .03 .57 .04 .66 .07 C.84 .13 1 .23 1 .40 L1 1 Z"/>
+    </clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Sari la conținut</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Pagina principală Murshid">
+    <img src="../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid este o previzualizare de dezvoltare">Previzualizare dev</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="arc/">Pentru utilizatorii de Arc</a>
+    <a class="nav-link" href="docs/">Documentație</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid pe GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="#get"><span>Obține Murshid</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Limbă: Română"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>RO</span></summary>
+      <ul>
+        <li><a href="../" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../tr/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="../ku/" hreflang="ku" lang="ku" data-lang-link="ku">Kurdî</a></li>
+        <li><a href="../bg/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="./" hreflang="ro" lang="ro" data-lang-link="ro" aria-current="page">Română</a></li>
+        <li><a href="../ka/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Arată partea de sus în roșu" title="Fă partea de sus roșie" data-to-red="Fă partea de sus roșie" data-to-yellow="Fă partea de sus galbenă"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================================================================ HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    <h1 id="hero-title">Browserul<br>care știe<br><em>drumul.</em></h1>
+    <p class="lede">Murshid este un browser Chromium cu <strong>WebBrain</strong> în el. Întreabă despre pagina din fața ta sau încredințează-i o sarcină. Citește, dă click și tastează în filele tale în timp ce privești, și rulează pe planurile de AI pe care le ai deja.</p>
+    <div class="cta">
+      <a class="button" href="#get" data-get data-win="Descarcă pentru Windows" data-mac="Descarcă pentru macOS" data-linux="Descarcă pentru Linux"><span>Obține Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="https://webbrain.one">Descoperă WebBrain</a>
+    </div>
+    <p class="hero-note">
+      <a href="arc/">Vii de la Arc?</a> · <a href="docs/#mcp">MCP local pentru agenți</a>
+    </p>
+  </div>
+
+  <figure class="hero-art">
+    <div class="arch">
+      <img class="photo" src="../art/halftone/hero-yellow.webp" data-yellow="../art/halftone/hero-yellow.webp" data-red="../art/halftone/hero.webp" width="1120" height="1434" fetchpriority="high" alt="Un savant otoman cu turban alb, capul sprijinit pe mână, citind Coranul: o reproducere halftone după pictura lui Osman Hamdi Bey din 1902.">
+      <script>if (document.documentElement.dataset.hero === 'red') { const p = document.currentScript.previousElementSibling; p.src = p.dataset.red; }</script>
+    </div>
+    <svg class="arch-line" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 128 L0 51.2 C0 29.4 16 16.6 34 9 C43 5.1 47 3.8 50 0 C53 3.8 57 5.1 66 9 C84 16.6 100 29.4 100 51.2 L100 128"/>
+      <path class="inner" d="M3 128 L3 52 C3 31.6 18 19.5 35 12.4 C43.4 8.9 47 7.6 50 4.6 C53 7.6 56.6 8.9 65 12.4 C82 19.5 97 31.6 97 52 L97 128"/>
+    </svg>
+    <span class="finial" aria-hidden="true"></span>
+    <figcaption><span class="arabic" lang="ar">مرشد</span><span>Mürşid · călăuzul</span></figcaption>
+  </figure>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<!-- ========================================================== SCREENSHOT -->
+<section class="shot" aria-labelledby="shot-title">
+  <h2 class="visually-hidden" id="shot-title">Murshid în acțiune</h2>
+  <figure>
+    <picture>
+      <source type="image/avif" srcset="../art/screenshot/murshid-webbrain-1x.avif 1280w, ../art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+      <source type="image/webp" srcset="../art/screenshot/murshid-webbrain-1x.webp 1280w, ../art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+      <img src="../art/screenshot/murshid-webbrain.jpg" width="2560" height="1599" loading="lazy" decoding="async" alt="Browserul Murshid pe Windows. Articolul Wikipedia despre Ordinul Mevlevi este deschis într-o filă, iar panoul lateral WebBrain, de alături, a citit toată pagina și răspunde la &quot;Summarize this page&quot; cu un rezumat în puncte.">
+    </picture>
+    <figcaption>O captură reală de pe Windows cu Murshid, rugat să rezume pagina pe care se află. Versiune de previzualizare de dezvoltare, pe un profil nou, fără conturi.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================= CARRIES -->
+<section class="carries" id="carries" aria-labelledby="carries-title">
+  <header class="section-head">
+    <p class="eyebrow">Ce poartă călăuzul</p>
+    <h2 id="carries-title">Un browser complet,<br><em>și o minte pentru el.</em></h2>
+    <p>Îți organizezi filele și ceri ajutor de la WebBrain fără să părăsești pagina.</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#1 Navigare</p>
+      <h3>Filele, cum vrei tu</h3>
+      <p>Ține filele sus sau mută-le pe lateral. Grupează paginile înrudite și reia de unde ai rămas.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#2 Întreabă &amp; acționează</p>
+      <h3>Cere ajutor pe orice pagină</h3>
+      <p>Cere WebBrain să rezume un PDF sau să completeze un formular. Urmărește-l lucrând și oprește-l cu un singur click.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-tray.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#3 Abonamente</p>
+      <h3>Folosește planul tău de AI existent</h3>
+      <p>Autentifică-te în ChatGPT, Claude sau Gemini prin WebBrain Companion. Bara de instrumente arată cât din planul tău îți mai rămâne.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#4 Bara de comenzi</p>
+      <h3>Găsește din nou fila aceea</h3>
+      <p>Scrie câteva cuvinte pentru a găsi o filă deschisă, a căuta pe web sau a pune o întrebare WebBrain.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-local.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#5 AI local</p>
+      <h3>Rulează AI pe computerul tău</h3>
+      <p>WebBrain Companion verifică memoria computerului tău și te ajută să instalezi un model care i se potrivește.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-open.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#6 Open source</p>
+      <h3>Vezi cum funcționează Murshid</h3>
+      <p>Citește codul pentru a vedea cum tratează Murshid datele tale. Nu trimite rapoarte de utilizare.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-arc.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#7 Modul Arc</p>
+      <h3>Un spațiu pentru fiecare proiect</h3>
+      <p class="card-text">Dă fiecărui proiect culoarea și filele lui. Adună note, linkuri și schițe pe un singur panou.</p>
+      <a class="card-link" href="arc/">Bine ai venit, utilizator de Arc →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-protection.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#8 Protecție</p>
+      <h3>Un web mai liniștit</h3>
+      <p class="card-text">Murshid blochează reclamele și trackerele. De asemenea, poate pune în pauză filele pe care nu le folosești, pentru a elibera memorie.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-mcp.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#9 Pentru dezvoltatori</p>
+      <h3>Conectează-ți instrumentele de programare</h3>
+      <p class="card-text">Decizi tu dacă instrumente precum Claude Code sau Cursor pot citi și da click prin paginile tale. Filele private rămân inaccesibile.</p>
+      <a class="card-link" href="docs/#mcp">Configurează MCP →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================================================================ WAY -->
+<section class="way" id="way" aria-labelledby="way-title">
+  <div class="way-art" aria-hidden="true">
+    <img class="photo" src="../art/halftone/way.webp" width="1000" height="1432" loading="lazy" alt="">
+  </div>
+  <div class="way-copy">
+    <p class="eyebrow gold">Calea</p>
+    <h2 id="way-title">Căutătorul întreabă.<br>Călăuzul arată.<br><em>Apoi mergeți împreună.</em></h2>
+    <ol class="steps">
+      <li>
+        <span class="step-num">I</span>
+        <div>
+          <h3>Întreabă</h3>
+          <p>Întreabă despre pagina din fața ta. WebBrain o citește — texte, tabele, formulare, PDF-uri, chiar și ce apare doar pe ecran — și răspunde lângă ea.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">II</span>
+        <div>
+          <h3>Vezi planul</h3>
+          <p>Pentru orice lucru care dă click sau tastează, „Plan before Act” (planifică întâi, acționează apoi) enumeră pașii dinainte. Aprobă-i, modifică-i sau oprește.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">III</span>
+        <div>
+          <h3>Mergi</h3>
+          <p>Apoi lucrează în filele tale reale, cu autentificările tale reale. Fiecare mișcare se vede, și poți prelua volanul oricând.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- =============================================================== TRAY -->
+<section class="tray" id="tray" aria-labelledby="tray-title">
+  <div class="tray-inner">
+    <div>
+      <p class="eyebrow">În tray-ul sistemului</p>
+      <h2 id="tray-title">Planurile pe care le plătești deja,<br><em>turnate pentru WebBrain.</em></h2>
+      <p>Murshid pornește WebBrain Companion când pornește el. Autentifică-te o dată în aplicația mică din tray, iar abonamentele tale devin un singur endpoint local, accesibil doar de pe acest computer; dintr-o privire vezi cât din fiecare plan mai rămâne.</p>
+    </div>
+    <ul class="providers" aria-label="Abonamentele deservite de Companion">
+      <li>Claude</li><li>ChatGPT · Codex</li><li>Gemini · Antigravity</li><li>Grok</li><li>Kimi</li><li>Meta Muse</li><li>Devin</li><li class="local">Bonsai 2 27B · local</li><li class="local">d1 · local</li>
+    </ul>
+    <pre class="endpoint" aria-label="Endpoint Companion"><code dir="ltr">http://127.0.0.1:8327/v1</code></pre>
+  </div>
+</section>
+
+<!-- ================================================================ GET -->
+<section class="get" id="get" aria-labelledby="get-title">
+  <header class="section-head center">
+    <p class="eyebrow">Obține Murshid</p>
+    <h2 id="get-title">Ia-l pe călăuz <em>cu tine.</em></h2>
+    <p>Murshid este o previzualizare de dezvoltare. Pentru Windows, macOS și Linux există instalatori care includ WebBrain Companion. WebBrain și pagina sa de filă nouă vin preinstalate.</p>
+  </header>
+  <div class="platforms">
+    <article class="platform" data-platform="win" data-you="Sistemul tău">
+      <h3>Windows</h3>
+      <p>10 și 11, x64. Arm64 rulează din surse.</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.1.11-windows-x64-setup.exe" download>Descarcă instalatorul</a>
+      </div>
+      <span class="status">0.1.11 · x64 · 160 MB</span>
+      <p class="fine">Încă nu are semnătură de cod, așa că Windows SmartScreen l-ar putea opri: alege <b>More info</b>, apoi <b>Run anyway</b>.</p>
+    </article>
+    <article class="platform" data-platform="mac" data-you="Sistemul tău">
+      <h3>macOS</h3>
+      <p>12 Monterey și mai nou, Apple Silicon și Intel.</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.1.11-macos-universal.dmg" download>Descarcă instalatorul</a>
+      </div>
+      <span class="status">0.1.11 · Apple Silicon și Intel · 298 MB</span>
+      <p class="fine">Semnat cu Developer ID. Apple nu a notarizat încă această aplicație. Dacă macOS o blochează, mergi la <b>System Settings &gt; Privacy &amp; Security</b> și alege <b>Open Anyway</b>.</p>
+    </article>
+    <article class="platform" data-platform="linux" data-you="Sistemul tău">
+      <h3>Linux</h3>
+      <p>x64. Arm64 rulează din surse.</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.1.11-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.1.11-linux-amd64.deb" download>.deb</a>
+      </div>
+      <span class="status">0.1.11 · x64 · 183 MB · 144 MB</span>
+      <p class="fine">AppImage: fă-l executabil și rulează-l. Pe Debian sau Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code></p>
+    </article>
+  </div>
+  <p class="checksums"><a href="../download/SHA256SUMS.txt">Sume de control SHA-256</a></p>
+  <div class="get-source">
+    <div class="get-cta">
+      <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span>Sursa pe GitHub</span></a>
+    </div>
+    <div class="terminal source-terminal" data-terminal>
+      <div class="terminal-tabs" role="tablist" aria-label="Sistemul tău">
+        <button role="tab" aria-selected="false" data-os="mac" lang="en">macOS</button>
+        <button role="tab" aria-selected="false" data-os="linux" lang="en">Linux</button>
+        <button role="tab" aria-selected="true" data-os="win" lang="en">Windows</button>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-head">
+          <span class="terminal-label">Rulează din surse</span>
+          <label class="switch"><input type="checkbox" data-fast checked> <span>Exclude binarele</span></label>
+        </div>
+        <pre dir="ltr"><code data-cmd>git clone --depth 1 --filter=blob:none --sparse https://github.com/webbrain-one/webbrain.git
+cd webbrain; git sparse-checkout set apps/murshid src/chrome
+cd apps/murshid; npm install; npm start</code></pre>
+        <button class="copy" type="button" aria-label="Copiază comenzile" data-copied="Copiat"><svg><use href="#i-copy"/></svg></button>
+        <p class="terminal-note" data-fast-note>Doar ultimul commit și doar <code>apps/murshid/</code> și extensia WebBrain pe care o încarcă: fără istoric, arhive zip de release, videoclipuri sau fișiere de test.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRIVACY -->
+<section class="privacy" id="privacy" aria-labelledby="privacy-title">
+  <div class="privacy-inner">
+    <div class="section-head privacy-copy">
+      <p class="eyebrow gold">Confidențialitate, cu grijă</p>
+      <h2 id="privacy-title">Confidențial<br><em>unde contează.</em></h2>
+      <p>Murshid îți păstrează istoricul, Spațiile, Boosts și permisiunile în profilul tău local. Paginile deschise în mod privat nu ajung în istoric. Fișierele pe care le descarci rămân pe dispozitivul tău. WebBrain este dezactivat în mod privat.</p>
+    </div>
+    <div class="privacy-art" aria-hidden="true">
+      <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Subsol">
+      <a href="arc/">Pentru utilizatorii de Arc</a>
+      <a href="docs/">Documentație &amp; MCP</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">Confidențialitate</a>
+    </nav>
+    <p>GPL-3.0-or-later · Fonturile sub Licența SIL Open Font · <span>Imaginile după opere din domeniul public: <i>Teolog islamic</i> (1902), <i>Educatorul de țestoase</i> (1906) și <i>Copiștar public</i> (1910) de Osman Hamdi Bey; un dervish mevlevi din seria Vanmour (1700–37); și fotografii cu dervishi mevlevi în Constantinopol, c. 1870–1910, una semnată Sébah &amp; Joaillier. Dervishul și fotografiile se află la Rijksmuseum. Ilustrația despre confidențialitate: stilizată cu AI după <i>Dame Turque</i>, prin Open Culture.</span></p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>
