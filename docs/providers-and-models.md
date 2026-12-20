@@ -1138,7 +1138,7 @@ plus **Private** and **Uncensored** capability traits in Settings → Models →
 - **Unquant AI** (`https://api.unquant-ai.com/v1`) is also included as an opt-in
   private-access developer `cloud` endpoint (not tagged `uncensored`).
 
-All 22 new cards start disabled, use the OpenAI-compatible Chat Completions
+All of these cards start disabled, use the OpenAI-compatible Chat Completions
 contract with Bearer API keys, and send prompts, page context, and (when
 enabled) screenshots to the selected service rather than running locally.
 

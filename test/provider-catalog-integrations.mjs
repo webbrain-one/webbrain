@@ -143,6 +143,9 @@ for (const browser of ['chrome', 'firefox']) {
       'zai-org/glm-5.3-uncensored',
       'moonshotai/kimi-k3.1-pro-uncensored',
       'bf16/auto',
+      'bf16/auto:fast',
+      'bf16/auto:coding',
+      'bf16/auto:reasoning',
     ],
   );
   assert.ok(providerIconUrl('bf16').endsWith('/bf16.svg'));
@@ -444,6 +447,9 @@ for (const browser of ['chrome', 'firefox']) {
       'zai-org/glm-5.3-uncensored',
       'moonshotai/kimi-k3.1-pro-uncensored',
       'bf16/auto',
+      'bf16/auto:fast',
+      'bf16/auto:coding',
+      'bf16/auto:reasoning',
     ]) {
       await providers.updateProvider('bf16', { apiKey: 'synthetic-bf16-key', model });
       assert.equal(
