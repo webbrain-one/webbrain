@@ -607,6 +607,10 @@
         {
           "q": "Bewijst een passend citaat dat het antwoord klopt?",
           "a": "Nee. Een overeenkomst helpt je de tekst te vinden. Lees de omliggende alinea om te zien of de conclusie inderdaad volgt en welke uitzonderingen gelden."
+        },
+        {
+          "q": "Kan ik studies vinden die de conclusie van een paper in twijfel trokken?",
+          "a": "Open **Meer acties voor dit artikel** bij een ondersteunde paper en vraag wie de centrale stelling heeft getoetst. Ga na welke studies de stelling rechtstreeks hebben getoetst en welke de paper alleen hebben geciteerd. [WebBrain en alphaXiv vergelijken voor onderzoek](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -788,7 +792,7 @@
         },
         {
           "title": "Papers en rapporten",
-          "body": "Controleer de methode, de resultaten en de beperkingen. Zie [WebBrain en Moonlight vergeleken: papers lezen](/ai-research-assistant/#webbrain-vs-moonlight)."
+          "body": "Vraag bij ondersteunde papers om een checklist voor het reproduceren van de resultaten en kijk welke gegevens over methoden of instellingen ontbreken. Zie [WebBrain en Moonlight vergeleken: papers lezen](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
           "title": "Voorwaarden en beleid",
@@ -1710,8 +1714,8 @@
           "body": "Zie wat moet worden ingeleverd en risico loopt, over al je vakken heen."
         },
         {
-          "title": "Sneller lezen",
-          "body": "Vlucht een paper en volg dan het bewijs. [Vergelijk de pdf-navigatie van WebBrain en Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+          "title": "Plan je leeswerk",
+          "body": "Begin met één paper en vraag om vijf verwante papers in de aanbevolen leesvolgorde. [Vergelijk de pdf-navigatie van WebBrain en Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1814,6 +1818,33 @@
           ],
           "note": "De pdf-viewer van WebBrain volgt interne links. Bij pdf's met tekst tot 100 pagina's kan het een genummerd label ook aan een unieke bestemming koppelen. Figuur- en tabellabels zonder link moeten in het Engels zijn.",
           "sources": "Zie [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) en de [leesgids van Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "heading": "WebBrain en alphaXiv vergelijken voor het lezen van wetenschappelijke papers",
+          "columns": [
+            "Taak",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Resultaten vergelijken",
+              "Vraag om een grafiek in tekstvorm met vergelijkbare referentieresultaten en exacte waarden.",
+              "Vermeld andere papers met @ in de chat om benchmarkresultaten te vergelijken."
+            ],
+            [
+              "Het bewijs beoordelen",
+              "Vraag welke latere studies de centrale stelling hebben getoetst of in twijfel getrokken.",
+              "Beweeg de muis over een bronverwijzing om de geciteerde paper alvast te bekijken en sla de paper op voor later."
+            ],
+            [
+              "Kiezen wat je hierna leest",
+              "Vraag om vijf papers in de aanbevolen leesvolgorde, met een reden voor elke keuze.",
+              "Volg auteurs en onderzoekslabs om hun nieuwe werk te zien."
+            ]
+          ],
+          "note": "Beide assistenten kunnen resultaten vergelijken met referentiewaarden, een checklist voor reproductie maken, vijf artikelen in leesvolgorde voorstellen en vervolgonderzoek zoeken.",
+          "sources": "[alphaXiv in de Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Over alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1834,7 +1865,7 @@
         },
         {
           "title": "Controleer de bevinding",
-          "body": "Kies **Summarize this paper**. Vraag daarna: “Welk resultaat ondersteunt de hoofdclaim, en wat waren de beperkingen van het experiment?”"
+          "body": "Klap **Meer acties voor dit artikel** onder de zes snelkoppelingen uit. Vergelijk de gerapporteerde cijfers of maak een checklist die aangeeft welke informatie ontbreekt om de resultaten te reproduceren."
         },
         {
           "title": "Voordat je het citeert",
@@ -1844,7 +1875,7 @@
       "capabilities": [
         {
           "title": "Methoden en resultaten",
-          "body": "Vraag naar de steekproefgrootte, de vergelijkingsgroep en de effectgrootte. Controleer de cijfers in de originele tabel."
+          "body": "Zet het hoofdresultaat in een grafiek af tegen het beste referentieresultaat dat onder dezelfde omstandigheden is behaald. Controleer de waarden en eenheden in de oorspronkelijke tabel."
         },
         {
           "title": "Auteursonderzoek",
@@ -1861,8 +1892,8 @@
       ],
       "useCases": [
         {
-          "title": "Kies wat je leest",
-          "body": "Vraag WebBrain duplicaten op een Google Scholar-resultatenpagina te groeperen en voor te stellen welk paper je eerst opent."
+          "title": "Een literatuuronderzoek plannen",
+          "body": "Vraag om een leesroute met vijf andere papers, van baanbrekend onderzoek tot latere studies die de bevindingen toetsten. Bij elke aanbeveling staat waar je tijdens het lezen op moet letten."
         },
         {
           "title": "Een grafiek lezen",
@@ -1889,6 +1920,10 @@
         {
           "q": "Kan ik een APA-, MLA- of BibTeX-citaat kopiëren?",
           "a": "Ja. Selecteer tekst op een pagina met een titel, auteur en publicatiejaar. Kies Meer… → Kopiëren en opslaan om een citaatopzet te kopiëren. Controleer namen, datums en opmaak tegen het origineel voordat je het gebruikt."
+        },
+        {
+          "q": "Op welke sites vind ik de vier extra acties voor papers?",
+          "a": "Je vindt ze op de pagina’s van afzonderlijke papers op alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar en ondersteunde uitgeverssites. De URL van de pagina bepaalt welk menu je ziet. Zoekresultaten van Google Scholar, registraties van klinische studies en gewone pdf’s hebben andere menu’s."
         }
       ],
       "tutorial": {
@@ -2046,7 +2081,7 @@
         },
         {
           "q": "Dekt het klinische trials?",
-          "a": "ClinicalTrials.gov wordt afgehandeld door de researchpaper-acties; het medische deel dekt bijsluiters, verbindingen, aandoeningen en richtlijnen."
+          "a": "Bij registraties op ClinicalTrials.gov vind je hulpmiddelen om de studie te citeren en de status te controleren. Open de gepubliceerde studie op PubMed om vervolgonderzoek te zoeken of een checklist te vragen voor het reproduceren van de resultaten."
         },
         {
           "q": "Waar komen de gegevens vandaan?",

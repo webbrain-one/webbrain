@@ -607,6 +607,10 @@
         {
           "q": "Adakah kutipan yang sepadan membuktikan jawapannya betul?",
           "a": "Tidak. Kecocokan membantu anda mencari teks itu. Baca perenggan di sekitarnya untuk melihat sama ada kesimpulannya memang mengikuti dan pengecualian mana yang terpakai."
+        },
+        {
+          "q": "Bolehkah saya mencari kajian yang mencabar kesimpulan sesebuah makalah?",
+          "a": "Pada halaman makalah yang disokong, buka **Tindakan lain untuk makalah** dan tanya siapa yang menguji dakwaan utama. Semak kajian mana yang mengujinya secara langsung dan kajian mana yang sekadar memetik makalah itu. [Bandingkan WebBrain dan alphaXiv untuk penyelidikan](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -788,7 +792,7 @@
         },
         {
           "title": "Kertas dan laporan",
-          "body": "Periksa metodologi, keputusan dan batasannya. Lihat [Perbandingan WebBrain dan Moonlight: membaca kertas](/ai-research-assistant/#webbrain-vs-moonlight)."
+          "body": "Bagi makalah yang disokong, minta senarai semak untuk menghasilkan semula keputusan dan periksa kaedah atau tetapan yang tidak dinyatakan. Lihat [Perbandingan WebBrain dan Moonlight: membaca kertas](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
           "title": "Terma dan polisi",
@@ -1710,8 +1714,8 @@
           "body": "Lihat apa yang perlu dihantar dan apa yang berisiko merentas kelas anda."
         },
         {
-          "title": "Baca lebih laju",
-          "body": "Imbas kertas itu, kemudian jejaki bukti-buktinya. [Bandingkan navigasi PDF dalam WebBrain dan Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+          "title": "Rancang bacaan anda",
+          "body": "Mulakan dengan satu makalah dan minta lima makalah berkaitan mengikut urutan bacaan yang disyorkan. [Bandingkan navigasi PDF dalam WebBrain dan Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1814,6 +1818,33 @@
           ],
           "note": "Pelihat PDF WebBrain mengikuti pautan dalaman. Dalam PDF berteks sehingga 100 halaman, ia juga boleh memadankan label bernombor dengan satu destinasi yang unik. Label rajah dan jadual yang tidak berpaut mestilah dalam bahasa Inggeris.",
           "sources": "Lihat [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) dan [panduan membaca Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "heading": "Perbandingan WebBrain dan alphaXiv untuk membaca makalah penyelidikan",
+          "columns": [
+            "Tugasan",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Bandingkan keputusan",
+              "Minta carta teks yang menunjukkan kaedah rujukan yang sesuai untuk perbandingan berserta nilai tepat.",
+              "Sebut makalah lain menggunakan @ dalam sembang untuk membandingkan keputusan ujian penanda aras."
+            ],
+            [
+              "Semak bukti",
+              "Tanya kajian susulan yang manakah menguji atau mencabar dakwaan utama.",
+              "Letakkan penuding pada rujukan untuk melihat pratonton makalah yang dipetik dan simpan makalah itu untuk dibaca kemudian."
+            ],
+            [
+              "Pilih bacaan seterusnya",
+              "Minta lima makalah mengikut urutan bacaan yang disyorkan berserta alasan bagi setiap pilihan.",
+              "Ikuti penulis dan makmal untuk melihat kajian baharu mereka."
+            ]
+          ],
+          "note": "Kedua-dua pembantu boleh membandingkan hasil dengan penanda aras, menyediakan senarai semak untuk mengulangi kajian, mencadangkan urutan bacaan lima makalah dan mencari kajian susulan.",
+          "sources": "[alphaXiv di Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Tentang alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1834,7 +1865,7 @@
         },
         {
           "title": "Semak dapatan itu",
-          "body": "Pilih **Summarize this paper**. Kemudian tanya “Keputusan mana yang menyokong dakwaan utama, dan apakah batasan eksperimen itu?”"
+          "body": "Buka **Tindakan lain untuk makalah** di bawah enam pintasan. Bandingkan angka yang dilaporkan atau buat senarai semak yang menunjukkan butiran yang masih diperlukan untuk menghasilkan semula keputusan."
         },
         {
           "title": "Sebelum anda memetiknya",
@@ -1844,7 +1875,7 @@
       "capabilities": [
         {
           "title": "Metodologi dan keputusan",
-          "body": "Tanya saiz sampel, kumpulan perbandingan dan saiz kesannya. Semak angka dalam jadual asal."
+          "body": "Bandingkan keputusan utama dalam graf dengan kaedah rujukan terbaik yang diuji dalam keadaan yang sama. Semak nilai dan unit berdasarkan jadual asal."
         },
         {
           "title": "Penyelidikan pengarang",
@@ -1861,8 +1892,8 @@
       ],
       "useCases": [
         {
-          "title": "Pilih apa yang perlu dibaca",
-          "body": "Minta WebBrain mengumpulkan pendua pada halaman keputusan Google Scholar dan mencadangkan kertas mana untuk dibuka dahulu."
+          "title": "Rancang sorotan literatur",
+          "body": "Minta cadangan urutan bacaan lima makalah lain, daripada kajian asas hingga ujian susulan. Setiap cadangan menerangkan perkara yang perlu diberi perhatian semasa membaca."
         },
         {
           "title": "Baca satu carta",
@@ -1889,6 +1920,10 @@
         {
           "q": "Bolehkah saya menyalin sitasi APA, MLA atau BibTeX?",
           "a": "Boleh. Pilih teks pada halaman yang memberikan tajuk, pengarang dan tahun penerbitan. Pilih Lagi… → Salin dan simpan untuk menyalin draf sitasi. Semak nama, tarikh dan formatnya berbanding sumber asal sebelum menggunakannya."
+        },
+        {
+          "q": "Laman manakah yang memaparkan empat tindakan tambahan untuk makalah?",
+          "a": "Cari tindakan ini pada halaman makalah individu di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar dan laman penerbit yang disokong. Menu bergantung pada URL halaman. Hasil carian Google Scholar, rekod percubaan klinikal dan fail PDF biasa mempunyai menu yang berbeza."
         }
       ],
       "tutorial": {
@@ -2046,7 +2081,7 @@
         },
         {
           "q": "Adakah ia merangkumi ujian klinikal?",
-          "a": "ClinicalTrials.gov ditangani oleh tindakan kertas penyelidikan; bahagian perubatan merangkumi label, sebatian, kondisi dan garis panduan."
+          "a": "Rekod ClinicalTrials.gov menyediakan alat untuk membuat petikan dan menyemak status percubaan. Buka kajian yang telah diterbitkan di PubMed untuk mencari kajian susulan atau meminta senarai semak bagi menghasilkan semula keputusan."
         },
         {
           "q": "Dari mana datanya?",

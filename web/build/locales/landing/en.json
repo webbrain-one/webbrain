@@ -611,6 +611,10 @@
         {
           "q": "Does a matching quote prove the answer is correct?",
           "a": "No. A match helps you locate the text. Read the surrounding paragraph to see whether the conclusion follows and which exceptions apply."
+        },
+        {
+          "q": "Can I find studies that challenged a paper’s conclusion?",
+          "a": "On a supported paper, open **More paper actions** and ask who tested the main claim. Check which studies ran a direct test and which only cited the paper. [Compare WebBrain and alphaXiv for research](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -794,7 +798,7 @@
         },
         {
           "title": "Papers and reports",
-          "body": "Check the method, results and limitations. See [WebBrain vs. Moonlight for reading papers](/ai-research-assistant/#webbrain-vs-moonlight)."
+          "body": "On supported papers, ask for a reproduction checklist and check which methods or settings are missing. See [WebBrain vs. Moonlight for reading papers](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
           "title": "Terms and policies",
@@ -1722,8 +1726,8 @@
           "body": "See what is due and at risk across your courses."
         },
         {
-          "title": "Read faster",
-          "body": "Summarize long articles and PDFs before deciding what to read closely."
+          "title": "Plan your reading",
+          "body": "Start with one paper and ask for five related papers in a suggested reading order. [Compare PDF navigation in WebBrain and Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1832,6 +1836,35 @@
           ],
           "note": "WebBrain’s PDF viewer follows internal links. In text PDFs up to 100 pages, it can also match a numbered label to a unique destination. Unlinked figure and table labels must be in English.",
           "sources": "See [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) and [Google Scholar’s reading guide](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "id": "alphaxiv",
+          "product": "alphaXiv",
+          "heading": "WebBrain vs. alphaXiv for reading research papers",
+          "columns": [
+            "Task",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Compare results",
+              "Ask for a text chart with comparable baselines and exact values.",
+              "Mention other papers with @ in the chat to compare benchmarks."
+            ],
+            [
+              "Check the evidence",
+              "Ask which later studies tested or challenged the main claim.",
+              "Preview a cited paper by hovering over its reference and save it for later."
+            ],
+            [
+              "Choose what to read next",
+              "Ask for five papers in reading order, with a reason for each.",
+              "Follow authors and labs to see their new work."
+            ]
+          ],
+          "note": "Both assistants can compare baselines, draft a reproduction checklist, suggest a five-paper reading path and look for follow-up studies.",
+          "sources": "[alphaXiv on the Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [About alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1852,7 +1885,7 @@
         },
         {
           "title": "Check the finding",
-          "body": "Choose **Summarize this paper**. Then ask “Which result supports the headline claim, and what were the limits of the experiment?”"
+          "body": "Expand **More paper actions** below the six shortcuts. Compare the reported numbers or make a reproduction checklist that flags missing details."
         },
         {
           "title": "Before you cite it",
@@ -1862,7 +1895,7 @@
       "capabilities": [
         {
           "title": "Methods and results",
-          "body": "Ask for the sample size, the comparison group and the size of the effect. Check the numbers in the original table."
+          "body": "Chart the main result against the strongest baseline tested under the same conditions. Check the values and units against the original table."
         },
         {
           "title": "Author research",
@@ -1879,8 +1912,8 @@
       ],
       "useCases": [
         {
-          "title": "Choose what to read",
-          "body": "Ask WebBrain to group duplicates on a Google Scholar results page and suggest which paper to open first."
+          "title": "Plan a literature review",
+          "body": "Ask for five related papers in reading order, from foundational work to later tests. Each recommendation explains what to look for in the paper."
         },
         {
           "title": "Read a chart",
@@ -1907,6 +1940,10 @@
         {
           "q": "Can I copy an APA, MLA or BibTeX citation?",
           "a": "Yes. Select text on a page that provides a title, author and publication year. Choose More… → Copy & save to copy a citation draft. Check names, dates and formatting against the original before using it."
+        },
+        {
+          "q": "Which sites show the four extra paper actions?",
+          "a": "Look for them on individual papers on alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar and supported publisher sites. The page URL matters. Google Scholar results, trial records and ordinary PDFs have different menus."
         }
       ],
       "tutorial": {
@@ -2064,7 +2101,7 @@
         },
         {
           "q": "Does it cover clinical trials?",
-          "a": "ClinicalTrials.gov is handled by the research-paper actions; the medical slice covers labels, compounds, conditions and guidance."
+          "a": "ClinicalTrials.gov records have citation and status tools. Open the published study on PubMed to look for follow-up studies or request a reproduction checklist."
         },
         {
           "q": "Where does the data come from?",

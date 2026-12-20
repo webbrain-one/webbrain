@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "네. 제목, 저자, 출판 연도가 제공되는 페이지에서 텍스트를 선택하세요. 더보기… → 복사 및 저장을 고르면 인용문 초안이 복사됩니다. 쓰기 전에 이름, 날짜, 형식을 원문과 대조하세요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "논문용 추가 기능 4가지는 어느 사이트에서 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar 및 지원되는 출판사 사이트에서 개별 논문을 열어 보세요. 메뉴는 페이지 URL에 따라 달라집니다. Google Scholar 검색 결과, 임상시험 등록 정보, 일반 PDF에는 각각 다른 메뉴가 표시됩니다."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
     <h2 id="how-title">작동 방식</h2>
     <div class="steps">
       <div class="step-card"><h3>논문을 여세요</h3><p>지원되는 저널이나 프리프린트 페이지에서 시작하세요. 채팅 도중 사이드패널의 <strong>페이지 작업</strong>을 열면 논문 도구로 돌아올 수 있습니다.</p></div>
-      <div class="step-card"><h3>결과 확인하기</h3><p><strong>Summarize this paper</strong>를 고르세요. 그다음 “기사처럼 내세우는 주장을 뒷받침하는 결과는 무엇이고, 실험의 한계는 뭐였나요?”라고 물어보세요.</p></div>
+      <div class="step-card"><h3>결과 확인하기</h3><p>바로가기 6개 아래에서 <strong>논문 관련 작업 더 보기</strong> 메뉴를 펼치세요. 논문에 나온 수치를 비교하거나 재현에 필요한 정보 중 빠진 항목을 표시한 체크리스트를 만들 수 있습니다.</p></div>
       <div class="step-card"><h3>인용하기 전에</h3><p><strong>Check retraction &amp; status</strong>를 쓴 뒤 <strong>Get citation &amp; BibTeX</strong>를 쓰세요. 제목, 저자, DOI를 당신이 읽은 버전과 대조해 확인하세요.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">무엇을 할 수 있나요</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>방법과 결과</h3><p>표본 크기, 비교군, 효과 크기를 물어보세요. 숫자는 원문 표에서 확인하세요.</p></div>
+      <div class="feature-card"><h3>방법과 결과</h3><p>같은 조건에서 시험한 기준 모델이나 방법 중 성능이 가장 좋은 것과 논문의 주요 결과를 그래프로 비교하세요. 원본 표와 대조해 수치와 단위를 확인하세요.</p></div>
       <div class="feature-card"><h3>저자 조사</h3><p>소속, ORCID 프로필, 인용 수를 찾아보세요. 기관을 비교해 이름이 비슷한 저자를 구별하세요.</p></div>
       <div class="feature-card"><h3>정정과 철회</h3><p>OpenAlex와 Crossref에서 공지를 확인하세요. 적용 범위가 제각각이므로 출판사 페이지도 함께 보세요.</p></div>
       <div class="feature-card"><h3>관련 논문과 코드</h3><p>인용한 논문, 데이터, 코드를 찾으세요. <a href="/ai-web-research/ko/#webbrain-vs-mendeley-web-importer">출처 저장 비교: WebBrain과 Mendeley Web Importer</a>를 보세요.</p></div>
@@ -892,7 +900,7 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">사람들이 이렇게 사용합니다</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>읽을 것 고르기</h3><p>Google Scholar 결과 페이지에서 중복을 묶고 어떤 논문부터 열지 제안해 달라고 WebBrain에 요청하세요.</p></div>
+      <div class="feature-card"><h3>문헌 검토 계획 세우기</h3><p>토대를 마련한 연구부터 후속 검증 연구까지, 추가로 읽을 논문 5편을 순서대로 추천해 달라고 하세요. 각 논문에서 무엇을 눈여겨봐야 할지도 알려 줍니다.</p></div>
       <div class="feature-card"><h3>그림 읽기</h3><p><strong>영역 설명</strong>을 고르고 그림과 범례를 선택한 뒤, 비전 모델로 보내기 전에 잘라낸 영역을 확인하세요.</p></div>
       <div class="feature-card"><h3>두 연구 비교</h3><p>각 기사에서 구절을 저장한 뒤 <a href="/ai-web-research/ko/">선택 영역 비교</a>로 저자들이 같은 결과를 측정했는지 확인하세요.</p></div>
       <div class="feature-card"><h3>맥락과 함께 인용 보관</h3><p><strong>출처와 함께 복사</strong>를 쓰면 가능하면 페이지 제목과 링크와 함께 원문 표현이 남습니다.</p></div>
@@ -990,6 +998,34 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
     <p><a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a>와 <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">Google Scholar 읽기 안내</a>를 참고하세요.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">연구 논문 읽기를 위한 WebBrain과 alphaXiv 비교</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">작업</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">결과 비교하기</th>
+          <td>비교 가능한 기준 결과와 정확한 수치를 텍스트 그래프로 보여 달라고 하세요.</td>
+          <td>채팅에서 @ 기호로 다른 논문을 언급해 벤치마크 결과를 비교하세요.</td>
+        </tr>
+        <tr>
+          <th scope="row">근거 확인하기</th>
+          <td>어떤 후속 연구가 핵심 주장을 검증하거나 그에 의문을 제기했는지 물어보세요.</td>
+          <td>참고문헌 항목에 마우스를 올려 인용된 논문을 미리 보고 나중에 읽을 수 있도록 저장하세요.</td>
+        </tr>
+        <tr>
+          <th scope="row">다음에 읽을 논문 고르기</th>
+          <td>논문 5편을 읽을 순서대로 추천하고 각각의 추천 이유를 알려 달라고 하세요.</td>
+          <td>저자와 연구실을 팔로우해 새 연구를 확인하세요.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>두 도구 모두 기준 모델과 결과를 비교하고, 재현을 위한 체크리스트를 만들고, 논문 다섯 편을 읽을 순서를 제안하고, 후속 연구를 찾을 수 있습니다.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">Chrome Web Store의 alphaXiv</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">alphaXiv 소개</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">질문에 답합니다</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ WebBrain은 분자식과 194.19그램/몰의 분자량을 적습니다.
       <details class="faq-item">
         <summary>APA, MLA, BibTeX 인용문을 복사할 수 있나요?</summary>
         <div class="faq-a">네. 제목, 저자, 출판 연도가 제공되는 페이지에서 텍스트를 선택하세요. 더보기… → 복사 및 저장을 고르면 인용문 초안이 복사됩니다. 쓰기 전에 이름, 날짜, 형식을 원문과 대조하세요.</div>
+      </details>
+      <details class="faq-item">
+        <summary>논문용 추가 기능 4가지는 어느 사이트에서 쓸 수 있나요?</summary>
+        <div class="faq-a">alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar 및 지원되는 출판사 사이트에서 개별 논문을 열어 보세요. 메뉴는 페이지 URL에 따라 달라집니다. Google Scholar 검색 결과, 임상시험 등록 정보, 일반 PDF에는 각각 다른 메뉴가 표시됩니다.</div>
       </details>
     </div>
   </section>

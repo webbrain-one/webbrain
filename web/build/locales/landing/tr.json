@@ -607,6 +607,10 @@
         {
           "q": "Eşleşen bir alıntı, yanıtın doğru olduğunu kanıtlar mı?",
           "a": "Hayır. Eşleşme metni bulmanıza yardımcı olur. Sonucun gerçekten o paragraftan çıkıp çıkmadığını ve hangi istisnaların geçerli olduğunu görmek için çevresindeki paragrafı okuyun."
+        },
+        {
+          "q": "Bir makalenin vardığı sonucu sorgulayan çalışmaları bulabilir miyim?",
+          "a": "Desteklenen bir makale sayfasında **Diğer makale işlemleri** menüsünü açın ve ana iddiayı kimlerin sınadığını sorun. Hangi çalışmaların iddiayı doğrudan sınadığını, hangilerinin yalnızca makaleye atıf yaptığını kontrol edin. [Araştırma için WebBrain ve alphaXiv’i karşılaştırın](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -788,7 +792,7 @@
         },
         {
           "title": "Makaleler ve raporlar",
-          "body": "Yöntemi, sonuçları ve sınırlılıkları kontrol edin. Bkz. [makale okumada WebBrain ve Moonlight karşılaştırması](/ai-research-assistant/#webbrain-vs-moonlight)."
+          "body": "Desteklenen makalelerde sonuçları tekrarlamak için bir kontrol listesi isteyin ve hangi yöntem veya ayarların belirtilmediğini kontrol edin. Bkz. [makale okumada WebBrain ve Moonlight karşılaştırması](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
           "title": "Şartlar ve politikalar",
@@ -1710,8 +1714,8 @@
           "body": "Dersleriniz genelinde neyin yaklaştığını ve riskte olduğunu görün."
         },
         {
-          "title": "Daha hızlı okuyun",
-          "body": "Bir makaleye göz atın, ardından kanıtı izleyin. [PDF'te gezinmede WebBrain ve Google Scholar PDF Reader karşılaştırması](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+          "title": "Okuma planınızı oluşturun",
+          "body": "Bir makaleyle başlayın ve konuyla ilgili beş makaleyi önerilen okuma sırasıyla isteyin. [PDF'te gezinmede WebBrain ve Google Scholar PDF Reader karşılaştırması](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1814,6 +1818,33 @@
           ],
           "note": "WebBrain'in PDF görüntüleyicisi dahili bağlantıları izler. 100 sayfaya kadarki metin seçilebilir PDF'lerde numaralı bir etiketi benzersiz bir hedefle eşleştirebilir. Bağlantısız şekil ve tablo etiketleri İngilizce olmalıdır.",
           "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) uzantısına ve [Google Scholar'ın okuma rehberine](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html) bakın."
+        },
+        {
+          "heading": "Makale okurken WebBrain ve alphaXiv",
+          "columns": [
+            "Görev",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Sonuçlar",
+              "Aynı koşullarda test edilen yöntemleri sayısal değerlerle birlikte metin grafiğinde görün.",
+              "Sonuçları kıyaslamak için sohbete @ ile başka makaleler ekleyin."
+            ],
+            [
+              "Kanıtlar",
+              "Ana iddiayı hangi çalışmaların sınadığını veya sorguladığını sorun.",
+              "İmleci atfın üzerine getirip makaleye göz atın ve daha sonra okumak üzere kaydedin."
+            ],
+            [
+              "Okuma sırası",
+              "Okuma sırasına göre beş makale önerisi ve her biri için bir gerekçe isteyin.",
+              "Yeni çalışmalarını görmek için yazarları ve laboratuvarları takip edin."
+            ]
+          ],
+          "note": "Her iki asistan da sonuçları referans yöntemlerle karşılaştırabilir, çalışmayı tekrarlamak için kontrol listesi hazırlayabilir, beş makalelik bir okuma sırası önerebilir ve takip çalışmalarını arayabilir.",
+          "sources": "[Chrome Web Store’da alphaXiv](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [alphaXiv hakkında](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1834,7 +1865,7 @@
         },
         {
           "title": "Bulguyu kontrol edin",
-          "body": "**Summarize this paper** seçin. Ardından “Ana iddiayı hangi sonuç destekliyor ve deneyin sınırları nelerdi?” diye sorun."
+          "body": "Altı kısayolun altındaki **Diğer makale işlemleri** menüsünü açın. Makaledeki sayısal sonuçları karşılaştırın veya sonuçları tekrarlamak için hangi bilgilerin eksik olduğunu gösteren bir kontrol listesi hazırlayın."
         },
         {
           "title": "Atıflamadan önce",
@@ -1844,7 +1875,7 @@
       "capabilities": [
         {
           "title": "Yöntem ve sonuçlar",
-          "body": "Örneklem büyüklüğünü, karşılaştırma grubunu ve etki büyüklüğünü sorun. Sayıları orijinal tabloda kontrol edin."
+          "body": "Ana sonucu, aynı koşullarda denenen en başarılı referans yöntemin sonucuyla grafikte karşılaştırın. Değerleri ve birimleri özgün tablodan kontrol edin."
         },
         {
           "title": "Yazar araştırması",
@@ -1861,8 +1892,8 @@
       ],
       "useCases": [
         {
-          "title": "Ne okuyacağınızı seçin",
-          "body": "WebBrain'den bir Google Scholar sonuç sayfasındaki yinelenenleri gruplamasını isteyin; hangi makaleyi önce açacağınızı önerir."
+          "title": "Literatür taramanızı planlayın",
+          "body": "Temel çalışmalardan başlayıp sonraki araştırmalara uzanan beş makalelik bir okuma planı isteyin. Her öneri, o makalede neye odaklanacağınızı açıklar."
         },
         {
           "title": "Bir grafik okuyun",
@@ -1889,6 +1920,10 @@
         {
           "q": "APA, MLA veya BibTeX atfı kopyalayabilir miyim?",
           "a": "Evet. Başlık, yazar ve yayın yılı sunan bir sayfada metin seçin. Bir atıf taslağı kopyalamak için Daha fazla… → Kopyala ve kaydet yolunu izleyin. Kullanmadan önce adları, tarihleri ve biçimlendirmeyi orijinaline karşı kontrol edin."
+        },
+        {
+          "q": "Makale sayfalarındaki dört ek işlem hangi sitelerde kullanılabilir?",
+          "a": "Bu işlemleri alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar ve desteklenen yayınevi sitelerinde tek bir makaleyi açtığınızda bulabilirsiniz. Menü sayfanın adresine göre değişir. Google Scholar sonuçlarında, klinik araştırma kayıtlarında ve standart PDF dosyalarında farklı menüler görünür."
         }
       ],
       "tutorial": {
@@ -2046,7 +2081,7 @@
         },
         {
           "q": "Klinik çalışmaları kapsar mı?",
-          "a": "ClinicalTrials.gov, araştırma makalesi eylemleri tarafından işlenir; tıbbi dilim etiketleri, bileşikleri, durumları ve rehberleri kapsar."
+          "a": "ClinicalTrials.gov kayıtlarında atıf ve durum kontrolü araçları bulunur. Sonraki araştırmaları bulmak veya çalışmayı tekrarlamak için bir kontrol listesi hazırlamak istiyorsanız yayımlanmış makaleyi PubMed’de açın."
         },
         {
           "q": "Veri nereden geliyor?",

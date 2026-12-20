@@ -197,6 +197,7 @@ test('research comparisons have linked sources and reachable headings in every l
     for (const [slug, product, storeId] of [
       ['ai-page-summarizer', 'moonlight', 'lhipdkibljepmfojllcfflfflhflcbgi'],
       ['ai-web-research', 'citeasy', 'odgmdojokcjkabaafmajcoacjkknlgnk'],
+      ['ai-web-research', 'alphaxiv', 'liihfcjialakefgidmaadhajjikbjjab'],
     ]) {
       const id = `webbrain-vs-${product}`;
       const referringPage = pageHtml(slug, code);

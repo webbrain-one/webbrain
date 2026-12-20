@@ -607,6 +607,10 @@
         {
           "q": "引用と原文が一致していれば、回答は正しい?",
           "a": "いいえ。一致はテキストの所在を見つける助けになります。前後の段落を読んで、結論が妥当か、どの例外が適用されるかを確認してください。"
+        },
+        {
+          "q": "論文の結論に疑問を呈した研究を探せますか？",
+          "a": "対応する論文ページで **論文のその他の操作** を開き、主な主張を誰が検証したか尋ねます。直接検証した研究と、論文を引用しただけの研究を見分けてください。 [WebBrain と alphaXiv の研究支援機能を比較する](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -788,7 +792,7 @@
         },
         {
           "title": "論文とレポート",
-          "body": "手法、結果、限界を確認。[Moonlight との比較：論文の読み方](/ai-research-assistant/#webbrain-vs-moonlight)もご覧ください。"
+          "body": "対応する論文ページで再現用のチェックリストを作成してもらい、記載のない手法や設定を確認します。[Moonlight との比較：論文の読み方](/ai-research-assistant/#webbrain-vs-moonlight)もご覧ください。"
         },
         {
           "title": "規約とポリシー",
@@ -1710,8 +1714,8 @@
           "body": "科目横断で、何がいつ締切で、どれが危ないかを確認。"
         },
         {
-          "title": "速く読む",
-          "body": "論文をさっと読み、根拠をたどる。[Google Scholar PDF Reader 比較：論文内の移動](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)も参照してください。"
+          "title": "読む順番を決める",
+          "body": "1本の論文を出発点に、関連論文を5本、おすすめの順に挙げてもらいます。[Google Scholar PDF Reader 比較：論文内の移動](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)も参照してください。"
         }
       ],
       "faq": [
@@ -1814,6 +1818,33 @@
           ],
           "note": "WebBrain の PDF ビューアは内部リンクをたどります。テキスト抽出可能な PDF(最大 100 ページ)では、番号付きラベルを一意の移動先に一致させることも可能。リンクされていない図・表のラベルは英語である必要があります。",
           "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) と [Google Scholar の読書ガイド](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)を参照してください。"
+        },
+        {
+          "heading": "研究論文を読むなら WebBrain と alphaXiv はどう違う？",
+          "columns": [
+            "タスク",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "結果を比較する",
+              "比較可能なベースラインと正確な数値をテキスト形式のグラフで示してもらいます。",
+              "チャットで @ を使ってほかの論文を指定し、ベンチマークの結果を比較します。"
+            ],
+            [
+              "根拠を確認する",
+              "論文の主な主張を検証したり、疑問を呈したりした後続研究を尋ねます。",
+              "参考文献にカーソルを合わせると引用先の論文をプレビューでき、後で読むために保存できます。"
+            ],
+            [
+              "次に読む論文を選ぶ",
+              "論文を5本、読む順に挙げてもらい、それぞれの推薦理由を聞きます。",
+              "著者や研究室をフォローして、新しい研究をチェックします。"
+            ]
+          ],
+          "note": "どちらのアシスタントでも、ベースラインとの比較、再現用チェックリストの作成、論文5本の読む順番の提案、追試や後続研究の検索ができます。",
+          "sources": "[Chrome Web Store の alphaXiv](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [alphaXiv について](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1834,7 +1865,7 @@
         },
         {
           "title": "成果を確かめる",
-          "body": "**Summarize this paper** を選び、「見出しの主張を支える結果はどれで、実験の限界は何だった?」と尋ねます。"
+          "body": "6つのショートカットの下にある **論文のその他の操作** を開きます。論文に記載された数値を比較したり、再現に必要な情報の漏れを示すチェックリストを作成したりできます。"
         },
         {
           "title": "引用する前に",
@@ -1844,7 +1875,7 @@
       "capabilities": [
         {
           "title": "手法と結果",
-          "body": "サンプル数、比較群、効果量を尋ねられます。数値は原文の表で確認しましょう。"
+          "body": "同じ条件で検証したベースラインのうち、最も成績が良かったものと主要な結果をグラフで比較します。数値と単位は元の表と照合してください。"
         },
         {
           "title": "著者調査",
@@ -1861,8 +1892,8 @@
       ],
       "useCases": [
         {
-          "title": "読むものを選ぶ",
-          "body": "Google Scholar の検索結果ページで重複をグループ化し、どれから開くべきか WebBrain に提案してもらいましょう。"
+          "title": "文献レビューを計画する",
+          "body": "基礎となる研究からその後の検証まで、ほかに読むべき論文を5本、順番に挙げてもらいます。各論文のどこに注目すべきかもわかります。"
         },
         {
           "title": "グラフを読む",
@@ -1889,6 +1920,10 @@
         {
           "q": "APA、MLA、BibTeX の引用をコピーできる?",
           "a": "はい。タイトル・著者・出版年のそろうページでテキストを選択し、その他… → コピーと保存 で引用の下書きをコピーできます。使う前に、名前・日付・書式を原文と照合してください。"
+        },
+        {
+          "q": "論文向けの追加機能4つはどのサイトで使えますか？",
+          "a": "alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、Europe PMC、Semantic Scholar、対応する出版社のサイトで個別の論文を開いてください。メニューはページのURLによって変わります。Google Scholar の検索結果、臨床試験の登録情報、通常のPDFには別のメニューが表示されます。"
         }
       ],
       "tutorial": {
@@ -2046,7 +2081,7 @@
         },
         {
           "q": "臨床試験にも対応?",
-          "a": "ClinicalTrials.gov は論文向け操作が担当。医療スライスが扱うのは添付文書、化合物、疾患、ガイドラインです。"
+          "a": "ClinicalTrials.gov の試験記録には、引用と試験状況の確認に使えるツールがあります。PubMed で発表済みの論文を開くと、後続研究を探したり、再現用のチェックリストを作成してもらったりできます。"
         },
         {
           "q": "データの出典は?",

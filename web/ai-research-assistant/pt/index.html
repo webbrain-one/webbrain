@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "Sim. Selecione um texto em uma página que forneça título, autor e ano de publicação. Escolha Mais… → Copiar e salvar para copiar um rascunho de citação. Confira nomes, datas e formatação comparando com o original antes de usar."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais sites oferecem as quatro ações extras para artigos científicos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Elas aparecem nas páginas de artigos individuais no alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar e nos sites de editoras compatíveis. O menu depende da URL da página. Os resultados do Google Scholar, os registros de ensaios clínicos e os PDFs comuns têm outros menus."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ Compare os dois valores com o registro original. Mantenha as unidades com o núm
     <h2 id="how-title">Como funciona</h2>
     <div class="steps">
       <div class="step-card"><h3>Abra um artigo</h3><p>Comece em uma página compatível de revista ou preprint. Abra <strong>Ações da página</strong> no painel lateral para voltar às ferramentas de artigo durante um chat.</p></div>
-      <div class="step-card"><h3>Confira o resultado</h3><p>Escolha <strong>Summarize this paper</strong>. Depois pergunte “Qual resultado sustenta a afirmação principal e quais foram os limites do experimento?”</p></div>
+      <div class="step-card"><h3>Confira o resultado</h3><p>Expanda <strong>Mais ações para o artigo</strong> abaixo dos seis atalhos. Compare os números publicados ou crie uma lista de verificação que indique quais dados faltam para reproduzir os resultados.</p></div>
       <div class="step-card"><h3>Antes de citar</h3><p>Use <strong>Check retraction &amp; status</strong> e depois <strong>Get citation &amp; BibTeX</strong>. Confira título, autores e DOI comparando com a versão que você leu.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ Compare os dois valores com o registro original. Mantenha as unidades com o núm
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">O que ele faz</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Métodos e resultados</h3><p>Pergunte o tamanho da amostra, o grupo de comparação e o tamanho do efeito. Confira os números na tabela original.</p></div>
+      <div class="feature-card"><h3>Métodos e resultados</h3><p>Compare em um gráfico o resultado principal com o melhor resultado de referência obtido nas mesmas condições. Confira os valores e as unidades na tabela original.</p></div>
       <div class="feature-card"><h3>Pesquisa de autores</h3><p>Consulte afiliações, perfis ORCID e contagens de citações. Compare instituições para diferenciar autores com nomes parecidos.</p></div>
       <div class="feature-card"><h3>Correções e retratações</h3><p>Procure avisos no OpenAlex e no Crossref. A cobertura varia, então confira também a página da editora.</p></div>
       <div class="feature-card"><h3>Artigos relacionados e código</h3><p>Encontre artigos citados, dados e código. <a href="/ai-web-research/pt/#webbrain-vs-mendeley-web-importer">WebBrain vs. Mendeley Web Importer: coleta de fontes</a>.</p></div>
@@ -892,7 +900,7 @@ Compare os dois valores com o registro original. Mantenha as unidades com o núm
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Para que as pessoas o usam</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Escolha o que ler</h3><p>Peça ao WebBrain para agrupar duplicatas em uma página de resultados do Google Scholar e sugerir qual artigo abrir primeiro.</p></div>
+      <div class="feature-card"><h3>Planejar uma revisão da literatura</h3><p>Peça um roteiro de leitura com outros cinco artigos, dos trabalhos fundamentais aos estudos que depois testaram as conclusões. Cada recomendação explica o que observar durante a leitura.</p></div>
       <div class="feature-card"><h3>Leia um gráfico</h3><p>Escolha <strong>Explicar uma área</strong>, selecione o gráfico e sua legenda e revise o recorte antes de enviá-lo a um modelo de visão.</p></div>
       <div class="feature-card"><h3>Compare dois estudos</h3><p>Salve um trecho de cada artigo e <a href="/ai-web-research/pt/">compare as seleções</a> para ver se os autores mediram o mesmo resultado.</p></div>
       <div class="feature-card"><h3>Guarde uma citação no contexto</h3><p>Use <strong>Copiar com fonte</strong> para guardar a redação original com o título da página e um link quando disponível.</p></div>
@@ -990,6 +998,34 @@ Compare os dois valores com o registro original. Mantenha as unidades com o núm
     <p>Consulte o <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> e o <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">guia de leitura do Google Scholar</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">WebBrain e alphaXiv na leitura de artigos científicos</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">Tarefa</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Comparar resultados</th>
+          <td>Peça um gráfico em formato de texto com resultados de referência comparáveis e valores exatos.</td>
+          <td>Mencione outros artigos com @ no chat para comparar os resultados dos testes de desempenho.</td>
+        </tr>
+        <tr>
+          <th scope="row">Verificar as evidências</th>
+          <td>Pergunte quais estudos posteriores testaram ou questionaram a afirmação principal.</td>
+          <td>Passe o cursor sobre uma referência para visualizar o artigo citado e salve-o para ler depois.</td>
+        </tr>
+        <tr>
+          <th scope="row">Escolher o que ler em seguida</th>
+          <td>Peça cinco artigos na ordem de leitura recomendada, com uma justificativa para cada escolha.</td>
+          <td>Siga autores e laboratórios para acompanhar seus novos trabalhos.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Os dois assistentes podem comparar resultados com métodos de referência, criar uma lista de verificação para reproduzir o estudo, sugerir uma ordem de leitura para cinco artigos e buscar estudos posteriores.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv na Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">Sobre o alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Perguntas, respondidas</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ Compare os dois valores com o registro original. Mantenha as unidades com o núm
       <details class="faq-item">
         <summary>Posso copiar uma citação em APA, MLA ou BibTeX?</summary>
         <div class="faq-a">Sim. Selecione um texto em uma página que forneça título, autor e ano de publicação. Escolha Mais… → Copiar e salvar para copiar um rascunho de citação. Confira nomes, datas e formatação comparando com o original antes de usar.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Quais sites oferecem as quatro ações extras para artigos científicos?</summary>
+        <div class="faq-a">Elas aparecem nas páginas de artigos individuais no alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar e nos sites de editoras compatíveis. O menu depende da URL da página. Os resultados do Google Scholar, os registros de ensaios clínicos e os PDFs comuns têm outros menus.</div>
       </details>
     </div>
   </section>

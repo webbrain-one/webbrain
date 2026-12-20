@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "Yes. Select text on a page that provides a title, author and publication year. Choose More… → Copy & save to copy a citation draft. Check names, dates and formatting against the original before using it."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Which sites show the four extra paper actions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for them on individual papers on alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar and supported publisher sites. The page URL matters. Google Scholar results, trial records and ordinary PDFs have different menus."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ Compare both values with the original record. Keep the units with the number.</p
     <h2 id="how-title">How it works</h2>
     <div class="steps">
       <div class="step-card"><h3>Open a paper</h3><p>Start on a supported journal or preprint page. Open <strong>Page actions</strong> in the side panel to return to the paper tools during a chat.</p></div>
-      <div class="step-card"><h3>Check the finding</h3><p>Choose <strong>Summarize this paper</strong>. Then ask “Which result supports the headline claim, and what were the limits of the experiment?”</p></div>
+      <div class="step-card"><h3>Check the finding</h3><p>Expand <strong>More paper actions</strong> below the six shortcuts. Compare the reported numbers or make a reproduction checklist that flags missing details.</p></div>
       <div class="step-card"><h3>Before you cite it</h3><p>Use <strong>Check retraction &amp; status</strong>, then <strong>Get citation &amp; BibTeX</strong>. Verify the title, authors and DOI against the version you read.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ Compare both values with the original record. Keep the units with the number.</p
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">What it does</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Methods and results</h3><p>Ask for the sample size, the comparison group and the size of the effect. Check the numbers in the original table.</p></div>
+      <div class="feature-card"><h3>Methods and results</h3><p>Chart the main result against the strongest baseline tested under the same conditions. Check the values and units against the original table.</p></div>
       <div class="feature-card"><h3>Author research</h3><p>Look up affiliations, ORCID profiles and citation counts. Compare institutions to tell authors with similar names apart.</p></div>
       <div class="feature-card"><h3>Corrections and retractions</h3><p>Check OpenAlex and Crossref for notices. Coverage varies, so also check the publisher’s page.</p></div>
       <div class="feature-card"><h3>Related papers and code</h3><p>Find cited papers, data and code. <a href="/ai-web-research/#webbrain-vs-mendeley-web-importer">Compare WebBrain and Mendeley Web Importer for saving sources</a>.</p></div>
@@ -892,7 +900,7 @@ Compare both values with the original record. Keep the units with the number.</p
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">What people use it for</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Choose what to read</h3><p>Ask WebBrain to group duplicates on a Google Scholar results page and suggest which paper to open first.</p></div>
+      <div class="feature-card"><h3>Plan a literature review</h3><p>Ask for five related papers in reading order, from foundational work to later tests. Each recommendation explains what to look for in the paper.</p></div>
       <div class="feature-card"><h3>Read a chart</h3><p>Choose <strong>Explain an area</strong>, select the chart and its legend, then review the crop before sending it to a vision model.</p></div>
       <div class="feature-card"><h3>Compare two studies</h3><p>Save a passage from each article, then <a href="/ai-web-research/">compare the selections</a> to see whether the authors measured the same outcome.</p></div>
       <div class="feature-card"><h3>Keep a quote in context</h3><p>Use <strong>Copy with source</strong> to keep the original wording with the page title and a link when available.</p></div>
@@ -990,6 +998,34 @@ Compare both values with the original record. Keep the units with the number.</p
     <p>See <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> and <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">Google Scholar’s reading guide</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">WebBrain vs. alphaXiv for reading research papers</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">Task</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Compare results</th>
+          <td>Ask for a text chart with comparable baselines and exact values.</td>
+          <td>Mention other papers with @ in the chat to compare benchmarks.</td>
+        </tr>
+        <tr>
+          <th scope="row">Check the evidence</th>
+          <td>Ask which later studies tested or challenged the main claim.</td>
+          <td>Preview a cited paper by hovering over its reference and save it for later.</td>
+        </tr>
+        <tr>
+          <th scope="row">Choose what to read next</th>
+          <td>Ask for five papers in reading order, with a reason for each.</td>
+          <td>Follow authors and labs to see their new work.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Both assistants can compare baselines, draft a reproduction checklist, suggest a five-paper reading path and look for follow-up studies.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv on the Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">About alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Questions, answered</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ Compare both values with the original record. Keep the units with the number.</p
       <details class="faq-item">
         <summary>Can I copy an APA, MLA or BibTeX citation?</summary>
         <div class="faq-a">Yes. Select text on a page that provides a title, author and publication year. Choose More… → Copy &amp; save to copy a citation draft. Check names, dates and formatting against the original before using it.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Which sites show the four extra paper actions?</summary>
+        <div class="faq-a">Look for them on individual papers on alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar and supported publisher sites. The page URL matters. Google Scholar results, trial records and ordinary PDFs have different menus.</div>
       </details>
     </div>
   </section>

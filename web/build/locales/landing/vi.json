@@ -607,6 +607,10 @@
         {
           "q": "Một trích dẫn khớp có chứng minh câu trả lời là đúng không?",
           "a": "Không. Điểm khớp chỉ giúp bạn định vị lại văn bản. Hãy đọc đoạn xung quanh để biết kết luận có thực sự rút ra từ đó và những ngoại lệ nào được áp dụng."
+        },
+        {
+          "q": "Tôi có thể tìm những nghiên cứu đặt nghi vấn về kết luận của một bài báo không?",
+          "a": "Trên trang bài báo được hỗ trợ, mở **Thêm thao tác với bài báo** và hỏi ai đã kiểm chứng luận điểm chính. Xem nghiên cứu nào đã kiểm chứng trực tiếp và nghiên cứu nào chỉ trích dẫn bài báo. [So sánh WebBrain và alphaXiv trong nghiên cứu](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -788,7 +792,7 @@
         },
         {
           "title": "Bài báo và báo cáo",
-          "body": "Kiểm tra phương pháp, kết quả và các hạn chế. Xem [So sánh WebBrain và Moonlight để đọc bài nghiên cứu](/ai-research-assistant/#webbrain-vs-moonlight)."
+          "body": "Trên trang bài báo được hỗ trợ, hãy yêu cầu lập danh sách kiểm tra để tái lập nghiên cứu và xem còn thiếu thông tin nào về phương pháp hoặc thông số. Xem [So sánh WebBrain và Moonlight để đọc bài nghiên cứu](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
           "title": "Điều khoản và chính sách",
@@ -1710,8 +1714,8 @@
           "body": "Xem môn nào sắp đến hạn và đang có rủi ro."
         },
         {
-          "title": "Đọc nhanh hơn",
-          "body": "Đọc nhanh một bài báo, rồi lần theo bằng chứng. [So sánh điều hướng PDF trong WebBrain và Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+          "title": "Lên kế hoạch đọc",
+          "body": "Bắt đầu từ một bài báo và yêu cầu đề xuất năm bài liên quan theo thứ tự nên đọc. [So sánh điều hướng PDF trong WebBrain và Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1814,6 +1818,33 @@
           ],
           "note": "Trình xem PDF của WebBrain lần theo các liên kết nội bộ. Với PDF chứa văn bản dài tối đa 100 trang, nó còn có thể ghép một nhãn đánh số với một vị trí đích duy nhất. Nhãn hình và bảng không gắn liên kết phải bằng tiếng Anh.",
           "sources": "Xem [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) và [hướng dẫn đọc của Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "heading": "So sánh WebBrain và alphaXiv khi đọc bài báo khoa học",
+          "columns": [
+            "Nhiệm vụ",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "So sánh kết quả",
+              "Yêu cầu vẽ biểu đồ bằng văn bản, kèm các mốc đối chứng có thể so sánh và số liệu chính xác.",
+              "Dùng @ trong cuộc trò chuyện để nhắc đến các bài báo khác và so sánh kết quả trên các bộ đánh giá chuẩn."
+            ],
+            [
+              "Kiểm tra bằng chứng",
+              "Hỏi xem những nghiên cứu nào sau đó đã kiểm chứng hoặc đặt nghi vấn về luận điểm chính.",
+              "Di chuột lên mục tài liệu tham khảo để xem trước bài báo được trích dẫn và lưu lại để đọc sau."
+            ],
+            [
+              "Chọn bài đọc tiếp theo",
+              "Yêu cầu đề xuất năm bài báo theo thứ tự đọc, kèm lý do cho từng bài.",
+              "Theo dõi tác giả và phòng thí nghiệm để cập nhật các công trình mới."
+            ]
+          ],
+          "note": "Cả hai trợ lý đều có thể so sánh kết quả với phương pháp cơ sở, lập danh sách kiểm tra để tái lập nghiên cứu, gợi ý thứ tự đọc năm bài báo và tìm các nghiên cứu tiếp theo.",
+          "sources": "[alphaXiv trên Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Giới thiệu về alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1834,7 +1865,7 @@
         },
         {
           "title": "Kiểm chứng kết quả",
-          "body": "Chọn **Summarize this paper**. Sau đó hỏi “Kết quả nào ủng hộ khẳng định chính, và thí nghiệm có những giới hạn gì?”"
+          "body": "Mở rộng **Thêm thao tác với bài báo** bên dưới sáu lối tắt. So sánh các số liệu đã công bố hoặc lập danh sách kiểm tra để tái lập nghiên cứu, có đánh dấu những chi tiết còn thiếu."
         },
         {
           "title": "Trước khi trích dẫn",
@@ -1844,7 +1875,7 @@
       "capabilities": [
         {
           "title": "Phương pháp và kết quả",
-          "body": "Hỏi cỡ mẫu, nhóm đối chứng và mức độ ảnh hưởng. Kiểm tra các con số trong bảng gốc."
+          "body": "Vẽ biểu đồ so sánh kết quả chính với phương pháp đối chứng đạt kết quả tốt nhất trong cùng điều kiện thử nghiệm. Đối chiếu số liệu và đơn vị với bảng gốc."
         },
         {
           "title": "Tra cứu tác giả",
@@ -1861,8 +1892,8 @@
       ],
       "useCases": [
         {
-          "title": "Chọn bài để đọc",
-          "body": "Nhờ WebBrain gom các bản trùng trên trang kết quả Google Scholar và gợi ý nên mở bài nào trước."
+          "title": "Lên kế hoạch tổng quan tài liệu",
+          "body": "Yêu cầu đề xuất thứ tự đọc năm bài báo khác, từ nghiên cứu nền tảng đến các nghiên cứu kiểm chứng sau này. Mỗi đề xuất đều nêu rõ điểm cần chú ý khi đọc."
         },
         {
           "title": "Đọc một biểu đồ",
@@ -1889,6 +1920,10 @@
         {
           "q": "Tôi có thể sao chép trích dẫn APA, MLA hoặc BibTeX không?",
           "a": "Có. Chọn văn bản trên trang có tiêu đề, tác giả và năm xuất bản. Chọn Thêm… → Sao chép và lưu để sao chép bản nháp trích dẫn. Đối chiếu tên, ngày và định dạng với bản gốc trước khi dùng."
+        },
+        {
+          "q": "Bốn thao tác bổ sung cho bài báo xuất hiện trên những trang nào?",
+          "a": "Hãy mở từng bài báo trên alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar hoặc trang của nhà xuất bản được hỗ trợ. Trình đơn tùy thuộc vào URL của trang. Kết quả tìm kiếm trên Google Scholar, hồ sơ thử nghiệm lâm sàng và tệp PDF thông thường có trình đơn khác nhau."
         }
       ],
       "tutorial": {
@@ -2046,7 +2081,7 @@
         },
         {
           "q": "Nó có phủ thử nghiệm lâm sàng không?",
-          "a": "ClinicalTrials.gov do các hành động với bài báo nghiên cứu đảm nhiệm; mảng y khoa phủ nhãn thuốc, hợp chất, tình trạng bệnh và hướng dẫn."
+          "a": "Hồ sơ trên ClinicalTrials.gov có công cụ trích dẫn và kiểm tra trạng thái thử nghiệm. Mở nghiên cứu đã công bố trên PubMed để tìm các nghiên cứu tiếp theo hoặc yêu cầu danh sách kiểm tra để tái lập nghiên cứu."
         },
         {
           "q": "Dữ liệu đến từ đâu?",

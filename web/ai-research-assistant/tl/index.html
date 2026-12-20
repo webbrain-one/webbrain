@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "Oo. Pumili ng teksto sa page na nagbibigay ng pamagat, may-akda at taon ng paglalathala. Gamitin ang Higit pa… → Kopyahin at i-save para kopyahin ang draft ng sipi. Suriin ang mga pangalan, petsa at pag-format laban sa orihinal bago ito gamitin."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Saang mga site makikita ang apat na dagdag na opsyon para sa mga papel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Buksan ang pahina ng isang papel sa alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar o sa mga sinusuportahang site ng tagapaglathala. Depende sa URL ng pahina ang menu. Magkakaiba ang menu para sa mga resulta sa Google Scholar, mga rekord ng klinikal na pagsubok at mga karaniwang PDF."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ Ihambing ang dalawang halaga sa orihinal na record. Isama ang mga yunit sa numer
     <h2 id="how-title">Paano ito gumagana</h2>
     <div class="steps">
       <div class="step-card"><h3>Magbukas ng papel</h3><p>Magsimula sa supported page ng journal o preprint. Buksan ang <strong>Mga aksyon sa pahina</strong> sa side panel para bumalik sa mga tool ng papel sa gitna ng chat.</p></div>
-      <div class="step-card"><h3>Suriin ang natuklasan</h3><p>Piliin ang <strong>Summarize this paper</strong>. Pagkatapos ay itanong “Aling resulta ang sumusuporta sa pangunahing pahayag, at ano ang mga limitasyon ng eksperimento?”</p></div>
+      <div class="step-card"><h3>Suriin ang natuklasan</h3><p>Buksan ang <strong>Iba pang aksyon para sa papel</strong> sa ilalim ng anim na shortcut. Ihambing ang mga iniulat na bilang o gumawa ng checklist para maulit ang pag-aaral at matukoy ang mga kulang na detalye.</p></div>
       <div class="step-card"><h3>Bago ito i-sipi</h3><p>Gamitin ang <strong>Check retraction &amp; status</strong>, pagkatapos ang <strong>Get citation &amp; BibTeX</strong>. Beripikahin ang pamagat, mga may-akda at DOI laban sa bersyong binasa mo.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ Ihambing ang dalawang halaga sa orihinal na record. Isama ang mga yunit sa numer
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Kung ano ang ginagawa nito</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Metholohiya at mga resulta</h3><p>Itanong ang laki ng sample, ang pangkat ng paghahambing at ang laki ng epekto. Suriin ang mga numero sa orihinal na talahanayan.</p></div>
+      <div class="feature-card"><h3>Metholohiya at mga resulta</h3><p>Ipakita sa grap ang pangunahing resulta at ang resulta ng pinakamahusay na pamamaraang pinaghambingan sa parehong kondisyon. Suriin ang mga halaga at yunit sa orihinal na talahanayan.</p></div>
       <div class="feature-card"><h3>Pananaliksik sa may-akda</h3><p>Hanapin ang mga affilasyon, profile sa ORCID at bilang ng mga sipi. Ihambing ang mga institusyon para mapag-iba ang mga may-akda na magkakahawig ang pangalan.</p></div>
       <div class="feature-card"><h3>Mga koreksyon at retraktion</h3><p>Suriin ang OpenAlex at Crossref para sa mga abiso. Iba-iba ang saklaw, kaya suriin din ang page ng publisher.</p></div>
       <div class="feature-card"><h3>Mga kaugnay na papel at code</h3><p>Hanapin ang mga siniping papel, data at code. <a href="/ai-web-research/tl/#webbrain-vs-mendeley-web-importer">Ihambing ang WebBrain at Mendeley Web Importer sa pag-save ng source</a>.</p></div>
@@ -892,7 +900,7 @@ Ihambing ang dalawang halaga sa orihinal na record. Isama ang mga yunit sa numer
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Kung para saan ito ginagamit ng mga tao</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Piliin ang babasahin</h3><p>Hilingin sa WebBrain na grupuhin ang mga uulit sa page ng mga resulta ng Google Scholar at suhestiyon kung aling papel ang bubuksan una.</p></div>
+      <div class="feature-card"><h3>Planuhin ang pagsusuri ng literatura</h3><p>Humingi ng mungkahing pagkakasunod-sunod ng limang iba pang papel, mula sa mga batayang pag-aaral hanggang sa mga sumunod na pagsubok. Nakasaad sa bawat mungkahi kung ano ang dapat pagtuunan habang nagbabasa.</p></div>
       <div class="feature-card"><h3>Magbasa ng chart</h3><p>Piliin ang <strong>Ipaliwanag ang napiling bahagi</strong>, pumili ng chart at ng legend nito, pagkatapos ay suriin ang naka-crop na larawan bago ipadala sa vision model.</p></div>
       <div class="feature-card"><h3>Ihambing ang dalawang pag-aaral</h3><p>Mag-save ng sipi mula sa bawat artikulo, pagkatapos ay <a href="/ai-web-research/tl/">ihambing ang mga napili</a> para makita kung parehong sukat ang sinusukat ng mga may-akda.</p></div>
       <div class="feature-card"><h3>Panatilihin ang sipi sa konteksto</h3><p>Gamitin ang <strong>Kopyahin kasama ang pinagmulan</strong> para panatilihin ang orihinal na sinabi kasama ang pamagat ng page at isang link kapag mayroon.</p></div>
@@ -990,6 +998,34 @@ Ihambing ang dalawang halaga sa orihinal na record. Isama ang mga yunit sa numer
     <p>Tingnan ang <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> at ang <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">gabay sa pagbabasa ng Google Scholar</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">Paghahambing ng WebBrain at alphaXiv sa pagbabasa ng mga papel na pananaliksik</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">Gawain</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Ihambing ang mga resulta</th>
+          <td>Humingi ng grap na gawa sa teksto na may mga angkop na batayan ng paghahambing at eksaktong halaga.</td>
+          <td>Gamitin ang @ sa chat para banggitin ang iba pang papel at ihambing ang mga resulta sa mga benchmark.</td>
+        </tr>
+        <tr>
+          <th scope="row">Suriin ang ebidensiya</th>
+          <td>Itanong kung aling mga sumunod na pag-aaral ang sumubok o kumuwestiyon sa pangunahing pahayag.</td>
+          <td>Itapat ang cursor sa isang sanggunian para masilip ang papel na binanggit at i-save ito para basahin sa ibang oras.</td>
+        </tr>
+        <tr>
+          <th scope="row">Piliin ang susunod na babasahin</th>
+          <td>Humingi ng limang papel ayon sa inirerekomendang pagkakasunod-sunod ng pagbasa, kasama ang dahilan ng bawat pagpili.</td>
+          <td>Subaybayan ang mga may-akda at laboratoryo para makita ang mga bago nilang pag-aaral.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Parehong kayang ihambing ng dalawang assistant ang mga resulta sa batayang pamamaraan, gumawa ng checklist para maulit ang pag-aaral, magmungkahi ng pagkakasunod-sunod ng limang babasahin at maghanap ng mga kasunod na pag-aaral.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv sa Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">Tungkol sa alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Mga tanong, sinagot</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ Ihambing ang dalawang halaga sa orihinal na record. Isama ang mga yunit sa numer
       <details class="faq-item">
         <summary>Maaari ko bang kopyahin ang sipi sa APA, MLA o BibTeX?</summary>
         <div class="faq-a">Oo. Pumili ng teksto sa page na nagbibigay ng pamagat, may-akda at taon ng paglalathala. Gamitin ang Higit pa… → Kopyahin at i-save para kopyahin ang draft ng sipi. Suriin ang mga pangalan, petsa at pag-format laban sa orihinal bago ito gamitin.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Saang mga site makikita ang apat na dagdag na opsyon para sa mga papel?</summary>
+        <div class="faq-a">Buksan ang pahina ng isang papel sa alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar o sa mga sinusuportahang site ng tagapaglathala. Depende sa URL ng pahina ang menu. Magkakaiba ang menu para sa mga resulta sa Google Scholar, mga rekord ng klinikal na pagsubok at mga karaniwang PDF.</div>
       </details>
     </div>
   </section>

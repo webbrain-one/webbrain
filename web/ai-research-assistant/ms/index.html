@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "Boleh. Pilih teks pada halaman yang memberikan tajuk, pengarang dan tahun penerbitan. Pilih Lagi… → Salin dan simpan untuk menyalin draf sitasi. Semak nama, tarikh dan formatnya berbanding sumber asal sebelum menggunakannya."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Laman manakah yang memaparkan empat tindakan tambahan untuk makalah?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cari tindakan ini pada halaman makalah individu di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar dan laman penerbit yang disokong. Menu bergantung pada URL halaman. Hasil carian Google Scholar, rekod percubaan klinikal dan fail PDF biasa mempunyai menu yang berbeza."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ Bandingkan kedua-dua nilai dengan rekod asal. Kekalkan unit bersama nombor.</p>
     <h2 id="how-title">Cara ia berfungsi</h2>
     <div class="steps">
       <div class="step-card"><h3>Buka satu kertas</h3><p>Mulakan pada halaman jurnal atau pracetak yang disokong. Buka <strong>Tindakan halaman</strong> dalam panel sisi untuk kembali ke alat kertas semasa perbualan.</p></div>
-      <div class="step-card"><h3>Semak dapatan itu</h3><p>Pilih <strong>Summarize this paper</strong>. Kemudian tanya “Keputusan mana yang menyokong dakwaan utama, dan apakah batasan eksperimen itu?”</p></div>
+      <div class="step-card"><h3>Semak dapatan itu</h3><p>Buka <strong>Tindakan lain untuk makalah</strong> di bawah enam pintasan. Bandingkan angka yang dilaporkan atau buat senarai semak yang menunjukkan butiran yang masih diperlukan untuk menghasilkan semula keputusan.</p></div>
       <div class="step-card"><h3>Sebelum anda memetiknya</h3><p>Gunakan <strong>Check retraction &amp; status</strong>, kemudian <strong>Get citation &amp; BibTeX</strong>. Sahkan tajuk, pengarang dan DOI berbanding versi yang anda baca.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ Bandingkan kedua-dua nilai dengan rekod asal. Kekalkan unit bersama nombor.</p>
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Apa yang dilakukannya</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Metodologi dan keputusan</h3><p>Tanya saiz sampel, kumpulan perbandingan dan saiz kesannya. Semak angka dalam jadual asal.</p></div>
+      <div class="feature-card"><h3>Metodologi dan keputusan</h3><p>Bandingkan keputusan utama dalam graf dengan kaedah rujukan terbaik yang diuji dalam keadaan yang sama. Semak nilai dan unit berdasarkan jadual asal.</p></div>
       <div class="feature-card"><h3>Penyelidikan pengarang</h3><p>Semak afiliasi, profil ORCID dan bilangan sitasi. Bandingkan institusi untuk membezakan pengarang yang namanya serupa.</p></div>
       <div class="feature-card"><h3>Koreksi dan penarikan</h3><p>Periksa OpenAlex dan Crossref untuk pemberitahuan. Liputannya berbeza-beza, jadi periksa juga halaman penerbit.</p></div>
       <div class="feature-card"><h3>Kertas berkaitan dan kod</h3><p>Cari kertas yang dipetik, data dan kod. <a href="/ai-web-research/ms/#webbrain-vs-mendeley-web-importer">Bandingkan WebBrain dan Mendeley Web Importer untuk menyimpan sumber</a>.</p></div>
@@ -892,7 +900,7 @@ Bandingkan kedua-dua nilai dengan rekod asal. Kekalkan unit bersama nombor.</p>
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Cara orang menggunakannya</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Pilih apa yang perlu dibaca</h3><p>Minta WebBrain mengumpulkan pendua pada halaman keputusan Google Scholar dan mencadangkan kertas mana untuk dibuka dahulu.</p></div>
+      <div class="feature-card"><h3>Rancang sorotan literatur</h3><p>Minta cadangan urutan bacaan lima makalah lain, daripada kajian asas hingga ujian susulan. Setiap cadangan menerangkan perkara yang perlu diberi perhatian semasa membaca.</p></div>
       <div class="feature-card"><h3>Baca satu carta</h3><p>Pilih <strong>Terangkan kawasan</strong>, pilih carta dan keterangannya, kemudian semak potongan itu sebelum menghantarkannya kepada model penglihatan.</p></div>
       <div class="feature-card"><h3>Bandingkan dua kajian</h3><p>Simpan satu petikan daripada setiap artikel, kemudian <a href="/ai-web-research/ms/">bandingkan pilihan-pilihan itu</a> untuk melihat sama ada pengarang mengukur hasil yang sama.</p></div>
       <div class="feature-card"><h3>Simpan kutipan dengan konteksnya</h3><p>Gunakan <strong>Salin dengan sumber</strong> untuk menyimpan rangkaian asal bersama tajuk halaman dan pautan apabila tersedia.</p></div>
@@ -990,6 +998,34 @@ Bandingkan kedua-dua nilai dengan rekod asal. Kekalkan unit bersama nombor.</p>
     <p>Lihat <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> dan <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">panduan membaca Google Scholar</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">Perbandingan WebBrain dan alphaXiv untuk membaca makalah penyelidikan</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">Tugasan</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Bandingkan keputusan</th>
+          <td>Minta carta teks yang menunjukkan kaedah rujukan yang sesuai untuk perbandingan berserta nilai tepat.</td>
+          <td>Sebut makalah lain menggunakan @ dalam sembang untuk membandingkan keputusan ujian penanda aras.</td>
+        </tr>
+        <tr>
+          <th scope="row">Semak bukti</th>
+          <td>Tanya kajian susulan yang manakah menguji atau mencabar dakwaan utama.</td>
+          <td>Letakkan penuding pada rujukan untuk melihat pratonton makalah yang dipetik dan simpan makalah itu untuk dibaca kemudian.</td>
+        </tr>
+        <tr>
+          <th scope="row">Pilih bacaan seterusnya</th>
+          <td>Minta lima makalah mengikut urutan bacaan yang disyorkan berserta alasan bagi setiap pilihan.</td>
+          <td>Ikuti penulis dan makmal untuk melihat kajian baharu mereka.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Kedua-dua pembantu boleh membandingkan hasil dengan penanda aras, menyediakan senarai semak untuk mengulangi kajian, mencadangkan urutan bacaan lima makalah dan mencari kajian susulan.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv di Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">Tentang alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Soalan, dijawab</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ Bandingkan kedua-dua nilai dengan rekod asal. Kekalkan unit bersama nombor.</p>
       <details class="faq-item">
         <summary>Bolehkah saya menyalin sitasi APA, MLA atau BibTeX?</summary>
         <div class="faq-a">Boleh. Pilih teks pada halaman yang memberikan tajuk, pengarang dan tahun penerbitan. Pilih Lagi… → Salin dan simpan untuk menyalin draf sitasi. Semak nama, tarikh dan formatnya berbanding sumber asal sebelum menggunakannya.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Laman manakah yang memaparkan empat tindakan tambahan untuk makalah?</summary>
+        <div class="faq-a">Cari tindakan ini pada halaman makalah individu di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar dan laman penerbit yang disokong. Menu bergantung pada URL halaman. Hasil carian Google Scholar, rekod percubaan klinikal dan fail PDF biasa mempunyai menu yang berbeza.</div>
       </details>
     </div>
   </section>

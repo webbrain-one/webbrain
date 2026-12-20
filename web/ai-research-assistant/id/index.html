@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "Bisa. Pilih teks di halaman yang menyediakan judul, penulis, dan tahun terbit. Pilih Lainnya… → Salin dan simpan untuk menyalin draf kutipan. Cocokkan nama, tanggal, dan formatnya dengan sumber aslinya sebelum dipakai."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Situs mana yang menampilkan empat tindakan tambahan untuk artikel ilmiah?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Buka halaman masing-masing artikel di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar, atau situs penerbit yang didukung. Menu bergantung pada URL halaman. Hasil pencarian Google Scholar, catatan uji klinis, dan PDF biasa memiliki menu yang berbeda."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ Bandingkan kedua nilai dengan rekaman aslinya. Sertakan satuannya bersama angkan
     <h2 id="how-title">Cara kerjanya</h2>
     <div class="steps">
       <div class="step-card"><h3>Buka sebuah paper</h3><p>Mulai di halaman jurnal atau pracetak yang didukung. Buka <strong>Tindakan halaman</strong> di panel samping untuk kembali ke alat-alat paper saat obrolan.</p></div>
-      <div class="step-card"><h3>Periksa temuannya</h3><p>Pilih <strong>Summarize this paper</strong>. Lalu tanyakan “Hasil mana yang mendukung klaim utama, dan apa batas eksperimennya?”</p></div>
+      <div class="step-card"><h3>Periksa temuannya</h3><p>Buka <strong>Tindakan lain untuk makalah</strong> di bawah enam pintasan. Bandingkan angka yang dilaporkan atau buat daftar periksa untuk mereproduksi penelitian dengan menandai detail yang belum dicantumkan.</p></div>
       <div class="step-card"><h3>Sebelum Anda mengutipnya</h3><p>Gunakan <strong>Check retraction &amp; status</strong>, lalu <strong>Get citation &amp; BibTeX</strong>. Cocokkan judul, penulis, dan DOI dengan versi yang Anda baca.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ Bandingkan kedua nilai dengan rekaman aslinya. Sertakan satuannya bersama angkan
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Apa yang dapat dilakukannya</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Metode dan hasil</h3><p>Tanyakan ukuran sampel, kelompok pembanding, dan besar efeknya. Cocokkan angkanya di tabel aslinya.</p></div>
+      <div class="feature-card"><h3>Metode dan hasil</h3><p>Buat grafik yang membandingkan hasil utama dengan metode pembanding terbaik yang diuji dalam kondisi yang sama. Cocokkan nilai dan satuannya dengan tabel asli.</p></div>
       <div class="feature-card"><h3>Penelusuran penulis</h3><p>Telusuri afiliasi, profil ORCID, dan jumlah sitasi. Bandingkan institusinya untuk membedakan penulis yang namanya mirip.</p></div>
       <div class="feature-card"><h3>Koreksi dan penarikan</h3><p>Periksa pemberitahuan di OpenAlex dan Crossref. Cakupannya bervariasi, jadi periksa juga halaman penerbitnya.</p></div>
       <div class="feature-card"><h3>Paper terkait dan kode</h3><p>Temukan paper yang dikutip, data, dan kode. <a href="/ai-web-research/id/#webbrain-vs-mendeley-web-importer">Bandingkan WebBrain dan Mendeley Web Importer untuk menyimpan sumber</a>.</p></div>
@@ -892,7 +900,7 @@ Bandingkan kedua nilai dengan rekaman aslinya. Sertakan satuannya bersama angkan
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Untuk apa orang menggunakannya</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Pilih apa yang dibaca</h3><p>Minta WebBrain mengelompokkan duplikat di halaman hasil Google Scholar dan menyarankan paper mana yang dibuka lebih dulu.</p></div>
+      <div class="feature-card"><h3>Rencanakan tinjauan pustaka</h3><p>Minta urutan bacaan untuk lima artikel lain, mulai dari penelitian dasar hingga pengujian lanjutan. Setiap rekomendasi menjelaskan hal yang perlu diperhatikan saat membaca.</p></div>
       <div class="feature-card"><h3>Baca sebuah grafik</h3><p>Pilih <strong>Jelaskan area</strong>, pilih grafik dan keterangannya, lalu tinjau potongannya sebelum mengirimnya ke model visi.</p></div>
       <div class="feature-card"><h3>Bandingkan dua studi</h3><p>Simpan satu bagian dari setiap artikel, lalu <a href="/ai-web-research/id/">bandingkan pilihan-pilihan itu</a> untuk melihat apakah para penulis mengukur hasil yang sama.</p></div>
       <div class="feature-card"><h3>Simpan kutipan beserta konteksnya</h3><p>Gunakan <strong>Salin dengan sumber</strong> untuk menyimpan redaksi asli beserta judul halaman dan tautannya bila tersedia.</p></div>
@@ -990,6 +998,34 @@ Bandingkan kedua nilai dengan rekaman aslinya. Sertakan satuannya bersama angkan
     <p>Lihat <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> dan <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">panduan membaca Google Scholar</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">Perbandingan WebBrain dan alphaXiv untuk membaca artikel ilmiah</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">Tugas</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Bandingkan hasil</th>
+          <td>Minta grafik berbasis teks yang menunjukkan tolok ukur yang setara dan nilai persisnya.</td>
+          <td>Sebut artikel lain dengan @ di obrolan untuk membandingkan hasil uji tolok ukur.</td>
+        </tr>
+        <tr>
+          <th scope="row">Periksa bukti</th>
+          <td>Tanyakan penelitian lanjutan mana yang menguji atau mempertanyakan klaim utama.</td>
+          <td>Arahkan kursor ke entri daftar pustaka untuk melihat pratinjau artikel yang dikutip, lalu simpan untuk dibaca nanti.</td>
+        </tr>
+        <tr>
+          <th scope="row">Pilih bacaan berikutnya</th>
+          <td>Minta rekomendasi lima artikel sesuai urutan baca beserta alasan untuk setiap pilihan.</td>
+          <td>Ikuti penulis dan laboratorium untuk melihat karya terbaru mereka.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Kedua asisten dapat membandingkan hasil dengan acuan, menyusun daftar periksa untuk mengulang penelitian, menyarankan urutan baca lima makalah, dan mencari studi lanjutan.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv di Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">Tentang alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Pertanyaan, terjawab</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ Bandingkan kedua nilai dengan rekaman aslinya. Sertakan satuannya bersama angkan
       <details class="faq-item">
         <summary>Bisakah saya menyalin kutipan APA, MLA, atau BibTeX?</summary>
         <div class="faq-a">Bisa. Pilih teks di halaman yang menyediakan judul, penulis, dan tahun terbit. Pilih Lainnya… → Salin dan simpan untuk menyalin draf kutipan. Cocokkan nama, tanggal, dan formatnya dengan sumber aslinya sebelum dipakai.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Situs mana yang menampilkan empat tindakan tambahan untuk artikel ilmiah?</summary>
+        <div class="faq-a">Buka halaman masing-masing artikel di alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar, atau situs penerbit yang didukung. Menu bergantung pada URL halaman. Hasil pencarian Google Scholar, catatan uji klinis, dan PDF biasa memiliki menu yang berbeda.</div>
       </details>
     </div>
   </section>

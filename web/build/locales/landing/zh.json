@@ -607,6 +607,10 @@
         {
           "q": "引文匹配就能证明答案正确吗？",
           "a": "不能。匹配只是帮你定位文字。请阅读上下文段落，判断结论是否成立、哪些例外适用。"
+        },
+        {
+          "q": "能找到质疑某篇论文结论的研究吗？",
+          "a": "在受支持的论文页面上打开 **更多论文操作**，询问谁检验过论文的核心论点。查看哪些研究进行了直接检验，哪些只是引用了这篇论文。 [比较 WebBrain 和 alphaXiv 的科研功能](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -788,7 +792,7 @@
         },
         {
           "title": "论文与报告",
-          "body": "核对方法、结果和局限。参见 [WebBrain 与 Moonlight 对比：阅读论文](/ai-research-assistant/#webbrain-vs-moonlight)。"
+          "body": "在受支持的论文页面上请求生成复现清单，查看哪些方法或参数设置未在文中说明。参见 [WebBrain 与 Moonlight 对比：阅读论文](/ai-research-assistant/#webbrain-vs-moonlight)。"
         },
         {
           "title": "条款与政策",
@@ -1710,8 +1714,8 @@
           "body": "一览各课程的到期任务和风险项。"
         },
         {
-          "title": "更快阅读",
-          "body": "先快速浏览论文，再追踪证据。参见 [WebBrain 与 Google Scholar PDF Reader 对比：论文内导航](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)。"
+          "title": "规划阅读顺序",
+          "body": "从一篇论文入手，请系统推荐五篇相关论文并给出阅读顺序。参见 [WebBrain 与 Google Scholar PDF Reader 对比：论文内导航](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)。"
         }
       ],
       "faq": [
@@ -1814,6 +1818,33 @@
           ],
           "note": "WebBrain 的 PDF 阅读器可跟随内部链接。在不超过 100 页的文本型 PDF 中，它还能把编号标签匹配到唯一的目标位置。未加链接的图和表标签须为英文。",
           "sources": "查看 [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB)和 [Google Scholar 阅读指南](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)。"
+        },
+        {
+          "heading": "阅读科研论文时，WebBrain 和 alphaXiv 有何不同？",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "比较研究结果",
+              "请用文本图表展示可比的基线结果和准确数值。",
+              "在聊天中用 @ 提及其他论文，比较基准测试结果。"
+            ],
+            [
+              "核查证据",
+              "询问哪些后续研究检验或质疑了论文的核心论点。",
+              "将鼠标悬停在参考文献条目上即可预览引用的论文，还可以将其保存以便日后阅读。"
+            ],
+            [
+              "决定接下来读什么",
+              "请按阅读顺序推荐五篇论文，并逐一说明理由。",
+              "关注作者和实验室，了解他们的最新研究。"
+            ]
+          ],
+          "note": "两款助手都可以将结果与基线对比、列出复现清单、推荐五篇论文的阅读顺序，并查找后续研究。",
+          "sources": "[Chrome Web Store 上的 alphaXiv](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [关于 alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1834,7 +1865,7 @@
         },
         {
           "title": "核实结论",
-          "body": "选择 **Summarize this paper**。然后提问：“哪个结果支撑了核心主张？实验有哪些局限？”"
+          "body": "展开六个快捷操作下方的 **更多论文操作**。比较论文报告的数据，或生成一份标明缺失细节的复现清单。"
         },
         {
           "title": "引用之前",
@@ -1844,7 +1875,7 @@
       "capabilities": [
         {
           "title": "方法与结果",
-          "body": "询问样本量、对照组和效应大小。在原始表格中核对数字。"
+          "body": "用图表对比主要结果与相同条件下测得的最强基线结果。对照原表核实数值和单位。"
         },
         {
           "title": "作者调研",
@@ -1861,8 +1892,8 @@
       ],
       "useCases": [
         {
-          "title": "决定读什么",
-          "body": "让 WebBrain 在 Google Scholar 结果页上归类重复条目，并建议先打开哪篇论文。"
+          "title": "规划文献综述",
+          "body": "请另推荐五篇论文，按从奠基性研究到后续验证的顺序排列。每条推荐都会说明阅读重点。"
         },
         {
           "title": "看懂图表",
@@ -1889,6 +1920,10 @@
         {
           "q": "能复制 APA、MLA 或 BibTeX 引注吗？",
           "a": "可以。在提供标题、作者和出版年份的页面上选中文字，选择“更多…” → “复制和保存”，即可复制引注草稿。使用前对照原文核对姓名、日期和格式。"
+        },
+        {
+          "q": "哪些网站提供这四项额外的论文操作？",
+          "a": "可在 alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、Europe PMC、Semantic Scholar 和受支持的出版商网站上打开单篇论文查看。菜单取决于页面网址。Google Scholar 搜索结果、临床试验记录和普通 PDF 的菜单各不相同。"
         }
       ],
       "tutorial": {
@@ -2046,7 +2081,7 @@
         },
         {
           "q": "它涵盖临床试验吗？",
-          "a": "ClinicalTrials.gov 由研究论文类操作处理；医学部分涵盖说明书、化合物、疾病和指南。"
+          "a": "ClinicalTrials.gov 的试验记录提供引用和状态查询工具。在 PubMed 上打开已发表的研究，即可查找后续研究或请求生成复现清单。"
         },
         {
           "q": "数据来自哪里？",

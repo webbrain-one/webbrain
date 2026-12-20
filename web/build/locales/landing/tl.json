@@ -607,6 +607,10 @@
         {
           "q": "Nagpapatunay ba ang katugmang sipi na tama ang sagot?",
           "a": "Hindi. Nakakatulong ang tugma sa paglokate ng teksto. Basahin ang talata sa paligid nito para makita kung nga ba sumusunod ang konklusyon at kung aling exception ang naaangkop."
+        },
+        {
+          "q": "Makakahanap ba ako ng mga pag-aaral na kumuwestiyon sa konklusyon ng isang papel?",
+          "a": "Sa pahina ng isang sinusuportahang papel, buksan ang **Iba pang aksyon para sa papel** at itanong kung sino ang sumubok sa pangunahing pahayag. Tingnan kung aling mga pag-aaral ang direktang sumubok dito at alin ang bumanggit lang sa papel. [Ihambing ang WebBrain at alphaXiv para sa pananaliksik](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -788,7 +792,7 @@
         },
         {
           "title": "Mga papel at report",
-          "body": "Suriin ang metholohiya, mga resulta at mga limitasyon. Tingnan ang [WebBrain vs. Moonlight para sa pagbabasa ng papel](/ai-research-assistant/#webbrain-vs-moonlight)."
+          "body": "Sa pahina ng isang sinusuportahang papel, humingi ng checklist para maulit ang pag-aaral at tingnan kung aling mga pamamaraan o setting ang kulang sa ulat. Tingnan ang [WebBrain vs. Moonlight para sa pagbabasa ng papel](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
           "title": "Mga tuntunin at patakaran",
@@ -1710,8 +1714,8 @@
           "body": "Tingnan kung ano ang nalalapit at nanganganib sa mga kurso mo."
         },
         {
-          "title": "Magbasa nang mas mabilis",
-          "body": "Mag-skim ng papel, pagkatapos ay sundan ang patunay. [Ihambing ang pag-navigate sa PDF sa WebBrain at Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+          "title": "Planuhin ang babasahin",
+          "body": "Magsimula sa isang papel at humingi ng limang kaugnay na papel ayon sa mungkahing pagkakasunod-sunod ng pagbasa. [Ihambing ang pag-navigate sa PDF sa WebBrain at Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1814,6 +1818,33 @@
           ],
           "note": "Sinusundan ng PDF viewer ng WebBrain ang mga internal link. Sa mga text PDF na hanggang 100 pahina, maaari rin nitong itugma ang numeradong label sa natatanging puntahan. Ingles dapat ang mga label ng figure at table na walang link.",
           "sources": "Tingnan ang [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) at ang [gabay sa pagbabasa ng Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "heading": "Paghahambing ng WebBrain at alphaXiv sa pagbabasa ng mga papel na pananaliksik",
+          "columns": [
+            "Gawain",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Ihambing ang mga resulta",
+              "Humingi ng grap na gawa sa teksto na may mga angkop na batayan ng paghahambing at eksaktong halaga.",
+              "Gamitin ang @ sa chat para banggitin ang iba pang papel at ihambing ang mga resulta sa mga benchmark."
+            ],
+            [
+              "Suriin ang ebidensiya",
+              "Itanong kung aling mga sumunod na pag-aaral ang sumubok o kumuwestiyon sa pangunahing pahayag.",
+              "Itapat ang cursor sa isang sanggunian para masilip ang papel na binanggit at i-save ito para basahin sa ibang oras."
+            ],
+            [
+              "Piliin ang susunod na babasahin",
+              "Humingi ng limang papel ayon sa inirerekomendang pagkakasunod-sunod ng pagbasa, kasama ang dahilan ng bawat pagpili.",
+              "Subaybayan ang mga may-akda at laboratoryo para makita ang mga bago nilang pag-aaral."
+            ]
+          ],
+          "note": "Parehong kayang ihambing ng dalawang assistant ang mga resulta sa batayang pamamaraan, gumawa ng checklist para maulit ang pag-aaral, magmungkahi ng pagkakasunod-sunod ng limang babasahin at maghanap ng mga kasunod na pag-aaral.",
+          "sources": "[alphaXiv sa Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Tungkol sa alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1834,7 +1865,7 @@
         },
         {
           "title": "Suriin ang natuklasan",
-          "body": "Piliin ang **Summarize this paper**. Pagkatapos ay itanong “Aling resulta ang sumusuporta sa pangunahing pahayag, at ano ang mga limitasyon ng eksperimento?”"
+          "body": "Buksan ang **Iba pang aksyon para sa papel** sa ilalim ng anim na shortcut. Ihambing ang mga iniulat na bilang o gumawa ng checklist para maulit ang pag-aaral at matukoy ang mga kulang na detalye."
         },
         {
           "title": "Bago ito i-sipi",
@@ -1844,7 +1875,7 @@
       "capabilities": [
         {
           "title": "Metholohiya at mga resulta",
-          "body": "Itanong ang laki ng sample, ang pangkat ng paghahambing at ang laki ng epekto. Suriin ang mga numero sa orihinal na talahanayan."
+          "body": "Ipakita sa grap ang pangunahing resulta at ang resulta ng pinakamahusay na pamamaraang pinaghambingan sa parehong kondisyon. Suriin ang mga halaga at yunit sa orihinal na talahanayan."
         },
         {
           "title": "Pananaliksik sa may-akda",
@@ -1861,8 +1892,8 @@
       ],
       "useCases": [
         {
-          "title": "Piliin ang babasahin",
-          "body": "Hilingin sa WebBrain na grupuhin ang mga uulit sa page ng mga resulta ng Google Scholar at suhestiyon kung aling papel ang bubuksan una."
+          "title": "Planuhin ang pagsusuri ng literatura",
+          "body": "Humingi ng mungkahing pagkakasunod-sunod ng limang iba pang papel, mula sa mga batayang pag-aaral hanggang sa mga sumunod na pagsubok. Nakasaad sa bawat mungkahi kung ano ang dapat pagtuunan habang nagbabasa."
         },
         {
           "title": "Magbasa ng chart",
@@ -1889,6 +1920,10 @@
         {
           "q": "Maaari ko bang kopyahin ang sipi sa APA, MLA o BibTeX?",
           "a": "Oo. Pumili ng teksto sa page na nagbibigay ng pamagat, may-akda at taon ng paglalathala. Gamitin ang Higit pa… → Kopyahin at i-save para kopyahin ang draft ng sipi. Suriin ang mga pangalan, petsa at pag-format laban sa orihinal bago ito gamitin."
+        },
+        {
+          "q": "Saang mga site makikita ang apat na dagdag na opsyon para sa mga papel?",
+          "a": "Buksan ang pahina ng isang papel sa alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar o sa mga sinusuportahang site ng tagapaglathala. Depende sa URL ng pahina ang menu. Magkakaiba ang menu para sa mga resulta sa Google Scholar, mga rekord ng klinikal na pagsubok at mga karaniwang PDF."
         }
       ],
       "tutorial": {
@@ -2046,7 +2081,7 @@
         },
         {
           "q": "Saklaw ba nito ang clinical trials?",
-          "a": "Pinangangasiwaan ng research-paper actions ang ClinicalTrials.gov; ang medical slice ay para sa labels, compounds, conditions at guidance."
+          "a": "May mga tool sa mga rekord ng ClinicalTrials.gov para sa pagsipi at pagsuri ng katayuan ng pagsubok. Buksan sa PubMed ang nailathalang pag-aaral para maghanap ng mga kasunod na pag-aaral o humingi ng checklist para maulit ito."
         },
         {
           "q": "Saang galing ang data?",

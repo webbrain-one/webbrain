@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "はい。タイトル・著者・出版年のそろうページでテキストを選択し、その他… → コピーと保存 で引用の下書きをコピーできます。使う前に、名前・日付・書式を原文と照合してください。"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "論文向けの追加機能4つはどのサイトで使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、Europe PMC、Semantic Scholar、対応する出版社のサイトで個別の論文を開いてください。メニューはページのURLによって変わります。Google Scholar の検索結果、臨床試験の登録情報、通常のPDFには別のメニューが表示されます。"
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ WebBrain は分子式と 194.19 グラム/モルの分子量を挙げます。
     <h2 id="how-title">仕組み</h2>
     <div class="steps">
       <div class="step-card"><h3>論文を開く</h3><p>対応するジャーナルやプレプリントのページから始めます。チャット中でも、サイドパネルの <strong>ページ操作</strong> から論文ツールに戻れます。</p></div>
-      <div class="step-card"><h3>成果を確かめる</h3><p><strong>Summarize this paper</strong> を選び、「見出しの主張を支える結果はどれで、実験の限界は何だった?」と尋ねます。</p></div>
+      <div class="step-card"><h3>成果を確かめる</h3><p>6つのショートカットの下にある <strong>論文のその他の操作</strong> を開きます。論文に記載された数値を比較したり、再現に必要な情報の漏れを示すチェックリストを作成したりできます。</p></div>
       <div class="step-card"><h3>引用する前に</h3><p><strong>Check retraction &amp; status</strong> を使い、続いて <strong>Get citation &amp; BibTeX</strong>。タイトル・著者・DOI が、読んだ版と一致するか確認してください。</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ WebBrain は分子式と 194.19 グラム/モルの分子量を挙げます。
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">何ができるか</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>手法と結果</h3><p>サンプル数、比較群、効果量を尋ねられます。数値は原文の表で確認しましょう。</p></div>
+      <div class="feature-card"><h3>手法と結果</h3><p>同じ条件で検証したベースラインのうち、最も成績が良かったものと主要な結果をグラフで比較します。数値と単位は元の表と照合してください。</p></div>
       <div class="feature-card"><h3>著者調査</h3><p>所属、ORCID プロフィール、引用数を調査。類似名の著者は、所属機関の比較で見分けられます。</p></div>
       <div class="feature-card"><h3>訂正と撤回</h3><p>OpenAlex と Crossref で通知を確認します。網羅性は変動するので、出版社のページも確かめてください。</p></div>
       <div class="feature-card"><h3>関連論文とコード</h3><p>引用元論文、データ、コードを探す。<a href="/ai-web-research/ja/#webbrain-vs-mendeley-web-importer">Mendeley Web Importer 比較：情報源の保存</a>もご覧ください。</p></div>
@@ -892,7 +900,7 @@ WebBrain は分子式と 194.19 グラム/モルの分子量を挙げます。
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">みんなの使い方</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>読むものを選ぶ</h3><p>Google Scholar の検索結果ページで重複をグループ化し、どれから開くべきか WebBrain に提案してもらいましょう。</p></div>
+      <div class="feature-card"><h3>文献レビューを計画する</h3><p>基礎となる研究からその後の検証まで、ほかに読むべき論文を5本、順番に挙げてもらいます。各論文のどこに注目すべきかもわかります。</p></div>
       <div class="feature-card"><h3>グラフを読む</h3><p><strong>範囲を指定して解説</strong> を選び、グラフと凡例を選択。切り抜きを確認してからビジョンモデルへ送ります。</p></div>
       <div class="feature-card"><h3>2 つの研究を比較</h3><p>各記事から箇所を保存し、<a href="/ai-web-research/ja/">選択範囲を比較</a>して、著者が同じ結果を測ったか確かめられます。</p></div>
       <div class="feature-card"><h3>引用を文脈ごと保持</h3><p><strong>出典付きでコピー</strong> を使えば、原文の表現を、可能ならページタイトルとリンクとともに保持できます。</p></div>
@@ -990,6 +998,34 @@ WebBrain は分子式と 194.19 グラム/モルの分子量を挙げます。
     <p><a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> と <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">Google Scholar の読書ガイド</a>を参照してください。</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">研究論文を読むなら WebBrain と alphaXiv はどう違う？</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">タスク</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">結果を比較する</th>
+          <td>比較可能なベースラインと正確な数値をテキスト形式のグラフで示してもらいます。</td>
+          <td>チャットで @ を使ってほかの論文を指定し、ベンチマークの結果を比較します。</td>
+        </tr>
+        <tr>
+          <th scope="row">根拠を確認する</th>
+          <td>論文の主な主張を検証したり、疑問を呈したりした後続研究を尋ねます。</td>
+          <td>参考文献にカーソルを合わせると引用先の論文をプレビューでき、後で読むために保存できます。</td>
+        </tr>
+        <tr>
+          <th scope="row">次に読む論文を選ぶ</th>
+          <td>論文を5本、読む順に挙げてもらい、それぞれの推薦理由を聞きます。</td>
+          <td>著者や研究室をフォローして、新しい研究をチェックします。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>どちらのアシスタントでも、ベースラインとの比較、再現用チェックリストの作成、論文5本の読む順番の提案、追試や後続研究の検索ができます。</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">Chrome Web Store の alphaXiv</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">alphaXiv について</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">疑問に答えます</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ WebBrain は分子式と 194.19 グラム/モルの分子量を挙げます。
       <details class="faq-item">
         <summary>APA、MLA、BibTeX の引用をコピーできる?</summary>
         <div class="faq-a">はい。タイトル・著者・出版年のそろうページでテキストを選択し、その他… → コピーと保存 で引用の下書きをコピーできます。使う前に、名前・日付・書式を原文と照合してください。</div>
+      </details>
+      <details class="faq-item">
+        <summary>論文向けの追加機能4つはどのサイトで使えますか？</summary>
+        <div class="faq-a">alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、Europe PMC、Semantic Scholar、対応する出版社のサイトで個別の論文を開いてください。メニューはページのURLによって変わります。Google Scholar の検索結果、臨床試験の登録情報、通常のPDFには別のメニューが表示されます。</div>
       </details>
     </div>
   </section>

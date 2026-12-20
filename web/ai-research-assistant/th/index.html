@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "ได้ เลือกข้อความบนหน้าที่มีชื่อเรื่อง ผู้เขียน และปีพิมพ์ แล้วเลือก เพิ่มเติม… → คัดลอกและบันทึก เพื่อคัดลอกร่างรายการอ้างอิง ตรวจชื่อ วันที่ และรูปแบบเทียบกับต้นฉบับก่อนนำไปใช้"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "เว็บไซต์ใดบ้างที่มีคำสั่งเพิ่มเติม 4 รายการสำหรับบทความวิจัย",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "เปิดหน้าบทความแต่ละเรื่องบน alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar หรือเว็บไซต์สำนักพิมพ์ที่รองรับ เมนูจะเปลี่ยนตาม URL ของหน้า ผลการค้นหาใน Google Scholar ข้อมูลการทดลองทางคลินิก และไฟล์ PDF ทั่วไปมีเมนูต่างกัน"
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ WebBrain ระบุสูตรและน้ำหนัก 194.19 กรั
     <h2 id="how-title">วิธีทำงาน</h2>
     <div class="steps">
       <div class="step-card"><h3>เปิดเปเปอร์</h3><p>เริ่มจากหน้าวารสารหรือพรีพรินต์ที่รองรับ เปิด <strong>การทำงานบนหน้าเว็บ</strong> ในแผงด้านข้าง เพื่อกลับไปใช้เครื่องมือของเปเปอร์ระหว่างแชต</p></div>
-      <div class="step-card"><h3>ตรวจข้อค้นพบ</h3><p>เลือก <strong>Summarize this paper</strong> แล้วถามว่า “ผลลัพธ์ไหนรองรับข้อกล่าวอ้างหลัก และการทดลองมีข้อจำกัดอะไร”</p></div>
+      <div class="step-card"><h3>ตรวจข้อค้นพบ</h3><p>ขยายเมนู <strong>ตัวเลือกเพิ่มเติมสำหรับบทความวิจัย</strong> ใต้ทางลัดทั้ง 6 รายการ เพื่อเปรียบเทียบตัวเลขที่รายงานหรือสร้างรายการตรวจสอบสำหรับทำซ้ำงานวิจัยที่ระบุว่าขาดรายละเอียดใดบ้าง</p></div>
       <div class="step-card"><h3>ก่อนจะอ้างอิง</h3><p>ใช้ <strong>Check retraction &amp; status</strong> แล้วใช้ <strong>Get citation &amp; BibTeX</strong> ตรวจชื่อเรื่อง ผู้เขียน และ DOI เทียบกับฉบับที่คุณอ่าน</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ WebBrain ระบุสูตรและน้ำหนัก 194.19 กรั
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">ทำอะไรได้บ้าง</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>วิธีดำเนินการและผลลัพธ์</h3><p>ถามขนาดกลุ่มตัวอย่าง กลุ่มที่ใช้เปรียบเทียบ และขนาดของผลกระทบ แล้วไปตรวจตัวเลขในตารางต้นทาง</p></div>
+      <div class="feature-card"><h3>วิธีดำเนินการและผลลัพธ์</h3><p>แสดงกราฟเปรียบเทียบผลลัพธ์หลักกับวิธีอ้างอิงที่ให้ผลดีที่สุดภายใต้เงื่อนไขเดียวกัน ตรวจสอบตัวเลขและหน่วยกับตารางต้นฉบับ</p></div>
       <div class="feature-card"><h3>ค้นข้อมูลผู้เขียน</h3><p>ค้นหาสังกัด โปรไฟล์ ORCID และจำนวนการอ้างอิง เปรียบเทียบสถาบันเพื่อแยกผู้เขียนที่ชื่อคล้ายกันออกจากกัน</p></div>
       <div class="feature-card"><h3>การแก้ไขและการถอนบทความ</h3><p>ตรวจประกาศจาก OpenAlex และ Crossref ความครอบคลุมไม่เท่ากัน จึงควรเช็คหน้าของสำนักพิมพ์ประกอบด้วย</p></div>
       <div class="feature-card"><h3>เปเปอร์ที่เกี่ยวข้องและโค้ด</h3><p>หาเปเปอร์ที่ถูกอ้างถึง ข้อมูล และโค้ด ดู <a href="/ai-web-research/th/#webbrain-vs-mendeley-web-importer">เปรียบเทียบ WebBrain กับ Mendeley Web Importer ด้านการบันทึกแหล่งข้อมูล</a></p></div>
@@ -892,7 +900,7 @@ WebBrain ระบุสูตรและน้ำหนัก 194.19 กรั
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">ผู้คนใช้ทำอะไรบ้าง</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>เลือกสิ่งที่ควรอ่าน</h3><p>ให้ WebBrain จัดกลุ่มรายการซ้ำบนหน้าผลลัพธ์ของ Google Scholar แล้วแนะนำว่าควรเปิดเปเปอร์ไหนก่อน</p></div>
+      <div class="feature-card"><h3>วางแผนทบทวนวรรณกรรม</h3><p>ขอให้แนะนำบทความอีก 5 เรื่องตามลำดับที่ควรอ่าน ตั้งแต่งานวิจัยที่วางรากฐานไปจนถึงงานที่ทดสอบผลในภายหลัง คำแนะนำแต่ละรายการจะบอกว่าควรเน้นอ่านเรื่องใด</p></div>
       <div class="feature-card"><h3>อ่านกราฟ</h3><p>เลือก <strong>อธิบายบริเวณที่เลือก</strong> แล้วลากครอบกราฟพร้อมคำอธิบายสัญลักษณ์ ตรวจภาพที่ครอปก่อนส่งให้โมเดลที่อ่านภาพได้</p></div>
       <div class="feature-card"><h3>เปรียบเทียบสองงานวิจัย</h3><p>บันทึกข้อความจากแต่ละบทความ แล้ว <a href="/ai-web-research/th/">เปรียบเทียบข้อความที่บันทึกไว้</a> เพื่อดูว่าผู้เขียนวัดผลลัพธ์เดียวกันหรือไม่</p></div>
       <div class="feature-card"><h3>เก็บข้อความพร้อมบริบท</h3><p>ใช้ <strong>คัดลอกพร้อมแหล่งที่มา</strong> เพื่อเก็บถ้อยคำต้นฉบับพร้อมชื่อหน้าและลิงก์เมื่อมีให้</p></div>
@@ -990,6 +998,34 @@ WebBrain ระบุสูตรและน้ำหนัก 194.19 กรั
     <p>ดู <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> และ <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">คู่มือการอ่านของ Google Scholar</a></p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">เปรียบเทียบ WebBrain กับ alphaXiv ในการอ่านบทความวิจัย</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">งาน</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">เปรียบเทียบผลลัพธ์</th>
+          <td>ขอกราฟแบบข้อความที่แสดงผลของวิธีอ้างอิงที่เปรียบเทียบกันได้ พร้อมตัวเลขที่แน่นอน</td>
+          <td>ใช้ @ ในแชตเพื่อระบุบทความอื่นและเปรียบเทียบผลการทดสอบตามเกณฑ์มาตรฐาน</td>
+        </tr>
+        <tr>
+          <th scope="row">ตรวจสอบหลักฐาน</th>
+          <td>ถามว่างานวิจัยใดในภายหลังได้ทดสอบหรือตั้งข้อสงสัยต่อข้อเสนอหลักของบทความ</td>
+          <td>วางเมาส์เหนือรายการอ้างอิงเพื่อดูตัวอย่างบทความที่อ้างถึง แล้วบันทึกไว้อ่านภายหลัง</td>
+        </tr>
+        <tr>
+          <th scope="row">เลือกบทความที่จะอ่านต่อ</th>
+          <td>ขอให้แนะนำบทความ 5 เรื่องตามลำดับที่ควรอ่าน พร้อมเหตุผลสำหรับแต่ละเรื่อง</td>
+          <td>ติดตามผู้เขียนและห้องปฏิบัติการเพื่อดูผลงานใหม่</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>ผู้ช่วยทั้งสองเปรียบเทียบผลกับวิธีอ้างอิง จัดทำรายการตรวจสอบสำหรับการทำวิจัยซ้ำ แนะนำลำดับการอ่านบทความห้าเรื่อง และค้นหางานวิจัยต่อยอดได้</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv ใน Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">เกี่ยวกับ alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">ตอบทุกคำถาม</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ WebBrain ระบุสูตรและน้ำหนัก 194.19 กรั
       <details class="faq-item">
         <summary>คัดลอกรายการอ้างอิงแบบ APA, MLA หรือ BibTeX ได้ไหม?</summary>
         <div class="faq-a">ได้ เลือกข้อความบนหน้าที่มีชื่อเรื่อง ผู้เขียน และปีพิมพ์ แล้วเลือก เพิ่มเติม… → คัดลอกและบันทึก เพื่อคัดลอกร่างรายการอ้างอิง ตรวจชื่อ วันที่ และรูปแบบเทียบกับต้นฉบับก่อนนำไปใช้</div>
+      </details>
+      <details class="faq-item">
+        <summary>เว็บไซต์ใดบ้างที่มีคำสั่งเพิ่มเติม 4 รายการสำหรับบทความวิจัย</summary>
+        <div class="faq-a">เปิดหน้าบทความแต่ละเรื่องบน alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, Europe PMC, Semantic Scholar หรือเว็บไซต์สำนักพิมพ์ที่รองรับ เมนูจะเปลี่ยนตาม URL ของหน้า ผลการค้นหาใน Google Scholar ข้อมูลการทดลองทางคลินิก และไฟล์ PDF ทั่วไปมีเมนูต่างกัน</div>
       </details>
     </div>
   </section>
