@@ -11625,6 +11625,7 @@ function expirePlanReviewCards({
         assistantEl.querySelector('.msg-copy-btn')?.remove();
         assistantEl.querySelector('.msg-share-btn')?.remove();
         assistantEl.querySelector('.pa-evidence')?.remove();
+        assistantEl.querySelector('.message-actions')?.remove();
       } else {
         // Anything already streamed before the plan card is real output; keep it.
         textEl.appendChild(historyNote);
@@ -15636,13 +15637,28 @@ function addMessageCopyButton(msgEl) {
   if (!content) return;
   const existing = content.querySelector('.msg-copy-btn:not(.scratchpad-copy-btn)');
   if (existing) {
+    let actions = existing.closest('.message-actions');
+    if (!actions || actions.parentNode !== content) {
+      // Legacy/restored markup kept the footer buttons as direct children
+      // of .message-content (a floated Share beside a block Copy, which did
+      // not share a line); move them into the flex row so they align.
+      actions = content.querySelector(':scope > .message-actions');
+      if (!actions) {
+        actions = document.createElement('div');
+        actions.className = 'message-actions';
+        content.appendChild(actions);
+      }
+      const evidence = content.querySelector(':scope > .pa-evidence');
+      if (evidence) actions.prepend(evidence);
+      actions.appendChild(existing);
+    }
     if (document.getElementById('response-share') && msgEl.matches('.message.assistant') && !content.querySelector('.msg-share-btn')) {
       const share = document.createElement('button');
       share.type = 'button';
       share.className = 'msg-share-btn';
       share.textContent = t('sp.share.btn');
       share.title = t('sp.share.message.title');
-      content.insertBefore(share, existing);
+      existing.after(share);
     }
     bindMessageCopyButton(existing);
     return existing;
@@ -15651,24 +15667,27 @@ function addMessageCopyButton(msgEl) {
   btn.className = 'msg-copy-btn';
   btn.textContent = t('sp.copy');
   btn.title = t('sp.copy.message.title');
+  const actions = document.createElement('div');
+  actions.className = 'message-actions';
   if (document.getElementById('page-actions') && msgEl.matches('.message.assistant') && !content.querySelector('.pa-evidence')) {
     // The answer is matched only when the user asks. Restored buttons use delegation.
     const evidence = document.createElement('button');
     evidence.type = 'button';
     evidence.className = 'pa-evidence';
     evidence.textContent = t('sp.page.evidence');
-    content.append(evidence);
+    actions.append(evidence);
   }
+  actions.appendChild(btn);
   if (document.getElementById('response-share') && msgEl.matches('.message.assistant') && !content.querySelector('.msg-share-btn')) {
     const share = document.createElement('button');
     share.type = 'button';
     share.className = 'msg-share-btn';
     share.textContent = t('sp.share.btn');
     share.title = t('sp.share.message.title');
-    content.append(share);
+    actions.append(share);
   }
   bindMessageCopyButton(btn);
-  content.appendChild(btn);
+  content.appendChild(actions);
   return btn;
 }
 
