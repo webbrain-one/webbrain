@@ -70,6 +70,7 @@ type Settings struct {
 	// Network listens on 0.0.0.0 so other devices on the network can connect
 	// with the API key. Off by default: 127.0.0.1 only.
 	Network             bool     `json:"network,omitempty"`
+	VoiceKey            string   `json:"voice_key,omitempty"`
 	PanelToken          string   `json:"panel_token"`
 	Autostart           bool     `json:"autostart"`
 	QuotaRefreshMinutes int      `json:"quota_refresh_minutes"`
@@ -109,6 +110,9 @@ func randomHex(n int) string {
 	}
 	return hex.EncodeToString(b)
 }
+
+// NewVoiceKey is independent of the panel and LAN credentials.
+func NewVoiceKey() string { return randomHex(32) }
 
 // NewAPIKey returns a fresh client key in the "wb-" namespace.
 func NewAPIKey() string { return "wb-" + randomHex(20) }

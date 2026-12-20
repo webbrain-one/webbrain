@@ -232,6 +232,7 @@ func (a *App) routes(e *gin.Engine) {
 
 	api := e.Group("/companion/api", a.guardPanel)
 	a.speechRoutes(e, api)
+	a.voiceRoutes(e, api)
 	api.GET("/state", func(c *gin.Context) { c.JSON(http.StatusOK, a.Snapshot()) })
 	api.GET("/events", func(c *gin.Context) {
 		ch, done := a.Subscribe()

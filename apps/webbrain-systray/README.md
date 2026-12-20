@@ -169,6 +169,32 @@ The loopback-only API requires `X-WebBrain-Client: extension`. Check
 fallback. Audio and transcripts are never written to temporary files by the
 service. LAN access stays disabled for speech even with network sharing on.
 
+### Global voice commands on macOS
+
+In the packaged Mac app, open **Local models → Offline dictation**. Install
+Whisper, select **Enable until quit**, then grant microphone access. Hold
+**Control + Shift + Space**, speak, and release. A dot in the menu bar marks
+recording. The recording stays in memory and is discarded if the key is
+held for 60 seconds. Stop from the panel or the tray menu. After a restart
+the shortcut remains off until enabled again.
+
+- **Open Finder** / **Finder aç** activates a listed app by its bundle ID.
+  Finder, Safari, Notes, Mail, Calendar, Spotify, Chrome, Firefox and Murshid
+  are supported. There is no arbitrary command, path or URL input.
+- To control a browser, choose **Create pairing key**, then **Copy pairing
+  key**. Paste it into WebBrain's Speech settings in **one** browser profile.
+  Keep the key private. **Unpair browser** revokes it immediately. Pairing
+  persists independently of the shortcut and does not grant microphone access.
+- With Chrome, Firefox or Murshid focused, say **next tab** / **sonraki sekme**,
+  **previous tab** / **önceki sekme**, **scroll down** / **aşağı kaydır**, or
+  **scroll up** / **yukarı kaydır**. These commands run immediately. For
+  **Ask** / **Sor** and **Act** / **Yap**, keep the WebBrain panel open with an
+  empty draft. The extension shows the request for review before sending.
+  The prompt may reach the selected model when you submit it.
+- The extension receives commands over an authenticated loopback-only long
+  poll. Polls and replies are signed with HMAC-SHA256 using a new nonce each
+  time. Only a live poll can receive a command. There is no history or queue.
+
 ## Local model: Bonsai 2.5 27B
 
 Click **Bonsai 2.5 27B** in the panel to see the runtime and download size.

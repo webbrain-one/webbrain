@@ -43,6 +43,9 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 		c.JSON(http.StatusOK, gin.H{"ok": true})
 	})
 	panel.POST("/speech/remove", func(c *gin.Context) {
+		if a.voiceStatus().Enabled {
+			a.disableVoice()
+		}
 		if err := a.Speech.Remove(); err != nil {
 			fail(c, http.StatusConflict, err)
 			return
