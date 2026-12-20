@@ -1,3 +1,4 @@
+import { installVoiceReview } from './voice-review.js';
 import { installDictation } from './dictation.js';
 import { appendRecommendations, installPageActions } from './page-actions.js';
 import { installResponseShare } from './response-share.js';
@@ -16317,6 +16318,19 @@ const dictation = micBtn && inputEl && installDictation({
   device: async () => webbrainCloudDeviceGuid
     || (await sendToBackground('get_providers'))?.providers?.webbrain_cloud?.deviceGuid,
   askPermission: openMicPermissionPopup,
+});
+const voiceComposerFree = () => !isProcessing && !isConversationClearInProgress()
+  && !isListening && !micBtn?.classList.contains('listening') && !inputEl.value.trim()
+  && currentTabId === renderedTabId && !getPendingAttachmentsForTab(undefined, { create: false }).length;
+if (!isStandaloneWindow && !isTabChat) installVoiceReview({
+  api: chrome, t, tabId: () => currentTabId, available: voiceComposerFree,
+  approve: async (tabId, mode, text) => {
+    if (mode === 'act' && !await ensureActMode({ switchMode: false })) return;
+    if (document.hidden || tabId !== currentTabId || !voiceComposerFree()) return;
+    inputEl.value = text;
+    handleInput();
+    await sendMessage({ __mode: mode });
+  },
 });
 const SpeechRecognitionImpl = window.SpeechRecognition || window.webkitSpeechRecognition;
 let speechRecognition = null;

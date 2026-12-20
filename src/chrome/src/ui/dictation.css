@@ -29,3 +29,16 @@
   color: var(--text-secondary);
   font-size: 12px;
 }
+.voice-review textarea {
+  display: block;
+  margin: 12px 0;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  color: inherit;
+  font: inherit;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+}

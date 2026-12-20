@@ -1631,6 +1631,32 @@ if (researchEscalationToggle) {
   });
 }
 
+const pairingInput = document.getElementById('voice-pairing-key');
+if (pairingInput) {
+  const save = document.getElementById('voice-pair');
+  const clear = document.getElementById('voice-unpair');
+  const status = document.getElementById('voice-paired');
+  const local = chrome.storage.local;
+  const valid = value => /^[0-9a-f]{64}$/.test(value || '');
+  const render = paired => {
+    pairingInput.value = '';
+    save.disabled = true;
+    clear.disabled = !paired;
+    status.textContent = paired ? t('dictation.paired') : '';
+  };
+  local.get('voicePairingKey').then(data => render(valid(data.voicePairingKey)));
+  pairingInput.addEventListener('input', () => { save.disabled = !valid(pairingInput.value); });
+  save.onclick = async () => {
+    if (!valid(pairingInput.value)) return;
+    await local.set({ voicePairingKey: pairingInput.value });
+    render(true);
+  };
+  clear.onclick = async () => {
+    await local.remove('voicePairingKey');
+    render(false);
+  };
+}
+
 const dictationEngine = document.getElementById('dictation-engine');
 const revokeDictation = document.getElementById('dictation-revoke');
 if (dictationEngine && revokeDictation) {
