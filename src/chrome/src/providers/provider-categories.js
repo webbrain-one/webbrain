@@ -85,6 +85,7 @@ export const PRIVATE_PROVIDER_IDS = new Set([
   'morse',
   'nodecode',
   'notholy',
+  'bf16',
 ]);
 
 // Providers focusing on uncensored / abliterated models or minimal-refusal
@@ -94,6 +95,7 @@ export const UNCENSORED_PROVIDER_IDS = new Set([
   'nano-gpt',
   'nearai',
   'venice',
+  'bf16',
   'bitcoin-com-ai',
   'dagon',
   'experientiallabs',

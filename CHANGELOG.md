@@ -9,6 +9,7 @@ This changelog was generated from the repository Git history and release tags. V
 ### Added
 - Added an opt-in NiceAI card under Settings → Models → LLM in Chrome and Firefox. It uses OpenAI-compatible Chat Completions at `https://api.niceai.dev/v1` and defaults to `gpt-6.2-sol`.
 - Xindu users can load models for their key's group and use text chat through the Responses API in Chrome and Firefox.
+- New provider card in Settings → Models → LLM: **bf16.ai** (`https://api.bf16.ai/v1`), an OpenAI-compatible gateway for uncensored open-weight models, listed under **Private** and **Uncensored**. It defaults to `deepseek/deepseek-v4.1-flash-uncensored` with 1,048,576 tokens of context, a 131,072 output cap, vision on (automatically skipping images for text-only `zai-org/glm-5.3-uncensored`), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 164 built-in providers on Chromium and 163 on Firefox. Chrome and Firefox.
 
 ## [53.0.0] - 2026-12-19
 
