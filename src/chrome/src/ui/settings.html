@@ -283,6 +283,16 @@
         </svg>
         <span data-i18n="st.transcription.heading"></span>
       </h3>
+      <div class="provider-card" id="dictation-card">
+        <div class="field">
+          <label for="dictation-engine" data-i18n="st.display.voice_input.label"></label>
+          <select id="dictation-engine" style="max-width:100%">
+            <option value="auto" data-i18n="dictation.auto"></option>
+            <option value="browser">Web Speech API</option>
+          </select>
+        </div>
+        <button type="button" class="btn-secondary" id="dictation-revoke" data-i18n="dictation.revoke" hidden></button>
+      </div>
       <div class="provider-card" id="transcription-card">
         <div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.5;" data-i18n="st.transcription.desc"></div>
         <div class="field">

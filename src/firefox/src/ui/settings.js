@@ -1555,6 +1555,21 @@ researchEscalationToggle?.addEventListener('change', async () => {
   }).catch(() => {});
 });
 
+const dictationEngine = document.getElementById('dictation-engine');
+const revokeDictation = document.getElementById('dictation-revoke');
+if (dictationEngine && revokeDictation) {
+  const local = browser.storage.local;
+  local.get(['dictationEngine', 'dictationPermission']).then(saved => {
+    dictationEngine.value = saved.dictationEngine || 'auto';
+    revokeDictation.hidden = !saved.dictationPermission;
+  });
+  dictationEngine.addEventListener('change', () => local.set({ dictationEngine: dictationEngine.value }));
+  revokeDictation.addEventListener('click', () => local.remove('dictationPermission'));
+  browser.storage.onChanged.addListener(changes => {
+    if (changes.dictationPermission) revokeDictation.hidden = !changes.dictationPermission.newValue;
+  });
+}
+
 voiceInputToggle?.addEventListener('change', async () => {
   await browser.storage.local.set({ voiceInputEnabled: voiceInputToggle.checked }).catch(() => {});
 });

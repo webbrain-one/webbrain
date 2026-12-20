@@ -1,0 +1,120 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { chromium, firefox } from 'playwright';
+import { speechDestination, speechHeaders, wav } from '../src/chrome/src/ui/dictation-audio.js';
+
+test('speech credentials stay scoped, malformed overrides fail closed', () => {
+  const target = speechDestination({ baseUrl: 'http://localhost:3030', model: 'whisper', apiKey: 'private' });
+  assert.equal(target.url, 'http://localhost:3030/v1/audio/transcriptions');
+  assert.deepEqual(speechHeaders(target), { Authorization: 'Bearer private' });
+  for (const baseUrl of ['https://u:p@host', 'http://host', 'file:///tmp', '/x', 'https://host?api_key=x']) {
+    assert.throws(() => speechDestination({ baseUrl, model: 'x' }));
+  }
+  const cloud = speechDestination(null);
+  assert.throws(() => speechHeaders(cloud));
+  assert.deepEqual(speechHeaders({ ...cloud, device: 'uuid' }), {
+    'X-WebBrain-Client': 'extension', 'X-WebBrain-Device-Id': 'uuid', 'X-WebBrain-Audio-Consent': '1',
+  });
+});
+
+test('WAV has an exact canonical length and sample count', async () => {
+  const bytes = Buffer.from(await wav([new Int16Array([1, -3]), new Int16Array(2398)], 24000).arrayBuffer());
+  assert.equal(bytes.length, 4844);
+  assert.equal(bytes.readUInt32LE(4), bytes.length - 8);
+  assert.equal(bytes.readUInt32LE(24), 24000);
+  assert.equal(bytes.readUInt32LE(40), 4800);
+  assert.equal(bytes.readInt16LE(46), -3);
+});
+
+// Real audio graphs, generated tone only. No microphone or network upstream.
+for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
+  test(name + ' records, requests consent and inserts only a finished transcript', async t => {
+    const modules = new Map();
+    for (const file of [
+      'ui/dictation.js', 'ui/dictation-audio.js', 'ui/dictation-worklet.js',
+      'providers/provider-compatibility.js', 'providers/deepseek-config.js',
+    ]) {
+      const url = '/src/' + name + '/src/' + file;
+      modules.set(url, await readFile('.' + url));
+    }
+    const server = createServer((req, res) => {
+      if (req.url === '/') {
+        res.setHeader('Content-Type','text/html');
+        return res.end('<button id="mic">mic</button><div id="input-wrapper"><textarea>Draft</textarea></div>');
+      }
+      if (!modules.has(req.url)) return res.writeHead(404).end();
+      res.setHeader('Content-Type', 'text/javascript');
+      res.end(modules.get(req.url));
+    });
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    t.after(() => server.close());
+    const origin = 'http://127.0.0.1:' + server.address().port;
+    assert.equal((await fetch(origin + '/src/' + name + '/src/ui/settings.js')).status, 404);
+    const browser = await engine.launch({ headless: true, ...(name === 'firefox' ? {
+      firefoxUserPrefs: { 'media.autoplay.default': 0 },
+    } : {}) });
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    page.setDefaultTimeout(6000);
+    await page.goto(origin);
+    await page.evaluate(async build => {
+      const { installDictation } = await import('/src/' + build + '/src/ui/dictation.js');
+      const context = new AudioContext();
+      const tone = context.createOscillator();
+      const out = context.createMediaStreamDestination();
+      tone.connect(out);
+      tone.start();
+      window.calls = [];
+      window.errors = [];
+      window.data = { transcriptionModel: { baseUrl: 'https://stt.example', model: 'speech', apiKey: 'private' } };
+      navigator.mediaDevices.getUserMedia = async () => (window.stream = out.stream.clone());
+      window.fetch = async (url, { headers, body, signal }) => {
+        const file = body.get('file');
+        const binary = new DataView(await file.arrayBuffer());
+        calls.push([url, headers.Authorization, body.get('model'), binary.getUint32(24, true), binary.byteLength]);
+        if (window.delay) await new Promise(resolve => { window.complete = resolve; });
+        return Response.json({ text: 'Merhaba WebBrain' });
+      };
+      const api = { storage: { local: { get: async () => data, set: async obj => Object.assign(data, obj) },
+        onChanged: { addListener() {} } } };
+      const input = document.querySelector('textarea');
+      const controller = installDictation({
+        api, mic, input, tabId: () => 7, onInput() {}, device: async () => 'device',
+        t: key => key, report: message => errors.push(message),
+      });
+      mic.onclick = controller.toggle;
+    }, name);
+    const mic = page.locator('#mic');
+    await mic.click();
+    await page.locator('dialog button').first().click();
+    assert.equal(await page.evaluate(() => !!window.stream), false);
+    await mic.click();
+    await page.locator('dialog button').last().click();
+    await page.locator('#mic.listening').waitFor();
+    await page.locator('textarea').fill('Edited');
+    await page.waitForTimeout(400);
+    await mic.click();
+    await page.waitForFunction(() => calls.length === 1 || errors.length);
+    assert.deepEqual(await page.evaluate(() => errors), []);
+    const [url, key, model, rate, length] = await page.evaluate(() => calls[0]);
+    assert.equal(url, 'https://stt.example/v1/audio/transcriptions');
+    assert.equal(key, 'Bearer private');
+    assert.equal(model, 'speech');
+    assert.equal(rate, 24000);
+    assert.ok(length >= 4844);
+    await page.waitForFunction(() => document.querySelector('textarea').value === 'Edited Merhaba WebBrain');
+    assert.equal(await page.evaluate(() => stream.active), false);
+    await page.evaluate(() => { window.delay = true; });
+    await mic.click();
+    await page.locator('#mic.listening').waitFor();
+    await page.waitForTimeout(400);
+    await mic.click();
+    await page.waitForFunction(() => !!window.complete);
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => complete());
+    assert.equal(await page.locator('textarea').inputValue(), 'Edited Merhaba WebBrain');
+    assert.equal(await page.evaluate(() => stream.active), false);
+  });
+}

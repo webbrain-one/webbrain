@@ -1,0 +1,31 @@
+.dictation-consent {
+  max-width: min(360px, 90vw);
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.dictation-consent::backdrop { background: rgb(0 0 0 / 40%); }
+.dictation-consent p { margin: 0 0 12px; line-height: 1.5; }
+.dictation-consent button {
+  margin: 3px;
+  padding: 6px 9px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.dictation-consent button:hover { border-color: var(--accent); }
+.dictation-status:not([hidden]) {
+  display: block;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  max-height: 6em;
+  margin: 4px 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
