@@ -141,6 +141,34 @@ provide. The local model's ID is `bonsai-2.5-27b` for Bonsai or `lingloop` for
 LingLoop, whichever is selected in the panel. Existing clients can keep using
 `bonsai-2-27b` as a compatibility alias once 2.5 is running.
 
+## Offline dictation
+
+Open **Models → Offline dictation** and choose **Install**. Then choose
+Companion in WebBrain’s speech settings. Installation downloads a pinned,
+SHA-256-checked multilingual Whisper Large V3 Turbo Q5 model (574 MB,
+[model card](https://huggingface.co/ggerganov/whisper.cpp)) and
+[whisper.cpp b5907](https://github.com/ggml-org/whisper.cpp/releases/tag/b5907)
+from the upstream publishers. Cancel to pause the download, install again to
+resume, or remove the downloaded files from the same panel. Audio stays on
+this computer. Submitting a resulting prompt to a cloud model can send the
+**text** to that provider.
+
+- Apple Silicon (macOS 13.3+): the Metal framework adds a 67 MB download.
+  Initial shader preparation may take a minute. An isolated worker stays warm
+  for two minutes after use, then releases GPU memory.
+- Intel Mac: install Homebrew's `whisper-cpp` first. Companion uses
+  `/usr/local/bin/whisper-cli` and never removes it.
+- Windows and Linux x64/arm64: uses upstream CPU CLI builds (4–11 MB).
+  Linux needs a compatible Ubuntu/glibc runtime.
+
+The loopback-only API requires `X-WebBrain-Client: extension`. Check
+`GET /v1/audio/status` for `ready` and `model`. An extension origin can
+`POST /v1/audio/transcriptions` with multipart `file` (canonical mono PCM16
+16 kHz WAV, at most five minutes) and optional `language` (e.g. `tr`, default
+`auto`) for a JSON `text` result. One request at a time. There is no remote
+fallback. Audio and transcripts are never written to temporary files by the
+service. LAN access stays disabled for speech even with network sharing on.
+
 ## Local model: Bonsai 2.5 27B
 
 Click **Bonsai 2.5 27B** in the panel to see the runtime and download size.

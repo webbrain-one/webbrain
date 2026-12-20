@@ -1,0 +1,99 @@
+package speech
+
+import (
+	"encoding/binary"
+	"encoding/json"
+	"errors"
+	"io"
+	"os"
+	"runtime"
+	"strings"
+
+	"github.com/ebitengine/purego"
+)
+
+// b5907 whisper.h, Apple arm64 only. Apple's arm64 ABI passes the 304-byte
+// whisper_full_params indirectly. Use the pointer returned by the library
+// with the defaults intact except print_progress and language. Verify these
+// offsets with offsetof() if changing the pinned framework or version.
+type fullParams struct {
+	_             [25]byte
+	printProgress byte
+	_             [78]byte
+	language      *byte
+	_             [192]byte
+}
+
+func Worker() error {
+	if !runtimeReady() {
+		return ErrMissing
+	}
+	lib, err := purego.Dlopen(runtimePath(), purego.RTLD_NOW|purego.RTLD_LOCAL)
+	if err != nil {
+		return err
+	}
+	var load func(string) uintptr
+	var defaults func(int32) *fullParams
+	var full func(uintptr, *fullParams, *float32, int32) int32
+	var languageID func(string) int32
+	var count func(uintptr) int32
+	var segment func(uintptr, int32) string
+	var free func(uintptr)
+	var freeParams func(*fullParams)
+	purego.RegisterLibFunc(&load, lib, "whisper_init_from_file")
+	purego.RegisterLibFunc(&defaults, lib, "whisper_full_default_params_by_ref")
+	purego.RegisterLibFunc(&full, lib, "whisper_full")
+	purego.RegisterLibFunc(&languageID, lib, "whisper_lang_id")
+	purego.RegisterLibFunc(&count, lib, "whisper_full_n_segments")
+	purego.RegisterLibFunc(&segment, lib, "whisper_full_get_segment_text")
+	purego.RegisterLibFunc(&free, lib, "whisper_free")
+	purego.RegisterLibFunc(&freeParams, lib, "whisper_free_params")
+	model := load(modelPath())
+	if model == 0 {
+		return errors.New("Whisper could not load the model")
+	}
+	defer free(model)
+	read := json.NewDecoder(os.Stdin)
+	write := json.NewEncoder(os.Stdout)
+	if err := write.Encode("ready"); err != nil {
+		return err
+	}
+	for {
+		var request job
+		if err := read.Decode(&request); err != nil {
+			if errors.Is(err, io.EOF) {
+				return nil
+			}
+			return err
+		}
+		wav, language := request.WAV, request.Language
+		if !ValidWAV(wav) || !validLanguage(language) || (language != "auto" && languageID(language) < 0) {
+			return ErrInvalid
+		}
+		params := defaults(0) // greedy
+		if params == nil {
+			return errors.New("Whisper could not allocate parameters")
+		}
+
+		params.printProgress = 0
+		lang := append([]byte(language), 0)
+		params.language = &lang[0]
+		samples := make([]float32, (len(wav)-44)/2)
+		for i := range samples {
+			samples[i] = float32(int16(binary.LittleEndian.Uint16(wav[44+i*2:]))) / 32768
+		}
+		result := full(model, params, &samples[0], int32(len(samples)))
+		freeParams(params)
+		runtime.KeepAlive(lang)
+		if result != 0 {
+			return errors.New("Whisper failed")
+		}
+		var text strings.Builder
+		for i, n := int32(0), count(model); i < n; i++ {
+			text.WriteString(segment(model, i))
+		}
+		if err := write.Encode(text.String()); err != nil {
+			return err
+		}
+	}
+}
