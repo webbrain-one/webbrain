@@ -1,0 +1,408 @@
+<!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/index.html and scripts/i18n/ku.json: edit those, then run npm run web:i18n. -->
+<html lang="ku" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murshid (Pêşdîtina pêşveçûnê) — gerokê ku rê dizane</title>
+<meta name="description" content="Pêşdîtina pêşveçûnê. Murshid gerokek Chromium e ku agent WebBrain lê heye: li ser her rûpeleke bipirse, karî bide wê, û bi planên xwe yên AI ji tray-a pergalê bixebitîne. Çavkaniya vekirî.">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  // The top of the page is yellow unless this visitor chose red with the
+  // circle in the nav (site.js); set it before the first paint.
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Murshid — gerokê ku rê dizane">
+<meta property="og:description" content="Gerokek Chromium bi WebBrain re. Bipirse, plan bike, tevbiger — di tabên xwe de.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/ku/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Murshid">
+<meta property="og:locale" content="ku_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Murshid — gerokê ku rê dizane">
+<meta name="twitter:description" content="Gerokek Chromium bi WebBrain re. Bipirse, plan bike, tevbiger — di tabên xwe de.">
+<meta name="twitter:image" content="https://murshid.one/art/murshid-social.png">
+<meta name="twitter:image:alt" content="Murshid">
+<link rel="canonical" href="https://murshid.one/ku/">
+<!-- the same page in each language (scripts/i18n/build.mjs writes the tr/, ar/, fa/, hi/, az/, he/, el/, ru/ and uk/ pages) -->
+<link rel="alternate" hreflang="en" href="https://murshid.one/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/">
+<link rel="alternate" hreflang="ku" href="https://murshid.one/ku/">
+<link rel="alternate" hreflang="bg" href="https://murshid.one/bg/">
+<link rel="alternate" hreflang="ro" href="https://murshid.one/ro/">
+<link rel="alternate" hreflang="ka" href="https://murshid.one/ka/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://157.230.3.9.sslip.io/js/pa-bjHnACahqEnYd2rajQW2D.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- the Ottoman ogee arch, in the units of whatever it frames -->
+    <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
+      <path d="M0 1 L0 .40 C0 .23 .16 .13 .34 .07 C.43 .04 .47 .03 .5 0 C.53 .03 .57 .04 .66 .07 C.84 .13 1 .23 1 .40 L1 1 Z"/>
+    </clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Derbas bibe naverokê</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Malpera Murshid">
+    <img src="../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Murshid pêşdîtakek pêşveçûnê ye">Pêşdîtin</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="arc/">Ji bo bikarhênerên Arc</a>
+    <a class="nav-link" href="docs/">Belge</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid li GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="#get"><span>Murshid bixwe</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Ziman: Îngilîzî"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>KU</span></summary>
+      <ul>
+        <li><a href="../" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../tr/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
+        <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+        <li><a href="./" hreflang="ku" lang="ku" data-lang-link="ku" aria-current="page">Kurdî</a></li>
+        <li><a href="../bg/" hreflang="bg" lang="bg" data-lang-link="bg">Български</a></li>
+        <li><a href="../ro/" hreflang="ro" lang="ro" data-lang-link="ro">Română</a></li>
+        <li><a href="../ka/" hreflang="ka" lang="ka" data-lang-link="ka">ქართული</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Serî sor nîşan bide" title="Serî sor bike" data-to-red="Serî sor bike" data-to-yellow="Serî zer bike"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================================================================ HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    <h1 id="hero-title">Gerokê<br>ku rê<br><em>dizane.</em></h1>
+    <p class="lede">Murshid gerokek Chromium e ku <strong>WebBrain</strong> lê heye. Derbarê rûpelê li ber te bipirse, an karî bide wê. Ew di tabên xwe de dixwîne, ditikîne û dinivîse tu temaşe dikî, û bi planên AI yên tu jixwe drav didî dixebite.</p>
+    <div class="cta">
+      <a class="button" href="#get" data-get data-win="Ji bo Windows daxnîne" data-mac="Ji bo macOS daxnîne" data-linux="Ji bo Linux daxnîne"><span>Murshid bixwe</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="https://webbrain.one">Bi WebBrain re nas bike</a>
+    </div>
+    <p class="hero-note">
+      <a href="arc/">Ji Arc vedeguerî?</a> · <a href="docs/#mcp">MCP-ya herêmî ji bo agen</a>
+    </p>
+  </div>
+
+  <figure class="hero-art">
+    <div class="arch">
+      <img class="photo" src="../art/halftone/hero-yellow.webp" data-yellow="../art/halftone/hero-yellow.webp" data-red="../art/halftone/hero.webp" width="1120" height="1434" fetchpriority="high" alt="Olimî Osmanî bi destarê spî, serê xwe li ser destê xwe danîbû, Qur'an dixwîne: wêneyek nimûne ji wênehê Osman Hamdi Bey a sala 1902an.">
+      <script>if (document.documentElement.dataset.hero === 'red') { const p = document.currentScript.previousElementSibling; p.src = p.dataset.red; }</script>
+    </div>
+    <svg class="arch-line" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 128 L0 51.2 C0 29.4 16 16.6 34 9 C43 5.1 47 3.8 50 0 C53 3.8 57 5.1 66 9 C84 16.6 100 29.4 100 51.2 L100 128"/>
+      <path class="inner" d="M3 128 L3 52 C3 31.6 18 19.5 35 12.4 C43.4 8.9 47 7.6 50 4.6 C53 7.6 56.6 8.9 65 12.4 C82 19.5 97 31.6 97 52 L97 128"/>
+    </svg>
+    <span class="finial" aria-hidden="true"></span>
+    <figcaption><span class="arabic" lang="ar">مرشد</span><span>Mürşid · rêber</span></figcaption>
+  </figure>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<!-- ========================================================== SCREENSHOT -->
+<section class="shot" aria-labelledby="shot-title">
+  <h2 class="visually-hidden" id="shot-title">Murshid kar dike</h2>
+  <figure>
+    <picture>
+      <source type="image/avif" srcset="../art/screenshot/murshid-webbrain-1x.avif 1280w, ../art/screenshot/murshid-webbrain-2x.avif 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+      <source type="image/webp" srcset="../art/screenshot/murshid-webbrain-1x.webp 1280w, ../art/screenshot/murshid-webbrain-2x.webp 2560w" sizes="(max-width: 1240px) calc(100vw - 32px), 1180px">
+      <img src="../art/screenshot/murshid-webbrain.jpg" width="2560" height="1599" loading="lazy" decoding="async" alt="Geroka Murshid li Windows. Wêne Wikipedia ya li ser Mevlevî Order di tabekê ve ye, û panela kêlekê ya WebBrain li kêleka wê rûpelê bi tevahî xwandiye û bi kurtebîyek bi nuqteyan &quot;Summarize this page&quot; (Vê rûpelê kurte bike) bersiv dide.">
+    </picture>
+    <figcaption>Wêneyek rastîn e ji Murshid li Windows, ku hatibû xwestin rûpelê xwe kurte bike. Pêkhata pêşdîtinê ya pêşveçûnê, li profîlek nû bê hesab.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================================================= CARRIES -->
+<section class="carries" id="carries" aria-labelledby="carries-title">
+  <header class="section-head">
+    <p class="eyebrow">Rêber çi hildigire</p>
+    <h2 id="carries-title">Gerokek tam,<br><em>û mentalek ji bo wê.</em></h2>
+    <p>Tabên xwe saz bike û ji WebBrain alîkarî bixwaze bêyî ku ji rûpelê derkevî.</p>
+  </header>
+
+  <div class="cards">
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#1 Gerok</p>
+      <h3>Tab bi şêwaza te</h3>
+      <p>Taban li serê bigire an bixe kêlekê. Rûpelên girêdayî kom bike û ji cihê xwe bidomîne.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#2 Bipirse û bike</p>
+      <h3>Li ser her rûpeleke alîkarî bixwaze</h3>
+      <p>Ji WebBrain bixwaze ku PDFekê kurte bike an formekê tije bike. Temaşe bike ka çawa dixebite û bi yek clîkê rawestîne.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-tray.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#3 Aboneman</p>
+      <h3>Plana xwe ya AI ya heyî bi kar bîne</h3>
+      <p>Bi WebBrain Companion re bi ChatGPT, Claude an Gemini re bikeve. Rêza amûran nîşan dide ka ji plana te çî maye.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#4 Rêza fermanan</p>
+      <h3>Ew tab dîsa bibîne</h3>
+      <p>Çend peyv binivîse da ku tabek vebe bibînî, li webê bigerî an ji WebBrain pirsî bipirsî.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-local.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#5 AI ya herêmî</p>
+      <h3>AI li komputerê xwe bixebitîne</h3>
+      <p>WebBrain Companion bîra komputerê xwe dinirxîne û alîkarî dike ku modelê guncaw têxî.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-open.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#6 Çavkaniya vekirî</p>
+      <h3>Bibîne ka Murshid çawa dixebite</h3>
+      <p>Kod bixwîne da ku bibînî Murshid daneyên te çawa birêve dibe. Ew raporên bikaranînê nashîne.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-arc.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#7 Moda Arc</p>
+      <h3>Cih ji bo her projeyekê</h3>
+      <p class="card-text">Da her projeyekê rengê xwe û tabên xwe. Nîşe, girêdan û xêzikan li ser yek board kom bike.</p>
+      <a class="card-link" href="arc/">Bi xêr hatî, bikarhênerên Arc →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-protection.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#8 Parastin</p>
+      <h3>Webekî aramtir</h3>
+      <p class="card-text">Murshid reklam û şopvanan asteng dike. Dikare tabên ku tu bi kar tînî jî bide sekinandin da ku bîr azad bibe.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-mcp.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#9 Ji pêşveçêran</p>
+      <h3>Amûrên kodkirinê xwe girê bide</h3>
+      <p class="card-text">Tu biryar dide ka amûrên wek Claude Code an Cursor dikarin rûpelên te bixwînin û bitikînin. Tabên veşarî derve dimînin.</p>
+      <a class="card-link" href="docs/#mcp">MCP saz bike →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================================================================ WAY -->
+<section class="way" id="way" aria-labelledby="way-title">
+  <div class="way-art" aria-hidden="true">
+    <img class="photo" src="../art/halftone/way.webp" width="1000" height="1432" loading="lazy" alt="">
+  </div>
+  <div class="way-copy">
+    <p class="eyebrow gold">Rê</p>
+    <h2 id="way-title">Gêr dipirse.<br>Rêber nîşan dide.<br><em>Paşê hûn bi hev re diçin.</em></h2>
+    <ol class="steps">
+      <li>
+        <span class="step-num">I</span>
+        <div>
+          <h3>Bipirse</h3>
+          <p>Derbarê rûpelê li ber te bipirse. WebBrain wê dixwîne — text, tabele, form, PDF, heta tiştê tenê li ekranê — û li kêleka wê bersiv dide.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">II</span>
+        <div>
+          <h3>Plan bibîne</h3>
+          <p>Ji bo her tiştê ku ditikîne an dinivîse, Plan before Act (Pêşî plan, paşê tevger) gavên xwe pêşî datîne. Wan pejirandî bike, biguherîne an rawestîne.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">III</span>
+        <div>
+          <h3>Bimeşe</h3>
+          <p>Paşê ew di tabên xwe yên rastîn de, bi têketinên xwe yên rastîn dixebite. Her tevger xuya ye, û tu dikarî her gav weleya bigirî.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- =============================================================== TRAY -->
+<section class="tray" id="tray" aria-labelledby="tray-title">
+  <div class="tray-inner">
+    <div>
+      <p class="eyebrow">Di tray-a pergalê de</p>
+      <h2 id="tray-title">Planên ku tu jixwe drav didî,<br><em>ji bo WebBrain tên bikaranîn.</em></h2>
+      <p>Murshid dema dest pê dike, WebBrain Companion jî dest pê dike. Yek carû di app-a tray-a biçûk de bikeve, û abonemanên te dibin yek endpoint-a herêmî ku tenê ev komputer dikare bigihe, bi nihêrînek ka ji her planê çî maye.</p>
+    </div>
+    <ul class="providers" aria-label="Abonemanên ku Companion pêşkêş dike">
+      <li>Claude</li><li>ChatGPT · Codex</li><li>Gemini · Antigravity</li><li>Grok</li><li>Kimi</li><li>Meta Muse</li><li>Devin</li><li class="local">Bonsai 2 27B · herêmî</li><li class="local">d1 · herêmî</li>
+    </ul>
+    <pre class="endpoint" aria-label="Endpoint-a Companion"><code dir="ltr">http://127.0.0.1:8327/v1</code></pre>
+  </div>
+</section>
+
+<!-- ================================================================ GET -->
+<section class="get" id="get" aria-labelledby="get-title">
+  <header class="section-head center">
+    <p class="eyebrow">Murshid bixwe</p>
+    <h2 id="get-title">Rêber <em>bi xwe</em> bigire.</h2>
+    <p>Murshid pêşdîtakek pêşveçûnê ye. Ji bo Windows, macOS û Linux installerên bi WebBrain Companion re tê de hene. WebBrain û rûpelê wê yê tab-a nû pêşwext tê têxistin.</p>
+  </header>
+  <div class="platforms">
+    <article class="platform" data-platform="win" data-you="Sistema te">
+      <h3>Windows</h3>
+      <p>10 û 11, x64. Arm64 ji çavkaniyê dixebite.</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.1.11-windows-x64-setup.exe" download>Installer daxnîne</a>
+      </div>
+      <span class="status">0.1.11 · x64 · 160 MB</span>
+      <p class="fine">Hêj bi kod imze nekiriye, loma Windows SmartScreen dibe ku wê rawestîne: <b>More info</b> hilbijêre, paşê <b>Run anyway</b>.</p>
+    </article>
+    <article class="platform" data-platform="mac" data-you="Sistema te">
+      <h3>macOS</h3>
+      <p>12 Monterey û piştî wê, Apple Silicon û Intel.</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.1.11-macos-universal.dmg" download>Installer daxnîne</a>
+      </div>
+      <span class="status">0.1.11 · Apple Silicon û Intel · 298 MB</span>
+      <p class="fine">Bi Developer ID imze kiriye. Apple vî appî notarize nekiriye. Heke macOS wê asteng bike, here <b>System Settings &gt; Privacy &amp; Security</b> û <b>Open Anyway</b> hilbijêre.</p>
+    </article>
+    <article class="platform" data-platform="linux" data-you="Sistema te">
+      <h3>Linux</h3>
+      <p>x64. Arm64 ji çavkaniyê dixebite.</p>
+      <div class="downloads">
+        <a class="button crimson download" href="../download/Murshid-0.1.11-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.1.11-linux-amd64.deb" download>.deb</a>
+      </div>
+      <span class="status">0.1.11 · x64 · 183 MB · 144 MB</span>
+      <p class="fine">AppImage: wê bike executable û bixebitîne. Li Debian an Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code></p>
+    </article>
+  </div>
+  <p class="checksums"><a href="../download/SHA256SUMS.txt">Checksum-ên SHA-256</a></p>
+  <div class="get-source">
+    <div class="get-cta">
+      <a class="button crimson" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid"><svg><use href="#i-github"/></svg> <span>Çavkanî li GitHub</span></a>
+    </div>
+    <div class="terminal source-terminal" data-terminal>
+      <div class="terminal-tabs" role="tablist" aria-label="Sistema te">
+        <button role="tab" aria-selected="false" data-os="mac" lang="en">macOS</button>
+        <button role="tab" aria-selected="false" data-os="linux" lang="en">Linux</button>
+        <button role="tab" aria-selected="true" data-os="win" lang="en">Windows</button>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-head">
+          <span class="terminal-label">Ji çavkaniyê bixebitîne</span>
+          <label class="switch"><input type="checkbox" data-fast checked> <span>Binaryan derxîne</span></label>
+        </div>
+        <pre dir="ltr"><code data-cmd>git clone --depth 1 --filter=blob:none --sparse https://github.com/webbrain-one/webbrain.git
+cd webbrain; git sparse-checkout set apps/murshid src/chrome
+cd apps/murshid; npm install; npm start</code></pre>
+        <button class="copy" type="button" aria-label="Fermanan kopî bike" data-copied="Kopî kir"><svg><use href="#i-copy"/></svg></button>
+        <p class="terminal-note" data-fast-note>Tenê commit-a herî dawî, û tenê <code>apps/murshid/</code> û extension-a WebBrain ya ew bar dike: bê dîrok, zip-ên weşandinê, vîdyo an fixture-ên testê.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRIVACY -->
+<section class="privacy" id="privacy" aria-labelledby="privacy-title">
+  <div class="privacy-inner">
+    <div class="section-head privacy-copy">
+      <p class="eyebrow gold">Nerîmetî, bi baldarî</p>
+      <h2 id="privacy-title">Veşar<br><em>li cihê girîng.</em></h2>
+      <p>Murshid dîroka te, Spaces, Boosts û destûrên te di profîla te ya herêmî de hildigire. Rûpelên incognito ji dîroka te derve dimînin. Pelên ku tu daxnînî li amûra te dimînin. WebBrain di incognito de vemaye.</p>
+    </div>
+    <div class="privacy-art" aria-hidden="true">
+      <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Footer">
+      <a href="arc/">Ji bo bikarhênerên Arc</a>
+      <a href="docs/">Belge û MCP</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">Nerîmetî</a>
+    </nav>
+    <p>GPL-3.0-or-later · Font li bin SIL Open Font License · <span>Wêne ji karên mîrateya giştî: <i>Islamic Theologian</i> (1902), <i>The Tortoise Trainer</i> (1906) û <i>Public Scribe</i> (1910) yên Osman Hamdi Bey; dervîşekî Mevlevî ji rêza Vanmour (1700–37); û wêneyên dervîşên Mevlevî li Constantinopol, nêzîkî 1870–1910, yek ji Sébah &amp; Joaillier. Dervîş û wêne li Rijksmuseum ne. Wêneya nerîmetê: bi AI stilîze kirin ji <i>Dame Turque</i>, bi Open Culture.</span></p>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>
