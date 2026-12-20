@@ -27,7 +27,7 @@ function button(text, action, cls) {
 
 export function pageRecommendations(info) {
   return buildRecommendedActions(info, { max: isDocumentTabUrl(info.url) ? 6 : 4 })
-    .filter(action => !['tweet-webbrain', 'post-webbrain-linkedin'].includes(action.id));
+    .filter(action => action.id !== 'share-page');
 }
 
 export function comparisonPrompt(rows, locale) {
