@@ -36,7 +36,16 @@ func (h *VoiceHUD) Transcribing(stop context.CancelFunc) {
 	})
 }
 
+// A paired browser can accept a draft for review without executing it.
+func (h *VoiceHUD) SentToBrowser() {
+	h.finish(tr("Sent to browser", "Tarayıcıya gönderildi"), nil)
+}
+
 func (h *VoiceHUD) Finish(err error) {
+	h.finish(tr("Done", "Tamamlandı"), err)
+}
+
+func (h *VoiceHUD) finish(title string, err error) {
 	mainThread(func() {
 		if gesture != h {
 			return
@@ -48,7 +57,7 @@ func (h *VoiceHUD) Finish(err error) {
 			}
 			return
 		}
-		c := card{title: tr("Done", "Tamamlandı"), done: err == nil, dismiss: true}
+		c := card{title: title, done: err == nil, dismiss: true}
 		delay := 1300 * time.Millisecond
 		if err != nil {
 			delay = 5 * time.Second

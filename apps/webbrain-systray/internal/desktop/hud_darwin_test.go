@@ -26,16 +26,20 @@ func TestCursorPlacement(t *testing.T) {
 func TestImmediateWindowSwitch(t *testing.T) {
 	win := macTarget{name: "Notes", process: 1, window: 2}
 	switchNotes := action{Kind: "switch_app", App: "Notes"}
-	if directWindow([]macTarget{win}, switchNotes) != 0 {
+	verified := func(t macTarget) bool { return t == win }
+	if directWindow([]macTarget{win}, switchNotes, func(macTarget) bool { return false }) != -1 {
+		t.Fatal("did not recheck the full window list before skipping the picker")
+	}
+	if directWindow([]macTarget{win}, switchNotes, verified) != 0 {
 		t.Fatal("expected focus change")
 	}
 	for _, list := range [][]macTarget{nil, {win, win}, {{name: "Notes"}}, {{name: "Notes", process: 1}}} {
-		if directWindow(list, switchNotes) != -1 {
+		if directWindow(list, switchNotes, verified) != -1 {
 			t.Fatal("skipped choice for ambiguous window or launch")
 		}
 	}
 	for _, cmd := range []action{{Kind: "switch_window"}, {Kind: "switch_app", App: "Notes", Text: "Review this note"}} {
-		if directWindow([]macTarget{win}, cmd) != -1 {
+		if directWindow([]macTarget{win}, cmd, verified) != -1 {
 			t.Fatal("skipped note or manual choice")
 		}
 	}

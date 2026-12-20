@@ -10,6 +10,7 @@ import (
 
 	"github.com/esokullu/webbrain-systray/internal/desktop"
 	"github.com/esokullu/webbrain-systray/internal/osutil"
+	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 )
 
@@ -127,9 +128,13 @@ func (a *App) enableVoice() error {
 		a.voicePhase(s, "processing", nil)
 		hud.Transcribing(interrupt)
 		go func(command context.Context, stop context.CancelFunc, display *desktop.VoiceHUD) {
-			err := a.runVoice(command, s, pcm)
+			sent, err := a.runVoice(command, s, pcm)
 			stop()
-			display.Finish(err)
+			if sent {
+				display.SentToBrowser()
+			} else {
+				display.Finish(err)
+			}
 			tray.EndVoiceCommand(ctx)
 			a.voicePhase(s, "ready", err)
 		}(task, interrupt, hud)
@@ -260,25 +265,35 @@ func parseVoice(text string) voiceCommand {
 	return voiceCommand{}
 }
 
-func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) error {
+func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentToBrowser bool, err error) {
 	wav := voiceWAV(pcm)
 	if wav == nil {
-		return errors.New("no speech detected")
+		return false, errors.New("no speech detected")
 	}
 	text, err := a.Speech.Transcribe(ctx, wav, "auto")
 	if err != nil {
-		return err
+		return false, err
 	}
 	if ctx.Err() != nil {
-		return ctx.Err()
+		return false, ctx.Err()
 	}
 	prefs := a.Store.Get()
 	command, err := resolveVoice(ctx, text, func(ctx context.Context, transcript string) (string, error) {
 		return desktop.Interpret(ctx, a.Proxy.Port(), transcript, prefs.VoiceModel, prefs.CompassGuid)
 	})
 	if err != nil {
-		return err
+		return false, err
 	}
+	switch command.Type {
+	case "ask", "act", "next_tab", "prev_tab", "scroll_up", "scroll_down":
+		err = a.sendVoice(ctx, s, command)
+		return err == nil, err
+	default:
+		return false, a.runMacCommand(ctx, command, prefs)
+	}
+}
+
+func (a *App) runMacCommand(ctx context.Context, command voiceCommand, prefs settings.Settings) error {
 	switch command.Type {
 	case "":
 		return errors.New("command not recognized. Try “next tab” or “open Finder”")
@@ -294,7 +309,7 @@ func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) error {
 	case "desktop":
 		return desktop.Run(ctx, command.Text, a.Proxy.Port(), prefs.VoiceVisionModel, prefs.CompassGuid)
 	default:
-		return a.sendVoice(ctx, s, command)
+		return errors.New("unsupported voice command")
 	}
 }
 

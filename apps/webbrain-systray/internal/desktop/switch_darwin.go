@@ -14,12 +14,12 @@ func (m *mac) changeTarget(ctx context.Context, a action) error {
 
 // A unique, already running window is a reversible focus change. Opening
 // an app on a vision model's suggestion or carrying a note still needs review.
-func directWindow(targets []macTarget, a action) int {
+func directWindow(targets []macTarget, a action, onlyWindow func(macTarget) bool) int {
 	if a.Kind != "switch_app" || a.Text != "" {
 		return -1
 	}
 	idx := uniqueApp(targets, a.App)
-	if idx < 0 || targets[idx].window == 0 || targets[idx].process == 0 {
+	if idx < 0 || targets[idx].window == 0 || targets[idx].process == 0 || !onlyWindow(targets[idx]) {
 		return -1
 	}
 	return idx
@@ -39,7 +39,7 @@ func (m *mac) pickTarget(ctx context.Context, a action, checkSource bool) error 
 	if len(targets) == 0 {
 		return errUnsafe
 	}
-	idx := directWindow(targets, a)
+	idx := directWindow(targets, a, macTarget.onlyWindow)
 	if idx < 0 {
 		choices := make([]string, len(targets))
 		selected := uniqueApp(targets, a.App) + 1
