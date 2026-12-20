@@ -2690,6 +2690,76 @@
           "a": "WebBrain sepatutnya hanya menggantikan kod yang boleh dipulihkan. Semak diskaun sedia ada sebelum membayar. Carian kupon berhenti sebelum pesanan dibuat."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Pembantu AI untuk beli barang dapur",
+      "title": "Daripada idea hidangan ke troli belian",
+      "metaTitle": "Beli bahan resipi dengan AI | WebBrain",
+      "metaDescription": "Beli bahan mengikut resipi di laman seperti Walmart atau Getir. Beritahu WebBrain bajet dan jenama kegemaran anda, kemudian semak bahan sebelum membayar.",
+      "lede": "Beritahu WebBrain apa yang hendak dimasak dan cara anda membeli-belah. Cuba sediakan sandwic keju panggang yang sama dengan bajet rendah atau jenama kegemaran anda.",
+      "example": {
+        "type": "groceries",
+        "label": "Contoh troli",
+        "options": [
+          {
+            "label": "Jimat",
+            "prompt": "Belikan bahan untuk dua sandwic keju panggang. Masukkan produk jenama pasar raya ke dalam troli dengan jumlah di bawah AS$12. Tanya dahulu sebelum menukar barang dan berhenti sebelum ke halaman bayaran.",
+            "items": [
+              "Roti sandwic",
+              "Kepingan cheddar",
+              "Mentega jenama pasar raya"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Belikan bahan untuk dua sandwic keju panggang. Masukkan roti sourdough, keju cheddar matang dan mentega jenama yang biasa saya beli. Tanya dahulu sebelum menukar barang dan berhenti sebelum ke halaman bayaran.",
+            "items": [
+              "Roti sourdough",
+              "Cheddar matang",
+              "Mentega pilihan"
+            ]
+          }
+        ],
+        "subtotal": "Subjumlah sebelum caj",
+        "copy": "Salin arahan",
+        "copied": "Disalin",
+        "fallback": "Pilih teks untuk menyalinnya",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Pilih kedai berdekatan",
+          "body": "Buka laman penghantaran barangan dapur dan tetapkan kawasan penghantaran. Semak kedai yang dibuka dan sama ada anda boleh memesan melalui pelayar."
+        },
+        {
+          "title": "Terangkan hidangan",
+          "body": "Minta WebBrain mencari bahan dan memasukkannya ke dalam troli. Nyatakan bilangan hidangan, jenama dan bajet. Sudah ada mentega? Beritahu juga."
+        },
+        {
+          "title": "Semak troli",
+          "body": "Semak saiz bungkusan, stok dan barang gantian. Lihat nilai pesanan minimum, caj penghantaran dan jumlah akhir sebelum membuat pesanan sendiri."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bolehkah saya menyimpan pilihan saya?",
+          "a": "Ya. Aktifkan [memori pengguna](/docs/settings/#memory) dan taip `/memory --add` diikuti pilihan seperti “Jenama pasar raya untuk barang asas, cheddar matang untuk sandwic.”"
+        },
+        {
+          "q": "Bolehkah saya menggunakan perkhidmatan penghantaran tempatan?",
+          "a": "Tetapkan kawasan penghantaran dahulu. Cuba kedai runcit berdekatan, Walmart, Getir atau Yemeksepeti Mahalle jika pesanan melalui web tersedia. Di India, cuba Swiggy Instamart. Langkah khusus aplikasi perlu anda lakukan sendiri."
+        },
+        {
+          "q": "Bagaimana jika jenama pilihan saya kehabisan stok?",
+          "a": "Minta WebBrain menunjukkan dua alternatif berserta harga seunit dan menunggu pilihan anda. Jika anda ada pantang makanan, semak sendiri label produk."
+        }
+      ]
     }
   ]
 }

@@ -705,6 +705,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .coupon-demo s, .coupon-demo details .price-line:first-of-type { color: var(--text-dim); font-weight: 400; }
 .coupon-demo .coupon-success { color: var(--success); font-weight: 650; }
 
+.grocery-options {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  margin-block: 14px 20px;
+  background: var(--tint-medium);
+  border-radius: 12px;
+}
+.grocery-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.grocery-options input { accent-color: var(--accent); }
+.grocery-options label:has(:checked) { background: var(--bg-card); color: var(--accent-text); }
+.grocery-demo:has([value="0"]:checked) #basket-1,
+.grocery-demo:has([value="1"]:checked) #basket-0 { display: none; }
+.grocery-basket li span { display: flex; align-items: center; gap: 12px; }
+.grocery-basket svg { color: var(--accent-text); }
+.grocery-basket .example-prompt { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -989,6 +1017,10 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <strong>Faites des recherches sur le web avec l’IA — depuis les sources elles-mêmes</strong>
         <span>Recherche web par IA</span>
       </a>
+      <a class="related-card" href="/ai-grocery-shopping/fr/">
+        <strong>De l’idée de repas au panier de courses</strong>
+        <span>Assistant de courses IA</span>
+      </a>
     </div>
   </section>
 </main>
@@ -1008,6 +1040,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <div class="wb-footer-usecases-list">
           <a href="/support-email-actions/fr/" lang="fr" dir="auto">Appliquez les conseils reçus par e-mail</a>
           <a href="/ai-coupon-finder/fr/" lang="fr" dir="auto">Trouvez des codes promo en un clic</a>
+          <a href="/ai-grocery-shopping/fr/" lang="fr" dir="auto">De l’idée de repas au panier de courses</a>
           <a href="/use-cases/summarize-python-packages/fr/" lang="fr" dir="auto">Résumer un paquet Python sur PyPI</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/fr/" lang="fr" dir="auto">Créer des flashcards depuis un article Wikipedia</a>
           <a href="/use-cases/summarize-court-opinions/fr/" lang="fr" dir="auto">Résumer une opinion judiciaire sur Justia</a>

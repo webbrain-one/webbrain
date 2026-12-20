@@ -2690,5 +2690,75 @@
           "a": "O WebBrain só deve trocar um código se puder restaurar o anterior. Confira os descontos aplicados antes de pagar. A busca por cupons termina antes da confirmação do pedido."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Assistente de compras de supermercado com IA",
+      "title": "Da ideia de uma refeição ao carrinho de compras",
+      "metaTitle": "Compre os ingredientes da receita com IA | WebBrain",
+      "metaDescription": "Monte o carrinho a partir de uma receita em sites como Walmart ou Getir. Informe ao WebBrain seu orçamento e marcas favoritas e confira os ingredientes antes de pagar.",
+      "lede": "Conte ao WebBrain o que vai preparar e como prefere fazer compras. Experimente montar o carrinho para o mesmo sanduíche de queijo quente com produtos econômicos ou com suas marcas favoritas.",
+      "example": {
+        "type": "groceries",
+        "label": "Exemplo de carrinho",
+        "options": [
+          {
+            "label": "Econômico",
+            "prompt": "Compre os ingredientes para dois sanduíches de queijo quente. Coloque no carrinho produtos da marca do mercado por menos de US$ 12 no total. Pergunte antes de trocar qualquer item e pare antes de ir para o pagamento.",
+            "items": [
+              "Pão de forma",
+              "Cheddar fatiado",
+              "Manteiga do mercado"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Compre os ingredientes para dois sanduíches de queijo quente. Adicione pão de fermentação natural, cheddar maturado e a manteiga da marca que costumo comprar. Pergunte antes de trocar qualquer item e pare antes de ir para o pagamento.",
+            "items": [
+              "Pão de fermentação natural",
+              "Cheddar maturado",
+              "Manteiga preferida"
+            ]
+          }
+        ],
+        "subtotal": "Subtotal sem taxas",
+        "copy": "Copiar instrução",
+        "copied": "Copiada",
+        "fallback": "Selecione o texto para copiar",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Escolha um mercado da região",
+          "body": "Abra o site de entrega de supermercado e informe a região de entrega. Confira qual loja está aberta e se dá para pedir pelo navegador."
+        },
+        {
+          "title": "Descreva a refeição",
+          "body": "Peça ao WebBrain para encontrar os ingredientes e colocá-los no carrinho. Informe porções, marcas e orçamento. Já tem manteiga? Avise."
+        },
+        {
+          "title": "Confira o carrinho",
+          "body": "Veja os tamanhos das embalagens, a disponibilidade e as substituições. Confira o pedido mínimo, a taxa de entrega e o total antes de confirmar pessoalmente o pedido."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Posso salvar minhas preferências?",
+          "a": "Sim. Ative a [memória do usuário](/docs/settings/#memory) e digite `/memory --add` seguido de uma preferência como “Marca própria para itens básicos e cheddar maturado para sanduíches”."
+        },
+        {
+          "q": "Funciona com serviços de entrega locais?",
+          "a": "Defina a região de entrega primeiro. Experimente o mercado do bairro, Walmart, Getir ou Yemeksepeti Mahalle se aceitarem pedidos pelo site. Na Índia, experimente o Swiggy Instamart. Você precisa completar as etapas exclusivas do aplicativo."
+        },
+        {
+          "q": "E se uma marca estiver esgotada?",
+          "a": "Peça ao WebBrain para mostrar duas alternativas com preços por unidade e aguardar sua escolha. Se tiver restrições alimentares, confira o rótulo pessoalmente."
+        }
+      ]
     }
   ]}

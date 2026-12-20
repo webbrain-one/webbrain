@@ -2690,6 +2690,76 @@
           "a": "WebBrain soll einen Code nur ersetzen, wenn sich der ursprüngliche Code wiederherstellen lässt. Prüfe vor dem Bezahlen alle Rabatte. Die Gutscheinsuche endet vor dem Absenden der Bestellung."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "KI-Einkaufsassistent für Lebensmittel",
+      "title": "Von der Rezeptidee zum Warenkorb",
+      "metaTitle": "Rezeptzutaten mit KI einkaufen | WebBrain",
+      "metaDescription": "Kauf nach Rezept auf Seiten wie Walmart oder Getir ein. Sag WebBrain dein Budget und deine Lieblingsmarken und prüfe die Zutaten vor dem Bezahlen.",
+      "lede": "Sag WebBrain, was du kochst und wie du gerne einkaufst. Vergleiche für dieselben gegrillten Käsesandwiches die günstige Variante mit deinen Lieblingsmarken.",
+      "example": {
+        "type": "groceries",
+        "label": "Beispielwarenkorb",
+        "options": [
+          {
+            "label": "Günstig",
+            "prompt": "Kauf mir die Zutaten für zwei gegrillte Käsesandwiches. Leg Eigenmarken für insgesamt unter 12 US-Dollar in den Warenkorb. Frag mich vor jedem Ersatz und halte an, bevor du zur Kasse gehst.",
+            "items": [
+              "Toastbrot",
+              "Cheddar in Scheiben",
+              "Butter der Eigenmarke"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Kauf mir die Zutaten für zwei gegrillte Käsesandwiches. Leg Sauerteigbrot, gereiften Cheddar und meine übliche Buttermarke in den Warenkorb. Frag mich vor jedem Ersatz und halte an, bevor du zur Kasse gehst.",
+            "items": [
+              "Sauerteigbrot",
+              "Gereifter Cheddar",
+              "Lieblingsbutter"
+            ]
+          }
+        ],
+        "subtotal": "Zwischensumme ohne Gebühren",
+        "copy": "Prompt kopieren",
+        "copied": "Kopiert",
+        "fallback": "Zum Kopieren den Text markieren",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Laden vor Ort wählen",
+          "body": "Öffne die Website deines Lieferdienstes und gib dein Liefergebiet an. Prüfe, welcher Laden geöffnet ist und ob du im Browser bestellen kannst."
+        },
+        {
+          "title": "Gericht beschreiben",
+          "body": "Bitte WebBrain, die Zutaten zu suchen und in den Warenkorb zu legen. Nenne Portionen, Marken und Budget. Du hast schon Butter? Sag es dazu."
+        },
+        {
+          "title": "Warenkorb prüfen",
+          "body": "Kontrolliere Packungsgrößen, Verfügbarkeit und Ersatzartikel. Prüfe Mindestbestellwert, Lieferkosten und Endpreis, bevor du selbst bestellst."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kann ich meine Vorlieben speichern?",
+          "a": "Ja. Aktiviere den [Benutzerspeicher](/docs/settings/#memory) und gib nach `/memory --add` eine Vorliebe ein, etwa „Eigenmarken für Grundnahrungsmittel, gereifter Cheddar für Sandwiches“."
+        },
+        {
+          "q": "Geht das auch mit lokalen Lieferdiensten?",
+          "a": "Gib zuerst dein Liefergebiet an. Probier den Laden um die Ecke, Walmart, Getir oder Yemeksepeti Mahalle, sofern du dort im Browser bestellen kannst. In Indien bietet sich Swiggy Instamart an. Schritte, die nur in der App gehen, übernimmst du selbst."
+        },
+        {
+          "q": "Was, wenn eine Marke ausverkauft ist?",
+          "a": "Bitte WebBrain, zwei Alternativen mit Grundpreisen zu zeigen und auf deine Wahl zu warten. Wenn du bestimmte Lebensmittel meiden musst, prüfe selbst das Etikett."
+        }
+      ]
     }
   ]
 }

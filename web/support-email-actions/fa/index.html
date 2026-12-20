@@ -697,6 +697,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .coupon-demo s, .coupon-demo details .price-line:first-of-type { color: var(--text-dim); font-weight: 400; }
 .coupon-demo .coupon-success { color: var(--success); font-weight: 650; }
 
+.grocery-options {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  margin-block: 14px 20px;
+  background: var(--tint-medium);
+  border-radius: 12px;
+}
+.grocery-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.grocery-options input { accent-color: var(--accent); }
+.grocery-options label:has(:checked) { background: var(--bg-card); color: var(--accent-text); }
+.grocery-demo:has([value="0"]:checked) #basket-1,
+.grocery-demo:has([value="1"]:checked) #basket-0 { display: none; }
+.grocery-basket li span { display: flex; align-items: center; gap: 12px; }
+.grocery-basket svg { color: var(--accent-text); }
+.grocery-basket .example-prompt { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -998,6 +1026,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <div class="wb-footer-usecases-list">
           <a href="/support-email-actions/fa/" lang="fa" dir="auto">راهنمایی‌های ایمیل پشتیبانی را اجرا کنید</a>
           <a href="/ai-coupon-finder/fa/" lang="fa" dir="auto">با یک کلیک کد تخفیف پیدا کنید</a>
+          <a href="/ai-grocery-shopping/fa/" lang="fa" dir="auto">از ایدهٔ غذا تا سبد خرید</a>
           <a href="/use-cases/summarize-python-packages/fa/" lang="fa" dir="auto">یک بسته پایتون را در PyPI خلاصه کنید</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/fa/" lang="fa" dir="auto">از یک مقاله ویکی‌پدیا فلش‌کارت بسازید</a>
           <a href="/use-cases/summarize-court-opinions/fa/" lang="fa" dir="auto">یک رأی دادگاه را در Justia خلاصه کنید</a>

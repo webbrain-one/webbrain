@@ -2690,6 +2690,76 @@
           "a": "Il ne devrait remplacer un code que s’il peut le rétablir. Vérifiez les remises en cours avant de payer. La recherche de codes s’arrête avant la validation de la commande."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Assistant de courses IA",
+      "title": "De l’idée de repas au panier de courses",
+      "metaTitle": "Faites vos courses à partir d’une recette avec l’IA | WebBrain",
+      "metaDescription": "Faites vos courses à partir d’une recette sur Walmart ou Getir. Indiquez à WebBrain votre budget et vos marques préférées, puis vérifiez le panier avant de payer.",
+      "lede": "Dites à WebBrain ce que vous cuisinez et comment vous aimez faire vos courses. Pour les mêmes sandwichs grillés au fromage, comparez un panier économique avec un panier de vos marques préférées.",
+      "example": {
+        "type": "groceries",
+        "label": "Exemple de panier",
+        "options": [
+          {
+            "label": "Économique",
+            "prompt": "Achète-moi les ingrédients pour deux sandwichs grillés au fromage. Ajoute au panier des produits de marque distributeur pour moins de 12 $ US au total. Demande-moi avant tout remplacement et arrête-toi avant de passer en caisse.",
+            "items": [
+              "Pain de mie",
+              "Cheddar en tranches",
+              "Beurre de marque distributeur"
+            ]
+          },
+          {
+            "label": "Haut de gamme",
+            "prompt": "Achète-moi les ingrédients pour deux sandwichs grillés au fromage. Ajoute du pain au levain, du cheddar affiné et ma marque de beurre habituelle. Demande-moi avant tout remplacement et arrête-toi avant de passer en caisse.",
+            "items": [
+              "Pain au levain",
+              "Cheddar affiné",
+              "Beurre préféré"
+            ]
+          }
+        ],
+        "subtotal": "Sous-total hors frais",
+        "copy": "Copier la consigne",
+        "copied": "Copiée",
+        "fallback": "Sélectionnez le texte pour le copier",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Choisissez un magasin à proximité",
+          "body": "Ouvrez le site de livraison de courses et indiquez votre zone de livraison. Vérifiez quel magasin est ouvert et si vous pouvez commander depuis votre navigateur."
+        },
+        {
+          "title": "Décrivez votre repas",
+          "body": "Demandez à WebBrain de trouver les ingrédients et de les ajouter au panier. Précisez le nombre de portions, les marques et le budget. Vous avez déjà du beurre ? Dites-le."
+        },
+        {
+          "title": "Vérifiez le panier",
+          "body": "Vérifiez les formats, les stocks et les remplacements. Consultez le minimum de commande, les frais de livraison et le total avant de passer vous-même la commande."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Puis-je enregistrer mes préférences ?",
+          "a": "Oui. Activez la [mémoire utilisateur](/docs/settings/#memory), puis saisissez `/memory --add` suivi d’une préférence comme « Marques de distributeur pour les produits de base, cheddar affiné pour les sandwichs »."
+        },
+        {
+          "q": "Est-ce compatible avec les services de livraison locaux ?",
+          "a": "Définissez d’abord la zone de livraison. Essayez une épicerie de quartier, Walmart, Getir ou Yemeksepeti Mahalle si la commande en ligne est possible. En Inde, essayez Swiggy Instamart. Vous devrez effectuer les étapes réservées à l’application."
+        },
+        {
+          "q": "Et si ma marque est en rupture de stock ?",
+          "a": "Demandez à WebBrain de proposer deux alternatives avec leur prix à l’unité et d’attendre votre choix. En cas de restrictions alimentaires, lisez vous-même l’étiquette du produit."
+        }
+      ]
     }
   ]
 }

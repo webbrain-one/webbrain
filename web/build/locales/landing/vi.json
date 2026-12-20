@@ -2690,5 +2690,75 @@
           "a": "WebBrain chỉ nên thay mã khi có thể khôi phục mã cũ. Hãy kiểm tra các ưu đãi đang áp dụng trước khi thanh toán. Quá trình tìm mã kết thúc trước khi đặt hàng."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Trợ lý AI đi chợ",
+      "title": "Từ ý tưởng món ăn đến giỏ hàng",
+      "metaTitle": "Mua nguyên liệu theo công thức bằng AI | WebBrain",
+      "metaDescription": "Đi chợ theo công thức trên các trang như Walmart hoặc Getir. Cho WebBrain biết ngân sách và thương hiệu yêu thích, rồi kiểm tra nguyên liệu trước khi thanh toán.",
+      "lede": "Cho WebBrain biết bạn định nấu gì và thường mua sắm ra sao. Cùng làm bánh mì kẹp phô mai nướng, thử so sánh giỏ hàng tiết kiệm với giỏ gồm các thương hiệu yêu thích.",
+      "example": {
+        "type": "groceries",
+        "label": "Giỏ hàng mẫu",
+        "options": [
+          {
+            "label": "Tiết kiệm",
+            "prompt": "Mua giúp tôi nguyên liệu làm hai chiếc bánh mì kẹp phô mai nướng. Thêm vào giỏ các sản phẩm nhãn riêng của siêu thị với tổng giá dưới 12 USD. Hỏi tôi trước khi đổi món và dừng trước bước thanh toán.",
+            "items": [
+              "Bánh mì sandwich",
+              "Cheddar lát",
+              "Bơ nhãn riêng siêu thị"
+            ]
+          },
+          {
+            "label": "Cao cấp",
+            "prompt": "Mua giúp tôi nguyên liệu làm hai chiếc bánh mì kẹp phô mai nướng. Thêm bánh mì men tự nhiên, phô mai cheddar ủ lâu và bơ của hãng tôi hay mua. Hỏi tôi trước khi đổi món và dừng trước bước thanh toán.",
+            "items": [
+              "Bánh mì men tự nhiên",
+              "Cheddar ủ lâu",
+              "Bơ ưa thích"
+            ]
+          }
+        ],
+        "subtotal": "Tạm tính chưa gồm phí",
+        "copy": "Sao chép câu lệnh",
+        "copied": "Đã sao chép",
+        "fallback": "Chọn văn bản để sao chép",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Chọn cửa hàng gần nhà",
+          "body": "Mở trang web giao thực phẩm và chọn khu vực giao hàng. Xem cửa hàng nào đang mở và có nhận đơn qua trình duyệt không."
+        },
+        {
+          "title": "Mô tả món ăn",
+          "body": "Nhờ WebBrain tìm nguyên liệu và thêm vào giỏ. Nêu số khẩu phần, thương hiệu và ngân sách. Nhà còn bơ? Hãy nói rõ."
+        },
+        {
+          "title": "Kiểm tra giỏ hàng",
+          "body": "Kiểm tra quy cách đóng gói, hàng còn sẵn và sản phẩm thay thế. Xem mức đặt tối thiểu, phí giao hàng và tổng tiền trước khi tự đặt đơn."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tôi có thể lưu sở thích không?",
+          "a": "Có. Bật [bộ nhớ người dùng](/docs/settings/#memory), nhập `/memory --add` rồi ghi sở thích, chẳng hạn “Đồ thiết yếu mua nhãn riêng siêu thị, bánh mì kẹp dùng cheddar ủ lâu.”"
+        },
+        {
+          "q": "Có dùng được với dịch vụ giao hàng địa phương không?",
+          "a": "Chọn khu vực giao hàng trước. Thử cửa hàng gần nhà, Walmart, Getir hoặc Yemeksepeti Mahalle nếu có nhận đơn qua web. Ở Ấn Độ, hãy thử Swiggy Instamart. Bạn cần tự thực hiện các bước chỉ có trên ứng dụng."
+        },
+        {
+          "q": "Nếu thương hiệu tôi thích hết hàng thì sao?",
+          "a": "Nhờ WebBrain đưa ra hai lựa chọn thay thế kèm đơn giá và chờ bạn chọn. Nếu có chế độ ăn kiêng riêng, hãy tự kiểm tra nhãn sản phẩm."
+        }
+      ]
     }
 ]}

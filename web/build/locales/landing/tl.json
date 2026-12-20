@@ -2690,6 +2690,76 @@
           "a": "Dapat lang palitan ng WebBrain ang code kung maibabalik nito ang nauna. Suriin ang mga diskuwento bago magbayad. Hihinto ang paghahanap ng kupon bago makumpirma ang order."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "AI na katulong sa pamimili ng grocery",
+      "title": "Mula sa naisip mong lutuin hanggang sa cart",
+      "metaTitle": "Mamili ng mga sangkap gamit ang AI | WebBrain",
+      "metaDescription": "Punuin ang cart ayon sa recipe sa mga site gaya ng Walmart o Getir. Sabihin sa WebBrain ang badyet at mga paboritong tatak mo. Suriin ang mga sangkap bago mag-checkout.",
+      "lede": "Sabihin sa WebBrain ang lulutuin mo at kung paano ka mamili. Subukan ang parehong grilled cheese sandwich gamit ang mga produktong tipid o mga paborito mong tatak.",
+      "example": {
+        "type": "groceries",
+        "label": "Halimbawang cart",
+        "options": [
+          {
+            "label": "Tipid",
+            "prompt": "Ibili mo ako ng mga sangkap para sa dalawang grilled cheese sandwich. Ilagay sa cart ang mga produktong sariling tatak ng tindahan na wala pang US$12 lahat. Magtanong muna bago magpalit ng produkto at huminto bago mag-checkout.",
+            "items": [
+              "Tinapay na pang-sandwich",
+              "Hiniwang cheddar",
+              "Mantikilya ng tindahan"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Ibili mo ako ng mga sangkap para sa dalawang grilled cheese sandwich. Idagdag ang sourdough, aged cheddar at karaniwan kong tatak ng mantikilya. Magtanong muna bago magpalit ng produkto at huminto bago mag-checkout.",
+            "items": [
+              "Tinapay na sourdough",
+              "Aged cheddar",
+              "Paboritong mantikilya"
+            ]
+          }
+        ],
+        "subtotal": "Subtotal bago ang mga bayarin",
+        "copy": "Kopyahin ang prompt",
+        "copied": "Nakopya",
+        "fallback": "Piliin ang teksto para makopya",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Pumili ng malapit na tindahan",
+          "body": "Buksan ang grocery delivery website at itakda ang lugar ng paghahatiran. Tingnan kung aling tindahan ang bukas at kung puwedeng umorder sa browser."
+        },
+        {
+          "title": "Ilarawan ang lulutuin mo",
+          "body": "Ipahanap sa WebBrain ang mga sangkap at ipalagay sa cart. Sabihin kung para sa ilan, anong mga tatak at magkano ang badyet. May mantikilya ka na? Sabihin din iyon."
+        },
+        {
+          "title": "Suriin ang cart",
+          "body": "Tingnan ang laki ng pakete, stock at mga ipinalit. Suriin ang minimum na order, bayad sa paghahatid at kabuuang halaga bago ka mismo umorder."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Puwede ko bang i-save ang mga gusto ko?",
+          "a": "Oo. I-on ang [memorya ng user](/docs/settings/#memory) at i-type ang `/memory --add` kasunod ang gusto mo, gaya ng “Sariling tatak ng tindahan para sa mga pangunahing bilihin, aged cheddar para sa sandwich.”"
+        },
+        {
+          "q": "Gumagana ba ito sa mga lokal na delivery service?",
+          "a": "Itakda muna ang lugar ng paghahatiran. Subukan ang grocery sa inyo, Walmart, Getir o Yemeksepeti Mahalle kung tumatanggap ng order sa web. Sa India, subukan ang Swiggy Instamart. Ikaw ang gagawa ng mga hakbang na sa app lang puwede."
+        },
+        {
+          "q": "Paano kung ubos na ang gusto kong tatak?",
+          "a": "Hilingin sa WebBrain na magpakita ng dalawang pamalit kasama ang presyo bawat yunit at hintayin ang pagpili mo. Kung may bawal kang kainin, basahin mo mismo ang label ng produkto."
+        }
+      ]
     }
   ]
 }

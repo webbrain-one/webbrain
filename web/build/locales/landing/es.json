@@ -2690,6 +2690,76 @@
           "a": "Solo debería sustituir un código si puede volver a aplicarlo. Revisa los descuentos vigentes antes de pagar. La búsqueda de cupones se detiene antes de hacer el pedido."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Asistente de compras con IA",
+      "title": "De la idea para la cena al carrito de la compra",
+      "metaTitle": "Compra ingredientes para tus recetas con IA | WebBrain",
+      "metaDescription": "Llena el carrito con los ingredientes de una receta en Walmart o Getir. Indica a WebBrain tu presupuesto y tus marcas favoritas y revisa la compra antes de pagar.",
+      "lede": "Cuéntale a WebBrain qué vas a cocinar y cómo prefieres hacer la compra. Prueba dos versiones del mismo sándwich de queso a la plancha, una económica y otra con tus marcas favoritas.",
+      "example": {
+        "type": "groceries",
+        "label": "Carrito de ejemplo",
+        "options": [
+          {
+            "label": "Económico",
+            "prompt": "Cómprame los ingredientes para dos sándwiches de queso a la plancha. Añade al carrito productos de marca blanca por menos de 12 USD en total. Pregúntame antes de sustituir algo y para antes de pasar por caja.",
+            "items": [
+              "Pan de molde",
+              "Cheddar en lonchas",
+              "Mantequilla de marca blanca"
+            ]
+          },
+          {
+            "label": "Prémium",
+            "prompt": "Cómprame los ingredientes para dos sándwiches de queso a la plancha. Añade pan de masa madre, cheddar curado y mantequilla de mi marca habitual. Pregúntame antes de sustituir algo y para antes de pasar por caja.",
+            "items": [
+              "Hogaza de masa madre",
+              "Cheddar curado",
+              "Mantequilla favorita"
+            ]
+          }
+        ],
+        "subtotal": "Subtotal sin gastos",
+        "copy": "Copiar instrucción",
+        "copied": "Copiada",
+        "fallback": "Selecciona el texto para copiarlo",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Elige una tienda cercana",
+          "body": "Abre la web del supermercado y selecciona la zona de entrega. Comprueba qué tienda está abierta y si admite pedidos desde el navegador."
+        },
+        {
+          "title": "Describe el plato",
+          "body": "Pide a WebBrain que busque los ingredientes y los añada al carrito. Indica las raciones, las marcas y el presupuesto. ¿Ya tienes mantequilla? Díselo."
+        },
+        {
+          "title": "Revisa el carrito",
+          "body": "Comprueba los tamaños, las existencias y las sustituciones. Revisa el pedido mínimo, los gastos de envío y el importe final antes de confirmar tú el pedido."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Puedo guardar mis preferencias?",
+          "a": "Sí. Activa la [memoria de usuario](/docs/settings/#memory) y escribe `/memory --add` seguido de una preferencia como «Marca blanca para los básicos y cheddar curado para los sándwiches»."
+        },
+        {
+          "q": "¿Funciona con servicios de entrega locales?",
+          "a": "Primero elige la zona de entrega. Prueba en una tienda de barrio, Walmart, Getir o Yemeksepeti Mahalle si admiten pedidos por la web. En la India, prueba Swiggy Instamart. Completa tú los pasos exclusivos de la aplicación."
+        },
+        {
+          "q": "¿Y si se agota una marca?",
+          "a": "Pide a WebBrain que te muestre dos alternativas con su precio por unidad y espere a que elijas. Si tienes restricciones alimentarias, revisa personalmente la etiqueta del producto."
+        }
+      ]
     }
   ]
 }

@@ -705,6 +705,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .coupon-demo s, .coupon-demo details .price-line:first-of-type { color: var(--text-dim); font-weight: 400; }
 .coupon-demo .coupon-success { color: var(--success); font-weight: 650; }
 
+.grocery-options {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  margin-block: 14px 20px;
+  background: var(--tint-medium);
+  border-radius: 12px;
+}
+.grocery-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.grocery-options input { accent-color: var(--accent); }
+.grocery-options label:has(:checked) { background: var(--bg-card); color: var(--accent-text); }
+.grocery-demo:has([value="0"]:checked) #basket-1,
+.grocery-demo:has([value="1"]:checked) #basket-0 { display: none; }
+.grocery-basket li span { display: flex; align-items: center; gap: 12px; }
+.grocery-basket svg { color: var(--accent-text); }
+.grocery-basket .example-prompt { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -989,6 +1017,10 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <strong>ابحث في المواقع بالذكاء الاصطناعي — من المصادر نفسها</strong>
         <span>بحث الويب بالذكاء الاصطناعي</span>
       </a>
+      <a class="related-card" href="/ai-grocery-shopping/ar/">
+        <strong>من فكرة الوجبة إلى سلة المشتريات</strong>
+        <span>مساعد تسوّق البقالة بالذكاء الاصطناعي</span>
+      </a>
     </div>
   </section>
 </main>
@@ -1008,6 +1040,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <div class="wb-footer-usecases-list">
           <a href="/support-email-actions/ar/" lang="ar" dir="auto">نفّذ تعليمات الدعم التي وصلتك بالبريد الإلكتروني</a>
           <a href="/ai-coupon-finder/ar/" lang="ar" dir="auto">اعثر على أكواد الخصم بنقرة واحدة</a>
+          <a href="/ai-grocery-shopping/ar/" lang="ar" dir="auto">من فكرة الوجبة إلى سلة المشتريات</a>
           <a href="/use-cases/summarize-python-packages/ar/" lang="ar" dir="auto">لخّص حزمة Python على PyPI</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/ar/" lang="ar" dir="auto">اصنع بطاقات حفظ من مقال على ويكيبيديا</a>
           <a href="/use-cases/summarize-court-opinions/ar/" lang="ar" dir="auto">لخّص رأيًا قضائيًا على Justia</a>

@@ -2029,6 +2029,76 @@
           "a": "It should only replace a code it can restore. Review any existing discounts before you pay. The coupon action stops before placing an order."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "AI grocery shopping assistant",
+      "title": "Turn a meal idea into a grocery cart",
+      "metaTitle": "Shop for recipe ingredients with AI | WebBrain",
+      "metaDescription": "Build a grocery cart from a recipe on sites like Walmart or Getir. Tell WebBrain your budget and favorite brands, then review the ingredients before checkout.",
+      "lede": "Tell WebBrain what you’re cooking and how you like to shop. Try the same grilled cheese order on a budget or with your favorite brands.",
+      "example": {
+        "type": "groceries",
+        "label": "Example grocery cart",
+        "options": [
+          {
+            "label": "Budget",
+            "prompt": "Buy me the ingredients for two grilled cheese sandwiches. Add store brands to my cart for under $12. Ask before substituting and stop before checkout.",
+            "items": [
+              "Sandwich bread",
+              "Sliced cheddar",
+              "Store-brand butter"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Buy me the ingredients for two grilled cheese sandwiches. Add sourdough, aged cheddar and my usual brand of butter. Ask before substituting and stop before checkout.",
+            "items": [
+              "Sourdough loaf",
+              "Aged cheddar",
+              "Preferred butter"
+            ]
+          }
+        ],
+        "subtotal": "Subtotal before fees",
+        "copy": "Copy prompt",
+        "copied": "Copied",
+        "fallback": "Select the text to copy it",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Choose a local store",
+          "body": "Open your grocery delivery website and set your delivery area. Check which store is open and whether you can order in the browser."
+        },
+        {
+          "title": "Describe your meal",
+          "body": "Ask WebBrain to find the ingredients and add them to your cart. Include servings, brand names and a budget. Already have butter? Say so."
+        },
+        {
+          "title": "Review the basket",
+          "body": "Check sizes, availability and substitutions. Look for minimum spend, delivery fees and the final total before placing the order yourself."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I save my preferences?",
+          "a": "Yes. Enable [user memory](/docs/settings/#memory) and use `/memory --add` followed by a preference like “Store brands for staples, aged cheddar for sandwiches.”"
+        },
+        {
+          "q": "Does this work with local delivery services?",
+          "a": "Try a neighborhood grocer, Walmart, Getir or Yemeksepeti Mahalle where web ordering is available. In India, try Swiggy Instamart. Set your delivery area first. App-only steps need your help."
+        },
+        {
+          "q": "What if a brand is sold out?",
+          "a": "Ask WebBrain to show two alternatives with unit prices and wait for your choice. For dietary restrictions, check the product label yourself."
+        }
+      ]
     }
   ]
 }

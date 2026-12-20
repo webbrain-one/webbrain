@@ -697,6 +697,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .coupon-demo s, .coupon-demo details .price-line:first-of-type { color: var(--text-dim); font-weight: 400; }
 .coupon-demo .coupon-success { color: var(--success); font-weight: 650; }
 
+.grocery-options {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  margin-block: 14px 20px;
+  background: var(--tint-medium);
+  border-radius: 12px;
+}
+.grocery-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.grocery-options input { accent-color: var(--accent); }
+.grocery-options label:has(:checked) { background: var(--bg-card); color: var(--accent-text); }
+.grocery-demo:has([value="0"]:checked) #basket-1,
+.grocery-demo:has([value="1"]:checked) #basket-0 { display: none; }
+.grocery-basket li span { display: flex; align-items: center; gap: 12px; }
+.grocery-basket svg { color: var(--accent-text); }
+.grocery-basket .example-prompt { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -998,6 +1026,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <div class="wb-footer-usecases-list">
           <a href="/support-email-actions/nl/" lang="nl" dir="auto">Ga aan de slag met de instructies uit je supportmail</a>
           <a href="/ai-coupon-finder/nl/" lang="nl" dir="auto">Vind kortingscodes met één klik</a>
+          <a href="/ai-grocery-shopping/nl/" lang="nl" dir="auto">Van maaltijdidee naar winkelmandje</a>
           <a href="/use-cases/summarize-python-packages/nl/" lang="nl" dir="auto">Vat een Python-pakket op PyPI samen</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/nl/" lang="nl" dir="auto">Maak flashcards van een Wikipedia-artikel</a>
           <a href="/use-cases/summarize-court-opinions/nl/" lang="nl" dir="auto">Vat een arrest op Justia samen</a>

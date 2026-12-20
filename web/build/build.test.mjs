@@ -226,6 +226,17 @@ test('interactive landing examples have localized two-way links and indexed rout
       const hero = html.match(/<figure class="hero-media media-frame landing-example[^"]*">([\s\S]*?)<\/figure>/)?.[1];
       assert.ok(hero, url);
       assert.doesNotMatch(hero, /\{\{|undefined|https?:\/\//, url);
+      if (example.type === 'groceries') {
+        assert.equal(hero.match(/type="radio"/g)?.length, 2);
+        assert.equal(hero.match(/class="example-prompt"/g)?.length, 2);
+        for (const index of [0, 1]) {
+          assert.ok(hero.includes(`aria-controls="basket-${index}"`));
+          const basket = hero.split(`id="basket-${index}">`)[1].split('class="example-prompt"')[0];
+          const amounts = [...basket.matchAll(/<bdi>\$(\d+\.\d\d)<\/bdi>/g)].map(m => Number(m[1]));
+          assert.equal(amounts.length, 4);
+          assert.equal(amounts[0] + amounts[1] + amounts[2], amounts[3]);
+        }
+      }
       if (example.type === 'coupon') {
         assert.match(hero, /<details>\s*<summary>[^<]+/);
         assert.match(hero, /SAVE10[\s\S]*<s>\$64<\/s> \$58/);

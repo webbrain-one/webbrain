@@ -705,6 +705,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
 .coupon-demo s, .coupon-demo details .price-line:first-of-type { color: var(--text-dim); font-weight: 400; }
 .coupon-demo .coupon-success { color: var(--success); font-weight: 650; }
 
+.grocery-options {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  margin-block: 14px 20px;
+  background: var(--tint-medium);
+  border-radius: 12px;
+}
+.grocery-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.grocery-options input { accent-color: var(--accent); }
+.grocery-options label:has(:checked) { background: var(--bg-card); color: var(--accent-text); }
+.grocery-demo:has([value="0"]:checked) #basket-1,
+.grocery-demo:has([value="1"]:checked) #basket-0 { display: none; }
+.grocery-basket li span { display: flex; align-items: center; gap: 12px; }
+.grocery-basket svg { color: var(--accent-text); }
+.grocery-basket .example-prompt { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+
   </style>
 
   <!-- Site footer styles: start -->
@@ -989,6 +1017,10 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <strong>AI로 웹사이트를 조사하다 — 출처 그 자체에서</strong>
         <span>AI 웹 리서치</span>
       </a>
+      <a class="related-card" href="/ai-grocery-shopping/ko/">
+        <strong>메뉴만 정하면 재료가 장바구니에</strong>
+        <span>AI 장보기 도우미</span>
+      </a>
     </div>
   </section>
 </main>
@@ -1008,6 +1040,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
         <div class="wb-footer-usecases-list">
           <a href="/support-email-actions/ko/" lang="ko" dir="auto">고객지원 이메일에 안내된 대로 설정을 바꿔 보세요</a>
           <a href="/ai-coupon-finder/ko/" lang="ko" dir="auto">클릭 한 번으로 쿠폰 코드 찾기</a>
+          <a href="/ai-grocery-shopping/ko/" lang="ko" dir="auto">메뉴만 정하면 재료가 장바구니에</a>
           <a href="/use-cases/summarize-python-packages/ko/" lang="ko" dir="auto">PyPI에서 Python 패키지 요약하기</a>
           <a href="/use-cases/make-flashcards-from-wikipedia/ko/" lang="ko" dir="auto">Wikipedia 기사로 플래시카드 만들기</a>
           <a href="/use-cases/summarize-court-opinions/ko/" lang="ko" dir="auto">Justia에서 판결문 요약하기</a>
