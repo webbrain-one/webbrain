@@ -2633,6 +2633,63 @@
           "a": "Hayır. Kendi sözlerinizle kısaca özetlemeniz yeterli. Sohbette şifre, cüzdan adresi veya doğrulama kodu paylaşmayın. [İzinler ve sayfa erişimi](/docs/safety/) hakkında bilgi edinin."
         }
       ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "İnternetten alışveriş için kupon bulucu",
+      "title": "Tek tıkla indirim kodu bulun",
+      "metaTitle": "Chrome ve Firefox için tek tıkla kupon bulucu | WebBrain",
+      "metaDescription": "WebBrain ile Amazon, Hepsiburada ve Trendyol’da indirim kodu arayın. Desteklenen sepetlerde ödeme yapmadan önce ne kadar tasarruf ettiğinizi görün.",
+      "lede": "İnternetten alışveriş mi yapıyorsunuz? WebBrain’in yan panelinden kupon arayın. Ödeme yapmadan önce mağazanın hangi kodları kabul ettiğini ve ne kadar tasarruf edeceğinizi görün.",
+      "example": {
+        "type": "coupon",
+        "label": "Örnek sepet",
+        "item": "Kanvas sırt çantası",
+        "shipping": "Kargo",
+        "action": "İndirim kodu bul",
+        "expired": "Süresi dolmuş",
+        "discount": "Üründe %10 indirim",
+        "total": "Toplam",
+        "saving": "6 $ tasarruf ettiniz",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Bir alışveriş sayfası açın",
+          "body": "Best Buy, Etsy veya Trendyol gibi desteklenen bir mağazada ürün, sepet ya da ödeme sayfasını açın. WebBrain’de yeni bir sohbet başlatın."
+        },
+        {
+          "title": "Find coupon codes düğmesine tıklayın",
+          "body": "Bu düğmeyi Önerilen işlemler bölümünde bulabilirsiniz. WebBrain önce mağazanın kampanyalarını kontrol eder, ardından en fazla beş kod daha arar. İstenirse gerekli izinleri verin."
+        },
+        {
+          "title": "Son fiyatı kontrol edin",
+          "body": "İndirim kodu alanı görünüyorsa WebBrain kodları tek tek deneyebilir. Mağazanın kodu kabul ettiğini ve indirim tutarının ya da toplamın değiştiğini kontrol edin."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Amazon, Hepsiburada veya Trendyol’da kuponu nasıl kontrol ederim?",
+          "a": "Amazon’da kampanyanın seçtiğiniz model ve satıcı için geçerli olup olmadığına bakın. Hepsiburada veya Trendyol’da sepetin son tutarını önceki indirimli tutarla karşılaştırın. Kısayolun görünmesi sayfaya bağlıdır."
+        },
+        {
+          "q": "Kısayolu neden göremiyorum?",
+          "a": "Kısayolun görünmesi mağazaya ve sayfaya bağlıdır. İçinde ürün olan bir sepet açıp yeni bir sohbet başlatın veya “Bu mağaza için herkese açık indirim kodlarını bul” yazın."
+        },
+        {
+          "q": "Kupon alanı yoksa ne olur?",
+          "a": "WebBrain doğrulanmamış kodları listeleyebilir. Sırf bir kodu denemek için sepete ürün eklemez veya ödeme adımına geçmez."
+        },
+        {
+          "q": "Mevcut indirimi değiştirir mi, alışveriş yapar mı?",
+          "a": "WebBrain’in yalnızca geri yükleyebileceği bir kodu değiştirmesi gerekir. Ödeme yapmadan önce mevcut indirimleri kontrol edin. Kupon arama işlemi sipariş verilmeden önce durur."
+        }
+      ]
     }
   ]
 }

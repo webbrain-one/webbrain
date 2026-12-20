@@ -2633,6 +2633,63 @@
           "a": "不用。用自己的话简要说明即可。请勿在聊天中输入密码、钱包地址或验证码。了解[权限和页面访问](/docs/safety/)。"
         }
       ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "网购优惠码查找工具",
+      "title": "一键查找优惠码",
+      "metaTitle": "Chrome 和 Firefox 一键查找优惠码 | WebBrain",
+      "metaDescription": "用 WebBrain 在 Amazon、Hepsiburada 和 Trendyol 上查找优惠码。在支持的购物车页面，付款前就能核实实际省了多少钱。",
+      "lede": "正在网购？打开 WebBrain 侧边栏查找优惠码。付款前就能看到商家接受哪些优惠码，以及能省多少钱。",
+      "example": {
+        "type": "coupon",
+        "label": "购物车示例",
+        "item": "帆布双肩包",
+        "shipping": "运费",
+        "action": "查找优惠码",
+        "expired": "已过期",
+        "discount": "商品立减 10%",
+        "total": "合计",
+        "saving": "节省 6 美元",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "打开购物页面",
+          "body": "在支持的商家网站（如 Best Buy、Etsy 或 Trendyol）打开商品详情页、购物车或结账页，然后在 WebBrain 中新建对话。"
+        },
+        {
+          "title": "点击「Find coupon codes」",
+          "body": "在「建议操作」中找到此按钮。WebBrain 会先查看商家自己的优惠活动，再查找最多 5 个其他优惠码。如有权限请求，请按提示授权。"
+        },
+        {
+          "title": "核对最终价格",
+          "body": "如果页面上有优惠码输入框，WebBrain 就能逐个试用。请确认商家已接受优惠码，且折扣金额或应付总额确实发生了变化。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "如何在 Amazon、Hepsiburada 或 Trendyol 上验证优惠码？",
+          "a": "在 Amazon 上，先确认优惠是否适用于选定的型号和卖家。在 Hepsiburada 或 Trendyol 上，将购物车的最终金额与原先享受折扣后的金额进行比较。快捷按钮是否显示取决于当前页面。"
+        },
+        {
+          "q": "为什么看不到快捷按钮？",
+          "a": "按钮是否显示取决于商家和当前页面。打开已有商品的购物车并新建对话，或直接输入「帮我找这家店公开的优惠码」。"
+        },
+        {
+          "q": "没有优惠码输入框怎么办？",
+          "a": "WebBrain 可以列出未经验证的优惠码。它不会为了测试优惠码而添加商品或进入结账流程。"
+        },
+        {
+          "q": "会替换已有的优惠或直接下单吗？",
+          "a": "只有能恢复原优惠码时，WebBrain 才应该替换它。付款前请核对已有优惠。查找优惠码的操作会在下单前停止。"
+        }
+      ]
     }
   ]
 }

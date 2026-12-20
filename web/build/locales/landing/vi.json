@@ -2633,5 +2633,62 @@
           "a": "Không. Chỉ cần tóm tắt ngắn gọn bằng lời của bạn. Đừng nhập mật khẩu, địa chỉ ví hay mã xác minh vào cuộc trò chuyện. Đọc thêm về [quyền hạn và quyền truy cập trang web](/docs/safety/)."
         }
       ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Công cụ tìm mã giảm giá khi mua sắm trực tuyến",
+      "title": "Tìm mã giảm giá chỉ bằng một cú nhấp",
+      "metaTitle": "Tìm mã giảm giá chỉ với một cú nhấp trên Chrome và Firefox | WebBrain",
+      "metaDescription": "Dùng WebBrain tìm mã giảm giá trên Amazon, Hepsiburada và Trendyol. Kiểm tra số tiền thực tiết kiệm được trong giỏ hàng được hỗ trợ trước khi thanh toán.",
+      "lede": "Bạn đang mua sắm trực tuyến? Hãy tìm mã giảm giá từ bảng điều khiển bên của WebBrain. Trước khi thanh toán, bạn sẽ biết cửa hàng chấp nhận mã nào và bạn tiết kiệm được bao nhiêu.",
+      "example": {
+        "type": "coupon",
+        "label": "Giỏ hàng mẫu",
+        "item": "Ba lô vải canvas",
+        "shipping": "Phí vận chuyển",
+        "action": "Tìm mã giảm giá",
+        "expired": "Hết hạn",
+        "discount": "Giảm 10% giá sản phẩm",
+        "total": "Tổng cộng",
+        "saving": "Bạn tiết kiệm được 6 USD",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Mở trang mua sắm",
+          "body": "Mở trang sản phẩm, giỏ hàng hoặc trang thanh toán của một cửa hàng được hỗ trợ như Best Buy, Etsy hoặc Trendyol. Bắt đầu cuộc trò chuyện mới trong WebBrain."
+        },
+        {
+          "title": "Nhấp vào Find coupon codes",
+          "body": "Tìm nút này trong mục Hành động được đề xuất. WebBrain kiểm tra ưu đãi của cửa hàng trước, sau đó tìm thêm tối đa năm mã. Hãy cấp quyền khi có yêu cầu."
+        },
+        {
+          "title": "Kiểm tra giá cuối cùng",
+          "body": "Nếu ô nhập mã hiển thị, WebBrain có thể thử lần lượt từng mã. Hãy kiểm tra xem cửa hàng đã chấp nhận mã và số tiền giảm hoặc tổng tiền đã thay đổi chưa."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Làm sao để kiểm tra mã giảm giá trên Amazon, Hepsiburada hoặc Trendyol?",
+          "a": "Trên Amazon, hãy xem ưu đãi có áp dụng cho mẫu sản phẩm và người bán bạn chọn không. Trên Hepsiburada hoặc Trendyol, hãy so sánh tổng tiền cuối cùng trong giỏ với số tiền sau khi áp dụng ưu đãi cũ. Nút tắt chỉ hiện trên một số trang."
+        },
+        {
+          "q": "Tại sao tôi không thấy nút tắt?",
+          "a": "Điều này tùy thuộc vào cửa hàng và trang bạn đang xem. Hãy mở giỏ hàng đã có sản phẩm rồi bắt đầu cuộc trò chuyện mới hoặc nhập “Tìm mã giảm giá công khai cho cửa hàng này.”"
+        },
+        {
+          "q": "Nếu không có ô nhập mã thì sao?",
+          "a": "WebBrain có thể liệt kê các mã chưa được xác minh. WebBrain sẽ không thêm sản phẩm hoặc bắt đầu thanh toán chỉ để thử mã."
+        },
+        {
+          "q": "WebBrain có thay thế ưu đãi hoặc mua hàng không?",
+          "a": "WebBrain chỉ nên thay mã khi có thể khôi phục mã cũ. Hãy kiểm tra các ưu đãi đang áp dụng trước khi thanh toán. Quá trình tìm mã kết thúc trước khi đặt hàng."
+        }
+      ]
     }
 ]}

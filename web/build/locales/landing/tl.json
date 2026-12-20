@@ -2633,6 +2633,63 @@
           "a": "Hindi. Sapat na ang maikling buod sa sarili mong pananalita. Huwag ilagay sa chat ang mga password, wallet address o verification code. Basahin ang tungkol sa [mga pahintulot at pag-access sa page](/docs/safety/)."
         }
       ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Tagahanap ng kupon para sa online shopping",
+      "title": "Maghanap ng coupon code sa isang click",
+      "metaTitle": "Maghanap ng kupon sa isang click sa Chrome at Firefox | WebBrain",
+      "metaDescription": "Maghanap ng coupon code sa Amazon, Hepsiburada at Trendyol gamit ang WebBrain. Sa mga suportadong cart, tingnan ang tunay na matitipid bago magbayad.",
+      "lede": "Namimili online? Maghanap ng kupon mula sa side panel ng WebBrain. Bago magbayad, tingnan kung aling mga code ang tinatanggap ng tindahan at kung magkano ang matitipid mo.",
+      "example": {
+        "type": "coupon",
+        "label": "Halimbawang cart",
+        "item": "Canvas na backpack",
+        "shipping": "Bayad sa pagpapadala",
+        "action": "Maghanap ng coupon code",
+        "expired": "Paso na",
+        "discount": "10% diskuwento sa produkto",
+        "total": "Kabuuan",
+        "saving": "Nakatipid ka ng $6",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Magbukas ng shopping page",
+          "body": "Buksan ang pahina ng produkto, cart o checkout sa isang sinusuportahang tindahan gaya ng Best Buy, Etsy o Trendyol. Magsimula ng bagong chat sa WebBrain."
+        },
+        {
+          "title": "I-click ang Find coupon codes",
+          "body": "Hanapin ito sa Mga iminungkahing aksyon. Susuriin muna ng WebBrain ang mga alok ng tindahan, saka maghahanap ng hanggang limang karagdagang code. Ibigay ang mga hinihinging pahintulot."
+        },
+        {
+          "title": "Suriin ang huling presyo",
+          "body": "Kung nakikita ang kahon para sa promo code, puwedeng subukan ng WebBrain ang mga code nang paisa-isa. Tiyaking tinanggap ng tindahan ang code at nagbago ang diskuwento o ang kabuuang babayaran."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Paano ko susuriin ang kupon sa Amazon, Hepsiburada o Trendyol?",
+          "a": "Sa Amazon, tiyaking sakop ng alok ang napili mong modelo at nagbebenta. Sa Hepsiburada o Trendyol, ihambing ang huling halaga sa cart sa halaga matapos ang naunang diskuwento. Depende sa pahina kung lalabas ang shortcut."
+        },
+        {
+          "q": "Bakit hindi ko makita ang shortcut?",
+          "a": "Depende ito sa tindahan at sa pahina. Magbukas ng cart na may laman at magsimula ng bagong chat, o i-type ang “Maghanap ng mga promo code para sa tindahang ito na puwedeng gamitin ng kahit sino.”"
+        },
+        {
+          "q": "Paano kung walang kahon para sa kupon?",
+          "a": "Puwedeng ilista ng WebBrain ang mga code na hindi pa nasusuri. Hindi ito magdaragdag ng produkto o magsisimulang mag-checkout para lang subukan ang isang code."
+        },
+        {
+          "q": "Papalitan ba nito ang diskuwento o may bibilhin ba ito?",
+          "a": "Dapat lang palitan ng WebBrain ang code kung maibabalik nito ang nauna. Suriin ang mga diskuwento bago magbayad. Hihinto ang paghahanap ng kupon bago makumpirma ang order."
+        }
+      ]
     }
   ]
 }

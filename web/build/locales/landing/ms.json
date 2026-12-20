@@ -2633,6 +2633,63 @@
           "a": "Tidak. Cukup sekadar merumuskan isinya dengan kata-kata sendiri. Jangan masukkan kata laluan, alamat dompet atau kod pengesahan dalam sembang. Baca tentang [kebenaran dan akses halaman](/docs/safety/)."
         }
       ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Pencari kupon untuk beli-belah dalam talian",
+      "title": "Cari kod kupon dengan satu klik",
+      "metaTitle": "Pencari kupon satu klik untuk Chrome dan Firefox | WebBrain",
+      "metaDescription": "Cari kod kupon di Amazon, Hepsiburada dan Trendyol dengan WebBrain. Semak penjimatan sebenar dalam troli yang disokong sebelum membayar.",
+      "lede": "Sedang membeli-belah dalam talian? Cari kupon dari panel sisi WebBrain. Lihat kod yang diterima oleh kedai dan jumlah penjimatan anda sebelum membayar.",
+      "example": {
+        "type": "coupon",
+        "label": "Contoh troli",
+        "item": "Beg galas kanvas",
+        "shipping": "Kos penghantaran",
+        "action": "Cari kod kupon",
+        "expired": "Tamat tempoh",
+        "discount": "Diskaun 10% untuk barangan ini",
+        "total": "Jumlah",
+        "saving": "Anda jimat AS$6",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Buka halaman beli-belah",
+          "body": "Buka halaman produk, troli atau halaman pembayaran di kedai yang disokong seperti Best Buy, Etsy atau Trendyol. Mulakan sembang baharu dalam WebBrain."
+        },
+        {
+          "title": "Klik Find coupon codes",
+          "body": "Cari butang ini di bawah Tindakan yang dicadangkan. WebBrain menyemak tawaran kedai dahulu, kemudian mencari sehingga lima kod tambahan. Berikan kebenaran jika diminta."
+        },
+        {
+          "title": "Semak harga akhir",
+          "body": "Jika ruang kod promosi kelihatan, WebBrain boleh mencuba kod satu demi satu. Pastikan kedai menerima kod itu dan nilai diskaun atau jumlah bayaran berubah."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bagaimana cara menyemak kupon di Amazon, Hepsiburada atau Trendyol?",
+          "a": "Di Amazon, pastikan tawaran sah untuk model dan penjual pilihan anda. Di Hepsiburada atau Trendyol, bandingkan jumlah akhir troli dengan jumlah selepas diskaun terdahulu. Paparan pintasan bergantung pada halaman."
+        },
+        {
+          "q": "Mengapa pintasan tidak kelihatan?",
+          "a": "Ia bergantung pada kedai dan halaman yang dibuka. Buka troli yang berisi barangan dan mulakan sembang baharu atau taip “Cari kod promosi kedai ini yang terbuka kepada umum.”"
+        },
+        {
+          "q": "Bagaimana jika tiada ruang untuk kod kupon?",
+          "a": "WebBrain boleh menyenaraikan kod yang belum disahkan. WebBrain tidak akan menambah barangan atau memulakan proses pembayaran semata-mata untuk mencuba kod."
+        },
+        {
+          "q": "Adakah WebBrain akan menggantikan diskaun atau membeli sesuatu?",
+          "a": "WebBrain sepatutnya hanya menggantikan kod yang boleh dipulihkan. Semak diskaun sedia ada sebelum membayar. Carian kupon berhenti sebelum pesanan dibuat."
+        }
+      ]
     }
   ]
 }
