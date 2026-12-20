@@ -447,15 +447,17 @@ installer's architecture. The Windows uninstaller stops a running
 uninstalling Murshid takes the tray app with it. Signing depends on the
 available build identity.
 
-Murshid 0.1.11 bundles WebBrain 52.0.0 and WebBrain Companion 0.4.0.
-For this release, build each platform in its own directory and keep publishing
-disabled until the packages have been verified.
+Murshid 0.1.12 packages WebBrain 55.0.0. On macOS, the bundled Companion
+is built from the same source as the standalone 0.5.0 build and reports
+`murshid-0.1.12` so it updates with its parent app. Build each platform
+in its own directory and keep publishing disabled until the packages have
+been verified.
 
 ```sh
 node scripts/fetch-companion.mjs darwin-x64 darwin-arm64 win32-x64 linux-x64
-npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac011
-npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win011
-npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux011
+npx electron-builder --mac dmg zip --universal --publish never -c.directories.output=dist/mac012
+npx electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win012
+npx electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux012
 ```
 
 For the macOS build and update checks, see the [0.1.11 Mac handoff](docs/macos-0.1.11.md).

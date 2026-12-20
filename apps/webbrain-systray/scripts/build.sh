@@ -2,7 +2,7 @@
 # Builds WebBrain Companion for Windows, macOS and Linux from any host
 # (everything is pure Go: CGO_ENABLED=0). Packages land in dist/.
 #
-#   VERSION=0.1.0 ./scripts/build.sh
+#   VERSION=0.5.0 ./scripts/build.sh
 #
 # Optional: RCODESIGN=/path/to/rcodesign ad-hoc signs the macOS app bundle
 # on Linux (on macOS the system codesign is used instead).
@@ -13,7 +13,7 @@
 # The Windows installer needs makensis (NSIS 3, apt install nsis).
 set -euo pipefail
 
-VERSION="${VERSION:-0.1.0}"
+VERSION="${VERSION:-0.5.0}"
 # Windows version resources want four numbers.
 NUMVER=$(printf '%s' "$VERSION" | sed -nE 's/^([0-9]+)\.([0-9]+)\.([0-9]+).*/\1.\2.\3.0/p')
 NUMVER="${NUMVER:-0.0.0.0}"

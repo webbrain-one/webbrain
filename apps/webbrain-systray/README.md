@@ -108,7 +108,7 @@ by itself; *Update now* tries again, and a newer release is installed as usual.
 reported, and *Update now* (also in the tray menu) installs them. With
 `--headless` the companion only reports new versions; run
 `webbrain-companion --update` and restart it. Development builds (a version
-with a suffix, such as `0.1.0-dev`) never update. Releases before 0.1.3 have no
+with a suffix, such as `0.5.0-dev`) never update. Releases before 0.1.3 have no
 updater: download 0.1.3 or later once by hand.
 
 ## Connect WebBrain
@@ -346,7 +346,7 @@ any host:
 
 ```bash
 cd apps/webbrain-systray                       # from the WebBrain repository root
-VERSION=0.1.2 ./scripts/build.sh          # Windows installer, macOS (universal .app), Linux packages in dist/
+VERSION=0.5.0 ./scripts/build.sh          # Windows installer, macOS (universal .app), Linux packages in dist/
 go run . --headless                       # run locally without a tray
 WBC_DEMO=1 go run . --headless            # panel with sample data (screenshots, UI work)
 ```
@@ -356,7 +356,7 @@ The Windows installer needs NSIS (`apt install nsis` or `brew install makensis`)
 when a code-signing certificate is available.
 
 The repository's `.github/workflows/systray-build.yml` tests and packages this
-app separately. Push a `systray-v<version>` tag (for example `systray-v0.1.2`)
+app separately. Push a `systray-v<version>` tag (for example `systray-v0.5.0`)
 to draft a companion release in this repository; extension releases use their
 own tags.
 
