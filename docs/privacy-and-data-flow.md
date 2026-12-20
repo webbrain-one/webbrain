@@ -16,6 +16,13 @@ audio consent header. Cloud sends the audio and static product vocabulary to
 OpenAI for transcription. Compass usage applies. Firefox also requests the
 optional identifying information and communications permissions when supported.
 
+Select **WebBrain Companion · Whisper** to use a model installed in
+Companion → Models → Offline dictation. This choice always uses the local
+service even if a custom transcription URL is saved. Only the configured
+loopback port is used, default 8327. If Companion or Whisper is unavailable
+recording does not start. The microphone audio stays on this computer.
+Sending the finished text to a chat provider is a separate action.
+
 Cloud dictation opens a single-use ticket and streams 100 ms PCM frames over
 WSS through Compass to OpenAI while you speak. The service meters forwarded
 audio even if cancelled. Partial words appear only in the preview. If the live

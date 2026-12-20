@@ -189,3 +189,27 @@ test('only missing or disabled live route permits a batch request', async t => {
     assert.equal(!failed, expected);
   }
 });
+
+test('Companion mode never accepts a remote origin or redirects an offline recording', async t => {
+  const { localSpeech, companionOrigin } = await import('../src/chrome/src/ui/dictation-audio.js');
+  assert.equal(companionOrigin(), 'http://127.0.0.1:8327');
+  for (const base of ['http://localhost.evil/', 'http://127.0.0.1@evil', 'https://provider', 'http://[::2]', 'http://127.0.0.1:8000/path']) {
+    assert.throws(() => companionOrigin(base));
+  }
+  const original = fetch;
+  t.after(() => { globalThis.fetch = original; });
+  let ready = false;
+  globalThis.fetch = async (url, opts) => {
+    assert.equal(url, 'http://127.0.0.1:9889/v1/audio/status');
+    assert.equal(opts.redirect, 'error');
+    assert.deepEqual(opts.headers, { 'X-WebBrain-Client': 'extension' });
+    return Response.json({ model: 'whisper-large-v3-turbo', ready });
+  };
+  const check = () => localSpeech('http://localhost:9889/v1', new AbortController().signal);
+  await assert.rejects(check(), /offline/);
+  ready = true;
+  const target = await check();
+  assert.equal(target.rate, 16000);
+  assert.equal(target.local, true);
+  assert.equal(target.url, 'http://127.0.0.1:9889/v1/audio/transcriptions');
+});

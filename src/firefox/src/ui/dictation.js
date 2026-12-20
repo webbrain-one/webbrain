@@ -1,5 +1,5 @@
 import { liveDictation } from './dictation-live.js';
-import { capture, MAX_SECONDS, speechDestination, transcribe } from './dictation-audio.js';
+import { capture, localSpeech, MAX_SECONDS, speechDestination, transcribe } from './dictation-audio.js';
 
 const audioTypes = ['personallyIdentifyingInfo', 'personalCommunications'];
 
@@ -96,7 +96,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     clearTimeout(session.timeout);
     status.textContent = t('st.providers.loading');
     mic.title = t('sp.plan.cancel');
-    session.timeout = setTimeout(() => fail(session), 45000);
+    session.timeout = setTimeout(() => fail(session), session.target.local ? 150000 : 45000);
     try {
       await session.source.flush();
       releaseMicrophone(session);
@@ -120,8 +120,22 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     const stored = await api.storage.local.get(['transcriptionModel', 'voiceInputEnabled', 'dictationEngine']);
     signal.throwIfAborted();
     if (stored.voiceInputEnabled === false || stored.dictationEngine === 'browser') return cancel();
-    const target = session.target = speechDestination(stored.transcriptionModel);
-    const allowed = await allow(target, api, signal, t);
+    let target;
+    if (stored.dictationEngine === 'companion') {
+      const { providers } = await api.storage.local.get('providers');
+      try {
+        target = await localSpeech(providers?.webbrain_companion?.baseUrl, signal);
+      } catch {
+        if (signal.aborted) return;
+        cancel();
+        report(t('dictation.install'));
+        return;
+      }
+    } else {
+      target = speechDestination(stored.transcriptionModel);
+    }
+    session.target = target;
+    const allowed = target.local || await allow(target, api, signal, t);
     if (signal.aborted) return;
     if (!allowed) return cancel();
     signal.throwIfAborted();

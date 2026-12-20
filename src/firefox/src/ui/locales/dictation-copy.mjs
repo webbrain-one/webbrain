@@ -27,6 +27,9 @@ const labels = {
 export function dictationCopy(code) {
   const [consent, remember, revoke, description, auto] = labels[code] || labels.en;
   return {
+    'dictation.install': code === 'tr'
+      ? 'WebBrain Companion’ı açıp Modeller → Çevrimdışı dikte bölümünden Whisper’ı yükleyin. Ses bu cihazda kalır.'
+      : 'Open WebBrain Companion and install Whisper under Models → Offline dictation. Audio stays on this computer.',
     'dictation.consent': consent, 'dictation.remember': remember,
     'dictation.revoke': revoke, 'dictation.auto': auto,
     'st.display.voice_input.desc': description,
