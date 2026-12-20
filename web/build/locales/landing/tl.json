@@ -2592,7 +2592,7 @@
       "intent": "Katulong para sa mga email ng support",
       "title": "Sundin ang mga tagubilin sa email ng support",
       "metaTitle": "Sundin ang payo ng support sa email gamit ang AI | WebBrain",
-      "metaDescription": "Ihanda at suriin ang pagbabago ayon sa sagot ng support. Alamin kung paano hilingin sa WebBrain na hanapin ang setting ng minimum na payout, ilagay ang bagong halaga at huminto bago mag-save.",
+      "metaDescription": "Sundin ang payo ng support sa Gmail o Outlook gamit ang WebBrain. Hanapin ang setting ng account, ilagay ang bagong minimum na payout at suriin bago mag-save.",
       "lede": "Ipinaliwanag na ng support kung paano baguhin ang isang setting. Ngayon, hilingin sa WebBrain na hanapin ito sa site at ihanda ang pagbabago para sa iyo.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Puwede mo bang sundin ang payo ng support at ibaba sa 0.11 XMR ang minimum na payout ko? Huminto ka bago mag-save. Kung awtomatikong nase-save ang mga pagbabago, ituro mo lang sa akin ang field.",
         "copy": "Kopyahin ang hiling",
         "copied": "Nakopya na",
-        "fallback": "Piliin ang teksto para makopya ito"
+        "fallback": "Piliin ang teksto para makopya ito",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Magbigay ng iisang utos",
-          "body": "I-paste lang ang kailangang pangungusap mula sa sagot ng support, saka idagdag ang sarili mong hiling. Alisin ang mga pangalan, numero ng ticket at detalye ng account."
+          "body": "Kopyahin lang sa WebBrain ang kailangang pangungusap mula sa Gmail o Outlook, saka idagdag ang hiling mo. Alisin ang mga pangalan, numero ng ticket at detalye ng account."
         },
         {
           "title": "Suriin ang bagong minimum",

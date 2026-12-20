@@ -2592,7 +2592,7 @@
       "intent": "Assistente para e-mails de suporte",
       "title": "Coloque em prática as orientações do suporte",
       "metaTitle": "Siga as instruções de um e-mail de suporte com IA | WebBrain",
-      "metaDescription": "Prepare uma alteração com base na resposta do suporte e confira o resultado. Veja como pedir ao WebBrain que encontre o limite de pagamento, insira o novo valor e pare antes de salvar.",
+      "metaDescription": "Siga as instruções do suporte recebidas no Gmail ou Outlook com o WebBrain. Encontre a configuração da conta, insira o novo limite de pagamento e confira antes de salvar.",
       "lede": "O suporte explicou como mudar uma configuração. Agora, peça ao WebBrain que a encontre no site e prepare a alteração para você.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Pode seguir a orientação do suporte e reduzir meu limite de pagamento para 0.11 XMR? Pare antes de salvar. Se as alterações forem salvas automaticamente, só me mostre o campo.",
         "copy": "Copiar pedido",
         "copied": "Copiado",
-        "fallback": "Selecione o texto para copiá-lo"
+        "fallback": "Selecione o texto para copiá-lo",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Dê uma única instrução",
-          "body": "Cole apenas a frase relevante da resposta do suporte e acrescente seu pedido. Omita nomes, números de chamados e dados da conta."
+          "body": "Copie do Gmail ou Outlook para o WebBrain apenas a frase relevante e acrescente seu pedido. Omita nomes, números de chamados e dados da conta."
         },
         {
           "title": "Confira o novo limite",

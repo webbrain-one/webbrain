@@ -2592,7 +2592,7 @@
       "intent": "Asistente para correos de soporte",
       "title": "Pon en práctica lo que te indicó el equipo de soporte",
       "metaTitle": "Sigue las instrucciones de un correo de soporte con IA | WebBrain",
-      "metaDescription": "Prepara un cambio a partir de la respuesta de soporte y revísalo. Pide a WebBrain que busque el umbral de pago, introduzca el nuevo valor y se detenga antes de guardar.",
+      "metaDescription": "Sigue con WebBrain las instrucciones de soporte recibidas en Gmail u Outlook. Busca el ajuste de tu cuenta, introduce el nuevo umbral de pago y revísalo antes de guardar.",
       "lede": "El equipo de soporte te explicó cómo cambiar un ajuste. Ahora pide a WebBrain que lo busque en el sitio y prepare el cambio.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "¿Puedes hacer lo que me indicó soporte y bajar mi umbral de pago a 0.11 XMR? Detente antes de guardar. Si los cambios se guardan automáticamente, solo muéstrame el campo.",
         "copy": "Copiar instrucción",
         "copied": "Copiada",
-        "fallback": "Selecciona el texto para copiarlo"
+        "fallback": "Selecciona el texto para copiarlo",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Da una sola instrucción",
-          "body": "Pega solo la frase pertinente de la respuesta y añade tu petición. Omite los nombres, los números de incidencia y los datos de la cuenta."
+          "body": "Copia en WebBrain solo la frase pertinente de Gmail u Outlook y añade tu petición. Omite nombres, números de incidencia y datos de la cuenta."
         },
         {
           "title": "Comprueba el nuevo umbral",

@@ -2612,7 +2612,7 @@
       "intent": "Support email assistant",
       "title": "Put a support email into action",
       "metaTitle": "Follow support email instructions with AI | WebBrain",
-      "metaDescription": "Turn a support reply into a change you can review. See how to ask WebBrain to find a payout setting, enter a new limit and stop before saving.",
+      "metaDescription": "Follow support instructions from Gmail or Outlook with WebBrain. Find an account setting, prepare a new payout limit and review it before saving.",
       "lede": "Support explained how to change a setting. Now ask WebBrain to find it on the site and prepare the change for you.",
       "example": {
         "type": "support-reply",
@@ -2622,7 +2622,8 @@
         "prompt": "Can you do what support suggested and lower my payout limit to 0.11 XMR? Stop before saving. If changes save automatically, just show me the field.",
         "copy": "Copy prompt",
         "copied": "Copied",
-        "fallback": "Select the text to copy it"
+        "fallback": "Select the text to copy it",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2631,7 +2632,7 @@
         },
         {
           "title": "Give it one instruction",
-          "body": "Paste just the relevant sentence from support, then add your own request. Leave out names, ticket numbers and account details."
+          "body": "Copy just the relevant sentence from Gmail or Outlook into WebBrain, then add your own request. Omit names, ticket numbers and account details."
         },
         {
           "title": "Check the new limit",

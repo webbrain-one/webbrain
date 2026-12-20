@@ -2592,7 +2592,7 @@
       "intent": "Assistent für Support-E-Mails",
       "title": "So setzt du die Anleitung aus einer Support-Mail um",
       "metaTitle": "Anleitung aus einer Support-Mail mit KI umsetzen | WebBrain",
-      "metaDescription": "Bereite eine Änderung anhand der Support-Antwort vor und prüfe sie selbst. Lass WebBrain die Auszahlungsschwelle finden, den neuen Wert eintragen und vor dem Speichern anhalten.",
+      "metaDescription": "Folge mit WebBrain der Support-Anleitung aus Gmail oder Outlook. Finde die Kontoeinstellung, trage die neue Auszahlungsschwelle ein und prüfe sie vor dem Speichern.",
       "lede": "Der Support hat dir erklärt, wie du eine Einstellung änderst. Bitte WebBrain, sie auf der Website zu finden und die Änderung für dich vorzubereiten.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Kannst du meine Auszahlungsschwelle wie vom Support vorgeschlagen auf 0.11 XMR senken? Halte vor dem Speichern an. Falls die Website Änderungen automatisch speichert, zeig mir nur das Feld.",
         "copy": "Anweisung kopieren",
         "copied": "Kopiert",
-        "fallback": "Markiere den Text, um ihn zu kopieren"
+        "fallback": "Markiere den Text, um ihn zu kopieren",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Gib eine einzige Anweisung",
-          "body": "Füge nur den relevanten Satz aus der Support-Antwort ein und ergänze deine eigene Bitte. Lass Namen, Ticketnummern und Kontodaten weg."
+          "body": "Kopiere nur den relevanten Satz aus Gmail oder Outlook in WebBrain und ergänze deine eigene Bitte. Lass Namen, Ticketnummern und Kontodaten weg."
         },
         {
           "title": "Prüfe die neue Schwelle",

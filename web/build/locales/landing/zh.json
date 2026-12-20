@@ -2592,7 +2592,7 @@
       "intent": "客服邮件助手",
       "title": "按客服邮件里的说明操作",
       "metaTitle": "用 AI 按客服邮件里的说明操作 | WebBrain",
-      "metaDescription": "根据客服回复准备好要修改的内容，方便你核对。看看如何让 WebBrain 找到付款门槛设置、填入新数值并在保存前停下。",
+      "metaDescription": "用 WebBrain 按 Gmail 或 Outlook 里的客服回复操作。找到账户设置，填入新的付款门槛，在保存前核对。",
       "lede": "客服已经告诉你如何修改设置。现在可以让 WebBrain 在网站上找到该设置，帮你准备好这次修改。",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "能按客服的建议把我的付款门槛降到 0.11 XMR 吗？保存前先停下。如果修改会自动保存，只要告诉我输入框在哪里就行。",
         "copy": "复制提示词",
         "copied": "已复制",
-        "fallback": "选中文字即可复制"
+        "fallback": "选中文字即可复制",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "给出一条指令",
-          "body": "只粘贴客服回复中相关的那句话，再写上你的要求。去掉姓名、工单编号和账户信息。"
+          "body": "从 Gmail 或 Outlook 中只复制相关的那句话，粘贴到 WebBrain 并写上你的要求。去掉姓名、工单编号和账户信息。"
         },
         {
           "title": "核对新门槛",

@@ -2592,7 +2592,7 @@
       "intent": "Assistent voor supportmails",
       "title": "Ga aan de slag met de instructies uit je supportmail",
       "metaTitle": "Volg de instructies uit een supportmail met AI | WebBrain",
-      "metaDescription": "Bereid een wijziging voor op basis van een supportmail en controleer die zelf. Vraag WebBrain om de uitbetalingsdrempel op te zoeken, de nieuwe waarde in te vullen en te stoppen vóór het opslaan.",
+      "metaDescription": "Volg met WebBrain de instructies van de klantenservice uit Gmail of Outlook. Zoek de accountinstelling, vul de nieuwe uitbetalingsdrempel in en controleer die voor je opslaat.",
       "lede": "De klantenservice heeft uitgelegd hoe je een instelling wijzigt. Vraag WebBrain nu om de instelling op de site te vinden en de wijziging voor te bereiden.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Kun je mijn uitbetalingsdrempel verlagen naar 0.11 XMR zoals de klantenservice voorstelt? Stop voordat je de wijziging opslaat. Als de site wijzigingen automatisch opslaat, laat me dan alleen het veld zien.",
         "copy": "Opdracht kopiëren",
         "copied": "Gekopieerd",
-        "fallback": "Selecteer de tekst om deze te kopiëren"
+        "fallback": "Selecteer de tekst om deze te kopiëren",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Geef één opdracht",
-          "body": "Plak alleen de relevante zin uit het antwoord en voeg je eigen verzoek toe. Laat namen, ticketnummers en accountgegevens weg."
+          "body": "Kopieer alleen de relevante zin uit Gmail of Outlook naar WebBrain en voeg je eigen verzoek toe. Laat namen, ticketnummers en accountgegevens weg."
         },
         {
           "title": "Controleer de nieuwe drempel",

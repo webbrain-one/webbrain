@@ -2592,7 +2592,7 @@
       "intent": "Asisten email dukungan",
       "title": "Jalankan petunjuk dari email tim dukungan",
       "metaTitle": "Ikuti petunjuk email dukungan dengan AI | WebBrain",
-      "metaDescription": "Siapkan perubahan berdasarkan balasan tim dukungan, lalu tinjau hasilnya. Pelajari cara meminta WebBrain menemukan pengaturan ambang pembayaran, mengisi nilai baru, dan berhenti sebelum menyimpan.",
+      "metaDescription": "Ikuti petunjuk tim dukungan dari Gmail atau Outlook dengan WebBrain. Cari pengaturan akun, isi ambang pembayaran baru, lalu periksa sebelum menyimpan.",
       "lede": "Tim dukungan sudah menjelaskan cara mengubah pengaturan. Sekarang minta WebBrain mencarinya di situs dan menyiapkan perubahan untuk Anda.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Bisa turunkan ambang pembayaran saya ke 0.11 XMR sesuai saran tim dukungan? Berhenti sebelum menyimpan. Kalau perubahan tersimpan otomatis, cukup tunjukkan kolomnya.",
         "copy": "Salin permintaan",
         "copied": "Disalin",
-        "fallback": "Pilih teks untuk menyalinnya"
+        "fallback": "Pilih teks untuk menyalinnya",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Beri satu instruksi",
-          "body": "Tempel hanya kalimat yang relevan dari balasan tim dukungan, lalu tambahkan permintaan Anda. Hapus nama, nomor tiket, dan detail akun."
+          "body": "Salin hanya kalimat yang relevan dari Gmail atau Outlook ke WebBrain, lalu tambahkan permintaan Anda. Hapus nama, nomor tiket, dan detail akun."
         },
         {
           "title": "Periksa ambang pembayaran baru",

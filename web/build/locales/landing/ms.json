@@ -2592,7 +2592,7 @@
       "intent": "Pembantu e-mel sokongan",
       "title": "Ikuti arahan dalam e-mel sokongan",
       "metaTitle": "Ikuti arahan e-mel sokongan dengan AI | WebBrain",
-      "metaDescription": "Sediakan perubahan berdasarkan balasan pasukan sokongan dan semak sendiri. Ketahui cara meminta WebBrain mencari tetapan ambang pembayaran, memasukkan nilai baharu dan berhenti sebelum menyimpan.",
+      "metaDescription": "Ikuti arahan sokongan daripada Gmail atau Outlook dengan WebBrain. Cari tetapan akaun, masukkan ambang pembayaran baharu dan semak sebelum menyimpan.",
       "lede": "Pasukan sokongan sudah menerangkan cara mengubah tetapan. Sekarang minta WebBrain mencarinya di laman web dan menyediakan perubahan untuk anda.",
       "example": {
         "type": "support-reply",
@@ -2602,7 +2602,8 @@
         "prompt": "Boleh turunkan ambang pembayaran saya kepada 0.11 XMR seperti yang dicadangkan oleh pasukan sokongan? Berhenti sebelum menyimpan. Jika perubahan disimpan secara automatik, tunjukkan sahaja medan itu kepada saya.",
         "copy": "Salin permintaan",
         "copied": "Disalin",
-        "fallback": "Pilih teks untuk menyalinnya"
+        "fallback": "Pilih teks untuk menyalinnya",
+        "sites": "Gmail · Outlook"
       },
       "steps": [
         {
@@ -2611,7 +2612,7 @@
         },
         {
           "title": "Beri satu arahan",
-          "body": "Tampal ayat yang berkaitan sahaja daripada balasan pasukan sokongan, kemudian tambah permintaan anda. Buang nama, nombor tiket dan butiran akaun."
+          "body": "Salin ayat yang berkaitan sahaja daripada Gmail atau Outlook ke WebBrain, kemudian tambah permintaan anda. Buang nama, nombor tiket dan butiran akaun."
         },
         {
           "title": "Semak ambang baharu",
