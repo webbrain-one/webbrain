@@ -564,9 +564,10 @@ function paperContextFromUrl(url = '') {
   }
   if (host === 'mdpi.com') {
     // MDPI uses keyword-free numeric paths like /1424-8220/21/2/432, plus
-    // /pdf, /htm and /xml resource routes.
-    if (!/^\/\d{4}-\d{3}[\dX]\/\d+\/[\w-]+\/\d+(?:\/(?:pdf|htm|xml))?\/?$/i.test(path)) return null;
-    return /\/pdf\/?$/i.test(path) ? { kind: 'pdf' } : article;
+    // /pdf-vor for the PDF version of record.
+    const mdpi = /^\/\d{4}-\d{3}[\dX]\/\d+\/[\w-]+\/\d+(?:\/(pdf(?:-vor)?|htm|xml))?\/?$/i.exec(path);
+    if (!mdpi) return null;
+    return /^pdf/i.test(mdpi[1]) ? { kind: 'pdf' } : article;
   }
   if (host === 'bmj.com' || host.endsWith('.bmj.com')) {
     // BMJ and its titles serve articles under /content/<volume>/… and expose

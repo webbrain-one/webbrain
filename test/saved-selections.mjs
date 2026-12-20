@@ -75,6 +75,8 @@ test('saved research links keep validated article identifiers and drop other que
   const ssrn = 'https://papers.ssrn.com/sol3/papers.cfm';
   assert.equal(safe(ssrn + '?abstract_id=3116417&token=secret'), ssrn + '?abstract_id=3116417');
   assert.equal(safe(ssrn + '?abstract_id=secret'), ssrn);
+  const cell = 'https://www.cell.com/action/showPdf?pii=S1525-0016%2821%2900462-7';
+  assert.equal(safe(cell + '&token=secret'), cell);
 });
 
 test('clipboard formats handle untrusted text literally and only use available metadata', async t => {

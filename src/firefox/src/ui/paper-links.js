@@ -43,6 +43,10 @@ export function paperLinkFromQuery(url) {
     if (!id || !/^[\w-]{1,32}$/.test(id)) return null;
     return { kind: path.startsWith('/pdf') ? 'pdf' : 'publisher', params: { id } };
   }
+  if ((host === 'cell.com' || host === 'thelancet.com') && path === '/action/showPdf') {
+    const pii = params.get('pii');
+    if (/^S\d{4}-\d{3}[\dX]\(\d{2}\)\d{5}-[\dX]$/i.test(pii)) return { kind: 'pdf', params: { pii } };
+  }
   if (/(^|\.)scielo\.(?:org|br)$/.test(host) && path === '/scielo.php') {
     const script = params.get('script');
     const pid = params.get('pid');
