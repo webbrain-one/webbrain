@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// Downloads WebBrain Companion builds into vendor/companion/<platform>-<arch>/
+// Stages WebBrain Companion builds into vendor/companion/<platform>-<arch>/
 // so Murshid installers embed the companion: installing Murshid installs the
 // tray app with it, and Murshid starts it from resources/companion.
 //
@@ -12,6 +12,7 @@
 // The Windows release is one setup.exe holding both architectures; 7-Zip (or
 // any `7z` on PATH) takes the executable out of it.
 
+import { buildMacCompanion } from './build-mac-companion.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -43,6 +44,9 @@ if (process.env.MURSHID_COMPANION_SKIP === '1') {
   log('skipped (MURSHID_COMPANION_SKIP=1)');
   process.exit(0);
 }
+
+// The macOS beforePack hook covers npm and direct electron-builder builds.
+if (process.platform === 'darwin' && process.env.npm_lifecycle_event === 'predist' && !explicit) process.exit(0);
 
 async function download(url, dest) {
   log('GET', url);
@@ -116,7 +120,8 @@ async function fetchTarget(target, tmp) {
     throw new Error(`unknown target ${target} (want <win32|darwin|linux>-<x64|arm64>)`);
   }
   const binary = expectedBinary(target);
-  if (!force && fs.existsSync(path.join(dest, binary))) {
+  const fromSource = platform === 'darwin' && process.platform === 'darwin' && !process.env.MURSHID_COMPANION_RELEASE;
+  if (!fromSource && !force && fs.existsSync(path.join(dest, binary))) {
     log(`${target}: already in vendor/companion (use --force to refresh)`);
     return;
   }
@@ -133,10 +138,10 @@ async function fetchTarget(target, tmp) {
     // One universal app serves both architectures, so the second target
     // reuses the first one's extraction: unzip would otherwise ask before
     // overwriting and stop an unattended dist.
-    const file = await download(`${BASE}/WebBrain-Companion-${VERSION}-macos-universal.zip`, path.join(tmp, 'macos.zip'));
     const out = path.join(tmp, 'macos');
-    const app = path.join(out, 'WebBrain Companion.app');
+    const app = fromSource ? buildMacCompanion(tmp) : path.join(out, 'WebBrain Companion.app');
     if (!fs.existsSync(app)) {
+      const file = await download(`${BASE}/WebBrain-Companion-${VERSION}-macos-universal.zip`, path.join(tmp, 'macos.zip'));
       fs.mkdirSync(out, { recursive: true });
       try {
         run('unzip', ['-q', '-o', file, '-d', out]);
@@ -171,7 +176,7 @@ async function fetchTarget(target, tmp) {
     }
     fs.copyFileSync(src, path.join(dest, 'WebBrainCompanion.exe'));
   }
-  log(`${target}: WebBrain Companion ${VERSION} ready in vendor/companion/${target}`);
+  log(`${target}: WebBrain Companion ${fromSource ? 'from source' : VERSION} ready in vendor/companion/${target}`);
 }
 
 async function main() {
