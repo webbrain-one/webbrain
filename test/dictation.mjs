@@ -31,24 +31,35 @@ test('WAV has an exact canonical length and sample count', async () => {
 // Real audio graphs, generated tone only. No microphone or network upstream.
 for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
   test(name + ' records, requests consent and inserts only a finished transcript', async t => {
-    const server = createServer(async (req, res) => {
+    const modules = new Map();
+    for (const file of [
+      'ui/dictation.js', 'ui/dictation-audio.js', 'ui/dictation-worklet.js',
+      'ui/dictation-live.js',
+      'providers/provider-compatibility.js', 'providers/deepseek-config.js',
+    ]) {
+      const url = '/src/' + name + '/src/' + file;
+      modules.set(url, await readFile('.' + url));
+    }
+    const server = createServer((req, res) => {
       if (req.url === '/') {
         res.setHeader('Content-Type','text/html');
         return res.end('<button id="mic">mic</button><div id="input-wrapper"><textarea>Draft</textarea></div>');
       }
-      if (!/^\/src\/[a-z]+\/src\/[a-z-]+\/[a-z0-9-]+\.js$/.test(req.url)) return res.writeHead(404).end();
+      if (!modules.has(req.url)) return res.writeHead(404).end();
       res.setHeader('Content-Type', 'text/javascript');
-      try { res.end(await readFile('.' + req.url)); } catch { res.writeHead(404).end(); }
+      res.end(modules.get(req.url));
     });
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     t.after(() => server.close());
+    const origin = 'http://127.0.0.1:' + server.address().port;
+    assert.equal((await fetch(origin + '/src/' + name + '/src/ui/settings.js')).status, 404);
     const browser = await engine.launch({ headless: true, ...(name === 'firefox' ? {
       firefoxUserPrefs: { 'media.autoplay.default': 0 },
     } : {}) });
     t.after(() => browser.close());
     const page = await browser.newPage();
     page.setDefaultTimeout(6000);
-    await page.goto('http://127.0.0.1:' + server.address().port);
+    await page.goto(origin);
     await page.evaluate(async build => {
       const { installDictation } = await import('/src/' + build + '/src/ui/dictation.js');
       const context = new AudioContext();
