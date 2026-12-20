@@ -225,6 +225,17 @@ const TEXT_ONLY_ROUTER_MODELS = new Map([
     'deepseek-v4-pro-uncensored',
     'beam-1-free',
   ])],
+  // glm-5.3-uncensored and waypoint-1.0 take no images. The others accept them
+  // but misread the short code in the vision connection test.
+  ['scrokroad', new Set([
+    'deepseek-v4.1-flash',
+    'deepseek-v4.1-flash-1214',
+    'deepseek-v4.1-flash-uncensored',
+    'deepseek-v4.1-flash-uncensored-turbo',
+    'glm-5.3-uncensored',
+    'minimax-m3.1-flash',
+    'waypoint-1.0',
+  ])],
 ]);
 
 // The config is read instead of the resolved model getter: a card that requires

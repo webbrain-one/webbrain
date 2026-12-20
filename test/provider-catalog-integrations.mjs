@@ -369,7 +369,7 @@ for (const browser of ['chrome', 'firefox']) {
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.notholy.outputCostPerMillionUsd, 0.52, `${browser}: NotHoly output pricing mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_UI.notholy.apiKeyPlaceholder, 'nh_live_...', `${browser}: NotHoly key placeholder mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.supportsStreamUsageOptions, true, `${browser}: Scrokroad stream usage options mismatch`);
-  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.maxOutputTokens, 131072, `${browser}: Scrokroad maxOutputTokens mismatch`);
+  assert.equal(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad.maxOutputTokens, 32768, `${browser}: Scrokroad maxOutputTokens mismatch`);
   assert.equal(ADDITIONAL_PROVIDER_UI.scrokroad.apiKeyPlaceholder, 'sk_sr_...', `${browser}: Scrokroad key placeholder mismatch`);
 
   const manager = fs.readFileSync(path.join(prefix, 'providers', 'manager.js'), 'utf8');
@@ -459,6 +459,23 @@ for (const browser of ['chrome', 'firefox']) {
       );
     }
     await providers.updateProvider('bf16', { model: bf16Card.model });
+    const scrokroadCard = providers.providers.get('scrokroad');
+    assert.equal(scrokroadCard.supportsVision, false, `${browser}: Scrokroad's default model keeps vision off`);
+    for (const [model, vision] of [
+      ['qwen4-35b-uncensored', true],
+      ['glm-5.3-flash-uncensored', true],
+      ['kimi-k3.1-pro-uncensored', true],
+      ['deepseek-v4.1-flash', false],
+      ['deepseek-v4.1-flash-1214', false],
+      ['deepseek-v4.1-flash-uncensored-turbo', false],
+      ['glm-5.3-uncensored', false],
+      ['minimax-m3.1-flash', false],
+      ['waypoint-1.0', false],
+    ]) {
+      await providers.updateProvider('scrokroad', { apiKey: 'synthetic-scrokroad-key', model });
+      assert.equal(providers.providers.get('scrokroad').supportsVision, vision, `${browser}: Scrokroad vision mismatch for ${model}`);
+    }
+    await providers.updateProvider('scrokroad', { model: scrokroadCard.model });
     const morseProvider = providers.providers.get('morse');
     const morseTool = {
       type: 'function',
