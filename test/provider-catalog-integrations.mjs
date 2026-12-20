@@ -476,6 +476,54 @@ for (const browser of ['chrome', 'firefox']) {
       assert.equal(providers.providers.get('scrokroad').supportsVision, vision, `${browser}: Scrokroad vision mismatch for ${model}`);
     }
     await providers.updateProvider('scrokroad', { model: scrokroadCard.model });
+    // Cards saved before the vision flag flipped, through load(): what is stored, what is used, and no write on reload.
+    const { supportsVision: _flag, ...savedScrokroad } = structuredClone(ADDITIONAL_PROVIDER_DEFAULTS.scrokroad);
+    const savedCards = [
+      ['no vision key', {}, true],
+      ['vision false', { supportsVision: false }, true],
+      ['saved key', { supportsVision: false, apiKey: 'synthetic-scrokroad-key', configured: true }, false],
+      ['other model', { supportsVision: false, model: 'qwen4-35b-uncensored' }, false],
+      ['other base URL', { supportsVision: false, baseUrl: 'https://proxy.example.test/v1' }, false],
+    ];
+    const suiteChrome = globalThis.chrome;
+    const suiteBrowser = globalThis.browser;
+    try {
+      for (const [name, changes, flag] of savedCards) {
+        const local = { providers: { scrokroad: { ...savedScrokroad, configured: false, ...changes } } };
+        let providerWrites = 0;
+        const storage = { local: {
+          async get(keys) {
+            return Object.fromEntries([keys].flat().filter(key => key in local).map(key => [key, structuredClone(local[key])]));
+          },
+          async set(values) {
+            if ('providers' in values) providerWrites += 1;
+            Object.assign(local, structuredClone(values));
+          },
+          async remove(keys) { for (const key of [keys].flat()) delete local[key]; },
+        } };
+        globalThis.chrome = { storage };
+        globalThis.browser = globalThis.chrome;
+        const first = new ProviderManager();
+        await first.load();
+        const card = first.providers.get('scrokroad');
+        assert.equal(card.config.supportsVision, flag, `${browser}: Scrokroad saved card (${name}) flag`);
+        assert.equal(card.supportsVision, false, `${browser}: Scrokroad saved card (${name}) must not send images`);
+        for (const [key, value] of Object.entries(changes)) {
+          if (key !== 'supportsVision') assert.equal(card.config[key], value, `${browser}: Scrokroad saved card (${name}) keeps ${key}`);
+        }
+        await first.save();
+        providerWrites = 0;
+        const saved = structuredClone(local.providers);
+        const second = new ProviderManager();
+        await second.load();
+        assert.equal(providerWrites, 0, `${browser}: Scrokroad saved card (${name}) must not be rewritten on reload`);
+        assert.deepEqual(local.providers, saved);
+        assert.equal(second.providers.get('scrokroad').config.supportsVision, flag);
+      }
+    } finally {
+      globalThis.chrome = suiteChrome;
+      globalThis.browser = suiteBrowser;
+    }
     const morseProvider = providers.providers.get('morse');
     const morseTool = {
       type: 'function',

@@ -80992,6 +80992,23 @@ test('_defaultConfigs: migrates untouched shipped provider defaults without pinn
       nodecodeCustom,
     );
 
+    const scrokroadUntouched = { model: 'deepseek-v4.1-flash-uncensored', configured: false, apiKey: '' };
+    for (const stored of [scrokroadUntouched, { ...scrokroadUntouched, supportsVision: false }]) {
+      const scrokroad = mgr._migrateStoredProviderConfigs({ scrokroad: stored }).scrokroad;
+      assert.equal(scrokroad.model, defaults.scrokroad.model);
+      assert.equal(scrokroad.supportsVision, true);
+      assert.deepEqual(mgr._migrateStoredProviderConfigs({ scrokroad }).scrokroad, scrokroad);
+    }
+    for (const custom of [
+      { model: 'custom/model' },
+      { apiKey: 'kept' },
+      { configured: true },
+      { baseUrl: 'https://proxy.example.test/v1' },
+    ]) {
+      const stored = { ...scrokroadUntouched, supportsVision: false, ...custom };
+      assert.deepEqual(mgr._migrateStoredProviderConfigs({ scrokroad: stored }).scrokroad, stored);
+    }
+
     const heliconeVision = mgr._migrateStoredProviderConfigs({
       helicone: {
         model: 'chatgpt-4o-latest',
