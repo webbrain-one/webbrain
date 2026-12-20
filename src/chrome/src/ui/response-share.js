@@ -498,8 +498,8 @@ export function installResponseShare(host) {
       screenshotReady: false,
       screenshotError: '',
       includePage: false,
-      includePrompt: Boolean(promptText),
-      includeTrace: domSteps.length > 0,
+      includePrompt: false,
+      includeTrace: false,
       includeScreenshot: false,
       creating: false,
     };
@@ -529,6 +529,7 @@ export function installResponseShare(host) {
       const row = el('label', '', 'rs-option');
       const input = document.createElement('input');
       input.type = 'checkbox';
+      input.checked = false;
       input.id = id;
       input.addEventListener('change', () => onToggle(input.checked));
       const textWrap = el('span', '', 'rs-option-text');
@@ -539,32 +540,25 @@ export function installResponseShare(host) {
       return { row, input, main, sub };
     }
 
-    const userToggled = { page: false, prompt: false, trace: false, screenshot: false };
-
     const pageOpt = makeOptionRow('rs-opt-page', t('sp.share.include.page'), (v) => {
-      userToggled.page = true;
       state.includePage = v;
     });
     pageOpt.input.disabled = true;
     pageOpt.sub.textContent = t('sp.share.loading');
 
     const promptOpt = makeOptionRow('rs-opt-prompt', t('sp.share.include.prompt'), (v) => {
-      userToggled.prompt = true;
       state.includePrompt = v;
     });
-    promptOpt.input.checked = state.includePrompt;
     promptOpt.input.disabled = !promptText;
     promptOpt.sub.textContent = promptText ? promptText.slice(0, 80) + (promptText.length > 80 ? '…' : '') : t('sp.share.unavailable');
 
     const traceOpt = makeOptionRow('rs-opt-trace', t('sp.share.include.trace'), (v) => {
-      userToggled.trace = true;
       state.includeTrace = v;
     });
-    traceOpt.input.checked = state.includeTrace;
+    traceOpt.input.disabled = !state.trace;
     traceOpt.sub.textContent = state.trace ? t('sp.share.trace_steps', { count: state.trace.steps.length }) : t('sp.share.loading');
 
     const shotOpt = makeOptionRow('rs-opt-screenshot', t('sp.share.include.screenshot'), (v) => {
-      userToggled.screenshot = true;
       state.includeScreenshot = v;
       shotPreview.hidden = !v || !state.screenshot;
     });
@@ -624,11 +618,7 @@ export function installResponseShare(host) {
           state.sourceUrl = cleanUrl;
           state.sourceTitle = cleanText(tab?.title || '', 300);
           pageOpt.input.disabled = false;
-          if (!userToggled.page) {
-            state.includePage = true;
-            pageOpt.input.checked = true;
-          }
-          pageOpt.sub.textContent = state.sourceTitle || cleanUrl;
+          pageOpt.sub.textContent = state.sourceTitle ? `${state.sourceTitle} · ${cleanUrl}` : cleanUrl;
         } else {
           pageOpt.input.disabled = true;
           pageOpt.input.checked = false;
@@ -657,10 +647,6 @@ export function installResponseShare(host) {
             state.mode = runMode;
           }
           traceOpt.input.disabled = false;
-          if (!userToggled.trace) {
-            state.includeTrace = true;
-            traceOpt.input.checked = true;
-          }
           const count = summary.steps?.length || 0;
           traceOpt.sub.textContent = count > 0
             ? t('sp.share.trace_steps', { count })
@@ -693,10 +679,6 @@ export function installResponseShare(host) {
           state.screenshot = prepared;
           state.screenshotReady = true;
           shotOpt.input.disabled = false;
-          if (!userToggled.screenshot) {
-            state.includeScreenshot = true;
-            shotOpt.input.checked = true;
-          }
           shotOpt.sub.textContent = t('sp.share.screenshot_ready');
           shotPreview.src = prepared;
           shotPreview.hidden = !state.includeScreenshot;
@@ -728,8 +710,8 @@ export function installResponseShare(host) {
         ...(state.includePrompt && promptText ? { prompt: promptText } : {}),
         ...(state.includePage && state.sourceUrl ? { source_url: state.sourceUrl } : {}),
         ...(state.includePage && state.sourceTitle ? { source_title: state.sourceTitle } : {}),
-        ...(state.model ? { model: state.model } : {}),
-        ...(state.mode && ['ask', 'act', 'dev'].includes(state.mode) ? { mode: state.mode } : {}),
+        ...(state.includeTrace && state.model ? { model: state.model } : {}),
+        ...(state.includeTrace && state.mode && ['ask', 'act', 'dev'].includes(state.mode) ? { mode: state.mode } : {}),
         ...(state.includeTrace && state.trace ? { trace: state.trace } : {}),
         ...(state.includeScreenshot && state.screenshot ? { screenshot: state.screenshot } : {}),
       };
