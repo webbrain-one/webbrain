@@ -59,13 +59,19 @@ locally. Exact tab and scroll shortcuts run immediately in a focused,
 non-private browser window. Explicit Ask, Act and Desktop requests go
 straight to their respective review flows.
 
-For unrecognized commands, Companion asks you to select a language model
-once per shortcut session. After approval, the chosen provider automatically
-receives unmatched command text for classification. It can be a remote
-service. The classifier receives no audio, app inventory or screenshots.
-Stop voice commands to clear the model choice. Inferred tab changes,
-scrolling and app launches require confirmation. An unclear result stops
-without executing a command.
+WebBrain Compass is the default language and vision model. When the
+shortcut is enabled, Companion automatically sends unmatched command text
+to Compass for classification. The classifier receives no audio, screenshots
+or list of installed apps. Requests to the dedicated Compass voice endpoint
+include the device ID and count against the device's weekly quota. This
+works on Free without exposing general chat to other apps. Choose another
+provider, a local model or **Off** under **Offline dictation → Command models**.
+The two preferences persist independently across restarts. Companion never
+falls back to another provider automatically.
+
+Tab changes, scrolling and
+unambiguous launches of regular apps in standard locations can run
+immediately. An unclear classification stops without executing a command.
 
 Ask and Act requests need a visible WebBrain panel with an empty draft.
 Review or edit the request before sending it to the normal chat flow. Changing
@@ -77,8 +83,11 @@ requires Accessibility and screen recording permission. **Send once** shares
 one window image, the app identifier, the task and the action history
 (including inserted text and approved notes) with the selected provider.
 **Switch window** skips sending the current preview. The picker lists apps
-and windows locally. Switching requires approval and a fresh preview before
-the next image can be shared.
+and windows locally. A unique open window can gain focus automatically.
+Sharing its contents always requires a new preview and approval. Verified
+scrolling can run directly. Pressing buttons, changing text and carrying
+a note between windows require separate approval. Use **×** or **Escape**
+to stop the current command.
 
 ### Page actions and saved selections
 

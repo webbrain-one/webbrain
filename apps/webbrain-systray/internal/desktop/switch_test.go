@@ -57,7 +57,7 @@ func (p *switchingPilot) capture(ctx context.Context) (frame, error) {
 	}
 	return f, err
 }
-func (p *switchingPilot) share(_ context.Context, f frame, _ string, _ int) error {
+func (p *switchingPilot) share(_ context.Context, f frame, _ string, _ string, _ int) error {
 	p.reviewed++
 	if p.reviewed == 1 && p.local {
 		return errChooseTarget
@@ -90,7 +90,7 @@ func TestSwitchNeedsNewPreview(t *testing.T) {
 		{"local then denied", true, false, true, 0},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			p := &switchingPilot{fake: &fake{t: t, chosen: "test-vision"}, local: tc.local, rejectSwitch: tc.rejectSwitch, rejectSecond: tc.rejectSecond}
+			p := &switchingPilot{fake: &fake{t: t}, local: tc.local, rejectSwitch: tc.rejectSwitch, rejectSecond: tc.rejectSecond}
 			var count atomic.Int32
 			c := server(t, func(w http.ResponseWriter, r *http.Request) {
 				if r.Method == "GET" {
@@ -115,7 +115,7 @@ func TestSwitchNeedsNewPreview(t *testing.T) {
 			})
 			ctx, cancel := context.WithCancel(context.Background())
 			defer cancel()
-			err := run(ctx, cancel, p, c, "Use two applications")
+			err := run(ctx, cancel, p, c, "Use two applications", "test-vision")
 			if (tc.rejectSwitch || tc.rejectSecond) != errors.Is(err, context.Canceled) || count.Load() != tc.count || p.acted != 0 || p.captured != p.reviewed || p.reviewed != p.switched+1 {
 				t.Fatalf("err=%v uploads=%d captures=%d reviews=%d switches=%d", err, count.Load(), p.captured, p.reviewed, p.switched)
 			}

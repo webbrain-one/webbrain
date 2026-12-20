@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/esokullu/webbrain-systray/internal/accounts"
+	"github.com/esokullu/webbrain-systray/internal/compass"
 	"github.com/esokullu/webbrain-systray/internal/i18n"
 	"github.com/esokullu/webbrain-systray/internal/osutil"
 	"github.com/esokullu/webbrain-systray/internal/quota"
@@ -217,6 +218,14 @@ func (a *App) Menu(act MenuActions) []tray.Item {
 	if s.Running {
 		url := s.BaseURL + "/v1"
 		items = append(items, tray.Item{Title: i18n.T("copy") + "  " + url, Tooltip: i18n.T("copy_hint"), OnClick: func() { _ = osutil.Copy(url) }})
+	}
+	// The shortcut can be enabled without opening the speech settings.
+	if s.Voice.Available && s.Speech.Ready && s.Voice.Model != "" {
+		provider := s.Voice.Model
+		if provider == compass.ModelID {
+			provider = i18n.T("compass")
+		}
+		items = append(items, tray.Item{Title: fmt.Sprintf(i18n.T("voice_fallback"), provider), Secondary: true, Disabled: true})
 	}
 	items = append(items, tray.Item{Separator: true})
 

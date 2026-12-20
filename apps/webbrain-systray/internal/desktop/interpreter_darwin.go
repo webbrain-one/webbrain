@@ -7,7 +7,6 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
-	"time"
 
 	"github.com/ebitengine/purego/objc"
 )
@@ -32,55 +31,13 @@ func (p *voicePanel) close() {
 	runtime.UnlockOSThread()
 }
 
-func (*voicePanel) chooseModel(ctx context.Context, transcript string, models []string) (string, error) {
-	idx, err := ask(ctx, card{
-		title: tr("Understand voice commands", "Sesli komutları anla"),
-		body: fmt.Sprintf("%q\n\n%s", transcript, tr(
-			"Send this transcript and future unrecognized commands to the selected model until you turn off voice commands. Only text is sent. The provider may be remote and may charge for use. Avoid speaking secrets.",
-			"Bu komutun metni ve sonraki tanınmayan komutlar, sesli komutları kapatana kadar seçtiğin modele gider. Yalnızca metin gönderilir. Sağlayıcı uzak olabilir ve ücret alabilir. Gizli bilgi söyleme.")),
-		choices: models, prompt: tr("Choose a language model…", "Bir dil modeli seç…"),
-		button: tr("Use for this session", "Bu oturumda kullan"),
-	})
-	if err != nil {
-		return "", err
-	}
-	if idx < 0 || idx >= len(models) {
-		return "", errPlan
-	}
-	return models[idx], nil
-}
-
-func (*voicePanel) progress(cancel context.CancelFunc, model string) func() {
-	return show(card{title: tr("Understanding command…", "Komut yorumlanıyor…"), body: model}, cancel).close
-}
-
-func (*voicePanel) notice(ctx context.Context, message string) {
-	ctx, cancel := context.WithTimeout(ctx, 6*time.Second)
-	defer cancel()
-	_, _ = ask(ctx, card{title: tr("Voice commands", "Sesli komutlar"), body: message, dismiss: true})
-}
-
-func (*voicePanel) approve(ctx context.Context, transcript string, proposal Intent) error {
-	if proposal.Kind == "open_app" {
-		return reviewLaunch(ctx, transcript, proposal.App)
-	}
-	action := map[string]string{
-		"next_tab":    tr("Switch to the next tab", "Sonraki sekmeye geç"),
-		"prev_tab":    tr("Switch to the previous tab", "Önceki sekmeye geç"),
-		"scroll_down": tr("Scroll down", "Aşağı kaydır"),
-		"scroll_up":   tr("Scroll up", "Yukarı kaydır"),
-	}[proposal.Kind]
-	if action == "" {
-		return errPlan
-	}
-	_, err := ask(ctx, card{title: tr("Paired browser", "Eşleştirilmiş tarayıcı"),
-		body: fmt.Sprintf("%q\n\n%s", transcript, action), button: tr("Allow once", "Bir kez izin ver")})
-	return err
+func (*voicePanel) progress(cancel context.CancelFunc, _ string) func() {
+	return show(card{title: tr("Understanding…", "Yorumlanıyor…"), progress: true}, cancel).close
 }
 
 // A model can suggest a display name, never an executable or arguments.
-// Resolve locally, and always let the user inspect the actual path.
-func reviewLaunch(ctx context.Context, transcript, suggestion string) error {
+// Resolve locally, and review paths outside standard installation locations.
+func (*voicePanel) launch(ctx context.Context, transcript, suggestion string) error {
 	var targets []macTarget
 	manager := cls("NSFileManager").Send(sel("defaultManager"))
 	for _, app := range installedApplications(ctx) {
@@ -107,7 +64,7 @@ func reviewLaunch(ctx context.Context, transcript, suggestion string) error {
 		var err error
 		idx, err = ask(ctx, card{title: tr("Choose application", "Uygulama seç"),
 			body:   fmt.Sprintf("%q\n\n%s %q", transcript, tr("No unique match for", "Tek bir eşleşme bulunamadı"), suggestion),
-			prompt: tr("Choose an application…", "Bir uygulama seç…"), choices: choices, button: tr("Review", "İncele")})
+			prompt: tr("Choose an application…", "Bir uygulama seç…"), choices: choices, button: tr("Open", "Aç")})
 		if err != nil {
 			return err
 		}
@@ -116,10 +73,12 @@ func reviewLaunch(ctx context.Context, transcript, suggestion string) error {
 		return errPlan
 	}
 	app := targets[idx].app
-	_, err := ask(ctx, card{title: tr("Open application", "Uygulamayı aç"),
-		body: fmt.Sprintf("%q\n\n%s\n%s", transcript, app.bundle, app.path), button: tr("Open once", "Bir kez aç")})
-	if err != nil {
-		return err
+	if !standardLaunch(app.path) {
+		_, err := ask(ctx, card{title: tr("Open application", "Uygulamayı aç"),
+			body: fmt.Sprintf("%q\n\n%s\n%s", transcript, app.bundle, app.path), button: tr("Open once", "Bir kez aç")})
+		if err != nil {
+			return err
+		}
 	}
 	opened, err := openApplication(ctx, app)
 	if err != nil {
@@ -130,4 +89,21 @@ func reviewLaunch(ctx context.Context, transcript, suggestion string) error {
 	}
 	release(opened)
 	return nil
+}
+
+// Only direct installs in the standard app directories and system aliases
+// skip the path review. openApplication still revalidates identity on disk.
+func standardLaunch(path string) bool {
+	if !applicationPath(path) {
+		return false
+	}
+	switch path {
+	case finderPath, safariCryptex, safariPreboot:
+		return true
+	}
+	switch filepath.Dir(path) {
+	case "/System/Applications", "/System/Applications/Utilities", "/Applications":
+		return true
+	}
+	return false
 }

@@ -82,7 +82,20 @@
       starting: "Loading into memory…",
       stopping: "Stopping…",
       loading: "Loading…",
-      voiceModelHint: "Speak naturally in your language. When a shortcut doesn’t match, choose a model once. It receives unrecognized command text until you turn voice commands off. Audio stays on your Mac.",
+      voiceModels: "Command models",
+      voiceCompass: "WebBrain Compass (default)",
+      voiceSharing: "Companion automatically sends unrecognized command text to {name}. Audio stays on your Mac.",
+      voiceLocalOnly: "No language model receives unrecognized commands. Audio stays on your Mac.",
+      voiceQuota: "WebBrain Compass runs in the cloud and uses your quota.",
+      voiceModel: "Language model",
+      voiceModelHint: "Interprets commands beyond the built-in shortcuts. Apps can open, tabs can switch and pages can scroll immediately.",
+      voiceVision: "Vision model",
+      voiceVisionHint: "Desktop tasks need a model that accepts images. You approve every screenshot before sharing it. Scrolling and switching to an open window may happen automatically.",
+      voiceProviderHint: "These choices persist across restarts. To disable either model, select Off and save. Other providers may charge for use.",
+      voiceUnavailable: "Unavailable",
+      voiceSave: "Save choices",
+      voiceSaved: "Model choices saved",
+      voiceBrowser: "Browser pairing",
       voiceEnable: "Enable until quit",
       voiceDisable: "Stop commands",
       voiceTitle: "Voice commands · ⌃⇧Space",
@@ -167,7 +180,7 @@
       compassServeTitle: "WebBrain Compass",
       compassServe: "Serve WebBrain Compass to apps on this computer",
       compassServeHelp: "Adds compass and compass-max to the local endpoint, so a coding agent can use your weekly allowance. This computer only.",
-      compassServePaid: "Needs a paid WebBrain Compass plan. Free plans keep Compass in the WebBrain extension.",
+      compassServePaid: "Serving Compass to other apps requires a paid plan. Free plans include the WebBrain extension and voice commands.",
       compassServeNetwork: "Turn network access off first: Compass is served to this computer only.",
       networkToggle: "Allow other devices on this network",
       networkHelp: "Listens on 0.0.0.0 instead of 127.0.0.1. Other devices connect with the API key; your system may ask you to allow incoming connections.",
@@ -296,7 +309,20 @@
       starting: "Belleğe yükleniyor…",
       stopping: "Durduruluyor…",
       loading: "Yükleniyor…",
-      voiceModelHint: "Kendi dilinizde konuşabilirsiniz. İlk tanınmayan komutta bir model seçin. Sesli komutları kapatana kadar tanınmayan komutların metni bu modele gider. Ses Mac’inizde kalır.",
+      voiceModels: "Komut modelleri",
+      voiceCompass: "WebBrain Compass (varsayılan)",
+      voiceSharing: "Companion, tanınmayan komutların metnini otomatik olarak {name} modeline gönderir. Sesiniz Mac’inizde kalır.",
+      voiceLocalOnly: "Tanınmayan komutlar hiçbir dil modeline gönderilmez. Sesiniz Mac’inizde kalır.",
+      voiceQuota: "WebBrain Compass bulutta çalışır ve kotanızı kullanır.",
+      voiceModel: "Dil modeli",
+      voiceModelHint: "Yerleşik kısayolların dışındaki komutları yorumlar. Uygulama açma, sekme değiştirme ve sayfayı kaydırma komutları hemen çalışabilir.",
+      voiceVision: "Görüntü modeli",
+      voiceVisionHint: "Masaüstü görevleri için görüntü kabul eden bir model gerekir. Her ekran görüntüsünü paylaşmadan önce onaylarsınız. Kaydırma ve açık pencereye geçiş otomatik olabilir.",
+      voiceProviderHint: "Seçimleriniz yeniden başlattıktan sonra da geçerlidir. Bir modeli devre dışı bırakmak için “Kapalı” seçeneğini kaydedin. Diğer sağlayıcılar kullanım ücreti alabilir.",
+      voiceUnavailable: "Kullanılamıyor",
+      voiceSave: "Seçimleri kaydet",
+      voiceSaved: "Model seçimleri kaydedildi",
+      voiceBrowser: "Tarayıcı eşleştirme",
       voiceEnable: "Uygulama kapanana kadar aç",
       voiceDisable: "Komutları durdur",
       voiceTitle: "Sesli komutlar · ⌃⇧Boşluk",
@@ -381,7 +407,7 @@
       compassServeTitle: "WebBrain Compass",
       compassServe: "WebBrain Compass'ı bu bilgisayardaki uygulamalara sun",
       compassServeHelp: "Yerel uç noktaya compass ve compass-max ekler; bir kodlama ajanı haftalık kotanı kullanabilir. Yalnızca bu bilgisayar.",
-      compassServePaid: "Ücretli bir WebBrain Compass planı gerekir. Ücretsiz planlarda Compass WebBrain uzantısında kalır.",
+      compassServePaid: "Compass’ı diğer uygulamalara sunmak için ücretli plan gerekir. WebBrain uzantısı ve sesli komutlar ücretsiz plana dahildir.",
       compassServeNetwork: "Önce ağ erişimini kapat: Compass yalnızca bu bilgisayara sunulur.",
       networkToggle: "Bu ağdaki diğer cihazlara izin ver",
       networkHelp: "127.0.0.1 yerine 0.0.0.0'da dinler. Diğer cihazlar API anahtarıyla bağlanır; sistemin gelen bağlantılara izin vermeni isteyebilir.",
@@ -462,6 +488,10 @@
     [/^Control Shift Space is unavailable$/, () => "Control + Shift + Boşluk kullanılamıyor."],
     [/^recording cancelled at 60 seconds$/, () => "60 saniye dolduğu için kayıt iptal edildi."],
     [/^no speech detected$/, () => "Konuşma algılanmadı."],
+    [/^choose an available model or turn it off$/, () => "Kullanılabilen bir model seçin veya “Kapalı” seçeneğini kaydedin."],
+    [/^choose an available language model in Offline dictation settings$/, () => "Çevrimdışı dikte ayarlarında kullanılabilen bir dil modeli seçin."],
+    [/^choose an available vision model in Offline dictation settings$/, () => "Çevrimdışı dikte ayarlarında kullanılabilen bir görüntü modeli seçin."],
+    [/^finish the current voice command first$/, () => "Önce geçerli sesli komutun tamamlanmasını bekleyin."],
     [/^no paired browser listening$/, () => "Eşleştirilmiş bir tarayıcı beklemiyor."],
     [/^command not recognized/, () => "Komut tanınmadı. “Sonraki sekme” ya da “Finder aç” diyebilirsiniz."],
     [/^could not open this application$/, () => "Uygulama açılamadı."],
@@ -868,22 +898,54 @@
     return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install")] };
   }
 
+  // Voice uses Compass directly, even when it is absent from the proxy's model list.
+  const voiceCompass = "compass";
   function voiceControls(V) {
-    if (!V?.available || (!state.speech.ready && !V.enabled && !V.paired)) return "";
+    if (!V?.available) return "";
     const secret = ui.sheet.voiceKey;
+    const language = V.model ?? voiceCompass;
+    const usesCompass = language === voiceCompass || (V.vision_model ?? voiceCompass) === voiceCompass;
+    const sharing = language ? t("voiceSharing", { name: language === voiceCompass ? t("compass") : language }) : t("voiceLocalOnly");
     return `<h4>${t("voiceTitle")}</h4>
+      <p class="sheet-note voice-sharing" id="voice-sharing">${esc(sharing)}${usesCompass ? " " + t("voiceQuota") : ""}</p>
       <p class="sheet-note">${t("voiceHint")}</p>
       ${V.enabled ? `<div role="status">${esc(t("voice_" + V.phase))}</div>` : ""}
       ${V.error ? `<div role="alert" class="error-box">${esc(goText(V.error))}</div>` : ""}
-      <p class="sheet-note">${t("voiceModelHint")}</p>
       <div class="sheet-actions">${V.enabled
         ? `<button class="btn small danger" data-act="voice-disable">${t("voiceDisable")}</button>`
-        : `<button class="btn small primary" data-act="voice-enable" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>
+        : `<button class="btn small primary" data-act="voice-enable" aria-describedby="voice-sharing" ${state.speech.ready ? "" : "disabled"}>${t("voiceEnable")}</button>`}</div>
+      ${voiceModelControls(V)}
+      <h4>${t("voiceBrowser")}</h4>
       <p class="sheet-note">${t("voicePairHint")}</p>
       <div class="sheet-actions">
         ${secret ? `<button class="btn small" data-act="voice-copy">${t("voiceCopy")}</button>` : ""}
         ${V.paired || secret ? `<button class="btn small danger" data-act="voice-unpair">${t("voiceUnpair")}</button>`
           : `<button class="btn small" data-act="voice-pair">${t("voicePair")}</button>`}
+      </div>`;
+  }
+
+  function voiceModelControls(V) {
+    const models = new Set([voiceCompass, ...(state.models || []).filter((id) => /^[A-Za-z0-9][A-Za-z0-9_:.+/-]{0,127}$/.test(id))]);
+    const draft = ui.sheet.voiceDraft || {};
+    const busy = ui.sheet.voiceSaving || V.phase === "recording" || V.phase === "processing";
+    const choice = (field, label) => {
+      const value = draft[field] ?? V[field] ?? voiceCompass;
+      const missing = value && !models.has(value);
+      return `<label class="setting"><span>${t(label)}</span>
+        <select data-change="voice-model" data-id="${field}" aria-describedby="${label}-hint voice-provider" ${busy ? "disabled" : ""}>
+          ${[...models].map((id) => `<option value="${esc(id)}" ${id === value ? "selected" : ""}>${id === voiceCompass ? t("voiceCompass") : esc(id)}</option>`).join("")}
+          ${missing ? `<option selected disabled value="${esc(value)}">${t("voiceUnavailable")} · ${esc(value)}</option>` : ""}
+          <option value="" ${!value ? "selected" : ""}>${t("off")}</option>
+        </select></label>
+        <p id="${label}-hint" class="sheet-note">${t(label + "Hint")}</p>`;
+    };
+    return `<h4>${t("voiceModels")}</h4>
+      <div class="opts voice-models">
+        ${choice("model", "voiceModel")}
+        ${choice("vision_model", "voiceVision")}
+        <p id="voice-provider" class="sheet-note">${t("voiceProviderHint")}</p>
+        ${ui.sheet.voiceSaveError ? `<div role="alert" class="error-box">${esc(goText(ui.sheet.voiceSaveError))}</div>` : ""}
+        <button class="btn small" data-act="voice-save" ${busy || !Object.keys(draft).length ? "disabled" : ""}>${t("voiceSave")}</button>
       </div>`;
   }
 
@@ -1430,6 +1492,20 @@
       case "local-remove": ui.confirm = null; run(api("POST", "/local/remove", { format: state.local.format })); reRender(); break;
       case "voice-enable": run(api("POST", "/voice/enable")); break;
       case "voice-disable": run(api("POST", "/voice/disable")); break;
+      case "voice-save": {
+        const sheet = ui.sheet;
+        sheet.voiceSaving = true;
+        renderSheet();
+        try {
+          await api("PATCH", "/voice/models", sheet.voiceDraft);
+          Object.assign(state.voice, sheet.voiceDraft);
+          toast(t("voiceSaved"));
+        } catch (e) { sheet.voiceSaveError = e.message; }
+        delete sheet.voiceDraft;
+        sheet.voiceSaving = false;
+        renderSheet();
+        break;
+      }
       case "voice-pair": {
         const sheet = ui.sheet;
         el.disabled = true;
@@ -1500,6 +1576,16 @@
       case "local-vision": run(api("PATCH", "/local", { vision: v })); el.blur(); break;
       case "local-context": state.local_context_setting = parseInt(v, 10); run(api("PATCH", "/local", { context: parseInt(v, 10) })); el.blur(); break;
       case "local-autostart": run(api("PATCH", "/local", { auto_start: v })); break;
+      case "voice-model": {
+        const field = el.dataset.id;
+        delete ui.sheet.voiceSaveError;
+        const draft = ui.sheet.voiceDraft ||= {};
+        if (v === (state.voice[field] ?? voiceCompass)) delete draft[field];
+        else draft[field] = v;
+        el.blur();
+        renderSheet();
+        break;
+      }
     }
   });
 
@@ -1556,7 +1642,8 @@
     $app.innerHTML = `<header class="top"><img src="static/logo-64.png" alt="" width="34" height="34"><h1>WebBrain Companion</h1></header><p class="empty">${msg}</p>`;
   };
   function openView(view) {
-    if (view === "add") openSheet({ view: "pick" }, "btn-add");
+    if (view === "voice-models") openSheet({ view: "speech" }, "row-speech");
+    else if (view === "add") openSheet({ view: "pick" }, "btn-add");
     else if (view === "settings") openSheet({ view: "settings" }, "btn-settings");
     else if (view === "compass") openSheet({ view: "compass" }, "row-compass");
     else if (view === "local") openSheet({ view: "local" }, "row-local");

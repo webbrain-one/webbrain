@@ -202,30 +202,42 @@ language model. Explicit Ask, Act and Desktop requests go directly to their
 review flows. For anything else, try **Bir sonraki sekmeye geçebilir misin?**
 or **Pasa el resumen de esta página a Notas**.
 
-The first unmatched request lets you choose a connected language model.
-Until you stop voice commands, the model automatically receives the text of
-unmatched requests. Choose a local model to keep that text on your Mac.
-It receives no audio, screenshots or app catalog during classification.
-Sensitive or very long transcripts can be refused before classification.
-If the model cannot tell what to do, Companion stops. A missing model needs
-a new choice. Stop and re-enable the shortcut to change your choice.
+WebBrain Compass is the default for language and vision. With voice commands
+enabled, unmatched command text goes to Compass and uses this device's
+weekly allowance, including on Free. Approved desktop tasks use the same
+allowance. The dedicated voice endpoint cannot serve arbitrary chat and
+does not enable the paid **Serve WebBrain Compass** option for other apps.
 
-Check a proposed tab change, scroll or app launch before approving it.
-For Ask, Act and desktop tasks, review the original request in the
-corresponding interface. Desktop control has its own vision model picker.
+Use **Local models → Offline dictation → Command models** to change the
+language or vision model, or turn either **Off**. Save your choices. They
+survive restarts. Choose a local model to keep unmatched request text on
+your Mac. Companion never substitutes another model when one is unavailable.
+
+The classifier receives no audio, screenshots or app list. Long or sensitive text can be rejected locally.
+If the model cannot tell what to do, Companion stops. Tab changes, scrolling
+and unambiguous launches from standard app directories can run immediately.
+Choose among ambiguous apps and check nonstandard paths before launch.
+
+A small indicator beside the pointer shows microphone levels, progress and
+reviews. It stays still while you aim at its controls. Use **×** or **Escape**
+to stop the current command without disabling the shortcut. Escape is only
+registered during a command and can be unavailable if another app uses it.
 
 ### Desktop control on macOS 14 and later
 
 In a blank TextEdit window, hold **Control + Shift + Space** and say
 **Desktop, type hello in this document** or **Masaüstü, bu belgeye merhaba yaz**.
-Choose a connected vision model. The Mac needs Accessibility and screen
+The Mac needs Accessibility and screen
 recording permission for Companion. Review each single-window preview before
-sharing it with the selected provider, then approve or decline each action.
+sharing it with the selected provider. Scrolling a verified scroll bar
+and focusing a uniquely matched open window can run automatically.
+Button presses, selections, text changes and notes carried between apps
+require approval.
 Choose **Switch window** to skip the current upload and select another
 window or launch an app. You can also review a model-suggested switch and
 a short note to carry between windows. A hosted model receives the task,
 approved screenshots, app IDs and reviewed actions including those notes.
-The list of available windows and apps stays local. Choose **Stop** to end.
+The list of available windows and apps stays local. Choose **×** to end.
 See [supported apps, permissions and limitations](internal/desktop/README.md).
 
 ## Local model: Bonsai 2.5 27B

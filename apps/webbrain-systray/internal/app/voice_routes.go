@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
@@ -8,15 +9,20 @@ import (
 	"errors"
 	"net/http"
 	"regexp"
+	"slices"
 	"time"
 
+	"github.com/esokullu/webbrain-systray/internal/compass"
+	"github.com/esokullu/webbrain-systray/internal/desktop"
 	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/gin-gonic/gin"
 )
 
 type delivery struct {
-	session *voiceSession
-	command voiceCommand
+	accepted chan bool
+	ctx      context.Context
+	session  *voiceSession
+	command  voiceCommand
 }
 
 type voiceReceiver struct {
@@ -26,6 +32,7 @@ type voiceReceiver struct {
 
 func (a *App) voiceRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 	e.GET("/v1/voice/commands", a.guardLocal, guardExtension, a.pollVoice)
+	panel.PATCH("/voice/models", a.updateVoiceModels)
 	panel.POST("/voice/enable", func(c *gin.Context) {
 		if err := a.enableVoice(); err != nil {
 			fail(c, http.StatusConflict, err)
@@ -52,6 +59,54 @@ func (a *App) voiceRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 		}
 		c.JSON(http.StatusOK, gin.H{"ok": true})
 	})
+}
+
+// Only validate the choices being changed. A disconnected model must not
+// prevent turning off either feature or updating the other model.
+func (a *App) updateVoiceModels(c *gin.Context) {
+	var req struct {
+		Model       *string `json:"model"`
+		VisionModel *string `json:"vision_model"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil || (req.Model == nil && req.VisionModel == nil) {
+		fail(c, http.StatusBadRequest, errors.New("expected a voice model setting"))
+		return
+	}
+	a.mu.Lock()
+	available := func(id *string) bool {
+		// Native Compass requests don't need the optional proxy upstream.
+		return id == nil || *id == "" || *id == compass.ModelID ||
+			(desktop.ValidModelName(*id) && slices.Contains(a.models, *id))
+	}
+	valid := available(req.Model) && available(req.VisionModel)
+	a.mu.Unlock()
+	if !valid {
+		fail(c, http.StatusBadRequest, errors.New("choose an available model or turn it off"))
+		return
+	}
+	// Don't change who can receive a command between recording and review.
+	v := &a.voice
+	v.mu.Lock()
+	if v.phase == "recording" || v.phase == "processing" {
+		v.mu.Unlock()
+		fail(c, http.StatusConflict, errors.New("finish the current voice command first"))
+		return
+	}
+	_, err := a.Store.Update(func(s *settings.Settings) {
+		if req.Model != nil {
+			s.VoiceModel = *req.Model
+		}
+		if req.VisionModel != nil {
+			s.VoiceVisionModel = *req.VisionModel
+		}
+	})
+	v.mu.Unlock()
+	if err != nil {
+		fail(c, http.StatusInternalServerError, err)
+		return
+	}
+	a.changed()
+	c.JSON(http.StatusOK, gin.H{"ok": true})
 }
 
 // Pairing is a local, panel-only operation. Never send the voice key via
@@ -126,8 +181,9 @@ func (a *App) pollVoice(c *gin.Context) {
 		c.Status(http.StatusNoContent)
 	case d := <-r.command:
 		v.mu.Lock()
-		allowed := v.receiver == r && v.active == d.session && d.session.ctx.Err() == nil
+		allowed := v.receiver == r && v.active == d.session && d.session.ctx.Err() == nil && d.ctx.Err() == nil
 		v.mu.Unlock()
+		d.accepted <- allowed
 		if !allowed {
 			c.Status(http.StatusNoContent)
 			return
@@ -142,7 +198,7 @@ func (a *App) pollVoice(c *gin.Context) {
 // A disconnected browser must not receive stale commands when it reconnects.
 // No endpoint accepts command text, and only a live authenticated poll can
 // receive a command from the native microphone.
-func (a *App) sendVoice(s *voiceSession, cmd voiceCommand) error {
+func (a *App) sendVoice(ctx context.Context, s *voiceSession, cmd voiceCommand) error {
 	v := &a.voice
 	v.mu.Lock()
 	r := v.receiver
@@ -150,14 +206,19 @@ func (a *App) sendVoice(s *voiceSession, cmd voiceCommand) error {
 	if r == nil {
 		return errors.New("no paired browser listening")
 	}
+	accepted := make(chan bool, 1)
 	select {
-	case <-s.ctx.Done():
-		return s.ctx.Err()
+	case <-ctx.Done():
+		return ctx.Err()
 	case <-r.revoked:
 		return errors.New("browser unpaired")
 	case <-time.After(time.Second):
 		return errors.New("browser disconnected")
-	case r.command <- delivery{session: s, command: cmd}:
+	case r.command <- delivery{accepted: accepted, ctx: ctx, session: s, command: cmd}:
+		// Keep the command context alive through the receiver's final check.
+		if !<-accepted {
+			return context.Canceled
+		}
 		return nil
 	}
 }

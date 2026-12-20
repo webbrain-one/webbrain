@@ -2,6 +2,7 @@ package tray
 
 import (
 	"context"
+	"encoding/binary"
 	"errors"
 	"sync"
 	"sync/atomic"
@@ -12,10 +13,12 @@ import (
 	"github.com/ebitengine/purego/objc"
 )
 
-// Only register one Carbon shortcut. No event tap, keyboard monitoring, or
-// Accessibility permission is needed to capture a push-to-talk gesture.
+// The only persistent Carbon shortcut is push-to-talk. Escape is scoped to
+// one command. Neither requires event taps or keyboard monitoring.
 const (
 	hotKeyID     = uint64(1<<32 | 0x57424356) // EventHotKeyID { 'WBCV', 1 } on little endian
+	controlKey   = 1 << 12
+	shiftKey     = 1 << 9
 	hotKeyDown   = 5
 	hotKeyUp     = 6
 	keyClass     = 0x6b657962 // 'keyb'
@@ -97,17 +100,23 @@ type shortcut struct {
 	ready        func(error)
 	begin        func() bool
 	finish       func([]byte, error)
+	interrupt    func()
 	handler, key uintptr
+	held         bool
+	escapeID     uint64
+	escapeKeys   []uintptr
 	clip         *recording
 }
 
 var current *shortcut // main thread only
+var commandSerial atomic.Uint32
 var audioInput atomic.Pointer[recording]
 
 type recording struct {
 	native *nativeVoice
 	queue  uintptr
 	timer  *time.Timer
+	peak   atomic.Uint32
 	mu     sync.Mutex
 	pcm    []byte
 	failed bool
@@ -115,9 +124,10 @@ type recording struct {
 
 // PushToTalk starts from an authenticated panel gesture. The system prompt
 // must run in the signed Companion bundle with NSMicrophoneUsageDescription.
-// Releasing the registration, including during permission UI, disarms it.
-func PushToTalk(ctx context.Context, ready func(error), begin func() bool, finish func([]byte, error)) {
-	s := &shortcut{ctx: ctx, ready: ready, begin: begin, finish: finish}
+// After a successful capture the caller must call EndVoiceCommand(ctx) once
+// processing and review finish. Until then Escape invokes interrupt.
+func PushToTalk(ctx context.Context, ready func(error), begin func() bool, finish func([]byte, error), interrupt func()) {
+	s := &shortcut{ctx: ctx, ready: ready, begin: begin, finish: finish, interrupt: interrupt}
 	onMain(func() {
 		if ctx.Err() != nil {
 			return
@@ -174,7 +184,7 @@ func (s *shortcut) registerShortcut() {
 	events := [2]eventType{{keyClass, hotKeyDown}, {keyClass, hotKeyUp}}
 	target := s.target()
 	if s.install(target, s.keyCallback, 2, &events[0], 0, &s.handler) != 0 ||
-		s.register(49, 1<<12|1<<9, hotKeyID, target, 0, &s.key) != 0 { // Space, Control + Shift
+		s.register(49, controlKey|shiftKey, hotKeyID, target, 0, &s.key) != 0 { // Space
 		s.close()
 		s.ready(errKey)
 		return
@@ -182,10 +192,66 @@ func (s *shortcut) registerShortcut() {
 	s.ready(nil)
 }
 
+// The user may still be holding either or both modifiers from push-to-talk.
+// A conflicting key should leave the other combinations and HUD stop usable.
+func (s *shortcut) armEscape() {
+	s.escapeID = uint64(commandSerial.Add(1))<<32 | 0x57424345 // 'WBCE'
+	target := s.target()
+	for _, mods := range [...]uint32{0, controlKey, shiftKey, controlKey | shiftKey} {
+		var key uintptr
+		if s.register(0x35, mods, s.escapeID, target, 0, &key) == 0 {
+			s.escapeKeys = append(s.escapeKeys, key)
+		}
+	}
+}
+
+func (s *shortcut) disarmEscape() {
+	s.escapeID = 0
+	for _, key := range s.escapeKeys {
+		_ = s.unregister(key)
+	}
+	s.escapeKeys = nil
+}
+
+// Ignore delayed HUD actions and worker completions from an older gesture.
+func onVoiceCommand(ctx context.Context, fn func(*shortcut)) {
+	serial := commandSerial.Load()
+	onMain(func() {
+		if s := current; s != nil && s.ctx == ctx && s.escapeID != 0 && commandSerial.Load() == serial {
+			fn(s)
+		}
+	})
+}
+
+// EndVoiceCommand releases Escape after processing, keeping push-to-talk armed.
+func EndVoiceCommand(ctx context.Context) {
+	onVoiceCommand(ctx, func(s *shortcut) {
+		if s.clip == nil {
+			s.disarmEscape()
+		}
+	})
+}
+
+// CancelVoiceCommand has the same effect as Escape in this shortcut session.
+func CancelVoiceCommand(ctx context.Context) {
+	onVoiceCommand(ctx, (*shortcut).cancelCommand)
+}
+
+func (s *shortcut) cancelCommand() {
+	if s.clip != nil {
+		s.stop(context.Canceled)
+		return
+	}
+	s.disarmEscape()
+	s.interrupt()
+}
+
 func (s *shortcut) close() {
 	current = nil
 	if s.clip != nil {
 		s.stop(context.Canceled)
+	} else {
+		s.disarmEscape()
 	}
 	if s.key != 0 {
 		_ = s.unregister(s.key)
@@ -196,17 +262,30 @@ func (s *shortcut) close() {
 }
 
 func handleHotKey(_ uintptr, event uintptr, _ uintptr) int32 {
+	const eventNotHandled = -9874
 	s := current
 	var id uint64
-	if s == nil || s.ctx.Err() != nil || s.parameter(event, 0x2d2d2d2d, 0x686b6964, 0, 8, 0, &id) != 0 || id != hotKeyID {
-		return -9874 // eventNotHandledErr
+	if s == nil || s.ctx.Err() != nil || s.parameter(event, 0x2d2d2d2d, 0x686b6964, 0, 8, 0, &id) != 0 {
+		return eventNotHandled
+	}
+	if id != hotKeyID {
+		if id == 0 || id != s.escapeID {
+			return eventNotHandled
+		}
+		if s.eventKind(event) == hotKeyDown {
+			s.cancelCommand()
+		}
+		return 0
 	}
 	switch s.eventKind(event) {
 	case hotKeyDown:
-		if s.clip == nil && s.begin() {
+		if !s.held && s.escapeID == 0 && s.begin() {
+			s.held = true
+			s.armEscape()
 			s.record()
 		}
 	case hotKeyUp:
+		s.held = false
 		if s.clip != nil {
 			s.stop(nil)
 		}
@@ -218,6 +297,7 @@ func (s *shortcut) record() {
 	format := pcmFormat{rate: 16000, id: 0x6c70636d, flags: 4 | 8, bytesPacket: 2, framesPacket: 1, bytesFrame: 2, channels: 1, bits: 16}
 	r := &recording{native: s.nativeVoice, pcm: make([]byte, 0, 60*32000)}
 	if s.input(&format, s.audioCallback, 0, 0, 0, 0, &r.queue) != 0 {
+		s.disarmEscape()
 		s.finish(nil, errOpen)
 		return
 	}
@@ -234,7 +314,9 @@ func (s *shortcut) record() {
 		s.stop(errOpen)
 		return
 	}
-	statusItem.Send(sel("button")).Send(sel("setTitle:"), nsString(" ●"))
+	if statusItem != 0 {
+		statusItem.Send(sel("button")).Send(sel("setTitle:"), nsString(" ●"))
+	}
 	r.timer = time.AfterFunc(maxRecording, func() {
 		onMain(func() {
 			if s.clip == r {
@@ -242,6 +324,15 @@ func (s *shortcut) record() {
 			}
 		})
 	})
+}
+
+// VoiceLevel reports the latest 20 ms peak amplitude in [0, 1], or zero
+// outside recording. The HUD never needs access to the PCM buffer.
+func VoiceLevel() float64 {
+	if r := audioInput.Load(); r != nil {
+		return float64(r.peak.Load()) / 32768
+	}
+	return 0
 }
 
 // Called on an AudioQueue thread. Audio stays in RAM, bounded even when
@@ -257,7 +348,14 @@ func collectAudio(_ uintptr, queue uintptr, buf *audioBuffer, _ uintptr, _ uint3
 		r.failed = true
 		return
 	}
-	r.pcm = append(r.pcm, unsafe.Slice(buf.data, int(buf.size))...)
+	frame := unsafe.Slice(buf.data, int(buf.size))
+	r.pcm = append(r.pcm, frame...)
+	peak := 0
+	for i := 0; i < len(frame); i += 2 {
+		sample := int(int16(binary.LittleEndian.Uint16(frame[i:])))
+		peak = max(peak, sample, -sample)
+	}
+	r.peak.Store(uint32(peak))
 	if audioInput.Load() == r && r.native.enqueue(queue, buf, 0, 0) != 0 {
 		r.failed = true
 	}
@@ -271,11 +369,18 @@ func (s *shortcut) stop(err error) {
 	}
 	audioInput.Store(nil)
 	_ = s.dispose(r.queue, true)
-	statusItem.Send(sel("button")).Send(sel("setTitle:"), nsString(""))
+	if statusItem != 0 {
+		statusItem.Send(sel("button")).Send(sel("setTitle:"), nsString(""))
+	}
 	r.mu.Lock()
-	defer r.mu.Unlock()
+	pcm := r.pcm
 	if err == nil && r.failed {
 		err = errOpen
 	}
-	s.finish(r.pcm, err)
+	r.mu.Unlock()
+	if err != nil {
+		s.disarmEscape()
+		pcm = nil
+	}
+	s.finish(pcm, err)
 }
