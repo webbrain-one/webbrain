@@ -14,6 +14,11 @@
   transition: all 0.15s;
 }
 
+.message-actions > .msg-share-btn {
+  float: none;
+  margin: 0;
+}
+
 .message-content:hover .msg-share-btn,
 .message-content:focus-within .msg-share-btn {
   opacity: 1;

@@ -6,6 +6,11 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Fixed
+- Aligned the assistant-message **Copy** and **Share** buttons, with **Show on page**, on a single footer row in Chrome and Firefox. Share floated while Copy was a block, so the two could land on different lines.
+
+## [54.0.0] - 2026-12-20
+
 ### Added
 - Added an opt-in NiceAI card under Settings → Models → LLM in Chrome and Firefox. It uses OpenAI-compatible Chat Completions at `https://api.niceai.dev/v1` and defaults to `gpt-6.2-sol`.
 - Xindu users can load models for their key's group and use text chat through the Responses API in Chrome and Firefox.

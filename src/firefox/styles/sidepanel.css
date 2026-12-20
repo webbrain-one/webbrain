@@ -4573,6 +4573,21 @@ html[data-ui-scale="175"] .composer-toolbar {
   opacity: 1;
 }
 
+/* Assistant-message footer row: "Show on page" at the start edge and
+   Copy/Share at the end edge, on one aligned line. */
+.message-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.message-actions > .msg-copy-btn {
+  margin-top: 0;
+  margin-left: 0;
+  margin-inline-start: auto;
+}
+
 /* Continue bar (shown when max steps reached) */
 .continue-bar {
   display: flex;
