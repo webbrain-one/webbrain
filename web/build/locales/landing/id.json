@@ -2684,6 +2684,75 @@
           "a": "WebBrain seharusnya hanya mengganti kode jika kode lama bisa dipasang kembali. Periksa diskon yang berlaku sebelum membayar. Pencarian kupon berhenti sebelum pesanan dibuat."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Asisten belanja bahan makanan AI",
+      "title": "Dari ide masakan ke keranjang belanja",
+      "metaTitle": "Belanja bahan resep dengan AI | WebBrain",
+      "metaDescription": "Minta WebBrain mencari bahan di situs belanja yang melayani pengantaran di sekitar Anda. Pilih merek toko atau bahan premium, periksa keranjang, lalu pesan sendiri.",
+      "lede": "Beri tahu WebBrain menu dan kebiasaan belanja Anda. Coba buat roti panggang isi keju yang sama dengan bahan hemat atau merek favorit Anda.",
+      "example": {
+        "type": "groceries",
+        "label": "Contoh keranjang",
+        "options": [
+          {
+            "label": "Hemat",
+            "prompt": "Belikan bahan untuk dua roti panggang isi keju. Masukkan produk merek toko ke keranjang dengan total di bawah US$12. Tanya dulu sebelum mengganti barang dan berhenti sebelum masuk ke halaman pembayaran.",
+            "items": [
+              "Roti tawar",
+              "Cheddar lembaran",
+              "Mentega merek toko"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Belikan bahan untuk dua roti panggang isi keju. Masukkan roti sourdough, keju cheddar tua, dan mentega merek langganan saya. Tanya dulu sebelum mengganti barang dan berhenti sebelum masuk ke halaman pembayaran.",
+            "items": [
+              "Roti sourdough",
+              "Cheddar tua",
+              "Mentega pilihan"
+            ]
+          }
+        ],
+        "subtotal": "Subtotal sebelum biaya tambahan",
+        "copy": "Salin perintah",
+        "copied": "Disalin",
+        "fallback": "Pilih teks untuk menyalinnya"
+      },
+      "steps": [
+        {
+          "title": "Pilih toko terdekat",
+          "body": "Buka situs belanja bahan makanan dan atur area pengantaran. Periksa toko yang buka dan apakah pesanan bisa dibuat lewat peramban."
+        },
+        {
+          "title": "Jelaskan menu Anda",
+          "body": "Minta WebBrain mencari bahan dan memasukkannya ke keranjang. Sebutkan jumlah porsi, merek, dan anggaran. Sudah punya mentega? Beri tahu juga."
+        },
+        {
+          "title": "Periksa keranjang",
+          "body": "Cek ukuran kemasan, stok, dan barang pengganti. Periksa minimum pembelian, ongkos kirim, dan total akhir sebelum memesan sendiri."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bisakah saya menyimpan preferensi?",
+          "a": "Bisa. Aktifkan [memori pengguna](/docs/settings/#memory), lalu ketik `/memory --add` diikuti preferensi seperti “Merek toko untuk bahan pokok dan cheddar tua untuk roti lapis.”"
+        },
+        {
+          "q": "Apakah bisa digunakan untuk layanan lokal?",
+          "a": "Coba supermarket sekitar atau layanan seperti Getir jika menerima pesanan lewat web. Stok berbeda di tiap wilayah. Langkah khusus aplikasi harus Anda lakukan sendiri."
+        },
+        {
+          "q": "Bagaimana jika merek pilihan habis?",
+          "a": "Minta WebBrain menunjukkan dua alternatif beserta harga satuan dan menunggu pilihan Anda. Jika ada pantangan makanan, periksa sendiri label produk."
+        }
+      ]
     }
   ]
 }

@@ -17,6 +17,7 @@ export const config = {
     '/ai-for-doctors', '/ai-patent-search', '/ai-job-search',
     '/ai-real-estate', '/ai-news-digest', '/ai-travel-planning',
     '/ai-customer-support', '/support-email-actions', '/ai-coupon-finder',
+    '/ai-grocery-shopping',
   ],
 };
 const LANDING_SLUGS = new Set(

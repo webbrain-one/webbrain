@@ -2684,6 +2684,75 @@
           "a": "WebBrain’in yalnızca geri yükleyebileceği bir kodu değiştirmesi gerekir. Ödeme yapmadan önce mevcut indirimleri kontrol edin. Kupon arama işlemi sipariş verilmeden önce durur."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Yapay zekâ ile market alışverişi",
+      "title": "Aklınızdaki yemekten alışveriş sepetine",
+      "metaTitle": "Yemek malzemelerini yapay zekâyla sepete ekleyin | WebBrain",
+      "metaDescription": "WebBrain’den yakınınızdaki bir marketin eve teslimat sitesinde malzemeleri bulmasını isteyin. Market markalarını veya üst segment ürünleri seçin, sepeti kontrol edin ve siparişi kendiniz verin.",
+      "lede": "WebBrain’e ne pişireceğinizi ve alışveriş tercihlerinizi söyleyin. Aynı peynirli tost için ekonomik ürünlerle ve sevdiğiniz markalarla hazırlanan iki sepeti karşılaştırın.",
+      "example": {
+        "type": "groceries",
+        "label": "Örnek market sepeti",
+        "options": [
+          {
+            "label": "Ekonomik",
+            "prompt": "İki peynirli tost için malzeme al. Sepetime marketin kendi markasına ait ürünleri ekle. Toplam 12 ABD dolarının altında kalsın. Bir ürünü değiştirmeden önce bana sor ve ödeme adımına geçmeden dur.",
+            "items": [
+              "Tost ekmeği",
+              "Dilimli çedar",
+              "Market markalı tereyağı"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "İki peynirli tost için malzeme al. Sepete ekşi mayalı ekmek, olgunlaştırılmış çedar ve her zamanki markamdan tereyağı ekle. Bir ürünü değiştirmeden önce bana sor ve ödeme adımına geçmeden dur.",
+            "items": [
+              "Ekşi mayalı ekmek",
+              "Olgunlaştırılmış çedar",
+              "Tercih ettiğim tereyağı"
+            ]
+          }
+        ],
+        "subtotal": "Ek ücretler hariç ara toplam",
+        "copy": "İstemi kopyala",
+        "copied": "Kopyalandı",
+        "fallback": "Kopyalamak için metni seçin"
+      },
+      "steps": [
+        {
+          "title": "Yakınınızda bir market seçin",
+          "body": "Marketin eve teslimat sitesini açıp teslimat bölgenizi seçin. Hangi mağazanın açık olduğunu ve tarayıcıdan sipariş verip veremeyeceğinizi kontrol edin."
+        },
+        {
+          "title": "Ne pişireceğinizi anlatın",
+          "body": "WebBrain’den malzemeleri bulup sepete eklemesini isteyin. Porsiyon sayısını, markaları ve bütçenizi belirtin. Evde tereyağı varsa onu da söyleyin."
+        },
+        {
+          "title": "Sepeti gözden geçirin",
+          "body": "Paket boyutlarını, stok durumunu ve değiştirilen ürünleri kontrol edin. Siparişi kendiniz vermeden önce minimum sepet tutarına, teslimat ücretine ve toplam tutara bakın."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tercihlerimi kaydedebilir miyim?",
+          "a": "Evet. [Kullanıcı belleğini](/docs/settings/#memory) açın ve `/memory --add` komutunun ardından “Temel gıdalarda market markalarını, tostta olgunlaştırılmış çedarı tercih ederim” gibi bir tercih yazın."
+        },
+        {
+          "q": "Yerel teslimat hizmetlerinde de çalışır mı?",
+          "a": "İnternetten sipariş alıyorsa mahallenizdeki markette ya da Getir gibi bir hizmette deneyin. Stoklar bölgeye göre değişir. Yalnızca uygulamada sunulan adımları sizin tamamlamanız gerekir."
+        },
+        {
+          "q": "İstediğim marka tükenmişse ne olur?",
+          "a": "WebBrain’den birim fiyatlarıyla birlikte iki seçenek göstermesini ve kararınızı beklemesini isteyin. Beslenmeyle ilgili kısıtlamalarınız varsa ürün etiketini kendiniz inceleyin."
+        }
+      ]
     }
   ]
 }

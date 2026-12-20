@@ -2684,6 +2684,75 @@
           "a": "WebBrain hoort een code alleen te vervangen als de oorspronkelijke code weer kan worden toegepast. Controleer je kortingen voordat je betaalt. De zoekactie stopt voordat je de bestelling plaatst."
         }
       ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "AI-assistent voor boodschappen",
+      "title": "Van maaltijdidee naar winkelmandje",
+      "metaTitle": "Ingrediënten voor je recept kopen met AI | WebBrain",
+      "metaDescription": "Laat WebBrain ingrediënten zoeken op de site van een supermarkt die bij je thuis bezorgt. Kies huismerken of luxe producten, controleer je mandje en bestel zelf.",
+      "lede": "Vertel WebBrain wat je gaat maken en hoe je het liefst boodschappen doet. Probeer voor dezelfde kaastosti eens een voordelig mandje en een mandje met je favoriete merken.",
+      "example": {
+        "type": "groceries",
+        "label": "Voorbeeldmandje",
+        "options": [
+          {
+            "label": "Voordelig",
+            "prompt": "Koop de ingrediënten voor twee kaastosti’s. Doe huismerkproducten voor in totaal minder dan 12 Amerikaanse dollar in mijn mandje. Vraag het eerst als je iets wilt vervangen en stop voordat je naar de kassa gaat.",
+            "items": [
+              "Tostibrood",
+              "Plakken cheddar",
+              "Huismerk roomboter"
+            ]
+          },
+          {
+            "label": "Luxe",
+            "prompt": "Koop de ingrediënten voor twee kaastosti’s. Doe zuurdesembrood, gerijpte cheddar en mijn vaste merk roomboter in mijn mandje. Vraag het eerst als je iets wilt vervangen en stop voordat je naar de kassa gaat.",
+            "items": [
+              "Zuurdesembrood",
+              "Gerijpte cheddar",
+              "Favoriete roomboter"
+            ]
+          }
+        ],
+        "subtotal": "Subtotaal zonder toeslagen",
+        "copy": "Prompt kopiëren",
+        "copied": "Gekopieerd",
+        "fallback": "Selecteer de tekst om te kopiëren"
+      },
+      "steps": [
+        {
+          "title": "Kies een winkel in de buurt",
+          "body": "Open de bezorgsite van je supermarkt en stel je bezorggebied in. Kijk welke winkel open is en of je via de browser kunt bestellen."
+        },
+        {
+          "title": "Beschrijf je maaltijd",
+          "body": "Vraag WebBrain de ingrediënten te zoeken en in je mandje te leggen. Geef het aantal porties, de merken en je budget door. Heb je nog boter? Zeg dat er dan bij."
+        },
+        {
+          "title": "Controleer je mandje",
+          "body": "Controleer verpakkingsgroottes, voorraad en vervangende producten. Bekijk het minimale bestelbedrag, de bezorgkosten en de totaalprijs voordat je zelf bestelt."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kan ik mijn voorkeuren bewaren?",
+          "a": "Ja. Zet het [gebruikersgeheugen](/docs/settings/#memory) aan en typ na `/memory --add` een voorkeur zoals ‘Huismerken voor basisproducten en gerijpte cheddar voor tosti’s’."
+        },
+        {
+          "q": "Werkt dit met plaatselijke bezorgdiensten?",
+          "a": "Probeer een buurtsuper of een dienst als Getir als je via de website kunt bestellen. De voorraad verschilt per buurt. Stappen die alleen in de app kunnen, voer je zelf uit."
+        },
+        {
+          "q": "Wat als een merk uitverkocht is?",
+          "a": "Vraag WebBrain twee alternatieven met prijzen per eenheid te tonen en je keuze af te wachten. Heb je dieetbeperkingen? Controleer dan zelf het etiket."
+        }
+      ]
     }
   ]
 }

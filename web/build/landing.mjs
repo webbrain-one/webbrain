@@ -138,7 +138,38 @@ function renderPrompt(prompt, labels) {
     </div>`;
 }
 
+function renderGroceries(example) {
+  // Illustrative pack prices in cents. Keep the displayed subtotal tied to its basket.
+  const prices = [[250, 300, 450], [550, 650, 500]];
+  const money = cents => '$' + (cents / 100).toFixed(2);
+  const icons = [
+    '<path d="M5 19V9a3 3 0 0 1 1-6 14 14 0 0 1 12 0 3 3 0 0 1 1 6v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path d="M9 10h.1m3.9 5h.1M15 8h.1"/>',
+    '<path d="M2 10 16 3q6 2 6 7v10H2V10h20"/><circle cx="9" cy="15" r="1.5"/><path d="M17 14h.1"/>',
+    '<path d="m2 14 7-5 13 3v5l-7 4-13-3Z"/><path d="M2 14l13 3 7-5m-7 5v4M6 11V7l6-4 7 2v6"/>',
+  ];
+  const controls = example.options.map((option, i) =>
+    `<label><input type="radio" name="basket" value="${i}" aria-controls="basket-${i}"${i ? '' : ' checked'}>${esc(option.label)}</label>`);
+  const baskets = example.options.map((option, i) => {
+    const items = option.items.map((item, j) => `<li class="price-line">
+          <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">${icons[j]}</svg>${esc(item)}</span>
+          <bdi>${money(prices[i][j])}</bdi>
+        </li>`);
+    return `<div class="grocery-basket" id="basket-${i}">
+      <ul>${items.join('\n        ')}</ul>
+      <div class="price-line basket-total"><span>${esc(example.subtotal)}</span><bdi>${money(prices[i].reduce((a, b) => a + b))}</bdi></div>
+      ${renderPrompt(option.prompt, example)}
+    </div>`;
+  });
+  return `<figure class="hero-media media-frame landing-example grocery-demo">
+      <figcaption id="basket-label">${esc(example.label)}</figcaption>
+      <div class="grocery-options" role="radiogroup" aria-labelledby="basket-label">${controls.join('')}</div>
+      ${baskets.join('\n      ')}
+      <script defer src="/assets/landing/copy-prompt.js"></script>
+    </figure>`;
+}
+
 function renderExample(example) {
+  if (example.type === 'groceries') return renderGroceries(example);
   if (example.type === 'coupon') {
     return `<figure class="hero-media media-frame landing-example coupon-demo">
       <figcaption>
