@@ -2581,6 +2581,185 @@
         "href": "/docs/",
         "body": "Baca-sahaja secara lalai, tindakan berkelulusan, dan setiap larian menunjukkan langkahnya — kenapa ia selamat di sisi giliran tiket anda."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Pembantu e-mel sokongan",
+      "title": "Ikuti arahan dalam e-mel sokongan",
+      "metaTitle": "Ikuti arahan e-mel sokongan dengan AI | WebBrain",
+      "metaDescription": "Ikuti arahan sokongan daripada Gmail atau Outlook dengan WebBrain. Cari tetapan akaun, masukkan ambang pembayaran baharu dan semak sebelum menyimpan.",
+      "lede": "Pasukan sokongan sudah menerangkan cara mengubah tetapan. Sekarang minta WebBrain mencarinya di laman web dan menyediakan perubahan untuk anda.",
+      "example": {
+        "type": "support-reply",
+        "label": "Contoh balasan pasukan sokongan",
+        "reply": "Anda boleh mengubah ambang pembayaran dalam tetapan akaun. Nilai terendah ialah 0.11 XMR. Anda memerlukan kata laluan untuk menyimpan perubahan.",
+        "requestLabel": "Permintaan anda",
+        "prompt": "Boleh turunkan ambang pembayaran saya kepada 0.11 XMR seperti yang dicadangkan oleh pasukan sokongan? Berhenti sebelum menyimpan. Jika perubahan disimpan secara automatik, tunjukkan sahaja medan itu kepada saya.",
+        "copy": "Salin permintaan",
+        "copied": "Disalin",
+        "fallback": "Pilih teks untuk menyalinnya",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Buka laman web sendiri",
+          "body": "Gunakan penanda halaman yang dipercayai, log masuk dan pastikan akaun yang dibuka betul. Buka WebBrain di sebelah halaman tetapan."
+        },
+        {
+          "title": "Beri satu arahan",
+          "body": "Salin ayat yang berkaitan sahaja daripada Gmail atau Outlook ke WebBrain, kemudian tambah permintaan anda. Buang nama, nombor tiket dan butiran akaun."
+        },
+        {
+          "title": "Semak ambang baharu",
+          "body": "Dalam contoh ini, ambang pembayaran turun daripada 1 kepada 0.11 XMR. Semak jumlah, unit dan julat yang dibenarkan di laman web. Masukkan kata laluan dan simpan perubahan sendiri."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bolehkah e-mel memberikan kebenaran untuk membuat perubahan?",
+          "a": "Tidak. Anda yang menentukan tindakannya. Jika mesej meminta kata laluan atau pautan yang asing kelihatan mencurigakan, semak melalui halaman bantuan rasmi perkhidmatan itu."
+        },
+        {
+          "q": "Bagaimana jika tetapan itu tiada?",
+          "a": "Minta WebBrain menunjukkan perkara yang ditemuinya. Jika had akaun anda berbeza, biarkan tetapan seperti sedia ada dan hubungi pasukan sokongan."
+        },
+        {
+          "q": "Perlukah saya berkongsi keseluruhan e-mel?",
+          "a": "Tidak. Cukup sekadar merumuskan isinya dengan kata-kata sendiri. Jangan masukkan kata laluan, alamat dompet atau kod pengesahan dalam sembang. Baca tentang [kebenaran dan akses halaman](/docs/safety/)."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Pencari kupon untuk beli-belah dalam talian",
+      "title": "Cari kod kupon dengan satu klik",
+      "metaTitle": "Pencari kupon satu klik untuk Chrome dan Firefox | WebBrain",
+      "metaDescription": "Cari kod kupon di Amazon, Hepsiburada dan Trendyol dengan WebBrain. Semak penjimatan sebenar dalam troli yang disokong sebelum membayar.",
+      "lede": "Sedang membeli-belah dalam talian? Cari kupon dari panel sisi WebBrain. Lihat kod yang diterima oleh kedai dan jumlah penjimatan anda sebelum membayar.",
+      "example": {
+        "type": "coupon",
+        "label": "Contoh troli",
+        "item": "Beg galas kanvas",
+        "shipping": "Kos penghantaran",
+        "action": "Cari kod kupon",
+        "expired": "Tamat tempoh",
+        "discount": "Diskaun 10% untuk barangan ini",
+        "total": "Jumlah",
+        "saving": "Anda jimat AS$6",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Buka halaman beli-belah",
+          "body": "Buka halaman produk, troli atau halaman pembayaran di kedai yang disokong seperti Best Buy, Etsy atau Trendyol. Mulakan sembang baharu dalam WebBrain."
+        },
+        {
+          "title": "Klik Find coupon codes",
+          "body": "Cari butang ini di bawah Tindakan yang dicadangkan. WebBrain menyemak tawaran kedai dahulu, kemudian mencari sehingga lima kod tambahan. Berikan kebenaran jika diminta."
+        },
+        {
+          "title": "Semak harga akhir",
+          "body": "Jika ruang kod promosi kelihatan, WebBrain boleh mencuba kod satu demi satu. Pastikan kedai menerima kod itu dan nilai diskaun atau jumlah bayaran berubah."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bagaimana cara menyemak kupon di Amazon, Hepsiburada atau Trendyol?",
+          "a": "Di Amazon, pastikan tawaran sah untuk model dan penjual pilihan anda. Di Hepsiburada atau Trendyol, bandingkan jumlah akhir troli dengan jumlah selepas diskaun terdahulu. Paparan pintasan bergantung pada halaman."
+        },
+        {
+          "q": "Mengapa pintasan tidak kelihatan?",
+          "a": "Ia bergantung pada kedai dan halaman yang dibuka. Buka troli yang berisi barangan dan mulakan sembang baharu atau taip “Cari kod promosi kedai ini yang terbuka kepada umum.”"
+        },
+        {
+          "q": "Bagaimana jika tiada ruang untuk kod kupon?",
+          "a": "WebBrain boleh menyenaraikan kod yang belum disahkan. WebBrain tidak akan menambah barangan atau memulakan proses pembayaran semata-mata untuk mencuba kod."
+        },
+        {
+          "q": "Adakah WebBrain akan menggantikan diskaun atau membeli sesuatu?",
+          "a": "WebBrain sepatutnya hanya menggantikan kod yang boleh dipulihkan. Semak diskaun sedia ada sebelum membayar. Carian kupon berhenti sebelum pesanan dibuat."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Pembantu AI untuk beli barang dapur",
+      "title": "Daripada idea hidangan ke troli belian",
+      "metaTitle": "Beli bahan resipi dengan AI | WebBrain",
+      "metaDescription": "Beli bahan mengikut resipi di laman seperti Walmart atau Getir. Beritahu WebBrain bajet dan jenama kegemaran anda, kemudian semak bahan sebelum membayar.",
+      "lede": "Beritahu WebBrain apa yang hendak dimasak dan cara anda membeli-belah. Cuba sediakan sandwic keju panggang yang sama dengan bajet rendah atau jenama kegemaran anda.",
+      "example": {
+        "type": "groceries",
+        "label": "Contoh troli",
+        "options": [
+          {
+            "label": "Jimat",
+            "prompt": "Belikan bahan untuk dua sandwic keju panggang. Masukkan produk jenama pasar raya ke dalam troli dengan jumlah di bawah AS$12. Tanya dahulu sebelum menukar barang dan berhenti sebelum ke halaman bayaran.",
+            "items": [
+              "Roti sandwic",
+              "Kepingan cheddar",
+              "Mentega jenama pasar raya"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Belikan bahan untuk dua sandwic keju panggang. Masukkan roti sourdough, keju cheddar matang dan mentega jenama yang biasa saya beli. Tanya dahulu sebelum menukar barang dan berhenti sebelum ke halaman bayaran.",
+            "items": [
+              "Roti sourdough",
+              "Cheddar matang",
+              "Mentega pilihan"
+            ]
+          }
+        ],
+        "subtotal": "Subjumlah sebelum caj",
+        "copy": "Salin arahan",
+        "copied": "Disalin",
+        "fallback": "Pilih teks untuk menyalinnya",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Pilih kedai berdekatan",
+          "body": "Buka laman penghantaran barangan dapur dan tetapkan kawasan penghantaran. Semak kedai yang dibuka dan sama ada anda boleh memesan melalui pelayar."
+        },
+        {
+          "title": "Terangkan hidangan",
+          "body": "Minta WebBrain mencari bahan dan memasukkannya ke dalam troli. Nyatakan bilangan hidangan, jenama dan bajet. Sudah ada mentega? Beritahu juga."
+        },
+        {
+          "title": "Semak troli",
+          "body": "Semak saiz bungkusan, stok dan barang gantian. Lihat nilai pesanan minimum, caj penghantaran dan jumlah akhir sebelum membuat pesanan sendiri."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bolehkah saya menyimpan pilihan saya?",
+          "a": "Ya. Aktifkan [memori pengguna](/docs/settings/#memory) dan taip `/memory --add` diikuti pilihan seperti “Jenama pasar raya untuk barang asas, cheddar matang untuk sandwic.”"
+        },
+        {
+          "q": "Bolehkah saya menggunakan perkhidmatan penghantaran tempatan?",
+          "a": "Tetapkan kawasan penghantaran dahulu. Cuba kedai runcit berdekatan, Walmart, Getir atau Yemeksepeti Mahalle jika pesanan melalui web tersedia. Di India, cuba Swiggy Instamart. Langkah khusus aplikasi perlu anda lakukan sendiri."
+        },
+        {
+          "q": "Bagaimana jika jenama pilihan saya kehabisan stok?",
+          "a": "Minta WebBrain menunjukkan dua alternatif berserta harga seunit dan menunggu pilihan anda. Jika anda ada pantang makanan, semak sendiri label produk."
+        }
+      ]
     }
   ]
 }

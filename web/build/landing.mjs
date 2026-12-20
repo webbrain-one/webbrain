@@ -128,6 +128,85 @@ export function landingPathFor(slug, localeCode = null) {
   return localeCode && localeCode !== 'en' ? `/${slug}/${localeCode}/` : `/${slug}/`;
 }
 
+function renderPrompt(prompt, labels) {
+  return `<div class="example-prompt">
+      <p>${esc(prompt)}</p>
+      <button type="button" hidden data-copied="${esc(labels.copied)}" data-fallback="${esc(labels.fallback)}">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+        <span aria-live="polite">${esc(labels.copy)}</span>
+      </button>
+    </div>`;
+}
+
+function renderGroceries(example) {
+  // Illustrative pack prices in cents. Keep the displayed subtotal tied to its basket.
+  const prices = [[250, 300, 450], [550, 650, 500]];
+  const money = cents => '$' + (cents / 100).toFixed(2);
+  const icons = [
+    '<path d="M5 19V9a3 3 0 0 1 1-6 14 14 0 0 1 12 0 3 3 0 0 1 1 6v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path d="M9 10h.1m3.9 5h.1M15 8h.1"/>',
+    '<path d="M2 10 16 3q6 2 6 7v10H2V10h20"/><circle cx="9" cy="15" r="1.5"/><path d="M17 14h.1"/>',
+    '<path d="m2 14 7-5 13 3v5l-7 4-13-3Z"/><path d="M2 14l13 3 7-5m-7 5v4M6 11V7l6-4 7 2v6"/>',
+  ];
+  const controls = example.options.map((option, i) =>
+    `<label><input type="radio" name="basket" value="${i}" aria-controls="basket-${i}"${i ? '' : ' checked'}>${esc(option.label)}</label>`);
+  const baskets = example.options.map((option, i) => {
+    const items = option.items.map((item, j) => `<li class="price-line">
+          <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">${icons[j]}</svg>${esc(item)}</span>
+          <bdi>${money(prices[i][j])}</bdi>
+        </li>`);
+    return `<div class="grocery-basket" id="basket-${i}">
+      <ul>${items.join('\n        ')}</ul>
+      <div class="price-line basket-total"><span>${esc(example.subtotal)}</span><bdi>${money(prices[i].reduce((a, b) => a + b))}</bdi></div>
+      ${renderPrompt(option.prompt, example)}
+    </div>`;
+  });
+  return `<figure class="hero-media media-frame landing-example grocery-demo">
+      <figcaption id="basket-label">${esc(example.label)}</figcaption>
+      <div class="grocery-options" role="radiogroup" aria-labelledby="basket-label">${controls.join('')}</div>
+      ${baskets.join('\n      ')}
+      <script defer src="/assets/landing/copy-prompt.js"></script>
+    </figure>`;
+}
+
+function renderExample(example) {
+  if (example.type === 'groceries') return renderGroceries(example);
+  if (example.type === 'coupon') {
+    return `<figure class="hero-media media-frame landing-example coupon-demo">
+      <figcaption>
+        <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.4"/></svg>
+        ${esc(example.label)}
+      </figcaption>
+      <div class="price-line"><span>${esc(example.item)}</span><bdi>$60</bdi></div>
+      <div class="price-line"><span>${esc(example.shipping)}</span><bdi>$4</bdi></div>
+      <div class="price-line basket-total"><span>${esc(example.total)}</span><bdi>$64</bdi></div>
+      <details>
+        <summary>${esc(example.action)}
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="price-line"><s>WELCOME</s><span>${esc(example.expired)}</span></div>
+        <div class="price-line coupon-success"><bdi>SAVE10</bdi><span>${esc(example.discount)}</span></div>
+        <div class="price-line basket-total"><span>${esc(example.saving)}</span><bdi><s>$64</s> $58</bdi></div>
+      </details>
+    </figure>`;
+  }
+  if (example.type === 'support-reply') {
+    return `<figure class="hero-media media-frame landing-example">
+      <figcaption>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        ${esc(example.label)}
+      </figcaption>
+      <blockquote>${esc(example.reply)}</blockquote>
+      <div class="example-change" dir="ltr"><s>1 XMR</s> → <strong>0.11 XMR</strong></div>
+      <div class="example-request">
+        <strong>${esc(example.requestLabel)}</strong>
+        ${renderPrompt(example.prompt, example)}
+      </div>
+      <script defer src="/assets/landing/copy-prompt.js"></script>
+    </figure>`;
+  }
+  throw new Error(`Unknown landing example: ${example.type}`);
+}
+
 function renderMedia(media, recordings, localizeHref) {
   if (!media) return '';
   if (media.type === 'use-case') {
@@ -168,7 +247,7 @@ function renderHero(page, recordings, chrome, localizeHref) {
       </div>
 {{hero_proof}}
     </div>
-    ${renderMedia(page.media, recordings, localizeHref)}
+    ${page.example ? renderExample(page.example) : renderMedia(page.media, recordings, localizeHref)}
   </section>`;
 }
 
@@ -267,8 +346,14 @@ function renderSpotlight(page, guides, chrome, localeCode, localizeHref) {
 }
 
 function renderRelated(page, pages, relatedTitle, localeCode) {
-  const others = pages.filter((other) => other.slug !== page.slug &&
-    (!page.relatedGroup || other.relatedGroup === page.relatedGroup));
+  // Focused guides link both ways with their neighbors, without joining every catalog.
+  const others = pages.filter((other) => {
+    if (other.slug === page.slug) return false;
+    if (page.relatedSlugs || other.relatedSlugs) {
+      return page.relatedSlugs?.includes(other.slug) || other.relatedSlugs?.includes(page.slug);
+    }
+    return !page.relatedGroup || other.relatedGroup === page.relatedGroup;
+  });
   const cards = others.map((other) => `<a class="related-card" href="${landingPathFor(other.slug, localeCode)}">
         <strong>${esc(other.title)}</strong>
         <span>${esc(other.intent)}</span>
@@ -355,7 +440,7 @@ export function fillChrome(text, chrome, localeCode) {
 export function renderLandingPages(template, data, styles, {
   origin, useCasePages = [], apocalypse,
   localeCode = 'en', localeBcp47 = 'en-US', chrome = ENGLISH_CHROME,
-  comparisonStyles,
+  comparisonStyles, exampleStyles,
 }) {
   const missingChrome = LANDING_CHROME_KEYS.filter((key) => typeof chrome[key] !== 'string' || !chrome[key].trim());
   if (missingChrome.length) {
@@ -370,7 +455,8 @@ export function renderLandingPages(template, data, styles, {
     const url = `${origin}${landingPathFor(page.slug, pathCode)}`;
     const offline = page.slug === 'apocalypse-mode';
     const ogImage = origin + (offline ? '/assets/landing/apocalypse-mode.webp' : '/og-image.png');
-    const pageStyles = [styles, offline && apocalypse.styles, page.featureTools && '{{feature_tools_styles}}'].filter(Boolean).join('\n');
+    const pageStyles = [styles, offline && apocalypse.styles, page.featureTools && '{{feature_tools_styles}}',
+      page.example && exampleStyles].filter(Boolean).join('\n');
     const closing = renderClosing({ ...data.closing, ...page.closing }, localizeHref);
     const apocalypseContent = offline ? fillChrome(apocalypse.content, chrome, localeCode)
       .replace('{{kit_title}}', esc(page.title))

@@ -2581,6 +2581,185 @@
         "href": "/docs/",
         "body": "默认只读、需审批的操作，且每次运行都展示步骤——为什么它放在你的工单队列旁边是安全的。"
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "客服邮件助手",
+      "title": "按客服邮件里的说明操作",
+      "metaTitle": "用 AI 按客服邮件里的说明操作 | WebBrain",
+      "metaDescription": "用 WebBrain 按 Gmail 或 Outlook 里的客服回复操作。找到账户设置，填入新的付款门槛，在保存前核对。",
+      "lede": "客服已经告诉你如何修改设置。现在可以让 WebBrain 在网站上找到该设置，帮你准备好这次修改。",
+      "example": {
+        "type": "support-reply",
+        "label": "客服回复示例",
+        "reply": "你可以在账户设置中更改付款门槛，最低可设为 0.11 XMR。保存时需要输入密码。",
+        "requestLabel": "你的提示词",
+        "prompt": "能按客服的建议把我的付款门槛降到 0.11 XMR 吗？保存前先停下。如果修改会自动保存，只要告诉我输入框在哪里就行。",
+        "copy": "复制提示词",
+        "copied": "已复制",
+        "fallback": "选中文字即可复制",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "自行打开网站",
+          "body": "通过可信的书签打开网站，登录并确认账户无误。在设置页面旁打开 WebBrain 侧边栏。"
+        },
+        {
+          "title": "给出一条指令",
+          "body": "从 Gmail 或 Outlook 中只复制相关的那句话，粘贴到 WebBrain 并写上你的要求。去掉姓名、工单编号和账户信息。"
+        },
+        {
+          "title": "核对新门槛",
+          "body": "本例将付款门槛从 1 XMR 降至 0.11 XMR。请在网站上核对金额、单位和允许的范围，亲自输入密码并保存。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "一封邮件能授权修改设置吗？",
+          "a": "不能。由你决定执行什么操作。如果邮件要求提供密码，或者陌生链接看起来可疑，请通过该服务的官方帮助页面核实。"
+        },
+        {
+          "q": "找不到这项设置怎么办？",
+          "a": "让 WebBrain 展示它找到的内容。如果你的账户限制不同，请保持原有设置并咨询客服。"
+        },
+        {
+          "q": "需要分享整封邮件吗？",
+          "a": "不用。用自己的话简要说明即可。请勿在聊天中输入密码、钱包地址或验证码。了解[权限和页面访问](/docs/safety/)。"
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "网购优惠码查找工具",
+      "title": "一键查找优惠码",
+      "metaTitle": "Chrome 和 Firefox 一键查找优惠码 | WebBrain",
+      "metaDescription": "用 WebBrain 在 Amazon、Hepsiburada 和 Trendyol 上查找优惠码。在支持的购物车页面，付款前就能核实实际省了多少钱。",
+      "lede": "正在网购？打开 WebBrain 侧边栏查找优惠码。付款前就能看到商家接受哪些优惠码，以及能省多少钱。",
+      "example": {
+        "type": "coupon",
+        "label": "购物车示例",
+        "item": "帆布双肩包",
+        "shipping": "运费",
+        "action": "查找优惠码",
+        "expired": "已过期",
+        "discount": "商品立减 10%",
+        "total": "合计",
+        "saving": "节省 6 美元",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "打开购物页面",
+          "body": "在支持的商家网站（如 Best Buy、Etsy 或 Trendyol）打开商品详情页、购物车或结账页，然后在 WebBrain 中新建对话。"
+        },
+        {
+          "title": "点击「Find coupon codes」",
+          "body": "在「建议操作」中找到此按钮。WebBrain 会先查看商家自己的优惠活动，再查找最多 5 个其他优惠码。如有权限请求，请按提示授权。"
+        },
+        {
+          "title": "核对最终价格",
+          "body": "如果页面上有优惠码输入框，WebBrain 就能逐个试用。请确认商家已接受优惠码，且折扣金额或应付总额确实发生了变化。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "如何在 Amazon、Hepsiburada 或 Trendyol 上验证优惠码？",
+          "a": "在 Amazon 上，先确认优惠是否适用于选定的型号和卖家。在 Hepsiburada 或 Trendyol 上，将购物车的最终金额与原先享受折扣后的金额进行比较。快捷按钮是否显示取决于当前页面。"
+        },
+        {
+          "q": "为什么看不到快捷按钮？",
+          "a": "按钮是否显示取决于商家和当前页面。打开已有商品的购物车并新建对话，或直接输入「帮我找这家店公开的优惠码」。"
+        },
+        {
+          "q": "没有优惠码输入框怎么办？",
+          "a": "WebBrain 可以列出未经验证的优惠码。它不会为了测试优惠码而添加商品或进入结账流程。"
+        },
+        {
+          "q": "会替换已有的优惠或直接下单吗？",
+          "a": "只有能恢复原优惠码时，WebBrain 才应该替换它。付款前请核对已有优惠。查找优惠码的操作会在下单前停止。"
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "AI 生鲜购物助手",
+      "title": "想好吃什么，食材放进购物车",
+      "metaTitle": "用 AI 选购食谱所需的食材 | WebBrain",
+      "metaDescription": "在 Walmart 或 Getir 等网站按食谱选购食材。告诉 WebBrain 你的预算和喜欢的品牌，结账前再核对购物车里的食材。",
+      "lede": "告诉 WebBrain 你想做什么、平时怎么买菜。做同样的烤芝士三明治，试试省钱搭配，也可以选自己喜欢的品牌。",
+      "example": {
+        "type": "groceries",
+        "label": "购物车示例",
+        "options": [
+          {
+            "label": "经济实惠",
+            "prompt": "帮我买做两个烤芝士三明治的食材。把超市自有品牌的商品加入购物车，总价要低于 12 美元。替换商品前先问我，别进入结账页面。",
+            "items": [
+              "三明治吐司",
+              "切达芝士片",
+              "超市自有品牌黄油"
+            ]
+          },
+          {
+            "label": "品质优先",
+            "prompt": "帮我买做两个烤芝士三明治的食材。把酸种面包、熟成切达芝士和我常买的牌子的黄油加入购物车。替换商品前先问我，别进入结账页面。",
+            "items": [
+              "酸种面包",
+              "熟成切达芝士",
+              "偏好品牌的黄油"
+            ]
+          }
+        ],
+        "subtotal": "商品小计（不含额外费用）",
+        "copy": "复制提示词",
+        "copied": "已复制",
+        "fallback": "选中文字即可复制",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "选择附近的超市",
+          "body": "打开超市配送网站并设置配送区域。查看哪家门店正在营业，确认能否通过浏览器下单。"
+        },
+        {
+          "title": "说说你想做的菜",
+          "body": "请 WebBrain 找齐食材并加入购物车。注明份数、品牌和预算。家里还有黄油？也告诉它。"
+        },
+        {
+          "title": "核对购物车",
+          "body": "检查规格、库存和替代商品。自己下单前，确认起送金额、配送费和应付总额。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "能保存我的购物偏好吗？",
+          "a": "可以。开启[用户记忆](/docs/settings/#memory)，输入 `/memory --add`，再写下偏好，例如“日常食品买超市自有品牌，做三明治用熟成切达芝士”。"
+        },
+        {
+          "q": "本地配送平台也能用吗？",
+          "a": "先设置配送区域。附近的超市、Walmart、Getir 或 Yemeksepeti Mahalle 如果支持网页下单，都可以试试。在印度也可试试 Swiggy Instamart。仅限应用内操作的步骤需要你自己完成。"
+        },
+        {
+          "q": "想买的品牌缺货怎么办？",
+          "a": "让 WebBrain 提供两种替代商品，列出单位价格，等你做决定。如果有饮食限制，请亲自核对商品标签。"
+        }
+      ]
     }
   ]
 }

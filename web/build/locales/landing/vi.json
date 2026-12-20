@@ -2581,5 +2581,184 @@
         "href": "/docs/",
         "body": "Mặc định chỉ đọc, hành động có cổng phê duyệt, và mỗi lượt chạy đều hiện các bước — vì sao nó an toàn cạnh hàng đợi ticket của bạn."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Trợ lý email hỗ trợ",
+      "title": "Làm theo hướng dẫn trong email hỗ trợ",
+      "metaTitle": "Dùng AI để làm theo hướng dẫn trong email hỗ trợ | WebBrain",
+      "metaDescription": "Dùng WebBrain làm theo hướng dẫn hỗ trợ trong Gmail hoặc Outlook. Tìm cài đặt tài khoản, nhập ngưỡng thanh toán mới và kiểm tra trước khi lưu.",
+      "lede": "Bộ phận hỗ trợ đã giải thích cách thay đổi một cài đặt. Giờ bạn có thể nhờ WebBrain tìm mục đó trên trang web và chuẩn bị thay đổi.",
+      "example": {
+        "type": "support-reply",
+        "label": "Ví dụ về phản hồi từ bộ phận hỗ trợ",
+        "reply": "Bạn có thể thay đổi ngưỡng thanh toán trong phần cài đặt tài khoản. Giá trị thấp nhất là 0.11 XMR. Bạn cần nhập mật khẩu để lưu.",
+        "requestLabel": "Lời nhắc của bạn",
+        "prompt": "Bạn có thể hạ ngưỡng thanh toán của tôi xuống 0.11 XMR theo hướng dẫn của bộ phận hỗ trợ không? Hãy dừng trước khi lưu. Nếu trang web tự động lưu thay đổi thì chỉ cho tôi vị trí ô đó thôi.",
+        "copy": "Sao chép lời nhắc",
+        "copied": "Đã sao chép",
+        "fallback": "Chọn văn bản để sao chép",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Tự mở trang web",
+          "body": "Dùng dấu trang đáng tin cậy, đăng nhập và kiểm tra xem bạn đã vào đúng tài khoản chưa. Mở WebBrain bên cạnh trang cài đặt."
+        },
+        {
+          "title": "Đưa ra một yêu cầu",
+          "body": "Chỉ sao chép câu liên quan từ Gmail hoặc Outlook vào WebBrain rồi thêm yêu cầu của bạn. Bỏ tên, mã yêu cầu hỗ trợ và thông tin tài khoản."
+        },
+        {
+          "title": "Kiểm tra ngưỡng mới",
+          "body": "Trong ví dụ này, ngưỡng giảm từ 1 xuống 0.11 XMR. Kiểm tra số tiền, đơn vị và khoảng giá trị cho phép trên trang web. Tự nhập mật khẩu và lưu thay đổi."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Email có thể cấp quyền thay đổi cài đặt không?",
+          "a": "Không. Bạn quyết định hành động cần thực hiện. Nếu một tin nhắn yêu cầu mật khẩu hoặc một liên kết lạ có vẻ đáng ngờ, hãy xác minh trên trang trợ giúp chính thức của dịch vụ."
+        },
+        {
+          "q": "Nếu không có mục cài đặt đó thì sao?",
+          "a": "Yêu cầu WebBrain cho bạn xem những gì đã tìm thấy. Nếu tài khoản có giới hạn khác, hãy giữ nguyên cài đặt và hỏi bộ phận hỗ trợ."
+        },
+        {
+          "q": "Tôi có cần chia sẻ toàn bộ email không?",
+          "a": "Không. Chỉ cần tóm tắt ngắn gọn bằng lời của bạn. Đừng nhập mật khẩu, địa chỉ ví hay mã xác minh vào cuộc trò chuyện. Đọc thêm về [quyền hạn và quyền truy cập trang web](/docs/safety/)."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Công cụ tìm mã giảm giá khi mua sắm trực tuyến",
+      "title": "Tìm mã giảm giá chỉ bằng một cú nhấp",
+      "metaTitle": "Tìm mã giảm giá chỉ với một cú nhấp trên Chrome và Firefox | WebBrain",
+      "metaDescription": "Dùng WebBrain tìm mã giảm giá trên Amazon, Hepsiburada và Trendyol. Kiểm tra số tiền thực tiết kiệm được trong giỏ hàng được hỗ trợ trước khi thanh toán.",
+      "lede": "Bạn đang mua sắm trực tuyến? Hãy tìm mã giảm giá từ bảng điều khiển bên của WebBrain. Trước khi thanh toán, bạn sẽ biết cửa hàng chấp nhận mã nào và bạn tiết kiệm được bao nhiêu.",
+      "example": {
+        "type": "coupon",
+        "label": "Giỏ hàng mẫu",
+        "item": "Ba lô vải canvas",
+        "shipping": "Phí vận chuyển",
+        "action": "Tìm mã giảm giá",
+        "expired": "Hết hạn",
+        "discount": "Giảm 10% giá sản phẩm",
+        "total": "Tổng cộng",
+        "saving": "Bạn tiết kiệm được 6 USD",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Mở trang mua sắm",
+          "body": "Mở trang sản phẩm, giỏ hàng hoặc trang thanh toán của một cửa hàng được hỗ trợ như Best Buy, Etsy hoặc Trendyol. Bắt đầu cuộc trò chuyện mới trong WebBrain."
+        },
+        {
+          "title": "Nhấp vào Find coupon codes",
+          "body": "Tìm nút này trong mục Hành động được đề xuất. WebBrain kiểm tra ưu đãi của cửa hàng trước, sau đó tìm thêm tối đa năm mã. Hãy cấp quyền khi có yêu cầu."
+        },
+        {
+          "title": "Kiểm tra giá cuối cùng",
+          "body": "Nếu ô nhập mã hiển thị, WebBrain có thể thử lần lượt từng mã. Hãy kiểm tra xem cửa hàng đã chấp nhận mã và số tiền giảm hoặc tổng tiền đã thay đổi chưa."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Làm sao để kiểm tra mã giảm giá trên Amazon, Hepsiburada hoặc Trendyol?",
+          "a": "Trên Amazon, hãy xem ưu đãi có áp dụng cho mẫu sản phẩm và người bán bạn chọn không. Trên Hepsiburada hoặc Trendyol, hãy so sánh tổng tiền cuối cùng trong giỏ với số tiền sau khi áp dụng ưu đãi cũ. Nút tắt chỉ hiện trên một số trang."
+        },
+        {
+          "q": "Tại sao tôi không thấy nút tắt?",
+          "a": "Điều này tùy thuộc vào cửa hàng và trang bạn đang xem. Hãy mở giỏ hàng đã có sản phẩm rồi bắt đầu cuộc trò chuyện mới hoặc nhập “Tìm mã giảm giá công khai cho cửa hàng này.”"
+        },
+        {
+          "q": "Nếu không có ô nhập mã thì sao?",
+          "a": "WebBrain có thể liệt kê các mã chưa được xác minh. WebBrain sẽ không thêm sản phẩm hoặc bắt đầu thanh toán chỉ để thử mã."
+        },
+        {
+          "q": "WebBrain có thay thế ưu đãi hoặc mua hàng không?",
+          "a": "WebBrain chỉ nên thay mã khi có thể khôi phục mã cũ. Hãy kiểm tra các ưu đãi đang áp dụng trước khi thanh toán. Quá trình tìm mã kết thúc trước khi đặt hàng."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Trợ lý AI đi chợ",
+      "title": "Từ ý tưởng món ăn đến giỏ hàng",
+      "metaTitle": "Mua nguyên liệu theo công thức bằng AI | WebBrain",
+      "metaDescription": "Đi chợ theo công thức trên các trang như Walmart hoặc Getir. Cho WebBrain biết ngân sách và thương hiệu yêu thích, rồi kiểm tra nguyên liệu trước khi thanh toán.",
+      "lede": "Cho WebBrain biết bạn định nấu gì và thường mua sắm ra sao. Cùng làm bánh mì kẹp phô mai nướng, thử so sánh giỏ hàng tiết kiệm với giỏ gồm các thương hiệu yêu thích.",
+      "example": {
+        "type": "groceries",
+        "label": "Giỏ hàng mẫu",
+        "options": [
+          {
+            "label": "Tiết kiệm",
+            "prompt": "Mua giúp tôi nguyên liệu làm hai chiếc bánh mì kẹp phô mai nướng. Thêm vào giỏ các sản phẩm nhãn riêng của siêu thị với tổng giá dưới 12 USD. Hỏi tôi trước khi đổi món và dừng trước bước thanh toán.",
+            "items": [
+              "Bánh mì sandwich",
+              "Cheddar lát",
+              "Bơ nhãn riêng siêu thị"
+            ]
+          },
+          {
+            "label": "Cao cấp",
+            "prompt": "Mua giúp tôi nguyên liệu làm hai chiếc bánh mì kẹp phô mai nướng. Thêm bánh mì men tự nhiên, phô mai cheddar ủ lâu và bơ của hãng tôi hay mua. Hỏi tôi trước khi đổi món và dừng trước bước thanh toán.",
+            "items": [
+              "Bánh mì men tự nhiên",
+              "Cheddar ủ lâu",
+              "Bơ ưa thích"
+            ]
+          }
+        ],
+        "subtotal": "Tạm tính chưa gồm phí",
+        "copy": "Sao chép câu lệnh",
+        "copied": "Đã sao chép",
+        "fallback": "Chọn văn bản để sao chép",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Chọn cửa hàng gần nhà",
+          "body": "Mở trang web giao thực phẩm và chọn khu vực giao hàng. Xem cửa hàng nào đang mở và có nhận đơn qua trình duyệt không."
+        },
+        {
+          "title": "Mô tả món ăn",
+          "body": "Nhờ WebBrain tìm nguyên liệu và thêm vào giỏ. Nêu số khẩu phần, thương hiệu và ngân sách. Nhà còn bơ? Hãy nói rõ."
+        },
+        {
+          "title": "Kiểm tra giỏ hàng",
+          "body": "Kiểm tra quy cách đóng gói, hàng còn sẵn và sản phẩm thay thế. Xem mức đặt tối thiểu, phí giao hàng và tổng tiền trước khi tự đặt đơn."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tôi có thể lưu sở thích không?",
+          "a": "Có. Bật [bộ nhớ người dùng](/docs/settings/#memory), nhập `/memory --add` rồi ghi sở thích, chẳng hạn “Đồ thiết yếu mua nhãn riêng siêu thị, bánh mì kẹp dùng cheddar ủ lâu.”"
+        },
+        {
+          "q": "Có dùng được với dịch vụ giao hàng địa phương không?",
+          "a": "Chọn khu vực giao hàng trước. Thử cửa hàng gần nhà, Walmart, Getir hoặc Yemeksepeti Mahalle nếu có nhận đơn qua web. Ở Ấn Độ, hãy thử Swiggy Instamart. Bạn cần tự thực hiện các bước chỉ có trên ứng dụng."
+        },
+        {
+          "q": "Nếu thương hiệu tôi thích hết hàng thì sao?",
+          "a": "Nhờ WebBrain đưa ra hai lựa chọn thay thế kèm đơn giá và chờ bạn chọn. Nếu có chế độ ăn kiêng riêng, hãy tự kiểm tra nhãn sản phẩm."
+        }
+      ]
     }
 ]}

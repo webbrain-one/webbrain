@@ -1920,6 +1920,185 @@
         { "q": "Will it fire on an inbox list?", "a": "No — only an open conversation with an identifier qualifies." }
       ],
       "tutorial": { "title": "How WebBrain runs safely", "href": "/docs/", "body": "Read-only by default, approval-gated actions, and every run shows its steps — why it is safe next to your ticket queue." }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Support email assistant",
+      "title": "Put a support email into action",
+      "metaTitle": "Follow support email instructions with AI | WebBrain",
+      "metaDescription": "Follow support instructions from Gmail or Outlook with WebBrain. Find an account setting, prepare a new payout limit and review it before saving.",
+      "lede": "Support explained how to change a setting. Now ask WebBrain to find it on the site and prepare the change for you.",
+      "example": {
+        "type": "support-reply",
+        "label": "Example support reply",
+        "reply": "You can change the payout threshold in your account settings. The lowest value is 0.11 XMR. You’ll need your password to save.",
+        "requestLabel": "Your prompt",
+        "prompt": "Can you do what support suggested and lower my payout limit to 0.11 XMR? Stop before saving. If changes save automatically, just show me the field.",
+        "copy": "Copy prompt",
+        "copied": "Copied",
+        "fallback": "Select the text to copy it",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Open the site yourself",
+          "body": "Use a trusted bookmark, sign in and check that you’re in the right account. Open WebBrain beside the settings page."
+        },
+        {
+          "title": "Give it one instruction",
+          "body": "Copy just the relevant sentence from Gmail or Outlook into WebBrain, then add your own request. Omit names, ticket numbers and account details."
+        },
+        {
+          "title": "Check the new limit",
+          "body": "In this example the limit goes from 1 to 0.11 XMR. Verify the amount, unit and allowed range. Enter your password directly on the site and click Save."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can an email authorize a change?",
+          "a": "No. You choose the action. If a message asks for a password or an unfamiliar link looks suspicious, verify it through the service’s official help page."
+        },
+        {
+          "q": "What if the setting is missing?",
+          "a": "Ask WebBrain to show you what it found. If the account has different limits, leave the setting alone and check with support."
+        },
+        {
+          "q": "Do I need to share the whole email?",
+          "a": "No. A short paraphrase is enough. Keep passwords, wallet addresses and verification codes out of chat. Read about [permissions and page access](/docs/safety/)."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Coupon finder for online shopping",
+      "title": "Find coupon codes in one click",
+      "metaTitle": "One-click coupon finder for Chrome and Firefox | WebBrain",
+      "metaDescription": "Look for coupon codes on Amazon, Hepsiburada and Trendyol with WebBrain. Check eligible carts for real savings before you pay.",
+      "lede": "Shopping online? Start a coupon search from the WebBrain side panel. See which codes the store accepts and how much you save before you pay.",
+      "example": {
+        "type": "coupon",
+        "label": "Example cart",
+        "item": "Canvas backpack",
+        "shipping": "Shipping",
+        "action": "Find coupon codes",
+        "expired": "Expired",
+        "discount": "10% off the item",
+        "total": "Total",
+        "saving": "You save $6",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Open a shopping page",
+          "body": "Try a product, cart or checkout page on a supported store such as Best Buy, Etsy or Trendyol. Start a fresh chat in WebBrain."
+        },
+        {
+          "title": "Click Find coupon codes",
+          "body": "Look under Suggested actions. WebBrain checks the store’s offers first, then looks for up to five more codes. Approve any requested permissions."
+        },
+        {
+          "title": "Review the final price",
+          "body": "With a visible promo field, WebBrain can try one code at a time. Check that the store accepts the code and changes the discount or the total."
+        }
+      ],
+      "faq": [
+        {
+          "q": "How do I check a coupon on Amazon, Hepsiburada or Trendyol?",
+          "a": "On Amazon, check that the offer matches your model and seller. On Hepsiburada or Trendyol, compare the final basket total with the discount you already had. The shortcut depends on the page."
+        },
+        {
+          "q": "Why don’t I see the shortcut?",
+          "a": "It depends on the store and the page. Open a nonempty cart and start a new chat, or ask “Find public promo codes for this store.”"
+        },
+        {
+          "q": "What if there’s no coupon box?",
+          "a": "WebBrain can list unverified codes. It won’t add an item or start checkout just to test one."
+        },
+        {
+          "q": "Will it replace a discount or buy anything?",
+          "a": "It should only replace a code it can restore. Review any existing discounts before you pay. The coupon action stops before placing an order."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "AI grocery shopping assistant",
+      "title": "Turn a meal idea into a grocery cart",
+      "metaTitle": "Shop for recipe ingredients with AI | WebBrain",
+      "metaDescription": "Build a grocery cart from a recipe on sites like Walmart or Getir. Tell WebBrain your budget and favorite brands, then review the ingredients before checkout.",
+      "lede": "Tell WebBrain what you’re cooking and how you like to shop. Try the same grilled cheese order on a budget or with your favorite brands.",
+      "example": {
+        "type": "groceries",
+        "label": "Example grocery cart",
+        "options": [
+          {
+            "label": "Budget",
+            "prompt": "Buy me the ingredients for two grilled cheese sandwiches. Add store brands to my cart for under $12. Ask before substituting and stop before checkout.",
+            "items": [
+              "Sandwich bread",
+              "Sliced cheddar",
+              "Store-brand butter"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Buy me the ingredients for two grilled cheese sandwiches. Add sourdough, aged cheddar and my usual brand of butter. Ask before substituting and stop before checkout.",
+            "items": [
+              "Sourdough loaf",
+              "Aged cheddar",
+              "Preferred butter"
+            ]
+          }
+        ],
+        "subtotal": "Subtotal before fees",
+        "copy": "Copy prompt",
+        "copied": "Copied",
+        "fallback": "Select the text to copy it",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Choose a local store",
+          "body": "Open your grocery delivery website and set your delivery area. Check which store is open and whether you can order in the browser."
+        },
+        {
+          "title": "Describe your meal",
+          "body": "Ask WebBrain to find the ingredients and add them to your cart. Include servings, brand names and a budget. Already have butter? Say so."
+        },
+        {
+          "title": "Review the basket",
+          "body": "Check sizes, availability and substitutions. Look for minimum spend, delivery fees and the final total before placing the order yourself."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I save my preferences?",
+          "a": "Yes. Enable [user memory](/docs/settings/#memory) and use `/memory --add` followed by a preference like “Store brands for staples, aged cheddar for sandwiches.”"
+        },
+        {
+          "q": "Does this work with local delivery services?",
+          "a": "Try a neighborhood grocer, Walmart, Getir or Yemeksepeti Mahalle where web ordering is available. In India, try Swiggy Instamart. Set your delivery area first. App-only steps need your help."
+        },
+        {
+          "q": "What if a brand is sold out?",
+          "a": "Ask WebBrain to show two alternatives with unit prices and wait for your choice. For dietary restrictions, check the product label yourself."
+        }
+      ]
     }
   ]
 }

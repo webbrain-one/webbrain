@@ -2581,6 +2581,185 @@
         "href": "/docs/",
         "body": "Lecture seule par défaut, actions soumises à accord, et chaque exécution montre ses étapes — pourquoi il est sûr à côté de votre file de tickets."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Assistant pour les e-mails d’assistance",
+      "title": "Appliquez les conseils reçus par e-mail",
+      "metaTitle": "Suivre les consignes du service d’assistance avec l’IA | WebBrain",
+      "metaDescription": "Avec WebBrain, suivez les consignes reçues sur Gmail ou Outlook. Trouvez le réglage du compte, saisissez le nouveau seuil de versement et vérifiez-le avant d’enregistrer.",
+      "lede": "Le service d’assistance vous a expliqué comment modifier un réglage. Demandez maintenant à WebBrain de le trouver sur le site et de préparer la modification.",
+      "example": {
+        "type": "support-reply",
+        "label": "Exemple de réponse du service d’assistance",
+        "reply": "Vous pouvez modifier le seuil de versement dans les paramètres de votre compte. Le minimum est de 0.11 XMR. Votre mot de passe sera nécessaire pour enregistrer la modification.",
+        "requestLabel": "Votre demande",
+        "prompt": "Peux-tu suivre les conseils de l’assistance et abaisser mon seuil de versement à 0.11 XMR ? Arrête-toi avant d’enregistrer. Si l’enregistrement est automatique, montre-moi simplement le champ.",
+        "copy": "Copier la demande",
+        "copied": "Demande copiée",
+        "fallback": "Sélectionnez le texte pour le copier",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Ouvrez vous-même le site",
+          "body": "Utilisez un favori fiable, connectez-vous et vérifiez que vous êtes sur le bon compte. Ouvrez WebBrain à côté de la page des paramètres."
+        },
+        {
+          "title": "Donnez une seule consigne",
+          "body": "Copiez dans WebBrain uniquement la phrase utile de Gmail ou d’Outlook, puis ajoutez votre demande. Omettez les noms, les numéros de dossier et les données du compte."
+        },
+        {
+          "title": "Vérifiez le nouveau seuil",
+          "body": "Dans cet exemple, le seuil passe de 1 à 0.11 XMR. Vérifiez le montant, l’unité et la plage autorisée sur le site. Saisissez votre mot de passe et enregistrez vous-même la modification."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Un e-mail peut-il autoriser une modification ?",
+          "a": "Non. C’est vous qui choisissez l’action. Si un message vous demande un mot de passe ou si un lien inconnu vous paraît suspect, vérifiez sa légitimité sur la page d’aide officielle du service."
+        },
+        {
+          "q": "Et si le réglage est introuvable ?",
+          "a": "Demandez à WebBrain de vous montrer ce qu’il a trouvé. Si les limites de votre compte sont différentes, laissez le réglage tel quel et contactez l’assistance."
+        },
+        {
+          "q": "Dois-je partager l’intégralité de l’e-mail ?",
+          "a": "Non. Il suffit de résumer la consigne avec vos mots. Gardez les mots de passe, adresses de portefeuille et codes de vérification hors du chat. Consultez le guide des [autorisations et de l’accès aux pages](/docs/safety/)."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Recherche de codes promo pour vos achats en ligne",
+      "title": "Trouvez des codes promo en un clic",
+      "metaTitle": "Codes promo en un clic pour Chrome et Firefox | WebBrain",
+      "metaDescription": "Trouvez des codes promo sur Amazon, Hepsiburada et Trendyol avec WebBrain. Sur les paniers compatibles, vérifiez vos économies avant de payer.",
+      "lede": "Vous faites vos achats en ligne ? Lancez la recherche de codes promo dans le panneau latéral de WebBrain. Avant de payer, voyez quels codes la boutique accepte et combien vous économisez.",
+      "example": {
+        "type": "coupon",
+        "label": "Exemple de panier",
+        "item": "Sac à dos en toile",
+        "shipping": "Livraison",
+        "action": "Chercher des codes promo",
+        "expired": "Expiré",
+        "discount": "10 % de remise sur l’article",
+        "total": "Total",
+        "saving": "Vous économisez 6 $ US",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Ouvrez la page d’une boutique",
+          "body": "Sur un site compatible comme Best Buy, Etsy ou Trendyol, ouvrez une fiche produit, le panier ou la page de paiement. Lancez une nouvelle discussion dans WebBrain."
+        },
+        {
+          "title": "Cliquez sur Find coupon codes",
+          "body": "Vous trouverez ce bouton dans « Actions suggérées ». WebBrain vérifie d’abord les offres de la boutique, puis cherche jusqu’à cinq autres codes. Accordez les autorisations demandées."
+        },
+        {
+          "title": "Vérifiez le prix final",
+          "body": "Si le champ du code promo est visible, WebBrain peut essayer les codes un par un. Vérifiez que la boutique accepte le code et que la remise ou le total change."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Comment vérifier un code promo sur Amazon, Hepsiburada ou Trendyol ?",
+          "a": "Sur Amazon, vérifiez que l’offre s’applique au modèle et au vendeur choisis. Sur Hepsiburada ou Trendyol, comparez le total du panier au montant obtenu avec la remise précédente. Le raccourci dépend de la page."
+        },
+        {
+          "q": "Pourquoi le raccourci n’apparaît-il pas ?",
+          "a": "Sa présence dépend de la boutique et de la page. Ouvrez un panier contenant au moins un article et lancez une nouvelle discussion ou demandez « Trouve des codes promo publics pour cette boutique. »"
+        },
+        {
+          "q": "Et s’il n’y a pas de champ pour le code promo ?",
+          "a": "WebBrain peut afficher des codes non vérifiés. Il n’ajoute pas d’article au panier et ne lance pas le paiement juste pour tester un code."
+        },
+        {
+          "q": "WebBrain risque-t-il de modifier une remise ou de passer commande ?",
+          "a": "Il ne devrait remplacer un code que s’il peut le rétablir. Vérifiez les remises en cours avant de payer. La recherche de codes s’arrête avant la validation de la commande."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Assistant de courses IA",
+      "title": "De l’idée de repas au panier de courses",
+      "metaTitle": "Faites vos courses à partir d’une recette avec l’IA | WebBrain",
+      "metaDescription": "Faites vos courses à partir d’une recette sur Walmart ou Getir. Indiquez à WebBrain votre budget et vos marques préférées, puis vérifiez le panier avant de payer.",
+      "lede": "Dites à WebBrain ce que vous cuisinez et comment vous aimez faire vos courses. Pour les mêmes sandwichs grillés au fromage, comparez un panier économique avec un panier de vos marques préférées.",
+      "example": {
+        "type": "groceries",
+        "label": "Exemple de panier",
+        "options": [
+          {
+            "label": "Économique",
+            "prompt": "Achète-moi les ingrédients pour deux sandwichs grillés au fromage. Ajoute au panier des produits de marque distributeur pour moins de 12 $ US au total. Demande-moi avant tout remplacement et arrête-toi avant de passer en caisse.",
+            "items": [
+              "Pain de mie",
+              "Cheddar en tranches",
+              "Beurre de marque distributeur"
+            ]
+          },
+          {
+            "label": "Haut de gamme",
+            "prompt": "Achète-moi les ingrédients pour deux sandwichs grillés au fromage. Ajoute du pain au levain, du cheddar affiné et ma marque de beurre habituelle. Demande-moi avant tout remplacement et arrête-toi avant de passer en caisse.",
+            "items": [
+              "Pain au levain",
+              "Cheddar affiné",
+              "Beurre préféré"
+            ]
+          }
+        ],
+        "subtotal": "Sous-total hors frais",
+        "copy": "Copier la consigne",
+        "copied": "Copiée",
+        "fallback": "Sélectionnez le texte pour le copier",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Choisissez un magasin à proximité",
+          "body": "Ouvrez le site de livraison de courses et indiquez votre zone de livraison. Vérifiez quel magasin est ouvert et si vous pouvez commander depuis votre navigateur."
+        },
+        {
+          "title": "Décrivez votre repas",
+          "body": "Demandez à WebBrain de trouver les ingrédients et de les ajouter au panier. Précisez le nombre de portions, les marques et le budget. Vous avez déjà du beurre ? Dites-le."
+        },
+        {
+          "title": "Vérifiez le panier",
+          "body": "Vérifiez les formats, les stocks et les remplacements. Consultez le minimum de commande, les frais de livraison et le total avant de passer vous-même la commande."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Puis-je enregistrer mes préférences ?",
+          "a": "Oui. Activez la [mémoire utilisateur](/docs/settings/#memory), puis saisissez `/memory --add` suivi d’une préférence comme « Marques de distributeur pour les produits de base, cheddar affiné pour les sandwichs »."
+        },
+        {
+          "q": "Est-ce compatible avec les services de livraison locaux ?",
+          "a": "Définissez d’abord la zone de livraison. Essayez une épicerie de quartier, Walmart, Getir ou Yemeksepeti Mahalle si la commande en ligne est possible. En Inde, essayez Swiggy Instamart. Vous devrez effectuer les étapes réservées à l’application."
+        },
+        {
+          "q": "Et si ma marque est en rupture de stock ?",
+          "a": "Demandez à WebBrain de proposer deux alternatives avec leur prix à l’unité et d’attendre votre choix. En cas de restrictions alimentaires, lisez vous-même l’étiquette du produit."
+        }
+      ]
     }
   ]
 }

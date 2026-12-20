@@ -2581,6 +2581,185 @@
         "href": "/docs/",
         "body": "Solo lectura por defecto, acciones con aprobación y cada ejecución muestra sus pasos: por qué es seguro junto a tu cola de tickets."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Asistente para correos de soporte",
+      "title": "Pon en práctica lo que te indicó el equipo de soporte",
+      "metaTitle": "Sigue las instrucciones de un correo de soporte con IA | WebBrain",
+      "metaDescription": "Sigue con WebBrain las instrucciones de soporte recibidas en Gmail u Outlook. Busca el ajuste de tu cuenta, introduce el nuevo umbral de pago y revísalo antes de guardar.",
+      "lede": "El equipo de soporte te explicó cómo cambiar un ajuste. Ahora pide a WebBrain que lo busque en el sitio y prepare el cambio.",
+      "example": {
+        "type": "support-reply",
+        "label": "Ejemplo de respuesta de soporte",
+        "reply": "Puedes cambiar el umbral de pago en la configuración de tu cuenta. El mínimo es de 0.11 XMR. Para guardar el cambio, necesitarás tu contraseña.",
+        "requestLabel": "Tu instrucción",
+        "prompt": "¿Puedes hacer lo que me indicó soporte y bajar mi umbral de pago a 0.11 XMR? Detente antes de guardar. Si los cambios se guardan automáticamente, solo muéstrame el campo.",
+        "copy": "Copiar instrucción",
+        "copied": "Copiada",
+        "fallback": "Selecciona el texto para copiarlo",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Abre el sitio por tu cuenta",
+          "body": "Usa un marcador de confianza, inicia sesión y comprueba que estás en la cuenta correcta. Abre WebBrain junto a la página de configuración."
+        },
+        {
+          "title": "Da una sola instrucción",
+          "body": "Copia en WebBrain solo la frase pertinente de Gmail u Outlook y añade tu petición. Omite nombres, números de incidencia y datos de la cuenta."
+        },
+        {
+          "title": "Comprueba el nuevo umbral",
+          "body": "En este ejemplo, el umbral baja de 1 a 0.11 XMR. Verifica el importe, la unidad y el intervalo permitido en el sitio. Introduce la contraseña y guarda el cambio tú mismo."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Puede un correo autorizar un cambio?",
+          "a": "No. Tú eliges la acción. Si un mensaje te pide la contraseña o un enlace desconocido te parece sospechoso, compruébalo en la página de ayuda oficial del servicio."
+        },
+        {
+          "q": "¿Y si no aparece el ajuste?",
+          "a": "Pide a WebBrain que te muestre lo que encontró. Si tu cuenta tiene otros límites, deja el ajuste como está y consulta al equipo de soporte."
+        },
+        {
+          "q": "¿Tengo que compartir todo el correo?",
+          "a": "No. Basta con resumirlo en tus propias palabras. No escribas contraseñas, direcciones de billeteras ni códigos de verificación en el chat. Consulta la guía sobre [permisos y acceso a las páginas](/docs/safety/)."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Buscador de cupones para compras en línea",
+      "title": "Encuentra códigos de descuento con un clic",
+      "metaTitle": "Buscador de cupones con un clic para Chrome y Firefox | WebBrain",
+      "metaDescription": "Busca cupones en Amazon, Hepsiburada y Trendyol con WebBrain. En los carritos compatibles, comprueba cuánto ahorras antes de pagar.",
+      "lede": "¿Compras en línea? Busca cupones desde el panel lateral de WebBrain. Antes de pagar, mira qué códigos acepta la tienda y cuánto ahorras.",
+      "example": {
+        "type": "coupon",
+        "label": "Ejemplo de carrito",
+        "item": "Mochila de lona",
+        "shipping": "Envío",
+        "action": "Buscar códigos de descuento",
+        "expired": "Caducado",
+        "discount": "10 % de descuento en el artículo",
+        "total": "Total",
+        "saving": "Ahorras 6 US$",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Abre una página de la tienda",
+          "body": "Prueba con la página de un producto, el carrito o la página de pago de una tienda compatible como Best Buy, Etsy o Trendyol. Inicia un chat nuevo en WebBrain."
+        },
+        {
+          "title": "Haz clic en Find coupon codes",
+          "body": "Busca la opción en «Acciones sugeridas». WebBrain revisa primero las ofertas de la tienda y luego busca hasta cinco códigos más. Concede los permisos que te solicite."
+        },
+        {
+          "title": "Revisa el precio final",
+          "body": "Si el campo del código promocional está visible, WebBrain puede probar los códigos uno por uno. Comprueba que la tienda acepte el código y cambie el descuento o el total."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo compruebo un cupón en Amazon, Hepsiburada o Trendyol?",
+          "a": "En Amazon, comprueba que la oferta sea válida para tu modelo y vendedor. En Hepsiburada o Trendyol, compara el total final del carrito con lo que pagabas con el descuento anterior. El acceso directo depende de la página."
+        },
+        {
+          "q": "¿Por qué no veo el acceso directo?",
+          "a": "Depende de la tienda y de la página. Abre un carrito con algún producto e inicia un chat nuevo o escribe «Busca códigos promocionales públicos para esta tienda»."
+        },
+        {
+          "q": "¿Y si no hay un campo para cupones?",
+          "a": "WebBrain puede mostrarte códigos sin verificar. No añadirá productos ni iniciará el proceso de pago solo para probar un código."
+        },
+        {
+          "q": "¿Cambiará un descuento o comprará algo?",
+          "a": "Solo debería sustituir un código si puede volver a aplicarlo. Revisa los descuentos vigentes antes de pagar. La búsqueda de cupones se detiene antes de hacer el pedido."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "Asistente de compras con IA",
+      "title": "De la idea para la cena al carrito de la compra",
+      "metaTitle": "Compra ingredientes para tus recetas con IA | WebBrain",
+      "metaDescription": "Llena el carrito con los ingredientes de una receta en Walmart o Getir. Indica a WebBrain tu presupuesto y tus marcas favoritas y revisa la compra antes de pagar.",
+      "lede": "Cuéntale a WebBrain qué vas a cocinar y cómo prefieres hacer la compra. Prueba dos versiones del mismo sándwich de queso a la plancha, una económica y otra con tus marcas favoritas.",
+      "example": {
+        "type": "groceries",
+        "label": "Carrito de ejemplo",
+        "options": [
+          {
+            "label": "Económico",
+            "prompt": "Cómprame los ingredientes para dos sándwiches de queso a la plancha. Añade al carrito productos de marca blanca por menos de 12 USD en total. Pregúntame antes de sustituir algo y para antes de pasar por caja.",
+            "items": [
+              "Pan de molde",
+              "Cheddar en lonchas",
+              "Mantequilla de marca blanca"
+            ]
+          },
+          {
+            "label": "Prémium",
+            "prompt": "Cómprame los ingredientes para dos sándwiches de queso a la plancha. Añade pan de masa madre, cheddar curado y mantequilla de mi marca habitual. Pregúntame antes de sustituir algo y para antes de pasar por caja.",
+            "items": [
+              "Hogaza de masa madre",
+              "Cheddar curado",
+              "Mantequilla favorita"
+            ]
+          }
+        ],
+        "subtotal": "Subtotal sin gastos",
+        "copy": "Copiar instrucción",
+        "copied": "Copiada",
+        "fallback": "Selecciona el texto para copiarlo",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Elige una tienda cercana",
+          "body": "Abre la web del supermercado y selecciona la zona de entrega. Comprueba qué tienda está abierta y si admite pedidos desde el navegador."
+        },
+        {
+          "title": "Describe el plato",
+          "body": "Pide a WebBrain que busque los ingredientes y los añada al carrito. Indica las raciones, las marcas y el presupuesto. ¿Ya tienes mantequilla? Díselo."
+        },
+        {
+          "title": "Revisa el carrito",
+          "body": "Comprueba los tamaños, las existencias y las sustituciones. Revisa el pedido mínimo, los gastos de envío y el importe final antes de confirmar tú el pedido."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Puedo guardar mis preferencias?",
+          "a": "Sí. Activa la [memoria de usuario](/docs/settings/#memory) y escribe `/memory --add` seguido de una preferencia como «Marca blanca para los básicos y cheddar curado para los sándwiches»."
+        },
+        {
+          "q": "¿Funciona con servicios de entrega locales?",
+          "a": "Primero elige la zona de entrega. Prueba en una tienda de barrio, Walmart, Getir o Yemeksepeti Mahalle si admiten pedidos por la web. En la India, prueba Swiggy Instamart. Completa tú los pasos exclusivos de la aplicación."
+        },
+        {
+          "q": "¿Y si se agota una marca?",
+          "a": "Pide a WebBrain que te muestre dos alternativas con su precio por unidad y espere a que elijas. Si tienes restricciones alimentarias, revisa personalmente la etiqueta del producto."
+        }
+      ]
     }
   ]
 }

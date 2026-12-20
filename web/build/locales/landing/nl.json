@@ -2581,6 +2581,185 @@
         "href": "/docs/",
         "body": "Standaard alleen-lezen, acties met goedkeuringsdrempel, en elke run toont zijn stappen — waarom het veilig is naast je ticketwachtrij."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Assistent voor supportmails",
+      "title": "Ga aan de slag met de instructies uit je supportmail",
+      "metaTitle": "Volg de instructies uit een supportmail met AI | WebBrain",
+      "metaDescription": "Volg met WebBrain de instructies van de klantenservice uit Gmail of Outlook. Zoek de accountinstelling, vul de nieuwe uitbetalingsdrempel in en controleer die voor je opslaat.",
+      "lede": "De klantenservice heeft uitgelegd hoe je een instelling wijzigt. Vraag WebBrain nu om de instelling op de site te vinden en de wijziging voor te bereiden.",
+      "example": {
+        "type": "support-reply",
+        "label": "Voorbeeld van een antwoord van de klantenservice",
+        "reply": "Je kunt de uitbetalingsdrempel wijzigen in je accountinstellingen. De laagst mogelijke waarde is 0.11 XMR. Je hebt je wachtwoord nodig om de wijziging op te slaan.",
+        "requestLabel": "Je opdracht",
+        "prompt": "Kun je mijn uitbetalingsdrempel verlagen naar 0.11 XMR zoals de klantenservice voorstelt? Stop voordat je de wijziging opslaat. Als de site wijzigingen automatisch opslaat, laat me dan alleen het veld zien.",
+        "copy": "Opdracht kopiëren",
+        "copied": "Gekopieerd",
+        "fallback": "Selecteer de tekst om deze te kopiëren",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Open de site zelf",
+          "body": "Gebruik een vertrouwde bladwijzer, log in en controleer of je in het juiste account zit. Open WebBrain naast de pagina met instellingen."
+        },
+        {
+          "title": "Geef één opdracht",
+          "body": "Kopieer alleen de relevante zin uit Gmail of Outlook naar WebBrain en voeg je eigen verzoek toe. Laat namen, ticketnummers en accountgegevens weg."
+        },
+        {
+          "title": "Controleer de nieuwe drempel",
+          "body": "In dit voorbeeld gaat de drempel van 1 naar 0.11 XMR. Controleer het bedrag, de eenheid en het toegestane bereik op de site. Vul zelf je wachtwoord in en sla de wijziging op."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kan een e-mail toestemming geven voor een wijziging?",
+          "a": "Nee. Jij bepaalt wat er gebeurt. Vraagt een bericht om een wachtwoord of lijkt een onbekende link verdacht? Controleer dit dan via de officiële helppagina van de dienst."
+        },
+        {
+          "q": "Wat als de instelling ontbreekt?",
+          "a": "Vraag WebBrain om te laten zien wat het heeft gevonden. Gelden er andere limieten voor jouw account? Laat de instelling dan ongewijzigd en neem contact op met de klantenservice."
+        },
+        {
+          "q": "Moet ik de hele e-mail delen?",
+          "a": "Nee. Een korte samenvatting in je eigen woorden is genoeg. Deel geen wachtwoorden, walletadressen of verificatiecodes in de chat. Lees meer over [machtigingen en toegang tot pagina’s](/docs/safety/)."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Kortingscodes zoeken voor online aankopen",
+      "title": "Vind kortingscodes met één klik",
+      "metaTitle": "Kortingscodes zoeken met één klik in Chrome en Firefox | WebBrain",
+      "metaDescription": "Zoek met WebBrain kortingscodes op Amazon, Hepsiburada en Trendyol. Bekijk in ondersteunde winkelwagens hoeveel je echt bespaart voordat je betaalt.",
+      "lede": "Online aan het winkelen? Zoek kortingscodes via het zijpaneel van WebBrain. Bekijk vóór het afrekenen welke codes de winkel accepteert en hoeveel je bespaart.",
+      "example": {
+        "type": "coupon",
+        "label": "Voorbeeld van een winkelwagen",
+        "item": "Canvas rugzak",
+        "shipping": "Verzendkosten",
+        "action": "Kortingscodes zoeken",
+        "expired": "Verlopen",
+        "discount": "10% korting op het artikel",
+        "total": "Totaal",
+        "saving": "Je bespaart US$ 6",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Open een webshop",
+          "body": "Ga naar een productpagina, je winkelwagen of de afrekenpagina van een ondersteunde webshop zoals Best Buy, Etsy of Trendyol. Start een nieuwe chat in WebBrain."
+        },
+        {
+          "title": "Klik op Find coupon codes",
+          "body": "Je vindt de knop onder Voorgestelde acties. WebBrain controleert eerst de aanbiedingen van de winkel en zoekt daarna maximaal vijf extra codes. Geef de gevraagde toestemming."
+        },
+        {
+          "title": "Controleer de eindprijs",
+          "body": "Als het veld voor een kortingscode zichtbaar is, kan WebBrain de codes een voor een proberen. Controleer of de winkel de code accepteert en of de korting of het totaalbedrag verandert."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hoe controleer ik een kortingscode op Amazon, Hepsiburada of Trendyol?",
+          "a": "Controleer op Amazon of de aanbieding geldt voor het gekozen model en de verkoper. Vergelijk op Hepsiburada of Trendyol het eindbedrag in je winkelwagen met het bedrag na de eerdere korting. De snelkoppeling verschilt per pagina."
+        },
+        {
+          "q": "Waarom zie ik de snelkoppeling niet?",
+          "a": "Dat hangt af van de winkel en de pagina. Open een winkelwagen met artikelen en start een nieuwe chat of typ ‘Zoek openbare kortingscodes voor deze winkel.’"
+        },
+        {
+          "q": "Wat als er geen veld voor een kortingscode is?",
+          "a": "WebBrain kan een lijst met ongecontroleerde codes tonen. Het voegt geen artikelen toe en gaat niet naar de kassa om alleen maar een code te testen."
+        },
+        {
+          "q": "Kan WebBrain een korting vervangen of iets kopen?",
+          "a": "WebBrain hoort een code alleen te vervangen als de oorspronkelijke code weer kan worden toegepast. Controleer je kortingen voordat je betaalt. De zoekactie stopt voordat je de bestelling plaatst."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "AI-assistent voor boodschappen",
+      "title": "Van maaltijdidee naar winkelmandje",
+      "metaTitle": "Ingrediënten voor je recept kopen met AI | WebBrain",
+      "metaDescription": "Vul je mandje aan de hand van een recept bij Walmart of Getir. Geef WebBrain je budget en favoriete merken door en controleer de ingrediënten voor je afrekent.",
+      "lede": "Vertel WebBrain wat je gaat maken en hoe je het liefst boodschappen doet. Probeer voor dezelfde kaastosti eens een voordelig mandje en een mandje met je favoriete merken.",
+      "example": {
+        "type": "groceries",
+        "label": "Voorbeeldmandje",
+        "options": [
+          {
+            "label": "Voordelig",
+            "prompt": "Koop de ingrediënten voor twee kaastosti’s. Doe huismerkproducten voor in totaal minder dan 12 Amerikaanse dollar in mijn mandje. Vraag het eerst als je iets wilt vervangen en stop voordat je naar de kassa gaat.",
+            "items": [
+              "Tostibrood",
+              "Plakken cheddar",
+              "Huismerk roomboter"
+            ]
+          },
+          {
+            "label": "Luxe",
+            "prompt": "Koop de ingrediënten voor twee kaastosti’s. Doe zuurdesembrood, gerijpte cheddar en mijn vaste merk roomboter in mijn mandje. Vraag het eerst als je iets wilt vervangen en stop voordat je naar de kassa gaat.",
+            "items": [
+              "Zuurdesembrood",
+              "Gerijpte cheddar",
+              "Favoriete roomboter"
+            ]
+          }
+        ],
+        "subtotal": "Subtotaal zonder toeslagen",
+        "copy": "Prompt kopiëren",
+        "copied": "Gekopieerd",
+        "fallback": "Selecteer de tekst om te kopiëren",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Kies een winkel in de buurt",
+          "body": "Open de bezorgsite van je supermarkt en stel je bezorggebied in. Kijk welke winkel open is en of je via de browser kunt bestellen."
+        },
+        {
+          "title": "Beschrijf je maaltijd",
+          "body": "Vraag WebBrain de ingrediënten te zoeken en in je mandje te leggen. Geef het aantal porties, de merken en je budget door. Heb je nog boter? Zeg dat er dan bij."
+        },
+        {
+          "title": "Controleer je mandje",
+          "body": "Controleer verpakkingsgroottes, voorraad en vervangende producten. Bekijk het minimale bestelbedrag, de bezorgkosten en de totaalprijs voordat je zelf bestelt."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kan ik mijn voorkeuren bewaren?",
+          "a": "Ja. Zet het [gebruikersgeheugen](/docs/settings/#memory) aan en typ na `/memory --add` een voorkeur zoals ‘Huismerken voor basisproducten en gerijpte cheddar voor tosti’s’."
+        },
+        {
+          "q": "Werkt dit met plaatselijke bezorgdiensten?",
+          "a": "Stel eerst je bezorggebied in. Probeer de buurtsuper, Walmart, Getir of Yemeksepeti Mahalle als je via de website kunt bestellen. Probeer in India Swiggy Instamart. Stappen die alleen in de app kunnen, voer je zelf uit."
+        },
+        {
+          "q": "Wat als een merk uitverkocht is?",
+          "a": "Vraag WebBrain twee alternatieven met prijzen per eenheid te tonen en je keuze af te wachten. Heb je dieetbeperkingen? Controleer dan zelf het etiket."
+        }
+      ]
     }
   ]
 }

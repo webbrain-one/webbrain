@@ -2581,6 +2581,185 @@
         "href": "/docs/",
         "body": "Standardmäßig schreibgeschützt, freigabepflichtige Aktionen und jeder Lauf zeigt seine Schritte — warum es neben Ihrer Ticket-Warteschlange sicher ist."
       }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "Assistent für Support-E-Mails",
+      "title": "So setzt du die Anleitung aus einer Support-Mail um",
+      "metaTitle": "Anleitung aus einer Support-Mail mit KI umsetzen | WebBrain",
+      "metaDescription": "Folge mit WebBrain der Support-Anleitung aus Gmail oder Outlook. Finde die Kontoeinstellung, trage die neue Auszahlungsschwelle ein und prüfe sie vor dem Speichern.",
+      "lede": "Der Support hat dir erklärt, wie du eine Einstellung änderst. Bitte WebBrain, sie auf der Website zu finden und die Änderung für dich vorzubereiten.",
+      "example": {
+        "type": "support-reply",
+        "label": "Beispielantwort vom Support",
+        "reply": "Du kannst die Auszahlungsschwelle in deinen Kontoeinstellungen ändern. Der niedrigste zulässige Wert liegt bei 0.11 XMR. Zum Speichern brauchst du dein Passwort.",
+        "requestLabel": "Deine Anweisung",
+        "prompt": "Kannst du meine Auszahlungsschwelle wie vom Support vorgeschlagen auf 0.11 XMR senken? Halte vor dem Speichern an. Falls die Website Änderungen automatisch speichert, zeig mir nur das Feld.",
+        "copy": "Anweisung kopieren",
+        "copied": "Kopiert",
+        "fallback": "Markiere den Text, um ihn zu kopieren",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "Öffne die Website selbst",
+          "body": "Nutze ein vertrauenswürdiges Lesezeichen, melde dich an und prüfe, ob du im richtigen Konto bist. Öffne WebBrain neben der Seite mit den Einstellungen."
+        },
+        {
+          "title": "Gib eine einzige Anweisung",
+          "body": "Kopiere nur den relevanten Satz aus Gmail oder Outlook in WebBrain und ergänze deine eigene Bitte. Lass Namen, Ticketnummern und Kontodaten weg."
+        },
+        {
+          "title": "Prüfe die neue Schwelle",
+          "body": "In diesem Beispiel sinkt die Schwelle von 1 auf 0.11 XMR. Prüfe Betrag, Einheit und zulässigen Bereich auf der Website. Gib dein Passwort selbst ein und speichere die Änderung."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kann eine E-Mail eine Änderung autorisieren?",
+          "a": "Nein. Du entscheidest, was passieren soll. Wenn eine Nachricht nach deinem Passwort fragt oder dir ein unbekannter Link verdächtig vorkommt, prüfe die Angaben auf der offiziellen Hilfeseite des Dienstes."
+        },
+        {
+          "q": "Was ist, wenn die Einstellung fehlt?",
+          "a": "Lass dir von WebBrain zeigen, was es gefunden hat. Falls für dein Konto andere Grenzwerte gelten, lass die Einstellung unverändert und frag beim Support nach."
+        },
+        {
+          "q": "Muss ich die ganze E-Mail teilen?",
+          "a": "Nein. Eine kurze Zusammenfassung in eigenen Worten genügt. Gib keine Passwörter, Wallet-Adressen oder Bestätigungscodes in den Chat ein. Mehr über [Berechtigungen und Seitenzugriff](/docs/safety/)."
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "Gutscheinfinder fürs Onlineshopping",
+      "title": "Gutscheincodes mit einem Klick finden",
+      "metaTitle": "Gutscheinfinder mit einem Klick für Chrome und Firefox | WebBrain",
+      "metaDescription": "Suche mit WebBrain Gutscheincodes für Amazon, Hepsiburada und Trendyol. Prüfe in unterstützten Warenkörben vor dem Bezahlen, wie viel du wirklich sparst.",
+      "lede": "Du kaufst gerade online ein? Starte die Gutscheinsuche in der Seitenleiste von WebBrain. Sieh vor dem Bezahlen, welche Codes der Shop akzeptiert und wie viel du sparst.",
+      "example": {
+        "type": "coupon",
+        "label": "Beispielwarenkorb",
+        "item": "Canvas-Rucksack",
+        "shipping": "Versand",
+        "action": "Gutscheincodes finden",
+        "expired": "Abgelaufen",
+        "discount": "10 % Rabatt auf den Artikel",
+        "total": "Gesamt",
+        "saving": "Du sparst 6 US-Dollar",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "Öffne eine Shopseite",
+          "body": "Öffne in einem unterstützten Shop wie Best Buy, Etsy oder Trendyol eine Produktseite, den Warenkorb oder die Kasse. Starte einen neuen Chat in WebBrain."
+        },
+        {
+          "title": "Klicke auf „Find coupon codes“",
+          "body": "Du findest die Schaltfläche unter „Vorgeschlagene Aktionen“. WebBrain prüft zuerst die Angebote des Shops und sucht dann nach bis zu fünf weiteren Codes. Erteile die angeforderten Berechtigungen."
+        },
+        {
+          "title": "Prüfe den Endpreis",
+          "body": "Wenn das Gutscheinfeld sichtbar ist, kann WebBrain die Codes einzeln ausprobieren. Prüfe, ob der Shop den Code akzeptiert und sich der Rabatt oder der Gesamtbetrag ändert."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie prüfe ich einen Gutschein bei Amazon, Hepsiburada oder Trendyol?",
+          "a": "Prüfe bei Amazon, ob das Angebot für dein Modell und den gewählten Händler gilt. Vergleiche bei Hepsiburada oder Trendyol den Endbetrag im Warenkorb mit dem Preis nach dem bisherigen Rabatt. Die Schaltfläche erscheint je nach Seite."
+        },
+        {
+          "q": "Warum sehe ich die Schaltfläche nicht?",
+          "a": "Das hängt vom Shop und der jeweiligen Seite ab. Öffne einen Warenkorb mit Artikeln und starte einen neuen Chat oder frage „Welche öffentlichen Gutscheincodes gibt es für diesen Shop?“"
+        },
+        {
+          "q": "Was passiert, wenn es kein Gutscheinfeld gibt?",
+          "a": "WebBrain kann ungeprüfte Codes auflisten. Es legt keine Artikel in den Warenkorb und geht nicht zur Kasse, nur um einen Code auszuprobieren."
+        },
+        {
+          "q": "Ersetzt WebBrain meinen Rabatt oder kauft etwas?",
+          "a": "WebBrain soll einen Code nur ersetzen, wenn sich der ursprüngliche Code wiederherstellen lässt. Prüfe vor dem Bezahlen alle Rabatte. Die Gutscheinsuche endet vor dem Absenden der Bestellung."
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "KI-Einkaufsassistent für Lebensmittel",
+      "title": "Von der Rezeptidee zum Warenkorb",
+      "metaTitle": "Rezeptzutaten mit KI einkaufen | WebBrain",
+      "metaDescription": "Kauf nach Rezept auf Seiten wie Walmart oder Getir ein. Sag WebBrain dein Budget und deine Lieblingsmarken und prüfe die Zutaten vor dem Bezahlen.",
+      "lede": "Sag WebBrain, was du kochst und wie du gerne einkaufst. Vergleiche für dieselben gegrillten Käsesandwiches die günstige Variante mit deinen Lieblingsmarken.",
+      "example": {
+        "type": "groceries",
+        "label": "Beispielwarenkorb",
+        "options": [
+          {
+            "label": "Günstig",
+            "prompt": "Kauf mir die Zutaten für zwei gegrillte Käsesandwiches. Leg Eigenmarken für insgesamt unter 12 US-Dollar in den Warenkorb. Frag mich vor jedem Ersatz und halte an, bevor du zur Kasse gehst.",
+            "items": [
+              "Toastbrot",
+              "Cheddar in Scheiben",
+              "Butter der Eigenmarke"
+            ]
+          },
+          {
+            "label": "Premium",
+            "prompt": "Kauf mir die Zutaten für zwei gegrillte Käsesandwiches. Leg Sauerteigbrot, gereiften Cheddar und meine übliche Buttermarke in den Warenkorb. Frag mich vor jedem Ersatz und halte an, bevor du zur Kasse gehst.",
+            "items": [
+              "Sauerteigbrot",
+              "Gereifter Cheddar",
+              "Lieblingsbutter"
+            ]
+          }
+        ],
+        "subtotal": "Zwischensumme ohne Gebühren",
+        "copy": "Prompt kopieren",
+        "copied": "Kopiert",
+        "fallback": "Zum Kopieren den Text markieren",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "Laden vor Ort wählen",
+          "body": "Öffne die Website deines Lieferdienstes und gib dein Liefergebiet an. Prüfe, welcher Laden geöffnet ist und ob du im Browser bestellen kannst."
+        },
+        {
+          "title": "Gericht beschreiben",
+          "body": "Bitte WebBrain, die Zutaten zu suchen und in den Warenkorb zu legen. Nenne Portionen, Marken und Budget. Du hast schon Butter? Sag es dazu."
+        },
+        {
+          "title": "Warenkorb prüfen",
+          "body": "Kontrolliere Packungsgrößen, Verfügbarkeit und Ersatzartikel. Prüfe Mindestbestellwert, Lieferkosten und Endpreis, bevor du selbst bestellst."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kann ich meine Vorlieben speichern?",
+          "a": "Ja. Aktiviere den [Benutzerspeicher](/docs/settings/#memory) und gib nach `/memory --add` eine Vorliebe ein, etwa „Eigenmarken für Grundnahrungsmittel, gereifter Cheddar für Sandwiches“."
+        },
+        {
+          "q": "Geht das auch mit lokalen Lieferdiensten?",
+          "a": "Gib zuerst dein Liefergebiet an. Probier den Laden um die Ecke, Walmart, Getir oder Yemeksepeti Mahalle, sofern du dort im Browser bestellen kannst. In Indien bietet sich Swiggy Instamart an. Schritte, die nur in der App gehen, übernimmst du selbst."
+        },
+        {
+          "q": "Was, wenn eine Marke ausverkauft ist?",
+          "a": "Bitte WebBrain, zwei Alternativen mit Grundpreisen zu zeigen und auf deine Wahl zu warten. Wenn du bestimmte Lebensmittel meiden musst, prüfe selbst das Etikett."
+        }
+      ]
     }
   ]
 }
