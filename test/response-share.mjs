@@ -43,6 +43,8 @@ test('response share modules, styles, and locale copy stay byte-identical across
     const slice = sidepanel.slice(start, start + 2200);
     assert.match(slice, /readTrace:\s*async\s*\(tabId,\s*runId\)\s*=>\s*\{\s*if\s*\(!runId\)\s*return null;/, `${build}: readTrace must return null when runId is absent`);
     assert.doesNotMatch(slice, /listRuns/, `${build}: readTrace must not fall back to unrelated runs in the conversation`);
+    assert.doesNotMatch(slice, /providerPickerLabel/, `${build}: share attribution must not read current composer model picker`);
+    assert.doesNotMatch(slice, /mode:\s*\(\)\s*=>\s*agentMode/, `${build}: share attribution must not read current composer mode`);
   }
 });
 
@@ -152,7 +154,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
       const messages = document.getElementById('messages');
       messages.innerHTML = `
         <div class="message user"><div class="message-content"><div class="message-text">Summarize the quarterly report</div></div></div>
-        <div class="message assistant" data-run-id="run_test_1">
+        <div class="message assistant" data-run-id="run_test_1" data-run-mode="ask">
           <div class="message-content">
             <div class="steps-container">
               <div class="step-item done" data-tool="read_page"><span class="step-icon check">✓</span><span class="step-label">Read page</span><button class="step-details-toggle">Details</button></div>
@@ -174,8 +176,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
         tab: () => 42,
         toast: (msg) => { window.__lastToast = msg; },
         uiScaleZoom: () => 1,
-        model: () => 'WebBrain Compass',
-        mode: () => 'ask',
+        model: (assistantEl) => String(assistantEl?.dataset?.model || '').trim(),
+        mode: (assistantEl) => String(assistantEl?.dataset?.runMode || '').trim(),
         getTab: async () => ({ id: 42, url: 'https://alice:pw@example.org/q4-report', title: 'Q4 Report' }),
         deviceId: async () => {
           if (window.__mode === 'race' || window.__mode === 'close-during-device') {
@@ -188,7 +190,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
           window.__readTraceCalls = (window.__readTraceCalls || 0) + 1;
           if (window.__mode === 'dom-fallback') return null;
           return {
-            run: { runId, mode: 'ask', model: 'WebBrain Compass', status: 'completed', durationMs: 1200, stepCount: 1, toolCallCount: 1 },
+            run: { runId, mode: 'act', model: 'WebBrain Compass', status: 'completed', durationMs: 1200, stepCount: 1, toolCallCount: 1 },
             events: [{ seq: 1, ts: 1000, kind: 'tool', data: { name: 'read_page', resultStatus: 'ok', latencyMs: 150 } }],
           };
         },
@@ -243,6 +245,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.match(firstReq.body.response_text, /Operating margin improved/);
     assert.equal(firstReq.body.prompt, 'Summarize the quarterly report');
     assert.equal(firstReq.body.source_url, 'https://example.org/q4-report');
+    assert.equal(firstReq.body.model, 'WebBrain Compass');
+    assert.equal(firstReq.body.mode, 'act');
     assert.equal(firstReq.body.trace.runId, 'run_test_1');
     assert.equal(firstReq.body.screenshot, PNG_1X1);
 
@@ -308,6 +312,8 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.locator('.rs-primary').click();
     await page.locator('.rs-url-input').waitFor({ state: 'visible' });
     const domTraceReq = await page.evaluate(() => window.__requests[3]);
+    assert.equal(domTraceReq.body.model, undefined, 'unavailable model attribution must be omitted rather than guessed from composer');
+    assert.equal(domTraceReq.body.mode, 'ask', 'mode falls back to the selected response dataset.runMode');
     assert.deepEqual(domTraceReq.body.trace.steps, [
       { seq: 1, kind: 'tool', label: 'Read page', tool: 'read_page', status: 'done' },
       { seq: 2, kind: 'tool', label: 'Click Submit', tool: 'click_ax', status: 'error' },
@@ -346,12 +352,14 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.evaluate(() => new Promise((r) => setTimeout(r, 30)));
     assert.equal(await page.evaluate(() => window.__requests.length), countBeforeCancel, 'closing dialog during deviceId() await must prevent publication');
 
-    // 6. Recovered / runless responses (no data-run-id) must never invoke readTrace or attach another run's trace.
+    // 6. Recovered / runless responses (no data-run-id or data-run-mode) must never invoke readTrace or fabricate model/mode attribution.
     const callsBeforeRunless = await page.evaluate(() => window.__readTraceCalls || 0);
     await page.evaluate(() => {
       window.__mode = 'normal';
       const assistant = document.querySelector('.message.assistant');
       delete assistant.dataset.runId;
+      delete assistant.dataset.runMode;
+      delete assistant.dataset.model;
       assistant.querySelector('.steps-container')?.remove();
     });
     await page.locator('.msg-share-btn').click({ force: true });
@@ -360,6 +368,12 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     assert.equal(await page.evaluate(() => window.__readTraceCalls || 0), callsBeforeRunless, 'runless response must not call host.readTrace');
     assert.equal(await page.locator('#rs-opt-trace').isDisabled(), true);
     assert.equal(await page.locator('#rs-opt-trace').isChecked(), false);
+    await page.locator('.rs-primary').click();
+    await page.locator('.rs-url-input').waitFor({ state: 'visible' });
+    const runlessReq = await page.evaluate(() => window.__requests[window.__requests.length - 1]);
+    assert.equal(runlessReq.body.model, undefined);
+    assert.equal(runlessReq.body.mode, undefined);
+    assert.equal(runlessReq.body.trace, undefined);
     await page.locator('.rs-close').click();
 
     assert.deepEqual(errors, []);

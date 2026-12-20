@@ -17303,8 +17303,11 @@ if (!isStandaloneWindow) {
     tab: () => currentTabId,
     toast: showComposerToast,
     uiScaleZoom,
-    model: () => providerPickerLabel?.textContent?.trim() || '',
-    mode: () => agentMode,
+    model: (assistantEl) => String(assistantEl?.dataset?.model || '').trim(),
+    mode: (assistantEl) => {
+      const runMode = String(assistantEl?.dataset?.runMode || '').trim().toLowerCase();
+      return ['ask', 'act', 'dev'].includes(runMode) ? runMode : '';
+    },
     dismissSelection: dismissSelectionAskAction,
     selectedTextForAssistant: (assistantEl) => {
       const sel = selectedAssistantAnswer();

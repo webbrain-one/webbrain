@@ -471,8 +471,15 @@ export function installResponseShare(host) {
     const runId = String(assistantEl?.dataset?.runId || '').trim();
     const domSteps = extractDomProgressSteps(assistantEl);
     const tabId = host.tab?.();
-    const modelLabel = cleanText(host.model?.() || '', 120);
-    const modeLabel = cleanText(host.mode?.() || '', 24).toLowerCase();
+    const domModel = cleanText(
+      (typeof host.model === 'function' ? host.model(assistantEl) : '') || assistantEl?.dataset?.model || '',
+      120,
+    );
+    const rawDomMode = cleanText(
+      (typeof host.mode === 'function' ? host.mode(assistantEl) : '') || assistantEl?.dataset?.runMode || '',
+      24,
+    ).toLowerCase();
+    const domMode = ['ask', 'act', 'dev'].includes(rawDomMode) ? rawDomMode : '';
 
     titleEl.textContent = t('sp.share.dialog.title');
     closeBtn.setAttribute('aria-label', t('sp.page.close'));
@@ -484,6 +491,8 @@ export function installResponseShare(host) {
       excerptText: initialExcerpt || fullText,
       sourceUrl: null,
       sourceTitle: '',
+      model: domModel,
+      mode: domMode,
       trace: domSteps.length ? buildShareTraceSummary({ domSteps }) : null,
       screenshot: null,
       screenshotReady: false,
@@ -640,6 +649,13 @@ export function installResponseShare(host) {
         const summary = loaded ? buildShareTraceSummary({ ...loaded, domSteps }) : state.trace;
         if (summary) {
           state.trace = summary;
+          if (summary.model) {
+            state.model = cleanText(summary.model, 120);
+          }
+          const runMode = cleanText(summary.mode || '', 24).toLowerCase();
+          if (['ask', 'act', 'dev'].includes(runMode)) {
+            state.mode = runMode;
+          }
           traceOpt.input.disabled = false;
           if (!userToggled.trace) {
             state.includeTrace = true;
@@ -712,8 +728,8 @@ export function installResponseShare(host) {
         ...(state.includePrompt && promptText ? { prompt: promptText } : {}),
         ...(state.includePage && state.sourceUrl ? { source_url: state.sourceUrl } : {}),
         ...(state.includePage && state.sourceTitle ? { source_title: state.sourceTitle } : {}),
-        ...(modelLabel ? { model: modelLabel } : {}),
-        ...(modeLabel && ['ask', 'act', 'dev'].includes(modeLabel) ? { mode: modeLabel } : {}),
+        ...(state.model ? { model: state.model } : {}),
+        ...(state.mode && ['ask', 'act', 'dev'].includes(state.mode) ? { mode: state.mode } : {}),
         ...(state.includeTrace && state.trace ? { trace: state.trace } : {}),
         ...(state.includeScreenshot && state.screenshot ? { screenshot: state.screenshot } : {}),
       };
