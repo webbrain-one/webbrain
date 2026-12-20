@@ -607,6 +607,10 @@
         {
           "q": "인용이 일치하면 답변이 맞다는 뜻인가요?",
           "a": "아닙니다. 일치는 텍스트를 찾는 데 도움이 될 뿐입니다. 주변 문단을 읽어 결론이 성립하는지, 어떤 예외가 적용되는지 확인하세요."
+        },
+        {
+          "q": "논문의 결론에 의문을 제기한 연구를 찾을 수 있나요?",
+          "a": "지원되는 논문 페이지에서 **논문 관련 작업 더 보기** 메뉴를 열고 누가 핵심 주장을 검증했는지 물어보세요. 직접 검증한 연구와 해당 논문을 인용만 한 연구를 구분해 보세요. [WebBrain과 alphaXiv의 연구 지원 기능 비교](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -789,7 +793,7 @@
         },
         {
           "title": "논문과 보고서",
-          "body": "방법, 결과, 유의 사항을 확인하세요. [논문 읽기 비교: WebBrain과 Moonlight](/ai-research-assistant/#webbrain-vs-moonlight)를 보세요."
+          "body": "지원되는 논문 페이지에서 재현 체크리스트를 요청하고 어떤 연구 방법이나 설정이 누락되었는지 확인하세요. [논문 읽기 비교: WebBrain과 Moonlight](/ai-research-assistant/#webbrain-vs-moonlight)를 보세요."
         },
         {
           "title": "약관과 정책",
@@ -1712,8 +1716,8 @@
           "body": "수업 전체에서 무엇이 다가오고 무엇이 위험한지 보세요."
         },
         {
-          "title": "더 빠르게 읽기",
-          "body": "논문을 훑은 뒤 근거를 따라가세요. [PDF 탐색 비교: WebBrain과 Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)를 보세요."
+          "title": "읽기 계획 세우기",
+          "body": "논문 한 편을 출발점으로 삼아 관련 논문 5편을 읽기 좋은 순서대로 추천해 달라고 하세요. [PDF 탐색 비교: WebBrain과 Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)를 보세요."
         }
       ],
       "faq": [
@@ -1816,6 +1820,33 @@
           ],
           "note": "WebBrain의 PDF 뷰어는 문서 내부 링크를 따라갑니다. 텍스트가 있는 100페이지 이하 PDF에서는 번호 라벨을 유일한 목적지와 일치시킬 수도 있습니다. 링크가 걸리지 않은 그림·표 라벨은 영어여야 합니다.",
           "sources": "[Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB)와 [Google Scholar 읽기 안내](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)를 참고하세요."
+        },
+        {
+          "heading": "연구 논문 읽기를 위한 WebBrain과 alphaXiv 비교",
+          "columns": [
+            "작업",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "결과 비교하기",
+              "비교 가능한 기준 결과와 정확한 수치를 텍스트 그래프로 보여 달라고 하세요.",
+              "채팅에서 @ 기호로 다른 논문을 언급해 벤치마크 결과를 비교하세요."
+            ],
+            [
+              "근거 확인하기",
+              "어떤 후속 연구가 핵심 주장을 검증하거나 그에 의문을 제기했는지 물어보세요.",
+              "참고문헌 항목에 마우스를 올려 인용된 논문을 미리 보고 나중에 읽을 수 있도록 저장하세요."
+            ],
+            [
+              "다음에 읽을 논문 고르기",
+              "논문 5편을 읽을 순서대로 추천하고 각각의 추천 이유를 알려 달라고 하세요.",
+              "저자와 연구실을 팔로우해 새 연구를 확인하세요."
+            ]
+          ],
+          "note": "두 도구 모두 기준 모델과 결과를 비교하고, 재현을 위한 체크리스트를 만들고, 논문 다섯 편을 읽을 순서를 제안하고, 후속 연구를 찾을 수 있습니다.",
+          "sources": "[Chrome Web Store의 alphaXiv](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [alphaXiv 소개](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1836,7 +1867,7 @@
         },
         {
           "title": "결과 확인하기",
-          "body": "**Summarize this paper**를 고르세요. 그다음 “기사처럼 내세우는 주장을 뒷받침하는 결과는 무엇이고, 실험의 한계는 뭐였나요?”라고 물어보세요."
+          "body": "바로가기 6개 아래에서 **논문 관련 작업 더 보기** 메뉴를 펼치세요. 논문에 나온 수치를 비교하거나 재현에 필요한 정보 중 빠진 항목을 표시한 체크리스트를 만들 수 있습니다."
         },
         {
           "title": "인용하기 전에",
@@ -1846,7 +1877,7 @@
       "capabilities": [
         {
           "title": "방법과 결과",
-          "body": "표본 크기, 비교군, 효과 크기를 물어보세요. 숫자는 원문 표에서 확인하세요."
+          "body": "같은 조건에서 시험한 기준 모델이나 방법 중 성능이 가장 좋은 것과 논문의 주요 결과를 그래프로 비교하세요. 원본 표와 대조해 수치와 단위를 확인하세요."
         },
         {
           "title": "저자 조사",
@@ -1863,8 +1894,8 @@
       ],
       "useCases": [
         {
-          "title": "읽을 것 고르기",
-          "body": "Google Scholar 결과 페이지에서 중복을 묶고 어떤 논문부터 열지 제안해 달라고 WebBrain에 요청하세요."
+          "title": "문헌 검토 계획 세우기",
+          "body": "토대를 마련한 연구부터 후속 검증 연구까지, 추가로 읽을 논문 5편을 순서대로 추천해 달라고 하세요. 각 논문에서 무엇을 눈여겨봐야 할지도 알려 줍니다."
         },
         {
           "title": "그림 읽기",
@@ -1891,6 +1922,10 @@
         {
           "q": "APA, MLA, BibTeX 인용문을 복사할 수 있나요?",
           "a": "네. 제목, 저자, 출판 연도가 제공되는 페이지에서 텍스트를 선택하세요. 더보기… → 복사 및 저장을 고르면 인용문 초안이 복사됩니다. 쓰기 전에 이름, 날짜, 형식을 원문과 대조하세요."
+        },
+        {
+          "q": "논문용 추가 기능 4가지는 어느 사이트에서 쓸 수 있나요?",
+          "a": "alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar 및 지원되는 출판사 사이트에서 개별 논문을 열어 보세요. 메뉴는 페이지 URL에 따라 달라집니다. Google Scholar 검색 결과, 임상시험 등록 정보, 일반 PDF에는 각각 다른 메뉴가 표시됩니다."
         }
       ],
       "tutorial": {
@@ -2049,7 +2084,7 @@
         },
         {
           "q": "임상 시험도 다루나요?",
-          "a": "ClinicalTrials.gov는 논문 리서치 동작이 담당하고, 의학 영역은 라벨, 화합물, 질환, 가이드를 다룹니다."
+          "a": "ClinicalTrials.gov의 임상시험 기록에는 인용 및 시험 상태 확인 도구가 있습니다. PubMed에서 발표된 논문을 열어 후속 연구를 찾거나 재현 체크리스트를 요청하세요."
         },
         {
           "q": "데이터는 어디서 오나요?",

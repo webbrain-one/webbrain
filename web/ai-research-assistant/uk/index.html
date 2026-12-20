@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "Так. Виділіть текст на сторінці, де є назва, автор і рік публікації. Виберіть «Ще…» → «Копіювати й зберегти», щоб скопіювати чернетку посилання. Перед використанням звірте імена, дати й оформлення з оригіналом."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "На яких сайтах доступні чотири додаткові дії для наукових статей?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Вони доступні на сторінках окремих статей на alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar та підтримуваних сайтах видавців. Меню залежить від адреси сторінки. Для результатів пошуку в Google Scholar, записів у реєстрах клінічних випробувань і звичайних PDF-файлів передбачено інші меню."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ WebBrain наводить формулу й масу 194.19 грама на мо
     <h2 id="how-title">Як це працює</h2>
     <div class="steps">
       <div class="step-card"><h3>Відкрийте статтю</h3><p>Почніть із підтримуваної сторінки журналу чи препринту. У бічній панелі відкрийте <strong>Дії на сторінці</strong>, щоб повернутися до інструментів для статті навіть під час чату.</p></div>
-      <div class="step-card"><h3>Перевірте висновок</h3><p>Виберіть <strong>Summarize this paper</strong>. Потім запитайте: «Який результат підтверджує головний тезис і якими були обмеження експерименту?»</p></div>
+      <div class="step-card"><h3>Перевірте висновок</h3><p>Розгорніть <strong>Інші дії зі статтею</strong> під шістьма кнопками швидких дій. Порівняйте наведені числа або складіть контрольний список, у якому зазначено, яких даних бракує для відтворення результатів.</p></div>
       <div class="step-card"><h3>Перш ніж цитувати</h3><p>Скористайтеся <strong>Check retraction &amp; status</strong>, потім <strong>Get citation &amp; BibTeX</strong>. Звірте назву, авторів і DOI з версією, яку ви читали.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ WebBrain наводить формулу й масу 194.19 грама на мо
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">Що він робить</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Методика та результати</h3><p>Запитайте про обсяг вибірки, групу порівняння та величину ефекту. Звірте цифри з початковою таблицею.</p></div>
+      <div class="feature-card"><h3>Методика та результати</h3><p>Порівняйте на графіку основний результат із найкращим результатом базових методів, випробуваних за тих самих умов. Звірте значення й одиниці вимірювання з оригінальною таблицею.</p></div>
       <div class="feature-card"><h3>Профілі авторів</h3><p>Перевіряйте афіліації, профілі ORCID і цитованість. Порівнюйте організації, щоб розрізняти авторів із подібними іменами.</p></div>
       <div class="feature-card"><h3>Коректури та ретракції</h3><p>Шукайте повідомлення в OpenAlex і Crossref. Покриття різне, тому заглядайте й на сторінку видавництва.</p></div>
       <div class="feature-card"><h3>Пов’язані статті та код</h3><p>Знаходьте цитовані статті, дані й код. <a href="/ai-web-research/uk/#webbrain-vs-mendeley-web-importer">WebBrain і Mendeley Web Importer: збирання джерел</a>.</p></div>
@@ -892,7 +900,7 @@ WebBrain наводить формулу й масу 194.19 грама на мо
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">Для чого його використовують</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>Оберіть, що читати</h3><p>Попросіть WebBrain згрупувати дублікати на сторінці результатів Google Scholar і підказати, яку статтю відкрити першою.</p></div>
+      <div class="feature-card"><h3>Спланувати огляд літератури</h3><p>Попросіть скласти план читання ще п’яти статей, від основоположних праць до пізніших досліджень, у яких перевіряли їхні висновки. Кожна рекомендація пояснює, на що звернути увагу.</p></div>
       <div class="feature-card"><h3>Розібрати графік</h3><p>Виберіть <strong>Пояснити фрагмент екрана</strong>, виділіть графік разом з його легендою й перегляньте обрізаний фрагмент, перш ніж надсилати його візуальній моделі.</p></div>
       <div class="feature-card"><h3>Порівняти два дослідження</h3><p>Збережіть фрагмент із кожної статті, а потім <a href="/ai-web-research/uk/">порівняйте фрагменти</a>, щоб з’ясувати, той самий показник вимірювали автори чи ні.</p></div>
       <div class="feature-card"><h3>Цитата в контексті</h3><p>Скористайтеся <strong>Копіювати із зазначенням джерела</strong>, щоб зберегти початкове формулювання із заголовком сторінки й посиланням, коли вони доступні.</p></div>
@@ -990,6 +998,34 @@ WebBrain наводить формулу й масу 194.19 грама на мо
     <p>Перегляньте <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> та <a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">посібник із читання Google Scholar</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">Порівняння WebBrain і alphaXiv для читання наукових статей</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">Задача</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Порівняти результати</th>
+          <td>Попросіть побудувати текстову діаграму зі зіставними базовими результатами й точними значеннями.</td>
+          <td>Згадайте інші статті в чаті за допомогою @, щоб порівняти результати тестів.</td>
+        </tr>
+        <tr>
+          <th scope="row">Перевірити докази</th>
+          <td>Запитайте, у яких пізніших дослідженнях перевіряли або ставили під сумнів основну тезу.</td>
+          <td>Наведіть вказівник на посилання в тексті, щоб переглянути цитовану статтю, і збережіть її на потім.</td>
+        </tr>
+        <tr>
+          <th scope="row">Вибрати, що читати далі</th>
+          <td>Попросіть добірку з п’яти статей у рекомендованому порядку читання з поясненням кожного вибору.</td>
+          <td>Підпишіться на авторів і лабораторії, щоб бачити їхні нові праці.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Обидва помічники можуть порівняти результати з базовими методами, скласти перелік кроків для відтворення дослідження, запропонувати порядок читання п’яти статей і знайти подальші роботи.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv у Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">Про alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">Питання й відповіді</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ WebBrain наводить формулу й масу 194.19 грама на мо
       <details class="faq-item">
         <summary>Чи можна скопіювати посилання в APA, MLA чи BibTeX?</summary>
         <div class="faq-a">Так. Виділіть текст на сторінці, де є назва, автор і рік публікації. Виберіть «Ще…» → «Копіювати й зберегти», щоб скопіювати чернетку посилання. Перед використанням звірте імена, дати й оформлення з оригіналом.</div>
+      </details>
+      <details class="faq-item">
+        <summary>На яких сайтах доступні чотири додаткові дії для наукових статей?</summary>
+        <div class="faq-a">Вони доступні на сторінках окремих статей на alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar та підтримуваних сайтах видавців. Меню залежить від адреси сторінки. Для результатів пошуку в Google Scholar, записів у реєстрах клінічних випробувань і звичайних PDF-файлів передбачено інші меню.</div>
       </details>
     </div>
   </section>

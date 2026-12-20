@@ -4,19 +4,173 @@ import { readFile } from 'node:fs/promises';
 import { chromium, firefox } from 'playwright';
 import { answerPassages, publicLinks } from '../src/chrome/src/ui/page-sources.js';
 import { comparisonPrompt, pageRecommendations } from '../src/chrome/src/ui/page-actions.js';
+import { pageRecommendations as firefoxRecommendations } from '../src/firefox/src/ui/page-actions.js';
 
+const analysisIds = ['paper-baselines', 'paper-reproduction', 'paper-reading-path', 'paper-followups'];
 const read = (build, file) => readFile(new URL('../src/' + build + '/' + file, import.meta.url), 'utf8');
 test('page actions share their implementation and preserve the existing paper menu', async () => {
   for (const path of ['src/content/page-reader.js', 'src/ui/page-actions.js', 'src/ui/page-sources.js', 'src/ui/page-actions.css']) {
     assert.equal(await read('chrome', path), await read('firefox', path));
   }
   const paper = pageRecommendations({ url: 'https://arxiv.org/abs/1706.03762' });
-  assert.equal(paper.length, 6);
+  assert.deepEqual(paper.slice(0, 6).map(a => a.id), [
+    'summarize-paper', 'paper-authors', 'paper-status', 'cite-paper', 'related-papers', 'paper-code-data',
+  ]);
+  assert.deepEqual(paper.slice(6).map(a => a.id), analysisIds);
   assert.ok(paper.every(action => action.mode === 'ask'));
   assert.match(paper[0].prompt, /verbatim/);
   const compound = pageRecommendations({ url: 'https://pubchem.ncbi.nlm.nih.gov/compound/2519' });
   assert.deepEqual(compound.map(item => item.id), ['summarize-compound']);
   assert.match(compound[0].prompt, /returned CID/);
+});
+
+function checkPaperRoutes(articles, otherPages) {
+  for (const recommend of [pageRecommendations, firefoxRecommendations]) {
+    for (const url of articles) {
+      const actions = recommend({ url });
+      assert.equal(actions[0]?.id, 'summarize-paper', url);
+      assert.deepEqual(actions.slice(6).map(a => a.id), analysisIds, url);
+      assert.ok(actions.every(a => a.mode === 'ask' && !a.prompt.includes('private-marker')), url);
+    }
+    for (const url of otherPages) {
+      const actions = recommend({ url });
+      assert.ok(!actions.some(a => a.id === 'summarize-paper' || a.group === 'paper-analysis'), url);
+    }
+  }
+}
+
+test('PubMed Central and PLOS recognize article, PDF and legacy routes without matching supplements', () => {
+  const pdf = 'https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0089172&type=printable';
+  const pmc = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8692462/';
+  checkPaperRoutes([
+    pmc + '?report=reader#abstract',
+    pmc + 'pdf/',
+    pmc + 'pdf/main.pdf',
+    'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9825438/?report=classic',
+    'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9825438/pdf/main.pdf',
+    'https://pubmed.ncbi.nlm.nih.gov/1/',
+    'https://www.ncbi.nlm.nih.gov/pubmed/1',
+    'https://europepmc.org/articles/PMC8692462?pdf=render',
+    'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0089172#sec001',
+    'https://journals.plos.org/plosmedicine/article?utm=private-marker&id=10.1371%2Fjournal.pmed.1000097',
+    'https://journals.plos.org/plosone/article/10.1371/journal.pone.0089172',
+    pdf,
+    'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=' + encodeURIComponent(pdf),
+  ], [
+    'https://pmc.ncbi.nlm.nih.gov/?term=arthritis',
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC/',
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC123x/',
+    'https://pmc.ncbi.nlm.nih.gov.example.org/articles/PMC8692462/',
+    'https://pubchem.ncbi.nlm.nih.gov/articles/PMC8692462/',
+    pmc + 'figure/F1/', pmc + 'table/T1/', pmc + 'bin/supplement.pdf',
+    'https://journals.plos.org/plosone/article',
+    'https://journals.plos.org/plosone/article?id=bad',
+    'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.1234567.s001',
+    'https://journals.plos.org/plosone/article/metrics?id=10.1371/journal.pone.1234567',
+    'https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.1234567&type=supplementary',
+    'https://journals.plos.org.example.org/plosone/article?id=10.1371/journal.pone.1234567',
+  ]);
+});
+
+test('publisher-specific abstracts, preprints and direct PDF routes exclude indexes and profiles', () => {
+  checkPaperRoutes([
+    'https://www.biorxiv.org/content/10.64898/2025.12.04.692352v1',
+    'https://www.medrxiv.org/content/10.64898/2026.07.14.26358058v1.full',
+    'https://www.biorxiv.org/content/10.1101/123456v2.full.pdf',
+    'https://openreview.net/pdf?id=fp6t3F669F',
+    'https://openreview.net/pdf/24cb9dc6c2a4c50707788036499f0633960d1dc1.pdf',
+    'https://academic.oup.com/ej/article-abstract/91/363/789/5220230',
+    'https://www.mdpi.com/2075-163X/14/8/822',
+    'https://www.mdpi.com/2076-3417/14/21/10001/pdf',
+    'https://www.mdpi.com/1424-8220/22/1/43/pdf-vor',
+    'https://www.cell.com/action/showPdf?pii=S1525-0016%2821%2900462-7',
+    'https://www.thelancet.com/action/showPdf?pii=S0140-6736(20)30567-5',
+    'https://elifesciences.org/reviewed-preprints/108748v2',
+    'https://egusphere.copernicus.org/preprints/2025/egusphere-2025-6350/',
+    'https://www.hindawi.com/journals/bmri/2020/1234567/',
+    'https://www.academia.edu/17767497/Theory_experiment_and_economics',
+    'https://ve.scielo.org/scielo.php?pid=S0798-97922005000100003&script=sci_arttext',
+    'https://www.scielo.br/j/iao/a/hTdh3vp3bzk7Yzn4zwXvXnk/?format=pdf&lang=en',
+  ], [
+    'https://www.biorxiv.org/content/about-biorxiv',
+    'https://www.medrxiv.org/content/10.64898/',
+    'https://openreview.net/pdf', 'https://openreview.net/profile?id=fp6t3F669F',
+    'https://academic.oup.com/ej/issue/91/363',
+    'https://www.mdpi.com/2075-163X/14/8',
+    'https://www.cell.com/action/showPdf?pii=private-marker',
+    'https://www.thelancet.com/action/showPdf',
+    'https://elifesciences.org/reviewed-preprints',
+    'https://egusphere.copernicus.org/preprints/2025/',
+    'https://www.hindawi.com/journals/bmri/2020/',
+    'https://www.academia.edu/search?q=example',
+    'https://ve.scielo.org/scielo.php?script=sci_issuetoc&pid=S0798-97922005000100003',
+    'https://www.scielo.br/j/iao/',
+  ]);
+});
+
+test('proceedings hosts distinguish primary papers from volumes and supplemental files', () => {
+  const neurips = 'https://proceedings.neurips.cc/paper_files/paper/2024/';
+  const cvf = 'https://openaccess.thecvf.com/content/CVPR2024/';
+  checkPaperRoutes([
+    'https://aclanthology.org/N19-1423/',
+    'https://aclanthology.org/2025.acl-long.1223.pdf',
+    'https://proceedings.mlr.press/v119/chen20j.html',
+    'https://proceedings.mlr.press/v119/chen20j/chen20j.pdf',
+    'https://papers.nips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html',
+    neurips + 'hash/40b9196c25fe1d64d87ca3a80a91d0ce-Abstract-Datasets_and_Benchmarks_Track.html',
+    neurips + 'file/b1a72c79ac7512df8d7b573f38143ac4-Paper-Conference.pdf',
+    cvf + 'html/Bai_Sequential_Modeling_Enables_Scalable_Learning_for_Large_Vision_Models_CVPR_2024_paper.html',
+    cvf + 'papers/Bai_Sequential_Modeling_Enables_Scalable_Learning_for_Large_Vision_Models_CVPR_2024_paper.pdf',
+  ], [
+    'https://aclanthology.org/N19-1000/',
+    'https://aclanthology.org/volumes/2025.acl-long/',
+    'https://aclanthology.org/2025.acl-long.0/',
+    'https://proceedings.mlr.press/v119/',
+    'https://proceedings.mlr.press/v119/chen20j/chen20j-supp.pdf',
+    'https://papers.nips.cc/paper/2017/',
+    neurips + 'file/b1a72c79ac7512df8d7b573f38143ac4-Supplemental-Conference.pdf',
+    cvf + 'supplemental/Bai_Sequential_Modeling_CVPR_2024_supplemental.pdf',
+  ]);
+});
+
+test('working papers, preprints and journal URLs require a specific record on the correct host', () => {
+  checkPaperRoutes([
+    'https://www.researchsquare.com/article/rs-3214718/v1.pdf',
+    'https://www.researchsquare.com/article/rs-3214718/v1',
+    'https://www.preprints.org/manuscript/202507.1747/v1',
+    'https://www.preprints.org/manuscript/202509.1562',
+    'https://www.nber.org/papers/w25719',
+    'https://www.nber.org/system/files/working_papers/w31010/w31010.pdf',
+    'https://papers.ssrn.com/sol3/papers.cfm?utm=private-marker&abstract_id=3116417',
+    'https://jamanetwork.com/journals/jama/fullarticle/2827429',
+    'https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.061102',
+    'https://journals.aps.org/prxquantum/pdf/10.1103/jsr3-2r5t',
+  ], [
+    'https://www.researchsquare.com/article/rs-3214718/v1/supplements',
+    'https://www.preprints.org/manuscript/202507',
+    'https://www.nber.org/papers',
+    'https://www.nber.org/system/files/working_papers/w31010/appendix.pdf',
+    'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=bogus',
+    'https://papers.ssrn.com.example.org/sol3/papers.cfm?abstract_id=3116417',
+    'https://jamanetwork.com/journals/jama/issue',
+    'https://journals.aps.org/prl/issues/116/6',
+  ]);
+});
+
+test('paper analysis separates comparable results, reproducibility, reading order and evidence', () => {
+  const actions = pageRecommendations({ url: 'https://www.nature.com/articles/s41467-026-12345-x' });
+  const [chart, checklist, path, tests] = actions.filter(a => a.group === 'paper-analysis');
+  assert.match(chart.prompt, /strongest comparable baseline/);
+  assert.match(chart.prompt, /exact values, units/);
+  assert.match(checklist.prompt, /reproduction checklist/);
+  assert.match(checklist.prompt, /mark unspecified details/);
+  assert.match(path.prompt, /five distinct papers/);
+  assert.match(path.prompt, /fewer than five/);
+  assert.match(tests.prompt, /Separate mere citations from direct tests/);
+  for (const a of [path, tests]) {
+    assert.match(a.prompt, /public bibliographic identifiers/);
+    assert.match(a.prompt, /link the primary sources/);
+  }
 });
 
 test('quotes take priority, unsafe links are excluded, comparisons are bounded and wrapped', () => {
@@ -80,6 +234,7 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     await page.evaluate(async () => {
       const noop = { addListener() {} };
       const tab = { id: 10, url: 'https://arxiv.org/abs/1706.03762', active: true, windowId: 1, incognito: false };
+      window.setTabUrl = url => { tab.url = url; };
       window.privateWindow = value => { tab.incognito = value; };
       window.copies = [];
       Object.defineProperty(navigator, 'clipboard', {
@@ -130,6 +285,32 @@ for (const [build, engine] of [['chrome', chromium], ['firefox', firefox]]) {
     const menu = page.locator('#page-actions');
     const open = () => page.locator('#btn-page-actions').click();
     const click = text => menu.getByText(text, {exact: true}).click();
+    const arxiv = 'https://arxiv.org/abs/1706.03762';
+    for (const [url, index] of [
+      ['https://pmc.ncbi.nlm.nih.gov/articles/PMC8692462/', 0],
+      ['https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0089172', 1],
+      ['https://openreview.net/pdf?id=fp6t3F669F', 2],
+      ['https://proceedings.mlr.press/v119/chen20j.html', 3],
+      ...analysisIds.map((_, i) => [arxiv, i]),
+    ]) {
+      await page.evaluate(value => window.setTabUrl(value), url);
+      await open();
+      const more = menu.locator('.paper-actions-more');
+      const toggle = more.locator('summary');
+      await toggle.waitFor();
+      assert.equal(await menu.locator('.pa-list > button:visible').count(), 6);
+      assert.equal(await more.locator('button:visible').count(), 0);
+      await toggle.press('Enter');
+      assert.equal(await more.locator('button:visible').count(), 4);
+      await more.locator('button').nth(index).click();
+      await menu.waitFor({ state: 'hidden' });
+      const action = await page.evaluate(() => window.log.pop());
+      assert.equal(action.id, analysisIds[index]);
+      assert.equal(action.mode, 'ask');
+      assert.equal(action.sourceUrl, url);
+      assert.equal(action.runOptions.tool, 'read_page');
+      if (url === arxiv) assert.match(action.prompt, /arxiv\.org\/pdf\/1706\.03762/);
+    }
     await open();
     await click('Check retraction & status');
     assert.deepEqual(await page.evaluate(() => window.log.map(a => [a.id, a.mode])), [['paper-status', 'ask']]);

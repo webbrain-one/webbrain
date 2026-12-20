@@ -862,6 +862,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': 'Mga iminungkahing aksyon',
+  'sp.recommended.paper_more': 'Iba pang aksyon para sa papel',
+  'sp.recommended.paper_baselines': 'Ihambing sa grap ang mga resulta sa pinakamahusay na mga baseline',
+  'sp.recommended.paper_reproduction': 'Gumawa ng checklist para ulitin ang pag-aaral',
+  'sp.recommended.paper_reading_path': 'Itakda ang pagkakasunod ng pagbasa sa limang papel',
+  'sp.recommended.paper_followups': 'Sino ang sumubok o kumuwestiyon sa pangunahing pahayag?',
   'sp.recommended.collapse': 'I-minimize ang mga iminungkahing aksyon',
   'sp.recommended.expand': 'Ipakita ang mga iminungkahing aksyon',
   'sp.recommended.download_options': 'Mga opsyon sa pag-download',

@@ -885,6 +885,11 @@ export default {
 
   // --- Scheduled tasks & scratchpad (added) ---
   'sp.recommended.title': 'Önerilen işlemler',
+  'sp.recommended.paper_more': 'Diğer makale işlemleri',
+  'sp.recommended.paper_baselines': 'Sonuçları en iyi referans yöntemlerle grafikte karşılaştır',
+  'sp.recommended.paper_reproduction': 'Sonuçları tekrarlamak için kontrol listesi hazırla',
+  'sp.recommended.paper_reading_path': 'Beş makalelik bir okuma sırası öner',
+  'sp.recommended.paper_followups': 'Ana iddiayı kimler sınadı veya sorguladı?',
   'sp.recommended.collapse': 'Önerilen işlemleri küçült',
   'sp.recommended.expand': 'Önerilen işlemleri göster',
   'sp.recommended.download_options': 'İndirme seçenekleri',

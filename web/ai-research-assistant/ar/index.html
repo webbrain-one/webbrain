@@ -94,6 +94,14 @@
             "@type": "Answer",
             "text": "نعم. حدّد نصًا في صفحة توفّر عنوانًا ومؤلفًا وسنة نشر. واختر المزيد… ← نسخ وحفظ لنسخ مسوّدة استشهاد. وتحقّق من الأسماء والتواريخ والتنسيق مقابل الأصل قبل استخدامه."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "ما المواقع التي تعرض الإجراءات الأربعة الإضافية للأوراق البحثية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ابحث عنها في صفحة الورقة البحثية على alphaXiv وarXiv وbioRxiv وmedRxiv وPubMed وPubMed Central وEurope PMC وPLOS وSemantic Scholar ومواقع الناشرين المدعومة. تتغيّر القائمة بحسب عنوان الصفحة. لنتائج Google Scholar وسجلات التجارب وملفات PDF العادية قوائم مختلفة."
+          }
         }
       ]
     }
@@ -866,7 +874,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <h2 id="how-title">كيف يعمل</h2>
     <div class="steps">
       <div class="step-card"><h3>افتح ورقة</h3><p>ابدأ من صفحة دورية أو مسوَّدة أولية مدعومة. وافتح <strong>إجراءات الصفحة</strong> في اللوحة الجانبية للعودة إلى أدوات الورقة أثناء المحادثة.</p></div>
-      <div class="step-card"><h3>تحقّق من النتيجة</h3><p>اختر <strong>Summarize this paper</strong>. ثم اسأل: «أي نتيجة تدعم الادعاء الرئيسي، وما قيود التجربة؟»</p></div>
+      <div class="step-card"><h3>تحقّق من النتيجة</h3><p>وسّع <strong>إجراءات إضافية للورقة البحثية</strong> أسفل الاختصارات الستة. قارِن الأرقام الواردة في الورقة أو أنشئ قائمة تحقق تبيّن التفاصيل الناقصة لإعادة إنتاج النتائج.</p></div>
       <div class="step-card"><h3>قبل أن تستشهد بها</h3><p>استخدم <strong>Check retraction &amp; status</strong>، ثم <strong>Get citation &amp; BibTeX</strong>. وتحقّق من العنوان والمؤلفين وDOI مقابل النسخة التي قرأتها.</p></div>
     </div>
   </section>
@@ -882,7 +890,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="capabilities-title">
     <h2 id="capabilities-title">ما الذي يفعله</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>المنهج والنتائج</h3><p>اسأل عن حجم العينة، ومجموعة المقارنة، وحجم الأثر. وتحقّق من الأرقام في الجدول الأصلي.</p></div>
+      <div class="feature-card"><h3>المنهج والنتائج</h3><p>اعرض النتيجة الرئيسية في رسم بياني مع أفضل طريقة مرجعية اختُبرت في الظروف نفسها. راجع القيم والوحدات في الجدول الأصلي.</p></div>
       <div class="feature-card"><h3>بحث المؤلفين</h3><p>اعثر على الانتماءات المهنية، وملفات ORCID، وأعداد الاستشهادات. وقارن المؤسسات للتمييز بين المؤلفين المتشابهة أسماؤهم.</p></div>
       <div class="feature-card"><h3>التصحيحات وقرارات السحب</h3><p>تحقّق من الإشعارات في OpenAlex وCrossref. والتغطية متفاوتة، لذا تحقّق من صفحة الناشر أيضًا.</p></div>
       <div class="feature-card"><h3>الأوراق ذات الصلة والأكواد</h3><p>اعثر على الأوراق المرجعية والبيانات والأكواد. اطّلع على <a href="/ai-web-research/ar/#webbrain-vs-mendeley-web-importer">مقارنة WebBrain وMendeley Web Importer في حفظ المصادر</a>.</p></div>
@@ -892,7 +900,7 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
   <section class="landing-section" aria-labelledby="useCases-title">
     <h2 id="useCases-title">لماذا يستخدمه الناس</h2>
     <div class="card-grid">
-      <div class="feature-card"><h3>اختر ما تقرأه</h3><p>اطلب من WebBrain تجميع النتائج المكررة في صفحة نتائج Google Scholar واقتراح الورقة التي تفتحها أولًا.</p></div>
+      <div class="feature-card"><h3>خطّط لمراجعة الأدبيات</h3><p>اطلب ترتيبًا لقراءة خمس أوراق أخرى، بدءًا من الأبحاث التأسيسية وصولًا إلى الاختبارات اللاحقة. يوضّح كل اقتراح ما ينبغي التركيز عليه عند القراءة.</p></div>
       <div class="feature-card"><h3>اقرأ مخططًا</h3><p>اختر <strong>شرح منطقة</strong>، وحدّد المخطط ووسيلة إيضاحه، ثم راجع الصورة المقتطعة قبل إرسالها إلى نموذج رؤية.</p></div>
       <div class="feature-card"><h3>قارن دراستين</h3><p>احفظ مقطعًا من كل مقال، ثم <a href="/ai-web-research/ar/">قارن المقاطع المحدّدة</a> لترى هل قاس المؤلفون النتيجة نفسها.</p></div>
       <div class="feature-card"><h3>احتفظ باقتباس في سياقه</h3><p>استخدم <strong>نسخ مع المصدر</strong> للإبقاء على الصياغة الأصلية مع عنوان الصفحة ورابطها عند التوفّر.</p></div>
@@ -990,6 +998,34 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
     <p>اطّلع على <a href="https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB" target="_blank" rel="noopener">Google Scholar PDF Reader</a> و<a href="https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html" target="_blank" rel="noopener">دليل القراءة في Google Scholar</a>.</p>
   </section>
 
+  <section class="landing-section product-comparison" id="webbrain-vs-alphaxiv" aria-labelledby="alphaxiv-title">
+    <h2 id="alphaxiv-title">مقارنة بين WebBrain وalphaXiv في قراءة الأوراق البحثية</h2>
+    <table aria-labelledby="alphaxiv-title">
+      <thead>
+        <tr><th scope="col">المهمة</th><th scope="col">WebBrain</th><th scope="col">alphaXiv</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">مقارنة النتائج</th>
+          <td>اطلب رسمًا بيانيًا نصيًا يبيّن الطرق المرجعية القابلة للمقارنة والقيم الدقيقة.</td>
+          <td>أشِر إلى أوراق أخرى باستخدام @ في المحادثة لمقارنة نتائج الاختبارات المعيارية.</td>
+        </tr>
+        <tr>
+          <th scope="row">التحقق من الأدلة</th>
+          <td>اسأل عن الدراسات اللاحقة التي اختبرت الادعاء الرئيسي أو شكّكت فيه.</td>
+          <td>مرّر المؤشر فوق المرجع لمعاينة الورقة المُستشهَد بها واحفظها لقراءتها لاحقًا.</td>
+        </tr>
+        <tr>
+          <th scope="row">اختيار ما تقرؤه لاحقًا</th>
+          <td>اطلب خمس أوراق مرتبة حسب تسلسل القراءة مع توضيح سبب اختيار كل منها.</td>
+          <td>تابع الباحثين والمختبرات للاطلاع على أعمالهم الجديدة.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>يمكن لكلا المساعدين مقارنة النتائج بالطرق المرجعية، وإعداد قائمة للتحقق من إمكانية تكرار الدراسة، واقتراح خمس أوراق بترتيب للقراءة، والبحث عن دراسات لاحقة.</p>
+    <p><a href="https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab" target="_blank" rel="noopener">alphaXiv على Chrome Web Store</a> · <a href="https://www.alphaxiv.org/about" target="_blank" rel="noopener">نبذة عن alphaXiv</a> · <a href="https://www.alphaxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a></p>
+  </section>
+
   <section class="landing-section" aria-labelledby="faq-title">
     <h2 id="faq-title">أسئلةٌ وإجاباتها</h2>
     <div class="faq-list">
@@ -1004,6 +1040,10 @@ main { width: var(--site-width); margin: 0 auto; padding: 0 0 72px; }
       <details class="faq-item">
         <summary>هل أستطيع نسخ استشهاد بصيغة APA أو MLA أو BibTeX؟</summary>
         <div class="faq-a">نعم. حدّد نصًا في صفحة توفّر عنوانًا ومؤلفًا وسنة نشر. واختر المزيد… ← نسخ وحفظ لنسخ مسوّدة استشهاد. وتحقّق من الأسماء والتواريخ والتنسيق مقابل الأصل قبل استخدامه.</div>
+      </details>
+      <details class="faq-item">
+        <summary>ما المواقع التي تعرض الإجراءات الأربعة الإضافية للأوراق البحثية؟</summary>
+        <div class="faq-a">ابحث عنها في صفحة الورقة البحثية على alphaXiv وarXiv وbioRxiv وmedRxiv وPubMed وPubMed Central وEurope PMC وPLOS وSemantic Scholar ومواقع الناشرين المدعومة. تتغيّر القائمة بحسب عنوان الصفحة. لنتائج Google Scholar وسجلات التجارب وملفات PDF العادية قوائم مختلفة.</div>
       </details>
     </div>
   </section>

@@ -1239,6 +1239,7 @@ const { AwsBedrockProvider: AwsBedrockProviderFx } = await import(
 );
 const {
   buildRecommendedActions: buildRecommendedActionsCh,
+  recommendedActionLimit: recommendedActionLimitCh,
   isDocumentTabUrl: isDocumentTabUrlCh,
   isPdfDocumentUrl: isPdfDocumentUrlCh,
   shouldShowRecommendedActions: shouldShowRecommendedActionsCh,
@@ -1247,6 +1248,7 @@ const {
 );
 const {
   buildRecommendedActions: buildRecommendedActionsFx,
+  recommendedActionLimit: recommendedActionLimitFx,
   isDocumentTabUrl: isDocumentTabUrlFx,
   isPdfDocumentUrl: isPdfDocumentUrlFx,
   shouldShowRecommendedActions: shouldShowRecommendedActionsFx,
@@ -25645,7 +25647,7 @@ test('Share this uses the same split-button dropdown pattern in Chrome and Firef
     assert.doesNotMatch(panel, /webbrainPromotionVariant|WEBBRAIN_PROMOTION_ACTION_IDS|createWebbrainPromotionIcon/, `${label}: legacy WebBrain promotion helpers should be removed`);
     assert.match(panel, /function sharePageControl\(button, options, sourceUrl = ''\)/, `${label}: sidepanel should provide the Share this split dropdown control`);
     assert.match(panel, /action\.shareOptions\?\.length[\s\S]*?sharePageControl\(btn, action\.shareOptions, sourceUrl\)/, `${label}: Share this should render with its right-hand dropdown`);
-    assert.match(panel, /const maxActions = isDocumentTabUrl\(sourceUrl\) \? 6 : 4;/, `${label}: document tabs should get the extra pill slots`);
+    assert.match(panel, /const maxActions = recommendedActionLimit\(sourceUrl\);/, `${label}: use the shared per-page suggestion limit`);
     assert.match(css, /\.recommended-video-download,\s*\.recommended-share-page \{[\s\S]*?display: flex;/, `${label}: Share this should reuse the split-button dropdown CSS pattern`);
     assert.match(css, /\.recommended-video-download::after,\s*\.recommended-share-page::after \{/, `${label}: Share this dropdown should render the chevron indicator`);
     assert.doesNotMatch(css, /\.recommended-action-chip-promotion\b/, `${label}: legacy promotion styles should be removed`);
@@ -26157,6 +26159,61 @@ test('X and LinkedIn profile pages get a person research suggestion', () => {
   }
 });
 
+test('advanced paper suggestions are read-only on research sites and recognize alphaXiv papers', () => {
+  for (const [build, limit, AgentClass] of [
+    [buildRecommendedActionsCh, recommendedActionLimitCh, AgentCh],
+    [buildRecommendedActionsFx, recommendedActionLimitFx, AgentFx],
+  ]) {
+    const agent = new AgentClass({ getActive: () => ({}) });
+    const actionsFor = url => build({ url }, { max: limit(url) });
+    const wrapped = 'chrome-extension://abcdefghijklmnopqrstuvwxyz123456/src/ui/pdf-handler.html?url=';
+    const urls = [
+      'https://arxiv.org/abs/1706.03762',
+      'https://pubmed.ncbi.nlm.nih.gov/12345678/',
+      'https://doi.org/10.1038/nature12345',
+      'https://openreview.net/forum?id=paper',
+      'https://www.alphaxiv.org/abs/1706.03762v7?utm=foo#main',
+      'https://alphaxiv.org/pt/pdf/1706.03762',
+      'https://www.alphaxiv.org/zh-TW/abs/hep-th/9711200v2',
+      'https://www.alphaxiv.org/id/abs/2611.society-ai-scientists',
+      wrapped + encodeURIComponent('https://www.alphaxiv.org/abs/1706.03762.pdf'),
+    ];
+    for (const url of urls) {
+      const actions = actionsFor(url);
+      const extra = actions.filter(a => a.group === 'paper-analysis');
+      assert.deepEqual(extra.map(a => a.id), [
+        'paper-baselines', 'paper-reproduction', 'paper-reading-path', 'paper-followups',
+      ], url);
+      assert.deepEqual(actions.slice(6), extra, url);
+      for (const action of extra) {
+        assert.equal(action.mode, 'ask');
+        assert.equal(action.runOptions.id, action.id);
+        assert.deepEqual(agent._recommendedActionFirstTool(
+          { recommendedAction: action.runOptions }, new Set(['read_page']),
+        ), { id: action.id, tool: 'read_page', args: { includeChrome: false } });
+      }
+    }
+    const alpha = actionsFor('https://www.alphaxiv.org/abs/1706.03762v7?prompt=untrusted');
+    assert.match(alpha[0].prompt, /arxiv\.org\/pdf\/1706\.03762v7/);
+    assert.match(alpha.find(a => a.id === 'cite-paper').prompt, /arxiv\.org\/bibtex\/1706\.03762\b/);
+    assert.ok(alpha.every(a => a.prompt.includes('alphaXiv summaries and comments') && !a.prompt.includes('prompt=untrusted')));
+    const native = actionsFor('https://www.alphaxiv.org/abs/2611.society-ai-scientists');
+    assert.ok(native.every(a => !/society-ai-scientists|arxiv\.org\/pdf\//i.test(a.prompt)));
+    const trial = actionsFor('https://clinicaltrials.gov/study/NCT03502551');
+    assert.equal(trial.length, 6);
+    assert.ok(trial.every(a => a.group !== 'paper-analysis'));
+    for (const url of [
+      'https://alphaxiv.org/', 'https://alphaxiv.org/about', 'https://alphaxiv.org/abs/1706.03762/comments',
+      'https://alphaxiv.org/abs/1706.03762v2foo', 'https://alphaxiv.org/abs/2613.bad-month',
+      'https://alphaxiv.org/api/abs/1706.03762', 'https://alphaxiv.org.example.com/abs/1706.03762',
+      'https://example.com/annual-report.pdf', 'https://arxiv.org/list/cs.AI/recent',
+    ]) {
+      assert.equal(limit(url), url.endsWith('.pdf') ? 6 : 4, url);
+      assert.equal(actionsFor(url).some(a => a.group === 'paper-analysis'), false, url);
+    }
+  }
+});
+
 test('scientific paper pages get paper, author, citation and related-work suggestions', () => {
   const paperPages = [
     { url: 'https://arxiv.org/abs/2501.12345', title: '[2501.12345] Example paper' },
@@ -26244,8 +26301,7 @@ test('scientific paper pages get paper, author, citation and related-work sugges
     assert.ok(wrapped.some((a) => a.id === 'summarize-pdf'), `${label}: wrapped extensionless PDF lost the document summary`);
     assert.equal(wrapped.some((a) => a.id === 'explain-page'), false, `${label}: wrapped extensionless PDF fell back to page explanation`);
 
-    // The side panel gives document tabs six pill slots, so every paper
-    // action is reachable in the real UI, not just in max-8 test builds.
+    // The six original paper actions remain at the top level.
     const six = build(paperPages[0], { max: 6 });
     for (const paperId of ['summarize-paper', 'paper-authors', 'paper-status', 'cite-paper', 'related-papers', 'paper-code-data']) {
       assert.ok(six.some((a) => a.id === paperId), `${label}: ${paperId} unreachable at the document-tab budget`);

@@ -607,6 +607,10 @@
         {
           "q": "¿Una cita coincidente demuestra que la respuesta es correcta?",
           "a": "No. La coincidencia te ayuda a localizar el texto. Lee el párrafo que la rodea para ver si la conclusión se sostiene y qué excepciones se aplican."
+        },
+        {
+          "q": "¿Puedo encontrar estudios que cuestionaron la conclusión de un artículo?",
+          "a": "Abre **Más acciones para el artículo** en un artículo compatible y pregunta quién puso a prueba la afirmación principal. Comprueba qué estudios la evaluaron directamente y cuáles se limitaron a citar el artículo. [Comparar WebBrain y alphaXiv para la investigación](/ai-research-assistant/#webbrain-vs-alphaxiv)"
         }
       ],
       "tutorial": {
@@ -788,7 +792,7 @@
         },
         {
           "title": "Artículos e informes",
-          "body": "Comprueba el método, los resultados y las limitaciones. Consulta [WebBrain y Moonlight comparados: lectura de artículos](/ai-research-assistant/#webbrain-vs-moonlight)."
+          "body": "En los artículos compatibles, pide una lista de verificación para reproducir los resultados y comprueba qué datos faltan sobre los métodos o la configuración. Consulta [WebBrain y Moonlight comparados: lectura de artículos](/ai-research-assistant/#webbrain-vs-moonlight)."
         },
         {
           "title": "Términos y políticas",
@@ -1710,8 +1714,8 @@
           "body": "Mira qué vence y qué está en riesgo en tus cursos."
         },
         {
-          "title": "Lee más rápido",
-          "body": "Échale un vistazo a un artículo y sigue después la evidencia. [Compara la navegación de PDF en WebBrain y Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
+          "title": "Planifica tus lecturas",
+          "body": "Empieza con un artículo y pide otros cinco relacionados en el orden de lectura recomendado. [Compara la navegación de PDF en WebBrain y Google Scholar PDF Reader](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)."
         }
       ],
       "faq": [
@@ -1814,6 +1818,33 @@
           ],
           "note": "El visor de PDF de WebBrain sigue los enlaces internos. En PDF de texto de hasta 100 páginas, también puede hacer coincidir una etiqueta numerada con un destino único. Las etiquetas de figuras y tablas sin enlace deben estar en inglés.",
           "sources": "Consulta [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB) y la [guía de lectura de Google Scholar](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)."
+        },
+        {
+          "heading": "WebBrain y alphaXiv para leer artículos científicos",
+          "columns": [
+            "Tarea",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "Comparar resultados",
+              "Pide un gráfico en formato de texto con resultados de referencia comparables y valores exactos.",
+              "Menciona otros artículos con @ en el chat para comparar los resultados de las pruebas de rendimiento."
+            ],
+            [
+              "Verificar la evidencia",
+              "Pregunta qué estudios posteriores pusieron a prueba o cuestionaron la afirmación principal.",
+              "Pasa el cursor sobre una referencia para ver una vista previa del artículo citado y guárdalo para más tarde."
+            ],
+            [
+              "Elegir qué leer después",
+              "Pide cinco artículos en orden de lectura y una razón para leer cada uno.",
+              "Sigue a autores y laboratorios para conocer sus nuevos trabajos."
+            ]
+          ],
+          "note": "Ambos asistentes pueden comparar resultados con métodos de referencia, preparar una lista para reproducir el estudio, ordenar cinco lecturas y buscar estudios posteriores.",
+          "sources": "[alphaXiv en Chrome Web Store](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [Acerca de alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
         }
       ],
       "slug": "ai-research-assistant",
@@ -1834,7 +1865,7 @@
         },
         {
           "title": "Comprueba el hallazgo",
-          "body": "Elige **Summarize this paper**. Después pregunta «¿qué resultado respalda la afirmación principal y cuáles fueron los límites del experimento?»."
+          "body": "Despliega **Más acciones para el artículo** debajo de los seis accesos directos. Compara las cifras publicadas o crea una lista de verificación que indique qué datos faltan para reproducir los resultados."
         },
         {
           "title": "Antes de citarlo",
@@ -1844,7 +1875,7 @@
       "capabilities": [
         {
           "title": "Métodos y resultados",
-          "body": "Pide el tamaño de la muestra, el grupo de comparación y el tamaño del efecto. Contrasta las cifras con la tabla original."
+          "body": "Compara en un gráfico el resultado principal con el mejor resultado de referencia obtenido en las mismas condiciones. Comprueba los valores y las unidades en la tabla original."
         },
         {
           "title": "Investigación de autores",
@@ -1861,8 +1892,8 @@
       ],
       "useCases": [
         {
-          "title": "Elige qué leer",
-          "body": "Pide a WebBrain que agrupe los duplicados en una página de resultados de Google Scholar y sugiera qué artículo abrir primero."
+          "title": "Planificar una revisión bibliográfica",
+          "body": "Pide un itinerario de lectura de cinco artículos más, desde los trabajos fundamentales hasta los estudios posteriores que pusieron a prueba sus resultados. Cada recomendación explica en qué fijarte al leer."
         },
         {
           "title": "Lee un gráfico",
@@ -1889,6 +1920,10 @@
         {
           "q": "¿Puedo copiar una cita en APA, MLA o BibTeX?",
           "a": "Sí. Selecciona texto en una página que ofrezca título, autor y año de publicación. Elige Más… → Copiar y guardar para copiar un borrador de cita. Revisa nombres, fechas y formato contra el original antes de usarlo."
+        },
+        {
+          "q": "¿En qué sitios aparecen las cuatro acciones adicionales para artículos?",
+          "a": "Las encontrarás en las páginas de artículos individuales de alphaXiv, arXiv, bioRxiv, medRxiv, PubMed, PubMed Central, Europe PMC, PLOS, Semantic Scholar y las editoriales compatibles. El menú depende de la URL de la página. Los resultados de Google Scholar, las fichas de ensayos clínicos y los PDF comunes tienen otros menús."
         }
       ],
       "tutorial": {
@@ -2046,7 +2081,7 @@
         },
         {
           "q": "¿Cubre ensayos clínicos?",
-          "a": "ClinicalTrials.gov lo gestionan las acciones de artículos de investigación; la parte médica cubre prospectos, compuestos, afecciones y guías."
+          "a": "Las fichas de ClinicalTrials.gov tienen herramientas para citar los ensayos y consultar su estado. Abre el estudio publicado en PubMed para buscar estudios de seguimiento o pedir una lista de verificación para reproducir los resultados."
         },
         {
           "q": "¿De dónde salen los datos?",
