@@ -422,6 +422,12 @@ values, which decision model is in use,
 archive extraction and who may use the endpoints (keyless local apps,
 extensions, refused web pages, DNS rebinding, network access with the key).
 
+To check transcription with the installed Whisper CLI on Windows, Linux or
+Intel macOS, set `TEST_SPEECH_WAV` to the absolute path of a spoken sample
+(mono PCM16, 16 kHz, 44-byte WAV header). Run
+`go test -count=1 -run TestWhisperCLI ./internal/speech` from this directory.
+The real speech test uses the existing model and skips when no sample is set.
+
 The product site lives in `web/` (the main website's 22 languages, built by
 `python3 web/build.py`); see `web/README.md`.
 
