@@ -1,6 +1,6 @@
 ---
 title: >
-  WebBrain Compass Tiny v2: نموذج صغير وتوجيه أدق للأدوات
+  WebBrain Compass Tiny v2: نموذج صغير وتوجيه أكثر دقة للأدوات
 slug: webbrain-compass-v2
 sortOrder: -283
 date: 2026-09-10
@@ -8,13 +8,13 @@ readTime: 2 min read
 description: >
   تعرّف على WebBrain Compass Tiny v2، نموذج توجيه الأدوات المبني على MiniCPM5-2B. قارن نتائجه بصيغة BF16 المدمجة مع 11 نموذجًا آخر، بما في ذلك نماذج مرجعية أكبر.
 excerpt: >
-  استنادًا إلى MiniCPM5-2B، تحقق Compass Tiny v2 16 إجراءً دقيقًا و41 تطابقًا على مستوى عائلة الأدوات من أصل 89 سيناريو. خطوة واعدة نحو التكامل مع WebBrain.
+  مبني على MiniCPM5-2B، يحقق Compass Tiny v2 16 إجراءً دقيقًا و41 تطابقًا على مستوى عائلة الأدوات من أصل 89 سيناريو. خطوة واعدة نحو التكامل مع WebBrain.
 titleTag: >
-  WebBrain Compass Tiny v2: توجيه الأدوات المبني على MiniCPM5 - مدونة WebBrain
+  WebBrain Compass Tiny v2: توجيه الأدوات القائم على MiniCPM5 - مدونة WebBrain
 ogTitle: >
   تعرّف على WebBrain Compass Tiny v2
 ogDescription: >
-  نموذج صغير ومتخصص في توجيه الأدوات: 16/89 إجراءً دقيقًا و41/89 تطابقًا على مستوى عائلة الأدوات في اختبار Compact routing لدينا.
+  نموذج صغير متخصص في توجيه الأدوات: 16/89 إجراءً دقيقًا و41/89 تطابقًا على مستوى عائلة الأدوات في اختبار التوجيه المدمج لدينا.
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 keywords:
@@ -28,18 +28,18 @@ tags:
   - MiniCPM5-2B
 html: true
 lede: >
-  **تعرّف على WebBrain Compass Tiny v2**، نموذجنا الصغير الجديد لاختيار أدوات متصفح WebBrain ومُعطياتها. استنادًا إلى MiniCPM5-2B، يُظهر تحسنًا كبيرًا في التوجيه مقارنةً بنموذجته الأساسية. نتوقع دمجه في WebBrain قريبًا، رهناً بالتحقق أثناء التشغيل وفحوصات الإصدار.
+  **تعرّف على WebBrain Compass Tiny v2**، نموذجنا الصغير الجديد لاختيار أدوات متصفح WebBrain ومعاملاتها. مبنيًا على MiniCPM5-2B، يُظهر تحسنًا كبيرًا في التوجيه مقارنة بالنموذج الأساسي. نتوقع دمجه في WebBrain قريبًا، رهناً بالتحقق أثناء التشغيل وبفحوصات الإصدار.
 ---
 
 ## ترقية مركّزة
 
-Compass Tiny v2 هو ضبط دقيق بتقنية LoRA لـ[MiniCPM5-2B من OpenBMB](https://huggingface.co/openbmb/MiniCPM5-2B) بنحو 2.6B من المعلمات. درّبناه لمدة حقبة واحدة على 7,311 مثالًا مُراجعًا، مع استبعاد 213 مثالًا للتحقق. مهامه توجيه متخصص للأدوات، لا استبدال لمخطط عام الأغراض.
+Compass Tiny v2 هو ضبط دقيق عبر LoRA لـ [MiniCPM5-2B من OpenBMB](https://huggingface.co/openbmb/MiniCPM5-2B) بنحو 2.6B من المعاملات. درّبناه على حقبة واحدة باستخدام 7,311 مثالًا مراجعًا، مع إبقاء 213 مثالًا للتحقق. مهمته توجيه متخصص للأدوات، لا استبدال مخطط عام.
 
-مقارنةً بالنموذج الأساسي المُختبَر بشكل منفصل، ينتقل النموذج المدمج بصيغة BF16 من **9 إلى 16 إجراءً دقيقًا** ومن **21 إلى 41 تطابقًا على مستوى عائلة الأدوات**. وتتراجع تغطية الاستدعاءات المهيكلة من 96 إلى 94 من أصل 100.
+مقارنة بالنموذج الأساسي المُختبَر بشكل منفصل، ينتقل النموذج المدمج بصيغة BF16 من **9 إلى 16 إجراءً دقيقًا** ومن **21 إلى 41 تطابقًا على مستوى عائلة الأدوات**. تتراجع تغطية الاستدعاءات المهيكلة من 96 إلى 94 من أصل 100.
 
 ## مقارنة واحدة، كل النماذج
 
-مرتبة حسب الإجراءات الدقيقة الصارمة، ثم التطابقات المرنة. تُدرج نماذج Qwen الأكبر كنقاط مرجعية. يستخدم كلا العمودين الشريطيين المقياس نفسه من 0–89.
+مرتبة حسب الإجراءات الدقيقة الصارمة، ثم حسب التطابقات المرنة. تُدرج نماذج Qwen الأكبر كنقاط مرجعية. يستخدم كلا العمودين الشريطيين المقياس نفسه من 0–89.
 
 <figure class="compass-comparison" aria-labelledby="compass-chart-caption">
 <style>
@@ -64,34 +64,34 @@ Compass Tiny v2 هو ضبط دقيق بتقنية LoRA لـ[MiniCPM5-2B من Ope
 .compass-comparison figcaption { color: var(--text-dim); font-size: 12px; line-height: 1.6; margin-top: 12px; }
 @media (min-width: 1140px) { .compass-comparison { width: 1060px; margin-left: calc((100% - 1060px) / 2); } }
 </style>
-<div class="chart-scroll" role="region" tabindex="0" aria-label="مخطط مقارنة النماذج؛ مرر أفقيًا لرؤية جميع الأعمدة">
+<div class="chart-scroll" role="region" tabindex="0" aria-label="مخطط مقارنة النماذج؛ مرّر أفقيًا لرؤية جميع الأعمدة">
 <table>
-<thead><tr><th scope="col">النموذج</th><th scope="col">المعلمات</th><th scope="col">الاستدعاءات المهيكلة</th><th scope="col">إجراء دقيق صارم</th><th scope="col">تطابق مرن على مستوى عائلة الأدوات</th><th scope="col">معدل التطابق المرن</th></tr></thead>
+<thead><tr><th scope="col">النموذج</th><th scope="col">المعاملات</th><th scope="col">الاستدعاءات المهيكلة</th><th scope="col">الإجراء الدقيق الصارم</th><th scope="col">تطابق عائلة الأدوات المرن</th><th scope="col">معدل التطابق المرن</th></tr></thead>
 <tbody>
 <tr><th scope="row">Qwen3.8-27B</th><td>27B</td><td>99<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:19.1011%"></i><b>17<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:43.8202%"></i><b>39<span class="denom"> / 89</span></b></span></td><td>43.8%</td></tr>
 <tr class="compass"><th scope="row">WebBrain Compass Tiny v2<small>BF16 مدمج · جديد</small></th><td>~2.6B</td><td>94<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:17.9775%"></i><b>16<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:46.0674%"></i><b>41<span class="denom"> / 89</span></b></span></td><td>46.1%</td></tr>
 <tr><th scope="row">Qwen3.5-4B</th><td>4B</td><td>89<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:17.9775%"></i><b>16<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:40.4494%"></i><b>36<span class="denom"> / 89</span></b></span></td><td>40.4%</td></tr>
 <tr><th scope="row">Gemma 4 E4B</th><td>7.5B</td><td>90<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:16.8539%"></i><b>15<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:48.3146%"></i><b>43<span class="denom"> / 89</span></b></span></td><td>48.3%</td></tr>
 <tr><th scope="row">Qwen3.6-35B-A3B</th><td>35B A3B</td><td>89<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:16.8539%"></i><b>15<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:47.1910%"></i><b>42<span class="denom"> / 89</span></b></span></td><td>47.2%</td></tr>
-<tr><th scope="row">Nanbeige4.2-3B</th><td>4.2B كما هو مُعلَن</td><td>89<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:14.6067%"></i><b>13<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:41.5730%"></i><b>37<span class="denom"> / 89</span></b></span></td><td>41.6%</td></tr>
+<tr><th scope="row">Nanbeige4.2-3B</th><td>4.2B بحسب التقرير</td><td>89<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:14.6067%"></i><b>13<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:41.5730%"></i><b>37<span class="denom"> / 89</span></b></span></td><td>41.6%</td></tr>
 <tr><th scope="row">Gemma 4 12B QAT</th><td>12B</td><td>90<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:13.4831%"></i><b>12<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:38.2022%"></i><b>34<span class="denom"> / 89</span></b></span></td><td>38.2%</td></tr>
 <tr><th scope="row">Qwen3.5-2B</th><td>2B</td><td>92<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:12.3596%"></i><b>11<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:31.4607%"></i><b>28<span class="denom"> / 89</span></b></span></td><td>31.5%</td></tr>
-<tr class="base"><th scope="row">MiniCPM5-2B base<small>النموذج الأساسي لـ Compass Tiny v2</small></th><td>~2.6B</td><td>96<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:10.1124%"></i><b>9<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:23.5955%"></i><b>21<span class="denom"> / 89</span></b></span></td><td>23.6%</td></tr>
+<tr class="base"><th scope="row">MiniCPM5-2B base<small>الأساس الذي بُني عليه Compass Tiny v2</small></th><td>~2.6B</td><td>96<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:10.1124%"></i><b>9<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:23.5955%"></i><b>21<span class="denom"> / 89</span></b></span></td><td>23.6%</td></tr>
 <tr><th scope="row">Gemma 4 E2B</th><td>4.6B</td><td>74<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:8.9888%"></i><b>8<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:50.5618%"></i><b>45<span class="denom"> / 89</span></b></span></td><td>50.6%</td></tr>
 <tr><th scope="row">WebBrain Compass Tiny v1</th><td>2.6B</td><td>81<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:4.4944%"></i><b>4<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:47.1910%"></i><b>42<span class="denom"> / 89</span></b></span></td><td>47.2%</td></tr>
 <tr><th scope="row">LFM2.5-2.6B base</th><td>2.6B</td><td>80<span class="denom"> / 100</span></td><td><span class="score strict"><i aria-hidden="true" style="width:4.4944%"></i><b>4<span class="denom"> / 89</span></b></span></td><td><span class="score loose"><i aria-hidden="true" style="width:38.2022%"></i><b>34<span class="denom"> / 89</span></b></span></td><td>38.2%</td></tr>
 </tbody>
 </table>
 </div>
-<figcaption id="compass-chart-caption">100 مطالبة في الدورة الأولى؛ 89 سيناريو مُقيَّمًا للإجراء التالي. يتطلب الوضع الصارم الأداة المرجعية ومُعطياتها. كما يمنح الوضع المرن نقاطًا للتطابقات بالاسم فقط والنصوص المكافئة في الطرفية. تقيس الاستدعاءات المهيكلة التنسيق لا الصحة. تُظهر الأشرطة العدد لا نجاح مهام المتصفح المنفذة. على الشاشات الضيقة، مرر المخطط أفقيًا.</figcaption>
+<figcaption id="compass-chart-caption">100 مطالبة من الدور الأول؛ 89 سيناريو للإجراء التالي مُقيَّمة. الصارم يتطلب الأداة المرجعية ومعاملاتها. المرن يمنح الفضل أيضًا للتطابقات بالاسم فقط وللنصوص الطرفية المكافئة. تقيس الاستدعاءات المهيكلة التنسيق، لا الصحة. تُظهر الأشرطة العدد، لا نجاح مهام المتصفح المنفذة. على الشاشات الضيقة، مرّر المخطط جانبيًا.</figcaption>
 </figure>
 
-يأتي Compass Tiny v2 متخلفًا بمطابقة دقيقة واحدة عن Qwen3.8-27B ومتقدمًا بمطابتين على مستوى عائلة الأدوات في هذه التشغيلات — نتيجة واعدة عند عُشر عدد المعلمات تقريبًا، وليست ادعاءً بقدرة بمستوى 27B بشكل عام.
+يتخلف Compass Tiny v2 بمطابقة دقيقة واحدة عن Qwen3.8-27B ويتقدم بمطابتين على مستوى عائلة الأدوات في هذه التشغيلات — نتيجة واعدة بنحو عُشر عدد المعاملات، وليست ادعاءً بقدرة عامة بمستوى 27B.
 
 ## ما التالي
 
-نسخة [المعاينة البحثية بصيغة BF16](https://huggingface.co/webbrain-one/webbrain-compass-tiny-v2) خاصة على Hugging Face. يعمل فريقنا على أعمال توافق ONNX؛ التكامل مخطط له وليس منجزًا بعد. ولا تزال فحوصات التشغيل والتحقق من تراخيص بيانات التدريب شروطًا مسبقة.
+[النسخة البحثية الأولية بصيغة BF16](https://huggingface.co/webbrain-one/webbrain-compass-tiny-v2) خاصة على Hugging Face. يعمل الفريق على توافق ONNX؛ التكامل مخطط له ولم يُطلق بعد. لا تزال فحوصات التشغيل وتسوية تراخيص بيانات التدريب متطلبات مسبقة.
 
-تجمع النتائج بين [مقارنتنا السابقة](/blog/compact-tool-routing-models-compared) وتشغيل منفصل للنموذج الأساسي MiniCPM5 أجراه المؤلف، و[تشغيل Compass Tiny v2 بصيغة BF16 المدمجة ونتائجه المحفوظة](https://github.com/webbrain-one/webbrain/blob/main/test/llm/analysis/webbrain-compass-v2-bf16-20260910.md). تختلف الواجهات الخلفية والدقة؛ هذه ليست مقارنة سرعة مضبوطة. لم تُنفَّذ إجراءات المتصفح. احتفظ Compass Tiny v2 باستجابة واحدة معطوبة بصيغة XML وأخفق في هدف التطابق المرن النسبي للمحوّل الذي حددناه سابقًا (41 مقابل 43)، لذا يبقى تجريبيًا.
+تجمع النتائج بين [مقارنتنا السابقة](/blog/compact-tool-routing-models-compared)، والتشغيل المنفصل للنموذج الأساسي MiniCPM5 الذي أجراه المؤلف، و[تشغيل BF16 المدمج والنتائج المحفوظة](https://github.com/webbrain-one/webbrain/blob/main/test/llm/analysis/webbrain-compass-v2-bf16-20260910.md) لـ Compass Tiny v2. تختلف الواجهات الخلفية والدقة؛ هذه ليست مقارنة سرعة مضبوطة. لم تُنفَّذ إجراءات المتصفح. احتفظ Compass Tiny v2 باستجابة واحدة غير صالحة بصيغة XML وأخفق في بلوغ هدف التطابق المرن النسبي للمحوّل الذي حدده سابقًا (41 مقابل 43)، لذا يبقى تجريبيًا.
 
-الوسوم: #WebBrain #CompassTinyV2 #MiniCPM5 #ToolCalling #LocalAI
+Tags: #WebBrain #CompassTinyV2 #MiniCPM5 #ToolCalling #LocalAI

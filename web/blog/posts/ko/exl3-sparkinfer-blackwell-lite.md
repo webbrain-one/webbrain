@@ -8,7 +8,7 @@ readTime: 6 min read
 description: >
   EXL3(turboderp의 QTIP 계열 트렐리스 포맷)는 Blackwell lite 하드웨어에서 로컬 AI를 위한 최고의 저비트 양자화다. 이제 vLLM 포크인 SparkInfer를 통해 약 3배 더 빠르게 실행된다 — 홀수 GPU 수나 DGX Spark에서도 마찬가지다.
 excerpt: >
-  EXL3는 GGUF나 EXL2보다 비트당 품질을 더 잘 유지하고, 변환 비용도 저렴하며, 트렐리스 GEMM은 Blackwell sm_120/sm_121 하드웨어와 완벽하게 궁합을 이룬다. SparkInfer(vLLM 포크)가 이를 네이티브로 통합해 ExLlamaV3 대비 약 3배의 처리량을 얻고 있다 — 카드 수가 홀수여도 무리한 텐서/익스퍼트 병렬화가 가능하다.
+  EXL3는 GGUF나 EXL2보다 비트당 품질을 더 잘 유지하고, 변환 비용도 저렴하며, 트렐리스 GEMM은 Blackwell sm_120/sm_121 하드웨어와 완벽하게 궁합을 이룬다. SparkInfer(vLLM 포크)가 이를 네이티브로 통합해 ExLlamaV3 대비 약 3배의 처리량을 얻고 있다 — 카드 수가 홀수여도 합리적인 텐서/익스퍼트 병렬화가 가능하다.
 cardTitle: >
   EXL3는 지금 로컬 AI에 가장 적합한 양자화 스키마
 titleTag: >
