@@ -1,24 +1,24 @@
 ---
 title: >
-  Tiny Vision Models Compared III: WebBrain'ın katı tarayıcı rubriği altında LFM3-VLD ve MiniCPM-V 4.7
+  Küçük Görü Modellerinin Karşılaştırması III: LFM3-VLD ve MiniCPM-V 4.7, WebBrain'in Katı Tarayıcı Değerlendirme Ölçütü Altında
 slug: tiny-vision-models-compared-iii
 sortOrder: -445
 date: 2026-10-29
 readTime: 9 min read
 description: >
-  LFM3-VLD-2B ve MiniCPM-V 4.7 1B'nin çift NVIDIA RTX 5060 Ti GPU'da yerel olarak değerlendirildiği resmi 100 senaryoluk tarayıcı görüsü benchmark'ı. Format uyumu, ground-truth görsel algı ve yerel 2B-altı gecikme.
+  LFM3-VLD-2B ve MiniCPM-V 4.7 1B modellerinin çift NVIDIA RTX 5060 Ti GPU üzerinde yerel olarak değerlendirildiği resmî 100 vakalık tarayıcı görüsü kıyaslaması. Biçim uyumu, ground-truth görsel anlama ve 2B altı yerel gecikme.
 excerpt: >
-  WebBrain'ın dondurulmuş 100 senaryoluk tarayıcı viewport görü paketinde LFM3-VLD-2B ve MiniCPM-V 4.7 1B'nin sınanması, iki modelin hikâyesini ortaya çıkarıyor: katı formatlama disiplinine karşılık ham görsel algı.
+  LFM3-VLD-2B ve MiniCPM-V 4.7 1B'yi WebBrain'in dondurulmuş 100 vakalık tarayıcı görüntü alanı görüsü paketinde test etmek, iki modelin hikâyesini ortaya çıkarıyor: katı biçimlendirme disiplinine karşılık ham görsel algı.
 titleTag: >
-  Tiny Vision Models Compared III: LFM3-VLD ve MiniCPM-V 4.7 - WebBrain Blogu
+  Küçük Görü Modellerinin Karşılaştırması III: LFM3-VLD ve MiniCPM-V 4.7 - WebBrain Blogu
 ogTitle: >
-  Tiny Vision Models Compared III: LFM3-VLD ve MiniCPM-V 4.7
+  Küçük Görü Modellerinin Karşılaştırması III: LFM3-VLD & MiniCPM-V 4.7
 ogDescription: >
-  En yeni kompakt görü modelleri WebBrain'ın 100 senaryolu ekran görüntüsü benchmark'ında nasıl performans gösteriyor? LFM3-VLD-2B ve MiniCPM-V 4.7, RTX 5060 Ti GPU'larda yerel olarak değerlendirildi.
+  En yeni kompakt görü modelleri WebBrain'in 100 vakalık ekran görüntüsü kıyaslamasında nasıl performans gösteriyor? LFM3-VLD-2B ve MiniCPM-V 4.7, RTX 5060 Ti GPU'lar üzerinde yerel olarak değerlendirildi.
 twitterTitle: >
-  LFM3-VLD ve MiniCPM-V 4.7, WebBrain'ın tarayıcı görü paketinde test edildi
+  LFM3-VLD & MiniCPM-V 4.7, WebBrain'in tarayıcı görüsü paketinde test edildi
 twitterDescription: >
-  100 senaryoluk bir tarayıcı görüsü kapışması: format uyumu, OCR doğruluğu ve çift NVIDIA RTX 5060 Ti GPU üzerinde yerel gecikme.
+  100 vakalık bir tarayıcı görüsü kapışması: çift NVIDIA RTX 5060 Ti GPU üzerinde biçim uyumu, OCR doğruluğu ve yerel gecikme.
 keywords:
   - MiniCPM-V 4.7
   - LFM3-VLD
@@ -35,19 +35,20 @@ tags:
   - MiniCPM-V 4.7
   - LFM3-VLD
   - Liquid AI
+  - OpenBMB
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
-  **Küçük bir multimodal model keskin bir görsel algıya sahip olabilir ve yine de kırılgan bir ajan sözleşmesinde başarısız olabilir.** En yeni 100 senaryoluk tarayıcı viewport kapışmamızda [webbrain-one/lfm3-vld-2b](https://huggingface.co/webbrain-one/lfm3-vld-2b) ve [openbmb/MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf), çift NVIDIA RTX 5060 Ti GPU üzerinde karşı karşıya geldi. LFM3-VLD-2B disiplinli olduğunu kanıtladı; altı bölümlük sözleşmeye sıkı sıkıya uyarak 4 tam geçiş ve 44.7% ortalama rubri puanı aldı. MiniCPM-V 4.7, tam sayılı regex'imizin altında 0 sıkı geçiş aldı çünkü öndeki rakamları `1)` ile `6)` markdown etiketleri lehine düşürdü; yine de gerçek bölüm içeriğine göre puanlandığında MiniCPM, yıldıran 1.3 saniyelik gecikmede **37 sıkı geçiş ve 68.2% ortalama puana** fırladı.
+  **Küçük bir çok modallı model keskin bir görsel algıya sahip olabilir ve yine de kırılgan bir ajan sözleşmesinde başarısız olabilir.** En yeni 100 vakalık tarayıcı görüntü alanı kapışmamızda [webbrain-one/lfm3-vld-2b](https://huggingface.co/webbrain-one/lfm3-vld-2b) ve [openbmb/MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf), çift NVIDIA RTX 5060 Ti GPU üzerinde karşı karşıya geldi. LFM3-VLD-2B disiplinli olduğunu kanıtladı; altı bölümlü sözleşmeye tam uyarak 4 tam geçiş ve 44.7% ortalama rubrik puanı aldı. MiniCPM-V 4.7, tam sayılı regex'imiz altında 0 katı geçiş aldı çünkü öndeki `1)` ile `6)` rakamlarını bırakıp markdown etiketlerini tercih etti; buna karşın gerçek bölüm içeriği üzerinden puanlandığında MiniCPM, **37 katı geçiş ve 68.2% ortalama puana** fırladı — üstelik göz alıcı 1.3 saniyelik gecikmeyle.
 ---
 
 ## Genişletilmiş kompakt görü tablosu
 
-Önceki [Tiny Vision Models Compared II](/blog/tiny-vision-models-compared-ii) raporumuzu takiben, 2026'nın sonunda yayımlanan kompakt multimodal modellerin en yeni neslini değerlendirdik. 
+Önceki [Tiny Vision Models Compared II](/blog/tiny-vision-models-compared-ii) raporumuzun ardından, 2026'nın sonunda yayımlanan en yeni kompakt çok modallı model neslini değerlendirdik. 
 
-İki yeni model de özelleştirilmiş NVIDIA GeForce RTX 5060 Ti GPU'larda `llama-server` kullanılarak 4-bit niceleme (Q4_K_M GGUF) ile tamamen çevrimdışı çalıştırıldı. Bu benchmark'ta değerlendirilen her model, aynı 100 tutulmuş tarayıcı ekran görüntüsüyle (temiz açılış sayfalarından yoğun analitik panolarına, çok dilli ödeme akışlarına ve örtülü modalara), birebir üretim sistem istemiyle ve deterministik puanlama rubriğiyle karşılaştı.
+İki yeni model de tamamen çevrimdışı, 4 bit kuantalama (Q4_K_M GGUF) ile ve özel NVIDIA GeForce RTX 5060 Ti GPU'lar üzerinde `llama-server` kullanılarak çalıştırıldı. Bu kıyaslamada değerlendirilen her model, aynı 100 tutulmuş tarayıcı ekran görüntüsüyle (temiz açılış sayfalarından yoğun analitik panolara, çok dilli ödeme ekranlarına ve örtülü modallara kadar), birebir üretim sistem istemiyle ve deterministik puanlama rubriğiyle karşılaştı.
 
-| Model | Parametre sınıfı | Artefakt boyutu | Sıkı geçiş / 100 | Ortalama rubri | Çıkarım gecikmesi | Platform |
+| Model | Parametre sınıfı | Artefakt boyutu | Katı geçiş / 100 | Ortalama rubrik | Çıkarım gecikmesi | Platform |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | **[Qwen 3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B)** | 4B | 3.06 GB | **55/100** | **83.4%** | 25.9s | MLX 4-bit |
 | **[WebBrain VL 2 450M](https://huggingface.co/webbrain-one/webbrain-vl-2-450M)** | **453M** | **0.81 GB** | **44/100** | 76.2% | 2.0s | ONNX / WebGPU |
@@ -59,18 +60,18 @@ lede: >
 | **[LFM2.5-VL-1.6B](https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B)** | 1.6B | 1.80 GB | 12/100 | 44.4% | 0.8s | MLX |
 | **[LFM3-VLD-2B](https://huggingface.co/webbrain-one/lfm3-vld-2b)** *(resmî sözleşme)* | **2B** | **1.25 GB** | **4/100** | **44.7%** | **2.2s** | GGUF Q4 (RTX 5060 Ti) |
 | **[LFM2.5-VL-450M](https://huggingface.co/LiquidAI/LFM2.5-VL-450M)** | 450M | 0.50 GB | 1/100 | 21.6% | 0.4s | MLX |
-| **[MiniCPM-V 4.7 1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf)** *(sıkı sözleşme)* | 1B | 0.64 GB | 0/100 | 9.4% | 1.3s | GGUF Q4 (RTX 5060 Ti) |
+| **[MiniCPM-V 4.7 1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf)** *(katı sözleşme)* | 1B | 0.64 GB | 0/100 | 9.4% | 1.3s | GGUF Q4 (RTX 5060 Ti) |
 | **[LFM2.5-VL-3B](https://huggingface.co/LiquidAI/LFM2.5-VL-3B)** | 3B | 3.20 GB | 0/100 | 7.8% | 1.9s | MLX |
 
-*Tüm 100 senaryo, sıfır HTTP hatası ya da zaman aşımıyla puanlandı. Sıkı geçiş, kritik halüsinasyon olmaksızın WebBrain'ın altı bölümlük gözlem şemasına tam uyum gerektirir.*
+*Tüm 100 vaka sıfır HTTP hatası ya da zaman aşımıyla puanlandı. Katı geçiş, WebBrain'in altı bölümlü gözlem şemasına tam uyumu ve kritik halüsinasyon bulunmamasını gerektirir.*
 
 ---
 
-## MiniCPM anormalliği: bir 1B model neden aynı anda %0 ve %68 aldı
+## MiniCPM anomalisi: bir 1B model aynı anda hem 0% hem 68% nasıl aldı
 
-MiniCPM-V 4.7 100 senaryoyu bitirdiğinde, ilk puan raporu felaket gibi görünüyordu: 0 sıkı geçiş, %9.4 ortalama rubri puanı.
+MiniCPM-V 4.7 100 vakayı bitirdiğinde ilk puan raporu felaket görünüyordu: 0 katı geçiş, 9.4% ortalama rubrik puanı.
 
-Ne var ki ham çıktı dosyalarını incelediğimizde açıklamalar şaşırtıcı derecede canlıydı. `001.png` senaryosunu ele alın (standart bir hesap oturum açma ekranı):
+Ne var ki ham çıktı dosyalarını incelediğimizde açıklamalar şaşırtıcı derecede canlıydı. `001.png` vakasını ele alın (standart bir hesap oturum açma ekranı):
 
 ```text
 Page purpose: WebScene sign-in dialog.
@@ -81,11 +82,11 @@ Blockers: None.
 Unknowns: None.
 ```
 
-MiniCPM görünür her UI öğesini tanımladı, düğme metnini birebir çıkardı, parola yer tutucusunu tanıdı ve görünüm alanını hiçbir modalın ya da hata afişinin engellemediğini doğru biçimde doğruladı.
+MiniCPM görünür her arayüz öğesini tanımladı, düğme metinlerini birebir çıkardı, parola yer tutucusunu tanıdı ve hiçbir modal ya da hata bandının görüntü alanını bloke etmediğini doğru biçimde doğruladı.
 
-Peki benchmark neden ona %0 verdi?
+Peki kıyaslama neden ona 0% verdi?
 
-WebBrain'ın üretim görü istemi altı numaralı bölüm ister:
+WebBrain'in üretim görü istemi altı numaralı bölüm ister:
 1. `1) Page purpose:`
 2. `2) Visible text:`
 3. `3) Inputs:`
@@ -93,36 +94,36 @@ WebBrain'ın üretim görü istemi altı numaralı bölüm ister:
 5. `5) Blockers:`
 6. `6) Unknowns:`
 
-Bölümler arası halüsinasyonları önlemek için (örneğin bir fotoğrafın arka planında bulunan hata mesajını UI engelleyicisi saymak), WebBrain'ın üretim derecelendiricisi her bölümü sıkı bir regex ile ayırır:
+Bölümler arası halüsinasyonları önlemek için (örneğin bir fotoğraf arka planında bulunan hata mesajını arayüz bloklayıcısı saymak), WebBrain'in üretim puanlayıcısı her bölümü katı bir regex ile ayırır:
 ```javascript
 const marker = /^\s*(?:#{1,6}\s*)?(?:\*\*)?([1-6])\s*[).:-]\s*(?:\*\*)?/gm;
 ```
 
-MiniCPM-V 4.7 altı bölümün tamamını sağladı, tam başlık adlarıyla, tam sırayla—ama `1)` ile `6)` sayı ön eklerini düştü. Sonuçta ayrıştırıcı sıfır numaralı bölüm buldu, kapsamlı kontroller boş dizelere değerlendirildi ve kritik kontroller başarısız oldu.
+MiniCPM-V 4.7 altı bölümün tamamını, birebir başlık adlarıyla ve birebir sırayla sundu —ama `1)` ile `6)` sayı öneklerini düştü. Sonuçta ayrıştırıcı hiç numaralı bölüm bulamadı, kapsamlı kontroller boş dizeye değerlendirildi ve kritik kontroller başarısız oldu.
 
-Bölüm başlıklarını, önde rakam olsun ya da olmasın `Page purpose:`, `Visible text:` ve `Inputs:` tanıyacak biçimde normalleştirdiğimizde MiniCPM'nin puanı dönüştü:
-- **Sıkı geçişler:** 0/100 &rarr; **37/100**
-- **Ortalama rubri:** 9.4% &rarr; **68.2%**
-- **Hız:** bir RTX 5060 Ti üzerinde ortalama **1,299 ms**
+Bölüm başlıklarını, önde rakam olsun ya da olmasın `Page purpose:`, `Visible text:` ve `Inputs:` tanıyacak şekilde normalleştirdiğimizde MiniCPM'in puanı dönüştü:
+- **Katı geçişler:** 0/100 &rarr; **37/100**
+- **Ortalama rubrik:** 9.4% &rarr; **68.2%**
+- **Hız:** RTX 5060 Ti üzerinde ortalama **1,299 ms**
 
-Niceleme ağırlıklarının 641 MB'ında MiniCPM-V 4.7, yarı parametre ve beş kat daha hızlı çıkarımla Qwen 3.5 2B'ye (39 geçiş) yakın görsel keskinlik sergiliyor. Ama yapılandırılmış kazıyıcılara güvenen otonom ajanlar için önemli bir ders vurguluyor: **format uyumu, algı kadar kritiktir.**
+Kuantalanmış ağırlıklar için 641 MB ile MiniCPM-V 4.7, yarı parametre ve beş kat daha hızlı çıkarımla Qwen 3.5 2B'ye (39 geçiş) yakın görsel keskinlik sergiliyor. Ancak yapılandırılmış kazıyıcılara dayanan otonom ajanlar için önemli bir ders öne çıkarıyor: **biçim uyumu, algı kadar kritiktir.**
 
 ---
 
-## LFM3-VLD-2B: karar uzmanından disiplinli yapı
+## LFM3-VLD-2B: bir karar uzmanından disiplinli yapı
 
-Liquid AI'nın LFM3 mimarisi, kompakt multimodal görevlere hibrit doğrusal bir hesaplama temeli getiriyor. [webbrain-one/lfm3-vld-2b](https://huggingface.co/webbrain-one/lfm3-vld-2b) modelini test ettik; multimodal görü projeksiyonu (`mmproj-LFM3-VL-2B-VLDR-F16.gguf`) ile eşleştirilmiş bir 2B ağırlık noktası. 
+Liquid AI'ın LFM3 mimarisi, kompakt çok modallı görevlere hibrit doğrusal bir hesaplama temeli getiriyor. [webbrain-one/lfm3-vld-2b](https://huggingface.co/webbrain-one/lfm3-vld-2b) modelini test ettik; bu, çok modallı görü projeksiyonuyla (`mmproj-LFM3-VL-2B-VLDR-F16.gguf`) eşleştirilmiş bir 2B checkpoint.
 
-Halefi LFM2.5-VL-3B—numaralı istem yapısında tamamen çökmüştü—nin aksine, LFM3-VLD-2B altı bölümlük formatı 100 test sorgusunun tamamında sadakatle izledi.
+Halefi LFM2.5-VL-3B'nin aksine —ki numaralı istem yapısında tamamen çökmüştü— LFM3-VLD-2B, 100 test sorgusunun tamamında altı bölümlü biçime sadık biçimde uydu.
 
-- **Sıkı geçişler:** 4/100 (onay afişlerinde, veri tablolarında, gezinme haritalarında ve fotoğraf anlamada)
-- **Ortalama rubri puanı:** 44.7%
+- **Katı geçişler:** 4/100 (onay bantlarında, veri tablolarında, gezinme haritalarında ve fotoğraf anlamada)
+- **Ortalama rubrik puanı:** 44.7%
 - **Ortalama gecikme:** RTX 5060 Ti üzerinde 2,199 ms
 - **Hatalar:** 0
 
-LFM3-VLD'nin yanıtlarını zorluk katmanlarına göre incelediğimizde istikrarlı bir güvenilirlik görüyoruz:
+LFM3-VLD'nin yanıtlarını zorluk katmanları boyunca incelemek istikrarlı bir güvenilirlik gösteriyor:
 
-| Zorluk katmanı | Senaryo | Sıkı geçiş | Ortalama rubri | Ortalama gecikme |
+| Zorluk katmanı | Vaka | Katı geçiş | Ortalama rubrik | Ortalama gecikme |
 | --- | ---: | ---: | ---: | ---: |
 | **Kolay** (001–020) | 20 | 2 | 51.2% | 1.70s |
 | **Temel** (021–040) | 20 | 2 | 50.6% | 2.05s |
@@ -130,64 +131,64 @@ LFM3-VLD'nin yanıtlarını zorluk katmanlarına göre incelediğimizde istikrar
 | **İleri** (061–080) | 20 | 0 | 32.3% | 3.10s |
 | **Zorlayıcı** (081–100) | 20 | 0 | 44.8% | 2.10s |
 
-LFM3-VLD öncelikle bir **Görü-Dil Kararı (VLD)** modeli olarak ince ayarlandı—kompakt araç yönlendirme, sonraki eylem seçimi ve WebBrain'ın tarayıcı döngüsünde eylem ground-truth doğrulamasına yönelik (burada paralel araç yönlendirme benchmark'ımızda ortak #1 olarak %36.0 gevşek yönlendirme eşleşmesi aldı). 
+LFM3-VLD öncelikle bir **Vision-Language Decision (VLD)** modeli olarak ince ayarlandı —kompakt araç yönlendirme, sonraki eylem seçimi ve WebBrain'in tarayıcı döngüsünde eylem ground-truth doğrulaması hedefiyle (paralel araç yönlendirme kıyaslamamızda gevşek yönlendirme eşleşmesinde 36.0% ile ortak #1 oldu). 
 
-Uçtan uca bir ekran tanımlayıcı olarak yeniden kullanıldığında, ana form girişlerini, etkin sekmeleri ve birincil engelleyicileri güvenilir biçimde tanımlıyor; 100 senaryoluk rubriğimizin ödüllendirdiği küçük arka plan alıntılarını dışarıda bıraksa bile.
+Uçtan uca bir ekran tanımlayıcı olarak yeniden kullanıldığında, 100 vakalık rubriğimizin ödüllendirdiği küçük arka plan parçacıklarını dışarıda bıraksa bile ana form girişlerini, etkin sekmeleri ve birincil bloklayıcıları güvenilir biçimde tanımlıyor.
 
 ---
 
-## Kategoriye göre döküm
+## Kategori kırılımı
 
-100 senaryoluk benchmark'ımız yirmi gerçek dünya UI kategorisine yayılıyor:
+100 vakalık kıyaslamamız yirmi gerçek dünya arayüz kategorisine yayılıyor:
 
-![LFM3-VLD ve MiniCPM-V 4.7 için 20 tarayıcı UI kategorisinde kategoriye göre döküm](/assets/browser-vision-benchmark-strict-passes.png)
+![LFM3-VLD ve MiniCPM-V 4.7 için 20 tarayıcı arayüz kategorisinde kategori kırılımı](/assets/browser-vision-benchmark-strict-passes.png)
 
-| Kategori | LFM3-VLD-2B (Sıkı) | MiniCPM-V 4.7 (Anlamsal) | Test neyi zorluyor |
+| Kategori | LFM3-VLD-2B (Katı) | MiniCPM-V 4.7 (Anlamsal) | Test neyi zorluyor |
 | --- | ---: | ---: | --- |
 | **Fotoğraf anlama** | **62.2%** | 22.2% | Doğal sahne bağlamı, görüntü etiketleri |
-| **Modal katmanı** | **61.8%** | 71.4% | Engelleyen arka planı ve kapatma düğmelerini tanımlama |
+| **Modal katmanı** | **61.8%** | 71.4% | Bloke eden arka planı ve kapatma düğmelerini tanımlama |
 | **Belirsizlik kalibrasyonu** | **59.3%** | 50.0% | Kısmen örtülü veriyi halüsinasyonla uydurmayı reddetme |
-| **Harita ve seyahat** | **58.2%** | 42.9% | Pimler, rota tarifleri, yakınlaştırma kontrolleri |
-| **Veri tablosu** | **53.3%** | 68.6% | Sütunları satır başlıklarıyla ilişkilendirme |
+| **Harita ve seyahat** | **58.2%** | 42.9% | Pimler, rota yönleri, yakınlaştırma kontrolleri |
+| **Veri tablosu** | **53.3%** | 68.6% | Sütunları satır başlıklarıyla eşleştirme |
 | **Grafik okuma** | 47.5% | **65.0%** | Eksenleri, çubuk yüksekliklerini, trend çizgilerini okuma |
-| **Arama sonuçları** | 45.8% | **73.3%** | Sonuç sayıları, alıntılar, arama sorguları |
+| **Arama sonuçları** | 45.8% | **73.3%** | Sonuç sayıları, parçacıklar, arama sorguları |
 | **E-posta yazımı** | 44.2% | **62.5%** | Kime/CC alanları, ekler, zengin metin araç çubuğu |
-| **Toast bildirimleri** | 41.8% | **58.3%** | Geçici açılır pencereler, otomatik kapanan afişler |
+| **Toast bildirimleri** | 41.8% | **58.3%** | Geçici açılır pencereler, otomatik kapanan bantlar |
 | **Çok dilli OCR** | 32.7% | **54.5%** | Latin dışı alfabeler (Japonca, Kiril, Arapça) |
 | **Form doğrulama** | 26.0% | **64.0%** | Kırmızı hata kenarlıkları, satır içi hata açıklamaları |
-| **Ödeme ve kasa** | 28.4% | **61.5%** | Kart formları, fatura adresi anahtarları, toplamlar |
+| **Ödeme ve tahsilat** | 28.4% | **61.5%** | Kart formları, fatura adresi anahtarları, toplamlar |
 
-İnce UI metni okumanın baskın olduğu kategorilerde (Ödeme, Form doğrulama, Arama sonuçları ve Grafikler), MiniCPM-V 4.7'nin görü kodlayıcısı daha yüksek metin sadakati sergiliyor; doğrulama hatalarını ve para tutarlarını doğru yakalıyor.
+İnce taneli arayüz metni okumanın baskın olduğu kategorilerde (Ödeme ve tahsilat, Form doğrulama, Arama sonuçları ve Grafikler), MiniCPM-V 4.7'nin görü kodlayıcısı daha yüksek metin sadakati sergiliyor ve doğrulama hatalarıyla para tutarlarını doğru yakalıyor.
 
-Bağlamsal akıl yürütme ve ölçülülükte (Belirsizlik kalibrasyonu, Modal tespiti ve Fotoğraf sahneleri), LFM3-VLD daha temkinli; okunamayan alanları tahmin etmeyi reddediyor ve katman durumlarını doğru işaretliyor.
+Bağlamsal akıl yürütme ve ölçülülükte (Belirsizlik kalibrasyonu, Modal algılama ve Fotoğraf sahneleri) LFM3-VLD daha temkinli; okunamayan alanları tahmin etmeyi reddediyor ve katman durumlarını doğru biçimde işaretliyor.
 
 ---
 
 ## NVIDIA RTX 5060 Ti üzerinde donanım ayak izi
 
-Her iki değerlendirme de tam katman boşaltma (`-ngl 99`) ile yerel `llama-server` ikililerini çalıştıran, çift tüketici sınıfı **NVIDIA GeForce RTX 5060 Ti (16 GB)** ekran kartında yapıldı:
+Her iki değerlendirme de tam katman boşaltmayla (`-ngl 99`) yerel `llama-server` ikili dosyalarını çalıştıran çift tüketici sınıfı **NVIDIA GeForce RTX 5060 Ti (16 GB)** ekran kartında yapıldı:
 
 - **MiniCPM-V 4.7 1B:**
   - Temel model: 641 MB (Q4_K_M)
-  - Multimodal projeksiyon: 1.11 GB (F16)
+  - Çok modallı projeksiyon: 1.11 GB (F16)
   - Toplam ayrılan VRAM: ~2.4 GB
-  - İstem değerlendirme: ~32 ms/token (multimodal projeksiyon ~700 ms)
-  - Üretim hızı: ~28 token/saniye
+  - İstem değerlendirme: ~32 ms/token (çok modallı projeksiyon ~700 ms)
+  - Üretim hızı: ~28 tokens/sec
   - Ekran görüntüsü başına toplam gecikme: **1.30s**
 - **LFM3-VLD-2B:**
   - Temel model: 1.25 GB (Q4_K_M)
-  - Multimodal projeksiyon: 379 MB (F16)
+  - Çok modallı projeksiyon: 379 MB (F16)
   - Toplam ayrılan VRAM: ~2.8 GB
-  - İstem değerlendirme: ~35 ms/token (multimodal projeksiyon ~1.2s)
-  - Üretim hızı: ~128 token/saniye
+  - İstem değerlendirme: ~35 ms/token (çok modallı projeksiyon ~1.2s)
+  - Üretim hızı: ~128 tokens/sec
   - Ekran görüntüsü başına toplam gecikme: **2.20s**
 
-Her iki model de tüketici masaüstü GPU'larının bellek payı içinde rahatça çalışıyor ve yerel bir dil modeli ya da arka planda bir tarayıcı otomasyon örneğiyle rahatça bir arada bulunabiliyor.
+Her iki model de tüketici masaüstü GPU'larının bellek payı içinde rahatça çalışıyor ve yerel bir dil modeli ya da arka planda bir tarayıcı otomasyon örneğiyle sorunsuz biçimde bir arada bulunabiliyor.
 
 ---
 
 ## Ajan geliştiriciler için pratik çıkarımlar
 
-1. **Küçük görü modellerinde format kırılganlığına karşı tedbirli olun:** 2B parametrenin altındaki küçük modeller, dikkat görsel kodlama ile metin üretimi arasında bölündüğünde sıklıkla yapısal gelenekleri (liste numaralandırma ya da belirli ön ekler gibi) düşürür. Ajan çatıları, hem numaralı hem adlandırılmış bölüm başlıklarıyla eşleşen regex ayrıştırıcıları tercih etmelidir.
-2. **Uzman ile genelci arasındaki ödünleşimler:** LFM3-VLD-2B bir eylem yönlendirici olarak optimize edildi—tıklama/yazma hedeflerine karar vermede öne çıktığı bir rol. MiniCPM-V 4.7 ise OCR ve görsel bağlama ağırlık sınıfının, yani 1B'nin, çok üzerinde vuran güçlü genel amaçlı bir görsel okuyucudur.
-3. **Yerel görü tüketici donanımı için uygulanabilir:** Her iki model de bir RTX 5060 Ti üzerinde 3 GB'ın altında VRAM ile yerel olarak 2.5 saniyenin altında ekran görüntüsü gözlemi sağlıyor; bu da yerel tarayıcı ajanları için bulut görü API'lerini gereksiz kılıyor.
+1. **Küçük görü modellerinde biçim kırılganlığına dikkat edin:** 2B parametrenin altındaki küçük modeller, dikkatleri görsel kodlama ile metinsel üretim arasında bölündüğünde sıklıkla yapısal gelenekleri (liste numaralandırma ya da belirli önekler gibi) düşürür. Ajan çerçeveleri hem numaralı hem adlandırılmış bölüm başlıklarıyla eşleşen regex ayrıştırıcılarını tercih etmelidir.
+2. **Uzman ile genelci arasındaki denge:** LFM3-VLD-2B bir eylem yönlendirici olarak optimize edildi —tıklama/yazma hedeflerini kararlaştırmada öne çıktığı bir rol. MiniCPM-V 4.7 ise OCR ve görsel yerleştirmesi 1B ağırlık sınıfının çok üzerinde performans veren güçlü bir genel amaçlı görsel okuyucu.
+3. **Yerel görü tüketici donanımı için uygulanabilir:** Her iki model de RTX 5060 Ti üzerinde 3 GB'ın altında VRAM ile yerel olarak 2.5 saniyenin altında ekran görüntüsü gözlemi sağlıyor; bu da yerel tarayıcı ajanları için bulut görü APIs'lerini gereksiz kılıyor.
