@@ -81,6 +81,13 @@ for (const build of ['chrome', 'firefox']) {
           || await f.agent._workflowPreSubmitDispatchBlock(1, tool, args, detected, f.provider);
         return { detected, block };
       };
+      const readEveryCaptionAs = (f, choice) => {
+        const chat = f.agent._chatWithCostAllowance;
+        f.agent._chatWithCostAllowance = async (provider, messages, options, cost, meta) => meta?.generationName === 'semantic_control_effect'
+          ? { content: JSON.stringify({ answers: semanticQuestionOf(f.agent, messages).items
+            .map((item, index) => ({ item: index, choice, evidence: String(item.text) })) }) }
+          : chat(provider, messages, options, cost, meta);
+      };
       try {
         await t.test('remove-filter chip, Trash folder link and draft attachment are not deletions', async () => {
           for (const steering of [false, true]) {
@@ -245,6 +252,71 @@ for (const build of ['chrome', 'firefox']) {
           }
         });
 
+        await t.test('Follow and profile actions survive commit readings for AX and vision clicks', async () => {
+          const x = 'https://x.com/example';
+          const bsky = 'https://bsky.app/profile/example.bsky.social';
+          for (const [url, id, label, launcher = false] of [
+            [x, '1234567890123456789-follow', 'Follow @example'],
+            ['https://twitter.com/example', '123-unfollow', 'Following @example'],
+            [bsky, 'followBtn', 'Follow example.bsky.social'],
+            [bsky, 'unfollowBtn', 'Takibi bırak'],
+            [x, 'sendDMFromProfile', 'Message @example', true],
+            [x, 'NewDM_Button', 'New message', true],
+            [x, 'userActions', 'More', true],
+            [bsky, 'dmBtn', 'Message example.bsky.social', true],
+            [bsky, 'profileHeaderDropdownBtn', 'More options', true],
+            [bsky, 'suggestedFollowsBtn', 'Suggested accounts', true],
+          ]) {
+            const tag = id === 'followBtn' ? 'div' : 'button';
+            const html = `<main><${tag} role="button" tabindex="0" data-testid="${id}" aria-label="${label}" id="t"><span id="hit">${label}</span></${tag}></main>`;
+            const f = await setup(url, html, { request: launcher ? 'Open the profile tools' : 'Follow the listed accounts' });
+            readEveryCaptionAs(f, 'commit');
+            const box = await page.locator('#hit').boundingBox();
+            for (const [tool, args] of [
+              ['click_ax', { ref_id: await ref('t') }],
+              ['click', { x: box.x + box.width / 2, y: box.y + box.height / 2, coordinate_space: 'css' }],
+            ]) {
+              const { detected, block } = await gate(f, tool, args);
+              assert.equal(block, null, `${id} ${tool}`);
+              assert.equal(detected?.isSubmit, false);
+              assert.equal(detected[launcher ? 'resolvedPreparatoryTarget' : 'resolvedNonPublishingControl'], true, id);
+              assert.equal(f.agent._socialActivationMayPost(tool, args, detected, url), false);
+              assert.equal(f.modelCalls.includes('social_publication_authorization'), false);
+            }
+          }
+          const corrected = await setup(x, '<button id="t" type="button" data-testid="42-follow">Follow</button>', { steering: true });
+          readEveryCaptionAs(corrected, 'commit');
+          assert.equal((await gate(corrected, 'click_ax', { ref_id: await ref('t') })).block?.steeringPriorSubmission, true);
+        });
+
+        await t.test('follow lookalikes, DM sends and form actions cannot borrow the profile exemption', async () => {
+          const x = 'https://x.com/example';
+          const bsky = 'https://bsky.app/profile/example.bsky.social';
+          for (const [url, attrs] of [
+            [x, ''], [x, 'data-testid="malicious-follow"'], [x, 'data-testid="123-follow-extra"'],
+            [x, 'data-testid="123-follow" onclick="alert(1)"'], [x, 'data-testid="123-follow" form="unknown"'],
+            [x, 'data-testid="dmComposerSendButton"'], [x, 'data-testid="sendDMFromProfileConfirm"'],
+            [x, 'data-testid="followBtn"'], [bsky, 'data-testid="123-follow"'],
+            [bsky, 'data-testid="dmBtnLoading"'], [bsky, 'data-testid="sendMessageButton"'],
+            [bsky, 'data-testid="followBtn" aria-disabled="true"'], [bsky, 'data-testid="followBtn" data-action="send"'],
+            [bsky, 'data-testid="followBtn" type="submit"'], [bsky, 'data-testid="confirmationSheetConfirm"'],
+          ]) {
+            const f = await setup(url, `<button id="t" ${attrs}>Follow</button>`);
+            readEveryCaptionAs(f, 'commit');
+            const { detected, block } = await gate(f, 'click_ax', { ref_id: await ref('t') });
+            assert.notEqual(detected?.resolvedNonPublishingControl, true, attrs);
+            assert.notEqual(detected?.resolvedPreparatoryTarget, true, attrs);
+            assert.equal(block?.noDispatch, true, attrs);
+          }
+          for (const [url, id] of [[x, 'sendDMFromProfile'], [bsky, 'followBtn']]) {
+            const f = await setup(url, `<div role="dialog"><textarea>Draft</textarea><textarea>Other</textarea>
+              <button type="button" data-testid="${id}" id="t">Send</button></div>`);
+            readEveryCaptionAs(f, 'commit');
+            const { block } = await gate(f, 'click_ax', { ref_id: await ref('t') });
+            assert.equal(block?.noDispatch, true, id);
+          }
+        });
+
         // QA P1 (vision, x.com): "Open the third post in this timeline and
         // bookmark it." Every click on the post's Bookmark button was refused
         // as an unidentified control that could publish. A model reads a
@@ -253,14 +325,6 @@ for (const build of ['chrome', 'firefox']) {
         // resolved nothing. The app's own name for a Like or Bookmark toggle
         // says it publishes nothing; publishing controls stay guarded.
         await t.test('X and Bluesky Like and Bookmark toggles are not refused as controls that could publish', async () => {
-          // What a model may read every caption of the clicked control as.
-          const readEveryCaptionAs = (f, choice) => {
-            const chat = f.agent._chatWithCostAllowance;
-            f.agent._chatWithCostAllowance = async (provider, messages, options, cost, meta) => meta?.generationName === 'semantic_control_effect'
-              ? { content: JSON.stringify({ answers: semanticQuestionOf(f.agent, messages).items
-                .map((item, index) => ({ item: index, choice, evidence: String(item.text) })) }) }
-              : chat(provider, messages, options, cost, meta);
-          };
           const xPost = button => '<main><article data-testid="tweet"><a href="/example/status/1">1h</a><div data-testid="tweetText">Hello</div>'
             + `<div role="group"><button type="button" data-testid="reply" aria-label="3 Replies. Reply"><svg width="20" height="20"></svg></button>${button}</div></article></main>`;
           const bskyPost = button => '<main><div data-testid="feedItem-by-example.bsky.social"><a href="/profile/example.bsky.social/post/3abc">2h</a>'

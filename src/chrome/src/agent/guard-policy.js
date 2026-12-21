@@ -112,7 +112,7 @@ export const GUARDS = Object.freeze({
   "plan-unauthorized-mutation-recorded": { class: "quality", family: "completion", decides: "knows", onDecided: "advise", onCannotDecide: "advise",
     summary: "Success is refused after the fact when a conditional editor repair was blocked for lacking a matching workflow contract, or a prepare-only form job dispatched a submit." },
   "progress-ledger-unresolved": { class: "quality", family: "completion", decides: "knows", onDecided: "advise", onCannotDecide: "advise",
-    summary: "Act mode with unresolved (pending/acted) rows in the app-owned progress ledger: done with any outcome is refused and plain finals are redirected with the progress_read payload." },
+    summary: "Unresolved progress rows prevent success and redirect plain finals. Explicit partial or failed outcomes can leave unattempted accounts pending, but acted rows still require reconciliation." },
   "progress-success-claim-checks": { class: "quality", family: "completion", decides: "knows", onDecided: "advise", onCannotDecide: "advise",
     summary: "done(success) while the expected ordered rows are missing, duplicated, unprocessed or lack required fields (a short value read as \"missing\" counts as absent; a field the row lists in emptyFields, checked and empty on the item, counts as given), or while ledger rows are skipped or failed.",
     mustNotBlock: "test/progress-ledger-empty-fields.mjs#a read-only profile list with no-bio profiles ends a success when the first update lists them" },

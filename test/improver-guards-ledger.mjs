@@ -136,6 +136,102 @@ const sent = { success: true, dispatched: true };
 for (const build of BUILDS) {
   const { Agent, intent, ledger } = modules[build];
 
+  test(`${build}: a blocked follow leaves unvisited Bluesky profiles pending and resumable`, async () => {
+    const tabId = 31;
+    const ids = Array.from({ length: 39 }, (_, index) => `user${index}.bsky.social`);
+    const agent = makeAgent(Agent, tabId, 'Follow these profiles: ' + ids.join('\n'));
+    agent._beginCompletionInvariant(tabId);
+    const update = items => agent.executeTool(tabId, 'progress_update', { items });
+    const visit = id => {
+      const url = 'https://bsky.app/profile/' + id;
+      agent._recordCompletionToolResult(tabId, 'navigate', { url }, { ...sent, verified: true, url });
+    };
+    await update(ids.map(id => ({ id, action: 'follow', status: 'pending' })));
+    visit(ids[0]);
+    await update([{ id: ids[0], status: 'processed', fields: { follow_status: 'Following' } }]);
+    visit(ids[1]);
+    await update([{ id: ids[1], status: 'failed', reason: 'Profile unavailable' }]);
+    visit(ids[2]);
+    agent._recordCompletionToolResult(tabId, 'click', { x: 696, y: 179 }, { ...blocked, socialPublicationGuard: true });
+    const result = await update(ids.slice(2).map(id => ({ id, action: 'follow', status: 'failed',
+      reason: 'Follow was blocked', attempts: 10, profileVisited: true })));
+    assert.equal(result.success, true);
+    assert.equal(result.keptPending, 36);
+    assert.match(result.note, /36 pending/);
+    assert.deepEqual(result.counts, { total: 39, processed: 1, skipped: 0, failed: 2, acted: 0, pending: 36, unresolved: 36 });
+    assert.deepEqual(result.updated.filter(row => row.status === 'failed').map(row => row.id), [ids[2]]);
+    assert.ok(result.updated.slice(1).every(row => row.status === 'pending' && !row.reason && !row.attempts));
+    assert.equal(agent._progressDoneBlock(tabId, 'partial'), null);
+    assert.equal(agent._progressDoneBlock(tabId, 'failed'), null);
+    assert.equal(agent._progressDoneBlock(tabId, 'success')?.blocked, true);
+    assert.match(agent._appendProgressLedgerToFinal(tabId, 'Partial.'), /1 processed, 0 skipped, 2 failed, 36 pending/);
+    assert.deepEqual(agent._progressRead(tabId, { currentTaskOnly: true, status: 'pending' }).rows.map(r => r.id), ids.slice(3));
+    assert.equal((await update([{ id: ids[3], status: 'processed' }])).counts.processed, 2, 'no reopen needed');
+    agent._progressUpdate(tabId, { items: [{ id: ids.at(-1), status: 'acted' }] }, { source: 'auto' });
+    assert.equal(agent._progressDoneBlock(tabId, 'partial')?.blocked, true, 'an acted row beyond the preview still matters');
+  });
+
+  test(`${build}: a long X account list stays scoped to the complete task across restarts`, async () => {
+    const tabId = 32;
+    const ids = Array.from({ length: 555 }, (_, index) => 'user' + index);
+    const task = 'Follow:\n' + ids.join('\n');
+    const agent = makeAgent(Agent, tabId, task);
+    agent._beginCompletionInvariant(tabId);
+    const rows = ids.slice(0, 3).map(id => ({ id, action: 'follow', status: 'pending', url: 'https://x.com/' + id }));
+    agent._progressUpdate(tabId, { items: rows });
+    assert.equal(agent._currentTaskLedgerRows(tabId).length, 3);
+    const url = rows[0].url + '?ref=next';
+    agent._recordCompletionToolResult(tabId, 'navigate', { url }, { ...sent, verified: true, currentUrl: url });
+    agent._recordCompletionToolResult(tabId, 'read_page', {}, { url: 'https://example.test/user1', text: 'user1' });
+    agent._recordCompletionToolResult(tabId, 'navigate', { url: rows[2].url }, { ...blocked, url: rows[2].url });
+    await withSessionStorage(async () => {
+      assert.equal((await agent._persistNow(tabId)).ok, true);
+      const restored = await restart(Agent, tabId);
+      assert.equal(restored._currentTaskLedgerRows(tabId).length, 3);
+      const update = restored._progressUpdate(tabId, { items: rows.map(({ id }) => ({ id, status: 'failed' })) });
+      assert.deepEqual(update.updated.map(r => r.status), ['failed', 'pending', 'pending']);
+      const messages = restored.conversations.get(tabId);
+      messages.push({ role: 'user', content: 'Continue', webbrainTurnKind: 'continue' });
+      assert.equal(restored._currentTaskLedgerRows(tabId).length, 3);
+      messages.push({ role: 'user', content: task + '\nuser555' });
+      assert.deepEqual(restored._currentTaskLedgerRows(tabId), [], 'a different task with the same prefix cannot reuse rows');
+    });
+  });
+
+  test(`${build}: bulk failures preserve prior actions, single-row failures and non-account results`, () => {
+    const tabId = 33;
+    const agent = makeAgent(Agent, tabId, 'Follow these accounts.');
+    seedRows(agent, tabId, 'test', ['a', 'b', 'c']);
+    const update = (items, source = 'model') => agent._progressUpdate(tabId, { items }, { source, sessionId: 'test' });
+    update([{ id: 'a', status: 'acted' }], 'auto');
+    update([{ id: 'b', status: 'processed' }]);
+    const result = update(['a', 'b', 'c'].map(id => ({ id, status: 'failed' })));
+    assert.deepEqual(result.updated.map(row => row.status), ['failed', 'processed', 'pending']);
+    assert.equal(update([{ id: 'c', status: 'failed', reason: 'Blocked on the list page' }]).counts.failed, 2);
+    const others = update(['d', 'e'].map(id => ({ id, action: 'collect_email', status: 'failed' })));
+    assert.deepEqual(others.updated.map(row => row.status), ['failed', 'failed']);
+    const mixed = update([{ id: 'f', action: 'follow', status: 'failed' }, { id: 'g', action: 'visit', status: 'failed' }]);
+    assert.equal(mixed.counts.failed, 6, 'a single account failure can accompany other item types');
+  });
+
+  test(`${build}: a visit is never a delivery receipt or a dispatch for another account`, () => {
+    const tabId = 34;
+    const agent = makeAgent(Agent, tabId, 'Message these accounts.');
+    agent._beginCompletionInvariant(tabId);
+    const ids = ['alice', 'alice2', 'home'];
+    const original = agent._progressUpdate(tabId, { items: ids.map(id => ({
+      id, action: 'send', status: 'pending', profileVisited: true, source: 'auto',
+    })) });
+    for (const url of ['https://x.com/home', 'https://x.com/alice2/status/1', 'https://x.com/alice']) {
+      agent._recordCompletionToolResult(tabId, 'read_page', {}, { text: 'Account', url });
+    }
+    assert.ok(original.updated.every(row => !row.profileVisited), 'neither model fields nor later reads change the previous tool receipt');
+    assert.equal(agent.completionInvariants.get(tabId).hadAction, false);
+    const update = agent._progressUpdate(tabId, { items: ids.map(id => ({ id, status: 'failed' })) });
+    assert.deepEqual(update.updated.map(row => row.status), ['failed', 'pending', 'pending']);
+    assert.equal(agent._progressDoneBlock(tabId, 'success')?.blocked, true);
+  });
+
   test(`${build}: the tab keeps a dispatch record across steering revisions and runs`, async () => {
     const tabId = 40;
     const agent = makeAgent(Agent, tabId, 'Follow alice.');
