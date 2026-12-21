@@ -112,7 +112,11 @@ func installRuntime(ctx context.Context, progress func(download.Progress)) error
 
 // Send the recording on stdin. Do not persist the audio or CLI output.
 func command(ctx context.Context, language string) *exec.Cmd {
-	cmd := osutil.CommandContext(ctx, runtimePath(), "-m", modelPath(), "-l", language, "-np", "-nt", "-f", "-")
+	// b5907 inherits "-" from stdin as the output basename and disables
+	// the stdout segment callback. A non-dash basename keeps it enabled.
+	// Leave file formats off, as older CLIs can write "-.txt" for -otxt -of -.
+	cmd := osutil.CommandContext(ctx, runtimePath(), "-m", modelPath(), "-l", language,
+		"-np", "-nt", "-of", "stdout", "-f", "-")
 	if runtime.GOOS == "linux" {
 		cmd.Dir = runtimeDir()
 		cmd.Env = append(os.Environ(), "LD_LIBRARY_PATH="+runtimeDir())
