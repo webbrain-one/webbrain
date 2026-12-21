@@ -113,7 +113,7 @@ Quand nous avons normalisé les en-têtes de section pour reconnaître `Page pur
 
 L'architecture LFM3 de Liquid AI apporte un socle computationnel linéaire hybride aux tâches multimodales compactes. Nous avons testé [webbrain-one/lfm3-vld-2b](https://huggingface.co/webbrain-one/lfm3-vld-2b), un checkpoint 2B associé à son projecteur de vision multimodal (`mmproj-LFM3-VL-2B-VLDR-F16.gguf`). 
 
-Contrairement à son prédécesseur LFM2.5-VL-3B—which s'effondrait complètement sur la structure de prompt numérotée—, LFM3-VLD-2B a suivi fidèlement le format en six sections sur l'ensemble des 100 requêtes de test.
+Contrairement à son prédécesseur LFM2.5-VL-3B—qui s'effondrait complètement sur la structure de prompt numérotée—, LFM3-VLD-2B a suivi fidèlement le format en six sections sur l'ensemble des 100 requêtes de test.
 
 - **Réussites strictes :** 4/100 (sur les bannières de consentement, les tableaux de données, les cartes de navigation et la compréhension de photos)
 - **Note moyenne de grille :** 44.7%
