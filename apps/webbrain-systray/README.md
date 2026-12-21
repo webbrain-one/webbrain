@@ -226,6 +226,9 @@ Exact shortcuts close the connection without making an HTTP request.
 Choosing a different language model or **Off** disables this preparation.
 Browser dictation uses the transcription provider chosen in the extension.
 
+See [how we reduced voice command latency](../../docs/companion-voice-latency.md)
+for the measurements and steps to repeat the comparison.
+
 Use **Local models → Offline dictation → Command models** to change the
 language or vision model, or turn either **Off**. Save your choices. They
 survive restarts. Choose a local model to keep unmatched request text on
