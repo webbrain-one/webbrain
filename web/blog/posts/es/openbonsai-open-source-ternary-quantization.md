@@ -6,11 +6,11 @@ sortOrder: -450
 date: 2026-10-29
 readTime: 4 min read
 description: >
-  OpenBonsai es un framework de código abierto con licencia Apache-2.0 para la cuantización ternaria, que comprime modelos de 9B como Qwen3.5-9B de 18 GB a ~2 GB en una sola RTX 5090.
+  OpenBonsai es un framework de código abierto bajo Apache-2.0 para la cuantización ternaria, que comprime modelos de 9B como Qwen3.5-9B de 18 GB a ~2 GB en una sola RTX 5090.
 excerpt: >
-  Prism ML demostró que los modelos de 9B pueden caber en 2 GB con pesos ternarios, pero el pipeline de compresión siguió cerrado. OpenBonsai es una receta Apache-2.0 para ternarizar tus propios modelos y fine-tunings.
+  Prism ML demostró que los modelos de 9B pueden caber en 2 GB con pesos ternarios, pero el pipeline de compresión siguió cerrado. OpenBonsai es una receta Apache-2.0 para ternarizar tus propios modelos y fine-tunes.
 titleTag: >
-  Presentamos OpenBonsai: cuantización ternaria de código abierto - Blog de WebBrain
+  Presentamos OpenBonsai: cuantización ternaria de código abierto para modelos diminutos en el dispositivo - Blog de WebBrain
 ogTitle: >
   Presentamos OpenBonsai: cuantización ternaria de código abierto para modelos en el dispositivo
 ogDescription: >
@@ -18,7 +18,7 @@ ogDescription: >
 twitterTitle: >
   Presentamos OpenBonsai: cuantización ternaria de código abierto
 twitterDescription: >
-  Comprime modelos de 9B a ~2 GB con cuantización ternaria abierta. OpenBonsai te permite ternarizar tus propios modelos y fine-tunings con compatibilidad con Prism ML.
+  Comprime modelos de 9B a ~2 GB con cuantización ternaria abierta. OpenBonsai te permite ternarizar tus propios modelos y fine-tunes con compatibilidad con Prism ML.
 keywords:
   - OpenBonsai
   - ternary quantization
@@ -43,17 +43,17 @@ lede: >
 
 ## La mitad que faltaba de la receta ternaria
 
-Prism ML demostró lo que puede hacer la cuantización ternaria con sus lanzamientos Ternary Bonsai: empaquetar un modelo de 9B en aproximadamente 2 GB de memoria al restringir los pesos a valores ternarios `{-1, 0, +1}`.
+Prism ML demostró lo que la cuantización ternaria puede hacer con sus lanzamientos Ternary Bonsai: empaquetar un modelo de 9B en aproximadamente 2 GB de memoria al restringir los pesos a valores ternarios `{-1, 0, +1}`.
 
-Los pesos se publicaron de forma abierta, pero el pipeline de compresión se quedó tras puertas cerradas. Podías hacer fine-tuning de un checkpoint ternario existente, pero si entrenabas tu propio modelo BF16 o un fine-tune especializado, no había ninguna herramienta pública para comprimirlo al mismo formato. Pasar de precisión completa a pesos ternarios seguía siendo una caja negra propietaria.
+Los pesos se publicaron de forma abierta, pero el pipeline de compresión quedó tras puertas cerradas. Podías hacer fine-tuning de un checkpoint ternario existente, pero si entrenabas tu propio modelo BF16 o un fine-tune especializado, no había ninguna herramienta pública para comprimirlo al mismo formato. Pasar de precisión completa a pesos ternarios seguía siendo una caja negra propietaria.
 
 Esa era la brecha que nos propusimos cerrar.
 
-## Calibración contra trazas de razonamiento
+## Calibración con trazas de razonamiento
 
 Un artículo reciente de Intel Labs China (Wang et al., *"Attend to Your Own Thoughts"*) aportó la clave.
 
-La cuantización post-entrenamiento tradicional evalúa la importancia de los pesos sobre corpus de texto genéricos. Pero cuando un modelo se comprime hasta la precisión ternaria, la calibración genérica diluye las vías de activación matizadas que gobiernan el razonamiento paso a paso. Wang et al. propusieron un enfoque distinto: calibrar la compresión usando las propias trazas de razonamiento del modelo.
+La cuantización post-entrenamiento tradicional evalúa la importancia de los pesos sobre corpus de texto genéricos. Pero cuando un modelo se comprime hasta precisión ternaria, la calibración genérica diluye las rutas de activación matizadas que gobiernan el razonamiento paso a paso. Wang et al. propusieron un enfoque distinto: calibrar la compresión usando las propias trazas de razonamiento del modelo.
 
 Al condicionar el cuantizador a las activaciones internas generadas durante la resolución genuina de problemas, el pipeline protege los pesos que impulsan la toma de decisiones y la planificación.
 
@@ -61,7 +61,7 @@ Implementamos e iteramos este enfoque en nuestro laboratorio, usando flujos de t
 
 ## Lo que ofrece OpenBonsai
 
-El resultado es **OpenBonsai**, un framework Apache-2.0 que comprime modelos BF16 arbitrarios y fine-tunings en pesos ternarios compatibles con el runtime de Prism ML.
+El resultado es **OpenBonsai**, un framework Apache-2.0 que comprime modelos BF16 y fine-tunes arbitrarios en pesos ternarios compatibles con el runtime de Prism ML.
 
 Los resultados iniciales en hardware de consumo:
 
@@ -72,9 +72,9 @@ Los resultados iniciales en hardware de consumo:
 
 ## Una vista previa de investigación
 
-Esto es una vista previa de investigación, no un producto terminado. Si bien los modelos comprimidos generan salidas coherentes con una fracción de la huella de memoria, sigue habiendo una diferencia de calidad medible frente a los modelos base sin comprimir y los lanzamientos propietarios de Prism ML.
+Esto es una vista previa de investigación, no un producto terminado. Si bien los modelos comprimidos generan salidas coherentes con una fracción de la huella de memoria, persiste una diferencia de calidad medible frente a los modelos base sin comprimir y los lanzamientos propietarios de Prism ML.
 
-En lugar de mantener el pipeline en privado hasta resolver cada benchmark, publicamos el código, el primer checkpoint y nuestros registros de fallos. El repositorio documenta nuestros benchmarks, los modos de fallo conocidos y los experimentos de calibración que no funcionaron, dando a la comunidad una base concreta sobre la que construir.
+En lugar de mantener el pipeline en privado hasta resolver cada benchmark, publicamos el código, el primer checkpoint y nuestros registros de fallos. El repositorio documenta nuestros benchmarks, los modos de fallo conocidos y los experimentos de calibración que no funcionaron, ofreciendo a la comunidad una base concreta sobre la que construir.
 
 ## Recursos y checkpoints
 
