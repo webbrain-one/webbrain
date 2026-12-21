@@ -54,7 +54,7 @@ Deze opvolger voegt vier rijen toe: **[WebBrain VL 2 450M](https://huggingface.c
 | Model | Parameterklasse | Strict passes | Gemiddelde rubriek | Fouten | Duiding |
 | --- | ---: | ---: | ---: | ---: | --- |
 | **[Qwen 3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B)**, MLX | 4B | **55/100** | **83.4%** | 0 | Sterkste model in deze tabel van kleine modellen |
-| **[WebBrain VL 2 450M](https://huggingface.co/webbrain-one/webbrain-vl-2-450M)**, uitge rolde ONNX | **453M** | **44/100** | 76.2% | 0 | Beste strict-pass-efficiëntie; WebGPU-klaar |
+| **[WebBrain VL 2 450M](https://huggingface.co/webbrain-one/webbrain-vl-2-450M)**, uitgerolde ONNX | **453M** | **44/100** | 76.2% | 0 | Beste strict-pass-efficiëntie; WebGPU-klaar |
 | **[Gemma 4 E4B IT](https://huggingface.co/google/gemma-4-E4B-it)**, MLX | E4B | 41/100 | 81.3% | 0 | Betere partiële dekking, drie volledige passes minder |
 | **[Qwen 3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B)**, MLX | 2B | 39/100 | 79.1% | 0 | Vergelijkbare algehele browserobservatieband |
 | **[Qwen 3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B)** | 0.8B | 20/100 | 41.6% | 0 | Sterke kant-en-klare sub-1B-baseline |
