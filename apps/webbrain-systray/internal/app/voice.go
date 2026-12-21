@@ -277,17 +277,8 @@ func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentTo
 	if wav == nil {
 		return false, errors.New("no speech detected")
 	}
-	text, err := a.Speech.TranscribeCommand(ctx, wav)
-	if err != nil {
-		return false, err
-	}
-	if ctx.Err() != nil {
-		return false, ctx.Err()
-	}
 	prefs := a.Store.Get()
-	command, err := resolveVoice(ctx, text, func(ctx context.Context, transcript string) (string, error) {
-		return desktop.Interpret(ctx, a.Proxy.Port(), transcript, prefs.VoiceModel, prefs.CompassGuid)
-	})
+	command, err := a.recognizeVoice(ctx, wav, prefs)
 	if err != nil {
 		return false, err
 	}
@@ -298,6 +289,20 @@ func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentTo
 	default:
 		return false, a.runMacCommand(ctx, command, prefs)
 	}
+}
+
+func (a *App) recognizeVoice(ctx context.Context, wav []byte, prefs settings.Settings) (voiceCommand, error) {
+	// Scope the speculative connection to interpretation. Local shortcuts
+	// release it before any browser delivery or desktop review begins.
+	ctx, release := desktop.PrepareCompass(ctx, prefs.VoiceModel, prefs.CompassGuid)
+	defer release()
+	text, err := a.Speech.TranscribeCommand(ctx, wav)
+	if err != nil {
+		return voiceCommand{}, err
+	}
+	return resolveVoice(ctx, text, func(ctx context.Context, transcript string) (string, error) {
+		return desktop.Interpret(ctx, a.Proxy.Port(), transcript, prefs.VoiceModel, prefs.CompassGuid)
+	})
 }
 
 func (a *App) runMacCommand(ctx context.Context, command voiceCommand, prefs settings.Settings) error {
