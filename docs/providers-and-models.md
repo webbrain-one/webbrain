@@ -1061,7 +1061,9 @@ then click **Test Connection**. Interactive Ask streaming and tool calls work
 through the existing OpenAI-compatible path. The card starts with vision off;
 turn it on if you switch to a model that accepts images, such as
 `google-aistudio/gemini-4-neon`. WebBrain sends `temperature`, which the Claude 5.5
-and Kimi K3.1 Pro IDs refuse, so the suggested models are ones that accept it. Hopscotch has no embeddings endpoint. See the
+and Kimi K3.1 Pro IDs refuse, so the suggested models are ones that accept it.
+Hopscotch also serves embeddings at `/v1/embeddings` (for example
+`cohere/embed-english-v3.0`), but WebBrain uses this card for chat only. See the
 [integration docs](https://docs.hopscotchlabs.ai/integrations/overview).
 
 This is an **opt-in cloud provider**, not local inference. Prompts, page
