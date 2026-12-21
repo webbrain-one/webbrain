@@ -6,9 +6,9 @@ sortOrder: 10
 date: 2026-08-11
 readTime: 6 min read
 description: >
-  EXL3 (turboderp-এর QTIP-ভিত্তিক ট্রেলাইস ফরম্যাট) Blackwell lite হার্ডওয়্যারে লোকাল AI-এর জন্য সেরা low-bit কোয়ান্টাইজেশন। এখন SparkInfer, vLLM ফর্কের মাধ্যমে এটি ~3x দ্রুত চলে — বিজোড় GPU সংখ্যা এবং DGX Spark-এও।
+  EXL3 (turboderp-এর QTIP-ভিত্তিক ট্রেলিস ফরম্যাট) Blackwell lite হার্ডওয়্যারে লোকাল AI-এর জন্য সেরা নিম্ন-বিট কোয়ান্টাইজেশন। এখন SparkInfer-এর মাধ্যমে, vLLM ফর্ক — এটি ~3x দ্রুত চলে, বিজোড় GPU সংখ্যা ও DGX Spark-এও।
 excerpt: >
-  GGUF বা EXL2-এর চেয়ে প্রতি বিটে বেশি মান বজায় রাখে EXL3, সস্তায় কনভার্ট হয়, আর এর ট্রেলাইস GEMM Blackwell sm_120/sm_121 হার্ডওয়্যারের সঙ্গে নিখুঁতভাবে মানানসই। SparkInfer (vLLM ফর্ক) এটি nativeভাবে ইন্টিগ্রেট করেছে এবং আমরা ExLlamaV3-এর ~3x থ্রুপুট পাচ্ছি — বিজোড় কার্ড সংখ্যায়ও সুসংগত টেনসর/এক্সপার্ট প্যারালালিজম সহ।
+  GGUF বা EXL2-এর তুলনায় EXL3 প্রতি বিটে বেশি মান বজায় রাখে, সস্তায় কনভার্ট হয়, এবং এর ট্রেলিস GEMM Blackwell sm_120/sm_121 হার্ডওয়্যারের সঙ্গে নিখুঁতভাবে মানানসই। SparkInfer (vLLM ফর্ক) এটি ন্যাটিভভাবে একীভূত করেছে এবং আমরা ExLlamaV3-এর ~3x থ্রুপুট পাচ্ছি — বিজোড় কার্ড সংখ্যায়ও সুলগ্ন টেনসর/এক্সপার্ট প্যারালালিজম সহ।
 cardTitle: >
   EXL3 এখনই লোকাল AI-এর সেরা কোয়ান্টাইজেশন স্কিম
 titleTag: >
@@ -16,11 +16,11 @@ titleTag: >
 ogTitle: >
   EXL3 এখনই লোকাল AI-এর সেরা কোয়ান্টাইজেশন স্কিম
 ogDescription: >
-  QTIP-ভিত্তিক ট্রেলাইস কোয়ান্ট, SparkInfer vLLM ফর্কে native: ExLlamaV3-এর ~3x থ্রুপুট, ভগ্নাংশ bpw, বিজোড়-কার্ড TP, DGX Spark সাপোর্ট। সঙ্গে turboderp-এর EXL3 মডেল কার্ড।
+  QTIP-ভিত্তিক ট্রেলিস কোয়ান্ট, SparkInfer vLLM ফর্কে ন্যাটিভ: ExLlamaV3-এর ~3x থ্রুপুট, ভগ্নাংশ bpw, বিজোড়-কার্ড TP, DGX Spark সাপোর্ট। সঙ্গে turboderp-এর EXL3 মডেল কার্ড।
 twitterTitle: >
   EXL3 এখনই লোকাল AI-এর সেরা কোয়ান্টাইজেশন স্কিম
 twitterDescription: >
-  SparkInfer + EXL3 = Blackwell lite-এ ExLlamaV3-এর ~3x গতি (DGX Spark / 5090 / PRO 4000 / 5000 / 6000)। বিজোড় কার্ড সংখ্যায়ও কাজ করে। কম bpw-তে trellis > সবকিছু।
+  SparkInfer + EXL3 = Blackwell lite-এ ExLlamaV3-এর ~3x গতি (DGX Spark / 5090 / PRO 4000 / 5000 / 6000)। বিজোড় কার্ড সংখ্যায়ও চলে। নিম্ন bpw-তে ট্রেলিস > সবকিছু।
 keywords:
   - EXL3
   - quantization
@@ -43,75 +43,75 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 html: true
 lede: >
-  গত কয়েক মাস আমরা লোকাল মডেল যতভাবে সম্ভব সব রকমে চালিয়েছি — GGUF, EXL2, NVFP4, IQ কোয়ান্ট, যা খুশি — এবং রায়টি স্পষ্ট হচ্ছে: turboderp-এর EXL3 এখনই লোকাল AI-এর সেরা কোয়ান্টাইজেশন স্কিম, আর ব্যবধান সবচেয়ে বড় Blackwell lite হার্ডওয়্যারে (DGX Spark, RTX 5090, RTX PRO 4000/5000/6000)। সম্প্রতি যা বদলেছে তা হলো এটি আর একটিমাত্র engine-এ আটকে নেই: SparkInfer, vLLM ফর্ক, এটি nativeভাবে ইন্টিগ্রেট করেছে এবং এখন ExLlamaV3-এ যে থ্রুপুট পেতাম তার প্রায় 3x হারে EXL3 checkpoint রেন্ডার করছে।
+  গত কয়েক মাস আমরা যেভাবেই সম্ভব লোকাল মডেল চালিয়েছি — GGUF, EXL2, NVFP4, IQ কোয়ান্ট, যা খুশি — এবং রায় স্পষ্ট হতে চলছে: turboderp-এর EXL3 এখনই লোকাল AI-এর সেরা কোয়ান্টাইজেশন স্কিম, এবং Blackwell lite হার্ডওয়্যারে (DGX Spark, RTX 5090, RTX PRO 4000/5000/6000) ব্যবধান সবচেয়ে বেশি। সম্প্রতি যা বদলেছে তা হলো এটি আর একটিমাত্র ইঞ্জিনে আটকা পড়ে নেই: SparkInfer, vLLM ফর্ক, এটি ন্যাটিভভাবে একীভূত করেছে এবং ExLlamaV3-এ আমরা যা পাচ্ছিলাম তার প্রায় 3x থ্রুপুটে EXL3 চেকপয়েন্ট রেন্ডার করছে।
 ---
 
-## কম বিটরেটে বাকি সবকিছুকে কেন হারায় EXL3
+## নিম্ন বিটরেটে বাকি সবকিছুকে কেন হারায় EXL3
 
-EXL3 হলো Cornell RelaxML-এর **QTIP**-এর একটি স্ট্রিমলাইনড ভ্যারিয়েন্ট। যেখানে GGUF i-quants ও EXL2 প্রতি-ব্লক রাউন্ডিং কৌশল ব্যবহার করে, সেখানে EXL3 প্রসিডিউরাল কোডবুক ও একটি ফিউজড Viterbi kernel ব্যবহার করে উচ্চ-মাত্রিক ওয়েট ভেক্টরকে *অপ্টিমাল টেইল-বাইটিং ট্রেলাইস স্ট্রাকচারে* এনকোড করে। ব্যবহারিক অর্থে এর মানে দুটি জিনিস:
+EXL3 হলো Cornell RelaxML-এর **QTIP**-এর একটি সরলীকৃত সংস্করণ। যেখানে GGUF i-কোয়ান্ট ও EXL2 প্রতি-ব্লক রাউন্ডিং কৌশল ব্যবহার করে, সেখানে EXL3 প্রসিডিউরাল কোডবুক ও ফিউজড Viterbi কার্নেল ব্যবহার করে উচ্চ-মাত্রিক ওয়েট ভেক্টরকে *সর্বোত্তম টেইল-বাইটিং ট্রেলিস কাঠামোতে* এনকোড করে। ব্যবহারিক অর্থে এর মানে দুটি জিনিস:
 
-1. **প্রতি বিটে বেশি মান।** 3–4 bpw-তে EXL3 মডেলগুলোকে সুসংগত রাখে, যেখানে পুরনো ফরম্যাটগুলো ভেঙে পড়তে শুরু করে। turboderp-এর রেপোতে Llama-3.1-70B-EXL3 **1.6 bpw**-তে সুসংগত — 3 bpw head ও 4096-টোকেন cache সহ পুরো 70B 16 GB VRAM-এর নিচে।
-2. **ভগ্নাংশ বিটরেট।** `convert.py -b 4.25` — আপনি এমন বিটরেট টার্গেট করেন যা আপনার কার্ডগুলো ঠিকভাবে পূর্ণ করে। আর "4-bit-এ 2 GB কম, 5-bit ধরে না" নয়।
+1. **প্রতি বিটে বেশি মান।** 3–4 bpw-তে EXL3 মডেলকে সুসংগত রাখে যেখানে পুরনো ফরম্যাট ভেঙে পড়তে শুরু করে। turboderp-এর রেপোতে Llama-3.1-70B-EXL3 **1.6 bpw**-তে সুসংগত — 3 bpw হেড ও 4096-টোকেন ক্যাশে পুরো 70B 16 GB VRAM-এর নিচে।
+2. **ভগ্নাংশ বিটরেট।** `convert.py -b 4.25` — আপনি এমন বিটরেট লক্ষ্য করেন যা আপনার কার্ড হুবহু পূরণ করে। আর "4-বিটে 2 GB কম, 5-বিট জায়গা পাচ্ছে না" নয়।
 
-কনভার্শনের অর্থনীতিও গল্পের বড় অংশ। README **AQLM**-এর সঙ্গে তুলনা করে: AQLM দিয়ে 70B কোয়ান্টাইজ করতে একটি A100-এ ~720 GPU-ঘণ্টা লাগে (সে সময় প্রায় $850)। EXL3 ফিউজড Viterbi kernel দিয়ে on the fly Hessian গণনা করে এবং পুরো কনভার্শন **এক ধাপে** সারে — ছোট মডেলে কয়েক মিনিট, 70B+ কয়েক ঘণ্টা, একটি RTX 4090-এ। তাই এই ফরম্যাটের আসলে প্রি-কোয়ান্টাইজড মডেলের লাইব্রেরি আছে, কয়েকটি showcase repo নয়।
+কনভার্সনের অর্থনীতিও গল্পের বড় অংশ। README **AQLM**-এর সঙ্গে তুলনা করে: AQLM দিয়ে 70B কোয়ান্টাইজ করতে A100-এ ~720 GPU-ঘণ্টা লাগে (সে সময় প্রায় $850)। EXL3 ফিউজড Viterbi কার্নেল দিয়ে চলন্ত অবস্থায় Hessian গণনা করে এবং পুরো কনভার্সন **এক ধাপে** করে — ছোট মডেলে কয়েক মিনিট, 70B+-এ কয়েক ঘণ্টা, একটিমাত্র RTX 4090-এ। এজন্যই এই ফরম্যাটের আসলেই প্রি-কোয়ান্টাইজড মডেলের লাইব্রেরি আছে, কয়েকটি শোকেস রেপো নয়।
 
-EXL2-এর বিপরীতে (যেটি Llama-আকৃতির পৃথিবীতে মানানোর জন্য টেনসরের নাম বদলে ফেলেছিল), EXL3 মূল HF ফাইল স্ট্রাকচার বজায় রাখে, যা ঠিক এটিকে একটি আসল serving engine-এ বসানো সম্ভব করেছে।
+EXL2-এর বিপরীতে (যে টেনসরের নাম বদলে Llama-আকৃতির পৃথিবীতে মানানোর চেষ্টা করেছিল), EXL3 মূল HF ফাইল কাঠামো অপরিবর্তিত রাখে, যা ঠিক এই কারণেই একে আসল সার্ভিং ইঞ্জিনে ফেলা সম্ভব হয়েছে।
 
-## SparkInfer: EXL3 ExLlama-এর single-user স্যান্ডবক্স থেকে বেরিয়ে এসেছে
+## SparkInfer: EXL3 ExLlama-এর এক-ব্যবহারকারী স্যান্ডবক্স থেকে বেরিয়ে এল
 
-ExLlamaV3 নিজেও এ বছর বিশাল স্পিডআপ পেয়েছে — v1.0.0 kernelগুলো প্রায় দ্বিগুণ থ্রুপুট দেয় (Qwen3.6-27B: 29 → 50 tok/s, Qwen3.5-0.8B: 268 → 444 tok/s)। DFlash draft সাপোর্ট সহ একটি RTX PRO 6000-এ agentic/coding trace-এ 140+ tok/s ছোঁয়ে।
+ExLlamaV3 নিজেও এ বছর বিশাল গতিলাভ করেছে — v1.0.0-এর কার্নেলগুলো প্রায় দ্বিগুণ থ্রুপুট দিয়েছে (Qwen3.6-27B: 29 → 50 tok/s, Qwen3.5-0.8B: 268 → 444 tok/s)। DFlash ড্রাফট সাপোর্ট সহ এটি agentic/coding ট্রেসে একটিমাত্র RTX PRO 6000-এ 140+ tok/s ছোঁয়।
 
-কিন্তু ExLlama একটি single-process লাইব্রেরি — খারাপ কনকারেন্সি, serving-এ অগোছালো। তাই SparkInfer-এর ইন্টিগ্রেশন গুরুত্বপূর্ণ। **SparkInfer হলো vLLM-এর একটি Blackwell-native ফর্ক** (Local Inference Lab / Bittensor সম্প্রদায় থেকে) নিজস্ব CUDA kernel সেট ("B12X") সহ। এটি ঠিক consumer/edge Blackwell পরিবারকে টার্গেট করে — `sm_120` (RTX 50-সিরিজ) ও `sm_121` (DGX Spark), স্পষ্টতই datacenter *নয়*। আর এর EXL3 Trellis backend ([vLLM PR #139](https://github.com/local-inference-lab/vllm/pull/139) + [SparkInfer PR #49](https://github.com/local-inference-lab/b12x/pull/49)) native EXL3 checkpoint লোড করে — rank-sliced GLM/DeepSeek MoE payload সহ — **কোনো repacking বা requantization ছাড়া**। শুধু `--quantization exl3` দিয়ে লঞ্চ করুন।
+কিন্তু ExLlama একটি একক-প্রসেস লাইব্রেরি — খারাপ কনকারেন্সি, সার্ভিং-এ অগোছালো। এজন্যই SparkInfer-এর একীভূতকরণ গুরুত্বপূর্ণ। **SparkInfer হলো vLLM-এর একটি Blackwell-ন্যাটিভ ফর্ক** (Local Inference Lab / Bittensor দল থেকে) নিজস্ব CUDA কার্নেল সেট ("B12X") সহ। এটি ঠিক কনজিউমার/এজ Blackwell পরিবারকে লক্ষ্য করে — `sm_120` (RTX 50-সিরিজ) ও `sm_121` (DGX Spark), স্পষ্টতই *ডেটাসেন্টার নয়*। এবং এর EXL3 Trellis ব্যাকএন্ড ([vLLM PR #139](https://github.com/local-inference-lab/vllm/pull/139) + [SparkInfer PR #49](https://github.com/local-inference-lab/b12x/pull/49)) ন্যাটিভ EXL3 চেকপয়েন্ট লোড করে — র‍্যাঙ্ক-স্লাইসড GLM/DeepSeek MoE পেলোড সহ — **কোনো রিপ্যাকিং বা রিকোয়ান্টাইজেশন ছাড়া**। শুধু `--quantization exl3` দিয়ে লঞ্চ করুন।
 
-ফলাফল, আমাদের রিগ থেকে (4x RTX PRO 6000, TP4, CUDA 13.2, MTP speculative decoding):
+ফলাফল, আমাদের রিগ থেকে (4x RTX PRO 6000, TP4, CUDA 13.2, MTP স্পেকুলেটিভ ডিকোডিং):
 
 <div class="callout">
 <ul>
-        <li><strong>3.0–3.5 bpw-তে GLM-5.2 EXL3</strong> — প্রথম ইন্টিগ্রেশনগুলোতে single stream-এ ~48.9 tok/s, বর্তমান SparkInfer রিলিজে <strong>MTP3 সহ single stream-এ 121 tok/s</strong>, C4-তে 297 tok/s, C8-তে 436 tok/s aggregate</li>
-        <li>8K prefill: ~3,200–3,700 tok/s</li>
-        <li>চারটি কার্ডে fp8/NVFP4 KV সহ 251K-টোকেন কনটেক্সট, একই মডেলের GGUF build-এর চেয়ে KV অনেক ছোট থাকে</li>
+        <li><strong>3.0–3.5 bpw-তে GLM-5.2 EXL3</strong> — প্রথম একীভূতকরণগুলোতে ~48.9 tok/s সিঙ্গেল স্ট্রিম, বর্তমান SparkInfer রিলিজে <strong>MTP3 সহ 121 tok/s সিঙ্গেল স্ট্রিম</strong>, C4-তে 297 tok/s, C8-তে 436 tok/s সমষ্টিগত</li>
+        <li>8K প্রিফিল: ~3,200–3,700 tok/s</li>
+        <li>চারটি কার্ডে fp8/NVFP4 KV সহ 251K-টোকেন কনটেক্সট, KV একই মডেলের GGUF বিল্ডের চেয়ে অনেক ছোট থাকে</li>
 </ul>
 </div>
 
-এটি ExLlamaV3-এর নিচে একই EXL3 checkpoint থেকে আমরা যে sustained থ্রুপুট পেতাম তার প্রায় **3x**। জয়গুলো আসে Blackwell-native kernelগুলোর নিজের কাছ থেকে — SparkInfer দাবি করে RTX 5090-এ llama.cpp-এর চেয়ে +86% decode (Qwen3.6-35B-A3B-এ 128 কনটেক্সটে 512 tok/s) — সঙ্গে আগে single-stream-এর মধ্যে সীমাবদ্ধ একটি ফরম্যাটের উপর vLLM-গ্রেড batching।
+ExLlamaV3-এর নিচে একই EXL3 চেকপয়েন্ট থেকে আমরা যা পাচ্ছিলাম তার প্রায় **3x** টেকসই থ্রুপুট। জয়গুলো আসে Blackwell-ন্যাটিভ কার্নেলগুলো থেকেই — SparkInfer দাবি করে RTX 5090-এ llama.cpp-এর তুলনায় +86% ডিকোড (Qwen3.6-35B-A3B-তে 128 কনটেক্সটে 512 tok/s) — সঙ্গে আগে একক-স্ট্রিম-মাত্র ছিল এমন একটি ফরম্যাটের ওপর vLLM-মানের ব্যাচিং।
 
-## EXL3-এর প্রাকৃতিক ঠিকানা Blackwell lite
+## Blackwell lite হলো EXL3-এর স্বাভাবিক ঠিকানা
 
-"Blackwell lite" হলো sm_120/sm_121 পরিবার — GPUগুলো যেগুলো র‍্যাকে নয়, আপনার ডেস্কে বসে:
+"Blackwell lite" হলো sm_120/sm_121 পরিবার — যে GPUগুলো র‍্যাকে নয়, আপনার ডেস্কে বসে:
 
-- **RTX 5090** (32 GB) — 128 কনটেক্সট decode-এর রাজা; SparkInfer সেখানে 512 tok/s মাপে
-- **RTX PRO 4000 / 5000 / 6000 Blackwell** — 40/96 GB ওয়ার্কস্টেশন; বাসায় DGX-ক্লাস মডেলের জন্য PRO 6000 sweet spot, DGX-এর শোরগোল ছাড়া
-- **DGX Spark (GB10)** — 128 GB unified memory, sm_121। EXL3-ই DeepSeek-ক্লাস MoE মডেলগুলোকে একটিতে আসলে ধরতে পারে: DeepSeek V4 Flash EXL3 build একটি *মাত্র* Spark-এ 262K-টোকেন, সম্পূর্ণ resident 284B MoE চালায় (~38–49 tok/s, ~1,055 tok/s prefill)
+- **RTX 5090** (32 GB) — 128-কনটেক্সট ডিকোডের রাজা; SparkInfer সেখানে 512 tok/s মাপেছিল
+- **RTX PRO 4000 / 5000 / 6000 Blackwell** — 40/96 GB ওয়ার্কস্টেশন; বাসায় DGX-শ্রেণির মডেলের জন্য PRO 6000 মিষ্টি বিন্দু, DGX-এর শোরগোল ছাড়া
+- **DGX Spark (GB10)** — 128 GB ইউনিফায়েড মেমরি, sm_121। EXL3-ই DeepSeek-শ্রেণির MoE মডেলগুলোকে একটিতে আসলে ফিট করায়: DeepSeek V4 Flash EXL3 বিল্ড *একটিমাত্র* Spark-এ 262K-টোকেন, সম্পূর্ণ রেজিডেন্ট 284B MoE-কে জ্বালানি দেয় (~38–49 tok/s, ~1,055 tok/s প্রিফিল)
 
-খাটো datacenter GPU এখানে প্রায় প্রাসঙ্গিকই নয় — এই মেশিনগুলোতেই ফরম্যাটের quality-per-bit ধরে-যাওয়া বনাম না-ধরার রূপ নেয়।
+শক্তিশালী ডেটাসেন্টার GPU এখানে প্রায় প্রাসঙ্গিক নয় — ঠিক এই মেশিনগুলোতেই ফরম্যাটের প্রতি-বিট-মান ফিট বনাম ফিট না হওয়া হয়ে প্রকাশ পায়।
 
 ## বিজোড় কার্ড সংখ্যা অবশেষে কাজ করে
 
-Stock vLLM tensor parallel-এর শর্ত মডেলের head সংখ্যা GPU সংখ্যায় নিখুঁতভাবে ভাগ হওয়া, এবং অনেক মডেলে `--tensor-parallel-size 3` সাপোর্টেড নয়। ExLlamaV3-এর নমনীয় tensor- ও expert-parallel split প্রথম দিন থেকেই বিজোড় সেটআপ সামলেছে (প্রতি-লেয়ার, প্রতি-এক্সপার্ট প্লেসমেন্ট, প্রতি-লেয়ার প্যারালালিজম লিমিট সহ), আর SparkInfer তার উপর vLLM-এর scheduler সহ সেই নমনীয়তা উত্তরাধিকার করে।
+স্টক vLLM টেনসর প্যারালাল দাবি করে মডেলের হেড সংখ্যা GPU সংখ্যা দিয়ে নিখুঁতভাবে ভাগ হতে, এবং অনেক মডেলে `--tensor-parallel-size 3` অসমর্থিত। ExLlamaV3-এর নমনীয় টেনসর- ও এক্সপার্ট-প্যারালাল বিভাজন প্রথম দিন থেকেই বিজোড় সেটআপ সামলেছে (প্রতি-স্তর, প্রতি-এক্সপার্ট প্লেসমেন্ট, প্রতি-স্তর প্যারালালিজম সীমা সহ), এবং SparkInfer তার ওপর vLLM-এর শিডিউলার সহ সেই নমনীয়তা উত্তরাধিকার সূত্রে পায়।
 
-আমাদের 3-GPU বক্স (5090 + দুটি PRO 4000 — হ্যাঁ, সত্যিই) মসৃণভাবে চলে। **তিনটি DGX Spark-এ জুড়ে TP=3 দিয়ে সার্ভ করা GLM-5.2 (753B)**-এর পাবলিক লগ আছে — 215K কনটেক্সটে 15–16 tok/s decode — এমন মডেলের সাইজ যেটি আপনি সামর্থ্যের যেকোনো জোড়-সংখ্যার কনফিগে সাধারণত নাগালের বাইরে। মিশ্র কার্ড সাইজও চলে, কারণ EXL3-এর rank-sliced checkpoint VRAM-এর সুষমতা নিয়ে মাথা ঘামায় না; আপনি memory pool নয়, expert ও channel প্যারালালাইজ করেন।
+আমাদের 3-GPU বক্স (5090 + দুটি PRO 4000 — হ্যাঁ, সত্যিই) মসৃণভাবে চলে। **তিনটি DGX Spark জুড়ে TP=3-এ পরিবেশিত GLM-5.2 (753B)**-এর পাবলিক লগ আছে — 215K কনটেক্সটে 15–16 tok/s ডিকোড — এমন মডেলের আকার যা আপনি সামর্থ্যের মধ্যে যেকোনো জোড়-সংখ্যার কনফিগে সহজলভ্য নয়। মিশ্র কার্ডের আকারও চলে, কারণ EXL3-এর র‍্যাঙ্ক-স্লাইসড চেকপয়েন্ট সুষম VRAM নিয়ে মাথা ঘামায় না; আপনি মেমরি পুল নয়, এক্সপার্ট ও চ্যানেল প্যারালালাইজ করেন।
 
-## turboderp-এর মডেল কার্ড এক ক্লিকের যোগ্য
+## turboderp-এর মডেল কার্ডগুলো এক ক্লিকের দামি
 
-turboderp-এর [Hugging Face অ্যাকাউন্ট](https://huggingface.co/turboderp) এখন **148টি মডেল** হোস্ট করে, একটি রক্ষিত [EXL3 মডেল কালেকশন](https://hf.co/collections/turboderp/exl3-models) সহ। সেখানকার কার্ডগুলো অস্বাভাবিকভাবে ভালো: প্রতিটি bpw ভ্যারিয়েন্ট, KV-cache অপশন, এবং কোন runtime আসলে পরীক্ষা করেছে তা নথিভুক্ত করে। বর্তমান বাছাই:
+turboderp-এর [Hugging Face অ্যাকাউন্ট](https://huggingface.co/turboderp) এখন **148টি মডেল** হোস্ট করে, রক্ষণাবেক্ষণকৃত [EXL3 মডেল সংগ্রহ](https://hf.co/collections/turboderp/exl3-models) সহ। সেখানকার কার্ডগুলো অস্বাভাবিকভাবে ভালো: প্রতিটি bpw ভ্যারিয়েন্ট, KV-ক্যাশ বিকল্প, এবং কোন রানটাইম আসলে পরীক্ষা করেছে তা নথিভুক্ত করে। বর্তমান তারকা:
 
-| Model | কেন আগ্রহজনক |
+| মডেল | কেন আকর্ষণীয় |
 |---|---|
-| [Qwen3.6-27B-exl3](https://huggingface.co/turboderp/Qwen3.6-27B-exl3) | কমিউনিটির ঘোড়া (~574 ডাউনলোড)। 4.15 bpw-তে DFlash speculative decoding দিয়ে টার্বোচার্জড — coding trace-এ 177+ tok/s, একটি PRO 6000-এ। |
-| [DeepSeek-V4-Flash-0731-exl3](https://huggingface.co/turboderp/DeepSeek-V4-Flash-0731-exl3) | ~3 bpw-তে 284B / 216 experts। একটি DGX Spark-এ ধরে যায়; কার্ডে Spark প্রোফাইল রয়েছে। |
-| [Laguna-XS-2.1-exl3](https://huggingface.co/turboderp/Laguna-XS-2.1-exl3) | ছোট thinking মডেল যথাযথভাবে — WebBrain-এর লোকাল পাথে সস্তা agentic কাজের জন্য আমরা যা চালাই। |
+| [Qwen3.6-27B-exl3](https://huggingface.co/turboderp/Qwen3.6-27B-exl3) | কমিউনিটির কাজের ঘোড়া (~574 ডাউনলোড)। 4.15 bpw-তে DFlash স্পেকুলেটিভ ডিকোডিং এটি টার্বোচার্জ করে — কোডিং ট্রেসে 177+ tok/s, একটি PRO 6000-এ। |
+| [DeepSeek-V4-Flash-0731-exl3](https://huggingface.co/turboderp/DeepSeek-V4-Flash-0731-exl3) | ~3 bpw-তে 284B / 216 এক্সপার্ট। DGX Spark-এ ফিট করে; কার্ডে Spark প্রোফাইল অন্তর্ভুক্ত। |
+| [Laguna-XS-2.1-exl3](https://huggingface.co/turboderp/Laguna-XS-2.1-exl3) | সঠিকভাবে তৈরি ছোট থিংকিং মডেল — সস্তা agentic কাজের জন্য WebBrain-এর লোকাল পাথে আমরা যা চালাই। |
 | [Laguna-S-2.1-exl3](https://huggingface.co/turboderp/Laguna-S-2.1-exl3) | উপরেরটির ভাই, প্রতি VRAM-এ বেশি ধারণক্ষমতা। |
-| [gpt-oss-120b-exl3](https://huggingface.co/turboderp/gpt-oss-120b-exl3) | OpenAI-এর খোলা MoE, ~3 bpw; 120B দুই-অঙ্কের GB রেঞ্জে। |
-| [Mistral-Small-4-119B-2603-exl3](https://huggingface.co/turboderp/Mistral-Small-4-119B-2603-exl3) | একই ওয়েট ক্লাস, ভিন্ন trade-off; 3×24GB রিগের জন্য ভালো। |
-| [Muse-Glimmer-30B-exl3](https://huggingface.co/turboderp/Muse-Glimmer-30B-exl3) / assistant ভ্যারিয়েন্ট | একেবারে নতুন (কয়েক ঘণ্টার) — native EXL3-এ 30B creative মডেল। |
-| [IQuest-Coder-V1-40B-Instruct-exl3](https://huggingface.co/turboderp/IQuest-Coder-V1-40B-Instruct-exl3) | Coder-বিশেষজ্ঞ; প্রতি GB-তে ~2.5–3 bpw coding মান চমৎকার। |
+| [gpt-oss-120b-exl3](https://huggingface.co/turboderp/gpt-oss-120b-exl3) | OpenAI-এর খোলা MoE, ~3 bpw; 120B দ্বি-অঙ্কের GB পরিসরে। |
+| [Mistral-Small-4-119B-2603-exl3](https://huggingface.co/turboderp/Mistral-Small-4-119B-2603-exl3) | একই ওজন শ্রেণি, ভিন্ন ট্রেড-অফ; 3×24GB রিগের জন্য ভালো। |
+| [Muse-Glimmer-30B-exl3](https://huggingface.co/turboderp/Muse-Glimmer-30B-exl3) / অ্যাসিস্ট্যান্ট ভ্যারিয়েন্ট | একদম নতুন (কয়েক ঘণ্টার) — ন্যাটিভ EXL3-এ 30B ক্রিয়েটিভ মডেল। |
+| [IQuest-Coder-V1-40B-Instruct-exl3](https://huggingface.co/turboderp/IQuest-Coder-V1-40B-Instruct-exl3) | কোডার-বিশেষজ্ঞ; প্রতি GB-তে ~2.5–3 bpw কোডিং মান চমৎকার। |
 
 ## আসলে কীভাবে চালান
 
-- **এক ব্যবহারকারী, একটি GPU:** ExLlamaV3 + [TabbyAPI](https://github.com/theroyallab/tabbyAPI/)-এ থাকুন — ইনস্টল করুন, মডেল ডিরেক্টরির দিকে পয়েন্ট করুন, শেষ।
-- **Serving / বহু-ব্যবহারকারী / বহু-GPU:** SparkInfer vLLM ফর্ক ব্যবহার করুন। সোর্স বিল্ড প্রত্যাশা করুন (Blackwell-এর জন্য CUDA 13.x), তারপর `--quantization exl3`, আপনার কার্ড সংখ্যা অনুযায়ী `--tensor-parallel-size` সেট করুন (বিজোড় চলবে), ওয়ার্কস্টেশনে `--kv-cache-dtype fp8` বা GB10-এ NVFP4 যোগ করুন।
-- **DGX Spark:** একটি pinned রেসিপি অনুসরণ করুন (যেমন [DeepSeek V4 Flash + SparkInfer রেসিপি](https://github.com/0xSero/deepseek-v4-flash-0731-spark-sparkinfer)) — sm_121 attention পাথ ও EXL3 লোডিং প্রি-ওয়্যার্ড আসে, এবং x86-এর চেয়ে KV-cache সেটিংস বেশি গুরুত্বপূর্ণ।
+- **এক ব্যবহারকারী, একটি GPU:** ExLlamaV3 + [TabbyAPI](https://github.com/theroyallab/tabbyAPI/) দিয়েই থাকুন — ইনস্টল করুন, একটি মডেল ডিরেক্টরির দিকে নির্দেশ করুন, শেষ।
+- **সার্ভিং / বহু-ব্যবহারকারী / বহু-GPU:** SparkInfer vLLM ফর্ক ব্যবহার করুন। সোর্স বিল্ড প্রত্যাশা করুন (Blackwell-এর জন্য CUDA 13.x), তারপর `--quantization exl3`, আপনার কার্ড সংখ্যা অনুযায়ী `--tensor-parallel-size` সেট করুন (বিজোড় চলবে), ওয়ার্কস্টেশনে `--kv-cache-dtype fp8` বা GB10-এ NVFP4 যোগ করুন।
+- **DGX Spark:** একটি পিন করা রেসিপি অনুসরণ করুন (যেমন [DeepSeek V4 Flash + SparkInfer-এরটি](https://github.com/0xSero/deepseek-v4-flash-0731-spark-sparkinfer)) — sm_121 অ্যাটেনশন পাথ ও EXL3 লোডিং প্রি-ওয়্যার্ড আসে, এবং x86-এর চেয়ে KV-ক্যাশ সেটিংস বেশি গুরুত্বপূর্ণ।
 
 ## সারকথা
 
-আপনি যদি CPU/Apple/AMD portability চান তবে GGUF এখনও নিরাপদ ডিফল্ট, আর datacenter Blackwell-এ NVFP4-এর জায়গা আছে। কিন্তু মেশিন আপনার নিজের, কার্ডগুলো NVIDIA, এবং আপনি **quality per bit per dollar** নিয়ে সিরিজ হন, তাহলে EXL3-ই ফরম্যাট আর Blackwell lite + SparkInfer-ই এখনকার স্ট্যাক। একই ফাইলে ExLlamaV3-এর ~3x, আসল serving কনকারেন্সি, বিজোড় কার্ড সংখ্যা স্বাগতম, আর রূপান্তরিত মডেলের first-party লাইব্রেরি। আজকের সবচেয়ে ভালো লোকাল-AI সেটআপ বলে আমি যা জানি, এটাই।
+আপনি যদি CPU/Apple/AMD পোর্টেবিলিটি চান তবে GGUF এখনও নিরাপদ ডিফল্ট, এবং ডেটাসেন্টার Blackwell-এ NVFP4-এর জায়গা আছে। কিন্তু মেশিন যদি আপনার হয়, কার্ডগুলো যদি NVIDIA হয়, এবং আপনি **প্রতি বিটে প্রতি ডলারে মান**-এর কথা ভাবেন, তবে এখন EXL3-ই ফরম্যাট আর Blackwell lite + SparkInfer-ই স্ট্যাক। একই ফাইলে ExLlamaV3-এর ~3x, আসল সার্ভিং কনকারেন্সি, বিজোড় কার্ড সংখ্যা স্বাগতম, এবং ইতিমধ্যে কনভার্ট করা মডেলের প্রথম-পার্টির লাইব্রেরি। আজ আমি যা জানি, সেরা লোকাল AI সেটআপ এটাই।
