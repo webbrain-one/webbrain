@@ -8,7 +8,7 @@ readTime: 4 min read
 description: >
   เราปล่อย Qwen3.8-27B-Perplexing-Pegasus-Heretic (Apache-2.0): โมเดล 27B แบบรวมที่ผสาน vision แบบ multimodal, tool calling, การตัดสินใจแบบมีชนิด pplx-decider, MTP และ Heretic ARA abliteration สำหรับการ infer แบบในเครื่องบน GPU เดียว
 excerpt: >
-  แทนที่จะต้องดูแลโมเดล vision, โมเดลการตัดสินใจ และโมเดลไม่เซ็นเซอร์ที่แยกกันบนฮาร์ดแวร์ในเครื่อง Qwen3.8-27B-Perplexing-Pegasus-Heretic รวบรวมทั้งหมดไว้ในการเดียวเป็น checkpoint 27B ที่พอดีกับ GPU 16GB หรือ 24GB
+  แทนที่จะต้องดูแลโมเดล vision, โมเดลการตัดสินใจ และโมเดลไม่เซ็นเซอร์ที่แยกกันบนฮาร์ดแวร์ในเครื่อง Qwen3.8-27B-Perplexing-Pegasus-Heretic รวบรวมทั้งสามไว้รวมกันเป็น checkpoint 27B ที่พอดีกับ GPU 16GB หรือ 24GB
 cardTitle: >
   Qwen3.8-27B-Perplexing-Pegasus-Heretic
 titleTag: >
