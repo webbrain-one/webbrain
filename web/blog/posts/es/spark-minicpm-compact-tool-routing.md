@@ -25,7 +25,7 @@ Ejecutamos **Spark-X2.5-4B, MiniCPM5-2B y Spark-X2.5-1.7B** en local en una RTX 
 
 La suite consta de 100 prompts de primer turno y 100 escenarios con semilla. Once escenarios Dev quedan fuera del modo Compact, dejando **89 escenarios puntuados**. Estricto significa que coinciden el nombre de la herramienta de referencia **y sus argumentos**. Flexible añade coincidencias solo de nombre y prosa terminal acreditada como la familia de herramientas esperada. La cobertura de llamadas estructuradas mide el formato de salida; ninguna de estas columnas mide tareas de navegador completadas.
 
-| Model | Parameters | First-turn structured calls (/100) | Strict exact action (/89) | Loose tool-family match (/89) | Loose rate |
+| Modelo | Parámetros | Llamadas estructuradas del primer turno (/100) | Acción exacta estricta (/89) | Coincidencia flexible por familia de herramientas (/89) | Tasa flexible |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Spark-X2.5-4B (nuevo Q4)** | 4B | 96 | 11 | 30 | 33.7% |
 | **MiniCPM5-2B (nuevo Q4)** | 2.52B | 96 | 9 | 31 | 34.8% |
@@ -37,7 +37,7 @@ Los tres usaron las mismas entradas guardadas, backend, cuantización, tamaño d
 
 Una alta cobertura de llamadas a herramientas oculta una fuerte preferencia por inspeccionar la página. Spark 4B llamó a `get_accessibility_tree` en 78 de 100 prompts de primer turno, MiniCPM en 84 de 100 y Spark 1.7B en 88 de 100. Sus puntuaciones exactas de referencia en el primer turno fueron 5, 2 y 1 de 100, respectivamente. Inspeccionar puede ser razonable, pero a menudo difiere de la siguiente acción solicitada por la referencia.
 
-| Model | First-turn exact reference (/100) | First-turn tree calls (/100) | Scenario anti-patterns (/89) | Transport errors | Output-length limits |
+| Modelo | Referencia exacta del primer turno (/100) | Llamadas de árbol del primer turno (/100) | Antipatrones de escenario (/89) | Errores de transporte | Límites de longitud de salida |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Spark-X2.5-4B | 5 | 78 | 2 | 0 | 0 |
 | MiniCPM5-2B | 2 | 84 | 3 | 0 | 1 |
@@ -51,7 +51,7 @@ Dos respuestas alcanzaron el límite de 4,096 tokens: el escenario de clima en a
 
 La tabla siguiente compara **15 modelos**, ordenados por puntuación estricta y luego flexible. Incluye los modelos de la comparación Compact anterior y de los informes Compass Tiny v1 y v2. Qwen3.5-9B, omitido en la actualización de diez modelos, se incluye de nuevo.
 
-| Model | Parameters | First-turn structured calls (/100) | Strict exact action (/89) | Loose tool-family match (/89) | Loose rate |
+| Modelo | Parámetros | Llamadas estructuradas del primer turno (/100) | Acción exacta estricta (/89) | Coincidencia flexible por familia de herramientas (/89) | Tasa flexible |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen3.8-27B | 27B | 99 | 17 | 39 | 43.8% |
 | WebBrain Compass Tiny v2 | ~2.6B | 94 | 16 | 41 | 46.1% |
@@ -79,7 +79,7 @@ El servicio usó el runtime CUDA llama.cpp de LM Studio **2.46.0**, con las plan
 
 La acción de referencia redactada por Sonnet es un objetivo de regresión, no un oráculo para cada estrategia de navegador razonable. Se trata de una única ejecución por modelo nuevo, y las filas históricas no son una comparación de velocidad controlada.
 
-| Model | Repositorio GGUF oficial | Revisión fijada | GGUF SHA-256 |
+| Modelo | Repositorio GGUF oficial | Revisión fijada | GGUF SHA-256 |
 | --- | --- | --- | --- |
 | Spark-X2.5-4B | [XHToken/Spark-X2.5-4B-GGUF](https://huggingface.co/XHToken/Spark-X2.5-4B-GGUF) | `9826e0be84e6e6e8b9668abc91421109a1df1e2d` | `adfcfa19a4ed6a5985da8bf565fe15f8e1a7e131d79bae2d19d48d1c40109428` |
 | MiniCPM5-2B | [openbmb/MiniCPM5-2B-GGUF](https://huggingface.co/openbmb/MiniCPM5-2B-GGUF) | `2079a22f3beaa4e306449978533478fe0522f4b3` | `ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd` |
