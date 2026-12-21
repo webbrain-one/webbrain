@@ -50,8 +50,6 @@ Không phải từ lần chạy này.
 
 Lần chạy frozen dùng cùng baseline WebBrain ngày 23 tháng 5 năm 2026 mà các bài viết planner gần đây đã dùng: system prompt và schema 41 công cụ của Claude Sonnet 4.6, system hash `5c4fac1387025050`.
 
-Sau đó chúng tôi chạy các bậc prompt WebBrain Act hiện tại với các schema công cụ hiện tại:
-
 ```bash
 NVIDIA_API_KEY=... node test/llm/run-llamacpp.mjs \
   --base https://integrate.api.nvidia.com/v1 \
@@ -62,6 +60,8 @@ NVIDIA_API_KEY=... node test/llm/run-llamacpp.mjs \
   --no-save-request \
   --freeze test/llm/freeze/baseline-2026-05-23.json
 ```
+
+Sau đó chúng tôi chạy các bậc prompt WebBrain Act hiện tại với các schema công cụ hiện tại:
 
 ```bash
 NVIDIA_API_KEY=... node test/llm/run-llamacpp.mjs \

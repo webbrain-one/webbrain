@@ -50,8 +50,6 @@ lede: >
 
 اجرای frozen از همان baseline وب‌برین مورخ 23 مه 2026 استفاده کرد که نوشته‌های اخیر planner از آن استفاده کرده بودند: system prompt و schema 41 ابزاری Claude Sonnet 4.6، system hash `5c4fac1387025050`.
 
-سپس لایه‌های فعلیِ دستور WebBrain Act را با schema ابزارهای فعلی اجرا کردیم:
-
 ```bash
 NVIDIA_API_KEY=... node test/llm/run-llamacpp.mjs \
   --base https://integrate.api.nvidia.com/v1 \
@@ -62,6 +60,8 @@ NVIDIA_API_KEY=... node test/llm/run-llamacpp.mjs \
   --no-save-request \
   --freeze test/llm/freeze/baseline-2026-05-23.json
 ```
+
+سپس لایه‌های فعلیِ دستور WebBrain Act را با schema ابزارهای فعلی اجرا کردیم:
 
 ```bash
 NVIDIA_API_KEY=... node test/llm/run-llamacpp.mjs \
