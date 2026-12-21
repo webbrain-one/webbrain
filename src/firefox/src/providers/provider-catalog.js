@@ -10,6 +10,12 @@
 import { providerCategories } from './provider-categories.js';
 
 const DEFAULT_API_KEY_PLACEHOLDER = 'API key';
+const INCEPTION_DIRECT_BASE_URL = 'https://api.inceptionlabs.ai/v1';
+
+export function usesInceptionDirectEndpoint(providerId, baseUrl) {
+  return providerId === 'inception'
+    && String(baseUrl ?? '').trim().replace(/\/+$/, '') === INCEPTION_DIRECT_BASE_URL;
+}
 
 function provider(id, label, baseUrl, model, contextWindow, options = {}) {
   const {
@@ -108,7 +114,7 @@ const PROVIDERS = [
   provider('hopscotch', 'Hopscotch', 'https://api.hopscotchlabs.ai/v1', 'z-ai/glm-5.3', 1000000, { apiKeyUrl: 'https://platform.hopscotchlabs.ai/keys', apiKeyPlaceholder: 'Hopscotch API key', suggestions: ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon', 'anthropic/claude-sonnet-4-6', 'anthropic/claude-haiku-4-5-20251001'] }),
   provider('iflowcn', 'iFlow', 'https://apis.iflow.cn/v1', 'qwen3-coder-plus', 256000, { apiKeyUrl: 'https://platform.iflow.cn/en/docs' }),
   provider('impact-relay', 'Impact Relay', 'https://api.impact-relay.com/v1', 'qwen3.8-27b-free', 131072, { apiKeyUrl: 'https://impact-relay.com/api-keys', supportsVision: true, maxOutputTokens: 16384, testConnectionMaxTokens: 48, suggestions: ['qwen3.8-27b-free', 'gemma-4-26b-free', 'claude-sonnet-5-5', 'gpt-6.2-sol', 'gemini-3.8-flash'] }),
-  provider('inception', 'Inception', 'https://api.inceptionlabs.ai/v1', 'mercury-2', 128000, { category: 'cloud', apiKeyUrl: 'https://platform.inceptionlabs.ai/docs', inputCostPerMillionUsd: 0.25, cacheReadCostPerMillionUsd: 0.025, outputCostPerMillionUsd: 0.75 }),
+  provider('inception', 'Inception', INCEPTION_DIRECT_BASE_URL, 'mercury-2', 128000, { category: 'cloud', apiKeyUrl: 'https://platform.inceptionlabs.ai/docs', inputCostPerMillionUsd: 0.25, cacheReadCostPerMillionUsd: 0.025, outputCostPerMillionUsd: 0.75 }),
   provider('inference', 'Inference.net', 'https://inference.net/v1', 'mistral/mistral-nemo-12b-instruct', 16000, { apiKeyUrl: 'https://inference.net/models', inputCostPerMillionUsd: 0.038, outputCostPerMillionUsd: 0.1 }),
   provider('io-net', 'IO.NET', 'https://api.intelligence.io.solutions/api/v1', 'meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8', 430000, { apiKeyUrl: 'https://io.net/docs/guides/intelligence/io-intelligence', inputCostPerMillionUsd: 0.15, cacheReadCostPerMillionUsd: 0.075, cacheWriteCostPerMillionUsd: 0.3, outputCostPerMillionUsd: 0.6 }),
   provider('jiekou', 'Jiekou.AI', 'https://api.jiekou.ai/openai', 'o3', 131072, { apiKeyUrl: 'https://docs.jiekou.ai/docs/support/quickstart', supportsVision: true, inputCostPerMillionUsd: 10, outputCostPerMillionUsd: 40 }),
