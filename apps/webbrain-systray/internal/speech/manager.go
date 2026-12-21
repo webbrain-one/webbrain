@@ -163,7 +163,17 @@ func (m *Manager) Remove() error {
 	return err
 }
 
+// TranscribeCommand is only for the native push-to-talk gesture. Browser
+// dictation and long recordings always keep Whisper's default context.
+func (m *Manager) TranscribeCommand(ctx context.Context, wav []byte) (string, error) {
+	return m.transcribe(ctx, wav, "auto", true)
+}
+
 func (m *Manager) Transcribe(ctx context.Context, wav []byte, language string) (string, error) {
+	return m.transcribe(ctx, wav, language, false)
+}
+
+func (m *Manager) transcribe(ctx context.Context, wav []byte, language string, command bool) (string, error) {
 	if language == "" {
 		language = "auto"
 	}
@@ -193,7 +203,7 @@ func (m *Manager) Transcribe(ctx context.Context, wav []byte, language string) (
 	stop := context.AfterFunc(m.parent, cancel)
 	defer stop()
 	if appleSilicon {
-		return m.apple(ctx, &job{WAV: wav, Language: language})
+		return m.apple(ctx, &job{WAV: wav, Language: language, Command: command})
 	}
 	return decode(ctx, wav, language)
 }

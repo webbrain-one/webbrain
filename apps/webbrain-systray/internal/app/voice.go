@@ -95,6 +95,9 @@ func (a *App) enableVoice() error {
 	tray.PushToTalk(ctx, func(err error) {
 		if err != nil {
 			s.stop()
+		} else {
+			// Metal setup on a new build can outlast a short recording.
+			go a.Speech.Prepare(ctx)
 		}
 		a.voicePhase(s, "ready", err)
 	}, func() bool {
@@ -103,6 +106,8 @@ func (a *App) enableVoice() error {
 			v.mu.Unlock()
 			return false
 		}
+		// Refresh the idle timer or reload during speech after idle eviction.
+		go a.Speech.Prepare(ctx)
 		v.phase = "recording"
 		v.failure = ""
 		v.mu.Unlock()
@@ -270,7 +275,7 @@ func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentTo
 	if wav == nil {
 		return false, errors.New("no speech detected")
 	}
-	text, err := a.Speech.Transcribe(ctx, wav, "auto")
+	text, err := a.Speech.TranscribeCommand(ctx, wav)
 	if err != nil {
 		return false, err
 	}

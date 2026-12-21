@@ -195,6 +195,13 @@ the shortcut remains off until enabled again.
   poll. Polls and replies are signed with HMAC-SHA256 using a new nonce each
   time. Only a live poll can receive a command. There is no history or queue.
 
+On Apple Silicon, enabling the shortcut or starting a recording prepares
+the installed Whisper model in the background. The worker releases its
+memory after two idle minutes. Commands of up to five seconds use a shorter
+audio window with automatic language detection. Empty or looping results
+get one retry at full size. Longer recordings and browser dictation always
+use the full window.
+
 ### Natural voice requests
 
 Whisper detects the language locally. Exact shortcuts still work without a
