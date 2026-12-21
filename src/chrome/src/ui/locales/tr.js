@@ -867,6 +867,8 @@ export default {
   "st.providers.search.placeholder": "Sağlayıcıları ara",
   "st.providers.search.empty": "Bu arama ve filtreyle eşleşen sağlayıcı yok.",
   "st.providers.get_api_key": "API anahtarı al",
+  "st.providers.inception_wind_down.body": "Inception’ın doğrudan Mercury API’si ve paneli 28 Aralık 2026’ya kadar kullanılabilir. Bu tarihten sonra bu bağlantı istekleri yanıtlamayacak.",
+  "st.providers.inception_wind_down.link": "Inception kapanış duyurusunu oku",
   "st.providers.api_key_warning": "Kaydedildi, ancak geçerli bir anahtar olmadan çalışmaz. Bağlantıyı Test Et’e tıklayın ve yeşil başarı mesajını gördüğünüzden emin olun.",
   "st.providers.ollama_warning.label": "Ollama SSS",
   "st.providers.ollama_warning.title": "localhost üzerindeki Ollama neden 403 döndürüyor?",

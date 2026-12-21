@@ -552,6 +552,8 @@ their official API documentation. Together with the original cards,
 Settings → Models → LLM lists **164 built-in providers on Chromium** and **163
 on Firefox**. The difference is the Chromium-only in-browser WebGPU runtime.
 
+**Inception (`inception`):** The [direct Mercury API and dashboard](https://docs.inceptionlabs.ai/support/wind-down) remain available through December 28, 2026. After that, `https://api.inceptionlabs.ai/v1` will stop serving requests. Save any needed records from the dashboard before the shutdown. WebBrain does not change saved provider settings or custom endpoints automatically.
+
 Settings → Models → LLM also includes **Private** (on-device runtimes, hardware-attested
 TEEs, and explicit zero-data-retention / no-logs endpoints) and **Uncensored**
 (abliterated and low-refusal providers) filter pills alongside **Local**,

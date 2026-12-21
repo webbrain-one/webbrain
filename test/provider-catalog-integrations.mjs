@@ -7,9 +7,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 for (const browser of ['chrome', 'firefox']) {
   const prefix = path.join(ROOT, 'src', browser, 'src');
-  const { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI } = await import(
+  const { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI, usesInceptionDirectEndpoint } = await import(
     pathToFileURL(path.join(prefix, 'providers', 'provider-catalog.js')).href
   );
+
+  const inception = ADDITIONAL_PROVIDER_DEFAULTS.inception;
+  assert.equal(inception.enabled, false);
+  assert.equal(inception.baseUrl, 'https://api.inceptionlabs.ai/v1');
+  assert.equal(usesInceptionDirectEndpoint('inception', inception.baseUrl), true);
+  assert.equal(usesInceptionDirectEndpoint('inception', ` ${inception.baseUrl}/ `), true);
+  assert.equal(usesInceptionDirectEndpoint('inception', 'https://custom.example/v1'), false);
+  assert.equal(usesInceptionDirectEndpoint('inception', ''), false);
+  assert.equal(usesInceptionDirectEndpoint('inference', inception.baseUrl), false);
 
   const apiRoute = ADDITIONAL_PROVIDER_DEFAULTS['api-route'];
   assert.equal(apiRoute.type, 'openai');
