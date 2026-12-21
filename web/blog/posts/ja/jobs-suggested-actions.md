@@ -40,7 +40,7 @@ tags:
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
-  **[issue #335](https://github.com/webbrain-one/webbrain/issues/335) の8番目のスライスは就職活動向けです。** Indeed、Greenhouse、Lever、Workday、LinkedIn Jobs、Glassdoor で求人広告を開くと、サイドパネルが **Summarize this job & match to me** を提案します — 職務内容と応募条件を読み、保存済みプロフィールと比較して、合致する点としない点を指摘します — さらに **Extract salary, requirements & benefits**、そしてフォームに入力することなくあなたの経験を相手の表現に合わせてマッピングする **Draft a tailored application**。サイトの求人リストや検索ページでは **Rank these listings for me**、企業やレビューのページでは **Research this company** が使えます。すべて読み取り専用です: WebBrain はあなたの代わりに応募、送信、フォロー、メッセージ发送を決して行いません。
+  **[issue #335](https://github.com/webbrain-one/webbrain/issues/335) の8番目のスライスは就職活動向けです。** Indeed、Greenhouse、Lever、Workday、LinkedIn Jobs、Glassdoor で求人広告を開くと、サイドパネルが **Summarize this job & match to me** を提案します — 職務内容と応募条件を読み、保存済みプロフィールと比較して、合致する点としない点を指摘します — さらに **Extract salary, requirements & benefits**、そしてフォームに入力することなくあなたの経験を相手の表現に合わせてマッピングする **Draft a tailored application**。サイトの求人リストや検索ページでは **Rank these listings for me**、企業やレビューのページでは **Research this company** が使えます。すべて読み取り専用です: WebBrain はあなたの代わりに応募、送信、フォロー、メッセージ送信を決して行いません。
 ---
 
 ## 同じパターンを、就職活動に
