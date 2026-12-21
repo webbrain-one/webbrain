@@ -123,29 +123,10 @@ func (m *mac) act(ctx context.Context, f frame, a action) error {
 		return err
 	}
 	defer release(t.control)
-	preview, err := mark(f, a)
-	if err != nil {
-		return err
-	}
-	title := tr("Review one desktop action", "Masaüstü adımını incele")
-	description := map[string]string{
-		"AXPress":        tr("Press control", "Denetimi tıkla"),
-		"AXSelected":     tr("Select item", "Öğeyi seç"),
-		"AXFocused":      tr("Focus field", "Alana odaklan"),
-		"AXSelectedText": tr("Insert text", "Metin ekle"),
-		"AXIncrement":    tr("Scroll down", "Aşağı kaydır"),
-		"AXDecrement":    tr("Scroll up", "Yukarı kaydır"),
-	}
-	label := fmt.Sprintf("%s  ·  %s  ·  %s (%d, %d)\n%s  %q", m.bundle, description[t.operation], t.role, a.X, a.Y,
-		tr("Control", "Denetim"), t.label)
-	if t.operation == "AXPress" {
-		label += "\n" + tr("A press may submit or delete data. Check the target before allowing.", "Tıklama veri gönderebilir veya silebilir. İzin vermeden önce hedefi kontrol et.")
-	}
-	if a.Kind == "insert" {
-		label += fmt.Sprintf("\n%s %q", tr("Insert in place of selection", "Seçim yerine ekle"), a.Text)
-	}
-	if _, err := ask(ctx, card{title: title, body: label, preview: preview, button: tr("Allow once", "Bir kez izin ver")}); err != nil {
-		return err
+	if !simpleScroll(t, a) {
+		if err := reviewAction(ctx, m.bundle, f, a, t); err != nil {
+			return err
+		}
 	}
 	// Any change to the approved window or the pixels local to the target
 	// invalidates the proposal. Never resubmit a dispatched action on failure.
@@ -183,6 +164,42 @@ func (m *mac) act(ctx context.Context, f frame, a action) error {
 	}
 	if status != 0 {
 		return errChanged
+	}
+	return nil
+}
+
+func simpleScroll(t target, a action) bool {
+	return t.role == "AXScrollBar" && ((a.Kind == "scroll_down" && t.operation == "AXIncrement") || (a.Kind == "scroll_up" && t.operation == "AXDecrement"))
+}
+
+func reviewAction(ctx context.Context, bundle string, f frame, a action, t target) error {
+	preview, err := mark(f, a)
+	if err != nil {
+		return err
+	}
+
+	description := map[string]string{
+		"AXPress":        tr("Press control", "Denetimi tıkla"),
+		"AXSelected":     tr("Select item", "Öğeyi seç"),
+		"AXFocused":      tr("Focus field", "Alana odaklan"),
+		"AXSelectedText": tr("Insert text", "Metin ekle"),
+	}
+	title := description[t.operation]
+	if title == "" {
+		return errUnsafe
+	}
+	label := bundle
+	if t.label != "" {
+		label += fmt.Sprintf(" · %q", t.label)
+	}
+	if t.operation == "AXPress" {
+		label += "\n" + tr("A press may submit or delete data. Check the target before allowing.", "Tıklama veri gönderebilir veya silebilir. İzin vermeden önce hedefi kontrol et.")
+	}
+	if a.Kind == "insert" {
+		label += fmt.Sprintf("\n%s %q", tr("Insert in place of selection", "Seçim yerine ekle"), a.Text)
+	}
+	if _, err := ask(ctx, card{title: title, body: label, preview: preview, button: tr("Allow once", "Bir kez izin ver")}); err != nil {
+		return err
 	}
 	return nil
 }

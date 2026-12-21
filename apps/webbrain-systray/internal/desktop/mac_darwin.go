@@ -56,24 +56,25 @@ var (
 	release                                          func(id)
 	equal                                            func(id, id) bool
 	typeID                                           func(id) uintptr
-	stringID, elementID, valueID                     func() uintptr
+	stringID, elementID, valueID, arrayID            func() uintptr
+	elementPID                                       func(id, *int32) int32
 	destination                                      func(id, id, uintptr, id) id
 	addImage                                         func(id, id, id)
 	finalize                                         func(id) bool
 )
 
-var setup = sync.OnceValue(func() error {
-	for _, fw := range []string{"AppKit", "ApplicationServices", "Carbon", "ImageIO", "ScreenCaptureKit"} {
+// Text routing and launching apps need native review panels, even on Macs
+// that cannot capture a window with ScreenCaptureKit.
+var setupPanels = sync.OnceValue(func() error {
+	for _, fw := range []string{"AppKit", "ApplicationServices", "Carbon", "ImageIO"} {
 		if _, err := purego.Dlopen("/System/Library/Frameworks/"+fw+".framework/"+fw, purego.RTLD_GLOBAL|purego.RTLD_NOW); err != nil {
 			return errUnavailable
 		}
 	}
-	if cls("SCScreenshotManager") == 0 {
-		return errUnavailable
-	}
 	for name, fn := range map[string]any{
 		"AXIsProcessTrusted": &trusted, "IsSecureEventInputEnabled": &secureInput,
 		"CGPreflightScreenCaptureAccess": &canCapture, "CGRequestScreenCaptureAccess": &requestCapture,
+		"AXUIElementGetPid": &elementPID, "CFArrayGetTypeID": &arrayID,
 		"AXUIElementCreateApplication": &createApp, "AXUIElementSetMessagingTimeout": &setTimeout,
 		"AXUIElementCopyAttributeValue": &copyAttribute, "AXUIElementSetAttributeValue": &setAttribute,
 		"AXUIElementCopyElementAtPosition": &hitTest, "AXUIElementPerformAction": &perform,
@@ -90,6 +91,16 @@ var setup = sync.OnceValue(func() error {
 	return installButtons()
 })
 
+var setup = sync.OnceValue(func() error {
+	if err := setupPanels(); err != nil {
+		return err
+	}
+	if _, err := purego.Dlopen("/System/Library/Frameworks/ScreenCaptureKit.framework/ScreenCaptureKit", purego.RTLD_GLOBAL|purego.RTLD_NOW); err != nil || cls("SCScreenshotManager") == 0 {
+		return errUnavailable
+	}
+	return nil
+})
+
 type mac struct {
 	pool, app, window id
 	pid               int32
@@ -100,13 +111,8 @@ type mac struct {
 
 func front() (int32, string) {
 	app := cls("NSWorkspace").Send(sel("sharedWorkspace")).Send(sel("frontmostApplication"))
-	bundle := str(app.Send(sel("bundleIdentifier")))
-	path := str(app.Send(sel("bundleURL")).Send(sel("URLByResolvingSymlinksInPath")).Send(sel("path")))
-	if !strings.HasPrefix(path, "/System/Applications/") && path != "/System/Library/CoreServices/Finder.app" &&
-		path != "/Applications/Pages.app" && path != "/Applications/Numbers.app" && path != "/Applications/Keynote.app" {
-		return 0, ""
-	}
-	return objc.Send[int32](app, sel("processIdentifier")), bundle
+	info, pid := runningInfo(app)
+	return pid, info.bundle
 }
 
 func newPilot() (pilot, error) {
@@ -124,28 +130,20 @@ func newPilot() (pilot, error) {
 	return m, nil
 }
 
-func (m *mac) close() {
+func (m *mac) unbind() {
 	if m.window != 0 {
 		release(m.window)
 	}
 	if m.app != 0 {
 		release(m.app)
 	}
-	m.pool.Send(sel("drain"))
-	runtime.UnlockOSThread()
+	*m = mac{pool: m.pool}
 }
 
-// Limit the first version to native productivity windows. No terminals,
-// password managers, installers, browser forms or embedded developer consoles.
-func permitted(bundle string) bool {
-	switch bundle {
-	case "com.apple.finder", "com.apple.TextEdit", "com.apple.Notes", "com.apple.mail",
-		"com.apple.Stickies", "com.apple.Preview", "com.apple.iCal", "com.apple.Maps",
-		"com.apple.reminders", "com.apple.calculator", "com.apple.Music",
-		"com.apple.iWork.Pages", "com.apple.iWork.Numbers", "com.apple.iWork.Keynote":
-		return true
-	}
-	return false
+func (m *mac) close() {
+	m.unbind()
+	m.pool.Send(sel("drain"))
+	runtime.UnlockOSThread()
 }
 
 func (m *mac) check() error {
@@ -171,8 +169,11 @@ func (m *mac) check() error {
 	if m.window == 0 {
 		m.window = retain(window)
 	}
-	if !equal(window, m.window) || attr(window, "AXRole") != "AXWindow" {
+	if !equal(window, m.window) {
 		return errChanged
+	}
+	if _, ok := windowTitle(window, m.pid); !ok {
+		return errUnsafe
 	}
 	if focus := element(m.app, "AXFocusedUIElement"); focus != 0 {
 		defer release(focus)

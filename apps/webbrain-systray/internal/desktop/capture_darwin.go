@@ -134,5 +134,5 @@ func (m *mac) capture(ctx context.Context) (frame, error) {
 	if err != nil || cfg.Width != size.X || cfg.Height != size.Y {
 		return frame{}, errChanged
 	}
-	return frame{buf, size}, nil
+	return frame{image: buf, size: size, bundle: m.bundle}, nil
 }

@@ -21,7 +21,7 @@ func mark(f frame, a action) ([]byte, error) {
 			r := x*x + y*y
 			switch {
 			case r >= 8*8 && r < 13*13:
-				img.SetRGBA(a.X+x, a.Y+y, color.RGBA{255, 32, 16, 255})
+				img.SetRGBA(a.X+x, a.Y+y, color.RGBA{105, 74, 252, 255})
 			case r >= 6*6 && r < 16*16:
 				img.SetRGBA(a.X+x, a.Y+y, color.RGBA{255, 255, 255, 255})
 			}

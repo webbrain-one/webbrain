@@ -1,4 +1,4 @@
-// Package desktop implements the interactive, single-window voice agent.
+// Package desktop implements the interactive, cross-application voice agent.
 // It intentionally exposes no HTTP handlers, tool registry or unattended mode.
 package desktop
 
@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"image"
-	"slices"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -25,35 +24,41 @@ func tr(en, turkish string) string {
 }
 
 var (
-	running        atomic.Bool
-	errUnavailable = errors.New("desktop control requires macOS 14 or newer")
-	errChanged     = errors.New("desktop target changed, stopped without retry")
-	errUnsafe      = errors.New("desktop target is protected or unsupported")
-	errPlan        = errors.New("vision model did not return a supported desktop action")
+	running         atomic.Bool
+	errChooseTarget = errors.New("choose another application or window")
+	errUnavailable  = errors.New("desktop control requires macOS 14 or newer")
+	errChanged      = errors.New("desktop target changed, stopped without retry")
+	errUnsafe       = errors.New("desktop target is protected or unsupported")
+	errVisionModel  = errors.New("choose an available vision model in Offline dictation settings")
+	errVoiceModel   = errors.New("choose an available language model in Offline dictation settings")
+	errPlan         = errors.New("vision model did not return a supported desktop action")
 )
 
-const maxSteps = 8
+const maxSteps = 16
 
 type frame struct {
-	image []byte // exact image previewed locally and sent on explicit approval
-	size  image.Point
+	image  []byte // exact image previewed locally and sent on explicit approval
+	size   image.Point
+	bundle string // only the identifier shown in the approved preview
 }
 
 type pilot interface {
-	choose(context.Context, string, []string) (string, error)
+	prepare(context.Context) error
 	capture(context.Context) (frame, error)
-	share(context.Context, frame, string, int) error
+	share(context.Context, frame, string, string, int) error
 	progress(context.Context, context.CancelFunc, string) func()
-	// act must resolve the target, ask for one approval, revalidate the
+	// changeTarget resolves a unique running window or asks locally. It never accepts
+	// model-supplied OS identifiers, paths, commands or arguments.
+	changeTarget(context.Context, action) error
+	// act must resolve the target, review changes, revalidate the
 	// approved window and control, then dispatch to that exact control.
 	act(context.Context, frame, action) error
-	finish(context.Context, error)
 	close()
 }
 
 // Run must be called on a worker goroutine by the local tray shortcut only.
 // port is the live Companion proxy's own listening port, never a user URL.
-func Run(ctx context.Context, task string, port int) error {
+func Run(ctx context.Context, task string, port int, model, deviceID string) error {
 	if !running.CompareAndSwap(false, true) {
 		return errors.New("a desktop task is already active")
 	}
@@ -73,12 +78,9 @@ func Run(ctx context.Context, task string, port int) error {
 	}
 	defer p.close()
 	c := newClient(port)
+	c.deviceID = deviceID
 	defer c.http.CloseIdleConnections()
-	err = run(ctx, cancel, p, c, task)
-	if ctx.Err() == nil {
-		p.finish(ctx, err)
-	}
-	return err
+	return run(ctx, cancel, p, c, task, model)
 }
 
 func plain(s string, limit int) bool {
@@ -90,17 +92,12 @@ func plain(s string, limit int) bool {
 	}) < 0
 }
 
-func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, task string) error {
-	models, err := c.models(ctx)
-	if err != nil {
+func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, task, model string) error {
+	if err := c.requireModel(ctx, model, errVisionModel); err != nil {
 		return err
 	}
-	model, err := p.choose(ctx, task, models)
-	if err != nil {
+	if err := p.prepare(ctx); err != nil {
 		return err
-	}
-	if !slices.Contains(models, model) {
-		return errPlan
 	}
 	var history []action
 	for step := 1; step <= maxSteps; step++ {
@@ -111,19 +108,26 @@ func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, tas
 		if err != nil {
 			return err
 		}
-		if err := p.share(ctx, f, model, step); err != nil {
-			return err
+		var a action
+		shareErr := p.share(ctx, f, model, task, step)
+		switch {
+		case errors.Is(shareErr, errChooseTarget):
+			// The local Switch button expressly declines this image upload.
+			a = action{Kind: "switch_window"}
+		case shareErr != nil:
+			return shareErr
+		default:
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			stop := p.progress(ctx, cancel, model)
+			a, err = c.propose(ctx, task, model, f, history)
+			stop()
+			if err != nil {
+				return err
+			}
 		}
 		if err := ctx.Err(); err != nil {
-			return err
-		}
-		stop := p.progress(ctx, cancel, model)
-		a, err := c.propose(ctx, task, model, f, history)
-		stop()
-		if ctx.Err() != nil {
-			return ctx.Err()
-		}
-		if err != nil {
 			return err
 		}
 		switch a.Kind {
@@ -131,9 +135,17 @@ func run(ctx context.Context, cancel context.CancelFunc, p pilot, c *client, tas
 			return nil
 		case "stop":
 			return errors.New("vision model could not continue safely")
-		}
-		if err := p.act(ctx, f, a); err != nil {
-			return err
+		case "switch_app", "switch_window":
+			if err := p.changeTarget(ctx, a); err != nil {
+				return err
+			}
+			// The user may have chosen a different target. The next approved
+			// frame identifies it. Never echo a suggestion as the actual app.
+			a.App = ""
+		default:
+			if err := p.act(ctx, f, a); err != nil {
+				return err
+			}
 		}
 		history = append(history, a)
 		// Give the app time to paint. Never queue a second action from one frame.
