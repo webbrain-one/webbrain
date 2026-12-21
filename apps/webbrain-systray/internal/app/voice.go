@@ -175,9 +175,11 @@ var allowedApps = map[string]string{
 	"safari":   "com.apple.Safari",
 	"notes":    "com.apple.Notes",
 	"notlar":   "com.apple.Notes",
+	"notları":  "com.apple.Notes",
 	"mail":     "com.apple.mail",
 	"calendar": "com.apple.iCal",
 	"takvim":   "com.apple.iCal",
+	"takvimi":  "com.apple.iCal",
 	"spotify":  "com.spotify.client",
 	"chrome":   "com.google.Chrome",
 	"firefox":  "org.mozilla.firefox",
@@ -246,7 +248,7 @@ func (a *App) runVoice(s *voiceSession, pcm []byte) error {
 	command := parseVoice(text)
 	switch command.Type {
 	case "":
-		return errors.New("command not recognized. Try “next tab” or “open Finder”")
+		return errors.New("command not recognized. Try “next tab” or “open Finder”. Start a task with “Desktop”, “Ask” or “Act”.")
 	case "open":
 		if osutil.CommandContext(s.ctx, "/usr/bin/open", "-b", command.Text).Run() != nil {
 			return errors.New("could not open this application")

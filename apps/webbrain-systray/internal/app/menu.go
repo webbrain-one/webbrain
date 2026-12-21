@@ -202,8 +202,31 @@ func compassItem(act MenuActions, s Snapshot) tray.Item {
 	return tray.Item{Title: line, OnClick: open}
 }
 
-// Menu renders the tray menu: status, the address, one line per subscription,
-// the cloud service, then the panel and Quit. Everything else lives in the panel.
+// Keep explicit start and stop actions separate. A stale Stop item must
+// never arm the microphone after the panel has disabled the shortcut.
+func voiceItems(s Snapshot, act MenuActions, enable func() error, disable func()) []tray.Item {
+	if !s.Voice.Available {
+		return nil
+	}
+	open := func() { act.OpenPanel("speech") }
+	settings := tray.Item{Title: i18n.T("voice_settings"), OnClick: open}
+	if s.Voice.Error != "" {
+		settings.Title = i18n.T("voice_issue")
+	}
+	if s.Voice.Enabled {
+		return []tray.Item{{Title: i18n.T("voice_stop"), OnClick: disable}, settings}
+	}
+	if !s.Speech.Ready {
+		return []tray.Item{{Title: i18n.T("voice_setup"), OnClick: open}}
+	}
+	return []tray.Item{{Title: i18n.T("voice_start"), OnClick: func() {
+		if err := enable(); err != nil {
+			open()
+		}
+	}}, settings}
+}
+
+// Menu renders the tray menu from the current panel state.
 func (a *App) Menu(act MenuActions) []tray.Item {
 	s := a.Snapshot()
 	status := i18n.T("stopped")
@@ -211,9 +234,7 @@ func (a *App) Menu(act MenuActions) []tray.Item {
 		status = i18n.T("running")
 	}
 	items := []tray.Item{{Title: "WebBrain Companion — " + status, Disabled: true, Secondary: true}}
-	if s.Voice.Enabled {
-		items = append(items, tray.Item{Title: i18n.T("voice_stop"), OnClick: a.disableVoice})
-	}
+	items = append(items, voiceItems(s, act, a.enableVoice, a.disableVoice)...)
 	if s.Running {
 		url := s.BaseURL + "/v1"
 		items = append(items, tray.Item{Title: i18n.T("copy") + "  " + url, Tooltip: i18n.T("copy_hint"), OnClick: func() { _ = osutil.Copy(url) }})

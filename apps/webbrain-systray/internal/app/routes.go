@@ -151,7 +151,7 @@ func fail(c *gin.Context, status int, err error) {
 
 // PanelURL is the address the tray opens (the token rides in the fragment).
 // view picks what the panel shows first: "add", "settings", "local",
-// "decision" or "account:<name>".
+// "speech", "decision" or "account:<name>".
 func (a *App) PanelURL(view string) string {
 	u := fmt.Sprintf("%s/companion/#k=%s", a.Proxy.BaseURL(), a.Store.Get().PanelToken)
 	if view != "" {
