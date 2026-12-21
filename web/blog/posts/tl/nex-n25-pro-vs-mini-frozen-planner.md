@@ -18,8 +18,8 @@ keywords:
   - OpenRouter
   - MiniMax M3
   - Qwen 3.8 27B
-  - benchmark ng browser agent
-  - pagtawag ng tool
+  - browser agent benchmark
+  - tool calling
 tags:
   - Nex-N2.5-Pro
   - Nex-N2.5-mini
@@ -27,7 +27,7 @@ tags:
   - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
----
+-----
 
 **Napaka-atraktibo ng presyo ng Nex-N2.5 bilang kandidato ng browser-agent.** Sinubukan namin ang Pro at mini sa pamamagitan ng OpenRouter gamit ang frozen na 100-case first-tool suite ng WebBrain. Natapos ng Pro ang suite sa humigit-kumulang **$0.15**, naglabas ng **95 structured tool call**, at umabot sa **67% Sonnet tool-name alignment**. Tinanggihan ng route ng Mini ang bawat native tool request bago ang inference, kaya ang kalidad ng planner nito ay nanatiling hindi nasusukat. Ang bentahe sa gastusin ay totoo para sa Pro; hindi nagtatayo ng bagong default planner ang mga resulta.
 

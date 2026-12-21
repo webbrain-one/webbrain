@@ -27,7 +27,7 @@ tags:
   - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
----
+-----
 
 **Nex-N2.5 की कीमतें उसे एक आकर्षक browser-agent उम्मीदवार बनाती हैं।** हमने Pro और mini को OpenRouter के ज़रिए WebBrain के फ़्रोज़न 100-केस first-tool suite से आज़माया। Pro ने suite लगभग **$0.15** में पूरा किया, **95 संरचित टूल कॉल** जारी किए, और **67% Sonnet टूल-नाम संरेखण** तक पहुँचे। mini के रूट ने inference से पहले हर native tool request अस्वीकार कर दिया, जिससे उसकी planner गुणवत्ता अनमापी रह गई। Pro के लिए लागत बढ़त असली है; परिणाम कोई नया default planner स्थापित नहीं करते।
 

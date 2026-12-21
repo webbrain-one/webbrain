@@ -21,7 +21,21 @@ twitterDescription: >
   Dez modelos de 2B a 35B, medidos no mesmo conjunto de ferramentas de navegador Compact.
 lede: >
   **Adicionamos seis modelos locais ao benchmark de roteamento WebBrain Compact.** A tabela atualizada agora abrange 10 modelos de 2B a 35B. O Qwen3.8-27B lidera a precisão de ação exata estrita e a cobertura de chamadas estruturadas do primeiro turno. Uma medida separada e mais flexível da família de ferramentas produz uma ordenação diferente, mas não deve ser lida como sucesso de cenário de ponta a ponta.
----
+author: Emre Sokullu
+authorUrl: https://emresokullu.com
+tags:
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+keywords:
+  - browser agent benchmark
+  - tool calling
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+-------
 
 ## Resultados atualizados
 

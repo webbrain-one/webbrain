@@ -23,22 +23,22 @@ keywords:
   - DeepSeek V4 Flash Vision Exp
   - DeepSeek V4 Flash 0731
   - OpenRouter
-  - معيار النماذج متعددة الوسائط
-  - وكيل المتصفح
-  - مزيج الخبراء
-  - نموذج رؤية ولغة
-  - استدعاء الأدوات
-  - تسعير واجهات الذكاء الاصطناعي
+  - multimodal model benchmark
+  - browser agent
+  - mixture of experts
+  - vision language model
+  - tool calling
+  - AI API pricing
   - WebBrain
 tags:
   - DeepSeek V4 Flash Vision Exp
   - DeepSeek V4 Flash 0731
-  - تسعير واجهات الذكاء الاصطناعي
+  - AI API pricing
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **مسار DeepSeek التجريبي متعدد الوسائط مخطط متصفح أفضل مما يوحي به اسمه—ونموذج رؤية أضعف مما قد يوحي به الاسم.** أرسلنا `deepseek/deepseek-v4-flash-vision-exp` عبر مجموعة تخطيط Chrome المكونة من 100 حالة لدى WebBrain و100 لقطة شاشة بمطالبات الإنتاج على OpenRouter. اكتملت الطلبات المئتان. أنتج DeepSeek إجراءات أولى قانونية أكثر من Qwen3.8 Flash أو GLM-5.3 Flash، وضاهأ زمن استجابة مخطط Qwen الممتاز، وقدم أفضل p95. في لقطات الشاشة كان الأسرع بين الثلاثة، لكن الجودة الصارمة هبطت إلى **68/100**، بفارق إحدى عشرة اجتيازة عن Qwen. إنه نموذج نصي وكيلي قوي بعيون تجريبية مفيدة—وليس بعد الخيار الافتراضي متعدد الوسائط الأفضل لكل الأغراض.
----
+------
 
 ## الحكم المختصر
 

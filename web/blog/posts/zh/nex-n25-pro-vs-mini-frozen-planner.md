@@ -27,7 +27,7 @@ tags:
   - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
----
+-----
 
 **Nex-N2.5 的价格使其成为有吸引力的浏览器智能体候选。**我们通过 OpenRouter 使用 WebBrain 冻结的 100 例首工具套件测试了 Pro 和 mini。Pro 以约 **$0.15** 完成了该套件，发出了 **95 次结构化工具调用**，并达到 **67% 的 Sonnet 工具名对齐度**。mini 的路由在推理前拒绝了每一次原生工具请求，使其 planner 质量无从测量。对 Pro 而言成本优势是真实的；但结果并未确立新的默认 planner。
 

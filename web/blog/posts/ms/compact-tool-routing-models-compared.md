@@ -21,7 +21,21 @@ twitterDescription: >
   Sepuluh model daripada 2B hingga 35B, diukur pada suite alat pelayar Compact yang sama.
 lede: >
   **Kami menambah enam model setempat ke penanda aras penghalaan WebBrain Compact.** Jadual yang dikemas kini kini merangkumi 10 model daripada 2B hingga 35B. Qwen3.8-27B mendahului ketepatan tindakan-tepat ketat dan liputan panggilan berstruktur giliran pertama. Ukuran berasingan yang lebih longgar pada keluarga alat menghasilkan susunan berbeza, tetapi tidak boleh dibaca sebagai kejayaan senario hujung-ke-hujung.
----
+author: Emre Sokullu
+authorUrl: https://emresokullu.com
+tags:
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+keywords:
+  - browser agent benchmark
+  - tool calling
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+-------
 
 ## Keputusan dikemas kini
 

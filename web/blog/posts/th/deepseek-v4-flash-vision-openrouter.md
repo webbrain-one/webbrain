@@ -23,22 +23,22 @@ keywords:
   - DeepSeek V4 Flash Vision Exp
   - DeepSeek V4 Flash 0731
   - OpenRouter
-  - เบนช์มาร์กโมเดลมัลติโมดัล
+  - multimodal model benchmark
   - browser agent
   - mixture of experts
   - vision language model
   - tool calling
-  - ราคา API AI
+  - AI API pricing
   - WebBrain
 tags:
   - DeepSeek V4 Flash Vision Exp
   - DeepSeek V4 Flash 0731
-  - ราคา API AI
+  - AI API pricing
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **เส้นทางมัลติโมดัลเชิงทดลองของ DeepSeek เป็นนักวางแผนเบราว์เซอร์ที่ดีกว่าชื่อของมันบ่งชี้—และเป็นโมเดล vision ที่อ่อนแอกว่าที่ชื่ออาจทำให้คาดหวัง** เราส่ง `deepseek/deepseek-v4-flash-vision-exp` ผ่านคลังเค้าวางแผน Chrome 100 เคสของ WebBrain และภาพหน้าจอพร้อมโพรดักชันพรอมป์ 100 ภาพบน OpenRouter ครบทั้ง 200 คำขอ DeepSeek สร้างการกระทำครั้งแรกแบบ canonical มากกว่า Qwen3.8 Flash หรือ GLM-5.3 Flash เทียบเท่า latency นักวางแผนชั้นเยี่ยมของ Qwen และให้ p95 ที่ดีที่สุด ด้านภาพหน้าจอมันเร็วที่สุดในบรรดาสามตัว แต่คุณภาพแบบเข้มงวดตกลงเหลือ **68/100** ตามหลัง Qwen สิบเอ็ดครั้งผ่าน นี่คือโมเดลข้อความแบบ agent ที่แข็งแกร่งพร้อมดวงตาเชิงทดลองที่มีประโยชน์—ยังไม่ใช่ค่าเริ่มต้นมัลติโมดัลอเนกประสงค์ที่ดีที่สุด
----
+------
 
 ## คำตัดสินฉบับย่อ
 

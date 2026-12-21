@@ -35,7 +35,7 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **WebBrain Compact yönlendirme benchmark'ına altı yerel model ekledik.** Güncellenen tablo artık 2B'den 35B'ye 10 modeli kapsıyor. Qwen3.8-27B katı birebir eylem doğruluğunda ve ilk tur yapılandırılmış çağrı kapsamında önde gidiyor. Ayrı, daha gevşek bir araç-ailesi ölçümü farklı bir sıralama üretiyor, ancak uçtan uca senaryo başarısı olarak okunmamalı.
----
+-----
 
 ## Güncellenen sonuçlar
 

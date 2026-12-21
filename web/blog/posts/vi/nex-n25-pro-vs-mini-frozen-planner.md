@@ -18,8 +18,8 @@ keywords:
   - OpenRouter
   - MiniMax M3
   - Qwen 3.8 27B
-  - benchmark tác nhân trình duyệt
-  - gọi tool
+  - browser agent benchmark
+  - tool calling
 tags:
   - Nex-N2.5-Pro
   - Nex-N2.5-mini
@@ -27,7 +27,7 @@ tags:
   - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
----
+-----
 
 **Giá của Nex-N2.5 khiến nó trở thành một ứng viên tác nhân trình duyệt hấp dẫn.** Chúng tôi đã kiểm thử Pro và mini qua OpenRouter bằng bộ 100 trường hợp first-tool đóng băng của WebBrain. Pro hoàn thành bộ kiểm thử với khoảng **$0.15**, phát ra **95 lệnh tool có cấu trúc** và đạt **67% độ khớp tên tool với Sonnet**. Tuyến của mini đã từ chối mọi yêu cầu tool gốc trước khi suy luận, khiến chất lượng planner của nó không được đo. Lợi thế chi phí là có thật với Pro; các kết quả không thiết lập một planner mặc định mới.
 

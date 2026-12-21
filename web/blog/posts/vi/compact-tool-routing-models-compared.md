@@ -21,7 +21,21 @@ twitterDescription: >
   Mười mô hình từ 2B đến 35B, được đo trên cùng bộ công cụ trình duyệt Compact.
 lede: >
   **Chúng tôi đã thêm sáu mô hình cục bộ vào benchmark định tuyến WebBrain Compact.** Bảng cập nhật hiện trải rộng 10 mô hình từ 2B đến 35B. Qwen3.8-27B dẫn đầu về độ chính xác hành-động-chính-xác nghiêm ngặt và độ phủ lời-gọi-có-cấu-trúc của lượt đầu tiên. Một thước đo riêng lỏng hơn về họ công cụ tạo ra thứ tự khác, nhưng không nên được hiểu là thành công kịch bản end-to-end.
----
+author: Emre Sokullu
+authorUrl: https://emresokullu.com
+tags:
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+keywords:
+  - browser agent benchmark
+  - tool calling
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+-------
 
 ## Kết quả cập nhật
 

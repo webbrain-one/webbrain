@@ -18,8 +18,8 @@ keywords:
   - OpenRouter
   - MiniMax M3
   - Qwen 3.8 27B
-  - בנצ'מרק סוכן דפדפן
-  - קריאת כלים
+  - browser agent benchmark
+  - tool calling
 tags:
   - Nex-N2.5-Pro
   - Nex-N2.5-mini
@@ -27,7 +27,7 @@ tags:
   - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
----
+-----
 
 **המחירים של Nex-N2.5 הופכים אותו למועמד אטרקטיבי לסוכן דפדפן.** בדקנו את Pro ואת mini דרך OpenRouter באמצעות חבילת הכלים הראשונים הקפואה בת 100 המקרים של WebBrain. Pro השלים את החבילה תמורת בערך **$0.15**, פלט **95 קריאות כלים מובנות**, והגיע ל-**67% יישור שמות כלים מול Sonnet**. נתיב של Mini דחה כל בקשת כלי מקורית לפני ההסקה, כך שאיכות המתכנן שלו נותרה לא נמדדת. יתרון העלות אמיתי עבור Pro; התוצאות אינן מבססות מתכנן ברירת מחדל חדש.
 

@@ -21,7 +21,21 @@ twitterDescription: >
   Tien modellen van 2B tot 35B, gemeten op dezelfde Compact browser-tool suite.
 lede: >
   **We hebben zes lokale modellen toegevoegd aan de WebBrain Compact-routingbenchmark.** De bijgewerkte tabel beslaat nu 10 modellen van 2B tot 35B. Qwen3.8-27B leidt in strikte exacte-actie-nauwkeurigheid en first-turn structured-call dekking. Een aparte, lossere maat voor de toolfamilie levert een andere volgorde op, maar moet niet worden gelezen als end-to-end scenario-success.
----
+author: Emre Sokullu
+authorUrl: https://emresokullu.com
+tags:
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+keywords:
+  - browser agent benchmark
+  - tool calling
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+-------
 
 ## Bijgewerkte resultaten
 

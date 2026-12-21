@@ -35,12 +35,11 @@ tags:
   - MiniCPM-V 4.7
   - LFM3-VLD
   - Liquid AI
-  - OpenBMB
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **一个小小的多模态模型可以拥有敏锐的视觉感知，却仍然无法通过脆弱的智能体契约。** 在我们最新的 100 例浏览器视口对决中，[webbrain-one/lfm3-vld-2b](https://huggingface.co/webbrain-one/lfm3-vld-2b) 与 [openbmb/MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf) 在双 NVIDIA RTX 5060 Ti GPU 上正面交锋。LFM3-VLD-2B 表现出纪律性，严格遵循六段式契约，取得 4 次完全通过和 44.7% 的平均评分。MiniCPM-V 4.7 在我们精确的数字正则下得到 0 次严格通过，因为它放弃了 `1)` 到 `6)` 的起始数字而改用 markdown 标签；然而按实际段落内容评分时，MiniCPM 飙升至 **37 次严格通过和 68.2% 的平均分**，且延迟低至惊人的 1.3 秒。
----
+-----
 
 ## 扩充后的紧凑型视觉模型表格
 

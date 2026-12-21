@@ -35,7 +35,7 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **我们在 WebBrain Compact 路由基准测试中新增了六个本地模型。** 更新后的表格现在涵盖从 2B 到 35B 的 10 个模型。Qwen3.8-27B 在严格的精确动作准确率和首轮结构化调用覆盖率上领先。另一项更宽松的工具族度量给出了不同的排序，但不应被解读为端到端的场景成功。
----
+-----
 
 ## 更新后的结果
 

@@ -21,7 +21,21 @@ twitterDescription: >
   עשרה מודלים מ־2B עד 35B, נמדדים על אותה ערכת כלי דפדפן של Compact.
 lede: >
   **הוספנו שישה מודלים מקומיים לבנצ'מרק הניתוב של WebBrain Compact.** הטבלה המעודכנת פרושה כעת על פני 10 מודלים מ־2B עד 35B. Qwen3.8-27B מוביל בדיוק הפעולה המדויקת המחמיר ובכיסוי קריאות מובנות של הפנייה הראשונה. מדד נפרד ורופף יותר של משפחת כלים מייצר סדר שונה, אך אין לפרשו כהצלחה של תרחיש מקצה לקצה.
----
+author: Emre Sokullu
+authorUrl: https://emresokullu.com
+tags:
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+keywords:
+  - browser agent benchmark
+  - tool calling
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+-------
 
 ## תוצאות מעודכנות
 

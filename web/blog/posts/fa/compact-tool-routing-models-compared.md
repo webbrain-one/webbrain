@@ -21,7 +21,21 @@ twitterDescription: >
   ده مدل از 2B تا 35B، اندازه‌گیری‌شده روی همان مجموعه ابزار مرورگر Compact.
 lede: >
   **ما شش مدل محلی به بنچ‌مارک مسیریابی WebBrain Compact افزودیم.** جدول به‌روزشده اکنون ۱۰ مدل از 2B تا 35B را در بر می‌گیرد. Qwen3.8-27B در دقت کنش دقیقِ سخت‌گیرانه و پوشش فراخوان ساختاریافته نوبت اول پیشتاز است. یک معیار جداگانه و آزادتر از خانواده ابزار، ترتیب متفاوتی تولید می‌کند، اما نباید آن را به‌عنوان موفقیت سناریوی end-to-end خواند.
----
+author: Emre Sokullu
+authorUrl: https://emresokullu.com
+tags:
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+keywords:
+  - browser agent benchmark
+  - tool calling
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+-------
 
 ## نتایج به‌روزشده
 

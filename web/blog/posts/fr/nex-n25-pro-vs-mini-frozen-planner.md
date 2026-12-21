@@ -27,7 +27,7 @@ tags:
   - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
----
+-----
 
 **Les prix de Nex-N2.5 en font un candidat attrayant pour un agent de navigateur.** Nous avons testé Pro et mini via OpenRouter en utilisant la suite gelée de 100 cas de premier outil de WebBrain. Pro a terminé la suite pour environ **$0.15**, a émis **95 appels d'outils structurés** et a atteint **67% d'alignement des noms d'outils avec Sonnet**. La route de mini a rejeté chaque requête d'outil native avant l'inférence, laissant sa qualité de planner non mesurée. L'avantage de coût est réel pour Pro ; les résultats n'établissent pas un nouveau planner par défaut.
 

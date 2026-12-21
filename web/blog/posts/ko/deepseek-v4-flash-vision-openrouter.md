@@ -23,22 +23,22 @@ keywords:
   - DeepSeek V4 Flash Vision Exp
   - DeepSeek V4 Flash 0731
   - OpenRouter
-  - 멀티모달 모델 벤치마크
-  - 브라우저 에이전트
+  - multimodal model benchmark
+  - browser agent
   - mixture of experts
-  - 비전 언어 모델
-  - 툴 콜링
-  - AI API 가격
+  - vision language model
+  - tool calling
+  - AI API pricing
   - WebBrain
 tags:
   - DeepSeek V4 Flash Vision Exp
   - DeepSeek V4 Flash 0731
-  - AI API 가격
+  - AI API pricing
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **DeepSeek의 실험적 멀티모달 경로는 이름이 시사하는 것보다 더 좋은 브라우저 플래너이고, 이름이 암시할 법한 것보다 약한 비전 모델이다.** 우리는 `deepseek/deepseek-v4-flash-vision-exp`를 OpenRouter에서 WebBrain의 100개 케이스 Chrome 플래닝 코퍼스와 100장의 프로덕션 프롬프트 스크린샷에 통과시켰습니다. 200개 요청이 모두 완료되었습니다. DeepSeek은 Qwen3.8 Flash나 GLM-5.3 Flash보다 많은 정규 첫 동작을 만들어냈고, Qwen의 탁월한 플래너 지연 시간과 동률을 이루었으며, 최고의 p95를 기록했습니다. 스크린샷에서는 세 모델 중 가장 빨랐지만, 엄격한 품질 점수는 **68/100**으로 떨어져 Qwen에 11개 통과분 뒤졌습니다. 유용한 실험적 눈을 가진 강력한 에이전틱 텍스트 모델입니다—아직 최고의 범용 멀티모달 기본값은 아닙니다.
----
+------
 
 ## 짧은 결론
 

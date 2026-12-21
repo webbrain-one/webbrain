@@ -18,8 +18,8 @@ keywords:
   - OpenRouter
   - MiniMax M3
   - Qwen 3.8 27B
-  - penanda aras ejen penyemak imbas
-  - panggilan alat
+  - browser agent benchmark
+  - tool calling
 tags:
   - Nex-N2.5-Pro
   - Nex-N2.5-mini
@@ -27,7 +27,7 @@ tags:
   - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
----
+-----
 
 **Harga Nex-N2.5 menjadikannya calon ejen penyemak imbas yang menarik.** Kami menguji Pro dan mini melalui OpenRouter menggunakan suite 100 kes alat pertama beku WebBrain. Pro melengkapkan suite itu pada sekitar **$0.15**, mengeluarkan **95 panggilan alat berstruktur**, dan mencapai **67% penjajaran nama alat Sonnet**. Laluan Mini menolak setiap permintaan alat native sebelum inferens, menjadikan kualiti perancarnya tidak diukur. Kelebihan kos itu nyata untuk Pro; keputusan tidak menetapkan perancang lalai baharu.
 

@@ -21,7 +21,21 @@ twitterDescription: >
   2B থেকে 35B পর্যন্ত দশটি মডেল, একই Compact browser-tool সুটে পরিমাপ করা হয়েছে।
 lede: >
   **আমরা WebBrain Compact রাউটিং বেঞ্চমার্কে ছয়টি লোকাল মডেল যোগ করেছি।** হালনাগাদ টেবিলটি এখন 2B থেকে 35B পর্যন্ত ১০টি মডেল জুড়ে। Qwen3.8-27B কঠোর exact-action নির্ভুলতা এবং প্রথম-টার্ন structured-call কভারেজে এগিয়ে। আলাদা, বেশি শিথিল একটি টুল-ফ্যামিলি মাপ ভিন্ন ক্রম তৈরি করে, তবে এটিকে end-to-end দৃশ্যপটের সাফল্য হিসেবে পড়া উচিত নয়।
----
+author: Emre Sokullu
+authorUrl: https://emresokullu.com
+tags:
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+keywords:
+  - browser agent benchmark
+  - tool calling
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+-------
 
 ## হালনাগাদ ফলাফল
 

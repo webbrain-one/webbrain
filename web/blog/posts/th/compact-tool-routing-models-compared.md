@@ -21,7 +21,21 @@ twitterDescription: >
   สิบรุ่นตั้งแต่ 2B ถึง 35B วัดบนชุดเครื่องมือเบราว์เซอร์ Compact เดียวกัน
 lede: >
   **เราเพิ่มรุ่นในเครื่องหกรายการเข้าในการเปรียบเทียบมาตรฐานการกำหนดเส้นทาง WebBrain Compact** ตารางล่าสุดครอบคลุม 10 รุ่นตั้งแต่ 2B ถึง 35B Qwen3.8-27B นำด้านความแม่นยำของแอ็กชันตรงแบบเข้มงวดและความครอบคลุมของการเรียกแบบมีโครงสร้างในเทิร์นแรก ตัววัดแบบแยกต่างหากที่หลวมกว่าในระดับตระกูลเครื่องมือจะให้ลำดับที่ต่างออกไป แต่ไม่ควรตีความเป็นความสำเร็จของสถานการณ์แบบ end-to-end
----
+author: Emre Sokullu
+authorUrl: https://emresokullu.com
+tags:
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+keywords:
+  - browser agent benchmark
+  - tool calling
+  - WebBrain Compact
+  - Gemma 4
+  - Qwen 3.5
+  - WebBrain Compass Tiny
+-------
 
 ## ผลลัพธ์รุ่นปรับปรุง
 
