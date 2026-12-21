@@ -5200,6 +5200,22 @@ test('matches twitter.com and x.com', () => {
   }
 });
 
+test('X and Bluesky follow guidance checks the intended profile and resolves incomplete handles safely', () => {
+  for (const adapter of [getActiveAdapter, getActiveAdapterFx]) {
+    const x = adapter('https://x.com/home').notes;
+    const bluesky = adapter('https://bsky.app/').notes;
+    for (const notes of [x, bluesky]) {
+      assert.match(notes, /exact @?handle in the profile header.*"Follow" once.*verify "Following"/);
+      assert.match(notes, /Never click .* to follow/);
+      assert.ok(notes.split('\n').filter(line => line.startsWith('- ')).length <= 8);
+    }
+    assert.match(x, /"Requested" as awaiting approval/);
+    assert.match(bluesky, /bare name or XRPC error, search for the account/i);
+    assert.match(bluesky, /Never guess a \.bsky\.social suffix or retry a broken profile URL/);
+    assert.match(bluesky, /Ask the user to confirm incomplete or ambiguous handles before acting/);
+  }
+});
+
 test('matches Bluesky and exposes a mirrored publish-post workflow', () => {
   const chromeAdapter = getActiveAdapter('https://bsky.app/');
   const firefoxAdapter = getActiveAdapterFx('https://www.bsky.app/profile/webbrain.one');

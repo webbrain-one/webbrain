@@ -6040,5 +6040,47 @@ html[data-ui-scale="175"] .composer-toolbar {
   mask: url("../icons/companion-tray.png") center / contain no-repeat;
 }
 
-.guard-supervision-notice { margin: 12px 0; padding: 12px; border: 1px solid currentColor; border-radius: 8px; font-size: 0.9em; }
+.guard-supervision-notice {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--warning);
+  border-radius: var(--radius-sm);
+  background: var(--tint-soft);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
 .guard-supervision-notice p { margin: 0 0 8px; }
+.guard-supervision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.guard-supervision-actions button {
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.guard-supervision-actions button[data-decision="disable"] {
+  border-color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+}
+.guard-supervision-actions button:enabled:hover { border-color: var(--accent); }
+.guard-supervision-actions button:disabled { cursor: default; opacity: .55; }
+.guard-supervision-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guard-supervision-notice a {
+  display: inline-block;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guard-supervision-notice a:hover { color: var(--text-primary); }
+.guard-supervision-notice a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

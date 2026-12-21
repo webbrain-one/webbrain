@@ -102,10 +102,11 @@
   }
 
   if (hash === 'supervision') initial = 'display';
+  if (hash === 'action-guards') initial = 'advanced';
   activate(initial);
-  if (hash === 'supervision') {
-    const control = document.getElementById('select-preset-supervision');
-    control?.scrollIntoView({ block: 'center' });
+  if (hash === 'supervision' || hash === 'action-guards') {
+    const control = document.getElementById(hash === 'supervision' ? 'select-preset-supervision' : 'toggle-enforce-action-guards');
+    (control?.closest('.setting-row') || control)?.scrollIntoView({ block: 'center' });
     control?.focus({ preventScroll: true });
   }
 })();

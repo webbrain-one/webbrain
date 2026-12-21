@@ -1414,6 +1414,9 @@ function setTabProcessing(tabId, processing) {
     if (!effectiveProcessing && composerModePinCheckPending) void revalidateComposerModePin();
     syncSelectionScopeRestoreAvailability();
     if (typeof syncFailureRecoveryButtons === 'function') syncFailureRecoveryButtons();
+    if (!effectiveProcessing && typeof expireGuardSupervisionChoices === 'function') {
+      expireGuardSupervisionChoices(numericTabId);
+    }
     if (typeof updateActWarning === 'function') updateActWarning();
   }
 }
@@ -6666,6 +6669,15 @@ async function applyActiveRunState(numericTabId, state, { shouldContinue = () =>
       if (!shouldApplyState()) return false;
     }
   }
+  // The journal may have dropped an acknowledged notice. Restore controls
+  // only from the live choice, never from saved HTML or a replayed offer.
+  if ((state?.guardChoiceId || messagesEl.querySelector?.('.guard-supervision-notice[data-guard-choice-id]:not([data-guard-resolution])')?.dataset?.guardChoiceId)
+      && (!runUi || Number(runUi.seq || 0) >= Number(currentAssistantEl?.dataset.lastRenderedSeq || 0))) {
+    const choiceId = (state.running || state.starting) && requestId && !isTerminalRunUiStatus(runUi.status)
+      && !cancelledRunRecoveryRequestIds.has(requestId) ? state.guardChoiceId : '';
+    expireGuardSupervisionChoices(numericTabId, currentAssistantEl, choiceId);
+    if (choiceId) renderGuardSupervisionNotice(currentAssistantEl, { choiceId }, { tabId: numericTabId, requestId });
+  }
   const pendingPlan = state?.pendingPlan;
   const lastPlanLifecycleEvent = [...(Array.isArray(runUi?.events) ? runUi.events : [])]
     .reverse()
@@ -8622,6 +8634,8 @@ function rebindFailureRecoveryCards() {
 }
 
 function rebindRestoredMessageControls() {
+  // Saved controls carry no authority. applyActiveRunState rebuilds them.
+  messagesEl.querySelectorAll('.guard-supervision-actions').forEach(actions => actions.remove());
   enhanceFlashcards(messagesEl);
   void restoreGeneratedMedia(messagesEl, t);
   restoreStagedScreenshotAttachments();
@@ -11871,7 +11885,12 @@ function handleAgentUpdateMessage(msg) {
       break;
 
     case 'guard_supervision_notice':
-      renderGuardSupervisionNotice(eventAssistantEl || currentAssistantEl);
+      renderGuardSupervisionNotice(eventAssistantEl || currentAssistantEl, data, msg);
+      break;
+
+    case 'guard_supervision_resolved':
+      resolveGuardSupervisionChoice((eventAssistantEl || currentAssistantEl)?.querySelector('.guard-supervision-notice'),
+        data?.choiceId, data?.decision);
       break;
 
     case 'run_capture_warning':
@@ -12029,6 +12048,8 @@ function handleAgentUpdateMessage(msg) {
       // permission card on screen when Stop was pressed, say) closes with it.
       // A scheduled task's cards belong to that task.
       invalidateUnresolvedClarifyCards(eventAssistantEl || currentAssistantEl, '', { keepScheduled: true });
+      const guardNotice = (eventAssistantEl || currentAssistantEl)?.querySelector('.guard-supervision-notice');
+      if (guardNotice?.dataset?.guardChoiceId) resolveGuardSupervisionChoice(guardNotice, guardNotice.dataset.guardChoiceId, 'expired');
       const suppressTimedOutPlanTerminal = !!(eventAssistantEl || currentAssistantEl)
         ?.querySelector('.plan-review-expired')
         && isPlanReviewTimeoutTerminal(data?.finalContent);
@@ -14974,7 +14995,7 @@ async function continueAgent(options = {}) {
       requestId,
       mode: modeForSend,
       foreground: foregroundForSend,
-      ...(options.failureRecoveryId ? { recoveryId: options.failureRecoveryId, choice: 'retry' } : {}),
+      ...(options.failureRecoveryId ? { recoveryId: options.failureRecoveryId, choice: 'retry' } : { manualContinue: true }),
       ...(isStandaloneWindow ? { standaloneChat: true } : {}),
       ...(isTabChat ? { standaloneWebTools: true } : {}),
       ...standaloneWebgpuRunPayload(),
@@ -17905,22 +17926,95 @@ if (!isStandaloneWindow) {
 init();
 
 
-// Runtime-only notice: no page text or model prose determines whether it appears.
-function renderGuardSupervisionNotice(assistantEl) {
+// The notice is a sibling of .message-text so streaming and final Markdown
+// renders cannot remove it. Only a live runtime offer can add controls.
+function renderGuardSupervisionNotice(assistantEl, { choiceId } = {}, { tabId, requestId, restored } = {}) {
   const content = assistantEl?.querySelector('.message-content');
-  if (!content || content.querySelector('.guard-supervision-notice')) return;
-  const notice = document.createElement('div');
-  notice.className = 'guard-supervision-notice';
-  notice.setAttribute('role', 'note');
-  const text = document.createElement('p');
-  text.textContent = t('sp.guard_supervision.notice');
-  const link = document.createElement('a');
-  link.href = chrome.runtime.getURL('src/ui/settings.html#supervision');
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = t('sp.guard_supervision.settings');
-  notice.append(text, link);
-  content.appendChild(notice);
+  if (!content) return;
+  let notice = content.querySelector('.guard-supervision-notice');
+  if (!notice) {
+    notice = document.createElement('div');
+    notice.className = 'guard-supervision-notice';
+    notice.setAttribute('role', 'note');
+    const text = document.createElement('p');
+    text.setAttribute('aria-live', 'polite');
+    text.textContent = t(choiceId ? 'sp.guard_supervision.notice' : 'sp.guard_supervision.future');
+    const link = document.createElement('a');
+    link.href = chrome.runtime.getURL('src/ui/settings.html#action-guards');
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = t('sp.guard_supervision.settings');
+    link.title = t('st.tab.advanced') + ' › ' + t('st.display.action_guards.label');
+    notice.append(text, link);
+    content.appendChild(notice);
+    schedulePersist();
+    scrollToBottom();
+  }
+  if (!choiceId || typeof choiceId !== 'string' || !Number.isInteger(tabId) || tabId <= 0
+      || !requestId || requestId !== assistantEl.dataset.runRequestId
+      || notice.dataset.guardResolution || notice.querySelector('.guard-supervision-actions')
+      || (notice.dataset.guardChoiceId && notice.dataset.guardChoiceId !== choiceId)) return;
+  notice.dataset.guardChoiceId = choiceId;
+  notice.dataset.tabId = String(tabId);
+  if (restored) return;
+  expireGuardSupervisionChoices(tabId, assistantEl, choiceId);
+  const actions = document.createElement('div');
+  actions.className = 'guard-supervision-actions';
+  for (const decision of ['disable', 'keep']) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.decision = decision;
+    button.textContent = t(decision === 'disable' ? 'sp.guard_supervision.continue' : 'sp.guard_supervision.keep');
+    button.addEventListener('click', async event => {
+      if (!event.isTrusted || button.disabled || !button.isConnected || notice.dataset.guardResolution) return;
+      if (currentAssistantEl !== assistantEl || assistantEl.dataset.runRequestId !== requestId
+          || !sameTabId(currentTabId, tabId) || !sameTabId(renderedTabId, tabId)
+          || localRunRequestIdForTab(tabId) !== requestId || isTabAbortRequested(tabId)
+          || clearedConversationRunRequestIds.has(requestId) || cancelledRunRecoveryRequestIds.has(requestId)) {
+        resolveGuardSupervisionChoice(notice, choiceId, 'expired');
+        return;
+      }
+      for (const option of actions.children) option.disabled = true;
+      let response;
+      try {
+        response = await sendToBackground('guard_supervision_response', { tabId, requestId, choiceId, decision });
+      } catch {
+        // The run may still be awaiting a choice. Reconcile with the
+        // background without sending or assuming either decision again.
+        if (notice.isConnected && !notice.dataset.guardResolution && sameTabId(currentTabId, tabId)) {
+          await restoreActiveRunState(tabId).catch(() => {});
+          if (actions.isConnected && !notice.dataset.guardResolution) {
+            for (const option of actions.children) option.disabled = false;
+          }
+        }
+        return;
+      }
+      if (!notice.isConnected) return;
+      const accepted = response?.accepted === true && (decision === 'keep' || response.disabled === true);
+      resolveGuardSupervisionChoice(notice, choiceId, accepted ? decision : 'expired');
+    });
+    actions.appendChild(button);
+  }
+  notice.querySelector('a').before(actions);
   schedulePersist();
   scrollToBottom();
+}
+
+function resolveGuardSupervisionChoice(notice, choiceId, decision) {
+  if (!choiceId || notice?.dataset.guardChoiceId !== choiceId
+      || !['disable', 'keep', 'expired'].includes(decision)
+      || (notice.dataset.guardResolution && notice.dataset.guardResolution !== 'expired')) return;
+  notice.dataset.guardResolution = decision;
+  notice.querySelector('.guard-supervision-actions')?.remove();
+  notice.querySelector('p').textContent = decision === 'disable' ? t('sp.guard_supervision.off')
+    : decision === 'keep' ? '✓ ' + t('sp.guard_supervision.keep') : t('sp.guard_supervision.expired');
+  schedulePersist();
+}
+
+function expireGuardSupervisionChoices(tabId, activeAssistant = null, activeChoiceId = '') {
+  for (const notice of messagesEl.querySelectorAll('.guard-supervision-notice[data-guard-choice-id]:not([data-guard-resolution])')) {
+    if (!sameTabId(notice.dataset.tabId, tabId)) continue;
+    if (activeAssistant?.contains(notice) && notice.dataset.guardChoiceId === activeChoiceId) continue;
+    resolveGuardSupervisionChoice(notice, notice.dataset.guardChoiceId, 'expired');
+  }
 }

@@ -1365,6 +1365,11 @@ button:active { transform: scale(0.97); }
   border-radius: 50%;
   transition: transform 0.2s, background 0.2s;
 }
+.toggle input:focus-visible + .toggle-slider,
+#toggle-enforce-action-guards:focus + .toggle-slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .toggle input:checked + .toggle-slider {
   background: var(--accent);
   border-color: var(--accent);

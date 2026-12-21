@@ -16290,15 +16290,14 @@ const ADAPTERS = [
     },
     fullPageCapture: { infiniteScroll: isTwitterInfiniteScrollUrl },
     notes: `
+- For follows, open https://x.com/<handle> without @. Match the exact @handle in the profile header. Click its "Follow" once and verify "Following" or "Requested" there. Report "Requested" as awaiting approval. Never click "Following", "Unfollow" or "Requested" to follow.
 - On /i/chat/<conversation>, the DM composer stays visible after sending. Verify the exact new outgoing message and its sent status in the same conversation; do not resend because the composer remains open.
-- The public post composer is a contenteditable, not a textarea. Character count is enforced client-side at 280 (or higher for Premium).
-- On /compose/post, call wait_for_stable before filling the composer. After typing, re-read the visible accessibility tree and require the Post control to be enabled (no disabled=true) before clicking it.
+- On /compose/post, call wait_for_stable before filling the contenteditable composer (280 characters or more for Premium). Re-read the visible accessibility tree and require Post to be enabled (no disabled=true) before clicking it.
 - Media attaches through the hidden input[data-testid="fileInput"] beside "Add photos or video": pass it to upload_file and never click that button, which opens an OS file dialog. While a composer dialog is open (/compose/post or a reply dialog), the timeline behind it keeps an identical input, so use the selector [role="dialog"] input[data-testid="fileInput"] (as of 2026-10).
 - If the exact text is visible but Post remains disabled, keep the composer open and refill the editor with type_text({selector:"[data-testid=\\\"tweetTextarea_0\\\"]", text:"<exact complete post>", clear:true}). Do not dismiss the composer to recover.
 - A click_ax result with verified:false or no observable posting evidence is not proof that the post was published. Keep the composer open and verify a new status URL or matching feed item before reporting success.
 - The timeline is virtualized — tweets scroll out of the DOM. To find a specific tweet, use search, don't scroll.
-- "Reply", "Retweet", "Like" icons are below each tweet; the share menu has "Copy link" for permalinks.
-- Quote tweets vs reposts: the retweet icon opens a menu with both options.`,
+- Below each tweet, use the retweet menu for Quote or Repost, the share menu for "Copy link", or the Reply and Like icons.`,
   },
   {
     name: 'weibo',
@@ -16382,13 +16381,13 @@ const ADAPTERS = [
     },
     matches: (url) => /^https?:\/\/(www\.)?bsky\.app\//.test(url),
     notes: `
-- The composer opens from "Compose new post" (also the "New Post" button on wider layouts) and renders as a dialog over the current feed; the URL does not change while it is open.
+- For follows, use /profile/<full-handle> with the exact domain. For a bare name or XRPC error, search for the account. Never guess a .bsky.social suffix or retry a broken profile URL. Ask the user to confirm incomplete or ambiguous handles before acting.
+- Match the exact handle in the profile header. Click its "Follow" once and verify "Following" or "Unfollow" there. Never click either of those states to follow.
+- "Compose new post" or "New Post" opens a dialog without changing the URL. Check the live counter. Exceeding 300 characters disables "Post".
 - The post body is a rich-text editor. In Vision mode, use type_text directly when WebBrain reports that the editor in the composer is focused. With a textbox ref, use set_field or type_ax. Re-read it after filling and verify the complete text, mentions, link card, media, language, and account before publishing.
 - Images attach through a hidden <input type=file> behind "Add media to post" / "Add images". Do NOT click that control to open an OS file dialog — call upload_file with the file input's selector and the downloadId or absolute path, which attaches the file without any dialog. Alt text is a separate per-image control; add it only when requested.
 - For public video downloads, call an enabled \`download_public_media\` skill first with the exact /profile/<handle-or-DID>/post/<id> permalink; on a feed/profile, inspect the visible target and its post link first. FreeSkillz assembles HLS into one MP4 with audio on its server. Use \`download_social_media\` only if the skill is unavailable or actually fails.
-- Bluesky enforces a 300-character graphene limit and shows a live counter; a post over the limit leaves "Post" disabled rather than reporting an error.
-- "Post" (labelled "Publish post") commits. There is no <form> submit: the composer closes and the new post is inserted into the feed via XHR, so a closed composer alone is not proof.
-- Treat a cleared or closed composer as an intermediate signal only, and do not chase the short-lived "View" toast (it disappears within seconds). If the new post is not immediately visible in the current feed, navigate directly to https://bsky.app/profile/<handle> — direct navigate forces a fresh fetch, whereas clicking the sidebar Profile icon can show a stale client-cached feed. If the profile feed still looks stale, re-navigate to that same profile URL once instead of repeating wait.
+- "Post" (labelled "Publish post") commits via XHR. A cleared or closed composer alone proves nothing. Ignore the brief "View" toast. If the new post is absent, navigate directly to https://bsky.app/profile/<handle> for a fresh fetch. The sidebar Profile icon can show stale data. Reload that profile once if the feed still looks stale.
 - Once a single new post card under the intended handle appears on the profile feed with the complete reviewed text and any attached image, verification is complete — do not click into its /profile/<handle>/post/<id> permalink unless the text is truncated, you are verifying a reply/thread, or the user explicitly asked for the post URL.`,
   },
   {
