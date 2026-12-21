@@ -10,6 +10,7 @@ import (
 
 	"github.com/esokullu/webbrain-systray/internal/desktop"
 	"github.com/esokullu/webbrain-systray/internal/osutil"
+	"github.com/esokullu/webbrain-systray/internal/settings"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 )
 
@@ -30,20 +31,24 @@ type voiceControl struct {
 }
 
 type voiceStatus struct {
-	Available bool   `json:"available"`
-	Enabled   bool   `json:"enabled"`
-	Paired    bool   `json:"paired"`
-	Phase     string `json:"phase"`
-	Error     string `json:"error,omitempty"`
+	Model       string `json:"model"`
+	VisionModel string `json:"vision_model"`
+	Available   bool   `json:"available"`
+	Enabled     bool   `json:"enabled"`
+	Paired      bool   `json:"paired"`
+	Phase       string `json:"phase"`
+	Error       string `json:"error,omitempty"`
 }
 
 func (a *App) voiceStatus() voiceStatus {
 	v := &a.voice
 	v.mu.Lock()
 	defer v.mu.Unlock()
+	settings := a.Store.Get()
 	return voiceStatus{
+		Model: settings.VoiceModel, VisionModel: settings.VoiceVisionModel,
 		Available: runtime.GOOS == "darwin" && !a.Headless,
-		Enabled:   v.active != nil, Paired: a.Store.Get().VoiceKey != "",
+		Enabled:   v.active != nil, Paired: settings.VoiceKey != "",
 		Phase: v.phase, Error: v.failure,
 	}
 }
@@ -82,9 +87,17 @@ func (a *App) enableVoice() error {
 	v.failure = ""
 	v.mu.Unlock()
 	a.changed()
+	// Tray callbacks are serialized on the AppKit main thread. Each press
+	// owns a child context so Escape cancels one task, never the shortcut.
+	var task context.Context
+	var interrupt context.CancelFunc
+	var hud *desktop.VoiceHUD
 	tray.PushToTalk(ctx, func(err error) {
 		if err != nil {
 			s.stop()
+		} else {
+			// Metal setup on a new build can outlast a short recording.
+			go a.Speech.Prepare(ctx)
 		}
 		a.voicePhase(s, "ready", err)
 	}, func() bool {
@@ -93,21 +106,47 @@ func (a *App) enableVoice() error {
 			v.mu.Unlock()
 			return false
 		}
+		// Refresh the idle timer or reload during speech after idle eviction.
+		go a.Speech.Prepare(ctx)
 		v.phase = "recording"
 		v.failure = ""
 		v.mu.Unlock()
+		task, interrupt = context.WithCancel(ctx)
+		hud = desktop.Listen(tray.VoiceLevel, func() { tray.CancelVoiceCommand(ctx) }, func() {
+			if a.OpenPanel != nil {
+				a.OpenPanel("voice-models")
+			}
+		})
 		a.changed()
 		return true
 	}, func(pcm []byte, err error) {
-		if ctx.Err() != nil {
-			return
-		}
-		if err != nil {
+		if ctx.Err() != nil || err != nil {
+			interrupt()
+			if ctx.Err() != nil {
+				err = ctx.Err()
+			}
+			hud.Finish(err)
+			tray.EndVoiceCommand(ctx)
 			a.voicePhase(s, "ready", err)
 			return
 		}
 		a.voicePhase(s, "processing", nil)
-		go func() { a.voicePhase(s, "ready", a.runVoice(s, pcm)) }()
+		hud.Transcribing(interrupt)
+		go func(command context.Context, stop context.CancelFunc, display *desktop.VoiceHUD) {
+			sent, err := a.runVoice(command, s, pcm)
+			stop()
+			if sent {
+				display.SentToBrowser()
+			} else {
+				display.Finish(err)
+			}
+			tray.EndVoiceCommand(ctx)
+			a.voicePhase(s, "ready", err)
+		}(task, interrupt, hud)
+	}, func() {
+		if interrupt != nil {
+			interrupt()
+		}
 	})
 	return nil
 }
@@ -122,7 +161,7 @@ func (a *App) voicePhase(s *voiceSession, phase string, err error) {
 		}
 		v.phase = phase
 		v.failure = ""
-		if err != nil {
+		if err != nil && !errors.Is(err, context.Canceled) {
 			v.failure = err.Error()
 		}
 	}
@@ -231,34 +270,82 @@ func parseVoice(text string) voiceCommand {
 	return voiceCommand{}
 }
 
-func (a *App) runVoice(s *voiceSession, pcm []byte) error {
+func (a *App) runVoice(ctx context.Context, s *voiceSession, pcm []byte) (sentToBrowser bool, err error) {
 	wav := voiceWAV(pcm)
 	if wav == nil {
-		return errors.New("no speech detected")
+		return false, errors.New("no speech detected")
 	}
-	text, err := a.Speech.Transcribe(s.ctx, wav, "auto")
+	text, err := a.Speech.TranscribeCommand(ctx, wav)
 	if err != nil {
-		return err
+		return false, err
 	}
-	if s.ctx.Err() != nil {
-		return s.ctx.Err()
+	if ctx.Err() != nil {
+		return false, ctx.Err()
 	}
-	command := parseVoice(text)
+	prefs := a.Store.Get()
+	command, err := resolveVoice(ctx, text, func(ctx context.Context, transcript string) (string, error) {
+		return desktop.Interpret(ctx, a.Proxy.Port(), transcript, prefs.VoiceModel, prefs.CompassGuid)
+	})
+	if err != nil {
+		return false, err
+	}
+	switch command.Type {
+	case "ask", "act", "next_tab", "prev_tab", "scroll_up", "scroll_down":
+		err = a.sendVoice(ctx, s, command)
+		return err == nil, err
+	default:
+		return false, a.runMacCommand(ctx, command, prefs)
+	}
+}
+
+func (a *App) runMacCommand(ctx context.Context, command voiceCommand, prefs settings.Settings) error {
 	switch command.Type {
 	case "":
 		return errors.New("command not recognized. Try “next tab” or “open Finder”")
 	case "open":
-		if osutil.CommandContext(s.ctx, "/usr/bin/open", "-b", command.Text).Run() != nil {
+		if osutil.CommandContext(ctx, "/usr/bin/open", "-b", command.Text).Run() != nil {
 			return errors.New("could not open this application")
 		}
 		return nil
+	case "open_app":
+		// The native launcher already opened the verified app. Never pass
+		// a model-proposed display name to /usr/bin/open or the browser.
+		return nil
 	case "desktop":
-		return a.runVoiceDesktop(s.ctx, command.Text)
+		return desktop.Run(ctx, command.Text, a.Proxy.Port(), prefs.VoiceVisionModel, prefs.CompassGuid)
 	default:
-		return a.sendVoice(s, command)
+		return errors.New("unsupported voice command")
 	}
 }
 
-func (a *App) runVoiceDesktop(ctx context.Context, task string) error {
-	return desktop.Run(ctx, task, a.Proxy.Port())
+// Resolve exact shortcuts and explicitly addressed tasks locally. No substring
+// or fuzzy matches: an unmatched utterance goes straight to the interpreter.
+func resolveVoice(ctx context.Context, text string, interpret func(context.Context, string) (string, error)) (voiceCommand, error) {
+	if err := ctx.Err(); err != nil {
+		return voiceCommand{}, err
+	}
+	if command := parseVoice(text); command.Type != "" {
+		return command, nil
+	}
+	text = strings.TrimSpace(text)
+	switch strings.ToUpper(text) {
+	case "", "...", "…", "[BLANK_AUDIO]", "[SILENCE]", "(SILENCE)", "[MUSIC]", "(MUSIC)":
+		return voiceCommand{}, nil
+	}
+	kind, err := interpret(ctx, text)
+	if err != nil {
+		return voiceCommand{}, err
+	}
+	if err := ctx.Err(); err != nil {
+		return voiceCommand{}, err
+	}
+	switch kind {
+	case "next_tab", "prev_tab", "scroll_down", "scroll_up", "open_app":
+		return voiceCommand{Type: kind}, nil
+	case "ask", "act", "desktop":
+		// Keep the user's words intact for the existing review flow.
+		return voiceCommand{Type: kind, Text: text}, nil
+	default:
+		return voiceCommand{}, errors.New("no voice action selected")
+	}
 }

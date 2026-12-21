@@ -120,7 +120,7 @@ func TestVoiceLongPoll(t *testing.T) {
 	s := &voiceSession{ctx: ctx, stop: cancel}
 	a.voice.active = s
 	cmd := voiceCommand{Type: "ask", Text: "Türkçe & English?"}
-	if a.sendVoice(s, cmd) == nil {
+	if a.sendVoice(s.ctx, s, cmd) == nil {
 		t.Fatal("queued a stale command")
 	}
 	ch := make(chan *httptest.ResponseRecorder, 1)
@@ -129,7 +129,7 @@ func TestVoiceLongPoll(t *testing.T) {
 	if poll(strings.Repeat("b", 32), origin, key).Code != 409 {
 		t.Fatal("duplicate browser")
 	}
-	if err := a.sendVoice(s, cmd); err != nil {
+	if err := a.sendVoice(s.ctx, s, cmd); err != nil {
 		t.Fatal(err)
 	}
 	w := <-ch

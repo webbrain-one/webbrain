@@ -80,24 +80,18 @@ func TestPreviewAndStaleArea(t *testing.T) {
 type fake struct {
 	pilot                               // no native calls
 	t                                   *testing.T
-	chosen                              string
 	allowShare                          bool
 	denyAction                          error
 	stop                                bool
 	captured, reviewed, proposed, acted int
 }
 
-func (f *fake) choose(_ context.Context, _ string, models []string) (string, error) {
-	if strings.Join(models, ",") != "test-vision" {
-		f.t.Fatal("unchecked model", models)
-	}
-	return f.chosen, nil
-}
+func (f *fake) prepare(context.Context) error { return nil }
 func (f *fake) capture(context.Context) (frame, error) {
 	f.captured++
 	return fixture(f.t, color.Gray{Y: byte(f.captured * 44)}), nil
 }
-func (f *fake) share(_ context.Context, _ frame, _ string, _ int) error {
+func (f *fake) share(_ context.Context, _ frame, _ string, _ string, _ int) error {
 	f.reviewed++
 	if !f.allowShare {
 		return context.Canceled
@@ -172,10 +166,10 @@ func TestVoiceReviewLoop(t *testing.T) {
 				}
 				json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]string{"content": action}}}})
 			})
-			p := &fake{t: t, chosen: tc.model, allowShare: tc.share, denyAction: tc.dispatchErr, stop: tc.stop}
+			p := &fake{t: t, allowShare: tc.share, denyAction: tc.dispatchErr, stop: tc.stop}
 			ctx, cancel := context.WithCancel(context.Background())
 			defer cancel()
-			err := run(ctx, cancel, p, c, "Test task")
+			err := run(ctx, cancel, p, c, "Test task", tc.model)
 			if (err == nil) != (tc.actions == 1) || tc.dispatchErr != nil && !errors.Is(err, tc.dispatchErr) || p.captured != tc.steps || p.reviewed != tc.steps || int(requests.Load()) != tc.requests || p.acted != tc.actions {
 				t.Errorf("unexpected flow: %v, capture=%d review=%d requests=%d dispatch=%d", err, p.captured, p.reviewed, requests.Load(), p.acted)
 			}

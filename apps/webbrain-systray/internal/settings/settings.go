@@ -23,8 +23,9 @@ const DefaultPort = 8327
 
 const legacyDefaultPort = 8317
 
-// settingsVersion 2 moved the default port off 8317.
-const settingsVersion = 2
+// Version 2 moved the default port off 8317. Version 3 persists both voice
+// model choices, including an explicit empty string for Off.
+const settingsVersion = 3
 
 type Local struct {
 	// Engine selects the local model: "bonsai" (PrismML's Ternary Bonsai 2.5
@@ -69,8 +70,12 @@ type Settings struct {
 	APIKey string `json:"api_key"`
 	// Network listens on 0.0.0.0 so other devices on the network can connect
 	// with the API key. Off by default: 127.0.0.1 only.
-	Network             bool     `json:"network,omitempty"`
-	VoiceKey            string   `json:"voice_key,omitempty"`
+	Network  bool   `json:"network,omitempty"`
+	VoiceKey string `json:"voice_key,omitempty"`
+	// Empty disables each model independently. Saving a model never enables
+	// the microphone shortcut, which only runs for the current session.
+	VoiceModel          string   `json:"voice_model"`
+	VoiceVisionModel    string   `json:"voice_vision_model"`
 	PanelToken          string   `json:"panel_token"`
 	Autostart           bool     `json:"autostart"`
 	QuotaRefreshMinutes int      `json:"quota_refresh_minutes"`
@@ -119,14 +124,17 @@ func NewAPIKey() string { return "wb-" + randomHex(20) }
 
 // Open loads the settings file, filling in defaults and secrets on first run.
 func Open() (*Store, error) {
-	st := &Store{path: paths.Settings()}
+	// Default only absent fields. Decoding over these values preserves Off
+	// and custom choices independently, even on an older settings file.
+	defaults := Settings{VoiceModel: compass.ModelID, VoiceVisionModel: compass.ModelID}
+	st := &Store{path: paths.Settings(), s: defaults}
 	data, err := os.ReadFile(st.path)
 	switch {
 	case err == nil:
 		if err := json.Unmarshal(data, &st.s); err != nil {
 			// Keep a copy of the unreadable file and start fresh rather than refusing to run.
 			_ = os.WriteFile(st.path+".corrupt", data, 0o600)
-			st.s = Settings{}
+			st.s = defaults
 		}
 	case errors.Is(err, os.ErrNotExist):
 	default:
@@ -134,7 +142,7 @@ func Open() (*Store, error) {
 	}
 	changed := false
 	if st.s.Version < settingsVersion {
-		if st.s.Port == legacyDefaultPort {
+		if st.s.Version < 2 && st.s.Port == legacyDefaultPort {
 			st.s.Port = DefaultPort
 		}
 		st.s.Version = settingsVersion

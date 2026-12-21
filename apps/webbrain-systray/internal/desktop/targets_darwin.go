@@ -267,6 +267,21 @@ func processWindows(pid int32) id {
 	return windows
 }
 
+// A bounded catalog scan can skip windows. Recheck the full AX list
+// before treating the sole visible candidate as an unambiguous switch.
+func (t macTarget) onlyWindow() bool {
+	windows := processWindows(t.pid)
+	if windows == 0 {
+		return false
+	}
+	defer release(windows)
+	if objc.Send[int](windows, sel("count")) != 1 {
+		return false
+	}
+	w := windows.Send(sel("objectAtIndex:"), 0)
+	return w != 0 && equal(w, t.window)
+}
+
 func runningTargets(ctx context.Context, process id, app application, pid int32) []macTarget {
 	name := str(process.Send(sel("localizedName")))
 	if !plain(name, 80) {
