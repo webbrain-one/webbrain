@@ -57,4 +57,4 @@ Nada envia, atribui, marca ou fecha. O agente de suporte mantém o controle da r
 
 ## Disponibilidade
 
-Chrome e Firefox, no WebBrain 50.10.1 e posterior. Isso encerra a primeira onda dos verticais da [issue #335](https://github.com/webbrain-one/webbrain/issues/335): científico, programador, estudante, jurídico, médico, financeiro, patentes, empregos, imóveis e agora suporte — cada um no mesmo padrão: detectar a página, nomear a ferramenta, manter somente leitura.
+Chrome e Firefox, no WebBrain 50.10.1 e posterior. Isso encerra a primeira onda dos verticais da [issue #335](https://github.com/webbrain-one/webbrain/issues/335): científico, programador, estudante, jurídico, médico, financeiro, patentes, empregos, imóveis, viagens e agora suporte — cada um no mesmo padrão: detectar a página, nomear a ferramenta, manter somente leitura.
