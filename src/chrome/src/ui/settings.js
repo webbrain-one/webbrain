@@ -1640,6 +1640,7 @@ if (pairingInput) {
   const valid = value => /^[0-9a-f]{64}$/.test(value || '');
   const render = paired => {
     pairingInput.value = '';
+    pairingInput.placeholder = paired ? '••••••••' : '';
     save.disabled = true;
     clear.disabled = !paired;
     status.textContent = paired ? t('dictation.paired') : '';

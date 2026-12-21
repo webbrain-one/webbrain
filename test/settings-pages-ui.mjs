@@ -210,6 +210,50 @@ async function testCompassPlan(browser, build) {
   console.log('PASS ' + build + ': Compass plan, free credit, paid and unavailable usage');
 }
 
+async function testVoicePairing(browser, build) {
+  const { page, errors } = await open(browser, build, 'settings.html#speech', {
+    seed: { voicePairingKey: 'invalid' },
+  });
+  const input = page.locator('#voice-pairing-key');
+  const save = page.locator('#voice-pair');
+  const clear = page.locator('#voice-unpair');
+  const mask = '••••••••';
+  async function checkPairing(savedKey) {
+    const paired = !!savedKey;
+    assert.equal(await input.inputValue(), '', 'a saved key must never repopulate the field');
+    assert.equal(await input.evaluate(el => el.placeholder), paired ? mask : '');
+    if (paired) assert.ok(await input.evaluate(el => el.matches(':placeholder-shown')));
+    assert.equal(await page.locator('#voice-paired').textContent(), paired ? 'Key saved' : '');
+    assert.equal(await save.isDisabled(), true);
+    assert.equal(await clear.isEnabled(), paired);
+    assert.equal(await store(page, 'voicePairingKey'), savedKey);
+  }
+
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
+  assert.equal(await input.getAttribute('type'), 'password');
+  assert.equal(await input.getAttribute('aria-describedby'), 'voice-paired');
+  assert.equal(await input.evaluate(el => el.placeholder), '', 'invalid storage must not show a mask');
+  for (const key of ['a'.repeat(64), 'b'.repeat(64)]) {
+    await input.fill(key);
+    assert.equal(await input.evaluate(el => el.matches(':placeholder-shown')), false);
+    await save.click();
+    await checkPairing(key);
+    await page.reload();
+    await page.locator('#voice-unpair:enabled').waitFor();
+    await checkPairing(key);
+  }
+  await input.fill(mask);
+  assert.equal(await save.isDisabled(), true, 'pasted bullets cannot replace a key');
+  await clear.click();
+  await checkPairing(undefined);
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
+  await checkPairing(undefined);
+  assert.deepEqual(errors, [], `${build}: voice pairing errors`);
+  await page.close();
+  console.log(`PASS ${build}: Companion pairing mask, reload, replacement and clear`);
+}
+
 async function testBridgeSetup(browser, build) {
   const mcp = 'ws://127.0.0.1:17374/extension';
   const manual = 'ws://localhost:18374/extension';
@@ -306,6 +350,7 @@ try {
     if (process.env.SETTINGS_PAGES_BROWSER && process.env.SETTINGS_PAGES_BROWSER !== build) continue;
     const browser = await engine.launch();
     try {
+      await testVoicePairing(browser, build);
       await testCompassPlan(browser, build);
       await testBridgeSetup(browser, build);
       // --- settings.html: tabs, moved controls, defaults ---
