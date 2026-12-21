@@ -219,6 +219,16 @@ weekly allowance, including on Free. Approved desktop tasks use the same
 allowance. The dedicated voice endpoint cannot serve arbitrary chat and
 does not enable the paid **Serve WebBrain Compass** option for other apps.
 
+When Compass is the language model, Companion starts a TLS connection to
+WebBrain Cloud while Whisper transcribes speech on the Mac. The handshake
+reveals the network address but sends no recording, transcript or device ID.
+Exact shortcuts close the connection without making an HTTP request.
+Choosing a different language model or **Off** disables this preparation.
+Browser dictation uses the transcription provider chosen in the extension.
+
+See [how we reduced voice command latency](../../docs/companion-voice-latency.md)
+for the measurements and steps to repeat the comparison.
+
 Use **Local models → Offline dictation → Command models** to change the
 language or vision model, or turn either **Off**. Save your choices. They
 survive restarts. Choose a local model to keep unmatched request text on

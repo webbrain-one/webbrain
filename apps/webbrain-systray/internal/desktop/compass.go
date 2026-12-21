@@ -55,7 +55,17 @@ func (c *client) compassCommand(ctx context.Context, payload any) (string, error
 	req.Header.Set("X-WebBrain-Device-Id", c.deviceID)
 	req.Header.Set("X-WebBrain-Client", "companion")
 	req.Header.Set("X-WebBrain-Help-Improve", "0")
-	resp, err := c.http.Do(req)
+	// Fall back to the regular transport only before sending a request.
+	// Never replay a command after the provider may have received it.
+	client := *c.http
+	if conn := takeCompassConnection(ctx); conn != nil {
+		defer conn.Close()
+		client.Transport = conn
+	}
+	if err := ctx.Err(); err != nil {
+		return "", err
+	}
+	resp, err := client.Do(req)
 	if err != nil {
 		if ctx.Err() != nil {
 			return "", ctx.Err()
