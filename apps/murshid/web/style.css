@@ -263,6 +263,14 @@ bdi { white-space: nowrap; }
   animation: turn 480s linear infinite;
   pointer-events: none;
 }
+.hero-tensor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 @keyframes turn { to { transform: rotate(360deg); } }
 
 .hero-copy { position: relative; max-width: 640px; container-type: inline-size; }
