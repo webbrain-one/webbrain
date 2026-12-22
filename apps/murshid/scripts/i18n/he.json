@@ -348,8 +348,8 @@
       "he": "הורד את המתקין"
     },
     "get.win.status": {
-      "en": "0.1.11 · x64 · 160 MB",
-      "he": "0.1.11 · x64 · ‏160 MB"
+      "en": "0.1.12 · x64 · 161 MB",
+      "he": "0.1.12 · x64 · ‏161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -360,8 +360,8 @@
       "he": "12 Monterey ומעלה, Apple Silicon ו־Intel."
     },
     "get.mac.status": {
-      "en": "0.1.11 · Apple Silicon and Intel · 298 MB",
-      "he": "0.1.11 · Apple Silicon ו־Intel · ‏298 MB"
+      "en": "0.1.12 · Apple Silicon and Intel · 298 MB",
+      "he": "0.1.12 · Apple Silicon ו־Intel · ‏298 MB"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -372,12 +372,12 @@
       "he": "x64. Arm64 פועל מהמקור."
     },
     "get.linux.status": {
-      "en": "0.1.11 · x64 · 183 MB · 144 MB",
-      "he": "0.1.11 · x64 · ‏183 MB · 144 MB"
+      "en": "0.1.12 · x64 · 183 MB · 145 MB",
+      "he": "0.1.12 · x64 · ‏183 MB · 145 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>",
-      "he": "AppImage: הפוך אותו לקובץ הרצה והרץ אותו. ב־Debian או Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>",
+      "he": "AppImage: הפוך אותו לקובץ הרצה והרץ אותו. ב־Debian או Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",

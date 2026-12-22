@@ -348,8 +348,8 @@
       "ka": "ინსტალატორის ჩამოტვირთვა"
     },
     "get.win.status": {
-      "en": "0.1.11 · x64 · 160 MB",
-      "ka": "0.1.11 · x64 · 160 MB"
+      "en": "0.1.12 · x64 · 161 MB",
+      "ka": "0.1.12 · x64 · 161 MB"
     },
     "get.win.fine": {
       "en": "Not code-signed yet, so Windows SmartScreen may stop it: choose <b>More info</b>, then <b>Run anyway</b>.",
@@ -360,8 +360,8 @@
       "ka": "12 Monterey და უფრო ახალი, Apple Silicon და Intel."
     },
     "get.mac.status": {
-      "en": "0.1.11 · Apple Silicon and Intel · 298 MB",
-      "ka": "0.1.11 · Apple Silicon და Intel · 298 MB"
+      "en": "0.1.12 · Apple Silicon and Intel · 298 MB",
+      "ka": "0.1.12 · Apple Silicon და Intel · 298 MB"
     },
     "get.mac.fine": {
       "en": "Signed with Developer ID. Apple has not notarized this app. If macOS blocks it, go to <b>System Settings &gt; Privacy &amp; Security</b> and choose <b>Open Anyway</b>.",
@@ -372,12 +372,12 @@
       "ka": "x64. Arm64 მუშაობს წყაროდან."
     },
     "get.linux.status": {
-      "en": "0.1.11 · x64 · 183 MB · 144 MB",
-      "ka": "0.1.11 · x64 · 183 MB · 144 MB"
+      "en": "0.1.12 · x64 · 183 MB · 145 MB",
+      "ka": "0.1.12 · x64 · 183 MB · 145 MB"
     },
     "get.linux.fine": {
-      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>",
-      "ka": "AppImage: გახადეთ შესრულებადი და გაუშვით. Debian ან Ubuntu-ზე: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code>"
+      "en": "AppImage: make it executable and run it. On Debian or Ubuntu: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>",
+      "ka": "AppImage: გახადეთ შესრულებადი და გაუშვით. Debian ან Ubuntu-ზე: <code>sudo apt install ./Murshid-0.1.12-linux-amd64.deb</code>"
     },
     "get.checksums": {
       "en": "SHA-256 checksums",
