@@ -153,6 +153,8 @@ func (m *Manager) install(cuda bool) error {
 			return nil
 		}
 	}
+	// An idle child may hold the model or runtime DLLs open on Windows.
+	m.closeWorker()
 	ctx, cancel := context.WithCancel(m.parent)
 	m.cancel = cancel
 	m.cudaInstalling = cuda
@@ -216,7 +218,7 @@ func (m *Manager) installSpeech(ctx context.Context) error {
 		// Prepare Metal pipelines during the explicit install instead of the first utterance.
 		warm, cancel := context.WithTimeout(ctx, 3*time.Minute)
 		defer cancel()
-		_, err := m.apple(warm, nil)
+		_, err := m.runWorker(warm, nil)
 		return err
 	}
 	return nil
@@ -347,8 +349,12 @@ func (m *Manager) transcribe(ctx context.Context, wav []byte, language string, c
 	}
 	m.changed()
 	request := job{WAV: wav, Language: language, Command: command}
-	if appleSilicon {
-		return m.apple(ctx, &request)
+	if CanPrepare {
+		text, err := m.runWorker(ctx, &request)
+		if err == nil || appleSilicon || ctx.Err() != nil || m.parent.Err() != nil {
+			return text, err
+		}
+		// Older or incomplete Windows installs may only support whisper-cli.
 	}
 	return decode(ctx, cudaDevice(ctx), request.audioContext(), func(device string, audioCtx int32) (string, error) {
 		return runCLI(ctx, wav, language, device, audioCtx)

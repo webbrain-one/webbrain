@@ -69,6 +69,32 @@ func TestSpeechRoutes(t *testing.T) {
 	}
 }
 
+func TestSpeechPrepareIsLocalAndOptional(t *testing.T) {
+	a, e := speechTestApp(t)
+	for _, tc := range []struct {
+		origin, client, peer, body string
+		status                     int
+	}{
+		{"chrome-extension://test", "extension", "127.0.0.1", "", 204},
+		{"moz-extension://test", "extension", "127.0.0.1", "", 204},
+		{"https://example.com", "extension", "127.0.0.1", "", 403},
+		{"chrome-extension://test", "", "127.0.0.1", "", 403},
+		{"", "extension", "127.0.0.1", "", 403},
+		{"moz-extension://test", "extension", "192.168.1.45", "", 403},
+		{"moz-extension://test", "extension", "127.0.0.1", "unexpected", 400},
+	} {
+		r := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8327/v1/audio/prepare", strings.NewReader(tc.body))
+		r.RemoteAddr = tc.peer + ":52210"
+		r.Header.Set("X-WebBrain-Client", tc.client)
+		r.Header.Set("Origin", tc.origin)
+		w := httptest.NewRecorder()
+		e.ServeHTTP(w, r)
+		if w.Code != tc.status || a.Speech.Busy() || a.Speech.Status().HasFiles {
+			t.Errorf("%+v: got %d, warmup must not install anything", tc, w.Code)
+		}
+	}
+}
+
 func dictationRequest(origin string, headers []string) *http.Request {
 	var body bytes.Buffer
 	form := multipart.NewWriter(&body)

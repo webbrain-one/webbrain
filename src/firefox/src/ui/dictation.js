@@ -123,6 +123,7 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
   }
 
   function releaseMicrophone(session) {
+    session.warmup?.abort();
     session.source?.close();
     session.source = null;
     session.stream?.getTracks().forEach(track => track.stop());
@@ -202,6 +203,11 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     }
     if (signal.aborted) return stream.getTracks().forEach(track => track.stop());
     session.stream = stream;
+    if (target.local && target.prepare) {
+      // Start the worker alongside capture. A failed warmup needs no fallback.
+      session.warmup = new AbortController();
+      void target.prepare(session.warmup.signal).catch(() => {});
+    }
     session.timeout = setTimeout(() => fail(session), 10000);
     session.source = capture(stream, target.rate, chunk => {
       if (session !== active) return;

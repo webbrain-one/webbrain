@@ -158,7 +158,11 @@ this computer. Submitting a resulting prompt to a cloud model can send the
   for two minutes after use, then releases GPU memory.
 - Intel Mac: install Homebrew's `whisper-cpp` first. Companion uses
   `/usr/local/bin/whisper-cli` and never removes it.
-- Windows and Linux x64/arm64: uses upstream CPU CLI builds (4–11 MB).
+- Windows x64 uses the CPU or optional CUDA libraries from the existing
+  Whisper download. An isolated worker keeps the model in memory across
+  previews and recordings and unloads it after two idle minutes. If the
+  libraries cannot load, Companion can still run the local CLI.
+- Windows arm64 and Linux x64/arm64 use upstream CPU CLI builds (4–11 MB).
   Linux needs a compatible Ubuntu/glibc runtime.
 
 In Chrome or Firefox, select **Settings → Speech → WebBrain Companion ·
@@ -189,17 +193,26 @@ prepares kernels. **Remove CUDA support** keeps the model and CPU runtime.
 By default Companion selects the NVIDIA card with the most free memory
 when at least 2 GiB is available. An explicit `CUDA_VISIBLE_DEVICES` mask
 takes precedence. If the device is unavailable or the CUDA process fails,
-Companion uses the CPU within the original timeout. The CLI scales its thread
-count to the available CPUs, up to 12 threads.
+Companion uses the CPU within the original timeout. Device selection happens
+when a worker starts. After a temporary fallback, a new recording can retry
+CUDA after two minutes. Whisper uses up to 12 CPU threads.
 
-For browser dictation the CLI uses a shorter processing window for recordings
+On Windows x64, Stop signals the running preview to end at the next native
+cancellation check. Companion discards the interrupted decoding state and
+keeps the model loaded. If the worker stops responding, Companion restarts
+it after one second (three seconds for CPU language detection).
+
+For browser dictation Whisper uses a shorter processing window for recordings
 up to 6 seconds and an intermediate window up to 12 seconds. Apple Silicon
 uses the intermediate window for both. Longer recordings keep the full
 window. On empty or looping output from a short window, Companion retries
 the complete audio with the full window.
 
 The loopback-only API requires `X-WebBrain-Client: extension`. Check
-`GET /v1/audio/status` for `ready` and `model`. An extension origin can
+`GET /v1/audio/status` for `ready` and `model`. If the response includes
+`prepare: true`, the extension sends an empty `POST /v1/audio/prepare` after
+microphone access is granted. HTTP 204 acknowledges the request. Recording
+continues while the model loads. An extension origin can
 `POST /v1/audio/transcriptions` with multipart `file` (canonical mono PCM16
 16 kHz WAV, at most five minutes) and optional `language` (e.g. `tr`, default
 `auto`) for a JSON `text` result. There is no remote fallback. Audio and

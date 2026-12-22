@@ -5,7 +5,7 @@ import { chromium, firefox } from 'playwright';
 
 // Keep the UI, capture lifecycle, WAV encoding and transcription client real.
 // Supply deterministic worklet frames and manually release each HTTP response.
-async function installFixture(language) {
+async function installFixture({ language, prepare }) {
   const { installDictation } = await import('/ui/dictation.js');
   const mic = document.querySelector('#mic');
   const input = document.querySelector('textarea');
@@ -17,16 +17,20 @@ async function installFixture(language) {
   };
   const errors = window.errors = [];
   const uploads = window.uploads = [];
+  const warmups = window.warmups = [];
+  const startup = window.startup = [];
   window.reports = [];
   window.edits = [];
   let track, port, recorded, pending;
   navigator.mediaDevices.getUserMedia = async () => {
+    startup.push('granted');
     recorded = [];
     track = { stopped: false, stop() { this.stopped = true; } };
     window.track = track;
     return { getTracks: () => [track], getAudioTracks: () => [track] };
   };
   window.AudioContext = class {
+    constructor() { startup.push('capture'); }
     audioWorklet = { addModule: async () => {} };
     async resume() {}
     async close() {}
@@ -68,7 +72,18 @@ async function installFixture(language) {
     }
     if (url === origin + 'status' && method === 'GET') {
       if ([...sent].length !== 1) errors.push('extra header on model check');
-      return Response.json({ ready: true, model: 'whisper-large-v3-turbo' });
+      startup.push('status');
+      return Response.json({ ready: true, model: 'whisper-large-v3-turbo', prepare });
+    }
+    if (url === origin + 'prepare' && method === 'POST') {
+      startup.push('prepare');
+      warmups.push(signal);
+      if (prepare !== true || !track || track.stopped || !signal || signal.aborted
+          || [...sent].length !== 1 || body != null) errors.push('unexpected warmup');
+      if (window.warmupFailure === 'network') throw new TypeError('offline');
+      if (window.warmupFailure === 'busy') return new Response(null, { status: 503 });
+      // Keep the request pending until the microphone is released.
+      return new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }));
     }
     if (url !== origin + 'transcriptions' || method !== 'POST') {
       errors.push('unexpected destination: ' + url);
@@ -124,7 +139,7 @@ async function installFixture(language) {
   mic.onclick = controller.toggle;
 }
 
-async function recording(t, browser, build, { language, expectedReports = [] } = {}) {
+async function recording(t, browser, build, { language, prepare, startImmediately = true, expectedReports = [] } = {}) {
   const page = await browser.newPage();
   page.setDefaultTimeout(5000);
   const unexpected = [];
@@ -148,7 +163,7 @@ async function recording(t, browser, build, { language, expectedReports = [] } =
     return route.abort();
   });
   await page.goto(origin);
-  await page.evaluate(installFixture, language);
+  await page.evaluate(installFixture, { language, prepare });
   t.after(async () => {
     const { errors, reports } = await page.evaluate(() => ({ errors, reports }));
     await page.close();
@@ -167,7 +182,7 @@ async function recording(t, browser, build, { language, expectedReports = [] } =
     await new Promise(requestAnimationFrame);
   }, [text, status, index]);
   const waitForUpload = count => page.waitForFunction(n => uploads.length === n, count);
-  await start();
+  if (startImmediately) await start();
   return {
     page, mic, draft, output, start, waitForUpload, reply,
     languages: () => page.evaluate(() => uploads.map(u => u.language)),
@@ -206,6 +221,77 @@ for (const [build, engine] of Object.entries({ chrome: chromium, firefox })) {
   test(build + ' offline Companion dictation', async t => {
     const browser = await engine.launch({ headless: true });
     t.after(() => browser.close());
+
+    await t.test('an advertised warmup starts once after microphone access and never blocks capture', async t => {
+      const r = await recording(t, browser, build, { prepare: true, startImmediately: false });
+      await r.page.evaluate(async () => {
+        const { localSpeech } = await import('/ui/dictation-audio.js');
+        await localSpeech('http://localhost:9889/v1', new AbortController().signal);
+      });
+      assert.deepEqual(await r.page.evaluate(() => startup), ['status'], 'a status check alone cannot launch the worker');
+      await r.start();
+      assert.deepEqual(await r.page.evaluate(() => startup), ['status', 'status', 'granted', 'prepare', 'capture']);
+      await r.speak(27);
+      await r.waitForUpload(1);
+      await r.reply('preview');
+      await r.output.filter({ hasText: 'preview' }).waitFor();
+      assert.equal(await r.page.evaluate(() => warmups[0].aborted), false);
+      await r.mic.click();
+      await r.waitForUpload(2);
+      assert.equal(await r.page.evaluate(() => warmups[0].aborted), true);
+      await r.finish('Draft', 1);
+      await r.start();
+      await r.page.keyboard.press('Escape');
+      assert.deepEqual(await r.page.evaluate(() => warmups.map(signal => signal.aborted)), [true, true]);
+    });
+
+    await t.test('denying microphone access never prepares Companion', async t => {
+      const r = await recording(t, browser, build, {
+        prepare: true, startImmediately: false, expectedReports: ['sp.mic.permission_denied'],
+      });
+      await r.page.evaluate(() => {
+        navigator.mediaDevices.getUserMedia = async () => { throw new DOMException('denied', 'NotAllowedError'); };
+      });
+      await r.mic.click();
+      await r.page.waitForFunction(() => reports.length === 1);
+      assert.deepEqual(await r.page.evaluate(() => startup), ['status']);
+    });
+
+    await t.test('a microphone grant arriving after Escape cannot start a warmup', async t => {
+      const r = await recording(t, browser, build, { prepare: true, startImmediately: false });
+      await r.page.evaluate(() => {
+        const grant = navigator.mediaDevices.getUserMedia;
+        navigator.mediaDevices.getUserMedia = () => new Promise(resolve => {
+          window.allowMic = () => resolve(grant());
+        });
+      });
+      await r.mic.click();
+      await r.page.waitForFunction(() => !!window.allowMic);
+      await r.page.keyboard.press('Escape');
+      await r.page.evaluate(() => allowMic());
+      await r.page.waitForFunction(() => track.stopped);
+      assert.deepEqual(await r.page.evaluate(() => startup), ['status', 'granted']);
+    });
+
+    for (const prepare of [false, 'true']) {
+      await t.test('disabled or malformed warmup support is ignored (' + JSON.stringify(prepare) + ')', async t => {
+        const r = await recording(t, browser, build, { prepare });
+        assert.deepEqual(await r.page.evaluate(() => startup), ['status', 'granted', 'capture']);
+        await r.page.keyboard.press('Escape');
+      });
+    }
+
+    for (const failure of ['network', 'busy']) {
+      await t.test('a ' + failure + ' warmup error never interrupts dictation', async t => {
+        const r = await recording(t, browser, build, { prepare: true, startImmediately: false });
+        await r.page.evaluate(mode => { window.warmupFailure = mode; }, failure);
+        await r.start();
+        await r.speak(3);
+        await r.mic.click();
+        await r.finish('Draft', 0);
+        assert.equal(await r.page.evaluate(() => warmups.length), 1);
+      });
+    }
 
     await t.test('continuous speech replaces previews and appends just the final text to the edited draft', async t => {
       const r = await recording(t, browser, build, { language: 'tr' });

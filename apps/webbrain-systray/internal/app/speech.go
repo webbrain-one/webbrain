@@ -30,7 +30,15 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 	speechAPI := e.Group("/v1/audio", a.guardLocal, guardExtension)
 	speechAPI.GET("/status", func(c *gin.Context) {
 		s := a.Speech.Status()
-		c.JSON(http.StatusOK, gin.H{"ready": s.Ready, "model": s.Model})
+		c.JSON(http.StatusOK, gin.H{"ready": s.Ready, "model": s.Model, "prepare": speech.CanPrepare})
+	})
+	speechAPI.POST("/prepare", func(c *gin.Context) {
+		if c.Request.ContentLength != 0 {
+			fail(c, http.StatusBadRequest, errors.New("expected an empty prepare request"))
+			return
+		}
+		a.Speech.Prepare(c.Request.Context())
+		c.Status(http.StatusNoContent)
 	})
 	speechAPI.POST("/transcriptions", a.transcribe)
 	for path, action := range map[string]func() error{

@@ -34,6 +34,11 @@ The selected dictation language is stored locally in the browser profile.
 An explicit selection sends its language code with each WAV to Companion.
 Auto leaves language detection to the local model.
 
+After microphone access is granted, Chrome and Firefox can send an empty
+preparation request to the local Companion. On Windows x64 and Apple Silicon
+the model stays in memory for up to two minutes after use. The worker does
+not open the microphone. Only the browser captures audio.
+
 While recording, Chrome and Firefox send overlapping WAV clips of up to
 10 seconds to the same loopback endpoint for provisional text. A random ID
 links the previews and final request for one recording. The ID stays in

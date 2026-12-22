@@ -137,13 +137,33 @@ func command(ctx context.Context, language, device string, audioCtx int32) *exec
 		args = append(args, "-ac", strconv.Itoa(int(audioCtx)))
 	}
 	cmd := osutil.CommandContext(ctx, exe, args...)
-	if device != "" {
-		cmd.Env = append(os.Environ(), "CUDA_VISIBLE_DEVICES="+device)
+	if runtime.GOOS == "windows" && filepath.IsAbs(exe) && filepath.IsAbs(modelPath()) {
+		cmd.Dir = filepath.Dir(exe)
+	}
+	if device != "" || runtime.GOOS == "windows" {
+		cmd.Env = whisperEnv()
+		if device != "" {
+			cmd.Env = append(cmd.Env, "CUDA_VISIBLE_DEVICES="+device)
+		}
 	} else if runtime.GOOS == "linux" {
 		cmd.Dir = runtimeDir()
 		cmd.Env = append(os.Environ(), "LD_LIBRARY_PATH="+runtimeDir())
 	}
 	return cmd
+}
+
+// GGML can load extra native code through this environment override even
+// when given the pinned backend directory. Also exclude it on CLI fallback.
+func whisperEnv() []string {
+	env := os.Environ()
+	clean := env[:0]
+	for _, entry := range env {
+		key, _, _ := strings.Cut(entry, "=")
+		if !strings.EqualFold(key, "GGML_BACKEND_PATH") {
+			clean = append(clean, entry)
+		}
+	}
+	return clean
 }
 
 func runCLI(ctx context.Context, wav []byte, language, device string, audioCtx int32) (string, error) {

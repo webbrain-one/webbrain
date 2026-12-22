@@ -64,13 +64,21 @@ export async function localSpeech(address, signal, language = 'auto') {
     local: true, rate: 16000, label: 'Companion · Whisper', model: 'whisper-large-v3-turbo',
     url: origin + '/v1/audio/transcriptions', language: normalizeCompanionDictationLanguage(language),
   };
-  const response = await fetch(origin + '/v1/audio/status', {
-    signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+  const options = {
     credentials: 'omit', cache: 'no-store', redirect: 'error', headers: speechHeaders(target),
+  };
+  const response = await fetch(origin + '/v1/audio/status', {
+    ...options, signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
   });
   if (!response.ok) throw new Error('offline');
   const status = await response.json();
   if (status.ready !== true || status.model !== target.model) throw new Error('offline');
+  // Checking availability alone must never start the local worker.
+  if (status.prepare === true) {
+    target.prepare = async warmupSignal => {
+      await fetch(origin + '/v1/audio/prepare', { ...options, method: 'POST', signal: warmupSignal });
+    };
+  }
   return target;
 }
 
