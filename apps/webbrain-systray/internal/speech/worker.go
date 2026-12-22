@@ -94,9 +94,12 @@ type worker struct {
 	send      *json.Encoder
 	read      *json.Decoder
 	timer     *time.Timer
-	cuda      bool // CUDA requested on spawn, then confirmed by the greeting
+	cuda      bool // CUDA requested on spawn, cleared on fallback
 	retryCUDA time.Time
-	ready     bool // startup greeting consumed
+	ready     bool // first successful worker exchange
+	started   chan struct{}
+	startErr  error // immutable after started closes
+	onCUDA    bool  // selected backend, valid after started closes
 }
 
 func startWorker(ctx context.Context, cuda bool) (*worker, error) {
@@ -117,7 +120,23 @@ func startWorker(ctx context.Context, cuda bool) (*worker, error) {
 	if err := cmd.Start(); err != nil {
 		return nil, err
 	}
-	return &worker{cmd: cmd, send: json.NewEncoder(in), read: json.NewDecoder(out), cuda: cuda}, nil
+	w := &worker{cmd: cmd, send: json.NewEncoder(in), read: json.NewDecoder(out), cuda: cuda, started: make(chan struct{})}
+	go w.readGreeting(cuda)
+	return w, nil
+}
+
+// Prepare and a transcription can overlap. Only this goroutine reads the
+// startup message. Closing started publishes the result to both callers.
+func (w *worker) readGreeting(requestedCUDA bool) {
+	defer close(w.started)
+	var greeting string
+	if err := w.read.Decode(&greeting); err != nil {
+		w.startErr = err
+	} else if requestedCUDA && greeting == "ready:cuda" {
+		w.onCUDA = true
+	} else if greeting != "ready" {
+		w.startErr = ErrMissing
+	}
 }
 
 // closeWorker is called with m.mu held. Wait reaps the process, including
@@ -130,6 +149,7 @@ func (m *Manager) closeWorker() {
 			w.timer = nil
 		}
 		_ = w.cmd.Process.Kill()
+		<-w.started
 		_ = w.cmd.Wait()
 		m.worker = nil
 	}
@@ -145,26 +165,62 @@ func (m *Manager) CloseIdleWorker() {
 	}
 }
 
-// Prepare overlaps model loading with microphone capture. This
-// is an optional head start; the next transcription owns the pipe handshake.
-// Never tie the shared worker to a shortcut that might be disabled while
-// another caller (such as browser dictation) is using it.
-func (m *Manager) Prepare(ctx context.Context) {
+// Prepare overlaps model loading with microphone capture. A CUDA request
+// can report the actual backend while the browser records independently.
+func (m *Manager) Prepare(ctx context.Context) bool {
 	if !CanPrepare {
-		return
+		return false
 	}
 	m.mu.Lock()
-	defer m.mu.Unlock()
 	if m.running || m.cancel != nil || m.failure != "" || ctx.Err() != nil || m.parent.Err() != nil || !ready() {
-		return
+		m.mu.Unlock()
+		return false
 	}
 	// If VRAM was scarce at startup, allow a fresh probe on a later
 	// microphone start without switching devices mid-recording.
 	if w := m.worker; w != nil && !w.retryCUDA.IsZero() && time.Now().After(w.retryCUDA) {
 		m.closeWorker()
 	}
-	if w, err := m.takeWorker(false); err == nil {
-		m.idleWorker(w)
+	w, err := m.takeWorker(false)
+	if err != nil {
+		m.mu.Unlock()
+		return false
+	}
+	m.idleWorker(w)
+	wait := w.cuda
+	m.mu.Unlock()
+	return wait && m.waitForCUDA(ctx, w)
+}
+
+// A delayed greeting must never keep the engine locked or cause an
+// abandoned warmup to terminate another caller's worker.
+func (m *Manager) waitForCUDA(ctx context.Context, w *worker) bool {
+	select {
+	case <-w.started:
+		m.mu.Lock()
+		defer m.mu.Unlock()
+		return m.worker == w && w.onCUDA && ctx.Err() == nil && m.parent.Err() == nil
+	case <-ctx.Done():
+	case <-m.parent.Done():
+	case <-time.After(2500 * time.Millisecond):
+	}
+	return false
+}
+
+// CUDAPreviewReady checks the worker after detection, which may have
+// recovered from an accelerator failure by switching to CPU.
+func (m *Manager) CUDAPreviewReady() bool {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.worker != nil && m.parent.Err() == nil && m.worker.confirmedCUDA()
+}
+
+func (w *worker) confirmedCUDA() bool {
+	select {
+	case <-w.started:
+		return w.onCUDA
+	default:
+		return false
 	}
 }
 
@@ -202,21 +258,13 @@ func (m *Manager) idleWorker(w *worker) {
 	w.timer = timer
 }
 
-// Only the current installation or transcription reads from the worker.
-// The "ready" message may already be buffered from Prepare.
+// Once the greeting is consumed only the current exchange reads the pipe.
 func (w *worker) exchange(ctx context.Context, req *job, sent chan struct{}) (string, error) {
-	var text string
-	if !w.ready {
-		if err := w.read.Decode(&text); err != nil {
-			return "", err
-		}
-		if text == "ready" && w.cuda {
-			w.cuda = false
-			w.retryCUDA = time.Now().Add(workerLifetime)
-		} else if text != "ready" && !(w.cuda && text == "ready:cuda") {
-			return "", ErrMissing
-		}
+	<-w.started
+	if w.startErr != nil {
+		return "", w.startErr
 	}
+	var text string
 	if req != nil && ctx.Err() == nil {
 		if err := w.send.Encode(req); err != nil {
 			return "", err
@@ -229,15 +277,18 @@ func (w *worker) exchange(ctx context.Context, req *job, sent chan struct{}) (st
 	return strings.TrimSpace(text), nil
 }
 
+func (w *worker) cancelGrace(req *job) time.Duration {
+	if req != nil && req.Language == "auto" && !req.Detect && !w.confirmedCUDA() {
+		// CPU language detection makes a full encoder pass even for a short
+		// clip. Allow it to reach its abort check without unloading the model.
+		return 3 * time.Second
+	}
+	return time.Second
+}
+
 // Only one request owns the pipes. Finish sending its WAV before sending
 // a cancel message, then drain the reply before accepting another request.
 func (w *worker) process(ctx context.Context, req *job) (string, error) {
-	grace := time.Second
-	if !w.cuda && req != nil && req.Language == "auto" && !req.Detect {
-		// CPU language detection makes a full encoder pass even for a short
-		// clip. Allow it to reach its abort check without unloading the model.
-		grace = 3 * time.Second
-	}
 	sent, done := make(chan struct{}), make(chan struct{})
 	var text string
 	var err error
@@ -257,7 +308,7 @@ func (w *worker) process(ctx context.Context, req *job) (string, error) {
 	}
 	// Some native graphs only check for cancellation between operations.
 	// A stalled child (including a blocked pipe) must not hang Stop.
-	kill := time.AfterFunc(grace, func() { _ = w.cmd.Process.Kill() })
+	kill := time.AfterFunc(w.cancelGrace(req), func() { _ = w.cmd.Process.Kill() })
 	select {
 	case <-sent:
 		if sendErr := w.send.Encode(job{Cancel: true}); sendErr != nil {
@@ -292,6 +343,10 @@ func (m *Manager) runWorker(ctx context.Context, req *job) (string, error) {
 		text, err := w.process(ctx, req)
 		m.mu.Lock()
 		if err == nil && m.parent.Err() == nil {
+			if w.cuda && !w.onCUDA {
+				w.cuda = false
+				w.retryCUDA = time.Now().Add(workerLifetime)
+			}
 			w.ready = true
 			m.idleWorker(w)
 			m.mu.Unlock()

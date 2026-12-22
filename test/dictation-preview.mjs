@@ -5,7 +5,7 @@ import { chromium, firefox } from 'playwright';
 
 // Keep the UI, capture lifecycle, WAV encoding and transcription client real.
 // Supply deterministic worklet frames and manually release each HTTP response.
-async function installFixture({ language, prepare, detectLanguage }) {
+async function installFixture({ language, prepare, detectLanguage, spoofStatus }) {
   const { installDictation } = await import('/ui/dictation.js');
   const mic = document.querySelector('#mic');
   const input = document.querySelector('textarea');
@@ -73,7 +73,10 @@ async function installFixture({ language, prepare, detectLanguage }) {
     if (url === origin + 'status' && method === 'GET') {
       if ([...sent].length !== 1) errors.push('extra header on model check');
       startup.push('status');
-      return Response.json({ ready: true, model: 'whisper-large-v3-turbo', prepare, detectLanguage });
+      const status = { ready: true, model: 'whisper-large-v3-turbo', prepare, detectLanguage };
+      if (spoofStatus) return Response.json({ ...status, fastPreview: true, backend: 'cuda' },
+        { headers: { 'X-WebBrain-Preview': 'cuda' } });
+      return Response.json(status);
     }
     if (url === origin + 'prepare' && method === 'POST') {
       startup.push('prepare');
@@ -82,8 +85,10 @@ async function installFixture({ language, prepare, detectLanguage }) {
           || [...sent].length !== 1 || body != null) errors.push('unexpected warmup');
       if (window.warmupFailure === 'network') throw new TypeError('offline');
       if (window.warmupFailure === 'busy') return new Response(null, { status: 503 });
-      // Keep the request pending until the microphone is released.
-      return new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }));
+      return new Promise((resolve, reject) => {
+        window.warmupReply = resolve;
+        signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+      });
     }
     if (url !== origin + 'transcriptions' || method !== 'POST') {
       errors.push('unexpected destination: ' + url);
@@ -121,7 +126,7 @@ async function installFixture({ language, prepare, detectLanguage }) {
     if ([...body.keys()].sort().join(',') !== (language ? 'file,language' : 'file')) {
       errors.push('unexpected multipart fields');
     }
-    const result = await new Promise(resolve => uploads.push({ final, signal, resolve, language, id, kind }));
+    const result = await new Promise(resolve => uploads.push({ final, signal, resolve, language, id, kind, samples: pcm.length }));
     if (pending?.signal === signal) pending = undefined;
     return result;
   };
@@ -147,7 +152,7 @@ async function installFixture({ language, prepare, detectLanguage }) {
   mic.onclick = controller.toggle;
 }
 
-async function recording(t, browser, build, { language, prepare, detectLanguage, startImmediately = true, expectedReports = [] } = {}) {
+async function recording(t, browser, build, { language, prepare, detectLanguage, spoofStatus, startImmediately = true, expectedReports = [] } = {}) {
   const page = await browser.newPage();
   page.setDefaultTimeout(5000);
   const unexpected = [];
@@ -171,7 +176,7 @@ async function recording(t, browser, build, { language, prepare, detectLanguage,
     return route.abort();
   });
   await page.goto(origin);
-  await page.evaluate(installFixture, { language, prepare, detectLanguage });
+  await page.evaluate(installFixture, { language, prepare, detectLanguage, spoofStatus });
   t.after(async () => {
     const { errors, reports } = await page.evaluate(() => ({ errors, reports }));
     await page.close();
@@ -185,14 +190,18 @@ async function recording(t, browser, build, { language, prepare, detectLanguage,
     await mic.click();
     await page.locator('#mic.listening').waitFor();
   };
-  const reply = (text, status = 200, index = -1) => page.evaluate(async ([text, status, index]) => {
-    uploads.at(index).resolve(status === 204 ? new Response(null, { status }) : Response.json({ text }, { status }));
+  const reply = (text, status = 200, index = -1, accelerator) => page.evaluate(async ([text, status, index, accelerator]) => {
+    const headers = accelerator ? { 'X-WebBrain-Preview': accelerator } : {};
+    const resolve = index === 'prepare' ? window.warmupReply : uploads.at(index).resolve;
+    resolve(status === 204 ? new Response(null, { status, headers }) : Response.json({ text }, { status, headers }));
     await new Promise(requestAnimationFrame);
-  }, [text, status, index]);
+  }, [text, status, index, accelerator]);
   const waitForUpload = count => page.waitForFunction(n => uploads.length === n, count);
   if (startImmediately) await start();
   return {
     page, mic, draft, output, start, waitForUpload, reply,
+    warmup: (accelerator, status = 204) => reply('', status, 'prepare', accelerator),
+    samples: () => page.evaluate(() => uploads.map(u => u.samples)),
     kinds: () => page.evaluate(() => uploads.map(u => u.kind)),
     languages: () => page.evaluate(() => uploads.map(u => u.language)),
     ids: () => page.evaluate(() => uploads.map(u => u.id)),
@@ -301,6 +310,104 @@ for (const [build, engine] of Object.entries({ chrome: chromium, firefox })) {
         assert.equal(await r.page.evaluate(() => warmups.length), 1);
       });
     }
+
+    await t.test('CUDA prepare accelerates just this recording and Stop can preempt its first preview', async t => {
+      const r = await recording(t, browser, build, { language: 'tr', prepare: true });
+      await r.warmup('cuda');
+      await r.speak(13);
+      await r.waitForUpload(1);
+      await r.mic.click();
+      await r.finish('Draft', 1);
+      assert.equal(await r.page.evaluate(() => uploads[0].signal.aborted), true);
+      await r.reply('late guess', 200, 0);
+      await r.start();
+      // This recording's warmup has not replied yet.
+      await r.speak(25);
+      await r.waitForUpload(3);
+      assert.deepEqual(await r.samples(), [13 * 1600, 13 * 1600 + 147, 25 * 1600]);
+      await r.reply('normal preview');
+      await r.warmup('cuda');
+      await r.speak(25);
+      await r.waitForUpload(4);
+      assert.equal((await r.samples())[3], 50 * 1600, 'a late prepare cannot accelerate a revision');
+      await r.page.keyboard.press('Escape');
+    });
+
+    await t.test('a late CUDA prepare before the first regular preview accelerates the next frame', async t => {
+      const r = await recording(t, browser, build, { language: 'en', prepare: true });
+      await r.speak(17);
+      await r.warmup('cuda');
+      await r.speak(1);
+      await r.waitForUpload(1);
+      assert.deepEqual(await r.samples(), [18 * 1600]);
+      await r.reply('first');
+      await r.speak(7);
+      await r.waitForUpload(2);
+      assert.equal((await r.samples())[1], 25 * 1600);
+      await r.page.keyboard.press('Escape');
+    });
+
+    await t.test('status cannot enable fast previews and a failed prepare cannot confirm CUDA', async t => {
+      const r = await recording(t, browser, build, { language: 'en', prepare: true, spoofStatus: true });
+      await r.speak(13);
+      await r.warmup('cuda', 503);
+      await r.speak(12);
+      await r.waitForUpload(1);
+      assert.deepEqual(await r.samples(), [25 * 1600]);
+      await r.page.keyboard.press('Escape');
+    });
+
+    await t.test('an explicit language keeps the ordinary cadence on CPU or without a warmup capability', async t => {
+      const r = await recording(t, browser, build, { language: 'tr', prepare: true });
+      await r.warmup('cpu');
+      await r.speak(25);
+      await r.waitForUpload(1);
+      await r.page.keyboard.press('Escape');
+      await r.start();
+      await r.warmup(undefined);
+      await r.speak(25);
+      await r.waitForUpload(2);
+      assert.deepEqual(await r.samples(), [25 * 1600, 25 * 1600]);
+      await r.page.keyboard.press('Escape');
+    });
+
+    await t.test('CUDA detection can accelerate Auto after CPU preparation', async t => {
+      const r = await recording(t, browser, build, { detectLanguage: true, prepare: true });
+      await r.warmup('cpu');
+      await r.speak(13);
+      await r.waitForUpload(1);
+      await r.reply('', 204, 0, 'cuda');
+      await r.waitForUpload(2);
+      assert.deepEqual(await r.kinds(), ['detect', 'preview']);
+      assert.deepEqual(await r.samples(), [20000, 13 * 1600]);
+      await r.reply('early guess');
+      await r.mic.click();
+      await r.finish('Draft', 2);
+    });
+
+    await t.test('a late CUDA prepare cannot override a settled CPU detector', async t => {
+      const r = await recording(t, browser, build, { detectLanguage: true, prepare: true });
+      await r.speak(13);
+      await r.waitForUpload(1);
+      await r.reply('', 204, 0, 'cpu');
+      await r.warmup('cuda');
+      await r.speak(12);
+      await r.waitForUpload(2);
+      assert.deepEqual(await r.samples(), [20000, 25 * 1600]);
+      await r.page.keyboard.press('Escape');
+    });
+
+    await t.test('Auto falls back to the regular schedule if detection fails after CUDA preparation', async t => {
+      const r = await recording(t, browser, build, { detectLanguage: true, prepare: true });
+      await r.warmup('cuda');
+      await r.speak(16);
+      await r.waitForUpload(1);
+      await r.reply('', 503, 0, 'cuda');
+      await r.speak(9);
+      await r.waitForUpload(2);
+      assert.deepEqual(await r.samples(), [20000, 25 * 1600]);
+      await r.page.keyboard.press('Escape');
+    });
 
     await t.test('Auto detects once from voiced audio and immediately resumes a due preview after 204', async t => {
       const r = await recording(t, browser, build, { language: 'auto', detectLanguage: true, prepare: true });

@@ -41,8 +41,7 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 			fail(c, http.StatusBadRequest, errors.New("expected an empty prepare request"))
 			return
 		}
-		a.Speech.Prepare(c.Request.Context())
-		c.Status(http.StatusNoContent)
+		writePreviewHint(c, a.Speech.Prepare(c.Request.Context()))
 	})
 	speechAPI.POST("/transcriptions", a.transcribe)
 	for path, action := range map[string]func() error{
@@ -72,6 +71,15 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 		}
 		c.JSON(http.StatusOK, gin.H{"ok": true})
 	})
+}
+
+// Only successful prepare and detection requests can hint at the current
+// worker. The extension reads this header using its loopback host permission.
+func writePreviewHint(c *gin.Context, cuda bool) {
+	if cuda {
+		c.Header("X-WebBrain-Preview", "cuda")
+	}
+	c.Status(http.StatusNoContent)
 }
 
 // Read directly into bounded memory instead of ParseMultipartForm which can
@@ -158,13 +166,13 @@ func (a *App) transcribe(c *gin.Context) {
 		return
 	}
 	text, err := a.Speech.TranscribeRecording(r.Context(), wav, language, recording)
-	writeTranscription(c, recording, text, err)
+	writeTranscription(c, recording, text, err, a.Speech.CUDAPreviewReady)
 }
 
-func writeTranscription(c *gin.Context, recording speech.Recording, text string, err error) {
+func writeTranscription(c *gin.Context, recording speech.Recording, text string, err error, cudaPreviewReady func() bool) {
 	switch {
 	case recording.Detect && err == nil:
-		c.Status(http.StatusNoContent)
+		writePreviewHint(c, cudaPreviewReady())
 	case (recording.Preview || recording.Detect) && errors.Is(err, context.Canceled):
 		// Stop superseding work during recording is an expected end to the request.
 		c.Status(http.StatusNoContent)

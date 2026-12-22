@@ -77,7 +77,12 @@ export async function localSpeech(address, signal, language = 'auto') {
   // Checking availability alone must never start the local worker.
   if (status.prepare === true) {
     target.prepare = async warmupSignal => {
-      await fetch(origin + '/v1/audio/prepare', { ...options, method: 'POST', signal: warmupSignal });
+      const prepared = await fetch(origin + '/v1/audio/prepare', { ...options, method: 'POST', signal: warmupSignal });
+      // Auto gets the newer device decision from its language request.
+      // A delayed warmup must never overwrite a fallback to CPU.
+      if (!target.detectLanguage && !warmupSignal.aborted && prepared.status === 204) {
+        target.fastPreview = prepared.headers.get('X-WebBrain-Preview') === 'cuda';
+      }
     };
   }
   return target;
@@ -132,7 +137,10 @@ export async function transcribe(target, chunks, signal, dictation) {
     credentials: 'omit', redirect: 'error', cache: 'no-store',
   });
   if (!res.ok) throw Object.assign(new Error('HTTP ' + res.status), { status: res.status });
-  if (target.local && dictation?.startsWith('detect ')) return;
+  if (target.local && dictation?.startsWith('detect ')) {
+    if (!signal.aborted) target.fastPreview = res.status === 204 && res.headers.get('X-WebBrain-Preview') === 'cuda';
+    return;
+  }
   const { text } = await res.json();
   if (typeof text !== 'string' || !text.trim()) throw new Error('empty');
   return text.trim();

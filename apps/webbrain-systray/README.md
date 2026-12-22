@@ -171,11 +171,18 @@ language you speak to skip language detection. This setting applies to the
 next recording in that browser profile.
 
 While you speak, the extension sends short clips (up to 10 seconds each)
-to the local Whisper service. The first preview becomes due after about
-2.5 seconds of speech or a half-second pause. The text above the draft is provisional.
-Whisper can revise it as more speech arrives. On slower computers, updates
-come less often and a short recording may finish before the first preview.
-Choosing a specific language can reduce that delay.
+to the local Whisper service. During continuous speech, a Windows x64
+worker that confirms CUDA can start the first preview after 1.3 seconds
+of audible input. CPU and older Companions keep the usual 2.5-second
+threshold. A half-second pause can trigger an earlier preview on either
+device. Model startup, language detection and decoding add to the time
+before text appears.
+
+The text above the draft is provisional. Whisper can revise it as more
+speech arrives. The next update remains due around 2.5 seconds from the
+start of speech. On slower computers, updates come less often and a short
+recording may finish before the first preview. Choosing a specific language
+can reduce that delay.
 
 On Windows x64 with Auto selected, Chrome and Firefox can start language
 detection after 1.25 seconds of audible input. The CPU or CUDA worker
@@ -220,8 +227,12 @@ the complete audio with the full window.
 The loopback-only API requires `X-WebBrain-Client: extension`. Check
 `GET /v1/audio/status` for `ready` and `model`. If the response includes
 `prepare: true`, the extension sends an empty `POST /v1/audio/prepare` after
-microphone access is granted. HTTP 204 acknowledges the request. Recording
-continues while the model loads. An extension origin can
+microphone access is granted. Recording continues while the model loads.
+The HTTP 204 response can include `X-WebBrain-Preview: cuda` when the worker
+confirms CUDA within 2.5 seconds. This wait never holds the speech engine.
+Auto uses the same header from the language detection response instead, so
+a switch to CPU keeps the standard schedule. The device hint applies only
+to the current recording. An extension origin can
 `POST /v1/audio/transcriptions` with multipart `file` (canonical mono PCM16
 16 kHz WAV, at most five minutes) and optional `language` (e.g. `tr`, default
 `auto`) for a JSON `text` result. There is no remote fallback. Audio and

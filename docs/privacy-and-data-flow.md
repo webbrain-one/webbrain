@@ -45,8 +45,11 @@ the model stays in memory for up to two minutes after use. The worker does
 not open the microphone. Only the browser captures audio.
 
 While recording, Chrome and Firefox send overlapping WAV clips of up to
-10 seconds to the same loopback endpoint for provisional text. A random ID
-links language detection, previews and the final request for one recording. The ID stays in
+10 seconds to the same loopback endpoint for provisional text. When the
+local worker confirms CUDA, the browser can send an additional early
+preview after 1.3 seconds of audible input. The browser keeps this device
+hint only for the current recording. A random ID links language detection,
+previews and the final request for one recording. The ID stays in
 memory and is sent only to Companion. A timeout disables previews for the
 rest of that recording. Stop cancels the pending preview and sends the
 complete recording to Companion for the final transcript. Companion can

@@ -35,7 +35,7 @@ async function replyWithIds(f, first, last) {
   return ids;
 }
 
-function fixture(t, language = 'tr', { ignoreAbort = false, detectLanguage } = {}) {
+function fixture(t, language = 'tr', { ignoreAbort = false, detectLanguage, fastPreview } = {}) {
   const session = new AbortController();
   const requests = [], shown = [], recording = [];
   let now = 0, overlap = false;
@@ -49,7 +49,7 @@ function fixture(t, language = 'tr', { ignoreAbort = false, detectLanguage } = {
     requests.push({ url, signal, file, dictation, frames: (file.size - 44) / 3200, resolve });
     if (!ignoreAbort) signal.addEventListener('abort', () => reject(signal.reason), { once: true });
   }));
-  const preview = createOfflinePreview({ ...target, language, detectLanguage }, session.signal, text => shown.push(text));
+  const preview = createOfflinePreview({ ...target, language, detectLanguage, fastPreview }, session.signal, text => shown.push(text));
   t.after(() => {
     session.abort();
     assert.equal(overlap, false, 'Companion accepts only one transcription at a time');
@@ -73,16 +73,131 @@ function fixture(t, language = 'tr', { ignoreAbort = false, detectLanguage } = {
       t.mock.timers.tick(ms);
       await tick();
     },
-    async reply(text, status = 200) {
+    async reply(text, status = 200, accelerator) {
       const request = requests.at(-1);
       assert.ok(request && !request.replied && !request.signal.aborted, 'expected an outstanding request');
       request.replied = true;
-      request.resolve(status === 204 ? new Response(null, { status }) : Response.json({ text }, { status }));
+      const headers = accelerator ? { 'X-WebBrain-Preview': accelerator } : {};
+      request.resolve(status === 204 ? new Response(null, { status, headers }) : Response.json({ text }, { status, headers }));
       await tick();
     },
     stop: preview.stop,
     finish: () => preview.finish(recording),
   };
+}
+
+test('CUDA advances only the first preview and preserves every frame across rollover', async t => {
+  const f = fixture(t, 'en', { fastPreview: true });
+  let previous = 0;
+  for (const end of [13, 25, 50, 75, 100, 125, 150]) {
+    const before = f.requests.length;
+    f.frames(end - previous - 1);
+    assert.equal(f.requests.length, before, 'preview started too early before frame ' + end);
+    f.frames(1);
+    assert.equal(f.requests.length, before + 1);
+    await replyWithIds(f, end > 100 ? 101 : 1, end);
+    previous = end;
+  }
+  const result = f.finish();
+  assert.deepEqual(await frameIds(f.requests.at(-1)), range(1, 150));
+  await f.reply('Complete');
+  assert.equal(await result, 'Complete');
+});
+
+test('an empty early CUDA preview still retries at frame 25 with the complete opening', async t => {
+  const f = fixture(t, 'tr', { fastPreview: true });
+  f.frames(13);
+  await f.reply('  ');
+  f.frames(11);
+  assert.equal(f.requests.length, 1);
+  assert.deepEqual(f.shown, []);
+  f.frames(1);
+  await replyWithIds(f, 1, 25);
+});
+
+test('a failed early CUDA request respects server backoff and keeps the opening', async t => {
+  const f = fixture(t, 'tr', { fastPreview: true });
+  f.frames(13);
+  await f.reply('unavailable', 503);
+  f.frames(49);
+  assert.equal(f.requests.length, 1);
+  f.frames(1);
+  await replyWithIds(f, 1, 63);
+});
+
+test('CUDA requires 13 voiced frames, keeping small gaps in the actual WAV', async t => {
+  const f = fixture(t, 'tr', { fastPreview: true });
+  f.frames(6);
+  f.frames(3, 0);
+  f.frames(6);
+  assert.equal(f.requests.length, 0);
+  f.frames(1);
+  await replyWithIds(f, 1, 16);
+  f.frames(8);
+  assert.equal(f.requests.length, 1);
+  f.frames(1);
+  await replyWithIds(f, 1, 25);
+});
+
+test('a short pause preview consumes the one-time CUDA acceleration', async t => {
+  const f = fixture(t, 'en', { fastPreview: true });
+  f.frames(6);
+  f.frames(5, 0);
+  await replyWithIds(f, 1, 11);
+  f.frames(13);
+  assert.equal(f.requests.length, 1);
+  f.untilRequest(2, 12);
+  await replyWithIds(f, 12);
+});
+
+test('CUDA never overlaps an early decode and still respects slow-worker cooldown', async t => {
+  const f = fixture(t, 'tr', { fastPreview: true });
+  f.frames(13);
+  f.frames(12);
+  await f.advance(1000);
+  await replyWithIds(f, 1, 13);
+  f.frames(7);
+  assert.equal(f.requests.length, 1);
+  f.frames(1);
+  await replyWithIds(f, 1, 33);
+});
+
+test('Auto waits for CUDA detection and then previews without another frame', async t => {
+  const f = fixture(t, 'auto', { detectLanguage: true });
+  f.frames(13);
+  assert.match(f.requests[0].dictation, /^detect /);
+  assert.equal(f.requests[0].frames, 12.5);
+  await f.reply('', 204, 'cuda');
+  assert.equal(f.requests.length, 2);
+  await replyWithIds(f, 1, 13);
+  f.frames(12);
+  await replyWithIds(f, 1, 25);
+});
+
+test('late CUDA detection includes speech received during detection and keeps frame 25 due', async t => {
+  const f = fixture(t, 'auto', { detectLanguage: true });
+  f.frames(21);
+  assert.equal(f.requests.length, 1);
+  await f.reply('', 204, 'cuda');
+  await replyWithIds(f, 1, 21);
+  f.frames(3);
+  assert.equal(f.requests.length, 2);
+  f.frames(1);
+  await replyWithIds(f, 1, 25);
+});
+
+for (const [status, accelerator] of [[204, 'cpu'], [204, undefined], [503, 'cuda'], [200, 'cuda']]) {
+  test('Auto respects detector status ' + status + ' and ' + (accelerator || 'no') + ' header over a CUDA prepare', async t => {
+    const f = fixture(t, 'auto', { detectLanguage: true, fastPreview: true });
+    f.frames(13);
+    assert.match(f.requests[0].dictation, /^detect /);
+    f.frames(3);
+    await f.reply('', status, accelerator);
+    f.frames(8);
+    assert.equal(f.requests.length, 1);
+    f.frames(1);
+    await replyWithIds(f, 1, 25);
+  });
 }
 
 test('early Auto detection preserves the original 25-frame preview schedule', async t => {

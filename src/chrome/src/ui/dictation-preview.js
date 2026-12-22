@@ -3,6 +3,7 @@ import { transcribe } from './dictation-audio.js';
 // The worklet delivers 100 ms frames. Stop sends the original recording,
 // including any partial frame flushed after capture ends.
 const INTERVAL = 25;
+const CUDA_FIRST = 13;
 const PAUSE = 5;
 const MAX_FRAMES = 100;
 const SHORT_WINDOW = 60; // Companion's six-second fast path
@@ -27,6 +28,7 @@ export function createOfflinePreview(target, signal, show) {
   let detecting = false, previewDue = false;
   let prefix = '', displayed = '', covered = 0;
   let quiet = 0, elapsed = 0, cooldown = 0;
+  let first = true, voicedFrames = 0, interval = INTERVAL;
   let pending, final;
 
   function commitPhrase() {
@@ -37,6 +39,8 @@ export function createOfflinePreview(target, signal, show) {
 
   function maybeDetect() {
     if (pending || samplesNeeded || !speech.length || previewSignal.aborted) return;
+    // Only a successful detection can reconfirm CUDA after a fallback.
+    target.fastPreview = false;
     // Stop can submit the final WAV while Companion finishes the same
     // recording's language check. Only discard or timeout cancels it.
     const controller = new AbortController();
@@ -57,7 +61,7 @@ export function createOfflinePreview(target, signal, show) {
     request.then(resume, resume);
   }
 
-  async function update(clip, seal) {
+  async function update(clip, seal, extra) {
     const start = performance.now();
     // Stop trying previews for this recording if even one takes too long.
     // The session signal stays usable for the independent full transcription.
@@ -73,9 +77,10 @@ export function createOfflinePreview(target, signal, show) {
       cooldown = Math.min(MAX_FRAMES, Math.ceil((performance.now() - start) * 2 / 100));
       if (seal || covered + cooldown > MAX_FRAMES) commitPhrase();
       show(displayed);
-    } catch {
-      // Keep both the last successful preview and all unconfirmed audio.
-      cooldown = 50;
+    } catch (error) {
+      // An extra short clip may not contain a complete word yet. Keep the
+      // regular attempt due while retaining backoff for transport failures.
+      cooldown = extra && error?.message === 'empty' ? 0 : 50;
     } finally {
       clearTimeout(timeout);
       pending = null;
@@ -88,6 +93,7 @@ export function createOfflinePreview(target, signal, show) {
     if (previewSignal.aborted) return;
     ++elapsed;
     const voiced = audible(frame);
+    if (first && voiced) ++voicedFrames;
     quiet = voiced ? 0 : quiet + 1;
     if (quiet <= PAUSE) frames.push({ frame, voiced });
     if (samplesNeeded && voiced) {
@@ -111,7 +117,9 @@ export function createOfflinePreview(target, signal, show) {
       if (!covered && frames.length > 2) frames.splice(0, frames.length - 2);
       return;
     }
-    const ready = pause ? elapsed >= 10 : Math.min(elapsed, frames.length) >= INTERVAL;
+    const age = Math.min(elapsed, frames.length);
+    const early = first && target.fastPreview === true && voicedFrames >= CUDA_FIRST;
+    const ready = pause ? elapsed >= 10 : early || age >= interval;
     if (elapsed < cooldown || (!ready && !previewDue)) return;
     // Remember a pause even if speech resumes before detection completes.
     if (detecting) {
@@ -124,8 +132,13 @@ export function createOfflinePreview(target, signal, show) {
     previewDue = false;
     if (phrase.filter(part => part.voiced).length < 4) return;
     const seal = pause || phrase.length + Math.max(INTERVAL, cooldown) > MAX_FRAMES;
+    // Insert one early preview without shifting later revisions. A phrase
+    // boundary can reset covered, but never re-arms the first preview.
+    const extra = early && !pause && age < INTERVAL;
+    interval = extra ? INTERVAL - age : INTERVAL;
+    first = false;
     elapsed = 0;
-    pending = update(phrase.map(part => part.frame), seal);
+    pending = update(phrase.map(part => part.frame), seal, extra);
   }
 
   function stop() {

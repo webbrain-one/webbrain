@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -66,9 +67,74 @@ func preparedWorker(t *testing.T) (*Manager, *worker) {
 func TestPrepareMissing(t *testing.T) {
 	t.Setenv("WBC_HOME", t.TempDir())
 	m := New(t.Context(), func() {})
-	m.Prepare(t.Context())
-	if m.worker != nil || m.Busy() || m.Status().HasFiles {
+	if m.Prepare(t.Context()) || m.CUDAPreviewReady() || m.worker != nil || m.Busy() || m.Status().HasFiles {
 		t.Fatal("warmup must never install a model or open a worker without verified assets")
+	}
+}
+
+func TestPreviewNeedsConfirmedCUDA(t *testing.T) {
+	for _, tc := range []struct {
+		greeting                    string
+		request, confirmed, invalid bool
+	}{
+		{"ready:cuda", true, true, false},
+		{"ready", true, false, false}, // a worker with too little VRAM selected CPU
+		{"ready", false, false, false},
+		{"ready:cuda", false, false, true},
+		{"unknown", true, false, true},
+	} {
+		m := New(t.Context(), func() {})
+		w := &worker{cuda: tc.request, started: make(chan struct{}), send: json.NewEncoder(io.Discard)}
+		m.worker = w
+		if m.CUDAPreviewReady() {
+			t.Fatal("starting the process must not imply acceleration")
+		}
+		// Make both replies available together. The greeting and exchange
+		// must share a decoder even if it buffered part of the next reply.
+		w.read = json.NewDecoder(strings.NewReader(`"` + tc.greeting + `" "transcript"`))
+		ready := make(chan bool, 1)
+		go func() { ready <- m.waitForCUDA(t.Context(), w) }()
+		go w.readGreeting(tc.request)
+		got, err := w.exchange(t.Context(), &job{Language: "tr"}, make(chan struct{}))
+		if tc.invalid != (err != nil) || (!tc.invalid && got != "transcript") {
+			t.Fatalf("greeting %+v consumed or corrupted the reply: %q, %v", tc, got, err)
+		}
+		if <-ready != tc.confirmed || m.CUDAPreviewReady() != tc.confirmed {
+			t.Fatalf("incorrect preview signal for %+v", tc)
+		}
+		wantGrace := 3 * time.Second
+		if tc.confirmed {
+			wantGrace = time.Second
+		}
+		if w.cancelGrace(&job{Language: "auto"}) != wantGrace || w.cancelGrace(&job{Language: "tr"}) != time.Second {
+			t.Fatalf("wrong cancellation grace before the first decode for %+v", tc)
+		}
+	}
+}
+
+func TestWarmupCannotAdvertiseAnAbandonedWorker(t *testing.T) {
+	parent, shutdown := context.WithCancel(t.Context())
+	defer shutdown()
+	m := New(parent, func() {})
+	w := &worker{cuda: true, started: make(chan struct{}), read: json.NewDecoder(strings.NewReader(`"ready:cuda"`))}
+	m.worker = w
+	ctx, cancel := context.WithCancel(parent)
+	cancel()
+	if m.waitForCUDA(ctx, w) {
+		t.Fatal("cancelled warmup returned CUDA")
+	}
+	w.readGreeting(true)
+	if !m.CUDAPreviewReady() || m.waitForCUDA(ctx, w) {
+		t.Fatal("cancelling prepare must leave the worker available without reporting stale success")
+	}
+	m.worker = nil
+	if m.waitForCUDA(parent, w) || m.CUDAPreviewReady() {
+		t.Fatal("reported a worker that has been replaced")
+	}
+	m.worker = w
+	shutdown()
+	if m.waitForCUDA(t.Context(), w) || m.CUDAPreviewReady() {
+		t.Fatal("reported CUDA after shutdown")
 	}
 }
 
@@ -152,6 +218,29 @@ func TestWorkerStopDuringDecode(t *testing.T) {
 	}
 }
 
+func TestWorkerCPUSelectionAfterCUDARequest(t *testing.T) {
+	if !windowsWorker {
+		t.Skip("Windows CUDA runtime")
+	}
+	// The ordinary test child chooses CPU despite the CUDA launch request,
+	// as a native worker does when no GPU has enough free memory.
+	t.Setenv("WBC_TEST_WORKER", "")
+	m := New(t.Context(), func() {})
+	w, err := startWorker(m.parent, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m.worker = w
+	defer m.CloseIdleWorker()
+	if m.waitForCUDA(t.Context(), w) || m.CUDAPreviewReady() {
+		t.Fatal("reported CUDA for a CPU greeting")
+	}
+	got, err := m.runWorker(m.parent, &job{Language: "en"})
+	if err != nil || got != "en" || m.worker != w || w.cuda || w.retryCUDA.IsZero() || m.CUDAPreviewReady() {
+		t.Fatalf("CPU fallback lost the worker or its retry: %q, %v", got, err)
+	}
+}
+
 func TestWorkerCUDAFailureKeepsCPUWorker(t *testing.T) {
 	if !windowsWorker {
 		t.Skip("Windows CUDA runtime")
@@ -168,7 +257,7 @@ func TestWorkerCUDAFailureKeepsCPUWorker(t *testing.T) {
 	var cpu *worker
 	for _, language := range []string{"tr", "auto"} {
 		got, err := m.runWorker(m.parent, &job{Language: language})
-		if err != nil || got != language || m.worker == nil || m.worker.cuda || old.cmd.ProcessState == nil {
+		if err != nil || got != language || m.worker == nil || m.worker.cuda || m.CUDAPreviewReady() || old.cmd.ProcessState == nil {
 			t.Fatalf("CUDA failure did not fall back to CPU: %q, %v", got, err)
 		}
 		if m.worker.retryCUDA.IsZero() || (cpu != nil && m.worker != cpu) {

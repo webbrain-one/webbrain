@@ -64,6 +64,9 @@ func TestSpeechRoutes(t *testing.T) {
 		r.Header.Set("Authorization", "Bearer "+a.Store.Get().APIKey)
 		w := httptest.NewRecorder()
 		e.ServeHTTP(w, r)
+		if hint := w.Header().Get("X-WebBrain-Preview"); hint != "" {
+			t.Errorf("%+v: unexpected preview hint %q", tc, hint)
+		}
 		if w.Code != tc.code {
 			t.Errorf("%+v: %d %s", tc, w.Code, w.Body.String())
 		}
@@ -100,8 +103,35 @@ func TestSpeechPrepareIsLocalAndOptional(t *testing.T) {
 		r.Header.Set("Origin", tc.origin)
 		w := httptest.NewRecorder()
 		e.ServeHTTP(w, r)
+		if hint := w.Header().Get("X-WebBrain-Preview"); hint != "" {
+			t.Errorf("%+v: prepare without a worker advertised %q", tc, hint)
+		}
 		if w.Code != tc.status || a.Speech.Busy() || a.Speech.Status().HasFiles {
 			t.Errorf("%+v: got %d, warmup must not install anything", tc, w.Code)
+		}
+	}
+}
+
+func TestSpeechPreviewHintThroughGuards(t *testing.T) {
+	a, _ := speechTestApp(t)
+	e := gin.New()
+	e.Use(noCORS, a.access)
+	e.POST("/v1/audio/prepare", a.guardLocal, guardExtension, func(c *gin.Context) {
+		// Simulate a CUDA worker behind the same middleware as the real route.
+		c.Header("Access-Control-Allow-Origin", "*")
+		writePreviewHint(c, true)
+	})
+	for _, origin := range []string{"chrome-extension://test", "moz-extension://test"} {
+		req := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8327/v1/audio/prepare", nil)
+		req.RemoteAddr = "127.0.0.1:52210"
+		req.Header.Set("X-WebBrain-Client", "extension")
+		req.Header.Set("Origin", origin)
+		w := httptest.NewRecorder()
+		e.ServeHTTP(w, req)
+		h := w.Result().Header
+		if w.Code != http.StatusNoContent || w.Body.Len() != 0 || h.Get("X-WebBrain-Preview") != "cuda" ||
+			h.Get("Cache-Control") != "no-store" || h.Get("Access-Control-Allow-Origin") != "" {
+			t.Errorf("CUDA hint for %s: got %d, headers %v, body %q", origin, w.Code, h, w.Body.String())
 		}
 	}
 }
@@ -222,21 +252,36 @@ func TestDictationDetection(t *testing.T) {
 }
 
 func TestDictationDetectionResponse(t *testing.T) {
+	detect := speech.Recording{Detect: true}
+	preview := speech.Recording{Preview: true}
 	for _, tc := range []struct {
-		err  error
-		code int
+		recording speech.Recording
+		cuda      bool
+		err       error
+		code      int
+		hint      string
 	}{
-		{nil, 204},
-		{context.Canceled, 204},
-		{speech.ErrBusy, 409},
-		{speech.ErrMissing, 503},
+		{detect, true, nil, 204, "cuda"},
+		{detect, false, nil, 204, ""},
+		{detect, true, context.Canceled, 204, ""},
+		{detect, true, speech.ErrBusy, 409, ""},
+		{detect, true, speech.ErrMissing, 503, ""},
+		{preview, true, nil, 200, ""},
+		{preview, true, context.Canceled, 204, ""},
+		{speech.Recording{}, true, nil, 200, ""},
 	} {
 		w := httptest.NewRecorder()
 		c, _ := gin.CreateTestContext(w)
-		writeTranscription(c, speech.Recording{Detect: true}, "tr", tc.err)
+		writeTranscription(c, tc.recording, "tr", tc.err, func() bool {
+			if !tc.recording.Detect || tc.err != nil {
+				t.Errorf("%+v: unexpected CUDA readiness check", tc)
+			}
+			return tc.cuda
+		})
 		c.Writer.WriteHeaderNow()
-		if w.Code != tc.code || (tc.code == http.StatusNoContent && w.Body.Len() != 0) {
-			t.Errorf("detection with %v: got %d %s", tc.err, w.Code, w.Body.String())
+		if w.Code != tc.code || w.Result().Header.Get("X-WebBrain-Preview") != tc.hint ||
+			(tc.code == http.StatusNoContent && w.Body.Len() != 0) {
+			t.Errorf("%+v: got %d, headers %v, body %q", tc, w.Code, w.Header(), w.Body.String())
 		}
 	}
 }
