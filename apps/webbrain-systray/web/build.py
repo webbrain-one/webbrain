@@ -17,7 +17,7 @@ REPO = HERE.parents[2]
 LANGUAGES = json.loads((REPO / "web/build/languages.json").read_text(encoding="utf-8"))
 
 SITE = "https://webbrain.one/companion"  # where the pages are published
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 RELEASES = "https://github.com/webbrain-one/webbrain/releases"
 SOURCE = "https://github.com/webbrain-one/webbrain/tree/main/apps/webbrain-systray"
 DL = f"{RELEASES}/download/systray-v{VERSION}/WebBrain-Companion-{VERSION}-"
@@ -405,7 +405,7 @@ PAGE = r"""<!doctype html>
     <div class="downloads">
       <div class="dl" data-os="mac">
         <div><h3>macOS</h3><p class="req">[[mac_req]]</p><span class="yours">[[yours]]</span></div>
-        <ul class="files"><li><a href="[[dl_mac]]">[[mac_file]] <small>zip, 37 MB</small></a></li></ul>
+        <ul class="files"><li><a href="[[dl_mac]]">[[mac_file]] <small>zip, 38 MB</small></a></li></ul>
         <p class="how">[[mac_how]]</p>
       </div>
       <div class="dl" data-os="win">
@@ -415,7 +415,7 @@ PAGE = r"""<!doctype html>
       </div>
       <div class="dl" data-os="linux">
         <div><h3>Linux</h3><p class="req">[[linux_req]]</p><span class="yours">[[yours]]</span></div>
-        <ul class="files"><li><a href="[[dl_linux_x64]]">x64 <small>tar.gz, 20 MB</small></a></li><li><a href="[[dl_linux_arm64]]">Arm64 <small>tar.gz, 19 MB</small></a></li></ul>
+        <ul class="files"><li><a href="[[dl_linux_x64]]">x64 <small>tar.gz, 21 MB</small></a></li><li><a href="[[dl_linux_arm64]]">Arm64 <small>tar.gz, 19 MB</small></a></li></ul>
         <p class="how">[[linux_how]]</p>
       </div>
     </div>
