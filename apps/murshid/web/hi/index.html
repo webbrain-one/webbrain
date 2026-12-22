@@ -86,6 +86,8 @@
     <span class="badge" title="Murshid एक डेवलपमेंट प्रीव्यू है">प्रीव्यू</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/">Arc उपयोगकर्ताओं के लिए</a>
+    <a class="nav-link" href="docs/">दस्तावेज़</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="GitHub पर Murshid"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span>Murshid पाएँ</span></a>
     <details class="lang" data-lang>
@@ -95,7 +97,7 @@
         <li><a href="../tr/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
         <li><a href="../ar/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
         <li><a href="../fa/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
-        <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi" aria-current="page">हिन्दी</a></li>
+        <li><a href="./" hreflang="hi" lang="hi" data-lang-link="hi" aria-current="page">हिन्दी</a></li>
         <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
         <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
         <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
@@ -121,6 +123,9 @@
       <a class="button" href="#get" data-get data-win="Windows के लिए डाउनलोड करें" data-mac="macOS के लिए डाउनलोड करें" data-linux="Linux के लिए डाउनलोड करें"><span>Murshid पाएँ</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one">WebBrain से मिलिए</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/">Arc से आ रहे हैं?</a> · <a href="docs/#mcp">एजेंट्स के लिए स्थानीय MCP</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -157,7 +162,7 @@
   <header class="section-head">
     <p class="eyebrow">मार्गदर्शक की झोली में क्या है</p>
     <h2 id="carries-title">पूरा का पूरा ब्राउज़र,<br><em>और उसके लिए एक दिमाग़ भी।</em></h2>
-    <p>Chrome से जो कुछ भी आप उम्मीद करते हैं, वह सब; बस WebBrain एजेंट ऊपर से जोड़ा नहीं गया, बल्कि बुनाई में समाय है।</p>
+    <p>अपने टैब व्यवस्थित रखें और जिस पेज पर हैं, वहीं WebBrain की मदद लें।</p>
   </header>
 
   <div class="cards">
@@ -166,8 +171,8 @@
         <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#1 ब्राउज़ करें</p>
-      <h3>Chromium, अपने टैबों के साथ</h3>
-      <p>टैब जिन्हें आप खींचकर दोबारा खोल सकते हैं, एक पता बार जो खोज भी करता है, डाउनलोड्स, पेज में खोज, ज़ूम, डेवलपर टूल्स, और वे शॉर्टकट जो आपके हाथ पहले से जानते हैं।</p>
+      <h3>टैब अपने हिसाब से रखें</h3>
+      <p>टैब ऊपर रखें या बग़ल में ले जाएँ। एक ही विषय के पेजों को साथ रखें और जहाँ छोड़ा था, वहीं से काम फिर शुरू करें।</p>
     </article>
 
     <article class="card">
@@ -175,44 +180,73 @@
         <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#2 पूछें और करवाएँ</p>
-      <h3>साइड पैनल में WebBrain</h3>
-      <p>किसी भी पेज, PDF या चुने हुए हिस्से के बारे में पूछें। या बताइए कि क्या कराना है; वह आपके लिए फ़ॉर्म भर देगा, कदम-दर-कदम क्लिक कर देगा और टैबों की तुलना कर देगा।</p>
+      <h3>हर पेज पर मदद पाएँ</h3>
+      <p>WebBrain से किसी PDF का सारांश माँगें या फ़ॉर्म भरवाएँ। उसे काम करते देखें और जब चाहें, एक क्लिक में रोक दें।</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-tray.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#3 ट्रे</p>
-      <h3>आपके AI प्लान, ट्रे से</h3>
-      <p>WebBrain Companion सिस्टम ट्रे में रहता है और आपके Claude, ChatGPT, Gemini, Grok, Kimi, Muse और Devin सब्सक्रिप्शन 127.0.0.1 पर WebBrain को उपलब्ध कराता है। कोई API कीज़ नहीं।</p>
+      <p class="num">#3 सब्सक्रिप्शन</p>
+      <h3>अपना मौजूदा AI प्लान इस्तेमाल करें</h3>
+      <p>WebBrain Companion के ज़रिए ChatGPT, Claude या Gemini में साइन इन करें। टूलबार में देखें कि आप अपने प्लान का और कितना इस्तेमाल कर सकते हैं।</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#4 नया टैब</p>
-      <h3>नया टैब जो सुनता है</h3>
-      <p>हर नया टैब WebBrain के पेज पर खुलता है: सवाल, काम या खोज लिखें, वह सीधे पैनल में पहुँच जाती है। पहले से इंस्टॉल और चालू।</p>
+      <p class="num">#4 कमांड बार</p>
+      <h3>वह टैब फिर से ढूँढें</h3>
+      <p>खुला हुआ टैब ढूँढने के लिए कुछ शब्द टाइप करें। इसी बार से आप वेब पर खोज सकते हैं या WebBrain से सवाल पूछ सकते हैं।</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-local.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#5 लोकल</p>
-      <h3>अपनी ही मशीन पर मॉडल</h3>
-      <p>Companion, PrismML के Bonsai 2 27B और WebBrain के d1 डिसीज़न मॉडल को लोकल चला सकता है; आपके GPU के हिसाब से नाप, और SHA-256 से जाँच।</p>
+      <p class="num">#5 लोकल AI</p>
+      <h3>अपने कंप्यूटर पर AI चलाएँ</h3>
+      <p>WebBrain Companion देखता है कि आपके कंप्यूटर में कितनी मेमोरी है और उसके हिसाब से AI मॉडल इंस्टॉल करने में मदद करता है।</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-open.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#6 ओपन</p>
-      <h3>शुरू से आख़िर तक ओपन</h3>
-      <p>GPL-3.0; WebBrain के साथ सबकी निगाहों के सामने बना। ब्राउज़र में कोई टेलीमेट्री नहीं। आपके पेजों को छूने वाली हर लाइन पढ़िए।</p>
+      <p class="num">#6 ओपन सोर्स</p>
+      <h3>देखें कि Murshid कैसे काम करता है</h3>
+      <p>कोई भी कोड पढ़कर देख सकता है कि Murshid आपका डेटा कैसे सँभालता है। ब्राउज़र आपके इस्तेमाल की रिपोर्ट नहीं भेजता।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-arc.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#7 Arc मोड</p>
+      <h3>हर प्रोजेक्ट के लिए अलग जगह</h3>
+      <p class="card-text">हर प्रोजेक्ट के लिए अलग रंग और अलग टैब रखें। नोट्स, लिंक और स्केच एक ही बोर्ड पर सहेजें।</p>
+      <a class="card-link" href="arc/">Arc उपयोगकर्ताओं का स्वागत →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-protection.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#8 सुरक्षा</p>
+      <h3>कम विज्ञापन, कम रुकावटें</h3>
+      <p class="card-text">Murshid विज्ञापनों और ट्रैकर को ब्लॉक करता है। मेमोरी बचाने के लिए यह उन टैब को कुछ देर रोक सकता है जिनका आप इस्तेमाल नहीं कर रहे हैं।</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-mcp.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#9 डेवलपर के लिए</p>
+      <h3>अपने कोडिंग टूल जोड़ें</h3>
+      <p class="card-text">Claude Code या Cursor जैसे टूल आपकी अनुमति से ही पेज पढ़ सकते हैं और उन पर क्लिक कर सकते हैं। गुप्त टैब तक इनकी पहुँच नहीं होती।</p>
+      <a class="card-link" href="docs/#mcp">MCP सेट अप करें →</a>
     </article>
   </div>
 </section>
@@ -278,29 +312,29 @@
       <h3>Windows</h3>
       <p>10 और 11, x64। Arm64 पर स्रोत से चलता है।</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-windows-x64-setup.exe" download>इंस्टॉलर डाउनलोड करें</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.11-windows-x64-setup.exe" download>इंस्टॉलर डाउनलोड करें</a>
       </div>
-      <span class="status">0.1.9 · x64 · 160 MB</span>
+      <span class="status">0.1.11 · x64 · 160 MB</span>
       <p class="fine">अभी कोड-साइन्ड नहीं है, इसलिए Windows SmartScreen इसे रोक सकता है: पहले <b>अधिक जानकारी</b> चुनें, फिर <b>फिर भी चलाएँ</b>।</p>
     </article>
     <article class="platform" data-platform="mac" data-you="आपका सिस्टम">
       <h3>macOS</h3>
       <p>12 Monterey और उसके बाद; Apple Silicon और Intel।</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.8-macos-universal.dmg" download>इंस्टॉलर डाउनलोड करें</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.11-macos-universal.dmg" download>इंस्टॉलर डाउनलोड करें</a>
       </div>
-      <span class="status">0.1.8 · Apple Silicon और Intel · 298 MB</span>
-      <p class="fine">Apple द्वारा नोटाइज़्ड नहीं: ऐप पर राइट-क्लिक करें और <b>खोलें</b> चुनें, या <b>सिस्टम सेटिंग्स &gt; गोपनीयता और सुरक्षा &gt; फिर भी खोलें</b> इस्तेमाल करें।</p>
+      <span class="status">0.1.11 · Apple Silicon और Intel · 298 MB</span>
+      <p class="fine">ऐप पर Developer ID से हस्ताक्षर किए गए हैं। Apple ने इस ऐप को नोटराइज़ नहीं किया है। अगर macOS इसे रोकता है, तो <b>सिस्टम सेटिंग्स &gt; गोपनीयता और सुरक्षा</b> में जाकर <b>फिर भी खोलें</b> चुनें।</p>
     </article>
     <article class="platform" data-platform="linux" data-you="आपका सिस्टम">
       <h3>Linux</h3>
       <p>x64। Arm64 पर स्रोत से चलता है।</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-linux-x86_64.AppImage" download lang="en">AppImage</a>
-        <a class="button crimson" href="../download/Murshid-0.1.9-linux-amd64.deb" download>.deb</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.11-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.1.11-linux-amd64.deb" download>.deb</a>
       </div>
-      <span class="status">0.1.9 · x64 · 183 MB · 144 MB</span>
-      <p class="fine">AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code></p>
+      <span class="status">0.1.11 · x64 · 183 MB · 144 MB</span>
+      <p class="fine">AppImage: इसे एग्ज़ेक्यूटेबल बनाकर चलाएँ। Debian या Ubuntu पर: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code></p>
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">SHA-256 चेकसम</a></p>
@@ -335,7 +369,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold">गोपनीयता, ख़ूब सोच-समझकर</p>
       <h2 id="privacy-title">जहाँ ज़रूरत है<br><em>वहाँ निजी।</em></h2>
-      <p>Murshid ब्राउज़िंग-इतिहास की सूची नहीं सहेजता। कुकीज़, साइन-इन और साइट स्टोरेज डिफ़ॉल्ट बने रहते हैं, ताकि लौटने पर आपके सेशन तैयार मिलें।</p>
+      <p>Murshid आपके इतिहास, Spaces, Boosts और अनुमतियों को आपकी स्थानीय प्रोफ़ाइल में सहेजता है। गुप्त मोड में खोले गए पेज आपके इतिहास में नहीं जुड़ते। डाउनलोड की गई फ़ाइलें आपके डिवाइस पर रहती हैं। गुप्त मोड में WebBrain बंद रहता है।</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -350,6 +384,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="फ़ुटर">
+      <a href="arc/">Arc उपयोगकर्ताओं के लिए</a>
+      <a href="docs/">दस्तावेज़ और MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

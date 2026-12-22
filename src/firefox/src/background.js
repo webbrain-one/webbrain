@@ -1,8 +1,10 @@
+import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
 import { applyVisualPreferences } from './agent/visual-training-delivery.js';
+import { purgeCloudRuntimeOutbox } from './trace/cloud-runtime-outbox.js';
 import { evaluateD1LocalFixture } from './providers/d1-diagnostic.js';
 import { D1_CONSENT_KEY, D1_CONSENT_VERSION, D1_KEEP_LOADED_KEY } from './providers/d1-config.js';
 
@@ -34,7 +36,7 @@ import { createSafeSocialHost } from './safesocial/host.js';
 import { firefoxBidi } from './bidi/client.js';
 import { ProviderManager } from './providers/manager.js';
 import { Agent } from './agent/agent.js';
-import { activeSafariRecipient, isSafariWebExtension, setSafariResearchEnabled } from './safari-ai-consent.js';
+import { activeSafariRecipient, isSafariWebExtension, safariResearchEnabled, setSafariResearchEnabled } from './safari-ai-consent.js';
 import { normalizeLeanModeSetting } from './agent/lean-mode.js';
 import { normalizeVisionModeSetting } from './agent/vision-mode.js';
 import { normalizeVisionQuality } from './agent/vision-budget.js';
@@ -661,6 +663,7 @@ async function loadScreenshotRedaction() {
     webbrainCloudManaged: stored.webbrainCloudManaged,
     helpImproveWebBrain: stored.helpImproveWebBrain,
   });
+  if (isSafariWebExtension() ? !safariResearchEnabled() : stored.helpImproveWebBrain !== true) void purgeCloudRuntimeOutbox().catch(() => {});
   if (stored.screenshotRedaction != null) agent.screenshotRedaction = !!stored.screenshotRedaction;
 }
 const screenshotRedactionReady = loadScreenshotRedaction().catch(() => {});
@@ -1350,6 +1353,9 @@ browser.storage.onChanged.addListener((changes, areaName) => {
     refreshPrompts = true;
   }
   if (areaName === 'local' && (changes.webbrainCloudManaged || changes.helpImproveWebBrain)) {
+    if (!isSafariWebExtension() && changes.helpImproveWebBrain && changes.helpImproveWebBrain.newValue !== true) {
+      void purgeCloudRuntimeOutbox().catch(() => {});
+    }
     applyVisualPreferences(agent, {
       ...(changes.webbrainCloudManaged ? { webbrainCloudManaged: changes.webbrainCloudManaged.newValue } : {}),
       ...(changes.helpImproveWebBrain ? { helpImproveWebBrain: changes.helpImproveWebBrain.newValue } : {}),
@@ -1733,7 +1739,9 @@ function inlineCostNotice(source) {
 }
 
 async function answerInlineSelection(msg) {
-  const messages = buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language);
+  const messages = msg.variant === undefined || msg.variant === ''
+    ? buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language)
+    : buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language, msg.variant, msg.locale);
   if (!messages) return { ok: false, error: 'Invalid selection request.' };
   const controller = new AbortController();
   const jobId = typeof msg.jobId === 'string' && INLINE_JOB_ID_PATTERN.test(msg.jobId) ? msg.jobId : '';
@@ -4392,6 +4400,7 @@ async function handleMessage(msg, sender) {
       // imported or synced provider settings can never enable it silently.
       if (isSafariWebExtension()) {
         setSafariResearchEnabled(msg.enabled);
+        if (!msg.enabled) void purgeCloudRuntimeOutbox().catch(() => {});
         try {
           await providerManager.load();
         } catch (error) {
@@ -4401,7 +4410,7 @@ async function handleMessage(msg, sender) {
         return { ok: true, enabled: msg.enabled };
       }
       const stored = await browser.storage.local.get('helpImproveWebBrain');
-      const previousEnabled = stored.helpImproveWebBrain !== false;
+      const previousEnabled = stored.helpImproveWebBrain === true;
       await browser.storage.local.set({ helpImproveWebBrain: msg.enabled });
       try {
         await providerManager.load();
@@ -4751,6 +4760,10 @@ async function handleMessage(msg, sender) {
       });
     }
 
+    case 'video_download_options_available':
+      await customSkillsReady;
+      return agent.canOfferVideoDownloadOptions(msg.tabId || sender.tab?.id);
+
     case 'get_page_info': {
       const tabId = msg.tabId || sender.tab?.id;
       try {
@@ -4812,3 +4825,5 @@ browser.runtime.onMessage.addListener((message, sender) => {
 browser.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && ['firefoxBidiEnabled', 'firefoxBidiPort'].some(key => changes[key] && changes[key].oldValue !== changes[key].newValue)) firefoxBidi.disconnect();
 });
+
+registerSelectionSaving();

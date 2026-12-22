@@ -1,0 +1,382 @@
+[
+  {
+    "pr": 733,
+    "slug": "summarize-python-packages",
+    "title": "Magbuod ng Python package sa PyPI",
+    "description": "Anong GitHub commit ang nagluwas ng Requests 2.34.2? Tingnan kung paano masundan ang Python package hanggang sa source nito mula sa PyPI page bago ito i-install.",
+    "category": "Programming",
+    "demoTitle": "Suriin ang Requests sa PyPI bago i-install ito",
+    "steps": [
+      {
+        "title": "Buksan ang Requests sa PyPI",
+        "body": "Suriin ang bersyon sa itaas ng project page. Gumagamit ang halimbawang ito ng Requests 2.34.2. Buksan ang WebBrain side panel sa tabi nito."
+      },
+      {
+        "title": "Piliin ang “Ibuod ang library na ito”",
+        "body": "Buksan ang WebBrain side panel. Kinikilala ng buod ang repository, ang parehong release files, at ang commit na ginamit ng publisher."
+      },
+      {
+        "title": "Itugma ang release sa source",
+        "body": "Sa halimbawang ito, tumuturo ang buod sa commit 6e83187 sa psf/requests. Buksan ang mga release file sa PyPI at ihambing ang buong commit hash sa provenance details ng bawat file."
+      }
+    ],
+    "transcript": "Anong commit ang nasama sa Requests 2.34.2?\nPiliin ang “Ibuod ang library na ito” sa PyPI page.\nNakita ng WebBrain ang repository at ang commit sa likod ng parehong release files.\nIhambing ang lahat ng 40 karakter sa publishing commit sa PyPI. Tumutugma ang mga ito.",
+    "sourceUrl": "https://pypi.org/project/requests/2.34.2/",
+    "sourceLabel": "Buksan ang Requests 2.34.2 sa PyPI",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Nag-i-install ba ang WebBrain ng package?",
+        "answer": "Hindi. Binabasa ng aksyong ito ang project page at ang pampublikong registry data. Hindi nito hinahawakan ang Python environment at mga project file mo."
+      },
+      {
+        "question": "Maaari ko bang ibuod ang mga package sa labas ng PyPI?",
+        "answer": "Oo. Ang parehong aksyon ay lumilitaw sa mga supported package page sa npm, crates.io, RubyGems, at Packagist, pa."
+      }
+    ]
+  },
+  {
+    "pr": 734,
+    "slug": "make-flashcards-from-wikipedia",
+    "title": "Gumawa ng flashcards mula sa artikulo sa Wikipedia",
+    "description": "Kayang-kaya mo bang ipaliwanag ang photosynthesis mula sa memorya? Gawing mga tanong sa pagsasanay ang artikulo sa Wikipedia, tapos ihambing ang mga sagot mo sa source.",
+    "category": "Pag-aaral",
+    "demoTitle": "Gawing study cards ang artikulo tungkol sa photosynthesis",
+    "previewNote": "Nasa preview ang interactive cards. Sa mga naunang bersyon, ipinapakita ang mga tanong at sagot sa isang talahanayan.",
+    "productionNote": "Ipinapakita ng preview ang isang sample deck sa flashcard interface ng WebBrain.",
+    "steps": [
+      {
+        "title": "Buksan ang artikulo",
+        "body": "Magsimula sa artikulo sa Wikipedia tungkol sa photosynthesis. Buksan ang WebBrain side panel para makita ang mga study action para sa page na iyon."
+      },
+      {
+        "title": "Piliin ang “Gumawa ng flashcards”",
+        "body": "Piliin ang “Gumawa ng flashcards” at basahin ang unang tanong. Subukang sagutin ito nang malakas bago piliin ang “Ipakita ang sagot”."
+      },
+      {
+        "title": "Suriin ang indibidwal na card o ang buong set",
+        "body": "Gamitin ang Next at Previous para puntahan ang deck. Piliin ang Table para makita ang lahat ng tanong at sagot nang sabay-sabay, tapos Cards para bumalik sa pagsasanay."
+      }
+    ],
+    "transcript": "Gawing flashcards ang artikulo sa Wikipedia tungkol sa photosynthesis.\nBakit green ang itsura ng mga halaman? Isipin ito, tapos ipakita ang sagot.\nSumasalamin ang chlorophyll ng green light. Pumunta sa susunod na card para subukan ang ibang tanong.\nLumipat sa talahanayan para suriin ang parehong bahagi ng bawat card.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "sourceLabel": "Basahin ang Photosynthesis sa Wikipedia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Maaari ko bang panatilihing nakatago ang mga sagot?",
+        "answer": "Oo. Sa Cards view, nagsisimula ang bawat tanong na nakatago ang sagot nito. Piliin ang “Ipakita ang sagot” kapag handa ka nang suriin ito."
+      },
+      {
+        "question": "Maaari akong gumawa ng flashcards mula sa aralin ng kurso?",
+        "answer": "Oo. Hanapin ang “Gumawa ng flashcards” sa mga supported lesson page mula sa Khan Academy, Coursera, edX, at MIT OpenCourseWare."
+      }
+    ]
+  },
+  {
+    "pr": 735,
+    "slug": "summarize-court-opinions",
+    "title": "Magbuod ng court opinion sa Justia",
+    "description": "Ano ang desisyon ng court, at bakit? Gamitin ang Brown v. Board of Education para hiwalayin ang holding mula sa pangangatwiran habang binabasa ang opinion.",
+    "category": "Legal na pananaliksik",
+    "demoTitle": "Basahin ang Brown v. Board of Education kasama ang WebBrain",
+    "steps": [
+      {
+        "title": "Buksan ang opinion noong 1954",
+        "body": "Hanapin ang Brown v. Board of Education sa Justia. Suriin ang sipi, 347 U.S. 483, para tiyaking tama ang desisyong hawak mo."
+      },
+      {
+        "title": "Piliin ang “Ibuod ang kasing ito”",
+        "body": "Sa WebBrain side panel, hanapin ang legal na tanong, ang sagot ng court, at ang mga dahilan sa likod nito. Saklaw din ng buod kung paano naabot ng court ang kaso."
+      },
+      {
+        "title": "Sundan ang holding pabalik sa opinion",
+        "body": "Hanapin sa opinion ang “inherently unequal” gamit ang Command+F sa Mac o Ctrl+F sa Windows. Basahin ang buong talata sa pahina 495 bago ito isipi sa case brief."
+      }
+    ],
+    "transcript": "Bakit ganoon ang desisyon ng Court sa Brown versus Board of Education?\nGamitin ang WebBrain para kilalanin ang mga panig at ang desisyon.\nHanapin ang talata tungkol sa segregated schools sa pahina 495.\nBago isipi ang Court, basahin ang buong talata sa orihinal na opinion.",
+    "sourceUrl": "https://supreme.justia.com/cases/federal/us/347/483/",
+    "sourceLabel": "Basahin ang Brown v. Board of Education sa Justia",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Gamitin ang buod bilang tulong sa pagbabasa. Suriin ang opinion at mga mas huling desisyon bago magbatay sa legal na panukala.",
+    "faq": [
+      {
+        "question": "Makikita ko ba ang mga kasong sinipi ng court?",
+        "answer": "Piliin ang “Kunin ang mga pangunahing sipi” para sa mga authority na tinalakay sa opinion at ang punto na sinusuportahan ng bawat isa. Ihambing ang mga sipi sa orihinal na teksto."
+      },
+      {
+        "question": "Sinasabi ba ng buod kung good law pa ang kaso?",
+        "answer": "Hindi. Inibuod ng WebBrain ang dokumentong binuksan mo. Gumamit ng legal citator para suriin kung paano tingnan ng mga mas huling court ang desisyon."
+      }
+    ]
+  },
+  {
+    "pr": 736,
+    "slug": "read-sec-filings",
+    "title": "Suriin ang net sales sa 10-K filing sa SEC EDGAR",
+    "description": "Ano ang net sales ng Apple sa fiscal 2024? Ibuod ang Form 10-K nito gamit ang WebBrain, tapos suriin ang panahon ng ulat, mga yunit, at kabuuan sa SEC EDGAR.",
+    "category": "Financial na pananaliksik",
+    "demoTitle": "Beripikahin ang net sales ng Apple sa fiscal 2024 sa Form 10-K nito",
+    "steps": [
+      {
+        "title": "Buksan ang Form 10-K ng Apple",
+        "body": "Pumunta sa annual report ng Apple sa SEC EDGAR. Suriin sa cover ang fiscal year na natapos noong Setyembre 28, 2024."
+      },
+      {
+        "title": "Piliin ang “Ibuod ang filing na ito”",
+        "body": "Buksan ang WebBrain sa tabi ng report. Sa ilalim ng “Mga pangunahing financial figure,” nakalista sa buod ang net sales na $391.035 billion at tumuturo sa Item 8, pahina 29."
+      },
+      {
+        "title": "Beripikahin ang kabuuan sa pahina 29",
+        "body": "Hanapin ang “Total net sales” sa Consolidated Statements of Operations. Ipinapakita ng column ng 2024 ang 391,035. Nagsasabi ang heading na “In millions,” kaya hatiin sa 1,000 para makuha ang $391.035 billion."
+      }
+    ],
+    "transcript": "Ano ang net sales ng Apple sa fiscal year 2024?\nHilingin sa WebBrain na ibuod ang annual filing. Suriin ang taon.\nNagbibigay ang pahina 29 ng mga numero sa milyon na dolyar.\nTingnan ang kabuuan. Aabot ito sa kaunti pang higit sa 391 bilyong dolyar.",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "sourceLabel": "Buksan ang 2024 Form 10-K ng Apple sa SEC EDGAR",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Bahagi lang ng mahabang filing na ito ang nabasa ng WebBrain. Suriin ang bawat numero sa orihinal na financial statements. Hindi nagbibigay ang walkthrough na ito ng investment advice.",
+    "faq": [
+      {
+        "question": "Maaari ko bang tuunan ng pansin ang financial statements at risks?",
+        "answer": "Piliin ang “Pangunahing financials at risk factors” para tumutok sa mga numerong tulad ng revenue, net income, cash, at utang, kasama ang mga risk na inilalarawan ng kompanya."
+      },
+      {
+        "question": "Maaari ko bang ihambing ang filing na ito sa nakaraan?",
+        "answer": "Hanapin ang “Ihambing sa nakaraang filing” kapag kasama sa SEC filing URL ang Central Index Key (CIK) ng kompanya. Ginagamit ng WebBrain ang identifier na iyon para hanapin ang nakaraang filing ng parehong uri."
+      }
+    ]
+  },
+  {
+    "pr": 737,
+    "slug": "summarize-pubchem-compounds",
+    "title": "Magbuod ng PubChem compound",
+    "description": "Saang record galing ang formula na iyon? Tingnan kung paano dinadala ng WebBrain ang PubChem ID, molecular formula, at timbang ng caffeine sa side panel.",
+    "category": "Chemistry",
+    "demoTitle": "Hanapin ang caffeine sa PubChem",
+    "steps": [
+      {
+        "title": "Buksan ang record ng compound",
+        "body": "Maghanap ng caffeine sa PubChem at buksan ang resulta na may compound ID 2519. Kinikilala ng numerong iyon ang eksaktong record na binabasa mo."
+      },
+      {
+        "title": "Piliin ang “Ibuod ang compound na ito”",
+        "body": "Piliin ang iminumungkahing aksyon o buksan muli ito sa ilalim ng Mga aksyon sa pahina sa gitna ng chat. Itugma ang PubChem ID sa sagot sa numero sa record."
+      },
+      {
+        "title": "Ihambing ang mga halaga sa source",
+        "body": "Hanapin ang C₈H₁₀N₄O₂ at 194.19 g/mol sa page ng caffeine. Pumili ng halaga kasama ang yunit nito, pagkatapos ay gamitin ang Higit pa… → Kopyahin at i-save → Kopyahin kasama ang pinagmulan para panatilihin ang link ng record."
+      }
+    ],
+    "transcript": "Ano ang molecular weight ng caffeine? Buksan ang record nito sa PubChem.\nPiliin ang “Ibuod ang compound na ito” at tiyaking tumutugma ang mga numero ng record.\nNakalista ng WebBrain ang formula at timbang na 194.19 grams kada mole.\nIhambing ang dalawang halaga sa orihinal na record. Isama ang mga yunit sa numero.",
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceLabel": "Buksan ang caffeine sa PubChem",
+    "date": "2026-12-16",
+    "duration": 30,
+    "faq": [
+      {
+        "question": "Bakit ko hindi makikita ang aksyon sa home page ng PubChem?",
+        "answer": "Naghahanap ang WebBrain ng indibidwal na compound record. Buksan ang resulta na may /compound/ sa address, tapos tingnan ang side panel."
+      },
+      {
+        "question": "Direkta bang nakikipag-ugnayan ang WebBrain sa PubChem?",
+        "answer": "Oo. Humihiling ang aksyon ng mga computed property mula sa PUG REST service ng PubChem gamit ang pangalan ng compound."
+      }
+    ]
+  },
+  {
+    "pr": 738,
+    "slug": "read-patent-claims",
+    "title": "Basahin ang mga patent claim sa simpleng English",
+    "description": "Paano nagkakabit ang dalawang toy brick? Sundan ang paliwanag ng WebBrain sa isang patent noong 1961 pabalik sa numbered claim at sa guhit.",
+    "category": "Pananaliksik sa patent",
+    "demoTitle": "Basahin ang patent sa toy building brick",
+    "steps": [
+      {
+        "title": "Buksan ang patent sa Google Patents",
+        "body": "Hanapin ang US3005282A, “Toy building brick.” Panatilihing nakikita ang mga guhit para maihambing ang mga salita sa mga claim sa mga bahaging inilalarawan ng mga ito."
+      },
+      {
+        "title": "Piliin ang “Ibuod ang patent na ito”",
+        "body": "Binabasa ng WebBrain ang dokumento at ipinaliliwanag ang problemang gustong lutasin ng imbentor. Hanapin sa buod ang mga numero ng independent claim."
+      },
+      {
+        "title": "Hanapin ang koneksyon sa claim 1",
+        "body": "Ihambing ang mga salita ng claim 1 sa figure 2. Tingnan ang apat na stud na pinagsama sa paligid ng bawat tube at obserbahan kung saan sila humahawak sa mga side wall."
+      }
+    ],
+    "transcript": "Paano nag-iikot ang dalawang toy brick? Buksan ang orihinal na patent.\nHumingi ng buod sa WebBrain. Hanapin ang paglalarawan ng unang claim.\nInilalarawan ng claim ang stud na nakakabit sa pagitan ng tube at side wall.\nTingnan ang figure two. Ang bawat grupo ng apat na stud ay kumakapit sa tube sa gitna.",
+    "sourceUrl": "https://patents.google.com/patent/US3005282A/en",
+    "sourceLabel": "Buksan ang US3005282A sa Google Patents",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Nakatuon ang excerpt na ito sa claim 1. Bahagi lang ng page ang saklaw ng buod. Basahin ang buong patent at ang disclaimer nito bago magkonklusion tungkol sa legal na saklaw.",
+    "faq": [
+      {
+        "question": "Makikita ko ba ang eksaktong wikang ng claim?",
+        "answer": "Piliin ang “Kunin ang mga claim at legal status” para hilingin ang orihinal na teksto ng mga independent claim at isang buod ng mga dependent na claim. Suriin ang mga salita sa nailathalang dokumento."
+      },
+      {
+        "question": "Paano kung gusto kong ihambing ang mga katulad na imbension?",
+        "answer": "Piliin ang “Humanap ng prior art at katulad na patents” para maghanap sa Google Patents at Espacenet. Gamitin ang mga numero ng publikasyon para buksan ang mga pangakong tugma."
+      }
+    ]
+  },
+  {
+    "pr": 739,
+    "slug": "extract-job-requirements",
+    "title": "Kunin ang sahod at mga requirement ng trabaho",
+    "description": "Magkano ang sahod ng hybrid engineering role na ito sa San Francisco? Hanapin ang saklaw ng sahod, iskedyul sa office, at mga benepisyo sa isang Greenhouse listing.",
+    "category": "Paghanap ng trabaho",
+    "demoTitle": "Suriin ang saklaw ng sahod sa isang Greenhouse listing",
+    "steps": [
+      {
+        "title": "Buksan ang iisang job posting",
+        "body": "Ang halimbawa ay isang Next.js engineering role sa Vercel. Binanggit ng listing ang parehong San Francisco at New York City, kaya mahalaga ang lokasyon na kalakip ng sahod."
+      },
+      {
+        "title": "Piliin ang “Kunin ang sahod, requirements at benepisyo”",
+        "body": "Binabasa ng WebBrain ang posting sa kasalukuyang tab. Hinalin nito ang saklaw ng sahod, kinakailangang karanasan, at mga benepisyo, kasama ang mga salita ng employer para sa sahod at kwalipikasyon."
+      },
+      {
+        "title": "Suriin kung aling lungsod ang sakop ng range",
+        "body": "Ihambing ang sinabing sahod sa seksyon ng compensation. Nakalista ang Vercel ng $196,000–$294,000 na base pay para sa San Francisco at nagsasabi na maaaring mag-iba ang sahod sa ibang lugar. Itanong sa recruiter ang range para sa New York City."
+      }
+    ],
+    "transcript": "Magkano ang sahod ng software engineering job na ito sa San Francisco?\nHilingin sa WebBrain na halinin ang saklaw ng sahod, requirements, at benepisyo.\nHybrid ang role, na may tatlong araw kada linggo sa office.\nKinukumpirma ng listing ang base salary na $196,000 hanggang $294,000 sa San Francisco.",
+    "sourceUrl": "https://job-boards.greenhouse.io/vercel/jobs/6137958004",
+    "sourceLabel": "Buksan ang listing ng Vercel sa Greenhouse",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Maaaring magbago o magsara ang mga job listing. Kung nag-expire na ang ito, subukan ang ibang bukas na role sa Greenhouse o Lever.",
+    "faq": [
+      {
+        "question": "Ano ang mangyayari kung hindi binanggit ng employer ang sahod?",
+        "answer": "Hinihiling ng aksyon sa WebBrain na markahan ang sahod bilang hindi nakasaad. Hindi ito humihiling ng tantiya sa merkado."
+      },
+      {
+        "question": "Nagpapadala ba ito ng aplikasyon?",
+        "answer": "Hindi. Binabasa lang ng aksyong ito ang posting. Maaari mong suriin ang requirements at magdeside kung ikaw mismo ang mag-a-apply."
+      }
+    ]
+  },
+  {
+    "pr": 740,
+    "slug": "summarize-property-listings",
+    "title": "Magbuod ng property listing",
+    "description": "Madaling makita ang presyo ng hiniling. Paano naman ang paulit-ulit na bayarin? Gamitin ang WebBrain para hanapin ang mga kabayaran na nakasama sa presyo, floor area, at features ng isang bahay.",
+    "category": "Real estate",
+    "demoTitle": "Humanap ng paulit-ulit na bayarin sa isang property listing",
+    "steps": [
+      {
+        "title": "Buksan ang iisang property",
+        "body": "Buksan ang buong listing para masabayan ng WebBrain ang pagbabasa ng paglalarawan at mga detalye ng property. Ipinapakita ng halimbawang ito sa Rightmove ang isang two-bedroom flat sa London."
+      },
+      {
+        "title": "Piliin ang “Ibuod ang listing na ito”",
+        "body": "Sa WebBrain side panel, magsimula sa presyo ng hiniling na £1,095,000. Mag-scroll pababa sa “Mga ipinakitang gastos” para makita ang service charge at ang panahon ng pagsingil nito."
+      },
+      {
+        "title": "Suriin kung gaano kadalas ang bawat bayarin",
+        "body": "Ihambing ang buod sa “Mga pangunahing feature” sa listing. Tinantiya ng agent ng humigit-kumulang £3,500 kada taon. Isama ang tantiya at ang taunang panahon sa halaga."
+      }
+    ],
+    "transcript": "Bukod sa presyo ng hiniling, ano ang taunang service charge?\nGamitin ang WebBrain para suriin ang Rightmove listing ng flat na ito.\nInilalagay ng buod ang bayarin sa mga 3,500 pound.\nSuriin ang mga salita sa listing. Tantiya lang para sa isang taon ang numerong iyon.",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96295503",
+    "sourceLabel": "Buksan ang Rightmove listing",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Nagbabago ang mga listing. Kung tinanggal ang halimbawa, buksan ang ibang property sa Rightmove, Zoopla, o Redfin.",
+    "faq": [
+      {
+        "question": "Makikita ko ba ang mga naunang presyo ng hiniling?",
+        "answer": "Naghahanap ang WebBrain ng mga pagbabago ng presyo sa page na bukas mo. Ang listing na walang history ng presyo ay maaaring magpakita lang ng kasalukuyang presyo ng hiniling."
+      },
+      {
+        "question": "Nakikipag-ugnayan ba ang buod sa agent?",
+        "answer": "Hindi. Binabasa ng aksyon ang listing nang hindi nagpapadala ng mensahe o nagbabook ng tour."
+      }
+    ]
+  },
+  {
+    "pr": 741,
+    "slug": "trace-news-sources",
+    "title": "Sundan ang kwento sa balita hanggang sa source nito",
+    "description": "Ilang taon ang bumubuo sa “mga dekada”? Sundan ang pahayag tungkol sa singsing ng Neptune mula sa The Guardian hanggang sa orihinal na anunsyo ng Webb telescope at ihambing ang mga salita.",
+    "category": "Pananaliksik sa balita",
+    "demoTitle": "Suriin ang pahayag tungkol sa singsing ng Neptune laban sa Webb release",
+    "steps": [
+      {
+        "title": "Magsimula sa isang pahayag",
+        "body": "Noong Setyembre 2022, iniulat ng The Guardian na nakunan ng Webb telescope ang singsing ng Neptune sa “detalyeng hindi nakita sa mga dekada”. Gaano katagal na nang walang ganito kalinaw na tanawin ang mga astronomo?"
+      },
+      {
+        "title": "Piliin ang “Sundan ang kwentong ito hanggang sa source nito”",
+        "body": "Buksan ang WebBrain side panel at piliin ang “Sundan ang kwentong ito hanggang sa source nito”. Sundan ang link sa primary source, Webb release 2022-046."
+      },
+      {
+        "title": "Basahin ang release kasabay ng kwento",
+        "body": "Inilathala ng Space Telescope Science Institute ang release 2022-046 para sa NASA noong Setyembre 21, 2022. Inilalarawan ng anunsyo ang pinakamalinaw na tanawin ng mga singsing sa mahigit 30 taon. Sinusuportahan nito ang mga salita ng artikulo tungkol sa mga singsing."
+      }
+    ],
+    "transcript": "Kailan huli nating nakita nang ganito kalinaw ang mga singsing ng Neptune?\nHilingin sa WebBrain na sundan ang kwento hanggang sa source nito.\nBuksan ang orihinal na anunsyo ng NASA at ihambing ang mga petsa.\nMahigit 30 taon. Sinusuportahan nito ang pahayag ng newspaper tungkol sa mga dekada.",
+    "sourceUrl": "https://www.theguardian.com/science/2022/sep/21/neptune-and-its-rings-shown-in-striking-new-light-by-webb-telescope",
+    "sourceLabel": "Buksan ang kwento sa The Guardian",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Lumaktaw ang recording sa oras ng paghihintay at sa mga prompt para sa pahintulot. Suriin ang mga kahilingan na puntahan ang ibang site.",
+    "faq": [
+      {
+        "question": "Paano ko malalaman kung tama ang release na hawak ko?",
+        "answer": "Itugma ang numero ng release, petsa ng publikasyon, at paksa. Sa halimbawang ito, inilalarawan ng anunsyo noong Setyembre 21 ang larawan ng Webb ng mga singsing ng Neptune. Suriin ang pangungusap tungkol sa mga singsing para makita kung gaano katagal na."
+      },
+      {
+        "question": "Naberipika ba nito ang buong artikulo?",
+        "answer": "Hindi. Sinusuportahan ng paghahambing na ito ang pahayag tungkol sa kalawlinaw ng mga singsing. Ang ibang detalye, kabilang ang mga sipi na iniaalay sa mga siyentipiko, ay nangangailangan ng sarili nilang source."
+      }
+    ]
+  },
+  {
+    "pr": 742,
+    "slug": "check-hotel-cancellation-rules",
+    "title": "Suriin ang patakaran sa pagkansela ng hotel",
+    "description": "May fully refundable na rate ang isang hotel sa London. Kung magkakansela ka sa tamang oras, mababalik ba rin ang bayad mo sa almusal at Wi-Fi?",
+    "category": "Paglalakbay",
+    "demoTitle": "Suriin kung aling mga extra ng hotel ang refundable",
+    "productionNote": "Gumamit ang edited walkthrough na ito ng isang guided WebBrain session sa pampublikong site ng Travelodge. Isang lokal na model ang pumili ng link sa mga tuntunin at sumagot mula sa mga nakuhang kliyola.",
+    "steps": [
+      {
+        "title": "Magsimula sa kwarto at rate",
+        "body": "Sa Travelodge London Covent Garden, ang Standard Room para sa Abril 15–16, 2027 ay may Flexible Rate na minarkahang “fully refundable”. Hindi binanggit ng page ng kwarto kung aling mga extra ang kwalipikado."
+      },
+      {
+        "title": "Magtanong tungkol sa mga extra",
+        "body": "Itanong sa WebBrain ang “Refund ba ng Flexible Rate ang almusal at bayad na WiFi? Hanapin ang mga refund clause sa Booking T&Cs.” Suriin ang kahilingan na basahin ang mga tuntunin ng hotel."
+      },
+      {
+        "title": "Suriin ang dalawang kliyola",
+        "body": "Saklaw ng Section C ang kwarto at prepaid na pagkain at inumin kung magkakansela ka bago ang tanghali sa araw ng pagdating, bago mag-check in. Hindi kasama ng Section F ang bayad na Wi-Fi."
+      }
+    ],
+    "transcript": "Sabi ng Travelodge, “fully refundable.” Kasama ba nito ang almusal at Wi-Fi?\nHilingin sa WebBrain na hanapin ang mga refund clause sa booking terms.\nKung magkakansela ka bago ang tanghali sa araw ng pagdating, mababalik ang kwarto at prepaid na almusal.\nHindi kasama ang bayad na Wi-Fi. Nasa seksyon ng mga extra ang exception na iyon.",
+    "sourceUrl": "https://www.travelodge.co.uk/about/booking-terms-conditions/",
+    "sourceLabel": "Basahin ang booking terms ng Travelodge",
+    "date": "2026-12-16",
+    "duration": 30,
+    "note": "Gumagamit ang halimbawang ito ng mga tuntuning ipinapakita noong Disyembre 16, 2026. Lumaktaw ang recording sa oras ng pag-load at sa mga prompt para sa pahintulot. Suriin ang mga tuntunin para sa sarili mong rate at petsa ng booking.",
+    "faq": [
+      {
+        "question": "Ginagamit din ba ito sa Semi-Flex rate?",
+        "answer": "Hindi. Hindi kasama ang refund para sa Semi-Flex booking sa mga tuntuning ipinapakita ng Travelodge sa video. Suriin ang pangalan ng rate mo bago magbatay sa deadline ng pagkansela."
+      },
+      {
+        "question": "Nagre-reserve ba o nagsasara ng kwarto ang aksyong ito?",
+        "answer": "Hindi. Binabasa ng WebBrain ang bukas na page at ipinaliliwanag ang mga tuntunin. Hindi nito hinahawakan ang mga reservation at pagbabayad."
+      }
+    ]
+  }
+]

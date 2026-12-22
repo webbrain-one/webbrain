@@ -60,7 +60,20 @@ const DEFAULTS = {
   // Ad and tracker blocking (app/adblock), and the host names it is turned
   // off for from the ⋮ menu.
   adblock: true,
+  adblockMode: 'standard', // 'standard' | 'strict'
   adblockAllowedSites: [],
+  adblockCustomLists: [],
+  adblockCustomRules: '',
+  httpsOnly: false,
+  layoutMode: 'chrome', // 'chrome' | 'arc'
+  layoutChosen: false,
+  sidebarWidth: 260,
+  sidebarCollapsed: false,
+  tabSleeping: true,
+  mcpEnabled: false,
+  mcpAllowJs: false,
+  mcpAllowHistory: false,
+  mcpApprovedClients: {},
   persistBrowserSession: true,
   checkUpdates: true,
   sidePanelWidth: 420,
@@ -82,8 +95,22 @@ class Settings extends EventEmitter {
     }
     if (!SEARCH_ENGINES[this.data.searchEngine]) this.data.searchEngine = DEFAULTS.searchEngine;
     if (!LANGUAGES.includes(this.data.language)) this.data.language = DEFAULTS.language;
+    if (!['chrome', 'arc'].includes(this.data.layoutMode)) this.data.layoutMode = DEFAULTS.layoutMode;
+    if (!['standard', 'strict'].includes(this.data.adblockMode)) this.data.adblockMode = DEFAULTS.adblockMode;
     if (!Array.isArray(this.data.adblockAllowedSites)) this.data.adblockAllowedSites = [];
     this.data.adblockAllowedSites = this.data.adblockAllowedSites.filter((site) => typeof site === 'string');
+    if (!Array.isArray(this.data.adblockCustomLists)) this.data.adblockCustomLists = [];
+    this.data.adblockCustomLists = this.data.adblockCustomLists
+      .filter((entry) => entry && typeof entry.url === 'string')
+      .map((entry) => ({
+        url: entry.url.trim(),
+        name: typeof entry.name === 'string' && entry.name.trim() ? entry.name.trim() : entry.url.trim(),
+        enabled: entry.enabled !== false,
+      }));
+    if (typeof this.data.adblockCustomRules !== 'string') this.data.adblockCustomRules = '';
+    if (!this.data.mcpApprovedClients || typeof this.data.mcpApprovedClients !== 'object' || Array.isArray(this.data.mcpApprovedClients)) {
+      this.data.mcpApprovedClients = {};
+    }
     this.timer = null;
   }
 

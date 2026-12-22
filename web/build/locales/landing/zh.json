@@ -1,0 +1,2765 @@
+{
+  "chrome": {
+    "star_github": "在 GitHub 上加星",
+    "how_title": "工作原理",
+    "what_it_does": "它能做什么",
+    "what_people_use": "用户如何使用它",
+    "go_deeper": "深入了解",
+    "tutorial_kicker": "教程与集成",
+    "questions_answered": "常见问题解答",
+    "spotlight_watch_duration": "观看 {duration} 秒演示视频",
+    "spotlight_offline": "探索离线工具包",
+    "spotlight_apocalypse_title": "末日模式",
+    "main_nav_aria": "主导航",
+    "firefox_label": "添加到 Firefox — 免费",
+    "edge_label": "添加到 Edge — 免费",
+    "edge_label_other": "查看下载选项",
+    "watch_film": "观看影片",
+    "film_aria": "末日模式影片",
+    "close_video_aria": "关闭视频",
+    "film_video_aria": "末日模式中的 WebBrain",
+    "film_note_before": "在当前版本中，前往",
+    "film_note_link": "设置 → 离线 → 打开末日模式",
+    "kit_heading": "你的离线工具包",
+    "kit_aria": "探索离线工具包",
+    "kit_tab_prepare": "出发前准备",
+    "kit_tab_offline": "离线使用",
+    "kit_chat_title": "本地聊天",
+    "kit_chat_prepared": "在末日模式中选择一个文本模型，并让它完成下载。在出发前试着问一个问题。",
+    "kit_chat_disconnected": "让本地模型为你讲解一段文字或梳理草稿大纲。托管模型仍需联网使用。",
+    "kit_vision_title": "本地视觉模型",
+    "kit_vision_prepared": "选择一个能读取图像的模型，或在支持的设备上另外配置一个本地视觉模型。",
+    "kit_vision_disconnected": "用在你的设备上运行的图像模型阅读图表，或就截图提问。",
+    "kit_wiki_title": "Wikipedia",
+    "kit_wiki_prepared": "选择一种语言，查看文件大小并确认下载。你也可以导入自己的 ZIM 归档文件。",
+    "kit_wiki_disconnected": "搜索已下载的版本并阅读完整文章。即使没有 AI 模型运行，归档文件也能正常使用。",
+    "kit_emergency_title": "应急箱",
+    "kit_emergency_prepared": "核心配置完成后，打开应急箱，选择你希望保留的额外参考资料。",
+    "kit_emergency_disconnected": "打开你预先保存的教材、参考 PDF 和其他 Wikipedia 版本。",
+    "kit_setup_before": "打开",
+    "kit_setup_strong": "设置 → 离线 → 打开末日模式",
+    "kit_setup_after": "（在 WebBrain 联网时）。",
+    "kit_setup_guide": "配置指南",
+    "uc_feature_preview": "功能预览",
+    "uc_read_docs": "查看文档",
+    "uc_follow_along": "跟随操作",
+    "uc_demo_details": "演示详情",
+    "uc_transcript_credits": "字幕与致谢",
+    "uc_video_transcript": "视频字幕",
+    "uc_what_video_shows": "视频内容",
+    "uc_more_use_cases": "更多使用场景",
+    "uc_open_video": "打开视频",
+    "uc_caption_narrated": "{duration} 秒 · 英文旁白与字幕",
+    "uc_caption_plain": "{duration} 秒 · 英文字幕",
+    "uc_music_prefix": "音乐“Switch”由 WebBrain 制作，经剪辑混音，依据",
+    "uc_disclosure": "本剪辑演示使用 AI 合成语音。"
+  },
+  "relatedTitle": "WebBrain 的更多用法",
+  "closing": {
+    "title": "免费、开源，一分钟内即可在浏览器中使用",
+    "body": "WebBrain 采用 GPL-3.0-or-later 许可，适用于 Chrome、Edge 和 Firefox，无需注册账号。你可以使用自己喜欢的任何模型——包括本地模型。",
+    "cta": "添加到 Chrome — 免费",
+    "github": "在 GitHub 上加星"
+  },
+  "pages": [
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 Monica 对比：浏览器中复用提示词",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Monica"
+          ],
+          "rows": [
+            [
+              "保存提示词",
+              "给提示词命名并保存其文本，本机最多保存 50 条提示词。",
+              "创建个人提示词，或把公开提示词加入收藏。"
+            ],
+            [
+              "快速找回",
+              "输入 `/prompts review`，在提示词名称和正文中搜索“review”。",
+              "输入 `/`，或使用聊天框中的提示词库按钮。"
+            ],
+            [
+              "调整使用",
+              "把提示词作为草稿插入，针对当前页面修改，就绪后发送。",
+              "回答模板的提问，例如要写哪个主题、用哪种语言。"
+            ]
+          ],
+          "note": "例如，保存“列出续约日期、取消期限和费用。”这条提示词，在每家供应商的页面插入它，再补充你想核对的条款。",
+          "sources": "查看 [Monica 聊天与提示词库指南](https://monica.im/help/Features/Chat)和 [Monica 提示词模板](https://monica.im/help/Features/Prompt/Prompt_template)。"
+        }
+      ],
+      "slug": "ai-browser-agent",
+      "featuredGuide": "make-flashcards-from-wikipedia",
+      "featureTools": true,
+      "intent": "AI 浏览器代理",
+      "title": "在你已有的工作环境中工作的 AI 浏览器代理",
+      "metaTitle": "AI 浏览器代理 — 适用于 Chrome、Edge 与 Firefox 的免费开源工具 | WebBrain",
+      "metaDescription": "WebBrain 是一款适用于 Chrome、Edge 和 Firefox 的免费开源 AI 浏览器代理。它能阅读页面、回答问题、提取数据，并在你批准后完成任务。支持本地模型（Ollama、LM Studio、llama.cpp）或任何兼容 OpenAI 的 API。",
+      "lede": "WebBrain 就住在浏览器侧边栏里。它能阅读你当前正在看的页面，回答相关问题，从页面中提取结构化数据，还能替你点击、输入和导航，完成多步骤任务。免费、开源，而且可以运行在你自己的本地模型上。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-browser-agent.mp4",
+        "poster": "/assets/landing/ai-browser-agent-poster.jpg",
+        "caption": "观看 WebBrain 填写一份示例工作坊表单供你审核，然后在伦敦一处房产信息中找出年度服务费。"
+      },
+      "steps": [
+        {
+          "title": "安装扩展",
+          "body": "一键将 WebBrain 添加到 Chrome、Edge 或 Firefox。无需账号，无需设置向导。打开侧边栏，它就能在你当前看的页面上工作。"
+        },
+        {
+          "title": "提问或执行",
+          "body": "询问模式会阅读当前页面并作答，不改变任何内容。执行模式则真正干活：点击、输入、滚动、导航、打开标签页。模式由你的问题决定——页面永远无法诱骗代理去执行操作。"
+        },
+        {
+          "title": "始终掌控全局",
+          "body": "有后果的操作——提交表单、花钱、发布、删除——都会先等待你的批准。每次运行都会展示步骤，你随时可以停止，并清楚看到发生了什么。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "理解任何页面",
+          "body": "文章、仪表板、表单、单页应用和 PDF 都不在话下——WebBrain 读取的是真实的无障碍树，而不只是 HTML 源码，所以它看到的正是你看到的。"
+        },
+        {
+          "title": "多步骤任务",
+          "body": "一条指令就能变成一次完整运行：导航、填写、提取、跨标签对比，并附上来源汇报结果。"
+        },
+        {
+          "title": "任意模型皆可使用",
+          "body": "Ollama、LM Studio、llama.cpp、OpenAI、Claude、OpenRouter，或任何兼容 OpenAI 的端点——随时切换。"
+        },
+        {
+          "title": "开源",
+          "body": "GPL-3.0-or-later。检查代码，审计离开你设备的数据，fork 它，自行托管。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "调研与对比",
+          "body": "打开多个站点，通读它们，得到有来源的答案，而不是猜测。"
+        },
+        {
+          "title": "表单与后台杂务",
+          "body": "重复录入、CMS 更新、工单字段——把工作描述一次即可。"
+        },
+        {
+          "title": "按需取数",
+          "body": "从任何页面提取表格、列表和目录，随时复制。"
+        },
+        {
+          "title": "阅读辅助",
+          "body": "摘要、翻译，以及针对眼前页面的提问解答。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "什么是 AI 浏览器代理？",
+          "a": "它是一个使用语言模型像人一样操作浏览器的软件：阅读页面、点击、输入、导航并汇报结果。WebBrain 作为扩展运行在你的真实浏览器中，可以使用你的登录状态、Cookie 和书签——无需另外配置无头实例。"
+        },
+        {
+          "q": "WebBrain 与 Chrome 中的 Claude 或 OpenAI 的代理有何不同？",
+          "a": "WebBrain 免费且开源，可在 Chrome、Edge 和 Firefox 中使用，并运行在你选择的模型上——包括完全本地化的模型。你不会被锁定在某个厂商的云服务中，使用代理也无需订阅。"
+        },
+        {
+          "q": "AI 浏览器代理需要订阅吗？",
+          "a": "不需要。WebBrain 本身完全免费（GPL-3.0）。你只需为你使用的模型付费——而使用 Ollama、LM Studio 或 llama.cpp 时，模型也是免费的。"
+        },
+        {
+          "q": "让 AI 控制我的浏览器安全吗？",
+          "a": "WebBrain 默认使用只读的询问模式。执行运行会逐步展示且可随时中断，硬性防护会拒绝少数高风险操作：错误的聊天对象、删除数据、花钱、触碰凭据，以及发布你并未要求的内容。[安全模型](/docs/safety/)记录了每一项检查。"
+        },
+        {
+          "q": "它能在需要登录的网站上工作吗？",
+          "a": "可以——它运行在你已登录的浏览器中。Gmail、LinkedIn、内部仪表板和付费墙页面都能使用你现有的会话正常工作。"
+        }
+      ],
+      "tutorial": {
+        "title": "几分钟内完成 WebBrain 设置",
+        "href": "/docs/settings/",
+        "body": "安装、选择模型、运行第一个任务——附带截图。"
+      }
+    },
+    {
+      "slug": "automate-chrome-with-ai",
+      "featureTools": true,
+      "intent": "浏览器自动化",
+      "title": "用 AI 自动化 Chrome——无需代码，无需 Selenium",
+      "metaTitle": "用 AI 自动化 Chrome — 免费开源的浏览器自动化 | WebBrain",
+      "metaDescription": "在侧边栏中用 AI 自动化 Chrome：WebBrain 在你真实且已登录的浏览器中点击、输入、导航、关闭 Cookie 横幅并填写表单。无需脚本，无需驱动，无需维护。免费且开源。",
+      "lede": "用自然语言描述工作。WebBrain 通过自动化框架使用的同一调试协议驱动 Chrome（以及 Edge、Brave、Vivaldi 和 Firefox）——但它运行在侧边栏中，使用你现有的登录状态，而且无需编写或维护任何东西。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/automate-chrome-with-ai.mp4",
+        "poster": "/assets/landing/automate-chrome-with-ai-poster.jpg",
+        "caption": "WebBrain 对比两页共 60 条 Show HN 帖子，按得分打破平局，并打开评论最多的讨论。"
+      },
+      "steps": [
+        {
+          "title": "说出要做什么",
+          "body": "“用我的资料填写这份供应商表单并提交。”只需在侧边栏写一条指令——无需选择器，无需测试框架。"
+        },
+        {
+          "title": "WebBrain 驱动页面",
+          "body": "它会读取页面的真实控件——按钮、输入框、下拉框、菜单、对话框——并通过 Chrome 的调试协议点击、输入和提交。在分析页面之前，Cookie 横幅会先被关闭。"
+        },
+        {
+          "title": "关键操作由你批准",
+          "body": "默认只读；提交、付款和发布都会等待你的确认。任何运行都可中途停止，还可将可重复的任务保存为工作流，一键回放。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "你的真实浏览器",
+          "body": "已登录会话、扩展、书签和历史记录——自动化从你停下的地方继续，而不是从空白的无头配置文件开始。"
+        },
+        {
+          "title": "表单、对话框、上传",
+          "body": "原生日期选择器、下拉菜单、确认对话框和文件上传都是一等公民式的操作，而不是 hack 凑出来的。"
+        },
+        {
+          "title": "可重复的工作流",
+          "body": "将成功的运行编译为参数化工作流，之后从侧边栏或[工作流编辑器](/workflow-editor/)回放。"
+        },
+        {
+          "title": "任意模型",
+          "body": "用本地 Ollama 模型免费运行自动化，或为复杂站点使用前沿模型。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "重复的表单录入",
+          "body": "供应商门户、HR 系统、工单队列——录入一次，永久回放。"
+        },
+        {
+          "title": "CMS 与后台更新",
+          "body": "面向 WordPress、Ghost、Drupal、Shopify 等的站点适配器在安全时优先使用官方 API。"
+        },
+        {
+          "title": "跨站点杂务",
+          "body": "比价、把邮件里的信息复制进表单、在三个标签页填写同样的内容。"
+        },
+        {
+          "title": "编码代理驱动你的浏览器",
+          "body": "[MCP 服务器](/docs/mcp/)让 Claude Code、Codex 或 Cursor 在你已登录的标签页中执行任务。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "如何不用写代码就用 AI 自动化 Chrome？",
+          "a": "安装 WebBrain 扩展，在侧边栏中描述任务即可。与 Playwright、Selenium 或 browser-use 脚本不同，这里没有需要编写、运行或维护的东西：代理读取实时页面，并在页面变化时适应。"
+        },
+        {
+          "q": "AI 能在我已登录的情况下自动化 Chrome 吗？",
+          "a": "可以。WebBrain 运行在你自己的 Chrome 配置文件中，因此 Gmail、LinkedIn、仪表板和内部网站都能使用你现有的会话——无需无头登录，也不用与机器人检测玩猫鼠游戏。"
+        },
+        {
+          "q": "它能处理 Cookie 横幅和弹窗吗？",
+          "a": "同意横幅（OneTrust、Cookiebot、Didomi、Quantcast）会在代理分析页面之前自动关闭。付费墙会被检测并如实告知，而不是靠幻觉绕过去。"
+        },
+        {
+          "q": "之后可以回放自动化吗？",
+          "a": "可以。成功的运行会编译成带声明参数的工作流，之后在 Chrome 或 Firefox 中回放——同一份定义在两个浏览器中都能运行。"
+        },
+        {
+          "q": "费用是多少？",
+          "a": "WebBrain 免费且开源（GPL-3.0）。任意模型皆可使用：本地 Ollama、LM Studio 或 llama.cpp 不花钱；云端模型照常计费。"
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain MCP 服务器",
+        "href": "/docs/mcp/",
+        "body": "从 Claude、ChatGPT 或任何 MCP 客户端驱动同样的自动化。"
+      }
+    },
+    {
+      "slug": "apocalypse-mode",
+      "intent": "离线 AI 与 Wikipedia",
+      "title": "末日模式",
+      "metaTitle": "末日模式 — 离线 Wikipedia 与本地 AI | WebBrain",
+      "metaDescription": "为断网做好准备。下载 Wikipedia，配置本地聊天与视觉模型，让参考书籍在浏览器中离线可用。",
+      "lede": "在联网时下载 Wikipedia 和本地 AI 模型。信号消失后，阅读和提问照样进行。",
+      "faq": [
+        {
+          "q": "断网前应该做些什么？",
+          "a": "联网时启用末日模式。完成需要的下载，然后断开 Wi-Fi，试着打开一篇文章并提一个问题。你的设备仍然需要电力供应。"
+        },
+        {
+          "q": "没有 AI 模型也能用吗？",
+          "a": "可以。即使没有模型，你也能搜索并阅读已下载的 Wikipedia 归档。离线生成答案则需要一个可用的本地模型。在线网站、云端模型和新的下载仍然需要联网。"
+        },
+        {
+          "q": "需要多少存储空间？",
+          "a": "确认每次下载前，先查看显示的体积。一个模型可能占好几 GB。Wikipedia 版本因语言以及是否包含图片而异。你也可以导入已有的兼容 .zim 文件。"
+        },
+        {
+          "q": "末日模式在 Firefox 中能用吗？",
+          "a": "Firefox 支持离线资料库。内置的 WebGPU 模型需要受支持的 Chromium 浏览器和兼容硬件。若想在 Firefox 中离线聊天，请连接[本地模型提供商](/local-ai-browser/)。"
+        },
+        {
+          "q": "为什么要做离线浏览器工具？",
+          "a": "一次断网会同时切断搜索和云端 AI。[阅读末日模式背后的故事](/blog/why-we-built-apocalypse-mode/)，了解离线资料库是如何诞生的。"
+        }
+      ],
+      "closing": {
+        "title": "趁着信号还在，先试一试。",
+        "body": "在 WebBrain 中打开 设置 → 离线 即可开始。[英文应急准备指南](/blog/doomsday-preparedness-guide)提供设置步骤截图和可打印的家庭应急计划表。"
+      }
+    },
+    {
+      "slug": "local-ai-browser",
+      "offlineGuide": true,
+      "intent": "本地 AI 浏览器",
+      "title": "在本地运行 AI 代理——页面永不离开你的设备",
+      "metaTitle": "在本地运行 AI 浏览器代理 — 私密、离线、免费 | WebBrain",
+      "metaDescription": "借助 Ollama、LM Studio 或 llama.cpp 完全离线运行浏览器 AI 代理。WebBrain 将页面、提示词和历史记录保留在你的设备上——无云端、无 API 密钥、无订阅。末日模式下甚至无需联网。",
+      "lede": "把 WebBrain 指向本地模型后，整个代理循环——阅读、规划、执行——都在你的硬件上运行。无需 API 密钥，无按 token 计费，页面内容不会离开设备。即使断网，它也能配合已下载的 Wikipedia 版本继续工作。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/local-ai-browser.mp4",
+        "poster": "/assets/landing/local-ai-browser-poster.jpg",
+        "caption": "打开 WebBrain 设置，从运行中的 llama.cpp 服务器加载模型，测试连接并选择用于聊天。"
+      },
+      "steps": [
+        {
+          "title": "安装本地运行时",
+          "body": "Ollama、LM Studio 或 llama.cpp。一条命令——`ollama pull gemma3:27b`——或装一个桌面应用。[提供商指南](/docs/providers/)列出了测试过的模型和显存需求。"
+        },
+        {
+          "title": "将 WebBrain 指向它",
+          "body": "在设置中选择提供商，粘贴你的回环端点（`http://localhost:11434`）。其他一切不变：同一个代理现在运行在你的 GPU 上。"
+        },
+        {
+          "title": "以离线优先的方式工作",
+          "body": "提问、提取、自动化，一切都留在设备上。节省 token 的提示词、压缩的截图和精简的上下文，让小显存 GPU 也能实用。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "天生私密",
+          "body": "使用本地提供商时，页面内容、提示词和历史记录永远不会离开设备。[隐私与数据流文档](https://github.com/webbrain-one/webbrain/blob/main/docs/privacy-and-data-flow.md)逐字节地画出了所有流向。"
+        },
+        {
+          "title": "本地视觉模型同样可用",
+          "body": "配一个快速文本模型做规划，再配一个本地视觉模型读截图——专用视觉设置支持 llama.cpp 和 Ollama 多模态模型。"
+        },
+        {
+          "title": "无需订阅",
+          "body": "电费就是你的 API 账单。在你自己的硬件上无限次运行。"
+        },
+        {
+          "title": "末日模式",
+          "body": "断网期间也能保留 Wikipedia、本地聊天和精选参考书。[阅读配置指南](/docs/apocalypse-mode/)。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "敏感工作",
+          "body": "医疗、法律、金融：绝不能发送到第三方 API 的文档和仪表板。"
+        },
+        {
+          "title": "封闭环境",
+          "body": "仅允许回环端点的企业或气隙（air-gapped）环境。"
+        },
+        {
+          "title": "零边际成本",
+          "body": "整天自动化，无需盯着 token 计量表。"
+        },
+        {
+          "title": "模型折腾",
+          "body": "自由更换 GGUF 和量化版本——代理契约保持不变。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "哪些本地模型适用于浏览器代理？",
+          "a": "能装进你硬件且支持工具调用的模型：Gemma 3/4、Qwen 3、Mistral、DeepSeek，以及支持视觉的 LFM2.5-VL 或 Qwen-VL——任何由 Ollama、LM Studio 或 llama.cpp 提供的模型。[提供商指南](/docs/providers/)按显存列出了测试过的选择。"
+        },
+        {
+          "q": "需要 GPU 吗？",
+          "a": "有当然好，但不是必需。WebBrain 对 token 很节省：紧凑的提示词、更小的工具面、迭代压缩的截图和上下文裁剪，让 8–12 GB 显存的 GPU——以及有耐心的纯 CPU 机器——都能用起来。"
+        },
+        {
+          "q": "Ollama 拒绝 WebBrain 的请求——为什么？",
+          "a": "Ollama 默认限制浏览器来源。设置 `OLLAMA_ORIGINS` 以允许该扩展；[Ollama 指南](/docs/ollama/)和 FAQ 给出了确切取值。"
+        },
+        {
+          "q": "它真的能在没有网络时运行吗？",
+          "a": "可以。末日模式将本地模型、本地视觉模型、一个离线 Wikipedia 版本和应急箱搭配在一起，让知识与聊天在离线时持续可用。"
+        },
+        {
+          "q": "在本地模型与云端模型之间切换会发生什么变化？",
+          "a": "只有提供商变了。你的页面、提示词、工具和轨迹保持完全一致，因此可以在本地运行简单任务，并在对话中途把困难任务升级到云端模型。"
+        }
+      ],
+      "tutorial": {
+        "title": "提供商与模型",
+        "href": "/docs/providers/",
+        "body": "哪些本地和云端模型可用，以及各自需要什么。"
+      }
+    },
+    {
+      "slug": "ollama-browser-agent",
+      "offlineGuide": true,
+      "intent": "Ollama 浏览器代理",
+      "title": "WebBrain + Ollama：在本地模型上运行浏览器代理",
+      "metaTitle": "WebBrain + Ollama — 在本地模型上运行 AI 浏览器代理 | WebBrain",
+      "metaDescription": "在任意 Ollama 模型上运行 WebBrain 这款免费开源的 AI 浏览器代理。拉取模型，将 WebBrain 指向 localhost:11434，用私密的本地 AI 自动化 Chrome 或 Firefox——无需 API 密钥，无需云端。",
+      "lede": "Ollama 负责运行模型；WebBrain 负责运行浏览器。拉取任意支持工具调用的模型，WebBrain 就能阅读页面、提取数据并自动化任务，全部留在你的设备上——免费、本地、属于你。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ollama-browser-agent.mp4",
+        "poster": "/assets/landing/ollama-browser-agent-poster.jpg",
+        "caption": "在设置中切换到 Ollama，选择一个本地已安装的 Qwen 模型，测试连接并选择用于聊天。"
+      },
+      "steps": [
+        {
+          "title": "拉取一个模型",
+          "body": "`ollama pull gemma3:27b`——或者任意能装进你 GPU 的模型。要求是支持工具调用；[Ollama 指南](/docs/ollama/)列出了推荐选项。"
+        },
+        {
+          "title": "交给 WebBrain",
+          "body": "在 设置 → 提供商 中选择 Ollama 并设置端点。通过一条终端命令，即可从 Ollama 分支的启动交接为所选模型配置 WebBrain——[已在博客上公布](/blog/ollama-launch-handoff/)。"
+        },
+        {
+          "title": "用本地大脑浏览",
+          "body": "提问、提取、执行。看着面板思考，用 `ollama stats` 查看 token 用量，让页面内容留在设备上。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "任意 Ollama 模型",
+          "body": "在不同运行之间更换模型——Gemma、Qwen、Mistral、DeepSeek——代理契约完全一致。"
+        },
+        {
+          "title": "视觉模型同样可用",
+          "body": "Ollama 的多模态模型（LFM2.5-VL、Qwen3-VL）可与快速文本规划模型搭配，放入专用视觉设置。"
+        },
+        {
+          "title": "有据可查的来源配置",
+          "body": "`OLLAMA_ORIGINS` 的坑、Chrome 与 Firefox 的差异，以及测试过的配置——都在 [Ollama 指南](/docs/ollama/)中。"
+        },
+        {
+          "title": "也支持 LM Studio 和 llama.cpp",
+          "body": "如果你喜欢其他运行时，同样可以通过兼容 OpenAI 的端点获得本地优先体验。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "私密调研",
+          "body": "阅读和对比敏感页面，完全不接触云端。"
+        },
+        {
+          "title": "免费自动化",
+          "body": "任意规模的表单填写和数据运行——无需计量 token。"
+        },
+        {
+          "title": "实验",
+          "body": "只需改一处设置，就能把每个新版 Ollama 变成浏览器代理的大脑。"
+        },
+        {
+          "title": "教学与演示",
+          "body": "一个能在笔记本 GPU 上运行、停止并讲解的浏览器代理。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "哪些 Ollama 模型最适合做浏览器代理？",
+          "a": "能舒服地装进显存的支持工具调用的模型：12B–31B 的 Gemma 3/4、14B–32B 的 Qwen 3，以及适合截图驱动运行的支持视觉的 LFM2.5-VL。从能流畅运行的最大模型开始，吃力时再往下调。"
+        },
+        {
+          "q": "Ollama 拒绝 WebBrain 的请求——如何解决？",
+          "a": "Ollama 默认限制浏览器来源。将 `OLLAMA_ORIGINS` 设置为包含扩展的来源（[指南](/docs/ollama/)和 FAQ 给出了确切取值），或者为 localhost 配置好 CORS 后再提供 Ollama 服务。"
+        },
+        {
+          "q": "WebBrain 能通过 Ollama 使用视觉模型吗？",
+          "a": "可以。Ollama 可提供多模态模型；把一个设为专用视觉模型，同时保留一个快速的纯文本模型做规划——比让一个巨型模型两者兼顾更便宜也更快速。"
+        },
+        {
+          "q": "Ollama 代理在 Firefox 中能用吗？",
+          "a": "可以。WebBrain 提供 Chrome 和 Firefox 版本，提供商支持完全一致，包括 Ollama 和本地端点。"
+        },
+        {
+          "q": "有任何费用吗？",
+          "a": "WebBrain 和 Ollama 都免费。你的 GPU 和电费就是全部开销。"
+        }
+      ],
+      "tutorial": {
+        "title": "Ollama 指南",
+        "href": "/docs/ollama/",
+        "body": "一步步将 WebBrain 指向 localhost 上的 Ollama。"
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 Mendeley Web Importer 对比：收集文献来源",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Mendeley Web Importer"
+          ],
+          "rows": [
+            [
+              "收集来源",
+              "打开 **预览链接**，选中多个公开链接，一起保存。",
+              "从文章页面或论文列表导入参考文献。"
+            ],
+            [
+              "保存依据",
+              "保存选段时附上来源，PDF 可用时还包括页码。",
+              "把文献详情和可获取的全文 PDF 加入你的 Mendeley 文库。"
+            ],
+            [
+              "分享清单",
+              "将 **已保存的链接** 复制为 Markdown 列表。",
+              "与 Mendeley 小组共享文献和 PDF。"
+            ]
+          ],
+          "note": "WebBrain 在本机最多保存 100 个不重复的链接。保存链接只记录标题和地址，不会下载论文。",
+          "sources": "查看 [Mendeley Web Importer](https://www.mendeley.com/reference-management/web-importer)和 [Mendeley 的 Chrome 扩展](https://chromewebstore.google.com/detail/mendeley-web-importer/dagcmkpagjlhakfdhnbomgmjdpkdklff?hl=en-GB)。"
+        }
+      ],
+      "slug": "ai-web-research",
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI 网页调研",
+      "title": "用 AI 调研网站——直接从来源本身出发",
+      "metaTitle": "用 AI 调研网站 — 在浏览器中获得有来源的答案 | WebBrain",
+      "metaDescription": "在不同网站之间比较选中的段落，保存引文及其 URL，并在 WebBrain 侧边栏里把一条主张追溯到原始来源。",
+      "lede": "便宜的自行车租赁含头盔吗？把各车行页面上的相关文字保存下来，让 WebBrain 比较总费用。下单前先核对原始条款。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-research.mp4",
+        "poster": "/assets/landing/ai-web-research-poster.jpg",
+        "caption": "对比两份自行车租赁报价（含头盔费用），看哪家车行更便宜。"
+      },
+      "steps": [
+        {
+          "title": "保存条款",
+          "body": "在每个网站上选中价格与条款，然后在 WebBrain 菜单中选择 **“更多…” → “复制和保存” → “保存选中内容”**。"
+        },
+        {
+          "title": "比较选段",
+          "body": "打开 **页面操作 → 已保存的选段**，选中两段文字，然后点击 **比较**。"
+        },
+        {
+          "title": "核对总额",
+          "body": "提问“每家车行一整天含头盔要多少钱？”对照原始条款核对金额。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "已保存的选段",
+          "body": "在一次对话中比较两到六段选段。WebBrain 会要求模型按编号标注每个来源。"
+        },
+        {
+          "title": "复制并附上来源",
+          "body": "以纯文本或 Markdown 保存引文及其标题和链接。课程作业可参见 [WebBrain 与 Scribbr Citation Generator 对比：作业引用](/ai-for-students/#webbrain-vs-scribbr)。"
+        },
+        {
+          "title": "找到原文表述",
+          "body": "在受支持的页面上，定位答案中匹配的引文，并阅读其前后文字。"
+        },
+        {
+          "title": "本地或云端",
+          "body": "选择阅读你发送的选段的模型。本地配置见 [Ollama 指南](/docs/ollama/)。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "比较报价",
+          "body": "看清哪些费用、除外条款和续约条款会改变总费用。"
+        },
+        {
+          "title": "梳理文献",
+          "body": "保存同一个指标的两种定义，再问它们有何差异。参见 [WebBrain 与 Citeasy 对比：引用](/ai-research-assistant/#webbrain-vs-citeasy)。"
+        },
+        {
+          "title": "追踪一则新闻",
+          "body": "在跟进新闻报道引用的链接前，先用 **预览链接** 查看该研究的地址和周边文字。"
+        },
+        {
+          "title": "核对政策变化",
+          "body": "比较一份政策的两个发布版本，找出发生变化的条款。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "能比较不同网站上的信息吗？",
+          "a": "可以。把每个网站上的相关文字保存下来，再选择要比较的选段。保留单位、日期和例外条款，模型才能判断条款何时不同。"
+        },
+        {
+          "q": "WebBrain 需要读取我的所有标签页吗？",
+          "a": "不需要。保存什么由你决定。你也可以就当前页面提问，或提供一个具体 URL。"
+        },
+        {
+          "q": "WebBrain 把选段保存在哪里？",
+          "a": "WebBrain 把选段存储在此浏览器中。比较时，所选文字和来源信息会发送给你配置的模型。隐身窗口中无法保存。"
+        },
+        {
+          "q": "可以使用本地模型吗？",
+          "a": "可以。WebBrain 支持 Ollama、LM Studio 和 llama.cpp。访问网站和抓取链接来源仍需联网。"
+        },
+        {
+          "q": "引文匹配就能证明答案正确吗？",
+          "a": "不能。匹配只是帮你定位文字。请阅读上下文段落，判断结论是否成立、哪些例外适用。"
+        },
+        {
+          "q": "能找到质疑某篇论文结论的研究吗？",
+          "a": "在受支持的论文页面上打开 **更多论文操作**，询问谁检验过论文的核心论点。查看哪些研究进行了直接检验，哪些只是引用了这篇论文。 [比较 WebBrain 和 alphaXiv 的科研功能](/ai-research-assistant/#webbrain-vs-alphaxiv)"
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain 网站版",
+        "href": "/docs/websites/",
+        "body": "同一套阅读引擎，嵌入到你自己的网站。"
+      }
+    },
+    {
+      "slug": "web-data-extraction",
+      "intent": "网页数据提取",
+      "title": "从任何网站提取数据——表格、列表、目录",
+      "metaTitle": "从任何网站提取数据 — 无需代码的 AI 网页抓取 | WebBrain",
+      "metaDescription": "用 AI 从任何网页中提取结构化数据：表格、列表、商品目录、搜索结果。无需选择器，无需维护抓取器——页面变化时它会适应，在你已登录的浏览器中运行，并支持本地模型。",
+      "lede": "要什么数据，就给什么数据。WebBrain 一路读到页面的无障碍树，找出表格、列表和重复条目，以结构化形式返回——随时复制进表格。无需编写选择器，也无需照看抓取器。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/web-data-extraction.mp4",
+        "poster": "/assets/landing/web-data-extraction-poster.jpg",
+        "caption": "把四条商品列表整理成一张包含商品名称、尺码和价格的表格。"
+      },
+      "steps": [
+        {
+          "title": "说出你想要的数据",
+          "body": "“提取此页面上每个产品名称、价格和库存状态。”用自然语言，而不是 CSS 选择器或 XPath。"
+        },
+        {
+          "title": "它读取真实结构",
+          "body": "表格、卡片、定义列表，甚至 JS 密集的单页应用——WebBrain 基于页面的无障碍树工作，因此改版不会让提取失效。"
+        },
+        {
+          "title": "带走结果",
+          "body": "结果以整洁的表格呈现，可直接复制。把运行保存为参数化工作流，就能在更新后的页面上重复这项工作。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "没有需要维护的选择器",
+          "body": "描述数据，而不是它的 DOM 路径。网站变了，代理会像人一样适应。"
+        },
+        {
+          "title": "处理动态页面",
+          "body": "滚动触发懒加载，等待表格填充，并在你要求时翻页。"
+        },
+        {
+          "title": "需要时输出结构化数据",
+          "body": "通过 MCP 或 Cloud 从脚本驱动时，提取运行会按 JSON schema 校验结果——是带类型的数据，而不是散文。"
+        },
+        {
+          "title": "登录后的数据",
+          "body": "仪表板、订单历史、内部工具：它能提取你的会话能看到的内容。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "商品与价格目录",
+          "body": "从任何商店页面提取名称、价格、库存。"
+        },
+        {
+          "title": "搜索结果与目录",
+          "body": "把一列结果变成一列数据。"
+        },
+        {
+          "title": "文章和报告中的表格",
+          "body": "直接抓取数字，无需重新输入。"
+        },
+        {
+          "title": "PDF 与文档",
+          "body": "PDF 和长文档中的表格会被带进度地读取，而不是靠猜测。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "AI 数据提取和网页抓取器有什么不同？",
+          "a": "抓取器在页面变化时就会坏掉。WebBrain 读取实际渲染的内容——无障碍树——所以它能适应改版，而且你用自然语言描述数据，不用编写选择器。"
+        },
+        {
+          "q": "它能从 JavaScript 密集的网站提取吗？",
+          "a": "可以。它运行在真实浏览器中，单页应用会先完整渲染再被读取。它会滚动触发懒加载内容，并等待表格填充。"
+        },
+        {
+          "q": "它会遵守网站规则吗？",
+          "a": "由你驱动：WebBrain 自动化的是你自己的浏览，而不是代理农场。如果网站出现付费墙或验证码，它会告诉你，而不是假装已读过。"
+        },
+        {
+          "q": "我可以导出提取的数据吗？",
+          "a": "可以直接从侧边栏复制结果，或用输出 schema 从脚本（MCP 或 Cloud）运行 WebBrain，得到可校验的 JSON，随意管道到任何地方。"
+        },
+        {
+          "q": "它支持本地模型吗？",
+          "a": "提取是最适合小型本地模型的场景之一：提示词短、读取节省 token，页面内容不离开设备。"
+        }
+      ],
+      "tutorial": {
+        "title": "导出与工作流格式",
+        "href": "/docs/formats/",
+        "body": "可复制、导出或作为已保存工作流回放的结构化行。"
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 DeepL 对比：翻译与文本编辑",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "DeepL"
+          ],
+          "rows": [
+            [
+              "翻译句子",
+              "选择 **翻译 → 风格 → 其他表达**，让模型给出这段文字的其他译法。",
+              "选中文本，选择目标语言，在翻译窗口中查看其他译法。"
+            ],
+            [
+              "查询术语",
+              "选中不超过 120 个字符的内容时，**词典**会让你的模型解释该术语。",
+              "在词典中查词，或查看其他翻译选项。"
+            ],
+            [
+              "修改回复",
+              "选择 **校对**，得到更简短、更清晰、正式或友好的版本；满意后复制结果。",
+              "用 DeepL Write 调整语法和语气，再替换输入框中的文字。"
+            ]
+          ],
+          "note": "WebBrain 会把选中的内容发送给你配置的模型。审阅建议时，原稿保持不动。",
+          "sources": "查看 [DeepL 翻译指南](https://support.deepl.com/hc/en-us/articles/4407580229522-Translate-with-the-browser-extensions)、[DeepL Write 指南](https://support.deepl.com/hc/en-us/articles/18708812846748-Improve-text-with-the-browser-extensions)和 [DeepL Chrome 扩展](https://chromewebstore.google.com/detail/deepl-translate-and-write/cofdbpoegempjloogbagkncekinflcnj?hl=en)。"
+        }
+      ],
+      "slug": "ai-page-summarizer",
+      "featuredGuide": "check-hotel-cancellation-rules",
+      "intent": "AI 页面摘要",
+      "title": "汇总任何网页——文章、报告、PDF",
+      "metaTitle": "用 AI 汇总任何网页 — 免费开源 | WebBrain",
+      "metaDescription": "在侧边栏中汇总网页和 PDF。按标题逐节浏览文章、定位引用的段落，或让视觉模型讲解图表。",
+      "lede": "要求给出文章或报告的要点。某个细节重要时，回到对应段落、阅读所在章节，或选中图表细看。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-page-summarizer.mp4",
+        "poster": "/assets/landing/ai-page-summarizer-poster.jpg",
+        "caption": "用一篇短文的三点摘要弄清大雁为何排成 V 字飞行。"
+      },
+      "steps": [
+        {
+          "title": "打开页面",
+          "body": "从一篇可以在浏览器中阅读的文章、报告或 PDF 开始。"
+        },
+        {
+          "title": "索要简短摘要",
+          "body": "试试：“给出三个主要发现，并为每个发现引用支撑原句。”"
+        },
+        {
+          "title": "核对原文表述",
+          "body": "在答案下方选择 **在页面上显示**，即可在受支持的网页上找到匹配的段落，并阅读其前后内容。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "引导阅读",
+          "body": "在 **页面操作** 中选择 **带我逐步了解此页面**，在各标题之间跳转，并就某一节提问。"
+        },
+        {
+          "title": "PDF 摘要",
+          "body": "就含可提取文本的 PDF，询问特定页码或章节。"
+        },
+        {
+          "title": "解释选定区域",
+          "body": "选中图表及其图例，确认截取范围后发给视觉模型。询问发生了什么变化、图表使用哪些单位。"
+        },
+        {
+          "title": "多语言摘要",
+          "body": "用你的语言获取摘要，关键术语保留原文表述。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "长文与通讯",
+          "body": "抓住主要论点，决定哪些部分值得细读。"
+        },
+        {
+          "title": "论文与报告",
+          "body": "在受支持的论文页面上请求生成复现清单，查看哪些方法或参数设置未在文中说明。参见 [WebBrain 与 Moonlight 对比：阅读论文](/ai-research-assistant/#webbrain-vs-moonlight)。"
+        },
+        {
+          "title": "条款与政策",
+          "body": "找到取消期限，再核对哪些例外适用。"
+        },
+        {
+          "title": "帖子与评论",
+          "body": "把作者的主张与可见回复中的反驳区分开。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "它能汇总 PDF 吗？",
+          "a": "可以——前提是 PDF 包含可读文本。若是图片或扫描件，视觉模型可以帮你讲解可见的区域。"
+        },
+        {
+          "q": "很长的文章怎么办？",
+          "a": "WebBrain 会分段阅读长页面。可以问它覆盖了哪些章节，再要求细读它遗漏的部分。"
+        },
+        {
+          "q": "它在付费墙页面上工作吗？",
+          "a": "WebBrain 只能汇总它能访问的文本。如果你看到的是预览，请确认答案是否覆盖全文。"
+        },
+        {
+          "q": "汇总会改变页面吗？",
+          "a": "询问模式是只读的。你可以查看摘要并追问，不会提交表单或改动页面。"
+        },
+        {
+          "q": "我该用哪个模型？",
+          "a": "通过 Ollama 或 LM Studio，本地模型就能汇总文本。要就截取的区域提问，请选择支持图像的模型。"
+        }
+      ],
+      "tutorial": {
+        "title": "页面阅读是如何工作的",
+        "href": "/docs/faq/",
+        "body": "询问模式、无障碍树和页面上下文，一一讲解。"
+      }
+    },
+    {
+      "slug": "open-source-browser-automation",
+      "featureTools": true,
+      "intent": "开源浏览器自动化",
+      "title": "真正读得懂的开源浏览器自动化",
+      "metaTitle": "适用于 Chrome 与 Firefox 的开源浏览器自动化 | WebBrain",
+      "metaDescription": "WebBrain 是 GPL-3.0 开源浏览器自动化：浏览器扩展内的完整 AI 代理——规划器、工具、防护和界面——端到端可审计，并可在本地模型上运行。没有无头农场，没有黑箱。",
+      "lede": "大多数“AI 浏览器自动化”是驱动你从来看不见的无头浏览器的封闭云服务。WebBrain 反其道而行：整个代理——规划器、工具、防护、界面——作为一个 GPL-3.0 扩展运行在你的浏览器中。阅读代码，把它指向本地模型，除非你同意，任何内容都不会离开你的设备。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/open-source-browser-automation.mp4",
+        "poster": "/assets/landing/open-source-browser-automation-poster.jpg",
+        "caption": "观看 WebBrain 在 WebBrain 的 fork 上打开一个拉取请求。"
+      },
+      "steps": [
+        {
+          "title": "通读全部",
+          "body": "一个仓库，GPL-3.0-or-later：代理循环、每个工具、防护系统和界面。没有服务端谜团——[架构文档](/docs/settings/)从头到尾讲解。"
+        },
+        {
+          "title": "按你的方式运行",
+          "body": "从 Chrome Web Store 安装，或从源码以未打包方式加载。任意模型皆可：OpenAI、Claude、OpenRouter，或通过 Ollama、LM Studio、llama.cpp 完全本地运行。"
+        },
+        {
+          "title": "审计每个动作",
+          "body": "每次运行都留下轨迹：每个提示词、工具调用和页面读取，在浏览器中可见且可导出。Fork、修补、自行托管模型——它是你的。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "你的浏览器，不是无头农场",
+          "body": "它自动化你正在使用的真实 Chrome、Edge 或 Firefox——包括你的登录、Cookie 和扩展。"
+        },
+        {
+          "title": "一切皆可检查",
+          "body": "提示词、工具 schema 和防护都是明文源码。安全审查与合规问题都能得到真实答案。"
+        },
+        {
+          "title": "本地优先选项",
+          "body": "在自己的硬件上运行模型，让页面内容留在设备中。这是常见的 fork 理由，并获得上游支持。"
+        },
+        {
+          "title": "为扩展而构建",
+          "body": "添加工具是有文档、可测试的工作——一个 schema、一个处理器、一条语言字符串。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "合规敏感的团队",
+          "body": "在数据无需离开你网络的地方自动化网页操作。"
+        },
+        {
+          "title": "折腾者与 fork 者",
+          "body": "换品牌、换模型、发布定制版本——GPL，无需许可。"
+        },
+        {
+          "title": "学习代理如何工作",
+          "body": "现存最清晰易读的浏览器代理参考实现。"
+        },
+        {
+          "title": "自托管技术栈",
+          "body": "在自己的 GPU 上搭配 llama.cpp 或 Ollama，构建完全本地的自动化栈。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "WebBrain 真的开源吗？",
+          "a": "是的——GPL-3.0-or-later，在 [github.com/webbrain-one/webbrain](https://github.com/webbrain-one/webbrain) 公开开发。发布到 Chrome Web Store 的是同一份代码。"
+        },
+        {
+          "q": "我可以完全不用云 API 运行它吗？",
+          "a": "可以。Ollama、LM Studio、llama.cpp，甚至浏览器内的 WebGPU 模型都是一等公民。"
+        },
+        {
+          "q": "它与 Playwright 或 Selenium 有何不同？",
+          "a": "那些是你编写脚本并维护的代码库。WebBrain 是你下指令的代理——而且它运行在你的真实浏览器中，使用你的会话。"
+        },
+        {
+          "q": "我可以贡献吗？",
+          "a": "仓库接受拉取请求，社区文档列出了常见入口。最受欢迎的是新增工具和本地化。"
+        },
+        {
+          "q": "开源意味着没有支持吗？",
+          "a": "扩展免费且由社区支持；同一批作者运营着 WebBrain Cloud 和 Desktop 应用，为开发提供资金。"
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain 为何采用 GPL",
+        "href": "/blog/why-webbrain-33-is-gpl/",
+        "body": "用大白话讲清许可证决定——以及它对 fork 和贡献意味着什么。"
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 CocoCut 对比：视频下载选项",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "CocoCut"
+          ],
+          "rows": [
+            [
+              "选择视频",
+              "打开受支持的公开视频帖子，使用侧边栏中的下载建议。",
+              "点击工具栏图标，选择检测到的文件。有些页面需先播放。"
+            ],
+            [
+              "设置画质",
+              "打开 **下载选项**，将最大高度设为 360p 或 720p。",
+              "从检测到的流中选择可用分辨率。"
+            ],
+            [
+              "保存音频",
+              "选择 **仅音频** 来获取声音轨道。",
+              "从可用选项中选择音频格式。"
+            ]
+          ],
+          "note": "WebBrain 会把公开 URL 和你的选择发送给 FreeSkillz.xyz。此菜单依赖这一内置服务。可用格式和画质由来源决定，因此 720p 上限可能返回更小的视频。",
+          "sources": "查看 [CocoCut 下载教程](https://cococut.net/tutorial.html)和 [支持的格式与分辨率](https://cococut.net/articles/supported-formats.html)。"
+        }
+      ],
+      "slug": "video-downloader",
+      "relatedGroup": "browser-tools",
+      "intent": "视频下载器",
+      "title": "将公开视频保存为 MP4",
+      "metaTitle": "适用于 Chrome、Edge 和 Firefox 的视频下载器 | WebBrain",
+      "metaDescription": "使用 WebBrain 的 FreeSkillz.xyz 集成，将受支持的公开帖子中的视频下载为带音频的单个 MP4，并了解它会共享哪些信息。",
+      "lede": "打开一条公开帖子，让 WebBrain **下载这个视频**。在受支持的网站上，默认下载为画面与声音合在一起的 MP4。你也可以只要音频，或设置视频分辨率上限。",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/video-downloader.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "一个日落视频被保存为 london-sunset.mp4 并出现在下载文件夹中的示例。"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "打开帖子",
+          "body": "在独立标签页中打开单条帖子或视频。请选择你拥有或已获授权下载的视频。"
+        },
+        {
+          "title": "让 WebBrain 保存它",
+          "body": "在新对话中选择 **执行**。提问“下载这个视频”即可得到默认的 MP4；或使用建议旁的箭头，选择仅音频或分辨率上限。在提示时允许下载。"
+        },
+        {
+          "title": "找到文件",
+          "body": "FreeSkillz.xyz 准备好文件后，打开浏览器的下载列表即可播放，或在磁盘上找到它。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "哪些网站可用？",
+          "a": "WebBrain 可尝试下载 Instagram、TikTok、Reddit、X 和 Bluesky 等网站上的公开视频帖子。是否可用取决于具体帖子和网站提供的格式。"
+        },
+        {
+          "q": "我已登录，能下载私密视频吗？",
+          "a": "不能。下载服务只能访问公开链接。它无法使用你的登录会话，也无法下载受保护的流媒体。"
+        },
+        {
+          "q": "FreeSkillz.xyz 会收到什么？",
+          "a": "WebBrain 会把视频 URL 和下载选项发送给我们运营的 FreeSkillz.xyz。它不会发送你的浏览器 Cookie 或登录凭据。保存文件后，WebBrain 会请求该服务删除临时任务。[阅读隐私政策](/privacy)。"
+        },
+        {
+          "q": "为什么找不到下载工具？",
+          "a": "请检查 设置 → 技能 中是否已启用 FreeSkillz.xyz，并确认你使用的是执行模式。使用 Compact 档提供商时无法使用下载工具。"
+        }
+      ]
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 Scrnli 对比：截图标注",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Scrnli"
+          ],
+          "rows": [
+            [
+              "截取页面",
+              "截取当前可见的标签页或完整页面，包括受支持的滚动面板。",
+              "选择整页、可见区域或框选区域。"
+            ],
+            [
+              "标注细节",
+              "打开 **标注**，即可画箭头、高亮文字，或用实心色块遮盖细节。",
+              "在截图编辑器中添加箭头、高亮、手绘或文字。"
+            ],
+            [
+              "分享结果",
+              "把带标注的图另存为单独的 PNG，再分享该文件。",
+              "下载编辑后的截图或生成分享链接。"
+            ]
+          ],
+          "note": "遮盖块只作用于导出的副本。原图以及聊天中已附上的图片保持不变。",
+          "sources": "查看 [Scrnli 的截图工具](https://scrnli.com/)和 [Scrnli 扩展教程](https://scrnli.com/how-to-use-scrnli-extension)。"
+        }
+      ],
+      "slug": "full-page-screenshot",
+      "relatedGroup": "browser-tools",
+      "intent": "整页截图",
+      "title": "一张 PNG 截取整个页面",
+      "metaTitle": "适用于 Chrome 的整页截图扩展 | WebBrain",
+      "metaDescription": "把整个网页保存为一张 PNG，包括首屏以下的内容和受支持的滚动面板。保存或分享前先预览截图。",
+      "lede": "把整篇文章、收据或聊天记录收进一张图片。WebBrain 会为你滚动页面，包括可独立滚动的受支持面板。",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/full-page-screenshot.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "一篇长文章从标题到最后一段被截取为单张 PNG 的示意图。"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "加载页面",
+          "body": "打开页面，展开你想保留的所有区块。等待图片和其他内容加载完成。"
+        },
+        {
+          "title": "截取完整长度",
+          "body": "在 WebBrain 中输入 `/screenshot --full-page`。WebBrain 滚动并恢复你的位置时，请保持标签页不动。"
+        },
+        {
+          "title": "检查预览",
+          "body": "选择 **另存为…** 保存原始 PNG，或选择 **标注** 保存编辑后的副本。发送前，单独检查聊天中的附件。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "如何只截取屏幕上的内容？",
+          "a": "单独使用 /screenshot 即可截取标签页可见部分。对于延伸到窗口下方的内容，使用 /screenshot --full-page。"
+        },
+        {
+          "q": "非常长的页面会怎样？",
+          "a": "WebBrain 可能会缩小过高的图片以放进一张 PNG。持续加载新内容的页面可能触及截取上限。注意是否有警告，并检查预览底部。"
+        },
+        {
+          "q": "可以在 Firefox 中使用吗？",
+          "a": "可以。整页截图需要安装本地配套程序，并在 [设置 → Bridge](/docs/settings/#bridge) 中启用 Firefox 可信自动化。可见区域截图无需配套程序。"
+        }
+      ]
+    },
+    {
+      "slug": "screen-recorder",
+      "relatedGroup": "browser-tools",
+      "intent": "Chrome 屏幕录制",
+      "title": "录制标签页、窗口或整个屏幕",
+      "metaTitle": "带音频的 Chrome 屏幕录制器 | WebBrain",
+      "metaDescription": "用 WebBrain 把 Chrome 标签页、窗口或屏幕录制为 WebM 文件。了解如何采集音频、停止录制以及申请可选字幕。",
+      "lede": "向同事演示如何复现 bug，或带他们走一遍新功能。在 Chrome 中开始，并将录制保存为 WebM 文件。",
+      "chromeOnly": true,
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/screen-recorder.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "一个正在进行的 Chrome 标签页录制示例，显示计时器和音频波形。"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "选择共享内容",
+          "body": "在 WebBrain 中输入 `/record` 录制当前 Chrome 标签页。使用 `/record --full-screen` 选择窗口或整个屏幕。"
+        },
+        {
+          "title": "检查音频",
+          "body": "标签页音频和麦克风输入取决于来源和权限。先录一小段测试。请征得你计划录制的所有人的同意。"
+        },
+        {
+          "title": "停止并保存",
+          "body": "点击 **停止** 或按两次 Escape。等待 WebM 文件出现在 Chrome 的下载列表中。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "我可以只录制一个标签页而不显示其他标签页吗？",
+          "a": "可以。先在你想要展示的标签页中使用 /record。只有需要展示多个标签页时，才使用窗口或屏幕录制。"
+        },
+        {
+          "q": "最长可以录多久？",
+          "a": "录制会在两小时后自动停止。开始长时间录制前，请确认有足够的磁盘空间。"
+        },
+        {
+          "q": "能获得字幕吗？",
+          "a": "使用 /record --transcribe 开始。停止后，WebBrain 会把音频发送给你配置的转写提供商，并将字幕保存为文本文件。这需要兼容的提供商。"
+        },
+        {
+          "q": "Firefox 支持录制吗？",
+          "a": "屏幕录制目前仅在 Chrome 中可用。如果只需要静态图片，你可以在 Firefox 中[截图](/full-page-screenshot/)。"
+        }
+      ],
+      "closing": {
+        "title": "在 Chrome 中完成第一次录制",
+        "body": "安装 WebBrain，打开你想分享的标签页，在侧边栏输入 `/record`。"
+      }
+    },
+    {
+      "slug": "ai-form-filler",
+      "relatedGroup": "browser-tools",
+      "intent": "AI 表单填写",
+      "title": "用已保存的信息填写表单",
+      "metaTitle": "适用于 Chrome 的 AI 表单填写器 — 免费开源 | WebBrain",
+      "metaDescription": "在 Chrome、Edge 和 Firefox 中使用 WebBrain，根据提示词或可选保存的个人资料填写表单字段。了解如何检查答案并管理你的数据。",
+      "lede": "把某份表单需要的信息交给 WebBrain，或保存你每周都要用的答案。让它填写字段，并把表单留着供你检查。",
+      "media": {
+        "type": "gallery",
+        "items": [
+          {
+            "src": "/assets/landing/ai-form-filler.webp",
+            "width": 1152,
+            "height": 800,
+            "alt": "一个用虚构联系信息填写完毕、等待审核的注册表单示例。"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "title": "选择你的信息",
+          "body": "直接在请求中输入答案，或打开 **设置 → 记忆 → 个人资料自动填充**。保存一份简短资料，如需复用请启用它。"
+        },
+        {
+          "title": "让它填写表单",
+          "body": "打开表单，选择 **执行**，试试“用我保存的个人资料填写此表单。不确定的内容留空。提交前先询问。”"
+        },
+        {
+          "title": "逐一检查答案",
+          "body": "检查各字段、下拉框和复选框。提交前改正错误并阅读条款。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "必须保存个人资料吗？",
+          "a": "不必。个人资料自动填充默认关闭。你也可以在请求中直接给一次性答案。"
+        },
+        {
+          "q": "谁能看到我保存的信息？",
+          "a": "WebBrain 以未加密形式将个人资料文本存储在你的浏览器中。启用期间，该资料会被包含在发往所选模型提供商的普通请求中，即使你并未填写表单。请勿在其中保存密码或其他机密。"
+        },
+        {
+          "q": "如何关闭个人资料自动填充？",
+          "a": "使用 /profile 切换，或打开[设置 → 记忆](/docs/settings/#memory)。关闭后会保留已保存文本。选择清除即可删除。"
+        },
+        {
+          "q": "WebBrain 能填写登录后的表单吗？",
+          "a": "可以，前提是你已登录且 WebBrain 能访问该页面。某些自定义字段或验证步骤可能需要你的帮助。"
+        }
+      ]
+    },
+    {
+      "slug": "ai-web-scraping-extension",
+      "intent": "AI 网页抓取扩展",
+      "title": "读取页面而不只是 HTML 的 AI 网页抓取扩展",
+      "metaTitle": "适用于 Chrome 的 AI 网页抓取扩展 — 无需选择器 | WebBrain",
+      "metaDescription": "WebBrain 是适用于 Chrome 的 AI 网页抓取扩展：用自然语言说出字段名，它就能从任何页面提取表格、列表和商品数据。读取无障碍树，处理单页应用和分页，导出整洁的行。无需维护选择器。",
+      "lede": "基于选择器的抓取器会在网站改版的那一周失效，而单页应用把数据藏在抓取器根本看不到的 JavaScript 后面。WebBrain 像人一样抓取：它查看页面实际显示的内容——包括 Shadow DOM 和动态内容——提取你指定的字段，并交回整洁的行。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-web-scraping-extension.mp4",
+        "poster": "/assets/landing/ai-web-scraping-extension-poster.jpg",
+        "caption": "从示例音乐节节目单中只提取爵士演出，并以 CSV 格式带上场地和时间。"
+      },
+      "steps": [
+        {
+          "title": "打开页面",
+          "body": "任何你已能看到的页面——包括登录后的仪表板。无需配置抓取项目。"
+        },
+        {
+          "title": "说出你想要什么",
+          "body": "“每本书及其标题、价格和评分。”WebBrain 自己找出重复结构并读取每一行。"
+        },
+        {
+          "title": "带走数据",
+          "body": "复制结果、导出，或把运行保存为工作流，在任何类似页面上回放。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "无需 CSS 选择器",
+          "body": "标记变化时无需维护任何东西——代理每次都像人一样重新阅读页面。"
+        },
+        {
+          "title": "看得见动态页面",
+          "body": "JavaScript 渲染的内容、无限滚动和分页，都只是它读取的页面的一部分。"
+        },
+        {
+          "title": "结构化输出",
+          "body": "要行得行：字段一致，可粘贴到电子表格或在后续流程中解析。"
+        },
+        {
+          "title": "跨标签页抓取",
+          "body": "从多个打开的标签页收集并合并——一次运行即可跨商店比价。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "价格与库存监控",
+          "body": "每周回放已保存的提取，并对比结果差异。"
+        },
+        {
+          "title": "从目录生成潜在客户名单",
+          "body": "从从不提供 API 的列表页提取名称、链接和详情。"
+        },
+        {
+          "title": "调研表格",
+          "body": "把文章统计、表格和评论区变成整洁的数据。"
+        },
+        {
+          "title": "个人归档",
+          "body": "保存页面中值得保留的部分，无需抓取扩展工具包。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "与 Web Scraper 或 ParseHub 有何不同？",
+          "a": "那些工具需要你构建基于选择器的项目并持续维护。WebBrain 只需一句自然语言，每次运行都重新读取页面。"
+        },
+        {
+          "q": "它能抓取需要登录的网站吗？",
+          "a": "可以——它运行在你的真实浏览器中，因此认证页面、仪表板和付费墙内容都能使用你现有的会话。"
+        },
+        {
+          "q": "它处理无限滚动和分页吗？",
+          "a": "它会像人一样滚动和翻页，直到你要求的集合完整为止。"
+        },
+        {
+          "q": "可以导出为 CSV 或 JSON 吗？",
+          "a": "结果是结构化的行，可复制或导出，保存的运行可作为工作流回放——参见[导出与工作流格式](/docs/formats/)。"
+        },
+        {
+          "q": "免费吗？",
+          "a": "扩展免费且开源（GPL-3.0）。你只需为你使用的模型付费——使用本地模型则分文不花。"
+        }
+      ],
+      "tutorial": {
+        "title": "导出与工作流格式",
+        "href": "/docs/formats/",
+        "body": "WebBrain 交回什么结果——以及如何把一次提取作为已保存工作流回放。"
+      }
+    },
+    {
+      "slug": "browser-agent-existing-tabs",
+      "featuredGuide": "trace-news-sources",
+      "intent": "面向现有标签页的浏览器代理",
+      "title": "与你已打开的标签页协同工作的浏览器代理",
+      "metaTitle": "面向你现有浏览器标签页的 AI 代理 | WebBrain",
+      "metaDescription": "WebBrain 在你真实的浏览器中行动——已打开的标签页、你的登录、Cookie 和书签。就当前页面提问、跨标签页对比，或在它们之间搬运数据。支持 Chrome、Edge、Firefox。免费、开源。",
+      "lede": "大多数 AI 浏览器希望你搬到它们的浏览器里。WebBrain 则搬进你的浏览器：它阅读你正在看的标签页，在你已打开的标签页之间工作，并使用你已登录的会话——Gmail、LinkedIn、那个内部仪表板。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/browser-agent-existing-tabs.mp4",
+        "poster": "/assets/landing/browser-agent-existing-tabs-poster.jpg",
+        "caption": "在打开的示例仪表板中，将部分付款与发票配对。找出哪个客户还欠钱，以及逾期多少。"
+      },
+      "steps": [
+        {
+          "title": "照常浏览",
+          "body": "你的标签页、书签、登录。WebBrain 就在你现有浏览器的侧边栏中。"
+        },
+        {
+          "title": "就本页提问",
+          "body": "询问模式阅读当前标签页并作答——不导航、不改动、无风险。"
+        },
+        {
+          "title": "跨标签页工作",
+          "body": "对比打开的标签页，把一个标签页的内容复制到另一个的表单中，或在一次运行中从多个来源汇总。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "感知当前页面",
+          "body": "面板知道你正在看什么——文章、仪表板、PDF、浏览器中的电子表格。"
+        },
+        {
+          "title": "用你的会话，而非新建会话",
+          "body": "已登录的网站直接可用。代理无需重新认证，也无需处理两步验证。"
+        },
+        {
+          "title": "按标签页隔离的对话",
+          "body": "每个标签页保留自己的聊天上下文，因此关于银行的问题永远不会和关于新闻的问题混在一起。"
+        },
+        {
+          "title": "在标签页之间搬运数据",
+          "body": "从一个标签页读取，写入另一个标签页——每个手动操作浏览器的人都熟悉的搬运活。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "比价购物",
+          "body": "打开五个商品标签页，只问一个问题：算上运费到底哪个最便宜？"
+        },
+        {
+          "title": "跨来源调研",
+          "body": "保持来源打开，让代理在它们之间交叉引用。"
+        },
+        {
+          "title": "复制粘贴自动化",
+          "body": "反复从发票标签页搬进记账标签页。"
+        },
+        {
+          "title": "你自己的仪表板",
+          "body": "问分析标签页这周有什么变化。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "我必须换用新的浏览器吗？",
+          "a": "不用。WebBrain 是适用于 Chrome、Edge 和 Firefox 的扩展——它在你现有的浏览器中、在你已打开的标签页上工作。"
+        },
+        {
+          "q": "它能读取已登录的页面吗？",
+          "a": "可以——它使用你真实的浏览器会话，因此 Gmail、LinkedIn 和内部工具无需额外登录即可读取。"
+        },
+        {
+          "q": "它会关闭或弄乱我的标签页吗？",
+          "a": "它只在你指定的地方行动。运行过程可见且可中断，有后果的操作会等待你的批准——参见[安全模型](/docs/safety/)。"
+        },
+        {
+          "q": "它如何选对标签页？",
+          "a": "默认是当前标签页；你也可以在请求中点名或指向另一个已打开的标签页。"
+        },
+        {
+          "q": "在隐私/无痕窗口中可用吗？",
+          "a": "可以，只要像其他浏览器扩展一样允许它在无痕模式下运行。"
+        }
+      ],
+      "tutorial": {
+        "title": "安全模型",
+        "href": "/docs/safety/",
+        "body": "页面内容如何被当作不可信输入，以及你的批准到底覆盖什么。"
+      }
+    },
+    {
+      "slug": "no-code-browser-automation",
+      "featureTools": true,
+      "intent": "无需编码的浏览器自动化",
+      "title": "无需写一行代码的浏览器自动化",
+      "metaTitle": "无需编码的浏览器自动化 — 说出来就完成 | WebBrain",
+      "metaDescription": "用自然语言描述任务即可自动化你的浏览器。WebBrain 替你点击、输入、导航和提取——无需脚本、选择器或设置。免费的 Chrome 扩展，开源，使用你现有的登录状态。",
+      "lede": "Playwright 和 Selenium 很强大——但它们需要开发者、运行环境和持续的维护。WebBrain 是另一种选择：用一句话描述工作，看着它执行，批准有风险的环节。值得重复的任务会变成已保存的工作流，一键即可回放。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/no-code-browser-automation.mp4",
+        "poster": "/assets/landing/no-code-browser-automation-poster.jpg",
+        "caption": "用示例信息填写一份工作坊表单，并把预约留给你审核。"
+      },
+      "steps": [
+        {
+          "title": "描述任务",
+          "body": "“用随机测试数据填写此表单并提交。”“每周一检查这个仪表板，告诉我有什么变化。”无需语法。"
+        },
+        {
+          "title": "观察并引导",
+          "body": "每一步都实时可见。运行中可用自然语言纠正它——它会采纳你的修正。"
+        },
+        {
+          "title": "让它可重复",
+          "body": "运行顺利即可保存为工作流：回放、参数化或定时运行——依然是零代码。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "自然语言运行",
+          "body": "指令就是脚本。页面会变，你的那句话无需维护。"
+        },
+        {
+          "title": "已保存的工作流",
+          "body": "录制一次，永久回放——相当于测试脚本的无代码版本，只是没有脚本。"
+        },
+        {
+          "title": "结构化答案",
+          "body": "按固定形状索要数据，得到整洁的行，无需编写解析器。"
+        },
+        {
+          "title": "默认受防护",
+          "body": "除非你要求执行，否则只读；提交、付款和删除都会等待你的批准。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "每周报告",
+          "body": "定时生成仪表板摘要，或复用已保存的提示词完成一次性报告。参见 [WebBrain 与 Monica 对比：浏览器中复用提示词](/ai-browser-agent/#webbrain-vs-monica)。"
+        },
+        {
+          "title": "重复录入",
+          "body": "你每周填十五次的表单，用一句话填好。"
+        },
+        {
+          "title": "变更监控",
+          "body": "监控页面的价格、库存或公告变化。"
+        },
+        {
+          "title": "个人杂务",
+          "body": "整理、退订、归档——用大白话打理收件箱和账户。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "真的是无代码吗？",
+          "a": "是的——任务就是一句话，重复性工作会保存为工作流，从面板回放。没有选择器，也没有脚本编辑器。"
+        },
+        {
+          "q": "我能在真实账号上信任它吗？",
+          "a": "它默认使用只读的询问模式；执行运行可见、可中断，并在关键步骤受到防护——[安全模型](/docs/safety/)列出了每一项检查。"
+        },
+        {
+          "q": "它不能自动化什么？",
+          "a": "只能处理网页。原生桌面应用不在范围内；Chrome、Edge 或 Firefox 中的一切都没问题。"
+        },
+        {
+          "q": "费用是多少？",
+          "a": "扩展免费且开源（GPL-3.0）。你只需为模型用量付费——运行本地模型则完全免费。"
+        },
+        {
+          "q": "和 Zapier 有什么不同？",
+          "a": "Zapier 在应用 API 之间自动化。WebBrain 在你的浏览器内部自动化——包括那些没有 API 的网站和内部工具。"
+        }
+      ],
+      "tutorial": {
+        "title": "导出与工作流格式",
+        "href": "/docs/formats/",
+        "body": "已保存工作流如何存储和回放——无代码的重复按钮。"
+      }
+    },
+    {
+      "slug": "ai-for-developers",
+      "intent": "面向开发者的 AI",
+      "title": "面向开发者、文档与依赖项的 AI 浏览器代理",
+      "metaTitle": "面向开发者的 AI — 在浏览器中阅读文档、软件包与错误 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的开发者 AI 浏览器代理。汇总 npm/PyPI/crates.io 软件包，检查版本和安全公告，解释 Stack Overflow 回答、GitHub issue 和 CI 失败，并解读堆栈跟踪——只读，支持本地模型。",
+      "lede": "WebBrain 为你阅读开发者网络：包注册表、文档站点、Stack Overflow、GitHub issue 与 Actions 运行记录，以及原始堆栈跟踪。它从你已打开的页面进行汇总、检查版本和公告、解释错误——只读，因此绝不会安装或推送。",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-python-packages"
+      },
+      "steps": [
+        {
+          "title": "打开你所在的页面",
+          "body": "一个软件包、一页文档、一个 Stack Overflow 帖子、一次失败的 CI 运行，或一条控制台错误——WebBrain 读取真实页面，而不只是 HTML。"
+        },
+        {
+          "title": "选择一个建议操作",
+          "body": "一键汇总该库、检查版本和公告、解释问答或构建，或解读堆栈跟踪。"
+        },
+        {
+          "title": "保持只读",
+          "body": "询问模式绝不会安装、运行、评论或推送。它会列出所用的免费 JSON API，因此连本地模型也能运行。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "软件包情报",
+          "body": "汇总 npm、PyPI、crates.io、Go、RubyGems 和 Packagist 软件包——用途、许可证、流行度、依赖项和维护状况。"
+        },
+        {
+          "title": "版本与安全公告",
+          "body": "对比最新版本，并从 GitHub Advisory Database 拉取已知安全公告。"
+        },
+        {
+          "title": "解释错误与帖子",
+          "body": "解读堆栈跟踪，汇总 Stack Overflow 回答、GitHub issue 或失败的 Actions 运行。"
+        },
+        {
+          "title": "任意模型皆可使用",
+          "body": "兼容 Ollama、LM Studio、llama.cpp 或任何兼容 OpenAI 的端点，也支持云端模型。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "评估依赖项",
+          "body": "在引入某个库之前，判断它是否得到维护、许可证是否合规、是否安全。"
+        },
+        {
+          "title": "更快调试",
+          "body": "把满屏红色的堆栈跟踪变成原因和修复步骤。"
+        },
+        {
+          "title": "分诊 issue 与 CI",
+          "body": "查看错误报告或失败的构建。要说明问题所在，参见 [WebBrain 与 Scrnli 对比：截图标注](/full-page-screenshot/#webbrain-vs-scrnli)。"
+        },
+        {
+          "title": "学习新 API",
+          "body": "无需离开标签页即可获取真实用法示例和文档。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "它会安装或运行任何东西吗？",
+          "a": "不会。开发者操作是只读的询问运行——它只汇总和解释，绝不安装、运行或推送。"
+        },
+        {
+          "q": "漏洞检查的数据来自哪里？",
+          "a": "来自免费的 GitHub Advisory Database，通过一个在只读模式下即可工作的 GET 请求完成。"
+        },
+        {
+          "q": "它支持本地模型吗？",
+          "a": "支持。提示词中写明了确切的端点，因此小型本地模型也能跑完整流程。"
+        }
+      ],
+      "tutorial": {
+        "title": "将 PyPI 发布追溯到 GitHub",
+        "href": "/use-cases/summarize-python-packages",
+        "body": "跟随 30 秒演示，把 Requests 的提交哈希与其发布文件对比。"
+      }
+    },
+    {
+      "slug": "ai-for-lawyers",
+      "featuredGuide": "read-patent-claims",
+      "intent": "面向律师的 AI",
+      "title": "面向判例法、案卷、法规与法案的 AI 浏览器代理",
+      "metaTitle": "面向律师的 AI — 在浏览器中阅读法院意见、法规与法案 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的律师 AI 浏览器代理。在 CourtListener、Google Scholar Case Law 和 Cornell LII 上汇总法院意见，查找先例和类似案件，提取引注，并汇总案卷、法规和法案——只读，不构成法律建议。",
+      "lede": "WebBrain 陪你阅读法律：法院意见、案卷、法规与规章，以及立法法案。它汇总裁决要点、查找先例、提取文书所依据的权威来源，并报告截止日期——只读，而且每份摘要都明确说明不构成法律建议。",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-court-opinions"
+      },
+      "steps": [
+        {
+          "title": "打开文书",
+          "body": "CourtListener 或 Google Scholar 上的意见书、eCFR 或 Cornell LII 上的法规，或 congress.gov 上的法案——WebBrain 阅读页面（PDF 意见书会走 read_pdf）。"
+        },
+        {
+          "title": "选择操作",
+          "body": "汇总案件、查找先例、提取关键引注、汇总案卷截止日期，或核对法规的现行文本。"
+        },
+        {
+          "title": "不伪造引证工具",
+          "body": "它使用实际渲染的判例检索，并会说明后续处理未经核实——它不会假装自己是 KeyCite 或 Shepard's。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "案件摘要",
+          "body": "当事人与诉讼程序、法律问题、裁决与说理、反对意见，以及附页码引用的处理结果。"
+        },
+        {
+          "title": "先例与引注",
+          "body": "查找引用该案及类似判决，并列出文书所依赖的权威来源。"
+        },
+        {
+          "title": "案卷、法规与法案",
+          "body": "按时间顺序的案卷摘要（含截止日期），以及法规和法案的现行文本与状态解读。"
+        },
+        {
+          "title": "只读且私密",
+          "body": "它从不立案、签署或编辑，若你不希望任何内容离开设备，可运行在本地模型上。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "初读",
+          "body": "在投入全文之前先掌握一份长意见书的轮廓。"
+        },
+        {
+          "title": "截止日期分诊",
+          "body": "一眼从案卷中提取即将到来的日期。"
+        },
+        {
+          "title": "调研起点",
+          "body": "带链接地呈现相关权威来源和被引用的法规。"
+        },
+        {
+          "title": "立法追踪",
+          "body": "汇总法案及其进展。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "这是法律建议吗？",
+          "a": "不是。每份摘要都标注“不构成法律建议”，WebBrain 也从不提交或签署任何文件。"
+        },
+        {
+          "q": "它会检查判例是否仍然有效吗？",
+          "a": "它会查找引用该案和类似的判决，但会说明后续处理未经核实——引证工具仍需人工把关。"
+        },
+        {
+          "q": "它读取哪些网站？",
+          "a": "CourtListener、Google Scholar Case Law、Cornell LII、Justia、eCFR、EUR-Lex、legislation.gov.uk、Legifrance 和 congress.gov 等。"
+        }
+      ],
+      "tutorial": {
+        "title": "核实法院意见中的引文",
+        "href": "/use-cases/summarize-court-opinions",
+        "body": "跟随 Brown v. Board of Education 的说理，并核对第 495 页的段落。"
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 Scribbr Citation Generator 对比：作业引用",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Scribbr Citation Generator"
+          ],
+          "rows": [
+            [
+              "识别来源",
+              "保存选段时附上页面或 PDF 提供的标题、作者和日期。",
+              "按标题、URL、ISBN 或 DOI 查找来源。"
+            ],
+            [
+              "引用选段",
+              "复制 APA 或 MLA 文内引注草稿，PDF 可用时附上页码。",
+              "生成 APA、MLA、Chicago、Harvard 等格式的文内引注。"
+            ],
+            [
+              "列出文献",
+              "选择 **已保存的选段 → 复制参考文献**，复制去重后的列表。",
+              "把参考文献列表导出为 Word 或 Bib(La)TeX。"
+            ]
+          ],
+          "note": "WebBrain 中的 APA、MLA 和 BibTeX 文献条目需要标题、作者和年份。若要纳入信息不全的来源，请选择 Markdown。提交前核对姓名、日期和纸质页码。",
+          "sources": "参见 [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)。"
+        }
+      ],
+      "slug": "ai-for-students",
+      "intent": "面向学生的 AI",
+      "title": "免费的 AI 学习助手：讲解、闪卡与自测",
+      "metaTitle": "AI 学习助手 — 从任何页面讲解、制作闪卡与测验 | WebBrain",
+      "metaDescription": "WebBrain 是适用于 Chrome 和 Firefox 的免费开源 AI 学习助手。简单讲解课程或 Wikipedia 文章，制作闪卡，自我测验，汇总讲座视频，并根据 Canvas 或 Google Classroom 的截止日期制定学习计划——只读。",
+      "lede": "WebBrain 把任何课程、文章、讲座视频或教学大纲变成学习材料：通俗讲解、闪卡、自测和考虑截止日期的学习计划。它只阅读和练习——绝不会替你回答测验或提交作业。",
+      "media": {
+        "type": "use-case",
+        "slug": "make-flashcards-from-wikipedia"
+      },
+      "steps": [
+        {
+          "title": "打开你正在学的内容",
+          "body": "Khan Academy 课程、Wikipedia 文章、Coursera 或 MIT OCW 页面、PDF 阅读材料，或录制的讲座。"
+        },
+        {
+          "title": "选择一个学习操作",
+          "body": "简单讲解这个、制作闪卡、测验我、汇总讲座，或根据你 LMS 的截止日期制定学习计划。"
+        },
+        {
+          "title": "学习由你完成",
+          "body": "它负责讲解、练习和规划——绝不会替你输入答案或提交作业。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "通俗讲解",
+          "body": "大白话、具体类比、前置术语解释，以及关键要点。"
+        },
+        {
+          "title": "闪卡与测验",
+          "body": "一次揭示一个答案。切到表格模式复习所有问答，再回到同一张卡片。"
+        },
+        {
+          "title": "讲座摘要",
+          "body": "汇总讲座，或把其字幕变成闪卡。对于你有权保存的公开讲座，参见 [WebBrain 与 CocoCut 对比：音频下载](/video-downloader/#webbrain-vs-cococut)。"
+        },
+        {
+          "title": "考虑截止日期的规划",
+          "body": "读取 Canvas、Google Classroom、Schoology 或 D2L，生成逐日计划。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "考试复习",
+          "body": "把一章或一节课变成卡片和练习测验。"
+        },
+        {
+          "title": "理解难题",
+          "body": "获得含前置知识的通俗讲解。"
+        },
+        {
+          "title": "掌握截止日期",
+          "body": "一览各课程的到期任务和风险项。"
+        },
+        {
+          "title": "规划阅读顺序",
+          "body": "从一篇论文入手，请系统推荐五篇相关论文并给出阅读顺序。参见 [WebBrain 与 Google Scholar PDF Reader 对比：论文内导航](/ai-research-assistant/#webbrain-vs-google-scholar-pdf-reader)。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "它会替我写作业吗？",
+          "a": "它会讲解和练习，但不会替你提交或作答——学习仍是你的事。"
+        },
+        {
+          "q": "它适用于讲座视频吗？",
+          "a": "适用。它使用字幕来汇总和制作闪卡，没有字幕时会说明。"
+        },
+        {
+          "q": "免费且私密吗？",
+          "a": "免费且开源；使用本地模型时，任何内容都不会离开你的设备。"
+        }
+      ],
+      "tutorial": {
+        "title": "从 Wikipedia 制作闪卡",
+        "href": "/use-cases/make-flashcards-from-wikipedia",
+        "body": "把光合作用文章变成小测验，并对照原文核对答案。"
+      }
+    },
+    {
+      "comparisons": [
+        {
+          "heading": "WebBrain 与 Moonlight 对比：阅读学术论文",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Moonlight"
+          ],
+          "rows": [
+            [
+              "快速浏览论文",
+              "提问研究问题、方法、关键数字和局限。",
+              "先生成三行摘要，并自动高亮 PDF。"
+            ],
+            [
+              "看懂图表",
+              "框选图表，让视觉模型解释坐标轴的含义。",
+              "选中图、表或公式，获取结合上下文的讲解。"
+            ],
+            [
+              "追踪引用",
+              "查找论文的参考文献和引用它的后续研究。",
+              "阅读时预览被引论文的摘要。"
+            ]
+          ],
+          "sources": "查看 [Moonlight 的阅读功能](https://www.themoonlight.io/en)、其[论文阅读指南](https://www.themoonlight.io/en/reading-guide)和其在 [Chrome Web Store 的页面](https://chromewebstore.google.com/detail/moonlight-ai-colleague-fo/lhipdkibljepmfojllcfflfflhflcbgi)。"
+        },
+        {
+          "heading": "WebBrain 与 Citeasy 对比：引用与参考文献",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Citeasy"
+          ],
+          "rows": [
+            [
+              "保存来源",
+              "在浏览器中保存选中文字，或复制时附上来源。",
+              "把论文、学位论文、书籍和报告的参考文献保存到 Citeasy。"
+            ],
+            [
+              "获取引注",
+              "页面元数据足够时，复制 APA、MLA 或 BibTeX 引注草稿。",
+              "根据 Citeasy 识别的来源信息复制 APA 或 MLA 引注。"
+            ],
+            [
+              "撰写综述",
+              "比较已保存的选段，看出两个来源的分歧。",
+              "用桌面应用插入引注并整理参考文献。"
+            ]
+          ],
+          "sources": "参见 [Citeasy 的 Chrome Web Store 页面](https://chromewebstore.google.com/detail/%EC%8B%B8%EC%9D%B4%ED%8B%B0%EC%A7%80citeasy-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0/odgmdojokcjkabaafmajcoacjkknlgnk)（韩文）。"
+        },
+        {
+          "heading": "WebBrain 与 Google Scholar PDF Reader 对比：论文内导航",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "Google Scholar PDF Reader"
+          ],
+          "rows": [
+            [
+              "跳转引注",
+              "从 [3] 这样的编号引注跳到 PDF 中对应的参考文献。",
+              "预览被引论文，并寻找其 PDF 链接。"
+            ],
+            [
+              "定位图表",
+              "跳到匹配的图号或表号。选择 **Back to page** 返回正文继续阅读。",
+              "点击图表提及处查看图表，然后返回正文。"
+            ],
+            [
+              "回看选段",
+              "在本地保存摘录，选两到六段跨论文比较。",
+              "高亮段落并添加批注，在 Scholar 文库中查找你的高亮。"
+            ]
+          ],
+          "note": "WebBrain 的 PDF 阅读器可跟随内部链接。在不超过 100 页的文本型 PDF 中，它还能把编号标签匹配到唯一的目标位置。未加链接的图和表标签须为英文。",
+          "sources": "查看 [Google Scholar PDF Reader](https://chromewebstore.google.com/detail/google-scholar-pdf-reader/dahenjhkoodjbpjheillcadbppiidmhp?hl=en-GB)和 [Google Scholar 阅读指南](https://scholar.googleblog.com/2024/11/ai-outlines-in-scholar-pdf-reader-skim.html)。"
+        },
+        {
+          "heading": "阅读科研论文时，WebBrain 和 alphaXiv 有何不同？",
+          "columns": [
+            "任务",
+            "WebBrain",
+            "alphaXiv"
+          ],
+          "rows": [
+            [
+              "比较研究结果",
+              "请用文本图表展示可比的基线结果和准确数值。",
+              "在聊天中用 @ 提及其他论文，比较基准测试结果。"
+            ],
+            [
+              "核查证据",
+              "询问哪些后续研究检验或质疑了论文的核心论点。",
+              "将鼠标悬停在参考文献条目上即可预览引用的论文，还可以将其保存以便日后阅读。"
+            ],
+            [
+              "决定接下来读什么",
+              "请按阅读顺序推荐五篇论文，并逐一说明理由。",
+              "关注作者和实验室，了解他们的最新研究。"
+            ]
+          ],
+          "note": "两款助手都可以将结果与基线对比、列出复现清单、推荐五篇论文的阅读顺序，并查找后续研究。",
+          "sources": "[Chrome Web Store 上的 alphaXiv](https://chromewebstore.google.com/detail/alphaxiv-understand-resea/liihfcjialakefgidmaadhajjikbjjab) · [关于 alphaXiv](https://www.alphaxiv.org/about) · [Attention Is All You Need](https://www.alphaxiv.org/abs/1706.03762)"
+        }
+      ],
+      "slug": "ai-research-assistant",
+      "featuredGuide": "trace-news-sources",
+      "intent": "AI 研究助手",
+      "title": "面向论文、预印本和 PDF 的 AI 研究助手",
+      "metaTitle": "面向论文、PDF 与引用的 AI 研究助手 | WebBrain",
+      "metaDescription": "在浏览器中阅读论文、核查撤稿公告并获取 BibTeX。查看 WebBrain 与 Moonlight 的 PDF 阅读对比，以及与 Citeasy 的引注对比。",
+      "lede": "在 arXiv 或 PubMed 上打开一篇论文。询问作者如何测量结果、查找勘误，并为笔记获取引注。WebBrain 在侧边栏中工作，本地或云端模型由你选择。",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "打开论文",
+          "body": "从受支持的期刊或预印本页面开始。聊天时打开侧边栏中的 **页面操作**，即可回到论文工具。"
+        },
+        {
+          "title": "核实结论",
+          "body": "展开六个快捷操作下方的 **更多论文操作**。比较论文报告的数据，或生成一份标明缺失细节的复现清单。"
+        },
+        {
+          "title": "引用之前",
+          "body": "使用 **Check retraction & status**，再使用 **Get citation & BibTeX**。对照你阅读的版本核实标题、作者和 DOI。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "方法与结果",
+          "body": "用图表对比主要结果与相同条件下测得的最强基线结果。对照原表核实数值和单位。"
+        },
+        {
+          "title": "作者调研",
+          "body": "查找所属机构、ORCID 主页和引用次数。对比机构，区分同名作者。"
+        },
+        {
+          "title": "勘误与撤稿",
+          "body": "在 OpenAlex 和 Crossref 中查找公告。覆盖范围不一，因此也要查看出版商页面。"
+        },
+        {
+          "title": "相关论文与代码",
+          "body": "查找被引论文、数据和代码。参见 [WebBrain 与 Mendeley Web Importer 对比：收集文献来源](/ai-web-research/#webbrain-vs-mendeley-web-importer)。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "规划文献综述",
+          "body": "请另推荐五篇论文，按从奠基性研究到后续验证的顺序排列。每条推荐都会说明阅读重点。"
+        },
+        {
+          "title": "看懂图表",
+          "body": "选择 **解释选定区域**，框选图表及其图例，确认截取范围后再发给视觉模型。"
+        },
+        {
+          "title": "比较两项研究",
+          "body": "从每篇文章保存一段选段，再[比较这些选段](/ai-web-research/)，看作者测量的是否是同一指标。"
+        },
+        {
+          "title": "保留引文上下文",
+          "body": "使用 **复制并附上来源**，保留原文表述，并附上页面标题和可用时的链接。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "WebBrain 能汇总 PDF 或有付费墙的论文吗？",
+          "a": "WebBrain 可以从可访问的 PDF 中提取文本。扫描件可能需要视觉模型。如果只有摘要可读，就把汇总结果视为对该摘要的解读。"
+        },
+        {
+          "q": "WebBrain 如何核查撤稿？",
+          "a": "对受支持的论文，状态操作会查找与论文标识符关联的公告。搜索结果为空可能意味着记录缺失或不完整。引用前请查看期刊页面。"
+        },
+        {
+          "q": "能复制 APA、MLA 或 BibTeX 引注吗？",
+          "a": "可以。在提供标题、作者和出版年份的页面上选中文字，选择“更多…” → “复制和保存”，即可复制引注草稿。使用前对照原文核对姓名、日期和格式。"
+        },
+        {
+          "q": "哪些网站提供这四项额外的论文操作？",
+          "a": "可在 alphaXiv、arXiv、bioRxiv、medRxiv、PubMed、PubMed Central、Europe PMC、PLOS、Semantic Scholar 和受支持的出版商网站上打开单篇论文查看。菜单取决于页面网址。Google Scholar 搜索结果、临床试验记录和普通 PDF 的菜单各不相同。"
+        }
+      ],
+      "tutorial": {
+        "title": "阅读研究功能博文",
+        "href": "/blog/scientific-paper-suggested-actions",
+        "body": "WebBrain 的论文操作如何识别来源并读取开放 PDF。"
+      }
+    },
+    {
+      "slug": "ai-for-investors",
+      "intent": "面向投资者的 AI",
+      "title": "面向 SEC 文件和行情页面的 AI 浏览器代理",
+      "metaTitle": "面向投资者的 AI — 在浏览器中阅读 10-K 文件与股票行情 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的投资者 AI 浏览器代理。汇总 SEC EDGAR 文件，提取关键财务数据和风险因素，通过 data.sec.gov 与历史文件对比，并阅读公司财报和行情页面——只读，不构成投资建议。",
+      "lede": "WebBrain 陪你阅读文件和行情：汇总 10-K 或 10-Q，提取关键财务数据和风险因素，通过免费的 SEC 数据 API 与上一期对比，并解读公司财报以及推动股价的因素——只读，绝不交易。",
+      "media": {
+        "type": "use-case",
+        "slug": "read-sec-filings"
+      },
+      "steps": [
+        {
+          "title": "打开文书或行情",
+          "body": "SEC EDGAR 上的 10-K、10-Q 或 8-K，或 Yahoo Finance、Nasdaq 等的行情页面。"
+        },
+        {
+          "title": "选择操作",
+          "body": "汇总文件、提取财务数据与风险、与上一份文件对比，或了解股价异动原因。"
+        },
+        {
+          "title": "绝不交易",
+          "body": "只读的询问操作；每个数字都绑定到其章节，并标注不构成投资建议。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "文件摘要",
+          "body": "申报人、表格类型与报告期、重大进展、关键数字，以及附章节引用的风险因素。"
+        },
+        {
+          "title": "财务与风险",
+          "body": "营收、利润、现金与债务、业绩指引，以及用通俗语言表述的主要风险。"
+        },
+        {
+          "title": "同期对比",
+          "body": "通过 data.sec.gov 找到可比文件，并报告同比变化。"
+        },
+        {
+          "title": "行情背景",
+          "body": "公司基本面，以及解释股价异动的近期文件和新闻。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "速读 10-K",
+          "body": "在通读全文之前先抓住长文件的实质。"
+        },
+        {
+          "title": "追踪风险变化",
+          "body": "看看不同文件之间新增或消失的风险因素。"
+        },
+        {
+          "title": "理解行情波动",
+          "body": "找出价格变化背后的文件和新闻。"
+        },
+        {
+          "title": "跨期对比",
+          "body": "在关键指标上把今年与去年对齐比较。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "这是投资建议吗？",
+          "a": "不是。每次解读都标注不构成投资建议，并且它绝不下单交易。"
+        },
+        {
+          "q": "数据来自哪里？",
+          "a": "免费的 SEC EDGAR 数据 API，以及你标签页中打开的页面。"
+        },
+        {
+          "q": "它覆盖美国以外的文件吗？",
+          "a": "它主要面向 SEC EDGAR 和主要市场网站；其他文件会作为普通文档读取。"
+        }
+      ],
+      "tutorial": {
+        "title": "在 10-K 中找到净销售额",
+        "href": "/use-cases/read-sec-filings",
+        "body": "把数字追溯回 Apple 的年度文件，核对报告期和单位。"
+      }
+    },
+    {
+      "slug": "ai-for-doctors",
+      "intent": "面向临床医生的 AI",
+      "title": "面向药品说明书、化合物和健康页面的 AI 浏览器代理",
+      "metaTitle": "面向医生的 AI — 在浏览器中阅读药品说明书、化合物与指南 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的医学参考 AI 浏览器代理。汇总 DailyMed 上的 FDA 药品说明书，提取副作用和相互作用，汇总 PubChem 化合物，讲解 MedlinePlus 疾病条目，并汇总 CDC/WHO 指南——只读，不构成医疗建议。",
+      "lede": "WebBrain 阅读医学参考网络：FDA 药品说明书、PubChem 化合物、MedlinePlus 疾病条目，以及 CDC/WHO 指南。它汇总适应症、剂量、禁忌症、副作用和相互作用——只读，而且每份摘要都明确说明不构成医疗建议。",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-pubchem-compounds"
+      },
+      "steps": [
+        {
+          "title": "打开参考资料",
+          "body": "DailyMed 说明书、PubChem 化合物、MedlinePlus 页面，或 CDC/WHO 指南文件。"
+        },
+        {
+          "title": "选择操作",
+          "body": "汇总说明书、提取副作用与相互作用、汇总化合物，或通俗讲解该疾病。"
+        },
+        {
+          "title": "绝不开处方",
+          "body": "只读；它不开处方，并明确提示这不构成医疗建议。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "药品说明书摘要",
+          "body": "按章节整理适应症、剂量、禁忌症、警告、相互作用和特殊人群。"
+        },
+        {
+          "title": "安全性概况",
+          "body": "常见与严重不良反应、黑框警告和关键相互作用。"
+        },
+        {
+          "title": "化合物事实",
+          "body": "把化合物 ID 与 PubChem 记录核对一致。选中分子式和分子量，再选择 **复制并附上来源**，把单位和记录链接留在笔记里。"
+        },
+        {
+          "title": "通俗讲解疾病",
+          "body": "病因、症状、治疗以及何时就医。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "快速读说明书",
+          "body": "无需解析完整 PDF 即可抓住药品说明书的要点。"
+        },
+        {
+          "title": "相互作用检查",
+          "body": "呈现说明书中列出的临床重要相互作用。"
+        },
+        {
+          "title": "面向患者的解释",
+          "body": "用通俗语言改写疾病页面。"
+        },
+        {
+          "title": "指南摘要",
+          "body": "带日期地汇总 CDC/WHO 建议。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "这是医疗建议吗？",
+          "a": "不是。每项操作都标注不构成医疗建议，它也从不开剂量或下诊断。"
+        },
+        {
+          "q": "它涵盖临床试验吗？",
+          "a": "ClinicalTrials.gov 的试验记录提供引用和状态查询工具。在 PubMed 上打开已发表的研究，即可查找后续研究或请求生成复现清单。"
+        },
+        {
+          "q": "数据来自哪里？",
+          "a": "WebBrain 阅读开放页面，并向 PubChem 请求计算属性。使用数值前，对照原始记录核实化合物 ID 和单位。"
+        }
+      ],
+      "tutorial": {
+        "title": "在 PubChem 上核对化合物",
+        "href": "/use-cases/summarize-pubchem-compounds",
+        "body": "跟随 30 秒演示，对照记录核实咖啡因的分子式和分子量。"
+      }
+    },
+    {
+      "slug": "ai-patent-search",
+      "intent": "面向专利的 AI",
+      "title": "阅读和检索专利的 AI 浏览器代理",
+      "metaTitle": "面向专利的 AI — 在浏览器中汇总权利要求与查找现有技术 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的专利 AI 浏览器代理。在 Google Patents、Espacenet 或 USPTO 上汇总专利，查找现有技术和类似专利，提取权利要求和法律状态——只读，不构成法律意见。",
+      "lede": "WebBrain 阅读最密集的文书：专利。它汇总标识符、当事人、日期和独立权利要求，查找现有技术和类似专利，列出页面显示的权利要求与法律状态——只读，且不对范围或有效性发表法律意见。",
+      "media": {
+        "type": "use-case",
+        "slug": "read-patent-claims"
+      },
+      "steps": [
+        {
+          "title": "打开专利",
+          "body": "Google Patents、Espacenet、FreePatentsOnline 或 USPTO 上的页面（专利 PDF 会走 read_pdf）。"
+        },
+        {
+          "title": "选择操作",
+          "body": "汇总专利、查找现有技术和类似专利，或提取权利要求与法律状态。"
+        },
+        {
+          "title": "不伪造法律解读",
+          "body": "它会说明页面反映的是哪种状态，以及范围和有效性未经独立核实。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "专利摘要",
+          "body": "标识符、受让人与发明人、日期、领域、要解决的问题，以及独立权利要求。"
+        },
+        {
+          "title": "现有技术",
+          "body": "渲染 Espacenet 和 Google Patents 的检索结果，并对相关文献分组。"
+        },
+        {
+          "title": "权利要求与状态",
+          "body": "独立权利要求原文照录，从属权利要求加以概括，附状态和同族事件。"
+        },
+        {
+          "title": "只读",
+          "body": "它从不提交、缴费或编辑记录。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "理解专利",
+          "body": "在阅读完整说明书之前，先用通俗语言掌握权利要求。"
+        },
+        {
+          "title": "启动现有技术检索",
+          "body": "带链接地呈现更早的相关文献。"
+        },
+        {
+          "title": "查看状态",
+          "body": "看看页面显示的是有效、过期还是放弃。"
+        },
+        {
+          "title": "梳理同族",
+          "body": "记下页面上的相关申请和维持事件。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "这是法律意见吗？",
+          "a": "不是。它只汇总文书内容，并标注这不构成关于范围或有效性的法律意见。"
+        },
+        {
+          "q": "它做正式的现有技术检索吗？",
+          "a": "这是跨公共数据库的起点检索，不是正式意见。"
+        },
+        {
+          "q": "它读取哪些网站？",
+          "a": "Google Patents、Espacenet、FreePatentsOnline 和 USPTO。"
+        }
+      ],
+      "tutorial": {
+        "title": "阅读玩具积木专利的第一项权利要求",
+        "href": "/use-cases/read-patent-claims",
+        "body": "把摘要与原始权利要求对照，看看凸柱如何把积木固定在一起。"
+      }
+    },
+    {
+      "slug": "ai-job-search",
+      "intent": "面向求职者的 AI",
+      "title": "面向职位发布、招聘列表和公司的 AI 浏览器代理",
+      "metaTitle": "求职 AI — 在浏览器中阅读职位、薪资与公司信息 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的求职 AI 浏览器代理。汇总职位并匹配已保存的个人资料，提取薪资和要求，起草定制申请，为一组职位排序，并调研公司——只读，绝不替你投递。",
+      "lede": "WebBrain 替你阅读职位信息：汇总职位并匹配你保存的个人资料，提取薪资和要求，起草定制申请但不提交，为招聘板上的职位排序，并调研公司——只读，因此绝不会替你投递。",
+      "media": {
+        "type": "use-case",
+        "slug": "extract-job-requirements"
+      },
+      "steps": [
+        {
+          "title": "打开职位",
+          "body": "Indeed、Greenhouse、Lever、Workday、LinkedIn Jobs 或 Glassdoor 上的职位。"
+        },
+        {
+          "title": "选择操作",
+          "body": "汇总并匹配你的资料、提取薪资与要求，或起草定制申请。"
+        },
+        {
+          "title": "掌控权在你",
+          "body": "它只阅读和起草；绝不填写表单、投递、关注或发消息。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "匹配你的资料",
+          "body": "岗位、要求、资历——以及你匹配之处与差距。"
+        },
+        {
+          "title": "条件提取",
+          "body": "薪资范围和币种、所需技能、福利和申请步骤。"
+        },
+        {
+          "title": "定制草稿",
+          "body": "用职位自己的关键词写求职信和简历要点。"
+        },
+        {
+          "title": "排序与调研",
+          "body": "为一组职位分诊，并调研公司及其评价。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "筛选信息流",
+          "body": "按匹配度、薪资和地点给大量职位排序。"
+        },
+        {
+          "title": "定制每份申请",
+          "body": "把你的经历对应到职位的措辞上。"
+        },
+        {
+          "title": "发现薪资",
+          "body": "即使薪资埋得很深也能提取出来。"
+        },
+        {
+          "title": "了解雇主",
+          "body": "汇总规模、融资、文化和评价。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "它会替我投递吗？",
+          "a": "不会。它只起草文字和阅读；除非你要求，绝不填写表单或提交。"
+        },
+        {
+          "q": "它适用于 LinkedIn 吗？",
+          "a": "适用——职位页面有职位操作，公司页面有调研操作，/in/ 个人主页则保留人物调研操作。"
+        },
+        {
+          "q": "支持哪些招聘板？",
+          "a": "Indeed、Greenhouse、Lever、Workday、LinkedIn Jobs、Glassdoor、Wellfound、RemoteOK、We Work Remotely、Dice 等。"
+        }
+      ],
+      "tutorial": {
+        "title": "查看你所在城市的薪资范围",
+        "href": "/use-cases/extract-job-requirements",
+        "body": "看看一份职位的薪资范围覆盖两个地点中的哪一个。"
+      }
+    },
+    {
+      "slug": "ai-real-estate",
+      "intent": "面向房地产的 AI",
+      "title": "面向房产列表和门户网站的 AI 浏览器代理",
+      "metaTitle": "房地产 AI — 在浏览器中阅读房源、估值与可比房源 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的找房 AI 浏览器代理。汇总房源信息，估算价值并标出警示信号，与附近房源对比，为门户搜索结果排序——只读，覆盖 Zillow、Redfin、Rightmove、Idealista、Hepsiemlak 等。",
+      "lede": "WebBrain 带你逐项看房源：汇总价格、面积、特色和费用，估算价值并标出警示信号，与附近房源对比，并依据你的标准为门户搜索结果排序——只读，绝不联系中介或预约看房。",
+      "media": {
+        "type": "use-case",
+        "slug": "summarize-property-listings"
+      },
+      "steps": [
+        {
+          "title": "打开房源",
+          "body": "Zillow、Redfin、Realtor、Rightmove、Zoopla、Idealista、Hepsiemlak、Sahibinden 等网站上的房产。"
+        },
+        {
+          "title": "选择操作",
+          "body": "汇总房源、估算价值并标出警示信号，或与附近房源对比。"
+        },
+        {
+          "title": "它不会主动联系",
+          "body": "只读；绝不联系中介、预约看房或改变任何东西。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "房源摘要",
+          "body": "价格与币种、卧室/浴室、面积、特色、价格历史和费用，均引自页面。"
+        },
+        {
+          "title": "估值与警示信号",
+          "body": "价格历史、单位面积价格、状况和成本提示——粗略解读，并非评估报告。"
+        },
+        {
+          "title": "可比房源",
+          "body": "在门户中搜索相似房源，并权衡价格、时机和灵活性。"
+        },
+        {
+          "title": "搜索结果排序",
+          "body": "对照你保存的标准为一组房源分诊。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "筛选房源",
+          "body": "在咨询之前先弄清事实和费用。"
+        },
+        {
+          "title": "发现虚高定价",
+          "body": "对比要价与历史记录和单位面积价格。"
+        },
+        {
+          "title": "缩小搜索范围",
+          "body": "按匹配度给大量结果排序。"
+        },
+        {
+          "title": "跨市场",
+          "body": "美国、英国、欧盟和土耳其的门户网站。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "这是估值吗？",
+          "a": "不是。它只是基于页面的粗略解读，并标注不构成财务建议。"
+        },
+        {
+          "q": "它会联系中介吗？",
+          "a": "不会。它只阅读和对比；绝不发送咨询或预约看房。"
+        },
+        {
+          "q": "支持哪些门户？",
+          "a": "Zillow、Redfin、Realtor、Trulia、Rightmove、Zoopla、Idealista、ImmoScout24、SeLoger、Hepsiemlak、Sahibinden、Emlakjet 等。"
+        }
+      ],
+      "tutorial": {
+        "title": "找出年度服务费",
+        "href": "/use-cases/summarize-property-listings",
+        "body": "检查 Rightmove 房源中的经常性费用，看看金额是否为估算值。"
+      }
+    },
+    {
+      "slug": "ai-news-digest",
+      "intent": "面向新闻阅读的 AI",
+      "title": "批判性阅读新闻的 AI 浏览器代理",
+      "metaTitle": "AI 新闻摘要 — 追溯来源、核查资助与标注主张 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的新闻 AI 浏览器代理。把报道追溯到一手来源，核查媒体由谁资助或拥有，并在汇总文章时区分有来源与无支撑的主张——只读，覆盖各大媒体。",
+      "lede": "WebBrain 会读懂标题之外的内容：把报道追溯到它所依据的研究、文件或新闻稿，核查媒体由谁资助或拥有，并给出区分有来源与无支撑主张的摘要——只读，且不是正式的事实核查。",
+      "media": {
+        "type": "use-case",
+        "slug": "trace-news-sources"
+      },
+      "steps": [
+        {
+          "title": "打开文章",
+          "body": "NYT、Guardian、BBC、Reuters、AP 等主要媒体的报道。"
+        },
+        {
+          "title": "选择操作",
+          "body": "追溯到来源、核查资助与所有权，或汇总并标出未核实的主张。"
+        },
+        {
+          "title": "不下结论",
+          "body": "它展示哪些有来源、一手来源在哪；判断由你来做。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "来源追溯",
+          "body": "找到研究、文件、数据集或新闻稿，并对照核查文章。"
+        },
+        {
+          "title": "资助与所有权",
+          "body": "呈现赞助信息、披露声明和媒体所有权。"
+        },
+        {
+          "title": "主张标注",
+          "body": "把每个关键主张标为有来源或无支撑，不加评论。"
+        },
+        {
+          "title": "感知章节",
+          "body": "只有文章页面才符合条件；首页和主题页不会触发。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "阅读有研究支撑的报道",
+          "body": "看看主张到底建立在什么之上。"
+        },
+        {
+          "title": "检查是否含赞助内容",
+          "body": "识别付费或观点内容。"
+        },
+        {
+          "title": "中立摘要",
+          "body": "逐条主张了解文章断言了什么。"
+        },
+        {
+          "title": "媒介素养",
+          "body": "了解媒体背后的力量。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "这是事实核查吗？",
+          "a": "不是。它展示哪些有来源、哪些没有；它不会给出裁决。"
+        },
+        {
+          "q": "支持哪些媒体？",
+          "a": "一份精选的主要英文媒体名单，以及一些土耳其语媒体。"
+        },
+        {
+          "q": "任何博客都会触发吗？",
+          "a": "不会——只对已识别媒体的文章页面生效，不包括首页或栏目页。"
+        }
+      ],
+      "tutorial": {
+        "title": "把一条新闻标题追溯到 NASA",
+        "href": "/use-cases/trace-news-sources",
+        "body": "把关于海王星环的报道与原始公告对比。"
+      }
+    },
+    {
+      "slug": "ai-travel-planning",
+      "intent": "面向旅行的 AI",
+      "title": "面向航班、酒店和行程的 AI 浏览器代理",
+      "metaTitle": "旅行 AI — 在浏览器中阅读选项、票价规则与行程 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的旅行 AI 浏览器代理。汇总航班或酒店选项及其费用，解释票价和取消规则，与替代方案对比，并汇总确认单及其截止日期——只读，绝不预订或付款。",
+      "lede": "WebBrain 帮你读懂预订迷宫：汇总航班或酒店以及结账时出现的费用，解释取消和变更规则，与替代方案对比，并从确认单中提取关键日期——只读，绝不预订、付款或触碰你的银行卡。",
+      "media": {
+        "type": "use-case",
+        "slug": "check-hotel-cancellation-rules"
+      },
+      "steps": [
+        {
+          "title": "打开行程页面",
+          "body": "Booking.com、Expedia、Kayak、Skyscanner、Airbnb 或 Google Travel 上的航班、酒店或租车。"
+        },
+        {
+          "title": "选择操作",
+          "body": "汇总选项、解释票价与取消规则、与替代方案对比，或汇总确认单。"
+        },
+        {
+          "title": "它不会预订",
+          "body": "只读；绝不预订、付款或输入银行卡信息，价格会标注为可能变动。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "选项摘要",
+          "body": "价格与包含内容、日期、航线或位置、类型，以及结账时加收的费用。"
+        },
+        {
+          "title": "票价与取消规则",
+          "body": "变更和取消的截止日期与费用、可退款性、行李和押金。"
+        },
+        {
+          "title": "替代方案",
+          "body": "在网站上搜索你日期内的相似选项。"
+        },
+        {
+          "title": "行程与截止日期",
+          "body": "确认号、入住和登机时间，以及付款和取消截止日期。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "读懂细则",
+          "body": "在确认前先弄清取消规则。"
+        },
+        {
+          "title": "看到真实价格",
+          "body": "呈现结账时才出现的税费。"
+        },
+        {
+          "title": "对比选项",
+          "body": "权衡总价、时机和灵活性。"
+        },
+        {
+          "title": "消化预订",
+          "body": "把确认单变成日期和截止时间。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "它会预订或付款吗？",
+          "a": "不会。它只阅读和对比；绝不预订或输入付款信息。"
+        },
+        {
+          "q": "价格是最终价吗？",
+          "a": "它们是页面显示的价格，并已标注可能变动。"
+        },
+        {
+          "q": "支持哪些网站？",
+          "a": "Booking.com、Expedia、Kayak、Skyscanner、Airbnb、Hotels.com、TripAdvisor、Priceline、Agoda 和 Google Travel。"
+        }
+      ],
+      "tutorial": {
+        "title": "查看酒店的取消政策",
+        "href": "/use-cases/check-hotel-cancellation-rules",
+        "body": "弄清“全额可退”价格是否覆盖早餐和付费 Wi-Fi。"
+      }
+    },
+    {
+      "slug": "ai-customer-support",
+      "intent": "面向支持团队的 AI",
+      "title": "面向支持工单队列的 AI 浏览器代理",
+      "metaTitle": "面向客户支持的 AI — 汇总工单并检索帮助中心 | WebBrain",
+      "metaDescription": "WebBrain 是免费开源的客服团队 AI 浏览器代理。汇总 Zendesk、Intercom、Freshdesk 或 Help Scout 工单及下一步行动，起草回复，并在公司帮助中心检索所报错误——只读，绝不发送或关闭工单。",
+      "lede": "WebBrain 处理队列：汇总支持工单及其下一步行动，起草回复但不发送，并在公司帮助中心检索确切错误——只读，因此每次发送的掌控权都在你手中。",
+      "media": {
+        "type": "video",
+        "src": "/assets/landing/ai-customer-support.mp4",
+        "poster": "/assets/landing/ai-customer-support-poster.jpg",
+        "caption": "根据示例支持工单及其物流信息起草一份配送更新，供你审阅。"
+      },
+      "steps": [
+        {
+          "title": "打开工单",
+          "body": "Zendesk、Intercom、Freshdesk 或 Help Scout 中的对话。"
+        },
+        {
+          "title": "选择操作",
+          "body": "汇总工单与下一步、起草回复，或检索帮助中心。"
+        },
+        {
+          "title": "绝不自动发送",
+          "body": "它只阅读和起草；没有你的操作，绝不发送、分配、打标签或关闭。"
+        }
+      ],
+      "capabilities": [
+        {
+          "title": "工单分诊",
+          "body": "问题、环境、已尝试的操作、状态，以及唯一的下一步行动。"
+        },
+        {
+          "title": "回复草稿",
+          "body": "针对最新消息的简洁礼貌答复，仅为纯文本。"
+        },
+        {
+          "title": "帮助中心检索",
+          "body": "为所报错误或症状找到知识库文章。"
+        },
+        {
+          "title": "队列安全",
+          "body": "只读；发送的掌控权始终留在客服人员手中。"
+        }
+      ],
+      "useCases": [
+        {
+          "title": "跟上长工单",
+          "body": "读完一张长工单，掌握状态和下一步。"
+        },
+        {
+          "title": "依据知识库作答",
+          "body": "呈现该问题已有的帮助文章。"
+        },
+        {
+          "title": "起草回复",
+          "body": "得到可直接编辑并发送的回复。参见 [WebBrain 与 DeepL 对比：多语言回复](/ai-page-summarizer/#webbrain-vs-deepl)。"
+        },
+        {
+          "title": "更快上手",
+          "body": "新客服无需逐条翻看就能获得上下文。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "它会回复客户吗？",
+          "a": "它只起草；除非你要求，绝不发送、分配或关闭。"
+        },
+        {
+          "q": "支持哪些客服台？",
+          "a": "Zendesk、Intercom、Freshdesk 和 Help Scout 的客服工单页面。"
+        },
+        {
+          "q": "它会在收件箱列表上触发吗？",
+          "a": "不会——只有带标识符的已打开对话才符合条件。"
+        }
+      ],
+      "tutorial": {
+        "title": "WebBrain 如何安全运行",
+        "href": "/docs/",
+        "body": "默认只读、需审批的操作，且每次运行都展示步骤——为什么它放在你的工单队列旁边是安全的。"
+      }
+    },
+    {
+      "slug": "support-email-actions",
+      "relatedSlugs": [
+        "ai-customer-support",
+        "ai-form-filler",
+        "browser-agent-existing-tabs"
+      ],
+      "intent": "客服邮件助手",
+      "title": "按客服邮件里的说明操作",
+      "metaTitle": "用 AI 按客服邮件里的说明操作 | WebBrain",
+      "metaDescription": "用 WebBrain 按 Gmail 或 Outlook 里的客服回复操作。找到账户设置，填入新的付款门槛，在保存前核对。",
+      "lede": "客服已经告诉你如何修改设置。现在可以让 WebBrain 在网站上找到该设置，帮你准备好这次修改。",
+      "example": {
+        "type": "support-reply",
+        "label": "客服回复示例",
+        "reply": "你可以在账户设置中更改付款门槛，最低可设为 0.11 XMR。保存时需要输入密码。",
+        "requestLabel": "你的提示词",
+        "prompt": "能按客服的建议把我的付款门槛降到 0.11 XMR 吗？保存前先停下。如果修改会自动保存，只要告诉我输入框在哪里就行。",
+        "copy": "复制提示词",
+        "copied": "已复制",
+        "fallback": "选中文字即可复制",
+        "sites": "Gmail · Outlook"
+      },
+      "steps": [
+        {
+          "title": "自行打开网站",
+          "body": "通过可信的书签打开网站，登录并确认账户无误。在设置页面旁打开 WebBrain 侧边栏。"
+        },
+        {
+          "title": "给出一条指令",
+          "body": "从 Gmail 或 Outlook 中只复制相关的那句话，粘贴到 WebBrain 并写上你的要求。去掉姓名、工单编号和账户信息。"
+        },
+        {
+          "title": "核对新门槛",
+          "body": "本例将付款门槛从 1 XMR 降至 0.11 XMR。请在网站上核对金额、单位和允许的范围，亲自输入密码并保存。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "一封邮件能授权修改设置吗？",
+          "a": "不能。由你决定执行什么操作。如果邮件要求提供密码，或者陌生链接看起来可疑，请通过该服务的官方帮助页面核实。"
+        },
+        {
+          "q": "找不到这项设置怎么办？",
+          "a": "让 WebBrain 展示它找到的内容。如果你的账户限制不同，请保持原有设置并咨询客服。"
+        },
+        {
+          "q": "需要分享整封邮件吗？",
+          "a": "不用。用自己的话简要说明即可。请勿在聊天中输入密码、钱包地址或验证码。了解[权限和页面访问](/docs/safety/)。"
+        }
+      ]
+    },
+    {
+      "slug": "ai-coupon-finder",
+      "relatedSlugs": [
+        "ai-browser-agent",
+        "ai-web-research",
+        "automate-chrome-with-ai"
+      ],
+      "intent": "网购优惠码查找工具",
+      "title": "一键查找优惠码",
+      "metaTitle": "Chrome 和 Firefox 一键查找优惠码 | WebBrain",
+      "metaDescription": "用 WebBrain 在 Amazon、Hepsiburada 和 Trendyol 上查找优惠码。在支持的购物车页面，付款前就能核实实际省了多少钱。",
+      "lede": "正在网购？打开 WebBrain 侧边栏查找优惠码。付款前就能看到商家接受哪些优惠码，以及能省多少钱。",
+      "example": {
+        "type": "coupon",
+        "label": "购物车示例",
+        "item": "帆布双肩包",
+        "shipping": "运费",
+        "action": "查找优惠码",
+        "expired": "已过期",
+        "discount": "商品立减 10%",
+        "total": "合计",
+        "saving": "节省 6 美元",
+        "sites": "Amazon · Hepsiburada · Trendyol"
+      },
+      "steps": [
+        {
+          "title": "打开购物页面",
+          "body": "在支持的商家网站（如 Best Buy、Etsy 或 Trendyol）打开商品详情页、购物车或结账页，然后在 WebBrain 中新建对话。"
+        },
+        {
+          "title": "点击「Find coupon codes」",
+          "body": "在「建议操作」中找到此按钮。WebBrain 会先查看商家自己的优惠活动，再查找最多 5 个其他优惠码。如有权限请求，请按提示授权。"
+        },
+        {
+          "title": "核对最终价格",
+          "body": "如果页面上有优惠码输入框，WebBrain 就能逐个试用。请确认商家已接受优惠码，且折扣金额或应付总额确实发生了变化。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "如何在 Amazon、Hepsiburada 或 Trendyol 上验证优惠码？",
+          "a": "在 Amazon 上，先确认优惠是否适用于选定的型号和卖家。在 Hepsiburada 或 Trendyol 上，将购物车的最终金额与原先享受折扣后的金额进行比较。快捷按钮是否显示取决于当前页面。"
+        },
+        {
+          "q": "为什么看不到快捷按钮？",
+          "a": "按钮是否显示取决于商家和当前页面。打开已有商品的购物车并新建对话，或直接输入「帮我找这家店公开的优惠码」。"
+        },
+        {
+          "q": "没有优惠码输入框怎么办？",
+          "a": "WebBrain 可以列出未经验证的优惠码。它不会为了测试优惠码而添加商品或进入结账流程。"
+        },
+        {
+          "q": "会替换已有的优惠或直接下单吗？",
+          "a": "只有能恢复原优惠码时，WebBrain 才应该替换它。付款前请核对已有优惠。查找优惠码的操作会在下单前停止。"
+        }
+      ]
+    },
+    {
+      "slug": "ai-grocery-shopping",
+      "relatedSlugs": [
+        "no-code-browser-automation",
+        "ai-travel-planning",
+        "ai-coupon-finder"
+      ],
+      "intent": "AI 生鲜购物助手",
+      "title": "想好吃什么，食材放进购物车",
+      "metaTitle": "用 AI 选购食谱所需的食材 | WebBrain",
+      "metaDescription": "在 Walmart 或 Getir 等网站按食谱选购食材。告诉 WebBrain 你的预算和喜欢的品牌，结账前再核对购物车里的食材。",
+      "lede": "告诉 WebBrain 你想做什么、平时怎么买菜。做同样的烤芝士三明治，试试省钱搭配，也可以选自己喜欢的品牌。",
+      "example": {
+        "type": "groceries",
+        "label": "购物车示例",
+        "options": [
+          {
+            "label": "经济实惠",
+            "prompt": "帮我买做两个烤芝士三明治的食材。把超市自有品牌的商品加入购物车，总价要低于 12 美元。替换商品前先问我，别进入结账页面。",
+            "items": [
+              "三明治吐司",
+              "切达芝士片",
+              "超市自有品牌黄油"
+            ]
+          },
+          {
+            "label": "品质优先",
+            "prompt": "帮我买做两个烤芝士三明治的食材。把酸种面包、熟成切达芝士和我常买的牌子的黄油加入购物车。替换商品前先问我，别进入结账页面。",
+            "items": [
+              "酸种面包",
+              "熟成切达芝士",
+              "偏好品牌的黄油"
+            ]
+          }
+        ],
+        "subtotal": "商品小计（不含额外费用）",
+        "copy": "复制提示词",
+        "copied": "已复制",
+        "fallback": "选中文字即可复制",
+        "sites": "Walmart · Getir"
+      },
+      "steps": [
+        {
+          "title": "选择附近的超市",
+          "body": "打开超市配送网站并设置配送区域。查看哪家门店正在营业，确认能否通过浏览器下单。"
+        },
+        {
+          "title": "说说你想做的菜",
+          "body": "请 WebBrain 找齐食材并加入购物车。注明份数、品牌和预算。家里还有黄油？也告诉它。"
+        },
+        {
+          "title": "核对购物车",
+          "body": "检查规格、库存和替代商品。自己下单前，确认起送金额、配送费和应付总额。"
+        }
+      ],
+      "faq": [
+        {
+          "q": "能保存我的购物偏好吗？",
+          "a": "可以。开启[用户记忆](/docs/settings/#memory)，输入 `/memory --add`，再写下偏好，例如“日常食品买超市自有品牌，做三明治用熟成切达芝士”。"
+        },
+        {
+          "q": "本地配送平台也能用吗？",
+          "a": "先设置配送区域。附近的超市、Walmart、Getir 或 Yemeksepeti Mahalle 如果支持网页下单，都可以试试。在印度也可试试 Swiggy Instamart。仅限应用内操作的步骤需要你自己完成。"
+        },
+        {
+          "q": "想买的品牌缺货怎么办？",
+          "a": "让 WebBrain 提供两种替代商品，列出单位价格，等你做决定。如果有饮食限制，请亲自核对商品标签。"
+        }
+      ]
+    }
+  ]
+}

@@ -27,6 +27,7 @@
  * author: Emre Sokullu
  * authorUrl: https://emresokullu.com
  * html: true
+ * layout: gallery (optional, for screenshot tours)
  * intro: Optional Markdown between the lede and the tags.
  * ---
  *
@@ -701,6 +702,8 @@ async function buildPost(filePath, args) {
 
   return {
     filePath,
+    gallery: meta.layout === 'gallery',
+    guide: meta.layout === 'guide',
     title,
     slug,
     date: published.iso,
@@ -1753,7 +1756,7 @@ function hreflangLinks(site) {
   return links.join('\n');
 }
 
-function sharedHead({ title, description, canonical, ogType = 'website', ogTitle, ogDescription, twitterTitle, twitterDescription, keywords, jsonLd, extraHead = '' }, site) {
+function sharedHead({ title, description, canonical, ogType = 'website', ogTitle, ogDescription, twitterTitle, twitterDescription, keywords, jsonLd, extraHead = '', gallery = false }, site) {
   const keywordsTag = keywords && keywords.length
     ? `\n  <meta name="keywords" content="${escAttr(keywords.join(', '))}">`
     : '';
@@ -1784,9 +1787,9 @@ function sharedHead({ title, description, canonical, ogType = 'website', ogTitle
   <link rel="canonical" href="${escAttr(canonical)}">
   <!-- Blog is English-only; alternates point to locale homepages. -->
 ${hreflangLinks(site)}
-  ${blogStyle()}${extraHead ? `\n  ${extraHead}` : ''}
+  ${gallery ? '<link rel="stylesheet" href="/assets/blog/gallery.css">' : blogStyle()}${extraHead ? `\n  ${extraHead}` : ''}
 ${SITE_FOOTER_STYLES}
-  ${themeBootstrapScript()}
+  ${gallery ? '<script defer src="/assets/blog/gallery.js"></script>' : themeBootstrapScript()}
 ${PLAUSIBLE_ANALYTICS}
   <script type="application/ld+json">
 ${escJsonLd(jsonLd)}
@@ -1869,10 +1872,9 @@ function renderPostPage(post, args) {
     },
   };
 
-  return `<!DOCTYPE html>
-<html lang="en">
-${sharedHead({
+  const head = sharedHead({
     title: post.titleTag,
+    gallery: post.gallery,
     description: post.description,
     canonical,
     ogType: 'article',
@@ -1881,9 +1883,50 @@ ${sharedHead({
     twitterTitle: post.twitterTitle,
     twitterDescription: post.twitterDescription,
     keywords: post.keywords,
-    extraHead: post.introHtml.includes('class="intro-video"') ? introVideoStyle() : '',
+    extraHead: [
+      post.introHtml.includes('class="intro-video"') && introVideoStyle(),
+      post.guide && '<link rel="stylesheet" href="/assets/blog/guide.css">',
+    ].filter(Boolean).join('\n  '),
     jsonLd,
-  }, args.site)}
+  }, args.site);
+
+  if (post.gallery) {
+    return `<!DOCTYPE html>
+<html lang="en">
+${head}
+<body id="top">
+  <header class="bar wrap">
+    <a class="brand" href="/"><img src="/favicon.png" alt="">WebBrain</a>
+    <nav aria-label="Blog"><a href="/blog">All posts</a></nav>
+  </header>
+  <main class="wrap">
+    <article>
+      <header class="intro">
+        <div>
+          <h1>${escHtml(post.title)}</h1>
+          <p>${post.ledeHtml}</p>
+        </div>
+        <div class="switch" role="group" aria-label="All screenshots" hidden>
+          <button data-view="before" aria-pressed="false">Before</button>
+          <button data-view="after" aria-pressed="true">After</button>
+        </div>
+      </header>
+${post.bodyHtml}
+      <div class="credits">
+        <span><a href="${escAttr(post.authorUrl)}">${escHtml(post.author)}</a> &middot; <time datetime="${post.date}">${escHtml(post.displayDate)}</time></span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </article>
+  </main>
+  ${footerHtml()}
+</body>
+</html>
+`;
+  }
+
+  return `<!DOCTYPE html>
+<html lang="en">
+${head}
 <body>
   <div class="glow-bg"></div>
   ${navHtml()}

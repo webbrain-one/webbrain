@@ -1,8 +1,10 @@
+import { registerSelectionSaving } from './ui/saved-selections.js';
 import { getChatHistoryRecord } from './ui/chat-history-store.js';
 import { resolveDecisionConfig, listDecisionModels, DECISION_SETTINGS_KEYS, BROWSER_DECISION_PREFERENCE_KEYS, browserDecisionRunOptions } from './agent/decision-config.js';
 import { resolveCurrentDecisionConfig } from './agent/decision-availability.js';
 import { d1Request } from './providers/d1.js';
 import { applyVisualPreferences } from './agent/visual-training-delivery.js';
+import { purgeCloudRuntimeOutbox } from './trace/cloud-runtime-outbox.js';
 import { evaluateD1LocalFixture } from './providers/d1-diagnostic.js';
 import { D1_CONSENT_KEY, D1_CONSENT_VERSION, D1_KEEP_LOADED_KEY } from './providers/d1-config.js';
 import { CHAT_AFTER_D1_ALARM, createChatModelAfterD1 } from './providers/install-download-queue.js';
@@ -742,6 +744,7 @@ async function loadScreenshotRedaction() {
     webbrainCloudManaged: stored.webbrainCloudManaged,
     helpImproveWebBrain: stored.helpImproveWebBrain,
   });
+  if (stored.helpImproveWebBrain !== true) void purgeCloudRuntimeOutbox().catch(() => {});
   if (stored.screenshotRedaction != null) agent.screenshotRedaction = !!stored.screenshotRedaction;
 }
 const screenshotRedactionReady = loadScreenshotRedaction().catch(() => {});
@@ -1477,6 +1480,9 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     refreshPrompts = true;
   }
   if (areaName === 'local' && (changes.webbrainCloudManaged || changes.helpImproveWebBrain)) {
+    if (changes.helpImproveWebBrain && changes.helpImproveWebBrain.newValue !== true) {
+      void purgeCloudRuntimeOutbox().catch(() => {});
+    }
     applyVisualPreferences(agent, {
       ...(changes.webbrainCloudManaged ? { webbrainCloudManaged: changes.webbrainCloudManaged.newValue } : {}),
       ...(changes.helpImproveWebBrain ? { helpImproveWebBrain: changes.helpImproveWebBrain.newValue } : {}),
@@ -2009,7 +2015,9 @@ function inlineCostNotice(source) {
 }
 
 async function answerInlineSelection(msg) {
-  const messages = buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language);
+  const messages = msg.variant === undefined || msg.variant === ''
+    ? buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language)
+    : buildInlineSelectionMessages(msg.selectionText, msg.action, msg.language, msg.variant, msg.locale);
   if (!messages) return { ok: false, error: 'Invalid selection request.' };
   const controller = new AbortController();
   const jobId = typeof msg.jobId === 'string' && INLINE_JOB_ID_PATTERN.test(msg.jobId) ? msg.jobId : '';
@@ -5000,7 +5008,7 @@ async function handleMessage(msg, sender) {
     case 'set_help_improve_preference': {
       if (typeof msg.enabled !== 'boolean') throw new Error('enabled must be a boolean');
       const stored = await chrome.storage.local.get('helpImproveWebBrain');
-      const previousEnabled = stored.helpImproveWebBrain !== false;
+      const previousEnabled = stored.helpImproveWebBrain === true;
       await chrome.storage.local.set({ helpImproveWebBrain: msg.enabled });
       try {
         await providerManager.load();
@@ -5399,6 +5407,10 @@ async function handleMessage(msg, sender) {
     }
 
     // --- Page Info (quick, no agent loop) ---
+    case 'video_download_options_available':
+      await customSkillsReady;
+      return agent.canOfferVideoDownloadOptions(msg.tabId || sender.tab?.id);
+
     case 'get_page_info': {
       const tabId = msg.tabId || sender.tab?.id;
       try {
@@ -5441,3 +5453,5 @@ chrome.commands.onCommand.addListener(async (command) => {
   });
   await uiScaleCommandQueue;
 });
+
+registerSelectionSaving();

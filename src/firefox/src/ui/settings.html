@@ -298,6 +298,7 @@
             <option value="fal">Fal (fal.ai or openfal)</option>
             <option value="openrouter">OpenRouter</option>
             <option value="comfyrouter">Comfy Router</option>
+            <option value="yir">Yir</option>
             <option value="atlascloud">Atlas Cloud</option>
             <option value="comfyui" data-i18n="st.imagegen.local_provider">ComfyUI (localhost)</option>
           </select>
@@ -1180,7 +1181,7 @@
       <div class="provider-card" id="firefox-bidi-card">
         <h3 data-i18n="st.bidi.title">Firefox trusted automation (experimental)</h3>
         <p data-i18n="st.bidi.desc">Use a local companion for browser dialogs, trusted clicks and typing, and file uploads. Requires Node.js 22+ and Firefox started with remote automation enabled.</p>
-        <p data-i18n-html="st.bidi.setup_html">Install the companion using <code>node firefox-companion/install.mjs</code> from the WebBrain checkout. Restart Firefox with <code>--remote-debugging-port 9222</code>. Keep the connection on this computer.</p>
+        <p data-i18n-html="st.bidi.setup_html">Install the companion using <code>node src/firefox-companion/install.mjs</code> from the WebBrain checkout. Restart Firefox with <code>--remote-debugging-port 9222</code>. Keep the connection on this computer.</p>
         <label><input type="checkbox" id="firefox-bidi-enabled"> <span data-i18n="st.bidi.enable">Use trusted Firefox automation</span></label>
         <div class="field"><label for="firefox-bidi-port" data-i18n="st.bidi.port">Local Firefox port</label><input id="firefox-bidi-port" type="number" min="1024" max="65535" value="9222"></div>
         <button type="button" id="firefox-bidi-connect" class="btn-secondary" data-i18n="st.bidi.test">Test connection</button>
@@ -1390,7 +1391,7 @@
           <div class="setting-desc" data-i18n-html="st.display.help_improve.desc_html"></div>
         </div>
         <label class="toggle">
-          <input type="checkbox" id="toggle-help-improve" checked>
+          <input type="checkbox" id="toggle-help-improve">
           <span class="toggle-slider"></span>
         </label>
       </div>

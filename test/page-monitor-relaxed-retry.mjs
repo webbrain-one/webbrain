@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { chromium, firefox } from 'playwright';
-import { createNativeActionMarker } from '../firefox-companion/session.mjs';
+import { createNativeActionMarker } from '../src/firefox-companion/session.mjs';
 
 const token = 'approved-retry-private-grant-token';
 const runToken = 'approved-retry-run';

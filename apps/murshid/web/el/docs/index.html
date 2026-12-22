@@ -1,0 +1,243 @@
+<!doctype html>
+<!-- Written by scripts/i18n/build.mjs from web/docs/index.html and scripts/i18n/el.json: edit those, then run npm run web:i18n. -->
+<html lang="el" data-hero="yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Τεκμηρίωση Murshid — Διατάξεις, ⌘T WebBrain, Adblock &amp; Τοπικό MCP</title>
+<meta name="description" content="Πλήρης οδηγός Murshid: εναλλαγή Chrome και Arc, WebBrain στο ⌘T, Ύπνος Καρτελών, HTTPS-Only, Adblock και Τοπικό MCP (--mcp).">
+<meta name="theme-color" content="#e2aa3a">
+<script>
+  try {
+    if (localStorage.getItem('murshid-hero') === 'red') {
+      document.documentElement.dataset.hero = 'red';
+      document.querySelector('meta[name="theme-color"]').content = '#9e1b2b';
+    }
+  } catch {}
+</script>
+<meta property="og:title" content="Τεκμηρίωση Murshid &amp; Οδηγός Agents">
+<meta property="og:description" content="Κλασικός Chrome ή Arc, WebBrain στο ⌘T, Αυστηρό Adblock, HTTPS-Only και τοπικός έλεγχος MCP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Murshid">
+<meta property="og:url" content="https://murshid.one/el/docs/">
+<meta property="og:image" content="https://murshid.one/art/murshid-social.png">
+<meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://murshid.one/el/docs/">
+<link rel="alternate" hreflang="en" href="https://murshid.one/docs/">
+<link rel="alternate" hreflang="tr" href="https://murshid.one/tr/docs/">
+<link rel="alternate" hreflang="ar" href="https://murshid.one/ar/docs/">
+<link rel="alternate" hreflang="fa" href="https://murshid.one/fa/docs/">
+<link rel="alternate" hreflang="hi" href="https://murshid.one/hi/docs/">
+<link rel="alternate" hreflang="az" href="https://murshid.one/az/docs/">
+<link rel="alternate" hreflang="he" href="https://murshid.one/he/docs/">
+<link rel="alternate" hreflang="el" href="https://murshid.one/el/docs/">
+<link rel="alternate" hreflang="ru" href="https://murshid.one/ru/docs/">
+<link rel="alternate" hreflang="uk" href="https://murshid.one/uk/docs/">
+<link rel="alternate" hreflang="x-default" href="https://murshid.one/docs/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .55 0"/>
+    </filter>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="../" aria-label="Αρχική σελίδα του Murshid">
+    <img src="../../art/murshid-icon.svg" alt="" width="34" height="34">
+    <span lang="en">Murshid</span>
+    <span class="badge" title="Το Murshid είναι αναπτυξιακή προεπισκόπηση">Προεπισκόπηση</span>
+  </a>
+  <div class="nav-end">
+    <a class="nav-link" href="../arc/">Για χρήστες Arc</a>
+    <a class="nav-link" href="./" aria-current="page">Τεκμηρίωση</a>
+    <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid στο GitHub"><svg><use href="#i-github"/></svg></a>
+    <a class="button small" href="../#get"><span>Αποκτήστε το Murshid</span></a>
+    <details class="lang" data-lang>
+      <summary aria-label="Γλώσσα: Ελληνικά"><svg><use href="#i-globe"/></svg><span lang="en" data-lang-code>EL</span></summary>
+      <ul>
+        <li><a href="../../docs/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+        <li><a href="../../tr/docs/" hreflang="tr" lang="tr" data-lang-link="tr">Türkçe</a></li>
+        <li><a href="../../ar/docs/" hreflang="ar" lang="ar" dir="rtl" data-lang-link="ar">العربية</a></li>
+        <li><a href="../../fa/docs/" hreflang="fa" lang="fa" dir="rtl" data-lang-link="fa">فارسی</a></li>
+        <li><a href="../../hi/docs/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
+        <li><a href="../../az/docs/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
+        <li><a href="../../he/docs/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
+        <li><a href="./" hreflang="el" lang="el" data-lang-link="el" aria-current="page">Ελληνικά</a></li>
+        <li><a href="../../ru/docs/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
+        <li><a href="../../uk/docs/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
+      </ul>
+    </details>
+    <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Εμφάνιση του πάνω μέρους με κόκκινο" title="Κόκκινο το πάνω μέρος" data-to-red="Κόκκινο το πάνω μέρος" data-to-yellow="Κίτρινο το πάνω μέρος"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="subhero" aria-labelledby="docs-hero-title">
+  <div class="hero-grain" aria-hidden="true"><svg width="100%" height="100%"><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>
+  <div class="hero-rays" aria-hidden="true"></div>
+  <div class="subhero-inner">
+    <p class="eyebrow">Αναφορά &amp; Agents</p>
+    <h1 id="docs-hero-title">Μέσα στον <em>Murshid.</em></h1>
+    <p class="lede">Πώς ο Murshid συνδυάζει οικεία περιήγηση Chromium, προαιρετικούς χώρους Arc, ενσωμάτωση WebBrain στο <code>⌘T</code>, προστασία και τοπικό MCP.</p>
+    <div class="cta">
+      <a class="button" href="#mcp"><span>Ρύθμιση τοπικού MCP</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="button ghost" href="../arc/">Μετάβαση από Arc;</a>
+    </div>
+  </div>
+</section>
+
+<div class="border-band" aria-hidden="true"></div>
+
+<div class="docs-shell">
+  <aside class="docs-toc" aria-label="Documentation sections">
+    <h2>Περιεχόμενα</h2>
+    <ul>
+      <li><a href="#layouts">Διατάξεις Chrome &amp; Arc</a></li>
+      <li><a href="#command-bar">Γραμμή εντολών &amp; WebBrain</a></li>
+      <li><a href="#tabs">Καρτέλες, Ύπνος, Peek &amp; Boosts</a></li>
+      <li><a href="#privacy">Adblock, HTTPS-Only &amp; Απόρρητο</a></li>
+      <li><a href="#mcp">Εξωτερικοί Agents (Τοπικό MCP)</a></li>
+      <li><a href="#shortcuts">Συντομεύσεις πληκτρολογίου</a></li>
+    </ul>
+  </aside>
+
+  <div class="docs-main">
+    <section class="doc-card" id="layouts">
+      <p class="num">01 · Διάταξη</p>
+      <h2>Κλασικός Chrome ή Πλαϊνή μπάρα Arc</h2>
+      <p>Στην πρώτη εκκίνηση ο Murshid ρωτά ποια διάταξη προτιμάτε και επιτρέπει εναλλαγή με ένα κλικ από <code>murshid://settings</code>, το μενού Προβολής ή τη γραμμή <code>&gt;</code>.</p>
+      <ul>
+        <li><strong>Κλασικός Chrome:</strong> οριζόντια μπάρα καρτελών, έγχρωμες ομάδες και πλαϊνό πλαίσιο WebBrain.</li>
+        <li><strong>Πλαϊνή μπάρα Arc:</strong> κάθετη στήλη με Χώρους, Αγαπημένα, Καρφιτσωμένα URL &amp; Φακέλους, Σήμερα και <strong>Αυτόματη Αρχειοθέτηση 24ω</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="command-bar">
+      <p class="num">02 · ⌘T + Γραμμή</p>
+      <h2>Αναζήτηση, εντολές &amp; WebBrain σε μία μπάρα</h2>
+      <p>Πατήστε <code>Cmd/Ctrl+L</code> ή <code>Cmd/Ctrl+K</code> παντού — και στη διάταξη Arc, το <code>Cmd/Ctrl+T</code> ανοίγει κατευθείαν τη γραμμή εντολών.</p>
+      <ul>
+        <li><strong>WebBrain Ask &amp; Act:</strong> ξεκινήστε με <code>@</code>, <code>?</code>, <code>/ask</code> ή <code>/act</code> (ή επιλέξτε <strong>Ask WebBrain</strong>) για άμεση αποστολή στο πλαϊνό WebBrain.</li>
+        <li><strong>Αναζήτηση ιστότοπου με Tab:</strong> πληκτρολογήστε <code>yt</code>, <code>gh</code>, <code>wiki</code>, <code>mdn</code>, <code>npm</code>, <code>reddit</code>, <code>g</code> ή <code>ddg</code> και πατήστε <kbd>Tab</kbd>.</li>
+        <li><strong>Γρήγορες λειτουργίες:</strong> πρόθεμα <code>&gt;</code> για ενέργειες ή <code>%</code> για φιλτράρισμα καρτελών, με τοπική κατάταξη προτιμήσεων.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="tabs">
+      <p class="num">03 · Καρτέλες &amp; Καμβάς</p>
+      <h2>Ύπνος καρτελών, Peek, Boosts &amp; Easels</h2>
+      <ul>
+        <li><strong>Ύπνος &amp; Απόρριψη:</strong> ανενεργές καρτέλες παγώνουν στα 30 λεπτά και αποφορτώνονται στις 4 ώρες· ξυπνούν με ένα κλικ.</li>
+        <li><strong>Επαναφορά συνεδρίας:</strong> ατομικά στιγμιότυπα επαναφέρουν παράθυρα, όρια, ομάδες και Χώρους (εκτός Ανώνυμης).</li>
+        <li><strong>Peek (<code>Shift+Κλικ</code>):</strong> ανοίγει συνδέσμους σε αιωρούμενη κάρτα· <kbd>Esc</kbd> κλείνει, <kbd>Cmd/Ctrl+O</kbd> μετατρέπει σε καρτέλα.</li>
+        <li><strong>Boosts &amp; Easels:</strong> CSS/JS και Shadow-DOM zapper στο <code>murshid://boost</code>, και τοπικές σημειώσεις/σχέδια στο <code>murshid://easel</code>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="privacy">
+      <p class="num">04 · Προστασία</p>
+      <h2>Λειτουργίες Adblock, HTTPS-Only &amp; Ανώνυμη</h2>
+      <ul>
+        <li><strong>Αποκλεισμός διαφημίσεων:</strong> EasyList, EasyPrivacy &amp; Unbreak με ασπίδα ιστότοπου, <strong>Αυστηρή</strong> λειτουργία, προσαρμοσμένους κανόνες και λίστες.</li>
+        <li><strong>Λειτουργία HTTPS-Only:</strong> αναβαθμίζει αιτήματα HTTP (παραλείπει <code>localhost</code>/τοπικά), ανιχνεύει βρόχους υποβάθμισης και προσφέρει εξαίρεση <em>Συνέχεια σε HTTP</em>.</li>
+        <li><strong>Μη αποκλειστικές άδειες &amp; Ανώνυμη:</strong> λεπτή άνω μπάρα ανά προέλευση· Ανώνυμα παράθυρα (<kbd>Cmd/Ctrl+Shift+N</kbd>) χωρίς ιστορικό.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="mcp">
+      <p class="num">05 · Agents</p>
+      <h2>Τοπικό MCP για εξωτερικούς Agents</h2>
+      <p>Ο Murshid λειτουργεί προαιρετικά ως τοπικός διακομιστής MCP (απενεργοποιημένος εξ αρχής) για Claude Code, Cursor ή Codex χωρίς κανένα ανοιχτό TCP port.</p>
+
+      <h3>Σύνδεση μέσω γέφυρας stdio</h3>
+      <p>Ενεργοποιήστε το <strong>External Agents (MCP)</strong> στο <code>murshid://settings</code> και αντιγράψτε το JSON στον πελάτη MCP:</p>
+      <pre class="code-block"><code>{
+  "mcpServers": {
+    "murshid": {
+      "command": "/path/to/Murshid",
+      "args": ["--mcp"]
+    }
+  }
+}</code></pre>
+      <p>Το <code>--mcp</code> γεφυρώνει JSON-RPC 2.0 πάνω από stdin/stdout μέσω ιδιωτικού Unix socket (<code>&lt;profile&gt;/mcp.sock</code>, <code>0600</code>) ή Windows named pipe.</p>
+
+      <h3>Ενσωματωμένα όρια ασφαλείας</h3>
+      <ul>
+        <li><strong>Έγκριση ανά πελάτη:</strong> κάθε νέος agent απαιτεί επιβεβαίωση στη μπάρα προτού καλέσει εργαλείο.</li>
+        <li><strong>Απομόνωση ιδιωτικών &amp; εσωτερικών:</strong> Ανώνυμα παράθυρα και εσωτερικές διευθύνσεις (<code>murshid://</code>, <code>file://</code>, <code>chrome://</code>, <code>chrome-extension://</code>) μπλοκάρονται.</li>
+        <li><strong>Προστασία διαπιστευτηρίων:</strong> κωδικοί αποκρύπτονται/θολώνουν, αφαιρούνται headers αυθεντικοποίησης, και τα <code>page_eval</code> / <code>history_search</code> απαιτούν ρητή ενεργοποίηση.</li>
+        <li><strong>Ορατό κουμπί Διακοπής:</strong> ενέργειες τροποποίησης εμφανίζουν το <em>“&lt;Agent&gt; is using Murshid”</em> με άμεσο κουμπί <strong>Διακοπή</strong>.</li>
+      </ul>
+
+      <h3>Διαθέσιμα εργαλεία MCP (19)</h3>
+      <ul class="tool-pills">
+        <li>tabs_list</li><li>tab_open</li><li>tab_focus</li><li>tab_close</li><li>tab_move</li><li>group_create</li>
+        <li>page_read</li><li>page_snapshot</li><li>page_click</li><li>page_type</li><li>page_select</li><li>page_wait</li>
+        <li>page_screenshot</li><li>page_console</li><li>page_network</li><li>page_batch</li><li>permissions_pending</li>
+        <li>page_eval</li><li>history_search</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="shortcuts">
+      <p class="num">06 · Αναφορά</p>
+      <h2>Συντομεύσεις πληκτρολογίου</h2>
+      <p>Εύρεση (<kbd>Mod+F</kbd>), Παλέτα (<kbd>Mod+K</kbd>) και Αποθήκευση/Πλαϊνή (<kbd>Mod+S</kbd>) προηγούνται στη σελίδα ιστού.</p>
+      <table class="kv-table">
+        <thead>
+          <tr>
+            <th>Πλήκτρα</th>
+            <th>Ενέργεια</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>T</kbd></td><td>Γραμμή εντολών (Arc) ή Νέα καρτέλα (Κλασικός Chrome)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>L</kbd> / <kbd>K</kbd></td><td>Εστίαση γραμμής διεύθυνσης / εντολών (<code>@</code>, <code>/act</code>, <code>&gt;</code>, <code>%</code>)</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd> / <kbd>\</kbd></td><td>Εναλλαγή πλαϊνής μπάρας Arc</td></tr>
+          <tr><td><kbd>Shift</kbd> + Click</td><td>Άνοιγμα συνδέσμου σε Peek (<kbd>Esc</kbd> κλείνει, <kbd>Cmd/Ctrl+O</kbd> καρτέλα)</td></tr>
+          <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd></td><td>Εναλλαγή πλαϊνού πλαισίου WebBrain</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>Νέο Ανώνυμο παράθυρο</td></tr>
+          <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td>Εκ νέου άνοιγμα κλειστής καρτέλας</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-mark" aria-hidden="true"><span class="arabic" lang="ar">مرشد</span></div>
+  <div class="footer-row">
+    <a class="brand" href="../"><img src="../../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
+    <nav aria-label="Υποσέλιδο">
+      <a href="../">Αρχική</a>
+      <a href="../arc/">Για χρήστες Arc</a>
+      <a href="https://webbrain.one" lang="en">WebBrain</a>
+      <a href="https://webbrain.one/companion/" lang="en">Companion</a>
+      <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>
+      <a href="https://webbrain.one/privacy">Απόρρητο</a>
+    </nav>
+    <p>GPL-3.0-or-later · Φυλλομετρητής Chromium ανοιχτού κώδικα με ενσωματωμένο WebBrain.</p>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

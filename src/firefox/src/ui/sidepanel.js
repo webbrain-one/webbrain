@@ -1,5 +1,8 @@
+import { appendRecommendations, installPageActions } from './page-actions.js';
+import { installResponseShare } from './response-share.js';
 import { requestVisualDataConsent } from '../trace/research-consent.js';
 import { DECISION_SETTINGS_KEYS, browserDecisionBackboneRequested, decisionFeatureEnabled, resolveDecisionConfig } from '../agent/decision-config.js';
+import { openPromptLibrary } from './prompt-library.js';
 import { historyRecoveryMetadata } from '../chat-history-recovery.js';
 import { renderPageFeedbackNote } from './page-feedback-ui.js';
 import { appendGeneratedMedia, restoreGeneratedMedia } from './generated-media-view.js';
@@ -17,6 +20,7 @@ import { createTimeoutRing, updateTimeoutRing } from './timeout-ring.js';
 import { mountActivityBrain } from './activity-brain.js';
 import { createComposerModePins } from './composer-mode-pin.js';
 import { t, getLocale, setLocale, LANGUAGES, applyDOMTranslations, translationsForKey } from './i18n.js';
+import { bindScreenshotMarkup } from './screenshot-markup.js';
 import { CAPABILITY_LABEL, PERMISSION_GATE_SESSION_OFF_KEY, uploadApprovalCard } from '../agent/permission-gate.js';
 import { sanitizeMarkdownLinks, linkifyPlainUrls } from './markdown-link.js';
 import { installChatLinkIcons } from './chat-link-icons.js';
@@ -32,7 +36,7 @@ import {
   saveUiScale,
   uiScaleShortcutAction,
 } from './ui-scale.js';
-import { buildRecommendedActions, isDocumentTabUrl, shouldShowRecommendedActions } from './recommended-actions.js';
+import { buildRecommendedActions, isDocumentTabUrl, recommendedActionLimit, shouldShowRecommendedActions } from './recommended-actions.js';
 import { createContextMenuPromptHandler } from './context-menu-prompts.js';
 import { createNewtabHandoff, NEWTAB_HANDOFF_TARGET_PANEL, NEWTAB_HANDOFF_TARGET_TAB_CHAT } from './newtab-handoff.js'; // @firefox-only
 import {
@@ -187,7 +191,7 @@ if (globalThis.browser?.storage?.onChanged) {
   let selectedLocalModelIndex = 0;
   let cloudReady = false;
   // Safari's research retention is an explicit opt-in, off by default.
-  let persistedHelpImprove = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain !== false;
+  let persistedHelpImprove = isSafariWebExtension() ? safariResearchEnabled() : stored.helpImproveWebBrain === true;
   let helpImproveSavePromise = Promise.resolve(true);
 
   if (helpImproveCheckbox) {
@@ -772,7 +776,6 @@ const storeReviewFeedbackEl = document.getElementById('store-review-feedback');
 const scheduledJobsEl = document.getElementById('scheduled-jobs');
 const stopBtn = document.getElementById('btn-stop');
 const RECOMMENDED_ACTIONS_COLLAPSED_KEY = 'recommendedActionsCollapsed';
-const WEBBRAIN_PROMOTION_ACTION_IDS = new Set(['tweet-webbrain', 'post-webbrain-linkedin']);
 const PLACEHOLDER_ROTATION_INTERVAL_MS = 10_000;
 const ASK_PLACEHOLDER_KEYS = [
   'sp.input.ask_placeholder',
@@ -782,12 +785,14 @@ const ASK_PLACEHOLDER_KEYS = [
 const AUTO_PLACEHOLDER_KEYS = [ASK_PLACEHOLDER_KEYS[0], 'sp.input.act_placeholder', ...ASK_PLACEHOLDER_KEYS.slice(1)];
 const PERMISSION_REMINDER_PLACEHOLDER_KEY = 'sp.input.placeholder_tip.skip_permissions';
 let pendingAnswerSelection = null;
+let responseShareController = null;
 let selectionAskActionRefreshFrame = null;
 let selectionAskActionRefreshTimer = null;
 let selectionAskActionLocale = '';
 let selectionAskActionLabel = '';
 const SLASH_COMMANDS = [
   { value: '/help', usage: '/help', descriptionKey: 'sp.slash.help', action: 'show', outOfBand: true },
+  { value: '/prompts', usage: '/prompts [search]', descriptionKey: 'sp.slash.prompts', action: 'show', acceptsPayload: true },
   {
     value: '/schedule',
     usage: '/schedule [prompt] | /schedule --list',
@@ -1233,7 +1238,6 @@ const standaloneRagReadiness = isStandaloneWindow && standaloneRagReadinessRoot
   : null;
 standaloneRagReadinessRoot?.classList.add('hidden');
 let recommendedActionsCollapsed = false;
-let webbrainPromotionHasAnimated = false;
 let slashCommandMatches = [];
 let slashCommandSelectedIndex = 0;
 let busySlashNoticeLastShownAt = 0;
@@ -2808,7 +2812,7 @@ function nodeHasAssistantRenderableContent(node) {
   if (node.nodeType !== 1) return false;
   // Copy controls accompany output; their invisible labels must not reveal
   // an empty reply after its text is cleared or its progress log is hidden.
-  if (node.matches?.('.msg-copy-btn, .code-copy-btn')) return false;
+  if (node.matches?.('.msg-copy-btn, .msg-share-btn, .code-copy-btn, .pa-evidence')) return false;
   if (!progressContentNodeIsVisible(node)) return false;
   if (node.matches?.(ASSISTANT_RENDERABLE_ELEMENT_SELECTOR)) return true;
   for (const child of node.childNodes || []) {
@@ -2933,7 +2937,7 @@ function extractChatHistoryMessages(root = messagesEl) {
     msgEl.querySelector('.message-text')?.dataset.responseIncomplete !== 'true'
   )).map((msgEl, index) => {
     const clone = msgEl.cloneNode(true);
-    clone.querySelectorAll('button, input, textarea, select, .msg-copy-btn, .code-copy-btn, .error-retry-btn')
+    clone.querySelectorAll('button, input, textarea, select, .msg-copy-btn, .msg-share-btn, .code-copy-btn, .error-retry-btn')
       .forEach((el) => el.remove());
     const textEl = clone.querySelector('.message-text') || clone.querySelector('.slash-command-text')
       || clone.querySelector('.message-content') || clone;
@@ -5894,6 +5898,7 @@ async function switchToTab(newTabId) {
       captureInputDraftForTab(outgoingTabId);
     }
 
+    document.querySelector('dialog.prompt-library[open]')?.close();
     currentTabId = newTabId;
     currentAssistantEl = null;
     resetChatNavigation();
@@ -6597,29 +6602,6 @@ function hideRecommendedActions() {
   recommendedActionsEl.classList.add('hidden');
 }
 
-function createWebbrainPromotionIcon(actionId) {
-  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  icon.classList.add('recommended-action-icon');
-  icon.setAttribute('viewBox', '0 0 24 24');
-  icon.setAttribute('aria-hidden', 'true');
-  icon.setAttribute('focusable', 'false');
-
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', actionId === 'post-webbrain-linkedin'
-    ? 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9H7.12v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z'
-    : 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z');
-  icon.appendChild(path);
-  return icon;
-}
-
-function animateWebbrainPromotionOnce() {
-  if (webbrainPromotionHasAnimated || recommendedActionsCollapsed) return;
-  const promotionAction = recommendedActionsListEl?.querySelector('.recommended-action-chip-promotion');
-  if (!promotionAction) return;
-  promotionAction.classList.add('recommended-action-chip-promotion-enter');
-  webbrainPromotionHasAnimated = true;
-}
-
 function updateRecommendedActionsCollapsedState() {
   if (!recommendedActionsEl) return;
   recommendedActionsEl.classList.toggle('collapsed', recommendedActionsCollapsed);
@@ -6637,7 +6619,6 @@ function updateRecommendedActionsCollapsedState() {
 function setRecommendedActionsCollapsed(collapsed, { persist = true } = {}) {
   recommendedActionsCollapsed = Boolean(collapsed);
   updateRecommendedActionsCollapsedState();
-  animateWebbrainPromotionOnce();
   if (persist) {
     void browser.storage.local.set({ [RECOMMENDED_ACTIONS_COLLAPSED_KEY]: recommendedActionsCollapsed }).catch(() => {});
   }
@@ -6667,6 +6648,54 @@ document.addEventListener('wb-locale-changed', () => {
   void refreshRecommendedActions();
 });
 
+function videoDownloadControl(button, options) {
+  const group = document.createElement('div');
+  group.className = 'recommended-video-download';
+  const select = document.createElement('select');
+  const label = t('sp.recommended.download_options');
+  select.title = label;
+  select.setAttribute('aria-label', label);
+  const placeholder = new Option(label, '');
+  placeholder.hidden = true;
+  select.appendChild(placeholder);
+  options.forEach((option, index) => select.add(new Option(option.label, String(index))));
+  select.addEventListener('change', () => {
+    const action = options[select.value];
+    select.value = '';
+    if (action && select.isConnected) void runRecommendedAction(action);
+  });
+  group.append(button, select);
+  return group;
+}
+
+function sharePageControl(button, options, sourceUrl = '') {
+  const group = document.createElement('div');
+  group.className = 'recommended-share-page';
+  const select = document.createElement('select');
+  const label = t('sp.recommended.share.options');
+  select.title = label;
+  select.setAttribute('aria-label', label);
+  const placeholder = new Option(label, '');
+  placeholder.hidden = true;
+  select.appendChild(placeholder);
+  const resolved = options.map((option) => (sourceUrl && !option.sourceUrl ? { ...option, sourceUrl } : option));
+  resolved.forEach((option, index) => select.add(new Option(option.optionLabel || option.label, String(index))));
+  select.addEventListener('change', () => {
+    const action = resolved[select.value];
+    select.value = '';
+    if (action && select.isConnected) void runRecommendedAction(action);
+  });
+  button.setAttribute('aria-haspopup', 'listbox');
+  button.addEventListener('click', () => {
+    select.focus();
+    try {
+      if (typeof select.showPicker === 'function') select.showPicker();
+    } catch { /* focus stays on the outlet picker when showPicker is unavailable */ }
+  });
+  group.append(button, select);
+  return group;
+}
+
 async function refreshRecommendedActions() {
   const requestId = ++recommendationsRequestId;
   if (!recommendedActionsEl || !recommendedActionsListEl || !shouldShowRecommendedActions({
@@ -6695,29 +6724,28 @@ async function refreshRecommendedActions() {
     }
     if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     const sourceUrl = typeof pageInfo?.url === 'string' ? pageInfo.url : '';
-    const webbrainPromotionVariant = Math.random() < 0.5 ? 'linkedin' : 'x';
-    // Paper and PDF contexts carry up to six useful actions; give a document
-    // tab the extra pill slots instead of silently dropping one.
-    const maxActions = isDocumentTabUrl(sourceUrl) ? 6 : 4;
-    const actions = buildRecommendedActions(pageInfo, { max: maxActions, webbrainPromotionVariant });
+    const maxActions = recommendedActionLimit(sourceUrl);
+    const actions = buildRecommendedActions(pageInfo, { max: maxActions });
+    const videoOptionsAvailable = actions.some(action => action.videoOptions)
+      && await sendToBackground('video_download_options_available', { tabId }).catch(() => false);
+    if (requestId !== recommendationsRequestId || currentTabId !== tabId || isProcessing) return;
     recommendedActionsListEl.replaceChildren();
-    actions.forEach((action) => {
+    appendRecommendations(recommendedActionsListEl, actions, (action) => {
       const actionForClick = sourceUrl ? { ...action, sourceUrl } : action;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'recommended-action-chip';
       btn.textContent = action.label;
       btn.dataset.actionId = action.id;
-      if (WEBBRAIN_PROMOTION_ACTION_IDS.has(action.id)) {
-        btn.classList.add('recommended-action-chip-promotion');
-        btn.prepend(createWebbrainPromotionIcon(action.id));
+      if (action.shareOptions?.length) {
+        return sharePageControl(btn, action.shareOptions, sourceUrl);
       }
       btn.dataset.prompt = action.prompt;
       btn.addEventListener('click', () => runRecommendedAction(actionForClick));
-      recommendedActionsListEl.appendChild(btn);
+      return videoOptionsAvailable === true && action.videoOptions
+        ? videoDownloadControl(btn, action.videoOptions) : btn;
     });
     recommendedActionsEl.classList.toggle('hidden', actions.length === 0);
-    animateWebbrainPromotionOnce();
   } catch {
     if (requestId === recommendationsRequestId) hideRecommendedActions();
   }
@@ -9608,6 +9636,7 @@ function bindScreenshotSaveButton(btn) {
 
 function rebindScreenshotSaveButtons(root = document) {
   root.querySelectorAll?.('.screenshot-save-btn').forEach(bindScreenshotSaveButton);
+  bindScreenshotMarkup(root);
 }
 
 function addScreenshotResultMessage(dataUrl, options = {}) {
@@ -9778,6 +9807,30 @@ async function parseSlashCommands(text, tabId = currentTabId, options = {}) {
 
   if (action === 'help') {
     addPersistentSlashMessage(systemHtml(buildSlashCommandDetailHtml(command)));
+    return '';
+  }
+
+  if (command.value === '/prompts') {
+    const active = () => tabSwitchTransitionId == null && sameTabId(tabId, currentTabId) && sameTabId(tabId, renderedTabId);
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!active()) return '';
+    if (!tab || tab.incognito !== false) {
+      showComposerToast(t('sp.prompts.private'));
+      return '';
+    }
+    await openPromptLibrary({
+      active, query: payload, toast: message => showComposerToast(message),
+      isCommand: value => value.trimStart().startsWith('/') || !!parseTrailingRunCaptureDirective(value),
+      insert(value) {
+        if (!active() || inputEl.value || isProcessing) return false;
+        resetComposerHistoryNavigation(tabId);
+        inputEl.value = value;
+        inputEl.setSelectionRange(value.length, value.length);
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        inputEl.focus();
+        return true;
+      },
+    });
     return '';
   }
 
@@ -11081,6 +11134,9 @@ function expirePlanReviewCards({
       if (isPlanReviewTimeoutTerminal(textEl.textContent)) {
         textEl.replaceChildren(historyNote);
         assistantEl.querySelector('.msg-copy-btn')?.remove();
+        assistantEl.querySelector('.msg-share-btn')?.remove();
+        assistantEl.querySelector('.pa-evidence')?.remove();
+        assistantEl.querySelector('.message-actions')?.remove();
       } else {
         // Anything already streamed before the plan card is real output; keep it.
         textEl.appendChild(historyNote);
@@ -14139,7 +14195,7 @@ function selectedAssistantAnswer() {
   const endTextElement = assistantAnswerElementForSelectionNode(range.endContainer);
   const text = selectionTextFromRange(range) || String(range.toString?.() || '').trim();
   if (!selectionIsQuoteable({ startTextElement, endTextElement, text })) return null;
-  return { range, text };
+  return { range, text, assistantEl: startTextElement };
 }
 
 function ensureSelectionAskActionEl() {
@@ -14169,6 +14225,7 @@ function dismissSelectionAskAction() {
   }
   pendingAnswerSelection = null;
   selectionAskActionEl?.classList.add('hidden');
+  responseShareController?.hideSelection();
 }
 
 function positionSelectionAskAction(range) {
@@ -14226,6 +14283,7 @@ function showSelectionAskAction(selected) {
   if (!selected?.text || !ensureSelectionAskActionEl()) return;
   pendingAnswerSelection = {
     text: selected.text,
+    assistantEl: selected.assistantEl || null,
     range: typeof selected.range?.cloneRange === 'function'
       ? selected.range.cloneRange()
       : selected.range,
@@ -14233,6 +14291,7 @@ function showSelectionAskAction(selected) {
   applySelectionAskActionLabel();
   selectionAskActionEl.classList.remove('hidden');
   positionSelectionAskAction(pendingAnswerSelection.range);
+  responseShareController?.syncSelection(pendingAnswerSelection, selectionAskActionEl);
 }
 
 function scheduleSelectionAskActionRefresh() {
@@ -14249,6 +14308,7 @@ function scheduleSelectionAskActionRefresh() {
 
 function handleSelectionAskPointerDown(event) {
   if (selectionAskActionEl?.contains(event.target)) return;
+  if (event.target?.closest?.('#selection-share-action')) return;
   dismissSelectionAskAction();
 }
 
@@ -15226,6 +15286,29 @@ function addMessageCopyButton(msgEl) {
   if (!content) return;
   const existing = content.querySelector('.msg-copy-btn:not(.scratchpad-copy-btn)');
   if (existing) {
+    let actions = existing.closest('.message-actions');
+    if (!actions || actions.parentNode !== content) {
+      // Legacy/restored markup kept the footer buttons as direct children
+      // of .message-content (a floated Share beside a block Copy, which did
+      // not share a line); move them into the flex row so they align.
+      actions = content.querySelector(':scope > .message-actions');
+      if (!actions) {
+        actions = document.createElement('div');
+        actions.className = 'message-actions';
+        content.appendChild(actions);
+      }
+      const evidence = content.querySelector(':scope > .pa-evidence');
+      if (evidence) actions.prepend(evidence);
+      actions.appendChild(existing);
+    }
+    if (document.getElementById('response-share') && msgEl.matches('.message.assistant') && !content.querySelector('.msg-share-btn')) {
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'msg-share-btn';
+      share.textContent = t('sp.share.btn');
+      share.title = t('sp.share.message.title');
+      existing.after(share);
+    }
     bindMessageCopyButton(existing);
     return existing;
   }
@@ -15233,8 +15316,27 @@ function addMessageCopyButton(msgEl) {
   btn.className = 'msg-copy-btn';
   btn.textContent = t('sp.copy');
   btn.title = t('sp.copy.message.title');
+  const actions = document.createElement('div');
+  actions.className = 'message-actions';
+  if (document.getElementById('page-actions') && msgEl.matches('.message.assistant') && !content.querySelector('.pa-evidence')) {
+    // The answer is matched only when the user asks. Restored buttons use delegation.
+    const evidence = document.createElement('button');
+    evidence.type = 'button';
+    evidence.className = 'pa-evidence';
+    evidence.textContent = t('sp.page.evidence');
+    actions.append(evidence);
+  }
+  actions.appendChild(btn);
+  if (document.getElementById('response-share') && msgEl.matches('.message.assistant') && !content.querySelector('.msg-share-btn')) {
+    const share = document.createElement('button');
+    share.type = 'button';
+    share.className = 'msg-share-btn';
+    share.textContent = t('sp.share.btn');
+    share.title = t('sp.share.message.title');
+    actions.append(share);
+  }
   bindMessageCopyButton(btn);
-  content.appendChild(btn);
+  content.appendChild(actions);
   return btn;
 }
 
@@ -15460,8 +15562,11 @@ async function sendToBackground(action, data = {}) {
 }
 
 async function handleGlobalKeydown(e) {
+  if (e.target?.closest?.('dialog[open].explain-area, #page-actions[open], #response-share[open]')) return;
   if (e.defaultPrevented) return;
+  if (e.target?.closest?.('dialog.screenshot-markup[open]')) return;
 
+  if (e.target?.closest?.('dialog.prompt-library[open]')) return;
   const scaleAction = uiScaleShortcutAction(e);
   if (scaleAction) {
     e.preventDefault();
@@ -17184,6 +17289,88 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('wb-locale-changed', () => standaloneRagReadiness?.render());
 globalThis.addEventListener('pagehide', () => standaloneRagReadiness?.close(), { once: true });
 startInputPlaceholderRotation();
+if (!isStandaloneWindow) {
+  installPageActions({
+    tab: () => currentTabId,
+    busy: () => isProcessing || isConversationClearInProgress(currentTabId),
+    hasDraft: () => !!inputEl.value.trim() || isAttachmentReadPendingForTab(currentTabId)
+      || getPendingAttachmentsForTab(currentTabId, { create: false }).length > 0,
+    scoped: () => isSelectionGroundedForTab(),
+    toast: showComposerToast,
+    readInfo: tabId => sendToBackground('get_page_info', { tabId }),
+    run: runRecommendedAction,
+    compare: (tabId, label, prompt) => {
+      inputEl.value = label;
+      autoResizeInput();
+      return sendMessage({
+        __mode: 'ask', __agentTabId: tabId, __agentDisplayText: label, __agentPrompt: prompt,
+        sourceGrounding: SELECTION_ONLY_SOURCE_GROUNDING, selectionAction: 'custom',
+      });
+    },
+    stage: async (file, tabId) => {
+      const count = getPendingAttachmentsForTab(tabId).length;
+      await handleAttachedFiles([file], tabId);
+      if (tabId !== currentTabId || getPendingAttachmentsForTab(tabId).length <= count) return;
+      if (!inputEl.value.trim()) {
+        inputEl.value = '/ask ' + t('sp.page.explainDraft');
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      inputEl.focus();
+    },
+  });
+  responseShareController = installResponseShare({
+    tab: () => currentTabId,
+    toast: showComposerToast,
+    uiScaleZoom,
+    model: (assistantEl) => String(assistantEl?.dataset?.model || '').trim(),
+    mode: (assistantEl) => {
+      const runMode = String(assistantEl?.dataset?.runMode || '').trim().toLowerCase();
+      return ['ask', 'act', 'dev'].includes(runMode) ? runMode : '';
+    },
+    dismissSelection: dismissSelectionAskAction,
+    selectedTextForAssistant: (assistantEl) => {
+      const sel = selectedAssistantAnswer();
+      return sel && sel.assistantEl === assistantEl ? sel.text : '';
+    },
+    getMessageText: (assistantEl) => {
+      const textEl = assistantEl?.querySelector('.message-text');
+      if (!textEl) return '';
+      if (textEl.querySelector('.flashcard-deck')) return historyTextFromElement(textEl).trim();
+      return textEl.innerText || textEl.textContent || '';
+    },
+    getTab: (tabId) => browser.tabs.get(tabId),
+    deviceId: async () => {
+      if (webbrainCloudDeviceGuid) return webbrainCloudDeviceGuid;
+      const result = await sendToBackground('get_providers').catch(() => null);
+      return result?.providers?.webbrain_cloud?.deviceGuid || '';
+    },
+    readTrace: async (tabId, runId) => {
+      if (!runId) return null;
+      try {
+        if (tabId != null) {
+          await sendToBackground('export_traces', { tabId, full: true }).catch(() => null);
+        }
+        const store = await import('../trace/recorder.js');
+        const run = await store.getRun(runId);
+        if (!run?.runId) return null;
+        const events = await store.getRunEvents(run.runId);
+        return { run, events };
+      } catch {
+        return null;
+      }
+    },
+    captureScreenshot: async (tabId) => {
+      if (tabId == null) return null;
+      try {
+        const res = await sendToBackground('capture_viewport_screenshot', { tabId });
+        if (!res?.ok) return null;
+        return res.modelDataUrl || res.dataUrl || null;
+      } catch {
+        return null;
+      }
+    },
+  });
+}
 init();
 
 

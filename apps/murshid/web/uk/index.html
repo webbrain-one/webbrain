@@ -86,6 +86,8 @@
     <span class="badge" title="Murshid — це експериментальна версія">Прев’ю</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/">Для користувачів Arc</a>
+    <a class="nav-link" href="docs/">Документація</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid на GitHub"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span>Завантажити Murshid</span></a>
     <details class="lang" data-lang>
@@ -100,7 +102,7 @@
         <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
         <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el">Ελληνικά</a></li>
         <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
-        <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk" aria-current="page">Українська</a></li>
+        <li><a href="./" hreflang="uk" lang="uk" data-lang-link="uk" aria-current="page">Українська</a></li>
       </ul>
     </details>
     <button class="hue" type="button" data-hue aria-pressed="false" aria-label="Показати верхню частину червоним" title="Зробити верхню частину червоною" data-to-red="Зробити верхню частину червоною" data-to-yellow="Зробити верхню частину жовтою"><span></span></button>
@@ -121,6 +123,9 @@
       <a class="button" href="#get" data-get data-win="Завантажити для Windows" data-mac="Завантажити для macOS" data-linux="Завантажити для Linux"><span>Завантажити Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one">Познайомтеся з WebBrain</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/">Переходите з Arc?</a> · <a href="docs/#mcp">Локальний MCP для агентів</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -157,7 +162,7 @@
   <header class="section-head">
     <p class="eyebrow">Що несе з собою наставник</p>
     <h2 id="carries-title">Повноцінний браузер,<br><em>і розум для нього.</em></h2>
-    <p>Усе, чого ви очікуєте від Chrome, — агент WebBrain вплетається в саму основу, а не прикручується зверху.</p>
+    <p>Тримайте вкладки в порядку й звертайтеся по допомогу до WebBrain прямо на сторінці.</p>
   </header>
 
   <div class="cards">
@@ -166,53 +171,82 @@
         <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#1 Перегляд</p>
-      <h3>Chromium із вкладками</h3>
-      <p>Вкладки, які можна перетягувати й повторно відкривати, адресний рядок, що ще й шукає, завантаження, пошук на сторінці, масштаб, інструменти розробника й скорочення, які ваші руки вже знають.</p>
+      <h3>Вкладки там, де зручно</h3>
+      <p>Залиште вкладки вгорі або перемістіть їх на бічну панель. Групуйте сторінки за темами й продовжуйте з того місця, де зупинилися.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#2 Питайтесь і дійте</p>
-      <h3>WebBrain у бічній панелі</h3>
-      <p>Запитуйте про будь-яку сторінку, PDF чи виділений текст. Або скажіть, що потрібно зробити, — він заповнить форми, клацне всі кроки й порівне вкладки за вас.</p>
+      <p class="num">#2 Запитайте й дійте</p>
+      <h3>Допомога на будь-якій сторінці</h3>
+      <p>Попросіть WebBrain стисло переказати зміст PDF або заповнити форму. Стежте за його діями й зупиняйте роботу одним клацанням.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-tray.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#3 Трей</p>
-      <h3>Ваші підписки на ШІ — з трея</h3>
-      <p>WebBrain Companion працює в системному треї й надає WebBrain ваші підписки Claude, ChatGPT, Gemini, Grok, Kimi, Muse і Devin через 127.0.0.1. Ключі API не потрібні.</p>
+      <p class="num">#3 Підписки</p>
+      <h3>Скористайтеся своєю підпискою на ШІ</h3>
+      <p>Увійдіть у ChatGPT, Claude або Gemini через WebBrain Companion. На панелі інструментів видно, скільки залишилося до ліміту.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#4 Нова вкладка</p>
-      <h3>Нова вкладка, що слухає</h3>
-      <p>Кожна нова вкладка відкривається на сторінці WebBrain: наберіть запитання, задачу чи пошуковий запит — і все потрапить прямо в панель. Вже встановлено й увімкнено.</p>
+      <p class="num">#4 Командний рядок</p>
+      <h3>Знайдіть потрібну вкладку</h3>
+      <p>Введіть кілька слів, щоб знайти відкриту вкладку. У тому ж рядку можна шукати в інтернеті або поставити запитання WebBrain.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-local.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#5 Локально</p>
-      <h3>Моделі на вашому комп’ютері</h3>
-      <p>Companion може локально запускати Bonsai 2 27B від PrismML і модель рішень WebBrain d1 — підібрані під ваш GPU, перевірені за SHA-256.</p>
+      <p class="num">#5 Локальний ШІ</p>
+      <h3>Запускайте ШІ на своєму комп’ютері</h3>
+      <p>WebBrain Companion перевірить, скільки пам’яті має ваш комп’ютер, і допоможе встановити відповідну модель ШІ.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-open.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#6 Відкритість</p>
-      <h3>Відкрите від початку до кінця</h3>
-      <p>GPL-3.0, розробка відкрита разом із WebBrain. У браузері немає телеметрії. Читайте кожен рядок, що доторкається ваших сторінок.</p>
+      <p class="num">#6 Відкритий код</p>
+      <h3>Дізнайтеся, як працює Murshid</h3>
+      <p>Кожен може прочитати код і дізнатися, як Murshid обробляє ваші дані. Браузер не надсилає звітів про використання.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-arc.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#7 Режим Arc</p>
+      <h3>Окремий простір для кожного проєкту</h3>
+      <p class="card-text">Виберіть для кожного проєкту свій колір і набір вкладок. Збирайте нотатки, посилання й ескізи на одній дошці.</p>
+      <a class="card-link" href="arc/">Ласкаво просимо, користувачі Arc →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-protection.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#8 Захист</p>
+      <h3>Менше шуму в мережі</h3>
+      <p class="card-text">Murshid блокує рекламу й трекери. Щоб звільнити пам’ять, він може призупиняти роботу вкладок, якими ви не користуєтеся.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-mcp.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#9 Для розробників</p>
+      <h3>Під’єднайте інструменти розробки</h3>
+      <p class="card-text">Ви вирішуєте, чи дозволяти Claude Code або Cursor читати сторінки й натискати кнопки. Вкладки в режимі інкогніто для них недоступні.</p>
+      <a class="card-link" href="docs/#mcp">Налаштувати MCP →</a>
     </article>
   </div>
 </section>
@@ -278,29 +312,29 @@
       <h3>Windows</h3>
       <p>10 та 11, x64. На Arm64 працює з вихідного коду.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-windows-x64-setup.exe" download>Завантажити установник</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.11-windows-x64-setup.exe" download>Завантажити установник</a>
       </div>
-      <span class="status">0.1.9 · x64 · 160 MB</span>
+      <span class="status">0.1.11 · x64 · 160 MB</span>
       <p class="fine">Ще не підписаний кодом, тому Windows SmartScreen може його зупинити: виберіть <b>Додаткові відомості</b>, а потім <b>Усе одно запустити</b>.</p>
     </article>
     <article class="platform" data-platform="mac" data-you="Ваша система">
       <h3>macOS</h3>
       <p>12 Monterey і новіші, Apple Silicon та Intel.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.8-macos-universal.dmg" download>Завантажити установник</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.11-macos-universal.dmg" download>Завантажити установник</a>
       </div>
-      <span class="status">0.1.8 · Apple Silicon та Intel · 298 MB</span>
-      <p class="fine">Apple не проходила нотаризацію: клацніть програму правою кнопкою та виберіть <b>Відкрити</b> або скористайтеся <b>Системні налаштування &gt; Конфіденційність і безпека &gt; Усе одно відкрити</b>.</p>
+      <span class="status">0.1.11 · Apple Silicon та Intel · 298 MB</span>
+      <p class="fine">Програму підписано сертифікатом Developer ID. Вона не пройшла нотаризацію Apple. Якщо macOS блокує запуск, відкрийте <b>Системні параметри &gt; Приватність і безпека</b> і виберіть <b>Усе одно відкрити</b>.</p>
     </article>
     <article class="platform" data-platform="linux" data-you="Ваша система">
       <h3>Linux</h3>
       <p>x64. На Arm64 працює з вихідного коду.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-linux-x86_64.AppImage" download lang="en">AppImage</a>
-        <a class="button crimson" href="../download/Murshid-0.1.9-linux-amd64.deb" download>.deb</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.11-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.1.11-linux-amd64.deb" download>.deb</a>
       </div>
-      <span class="status">0.1.9 · x64 · 183 MB · 144 MB</span>
-      <p class="fine">AppImage: зробіть файл виконуваним і запустіть. У Debian або Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code></p>
+      <span class="status">0.1.11 · x64 · 183 MB · 144 MB</span>
+      <p class="fine">AppImage: зробіть файл виконуваним і запустіть. У Debian або Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code></p>
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">Контрольні суми SHA-256</a></p>
@@ -335,7 +369,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold">Конфіденційність, продумано</p>
       <h2 id="privacy-title">Приватно<br><em>там, де це важливо.</em></h2>
-      <p>Murshid не зберігає списку історії перегляду. Файли cookie, входи й сховище сайтів зберігаються типово, тож ваші сеанси будуть готові, коли ви повернетеся.</p>
+      <p>Murshid зберігає історію, Простори, налаштування Boost і дозволи у вашому локальному профілі. Сторінки, відкриті в режимі інкогніто, не потрапляють до історії. Завантажені файли залишаються на вашому пристрої. У режимі інкогніто WebBrain вимкнено.</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -350,6 +384,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="Нижня частина сторінки">
+      <a href="arc/">Для користувачів Arc</a>
+      <a href="docs/">Документація та MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

@@ -637,7 +637,7 @@ async function evaluateBrowserCompletion(agent, tabId, options = {}) {
     name: config.provider, model: config.model, supportsVision: config.supportsVision,
     requiresIndependentSuccessConfirmation: config.requiresIndependentSuccessConfirmation === true,
     evaluate: async (evidence, modality) => {
-      const headers = compass ? { 'X-WebBrain-Device-Id': compass.deviceGuid || '', 'X-WebBrain-Client': 'extension', 'X-WebBrain-Help-Improve': compass.helpImproveWebBrain === false ? '0' : '1' } : {};
+      const headers = compass ? { 'X-WebBrain-Device-Id': compass.deviceGuid || '', 'X-WebBrain-Client': 'extension', 'X-WebBrain-Help-Improve': compass.helpImproveWebBrain === true ? '1' : '0' } : {};
       let state = evidence.state;
       let assets;
       if (modality === 'vision' && config.capabilities?.imageProtocol === 'typesafe_assets') {

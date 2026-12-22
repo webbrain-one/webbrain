@@ -299,16 +299,17 @@ for (const build of ['chrome', 'firefox']) {
     } finally { clearInterval(typing); }
   });
 
-  for (const streaming of [false, true]) for (const [name, event] of [['the person scrolling', VIEWING['the person scrolling']],
+  for (const streaming of [false, true]) for (const outcome of [null, 'partial', 'failed']) for (const [name, event] of [['the person scrolling', VIEWING['the person scrolling']],
     ['the person clicking', VIEWING['the person clicking']], ...Object.entries(CHANGING)]) {
     const survives = name in VIEWING;
-    test(`${build}: ${streaming ? 'stream' : 'chat'} Ask done summary ${survives ? 'survives' : 'is reconsidered after'} ${name}`, async () => {
+    test(`${build}: ${streaming ? 'stream' : 'chat'} Ask done (${outcome || 'summary-only'}) ${survives ? 'survives' : 'is reconsidered after'} ${name}`, async () => {
       const tab = nextTab++, delivered = [];
       let calls = 0;
       const agent = makeAgent(Agent, owner => {
         calls++;
         if (calls === 1) emit(owner, tab, event);
-        return { toolCalls: [{ id: 'answer-' + calls, function: { name: 'done', arguments: JSON.stringify({ summary: calls === 1 ? ANSWER : 'Fresh: ' + ANSWER }) } }] };
+        return { toolCalls: [{ id: 'answer-' + calls, function: { name: 'done',
+          arguments: JSON.stringify({ summary: calls === 1 ? ANSWER : 'Fresh: ' + ANSWER, ...(outcome ? { outcome } : {}) }) } }] };
       });
       const execute = agent.executeTool;
       agent.executeTool = async (tab_, tool, args) => { if (tool === 'done') delivered.push(args.summary); return execute(tab_, tool, args); };

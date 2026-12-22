@@ -199,7 +199,7 @@
   "features.multi_provider.title": "Multi-Provider na LLM",
   "features.multi_provider.desc": "Gumagana sa lokal na llama.cpp, OpenAI, Claude, at OpenRouter. Gamitin ang gusto mong modelo — o patakbuhin ito nang lubos na offline gamit ang lokal na AI.",
   "features.privacy.title": "Privacy Una",
-  "features.privacy.desc": "Ang mga kahilingan sa lokal na modelo ay nananatili sa iyong device. Natatanggap ng mga cloud provider ang nilalamang ipinapadala mo. Naka-on bilang default ang «Tumulong na Pahusayin ang WebBrain» ng Compass at maaari itong magbahagi ng mga kwalipikadong interaksiyon para sa pagpapahusay at pagsasanay. Maaari mo itong i-off sa Mga Setting. Ganap na open source.",
+  "features.privacy.desc": "Ang mga kahilingan sa lokal na modelo ay nananatili sa iyong device. Natatanggap ng mga cloud provider ang nilalamang ipinapadala mo. Naka-off bilang default ang «Tumulong na Pahusayin ang WebBrain» ng Compass. Kapag binuksan mo ito sa Mga Setting, maaaring magbahagi ang Compass ng mga kwalipikadong interaksiyon para sa pagpapahusay at pagsasanay. Ganap na open source.",
   "features.smart_context.title": "Matalinong Konteksto",
   "features.smart_context.desc": "Pinipigilan ng awtomatikong pamamahala sa konteksto ang pag-apaw ng tokens. Marunong magbawas ng kasaysayan ng usapan at naglilimita sa output ng mga tool para sa maayos at walang patid na sesyon.",
   "features.vision.title": "Nakalaang Vision Model",

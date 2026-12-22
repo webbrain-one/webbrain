@@ -9,7 +9,7 @@ import { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
-import { BidiSession } from '../firefox-companion/session.mjs';
+import { BidiSession } from '../src/firefox-companion/session.mjs';
 import { firefoxBinary } from './firefox-binary.mjs';
 
 // Run the production queue inside an MV3 worker or Firefox background page.
@@ -30,7 +30,8 @@ async function exercise(origin, { authorizeRun, consentVersion, queueVisualActio
     const epoch = consentVersion();
     const deviceGuid = await authorizeRun(false, epoch);
     if (deviceGuid !== guid) throw Error('Help Improve should be sufficient for local upload');
-    const frame = { masked: true, width: 1, height: 1, webp: 'UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=' };
+    // A stored frame is the capture itself: no redaction flag, its own size.
+    const frame = { masked: false, width: 1, height: 1, webp: 'UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=' };
     const action = {
       schema_version: 1, run_id: String(index).repeat(32), step_id: 1, action_id: crypto.randomUUID().replaceAll('-', ''),
       intent: 'toggle', candidates: [{ id: 'c1', role: 'switch', x: 0, y: 0, width: 1, height: 1 }],
@@ -43,13 +44,17 @@ async function exercise(origin, { authorizeRun, consentVersion, queueVisualActio
   };
   const result = {};
   try {
-    await api.storage.local.set({ webbrainDeviceGuid: guid, helpImproveWebBrain: true });
+    await api.storage.local.set({ webbrainDeviceGuid: guid });
+    const initial = consentVersion();
+    result.initiallyDisabled = await authorizeRun(false, initial) === null;
+    await api.storage.local.set({ helpImproveWebBrain: true });
+    await until(() => consentVersion() !== initial, 'explicit opt-in');
     result.initialLogin = (await status()).signedIn;
     await post(1);
     const { id } = await api.tabs.create({ url: origin + '/login' });
     await until(async () => (await status()).signedIn, 'first-party login');
     await post(2);
-    await api.storage.local.set({ helpImproveWebBrain: false });
+    await api.storage.local.remove('helpImproveWebBrain');
     await until(async () => (await status()).posts >= 4, 'both withdrawals');
     result.disabled = await authorizeRun(false, consentVersion()) === null;
     // Even a caller bypassing authorizeRun must not be able to queue pixels.
@@ -160,7 +165,7 @@ for (const build of ['chrome', 'firefox']) {
       } else await launchFirefox(t, profile, extension);
       const deadline = Date.now() + 16000;
       while (!report && Date.now() < deadline) await delay(50);
-      assert.deepEqual(report, { initialLogin: false, disabled: true, encoded: false });
+      assert.deepEqual(report, { initiallyDisabled: true, initialLogin: false, disabled: true, encoded: false });
       assert.equal(requests.length, 4);
       const first = requests[0].headers;
       const profileHash = first['x-webbrain-visual-profile'];
@@ -184,6 +189,11 @@ for (const build of ['chrome', 'firefox']) {
         const payload = JSON.parse(body);
         assert.equal(payload.visual_consent, enabled);
         assert.equal(!!payload.action, enabled);
+        if (enabled) {
+          assert.equal(payload.action.before.masked, false);
+          assert.equal(payload.action.after.masked, false);
+          assert.deepEqual([payload.action.before.width, payload.action.before.height], [1, 1]);
+        }
       }
       const sessions = rows => rows.map(r => JSON.parse(r.body).session_id).sort();
       const expected = ['conv_1_12345_abcdefghijkl', 'conv_2_12345_abcdefghijkl'];

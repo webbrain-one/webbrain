@@ -109,3 +109,70 @@ input[type="checkbox"] { flex: none; width: 20px; height: 20px; accent-color: va
 :lang(ar) h1 em, :lang(fa) h1 em { font-style: normal; }
 :lang(ar) .start h1, :lang(fa) .start h1 { font-size: 46px; }
 [dir="rtl"] .row .v[dir="ltr"] { text-align: left; }
+
+.wrap.wide { max-width: 1180px; }
+.section-heading { font-size: 24px; margin: 28px 0 10px; }
+.panel + .panel { margin-top: 18px; }
+.row.column { flex-direction: column; align-items: stretch; gap: 10px; }
+.inline-form { display: flex; gap: 8px; }
+.inline-form input, textarea, input[type="text"], input[type="url"] {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+.inline-form input { flex: 1; min-width: 0; }
+textarea { width: 100%; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; resize: vertical; }
+.actions.compact { margin-top: 4px; }
+
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.choice-card {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 4px;
+  padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+  cursor: pointer;
+}
+.choice-card:hover { border-color: var(--gold); }
+.choice-card.selected { border-color: var(--crimson); background: var(--gold-soft); }
+.choice-card strong { font-size: 14px; }
+.choice-card small { color: var(--muted); font-size: 12.5px; }
+
+.sub-list { display: flex; flex-direction: column; gap: 6px; }
+.sub-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line);
+  font-size: 13px;
+}
+.sub-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.easel-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.easel-toolbar input[type="text"], .easel-toolbar select { min-width: 180px; max-width: 100%; }
+#easel-stage {
+  position: relative;
+  width: 100%;
+  height: 620px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow: auto;
+}
+#easel-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: default; }
+#easel-canvas.drawing { cursor: crosshair; touch-action: none; }
+#easel-items { position: absolute; inset: 0; pointer-events: none; }
+.easel-card {
+  position: absolute;
+  pointer-events: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.35);
+  min-width: 180px;
+  max-width: 340px;
+}
+.easel-card-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-size: 11px; color: var(--muted); cursor: move; margin-bottom: 6px;
+}
+.easel-card textarea { min-height: 76px; font-family: inherit; }
+.easel-card img { width: 100%; border-radius: 6px; display: block; background: white; }

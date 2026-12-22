@@ -199,7 +199,7 @@
   "features.multi_provider.title": "Multi-Provider LLM",
   "features.multi_provider.desc": "Works with local llama.cpp, OpenAI, Claude, and OpenRouter. Use your preferred model — or run completely offline with local AI.",
   "features.privacy.title": "Privacy First",
-  "features.privacy.desc": "Requests to local models stay on your device. Cloud providers receive the content you send. Compass’s “Help Improve WebBrain” is on by default and may share eligible interactions for improvement and training. Turn it off in Settings. Fully open source.",
+  "features.privacy.desc": "Requests to local models stay on your device. Cloud providers receive the content you send. Compass’s “Help Improve WebBrain” is off by default. If you enable it in Settings, Compass may share eligible interactions for improvement and training. Fully open source.",
   "features.smart_context.title": "Smart Context",
   "features.smart_context.desc": "Automatic context management prevents token overflow. Intelligently trims conversation history and limits tool output for smooth, uninterrupted sessions.",
   "features.vision.title": "Dedicated Vision Model",

@@ -23,7 +23,7 @@ Anda memegang kendali
 
 Gunakan Ask untuk pertanyaan dengan akses baca saja dan Act untuk tindakan di browser. Tinjau rencana sebelum dijalankan dengan Plan before Act, kelola izin situs, dan hentikan tugas kapan saja. Dev menyediakan alat inspeksi halaman dan penelusuran kesalahan.
 
-Layanan AI yang dipilih memproses konteks yang diperlukan untuk permintaan Anda. Dengan model lokal, inferensi dapat berlangsung di komputer Anda. Alat baca dan CAPTCHA yang terhubung menggunakan layanan daring. Help Improve WebBrain pada model bawaan aktif secara default dan dapat dinonaktifkan. Lihat kebijakan privasi untuk detail penggunaan data.
+Layanan AI yang dipilih memproses konteks yang diperlukan untuk permintaan Anda. Dengan model lokal, inferensi dapat berlangsung di komputer Anda. Alat baca dan CAPTCHA yang terhubung menggunakan layanan daring. Help Improve WebBrain nonaktif secara default. Anda dapat mengaktifkannya di Pengaturan. Lihat kebijakan privasi untuk detail penggunaan data.
 
 Baca juga saat offline
 

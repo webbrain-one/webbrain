@@ -40,6 +40,8 @@ lede: >
   **The internet feels permanent until it isn't.** A disaster cuts power and fiber. A war isolates a region. A government blocks access. A storm floods a data center. A cable breaks, a provider fails, or an ordinary family simply loses the connection it depended on. The unexpected does not schedule an appointment—and useful knowledge should not disappear with the signal.
 ---
 
+For a printable family plan, a 72-hour kit checklist and a walkthrough with screenshots, see our [household guide to doomsday preparedness](/blog/doomsday-preparedness-guide).
+
 ## The network is powerful, not guaranteed
 
 Modern software quietly assumes that the network will always answer. Our documents live in clouds. Our search boxes are remote. Our AI assistants send every question to a data center. Even simple reference material is often wrapped in an application that becomes an empty shell when its servers cannot be reached.

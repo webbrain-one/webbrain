@@ -68,7 +68,7 @@ import {
   PROVIDER_SHORT_LABELS,
   sniffProviderIdFromBaseUrl,
 } from './provider-icons.js';
-import { ADDITIONAL_PROVIDER_UI, aigrowDefaultContextWindow } from '../providers/provider-catalog.js';
+import { ADDITIONAL_PROVIDER_DEFAULTS, ADDITIONAL_PROVIDER_UI, aigrowDefaultContextWindow, usesInceptionDirectEndpoint } from '../providers/provider-catalog.js';
 import { providerCategories } from '../providers/provider-categories.js';
 import { AUTO_VISION_PROVIDER_IDS, visionDetectionMatches } from '../providers/vision-capabilities.js';
 import { canonicalizeOllamaBaseUrl } from '../providers/context-windows.js';
@@ -117,7 +117,7 @@ const SUBSCRIPTION_GUIDE_PRODUCTS = Object.freeze({
 
 // Version shown in the subtitle. Kept here so it only needs one update per
 // release; the subtitle string itself is translated.
-const EXT_VERSION = '51.2.0';
+const EXT_VERSION = '54.0.2';
 
 const providersContainer = document.getElementById('providers');
 const generalSearchInput = document.getElementById('input-general-search');
@@ -717,7 +717,7 @@ async function init() {
   if (selectionShortcutToggle) selectionShortcutToggle.checked = stored.selectionShortcutEnabled !== false;
   if (pdfViewerToggle) pdfViewerToggle.checked = stored.pdfViewerEnabled === undefined || stored.pdfViewerEnabled === true;
   if (autoGroupTabsToggle) autoGroupTabsToggle.checked = stored[AUTO_GROUP_TABS_KEY] !== false;
-  if (helpImproveToggle) helpImproveToggle.checked = stored.helpImproveWebBrain !== false; // on by default
+  if (helpImproveToggle) helpImproveToggle.checked = stored.helpImproveWebBrain === true;
   if (newTabToggle) newTabToggle.checked = stored.newTabEnabled === true; // opt-in: off until chosen
   // On Edge the new tab cannot be handed back to the browser (the local-ntp scheme
   // is blocked and edge://newtab re-triggers our override), so the gate always shows
@@ -4328,10 +4328,13 @@ function renderProviders() {
       .sort((a, b) => a.rank - b.rank || a.index - b.index)
       .map(({ entry }) => entry);
   }
+  const keyScopedModelProviders = Object.entries(ADDITIONAL_PROVIDER_DEFAULTS)
+    .filter(([, def]) => def.keyScopedModels)
+    .map(([providerId]) => providerId);
   const modelLoadingProviders = [
     'llamacpp', 'ollama', 'ods', 'lmstudio', 'osaurus', 'jan', 'rapidmlx', 'vllm',
     'sglang', 'localai', 'gpt4all', 'webbrain_companion', 'local_openai_proxy',
-    'unsloth', 'maple', 'strata',
+    'unsloth', 'maple', 'strata', ...keyScopedModelProviders,
   ];
   let visibleCount = 0;
   for (const [id, config] of entries) {
@@ -4527,6 +4530,13 @@ function renderProviders() {
          </div>`;
     }
     const extensionOrigin = chrome.runtime.getURL('').replace(/\/$/, '');
+    const inceptionWarning = usesInceptionDirectEndpoint(definitionId, config.baseUrl)
+      ? `<aside class="provider-warning" role="note">
+           <p>${escapeHtml(t('st.providers.inception_wind_down.body'))}</p>
+           <a href="https://docs.inceptionlabs.ai/support/wind-down"
+              target="_blank" rel="noopener noreferrer">${escapeHtml(t('st.providers.inception_wind_down.link'))} ↗</a>
+         </aside>`
+      : '';
     const ollamaWarningTitleId = `ollama-warning-title-${id}`;
     const ollamaWarning = definitionId === 'ollama'
       ? `<aside class="provider-warning provider-ollama-warning" role="note"
@@ -4560,6 +4570,7 @@ function renderProviders() {
       ${fieldsHTML}
       ${providerNote}
       ${id === 'webbrain_cloud' ? '<div class="compass-usage" role="status" hidden></div><div class="webbrain-payment-notice" role="status" hidden></div>' : ''}
+      ${inceptionWarning}
       ${ollamaWarning}
       ${isCompanion ? '' : compatibilitySettings}
       <div class="btn-row">
@@ -4618,6 +4629,32 @@ function renderProviders() {
     const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
     input.addEventListener(eventName, () => {
       markProviderDirty(input.dataset.provider);
+      const { provider: id, key } = input.dataset;
+      const defId = providerDefinitionId(id, providersData[id]);
+      const catalogDef = ADDITIONAL_PROVIDER_DEFAULTS[defId];
+      if ((key === 'apiKey' || key === 'baseUrl') && catalogDef?.keyScopedModels) {
+        if (key === 'baseUrl') {
+          const prevBase = String(providersData[id]?.baseUrl || catalogDef.baseUrl || '').trim();
+          const nextBase = String(input.value || '').trim();
+          if (prevBase && nextBase) {
+            let clearKey = false;
+            try {
+              clearKey = new URL(prevBase).origin !== new URL(nextBase).origin;
+            } catch {
+              clearKey = true;
+            }
+            if (clearKey) {
+              const keyInput = document.querySelector(`input[data-provider="${id}"][data-key="apiKey"]`);
+              if (keyInput && keyInput.value) keyInput.value = '';
+              if (providersData[id]) providersData[id].apiKey = '';
+            }
+          }
+        }
+        // Discard the previous group's list even if its request is still in flight.
+        providerModelLoadGenerations.set(id, (providerModelLoadGenerations.get(id) || 0) + 1);
+        clearProviderLoadedModels(id);
+        setProviderLoadModelsStatus(id, '');
+      }
       if (input.dataset.key === 'contextWindow') {
         input.dataset.manuallyEdited = 'true';
         input.dataset.editVersion = String((Number(input.dataset.editVersion) || 0) + 1);

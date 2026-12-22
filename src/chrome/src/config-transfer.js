@@ -20,7 +20,8 @@ export const MAX_CONFIG_IMPORT_CHARS = 10_000_000;
 
 // This is intentionally an allowlist of user-controlled Settings state. It
 // excludes conversations, traces, schedules, usage counters, the WebBrain
-// Cloud device ID, and Cloud Sync session/token metadata.
+// Cloud device ID, and Cloud Sync session/token metadata. Help Improve consent
+// stays on this device. Older exports wrote true even without a user choice.
 export const DEFAULT_CONFIG_SETTINGS = Object.freeze({
   wbLocale: 'en',
   themeMode: 'system',
@@ -30,7 +31,6 @@ export const DEFAULT_CONFIG_SETTINGS = Object.freeze({
   agentIndicatorStyle: 'random',
   selectionShortcutEnabled: true,
   [AUTO_GROUP_TABS_KEY]: true,
-  helpImproveWebBrain: true,
   screenshotFallback: true,
   maxAgentSteps: 130,
   requestTimeoutMs: 120_000,
@@ -51,7 +51,7 @@ export const DEFAULT_CONFIG_SETTINGS = Object.freeze({
   alwaysAllowApiMutations: true,
   apiMutationObserverEnabled: true,
   pdfViewerEnabled: true,
-  // Chrome's Settings → General → New tab switch (opt-in, newtab/src/lib/gate.js).
+  // Chrome's Settings → General → New tab switch (opt-in, src/newtab/src/lib/gate.js).
   // Firefox has no switch and never reads it, but carries it like
   // pdfViewerEnabled so both builds share one schema and a Chrome export keeps
   // the choice through a Firefox round trip.
@@ -150,7 +150,6 @@ const BOOLEAN_KEYS = new Set([
   'verboseMode',
   'selectionShortcutEnabled',
   AUTO_GROUP_TABS_KEY,
-  'helpImproveWebBrain',
   'screenshotFallback',
   'clarifyTimeoutSemanticsV2',
   'useSiteAdapters',
@@ -275,6 +274,7 @@ function sanitizeProviders(value, { strict = false } = {}) {
       continue;
     }
     delete config.deviceGuid;
+    delete config.helpImproveWebBrain;
   }
   return providers;
 }

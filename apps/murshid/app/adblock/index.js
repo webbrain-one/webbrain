@@ -29,7 +29,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ipcMain, session, utilityProcess } = require('electron');
-const { Request } = require('@ghostery/adblocker');
+const { FiltersEngine, Request } = require('@ghostery/adblocker');
 const lists = require('./engine');
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -45,6 +45,15 @@ const MAX_FEATURES = 20000; // ids, classes or hrefs per element-hiding update
 const FILTERED_URL = /^(https?|wss?):/i;
 const WEB_PAGE = /^https?:/i;
 const OWN_PAGE = /^(murshid|chrome-extension|chrome|devtools):/i;
+
+// Built-in strict rules applied when Settings > Ad blocking is "Strict".
+const STRICT_RULES = [
+  '||beacon.*^$third-party',
+  '||telemetry.*^$third-party',
+  '||metrics.*^$third-party',
+  '||analytics.*^$third-party',
+  '*$ping,third-party',
+].join('\n');
 
 function hostOf(url) {
   try { return new URL(url).hostname; } catch { return ''; }
@@ -81,17 +90,26 @@ class Adblock {
     this.settings = settings;
     this.dir = userData ? path.join(userData, 'adblock') : null;
     this.engine = engine;
+    this.customEngine = null;
+    this.customListTexts = new Map(); // url -> text
     this.meta = engine ? { updated: Date.now() } : null;
     this.ses = null;
+    this.sessions = new Set();
+    this.ipcInstalled = false;
     this.timer = null;
     this.refreshing = null;
     this.listSession = null;
     this.allowedSites = new Set(settings.get('adblockAllowedSites') || []);
     settings.on('changed', (key) => {
       if (key === 'adblockAllowedSites') this.allowedSites = new Set(settings.get(key) || []);
+      if (key === 'adblockMode' || key === 'adblockCustomRules' || key === 'adblockCustomLists') {
+        this.rebuildCustomEngine();
+        if (key === 'adblockCustomLists') this.refreshCustomLists().catch(() => {});
+      }
       if (key !== 'adblock') return;
       if (this.enabled) {
         this.load();
+        this.rebuildCustomEngine();
         this.schedule(FIRST_CHECK_DELAY);
       } else {
         clearTimeout(this.timer);
@@ -103,14 +121,111 @@ class Adblock {
     return this.settings.get('adblock') !== false;
   }
 
+  get mode() {
+    return this.settings.get('adblockMode') === 'strict' ? 'strict' : 'standard';
+  }
+
   /** Filter `ses` (the browsing session): element hiding and list refreshes. Requests come through app/identity.js. */
   install(ses) {
     this.ses = ses;
-    if (this.enabled) this.load();
+    this.sessions.add(ses);
+    if (this.enabled) {
+      this.load();
+      this.loadCustomCache();
+      this.rebuildCustomEngine();
+    }
     ses.registerPreloadScript({ id: 'murshid-adblock', type: 'frame', filePath: PRELOAD });
-    ipcMain.handle(INJECT_CHANNEL, (event, _url, update) => this.injectCosmetics(event, update));
-    ipcMain.handle(OBSERVE_CHANNEL, (event) => Boolean(this.cosmeticPage(event)));
+    if (!this.ipcInstalled) {
+      this.ipcInstalled = true;
+      ipcMain.handle(INJECT_CHANNEL, (event, _url, update) => this.injectCosmetics(event, update));
+      ipcMain.handle(OBSERVE_CHANNEL, (event) => Boolean(this.cosmeticPage(event)));
+    }
     this.schedule(FIRST_CHECK_DELAY);
+  }
+
+  /** Attach element hiding preload to an additional session (e.g. incognito or container). */
+  attachSession(ses) {
+    if (!ses || this.sessions.has(ses)) return;
+    this.sessions.add(ses);
+    ses.registerPreloadScript({ id: 'murshid-adblock', type: 'frame', filePath: PRELOAD });
+  }
+
+  customCacheFile() {
+    return this.dir ? path.join(this.dir, 'custom-lists.json') : null;
+  }
+
+  loadCustomCache() {
+    const file = this.customCacheFile();
+    if (!file) return;
+    try {
+      const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (raw && typeof raw.lists === 'object' && raw.lists) {
+        for (const [url, text] of Object.entries(raw.lists)) {
+          if (typeof text === 'string') this.customListTexts.set(url, text);
+        }
+      }
+    } catch {}
+  }
+
+  saveCustomCache() {
+    const file = this.customCacheFile();
+    if (!file) return;
+    try {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      const tmp = `${file}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify({ lists: Object.fromEntries(this.customListTexts.entries()) }));
+      fs.renameSync(tmp, file);
+    } catch {}
+  }
+
+  rebuildCustomEngine() {
+    const parts = [];
+    if (this.mode === 'strict') parts.push(STRICT_RULES);
+    const customLists = this.settings.get('adblockCustomLists');
+    if (Array.isArray(customLists)) {
+      for (const entry of customLists) {
+        if (!entry || entry.enabled === false || !entry.url) continue;
+        const text = this.customListTexts.get(entry.url);
+        if (text) parts.push(text);
+      }
+    }
+    const customRules = this.settings.get('adblockCustomRules');
+    if (typeof customRules === 'string' && customRules.trim()) {
+      parts.push(customRules);
+    }
+    const combined = parts.join('\n').trim();
+    if (!combined) {
+      this.customEngine = null;
+      return null;
+    }
+    try {
+      this.customEngine = FiltersEngine.parse(combined, lists.OPTIONS);
+    } catch (error) {
+      console.warn('[murshid] could not parse custom filter rules:', error.message);
+      this.customEngine = null;
+    }
+    return this.customEngine;
+  }
+
+  async refreshCustomLists() {
+    const customLists = (this.settings.get('adblockCustomLists') || []).filter((e) => e && e.enabled !== false && e.url);
+    if (!customLists.length) return;
+    let changed = false;
+    await Promise.all(customLists.map(async (entry) => {
+      try {
+        const text = await this.download(entry.url);
+        if (this.customListTexts.get(entry.url) !== text) {
+          this.customListTexts.set(entry.url, text);
+          changed = true;
+        }
+      } catch (error) {
+        console.warn(`[murshid] custom filter list ${entry.url} failed:`, error.message);
+      }
+    }));
+    if (changed) {
+      this.saveCustomCache();
+      this.rebuildCustomEngine();
+    }
   }
 
   // ------------------------------------------------------------------ the engine
@@ -159,6 +274,7 @@ class Adblock {
         const { file, meta } = this.files();
         await this.build(texts, file, meta);
         ({ engine: this.engine, meta: this.meta } = lists.readEngine(file, meta));
+        await this.refreshCustomLists();
       })().finally(() => { this.refreshing = null; });
     }
     return this.refreshing;
@@ -216,7 +332,7 @@ class Adblock {
 
   /** The library's view of a request, or null when Murshid doesn't filter it. */
   requestFor(details) {
-    if (!this.enabled || !this.engine || !FILTERED_URL.test(details.url || '')) return null;
+    if (!this.enabled || (!this.engine && !this.customEngine) || !FILTERED_URL.test(details.url || '')) return null;
     if (OWN_PAGE.test(details.initiatorOrigin || '')) return null;
     const page = pageOf(details);
     if (!page || OWN_PAGE.test(page) || this.allowedSites.has(hostOf(page))) return null;
@@ -239,7 +355,12 @@ class Adblock {
     try {
       const request = this.requestFor(details);
       if (!request) return null;
-      return this.engine.match(request).match ? { cancel: true } : null;
+      if (this.customEngine) {
+        const custom = this.customEngine.match(request);
+        if (custom.exception) return null;
+        if (custom.match) return { cancel: true };
+      }
+      return this.engine?.match(request).match ? { cancel: true } : null;
     } catch (error) {
       console.warn('[murshid] filter error:', error);
       return null;
@@ -256,11 +377,15 @@ class Adblock {
     if (details.resourceType !== 'mainFrame') return null;
     try {
       const request = this.requestFor(details);
-      const csp = request && this.engine.getCSPDirectives(request);
-      if (!csp) return null;
+      if (!request) return null;
+      const csps = [
+        this.engine?.getCSPDirectives(request),
+        this.customEngine?.getCSPDirectives(request),
+      ].filter(Boolean);
+      if (!csps.length) return null;
       const headers = { ...(details.responseHeaders || {}) };
       const name = Object.keys(headers).find((k) => k.toLowerCase() === 'content-security-policy') || 'Content-Security-Policy';
-      headers[name] = [...[].concat(headers[name] || []), csp];
+      headers[name] = [...[].concat(headers[name] || []), ...csps];
       return headers;
     } catch (error) {
       console.warn('[murshid] filter error:', error);
@@ -272,11 +397,11 @@ class Adblock {
 
   /** The top-frame web page an element-hiding request comes from, if it is filtered. */
   cosmeticPage(event) {
-    if (!this.enabled || !this.engine) return null;
+    if (!this.enabled || (!this.engine && !this.customEngine)) return null;
     const wc = event.sender;
     let frame;
     try { frame = event.senderFrame; } catch {}
-    if (!wc || wc.isDestroyed?.() || wc.session !== this.ses || !frame || frame.parent) return null;
+    if (!wc || wc.isDestroyed?.() || !this.sessions.has(wc.session) || !frame || frame.parent) return null;
     const url = frame.url;
     if (!WEB_PAGE.test(url || '')) return null;
     const { hostname, domain } = Request.fromRawDetails({ url });
@@ -291,7 +416,7 @@ class Adblock {
       if (!page) return;
       const first = update == null;
       const strings = (list) => (Array.isArray(list) ? list.filter((s) => typeof s === 'string').slice(0, MAX_FEATURES) : []);
-      const { active, styles } = this.engine.getCosmeticsFilters({
+      const query = {
         ...page,
         classes: first ? undefined : strings(update.classes),
         hrefs: first ? undefined : strings(update.hrefs),
@@ -301,9 +426,15 @@ class Adblock {
         getRulesFromDOM: !first,
         getInjectionRules: false,
         getExtendedRules: false,
-      });
-      if (active && styles && event.sender.mainFrame?.url === page.url) {
-        Promise.resolve(event.sender.insertCSS(styles, { cssOrigin: 'user' })).catch(() => {});
+      };
+      const cssParts = [];
+      for (const eng of [this.engine, this.customEngine]) {
+        if (!eng) continue;
+        const res = eng.getCosmeticsFilters(query);
+        if (res.active && res.styles) cssParts.push(res.styles);
+      }
+      if (cssParts.length && event.sender.mainFrame?.url === page.url) {
+        Promise.resolve(event.sender.insertCSS(cssParts.join('\n'), { cssOrigin: 'user' })).catch(() => {});
       }
     } catch (error) {
       console.warn('[murshid] element hiding error:', error);

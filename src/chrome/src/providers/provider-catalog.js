@@ -10,6 +10,12 @@
 import { providerCategories } from './provider-categories.js';
 
 const DEFAULT_API_KEY_PLACEHOLDER = 'API key';
+const INCEPTION_DIRECT_BASE_URL = 'https://api.inceptionlabs.ai/v1';
+
+export function usesInceptionDirectEndpoint(providerId, baseUrl) {
+  return providerId === 'inception'
+    && String(baseUrl ?? '').trim().replace(/\/+$/, '') === INCEPTION_DIRECT_BASE_URL;
+}
 
 function provider(id, label, baseUrl, model, contextWindow, options = {}) {
   const {
@@ -81,6 +87,7 @@ const PROVIDERS = [
   provider('bailing', 'Bailing', 'https://api.tbox.cn/api/llm/v1', 'Ling-1T', 128000, { category: 'cloud', apiKeyUrl: 'https://alipaytbox.yuque.com/sxs0ba/ling/intro', inputCostPerMillionUsd: 0.57, outputCostPerMillionUsd: 2.29 }),
   provider('baseten', 'Baseten', 'https://inference.baseten.co/v1', 'moonshotai/Kimi-K3', 1048576, { apiKeyUrl: 'https://docs.baseten.co/inference/model-apis/overview', supportsVision: true, inputCostPerMillionUsd: 3, cacheReadCostPerMillionUsd: 0.3, outputCostPerMillionUsd: 15 }),
   provider('berget', 'Berget.AI', 'https://api.berget.ai/v1', 'meta-llama/Llama-3.3-70B-Instruct', 128000, { apiKeyUrl: 'https://api.berget.ai', inputCostPerMillionUsd: 0.99, outputCostPerMillionUsd: 0.99 }),
+  provider('bf16', 'bf16.ai', 'https://api.bf16.ai/v1', 'deepseek/deepseek-v4.1-flash-uncensored', 1048576, { apiKeyUrl: 'https://bf16.ai/dashboard/keys', apiKeyPlaceholder: 'sk-bf16-v1-...', supportsVision: true, maxOutputTokens: 131072, testConnectionMaxTokens: 48, inputCostPerMillionUsd: 0.24, cacheReadCostPerMillionUsd: 0.045, outputCostPerMillionUsd: 0.9, suggestions: ['deepseek/deepseek-v4.1-flash-uncensored', 'deepseek/deepseek-v4.1-flash-uncensored-fast', 'qwen/qwen4-35b-a3b-uncensored', 'zai-org/glm-5.3-flash-uncensored', 'zai-org/glm-5.3-uncensored', 'moonshotai/kimi-k3.1-pro-uncensored', 'bf16/auto', 'bf16/auto:fast', 'bf16/auto:coding', 'bf16/auto:reasoning'] }),
   provider('bitcoin-com-ai', 'Bitcoin.com AI', 'https://ai.bitcoin.com/api/v1', 'deepseek/deepseek-v4.1-flash-abliterated', 1048576, { apiKeyUrl: 'https://ai.bitcoin.com/api', suggestions: ['deepseek/deepseek-v4.1-flash-abliterated', 'z-ai/glm-5.3-abliterated', 'z-ai/glm-5.3-flash-abliterated', 'qwen/qwen3.8-27b-uncensored'] }),
   provider('cerebras', 'Cerebras', 'https://api.cerebras.ai/v1', 'gemma-4-31b', 131072, { category: 'cloud', apiKeyUrl: 'https://cloud.cerebras.ai/', supportsVision: true, inputCostPerMillionUsd: 0.99, outputCostPerMillionUsd: 1.49 }),
   provider('cheaperinference', 'Cheaper Inference', 'https://api.cheaperinference.com/v1', 'gpt-5.4-mini', 400000, { apiKeyUrl: 'https://cheaperinference.com', supportsVision: true, suggestions: ['gpt-5.4-mini', 'claude-sonnet-5', 'gemini-3.5-flash', 'deepseek-v4-flash'] }),
@@ -104,9 +111,10 @@ const PROVIDERS = [
   provider('google-vertex-anthropic', 'Google Vertex AI (Anthropic)', 'https://{vertex_endpoint}', 'claude-sonnet-5', 1000000, { category: 'cloud', type: 'vertex_anthropic', apiKeyUrl: 'https://console.cloud.google.com/apis/credentials', project: '', location: 'us-east5', supportsVision: true, inputCostPerMillionUsd: 2, cacheReadCostPerMillionUsd: 0.2, cacheWriteCostPerMillionUsd: 2.5, outputCostPerMillionUsd: 10, apiKeyPlaceholder: 'Google authorization key', suggestions: ['claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5', 'claude-sonnet-5', 'claude-haiku-5-5', 'claude-haiku-4-5@20251001'] }),
   provider('heabsy', 'Heabsy', 'https://api.heabsy.com/v1', 'qwen38', 1048576, { apiKeyUrl: 'https://heabsy.com', maxOutputTokens: 32768, suggestions: ['qwen38', 'mimo-v26-flash'] }),
   provider('helicone', 'Helicone', 'https://ai-gateway.helicone.ai/v1', 'gpt-5.1-chat-latest', 128000, { apiKeyUrl: 'https://helicone.ai/', supportsVision: true, inputCostPerMillionUsd: 5, cacheReadCostPerMillionUsd: 2.5, outputCostPerMillionUsd: 20 }),
+  provider('hopscotch', 'Hopscotch', 'https://api.hopscotchlabs.ai/v1', 'z-ai/glm-5.3', 1000000, { apiKeyUrl: 'https://platform.hopscotchlabs.ai/keys', apiKeyPlaceholder: 'Hopscotch API key', suggestions: ['z-ai/glm-5.3', 'google-aistudio/gemini-4-neon', 'anthropic/claude-sonnet-4-6', 'anthropic/claude-haiku-4-5-20251001'] }),
   provider('iflowcn', 'iFlow', 'https://apis.iflow.cn/v1', 'qwen3-coder-plus', 256000, { apiKeyUrl: 'https://platform.iflow.cn/en/docs' }),
   provider('impact-relay', 'Impact Relay', 'https://api.impact-relay.com/v1', 'qwen3.8-27b-free', 131072, { apiKeyUrl: 'https://impact-relay.com/api-keys', supportsVision: true, maxOutputTokens: 16384, testConnectionMaxTokens: 48, suggestions: ['qwen3.8-27b-free', 'gemma-4-26b-free', 'claude-sonnet-5-5', 'gpt-6.2-sol', 'gemini-3.8-flash'] }),
-  provider('inception', 'Inception', 'https://api.inceptionlabs.ai/v1', 'mercury-2', 128000, { category: 'cloud', apiKeyUrl: 'https://platform.inceptionlabs.ai/docs', inputCostPerMillionUsd: 0.25, cacheReadCostPerMillionUsd: 0.025, outputCostPerMillionUsd: 0.75 }),
+  provider('inception', 'Inception', INCEPTION_DIRECT_BASE_URL, 'mercury-2', 128000, { category: 'cloud', apiKeyUrl: 'https://platform.inceptionlabs.ai/docs', inputCostPerMillionUsd: 0.25, cacheReadCostPerMillionUsd: 0.025, outputCostPerMillionUsd: 0.75 }),
   provider('inference', 'Inference.net', 'https://inference.net/v1', 'mistral/mistral-nemo-12b-instruct', 16000, { apiKeyUrl: 'https://inference.net/models', inputCostPerMillionUsd: 0.038, outputCostPerMillionUsd: 0.1 }),
   provider('io-net', 'IO.NET', 'https://api.intelligence.io.solutions/api/v1', 'meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8', 430000, { apiKeyUrl: 'https://io.net/docs/guides/intelligence/io-intelligence', inputCostPerMillionUsd: 0.15, cacheReadCostPerMillionUsd: 0.075, cacheWriteCostPerMillionUsd: 0.3, outputCostPerMillionUsd: 0.6 }),
   provider('jiekou', 'Jiekou.AI', 'https://api.jiekou.ai/openai', 'o3', 131072, { apiKeyUrl: 'https://docs.jiekou.ai/docs/support/quickstart', supportsVision: true, inputCostPerMillionUsd: 10, outputCostPerMillionUsd: 40 }),
@@ -149,6 +157,12 @@ const PROVIDERS = [
   provider('nano-gpt', 'NanoGPT', 'https://nano-gpt.com/api/v1', 'claude-opus-4-thinking:8192', 200000, { apiKeyUrl: 'https://docs.nano-gpt.com', supportsVision: true, inputCostPerMillionUsd: 14.994, outputCostPerMillionUsd: 75.004 }),
   provider('nearai', 'NEAR AI Cloud', 'https://cloud-api.near.ai/v1', 'z-ai/glm-5.3-flash', 1048576, { apiKeyUrl: 'https://cloud.near.ai/', supportsVision: true, inputCostPerMillionUsd: 0.15, cacheReadCostPerMillionUsd: 0.035, outputCostPerMillionUsd: 0.5, suggestions: ['z-ai/glm-5.3-flash', 'deepseek-ai/DeepSeek-V4.1-Flash-1017', 'deepseek-ai/DeepSeek-V4.1-Flash-1017-abliterated', 'Qwen/Qwen3.8-27B'] }),
   provider('nebius', 'Nebius Token Factory', 'https://api.tokenfactory.nebius.com/v1', 'meta-llama/Llama-3.3-70B-Instruct', 128000, { apiKeyUrl: 'https://docs.tokenfactory.nebius.com/', inputCostPerMillionUsd: 0.13, cacheReadCostPerMillionUsd: 0.013, cacheWriteCostPerMillionUsd: 0.16, outputCostPerMillionUsd: 0.4 }),
+  provider('niceai', 'NiceAI', 'https://api.niceai.dev/v1', 'gpt-6.2-sol', null, {
+    category: 'cloud',
+    apiKeyUrl: 'https://niceai.dev/keys',
+    supportsVision: true,
+    suggestions: ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-astra'],
+  }),
   provider('nodecode', 'Nodecode', 'https://api.nodecode.ai/v1', 'nodecode-cyber-v1', 1048576, { category: 'cloud', apiKeyUrl: 'https://nodecode.ai/account/keys', apiKeyPlaceholder: 'sk-nc-...', supportsVision: true, supportsStreamUsageOptions: true, maxOutputTokens: 131072, inputCostPerMillionUsd: 0.33, cacheReadCostPerMillionUsd: 0.009, outputCostPerMillionUsd: 1.32 }),
   provider('notholy', 'NotHoly', 'https://api.notholy.com/v1', 'notholy-vector', 1048576, { category: 'cloud', apiKeyUrl: 'https://notholy.com/console/api-keys', apiKeyPlaceholder: 'nh_live_...', supportsVision: true, maxOutputTokens: 131072, inputCostPerMillionUsd: 0.14, cacheReadCostPerMillionUsd: 0.024, outputCostPerMillionUsd: 0.52, suggestions: ['notholy-vector', 'notholy-specter', 'notholy-wraith', 'notholy-pulse', 'notholy-shade'] }),
   provider('nova', 'Amazon Nova', 'https://api.nova.amazon.com/v1', 'nova-2-pro-v1', 1000000, { category: 'cloud', apiKeyUrl: 'https://nova.amazon.com/dev/documentation', supportsVision: true }),
@@ -177,6 +191,7 @@ const PROVIDERS = [
   provider('routerhub', 'RouterHub', 'https://api.routerhub.ai/v1', 'deepseek/deepseek-v4.1-flash', 1048576, { apiKeyUrl: 'https://console.routerhub.ai', supportsVision: true, suggestions: ['deepseek/deepseek-v4.1-flash', 'z-ai/glm-5.3-flash', 'z-ai/glm-5.3', 'deepseek/deepseek-v4-pro'] }),
   provider('runcrate', 'Runcrate', 'https://api.runcrate.ai/v1', 'deepseek-ai/DeepSeek-V4.1-Flash', 1048576, { apiKeyUrl: 'https://runcrate.ai/dashboard/api-keys', suggestions: ['deepseek-ai/DeepSeek-V4.1-Flash', 'zai-org/GLM-5.3', 'moonshotai/Kimi-K3', 'Qwen/Qwen3.5-397B-A17B', 'openai/gpt-oss-120b'] }),
   provider('scaleway', 'Scaleway', 'https://api.scaleway.ai/v1', 'qwen3-235b-a22b-instruct-2507', 260000, { apiKeyUrl: 'https://www.scaleway.com/en/docs/generative-apis/', inputCostPerMillionUsd: 0.75, outputCostPerMillionUsd: 2.25 }),
+  provider('scrokroad', 'Scrokroad', 'https://api.scrokroad.com/v1', 'deepseek-v4.1-flash-uncensored', 1048576, { category: 'cloud', apiKeyUrl: 'https://scrokroad.com/dashboard/keys', apiKeyPlaceholder: 'sk_sr_...', supportsVision: true, supportsStreamUsageOptions: true, maxOutputTokens: 32768, suggestions: ['deepseek-v4.1-flash-uncensored', 'qwen4-35b-uncensored', 'glm-5.3-flash-uncensored', 'kimi-k3.1-pro-uncensored', 'deepseek-v4.1-flash', 'minimax-m3.1-flash'] }),
   provider('silkcompute', 'Silk Compute', 'https://api.silkcompute.com/v1', 'deepseek-v4.1-flash-1017-uncensored', 1048576, { category: 'cloud', apiKeyUrl: 'https://silkcompute.com/docs/quickstart', supportsVision: true, suggestions: ['deepseek-v4.1-flash-1017-uncensored', 'kimi-k3.1-pro-uncensored', 'glm-5.3-uncensored', 'hy4-uncensored'] }),
   provider('siliconflow', 'SiliconFlow', 'https://api.siliconflow.com/v1', 'moonshotai/Kimi-K3', 1048576, { apiKeyUrl: 'https://cloud.siliconflow.com/account/ak', supportsVision: true, inputCostPerMillionUsd: 3, cacheReadCostPerMillionUsd: 0.3, outputCostPerMillionUsd: 15 }),
   provider('siliconflow-cn', 'SiliconFlow (China)', 'https://api.siliconflow.cn/v1', 'baidu/ERNIE-4.5-300B-A47B', 131000, { apiKeyUrl: 'https://cloud.siliconflow.cn/account/ak', inputCostPerMillionUsd: 0.28, outputCostPerMillionUsd: 1.1 }),
@@ -210,6 +225,13 @@ const PROVIDERS = [
   provider('wandb', 'Weights & Biases', 'https://api.inference.wandb.ai/v1', 'ibm-granite/granite-4.1-8b', 131072, { apiKeyUrl: 'https://wandb.ai/authorize', inputCostPerMillionUsd: 0.05, cacheReadCostPerMillionUsd: 0.05, outputCostPerMillionUsd: 0.1 }),
   provider('worldrouter', 'WorldRouter', 'https://inference-api.worldrouter.ai/v1', 'claude-opus-5-5:value-lite', 1000000, { apiKeyUrl: 'https://router.worldclaw.ai', supportsVision: true, testConnectionMaxTokens: 48, suggestions: ['claude-opus-5-5:value-lite', 'claude-sonnet-4-6:value-lite', 'deepseek-v4-flash', 'deepseek-v4-pro', 'glm-5.3', 'kimi-k3'] }),
   provider('xiaomi', 'Xiaomi MiMo', 'https://api.xiaomimimo.com/v1', 'mimo-v2.5-pro-ultraspeed', 1048576, { category: 'cloud', apiKeyUrl: 'https://platform.xiaomimimo.com/', inputCostPerMillionUsd: 1.305, cacheReadCostPerMillionUsd: 0.0108, outputCostPerMillionUsd: 2.61 }),
+  // Each Xindu key has its own group. Require an explicit selection rather
+  // than assuming access to a particular GPT model or billing rate.
+  provider('xindu', 'Xindu', 'https://xindu.xyz/v1', '', 32768, {
+    apiKeyUrl: 'https://xindu.xyz/docs', apiFormat: 'responses',
+    requiresApiKey: true, requiresModel: true, supportsTools: false,
+    keyScopedModels: true, strictBaseUrlProbe: true, requiresExplicitModelLoad: true,
+  }),
   provider('zai-coding-plan', 'Z.AI Coding Plan', 'https://api.z.ai/api/coding/paas/v4', 'glm-5.3', 1000000, { category: 'cloud', apiKeyUrl: 'https://docs.z.ai/devpack/overview', suggestions: ['glm-5.3', 'glm-5.2'] }),
   provider('zenmux', 'ZenMux', 'https://zenmux.ai/api/v1', 'inclusionai/ling-1t', 128000, { apiKeyUrl: 'https://docs.zenmux.ai', inputCostPerMillionUsd: 0.56, cacheReadCostPerMillionUsd: 0.11, outputCostPerMillionUsd: 2.24 }),
   provider('zhipuai', 'Zhipu AI', 'https://open.bigmodel.cn/api/paas/v4', 'glm-5.3', 1000000, { category: 'cloud', apiKeyUrl: 'https://open.bigmodel.cn/usercenter/apikeys', inputCostPerMillionUsd: 1.4, cacheReadCostPerMillionUsd: 0.26, outputCostPerMillionUsd: 4.4, suggestions: ['glm-5.3', 'glm-5.2', 'glm-5.1'] }),

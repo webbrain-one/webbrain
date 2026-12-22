@@ -86,6 +86,8 @@
     <span class="badge" title="Το Murshid είναι αναπτυξιακή προεπισκόπηση">Προεπισκόπηση</span>
   </a>
   <div class="nav-end">
+    <a class="nav-link" href="arc/">Για χρήστες Arc</a>
+    <a class="nav-link" href="docs/">Τεκμηρίωση</a>
     <a class="icon-link" href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" aria-label="Murshid στο GitHub"><svg><use href="#i-github"/></svg></a>
     <a class="button small" href="#get"><span>Αποκτήστε το Murshid</span></a>
     <details class="lang" data-lang>
@@ -98,7 +100,7 @@
         <li><a href="../hi/" hreflang="hi" lang="hi" data-lang-link="hi">हिन्दी</a></li>
         <li><a href="../az/" hreflang="az" lang="az" data-lang-link="az">Azərbaycanca</a></li>
         <li><a href="../he/" hreflang="he" lang="he" dir="rtl" data-lang-link="he">עברית</a></li>
-        <li><a href="../el/" hreflang="el" lang="el" data-lang-link="el" aria-current="page">Ελληνικά</a></li>
+        <li><a href="./" hreflang="el" lang="el" data-lang-link="el" aria-current="page">Ελληνικά</a></li>
         <li><a href="../ru/" hreflang="ru" lang="ru" data-lang-link="ru">Русский</a></li>
         <li><a href="../uk/" hreflang="uk" lang="uk" data-lang-link="uk">Українська</a></li>
       </ul>
@@ -121,6 +123,9 @@
       <a class="button" href="#get" data-get data-win="Λήψη για Windows" data-mac="Λήψη για macOS" data-linux="Λήψη για Linux"><span>Αποκτήστε το Murshid</span> <svg class="arrow"><use href="#i-arrow"/></svg></a>
       <a class="button ghost" href="https://webbrain.one">Γνωρίστε το WebBrain</a>
     </div>
+    <p class="hero-note">
+      <a href="arc/">Ερχόσαστε από τον Arc;</a> · <a href="docs/#mcp">Τοπικό MCP για agents</a>
+    </p>
   </div>
 
   <figure class="hero-art">
@@ -157,7 +162,7 @@
   <header class="section-head">
     <p class="eyebrow">Όσα κουβαλά ο οδηγός</p>
     <h2 id="carries-title">Ένας πλήρης φυλλομετρητής,<br><em>με μυαλό μέσα του.</em></h2>
-    <p>Όλα όσα περιμένετε από το Chrome, με τον πράκτορα WebBrain πλεγμένο μέσα του και όχι προσαρτημένη προσθήκη.</p>
+    <p>Οργανώστε τις καρτέλες σας και ζητήστε βοήθεια από το WebBrain απευθείας στη σελίδα.</p>
   </header>
 
   <div class="cards">
@@ -166,8 +171,8 @@
         <img class="photo" src="../art/halftone/card-browse.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#1 Περιήγηση</p>
-      <h3>Chromium, με καρτέλες</h3>
-      <p>Καρτέλες που μπορείτε να σύρετε και να ξαναανοίξετε, γραμμή διεύθυνσης που κάνει και αναζητήσεις, λήψεις, εύρεση στη σελίδα, ζουμ, εργαλεία προγραμματιστή και οι συντομεύσεις που τα χέρια σας ήδη γνωρίζουν.</p>
+      <h3>Καρτέλες όπως σας βολεύει</h3>
+      <p>Κρατήστε τις καρτέλες επάνω ή μετακινήστε τις στο πλάι. Βάλτε τις σχετικές σελίδες σε ομάδες και συνεχίστε από εκεί που σταματήσατε.</p>
     </article>
 
     <article class="card">
@@ -175,44 +180,73 @@
         <img class="photo" src="../art/halftone/card-ask.webp" width="800" height="500" loading="lazy" alt="">
       </div>
       <p class="num">#2 Ρωτήστε &amp; δράστε</p>
-      <h3>WebBrain στον πλευρικό πίνακα</h3>
-      <p>Ρωτήστε για οποιαδήποτε σελίδα, PDF ή επιλογή κειμένου. Ή πείτε του τι θέλετε να γίνει, και αυτό συμπληρώνει τις φόρμες, κάνει κλικ σε κάθε βήμα και συγκρίνει τις καρτέλες για εσάς.</p>
+      <h3>Βοήθεια σε κάθε σελίδα</h3>
+      <p>Ζητήστε από το WebBrain να συνοψίσει ένα PDF ή να συμπληρώσει μια φόρμα. Δείτε τι κάνει και σταματήστε το με ένα κλικ.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-tray.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#3 Εικονογείο</p>
-      <h3>Τα πακέτα τεχνητής νοημοσύνης σας, από το εικονογείο</h3>
-      <p>Το WebBrain Companion κάθεται στο εικονογείο του συστήματος και προσφέρει τις συνδρομές σας σε Claude, ChatGPT, Gemini, Grok, Kimi, Muse και Devin στο WebBrain μέσω της διεύθυνσης 127.0.0.1. Χωρίς κλειδιά API.</p>
+      <p class="num">#3 Συνδρομές</p>
+      <h3>Η συνδρομή AI που έχετε ήδη</h3>
+      <p>Συνδεθείτε στο ChatGPT, το Claude ή το Gemini μέσω του WebBrain Companion. Στη γραμμή εργαλείων βλέπετε πόσο σας απομένει από το πακέτο σας.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-newtab.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#4 Νέα καρτέλα</p>
-      <h3>Μια νέα καρτέλα που ακούει</h3>
-      <p>Κάθε νέα καρτέλα ανοίγει στη σελίδα του WebBrain: πληκτρολογήστε μια ερώτηση, μια εργασία ή μια αναζήτηση, και πάει κατευθείαν στον πίνακα. Προεγκατεστημένη και ενεργή.</p>
+      <p class="num">#4 Γραμμή εντολών</p>
+      <h3>Βρείτε ξανά μια καρτέλα</h3>
+      <p>Γράψτε λίγες λέξεις για να βρείτε μια ανοιχτή καρτέλα. Από την ίδια γραμμή μπορείτε να ψάξετε στο διαδίκτυο ή να ρωτήσετε το WebBrain.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-local.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#5 Τοπικά</p>
-      <h3>Μοντέλα στον ίδιο σας τον υπολογιστή</h3>
-      <p>Το Companion μπορεί να εκτελεί τοπικά το Bonsai 2 27B της PrismML και το μοντέλο απόφασης d1 του WebBrain, προσαρμοσμένο στην κάρτα γραφικών σας, με επαλήθευση SHA-256.</p>
+      <p class="num">#5 Τοπική AI</p>
+      <h3>AI στον υπολογιστή σας</h3>
+      <p>Το WebBrain Companion ελέγχει πόση μνήμη διαθέτει ο υπολογιστής σας και σας βοηθά να εγκαταστήσετε ένα κατάλληλο μοντέλο AI.</p>
     </article>
 
     <article class="card">
       <div class="plate" aria-hidden="true">
         <img class="photo" src="../art/halftone/card-open.webp" width="800" height="500" loading="lazy" alt="">
       </div>
-      <p class="num">#6 Ανοιχτό</p>
-      <h3>Ανοιχτό, σε κάθε επίπεδο</h3>
-      <p>GPL-3.0, χτισμένο στο φως της δημοσιότητας μαζί με το WebBrain. Χωρίς τηλεμετρία στον φυλλομετρητή. Διαβάστε κάθε γραμμή που ακουμπά τις σελίδες σας.</p>
+      <p class="num">#6 Ανοιχτός κώδικας</p>
+      <h3>Δείτε πώς λειτουργεί το Murshid</h3>
+      <p>Όλοι μπορούν να διαβάσουν τον κώδικα και να δουν πώς χειρίζεται το Murshid τα δεδομένα σας. Ο φυλλομετρητής δεν στέλνει αναφορές χρήσης.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-arc.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#7 Λειτουργία Arc</p>
+      <h3>Ένας χώρος για κάθε έργο</h3>
+      <p class="card-text">Δώστε σε κάθε έργο το δικό του χρώμα και τις δικές του καρτέλες. Συγκεντρώστε σημειώσεις, συνδέσμους και σκίτσα σε έναν πίνακα.</p>
+      <a class="card-link" href="arc/">Καλώς ήρθατε, χρήστες Arc →</a>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-protection.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#8 Προστασία</p>
+      <h3>Πιο ήρεμη περιήγηση</h3>
+      <p class="card-text">Το Murshid μπλοκάρει διαφημίσεις και ιχνηλάτες. Μπορεί επίσης να βάζει σε παύση τις καρτέλες που δεν χρησιμοποιείτε για να ελευθερώνει μνήμη.</p>
+    </article>
+
+    <article class="card">
+      <div class="plate" aria-hidden="true">
+        <img class="photo" src="../art/halftone/card-mcp.webp" width="800" height="500" loading="lazy" alt="">
+      </div>
+      <p class="num">#9 Για προγραμματιστές</p>
+      <h3>Συνδέστε τα εργαλεία προγραμματισμού σας</h3>
+      <p class="card-text">Εσείς αποφασίζετε αν εργαλεία όπως το Claude Code ή το Cursor μπορούν να διαβάζουν τις σελίδες σας και να κάνουν κλικ. Δεν έχουν πρόσβαση στις ιδιωτικές καρτέλες.</p>
+      <a class="card-link" href="docs/#mcp">Ρύθμιση MCP →</a>
     </article>
   </div>
 </section>
@@ -278,29 +312,29 @@
       <h3>Windows</h3>
       <p>10 και 11, x64. Το Arm64 εκτελείται από την πηγή.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-windows-x64-setup.exe" download>Λήψη εγκαταστάτη</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.11-windows-x64-setup.exe" download>Λήψη εγκαταστάτη</a>
       </div>
-      <span class="status">0.1.9 · x64 · 160 MB</span>
+      <span class="status">0.1.11 · x64 · 160 MB</span>
       <p class="fine">Δεν έχει ακόμη υπογραφεί ψηφιακά, γι’ αυτό το Windows SmartScreen μπορεί να το σταματήσει: επιλέξτε <b>Περισσότερες πληροφορίες</b> και έπειτα <b>Εκτέλεση παρόλα αυτά</b>.</p>
     </article>
     <article class="platform" data-platform="mac" data-you="Το σύστημά σας">
       <h3>macOS</h3>
       <p>12 Monterey και νεότερες, Apple Silicon και Intel.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.8-macos-universal.dmg" download>Λήψη εγκαταστάτη</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.11-macos-universal.dmg" download>Λήψη εγκαταστάτη</a>
       </div>
-      <span class="status">0.1.8 · Apple Silicon και Intel · 298 MB</span>
-      <p class="fine">Δεν έχει πιστοποιηθεί από την Apple: κάντε δεξί κλικ στην εφαρμογή και επιλέξτε <b>Άνοιγμα</b>, ή χρησιμοποιήστε το <b>Ρυθμίσεις συστήματος &gt; Απόρρητο και ασφάλεια &gt; Άνοιγμα παρόλα αυτά</b>.</p>
+      <span class="status">0.1.11 · Apple Silicon και Intel · 298 MB</span>
+      <p class="fine">Η εφαρμογή φέρει υπογραφή Developer ID. Δεν έχει πιστοποιηθεί από την Apple. Αν το macOS εμποδίσει το άνοιγμα, μεταβείτε στις <b>Ρυθμίσεις συστήματος &gt; Απόρρητο και ασφάλεια</b> και επιλέξτε <b>Άνοιγμα παρόλα αυτά</b>.</p>
     </article>
     <article class="platform" data-platform="linux" data-you="Το σύστημά σας">
       <h3>Linux</h3>
       <p>x64. Το Arm64 εκτελείται από την πηγή.</p>
       <div class="downloads">
-        <a class="button crimson download" href="../download/Murshid-0.1.9-linux-x86_64.AppImage" download lang="en">AppImage</a>
-        <a class="button crimson" href="../download/Murshid-0.1.9-linux-amd64.deb" download>.deb</a>
+        <a class="button crimson download" href="../download/Murshid-0.1.11-linux-x86_64.AppImage" download lang="en">AppImage</a>
+        <a class="button crimson" href="../download/Murshid-0.1.11-linux-amd64.deb" download>.deb</a>
       </div>
-      <span class="status">0.1.9 · x64 · 183 MB · 144 MB</span>
-      <p class="fine">AppImage: κάντε το εκτελέσιμο και εκτελέστε το. Σε Debian ή Ubuntu: <code>sudo apt install ./Murshid-0.1.9-linux-amd64.deb</code></p>
+      <span class="status">0.1.11 · x64 · 183 MB · 144 MB</span>
+      <p class="fine">AppImage: κάντε το εκτελέσιμο και εκτελέστε το. Σε Debian ή Ubuntu: <code>sudo apt install ./Murshid-0.1.11-linux-amd64.deb</code></p>
     </article>
   </div>
   <p class="checksums"><a href="../download/SHA256SUMS.txt">Αθροίσματα ελέγχου SHA-256</a></p>
@@ -335,7 +369,7 @@ cd apps/murshid; npm install; npm start</code></pre>
     <div class="section-head privacy-copy">
       <p class="eyebrow gold">Απόρρητο, με μελέτη</p>
       <h2 id="privacy-title">Ιδιωτικό<br><em>εκεί που μετράει.</em></h2>
-      <p>Το Murshid δεν κρατά λίστα ιστορικού περιήγησης. Τα cookies, οι συνδεδεμένοι λογαριασμοί και η αποθήκευση των ιστότοπων διατηρούνται από προεπιλογή, ώστε οι συνεδρίες σας να είναι έτοιμες όταν επιστρέφετε.</p>
+      <p>Το Murshid αποθηκεύει το ιστορικό, τους Χώρους, τα Boosts και τις άδειές σας στο τοπικό σας προφίλ. Οι σελίδες που ανοίγετε στην ανώνυμη περιήγηση δεν προστίθενται στο ιστορικό σας. Τα αρχεία που κατεβάζετε παραμένουν στη συσκευή σας. Το WebBrain είναι απενεργοποιημένο στην ανώνυμη περιήγηση.</p>
     </div>
     <div class="privacy-art" aria-hidden="true">
       <img src="../art/halftone/privacy-dame-turque.webp" width="1402" height="1122" loading="lazy" alt="">
@@ -350,6 +384,8 @@ cd apps/murshid; npm install; npm start</code></pre>
   <div class="footer-row">
     <a class="brand" href="#top"><img src="../art/murshid-icon.svg" alt="" width="28" height="28"><span lang="en">Murshid</span></a>
     <nav aria-label="Υποσέλιδο">
+      <a href="arc/">Για χρήστες Arc</a>
+      <a href="docs/">Τεκμηρίωση &amp; MCP</a>
       <a href="https://webbrain.one" lang="en">WebBrain</a>
       <a href="https://webbrain.one/companion/" lang="en">Companion</a>
       <a href="https://github.com/webbrain-one/webbrain/tree/main/apps/murshid" lang="en">GitHub</a>

@@ -266,7 +266,7 @@ bölümüne bakın.
 
 Firefox derlemesi ajanın kendisinde Chrome ile aynıdır; farklar tarayıcı
 taşıma katmanındadır (CDP yok). Güvenilir (trusted) girdi, isteğe bağlı
-[Firefox BiDi companion](../../firefox-companion/README.md) ile sağlanır. Güncel
+[Firefox BiDi companion](../../src/firefox-companion/README.md) ile sağlanır. Güncel
 ve tam karşılaştırma: **[Firefox eşdeğerliği](../firefox-parity.md)**.
 
 ## Katkıda bulunma
@@ -341,6 +341,21 @@ lms clone webbrain/web-tools
 `fetch_url` ve `research_url` saf Node HTTP kullanır; tarayıcı gerektirmezler ancak çerez, oturum veya JavaScript desteği de sunmazlar. Bir Chromium tarayıcısında uzantı yüklüyken, `browser_task` işlemi gerçek ve oturum açılmış tarayıcınıza bir görev devri ekler; böylece standart HTTP'nin erişemediği, kimlik doğrulaması gerektiren ve istemci tarafında oluşturulan (client-rendered) sayfalara ulaşılabilir. Uzantı bağlı olmadığında işlem yapılabilir bir mesajla geri bildirim verilir ve HTTP araçları Firefox üzerinde çalışmaya devam eder.
 
 Kaynak: [`integrations/lmstudio-plugin/`](../../integrations/lmstudio-plugin/).
+
+## Sponsorlar
+
+<p align="center">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank" title="Web kazıma ve yapay zeka ajanlarına güç veren etik kaynaklı konut proxy altyapısı">
+    <img src="../../assets/sponsors/byteful.png" alt="Byteful" width="224">
+  </a>
+  <a href="https://www.swiftproxy.net/?ref=webbrain" target="_blank">
+    <img src="../../assets/sponsors/swiftproxy.png" alt="Swiftproxy" width="224">
+  </a>
+</p>
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=WebBrain+GitHub+Sponsor" target="_blank">Byteful</a>; etik konut, mobil, ISP ve veri merkezi proxy'lerinin yanı sıra web kazıma ve yapay zeka otomasyon araçları sunar. <b>WEBBRAIN10</b> kodunu kullanın: konut proxy'lerinde %10 indirim.
+
+<p align="center"><sub><i>Ürününüzün burada yer almasını ister misiniz? Sponsorluk fırsatları için <a href="mailto:esokullu@gmail.com">esokullu@gmail.com</a> adresine e-posta gönderin.</i></sub></p>
 
 ## Katkıda Bulunanlar
 

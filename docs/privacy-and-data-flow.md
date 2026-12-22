@@ -4,6 +4,35 @@
 
 ## What Leaves the Browser
 
+### Page actions and saved selections
+
+**Show on page**, section navigation, link previews, citation formatting and
+copying use local document data. Previewing a link does not request its target.
+Asking about a section, checking a claim or requesting a link summary starts
+a read-only Ask turn. These requests can send the selected context to the
+configured provider and access sources through the usual permission checks.
+
+Expanding **More paper actions** only reveals the available prompts. Choosing
+one starts a read-only Ask turn. The reading path and follow-up prompts ask the
+model to search public indexes such as OpenAlex using published titles or
+public identifiers. Paper recognition uses the tab URL locally.
+
+**Explain an area** uses the viewport screenshot path, including the user's
+redaction preference. The preview stays in the panel. Only the accepted
+crop is attached to the draft. Sending it uses the usual image attachment
+and conversation history rules.
+
+**Save selection** stores up to 100 passages of 8,000 characters each under
+`wbSavedSelections` in browser local storage. Records include the selection,
+title, timestamp, and a source URL and PDF page when available. Private
+windows cannot save or browse selections. Source links omit credentials,
+most query parameters and some private addresses. Selected text and titles
+can still contain sensitive information.
+
+**Compare** sends the chosen passages and their source details to the model
+in a selection-only Ask turn. The saved list is separate from chat history.
+Deleting an entry does not remove earlier chats or clipboard copies.
+
 ### LLM Provider Requests
 
 The user's message, the current page content (AX tree, screenshot, or extracted text), and the tool-call history are sent to the **configured LLM provider** on every turn.
@@ -243,7 +272,13 @@ Strict Secret Mode disables judging; offline loopback decisions remain available
 ### WebBrain Compass improvement data
 
 Help Improve WebBrain is available under Settings → Advanced and is
-on by default. When it is on, WebBrain may retain eligible Compass prompts, model
+off by default in Chrome, Firefox and Murshid. Users can opt in during
+onboarding or in Settings. Updates preserve saved choices. Only the boolean
+value `true` enables sharing. Missing or invalid preferences keep it off.
+Sharing consent stays local to the profile. Restoring a settings backup,
+including one from a version that enabled sharing by default, cannot grant consent.
+
+When it is on, WebBrain may retain eligible Compass prompts, model
 responses, relevant page text, tool calls, browser-agent actions, feedback, and
 task outcome information for evaluation, development, improvement, fine-tuning,
 training, safety, and browser-automation research. Screenshots and uploaded
@@ -319,9 +354,9 @@ extension to retain one bounded terminal tool call/result and the final run
 status in a local durable outbox until the Compass improvement endpoint
 acknowledges it. Delivery is retried on a later Compass run after transient
 network/server failures. The outbox is not created for local or bring-your-own
-providers, and disabling Help Improve stops new terminal records; any older
-queued records are sent with the disabled preference so the server discards
-them and the client can remove them.
+providers. Disabling Help Improve stops new terminal records. When the
+extension checks the queue with sharing off, it discards pending records
+locally without uploading them.
 
 Current clients explicitly send `X-WebBrain-Help-Improve: 1` or `0`. Older
 WebBrain Compass clients that send neither the preference header nor a session id

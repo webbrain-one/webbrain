@@ -24,6 +24,11 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const web = resolve(here, '..', '..', 'web');
 const LANGS = ['tr', 'ar', 'fa', 'hi', 'az', 'he', 'el', 'ru', 'uk'];
+const PAGES = [
+  { src: 'index.html', slug: '', depth: 0 },
+  { src: 'arc/index.html', slug: 'arc/', depth: 1 },
+  { src: 'docs/index.html', slug: 'docs/', depth: 1 },
+];
 const SITE = 'https://murshid.one/';
 const mode = process.argv[2] || 'write';
 if (!['write', '--check', '--sync', '--accept'].includes(mode)) {
@@ -96,32 +101,39 @@ function walk(html, visit) {
   return out;
 }
 
-// The English strings, by key, in the order the page uses them.
-function english(html) {
+// The English strings across all pages, by key.
+function english(htmlList) {
   const strings = new Map();
   const add = (key, text) => {
     if (strings.has(key) && strings.get(key) !== text) throw new Error(`"${key}" is used for two different English strings`);
     strings.set(key, text);
   };
-  walk(html, (tag) => {
-    for (const { name, value } of tag.attrs) {
-      if (name === 'data-i18n') add(value, tag.inner);
-      else if (name.startsWith('data-i18n-')) {
-        const target = name.slice('data-i18n-'.length);
-        const original = attr(tag, target);
-        if (!original) throw new Error(`${name}="${value}" has no ${target} attribute to translate`);
-        add(value, original.value);
+  for (const html of htmlList) {
+    walk(html, (tag) => {
+      for (const { name, value } of tag.attrs) {
+        if (name === 'data-i18n') add(value, tag.inner);
+        else if (name.startsWith('data-i18n-')) {
+          const target = name.slice('data-i18n-'.length);
+          const original = attr(tag, target);
+          if (!original) throw new Error(`${name}="${value}" has no ${target} attribute to translate`);
+          add(value, original.value);
+        }
       }
-    }
-  });
+    });
+  }
   return strings;
 }
 
 const own = (url) => url && !/^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(url);
-const up = (url) => (url === './' ? '../' : own(url) ? `../${url}` : url);
+// Localized subpage links (./, ../, ../#get, arc/, docs/, docs/#mcp, ../arc/, ../docs/) stay within the language tree.
+const LOCALIZED_PAGE_RE = /^(?:\.\/?(?:#.*)?|\.\.\/(?:#.*)?|(?:\.\.\/)?(?:arc|docs)\/(?:#.*)?)$/;
+const upAsset = (url) => (url === './' ? '../' : own(url) ? `../${url}` : url);
+const upHref = (url) => (!own(url) || LOCALIZED_PAGE_RE.test(url) ? url : `../${url}`);
 const tagsIn = (html) => (html.match(/<\/?([a-z][\w-]*)/gi) || []).map((t) => t.replace(/[</]/g, '').toLowerCase()).filter((t) => !['br', 'bdi', 'span'].includes(t)).sort().join(' ');
 
-function page(html, lang, config, strings, problems) {
+function page(html, lang, config, strings, problems, pageSpec) {
+  const langDepth = pageSpec.depth + 1;
+  const rootPrefix = '../'.repeat(langDepth);
   const t = (key) => {
     const entry = config.strings[key];
     const text = typeof entry === 'string' ? entry : entry?.[lang];
@@ -139,28 +151,42 @@ function page(html, lang, config, strings, problems) {
       } else kept.push(a);
     }
     tag.attrs = kept;
+    const langLink = attr(tag, 'data-lang-link');
     for (const a of tag.attrs) {
-      if (['href', 'src', 'data-yellow', 'data-red'].includes(a.name)) a.value = up(a.value);
-      else if (a.name === 'srcset') a.value = a.value.replace(/(^|,\s*)(\S+)/g, (_, sep, url) => sep + up(url));
+      if (a.name === 'href') {
+        if (langLink) continue;
+        a.value = tag.name === 'a' ? upHref(a.value) : upAsset(a.value);
+      } else if (['src', 'data-yellow', 'data-red'].includes(a.name)) {
+        a.value = upAsset(a.value);
+      } else if (a.name === 'srcset') {
+        a.value = a.value.replace(/(^|,\s*)(\S+)/g, (_, sep, url) => sep + upAsset(url));
+      }
     }
     const is = (name, value) => attr(tag, name)?.value === value;
     if (tag.name === 'html') {
       attr(tag, 'lang').value = lang;
       if (config.dir === 'rtl') tag.attrs.splice(1, 0, { name: 'dir', value: 'rtl' });
     }
-    if (tag.name === 'meta' && is('property', 'og:url')) attr(tag, 'content').value = `${SITE}${lang}/`;
+    if (tag.name === 'meta' && is('property', 'og:url')) attr(tag, 'content').value = `${SITE}${lang}/${pageSpec.slug}`;
     if (tag.name === 'meta' && is('property', 'og:locale')) attr(tag, 'content').value = config.locale;
-    if (tag.name === 'link' && is('rel', 'canonical')) attr(tag, 'href').value = `${SITE}${lang}/`;
-    if (tag.name === 'link' && is('rel', 'preload') && config.preload) attr(tag, 'href').value = `../${config.preload}`;
+    if (tag.name === 'link' && is('rel', 'canonical')) attr(tag, 'href').value = `${SITE}${lang}/${pageSpec.slug}`;
+    if (tag.name === 'link' && is('rel', 'preload') && config.preload) attr(tag, 'href').value = `${rootPrefix}${config.preload}`;
     if (attr(tag, 'data-lang-code')) tag.content = lang.toUpperCase();
-    const link = attr(tag, 'data-lang-link');
-    if (link) {
+    if (langLink) {
+      const target = langLink.value;
+      const href = target === lang
+        ? './'
+        : target === 'en'
+          ? `${rootPrefix}${pageSpec.slug}`
+          : `${rootPrefix}${target}/${pageSpec.slug}`;
+      const h = attr(tag, 'href');
+      if (h) h.value = href;
       tag.attrs = tag.attrs.filter((a) => a.name !== 'aria-current');
-      if (link.value === lang) tag.attrs.push({ name: 'aria-current', value: 'page' });
+      if (target === lang) tag.attrs.push({ name: 'aria-current', value: 'page' });
     }
   };
   const body = walk(html, visit);
-  const note = `<!-- Written by scripts/i18n/build.mjs from web/index.html and scripts/i18n/${lang}.json: edit those, then run npm run web:i18n. -->`;
+  const note = `<!-- Written by scripts/i18n/build.mjs from web/${pageSpec.src} and scripts/i18n/${lang}.json: edit those, then run npm run web:i18n. -->`;
   return body.replace(/^<!doctype html>\n/i, (doctype) => `${doctype}${note}\n`);
 }
 
@@ -173,8 +199,8 @@ const SCRIPT_CHECKS = {
   hi: [], az: [], el: [], ru: [], uk: [],
 };
 
-const html = readFileSync(resolve(web, 'index.html'), 'utf8');
-const strings = english(html);
+const pageSources = PAGES.map((spec) => ({ ...spec, html: readFileSync(resolve(web, spec.src), 'utf8') }));
+const strings = english(pageSources.map((p) => p.html));
 const problems = [];
 const stale = [];
 let outdated = 0;
@@ -206,19 +232,21 @@ for (const lang of LANGS) {
     if (tagsIn(text) !== tagsIn(en)) problems.push(`${lang}: "${key}" has different markup from the English (${tagsIn(text) || 'none'} vs ${tagsIn(en) || 'none'})`);
     for (const [re, what] of SCRIPT_CHECKS[lang]) if (re.test(text)) problems.push(`${lang}: "${key}" has ${what}`);
   }
-  for (const key of Object.keys(config.strings)) if (!strings.has(key)) problems.push(`${lang}: "${key}" is no longer on the English page (run --sync)`);
+  for (const key of Object.keys(config.strings)) if (!strings.has(key)) problems.push(`${lang}: "${key}" is no longer on the English pages (run --sync)`);
 
-  const out = page(html, lang, config, strings, problems);
-  const target = resolve(web, lang, 'index.html');
-  let current = null;
-  try { current = readFileSync(target, 'utf8'); } catch {}
-  if (current !== out) {
-    outdated++;
-    if (mode === '--check') console.error(`web/${lang}/index.html is out of date`);
-    else {
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, out);
-      console.log(`wrote web/${lang}/index.html`);
+  for (const pageSpec of pageSources) {
+    const out = page(pageSpec.html, lang, config, strings, problems, pageSpec);
+    const target = resolve(web, lang, pageSpec.src);
+    let current = null;
+    try { current = readFileSync(target, 'utf8'); } catch {}
+    if (current !== out) {
+      outdated++;
+      if (mode === '--check') console.error(`web/${lang}/${pageSpec.src} is out of date`);
+      else {
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, out);
+        console.log(`wrote web/${lang}/${pageSpec.src}`);
+      }
     }
   }
 }

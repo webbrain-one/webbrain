@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 import { applyTemplate, serializeScriptJson } from './build.mjs';
-import { renderLandingPages } from './landing.mjs';
+import { makeLocalizeHref, renderLandingPages } from './landing.mjs';
 import { renderUseCases } from './use-cases.mjs';
 
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -29,6 +29,21 @@ test('missing or empty use cases produce no output', () => {
   assert.deepEqual(pages([]), []);
 });
 
+test('localized links preserve a URL fragment exactly once', () => {
+  const landingSlugs = new Set(['ai-browser-agent']);
+  const jaHref = makeLocalizeHref('ja', landingSlugs);
+  const esHref = makeLocalizeHref('es', landingSlugs);
+
+  // Japanese has no translated docs guide, so keep the English URL as-is.
+  assert.equal(jaHref('/docs/settings/#bridge'), '/docs/settings/#bridge');
+  assert.equal(jaHref('/docs/captcha/#providers'), '/docs/captcha/#providers');
+  // A rewritten localized URL still receives its fragment.
+  assert.equal(esHref('/docs/settings/#bridge'), '/docs/es/settings/#bridge');
+  assert.equal(jaHref('/ai-browser-agent/#ask'), '/ai-browser-agent/ja/#ask');
+  assert.equal(jaHref('/use-cases/trace-news-sources/#video'), '/use-cases/trace-news-sources/ja/#video');
+  assert.equal(jaHref('/docs/faq/#topics'), '/docs/ja/faq/#topics');
+});
+
 test('every locale pairs featured covers with playable demos and keeps the full catalog in the footer', () => {
   const catalog = JSON.parse(read('./use-cases.json'));
   const home = read('./template.html').match(/<section [^>]*id="use-cases"[\s\S]*?<\/section>/)[0];
@@ -50,7 +65,8 @@ test('every locale pairs featured covers with playable demos and keeps the full 
       assert.ok(body.includes(`src="/assets/use-cases/${slug}.webp"`));
       assert.ok(body.includes(`href="/assets/use-cases/${slug}.mp4"`));
     }
-    for (const { slug } of catalog) assert.ok(footer.includes(`href="/use-cases/${slug}/"`));
+    const suffix = language.isDefault ? '' : `${language.code}/`;
+    for (const { slug } of catalog) assert.ok(footer.includes(`href="/use-cases/${slug}/${suffix}"`));
   }
 });
 
@@ -62,8 +78,11 @@ test('each homepage shows four localized tools before the six expandable feature
     const [visible, more] = features.split('<details class="features-more">');
     const tools = visible.match(/<ul class="feature-tools">([\s\S]*?)<\/ul>/)?.[1] || '';
     const links = [...tools.matchAll(/<a [^>]*href="([^"]+)"[^>]*>(?:\s*<svg\b[^>]*>[\s\S]*?<\/svg>\s*)?([\s\S]*?)<\/a>/g)];
+    // Localized homepages link to the localized tool page (/tool/<locale>/);
+    // the English homepage keeps the bare /tool/ path.
+    const toolPath = (path) => isDefault ? path : `${path.replace(/\/$/, '')}/${code}/`;
     assert.deepEqual(links.map(([, path, label]) => [path, label.trim()]),
-      featureTools.map(([path, key]) => [path, dict[key]]), code);
+      featureTools.map(([path, key]) => [toolPath(path), dict[key]]), code);
     assert.match(more, /<summary>[\s\S]*?<\/summary>/, code);
     assert.equal(more.split('</details>')[0].match(/<h3>/g)?.length, 6, code);
   }
@@ -113,6 +132,21 @@ test('use case page and sitemap share the same media, metadata and route', () =>
   assert.ok(html.includes(`property="og:image" content="${result.video.thumbnailUrl}"`));
 });
 
+test('localized use-case pages keep the reused English recording language', () => {
+  const narrations = new Map([['test-demo', {
+    transcript: entry.transcript,
+    disclosure: 'This edited walkthrough uses an AI-generated voice.',
+  }]]);
+  const [result] = renderUseCases(template, [entry], css, {
+    origin, serializeScriptJson, narrations, localeCode: 'ja', localeBcp47: 'ja-JP',
+  });
+  const model = JSON.parse(result.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+
+  assert.equal(result.video.inLanguage, 'en');
+  assert.equal(model.inLanguage, 'ja-JP');
+  assert.equal(model.mainEntity.inLanguage, 'en');
+});
+
 test('a custom preview identifies the feature without linking to a different build', () => {
   const [{ recording }] = pages([{ ...entry, previewNote: 'Preview <cards> & tables' }]);
   assert.match(recording, /Preview &lt;cards&gt; &amp; tables/);
@@ -152,6 +186,34 @@ test('Apocalypse Mode has a dedicated guide, opt-in film and setup links distinc
     const home = read(isDefault ? '../index.html' : `../${code}/index.html`);
     assert.match(home, /<a class="apocalypse-compact-kicker" href="\/apocalypse-mode\/"/, code);
     assert.match(home, /href="\/docs\/apocalypse-mode\/"/, code);
+  }
+});
+
+test('research comparisons have linked sources and reachable headings in every locale', () => {
+  const locales = JSON.parse(read('./languages.json')).map(({ code }) => code);
+  const pageHtml = (slug, code) => read(`../${slug}/${code === 'en' ? '' : `${code}/`}index.html`);
+  for (const code of locales) {
+    const html = pageHtml('ai-research-assistant', code);
+    assert.match(html, /PubMed Central.{1,12}Europe PMC.{1,12}PLOS/, code);
+    assert.ok(html.includes(read('./comparisons.css').trim()), `${code}: comparison styles`);
+    for (const [slug, product, storeId] of [
+      ['ai-page-summarizer', 'moonlight', 'lhipdkibljepmfojllcfflfflhflcbgi'],
+      ['ai-web-research', 'citeasy', 'odgmdojokcjkabaafmajcoacjkknlgnk'],
+      ['ai-web-research', 'alphaxiv', 'liihfcjialakefgidmaadhajjikbjjab'],
+    ]) {
+      const id = `webbrain-vs-${product}`;
+      const referringPage = pageHtml(slug, code);
+      assert.ok(referringPage.includes(`href="/ai-research-assistant/${code === 'en' ? '' : `${code}/`}#${id}"`),
+        `${code}: ${slug} comparison link`);
+      const section = html.split(`id="${id}"`)[1]?.split('</section>')[0];
+      assert.ok(section?.includes(`<h2 id="${product}-title">`), `${code}: ${product} heading`);
+      assert.ok(section.includes(`<table aria-labelledby="${product}-title">`), `${code}: ${product} table`);
+      const links = Array.from(section.matchAll(/href="([^"]+)"/g), ([, href]) => new URL(href, 'https://www.webbrain.one'));
+      assert.ok(links.some(url => url.origin === 'https://chromewebstore.google.com'
+        && url.pathname.startsWith('/detail/') && url.pathname.split('/').at(-1) === storeId),
+      `${code}: ${product} store link`);
+      assert.ok(!referringPage.includes(`id="${id}"`), `${code}: ${slug} carries the table itself`);
+    }
   }
 });
 

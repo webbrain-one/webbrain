@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">NiceAI</title>
+  <desc id="desc">An ice-blue N and mint spark on a midnight-blue rounded square.</desc>
+  <defs>
+    <linearGradient id="tile" x1="16" y1="4" x2="111" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172F61"/>
+      <stop offset="1" stop-color="#080F25"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(29 12) rotate(48) scale(116)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C8DFF" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#5C8DFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="letter" x1="34" y1="38" x2="87" y2="93" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0FCFF"/>
+      <stop offset=".5" stop-color="#C4E5FF"/>
+      <stop offset="1" stop-color="#7FAAFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="32" fill="url(#tile)"/>
+  <rect x="2" y="2" width="124" height="124" rx="32" fill="url(#glow)"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="31.5" stroke="#B9D5FF" stroke-opacity=".16"/>
+  <path d="M36 89V41C36 37.3 40.7 35.7 43 38.7L82 87.8C84.3 90.7 89 89.1 89 85.4V48" stroke="url(#letter)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 19C95.7 27.7 98.3 30.3 107 32C98.3 33.7 95.7 36.3 94 45C92.3 36.3 89.7 33.7 81 32C89.7 30.3 92.3 27.7 94 19Z" fill="#87F5D2"/>
+</svg>

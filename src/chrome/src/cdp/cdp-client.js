@@ -2950,6 +2950,18 @@ export class CDPClient {
     return result;
   }
 
+  /**
+   * V8 compiles Runtime.callFunctionOn as `(${functionDeclaration})`, so a
+   * trailing single-line comment (such as `//# sourceURL=...`) without a
+   * newline comments out the closing `)` and throws a SyntaxError.
+   */
+  _normalizeFunctionDeclaration(functionDeclaration) {
+    if (typeof functionDeclaration !== 'string') return functionDeclaration;
+    return /(?:^|[\r\n\u2028\u2029}])\s*\/\/[^\r\n\u2028\u2029]*$/.test(functionDeclaration)
+      ? `${functionDeclaration}\n`
+      : functionDeclaration;
+  }
+
   /** Evaluate a function on the page global, passing data as protocol arguments. */
   async evaluateFunction(tabId, functionDeclaration, args = [], options = {}) {
     await this.sendCommand(tabId, 'Runtime.enable');
@@ -2962,7 +2974,7 @@ export class CDPClient {
     if (!objectId) return global;
     const requestedTimeout = Number(options?.timeoutMs);
     const params = {
-      functionDeclaration,
+      functionDeclaration: this._normalizeFunctionDeclaration(functionDeclaration),
       objectId,
       arguments: args.map(value => ({ value })),
       returnByValue: true,
@@ -2988,7 +3000,7 @@ export class CDPClient {
   async callFunctionOn(tabId, functionDeclaration, objectId, args = []) {
     await this.sendCommand(tabId, 'Runtime.enable');
     return await this.sendCommand(tabId, 'Runtime.callFunctionOn', {
-      functionDeclaration,
+      functionDeclaration: this._normalizeFunctionDeclaration(functionDeclaration),
       objectId,
       arguments: args,
       returnByValue: true,

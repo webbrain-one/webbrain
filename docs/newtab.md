@@ -4,13 +4,13 @@ WebBrain can show a Mue-derived new tab page with a single WebBrain box. On Chro
 Chromium it is opt-in (Firefox: see below): the last step of onboarding has a "Use WebBrain
 as my new tab page" checkbox, ticked by default, next to "Help Improve WebBrain", and
 Settings → General has the same switch (`newTabEnabled` in extension storage). Source:
-`newtab/`. Built output: `src/{chrome,firefox}/newtab/` (committed). Build with `npm run build:newtab`.
+`src/newtab/`. Built output: `src/{chrome,firefox}/newtab/` (committed). Build with `npm run build:newtab`.
 
 ## Opt-in
 
 An extension cannot switch `chrome_url_overrides.newtab` on and off while it runs: the
 manifest declares it for as long as the extension is installed. So the page is always what
-the browser opens for a new tab, and its first script (`newtab/src/lib/gate.js`) decides,
+the browser opens for a new tab, and its first script (`src/newtab/src/lib/gate.js`) decides,
 before the app, Mue's stylesheet or any data is loaded, whether to show it:
 
 - `newTabEnabled === true`: the page loads as described below.
@@ -62,8 +62,9 @@ a Chrome snapshot passes through Firefox unchanged.
 Because an unset switch exports as `false`, a snapshot made in Firefox (which never sets the
 key itself) or in a Chrome profile that never turned the new tab on turns the WebBrain new tab
 off when it is imported into Chrome or Murshid. In Murshid that replaces its first-run default
-(`murshid.defaults` in `murshid/app/crx/bridge.js` switches the new tab on), and new tabs then
-show `murshid://newtab`. Settings → General turns it back on.
+(`murshid.defaults` in `apps/murshid/app/crx/bridge.js` switches the new tab on), and new tabs then
+show `murshid://newtab`. Settings → General turns it back on. Murshid's command bar (`⌘T` in Arc
+mode, or `@` / `?` / `/ask` / `/act` in the address bar) uses the same `wbNewtabHandoff:<tabId>` record.
 
 ## The box
 
@@ -97,7 +98,7 @@ The full-page chat is a centred column (up to 880 px; a narrower window is all c
 background the new tab was showing, so asking feels like the new tab opening up rather than a jump
 to another page. Right before navigating, the new tab writes a description of that background to
 its own tab's `sessionStorage` (`wbTabChatBackdrop`, see
-`newtab/src/features/background/api/chatBackdrop.js`). Both pages are on the extension's origin and
+`src/newtab/src/features/background/api/chatBackdrop.js`). Both pages are on the extension's origin and
 `sessionStorage` is per tab, so the chat finds it on its first paint, keeps it across reloads, and
 no other tab sees it. `src/ui/tab-chat-backdrop.js` (identical in both extensions, a classic script
 in the page's `<head>` like the theme bootstrap) reads and checks it before first paint:
@@ -197,7 +198,7 @@ bulletin (`src/*/src/ui/apocalypse-comm.js`), which reads its own file.
   hash of its markup); a different bulletin shows again.
 - It is shown whether or not the box itself is turned on, and only when the page is shown
   at all (the gate above runs first).
-- **Dev server.** `npm --prefix newtab run dev` serves `web/newtab-comm.html` and
+- **Dev server.** `npm --prefix src/newtab run dev` serves `web/newtab-comm.html` and
   `web/newtab-comm-placeholder.html` for the check (`vite.config.mjs`); otherwise Vite would
   answer with the page itself and its `<noscript>` text would show as a bulletin.
 
@@ -207,8 +208,8 @@ While no bulletin is shown, a card under the box invites the user to install
 [WebBrain Companion](https://www.webbrain.one/companion/), the tray app that serves their Claude,
 ChatGPT, Google, Grok and Kimi subscriptions to WebBrain on `127.0.0.1:8327`. It is its own card,
 up to 1100 px wide, not the bulletin's frame: the marks of Claude Max, ChatGPT Pro, Google AI Pro,
-SuperGrok and Kimi (Lobe Icons copies in `newtab/src/assets/providers/`), the text, and a button.
-Source: `newtab/src/features/companion/`, shown from `newtab/src/features/bulletin/Bulletin.jsx`.
+SuperGrok and Kimi (Lobe Icons copies in `src/newtab/src/assets/providers/`), the text, and a button.
+Source: `src/newtab/src/features/companion/`, shown from `src/newtab/src/features/bulletin/Bulletin.jsx`.
 
 - **When it shows.** Only after the bulletin check found nothing to show (an empty file, an
   unreachable one, or a bulletin dismissed earlier). A bulletin dismissed on the page itself

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const nt = (...p) => path.join(root, 'newtab', 'src', ...p);
+const nt = (...p) => path.join(root, 'src', 'newtab', 'src', ...p);
 const load = (file) => import(pathToFileURL(file).href);
 
 const { createNamespacedStorage, NAMESPACE_PREFIX } = await load(nt('lib/storage-namespace.js'));
@@ -1955,7 +1955,7 @@ test('built new tab is identical in both extensions and calls no external host',
 test('every WebBrain locale has every new tab string', async (t) => {
   let esbuild;
   try {
-    esbuild = await import(pathToFileURL(path.join(root, 'newtab/node_modules/esbuild/lib/main.js')).href);
+    esbuild = await import(pathToFileURL(path.join(root, 'src/newtab/node_modules/esbuild/lib/main.js')).href);
   } catch {
     return t.skip('newtab dependencies are not installed');
   }
@@ -1983,7 +1983,7 @@ test('every WebBrain locale has every new tab string', async (t) => {
 test('first run on an empty store writes the defaults instead of throwing', async (t) => {
   let esbuild;
   try {
-    esbuild = await import(pathToFileURL(path.join(root, 'newtab/node_modules/esbuild/lib/main.js')).href);
+    esbuild = await import(pathToFileURL(path.join(root, 'src/newtab/node_modules/esbuild/lib/main.js')).href);
   } catch {
     return t.skip('newtab dependencies are not installed');
   }
@@ -2450,7 +2450,7 @@ test('round-24: filters follow the background, backups record an empty gallery, 
 test('importSettings restores uploaded backgrounds atomically and rolls back on failure', async (t) => {
   let esbuild;
   try {
-    esbuild = await import(pathToFileURL(path.join(root, 'newtab/node_modules/esbuild/lib/main.js')).href);
+    esbuild = await import(pathToFileURL(path.join(root, 'src/newtab/node_modules/esbuild/lib/main.js')).href);
   } catch {
     return t.skip('newtab dependencies are not installed');
   }
@@ -2965,7 +2965,7 @@ test('round-73: icon-only buttons have an accessible name', () => {
 test('round-74: gallery writes resolve only once the IndexedDB transaction has committed', async (t) => {
   let esbuild;
   try {
-    esbuild = await import(pathToFileURL(path.join(root, 'newtab/node_modules/esbuild/lib/main.js')).href);
+    esbuild = await import(pathToFileURL(path.join(root, 'src/newtab/node_modules/esbuild/lib/main.js')).href);
   } catch {
     return t.skip('newtab dependencies are not installed');
   }
@@ -3077,7 +3077,7 @@ test('round-78: Act handoffs use the panel eligibility check; file inputs are cl
 test('round-80: a new background replaces the photo metadata; custom CSS and font are inserted as text', async (t) => {
   let esbuild;
   try {
-    esbuild = await import(pathToFileURL(path.join(root, 'newtab/node_modules/esbuild/lib/main.js')).href);
+    esbuild = await import(pathToFileURL(path.join(root, 'src/newtab/node_modules/esbuild/lib/main.js')).href);
   } catch {
     return t.skip('newtab dependencies are not installed');
   }
@@ -3176,7 +3176,7 @@ test('round-85: inactive settings are inert, dialogs hide the page from assistiv
 test('opt-in: the new tab hands the tab to the browser unless newTabEnabled is true', async (t) => {
   let esbuild;
   try {
-    esbuild = await import(pathToFileURL(path.join(root, 'newtab/node_modules/esbuild/lib/main.js')).href);
+    esbuild = await import(pathToFileURL(path.join(root, 'src/newtab/node_modules/esbuild/lib/main.js')).href);
   } catch {
     return t.skip('newtab dependencies are not installed');
   }
@@ -3648,7 +3648,7 @@ test('companion banner: every plan has a mark and it shows only where no bulleti
 });
 
 test("bulletin: the dev server serves the site's bulletin files, not the page for unknown paths", () => {
-  const config = readFileSync(path.join(root, 'newtab', 'vite.config.mjs'), 'utf8');
+  const config = readFileSync(path.join(root, 'src', 'newtab', 'vite.config.mjs'), 'utf8');
   assert.match(config, /BULLETIN_FILES = \['newtab-comm\.html', 'newtab-comm-placeholder\.html'\]/);
   assert.match(config, /apply: 'serve'/);
   assert.match(config, /plugins: \[bulletinFiles\]/);

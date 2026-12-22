@@ -1,0 +1,115 @@
+/* Live text keeps the example legible at phone sizes and in every locale. */
+.landing-example {
+  --inset: clamp(18px, 3vw, 32px);
+  padding: var(--inset);
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.landing-example figcaption {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 650;
+}
+.landing-example svg { flex: none; }
+.landing-example figcaption svg, .example-request strong { color: var(--accent-text); }
+.landing-example blockquote { margin-top: 16px; color: var(--text-dim); }
+.example-change {
+  margin-block: 18px 24px;
+  display: flex;
+  gap: 0.55em;
+  flex-wrap: wrap;
+  align-items: baseline;
+  color: var(--text-dim);
+  font-size: clamp(18px, 2.3vw, 25px);
+  font-variant-numeric: tabular-nums;
+}
+.example-change strong { color: var(--text); }
+.example-request {
+  border-top: 1px solid var(--border);
+  background: var(--tint-soft-2);
+  padding: 22px var(--inset);
+  margin: 0 calc(-1 * var(--inset)) calc(-1 * var(--inset));
+}
+.example-prompt p { margin-top: 6px; user-select: all; }
+.example-prompt button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 9px 14px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  font: 600 14px/1.5 var(--font);
+  cursor: pointer;
+}
+.example-prompt button:hover { border-color: var(--accent-text); }
+.landing-example :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+
+.price-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.price-line > :last-child { text-align: end; }
+.price-line bdi { white-space: nowrap; direction: ltr; }
+.basket-total {
+  padding-top: 14px;
+  margin-top: 16px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 19px;
+  font-weight: 700;
+}
+.coupon-demo figcaption { margin-bottom: 22px; }
+.coupon-demo summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 10px;
+  color: var(--accent-text);
+  background: var(--accent-glow);
+  padding: 14px 18px;
+  margin-top: 22px;
+  font-weight: 650;
+}
+.coupon-demo summary::-webkit-details-marker { display: none; }
+.coupon-demo details[open] summary { margin-bottom: 20px; }
+.coupon-demo details[open] svg { transform: rotate(180deg); }
+.coupon-demo s, .coupon-demo details .price-line:first-of-type { color: var(--text-dim); font-weight: 400; }
+.coupon-demo .coupon-success { color: var(--success); font-weight: 650; }
+
+.grocery-options {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  margin-block: 14px 20px;
+  background: var(--tint-medium);
+  border-radius: 12px;
+}
+.grocery-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 9px;
+}
+.grocery-options input { accent-color: var(--accent); }
+.grocery-options label:has(:checked) { background: var(--bg-card); color: var(--accent-text); }
+.grocery-demo:has([value="0"]:checked) #basket-1,
+.grocery-demo:has([value="1"]:checked) #basket-0 { display: none; }
+.grocery-basket li span { display: flex; align-items: center; gap: 12px; }
+.grocery-basket svg { color: var(--accent-text); }
+.grocery-basket .example-prompt { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }

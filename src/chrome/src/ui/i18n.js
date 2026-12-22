@@ -15,6 +15,7 @@ import { flashcardTranslations } from './locales/flashcards-copy.mjs';
 import { permissionSkipTranslations } from './locales/permission-skip-copy.mjs';
 import { cloudBridgeTranslations } from './locales/cloud-bridge-copy.mjs';
 import { safeSocialEnglish, safeSocialTranslations } from './locales/safesocial-copy.mjs';
+import { responseShareEnglish, responseShareTranslations } from './locales/response-share-copy.mjs';
 import es from './locales/es.js';
 import fr from './locales/fr.js';
 import tr from './locales/tr.js';
@@ -54,6 +55,7 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...providerGuideEnglish,
     ...pdfViewerEnglish,
     ...safeSocialEnglish,
+    ...responseShareEnglish,
     ...captchaEnglish,
     ...settingsPresetsEnglish,
     ...settingsLayoutEnglish,
@@ -63,6 +65,7 @@ const DICTS = Object.fromEntries(Object.entries({ en, es, fr, tr, zh, ru, uk, ar
     ...(settingsPresetsTranslations[code] || {}),
     ...(settingsLayoutTranslations[code] || {}),
     ...(safeSocialTranslations[code] || {}),
+    ...(responseShareTranslations[code] || {}),
     ...(providerGuideTranslations[code] || {}),
     ...(pdfViewerTranslations[code] || {}),
   }]));

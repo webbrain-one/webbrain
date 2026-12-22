@@ -1,0 +1,55 @@
+.prompt-library {
+  width: min(420px, calc(100% - 20px));
+  max-width: none;
+  max-height: calc(var(--ui-scale-height, 100dvh) - 32px);
+  margin: auto;
+  padding: 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.prompt-library[open], .pl-main, .pl-editor { display: flex; flex-direction: column; gap: 10px; }
+.prompt-library::backdrop { background: var(--overlay-bg); }
+.pl-line { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.prompt-library h2, .prompt-library h3, .prompt-library p { margin: 0; }
+.prompt-library h2 { font-size: 15px; }
+.prompt-library h3 { font-size: 13px; }
+.prompt-library p { color: var(--text-secondary); }
+.pl-main { min-height: 0; }
+.pl-results { overflow: auto; overscroll-behavior: contain; }
+.pl-results article { border-top: 1px solid var(--border); padding: 10px 2px; }
+.pl-results .pl-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  white-space: pre-line;
+  margin: 3px 0 6px;
+}
+.prompt-library :is(input, textarea, button) {
+  color: inherit;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  font: inherit;
+  min-width: 0;
+}
+.prompt-library button { border-color: transparent; background: transparent; cursor: pointer; }
+.prompt-library button:hover { background: var(--accent-dim); }
+.prompt-library button:disabled { opacity: .55; cursor: default; }
+.prompt-library .pl-close { font-size: 20px; padding: 0 8px; }
+.prompt-library .pl-insert { margin-inline-end: auto; color: var(--accent); background: var(--accent-dim); }
+.prompt-library .pl-primary { color: white; background: var(--accent); }
+.prompt-library .pl-primary:hover { background: var(--accent-hover); }
+.prompt-library .pl-confirm, .prompt-library .pl-status { color: var(--error, var(--text-primary)); }
+.pl-status:empty, .pl-results:empty { display: none; }
+.prompt-library input[type=search] { flex: 1; min-width: 75px; }
+.prompt-library :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pl-editor :is(input, textarea) { display: block; width: 100%; margin-top: 4px; }
+.pl-editor textarea { resize: vertical; height: min(32vh, 240px); min-height: 75px; }

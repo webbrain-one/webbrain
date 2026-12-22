@@ -6,8 +6,60 @@ This changelog was generated from the repository Git history and release tags. V
 
 ## [Unreleased]
 
+### Fixed
+- Aligned the assistant-message **Copy** and **Share** buttons, with **Show on page**, on a single footer row in Chrome and Firefox. Share floated while Copy was a block, so the two could land on different lines.
+- Response sharing is now opt-in in Chrome and Firefox: the share dialog's page, prompt, trace, and screenshot options start unchecked, and the screenshot preview stays hidden until you include it.
+
 ### Changed
+- Enabled image input on the Scrokroad card in Chrome and Firefox for the models that read WebBrain's vision connection test. The other listed models, including the default, keep vision off.
+- Lowered the Scrokroad card's default output limit from 131,072 to 32,768 tokens in Chrome and Firefox, so each request reserves less prepaid credit. Very long answers can be cut at that limit; it can be changed in Settings.
 - The **NotHoly** provider card now defaults to `notholy-vector` (NotHoly Vector Flash 1214; the older `notholy-vector-1214` ID still works as an alias). `notholy-wisp` is deprecated in NotHoly's model list and is no longer suggested. A saved model selection is not changed. Chrome and Firefox.
+
+## [54.0.0] - 2026-12-20
+
+### Added
+- Added an opt-in NiceAI card under Settings → Models → LLM in Chrome and Firefox. It uses OpenAI-compatible Chat Completions at `https://api.niceai.dev/v1` and defaults to `gpt-6.2-sol`.
+- Xindu users can load models for their key's group and use text chat through the Responses API in Chrome and Firefox.
+- New provider card in Settings → Models → LLM: **bf16.ai** (`https://api.bf16.ai/v1`), an OpenAI-compatible gateway for uncensored open-weight models, listed under **Private** and **Uncensored**. It defaults to `deepseek/deepseek-v4.1-flash-uncensored` with 1,048,576 tokens of context, a 131,072 output cap, vision on (automatically skipping images for text-only `zai-org/glm-5.3-uncensored`), and the default model's token rates for cost tracking. Settings → Models → LLM now lists 164 built-in providers on Chromium and 163 on Firefox. Chrome and Firefox.
+
+## [53.0.0] - 2026-12-19
+
+### Added
+- **Page actions & source-aware reading tools**: added a **Page actions** menu beside History in the Chrome and Firefox side panel with **Walk me through this page** (stepping through headings or PDF pages), **Explain an area** (cropping a visible-tab region into a draft for image-capable models), **Show on page** / **Check these claims** (locating exact unique passages on the current document), **Preview a link** with local **Saved links** collection (up to 100 public links, Markdown export), **Saved selections** cross-page comparison (2–6 passages in a selection-only chat) and citation drafts (**Copy references** in APA, MLA, BibTeX, and Markdown plus **In-text citation**), and PDF **Back to page** navigation with figure/table/bracketed-reference lookup in PDFs up to 100 pages. Chrome and Firefox.
+- **Screenshot markup editor**: added **Mark up** on screenshot previews with **Arrow**, **Highlight**, and **Cover** tools, keyboard arrow-key drawing and `Ctrl+Z` / `Cmd+Z` undo, and **Save PNG copy** (capped at 16 million pixels and 16,384 pixels per side) while leaving chat attachments and original screenshots unchanged. Chrome and Firefox.
+- **Selection card language tools**: inline selection cards now offer **Alternatives** and **Dictionary** views for translations, writing-style rewrites (**Standard**, **Formal**, **Casual**, **Clearer**, **Shorter**, **Friendly**) with per-card cached reuse and **Copy result**, and selection support inside ordinary non-private text inputs and textareas (excluding credential, sign-in, payment, autocomplete, and masked fields). Chrome and Firefox.
+- **Local prompt library**: added `/prompts [search]` to the slash menu to store, search, edit, and insert up to 50 local plain prompts (names up to 80 characters, prompts up to 8,000 characters; unavailable in private windows). Chrome and Firefox.
+- **Video download options**: supported public video pages now offer a download options menu (**Video up to 360p**, **Video up to 720p**, and **Audio only**) alongside the FreeSkillz `download_public_media` suggestion. Chrome and Firefox.
+- **Website comparison guides & docs**: added localized comparison sections across all 22 landing locales for Moonlight, Citeasy, DeepL, CocoCut, Mendeley, Google Scholar, Scribbr, Scrnli, and Monica on a shared landing renderer, updated the reading and PubChem guides, and refreshed Byteful and Swiftproxy sponsor banners in the READMEs.
+
+### Changed
+- **Help Improve WebBrain is now opt-in**: disabled **Help Improve WebBrain** by default across Chrome, Firefox, and Murshid, requiring explicit `true` consent during onboarding or in Settings → Advanced. Restoring a settings backup cannot grant consent, disabling sharing discards pending outbox records locally without uploading, and the privacy policy and localized website and store disclosures were updated to match.
+- **Unmasked visual training & whole-page sensitive exclusion**: eligible visual-training captures are now stored unmasked (`masked: false`, 1 MiB WebP frame budget) instead of repainting controls, while skipping captures whole whenever a password, PIN, authentication code, payment detail, or private conversation is detected anywhere in the light DOM, reachable closed shadow roots (including inside readable iframes across realms), readable same-origin/`srcdoc` embedded documents, `contenteditable` labels, `aria-labelledby`, or `autocomplete` attributes.
+- **Murshid 0.1.11 published**: published Murshid 0.1.11 (bundled with WebBrain 52.0.0 and Companion 0.4.0) for Windows, Linux, and macOS Universal on `murshid.one` and the stable update feed, with updated feature illustrations and localized download pages.
+
+### Fixed
+- **Chrome Dev-mode `execute_js` syntax error**: terminated trailing single-line comments (such as `//# sourceURL=webbrain-dev-execute.js`) with a newline in `_executeDevJavaScript`, `CDPClient.evaluateFunction`, and `callFunctionOn` so `Runtime.callFunctionOn`'s closing parenthesis is no longer commented out (`SyntaxError: Unexpected end of input`, issue #3528).
+- **Visual training pixel-freshness guards**: tracked attribute and `characterData` mutations across all inspected trees and `pointermove` events in a paint counter, prevented stale canvas borrowing on live self-painting surfaces (canvas, video, embed, running animations, animated GIF/WebP/APNG, SVG SMIL) and writable-field DOM steps, and marked the Wikipedia suggestion-dropdown live case advisory.
+- **Murshid 0.1.11 fixes**: fixed private browsing isolation, prompt handling, workspace tab pinning/auto-archive data loss (preserving folder assignments on existing pins and skipping dirty-input or saved pinned/favorite tabs), Windows MCP behavior, dropped characters during native MCP typing, mobile download routing, and page layout.
+
+## [52.0.0] - 2026-12-17
+
+### Added
+- Generate images and videos with **Yir** under Settings → Models → Generative in Chrome and Firefox (`alibaba/z-image-turbo` for images and `google/veo-3.1-lite-generate-001` for video by default). WebBrain requests a quote from `gateway.yir.ai` before generation, caps spending at the quoted amount, plans 1080p Veo Lite scenes in 8-second clips before quoting, and checks duration and resolution for the default video model.
+- **Murshid 0.1.10** desktop browser adds an optional Arc Sidebar workspace mode (Spaces, Favorites, Pinned URLs & Folders, 24-hour Auto-Archive, Boosts & Shadow-DOM Zapper, and Easels), WebBrain agent invocation from the `⌘T` / Command Bar (`@`, `?`, `/ask`, `/act`) alongside Site Search and tab/action filtering, Tab Sleeping/Discarding with atomic session restoration, Shift+Click Peek preview, HTTPS-Only main-frame upgrades with downgrade-loop guards, Adblock Strict mode, an inline persistent per-origin permission bar, and an opt-in local Unix-socket / named-pipe MCP server (`--mcp` stdio bridge) with per-client approval, password redaction, and private-tab isolation.
+- Localized all search-intent landing pages (including `/apocalypse-mode/`) and video use-case walkthroughs across all 22 website languages with a header language switcher, `hreflang` alternates, sitemap entries, and middleware routing.
+- Added the V51 Vision-Mode benchmark suite (`test/bench/`) across 32 Turn-1 routing cases, 24 multi-turn visual recovery scenarios, and 12 live Playwright episodes, and published the V51 Vision-Mode benchmark blog post and RTX 5090 telemetry archive.
+
+### Changed
+- **Help Improve WebBrain** masked training captures now redraw standard canonical interface labels on masked screenshots, render masked form fields with focus rings and fixed-dimension write indicators for verified edits without exposing input values or text lengths, and clarify the sharing notice across all 23 extension locales.
+- Removed the preview build disclaimer from landing and use-case pages, and updated `llms.txt` to be general-purpose while preserving the MCP section.
+- Updated `vite` from 7.3.7 to 7.3.8 in `newtab/`.
+
+### Fixed
+- **Ask mode** now recognizes `done({ summary, outcome: 'partial' | 'failed' })` replies and keeps read-only Ask answers through passive child-frame DOM churn while keeping navigations, unknown-source updates, style/base/link edits, and Act mode strict. Answer dependencies are revalidated against bounded background read receipts, detached `fetch_url` / `research_url` receipts are no longer misclassified as live-tab claims, redirect destinations are verified, and active-task turns, planner clarifications, and recent drafts are preserved during context compaction and emergency trimming. Chrome and Firefox.
+- Visual training frame scans now skip captions for clipped, transparent, or occluded labels (accounting for paint order, stacking wrappers, flex/grid `z-index`, clipping, and pseudo-element bounds) and detach the idle selection-shortcut host so stale surfaces do not block capture. Chrome and Firefox.
+- Fixed Arc navigation, tab discard, and session restoration in Murshid 0.1.10.
+- Fixed localized website routing and metadata: preserved URL fragments on unlocalized links, kept English `VideoObject` `inLanguage` on localized use-case pages, and replaced spread syntax in `web/middleware.js` `config.matcher` with static literals.
 
 ## [51.2.0] - 2026-12-16
 

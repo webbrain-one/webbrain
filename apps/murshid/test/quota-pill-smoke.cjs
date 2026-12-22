@@ -1,12 +1,7 @@
 'use strict';
-// Temporary GUI smoke: the toolbar's quota pill renders with the companion up.
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
+// Run with npm run test:quota and a running Companion.
 const { app } = require('electron');
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'murshid-quota-'));
-fs.writeFileSync(path.join(profile, 'murshid-settings.json'), JSON.stringify({ startCompanion: false }));
-app.setPath('userData', profile);
+if (!process.env.MURSHID_PROFILE) throw new Error('Run npm run test:quota with an isolated profile.');
 const { ctx } = require('../app/main');
 
 app.whenReady().then(async () => {
@@ -37,6 +32,5 @@ app.whenReady().then(async () => {
   await new Promise((r) => setTimeout(r, 1500));
   const alive = ctx.windows.some((x) => !x.win.isDestroyed());
   console.log('menu opened, window alive:', alive);
-  fs.rmSync(profile, { recursive: true, force: true });
   app.exit(out.hidden === false && /%|—/.test(out.value) && alive ? 0 : 1);
-});
+}).catch((error) => { console.error(error); app.exit(1); });

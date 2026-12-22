@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "WebBrain",
-  "version": "51.2.0",
+  "version": "54.0.2",
   "description": "Open-source AI browser agent — chat with pages, automate tasks, multi-provider LLM support.",
   "permissions": [
     "activeTab",
@@ -98,7 +98,7 @@
     },
     {
       "matches": ["<all_urls>"],
-      "js": ["src/content/selection-shortcut.js"],
+      "js": ["src/content/page-reader.js", "src/content/selection-shortcut.js"],
       "run_at": "document_start"
     },
     {

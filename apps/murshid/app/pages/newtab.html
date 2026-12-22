@@ -12,14 +12,14 @@
     <img src="murshid://assets/icons/murshid.svg" alt="">
     <h1>{{rich:page.newtab.heading}}</h1>
     <form class="search" id="search" autocomplete="off">
-      <input id="q" type="text" dir="auto" placeholder="{{t:page.newtab.placeholder}}" aria-label="{{t:page.newtab.placeholder}}" autofocus>
+      <input id="q" type="text" dir="auto" placeholder="{{t:page.newtab.placeholder}}" aria-label="{{t:page.newtab.placeholder}}">
       <button type="submit">{{t:page.newtab.go}}</button>
     </form>
     <div class="actions">
-      <button class="button" id="webbrain" type="button">{{t:page.openWebBrain}}</button>
+      <button class="button" id="webbrain" type="button" hidden>{{t:page.openWebBrain}}</button>
       <a class="button" href="murshid://settings">{{t:page.settingsLink}}</a>
     </div>
-    <p class="hint">{{t:page.newtab.hint}}</p>
+    <p class="hint" id="private-hint" hidden>{{t:ui.incognito}}</p>
   </div>
 </main>
 <script src="pages.js"></script>

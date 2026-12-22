@@ -304,6 +304,31 @@ class Upload(unittest.TestCase):
         self.assertEqual(json.loads(put[2]), dict(id=OLD["id"], status=dict(preserved, privacyStatus="unlisted")))
         self.assertEqual(put[3]["If-Match"], before["etag"])
 
+    def test_visibility_readback_waits_for_propagation_without_another_write(self):
+        visible = listed(resource(OLD))
+        calls = self.api(listed(resource(OLD), resource(NEW)), (200, {}, b"{}"),
+                         visible, visible, listed(resource(OLD, privacyStatus="unlisted")))
+        self.assertEqual(yt.unlist_replaced(AUTH, CID, OLD, NEW), "unlisted")
+        self.assertEqual([c.args[0] for c in calls.call_args_list], ["GET", "PUT", "GET", "GET", "GET"])
+        self.assertEqual([c.args[0] for c in yt.time.sleep.call_args_list], [2, 4])
+
+    def test_visibility_readback_stops_when_original_stays_public(self):
+        calls = self.api(listed(resource(OLD), resource(NEW)), (200, {}, b"{}"),
+                         *[listed(resource(OLD))] * 5)
+        with self.assertRaisesRegex(yt.Stop, "verify"):
+            yt.unlist_replaced(AUTH, CID, OLD, NEW)
+        self.assertEqual([c.args[0] for c in calls.call_args_list], ["GET", "PUT"] + ["GET"] * 5)
+
+    def test_visibility_readback_stops_on_unexpected_result(self):
+        for result in (listed(), listed(resource(OLD, privacyStatus="private")),
+                       listed(resource(dict(OLD, channelId="other"), privacyStatus="unlisted"))):
+            with self.subTest(result=result):
+                calls = self.api(listed(resource(OLD), resource(NEW)), (200, {}, b"{}"), result)
+                with self.assertRaises(yt.Stop):
+                    yt.unlist_replaced(AUTH, CID, OLD, NEW)
+                self.assertEqual(calls.call_count, 3)
+                yt.time.sleep.assert_not_called()
+
     def test_uncertain_mutation_is_read_back_never_blindly_repeated(self):
         calls = self.api(listed(resource(OLD), resource(NEW)), TimeoutError(), listed(resource(OLD)))
         with self.assertRaisesRegex(yt.Stop, "verify"):

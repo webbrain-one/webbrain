@@ -199,7 +199,7 @@
   "features.multi_provider.title": "LLM Multi-Penyedia",
   "features.multi_provider.desc": "Bekerja dengan llama.cpp lokal, OpenAI, Claude, dan OpenRouter. Gunakan model pilihan Anda — atau jalankan sepenuhnya offline dengan AI lokal.",
   "features.privacy.title": "Privasi Diutamakan",
-  "features.privacy.desc": "Permintaan ke model lokal tetap di perangkat Anda. Penyedia cloud menerima konten yang Anda kirim. Opsi «Bantu Tingkatkan WebBrain» pada Compass aktif secara default dan dapat membagikan interaksi yang memenuhi syarat untuk peningkatan dan pelatihan. Anda dapat menonaktifkannya di Pengaturan. Sepenuhnya sumber terbuka.",
+  "features.privacy.desc": "Permintaan ke model lokal tetap di perangkat Anda. Penyedia cloud menerima konten yang Anda kirim. Opsi «Bantu Tingkatkan WebBrain» pada Compass nonaktif secara default. Jika Anda mengaktifkannya di Pengaturan, Compass dapat membagikan interaksi yang memenuhi syarat untuk peningkatan dan pelatihan. Sepenuhnya sumber terbuka.",
   "features.smart_context.title": "Konteks Cerdas",
   "features.smart_context.desc": "Manajemen konteks otomatis mencegah token meluap. Memangkas riwayat percakapan dengan cerdas dan membatasi keluaran alat agar sesi berjalan mulus tanpa terputus.",
   "features.vision.title": "Model Visi Khusus",

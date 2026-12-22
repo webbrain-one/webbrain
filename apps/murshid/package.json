@@ -1,7 +1,7 @@
 {
   "name": "murshid",
   "productName": "Murshid",
-  "version": "0.1.9",
+  "version": "0.1.11",
   "description": "Murshid — a Chromium browser with the WebBrain agent built in.",
   "private": true,
   "main": "app/main.js",
@@ -9,9 +9,10 @@
   "author": "Emre Sokullu",
   "homepage": "https://github.com/webbrain-one/webbrain/tree/main/apps/murshid",
   "scripts": {
-    "test": "node --test test/review-fixes.test.cjs test/tab-navigation.test.cjs test/i18n.test.cjs test/history.test.cjs test/tab-strip.test.cjs test/adblock.test.cjs test/updates.test.cjs test/window-bounds.test.cjs test/crx-webrequest.test.cjs test/companion-quota.test.cjs",
+    "test": "node --test test/review-fixes.test.cjs test/tab-navigation.test.cjs test/i18n.test.cjs test/history.test.cjs test/tab-strip.test.cjs test/adblock.test.cjs test/updates.test.cjs test/window-bounds.test.cjs test/crx-webrequest.test.cjs test/companion-quota.test.cjs test/workspace-features.test.cjs",
     "test:integration": "node test/run-smoke.cjs",
     "test:session": "node test/run-session-smoke.cjs",
+    "test:workspace": "node test/run-workspace-smoke.cjs",
     "test:adblock": "node test/run-adblock-smoke.cjs",
     "start": "electron .",
     "dev": "electron . --murshid-devtools",
@@ -27,7 +28,7 @@
     "predist": "node scripts/fetch-companion.mjs",
     "dist": "electron-builder",
     "test:updates": "node test/run-updates-smoke.cjs",
-    "test:quota": "electron test/quota-pill-smoke.cjs",
+    "test:quota": "node test/run-workspace-smoke.cjs --quota",
     "updates:feed": "node scripts/build-update-feed.mjs"
   },
   "dependencies": {
