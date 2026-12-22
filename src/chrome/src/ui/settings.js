@@ -15,6 +15,7 @@ import { initD1Settings } from './d1-settings.js';
  */
 
 import { getLocale, t, translationsForKey } from './i18n.js';
+import { COMPANION_DICTATION_LANGUAGES, normalizeCompanionDictationLanguage } from './dictation-audio.js';
 import { escapeHtml } from './utils.js';
 import { formatQuotaUsd } from './compass-quota.js';
 import { MEDIA_PROVIDERS, FAL_SELF_HOST_EXAMPLE, mediaProvider, validateMediaConfig, falVideoResolution } from '../agent/media-config.js';
@@ -1662,17 +1663,36 @@ const dictationEngine = document.getElementById('dictation-engine');
 const revokeDictation = document.getElementById('dictation-revoke');
 if (dictationEngine && revokeDictation) {
   const install = document.getElementById('dictation-install');
-  const renderEngine = () => { install.hidden = dictationEngine.value !== 'companion'; };
-  dictationEngine.addEventListener('change', renderEngine);
+  const language = document.getElementById('companion-dictation-language');
+  const languages = Object.entries(COMPANION_DICTATION_LANGUAGES).sort((a, b) => a[1].localeCompare(b[1]));
+  for (const [code, name] of languages) language.add(new Option(name, code));
+  const renderEngine = () => {
+    const offline = dictationEngine.value === 'companion';
+    install.hidden = !offline;
+    language.closest('.field').hidden = !offline;
+  };
   const local = chrome.storage.local;
-  local.get(['dictationEngine', 'dictationPermission']).then(saved => {
+  local.get(['dictationEngine', 'dictationPermission', 'companionDictationLanguage']).then(saved => {
     dictationEngine.value = saved.dictationEngine || 'auto';
+    language.value = normalizeCompanionDictationLanguage(saved.companionDictationLanguage);
     renderEngine();
     revokeDictation.hidden = !saved.dictationPermission;
   });
-  dictationEngine.addEventListener('change', () => local.set({ dictationEngine: dictationEngine.value }));
+  dictationEngine.addEventListener('change', () => {
+    renderEngine();
+    local.set({ dictationEngine: dictationEngine.value });
+  });
+  language.addEventListener('change', () => local.set({ companionDictationLanguage: language.value }));
   revokeDictation.addEventListener('click', () => local.remove('dictationPermission'));
-  chrome.storage.onChanged.addListener(changes => {
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    if (changes.dictationEngine) {
+      dictationEngine.value = changes.dictationEngine.newValue || 'auto';
+      renderEngine();
+    }
+    if (changes.companionDictationLanguage) {
+      language.value = normalizeCompanionDictationLanguage(changes.companionDictationLanguage.newValue);
+    }
     if (changes.dictationPermission) revokeDictation.hidden = !changes.dictationPermission.newValue;
   });
 }

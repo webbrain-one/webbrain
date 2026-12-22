@@ -34,7 +34,7 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     const modules = new Map();
     for (const file of [
       'ui/dictation.js', 'ui/dictation-audio.js', 'ui/dictation-worklet.js',
-      'ui/dictation-live.js',
+      'ui/dictation-live.js', 'ui/dictation-preview.js',
       'providers/provider-compatibility.js', 'providers/deepseek-config.js',
     ]) {
       const url = '/src/' + name + '/src/' + file;
@@ -69,7 +69,8 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
       tone.start();
       window.calls = [];
       window.errors = [];
-      window.data = { transcriptionModel: { baseUrl: 'https://stt.example', model: 'speech', apiKey: 'private' } };
+      window.data = { companionDictationLanguage: 'tr',
+        transcriptionModel: { baseUrl: 'https://stt.example', model: 'speech', apiKey: 'private' } };
       window.recordings = 0;
       navigator.mediaDevices.getUserMedia = async () => {
         ++recordings;
@@ -78,12 +79,15 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
       window.fetch = async (url, { headers, body, signal }) => {
         const file = body.get('file');
         const binary = new DataView(await file.arrayBuffer());
-        calls.push([url, headers.Authorization, body.get('model'), binary.getUint32(24, true), binary.byteLength]);
+        calls.push([url, headers.Authorization, body.get('model'), binary.getUint32(24, true), binary.byteLength, body.get('language')]);
         if (window.delay) await new Promise(resolve => { window.complete = resolve; });
         return Response.json({ text: 'Merhaba WebBrain' });
       };
       const api = {
-        storage: { local: { get: async () => data, set: async obj => Object.assign(data, obj) },
+        storage: { local: {
+          get: async keys => Object.fromEntries([].concat(keys).map(key => [key, data[key]])),
+          set: async obj => Object.assign(data, obj),
+        },
           onChanged: { addListener(fn) { window.changed = fn; } } },
         permissions: { getAll: async () => window.grants || {} },
       };
@@ -106,11 +110,12 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     await mic.click();
     await page.waitForFunction(() => calls.length === 1 || errors.length);
     assert.deepEqual(await page.evaluate(() => errors), []);
-    const [url, key, model, rate, length] = await page.evaluate(() => calls[0]);
+    const [url, key, model, rate, length, language] = await page.evaluate(() => calls[0]);
     assert.equal(url, 'https://stt.example/v1/audio/transcriptions');
     assert.equal(key, 'Bearer private');
     assert.equal(model, 'speech');
     assert.equal(rate, 24000);
+    assert.equal(language, null, 'custom endpoints never receive the Companion language');
     assert.ok(length >= 4844);
     await page.waitForFunction(() => document.querySelector('textarea').value === 'Edited Merhaba WebBrain');
     assert.equal(await page.evaluate(() => stream.active), false);
@@ -206,8 +211,56 @@ for (const [name, engine] of Object.entries({ chrome: chromium, firefox })) {
     await page.evaluate(() => changed({ dictationPermission: { newValue: undefined } }));
     assert.equal(await page.evaluate(() => closedSockets), 3, 'revocation closes the idle socket');
     assert.deepEqual(await page.evaluate(() => errors), []);
+
+    // Exercise storage → local model check → multipart WAV with the same microphone.
+    await page.evaluate(() => {
+      data.dictationEngine = 'companion';
+      data.providers = { webbrain_companion: { baseUrl: 'http://localhost:9889/v1' } };
+      data.transcriptionModel = { baseUrl: 'https://stt.example', model: 'speech', apiKey: 'private' };
+      window.localRequests = [];
+      window.fetch = async (url, { headers, body }) => {
+        if (url === 'http://127.0.0.1:9889/v1/audio/status') {
+          return Response.json({ model: 'whisper-large-v3-turbo', ready: true });
+        }
+        if (url !== 'http://127.0.0.1:9889/v1/audio/transcriptions' || headers.Authorization
+            || headers['X-WebBrain-Device-Id'] || headers['X-WebBrain-Client'] !== 'extension') throw new Error('unexpected destination');
+        const wav = new DataView(await body.get('file').arrayBuffer());
+        localRequests.push([body.get('language'), [...body.keys()].sort(), wav.getUint32(24, true)]);
+        return Response.json({ text: 'offline' });
+      };
+    });
+    for (const code of [undefined, 'auto', 'tr', 'en', 'yue', 'zz', 'constructor']) {
+      await page.evaluate(code => { data.companionDictationLanguage = code; }, code);
+      await mic.click();
+      await page.locator('#mic.listening').waitFor();
+      await page.waitForTimeout(400);
+      await mic.click();
+      await page.waitForFunction(() => !document.querySelector('#mic.listening'));
+      const expected = ['tr', 'en', 'yue'].includes(code) ? code : null;
+      assert.deepEqual(await page.evaluate(() => localRequests.splice(0)), [
+        [expected, expected ? ['file', 'language'] : ['file'], 16000],
+      ], 'offline dictation with ' + code);
+    }
+    assert.deepEqual(await page.evaluate(() => errors), []);
   });
 }
+
+test('the Companion language stays local even when a custom or Cloud WAV is sent', async t => {
+  const original = fetch;
+  t.after(() => { globalThis.fetch = original; });
+  const languages = [];
+  globalThis.fetch = async (_, { body }) => {
+    languages.push(body.get('language'));
+    return Response.json({ text: 'test' });
+  };
+  for (const build of ['chrome', 'firefox']) {
+    const { transcribe, speechDestination } = await import(`../src/${build}/src/ui/dictation-audio.js`);
+    for (const config of [null, { baseUrl: 'http://localhost:3030', model: 'whisper' }]) {
+      await transcribe({ ...speechDestination(config), device: 'test', language: 'tr' }, [new Int16Array(2400)]);
+    }
+  }
+  assert.deepEqual(languages, [null, null, null, null]);
+});
 
 test('early stop queues audio before commit and accepts a single corrected final result', async t => {
   const { liveDictation } = await import('../src/chrome/src/ui/dictation-live.js');

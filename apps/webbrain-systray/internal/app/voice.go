@@ -11,6 +11,7 @@ import (
 	"github.com/esokullu/webbrain-systray/internal/desktop"
 	"github.com/esokullu/webbrain-systray/internal/osutil"
 	"github.com/esokullu/webbrain-systray/internal/settings"
+	"github.com/esokullu/webbrain-systray/internal/speech"
 	"github.com/esokullu/webbrain-systray/internal/tray"
 )
 
@@ -185,19 +186,7 @@ func voiceWAV(pcm []byte) []byte {
 	if loud < 640 {
 		return nil
 	}
-	wav := make([]byte, 44+len(pcm))
-	copy(wav, "RIFF")
-	binary.LittleEndian.PutUint32(wav[4:], uint32(len(wav)-8))
-	copy(wav[8:], "WAVEfmt ")
-	binary.LittleEndian.PutUint32(wav[16:], 16)
-	binary.LittleEndian.PutUint16(wav[20:], 1)
-	binary.LittleEndian.PutUint16(wav[22:], 1)
-	binary.LittleEndian.PutUint32(wav[24:], 16000)
-	binary.LittleEndian.PutUint32(wav[28:], 32000)
-	binary.LittleEndian.PutUint16(wav[32:], 2)
-	binary.LittleEndian.PutUint16(wav[34:], 16)
-	copy(wav[36:], "data")
-	binary.LittleEndian.PutUint32(wav[40:], uint32(len(pcm)))
+	wav := speech.NewWAV(len(pcm) / 2)
 	copy(wav[44:], pcm)
 	return wav
 }

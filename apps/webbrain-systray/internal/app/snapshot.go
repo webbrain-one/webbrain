@@ -106,6 +106,7 @@ func (a *App) Snapshot() Snapshot {
 		LocalContext: s.Local.Context,
 		Update:       a.UpdateStatus(),
 	}
+	snap.Speech.CUDAAvailable = speech.SupportsCUDA(snap.Local.System)
 	snap.Decision.Endpoint = base + "/companion/v1/decide"
 	// Checkout only when the tracked id is the inference identity Murshid
 	// shared; the panel hides the links otherwise.

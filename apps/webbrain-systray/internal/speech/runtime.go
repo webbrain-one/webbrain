@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 
 	"github.com/esokullu/webbrain-systray/internal/download"
@@ -68,12 +69,22 @@ func installRuntime(ctx context.Context, progress func(download.Progress)) error
 	if a.name == "" {
 		return errors.New("Intel Mac: install whisper-cpp with Homebrew first (/usr/local/bin/whisper-cli)")
 	}
+	if err := installArtifact(ctx, a, runtimeDir(), progress); err != nil {
+		return err
+	}
+	if !runtimeReady() {
+		return errors.New("whisper.cpp runtime did not verify")
+	}
+	return nil
+}
+
+func installArtifact(ctx context.Context, a artifact, dest string, progress func(download.Progress)) error {
 	archive := filepath.Join(dir(), a.name)
 	if err := download.File(ctx, "https://github.com/ggml-org/whisper.cpp/releases/download/"+release+"/"+a.name, archive, a.bytes, a.sha, progress); err != nil {
 		return errors.New("whisper.cpp download failed. Check your connection and available storage")
 	}
 	defer os.Remove(archive)
-	parent := filepath.Dir(runtimeDir())
+	parent := filepath.Dir(dest)
 	if err := os.MkdirAll(parent, 0700); err != nil {
 		return err
 	}
@@ -98,34 +109,65 @@ func installRuntime(ctx context.Context, progress func(download.Progress)) error
 	if ctx.Err() != nil {
 		return ctx.Err()
 	}
-	if err = os.RemoveAll(runtimeDir()); err != nil {
+	if err = os.RemoveAll(dest); err != nil {
 		return err
 	}
-	if err = os.Rename(stage, runtimeDir()); err != nil {
-		return err
-	}
-	if !runtimeReady() {
-		return errors.New("whisper.cpp runtime did not verify")
-	}
-	return nil
+	return os.Rename(stage, dest)
+}
+
+// Leave capacity for the browser and other applications. The default four
+// threads underuse larger machines, while adding threads indefinitely hurts
+// latency on small clips.
+func whisperThreads(cpus int) int {
+	return max(1, min(cpus, max(4, (cpus+1)/2), 12))
 }
 
 // Send the recording on stdin. Do not persist the audio or CLI output.
-func command(ctx context.Context, language string) *exec.Cmd {
+func command(ctx context.Context, language, device string, audioCtx int32) *exec.Cmd {
+	exe := runtimePath()
+	if device != "" {
+		exe = cudaPath()
+	}
 	// b5907 inherits "-" from stdin as the output basename and disables
 	// the stdout segment callback. A non-dash basename keeps it enabled.
 	// Leave file formats off, as older CLIs can write "-.txt" for -otxt -of -.
-	cmd := osutil.CommandContext(ctx, runtimePath(), "-m", modelPath(), "-l", language,
-		"-np", "-nt", "-of", "stdout", "-f", "-")
-	if runtime.GOOS == "linux" {
+	args := []string{"-m", modelPath(), "-l", language, "-t", strconv.Itoa(whisperThreads(runtime.GOMAXPROCS(0))),
+		"-np", "-nt", "-of", "stdout", "-f", "-"}
+	if audioCtx > 0 {
+		args = append(args, "-ac", strconv.Itoa(int(audioCtx)))
+	}
+	cmd := osutil.CommandContext(ctx, exe, args...)
+	if runtime.GOOS == "windows" && filepath.IsAbs(exe) && filepath.IsAbs(modelPath()) {
+		cmd.Dir = filepath.Dir(exe)
+	}
+	if device != "" || runtime.GOOS == "windows" {
+		cmd.Env = whisperEnv()
+		if device != "" {
+			cmd.Env = append(cmd.Env, "CUDA_VISIBLE_DEVICES="+device)
+		}
+	} else if runtime.GOOS == "linux" {
 		cmd.Dir = runtimeDir()
 		cmd.Env = append(os.Environ(), "LD_LIBRARY_PATH="+runtimeDir())
 	}
 	return cmd
 }
 
-func decode(ctx context.Context, wav []byte, language string) (string, error) {
-	cmd := command(ctx, language)
+// GGML can load extra native code through this environment override even
+// when given the pinned backend directory. Also exclude it on CLI fallback.
+func whisperEnv() []string {
+	env := os.Environ()
+	clean := env[:0]
+	for _, entry := range env {
+		key, _, _ := strings.Cut(entry, "=")
+		if !strings.EqualFold(key, "GGML_BACKEND_PATH") {
+			clean = append(clean, entry)
+		}
+	}
+	return clean
+}
+
+func runCLI(ctx context.Context, wav []byte, language, device string, audioCtx int32) (string, error) {
+	cmd := command(ctx, language, device, audioCtx)
 	cmd.Stdin = bytes.NewReader(wav)
 	var output bytes.Buffer
 	cmd.Stdout = &output
@@ -136,4 +178,23 @@ func decode(ctx context.Context, wav []byte, language string) (string, error) {
 		return "", errors.New("local Whisper inference failed")
 	}
 	return strings.TrimSpace(output.String()), nil
+}
+
+// Keep retries inside the original deadline and the single-recording lock.
+// A failed CUDA process may have run out of VRAM since the device probe.
+func decode(ctx context.Context, device string, audioCtx int32, run func(string, int32) (string, error)) (string, error) {
+	for {
+		if err := ctx.Err(); err != nil {
+			return "", err
+		}
+		text, err := run(device, audioCtx)
+		switch {
+		case err != nil && device != "":
+			device = ""
+		case audioCtx > 0 && (err != nil || retryShortTranscript(text)):
+			audioCtx = 0
+		default:
+			return text, err
+		}
+	}
 }
