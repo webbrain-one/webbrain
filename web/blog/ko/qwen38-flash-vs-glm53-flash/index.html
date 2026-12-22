@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qwen3.8 Flash vs GLM-5.3 Flash 브라우저 벤치마크 - WebBrain 블로그</title>
+  <meta name="description" content="우리는 400개의 WebBrain 브라우저 에이전트 사례에서 Qwen3.8 Flash와 GLM-5.3 Flash를 테스트했다. 둘 다 작은 활성 경로를 가진 거대한 멀티모달 MoE로, 백만 토큰 컨텍스트와 거의 동일한 정가를 갖추고 있다. 비전은 Qwen이 승리하고, 한시적인 출시 할인 아래에서는 비용에서 GLM이 승리한다.">
+  <meta name="keywords" content="Qwen3.8 Flash, GLM-5.3 Flash, OpenRouter, multimodal model benchmark, browser agent, mixture of experts, vision language model, tool calling, cheap AI API, WebBrain">
+  <meta property="og:title" content="Qwen3.8 Flash vs GLM-5.3 Flash: 400개 브라우저 에이전트 테스트">
+  <meta property="og:description" content="두 개의 새로운 멀티모달 MoE, 400개 WebBrain 사례, 최종 오류 0개. Qwen은 비전 품질과 텍스트 속도에서 승리하고, GLM은 프로모션 비용과 비전 지연시간에서 승리한다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/ko/qwen38-flash-vs-glm53-flash">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qwen3.8 Flash vs GLM-5.3 Flash: 예산 티어가 새로 리셋됐다">
+  <meta name="twitter:description" content="Qwen: 비전 79/100, 플래너 중앙값 2.55초. GLM: 비전 76/100, 한시적인 50% 가격 우위. 아키텍처, 가격, 전체 WebBrain 결과.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/ko/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/qwen38-flash-vs-glm53-flash">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/qwen38-flash-vs-glm53-flash">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Qwen3.8 Flash vs GLM-5.3 Flash: 예산 멀티모달 티어가 새로 리셋됐다",
+  "description": "우리는 400개의 WebBrain 브라우저 에이전트 사례에서 Qwen3.8 Flash와 GLM-5.3 Flash를 테스트했다. 둘 다 작은 활성 경로를 가진 거대한 멀티모달 MoE로, 백만 토큰 컨텍스트와 거의 동일한 정가를 갖추고 있다. 비전은 Qwen이 승리하고, 한시적인 출시 할인 아래에서는 비용에서 GLM이 승리한다.",
+  "inLanguage": "ko-KR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-27",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/ko/qwen38-flash-vs-glm53-flash"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/ko/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/ko/">홈</a>
+        <a href="/docs/">문서</a>
+        <a href="/blog/ko" aria-current="page">블로그</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="언어 선택"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="라이트 / 다크 테마 전환" title="라이트 / 다크 테마 전환">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026년 8월 27일 &middot; 9 분 소요 &middot; <a href="/blog/ko">&larr; 모든 게시물</a></div>
+    <h1>Qwen3.8 Flash vs GLM-5.3 Flash: 예산 멀티모달 티어가 새로 리셋됐다</h1>
+    <p class="lede"><strong>몇 시간 간격으로 도착한 두 릴리스는 옛 예산 멀티모달 후보 목록을 옛것으로 만들었다.</strong> Qwen3.8 Flash와 GLM-5.3 Flash는 작은 모델이 아니다. 이들은 각 토큰에 대해 가중치의 극히 일부만 실행하는 방대한 희소 시스템으로, 텍스트, 이미지, 영상을 받아들이고 약 백만 토큰의 컨텍스트 창을 노출한다. OpenRouter에서 이들의 일반 토큰 가격은 거의 동일하다. 우리는 둘 다 WebBrain의 100개 사례 텍스트 플래너 스위트와 100개 사례 프로덕션 비전 스위트를 통과시켰다: <strong>400개 최종 사례 결과, 오류 0개</strong>. Qwen은 비전 품질과 텍스트 속도에서 이겼다. GLM은 우리의 정준 첫 동작 힌트를 더 자주 따르고, 스크린샷에 더 빨리 응답했으며, 출시 가격이 한시적으로 절반으로 인하되었기 때문에만 저렴했다.</p>
+    <ul class="post-tags post-tags--page" aria-label="태그">
+      <li><a class="tag-pill" data-shade="5" href="/blog/ko/tag/qwen-3-8-flash" aria-label="Qwen 3.8 Flash 태그가 있는 게시물"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.8 Flash</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/ko/tag/glm-5-3-flash" aria-label="GLM-5.3 Flash 태그가 있는 게시물"><img class="tag-pill-icon" src="/assets/providers/z_ai.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">GLM-5.3 Flash</a></li>
+    </ul>
+<h2 id="post">짧은 결론</h2>
+<p>이 둘 모두 브라우저 에이전트를 위한 신뢰할 만한 단일 모델 백엔드다. 어느 것도 창고 할인품 체크포인트처럼 동작하지 않는다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>텍스트 플래너</th><th>브라우저 비전</th><th>선택할 가장 좋은 이유</th></tr></thead><tbody><tr><td><strong>Qwen3.8 Flash</strong></td><td>97개 도구 호출 + 3개 종단 산문 답변; 중앙값 2.55s</td><td><strong>79개 엄격 통과</strong>, 평균 루브릭 <strong>94.8%</strong></td><td>더 나은 종합 비전과 훨씬 빠른 텍스트 플래닝</td></tr><tr><td><strong>GLM-5.3 Flash</strong></td><td><strong>100개 도구 호출</strong>; 더 많은 정준 첫 경로</td><td>76개 엄격 통과, 평균 루브릭 93.8%; <strong>중앙값 5.49s</strong></td><td>더 빠른 스크린샷과 예외적인 프로모션 가격</td></tr></tbody></table></div>
+<p>가격에서 중요한 단어는 <strong>프로모션(한시적)</strong>이다. 2026년 8월 27일, <a href="https://openrouter.ai/z-ai/glm-5.3-flash" target="_blank" rel="noopener">OpenRouter는 GLM-5.3 Flash를 게시했다</a>: <strong>입력 토큰 백만 개당 $0.075, 출력 토큰 백만 개당 $0.25</strong>. 이는 2026년 9월 9일까지 예정된 한시적 50% 할인이다. 의도된 정가는 $0.15/$0.50로, <a href="https://openrouter.ai/qwen/qwen3.8-flash" target="_blank" rel="noopener">Qwen3.8 Flash</a>의 $0.16/$0.47과 거의 같다.</p>
+<p>즉 GLM은 본질적으로 Qwen 옆의 절반 가격 모델이 아니다. 현재 절반 가격 출시 스티커를 붙이고 있는 유사 가격대 모델일 뿐이다.</p>
+<h2 id="post-2">거대 모델을 저렴하게 만드는 두 가지 다른 길</h2>
+<p>&quot;Flash&quot;는 한때 작은 조밀한 체크포인트나 공격적으로 증류된 형제 모델을 암시했다. 이 두 릴리스는 더 흥미로운 경로를 택한다: 큰 용량 풀을 유지하되 토큰당 활성 계산을 훨씬 작게 만드는 것이다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>공개된 언어 아키텍처</th><th>토큰당 활성</th><th>레이어</th><th>장기 컨텍스트 설계</th><th>OpenRouter 컨텍스트</th></tr></thead><tbody><tr><td>Qwen3.8 Flash</td><td>125B 메인 모델, 추가로 51B n-gram 임베딩과 4B 멀티 토큰 예측 헤드</td><td><strong>6B</strong></td><td>48</td><td>Gated DeltaNet + Qwen Sparse Attention</td><td>1,000,000</td></tr><tr><td>GLM-5.3 Flash</td><td>320B 희소 MoE</td><td><strong>18B</strong></td><td>45</td><td>선형 어텐션 + 희소 어텐션 + IndexPool</td><td>광고 1,310,720; 제공자 경로는 약 1M에서 상한</td></tr></tbody></table></div>
+<p>이 합계들은 맥락이 필요하다. &quot;6B 활성&quot;은 Qwen이 6B 다운로드라는 뜻이 아니고, &quot;18B 활성&quot;은 GLM을 소비자 규모의 18B 체크포인트로 만들지 않는다. 가중치는 여전히 크다. 작아지는 것은 <strong>핫 경로</strong>, 즉 각 토큰을 생성하는 동안 건드려지는 매개변수와 어텐션 작업이다. 그것이 호스팅 추론을 저렴하게 만들고, 그것이 비전형적 로컬 배포—콜드 용량을 오프로드하면서 활성 경로를 빠르게 유지—를 흥미롭게 만든다.</p>
+<h3 id="qwen-6b">Qwen: 6B 활성, 메모리는 핫 경로 밖으로</h3>
+<p>프로덕션 <code>qwen/qwen3.8-flash</code> 경로는 공개된 <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" target="_blank" rel="noopener">Qwen3.8-Flash-Next</a> 릴리스를 기반으로 하며, 기본 1M 컨텍스트와 내장 도구 같은 프로덕션 기능을 갖춘다. Qwen은 Flash-Next를 Qwen4 뒤의 아키텍처의 조기 프리뷰라고 부른다.</p>
+<p>그 48개 레이어는 3:1 패턴을 반복한다: 3개의 Gated DeltaNet 레이어 뒤에 1개의 Qwen Sparse Attention 레이어, 그리고 양쪽 뒤에 MoE 블록. DeltaNet은 진행 중인 히스토리를 고정 크기 상태로 압축하고, 희소 어텐션은 더 넓은 컨텍스트에서 정확한 정보를 주기적으로 검색한다. 125B 메인 모델 매개변수 중 6B만이 토큰마다 활성화된다.</p>
+<p>더 낯선 아이디어는 추가된 <strong>51B 매개변수 n-gram 임베딩 테이블</strong>이다. Qwen은 유용한 짧은 구 패턴을, 색인화가 싸고 일반 트랜스포머 계산보다 오프로드가 쉬운 큰 룩업 구조에 저장한다. 용량은 모든 매개변수를 매 토큰 가속기로 통과시키지 않으면서 늘어난다. 이것은 작은 모델이 아니다. 그 크기의 대부분이 계산상 조용하도록 설계된 큰 모델이다.</p>
+<h3 id="glm">GLM: 더 큰 활성 경로, 그러나 조상 레이어의 절반</h3>
+<p><a href="https://huggingface.co/zai-org/GLM-5.3-Flash" target="_blank" rel="noopener">GLM-5.3 Flash</a>는 GLM-5 패밀리에서 최초의 네이티브 멀티모달 모델이다. 총 320B 매개변수, 토큰당 18B 활성, 45개 레이어를 가진다. Z.ai는 이를 GLM-4.5의 총 355B, 32B 활성, 92개 레이어와 비교한다: 유사한 저장 용량, 활성 매개변수는 거의 절반, 깊이는 대략 절반이다.</p>
+<p>GLM 또한 선형과 희소 어텐션을 혼합한다. 선형 어텐션은 지역 상태를 저렴하게 유지하고, 희소 어텐션은 전역 컨텍스트를 향해 손을 뻗는다. IndexPool은 키를 풀링해 희소 인덱서 자체의 메모리와 지연시간을 줄이고, Manifold-Constrained Hyper-Connections은 일반적인 스케일링 페널티를 치르지 않고 잔차 경로를 넓힌다. <a href="https://z.ai/blog/glm-5.3-flash" target="_blank" rel="noopener">Z.ai는 보고한다</a>: 완전한 GLM-5.3 대비 어텐션 계산 3배 감소, 평균 KV 캐시 4.4배 축소.</p>
+<p>두 아키텍처 모두 동일한 제품 제안에 도달한다: 현대적 코딩, 에이전트, 시각 작업에 충분한 총 용량을 유지하되, 그것을 쓰기 위해 조밀 모델 가격을 치르는 것을 멈추는 것이다.</p>
+<h2 id="openrouter">OpenRouter 가격: 세일 후에는 거의 동등</h2>
+<p>OpenRouter의 8월 27일 기준 토큰 백만 개당 가격:</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>현재 입력</th><th>현재 출력</th><th>현재 캐시 읽기</th><th>일반/정가 입력</th><th>일반/정가 출력</th></tr></thead><tbody><tr><td><code>z-ai/glm-5.3-flash</code></td><td><strong>$0.075</strong></td><td><strong>$0.25</strong></td><td>$0.015</td><td>$0.15</td><td>$0.50</td></tr><tr><td><code>qwen/qwen3.8-flash</code></td><td>$0.16</td><td>$0.47</td><td>$0.016</td><td>$0.16</td><td>$0.47</td></tr></tbody></table></div>
+<p>정가 기준 GLM 입력은 6% 더 싸고 출력은 6% 더 비싸다. 대부분의 실제 워크로드에서 그것은 같은 가격대다. 현재의 2대1 격차는 출시 프로모션이지 아키텍처의 법칙이 아니다; 할인 열에서 내리는 예산 결정에는 만료일을 포함해야 한다.</p>
+<p>우리의 실행들은 정가가 청구서의 전부가 아닌 이유도 보여준다. 두 텍스트 실행 모두 2.4M 이상의 캐시된 프롬프트 토큰을 보고했는데, WebBrain 시스템 프롬프트와 도구 스키마가 반복되기 때문이다. Qwen은 텍스트 플래너 완료 토큰을 더 적게 출력했고, 두 비전 실행은 거의 정확히 같은 수를 출력했다. 정확한 워크로드 조합이 거의 동일한 두 정가 중 어느 쪽이 더 싼지를 결정한다.</p>
+<h2 id="post-3">우리가 실행한 것</h2>
+<p>두 모델 ID 모두 2026년 8월 27일 동일한 OpenRouter 계정으로 제공되었다.</p>
+<p><strong>일반 LLM 실행</strong>은 Full 티어에서 WebBrain의 100개 사례 Chrome 첫 동작 코퍼스를 사용했다: 현재의 Act/Ask 프롬프트, 네이티브 OpenAI 호환 도구 스키마, 온도 0.15, reasoning-effort 오버라이드 없음. 응답 하나를 포착하고 도구를 실행하지 않는다. 정준 <code>idealFirstToolCall</code>은 결정적 라우팅 힌트이지 완전한 엔드투엔드 성공 등급이 아니다; 클릭 전에 접근성 트리를 안전하게 읽는 모델은 힌트를 놓쳐도 라이브 작업을 올바르게 끝낼 수 있다.</p>
+<p><strong>비전 실행</strong>은 WebBrain의 100개 브라우저 스크린샷과 정확한 프로덕션 비전 계약을 사용했다: 출시된 6개 섹션 프롬프트, 온도 0, 최대 800토큰, 가중 사실 확인, 치명적 사실 게이팅. 엄격 통과에는 충분한 가중 증거와 모든 치명적 사실 양쪽이 필요하다.</p>
+<p>Qwen 텍스트 요청 두 건과 Qwen 비전 요청 두 건이 한시적 업스트림 429 속도 제한에 걸렸다. 네 건 모두 재시도에서 성공했다. 모든 최종 사례 파일은 완전하며, API 키는 결과에 저장되지 않았다.</p>
+<p>이 패스에는 별도 100개 사례 멀티턴 복구 스위트를 포함하지 않았다.</p>
+<h2 id="qwen-3-glm">비전: Qwen은 3개 차이로 승리, GLM은 시간을 이긴다</h2>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>엄격 통과</th><th>평균 루브릭</th><th>중앙값</th><th>p95</th><th>출력 토큰</th><th>관측 비용</th></tr></thead><tbody><tr><td><strong>Qwen3.8 Flash</strong></td><td><strong>79 / 100</strong></td><td><strong>94.8%</strong></td><td>8.42s</td><td>13.43s</td><td>45.3K</td><td>$0.041</td></tr><tr><td><strong>GLM-5.3 Flash</strong></td><td>76 / 100</td><td>93.8%</td><td><strong>5.49s</strong></td><td><strong>8.92s</strong></td><td>45.1K</td><td><strong>$0.021 프로모션</strong> / 정가 약 $0.042</td></tr></tbody></table></div>
+<p>Qwen의 품질 우위는 실재하지만 좁다: 엄격 통과 3개와 루브릭 1점 미만. GLM의 지연시간 우위는 더 크다. 스크린샷에 중앙값에서 약 3초 더 빨리 답했고, p95를 Qwen 중앙값 + 0.5초 미만으로 유지했다.</p>
+<p>난이도 곡선은 3개 통과 격차가 어디서 오는지를 보여준다:</p>
+<div class="table-wrap"><table><thead><tr><th>난이도 대역</th><th>Qwen3.8 Flash</th><th>GLM-5.3 Flash</th></tr></thead><tbody><tr><td>Easy</td><td>70%</td><td><strong>80%</strong></td></tr><tr><td>Basic</td><td><strong>85%</strong></td><td>70%</td></tr><tr><td>Intermediate</td><td>85%</td><td>85%</td></tr><tr><td>Advanced</td><td>80%</td><td>80%</td></tr><tr><td>Challenging</td><td><strong>75%</strong></td><td>65%</td></tr></tbody></table></div>
+<p>Qwen은 어려운 쪽에서 더 강하고 인증 화면에서 극적으로 우수하다: GLM의 2/5에 맞서 5/5 엄격 통과. GLM은 사진 이해 5/5 대 4/5, 다국어 OCR 3/5 대 2/5, 검색 결과 5/5 대 4/5에서 이긴다.</p>
+<p>두 모델의 중복은 시사적이다. 둘 다 72개 사례를 통과한다. Qwen만 7개, GLM만 4개를 통과하고, 둘 다 17개에서 실패한다. 공통 맹점은 여러 모델 세대를 살아남은 바로 그 맹점들이다: <strong>둘 다 모달 오버레이에서 0/5, 폼 검증에서 1/5</strong>. 더 많은 매개변수와 더 새로운 어텐션이 잘못된 필드와 연관된 작은 인라인 오류나, 차단 요소를 정확히 서술해야 하는 다이얼로그를 자동으로 고쳐주지는 않는다.</p>
+<h2 id="qwen-glm">텍스트 플래닝: Qwen은 더 빠르고, GLM은 힌트를 더 자주 따른다</h2>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>도구 호출</th><th>이상적 이름 또는 종단 답변</th><th>정확히 이상적</th><th>트리 우선</th><th>중앙값</th><th>p95</th><th>관측 비용</th></tr></thead><tbody><tr><td><strong>GLM-5.3 Flash</strong></td><td><strong>100</strong></td><td><strong>41</strong></td><td><strong>13</strong></td><td>48</td><td>7.24s</td><td>16.49s</td><td><strong>$0.045 프로모션</strong> / 정가 약 $0.089</td></tr><tr><td><strong>Qwen3.8 Flash</strong></td><td>97 + 3개 종단 산문</td><td>36</td><td>12</td><td>54</td><td><strong>2.55s</strong></td><td><strong>11.54s</strong></td><td>$0.057</td></tr></tbody></table></div>
+<p>Qwen의 세 산문 응답은 기대되는 종단 동작이 <code>done</code>이었던 지식 질문들이었다; 그것들을 허용 가능한 종단 답변으로 취급하면 36개의 이상적 이름 또는 종단 결과가 된다. GLM은 모든 사례에서 구조화된 도구를 발행하고 41개의 정준 도구 이름에 도달한다.</p>
+<p>낮은 정확히-이상적 합계는 우리가 게시하는 모든 첫 동작 기사와 같은 주의가 필요하다. 많은 실패는 후행 슬래시, 명시적 읽기 제한, 동등한 URL 인코딩 같은 무해한 인수 차이들이다. 더 중요한 것은, 결정적 힌트가 즉각적 클릭을 기대하는 곳에서 두 모델 모두 자주 <code>get_accessibility_tree</code>를 선택한다는 점이다. GLM은 48회, Qwen은 54회 그렇게 한다. 라이브 브라우저 루프에서 행동 전에 읽는 것은 종종 현명하다; 이 하네스는 최종 작업 완료가 아니라 디스패치 적합성을 측정한다.</p>
+<p>더 명확한 운영상 구별은 속도다. 완전한 WebBrain 프롬프트와 도구 세트를 짊어진 6B 활성 멀티모달 모델로서 Qwen의 2.55초 중앙값은 탁월하다. GLM은 텍스트에서 두 배 이상 느린데, 테스트한 스크린샷 경로에서는 훨씬 빠름에도 불구하고 그렇다. 제공자 스케줄링, 비전 전처리, 캐시 동작, 모델 아키텍처가 모두 기여한다; &quot;Flash&quot;는 하나의 보편적 지연시간 등급이 아니다.</p>
+<h2 id="qwen">옛 예산 Qwen 후보 목록은 구식이 됐다</h2>
+<p>5일 전, 우리의 <a href="/blog/qwen-budget-vision-openrouter">6개 모델 Qwen 예산 비교</a>는 Qwen3-VL-32B Instruct 69개 엄격 통과, Qwen3-VL-30B-A3B Instruct 68개로 끝났다. 그것들은 좋은 결과였다. 이미, 심각한 텍스트 플래닝, 백만 토큰 컨텍스트, 이미지 입력, 영상 입력도 다루는 두 범용 모델에게 추월당했다.</p>
+<div class="table-wrap"><table><thead><tr><th>모델</th><th>비전 통과</th><th>평균 루브릭</th><th>평균 지연시간</th><th>비용 / 비전 사례 100개</th></tr></thead><tbody><tr><td><strong>Qwen3.8 Flash</strong></td><td><strong>79</strong></td><td><strong>94.8%</strong></td><td>8.8s</td><td>$0.041</td></tr><tr><td><strong>GLM-5.3 Flash</strong></td><td>76</td><td>93.8%</td><td>5.9s</td><td><strong>$0.021 프로모션</strong> / 정가 약 $0.042</td></tr><tr><td>Muse Glimmer 30B</td><td>73</td><td>93.3%</td><td>16.1s</td><td>$0.098</td></tr><tr><td>Qwen3-VL-32B Instruct</td><td>69</td><td>91.9%</td><td>4.6s</td><td>$0.022</td></tr><tr><td>Qwen3-VL-30B-A3B Instruct</td><td>68</td><td>91.3%</td><td><strong>2.2s</strong></td><td>$0.024</td></tr></tbody></table></div>
+<p>GLM의 현재 프로모션 가격에서, 더 새로운 320B-A18B 모델은 <strong>그 옛 예산 표의 모든 Qwen 경로보다 토큰당 저렴</strong>하면서 그 최고 엄격 통과 점수를 7개 차이로 이긴다. Qwen3.8 Flash는 스크린샷 100개당 옛 instruct 전문 모델보다 약 2센트 더 비싸지만, 32B 리더 대비 통과 10개를 추가하고 비전 전용 구매 결정을 현대적 멀티모달 범용 모델로 대체한다.</p>
+<p>더 이상 OpenRouter에서 구식 예산 Qwen3-VL 경로를 먼저 찾을 좋은 이유는 없다. 예외는 좁고 측정 가능하다: Qwen3-VL-30B-A3B는 2.2초로 지연시간 승자로 남고, Qwen3-VL-32B는 절대적인 2센트 옵션으로 남는다. 만약 마지막 밀리초나 센트가 구속 조건이라면 그것들을 유지하라. 새로운 범용 브라우저 에이전트 배포에는 현재의 Flash 세대가 예산 티어를 벗어나지 않으면서 더 큰 능력 면과 실질적으로 더 나은 비전을 제공한다.</p>
+<h2 id="post-4">어느 쪽을 호출해야 하는가?</h2>
+<ul><li><strong>최고의 단일 호스팅 기본값:</strong> Qwen3.8 Flash. 엄격 비전 품질에서 이기고, 더 강한 챌린징 사례 하한을 가지며, 텍스트 플래너 중앙값이 GLM의 절반 미만이다.</li><li><strong>출시 프로모션 기간 최고의 가치:</strong> GLM-5.3 Flash. 비전 품질에서는 약간 뒤지지만 스크린샷에서는 더 빠르고, 모든 플래너 사례에서 도구를 발행하며, 현재 의도된 정가의 절반 비용이다.</li><li><strong>프로모션 후 최고의 선택:</strong> 토큰 가격에서는 거의 동등하게 취급하라. 비전 적중률과 텍스트 지연시간은 Qwen; 스크린샷 지연시간과 약간 더 나은 정준 첫 경로 적합성은 GLM.</li><li><strong>오늘의 최적 분할 WebBrain 설정:</strong> Qwen은 더 빠른 텍스트 플래너; GLM은 더 빠른 비전 하위 호출. WebBrain은 이 역할들을 개별적으로 설정할 수 있다—어디서나 단일 모델 ID를 쓰는 것보다 지연시간이 더 중요다면.</li></ul>
+<p>더 큰 교훈은 아키텍처적이다. 유용한 소형 모델 지표는 더 이상 모델 이름 속 숫자가 아니다. Qwen은 1000억 개가 넘는 메인 모델 매개변수를 짊어지며 60억을 활성화한다. GLM은 3200억을 저장하고 180억을 활성화한다. 둘 다, 생성되는 각 토큰이 모델 전체를 통과시키지 않으면서 어제의 8B와 30B 예산 체크포인트보다 훨씬 유능할 수 있다.</p>
+<p>예산 티어는 조금 나아졌을 뿐이 아니다. 훨씬 커졌고, 훨씬 현대가졌으며, —GLM의 한시적 경우에서는— 더 저렴해졌다.</p>
+<h2 id="post-5">원시 결과</h2>
+<pre><code class="language-text">test/llm/results/2026-08-27-openrouter-full_chrome_qwen_qwen3.8-flash
+test/llm/results/2026-08-27-openrouter-full_chrome_z-ai_glm-5.3-flash
+test/vision/results/2026-08-27-openrouter-full_qwen_qwen3.8-flash_production
+test/vision/results/2026-08-27-openrouter-full_z-ai_glm-5.3-flash_production</code></pre>
+<p>벤치마크 하네스, 스크린샷, 루브릭, 결과 파일은 <a href="https://github.com/webbrain-one/webbrain/tree/main/test/llm" target="_blank" rel="noopener"><code>test/llm</code></a>와 <a href="https://github.com/webbrain-one/webbrain/tree/main/test/vision" target="_blank" rel="noopener"><code>test/vision</code></a>에 있다.</p>
+<p>태그: #Qwen38Flash #GLM53Flash #OpenRouter #MultimodalAI #MixtureOfExperts #VisionLanguageModel #ToolCalling #BrowserAgent #LocalAI #WebBrain</p>
+
+    <div class="author-box">
+      작성자: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain은 GPL-3.0-or-later 라이선스로 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">웹을 더 똑똑하게 만드는 것이 우리의 미션입니다.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a>와 <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">기여자</a>들이 만들었습니다.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/ko/">브라우저 확장 프로그램</a>
+      <details class="wb-footer-usecases">
+        <summary>활용 사례<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/ko/" lang="ko" dir="auto">PyPI에서 Python 패키지 요약하기</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ko/" lang="ko" dir="auto">Wikipedia 기사로 플래시카드 만들기</a>
+          <a href="/use-cases/summarize-court-opinions/ko/" lang="ko" dir="auto">Justia에서 판결문 요약하기</a>
+          <a href="/use-cases/read-sec-filings/ko/" lang="ko" dir="auto">SEC EDGAR에서 10-K 공시로 순매출 확인하기</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ko/" lang="ko" dir="auto">PubChem 화합물 요약하기</a>
+          <a href="/use-cases/read-patent-claims/ko/" lang="ko" dir="auto">특허 청구항을 평이한 말로 읽기</a>
+          <a href="/use-cases/extract-job-requirements/ko/" lang="ko" dir="auto">연봉과 채용 요구 사항 추출하기</a>
+          <a href="/use-cases/summarize-property-listings/ko/" lang="ko" dir="auto">부동산 매물 요약하기</a>
+          <a href="/use-cases/trace-news-sources/ko/" lang="ko" dir="auto">뉴스 기사를 출처까지 추적하기</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ko/" lang="ko" dir="auto">호텔 취소 규정 확인하기</a>
+        </div>
+      </details>
+        <a href="/websites/">웹사이트용</a>
+        <a href="/desktop/ko/">데스크톱</a>
+        <a href="/research/">연구</a>
+        <a href="/docs/">문서</a>
+        <a href="/docs/ko/faq/">FAQ</a>
+        <a href="/blog/">블로그</a>
+        <a href="/ambassadors/">앰버서더</a>
+        <a href="/privacy">개인정보 처리방침</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">버그 신고</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 라이선스</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">프레스</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 구독</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon의 WebBrain" title="Mastodon의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky의 WebBrain" title="Bluesky의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord의 WebBrain" title="Discord의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face의 WebBrain" title="Hugging Face의 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>언어 선택</span>
+      <a href="/blog/qwen38-flash-vs-glm53-flash" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/qwen38-flash-vs-glm53-flash" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/qwen38-flash-vs-glm53-flash" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/qwen38-flash-vs-glm53-flash" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/qwen38-flash-vs-glm53-flash" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/qwen38-flash-vs-glm53-flash" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/qwen38-flash-vs-glm53-flash" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/qwen38-flash-vs-glm53-flash" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/qwen38-flash-vs-glm53-flash" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/qwen38-flash-vs-glm53-flash" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/qwen38-flash-vs-glm53-flash" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/qwen38-flash-vs-glm53-flash" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/qwen38-flash-vs-glm53-flash" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/qwen38-flash-vs-glm53-flash" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/qwen38-flash-vs-glm53-flash" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/qwen38-flash-vs-glm53-flash" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/qwen38-flash-vs-glm53-flash" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/qwen38-flash-vs-glm53-flash" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/qwen38-flash-vs-glm53-flash" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/qwen38-flash-vs-glm53-flash" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/qwen38-flash-vs-glm53-flash" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/qwen38-flash-vs-glm53-flash" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/qwen38-flash-vs-glm53-flash","hi":"/blog/hi/qwen38-flash-vs-glm53-flash","es":"/blog/es/qwen38-flash-vs-glm53-flash","fr":"/blog/fr/qwen38-flash-vs-glm53-flash","tr":"/blog/tr/qwen38-flash-vs-glm53-flash","zh":"/blog/zh/qwen38-flash-vs-glm53-flash","ru":"/blog/ru/qwen38-flash-vs-glm53-flash","uk":"/blog/uk/qwen38-flash-vs-glm53-flash","ar":"/blog/ar/qwen38-flash-vs-glm53-flash","ja":"/blog/ja/qwen38-flash-vs-glm53-flash","ko":"/blog/ko/qwen38-flash-vs-glm53-flash","id":"/blog/id/qwen38-flash-vs-glm53-flash","th":"/blog/th/qwen38-flash-vs-glm53-flash","ms":"/blog/ms/qwen38-flash-vs-glm53-flash","tl":"/blog/tl/qwen38-flash-vs-glm53-flash","he":"/blog/he/qwen38-flash-vs-glm53-flash","pt":"/blog/pt/qwen38-flash-vs-glm53-flash","vi":"/blog/vi/qwen38-flash-vs-glm53-flash","bn":"/blog/bn/qwen38-flash-vs-glm53-flash","fa":"/blog/fa/qwen38-flash-vs-glm53-flash","nl":"/blog/nl/qwen38-flash-vs-glm53-flash","de":"/blog/de/qwen38-flash-vs-glm53-flash"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

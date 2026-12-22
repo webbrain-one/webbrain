@@ -39,7 +39,7 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **Küçük bir çok modallı model keskin bir görsel algıya sahip olabilir ve yine de kırılgan bir ajan sözleşmesinde başarısız olabilir.** En yeni 100 vakalık tarayıcı görüntü alanı kapışmamızda [webbrain-one/lfm3-vld-2b](https://huggingface.co/webbrain-one/lfm3-vld-2b) ve [openbmb/MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf), çift NVIDIA RTX 5060 Ti GPU üzerinde karşı karşıya geldi. LFM3-VLD-2B disiplinli olduğunu kanıtladı; altı bölümlü sözleşmeye tam uyarak 4 tam geçiş ve 44.7% ortalama rubrik puanı aldı. MiniCPM-V 4.7, tam sayılı regex'imiz altında 0 katı geçiş aldı çünkü öndeki `1)` ile `6)` rakamlarını bırakıp markdown etiketlerini tercih etti; buna karşın gerçek bölüm içeriği üzerinden puanlandığında MiniCPM, **37 katı geçiş ve 68.2% ortalama puana** fırladı — üstelik göz alıcı 1.3 saniyelik gecikmeyle.
------
+------
 
 ## Genişletilmiş kompakt görü tablosu
 

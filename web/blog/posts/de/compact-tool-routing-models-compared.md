@@ -35,7 +35,7 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **Wir haben sechs lokale Modelle in den WebBrain-Compact-Routing-Benchmark aufgenommen.** Die aktualisierte Tabelle umfasst nun 10 Modelle von 2B bis 35B. Qwen3.8-27B führt bei der Genauigkeit für strenge exakte Aktionen und bei der Abdeckung strukturierter Aufrufe im ersten Durchlauf. Ein separates, lockereres Maß auf Tool-Familien-Ebene ergibt eine andere Reihenfolge, sollte aber nicht als End-to-End-Szenarienerfolg gelesen werden.
------
+------
 
 ## Aktualisierte Ergebnisse
 

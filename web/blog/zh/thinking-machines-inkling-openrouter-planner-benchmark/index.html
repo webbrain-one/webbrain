@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thinking Machines Inkling OpenRouter 规划器基准测试 - WebBrain 博客</title>
+  <meta name="description" content="我们在 WebBrain 固定的 100 例浏览器规划器基准上通过 OpenRouter 测试了 Thinking Machines Inkling，随后检验了其图像与音频理解能力。">
+  <meta name="keywords" content="WebBrain, Thinking Machines, Inkling, OpenRouter, open-weight model, American AI, multimodal AI, audio model, browser agent, tool calling, Poolside Laguna">
+  <meta property="og:title" content="Inkling 让美国开源权重模型的回归走向多模态">
+  <meta property="og:description" content="96 次有效调用、45 次理想工具选择、73% 的 Sonnet 对齐度，外加成功的图像与音频探测。我们对 Thinking Machines Inkling 的独立 OpenRouter 测试。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/zh/thinking-machines-inkling-openrouter-planner-benchmark">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thinking Machines Inkling：固定规划器、视觉与音频测试">
+  <meta name="twitter:description" content="96 次有效调用、45 次理想工具选择、73% 的 Sonnet 对齐度。最大推理并未改善结果，但 Inkling 的模态广度才是真正的看点。">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/zh/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/thinking-machines-inkling-openrouter-planner-benchmark">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Inkling 让美国开源权重模型的回归真正走向多模态",
+  "description": "我们在 WebBrain 固定的 100 例浏览器规划器基准上通过 OpenRouter 测试了 Thinking Machines Inkling，随后检验了其图像与音频理解能力。",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-07-23",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/zh/thinking-machines-inkling-openrouter-planner-benchmark"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/zh/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/zh/">首页</a>
+        <a href="/docs/zh/">文档</a>
+        <a href="/blog/zh" aria-current="page">博客</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="选择语言"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh" selected>中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="切换浅色 / 深色主题" title="切换浅色 / 深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026年7月23日 &middot; 10 分钟阅读 &middot; <a href="/blog/zh">&larr; 全部文章</a></div>
+    <h1>Inkling 让美国开源权重模型的回归真正走向多模态</h1>
+    <p class="lede"><strong>Thinking Machines Inkling</strong> 是一种不同类型的美国开源权重发布：975B 总参数、41B 激活参数、宽松的 Apache 2.0 许可证，以及原生的文本、图像和音频输入。在发布时，按总参数量计算它似乎是美国最大的开源权重模型，尽管这一标签取决于如何定义“美国”和“开源”。我们在 WebBrain 固定的 100 例首动作基准上运行了 OpenRouter 路径，用最大推理重复了测试，并加入了小型图像与音频探测。结果并不是新的规划器得分冠军，而是更有意思的东西：一个高度可解析、覆盖面广的模型，通常能命中正确的工具族，处理全部三种宣称的输入模态，并让近期美国开源权重的复兴显得远非纸上谈兵。</p>
+    <ul class="post-tags post-tags--page" aria-label="标签">
+      <li><a class="tag-pill" data-shade="1" href="/blog/zh/tag/thinking-machines" aria-label="标签为 Thinking Machines 的文章">Thinking Machines</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/zh/tag/inkling" aria-label="标签为 Inkling 的文章">Inkling</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/zh/tag/poolside-laguna" aria-label="标签为 Poolside Laguna 的文章">Poolside Laguna</a></li>
+    </ul>
+<h2 id="thinking-machines">Thinking Machines 发布了什么</h2>
+<p><a href="https://thinkingmachines.ai/model-card/inkling/" target="_blank" rel="noopener">Inkling 的模型卡</a> 描述了一个 66 层的稀疏混合专家模型，具有 <strong>975B 总参数和 41B 激活参数</strong>。每一层激活 256 个路由专家中的六个，外加两个共享专家，并采用局部与全局注意力的混合结构。</p>
+<div class="table-wrap"><table><thead><tr><th>Inkling 规格</th><th>官方数值</th></tr></thead><tbody><tr><td>总参数 / 激活参数</td><td>975B / 41B</td></tr><tr><td>训练数据</td><td>45T tokens</td></tr><tr><td>输入模态</td><td>文本、图像、音频</td></tr><tr><td>输出模态</td><td>文本</td></tr><tr><td>官方上下文长度</td><td>最高 1M tokens</td></tr><tr><td>许可证</td><td>Apache 2.0</td></tr><tr><td>BF16 部署要求</td><td>至少 2TB 显存</td></tr><tr><td>NVFP4 部署要求</td><td>至少 600GB 显存</td></tr></tbody></table></div>
+<p>45T token 的预训练混合数据中也包含视频，尽管发布的接口接受的是文本、图像和音频，而非视频。在 OpenRouter 上，可用的路径暴露的是 <strong>524,288 tokens</strong> 的上下文，而不是完整的一百万 token 的头条数字。</p>
+<p>这与近期许多开源发布存在重要区别。Inkling 并不只是一个把视觉适配器写在路线图上的文本模型。<a href="https://thinkingmachines.ai/news/introducing-inkling/" target="_blank" rel="noopener">Thinking Machines 的发布文章</a> 和线上 API 如今就提供图像与音频输入。音频输出不受支持；Inkling 倾听并以文本回答。</p>
+<h2 id="post">官方基准画像覆盖面广</h2>
+<p>Thinking Machines 明确表示 Inkling <strong>并不是每个基准上最强的模型</strong>。其主张在于广度：推理、编程、计算机使用、工具使用、视觉、音频以及可微调性，全部集于一个开源权重检查点之中。</p>
+<p>摘自官方模型卡的部分独立结果：</p>
+<div class="table-wrap"><table><thead><tr><th>官方评测</th><th>Inkling</th></tr></thead><tbody><tr><td>Humanity&#39;s Last Exam，文本</td><td>29.7</td></tr><tr><td>Humanity&#39;s Last Exam，工具</td><td>46.0</td></tr><tr><td>SWE-bench Verified</td><td>77.6</td></tr><tr><td>SWE-bench Pro Public</td><td>54.3</td></tr><tr><td>Terminal-Bench 2.1</td><td>63.8</td></tr><tr><td>MCP Atlas</td><td>74.1</td></tr><tr><td>Toolathlon</td><td>45.5</td></tr><tr><td>IFBench</td><td>79.8</td></tr><tr><td>MMMU Pro</td><td>73.5</td></tr><tr><td>MMAU 音频</td><td>77.2</td></tr><tr><td>VoiceBench</td><td>91.4</td></tr></tbody></table></div>
+<p>这些数字足以证明做一次独立智能体测试是合理的，但不应与我们的结果混为一谈。Thinking Machines 的评测使用 <code>effort=0.99</code> 和 <code>temperature=1.0</code>；编程轨迹最多可使用 256K tokens。WebBrain 固定的是一个短得多、也更具确定性的首动作问题。</p>
+<h2 id="post-2">我们测试了什么</h2>
+<p>我们使用了确切的 OpenRouter 模型 id：</p>
+<pre><code class="language-text">thinkingmachines/inkling</code></pre>
+<p>该路径宣称支持文本、图像和音频输入、结构化工具、推理控制以及 524,288 token 的上下文窗口。测试时，<a href="https://openrouter.ai/thinkingmachines/inkling" target="_blank" rel="noopener">OpenRouter 列出</a> 了一个供应商，价格为：</p>
+<pre><code class="language-text">input:      $1.00 per million tokens
+output:     $4.05 per million tokens
+cache read: $0.17 per million tokens</code></pre>
+<p>固定的 WebBrain 回放包含 100 条浏览器指令、41 个可用工具，以及与我们近期本地模型测试相同的系统提示词。每个模型必须选择其首个动作；它不会获得一条完整的浏览轨迹来弥补糟糕的开局。</p>
+<p>我们保留了测试框架的默认设置：</p>
+<pre><code class="language-text">temperature: 0.15
+max output:  4,096 tokens
+concurrency: 4
+reference:   Claude Sonnet 4.6
+freeze:      baseline-2026-05-23.json
+system hash: 5c4fac1387025050</code></pre>
+<p>这有意不是对 Thinking Machines 官方脚手架的复现。它回答的是一个更窄的产品问题：<strong>托管模型能否可靠地派发 WebBrain 的首个浏览器动作？</strong></p>
+<h2 id="post-3">固定结果：有效，且通常命中正确的工具族</h2>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>默认推理</th><th>最大推理</th></tr></thead><tbody><tr><td>完成的请求</td><td>100 / 100</td><td>100 / 100</td></tr><tr><td>API 错误</td><td>0</td><td>0</td></tr><tr><td>解析出的调用</td><td>96</td><td>95</td></tr><tr><td>符合 Schema 的有效调用</td><td>96</td><td>95</td></tr><tr><td>完全命中的理想动作</td><td>16</td><td>18</td></tr><tr><td>理想工具名</td><td><strong>45</strong></td><td>42</td></tr><tr><td>与 Sonnet 的工具名匹配（全部用例）</td><td><strong>73%</strong></td><td>72%</td></tr><tr><td>与 Sonnet 匹配（使用工具的用例）</td><td><strong>75.0%</strong></td><td>72.8%</td></tr><tr><td>延迟中位数</td><td>1.27s</td><td><strong>1.23s</strong></td></tr><tr><td>P95 延迟</td><td>3.78s</td><td><strong>2.85s</strong></td></tr><tr><td>总耗时（并发 4）</td><td>38.68s</td><td>38.50s</td></tr><tr><td>实际账户扣费</td><td>$0.282</td><td>$0.307</td></tr></tbody></table></div>
+<p>默认运行是更好的结果。最大推理多了两次完全命中，但少了一次解析成功的调用、三次理想工具名匹配、一次 Sonnet 匹配，并在使用工具的子集上低了 2.2 个百分点。它还产生了一个 7.84 秒的最差离群值。</p>
+<p>更说明问题的是，所报告的推理用量几乎没有变化：默认运行全程约 4.55K tokens，而 <code>reasoning_effort=max</code> 下为 4.57K。对这些短小的派发任务而言，OpenRouter 的最大努力设置并没有引出明显更深入的推理过程——或者 Inkling 根本不需要。无论如何，<strong>调高思考在这里并非自动升级</strong>。</p>
+<h2 id="45-16">为什么有 45 次理想工具却只有 16 次完全命中的动作？</h2>
+<p>我们最严格的指标比较的是整个首个动作，包括其参数。Inkling 常常选对了预期工具，却选择了不同的 URL、查询词或参数形态。这带来了有用的工具名命中，却没有完全命中的动作。</p>
+<p>模型的默认分布也显示出一种务实的偏好：</p>
+<pre><code class="language-text">get_accessibility_tree  40
+navigate                22
+clarify                 11
+read_page                5
+execute_javascript       5
+no tool                  4
+other tools             13</code></pre>
+<p>这是一个合理的浏览器智能体先验。Inkling 经常在行动前检查可访问性树，并在请求不够明确时使用专门的 <code>clarify</code> 工具。</p>
+<p>歧义用例揭示了为什么单一头条分数无法说明全部情况。在八个歧义提示词中，Inkling 有七次选中了我们理想的工具名，但只有两次与历史上的 Sonnet 工具名匹配。在这些案例中的好几个里，主动向用户询问缺失信息是更可取的产品行为，即便它不同于参考轨迹。</p>
+<p>因此我们的结论比 73% 的头条数字更为正面：<strong>Inkling 具有极高的可派发性</strong>。其剩余的首动作错误更多是参数与策略上的分歧，而非工具语法损坏。</p>
+<h2 id="post-4">一次有意为之的窄范围对照</h2>
+<p>用户要求我们不要把这件事变成又一场大范围的模型竞赛。因此我们只纳入两个相关的本地参照：ThinkingCap（一个 INT4 量化的 Qwen 3.6 27B 衍生模型）和 Gemma 4 31B QAT。</p>
+<div class="table-wrap"><table><thead><tr><th>固定指标</th><th>Inkling（经 OpenRouter）</th><th>ThinkingCap 27B INT4</th><th>Gemma 4 31B QAT</th></tr></thead><tbody><tr><td>解析 / 有效</td><td><strong>96 / 96</strong></td><td>91 / 91</td><td>95 / 95</td></tr><tr><td>完全命中的理想动作</td><td>16</td><td><strong>19</strong></td><td><strong>19</strong></td></tr><tr><td>理想工具名</td><td><strong>45</strong></td><td>35</td><td>37</td></tr><tr><td>与 Sonnet 匹配（全部用例）</td><td>73%</td><td><strong>77%</strong></td><td><strong>77%</strong></td></tr><tr><td>与 Sonnet 匹配（工具用例）</td><td>75.0%</td><td>76.1%</td><td><strong>78.3%</strong></td></tr><tr><td>延迟中位数</td><td>1.27s</td><td>2.25s</td><td><strong>0.55s</strong></td></tr></tbody></table></div>
+<p>这张表<strong>并非同类对比</strong>。Inkling 是 OpenRouter 上由供应商管理的远程路径，并发为四。ThinkingCap 和 Gemma 在本地以不同的量化方式、不同的并发水平、通过 vLLM 运行；Gemma 较早的那次运行还使用了旧式的文本调用路径，而非原生的结构化工具。</p>
+<p>有用的结论有限但清晰。在 Sonnet 对齐度和完全命中的动作上，Inkling 都未能胜过两个本地参照。但在有效调用数量和理想工具选择上，它领先于两者。它的优势不是一次干净的基准横扫——而是可靠的结构化派发，加上宽得多的模态与上下文边界。</p>
+<h2 id="post-5">视觉与音频如今即可用</h2>
+<p>我们在固定的纯文本测试集之外加入了两个小型能力检查。这些是冒烟测试，不是替代性基准。</p>
+<h3 id="post-6">图像探测</h3>
+<p>我们发送了一张密码输入页面的截图，要求 Inkling 描述该页面并识别阻塞状态。它正确提取了账户标识，识别出空的密码字段，读取了校验错误，识别了复选框与导航控件，并得出结论：密码校验正在阻碍推进。</p>
+<p>响应在 7.59 秒后开始，于 9.98 秒内完成。该路径报告的图像请求成本约为 <strong>$0.0062</strong>。</p>
+<h3 id="post-7">音频探测</h3>
+<p>我们合成了一段包含一个物体和一个四位数字代码的简短语音 nonce 消息，将 WAV 直接发送给 OpenRouter，并要求给出严格的一行式回答。Inkling 返回：</p>
+<pre><code class="language-text">OBJECT=lantern; CODE=7429</code></pre>
+<p>确切的代码和物体都正确。总延迟为 1.85 秒，报告成本低于 <strong>$0.0005</strong>。这只是一次干净的转写与指令探测，但它验证了生产路径确实接受并理解音频，而不只是宣称支持。</p>
+<p>音频在这里是真正的差异化因素。无论是我们固定的规划器分数还是参数量，都无法捕捉这样一个价值：一个开源权重模型能够检查页面、聆听音频片段、进行推理并调用工具，而无需把任务分派给多个专门模型。</p>
+<h2 id="post-8">美国开源权重的格局已经改变</h2>
+<p>很长一段时间里，我们测试中成本最低、本地最实用的开源模型主要来自中国实验室。近期的美国发布终于让这一说法不再绝对。</p>
+<p>Poolside 面向编程的模型是第一个强烈信号。我们的 <a href="/blog/poolside-laguna-s-openrouter-planner-benchmark/">Laguna S 2.1 测试</a> 发现了一条极其便宜的 118B-A8B 路径，规划器行为可信。<a href="/blog/poolside-laguna-m1-openrouter-planner-benchmark/">Laguna M.1</a> 将该公式扩展到 225B 总参数和 23B 激活参数。我们更早的 <a href="/blog/poolside-laguna-xs-openrouter-planner-benchmark/">Laguna XS 测试</a> 则远没有那么亮眼，所以这不是立场宣传：结果仍须经受独立测试的检验。</p>
+<p>Inkling 以不同方向延续了这一趋势。Poolside 是运行时紧凑、编程优先、纯文本的。Thinking Machines 则发布了一个大得多的通才模型，具备图像与音频理解能力。它对普通工作站部署来说过于庞大，但它也是我们测试过的最完整的美国开源权重模型。</p>
+<h2 id="post-9">不容忽视的短板</h2>
+<p>Inkling 的广度并不能让权衡消失：</p>
+<ul><li><strong>本地部署是基础设施量级。</strong> BF16 至少需要 2TB 显存，NVFP4 至少需要 600GB，这远超桌面级设备，包括 RTX 5090。</li><li><strong>OpenRouter 只有一条供应商路径。</strong> 这降低了路由冗余，使托管体验依赖于单一后端。</li><li><strong>音频只进不出。</strong> 它能理解语音和声音，但不产生音频输出。</li><li><strong>官方的一百万 token 上限并非托管上限。</strong> OpenRouter 在我们的测试中暴露的是 524,288 tokens。</li><li><strong>最大推理并未改善固定结果。</strong> 默认设置略强且更便宜。</li><li><strong>这不是我们档案中最好的首动作分数。</strong> Inkling 的立论在于完整性与可靠的工具派发，而非基准桂冠。</li></ul>
+<p>相对于前沿托管模型，其定价颇具吸引力，但不属于 Poolside 的超低价类别。以每百万 token $4.05 计算，大量的输出会累积成本。我们固定的提示词受益于可观的供应商侧缓存读取；实际账户扣费差额为默认设置 $0.282、最大推理 $0.307。</p>
+<h2 id="post-10">结论</h2>
+<p>Inkling 通过了对于如此雄心勃勃的模型最重要的检验：它的广度是真实的。</p>
+<p>它在没有 API 错误的情况下完成了每一个请求，产生了 96 次有效的结构化调用，比两个范围狭窄的本地参照更频繁地选中我们的理想工具，理解了一张真实的 UI 截图，并正确解码了一段合成音频指令。提高推理努力度并无帮助，而 73% 的 Sonnet 对齐度也并不能使它成为最好的 WebBrain 规划器。</p>
+<p>这仍然是一次强劲的发布。Apache 2.0 权重、41B 激活参数、五十万 token 的托管上下文、视觉、音频以及扎实的工具使用的组合并不寻常。在 Poolside 更强的 Laguna 发布之后，Inkling 进一步证明：美国开源权重 AI 已不再缺席严肃模型的讨论。</p>
+<p>固定结果目录：</p>
+<pre><code class="language-text">test/llm/results/2026-07-23-inkling-openrouter-default_chrome_thinkingmachines_inkling_frozen
+test/llm/results/2026-07-23-inkling-openrouter-max_chrome_thinkingmachines_inkling_frozen</code></pre>
+
+    <div class="author-box">
+      作者：<a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>。WebBrain 采用 GPL-3.0-or-later 许可，源码开放于 <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>。
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">我们的使命：让网络更智能。</p>
+      <p class="wb-footer-copy">© 2026 WebBrain。由 <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> 与<a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">贡献者</a>共同构建。</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/zh/">浏览器扩展</a>
+      <details class="wb-footer-usecases">
+        <summary>使用场景<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/zh/" lang="zh" dir="auto">在 PyPI 上汇总一个 Python 软件包</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/zh/" lang="zh" dir="auto">从 Wikipedia 文章制作闪卡</a>
+          <a href="/use-cases/summarize-court-opinions/zh/" lang="zh" dir="auto">在 Justia 上汇总一份法院意见</a>
+          <a href="/use-cases/read-sec-filings/zh/" lang="zh" dir="auto">核对 SEC EDGAR 上 10-K 文件的净销售额</a>
+          <a href="/use-cases/summarize-pubchem-compounds/zh/" lang="zh" dir="auto">汇总一个 PubChem 化合物</a>
+          <a href="/use-cases/read-patent-claims/zh/" lang="zh" dir="auto">用通俗语言读懂专利权利要求</a>
+          <a href="/use-cases/extract-job-requirements/zh/" lang="zh" dir="auto">提取薪资和职位要求</a>
+          <a href="/use-cases/summarize-property-listings/zh/" lang="zh" dir="auto">汇总一份房源信息</a>
+          <a href="/use-cases/trace-news-sources/zh/" lang="zh" dir="auto">追溯一条新闻到它的来源</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/zh/" lang="zh" dir="auto">核对酒店取消规则</a>
+        </div>
+      </details>
+        <a href="/websites/zh/">面向网站</a>
+        <a href="/desktop/zh/">桌面版</a>
+        <a href="/research/">研究</a>
+        <a href="/docs/zh/">文档</a>
+        <a href="/docs/zh/faq/">常见问题</a>
+        <a href="/blog/">博客</a>
+        <a href="/ambassadors/">大使</a>
+        <a href="/privacy">隐私政策</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">报告 Bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 许可</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">媒体</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass 订阅</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon 上的 WebBrain" title="Mastodon 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky 上的 WebBrain" title="Bluesky 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord 上的 WebBrain" title="Discord 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face 上的 WebBrain" title="Hugging Face 上的 WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>选择语言</span>
+      <a href="/blog/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/thinking-machines-inkling-openrouter-planner-benchmark","hi":"/blog/hi/thinking-machines-inkling-openrouter-planner-benchmark","es":"/blog/es/thinking-machines-inkling-openrouter-planner-benchmark","fr":"/blog/fr/thinking-machines-inkling-openrouter-planner-benchmark","tr":"/blog/tr/thinking-machines-inkling-openrouter-planner-benchmark","zh":"/blog/zh/thinking-machines-inkling-openrouter-planner-benchmark","ru":"/blog/ru/thinking-machines-inkling-openrouter-planner-benchmark","uk":"/blog/uk/thinking-machines-inkling-openrouter-planner-benchmark","ar":"/blog/ar/thinking-machines-inkling-openrouter-planner-benchmark","ja":"/blog/ja/thinking-machines-inkling-openrouter-planner-benchmark","ko":"/blog/ko/thinking-machines-inkling-openrouter-planner-benchmark","id":"/blog/id/thinking-machines-inkling-openrouter-planner-benchmark","th":"/blog/th/thinking-machines-inkling-openrouter-planner-benchmark","ms":"/blog/ms/thinking-machines-inkling-openrouter-planner-benchmark","tl":"/blog/tl/thinking-machines-inkling-openrouter-planner-benchmark","he":"/blog/he/thinking-machines-inkling-openrouter-planner-benchmark","pt":"/blog/pt/thinking-machines-inkling-openrouter-planner-benchmark","vi":"/blog/vi/thinking-machines-inkling-openrouter-planner-benchmark","bn":"/blog/bn/thinking-machines-inkling-openrouter-planner-benchmark","fa":"/blog/fa/thinking-machines-inkling-openrouter-planner-benchmark","nl":"/blog/nl/thinking-machines-inkling-openrouter-planner-benchmark","de":"/blog/de/thinking-machines-inkling-openrouter-planner-benchmark"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

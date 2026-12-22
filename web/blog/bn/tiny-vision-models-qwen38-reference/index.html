@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ছোট ভিশন মডেলের তুলনা: LFM 2.5 VL বনাম Qwen 3.5 0.8B - WebBrain ব্লগ</title>
+  <meta name="description" content="WebBrain-এর 100-কেস ব্রাউজার-ভিশন বেঞ্চমার্কে Qwen 3.8 27B শক্তিশালী 74/100 রেফারেন্স স্থাপন করেছে। আমরা এর তুলনা করি Qwen 3.5 0.8B এবং Liquid AI-এর 450M ও 1.6B লোকাল VLM-এর সাথে—এবং ব্যাখ্যা করি কেন দুর্বল বেঞ্চমার্ক স্কোরও একটি কার্যকর ফলব্যাককে বর্ণনা করতে পারে।">
+  <meta name="keywords" content="WebBrain, Qwen 3.8 27B, Qwen 3.5 0.8B, LFM2.5-VL-450M, LFM2.5-VL-1.6B, local vision model, WebGPU, browser agent, Apocalypse Mode, vision benchmark">
+  <meta property="og:title" content="ছোট ভিশন মডেলের তুলনা: LFM 2.5 VL বনাম Qwen 3.5 0.8B">
+  <meta property="og:description" content="WebBrain-এর কঠোর 100-কেস ভিশন বেঞ্চমার্ক Qwen 3.8 27B-কে বহু এগিয়ে রাখে, এবং দেখায় যে 2B-এর নিচের লোকাল মডেলগুলোও একটি ব্রাউজার এজেন্টে জায়গা পেতে পারে।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/bn/tiny-vision-models-qwen38-reference">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ছোট ভিশন মডেলের তুলনা: LFM 2.5 VL বনাম Qwen 3.5 0.8B">
+  <meta name="twitter:description" content="Qwen 3.8 27B পেয়েছে 74/100। Qwen 3.5 0.8B পেয়েছে 20। ক্ষুদ্র LFM2.5-VL মডেলগুলো কম পেয়েছে—তবে ফলব্যাক ভিশন একটি ভিন্ন পণ্য-সমস্যা।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/bn/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/tiny-vision-models-qwen38-reference">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/tiny-vision-models-qwen38-reference">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ছোট ভিশন মডেলের তুলনা: LFM 2.5 VL বনাম Qwen 3.5 0.8B",
+  "description": "WebBrain-এর 100-কেস ব্রাউজার-ভিশন বেঞ্চমার্কে Qwen 3.8 27B শক্তিশালী 74/100 রেফারেন্স স্থাপন করেছে। আমরা এর তুলনা করি Qwen 3.5 0.8B এবং Liquid AI-এর 450M ও 1.6B লোকাল VLM-এর সাথে—এবং ব্যাখ্যা করি কেন দুর্বল বেঞ্চমার্ক স্কোরও একটি কার্যকর ফলব্যাককে বর্ণনা করতে পারে।",
+  "inLanguage": "bn-BD",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-21",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/bn/tiny-vision-models-qwen38-reference"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/bn/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/bn/">হোম</a>
+        <a href="/docs/">ডকুমেন্টেশন</a>
+        <a href="/blog/bn" aria-current="page">ব্লগ</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="ভাষা নির্বাচন করুন"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn" selected>বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="লাইট / ডার্ক থিম টগল করুন" title="লাইট / ডার্ক থিম টগল করুন">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">২১ আগস্ট, ২০২৬ &middot; 7 মিনিট পড়া &middot; <a href="/blog/bn">&larr; সব পোস্ট</a></div>
+    <h1>ছোট ভিশন মডেলের তুলনা: LFM 2.5 VL বনাম Qwen 3.5 0.8B</h1>
+    <p class="lede"><strong>ছোট ভিশন মডেল কোনো frontier API বা Qwen 3.8 27B-এর মতো শক্তিশালী লোকাল মডেলের বিকল্প নয়।</strong> আমাদের নতুন 100-কেস বেঞ্চমার্ক তা স্পষ্ট করে। এটি আরও একটি দরকারি বিষয় দেখায়: একটি ক্ষুদ্র মডেলও যথেষ্ট ভালো হতে পারে যখন ভিশন কেবল মাঝে মাঝে ব্যবহৃত লোকাল ফলব্যাক, পুরো ব্রাউজার সেশনের মস্তিষ্ক নয়।</p>
+    <ul class="post-tags post-tags--page" aria-label="ট্যাগ">
+      <li><a class="tag-pill" data-shade="4" href="/blog/bn/tag/qwen-3-8-27b" aria-label="Qwen 3.8 27B ট্যাগযুক্ত পোস্ট"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.8 27B</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/bn/tag/qwen-3-5-0-8b" aria-label="Qwen 3.5 0.8B ট্যাগযুক্ত পোস্ট"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.5 0.8B</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/bn/tag/lfm2-5-vl-450m" aria-label="LFM2.5-VL-450M ট্যাগযুক্ত পোস্ট">LFM2.5-VL-450M</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/bn/tag/lfm2-5-vl-1-6b" aria-label="LFM2.5-VL-1.6B ট্যাগযুক্ত পোস্ট">LFM2.5-VL-1.6B</a></li>
+    </ul>
+<h2 id="post">এক নজরে ফলাফল</h2>
+<p>আমরা <code>inspect_viewport</code>, স্ক্রিনশট টুল এবং স্বয়ংক্রিয় স্ক্রিনশট রাউটিং-এর জন্য WebBrain যে স্ক্রিনশট-বিবরণ কলটি হুবহু ব্যবহার করে তার চারপাশে নতুন 100-কেসের একটি সুইট তৈরি করেছি। <a href="https://github.com/webbrain-one/webbrain/tree/main/test/vision" target="_blank" rel="noopener">সম্পূর্ণ বেঞ্চমার্ক—ছবি, রুব্রিক, যাচাই ও রানার—GitHub-এ পাওয়া যাচ্ছে</a>। কেসগুলো বড় ও স্পষ্ট কন্ট্রোল থেকে ঘন টেবিল, চার্ট, বহুভাষিক OCR, ওভারলে, পরস্পরবিরোধী সিগন্যাল, আচ্ছাদন এবং ইচ্ছাকৃতভাবে অপঠনীয় টেক্সটের দিকে এগোয়।</p>
+<p><a href="https://huggingface.co/unsloth/Qwen3.8-27B-NVFP4" target="_blank" rel="noopener">Qwen 3.8 27B NVFP4</a> হলো প্রধান রেফারেন্স। এটি সেই ফলাফল যার বিপরীতে ছোট মডেলগুলোকে মাপা হবে, এই দাবি নয় যে প্রতিটি 27B ডিপ্লয়মেন্ট বা প্রতিটি API একই সংখ্যা দেবে।</p>
+<div class="table-wrap"><table><thead><tr><th>মডেল</th><th>প্যারামিটার</th><th>পাস</th><th>গড় রুব্রিক স্কোর</th><th>ব্যাখ্যা</th></tr></thead><tbody><tr><td><strong>Qwen 3.8 27B NVFP4</strong></td><td>27B</td><td><strong>74/100</strong></td><td><strong>93.2%</strong></td><td>শক্তিশালী লোকাল রেফারেন্স</td></tr><tr><td><strong><a href="https://huggingface.co/Qwen/Qwen3.5-0.8B" target="_blank" rel="noopener">Qwen 3.5 0.8B</a></strong></td><td>0.8B</td><td><strong>20/100</strong></td><td>41.6%</td><td>অপ্রত্যাশিতভাবে সক্ষম ক্ষুদ্র প্রার্থী</td></tr><tr><td><strong><a href="https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B" target="_blank" rel="noopener">LFM2.5-VL-1.6B</a></strong></td><td>1.6B</td><td><strong>12/100</strong></td><td><strong>44.4%</strong></td><td>ভালো আংশিক কভারেজ, নিম্নতর কঠোর পাস হার</td></tr><tr><td><strong><a href="https://huggingface.co/LiquidAI/LFM2.5-VL-450M" target="_blank" rel="noopener">LFM2.5-VL-450M</a></strong></td><td>450M</td><td><strong>1/100</strong></td><td>21.6%</td><td>অতি ক্ষুদ্র ফলব্যাক, সাধারণ VLM প্রতিস্থাপন নয়</td></tr></tbody></table></div>
+<p>এখানে আমরা ইচ্ছাকৃতভাবে লেটেন্সি তুলনা করছি না। Qwen 3.8 27B রিমোট GPU-তে vLLM-এর মাধ্যমে NVFP4 হিসেবে চলেছে; Qwen 3.5 0.8B LM Studio-এর মাধ্যমে চলেছে; LFM সারিগুলো MLX ব্যবহার করেছে। এগুলো ভিন্ন মেশিন, কোয়ান্টাইজেশন ও ইনফারেন্স স্ট্যাক। মানের তুলনা তবুও কাজের, কারণ প্রতিটি সারি একই 100টি ছবি, একই প্রোডাকশন প্রম্পট এবং একই ডিটারমিনিস্টিক গ্রেডার পেয়েছে। গতির সংখ্যাগুলো নিয়ন্ত্রিত মডেল তুলনা হতো না।</p>
+<h2 id="post-2">&quot;পাস&quot; মানে কী</h2>
+<p>এটি সাধারণ ছবি-ক্যাপশনিং লিডারবোর্ড নয়। এটি একটি সংকীর্ণ কিন্তু গুরুত্বপূর্ণ ব্রাউজার-এজেন্ট চুক্তিকে পরীক্ষা করে।</p>
+<p>প্রতিটি 1280×720 ভিউপোর্টের জন্য মডেলকে ছয়টি কাঠামোগত অংশ ফেরত দিতে হবে: পৃষ্ঠার উদ্দেশ্য, হুবহু দৃশ্যমান টেক্সট, ইনপুট, অবস্থা-সিগন্যাল, ব্লকার এবং অজানা বিষয়। গ্রেডার ওয়েটেড তথ্য পরীক্ষা করে ও গুরুতর ভুল চিহ্নিত করে। একটি প্রবলভাষী উত্তর পাস পায় না যদি এটি ব্লকিং মোডাল মিস করে, কোনো বোতামের হুবহু লেবেল বদলে দেয়, একটি স্ট্যাটাসকে ভুল টেবিল সারির সঙ্গে যুক্ত করে, বা ইচ্ছাকৃতভাবে অপঠনীয় টেক্সট আত্মবিশ্বাসসহ অনুমান করে।</p>
+<p>এই কঠোরতাই ব্যাখ্যা করে বাইনারি পাস হারের পাশে গড় রুব্রিক স্কোর কেন গুরুত্বপূর্ণ। LFM2.5-VL-450M কেবল একটি কেস পাস করেছে, কিন্তু এর 21.6% গড় স্কোর দেখায় যে এটি এখনও কার্যকর প্রমাণের টুকরো বের করতে পেরেছে। LFM2.5-VL-1.6B-এর গড় স্কোর Qwen 3.5 0.8B-এর চেয়ে সামান্য বেশি, তবু Qwen পূর্ণ সাফল্যের থ্রেশহোল্ড বেশিবার অতিক্রম করেছে। Qwen-এর কার্যকর তথ্যগুলো সম্পূর্ণ উত্তরে বেশি কেন্দ্রীভূত ছিল; 1.6B LFM সুইট জুড়ে বেশি আংশিক ক্রেডিট ছড়িয়ে দিয়েছে।</p>
+<h2 id="qwen-3-8-27b">Qwen 3.8 27B স্পষ্ট রেফারেন্স</h2>
+<p>Qwen 3.8 27B 74টি কেস পাস করেছে এবং 93.2% গড় রুব্রিক স্কোর ধরে রেখেছে। আরও গুরুত্বপূর্ণ, সুইট কঠিন হতে হতেও এটি কার্যকর থেকেছে: সহজ কেসে 85%, বেসিক ও ইন্টারমিডিয়েট উভয় কেসেই 80%, অ্যাডভান্সড কেসে 70%, এবং চ্যালেঞ্জিং শেষ পঞ্চমাংশে 55%।</p>
+<p>এটি ব্রাউজার-প্রাসঙ্গিক একাধিক বিভাগ দখল করেছে: ড্যাশবোর্ড, চার্ট, ডেটা টেবিল, কানবান বোর্ড, টোস্ট নোটিফিকেশন, সম্মতি ব্যানার, সাধারণ ছবি এবং নিম্ন-কনট্রাস্ট বা আচ্ছাদিত কনটেন্ট। এই ব্যাপকতাই একটি প্রাথমিক লোকাল ভিশন মডেলের রূপ হওয়া উচিত। এটি কেবল বড় টেক্সট পড়ে না; বিভিন্ন ইন্টারফেস জুড়ে সম্পর্ক ও অবস্থা সংরক্ষণ করে।</p>
+<p>আপনি যদি Qwen 3.8 27B লোকালি চালাতে পারেন, তবে এই চারটির মধ্যে এটিই স্পষ্ট পছন্দ। শক্তিশালী frontier ভিশন API-ও যুক্তিসঙ্গত পছন্দ, যখন লোকাল হার্ডওয়্যার, সেটআপ সময় বা মডেল স্টোরেজ স্ক্রিনশট ডিভাইসে রাখার চেয়ে বেশি গুরুত্বপূর্ণ।</p>
+<h2 id="qwen-3-5-0-8b">Qwen 3.5 0.8B আশ্চর্য</h2>
+<p>ছোট মডেলের ফলাফলের মধ্যে সবচেয়ে আগ্রহের হলো Qwen 3.5 0.8B। 100টির মধ্যে বিশটি পাস 27B রেফারেন্সের কাছেও নয়, কিন্তু এক বিলিয়নের কম প্যারামিটারের মডেলের জন্য এটি উল্লেখযোগ্য।</p>
+<p>এর সক্ষমতা সমানভাবে বণ্টিত ছিল না। এটি পাঁচটি ডেটা-টেবিল কেসের সবকটিতে, পাঁচটি ছবি-বোঝার কেসের চারটিতে এবং পাঁচটি ম্যাপ-ও-ভ্রমণ কেসের তিনটিতে পাস করেছে। প্রমাণীকরণ, চেকআউট, মোডাল, সম্মতি, ইমেইল, কানবান, বহুভাষিক OCR এবং অনিশ্চয়তা ক্যালিব্রেশনে এটি অনেক কম নির্ভরযোগ্য।</p>
+<p>এই প্রোফাইল একে লক্ষ্যভিত্তিক রাউটিং-এর প্রার্থী করে, সার্বজনীন ভিশন ব্যাকএন্ড নয়। WebBrain যদি আগেই জানে যে চলমান কাজটি সারি নিষ্কাশন, একটি সাধারণ ছবি বা একটি ম্যাপ, তবে 0.8B মডেল বিস্ময়করভাবে ভালো প্রমাণ দিতে পারে। কাজটি যদি সাময়িক ত্রুটি, একটি ব্লকার বা হুবহু ছোট UI টেক্সটের ওপর নির্ভর করে, তবে বেঞ্চমার্ক বলে একা এর ওপর ভরসা করবেন না।</p>
+<p>আমরা এখনও Qwen 3.5 0.8B-কে WebBrain-এর WebGPU পথে বান্ডেল করিনি। LM Studio বা vLLM-এর মাধ্যমে পরিবেশন সহজ, কিন্তু ব্রাউজার রানটাইমে এর সম্পূর্ণ মাল্টিমোডাল স্ট্যাক একীভূত করা ভিন্ন প্রকৌশল-সমস্যা। ফলাফল যথেষ্ট শক্তিশালী, তাই আমরা মনে করি এটি অন্বেষণের যোগ্য।</p>
+<h2 id="lfm">LFM-এর ফলাফল ভিত্তি, ছাদ নয়</h2>
+<p>LFM2.5-VL-এর কাঁচা সংখ্যাগুলো সংযত। 1.6B মডেল 12টি কেস পাস করেছে; 450M মডেল একটি। বড় LFM ছবি, টেবিল, কানবান বোর্ড ও ম্যাপে সবচেয়ে কার্যকর ছিল। 450M চেকপয়েন্ট প্রায়শই কিছু দৃশ্যমান টেক্সট বা বিস্তৃত পৃষ্ঠা-অবস্থা পুনরুদ্ধার করত, কিন্তু পূর্ণ চুক্তিতে ব্যর্থ হত—বিশেষত হুবহু লেবেল, ব্লকার ও অনিশ্চয়তায়।</p>
+<p>এ বিষয়ে আমাদের প্রামাণিক হওয়া উচিত। LFM2.5-VL-450M Qwen 3.8 27B-এর কাছেও নয়, এবং এই রান একটি frontier VLM-এর সাধারণ প্রতিস্থাপন হিসেবে এর আচরণকে ন্যায্যতা দেয় না।</p>
+<p>এটি LFM-গল্পের শেষও নয়। Liquid AI স্পষ্টভাবে 450M ও 1.6B উভয় চেকপয়েন্টের জন্য ইউজ-কেস ফাইন-টিউনিং-এর সুপারিশ করে এবং সুপারভাইজড ফাইন-টিউনিং পথ প্রকাশ করে। আমরা রেডিমেড মডেলগুলো পরীক্ষা করেছি। WebBrain-এর স্ক্রিনশট ফরম্যাট, কন্ট্রোল অবস্থা, হুবহু লেবেলের শৃঙ্খলা, ব্লকার শনাক্তকরণ বা &#39;অনুমান করো না&#39; আচরণের ওপর আমরা এখনও সেগুলো ফাইন-টিউন করিনি।</p>
+<p>এই ফলাফলগুলোকে এটি কার্যকর &#39;আগের ছবি&#39; বানায়। একটি WebBrain-নির্দিষ্ট ট্রেনিং সেট এই বেঞ্চমার্ক যে ব্যর্থতাগুলো উন্মোচন করে সেগুলোকে সরাসরি লক্ষ্য করতে পারে। ফাইন-টিউনিং কোনো নিশ্চয়তা নয়, এবং যেকোনো উন্নতিকে একই হেল্ড-আউট সুইটে টিকে যেতে হবে, তবে এই পরীক্ষার জন্য LFM পরিবার অস্বাভাবিকভাবে ব্যবহারিক, কারণ চেকপয়েন্টগুলো ছোট এবং অভিযোজনের উদ্দেশ্যে স্পষ্টভাবে তৈরি।</p>
+<h2 id="webbrain-450m">কেন WebBrain এখনও 450M ফলব্যাক অন্তর্ভুক্ত করে</h2>
+<p>WebBrain ভিশন মডেলকে পুরো এজেন্ট চালানোর কথা বলে না। মূল প্ল্যানারই টুল বেছে নেয়, ইতিহাস জুড়ে যুক্তি করে এবং পরে কী করবে তা ঠিক করে। প্রায়শই বেশিরভাগ ব্রাউজার অবস্থা URL, পৃষ্ঠার টেক্সট, DOM, অ্যাক্সেসিবিলিটি ট্রি ও টুল ফলাফল থেকে পুনরুদ্ধার করা যায়। ভিশন তখন প্রবেশ করে যখন এই উৎসগুলো অসম্পূর্ণ: ক্যানভাস, চার্ট, নির্বাচিত অবস্থা, ভিজ্যুয়াল ব্লকার, ভাঙা সেমান্টিক্স, বা গুরুত্বপূর্ণ অবস্থা-পরিবর্তনের পর একটি স্ক্রিনশট।</p>
+<p>অর্থাৎ লোকাল ভিশন মডেল তুলনামূলকভাবে কম ব্যবহৃত হয়। এর কাজ সাধারণ ব্রাউজার-পঠন পথ যথেষ্ট না হলে ভিজ্যুয়াল প্রমাণ যোগ করা।</p>
+<p>এই ভূমিকার জন্য LFM2.5-VL-450M-এর তিনটি পণ্য-সুবিধা আছে, কঠোর বেঞ্চমার্ক স্কোর দুর্বল হলেও:</p>
+<ul><li><strong>এটি ব্রাউজার-মধ্যের ফলব্যাকের জন্য যথেষ্ট ছোট।</strong> WebBrain-এর ONNX প্যাকেজ প্রায় 770 MB এবং সমর্থিত Chromium সিস্টেমে WebGPU-এর মাধ্যমে চলে।</li><li><strong>স্ক্রিনশট ডিভাইসেই থাকতে পারে।</strong> ভিজ্যুয়াল পর্যবেক্ষণ নির্বাচিত প্ল্যানারের জন্য টেক্সট কনটেক্সটে পরিণত হয়, রিমোট ছবি আপলোডের প্রয়োজন হয় না।</li><li><strong>এটি WebBrain-এর অফলাইন টেক্সট স্ট্যাকের একই পরিবারের।</strong> <a href="/blog/why-we-built-apocalypse-mode">Apocalypse Mode</a> লোকাল টেক্সট জেনারেশনের জন্য LFM2.5 2.6B ব্যবহার করে এবং ইনস্টল করা Wikipedia ও ডকুমেন্ট ইনডেক্স থেকে অফলাইন রিট্রিভাল দিয়ে একে সমৃদ্ধ করতে পারে। 450M ভিশন সাইডিকার এই টেকসই লোকাল স্ট্যাককে একটি কমপ্যাক্ট চোখের সেট দেয়।</li></ul>
+<p>অফলাইন বা নেটওয়ার্ক-ক্ষীণ পরিস্থিতিতে তুলনা সবসময় &#39;450M বনাম সেরা API&#39; নয়। এটি হতে পারে &#39;450M বনাম মোটেও ভিশন মডেল নেই&#39;। বেঞ্চমার্ক বলে এর দাবি সংকীর্ণ ও আউটপুট পরস্পর-সমর্থিত রাখতে; এটি বলে না যে ফলব্যাকের কোনো মূল্য নেই।</p>
+<h2 id="post-3">একটি ব্যবহারিক বিভক্ত স্ট্যাক</h2>
+<p>আমাদের পছন্দের স্থাপত্য মোডুলারই থাকে:</p>
+<ol><li><strong>Qwen 3.8 27B লোকালি</strong> ব্যবহার করুন যদি হার্ডওয়্যার থাকে এবং শক্তিশালী বেসরকারি মাল্টিমোডাল রেফারেন্স চান।</li><li><strong>frontier ভিশন API</strong> ব্যবহার করুন যদি পরিচালিত মান পছন্দ করেন এবং প্রোভাইডারের ইমেজ-ডেটা পথ মেনে নেন।</li><li>অথবা সস্তা টেক্সট-অনলি প্ল্যানার—যেমন <a href="/blog/poolside-laguna-s-openrouter-planner-benchmark">OpenRouter-এর মাধ্যমে Laguna S 2.1</a>—WebBrain-এর লোকাল LFM2.5-VL-450M ফলব্যাকের সঙ্গে যুক্ত করুন।</li></ol>
+<p>তৃতীয় অপশনটি অবমূল্যায়ন করা সহজ। অল্পসংখ্যক অবস্থা যখন পিক্সেল পরিদর্শন চায়, তখন একটি ব্রাউজার এজেন্টকে প্রতিটি প্ল্যানিং টার্নের জন্য ছবি-সক্ষম কল কিনতে হয় না। একটি সস্তা টেক্সট মডেল মূল লুপ চালাতে পারে; লোকাল সাইডিকার প্রয়োজন হলেই ভিজ্যুয়াল ফাঁক পূরণ করতে পারে।</p>
+<p>WebBrain বড় মডেল-নির্দিষ্ট ভিশন পথ নিয়েও কাজ করছে। <a href="https://huggingface.co/webbrain-one/Laguna-XS-2.1-Vision-NVFP4" target="_blank" rel="noopener">Laguna XS 2.1 Vision</a> ও <a href="https://huggingface.co/webbrain-one/DeepSeek-V4-Flash-Vision-NVFP4" target="_blank" rel="noopener">DeepSeek V4 Flash Vision</a>-এর পরীক্ষামূলক চেকপয়েন্ট আমাদের Hugging Face পৃষ্ঠায় পাওয়া যাচ্ছে। এই প্রকল্পগুলো টেক্সট-প্রথম শক্তিশালী মডেলগুলোকে স্ক্রিনশটে নেটিভভাবে কার্যকর করার লক্ষ্য রাখে, চিরকাল আলাদা একটি ক্ষুদ্র ক্যাপশনারের ওপর নির্ভর না করে।</p>
+<p>বর্তমান Bonsai 27B অপশন এই তুলনা থেকে আলাদা। এটি WebBrain-এর লোকাল স্ট্যাকের একটি বেটা, টেক্সট-অনলি পথ, তাই এটি ভিশন ফলব্যাককে প্রতিস্থাপন করে না এবং এই ভিশন টেবিলে এর স্থান নেই।</p>
+<h2 id="post-4">সারমর্ম</h2>
+<p>ছোট মডেল frontier API বা Qwen 3.8 27B-এর মতো নতুন লোকাল মডেলের প্রতিস্থাপন নয়। তাদের দিয়ে তা করার কথাও নয়।</p>
+<p>এই রানে Qwen 3.8 27B স্পষ্ট মানের পছন্দ। Qwen 3.5 0.8B সবচেয়ে আশ্চর্যজনক ছোট মডেল এবং আরও কাজের যোগ্য, বিশেষত যদি এর ব্রাউজার/WebGPU একীকরণ ব্যবহারিক করা যায়। LFM2.5-VL-1.6B একটি কার্যকর অভিযোজন লক্ষ্য। LFM2.5-VL-450M-এর আজকের কঠোর সাফল্যের হার খারাপ, তবু এটি ছোট, বেসরকারি, অফলাইনে উপলব্ধ এবং WebBrain-এর সাধারণ পৃষ্ঠা-পঠন টুল যথেষ্ট না হলে আংশিক ভিজ্যুয়াল প্রমাণ পুনরুদ্ধার করতে সক্ষম।</p>
+<p>এখানে &#39;কাজ করে&#39; বলতে এটাই বোঝায়। 450M মডেল 27B মডেলে পরিণত হবে—তা নয়; একটি ভাগ্যবান ক্যাপশন একে বিশ্বাসযোগ্য করবে—তাও নয়। বরং এর মানে সিস্টেম দামি বা ভারী ভিশনকে প্রয়োজনীয় কেসের জন্য সংরক্ষণ করতে পারে, ডিভাইসে একটি কমপ্যাক্ট ফলব্যাক রাখতে পারে, ব্রাউজার-নেটিভ প্রমাণ দিয়ে পর্যবেক্ষণগুলো সমর্থন করতে পারে, এবং সময়ের সঙ্গে কাজ-নির্দিষ্ট ফাইন-টিউনিংয়ের মাধ্যমে ছোট চেকপয়েন্টকে উন্নত করতে পারে।</p>
+<p>ট্যাগ: #WebBrain #Qwen38 #Qwen35 #LFM25VL #WebGPU #LocalAI #VisionLanguageModel #BrowserAgent #ApocalypseMode</p>
+
+    <div class="author-box">
+      লিখেছেন <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>। WebBrain GPL-3.0-or-later লাইসেন্সের অধীনে <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>-এ উন্মুক্ত।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">আমাদের মিশন: ওয়েবকে আরও স্মার্ট করে তোলা।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain। <a href="https://emresokullu.com" target="_blank">এমরে সোকুল্লু</a> ও <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">অবদানকারীদের</a> দ্বারা নির্মিত.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/bn/">ব্রাউজার এক্সটেনশন</a>
+      <details class="wb-footer-usecases">
+        <summary>ব্যবহারের উদাহরণ<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/bn/" lang="bn" dir="auto">PyPI-তে একটি Python প্যাকেজের সারাংশ নিন</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/bn/" lang="bn" dir="auto">Wikipedia নিবন্ধ থেকে ফ্ল্যাশকার্ড বানান</a>
+          <a href="/use-cases/summarize-court-opinions/bn/" lang="bn" dir="auto">Justia-তে আদালতের রায়ের সারাংশ নিন</a>
+          <a href="/use-cases/read-sec-filings/bn/" lang="bn" dir="auto">SEC EDGAR-তে 10-K ফাইলিং-এ নিট বিক্রয় যাচাই করুন</a>
+          <a href="/use-cases/summarize-pubchem-compounds/bn/" lang="bn" dir="auto">PubChem যৌগের সারাংশ নিন</a>
+          <a href="/use-cases/read-patent-claims/bn/" lang="bn" dir="auto">সহজ ভাষায় পেটেন্ট ক্লেইম পড়ুন</a>
+          <a href="/use-cases/extract-job-requirements/bn/" lang="bn" dir="auto">বেতন ও চাকরির প্রয়োজনীয়তা বের করুন</a>
+          <a href="/use-cases/summarize-property-listings/bn/" lang="bn" dir="auto">প্রপার্টি লিস্টিং-এর সারাংশ নিন</a>
+          <a href="/use-cases/trace-news-sources/bn/" lang="bn" dir="auto">একটি সংবাদকে তার সূত্র পর্যন্ত ধরে যান</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/bn/" lang="bn" dir="auto">হোটেলের বাতিলের নিয়ম দেখে নিন</a>
+        </div>
+      </details>
+        <a href="/websites/">ওয়েবসাইটের জন্য</a>
+        <a href="/desktop/bn/">ডেস্কটপ</a>
+        <a href="/research/">গবেষণা</a>
+        <a href="/docs/">ডক্স</a>
+        <a href="/docs/bn/faq/">FAQ</a>
+        <a href="/blog/">ব্লগ</a>
+        <a href="/ambassadors/">রাষ্ট্রদূত</a>
+        <a href="/privacy">গোপনীয়তা নীতি</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">বাগ রিপোর্ট করুন</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 লাইসেন্স</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">সংবাদ</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass সাবস্ক্রিপশন</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon-এ WebBrain" title="Mastodon-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky-এ WebBrain" title="Bluesky-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord-এ WebBrain" title="Discord-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face-এ WebBrain" title="Hugging Face-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>ভাষা নির্বাচন করুন</span>
+      <a href="/blog/tiny-vision-models-qwen38-reference" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/tiny-vision-models-qwen38-reference" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/tiny-vision-models-qwen38-reference" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/tiny-vision-models-qwen38-reference" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/tiny-vision-models-qwen38-reference" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/tiny-vision-models-qwen38-reference" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/tiny-vision-models-qwen38-reference" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/tiny-vision-models-qwen38-reference" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/tiny-vision-models-qwen38-reference" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/tiny-vision-models-qwen38-reference" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/tiny-vision-models-qwen38-reference" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/tiny-vision-models-qwen38-reference" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/tiny-vision-models-qwen38-reference" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/tiny-vision-models-qwen38-reference" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/tiny-vision-models-qwen38-reference" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/tiny-vision-models-qwen38-reference" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/tiny-vision-models-qwen38-reference" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/tiny-vision-models-qwen38-reference" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/tiny-vision-models-qwen38-reference" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/tiny-vision-models-qwen38-reference" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/tiny-vision-models-qwen38-reference" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/tiny-vision-models-qwen38-reference" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/tiny-vision-models-qwen38-reference","hi":"/blog/hi/tiny-vision-models-qwen38-reference","es":"/blog/es/tiny-vision-models-qwen38-reference","fr":"/blog/fr/tiny-vision-models-qwen38-reference","tr":"/blog/tr/tiny-vision-models-qwen38-reference","zh":"/blog/zh/tiny-vision-models-qwen38-reference","ru":"/blog/ru/tiny-vision-models-qwen38-reference","uk":"/blog/uk/tiny-vision-models-qwen38-reference","ar":"/blog/ar/tiny-vision-models-qwen38-reference","ja":"/blog/ja/tiny-vision-models-qwen38-reference","ko":"/blog/ko/tiny-vision-models-qwen38-reference","id":"/blog/id/tiny-vision-models-qwen38-reference","th":"/blog/th/tiny-vision-models-qwen38-reference","ms":"/blog/ms/tiny-vision-models-qwen38-reference","tl":"/blog/tl/tiny-vision-models-qwen38-reference","he":"/blog/he/tiny-vision-models-qwen38-reference","pt":"/blog/pt/tiny-vision-models-qwen38-reference","vi":"/blog/vi/tiny-vision-models-qwen38-reference","bn":"/blog/bn/tiny-vision-models-qwen38-reference","fa":"/blog/fa/tiny-vision-models-qwen38-reference","nl":"/blog/nl/tiny-vision-models-qwen38-reference","de":"/blog/de/tiny-vision-models-qwen38-reference"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

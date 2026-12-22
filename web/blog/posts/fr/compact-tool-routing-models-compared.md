@@ -35,7 +35,7 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **Nous avons ajouté six modèles locaux au benchmark de routage WebBrain Compact.** Le tableau actualisé couvre désormais 10 modèles de 2B à 35B. Qwen3.8-27B domine la précision stricte en action exacte et la couverture des appels structurés au premier tour. Une mesure distincte, plus laxiste, de la famille d'outils produit un classement différent, mais ne doit pas être lue comme une réussite de scénario de bout en bout.
------
+------
 
 ## Résultats actualisés
 

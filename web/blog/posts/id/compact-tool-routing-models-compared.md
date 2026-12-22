@@ -35,7 +35,7 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **Kami menambahkan enam model lokal ke benchmark routing WebBrain Compact.** Tabel terbaru kini mencakup 10 model dari 2B hingga 35B. Qwen3.8-27B memimpin akurasi aksi-exak ketat dan cakupan structured-call giliran pertama. Ukuran terpisah yang lebih longgar pada keluarga tool menghasilkan urutan berbeda, tetapi tidak boleh dibaca sebagai keberhasilan skenario end-to-end.
------
+------
 
 ## Hasil terbaru
 

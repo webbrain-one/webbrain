@@ -37,7 +37,7 @@ tags:
   - Agents-A1
 lede: >
   **Nex-N2-mini** van Nex AGI is precies het soort model dat interessant zou moeten zijn voor WebBrain: open source, 35B parameters, gebouwd op `Qwen3.5-35B-A3B-Base`, gepositioneerd op coding, toolgebruik, diep onderzoek en langlopende agentische workflows, en beschikbaar op OpenRouter tegen een zeer lage lijstprĳs. We draaiden `nex-agi/nex-n2-mini` door dezelfde bevroren browser-agent-plannerbenchmark met 100 cases om te zien of dat goedkope 35B-agentische profiel uitgroeit tot een sterke WebBrain-first-tool-planner. Het operationele resultaat is uitstekend. Het resultaat op plannerkwaliteit is dat niet.
-----
+-----
 
 ## De claim
 

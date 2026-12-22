@@ -38,7 +38,7 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **Jalur multimodal eksperimental DeepSeek adalah perencana browser yang lebih baik daripada namanya menyiratkan—dan model vision yang lebih lemah daripada namanya mungkin mengimplikasikan.** Kami mengirimkan `deepseek/deepseek-v4-flash-vision-exp` melalui korpus perencanaan Chrome 100 kasus WebBrain dan 100 tangkapan layar prompt produksi di OpenRouter. Semua 200 permintaan selesai. DeepSeek menghasilkan lebih banyak aksi pertama kanonik daripada Qwen3.8 Flash atau GLM-5.3 Flash, menyamai latensi perencana Qwen yang sangat baik, dan memberikan p95 terbaik. Pada tangkapan layar ia tercepat di antara ketiganya, namun kualitas ketat turun ke **68/100**, sebelas kelulusan di belakang Qwen. Ini adalah model teks agentik yang kuat dengan mata eksperimental yang berguna—belum menjadi default multimodal serbaguna terbaik.
-------
+--------
 
 ## Putusan singkat
 

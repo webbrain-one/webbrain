@@ -27,7 +27,7 @@ tags:
   - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
------
+------
 
 **Nex-N2.5'in fiyatları onu çekici bir tarayıcı ajanı adayı yapıyor.** Pro ve mini'yi OpenRouter üzerinden WebBrain'in donmuş 100 vakalık ilk araç paketiyle test ettik. Pro paketi yaklaşık **$0.15** karşılığında tamamladı, **95 yapılandırılmış araç çağrısı** üretti ve **%67 Sonnet araç adı uyumuna** ulaştı. Mini'nin rotası çıkarım öncesi her yerel araç isteğini reddetti ve planner kalitesi ölçülmeden kaldı. Maliyet avantajı Pro için gerçek; sonuçlar yeni bir varsayılan planner ortaya koymuyor.
 

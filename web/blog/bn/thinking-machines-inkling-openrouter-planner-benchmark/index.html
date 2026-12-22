@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thinking Machines Inkling OpenRouter প্ল্যানার বেঞ্চমার্ক - WebBrain ব্লগ</title>
+  <meta name="description" content="আমরা WebBrain-এর ফ্রোজেন 100-কেস ব্রাউজার-প্ল্যানার বেঞ্চমার্কে OpenRouter-এর মাধ্যমে Thinking Machines Inkling পরীক্ষা করেছি, এরপর এর ছবি ও অডিও বোঝার যাচাই করেছি।">
+  <meta name="keywords" content="WebBrain, Thinking Machines, Inkling, OpenRouter, open-weight model, American AI, multimodal AI, audio model, browser agent, tool calling, Poolside Laguna">
+  <meta property="og:title" content="Inkling মার্কিন ওপেন-ওয়েট ফেরাকে মাল্টিমোডাল করে তুলছে">
+  <meta property="og:description" content="96টি বৈধ কল, 45টি আদর্শ টুল নির্বাচন, 73% Sonnet অ্যালাইনমেন্ট, পাশাপাশি সফল ছবি ও অডিও প্রোব। Thinking Machines Inkling-এর আমাদের স্বাধীন OpenRouter পরীক্ষা।">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/bn/thinking-machines-inkling-openrouter-planner-benchmark">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thinking Machines Inkling: ফ্রোজেন প্ল্যানার, ভিশন ও অডিও পরীক্ষা">
+  <meta name="twitter:description" content="96টি বৈধ কল, 45টি আদর্শ টুল নির্বাচন এবং 73% Sonnet অ্যালাইনমেন্ট। সর্বোচ্চ রিজনিং ফলাফল উন্নত করেনি, কিন্তু Inkling-এর মোডালিটির প্রস্থই প্রকৃত গল্প।">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/bn/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/thinking-machines-inkling-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/thinking-machines-inkling-openrouter-planner-benchmark">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Inkling মার্কিন ওপেন-ওয়েট ফেরাকে সত্যিকারের মাল্টিমোডাল করে তুলছে",
+  "description": "আমরা WebBrain-এর ফ্রোজেন 100-কেস ব্রাউজার-প্ল্যানার বেঞ্চমার্কে OpenRouter-এর মাধ্যমে Thinking Machines Inkling পরীক্ষা করেছি, এরপর এর ছবি ও অডিও বোঝার যাচাই করেছি।",
+  "inLanguage": "bn-BD",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-07-23",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/bn/thinking-machines-inkling-openrouter-planner-benchmark"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/bn/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/bn/">হোম</a>
+        <a href="/docs/">ডকুমেন্টেশন</a>
+        <a href="/blog/bn" aria-current="page">ব্লগ</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="ভাষা নির্বাচন করুন"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn" selected>বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="লাইট / ডার্ক থিম টগল করুন" title="লাইট / ডার্ক থিম টগল করুন">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">২৩ জুলাই, ২০২৬ &middot; 10 মিনিট পড়া &middot; <a href="/blog/bn">&larr; সব পোস্ট</a></div>
+    <h1>Inkling মার্কিন ওপেন-ওয়েট ফেরাকে সত্যিকারের মাল্টিমোডাল করে তুলছে</h1>
+    <p class="lede"><strong>Thinking Machines Inkling</strong> মার্কিন ওপেন-ওয়েট রিলিজের এক ভিন্ন ধরন: মোট 975B প্যারামিটার, 41B সক্রিয় প্যারামিটার, একটি শিথিল Apache 2.0 লাইসেন্স, এবং নেটিভ টেক্সট, ছবি ও অডিও ইনপুট। চালুর সময় এটি মোট প্যারামিটার সংখ্যায় সবচেয়ে বড় মার্কিন ওপেন-ওয়েট মডেল বলে মনে হচ্ছে, যদিও সেই লেবেল নির্ভর করে &quot;মার্কিন&quot; ও &quot;ওপেন&quot; কীভাবে সংজ্ঞায়িত তার ওপর। আমরা WebBrain-এর ফ্রোজেন 100-কেস ফার্স্ট-অ্যাকশন বেঞ্চমার্কে OpenRouter রুট চালিয়েছি, সর্বোচ্চ রিজনিং দিয়ে তা পুনরাবৃত্তি করেছি, এবং ছোট ছবি ও অডিও প্রোব যোগ করেছি। ফলাফল নতুন প্ল্যানার-স্কোর চ্যাম্পিয়ন নয়। এটি আরও আকর্ষণীয়: একটি উচ্চ-parse-যোগ্য, প্রশস্ত মডেল যা প্রায়শই সঠিক টুল পরিবারে পৌঁছায়, বিজ্ঞাপিত তিনটি ইনপুট মোডালিটিই সামলায়, এবং সাম্প্রতিক মার্কিন ওপেন-ওয়েট পুনরুত্থানকে অনেক কম তাত্ত্বিক বলে মনে করায়।</p>
+    <ul class="post-tags post-tags--page" aria-label="ট্যাগ">
+      <li><a class="tag-pill" data-shade="1" href="/blog/bn/tag/thinking-machines" aria-label="Thinking Machines ট্যাগযুক্ত পোস্ট">Thinking Machines</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/bn/tag/inkling" aria-label="Inkling ট্যাগযুক্ত পোস্ট">Inkling</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/bn/tag/poolside-laguna" aria-label="Poolside Laguna ট্যাগযুক্ত পোস্ট">Poolside Laguna</a></li>
+    </ul>
+<h2 id="thinking-machines">Thinking Machines যা প্রকাশ করেছে</h2>
+<p><a href="https://thinkingmachines.ai/model-card/inkling/" target="_blank" rel="noopener">Inkling-এর মডেল কার্ড</a> 66-স্তরের একটি স্পার্স মিক্সচার-অফ-এক্সপার্টস মডেলকে বর্ণনা করে যার <strong>মোট 975B প্যারামিটার এবং 41B সক্রিয় প্যারামিটার</strong> রয়েছে। প্রতিটি স্তর 256টি রুটেড এক্সপার্টের মধ্যে ছয়টি এবং দুটি শেয়ার্ড এক্সপার্ট সক্রিয় করে, লোকাল ও গ্লোবাল অ্যাটেনশনের একটি হাইব্রিড নিয়ে।</p>
+<div class="table-wrap"><table><thead><tr><th>Inkling স্পেসিফিকেশন</th><th>অফিসিয়াল মান</th></tr></thead><tbody><tr><td>মোট / সক্রিয় প্যারামিটার</td><td>975B / 41B</td></tr><tr><td>প্রশিক্ষণ ডেটা</td><td>45T টোকেন</td></tr><tr><td>ইনপুট মোডালিটি</td><td>টেক্সট, ছবি, অডিও</td></tr><tr><td>আউটপুট মোডালিটি</td><td>টেক্সট</td></tr><tr><td>অফিসিয়াল কনটেক্সট দৈর্ঘ্য</td><td>সর্বোচ্চ 1M টোকেন</td></tr><tr><td>লাইসেন্স</td><td>Apache 2.0</td></tr><tr><td>BF16 ডিপ্লয়মেন্ট প্রয়োজনীয়তা</td><td>অন্তত 2TB VRAM</td></tr><tr><td>NVFP4 ডিপ্লয়মেন্ট প্রয়োজনীয়তা</td><td>অন্তত 600GB VRAM</td></tr></tbody></table></div>
+<p>45T-টোকেন প্রিট্রেনিং মিক্সচারে ভিডিওও অন্তর্ভুক্ত ছিল, যদিও প্রকাশিত ইন্টারফেস ভিডিওর বদলে টেক্সট, ছবি ও অডিও গ্রহণ করে। OpenRouter-এ উপলব্ধ রুট প্রকাশ করে প্রসঙ্গের <strong>524,288 টোকেন</strong>, পুরো এক মিলিয়ন টোকেনের হেডলাইন নয়।</p>
+<p>এটি সাম্প্রতিক অনেক ওপেন রিলিজের থেকে গুরুত্বপূর্ণ পার্থক্য। Inkling কেবল রোডম্যাপে একটি ভিশন অ্যাডাপ্টারসহ টেক্সট মডেল নয়। <a href="https://thinkingmachines.ai/news/introducing-inkling/" target="_blank" rel="noopener">Thinking Machines-এর চালুর পোস্ট</a> এবং লাইভ API আজই ছবি ও অডিও ইনপুট প্রকাশ করে। অডিও আউটপুট সমর্থিত নয়; Inkling শোনে এবং টেক্সটে উত্তর দেয়।</p>
+<h2 id="post">অফিসিয়াল বেঞ্চমার্ক প্রোফাইল প্রশস্ত</h2>
+<p>Thinking Machines স্পষ্টভাবে বলে যে Inkling <strong>প্রতিটি বেঞ্চমার্কে সবচেয়ে শক্তিশালী মডেল নয়</strong>। তাদের দাবি প্রস্থ: একটিমাত্র ওপেন-ওয়েট চেকপয়েন্টে রিজনিং, কোডিং, কম্পিউটার ব্যবহার, টুল ব্যবহার, ভিশন, অডিও এবং ফাইন-টিউনেবিলিটি।</p>
+<p>অফিসিয়াল মডেল কার্ড থেকে বেছে নেওয়া স্বতন্ত্র ফলাফল:</p>
+<div class="table-wrap"><table><thead><tr><th>অফিসিয়াল মূল্যায়ন</th><th>Inkling</th></tr></thead><tbody><tr><td>Humanity&#39;s Last Exam, টেক্সট</td><td>29.7</td></tr><tr><td>Humanity&#39;s Last Exam, টুল</td><td>46.0</td></tr><tr><td>SWE-bench Verified</td><td>77.6</td></tr><tr><td>SWE-bench Pro Public</td><td>54.3</td></tr><tr><td>Terminal-Bench 2.1</td><td>63.8</td></tr><tr><td>MCP Atlas</td><td>74.1</td></tr><tr><td>Toolathlon</td><td>45.5</td></tr><tr><td>IFBench</td><td>79.8</td></tr><tr><td>MMMU Pro</td><td>73.5</td></tr><tr><td>MMAU অডিও</td><td>77.2</td></tr><tr><td>VoiceBench</td><td>91.4</td></tr></tbody></table></div>
+<p>এই সংখ্যাগুলো একটি স্বাধীন এজেন্ট পরীক্ষাকে ন্যায্যতা দেওয়ার জন্য যথেষ্ট শক্তিশালী, কিন্তু সেগুলোকে আমাদের ফলাফলের সাথে গুলিয়ে ফেলা যাবে না। Thinking Machines মূল্যায়ন করেছে <code>effort=0.99</code> এবং <code>temperature=1.0</code> দিয়ে; কোডিং ট্রাজেক্টরি 256K টোকেন পর্যন্ত ব্যবহার করতে পারত। WebBrain একটি অনেক ছোট ও বেশি নির্ধারিত ফার্স্ট-অ্যাকশন সমস্যা ফ্রোজেন করে।</p>
+<h2 id="post-2">আমরা কী পরীক্ষা করেছি</h2>
+<p>আমরা OpenRouter-এর হুবহু মডেল id ব্যবহার করেছি:</p>
+<pre><code class="language-text">thinkingmachines/inkling</code></pre>
+<p>রুটটি টেক্সট, ছবি ও অডিও ইনপুট, স্ট্রাকচার্ড টুল, রিজনিং নিয়ন্ত্রণ এবং 524,288-টোকেন কনটেক্সট উইন্ডো বিজ্ঞাপন করত। পরীক্ষার সময়, <a href="https://openrouter.ai/thinkingmachines/inkling" target="_blank" rel="noopener">OpenRouter তালিকাভুক্ত করেছিল</a> একজন প্রোভাইডার এই দামে:</p>
+<pre><code class="language-text">input:      $1.00 per million tokens
+output:     $4.05 per million tokens
+cache read: $0.17 per million tokens</code></pre>
+<p>ফ্রোজেন WebBrain রিপ্লেতে 100টি ব্রাউজার নির্দেশ, 41টি উপলব্ধ টুল, এবং আমাদের সাম্প্রতিক লোকাল-মডেল পরীক্ষায় ব্যবহৃত একই সিস্টেম প্রম্পট রয়েছে। প্রতিটি মডেলকে তার প্রথম অ্যাকশন বেছে নিতে হবে; দুর্বল সূচনা থেকে ঘুরে দাঁড়ানোর জন্য পুরো ব্রাউজিং ট্রাজেক্টরি সে পায় না।</p>
+<p>আমরা হারনেসের ডিফল্ট ধরে রেখেছি:</p>
+<pre><code class="language-text">temperature: 0.15
+max output:  4,096 tokens
+concurrency: 4
+reference:   Claude Sonnet 4.6
+freeze:      baseline-2026-05-23.json
+system hash: 5c4fac1387025050</code></pre>
+<p>এটি ইচ্ছাকৃতভাবে Thinking Machines-এর অফিসিয়াল স্ক্যাফোল্ডের পুনরুৎপাদন নয়। এটি একটি সরু পণ্য-প্রশ্নের উত্তর দেয়: <strong>হোস্টেড মডেলটি কি নির্ভরযোগ্যভাবে WebBrain-এর প্রথম ব্রাউজার অ্যাকশন ডিসপ্যাচ করতে পারে?</strong></p>
+<h2 id="post-3">ফ্রোজেন ফলাফল: বৈধ এবং প্রায়শই সঠিক টুল পরিবারে</h2>
+<div class="table-wrap"><table><thead><tr><th>মেট্রিক</th><th>ডিফল্ট রিজনিং</th><th>সর্বোচ্চ রিজনিং</th></tr></thead><tbody><tr><td>সম্পন্ন রিকোয়েস্ট</td><td>100 / 100</td><td>100 / 100</td></tr><tr><td>API ত্রুটি</td><td>0</td><td>0</td></tr><tr><td>পার্স করা কল</td><td>96</td><td>95</td></tr><tr><td>স্কিমা-বৈধ কল</td><td>96</td><td>95</td></tr><tr><td>হুবহু আদর্শ অ্যাকশন</td><td>16</td><td>18</td></tr><tr><td>আদর্শ টুল নাম</td><td><strong>45</strong></td><td>42</td></tr><tr><td>Sonnet টুল-নাম মিল, সব কেস</td><td><strong>73%</strong></td><td>72%</td></tr><tr><td>Sonnet মিল, টুল-ব্যবহারী কেস</td><td><strong>75.0%</strong></td><td>72.8%</td></tr><tr><td>মিডিয়ান লেটেন্সি</td><td>1.27s</td><td><strong>1.23s</strong></td></tr><tr><td>P95 লেটেন্সি</td><td>3.78s</td><td><strong>2.85s</strong></td></tr><tr><td>ওয়ল টাইম, কনকারেন্সি 4</td><td>38.68s</td><td>38.50s</td></tr><tr><td>পর্যবেক্ষিত অ্যাকাউন্ট চার্জ</td><td>$0.282</td><td>$0.307</td></tr></tbody></table></div>
+<p>ডিফল্ট রানটিই ভালো ফলাফল। সর্বোচ্চ রিজনিং দুটি হুবহু মিল যোগ করেছে, কিন্তু হারিয়েছে একটি পার্স করা কল, তিনটি আদর্শ টুল-নাম মিল, একটি Sonnet মিল, এবং টুল-ব্যবহারী সাবসেটে 2.2 শতাংশ পয়েন্ট। এটি একটি 7.84 সেকেন্ডের খারাপতম আউটলায়ারও তৈরি করেছে।</p>
+<p>আরও প্রকাশকভাবে, রিপোর্ট করা রিজনিং ব্যবহার প্রায় নড়েনি: ডিফল্ট রান জুড়ে আনুমানিক 4.55K টোকেন এবং <code>reasoning_effort=max</code> দিয়ে 4.57K। এই ছোট ডিসপ্যাচ টাস্কগুলোর জন্য OpenRouter-এর সর্বোচ্চ-প্রচেষ্টা সেটিং অর্থবহভাবে গভীর পাস তৈরি করেনি—অথবা Inkling-এর কেবল তার প্রয়োজনই ছিল না। যেকোনোভাবে, <strong>এখানে চিন্তা বাড়ানো স্বয়ংক্রিয় আপগ্রেড নয়</strong>।</p>
+<h2 id="45-16">45টি আদর্শ টুল কিন্তু মাত্র 16টি হুবহু অ্যাকশন কেন?</h2>
+<p>আমাদের কঠোরতম মেট্রিক তার আর্গুমেন্টসহ পুরো প্রথম অ্যাকশন তুলনা করে। Inkling প্রায়শই ইচ্ছিত টুল বেছে নেওয়ার সময় ভিন্ন URL, কোয়েরি বা আর্গুমেন্ট শেপ বেছে নিয়েছে। তা একটি দরকারি টুল-নাম হিট দেয়, হুবহু অ্যাকশন হিট ছাড়াই।</p>
+<p>মডেলের ডিফল্ট বন্টন একটি ব্যবহারিক প্রবণতাও দেখায়:</p>
+<pre><code class="language-text">get_accessibility_tree  40
+navigate                22
+clarify                 11
+read_page                5
+execute_javascript       5
+no tool                  4
+other tools             13</code></pre>
+<p>এটি একটি যুক্তিসঙ্গত ব্রাউজার-এজেন্ট প্রায়র। Inkling প্রায়শই অ্যাকশনের আগে অ্যাক্সেসিবিলিটি ট্রি পরীক্ষা করে এবং একটি রিকোয়েস্ট অপর্যাপ্তভাবে নির্দিষ্ট হলে নিবেদিত <code>clarify</code> টুল ব্যবহার করে।</p>
+<p>অস্পষ্টতার কেসগুলো উন্মোচন করে কেন একটি মাত্র হেডলাইন স্কোর পুরো গল্প বলতে পারে না। Inkling আটটি অস্পষ্ট প্রম্পটের সাতটিতে আমাদের আদর্শ টুল নাম বেছেছে, কিন্তু ঐতিহাসিক Sonnet টুল নামের সাথে মেলেছে মাত্র দুটিতে। সেই কেসগুলোর অনেকগুলোতে ব্যবহারকারীর কাছে অনুপস্থিত তথ্য স্পষ্টভাবে চাওয়া একটি পছন্দনীয় পণ্য আচরণ, এমনকি যখন তা রেফারেন্স ট্রেস থেকে আলাদা।</p>
+<p>তাই আমাদের সিদ্ধান্ত 73% হেডলাইন একার চেয়ে অনুকূল: <strong>Inkling অত্যন্ত ডিসপ্যাচযোগ্য</strong>। এর বাকি ফার্স্ট-অ্যাকশন ত্রুটিগুলো ভাঙা টুল সিনট্যাক্সের চেয়ে প্রায়শই আর্গুমেন্ট ও নীতিগত মতভেদ।</p>
+<h2 id="post-4">একটি ইচ্ছাকৃতভাবে সরু কনটেক্সট চেক</h2>
+<p>ব্যবহারকারী আমাদের বলেছেন এটিকে আরেকটি প্রশস্ত মডেল রেসে পরিণত না করতে। তাই আমরা শুধু দুটি প্রাসঙ্গিক লোকাল রেফারেন্স অন্তর্ভুক্ত করেছি: ThinkingCap, একটি INT4 Qwen 3.6 27B ডেরিভেটিভ, এবং Gemma 4 31B QAT।</p>
+<div class="table-wrap"><table><thead><tr><th>ফ্রোজেন মেট্রিক</th><th>Inkling via OpenRouter</th><th>ThinkingCap 27B INT4</th><th>Gemma 4 31B QAT</th></tr></thead><tbody><tr><td>পার্সড / বৈধ</td><td><strong>96 / 96</strong></td><td>91 / 91</td><td>95 / 95</td></tr><tr><td>হুবহু আদর্শ অ্যাকশন</td><td>16</td><td><strong>19</strong></td><td><strong>19</strong></td></tr><tr><td>আদর্শ টুল নাম</td><td><strong>45</strong></td><td>35</td><td>37</td></tr><tr><td>Sonnet মিল, সব কেস</td><td>73%</td><td><strong>77%</strong></td><td><strong>77%</strong></td></tr><tr><td>Sonnet মিল, টুল কেস</td><td>75.0%</td><td>76.1%</td><td><strong>78.3%</strong></td></tr><tr><td>মিডিয়ান লেটেন্সি</td><td>1.27s</td><td>2.25s</td><td><strong>0.55s</strong></td></tr></tbody></table></div>
+<p>এই টেবিলটি <strong>সম-সম তুলনা নয়</strong>। Inkling ছিল কনকারেন্সি চারে একটি রিমোট, প্রোভাইডার-পরিচালিত OpenRouter রুট। ThinkingCap ও Gemma চলেছে লোকালি, ভিন্ন কোয়ান্টাইজেশনে, ভিন্ন কনকারেন্সি লেভেলে, vLLM-এর মাধ্যমে; Gemma-এর পুরোনো রানটি নেটিভ স্ট্রাকচার্ড টুলের বদলে লিগ্যাসি টেক্সট-কল পথও ব্যবহার করেছিল।</p>
+<p>দরকারি শিক্ষা সীমিত কিন্তু স্পষ্ট। Sonnet অ্যালাইনমেন্ট বা হুবহু অ্যাকশনে Inkling কোনো লোকাল রেফারেন্সকেই হারায় না। বৈধ-কল সংখ্যা ও আদর্শ টুল নির্বাচনে সে দুটোকেই এগিয়ে থাকে। এর সুবিধা কোনো পরিচ্ছন্ন বেঞ্চমার্ক সুইপ নয়—এটি নির্ভরযোগ্য স্ট্রাকচার্ড ডিসপ্যাচ, একটি অনেক চওড়া মোডালিটি ও কনটেক্সট এনভেলপের সাথে মিলিত।</p>
+<h2 id="post-5">ভিশন ও অডিও আজ কাজ করে</h2>
+<p>আমরা ফ্রোজেন টেক্সট-অনলি সুইটের বাইরে দুটি ছোট ক্ষমতা পরীক্ষা যোগ করেছি। এগুলো স্মোক টেস্ট, বিকল্প বেঞ্চমার্ক নয়।</p>
+<h3 id="post-6">ছবি প্রোব</h3>
+<p>আমরা একটি পাসওয়ার্ড-এন্ট্রি পৃষ্ঠার স্ক্রিনশট পাঠিয়ে Inkling-কে পৃষ্ঠাটি বর্ণনা এবং ব্লকিং অবস্থা চিহ্নিত করতে বলেছিলাম। এটি সঠিকভাবে অ্যাকাউন্ট পরিচয় বের করেছে, খালি পাসওয়ার্ড ফিল্ড চিনেছে, ভ্যালিডেশন ত্রুটি পড়েছে, চেকবক্স ও নেভিগেশন কন্ট্রোল চিহ্নিত করেছে, এবং সিদ্ধান্তে এসেছে যে পাসওয়ার্ড ভ্যালিডেশন অগ্রগতি আটকে রাখছে।</p>
+<p>প্রতিক্রিয়া শুরু হয়েছিল 7.59 সেকেন্ড পর এবং শেষ হয়েছিল 9.98 সেকেন্ডে। রুটটি ছবি রিকোয়েস্টের জন্য আনুমানিক <strong>$0.0062</strong> খরচ রিপোর্ট করেছে।</p>
+<h3 id="post-7">অডিও প্রোব</h3>
+<p>আমরা একটি বস্তু ও চার-অঙ্কের কোড ধারণকারী একটি ছোট কথিত নোন্স বার্তা সিন্থেসাইজ করেছি, WAV সরাসরি OpenRouter-এ পাঠিয়েছি, এবং একটি কঠোর এক-লাইনের উত্তর চেয়েছিলাম। Inkling ফেরত দিয়েছে:</p>
+<pre><code class="language-text">OBJECT=lantern; CODE=7429</code></pre>
+<p>হুবহু কোড ও বস্তু সঠিক ছিল। মোট লেটেন্সি ছিল 1.85 সেকেন্ড, <strong>$0.0005</strong>-এর নিচে রিপোর্ট করা খরচে। এটি কেবল একটি পরিচ্ছন্ন ট্রান্সক্রিপশন-ও-নির্দেশ প্রোব, কিন্তু এটি যাচাই করে যে প্রোডাকশন রুট অডিও কেবল বিজ্ঞাপনই করে না—গ্রহণ ও বুঝতেও পারে।</p>
+<p>অডিও এখানে একটি প্রকৃত বিভেদক। আমাদের ফ্রোজেন প্ল্যানার স্কোর কিংবা প্যারামিটার সংখ্যা—কোনোটিই এই মূল্য ধরতে পারে না যে একটিমাত্র ওপেন-ওয়েট মডেল একটি পৃষ্ঠা পরীক্ষা, একটি ক্লিপ শোনা, রিজনিং করা এবং টুল কল করতে পারে, কাজটি কয়েকটি বিশেষজ্ঞ মডেলের মধ্যে হস্তান্তর না করেই।</p>
+<h2 id="post-8">মার্কিন ওপেন-ওয়েট চিত্র বদলে গেছে</h2>
+<p>দীর্ঘ সময় ধরে, আমাদের পরীক্ষায় সেরা কম-খরচের ও লোকালি কার্যকর ওপেন মডেলগুলো মূলত চীনা ল্যাব থেকে আসত। সাম্প্রতিক মার্কিন রিলিজগুলো অবশেষে সেই বক্তব্যকে কম পরম করে তুলছে।</p>
+<p>Poolside-এর কোডিং-কেন্দ্রিক মডেলগুলোই ছিল প্রথম শক্তিশালী সংকেত। আমাদের <a href="/blog/poolside-laguna-s-openrouter-planner-benchmark/">Laguna S 2.1 পরীক্ষা</a> একটি অস্বাভাবিক সস্তা 118B-A8B রুট খুঁজে পেয়েছিল বিশ্বাসযোগ্য প্ল্যানার আচরণের সাথে। <a href="/blog/poolside-laguna-m1-openrouter-planner-benchmark/">Laguna M.1</a> সেই ফর্মুলাকে স্কেল করেছে মোট 225B এবং 23B সক্রিয় প্যারামিটারে। আমাদের আগের <a href="/blog/poolside-laguna-xs-openrouter-planner-benchmark/">Laguna XS পরীক্ষা</a> অনেক কম চমকপ্রদ ছিল, তাই এটি পতাকা নাচানোর ব্যায়াম নয়: ফলাফলকে এখনও স্বাধীন পরীক্ষায় টিকে হতে হবে।</p>
+<p>Inkling প্রবণতিকে ভিন্ন দিকে এগিয়ে দেয়। Poolside রান-টাইমে কমপ্যাক্ট, কোডিং-প্রথম, এবং টেক্সট-অনলি। Thinking Machines ছবি ও অডিও বোঝার সাথে একটি বিশাল বড় জেনারেলিস্ট প্রকাশ করেছে। এটি সাধারণ ওয়ার্কস্টেশন ডিপ্লয়মেন্টের জন্য অনেক বড়, কিন্তু এটি আমাদের পরীক্ষা করা সবচেয়ে সম্পূর্ণ মার্কিন ওপেন-ওয়েট মডেলও।</p>
+<h2 id="post-9">যেসব নেতিবাচক দিক গুরুত্বপূর্ণ</h2>
+<p>Inkling-এর প্রস্থ ট্রেডঅফগুলোকে অদৃশ্য করে না:</p>
+<ul><li><strong>লোকাল ডিপ্লয়মেন্ট অবকাঠামো-স্কেলের।</strong> BF16-এর জন্য অন্তত 2TB VRAM বা NVFP4-এর জন্য 600GB এটিকে ডেস্কটপ থেকে অনেক দূরে রাখে, RTX 5090 সহ।</li><li><strong>OpenRouter-এ মাত্র একজন প্রোভাইডার রুট ছিল।</strong> তা রুটিং রেডান্ডেন্সি কমায় এবং হোস্টেড অভিজ্ঞতাকে একক ব্যাকএন্ডের ওপর নির্ভরশীল করে।</li><li><strong>অডিও শুধু ইনপুট।</strong> এটি কথা ও শব্দ বুঝতে পারে, কিন্তু অডিও তৈরি করে না।</li><li><strong>অফিসিয়াল এক মিলিয়ন টোকেনের সীমা হোস্টেড সীমা নয়।</strong> আমাদের পরীক্ষার সময় OpenRouter 524,288 টোকেন প্রকাশ করেছিল।</li><li><strong>সর্বোচ্চ রিজনিং ফ্রোজেন ফলাফল উন্নত করেনি।</strong> ডিফল্ট সেটিং সামান্য বেশি শক্তিশালী ও সস্তা ছিল।</li><li><strong>এটি আমাদের আর্কাইভের সেরা ফার্স্ট-অ্যাকশন স্কোর নয়।</strong> Inkling-এর মামলা সম্পূর্ণতা ও নির্ভরযোগ্য টুল ডিসপ্যাচের ওপর দাঁড়ায়, বেঞ্চমার্ক মুকুটের ওপর নয়।</li></ul>
+<p>ফ্রন্টিয়ার হোস্টেড মডেলের তুলনায় মূল্য আকর্ষণীয়, কিন্তু Poolside-এর আল্ট্রা-সস্তা ক্যাটাগরিতে নয়। প্রতি মিলিয়ন টোকেনে $4.05 হারে ভারী আউটপুট ব্যবহার জমতে পারে। আমাদের ফ্রোজেন প্রম্পটগুলো প্রোভাইডার-সাইড ক্যাশ রিড থেকে উল্লেখযোগ্য সুবিধা পেয়েছে; প্রকৃত অ্যাকাউন্ট-ক্রেডিট পার্থক্য ছিল ডিফল্টে $0.282 এবং সর্বোচ্চ রিজনিংয়ে $0.307।</p>
+<h2 id="post-10">রায়</h2>
+<p>এত উচ্চাভিলাষী মডেলের জন্য সবচেয়ে গুরুত্বপূর্ণ পরীক্ষায় Inkling পাস করে: এর প্রস্থ আসল।</p>
+<p>এটি কোনো API ত্রুটি ছাড়াই প্রতিটি রিকোয়েস্ট সম্পন্ন করেছে, 96টি বৈধ স্ট্রাকচার্ড কল তৈরি করেছে, দুটি সরু লোকাল রেফারেন্সের চেয়ে বেশিবার আমাদের আদর্শ টুল বেছেছে, একটি আসল UI স্ক্রিনশট বুঝেছে, এবং একটি সিন্থেটিক অডিও নির্দেশ সঠিকভাবে ডিকোড করেছে। রিজনিং প্রচেষ্টা বাড়ানো সাহায্য করেনি, এবং এর 73% Sonnet অ্যালাইনমেন্ট একে সেরা WebBrain প্ল্যানার বানায় না।</p>
+<p>তবুও এটি একটি শক্তিশালী লঞ্চ। Apache 2.0 ওয়েট, 41B সক্রিয় প্যারামিটার, আধা-মিলিয়ন-টোকেন হোস্টেড কনটেক্সট, ভিশন, অডিও এবং মজবুত টুল ব্যবহারের সংমিশ্রণ অস্বাভাবিক। Poolside-এর বেশি শক্তিশালী Laguna রিলিজের পর, Inkling আরেকটি প্রমাণ যে গুরুতর-মডেলের আলোচনায় মার্কিন ওপেন-ওয়েট AI আর অনুপস্থিত নয়।</p>
+<p>ফ্রোজেন ফলাফলের ডিরেক্টরি:</p>
+<pre><code class="language-text">test/llm/results/2026-07-23-inkling-openrouter-default_chrome_thinkingmachines_inkling_frozen
+test/llm/results/2026-07-23-inkling-openrouter-max_chrome_thinkingmachines_inkling_frozen</code></pre>
+
+    <div class="author-box">
+      লিখেছেন <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>। WebBrain GPL-3.0-or-later লাইসেন্সের অধীনে <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>-এ উন্মুক্ত।
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">আমাদের মিশন: ওয়েবকে আরও স্মার্ট করে তোলা।</p>
+      <p class="wb-footer-copy">© 2026 WebBrain। <a href="https://emresokullu.com" target="_blank">এমরে সোকুল্লু</a> ও <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">অবদানকারীদের</a> দ্বারা নির্মিত.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/bn/">ব্রাউজার এক্সটেনশন</a>
+      <details class="wb-footer-usecases">
+        <summary>ব্যবহারের উদাহরণ<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/bn/" lang="bn" dir="auto">PyPI-তে একটি Python প্যাকেজের সারাংশ নিন</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/bn/" lang="bn" dir="auto">Wikipedia নিবন্ধ থেকে ফ্ল্যাশকার্ড বানান</a>
+          <a href="/use-cases/summarize-court-opinions/bn/" lang="bn" dir="auto">Justia-তে আদালতের রায়ের সারাংশ নিন</a>
+          <a href="/use-cases/read-sec-filings/bn/" lang="bn" dir="auto">SEC EDGAR-তে 10-K ফাইলিং-এ নিট বিক্রয় যাচাই করুন</a>
+          <a href="/use-cases/summarize-pubchem-compounds/bn/" lang="bn" dir="auto">PubChem যৌগের সারাংশ নিন</a>
+          <a href="/use-cases/read-patent-claims/bn/" lang="bn" dir="auto">সহজ ভাষায় পেটেন্ট ক্লেইম পড়ুন</a>
+          <a href="/use-cases/extract-job-requirements/bn/" lang="bn" dir="auto">বেতন ও চাকরির প্রয়োজনীয়তা বের করুন</a>
+          <a href="/use-cases/summarize-property-listings/bn/" lang="bn" dir="auto">প্রপার্টি লিস্টিং-এর সারাংশ নিন</a>
+          <a href="/use-cases/trace-news-sources/bn/" lang="bn" dir="auto">একটি সংবাদকে তার সূত্র পর্যন্ত ধরে যান</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/bn/" lang="bn" dir="auto">হোটেলের বাতিলের নিয়ম দেখে নিন</a>
+        </div>
+      </details>
+        <a href="/websites/">ওয়েবসাইটের জন্য</a>
+        <a href="/desktop/bn/">ডেস্কটপ</a>
+        <a href="/research/">গবেষণা</a>
+        <a href="/docs/">ডক্স</a>
+        <a href="/docs/bn/faq/">FAQ</a>
+        <a href="/blog/">ব্লগ</a>
+        <a href="/ambassadors/">রাষ্ট্রদূত</a>
+        <a href="/privacy">গোপনীয়তা নীতি</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">বাগ রিপোর্ট করুন</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 লাইসেন্স</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">সংবাদ</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass সাবস্ক্রিপশন</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon-এ WebBrain" title="Mastodon-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky-এ WebBrain" title="Bluesky-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord-এ WebBrain" title="Discord-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face-এ WebBrain" title="Hugging Face-এ WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>ভাষা নির্বাচন করুন</span>
+      <a href="/blog/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/thinking-machines-inkling-openrouter-planner-benchmark" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/thinking-machines-inkling-openrouter-planner-benchmark","hi":"/blog/hi/thinking-machines-inkling-openrouter-planner-benchmark","es":"/blog/es/thinking-machines-inkling-openrouter-planner-benchmark","fr":"/blog/fr/thinking-machines-inkling-openrouter-planner-benchmark","tr":"/blog/tr/thinking-machines-inkling-openrouter-planner-benchmark","zh":"/blog/zh/thinking-machines-inkling-openrouter-planner-benchmark","ru":"/blog/ru/thinking-machines-inkling-openrouter-planner-benchmark","uk":"/blog/uk/thinking-machines-inkling-openrouter-planner-benchmark","ar":"/blog/ar/thinking-machines-inkling-openrouter-planner-benchmark","ja":"/blog/ja/thinking-machines-inkling-openrouter-planner-benchmark","ko":"/blog/ko/thinking-machines-inkling-openrouter-planner-benchmark","id":"/blog/id/thinking-machines-inkling-openrouter-planner-benchmark","th":"/blog/th/thinking-machines-inkling-openrouter-planner-benchmark","ms":"/blog/ms/thinking-machines-inkling-openrouter-planner-benchmark","tl":"/blog/tl/thinking-machines-inkling-openrouter-planner-benchmark","he":"/blog/he/thinking-machines-inkling-openrouter-planner-benchmark","pt":"/blog/pt/thinking-machines-inkling-openrouter-planner-benchmark","vi":"/blog/vi/thinking-machines-inkling-openrouter-planner-benchmark","bn":"/blog/bn/thinking-machines-inkling-openrouter-planner-benchmark","fa":"/blog/fa/thinking-machines-inkling-openrouter-planner-benchmark","nl":"/blog/nl/thinking-machines-inkling-openrouter-planner-benchmark","de":"/blog/de/thinking-machines-inkling-openrouter-planner-benchmark"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

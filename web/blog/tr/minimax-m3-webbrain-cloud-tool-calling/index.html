@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniMax M3 ve WebBrain Compass 1.0 WebBrain planlayıcı kıyaslaması - WebBrain Blogu</title>
+  <meta name="description" content="MiniMax M3&#39;ü OpenRouter üzerinden, WebBrain Compass 1.0&#39;ı api.webbrain.one üzerinden WebBrain&#39;in dondurulmuş 100 vakalık browser ajanı ilk araç kıyaslamasında çalıştırdık, ardından Sonnet 4.6 karşılaştırma tablosunu güncelledik.">
+  <meta name="keywords" content="WebBrain, MiniMax M3, WebBrain Compass, OpenRouter, browser agent, tool calling, Claude Sonnet, LLM benchmark">
+  <meta property="og:title" content="WebBrain&#39;in dondurulmuş planlayıcı testinde MiniMax M3 ve WebBrain Compass 1.0">
+  <meta property="og:description" content="İki yeni barındırılan OpenAI uyumlu çalışma WebBrain ilk araç kıyaslamasına katılıyor: OpenRouter üzerinden MiniMax M3 ve api.webbrain.one üzerinden WebBrain Compass 1.0.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/tr/minimax-m3-webbrain-cloud-tool-calling">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MiniMax M3 ve WebBrain Compass 1.0 planlayıcı kıyaslaması">
+  <meta name="twitter:description" content="MiniMax M3: %75 Sonnet uyumu. WebBrain Compass 1.0: %73. Aynı dondurulmuş 41 araçlı WebBrain düzeneği.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/tr/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/minimax-m3-webbrain-cloud-tool-calling">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/minimax-m3-webbrain-cloud-tool-calling">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MiniMax M3 ve WebBrain Compass 1.0, dondurulmuş WebBrain planlayıcı kıyaslamasına giriyor",
+  "description": "MiniMax M3'ü OpenRouter üzerinden, WebBrain Compass 1.0'ı api.webbrain.one üzerinden WebBrain'in dondurulmuş 100 vakalık browser ajanı ilk araç kıyaslamasında çalıştırdık, ardından Sonnet 4.6 karşılaştırma tablosunu güncelledik.",
+  "inLanguage": "tr-TR",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-06-21",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/tr/minimax-m3-webbrain-cloud-tool-calling"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/tr/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/tr/">Ana sayfa</a>
+        <a href="/docs/tr/">Belgeler</a>
+        <a href="/blog/tr" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Dil seçin"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr" selected>Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Açık / koyu tema" title="Açık / koyu tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">21 Haziran 2026 &middot; 6 dk okuma &middot; <a href="/blog/tr">&larr; Tüm yazılar</a></div>
+    <h1>MiniMax M3 ve WebBrain Compass 1.0, dondurulmuş WebBrain planlayıcı kıyaslamasına giriyor</h1>
+    <p class="lede">WebBrain&#39;in dondurulmuş ilk araç kıyaslamasına iki barındırılan OpenAI uyumlu planlayıcı çalışması ekledik: OpenRouter üzerinden <strong>minimax/minimax-m3</strong> ve <code>https://api.webbrain.one/v1</code> üzerinden <strong>webbrain-cloud 1.0</strong>. Şaşırtıcı olan, MiniMax M3&#39;ün bu düzenekte daha eski MiniMax M2.7 sonucunu geçememesi. WebBrain Compass, Sonnet uyumunda M3&#39;ün hemen arkasında yer alıyor, yeniden çalıştırma için çok daha ucuza mal oluyor ama bu uç nokta yolunda çok daha yavaştı.</p>
+    <ul class="post-tags post-tags--page" aria-label="Etiketler">
+      <li><a class="tag-pill" data-shade="4" href="/blog/tr/tag/minimax-m3" aria-label="MiniMax M3 etiketli yazılar"><img class="tag-pill-icon" src="/assets/providers/minimax.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">MiniMax M3</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/tr/tag/webbrain-compass" aria-label="WebBrain Compass etiketli yazılar"><img class="tag-pill-icon" src="/assets/providers/webbrain_cloud.png" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">WebBrain Compass</a></li>
+      <li><a class="tag-pill" data-shade="0" href="/blog/tr/tag/claude-sonnet" aria-label="Claude Sonnet etiketli yazılar"><img class="tag-pill-icon" src="/assets/providers/anthropic.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Claude Sonnet</a></li>
+    </ul>
+<h2 id="ne-cal-st-rd-k">Ne çalıştırdık</h2>
+<p>Her iki çalışma da aynı 100 tek turluk browser ajanı istemini ve karşılaştırılabilir planlayıcı sonuçları için kullandığımız aynı dondurulmuş taban çizgisini kullandı:</p>
+<pre><code class="language-bash">node test/llm/run-llamacpp.mjs \
+  --base https://openrouter.ai/api/v1 \
+  --model minimax/minimax-m3 \
+  --tag 2026-06-21-openrouter-minimax-m3 \
+  --concurrency 2 \
+  --timeout 180000 \
+  --no-save-request \
+  --freeze test/llm/freeze/baseline-2026-05-23.json
+
+node test/llm/run-llamacpp.mjs \
+  --base https://api.webbrain.one/v1 \
+  --model &quot;webbrain-cloud 1.0&quot; \
+  --tag 2026-06-21-webbrain-cloud-final \
+  --concurrency 1 \
+  --timeout 180000 \
+  --no-save-request \
+  --freeze test/llm/freeze/baseline-2026-05-23.json</code></pre>
+<p>Uyumluluk çıpası, dondurulmuş 23 Mayıs 2026 Sonnet 4.6 WebBrain istemi ve 41 araç şemasıdır; sistem karması <code>5c4fac1387025050</code>. Bu barındırılan uç noktaların ikisi de OpenAI yapılandırılmış araçlarının yerel halini desteklediğinden, yayımlanan çalışmalar eski dondurulmuş araç setini yerel <code>tools</code> olarak kullandı; yerel sohbet şablonu uyumluluk denemeleri için kullanılan metin çağrısı yedek yolunu değil.</p>
+<p>Sonuç dosyaları:</p>
+<pre><code class="language-text">test/llm/results/2026-06-21-openrouter-minimax-m3_chrome_minimax_minimax-m3_frozen
+test/llm/results/2026-06-21-webbrain-cloud-final_chrome_webbrain-cloud_1.0_frozen</code></pre>
+<h2 id="one-c-kan-sonuclar">Öne çıkan sonuçlar</h2>
+<div class="table-wrap"><table><thead><tr><th>Metrik</th><th>OpenRouter üzerinden MiniMax M3</th><th>WebBrain Compass 1.0</th></tr></thead><tbody><tr><td>Tamamlanan vakalar</td><td>100/100</td><td>100/100</td></tr><tr><td>Taşıma hataları</td><td>0</td><td>0</td></tr><tr><td>Ayrıştırılan araç çağrıları</td><td>85/100</td><td>90/100</td></tr><tr><td>Katı birebir ilk çağrı eşleşmesi</td><td>17/100</td><td>16/100</td></tr><tr><td>Aracı adı eşleşmesi, ideale göre</td><td>32/100</td><td>35/100</td></tr><tr><td>Sonnet eşleşmesi, tüm vakalar</td><td>75.0%</td><td>73.0%</td></tr><tr><td>Sonnet eşleşmesi, Sonnet araç kullandığında</td><td>73.9%</td><td>72.8%</td></tr><tr><td>Medyan gecikme</td><td>3.1s</td><td>8.8s</td></tr><tr><td>p95 gecikme</td><td>8.2s</td><td>47.1s</td></tr><tr><td>Toplam duvar süresi</td><td>eşzamanlılık 2 iken 214s</td><td>eşzamanlılık 1 iken 1,388s</td></tr><tr><td>Bildirilen çalışma maliyeti</td><td>$1.06</td><td>$0.12</td></tr></tbody></table></div>
+<p>Temiz okuma şu: MiniMax M3 sağlam bir barındırılan planlayıcı, ama bu belirli ilk araç kıyaslaması için kayıtlı MiniMax M2.7 sonucumuzun üstüne çıkan bir iyileştirme değil. WebBrain Compass 1.0, Sonnet uyumunda biraz daha zayıf, ancak bildirilen kullanım alanlarında daha ucuz ve daha fazla ayrıştırılmış araç çağrısı üretti.</p>
+<p>Gecikme bir çekince gerektiriyor. MiniMax M3, daha eski OpenRouter tarzı çalışmaya uygun biçimde eşzamanlılık 2 ile çalıştı. WebBrain Compass eşzamanlılık 1 ile çalışmak zorunda kaldı; eşzamanlılık 2 denemesi bu ortamda taşıma hataları üretti. Bu yüzden vaka başı medyan gecikmeyi doğrudan karşılaştırın, ama duvar süresini uç nokta yoluna özgü kabul edin.</p>
+<h2 id="minimax-m3-vs-minimax-m2-7">MiniMax M3 vs MiniMax M2.7</h2>
+<p>En çok önemsediğim karşılaştırma bu.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Ayrıştırılan çağrılar</th><th>Birebir</th><th>Ad</th><th>Sonnet tümü</th><th>Sonnet araçlı</th><th>Medyan</th><th>Maliyet</th></tr></thead><tbody><tr><td>MiniMax M2.7</td><td>88/100</td><td>23%</td><td>36%</td><td>77.0%</td><td>76.1%</td><td>3.1s</td><td>$0.16</td></tr><tr><td>MiniMax M3</td><td>85/100</td><td>17%</td><td>32%</td><td>75.0%</td><td>73.9%</td><td>3.1s</td><td>$1.06</td></tr></tbody></table></div>
+<p>M3 felaket düzeyinde gerilemedi. Hâlâ yerel çalışmaların çoğundan daha iyi biçimde Sonnet&#39;i takip ediyor. Ama daha eski M2.7 sonucu, burada yayımladığımız her kalite metriğinde daha güçlü kalmaya devam ediyor: daha fazla ayrıştırılmış araç çağrısı, daha fazla birebir ilk eylem, daha yüksek araç adı uyumu ve daha iyi Sonnet uyumu. M3 ayrıca bu yeniden çalıştırma için çok daha yüksek maliyet bildirdi.</p>
+<p>Bu, M3&#39;ün genel olarak daha zayıf model olduğu anlamına gelmiyor. Bu, eski bir WebBrain şemasına dondurulmuş dar bir ilk araç browser ajanı yönlendirme düzenekidir. Anlamı şu ki, yalnızca model adı daha yeni diye planlayıcı tablosunda M2.7&#39;yi sessizce M3 ile değiştirmemeliyiz.</p>
+<h2 id="webbrain-compass-1-0">WebBrain Compass 1.0</h2>
+<p>WebBrain Compass 1.0, Sonnet uyumunda MiniMax M3&#39;ün hemen altında kaldı:</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Ayrıştırılan çağrılar</th><th>Birebir</th><th>Ad</th><th>Sonnet tümü</th><th>Sonnet araçlı</th><th>Medyan</th><th>Maliyet</th></tr></thead><tbody><tr><td>MiniMax M3</td><td>85/100</td><td>17%</td><td>32%</td><td>75.0%</td><td>73.9%</td><td>3.1s</td><td>$1.06</td></tr><tr><td>WebBrain Compass 1.0</td><td>90/100</td><td>16%</td><td>35%</td><td>73.0%</td><td>72.8%</td><td>8.8s</td><td>$0.12</td></tr></tbody></table></div>
+<p>Profil farklı. WebBrain Compass, M3&#39;e göre daha fazla araç çağrısı ve biraz daha iyi ideal araç adı skoru üretti, ama Sonnet&#39;in ilk araç seçimleriyle daha az sıklıkta uyum sağladı ve bu çalışmada çok daha yüksek gecikme yaşadı. Ayrıca 100 vakalık yeniden çalıştırma için çok daha düşük maliyet bildirdi.</p>
+<p>Ürün kullanımı için bu makul bir varsayılan bulut profili: ucuz, OpenAI uyumlu, yerel araç yetenekli ve faydalı olacak kadar üst barındırılan planlayıcı seviyesine yakın. Kıyaslama sıralamasında, tüm vaka Sonnet skorunda MiniMax M3&#39;ün altında ve Qwen 3.5 4B satırının üstünde yer alıyor.</p>
+<h2 id="guncellenmis-sonnet-4-6-kars-last-rmas">Güncellenmiş Sonnet 4.6 karşılaştırması</h2>
+<p>Bu tablo ilk araç referansı olarak kayıtlı Claude Sonnet 4.6 çalışmasını kullanıyor. &quot;Tümünde eşleşme&quot; 100 istemin tamamını sayar. &quot;Sonnet araç kullandığında eşleşme&quot; yalnızca Sonnet&#39;in bir araç çağrısı ürettiği 92 istemi sayar. &quot;Birebir&quot; ve &quot;Ad&quot;, Sonnet referansına değil <code>expected/NNN.json</code> dosyasına karşı yapılan daha sıkı yeniden çalıştırmadır.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Model</th><th>Tümünde eşleşme</th><th>Sonnet araç kullandığında eşleşme</th><th>Araç çağırma oranı</th><th>Geçerli ad oranı</th><th>Birebir</th><th>Ad</th><th>Medyan</th></tr></thead><tbody><tr><td>ref</td><td>Claude Sonnet 4.6</td><td>100.0%</td><td>100.0%</td><td>92%</td><td>92%</td><td>19%</td><td>41%</td><td>2.8s</td></tr><tr><td>1</td><td>Gemma 4 31B QAT w4a16</td><td>77.0%</td><td>78.3%</td><td>95%</td><td>95%</td><td>19%</td><td>37%</td><td>0.55s</td></tr><tr><td>2</td><td>Qwen 3.6 27B</td><td>77.0%</td><td>77.2%</td><td>92%</td><td>92%</td><td>18%</td><td>37%</td><td>10.2s</td></tr><tr><td>3</td><td>MiniMax M2.7</td><td>77.0%</td><td>76.1%</td><td>88%</td><td>88%</td><td>23%</td><td>36%</td><td>3.1s</td></tr><tr><td>4</td><td>MiniMax M3</td><td>75.0%</td><td>73.9%</td><td>85%</td><td>85%</td><td>17%</td><td>32%</td><td>3.1s</td></tr><tr><td>5</td><td>Intel Gemma 4 31B int4 AutoRound</td><td>74.0%</td><td>72.8%</td><td>88%</td><td>88%</td><td>14%</td><td>34%</td><td>0.63s</td></tr><tr><td>6</td><td>WebBrain Compass 1.0</td><td>73.0%</td><td>72.8%</td><td>90%</td><td>90%</td><td>16%</td><td>35%</td><td>8.8s</td></tr><tr><td>7</td><td>Qwen 3.5 4B</td><td>73.0%</td><td>71.7%</td><td>82%</td><td>82%</td><td>12%</td><td>33%</td><td>5.5s</td></tr><tr><td>8</td><td>Gemma 4 26B-A4B</td><td>71.0%</td><td>70.7%</td><td>87%</td><td>87%</td><td>13%</td><td>30%</td><td>1.4s</td></tr><tr><td>9</td><td>Qwen 3.6 35B-A3B</td><td>70.0%</td><td>70.7%</td><td>90%</td><td>90%</td><td>18%</td><td>38%</td><td>10.3s</td></tr><tr><td>10</td><td>Qwen 3.5 9B</td><td>70.0%</td><td>69.6%</td><td>90%</td><td>90%</td><td>15%</td><td>35%</td><td>0.91s</td></tr><tr><td>11</td><td>Gemma 4 E4B</td><td>68.0%</td><td>68.5%</td><td>87%</td><td>87%</td><td>14%</td><td>35%</td><td>4.5s</td></tr><tr><td>12</td><td>Nemotron Omni 30B</td><td>67.0%</td><td>68.5%</td><td>93%</td><td>93%</td><td>16%</td><td>36%</td><td>2.6s</td></tr><tr><td>13</td><td>Gemma 4 12B QAT w4a16</td><td>67.0%</td><td>67.4%</td><td>92%</td><td>92%</td><td>14%</td><td>33%</td><td>0.43s</td></tr><tr><td>14</td><td>DiffusionGemma 26B-A4B</td><td>67.0%</td><td>64.1%</td><td>79%</td><td>79%</td><td>10%</td><td>26%</td><td>0.35s</td></tr><tr><td>15</td><td>Gemma 4 E2B</td><td>63.0%</td><td>60.9%</td><td>76%</td><td>76%</td><td>12%</td><td>31%</td><td>4s</td></tr><tr><td>16</td><td>Gemma 4 12B Coder Fable5 Composer 2.5</td><td>61.0%</td><td>62.0%</td><td>94%</td><td>94%</td><td>9%</td><td>26%</td><td>1.9s</td></tr><tr><td>17</td><td>Cohere North-Mini-Code 1.0</td><td>59.0%</td><td>58.7%</td><td>93%</td><td>93%</td><td>9%</td><td>24%</td><td>3.2s</td></tr><tr><td>18</td><td>Browser-Use Qwen 30B-A3B Q4</td><td>43.0%</td><td>45.7%</td><td>93%</td><td>88%</td><td>12%</td><td>35%</td><td>0.48s</td></tr><tr><td>19</td><td>LFM 2.5</td><td>40.0%</td><td>38.0%</td><td>83%</td><td>83%</td><td>4%</td><td>23%</td><td>6s</td></tr><tr><td>20</td><td>Qwen 3.5 0.8B</td><td>37.0%</td><td>34.8%</td><td>90%</td><td>90%</td><td>7%</td><td>15%</td><td>0.45s</td></tr><tr><td>21</td><td>Qwen 3.5 2B</td><td>36.0%</td><td>34.8%</td><td>89%</td><td>89%</td><td>4%</td><td>7%</td><td>0.78s</td></tr><tr><td>22</td><td>VibeThinker 3B BF16</td><td>33.0%</td><td>32.6%</td><td>84%</td><td>83%</td><td>2%</td><td>19%</td><td>5s</td></tr><tr><td>23</td><td>Molmo2 8B</td><td>8.0%</td><td>0.0%</td><td>2%</td><td>1%</td><td>0%</td><td>0%</td><td>1.7s</td></tr></tbody></table></div>
+<p>Tablonun üst kısmı kalabalıklaşıyor ama sonuç değişmedi. En iyi kayıtlı Sonnet uyumu sonucu hâlâ Gemma 4 31B QAT / Qwen 3.6 27B / MiniMax M2.7 kümesi. MiniMax M3 bu kümenin hemen altına katılıyor. M3 yaklaşık olarak M2.7&#39;nin iki katı boyutunda olduğundan, bu iş için bu sonucu savunmak zor: dondurulmuş planlayıcı çalışmasında daha büyük, daha pahalı ve daha zayıf olmak değerli bir takas değil.</p>
+<p>WebBrain Compass 1.0 bir satır aşağıda oturuyor, ama burada daha faydalı ürün hikâyesi o. Ücretsiz katmanı olan iyi bir yeni katılımcı ve insanlar hazır bir yerel LLM&#39;e sahip olmadığında çalışan bir WebBrain yolu sunuyor. Barındırılan rota çevresindeki tarayıcı tarafı optimizasyonları ayarladıkça gelişmeye de devam etmeli.</p>
+<h2 id="neyi-degistiriyor">Neyi değiştiriyor</h2>
+<p>Barındırılan planlayıcı yönlendirme için, M3 daha yeni bir istem veya farklı bir araç biçimiyle yapılacak yeniden çalıştırmada kazanana kadar tabloda MiniMax M2.7&#39;yi MiniMax M3&#39;ün önünde tutardım. M3 iyi, ama dondurulmuş WebBrain sonucu varsayılan model değişikliğini haklı çıkarmıyor; özellikle de yeni model yaklaşık iki kat büyüklükteyken.</p>
+<p>WebBrain Compass için sonuç sıralamadan çok ürüne dönük. Eski yapılandırılmış araç arayüzünü temiz geçti, son çalışmada taşıma hatası olmadan 100 vakanın tümünü tamamladı ve Sonnet uyumunda barındırılan MiniMax seviyesine yakın kaldı. Gecikmenin uç nokta tarafında iş gerektirdiğini biliyoruz, ama kalite/maliyet şekli kullanılabilir durumda ve ücretsiz katman, yerel bir model kurmadan önce WebBrain&#39;i denemek isteyen herkes için pratik bir varsayılan yapıyor.</p>
+<p>Sıradaki adil test, 23 Mayıs&#39;ta dondurulan değil, şu anki üretim istemi ve araç şemasıdır. Dondurulmuş çalışma &quot;tarihsel satırlarımızla nasıl karşılaştırılır?&quot; sorusuna cevap verir. Canlı şemalı çalışma &quot;WebBrain bugün neye yönlendirmeli?&quot; sorusuna cevap verir.</p>
+<p>Tags: #MiniMaxM3 #WebBrainCloud #OpenRouter #ToolCalling #BrowserAgent #LLMBenchmark</p>
+
+    <div class="author-box">
+      Yazan: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. WebBrain GPL-3.0-or-later lisanslıdır ve <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> üzerinde açıktır.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Misyonumuz: interneti daha akıllı hale getirmek.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> ve <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">katkıda bulunanlar</a> tarafından yapıldı.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/tr/">Tarayıcı uzantısı</a>
+      <details class="wb-footer-usecases">
+        <summary>Kullanım senaryoları<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/tr/" lang="tr" dir="auto">PyPI&#39;de bir Python paketini özetleyin</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/tr/" lang="tr" dir="auto">Bir Wikipedia makalesinden çalışma kartları oluşturun</a>
+          <a href="/use-cases/summarize-court-opinions/tr/" lang="tr" dir="auto">Justia&#39;da bir mahkeme kararını özetleyin</a>
+          <a href="/use-cases/read-sec-filings/tr/" lang="tr" dir="auto">SEC EDGAR&#39;da bir 10-K bildirimindeki net satışları kontrol edin</a>
+          <a href="/use-cases/summarize-pubchem-compounds/tr/" lang="tr" dir="auto">Bir PubChem bileşiğini özetleyin</a>
+          <a href="/use-cases/read-patent-claims/tr/" lang="tr" dir="auto">Patent istemlerini anlaşılır bir dille okuyun</a>
+          <a href="/use-cases/extract-job-requirements/tr/" lang="tr" dir="auto">Maaş ve iş gereksinimlerini çıkarın</a>
+          <a href="/use-cases/summarize-property-listings/tr/" lang="tr" dir="auto">Bir emlak ilanını özetleyin</a>
+          <a href="/use-cases/trace-news-sources/tr/" lang="tr" dir="auto">Bir haberi kaynağına kadar izleyin</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/tr/" lang="tr" dir="auto">Otel iptal kurallarını kontrol edin</a>
+        </div>
+      </details>
+        <a href="/websites/tr/">Web siteleri için</a>
+        <a href="/desktop/tr/">Masaüstü</a>
+        <a href="/research/">Araştırma</a>
+        <a href="/docs/tr/">Belgeler</a>
+        <a href="/docs/tr/faq/">SSS</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Elçiler</a>
+        <a href="/privacy">Gizlilik politikası</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Hata bildir</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 Lisansı</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Basın</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass Aboneliği</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain Mastodon’da" title="WebBrain Mastodon’da" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain Bluesky’da" title="WebBrain Bluesky’da" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain Discord’da" title="WebBrain Discord’da" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain Hugging Face’de" title="WebBrain Hugging Face’de" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Dil seç</span>
+      <a href="/blog/minimax-m3-webbrain-cloud-tool-calling" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/minimax-m3-webbrain-cloud-tool-calling" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/minimax-m3-webbrain-cloud-tool-calling" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/minimax-m3-webbrain-cloud-tool-calling" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/minimax-m3-webbrain-cloud-tool-calling" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/minimax-m3-webbrain-cloud-tool-calling" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/minimax-m3-webbrain-cloud-tool-calling" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/minimax-m3-webbrain-cloud-tool-calling" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/minimax-m3-webbrain-cloud-tool-calling" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/minimax-m3-webbrain-cloud-tool-calling" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/minimax-m3-webbrain-cloud-tool-calling" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/minimax-m3-webbrain-cloud-tool-calling" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/minimax-m3-webbrain-cloud-tool-calling" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/minimax-m3-webbrain-cloud-tool-calling" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/minimax-m3-webbrain-cloud-tool-calling" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/minimax-m3-webbrain-cloud-tool-calling" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/minimax-m3-webbrain-cloud-tool-calling" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/minimax-m3-webbrain-cloud-tool-calling" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/minimax-m3-webbrain-cloud-tool-calling" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/minimax-m3-webbrain-cloud-tool-calling" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/minimax-m3-webbrain-cloud-tool-calling" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/minimax-m3-webbrain-cloud-tool-calling" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/minimax-m3-webbrain-cloud-tool-calling","hi":"/blog/hi/minimax-m3-webbrain-cloud-tool-calling","es":"/blog/es/minimax-m3-webbrain-cloud-tool-calling","fr":"/blog/fr/minimax-m3-webbrain-cloud-tool-calling","tr":"/blog/tr/minimax-m3-webbrain-cloud-tool-calling","zh":"/blog/zh/minimax-m3-webbrain-cloud-tool-calling","ru":"/blog/ru/minimax-m3-webbrain-cloud-tool-calling","uk":"/blog/uk/minimax-m3-webbrain-cloud-tool-calling","ar":"/blog/ar/minimax-m3-webbrain-cloud-tool-calling","ja":"/blog/ja/minimax-m3-webbrain-cloud-tool-calling","ko":"/blog/ko/minimax-m3-webbrain-cloud-tool-calling","id":"/blog/id/minimax-m3-webbrain-cloud-tool-calling","th":"/blog/th/minimax-m3-webbrain-cloud-tool-calling","ms":"/blog/ms/minimax-m3-webbrain-cloud-tool-calling","tl":"/blog/tl/minimax-m3-webbrain-cloud-tool-calling","he":"/blog/he/minimax-m3-webbrain-cloud-tool-calling","pt":"/blog/pt/minimax-m3-webbrain-cloud-tool-calling","vi":"/blog/vi/minimax-m3-webbrain-cloud-tool-calling","bn":"/blog/bn/minimax-m3-webbrain-cloud-tool-calling","fa":"/blog/fa/minimax-m3-webbrain-cloud-tool-calling","nl":"/blog/nl/minimax-m3-webbrain-cloud-tool-calling","de":"/blog/de/minimax-m3-webbrain-cloud-tool-calling"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

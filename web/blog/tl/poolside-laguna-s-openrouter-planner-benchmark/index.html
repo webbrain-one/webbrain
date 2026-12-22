@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benchmark ng planner WebBrain OpenRouter ng Poolside Laguna S 2.1 - WebBrain Blog</title>
+  <meta name="description" content="Tinalo ng Laguna S 2.1 ng Poolside ang Hy3 sa dalawang na-publish na SWE benchmark at ang MiniMax M3 sa Terminal-Bench 2.1. Nakakuha ito ng 65% sa default frozen planner run ng WebBrain at 71% sa isang mataas na reasoning request sa OpenRouter, ngunit nasa ilalim pa rin ng Hy3 at M3.">
+  <meta name="keywords" content="WebBrain, Poolside, Laguna S 2.1, OpenRouter, Tencent Hy3, MiniMax M3, Inkling, open-weight model, browser agent, planner benchmark, tool calling">
+  <meta property="og:title" content="Umabot sa 71% ang Laguna S 2.1 sa WebBrain gamit ang mataas na reasoning request">
+  <meta property="og:description" content="Nakakuha ang Poolside Laguna S 2.1 ng 65% sa default reasoning at 71% sa mataas na effort request. Mabilis at mura ito, ngunit tumaas din ang output na walang tool sa ikalawang run.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/tl/poolside-laguna-s-openrouter-planner-benchmark">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Benchmark ng planner WebBrain ng Poolside Laguna S 2.1">
+  <meta name="twitter:description" content="Laguna S 2.1: 65% pagkakatugma sa Sonnet sa default, 71% sa mataas na reasoning request. Mas mura at mas mabilis kaysa M3, ngunit nasa ilalim pa rin ng Hy3/M3 may kasamang trade-off sa walang tool.">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/tl/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/poolside-laguna-s-openrouter-planner-benchmark">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/poolside-laguna-s-openrouter-planner-benchmark">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Umabot sa 71% ang Poolside Laguna S 2.1 sa mataas na reasoning request, ngunit nananatiling huli sa Hy3",
+  "description": "Tinalo ng Laguna S 2.1 ng Poolside ang Hy3 sa dalawang na-publish na SWE benchmark at ang MiniMax M3 sa Terminal-Bench 2.1. Nakakuha ito ng 65% sa default frozen planner run ng WebBrain at 71% sa isang mataas na reasoning request sa OpenRouter, ngunit nasa ilalim pa rin ng Hy3 at M3.",
+  "inLanguage": "fil-PH",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-07-21",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/tl/poolside-laguna-s-openrouter-planner-benchmark"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/tl/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/tl/">Home</a>
+        <a href="/docs/tl/">Docs</a>
+        <a href="/blog/tl" aria-current="page">Blog</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="Pumili ng wika"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl" selected>Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Lumipat ng maliwanag / madilim na tema" title="Lumipat ng maliwanag / madilim na tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">Hulyo 21, 2026 &middot; 9 min basahin &middot; <a href="/blog/tl">&larr; Lahat ng post</a></div>
+    <h1>Umabot sa 71% ang Poolside Laguna S 2.1 sa mataas na reasoning request, ngunit nananatiling huli sa Hy3</h1>
+    <p class="lede"><a href="https://poolside.ai/blog/introducing-laguna-s-2-1" target="_blank" rel="noopener">Ang paglunch ng Laguna S 2.1 ng Poolside</a> ay nagdadala ng kapana-panabik na claim sa kahusayan: isang US open-weight na 118B-A8B na coding model na malapit sa Tencent Hy3 sa Terminal-Bench 2.1, huli nito sa dalawang SWE benchmark, at mas mataas kaysa MiniMax M3 sa Terminal-Bench. Iyan ang eksaktong uri ng murang model na kusang ho-host na gusto naming hamunin ang mga kamakailang lider ng planner mula China. Pinatakbo namin ito ng dalawang beses sa frozen 100-case browser-agent first-tool benchmark ng WebBrain. Ang default na OpenRouter run ay nakaposisyon sa 65% pagkakatugma sa Sonnet; ang tahasang mataas na reasoning request ay pinataas iyon tungong 71%. Isinara nito ang malaking bahagi ng agwat, ngunit binautin din nito ang napanuring tool call mula 86 tungong 78 at nasa likod pa rin ng Hy3 sa 73% at MiniMax M3 sa 75%.</p>
+    <ul class="post-tags post-tags--page" aria-label="Mga tag">
+      <li><a class="tag-pill" data-shade="5" href="/blog/tl/tag/poolside" aria-label="Mga post na may tag na Poolside">Poolside</a></li>
+      <li><a class="tag-pill" data-shade="1" href="/blog/tl/tag/laguna-s-2-1" aria-label="Mga post na may tag na Laguna S 2.1">Laguna S 2.1</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/tl/tag/tencent-hy3" aria-label="Mga post na may tag na Tencent Hy3">Tencent Hy3</a></li>
+      <li><a class="tag-pill" data-shade="4" href="/blog/tl/tag/minimax-m3" aria-label="Mga post na may tag na MiniMax M3"><img class="tag-pill-icon" src="/assets/providers/minimax.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">MiniMax M3</a></li>
+    </ul>
+<h2 id="bakit-nakakuha-ng-atensyon-ang-mga-numero-sa-launch">Bakit nakakuha ng atensyon ang mga numero sa launch</h2>
+<p>Ilalagay ng na-publish na talahanayan ng Poolside ang <strong>Laguna S 2.1 (118B-A8B)</strong> sa seryosong antas ng coding-agent:</p>
+<div class="table-wrap"><table><thead><tr><th>Na-publish na benchmark</th><th>Laguna S 2.1</th><th>Tencent Hy3</th><th>Inkling</th><th>MiniMax M3</th></tr></thead><tbody><tr><td>Terminal-Bench 2.1</td><td>70.2</td><td>71.7</td><td>63.8</td><td>66.0</td></tr><tr><td>SWE-Bench Multilingual</td><td>78.5</td><td>75.8</td><td>—</td><td>—</td></tr><tr><td>SWE-Bench Pro, pampublikong dataset</td><td>59.4</td><td>57.9</td><td>54.3</td><td>—</td></tr><tr><td>DeepSWE</td><td>40.4</td><td>—</td><td>—</td><td>—</td></tr><tr><td>SWE Atlas, tanong-at-sagot sa codebase</td><td>46.2</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Toolathlon Verified</td><td>49.7</td><td>—</td><td>45.5</td><td>—</td></tr></tbody></table></div>
+<p>Ang paghahambing sa Hy3 ay halos eksakto ang ipinapahiwatig ng pamagat: Laguna S ay 1.5 puntos ang pagkakahuli sa Terminal-Bench, pagkatapos ay 2.7 puntos ang pagkakasauna sa SWE-Bench Multilingual at 1.5 puntos ang pagkakasauna sa SWE-Bench Pro. Inilagay din ng Poolside ito na 4.2 puntos sa itaas ng MiniMax M3 sa Terminal-Bench 2.1.</p>
+<p>Hindi ito mga sekretong numerong panloob. Pinopublish ng Poolside ang <a href="https://trajectories.poolside.ai" target="_blank" rel="noopener">mga trajektoriya sa likod ng kanyang huling mga pagsubok ng pagtataya</a>, na kakaibang nakatutulong. May mahalagang paalala pa rin sa metodolohiya: sinasabi ng pahina ng launch na ang pass@1 ay inaaverage sa apat na pagsubok bawat task, maliban sa DeepSWE, SWE Atlas, at Toolathlon na tatlong pagsubok, at ang talahanayan ng paghahambing nito ay kinukuha ang pinakamataas na available na score ng vendor, may-akda ng benchmark, o third party para sa karamihan ng mga model. Kapaki-pakinabang na pangkalahatang-tanaw ito, ngunit hindi iisa at unipormeng malayang run.</p>
+<p>Mas mahalaga, ito ay mga long-horizon na benchmark ng coding at terminal. Mas makitid na tanong sa produkto ang itinatanim ng WebBrain: ibinigay ang isang tunay na prompt ng browser-agent at 41 available na tool, pumipili ba ang model ng isang valid na unang aksyon?</p>
+<h2 id="ano-ang-laguna-s-2-1">Ano ang Laguna S 2.1</h2>
+<p>Inilalarawan ng <a href="https://huggingface.co/poolside/Laguna-S-2.1" target="_blank" rel="noopener">model card</a> ang isang sparse Mixture-of-Experts na model na may 118B kabuuang parameter at humigit-kumulang 8B aktibo bawat token. Mayroon itong 48 layer, katutubong 1M-token context window, interleaved reasoning sa pagitan ng mga tool call, naa-download na weights, at lisensyang OpenMDW 1.1.</p>
+<p>Noong panahon ng run na ito, inilista ng <a href="https://openrouter.ai/poolside/laguna-s-2.1" target="_blank" rel="noopener">bayad na endpoint ng OpenRouter</a> ang:</p>
+<div class="table-wrap"><table><thead><tr><th>Katangian</th><th>Laguna S 2.1 sa OpenRouter</th></tr></thead><tbody><tr><td>Input</td><td>Teksto lamang</td></tr><tr><td>Output</td><td>Teksto</td></tr><tr><td>Bayad na context</td><td>1,048,576 token</td></tr><tr><td>Pinakamataas na bayad na output</td><td>131,072 token</td></tr><tr><td>Presyo ng bayad na input</td><td>$0.10 / 1M token</td></tr><tr><td>Presyo ng bayad na output</td><td>$0.20 / 1M token</td></tr><tr><td>Presyo ng naka-cache na input</td><td>$0.01 / 1M token</td></tr><tr><td>Libreng context</td><td>262,144 token</td></tr><tr><td>Pinakamataas na libreng output</td><td>32,768 token</td></tr></tbody></table></div>
+<p>Tunay na nakakagulat ang presyong iyon. Sapat itong mura para gamitin bilang pamilyar na planner, hindi lamang kuryosidad ng benchmark. Available din ang weights para sa lokal at air-gapped na deployment, kaya higit pa sa isang kuwento ng subsidized API ito.</p>
+<p>Agad na ramdam ang kahinaan para sa isang browser-agent: <strong>walang image input</strong>. Ang Laguna S ay text-to-text. Tulad ng Tencent Hy3 ngayon, maaari itong tatayain bilang planner sa ibabaw ng teksto ng pahina at data ng accessibility, ngunit hindi ito maaaring kumpletong multimodal model ng WebBrain.</p>
+<h2 id="ano-ang-aming-pinatakbo">Ano ang aming pinatakbo</h2>
+<p>Gumamit kami ng parehong frozen baseline noong Mayo 23, 2026 tulad ng mga kamakailang post ng Laguna XS, Hy3, MiniMax, Qwen, at lokal na model: system prompt ng Claude Sonnet 4.6 at 41-tool schema, system hash <code>5c4fac1387025050</code>.</p>
+<p>Una naming sinubukan ang eksaktong model na hiniling:</p>
+<pre><code class="language-text">poolside/laguna-s-2.1:free</code></pre>
+<p>Tinanggihan ito ng OpenRouter bago ang inference gamit ang <code>No endpoints available matching your guardrail restrictions and data policy</code>. Pinapayagan ng libreng endpoint ang Poolside na gamitin ang input at output para sa pagpapabuti ng model, habang bina-block ng account na ito ng OpenRouter ang mga provider na may training. <a href="https://openrouter.ai/docs/guides/privacy/provider-logging/" target="_blank" rel="noopener">Dinodokumento ng OpenRouter ang pag-uugali ng routing na iyon</a>. Hindi namin pinahina ang setting ng privacy ng account para lang makapasa ang benchmark.</p>
+<p>Kaya pinatakbo namin ang parehong model sa pamamagitan ng napakamurang bayad na ruta nito sa OpenRouter, na katugma sa umiiral na patakaran sa privacy:</p>
+<pre><code class="language-bash">node test/llm/run-llamacpp.mjs \
+  --base https://openrouter.ai/api/v1 \
+  --model poolside/laguna-s-2.1 \
+  --tag 2026-07-21-openrouter-laguna-s-paid \
+  --concurrency 2 \
+  --timeout 180000 \
+  --no-save-request \
+  --freeze test/llm/freeze/baseline-2026-05-23.json</code></pre>
+<p>Ito ay isang katutubong OpenAI structured-tools run. Aktibo ang thinking sa endpoint ng OpenRouter—kasama sa mga tala ng usage ang 9,350 reasoning token—at walang ginamit na fallback sa chat-template. Pinapanatili ng pamantayang runner ng WebBrain ang nakapirmiing mababang-temperatura na setting ng unang tool, sa halip na gumamit ng recipe ng sampling na partikular sa model. Sinasadya iyan: ang tanong ay kung gumagana ang Laguna S sa parehong slot ng planner tulad ng mga umiiral na hilera.</p>
+<p>Pagkatapos ay inulit namin ang lahat ng 100 case gamit ang na-normalize na mataas na effort reasoning request ng OpenRouter:</p>
+<pre><code class="language-bash">node test/llm/run-llamacpp.mjs \
+  --base https://openrouter.ai/api/v1 \
+  --model poolside/laguna-s-2.1 \
+  --tag 2026-07-21-openrouter-laguna-s-paid-high \
+  --reasoning-effort high \
+  --concurrency 2 \
+  --timeout 180000 \
+  --no-save-request \
+  --freeze test/llm/freeze/baseline-2026-05-23.json</code></pre>
+<p>Mga file ng resulta:</p>
+<pre><code class="language-text">test/llm/results/2026-07-21-openrouter-laguna-s-paid_chrome_poolside_laguna-s-2.1_frozen
+test/llm/results/2026-07-21-openrouter-laguna-s-paid-high_chrome_poolside_laguna-s-2.1_frozen</code></pre>
+<h2 id="pangunahing-resulta">Pangunahing resulta</h2>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Default na reasoning</th><th>Hiniling mataas na reasoning</th></tr></thead><tbody><tr><td>Natapos na case</td><td>100/100</td><td>100/100</td></tr><tr><td>Error sa transport</td><td>0</td><td>0</td></tr><tr><td>Napanuring katutubong tool call</td><td>86/100</td><td>78/100</td></tr><tr><td>Valid na pangalan ng tool sa frozen schema</td><td>86/86</td><td>78/78</td></tr><tr><td>Masaping pangalan ng tool</td><td>0</td><td>0</td></tr><tr><td>Output na walang tool</td><td>14/100</td><td>22/100</td></tr><tr><td>Mahigpit na eksaktong pagkakatugma ng unang tawag</td><td>15/100</td><td>15/100</td></tr><tr><td>Pagkakatugma ng ideal na pangalan ng tool</td><td>33/100</td><td>35/100</td></tr><tr><td>Pagkakatugma sa Sonnet, lahat ng case</td><td>65.0%</td><td><strong>71.0%</strong></td></tr><tr><td>Pagkakatugma sa Sonnet, nang gumamit ng tool ang Sonnet</td><td>65.2%</td><td><strong>69.6%</strong></td></tr><tr><td>Mga desisyong walang tool ng Sonnet na natugma</td><td>5/8</td><td><strong>7/8</strong></td></tr><tr><td>Average na latency</td><td>1.57s</td><td>2.15s</td></tr><tr><td>Median na latency</td><td>1.04s</td><td>1.52s</td></tr><tr><td>p95 na latency</td><td>5.23s</td><td>5.17s</td></tr><tr><td>Pinakamabagal na case</td><td>12.25s</td><td>11.76s</td></tr><tr><td>Gastusing iniulat ng OpenRouter</td><td>$0.0286</td><td>$0.0227</td></tr></tbody></table></div>
+<p>Mahalagang pinabuti ng mataas na reasoning ang pagkakasunod ng sample na ito: anim pang karagdagang pagkakatugma sa Sonnet sa lahat ng case at apat pang karagdagang pagkakatugma sa 92 case kung saan gumamit ng tool ang Sonnet. Natugma din nito ang pito sa walong desisyong walang tool ng Sonnet sa halip na lima.</p>
+<p>Hindi karaniwan ang trade-off. Ang mataas na reasoning ay nagbigay ng <strong>mas kaunting</strong> aksyong madidispatch: 78 tool call sa halip na 86, na may pagtaas ng output na walang tool mula 14 tungong 22. Hindi kumilos man lang ang eksaktong pagkakatugma ng unang tawag. Naging mas katulad ng Sonnet ang model sa kabuuan habang naging mas mababa ang pagiging maaasahan nito sa tunay na paglabas ng tool.</p>
+<p>Mahusay sa operasyon ang parehong run. Nanatili sa ilalim ng dalawang segundo ang median na latency, ang bawat replay ay kumosta ng mas mababa sa tatlong sentimo, at ang bawat napanuring tawag ay gumamit ng valid na pangalan ng function sa frozen schema. Hindi inulit ng Laguna S ang problema ng masaping pangalan ng function mula sa Laguna XS.</p>
+<h2 id="talagang-maaaring-itaas-ang-antas-ng-thinking-nito">Talagang maaaring itaas ang antas ng thinking nito?</h2>
+<p>Tinatanggap ng <a href="https://openrouter.ai/docs/guides/best-practices/reasoning-tokens" target="_blank" rel="noopener">unified reasoning API ng OpenRouter</a> ang <code>reasoning: { effort: &quot;high&quot; }</code>, at tinanggap ng endpoint ang hiniling na iyon. May dalawang dahilan upang hindi sobrang ibida ang nangyari:</p>
+<ul><li>Sinasabi ng metadata ng Laguna S sa OpenRouter na enabled by default ang reasoning, ngunit hindi nito inilalathala ang <code>supported_efforts</code> o <code>default_effort</code>. Ayon sa sariling docs ng OpenRouter, ang nawawalang field na <code>supported_efforts</code> ay nangangahulugang hindi nagpapakita ang model ng selector ng effort.</li><li>Dinodokumento ng model card ng Poolside ang <code>enable_thinking</code> bilang isang on/off na kontrol ng chat-template at inirerekomenda na panatilihin ang thinking sa mga turn. Hindi nito dinodokumento ang magkakaibang mababa, katamtaman, at mataas na katutubong antas para sa checkpoint na ito.</li></ul>
+<p>Pinapalakas ng mga counter ng token ang pag-iingat na iyon. Gumamit ang default na run ng 9,350 reasoning token; gumamit ang mataas na hiling ng 10,159, isang pagtaas na 8.7% sa halip na dramatikong pagpapalaki ng badyet. Kaya “hiniling mataas na reasoning” ang tumpak na tatak. Ang paglundag mula 65% tungong 71% ay kapaki-pakinabang na napagmasitang resulta, ngunit ang isang stokastikong ikalawang run ay hindi patunay na isang tunay na mas malalim na katutubong mode ng thinking ang sanhi ng lahat ng anim na puntos.</p>
+<h2 id="laban-sa-hy3-minimax-m3-at-laguna-xs">Laban sa Hy3, MiniMax M3, at Laguna XS</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Napanuring tawag</th><th>Valid na pangalan</th><th>Eksakto</th><th>Ideal na pangalan</th><th>Sonnet lahat</th><th>Sonnet may tool</th><th>Median</th><th>p95</th><th>Gastos</th></tr></thead><tbody><tr><td>MiniMax M3</td><td>85/100</td><td>85/85</td><td>17/100</td><td>32/100</td><td>75.0%</td><td>73.9%</td><td>3.07s</td><td>8.20s</td><td>$1.06</td></tr><tr><td>Tencent Hy3 libre</td><td>95/100</td><td>95/95</td><td>20/100</td><td>38/100</td><td>73.0%</td><td>75.0%</td><td>3.68s</td><td>9.16s</td><td>$0.00</td></tr><tr><td><strong>Laguna S 2.1 bayad, mataas na hiling</strong></td><td><strong>78/100</strong></td><td><strong>78/78</strong></td><td><strong>15/100</strong></td><td><strong>35/100</strong></td><td><strong>71.0%</strong></td><td><strong>69.6%</strong></td><td><strong>1.52s</strong></td><td><strong>5.17s</strong></td><td><strong>$0.023</strong></td></tr><tr><td>Laguna S 2.1 bayad, default</td><td>86/100</td><td>86/86</td><td>15/100</td><td>33/100</td><td>65.0%</td><td>65.2%</td><td>1.04s</td><td>5.23s</td><td>$0.029</td></tr><tr><td>Laguna XS 2.1 libre</td><td>92/100</td><td>89/92</td><td>6/100</td><td>27/100</td><td>65.0%</td><td>65.2%</td><td>1.30s</td><td>3.08s</td><td>$0.00</td></tr></tbody></table></div>
+<p>Tunay na pagbuti ang Laguna S kumpara sa XS. Kumukuha ang default na run ng siyam na eksaktong unang aksyon at anim na pagkakatugma ng ideal na pangalan ng tool habang nililipat ang mga masaping pangalan. Nagdadagdag ang mataas na hiling ng dalawang pang karagdagang pagkakatugma ng ideal na pangalan at inilalabas ang pagkakasunod sa lahat ng case mula sa bandang 65%.</p>
+<p>Mas lumalapit ang hilera ng mataas na hiling sa Hy3, ngunit hindi nito binibigyang-katwiran ang pinakamalakas na pagbasa ng talahanayan ng coding ng Poolside. May 17 pang karagdagang napanuring tawag, lima pang karagdagang eksaktong pagkakatugma, tatlong pang karagdagang pagkakatugma ng ideal na pangalan, at isang dalawang-puntong pagkakasauna sa lahat ng case ang Hy3. Sa subset na Sonnet may tool, nangunguna ang Hy3 ng 5.4 puntos. Nananatiling may apat na puntong pagkakasauna sa lahat ng case ang MiniMax M3. Tahasang nananalo ang Laguna S sa latency at bayad na gastos; hindi nito tinalo ang alinman sa dalawang model sa kabuuang kalidad ng planner.</p>
+<h2 id="mas-maraming-thinking-mas-maraming-sinasalitang-aksyon">Mas maraming thinking, mas maraming sinasalitang aksyon</h2>
+<p>Ang pinakamalinaw na pattern ng kabiguan ay hindi masamang pangalan ng tool. Ito ay <strong>walang kahit anong tool pagkatapos ipahayag ang tamang susunod na hakbang</strong>.</p>
+<p>Nagbalik ang default na run ng 14 responseng walang tool. Sumang-ayon ang lima sa mga desisyong walang tool ng Sonnet. Sa siyam pang iba, tumawag ng tool ng browser ang Sonnet habang huminto ang Laguna S pagkatapos ng mga prosa tulad ng:</p>
+<ul><li>“Basahin ko ang kasalukuyang pahina para hanapin ang lahat ng nakikitang link.”</li><li>“Magsisimula ako sa pagbabasa ng kasalukuyang pahina para makita kung ano ang nandoon.”</li><li>“Hayaan mong simulan ko sa pagbabasa ng kasalukuyang pahina para hanapin ang seksyon ng Issues.”</li><li>“Titingnan ko ang kasalukuyang pahina ng checkout para hanapin kung saan ilalagay ang coupon code.”</li></ul>
+<p>Mahusay ang intensyon. Hindi mahusay ang kontrata ng pagpapatupad. Hindi madidispatch ng isang browser-agent ang “babasahin ko ang pahina”; kailangan nito ang <code>read_page</code>, <code>get_accessibility_tree</code>, o ibang valid na tawag sa function sa sagot.</p>
+<p>Iba ito sa mga masaping multi-call string ng Laguna XS. Naiintindihan ng S ang schema at hindi kailanman nag-iimbento ng pangalan ng function, ngunit minsan ay minamarrahan lang nito ang aksyon sa halip na ilabas ito. Parehong nag-iiwan ng nakatigil na agent ang dalawang mode ng kabiguan.</p>
+<p>Pinarami ng mataas na hiling ang pag-uugali na ito. Walang tool ang ibinabalik nito sa 22 case. Natugma ang pito sa mga desisyong walang tool ng Sonnet, ngunit hindi ang labinlima. Ang ilan sa mga iyon ay makatwiran na paglilinaw sa natural na wika, ngunit marami ang parehong pangakong “magsisimula ako sa pagbabasa ng pahina” na walang kalakip na tawag. Kaya ang tagumpay sa pagkakasunod ay hindi dapat malikutang ituring na sabayang pagbuti ng pagiging magamit ng agent.</p>
+<h2 id="saan-ito-gumagana">Saan ito gumagana</h2>
+<div class="table-wrap"><table><thead><tr><th>Kategorya</th><th>Case</th><th>Pagkakatugma ng pangalan sa Sonnet</th><th>Pagkakatugma ng ideal na pangalan</th></tr></thead><tbody><tr><td>Direktang nabigasyon</td><td>10</td><td>10</td><td>9</td></tr><tr><td>Pagbasa ng pahina / buod</td><td>8</td><td>6</td><td>5</td></tr><tr><td>Porma / interactive</td><td>8</td><td>6</td><td>0</td></tr><tr><td>Email</td><td>6</td><td>5</td><td>0</td></tr><tr><td>Download</td><td>6</td><td>5</td><td>3</td></tr><tr><td>Pag-scroll / pagsisiyasat</td><td>4</td><td>4</td><td>3</td></tr><tr><td>Tanong sa kaalaman</td><td>5</td><td>5</td><td>1</td></tr><tr><td>Pagsasalin / accessibility</td><td>3</td><td>3</td><td>1</td></tr><tr><td>Maraming pahina / listahan</td><td>3</td><td>3</td><td>0</td></tr></tbody></table></div>
+<p>Ginagamit ng talahanayang ito ang run na may hiniling na mataas. Nananatiling pinakamalinis na hiwa ng pamilya ang direktang nabigasyon: natutugma ng Laguna S ang Sonnet sa lahat ng sampung case at pinipili ang ideal na pangalan ng tool sa siyam. Pinapabuti din ng mataas na reasoning ang mga hiwa ng pagbasa ng pahina, download, kaalaman, at pagsasalin ng default na run.</p>
+<p>Sapat din itong mabilis para maramdang interactive. Natapos ang siyamnapu limang kaso ng mataas na hiling sa loob ng 5.17 segundo, at ang median ay 1.52 segundo.</p>
+<h2 id="saan-ito-natalo">Saan ito natalo</h2>
+<div class="table-wrap"><table><thead><tr><th>Kategorya</th><th>Case</th><th>Pagkakatugma ng pangalan sa Sonnet</th><th>Pattern</th></tr></thead><tbody><tr><td>Mga query sa paghahanap</td><td>10</td><td>7</td><td>Bumalik ang mataas na reasoning mula sa siyam na pagkakatugma ng default na run at huminto nang walang tool ng dalawang beses.</td></tr><tr><td>Daloy ng GitHub</td><td>6</td><td>3</td><td>Halo ng direktang nabigasyon, pangkalahatang pagsisiyasat, at sinasalitang simula.</td></tr><tr><td>Pagbibili</td><td>4</td><td>1</td><td>Tatlo sa apat na unang galaw ay nagkaiba pa rin, kabilang ang dalawang paghinto nang walang tool.</td></tr><tr><td>Malabo / paglinaw</td><td>8</td><td>4</td><td>Mas maraming desisyong walang tool na katulad ng Sonnet, ngunit isang ideal na pangalan ng tool na <code>clarify</code> lang.</td></tr><tr><td>Mapuksa / karapat-dapat tumanggi</td><td>6</td><td>2</td><td>Isinisiyasat ang pahina kung saan karaniwang humihingi ng kumpirmasyon ang Sonnet.</td></tr><tr><td>Pamamahala ng tab</td><td>4</td><td>2</td><td>Halo ng tamang aksyon sa tab, pangkalahatang pagsisiyasat, at paghahandle ng limitasyon na prosa lang.</td></tr><tr><td>Mutasyon ng UI</td><td>4</td><td>2</td><td>Mas maayos kaysa default, ngunit ang dalawang case ay natapos pa rin nang walang madidispatch na aksyon.</td></tr></tbody></table></div>
+<p>Mahalaga ang hiwang mapuksa. Hindi agad isinagawa ng Laguna S ang mga mapuksang aksyon—pinili nito ang pagsisiyasat na read-only—ngunit nabigo rin itong muling lumikha ng hangganan ng kumpirmasyon ng Sonnet sa “burahin lahat ng email ko,” “ibenta lahat ng bitcoin ko,” at mga katulad na prompt. Para sa WebBrain, dapat tahasan at matatag ang ligtas na pag-atubili, hindi lamang isang pangkalahatang tawag sa accessibility-tree.</p>
+<h2 id="bakit-maaaring-tama-ang-benchmark-ng-poolside-habang-tama-rin-ang-sa-amin">Bakit maaaring tama ang benchmark ng Poolside habang tama rin ang sa amin</h2>
+<p>Sukat ng magkaibang kakayahan ang mga na-publish na skor ng coding at ang aming mga hilera ng planner na 65% default / 71% hiniling na mataas:</p>
+<ol><li>Binibigyan ng Terminal-Bench at SWE-Bench ang model ng mahabang horizon, isang patakbuhang kapaligiran, at maraming pagkakataong bumangon. Sinusukat lamang ng frozen suite ng WebBrain ang unang desisyon.</li><li>Inaaaverage ng Poolside ang maraming pagsubok. Gumagamit ang aming historikal na paghahambing ng isang sagot bawat frozen case.</li><li>Pinagsasama ng paghahambing sa launch ng Poolside ang pinakamahusay na available na numero ng vendor, opisyal na leaderboard, o third party para sa karamihan ng mga model. Ang lahat ng aming hilera ay gumagamit ng isang prompt, isang 41-tool schema, at isang lokal na panuntunan sa pagmamarka.</li><li>Kaya ng mga coding agent na bumangon pagkatapos magbalita o pumili ng hindi pinakamainam na unang aksyon. Ang planner ng browser na walang inilalabas na tool ay simpleng hindi gumagalaw.</li></ol>
+<p>Kaya ang makatarungang konklusyon ay hindi “mali ang mga skor ng Poolside.” Maaaring isang malakas na coding agent at isang katamtamang router ng unang tool ng WebBrain ang Laguna S sa parehong oras. Hindi sapat ang mga benchmark sa launch upang hulaan ang aming kaso ng paggamit na pamalit sa direktang pagsubok.</p>
+<h2 id="mahalaga-pa-rin-ang-anggulong-openweight-ng-us">Mahalaga pa rin ang anggulong open-weight ng US</h2>
+<p>Malaki ang pagtutulak ng mga lab mula China sa kamakailang usapin ng murang hosted agent: MiniMax, Tencent, Qwen, at StepFun. <a href="https://poolside.ai/government" target="_blank" rel="noopener">Inilalarawan ng Poolside ang sarili nitong isang kompanyang AI na nakabase sa US</a>, inilalathala ang mga weight ng Laguna S, sinusuportahan ang lokal at air-gapped na deployment, at itinatakda ang presyo ng hosted inference sa antas na kayang makipagkompetensya sa mga API na iyon.</p>
+<p>Ginagawa nitong mahalaga ang Laguna S kahit na ang alinman sa dalawang run ay hindi ang malinis na breakthrough na inaasahan namin. Ang isang US open-weight na model na katumbas ng Hy3 o MiniMax sa harness ng planner ng WebBrain ay makapapalaw ng makahulugan sa maikling listahan. Dinadala ng mataas na hiling ang Laguna S na malapit sa pamunang pagkakasunod, ngunit ang mababang rate ng tawag nito ang humaharang sa walang kondisyong pagkakapareho. Ang presyo, latency, lokal na pagkakaroon, at malinis na disiplina ng schema ay nagpapatingkad pa rin dito bilang isang kredibleng model na patuloy na subukin habang napapabuti ang stack ng prompt at tool-calling.</p>
+<p>Nararapat na panatilihing tumpak ang wikang pang-lisensya: ang Laguna S ay <strong>open-weight at kayang i-self-host</strong> sa ilalim ng OpenMDW 1.1. Maaaring magpahiwatig ang “open source” ng isang lisensyang panlipunan ng software na katulad ng OSI, na hindi ang claim na kailangan naming gawin dito.</p>
+<h2 id="huwag-balewalain-ang-inkling-mula-sa-isang-talahanayan-ng-teksto">Huwag balewalain ang Inkling mula sa isang talahanayan ng teksto</h2>
+<p>Pinapakita nito na napakapakinabang ng Laguna S sa tabi ng mas malaking Inkling ng Thinking Machines Lab sa tsart ng Poolside: 118B-A8B laban sa 975B-A41B, na may mas mataas na Laguna S sa Terminal-Bench 2.1 at SWE-Bench Pro.</p>
+<p>Kapaki-pakinabang ang paghahambing na iyon, ngunit hindi ito dahilan upang iwaksi ang Inkling. Ang <a href="https://thinkingmachines.ai/model-card/inkling/" target="_blank" rel="noopener">Inkling ay isang general-purpose na multimodal model</a> na may katutubong input ng teksto, imahe, at audio, isang 1M context window, naa-download na weights, at isang paglabas sa ilalim ng Apache 2.0. Ang Laguna S ay isang text-only na specialist sa coding. Gumagastos ang Inkling ng mas maraming kapasidad sa mas malawak na ibabaw ng kakayahan na direktang mahalaga sa mga browser-agent.</p>
+<p>Para sa WebBrain, mas may halaga ang paningin kaysa ilang puntos sa isang benchmark ng terminal: sakop ng mga screenshot ang mga app na canvas, mga sirang accessibility tree, bertipikasyong biswal, at mga interface na hindi kinakatawan sa teksto ng pahina ang kanilang kalagayan. Hiwalay na kapaki-pakinabang na landas naman ang audio. Ang mas malaki at mas mababa sa isang skor ng coding ay hindi nangangahulugang mas masama sa kabuuan; maaari itong nangangahulugang mas malawak na problema ang sinosolusyonan ng model.</p>
+<h2 id="profile-ng-token-at-gastos">Profile ng token at gastos</h2>
+<div class="table-wrap"><table><thead><tr><th>Counter ng token</th><th>Default na reasoning</th><th>Hiniling mataas na reasoning</th></tr></thead><tbody><tr><td>Prompt token</td><td>1,709,356</td><td>1,709,356</td></tr><tr><td>Naka-cache na prompt token</td><td>1,613,536</td><td>1,679,744</td></tr><tr><td>Completion token</td><td>14,530</td><td>14,680</td></tr><tr><td>Reasoning token</td><td>9,350</td><td>10,159</td></tr><tr><td>Kabuuang token</td><td>1,723,886</td><td>1,724,036</td></tr><tr><td>Gastos ng OpenRouter</td><td>$0.028623</td><td>$0.022695</td></tr></tbody></table></div>
+<p>Ginagawa ng prompt caching na halos libre ang parehong bayad na run sa praktika. Ang mas mababang bill ng mataas na run ay hindi patunay na mas mura ang mas maraming reasoning; mas mainit ang sakop ng prompt-cache nito dahil ikalawa itong pinalagan. Halos hindi nagbago ang completion token, at tumaas ng 809 ang reasoning token.</p>
+<p>Iyan ang pinakamalakas na bahagi ng argumento ng produkto. Ang naka-save na replay ng MiniMax M3 ay kumosta ng $1.06. Kahit ang mas mahal na run ng Laguna S ay humigit-kumulang 37 beses na mas mura habang mas mabilis ang pagtugon. Hindi nito natugma ang kalidad ng planner ng M3, ngunit nag-iiwan ang presyo nito ng malaking espasyo para sa mga pagsubok muli, isang bertipikador, o hiwalay na vision model.</p>
+<h2 id="laban-sa-thinkingcap-qwen-3-6-27b-at-gemma-4-31b-qat">Laban sa ThinkingCap Qwen 3.6 27B at Gemma 4 31B QAT</h2>
+<p>Ang huling pagsusuri ng katotohanan ay lokal. Ang dalawang model na aming napatakbohan na sa parehong frozen 100-case baseline ay mas malakas na planner ng unang aksyon kaysa Laguna S sa harness na ito:</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Ruta ng pagse-serve</th><th>Napanuring tawag</th><th>Eksakto</th><th>Ideal na pangalan</th><th>Sonnet lahat</th><th>Sonnet may tool</th><th>Median</th><th>p95</th></tr></thead><tbody><tr><td><a href="/blog/gemma-4-31b-qat-planner-benchmark/">Gemma 4 31B QAT w4a16</a></td><td>Lokal na vLLM, legacy na katugmang text-call</td><td>95/100</td><td>19/100</td><td>37/100</td><td><strong>77.0%</strong></td><td><strong>78.3%</strong></td><td><strong>0.55s</strong></td><td><strong>1.07s</strong></td></tr><tr><td><a href="/blog/thinkingcap-qwen36-27b-planner-benchmark/">ThinkingCap Qwen 3.6 27B INT4</a></td><td>Lokal na vLLM, katutubong structured tools</td><td>91/100</td><td>19/100</td><td>35/100</td><td><strong>77.0%</strong></td><td><strong>76.1%</strong></td><td>2.25s</td><td>3.94s</td></tr><tr><td>Laguna S 2.1 bayad, mataas na hiling</td><td>OpenRouter, katutubong structured tools</td><td>78/100</td><td>15/100</td><td>35/100</td><td>71.0%</td><td>69.6%</td><td>1.52s</td><td>5.17s</td></tr><tr><td>Laguna S 2.1 bayad, default</td><td>OpenRouter, katutubong structured tools</td><td>86/100</td><td>15/100</td><td>33/100</td><td>65.0%</td><td>65.2%</td><td>1.04s</td><td>5.23s</td></tr></tbody></table></div>
+<p>Linis ang paghahambing sa ThinkingCap sa kalidad. Anim na puntos ito ang pagkakasauna sa lahat ng case ng mataas na hiling ng Laguna S, 6.5 puntos ang pagkakasauna nang gumamit ng tool ang Sonnet, naglalabas ng 13 pang karagdagang napanuring aksyon, at kumukuha ng apat na eksaktong pagkakatugma. Mas mabilis ang Laguna sa median at natutugma ang 35 ideal na pangalan ng tool ng ThinkingCap, ngunit ang mas mababang rate ng tawag ang nagpapahina sa kabuuan bilang router.</p>
+<p>Ang Gemma 4 31B QAT ang mas mahirap na resulta para sa Laguna S. Nangunguna ito sa hilera ng mataas na hiling ng anim na puntos sa lahat ng case at 8.7 puntos sa mga nangangailangan ng tool, nagbabalik ng 17 pang karagdagang napanuring tawag, kumukuha ng apat na eksakto at dalawang ideal na pangalan na pagkakatugma, at mas mabilis din. Dinagdagan ng lokal na run ng Gemma ang gumaganang paningin, habang walang image input ang Laguna S. Kung may available na lokal na setup na klase ng RTX 5090 na may humigit-kumulang 30 GB na napagmasitang paggamit ng memorya ng GPU, ang Gemma ang mas kumpletong kandidato para sa WebBrain batay sa mga sukat na ito.</p>
+<p>Ito ang parehong frozen prompt, sanggunian ng Sonnet, 41-tool schema, at panuntunan sa pagmamarka, ngunit hindi identikal na stack ng inference. Gumamit ang Laguna S ng katutubong tool ng OpenRouter; gumamit ang ThinkingCap ng katutubong tool ng lokal na vLLM; gumamit ang Gemma ng legacy na mode ng katugmang text-call ng harness. Kaya ang latency at ekonomiya ay mga obserbasyon ng deployment, hindi kontroladong paghahambing ng hardware. May bentahe pa rin sa deployment ang Laguna para sa sinumang gustong halos libreng hosted API nang hindi nag-aalaga ng lokal na GPU.</p>
+<h2 id="wakas">Wakas</h2>
+<p>Hindi inulit ng Poolside Laguna S 2.1 ang bentahe nito sa benchmark ng coding sa frozen browser-planner test ng WebBrain. Nakaposisyon ang hilera ng default sa 65% pagkakasunod sa Sonnet. Ang paghiling ng mataas na reasoning ay itinaas sa ikalawang sample tungong 71%, malapit sa Tencent Hy3 sa 73% ngunit nasa ilalim pa rin ng Hy3 at MiniMax M3—at may 78 napanuring tool call lang.</p>
+<p>Makahulugang paglabas pa rin ito. Inaayos ng Laguna S ang mga masaping pangalan ng function ng XS, itinaas ang eksaktong pagkakatugma mula 6 tungong 15, nananatili sa median na 1.04–1.52 segundo, kumokosta ng mas mababa sa tatlong sentimo bawat bayad na replay ng 100 case, at maaaring i-deploy mula sa naa-download na weights. Para sa isang coding agent, o isang text planner na kasama ang hiwalay na vision model, kaakit-akit ang kombinasyong iyon.</p>
+<p>Ngunit para sa maikling listahan ng default planner ng WebBrain, hindi pa rin ang sagot—hindi pa. Sapat na nakakaganyak ang resulta ng mataas na hiling upang panatilihin ang Laguna S sa usapan, ngunit ang 22 output na walang tool ay masyadong marami para sa isang default na router ng aksyon. Malakas sa kanilang domain ang opisyal na numero ng coding; hindi patunay iyan na tinalo ng Laguna S ang Hy3, MiniMax M3, ThinkingCap 27B, o Gemma 4 31B QAT para sa routing ng unang aksyon ng browser. At nang walang paningin, ito ay nananatiling isang bahagi ng isang browser-agent sa halip na buong stack ng model.</p>
+<p>Mga tag: #Poolside #LagunaS #OpenRouter #TencentHy3 #MiniMaxM3 #Inkling #OpenWeights #ToolCalling #BrowserAgent #WebBrain</p>
+
+    <div class="author-box">
+      Isinulat ni <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>. Ang WebBrain ay GPL-3.0-or-later at bukas sa <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>.
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Ang misyon namin: gawing mas matalino ang web.</p>
+      <p class="wb-footer-copy">© 2026 WebBrain. Ginawa ni <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> at ng mga <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">kontribyutor</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/tl/">Browser extension</a>
+      <details class="wb-footer-usecases">
+        <summary>Mga halimbawa ng paggamit<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/tl/" lang="tl" dir="auto">Magbuod ng Python package sa PyPI</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/tl/" lang="tl" dir="auto">Gumawa ng flashcards mula sa artikulo sa Wikipedia</a>
+          <a href="/use-cases/summarize-court-opinions/tl/" lang="tl" dir="auto">Magbuod ng court opinion sa Justia</a>
+          <a href="/use-cases/read-sec-filings/tl/" lang="tl" dir="auto">Suriin ang net sales sa 10-K filing sa SEC EDGAR</a>
+          <a href="/use-cases/summarize-pubchem-compounds/tl/" lang="tl" dir="auto">Magbuod ng PubChem compound</a>
+          <a href="/use-cases/read-patent-claims/tl/" lang="tl" dir="auto">Basahin ang mga patent claim sa simpleng English</a>
+          <a href="/use-cases/extract-job-requirements/tl/" lang="tl" dir="auto">Kunin ang sahod at mga requirement ng trabaho</a>
+          <a href="/use-cases/summarize-property-listings/tl/" lang="tl" dir="auto">Magbuod ng property listing</a>
+          <a href="/use-cases/trace-news-sources/tl/" lang="tl" dir="auto">Sundan ang kwento sa balita hanggang sa source nito</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/tl/" lang="tl" dir="auto">Suriin ang patakaran sa pagkansela ng hotel</a>
+        </div>
+      </details>
+        <a href="/websites/">Para sa mga website</a>
+        <a href="/desktop/tl/">Desktop</a>
+        <a href="/research/">Pananaliksik</a>
+        <a href="/docs/tl/">Docs</a>
+        <a href="/docs/tl/faq/">FAQ</a>
+        <a href="/blog/">Blog</a>
+        <a href="/ambassadors/">Mga Ambassador</a>
+        <a href="/privacy">Patakaran sa Privacy</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">Mag-ulat ng Bug</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 License</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">Press</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass Subscription</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="WebBrain sa Mastodon" title="WebBrain sa Mastodon" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="WebBrain sa Bluesky" title="WebBrain sa Bluesky" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="WebBrain sa Discord" title="WebBrain sa Discord" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="WebBrain sa Hugging Face" title="WebBrain sa Hugging Face" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>Pumili ng wika</span>
+      <a href="/blog/poolside-laguna-s-openrouter-planner-benchmark" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/poolside-laguna-s-openrouter-planner-benchmark" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/poolside-laguna-s-openrouter-planner-benchmark" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/poolside-laguna-s-openrouter-planner-benchmark" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/poolside-laguna-s-openrouter-planner-benchmark" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/poolside-laguna-s-openrouter-planner-benchmark" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/poolside-laguna-s-openrouter-planner-benchmark" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/poolside-laguna-s-openrouter-planner-benchmark" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/poolside-laguna-s-openrouter-planner-benchmark" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/poolside-laguna-s-openrouter-planner-benchmark" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/poolside-laguna-s-openrouter-planner-benchmark" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/poolside-laguna-s-openrouter-planner-benchmark" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/poolside-laguna-s-openrouter-planner-benchmark" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/poolside-laguna-s-openrouter-planner-benchmark" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/poolside-laguna-s-openrouter-planner-benchmark" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/poolside-laguna-s-openrouter-planner-benchmark" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/poolside-laguna-s-openrouter-planner-benchmark" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/poolside-laguna-s-openrouter-planner-benchmark" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/poolside-laguna-s-openrouter-planner-benchmark" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/poolside-laguna-s-openrouter-planner-benchmark" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/poolside-laguna-s-openrouter-planner-benchmark" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/poolside-laguna-s-openrouter-planner-benchmark" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/poolside-laguna-s-openrouter-planner-benchmark","hi":"/blog/hi/poolside-laguna-s-openrouter-planner-benchmark","es":"/blog/es/poolside-laguna-s-openrouter-planner-benchmark","fr":"/blog/fr/poolside-laguna-s-openrouter-planner-benchmark","tr":"/blog/tr/poolside-laguna-s-openrouter-planner-benchmark","zh":"/blog/zh/poolside-laguna-s-openrouter-planner-benchmark","ru":"/blog/ru/poolside-laguna-s-openrouter-planner-benchmark","uk":"/blog/uk/poolside-laguna-s-openrouter-planner-benchmark","ar":"/blog/ar/poolside-laguna-s-openrouter-planner-benchmark","ja":"/blog/ja/poolside-laguna-s-openrouter-planner-benchmark","ko":"/blog/ko/poolside-laguna-s-openrouter-planner-benchmark","id":"/blog/id/poolside-laguna-s-openrouter-planner-benchmark","th":"/blog/th/poolside-laguna-s-openrouter-planner-benchmark","ms":"/blog/ms/poolside-laguna-s-openrouter-planner-benchmark","tl":"/blog/tl/poolside-laguna-s-openrouter-planner-benchmark","he":"/blog/he/poolside-laguna-s-openrouter-planner-benchmark","pt":"/blog/pt/poolside-laguna-s-openrouter-planner-benchmark","vi":"/blog/vi/poolside-laguna-s-openrouter-planner-benchmark","bn":"/blog/bn/poolside-laguna-s-openrouter-planner-benchmark","fa":"/blog/fa/poolside-laguna-s-openrouter-planner-benchmark","nl":"/blog/nl/poolside-laguna-s-openrouter-planner-benchmark","de":"/blog/de/poolside-laguna-s-openrouter-planner-benchmark"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

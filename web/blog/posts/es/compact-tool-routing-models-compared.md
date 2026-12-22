@@ -35,7 +35,7 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **Hemos añadido seis modelos locales al benchmark de enrutamiento WebBrain Compact.** La tabla actualizada abarca ahora 10 modelos de 2B a 35B. Qwen3.8-27B lidera la precisión estricta de acción exacta y la cobertura de llamadas estructuradas en el primer turno. Una medida aparte, más laxa, de familia de herramientas produce un ordenamiento distinto, pero no debe leerse como un éxito de escenarios de extremo a extremo.
------
+------
 
 ## Resultados actualizados
 

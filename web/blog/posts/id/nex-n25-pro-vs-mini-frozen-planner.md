@@ -27,7 +27,7 @@ tags:
   - MiniMax M3
 author: Emre Sokullu
 authorUrl: https://emresokullu.com
------
+------
 
 **Harga Nex-N2.5 menjadikannya kandidat agen browser yang menarik.** Kami menguji Pro dan mini melalui OpenRouter menggunakan suite tool pertama beku 100 kasus WebBrain. Pro menuntaskan suite dengan biaya sekitar **$0.15**, mengeluarkan **95 pemanggilan tool terstruktur**, dan mencapai **keselarasan nama tool dengan Sonnet sebesar 67%**. Rute mini menolak setiap permintaan tool native sebelum inferensi, sehingga kualitas planner-nya tidak terukur. Keunggulan biaya itu nyata untuk Pro; hasilnya tidak menetapkan planner default baru.
 

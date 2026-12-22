@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qwen 3.6 27B vs Laguna XS 2.1 Vision：ローカルLLMはどちらが優れているか？ - WebBrain ブログ</title>
+  <meta name="description" content="Qwen 3.6 27BとLaguna XS 2.1は、ローカルマルチモーダルAIへまったく異なる道を歩む。両者のアーキテクチャ、WebBrainプランナーの結果、ハードウェアのトレードオフ、そしてLagunaの新しい実験的なビジョンチェックポイントを比較する。">
+  <meta name="keywords" content="WebBrain, Qwen 3.6 27B, Laguna XS 2.1, Laguna XS 2.1 Vision, Poolside, local LLM, local VLM, NVFP4, MoonViT, mixture of experts, open-weight AI, browser agent">
+  <meta property="og:title" content="Qwen 3.6 27B vs Laguna XS 2.1 Vision：ローカルモデルの勝者は？">
+  <meta property="og:description" content="稠密ネイティブマルチモーダル vs 新しいMoonViTビジョンブリッジを備えた3BアクティブMoE：アーキテクチャ、WebBrainベンチマークデータ、そしてローカル展開の最終判断。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://webbrain.one/blog/ja/qwen36-27b-vs-laguna-xs-21-vision">
+  <meta property="og:image" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:secure_url" content="https://webbrain.one/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WebBrain — Open-source AI browser agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qwen 3.6 27B vs Laguna XS 2.1 Vision">
+  <meta name="twitter:description" content="Qwenは今も安全なローカルVLMだ。Lagunaの新しいビジョンブリッジが、米国の3BアクティブMoEを有力な挑戦者に変えている。">
+  <meta name="twitter:image" content="https://webbrain.one/twitter-image.png">
+  <meta name="twitter:image:alt" content="WebBrain — Open-source AI browser agent">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://webbrain.one/blog/ja/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="en" href="https://webbrain.one/blog/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="hi" href="https://webbrain.one/blog/hi/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="es" href="https://webbrain.one/blog/es/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="fr" href="https://webbrain.one/blog/fr/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="tr" href="https://webbrain.one/blog/tr/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="zh" href="https://webbrain.one/blog/zh/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="ru" href="https://webbrain.one/blog/ru/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="uk" href="https://webbrain.one/blog/uk/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="ar" href="https://webbrain.one/blog/ar/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="ja" href="https://webbrain.one/blog/ja/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="ko" href="https://webbrain.one/blog/ko/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="id" href="https://webbrain.one/blog/id/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="th" href="https://webbrain.one/blog/th/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="ms" href="https://webbrain.one/blog/ms/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="tl" href="https://webbrain.one/blog/tl/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="he" href="https://webbrain.one/blog/he/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="pt" href="https://webbrain.one/blog/pt/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="vi" href="https://webbrain.one/blog/vi/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="bn" href="https://webbrain.one/blog/bn/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="fa" href="https://webbrain.one/blog/fa/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="nl" href="https://webbrain.one/blog/nl/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="de" href="https://webbrain.one/blog/de/qwen36-27b-vs-laguna-xs-21-vision">
+  <link rel="alternate" hreflang="x-default" href="https://webbrain.one/blog/qwen36-27b-vs-laguna-xs-21-vision">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2233;
+      --surface: #161d2e;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4ec;
+      --text-dim: #8b8fa4;
+      --accent: #6c63ff;
+      --accent-glow: rgba(108,99,255,0.25);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --tint-soft: rgba(255,255,255,0.05);
+      --tint-soft-2: rgba(255,255,255,0.04);
+      --tint-medium: rgba(255,255,255,0.08);
+      --nav-bg: rgba(11,14,23,0.85);
+      --code-bg: #0a0e17;
+      --inline-code-bg: rgba(255,255,255,0.06);
+      --shadow-strong: rgba(0,0,0,0.40);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --max-w: 760px;
+      /* Line the shared site footer up with the blog's header. */
+      --wb-footer-width: min(calc(var(--max-w) - 48px), calc(100% - 48px));
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f7f1e6;
+      --bg-card: #fffdf8;
+      --bg-card-hover: #f2e9d4;
+      --surface: #ede2cb;
+      --border: rgba(89,55,25,0.15);
+      --text: #2c1810;
+      --text-dim: #6b5b47;
+      --accent: #5b52e8;
+      --accent-glow: rgba(91,82,232,0.20);
+      --accent2: #7c6ce6;
+      --success: #2d8866;
+      --warning: #9a6500;
+      --danger: #b74747;
+      --tint-soft: rgba(89,55,25,0.05);
+      --tint-soft-2: rgba(89,55,25,0.07);
+      --tint-medium: rgba(89,55,25,0.10);
+      --nav-bg: rgba(247,241,230,0.85);
+      --code-bg: #fff7e6;
+      --inline-code-bg: rgba(89,55,25,0.08);
+      --shadow-strong: rgba(89,55,25,0.18);
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glow-bg::before,
+    .glow-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.26;
+    }
+    .glow-bg::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -220px;
+      left: -160px;
+    }
+    .glow-bg::after {
+      width: 500px;
+      height: 500px;
+      background: var(--accent2);
+      right: -180px;
+      bottom: -230px;
+      opacity: 0.18;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-brand .brand-logo { width: 26px; height: 26px; border-radius: 7px; flex: 0 0 auto; }
+    .nav-brand .domain { opacity: 0.5; font-weight: 400; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .nav-links a[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      box-shadow: 0 2px 12px var(--accent-glow);
+    }
+    .lang-dropdown {
+      background: var(--tint-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      max-width: 120px;
+    }
+    .lang-dropdown:focus { outline: 2px solid var(--accent-glow); outline-offset: 1px; }
+    .lang-dropdown option { background-color: var(--bg-card-hover); color: var(--text); }
+    /* RTL locales flip the few directional decorations the blog uses. */
+    [dir="rtl"] blockquote {
+      border-left: 0;
+      border-right: 3px solid var(--accent);
+      padding: 4px 18px 4px 0;
+    }
+    [dir="rtl"] ul,
+    [dir="rtl"] ol { margin: 0 20px 16px 0; }
+    .theme-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--tint-soft-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+    .theme-toggle:hover {
+      background: var(--tint-medium);
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+    main,
+    article {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+    .lede {
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .lede {
+      font-size: 19px;
+      margin-bottom: 40px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 14px;
+      letter-spacing: 0;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    h4, h5, h6 {
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p { margin-bottom: 16px; }
+    ul, ol { margin: 0 0 16px 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 0.88em;
+      background: var(--inline-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: color-mix(in srgb, var(--accent2) 80%, var(--text));
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.55;
+      box-shadow: 0 18px 60px var(--shadow-strong);
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 4px 0 4px 18px;
+      margin: 20px 0;
+      color: var(--text-dim);
+      font-style: italic;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 36px 0;
+    }
+    article img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: var(--tint-soft-2);
+    }
+    td code { font-size: 12px; }
+    .win { color: var(--success); font-weight: 600; }
+    .lose { color: var(--danger); }
+    .meh { color: var(--warning); }
+    .callout {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+    .callout strong { color: var(--text); }
+    .author-box {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+    .post-list { display: flex; flex-direction: column; gap: 18px; }
+    .post-card {
+      display: block;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0;
+      margin-bottom: 8px;
+    }
+    .post-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    .post-excerpt {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .post-tags--page { margin: 4px 0 22px; }
+    .tag-pill {
+      --tag-c: var(--accent2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 4px 10px;
+      border: 1px solid color-mix(in srgb, var(--tag-c) 32%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tag-c) 12%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 78%, var(--text));
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .tag-pill:hover {
+      text-decoration: none;
+      background: color-mix(in srgb, var(--tag-c) 22%, transparent);
+      border-color: color-mix(in srgb, var(--tag-c) 48%, transparent);
+      color: color-mix(in srgb, var(--tag-c) 88%, var(--text));
+    }
+    .tag-pill:focus-visible {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .tag-pill-icon {
+      width: 14px;
+      height: 14px;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      flex: 0 0 auto;
+      object-fit: contain;
+    }
+    .tag-pill[data-shade="0"] { --tag-c: #a78bfa; }
+    .tag-pill[data-shade="1"] { --tag-c: #7dd3fc; }
+    .tag-pill[data-shade="2"] { --tag-c: #5eead4; }
+    .tag-pill[data-shade="3"] { --tag-c: #fcd34d; }
+    .tag-pill[data-shade="4"] { --tag-c: #f9a8d4; }
+    .tag-pill[data-shade="5"] { --tag-c: #93c5fd; }
+    @media (max-width: 700px) {
+      :root { --wb-footer-width: calc(100% - 40px); }
+      body { font-size: 16px; }
+      .nav-inner { padding: 14px 20px; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; }
+      .lang-dropdown { max-width: 104px; }
+      h1 { font-size: 28px; }
+      .lede { font-size: 16px; }
+      main, article { padding: 48px 20px 64px; }
+      h2 { font-size: 20px; margin-top: 36px; }
+      .post-card { padding: 20px; }
+      .post-title { font-size: 19px; }
+    }
+    @media (max-width: 420px) {
+      .nav-inner { gap: 12px; }
+      .nav-links a[href="https://github.com/webbrain-one/webbrain"] { display: none; }
+      .theme-toggle { width: 28px; height: 28px; }
+    }
+  </style>
+  <!-- Site footer styles: start -->
+  <style>
+    .wb-footer {
+      --wb-footer-text: var(--text, var(--ink, #2c1810));
+      --wb-footer-dim: var(--text-dim, var(--muted, #6b5b47));
+      --wb-footer-line: var(--border, var(--line, rgba(89, 55, 25, 0.15)));
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--wb-footer-line);
+      background: var(--wb-footer-bg, none);
+      color: var(--wb-footer-dim);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: start;
+    }
+    .wb-footer-inner {
+      width: var(--wb-footer-width, min(calc(100% - 48px), 1100px));
+      margin: 0 auto;
+      padding: 26px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Page links start on the brand's left edge; the social icons sit at
+       the far end of the same row. */
+    .wb-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; }
+    .wb-footer-brand { display: flex; flex-direction: column; gap: 5px; }
+    .wb-footer-tagline { margin: 0; color: var(--wb-footer-text); font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .wb-footer-copy { margin: 0; }
+    .wb-footer-copy a { color: var(--wb-footer-text); font-weight: 650; text-decoration: none; }
+    .wb-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    /* "Use cases" drop-up: a footer link that opens the list of use-case pages. */
+    .wb-footer-usecases { position: relative; }
+    .wb-footer-usecases > summary {
+      list-style: none; cursor: pointer; color: var(--wb-footer-dim); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .wb-footer-usecases > summary::-webkit-details-marker { display: none; }
+    .wb-footer-usecases > summary:hover { color: var(--wb-footer-text); }
+    .wb-footer-usecases-caret { font-size: 10px; opacity: 0.7; }
+    .wb-footer-usecases[open] .wb-footer-usecases-caret { transform: rotate(180deg); }
+    .wb-footer-usecases-list {
+      position: absolute; bottom: calc(100% + 8px); inset-inline-start: 0; z-index: 20;
+      display: grid; width: 324px; max-height: 60vh; overflow-y: auto;
+      padding: 6px; border: 1px solid var(--wb-footer-line); border-radius: 12px;
+      background: var(--wb-footer-bg, var(--bg-card, #111827)); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    }
+    /* Pages that define neither --wb-footer-bg nor --bg-card (e.g. the light
+       Desktop chooser) still need a light drop-up behind light-mode text. */
+    :root[data-theme="light"] .wb-footer-usecases-list {
+      background: var(--wb-footer-bg, var(--bg-card, #ffffff));
+    }
+    .wb-footer .wb-footer-usecases-list a {
+      padding: 7px 10px; border-radius: 7px; color: var(--wb-footer-text); font-size: 13px;
+    }
+    .wb-footer-usecases-list a:hover { background: var(--wb-footer-line); }
+    @media (max-width: 640px) {
+      .wb-footer-usecases[open] { flex-basis: 100%; }
+      .wb-footer-usecases-list { position: static; margin-top: 8px; width: auto; }
+    }
+    .wb-footer-social { display: flex; align-items: center; gap: 8px; }
+    .wb-footer-links a { color: var(--wb-footer-dim); font-weight: 600; text-decoration: none; }
+    .wb-footer a:hover { color: var(--wb-footer-text); text-decoration: none; }
+    .wb-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+    .wb-footer-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border-radius: 6px; }
+    .wb-footer-icon:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .wb-footer-icon svg { display: block; width: 15px; height: 15px; }
+    /* Only shown without JavaScript, when the language picker can't run. */
+    .wb-footer-languages { display: none; flex-wrap: wrap; gap: 6px 12px; width: 100%; direction: ltr; }
+    .wb-footer-languages span { color: var(--wb-footer-text); font-weight: 700; }
+    @media (max-width: 860px) {
+      .wb-footer-inner { width: var(--wb-footer-width, calc(100% - 32px)); }
+    }
+  </style>
+  <!-- Site footer styles: end -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('webbrain-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <!-- Plausible analytics: start -->
+  <!-- Privacy-friendly analytics by Plausible -->
+  <script async src="https://157.230.3.9.sslip.io/js/pa-omp0F7DsOXM4sGKR50l7S.js"></script>
+  <script>
+    window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+    plausible.init()
+  </script>
+  <!-- Plausible analytics: end -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Qwen 3.6 27B vs Laguna XS 2.1 Vision：ローカルLLMはどちらが優れているか？",
+  "description": "Qwen 3.6 27BとLaguna XS 2.1は、ローカルマルチモーダルAIへまったく異なる道を歩む。両者のアーキテクチャ、WebBrainプランナーの結果、ハードウェアのトレードオフ、そしてLagunaの新しい実験的なビジョンチェックポイントを比較する。",
+  "inLanguage": "ja-JP",
+  "author": {
+    "@type": "Person",
+    "name": "Emre Sokullu",
+    "url": "https://emresokullu.com"
+  },
+  "datePublished": "2026-08-05",
+  "image": "https://webbrain.one/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "WebBrain",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://webbrain.one/logo-github.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://webbrain.one/blog/ja/qwen36-27b-vs-laguna-xs-21-vision"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/ja/" class="nav-brand"><img class="brand-logo" src="/logo-github.png" alt="" aria-hidden="true"> WebBrain<span class="domain">.one</span></a>
+      <div class="nav-links">
+        <a href="/ja/">ホーム</a>
+        <a href="/docs/">ドキュメント</a>
+        <a href="/blog/ja" aria-current="page">ブログ</a>
+        <select class="lang-dropdown" id="lang-dropdown" aria-label="言語を選択"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="ja" selected>日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="he">עברית</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="ライト / ダークテーマを切り替え" title="ライト / ダークテーマを切り替え">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <article>
+    <div class="meta">2026年8月5日 &middot; 11 分で読了 &middot; <a href="/blog/ja">&larr; すべての記事</a></div>
+    <h1>Qwen 3.6 27B vs Laguna XS 2.1 Vision：ローカルLLMはどちらが優れているか？</h1>
+    <p class="lede"><strong>これまで、Qwen 3.6 27Bは明白な答えだった。</strong> それは稠密で、ネイティブのマルチモーダル対応を持ち、RTX 5090に対して現実的に量子化でき、我々のローカルプランナーテストですでに正常にサービングされている。Laguna XS 2.1は我々の新しいホステッド比較でより速く安かったが、上流モデルはテキストのみだった。新しい <a href="https://huggingface.co/webbrain-one/Laguna-XS-2.1-Vision-NVFP4" target="_blank" rel="noopener">Laguna XS 2.1 Vision NVFP4</a> はその判断の形を変える。Lagunaは今や本物のローカルマルチモーダル競合だが、そのビジョンパッケージはまだ実験的で、ドロップイン対応のサービングリリースにはなっていない。</p>
+    <ul class="post-tags post-tags--page" aria-label="タグ">
+      <li><a class="tag-pill" data-shade="2" href="/blog/ja/tag/qwen-3-6-27b" aria-label="Qwen 3.6 27B のタグを付けた記事"><img class="tag-pill-icon" src="/assets/providers/alibaba.svg" alt="" width="14" height="14" loading="lazy" decoding="async" aria-hidden="true">Qwen 3.6 27B</a></li>
+      <li><a class="tag-pill" data-shade="3" href="/blog/ja/tag/laguna-xs-2-1" aria-label="Laguna XS 2.1 のタグを付けた記事">Laguna XS 2.1</a></li>
+      <li><a class="tag-pill" data-shade="2" href="/blog/ja/tag/laguna-xs-2-1-vision" aria-label="Laguna XS 2.1 Vision のタグを付けた記事">Laguna XS 2.1 Vision</a></li>
+      <li><a class="tag-pill" data-shade="5" href="/blog/ja/tag/poolside" aria-label="Poolside のタグを付けた記事">Poolside</a></li>
+    </ul>
+<h2 id="post">短い回答</h2>
+<p>テキスト、スクリーンショット、動画のために、<strong>今日</strong>実績のある単一のローカルモデルを求めるなら、<a href="https://huggingface.co/Qwen/Qwen3.6-27B" target="_blank" rel="noopener">Qwen 3.6 27B</a>を選ぼう。ネイティブのマルチモーダル統合、成熟したサービング手順、そして32GB RTX 5090向けの現実的なNVFP4パスを備えている。</p>
+<p>速度、エージェント効率、そしていま視覚を与えうる米国のオープンウェイト・コーディングモデルの上振れを最も重視するなら、<a href="https://huggingface.co/webbrain-one/Laguna-XS-2.1-Vision-NVFP4" target="_blank" rel="noopener">Laguna XS 2.1 Vision NVFP4</a>は突然強力な競合になる。そのMoEアーキテクチャは大きな利点だ。モデルは33Bパラメータを保存するがトークンごとに3Bしかアクティブ化しないため、稠密なQwenよりはるかに少ないトークン当たり計算で済む。同一ペイロードのテキストベンチマークでは、すでにLagunaが完全アクションのピア合意、中央値レイテンシ、ホステッド・リプレイコストでリードしていた。</p>
+<p>ただしこれは新しいビジョンベンチマークではない。我々が測定したLagunaの行は<strong>非ビジョン</strong>だった。テストしたOpenRouterルートはテキストのみを受け付け、スイートはいかなるモデルにも画像を送らなかった。新しいチェックポイントはLagunaの能力範囲を変えるものであり、過去のスコアではない。ビジョンパッケージのエンドツーエンドの画像推論とNVFP4等価性も依然として未解決だ。</p>
+<p>したがって我々の判断は以下の通り：</p>
+<ul><li><strong>そのまま使える最良のローカルマルチモーダルモデル：</strong> Qwen 3.6 27B。</li><li><strong>素の速度ポテンシャルに対する最良のアーキテクチャ：</strong> Laguna XS 2.1 Vision。</li><li><strong>サービングとビジュアルエージェント検証後の潜在的勝者：</strong> 真にオープン。</li></ul>
+<h2 id="2">まったく異なる2つのアーキテクチャ</h2>
+<p>これらのモデルは似たローカル展開の話題を占めるが、計算の使い方は同じではない。</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Qwen 3.6 27B</th><th>Laguna XS 2.1 Vision NVFP4</th></tr></thead><tbody><tr><td>言語バックボーン</td><td>稠密Transformerハイブリッド</td><td>Mixture-of-Experts Transformer</td></tr><tr><td>総/アクティブパラメータ</td><td>27B / 27B</td><td>33B / トークンあたり3B</td></tr><tr><td>言語の深さ</td><td>64層</td><td>40層</td></tr><tr><td>隠れ次元</td><td>5,120</td><td>2,048</td></tr><tr><td>系列ミキシング</td><td>フルアテンション層ごとに3つのGated DeltaNet線形アテンション層</td><td>グローバルアテンション層ごとに3つの512トークンスライディングウィンドウアテンション層</td></tr><tr><td>エキスパート構成</td><td>なし。すべての言語パラメータが稠密モデルの一部</td><td>256のルーテッドエキスパート加えて1つの共有エキスパート。トークンごとに8つのルーテッドエキスパートを選択</td></tr><tr><td>ネイティブコンテキスト</td><td>262,144トークン</td><td>262,144トークン</td></tr><tr><td>ビジョン経路</td><td>統合された27層・1,152次元のQwenビジョンエンコーダ</td><td>凍結されたKimi K2.6由来の27層・1,152次元MoonViTタワー加えて訓練済みPatchMergerプロジェクタ</td></tr><tr><td>ビジョン→言語ブリッジ</td><td>リリース済みQwenの条件付き生成アーキテクチャに統合</td><td>統合後の4,608次元の視覚特徴をLagunaの2,048次元トークン空間へ写す、新規訓練の30,679,808個のBF16パラメータ</td></tr><tr><td>リリース済み入力範囲</td><td>テキスト、画像、動画</td><td>実験的な画像・テキストパッケージ。サービング統合と最終画像検証は未了</td></tr><tr><td>ライセンス構成</td><td>Apache 2.0</td><td>OpenMDW-1.1バックボーン加えてビジョンタワーに対するKimi K2.6 Modified MIT条項</td></tr></tbody></table></div>
+<p><a href="https://huggingface.co/Qwen/Qwen3.6-27B" target="_blank" rel="noopener">Qwenモデルカード</a>は、64層の稠密27B言語モデルを記述する。その繰り返しパターンは3つのGated DeltaNet層に続いて1つのゲーテッドフルアテンション層。このハイブリッドは、トークンを異なるフィードフォワードエキスパートへルーティングせずに長系列処理のコストを下げる。すべてのトークンは依然として稠密27Bバックボーンを使う。</p>
+<p>Qwenのマルチモーダル性はリリース済みモデルアーキテクチャの一部だ。その27層ビジョンエンコーダは1,152次元の隠れ状態、16ピクセルのパッチ、空間2x2マージ、そして言語バックボーンと一致する5,120次元の出力を使う。画像と動画のトークンID、プロセッサの挙動、サービング例はすでにチェックポイントに組み込まれている。</p>
+<p><a href="https://huggingface.co/poolside/Laguna-XS-2.1" target="_blank" rel="noopener">PoolsideのLaguna XS 2.1</a>は効率へ反対の方向から切り込む。総33Bパラメータを保存するがトークンごとに3Bしかアクティブ化しない。40層のうち30層は512トークンのスライディングウィンドウを使い、10層はグローバルアテンションを使う。256のルーテッドエキスパートが、アクティブ計算が示すよりはるかに多くの保存された専門性をモデルに与える。</p>
+<p><strong>そのMoE設計は利点だ。特に速度において。</strong> Qwenはすべてのトークンで稠密27Bバックボーンを実行しなければならない。Lagunaは各トークンをエキスパートの小さなサブセットへルーティングし、3Bパラメータしかアクティブ化しない。効率的なMoEルーティングとカーネルを持つサービングエンジンなら、Lagunaは生成トークンごとに言語モデルの計算を大幅に少なくする必要があり、より低いレイテンシまたはより高いスループットを提供できる。我々のホステッド測定はそのアーキテクチャ上の利点と整合する。Lagunaは中央値1.15秒に達し、Qwenの2.23秒に対し、p95もはるかに引き締まっていた。</p>
+<p>これらのレイテンシ数値はクラウドルート由来で、同じ物理GPUではない。我々の見解では、Lagunaが最適化されたローカルランタイムを持てば、単一のRTX 5090でその差はさらに大きくなりうる。Qwenは生成トークンごとに稠密27B言語モデルを実行しなければならないが、Lagunaのルーターは約3Bをアクティブ化するだけだ。ローカルの正面対決は、クラウドプロバイダのスケジューリング、バッチング、ネットワーク、ルート差も除去する。これはアーキテクチャ上の期待であって、まだ測定していない結果だ。Laguna Visionパッケージには依然としてエンドツーエンドの5090サービングパスが必要だ。</p>
+<p>新しいWebBrainビジョンチェックポイントは、そのLagunaバックボーンを凍結したままにする。また<a href="https://huggingface.co/moonshotai/Kimi-K2.6" target="_blank" rel="noopener">Moonshot AIのKimi K2.6</a>由来の27層MoonViTタワーも凍結する。唯一の新規訓練コンポーネントは30.68Mパラメータのプロジェクタで、層正規化、2x2パッチマージ、そしてMoonViT特徴をLagunaトークンへ変換するGELU付きの2つの線形変換からなる。このプロジェクタは100,000例で訓練され、2,048トークンの訓練系列内に最大512の統合画像トークンを含む。</p>
+<p>この区別は重要だ。Qwenは統合されたマルチモーダルリリースだ。Laguna Visionはモジュール式の接ぎ木で、効率的な米国のテキストバックボーン、中国のビジョンタワー、そして両者の間をつなぐコンパクトなWebBrain訓練済みブリッジからなる。</p>
+<h2 id="webbrain">WebBrainベンチマークが実際に示すこと</h2>
+<p>我々の<a href="/blog/american-chinese-open-model-frontier-gap-benchmark">米中オープンモデル・フロンティアベンチマーク</a>は、同一の100個のWebBrain初回アクションケースを13のOpenRouterルートへ送った。主要スコアは各モデルの正規化されたアクションを他の12ピアと比較したもので、単一の参照モデルが審判役を務めたわけではない。</p>
+<p>以下が直接比較可能なQwenとLagunaの行だ：</p>
+<div class="table-wrap"><table><thead><tr><th>指標</th><th>Laguna XS 2.1</th><th>Qwen 3.6 27B</th></tr></thead><tbody><tr><td>完全アクションのピア合意</td><td><strong>41.3%</strong></td><td>38.1%</td></tr><tr><td>ツール名のピア合意</td><td>73.5%</td><td><strong>74.3%</strong></td></tr><tr><td>スキーマ妥当/出力された呼び出し</td><td><strong>88 / 89</strong></td><td>83 / 92</td></tr><tr><td>理想的なツール名選択</td><td>31</td><td><strong>36</strong></td></tr><tr><td>完全な理想アクション</td><td>5</td><td><strong>17</strong></td></tr><tr><td>中央値レイテンシ</td><td><strong>1.15s</strong></td><td>2.23s</td></tr><tr><td>p95レイテンシ</td><td><strong>2.15s</strong></td><td>19.36s</td></tr><tr><td>観測された100呼び出しリプレイコスト</td><td><strong>$0.073</strong></td><td>$0.670</td></tr><tr><td>テストしたルートの入力</td><td><strong>テキストのみ</strong></td><td>テキスト、画像、動画</td></tr></tbody></table></div>
+<p>これは割れた判定だ。</p>
+<p>Lagunaはより速く、より安価で、スキーマ信頼性が高く、完全アクション合意で3つ順位が上だった。7位対9位だ。Qwenはベンチマークの理想ツールをより多く選び、より多くの完全な理想アクションを生んだ。Qwenには9つのスキーマ無効な呼び出しもあり、多くは不正なアクセシビリティフィルタで、Lagunaには無効な <code>press_keys</code> 引数が1つあった。</p>
+<p>この表は実際にはLagunaのローカル速度優位を過小評価しているかもしれない。2つの独立してホストされたクラウドルートを比較しているため、アーキテクチャとプロバイダ基盤を分離できない。同一のRTX 5090ハードウェアで同等に成熟したNVFP4カーネルを用いれば、トークン生成速度ではLagunaの3BアクティブMoEがQwenの稠密27Bからさらに引き離れると期待する。ただし必要な但しも同様に重要で、Qwenのローカルパスはすでに機能しているが、そのLaguna測定はまだ実行されていない。</p>
+<p>以前の凍結Sonnet参照Lagunaテストはより否定的だった。全ケースでSonnet整合65%、完全な初回アクション6つ、不正なツール名3つ。その判断はあのルートとハーネスに対して妥当だったが、ビジョンの結果では決してなかった。上流のLagunaモデルはテキストからテキストで、エンドポイントは画像入力を公開せず、初回アクションテストはスクリーンショット理解を測定していなかった。新しい13モデルの再実行でもLagunaはテキストのみのままだったが、そのピア合意結果は、モデルが元の一参照の枠組みが示唆していたより競争力があることを示した。</p>
+<p>つまり妥当な読み取りは「LagunaがQwenに勝った」ではない。こうだ：<strong>Lagunaのテキストバックボーンは、すでに会話に名を連ねるに十分なプランナー品質と効率を備えており、Qwenはより成熟しより精密なマルチモーダルパッケージを保っていた。</strong> ビジョン経路の追加はLagunaの最大の構造的マイナス要素を取り除く。</p>
+<h2 id="post-2">ビジョンチェックポイントがすべてを変える理由</h2>
+<p>ブラウザエージェントはテキストだけで生きられない。アクセシビリティツリーと抽出したページテキストは、キャンバス、チャート、視覚的なエラー状態、選択されたコントロール、レイアウト関係、そしてセマンティクスの乏しいインターフェースを見逃す。テキストのみのLagunaルートは効率的なプランナーになりうるが、WebBrain唯一のローカルモデルにはなれなかった。</p>
+<p><a href="https://huggingface.co/webbrain-one/Laguna-XS-2.1-Vision-NVFP4" target="_blank" rel="noopener">Laguna XS 2.1 Vision NVFP4</a>はその製品の方程式を変える。リポジトリは今、以下を含む：</p>
+<ul><li>正確にピン留めされたPoolside Laguna XS 2.1 NVFP4バックボーン;</li><li>凍結された416.9MパラメータのMoonViTビジョンタワー;</li><li>100,000例で訓練された最終的な30.68MパラメータのPatchMergerプロジェクタ;</li><li>パッケージ済み成果物のフィンガープリントと機械可読の来歴。</li></ul>
+<p>アーキテクチャ上、欠けていたブリッジが今や存在する。Lagunaは、上流チェックポイントが見えないというだけで、マルチモーダルローカルモデルの最終候補から除外されなくなった。</p>
+<p>これは作業が終わったという意味では<strong>ない</strong>。モデルカードは意図的にまだサービングコマンドを公開していない。マルチモーダル設定、プロセッサとサービングの統合、NVFP4等価性、単一GPUロード、そして最終的な画像推論検証は未了だ。ターゲットのサービングレシピは現在Blackwell RTX PRO 6000 96GB構成で、すでに実証済みの32GB Qwenワークステーションパスではない。細かいOCR、小さなコントロール、GUIグラウンディング、ハルシネーション補正もより広い評価を要する。</p>
+<p>「すべてを変える」はつまり、<strong>Lagunaが構造的に不完全な状態から、完全なブラウザモデルとして技術的に妥当な状態へ移った</strong>という意味だ。未検証の開発チェックポイントがすでにQwenを打ち負かしたという意味ではない。</p>
+<h2 id="post-3">どれを実行すべきか？</h2>
+<div class="table-wrap"><table><thead><tr><th>あなたの優先事項</th><th>現時点でより良い選択</th><th>理由</th></tr></thead><tbody><tr><td>RTX 5090上の単一のプライベートマルチモーダルモデル</td><td><strong>Qwen 3.6 27B NVFP4</strong></td><td>実績のあるローカルサービングパス、ネイティブの画像/動画対応、そして以前のローカルプランナー実行での中央値1.76秒</td></tr><tr><td>同じRTX 5090での最も期待されるトークン速度</td><td><strong>最適化後のLaguna XS 2.1 Vision</strong></td><td>トークンごとに言語パラメータ3Bのみがアクティブ。クラウドでの速度リードを広げる見込みだが、ローカルでは未測定</td></tr><tr><td>テキストとコーディングで最低のアクティブ計算</td><td><strong>Laguna XS 2.1</strong></td><td>33Bのうちトークンごとに3Bのみがアクティブ。上流の量子化と文書化された36GB Macパス</td></tr><tr><td>より大きなBlackwellハードウェアでの実験的なローカルブラウザビジョン</td><td><strong>Laguna XS 2.1 Vision NVFP4</strong></td><td>効率的なエージェントバックボーン加えてMoonViTの視覚。サービング統合の完成と検証を手伝えれば</td></tr><tr><td>成熟した視覚・動画理解</td><td><strong>Qwen 3.6 27B</strong></td><td>マルチモーダル性がネイティブで、文書化され、Qwenにより画像・空間・文書・ビジュアルエージェント・動画タスクでベンチマーク済み</td></tr><tr><td>測定されたWebBrainホステッドのテキスト効率で最高</td><td><strong>Laguna XS 2.1</strong></td><td>同一ペイロード実行でより高い完全アクション合意、より低い中央値とp95レイテンシ、より低い観測リプレイコスト</td></tr><tr><td>両者の中でWebBrain理想アクションの精密さで最高</td><td><strong>Qwen 3.6 27B</strong></td><td>理想ツール名36と完全理想17に対し、Lagunaは31と5</td></tr></tbody></table></div>
+<p>ハードウェアの違いは重要だ。3BアクティブMoEは、3Bパラメータだけを保存すればいいという意味ではない。Lagunaは依然として33Bバックボーンを載せ、ビジョンタワー、プロジェクタ、KVキャッシュ、サービングエンジン、コンテキスト長がすべてメモリを消費する。しかしパッケージが常駐してしまえば、低いアクティブパラメータ数は本物の計算と速度の優位だ。量子化とMoE対応のランタイム設計が、その理論上の優位のうちどれだけ特定のマシンで現れるかを決める。</p>
+<h2 id="post-4">米国と中国のオープンウェイトはほぼ正面対決</h2>
+<p>地政学的な構図は急速に変わった。13モデルのベンチマークで、中国のオープンウェイトモデルは依然として上位2つとトップ9のうち6つを占めた。Qwenは、所有性、マルチモーダル性、実用的展開の組み合わせがセット内の他の何よりも優れていたため、単一RTX 5090としての我々の最良推薦であり続けた。</p>
+<p>Laguna XS 2.1はビジョン以前から、その差の米国側を縮めていた。33B/3Bアクティブのモデルが7位に入り、中央値1.15秒で応答し、リプレイに7セントかかった。あのバックボーンに視覚理解への信頼できる道を与えることは、Poolsideのモデルを、賢いテキストのみの専門家ではなく本物の競合にする。</p>
+<p>ローカルエージェントの話題で、米国と中国のオープンウェイトモデルは今やほぼ正面対決だ。Qwenは統合されたマルチモーダルの成熟度と消費者向けGPUの即応性でリードし、Lagunaはアクティブ計算効率、レイテンシ、ホステッドコスト、エージェント特化で挑む。Lagunaビジョンパッケージが残りのサービングと視覚品質のゲートを通過すれば、選択はカテゴリカルな能力差ではなく、ワークロードとハードウェアに帰着する。</p>
+<p>有用な複雑化もある。Laguna Vision自体が国境を越えている。Poolsideは米国の言語バックボーンを、Moonshotは中国のMoonViTタワーを、WebBrainはプロジェクタとパッケージングを提供する。オープンウェイトの進展は、競争的でありながら同時に協調的になりつつある。</p>
+<h2 id="post-5">結論</h2>
+<p><strong>今日、大多数の人にとって依然として優れているのはQwen 3.6 27Bだ。</strong> テスト済みで統合されたローカルVLMを32GBクラスのGPUで望み、サービングスタックの仕上げに時間を割けないなら、選ぶべきモデルだ。</p>
+<p><strong>Laguna XS 2.1は今や本物の強力な競合だ。</strong> そのMoEアーキテクチャは単なるサイズのトリックではない。27Bではなく3Bの言語パラメータをアクティブ化することは、レイテンシとスループットでQwenを上回る現実の道を与える。同一ペイロードのプランナー行はすでにQwenより速く安かった。そして新しいMoonViTプロジェクタは、我々が以前これを完全なブラウザモデルとして推薦できなかった最大の理由を取り除く。</p>
+<p>次の決定的なテストは、もはや別のテキストのみ初回アクションリプレイではない。完成したNVFP4パッケージ上での、制御されたエンドツーエンドのビジュアルエージェントベンチマークだ。スクリーンショット、OCR、チャート、リッチエディタ、空間グラウンディング、ツール呼び出しの有効性、レイテンシ、そして実際のローカルハードウェア上のメモリ。それまで、展開の判断ではQwenが勝つ。だがLagunaは競争を本物にした。</p>
+<p>タグ: #Qwen36 #LagunaXS #Poolside #MoonViT #NVFP4 #LocalLLM #LocalVLM #OpenWeights #BrowserAgent #WebBrain</p>
+
+    <div class="author-box">
+      著者: <a href="https://emresokullu.com" target="_blank" rel="noopener">Emre Sokullu</a>。WebBrain は GPL-3.0-or-later のオープンソースで、<a href="https://github.com/webbrain-one/webbrain" target="_blank" rel="noopener">GitHub</a> で公開されています。
+    </div>
+  </article>
+
+  <!-- Site footer: start -->
+<footer class="wb-footer">
+  <div class="wb-footer-inner">
+    <div class="wb-footer-brand">
+      <p class="wb-footer-tagline">Web をもっと賢く。それが私たちのミッションです。</p>
+      <p class="wb-footer-copy">© 2026 WebBrain。Built by <a href="https://emresokullu.com" target="_blank">Emre Sokullu</a> &amp; <a href="https://github.com/webbrain-one/webbrain/graphs/contributors" target="_blank">貢献者</a>.</p>
+    </div>
+    <div class="wb-footer-row">
+      <div class="wb-footer-links">
+        <a href="/ja/">ブラウザ拡張機能</a>
+      <details class="wb-footer-usecases">
+        <summary>活用例<span class="wb-footer-usecases-caret" aria-hidden="true">▴</span></summary>
+        <div class="wb-footer-usecases-list">
+          <a href="/use-cases/summarize-python-packages/ja/" lang="ja" dir="auto">PyPI の Python パッケージを要約</a>
+          <a href="/use-cases/make-flashcards-from-wikipedia/ja/" lang="ja" dir="auto">Wikipedia 記事からフラッシュカードを作成</a>
+          <a href="/use-cases/summarize-court-opinions/ja/" lang="ja" dir="auto">Justia の裁判意見書を要約</a>
+          <a href="/use-cases/read-sec-filings/ja/" lang="ja" dir="auto">SEC EDGAR の 10-K で売上高を確認</a>
+          <a href="/use-cases/summarize-pubchem-compounds/ja/" lang="ja" dir="auto">PubChem の化合物を要約</a>
+          <a href="/use-cases/read-patent-claims/ja/" lang="ja" dir="auto">特許クレームを平易な言葉で読む</a>
+          <a href="/use-cases/extract-job-requirements/ja/" lang="ja" dir="auto">給与と職務要件を抽出</a>
+          <a href="/use-cases/summarize-property-listings/ja/" lang="ja" dir="auto">物件情報を要約</a>
+          <a href="/use-cases/trace-news-sources/ja/" lang="ja" dir="auto">ニュースを情報源まで追跡</a>
+          <a href="/use-cases/check-hotel-cancellation-rules/ja/" lang="ja" dir="auto">ホテルのキャンセル規則を確認</a>
+        </div>
+      </details>
+        <a href="/websites/">ウェブサイト向け</a>
+        <a href="/desktop/ja/">デスクトップ</a>
+        <a href="/research/">研究</a>
+        <a href="/docs/">ドキュメント</a>
+        <a href="/docs/ja/faq/">FAQ</a>
+        <a href="/blog/">ブログ</a>
+        <a href="/ambassadors/">アンバサダー</a>
+        <a href="/privacy">プライバシーポリシー</a>
+        <a href="https://github.com/webbrain-one/webbrain/issues" target="_blank" rel="noopener">バグ報告</a>
+        <a href="https://github.com/webbrain-one/webbrain/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 ライセンス</a>
+        <a href="https://pressreleases.online/org/webbrain.one" target="_blank" rel="noopener">プレス</a>
+        <a href="https://api.webbrain.one/account" target="_blank" rel="noopener">Compass サブスクリプション</a>
+      </div>
+      <div class="wb-footer-social">
+        <a href="https://mastoturk.org/@webbrain" target="_blank" rel="me noopener" aria-label="Mastodon の WebBrain" title="Mastodon の WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21.327 8.566c0-5.035-3.298-6.511-3.298-6.511C16.366 1.292 13.508.971 12.04.947h-.036c-1.468.024-4.326.345-5.989 1.108 0 0-3.298 1.476-3.298 6.511 0 1.153-.022 2.535.014 4.001.12 4.935.907 9.799 5.478 11.007 2.106.557 3.916.674 5.374.594 2.645-.147 4.128-.943 4.128-.943l-.087-1.918s-1.888.595-4.012.523c-2.104-.072-4.326-.227-4.668-2.809a5.289 5.289 0 0 1-.047-.724s2.066.505 4.686.625c1.603.073 3.107-.094 4.632-.276 2.925-.349 5.474-2.149 5.794-3.793.503-2.591.462-6.287.462-6.287ZM8.545 15.023H6.09V8.996c0-2.534 1.627-3.829 3.424-3.829 1.963 0 2.909 1.268 3.35 2.257.44-.989 1.386-2.257 3.349-2.257 1.797 0 3.424 1.295 3.424 3.829v6.027h-2.454V9.174c0-1.233-.519-1.859-1.557-1.859-1.148 0-1.724.742-1.724 2.207v3.203h-2.454V9.522c0-1.465-.576-2.207-1.724-2.207-1.038 0-1.557.626-1.557 1.859v5.849Z"/></svg></a>
+        <a href="https://bsky.app/profile/webbrain-one.bsky.social" target="_blank" rel="me noopener" aria-label="Bluesky の WebBrain" title="Bluesky の WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12 10.8c-1.1-2.1-4-6-6.8-8C2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.7.6 6.5.8 2.7 3.7 3.7 5.6 3.4-3.5.6-6.5 2-2.5 6.5 4.3 4.5 5.9-1 6.3-2.8.1-.5.2-.8.3-.8.1 0 .2.3.3.8.4 1.8 2 7.3 6.3 2.8 4-4.5 1-5.9-2.5-6.5 1.9.3 4.8-.7 5.6-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3 1.2-2.8 2-5.7 5.9-6.8 8Z"/></svg></a>
+        <a href="https://discord.gg/cgC325ssfw" target="_blank" rel="noopener" aria-label="Discord の WebBrain" title="Discord の WebBrain" class="wb-footer-icon"><svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M13.545 2.907a13.227 13.227 0 0 0-3.257-1.011c.05.069.098.137.142.207a12.471 12.471 0 0 0-3.616 0c.044-.07.093-.138.143-.207A13.207 13.207 0 0 0 3.7 2.907 13.136 13.136 0 0 0 .931 13.362a13.667 13.667 0 0 0 4.022 2.018c.33-.442.623-.907.87-1.396a8.95 8.95 0 0 1-1.37-.652c.114-.083.225-.171.33-.269a9.6 9.6 0 0 0 8.243 0c.108.09.218.18.33.269a8.923 8.923 0 0 1-1.37.652c.248.489.54.954.87 1.396a13.667 13.667 0 0 0 4.022-2.018 13.136 13.136 0 0 0-2.769-10.455zM5.106 11.275c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608zm5.788 0c-.788 0-1.438-.72-1.438-1.608 0-.889.625-1.608 1.438-1.608.818 0 1.451.726 1.438 1.608 0 .888-.625 1.608-1.438 1.608z"/></svg></a>
+        <a href="https://huggingface.co/webbrain-one" target="_blank" rel="me noopener" aria-label="Hugging Face の WebBrain" title="Hugging Face の WebBrain" class="wb-footer-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a>
+      </div>
+    </div>
+    <div class="wb-footer-languages">
+      <span>言語を選択</span>
+      <a href="/blog/qwen36-27b-vs-laguna-xs-21-vision" hreflang="en" lang="en">English</a>
+      <a href="/blog/hi/qwen36-27b-vs-laguna-xs-21-vision" hreflang="hi" lang="hi">हिन्दी</a>
+      <a href="/blog/es/qwen36-27b-vs-laguna-xs-21-vision" hreflang="es" lang="es">Español</a>
+      <a href="/blog/fr/qwen36-27b-vs-laguna-xs-21-vision" hreflang="fr" lang="fr">Français</a>
+      <a href="/blog/tr/qwen36-27b-vs-laguna-xs-21-vision" hreflang="tr" lang="tr">Türkçe</a>
+      <a href="/blog/zh/qwen36-27b-vs-laguna-xs-21-vision" hreflang="zh" lang="zh">中文</a>
+      <a href="/blog/ru/qwen36-27b-vs-laguna-xs-21-vision" hreflang="ru" lang="ru">Русский</a>
+      <a href="/blog/uk/qwen36-27b-vs-laguna-xs-21-vision" hreflang="uk" lang="uk">Українська</a>
+      <a href="/blog/ar/qwen36-27b-vs-laguna-xs-21-vision" hreflang="ar" lang="ar">العربية</a>
+      <a href="/blog/ja/qwen36-27b-vs-laguna-xs-21-vision" hreflang="ja" lang="ja">日本語</a>
+      <a href="/blog/ko/qwen36-27b-vs-laguna-xs-21-vision" hreflang="ko" lang="ko">한국어</a>
+      <a href="/blog/id/qwen36-27b-vs-laguna-xs-21-vision" hreflang="id" lang="id">Bahasa Indonesia</a>
+      <a href="/blog/th/qwen36-27b-vs-laguna-xs-21-vision" hreflang="th" lang="th">ไทย</a>
+      <a href="/blog/ms/qwen36-27b-vs-laguna-xs-21-vision" hreflang="ms" lang="ms">Bahasa Melayu</a>
+      <a href="/blog/tl/qwen36-27b-vs-laguna-xs-21-vision" hreflang="tl" lang="tl">Filipino</a>
+      <a href="/blog/he/qwen36-27b-vs-laguna-xs-21-vision" hreflang="he" lang="he">עברית</a>
+      <a href="/blog/pt/qwen36-27b-vs-laguna-xs-21-vision" hreflang="pt" lang="pt">Português</a>
+      <a href="/blog/vi/qwen36-27b-vs-laguna-xs-21-vision" hreflang="vi" lang="vi">Tiếng Việt</a>
+      <a href="/blog/bn/qwen36-27b-vs-laguna-xs-21-vision" hreflang="bn" lang="bn">বাংলা</a>
+      <a href="/blog/fa/qwen36-27b-vs-laguna-xs-21-vision" hreflang="fa" lang="fa">فارسی</a>
+      <a href="/blog/nl/qwen36-27b-vs-laguna-xs-21-vision" hreflang="nl" lang="nl">Nederlands</a>
+      <a href="/blog/de/qwen36-27b-vs-laguna-xs-21-vision" hreflang="de" lang="de">Deutsch</a>
+    </div>
+  </div>
+</footer>
+<!-- Site footer: end -->
+  <noscript><style>.wb-footer-languages { display: flex !important; }</style></noscript>
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      const root = document.documentElement;
+
+      function setTheme(theme, persist) {
+        root.setAttribute('data-theme', theme);
+        if (persist) {
+          try { localStorage.setItem('webbrain-theme', theme); } catch (_) {}
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      function onMQ(e) {
+        try {
+          if (localStorage.getItem('webbrain-theme')) return;
+        } catch (_) {}
+        setTheme(e.matches ? 'light' : 'dark', false);
+      }
+      if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onMQ);
+      else if (typeof mq.addListener === 'function') mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    (function () {
+      const ROUTES = {"en":"/blog/qwen36-27b-vs-laguna-xs-21-vision","hi":"/blog/hi/qwen36-27b-vs-laguna-xs-21-vision","es":"/blog/es/qwen36-27b-vs-laguna-xs-21-vision","fr":"/blog/fr/qwen36-27b-vs-laguna-xs-21-vision","tr":"/blog/tr/qwen36-27b-vs-laguna-xs-21-vision","zh":"/blog/zh/qwen36-27b-vs-laguna-xs-21-vision","ru":"/blog/ru/qwen36-27b-vs-laguna-xs-21-vision","uk":"/blog/uk/qwen36-27b-vs-laguna-xs-21-vision","ar":"/blog/ar/qwen36-27b-vs-laguna-xs-21-vision","ja":"/blog/ja/qwen36-27b-vs-laguna-xs-21-vision","ko":"/blog/ko/qwen36-27b-vs-laguna-xs-21-vision","id":"/blog/id/qwen36-27b-vs-laguna-xs-21-vision","th":"/blog/th/qwen36-27b-vs-laguna-xs-21-vision","ms":"/blog/ms/qwen36-27b-vs-laguna-xs-21-vision","tl":"/blog/tl/qwen36-27b-vs-laguna-xs-21-vision","he":"/blog/he/qwen36-27b-vs-laguna-xs-21-vision","pt":"/blog/pt/qwen36-27b-vs-laguna-xs-21-vision","vi":"/blog/vi/qwen36-27b-vs-laguna-xs-21-vision","bn":"/blog/bn/qwen36-27b-vs-laguna-xs-21-vision","fa":"/blog/fa/qwen36-27b-vs-laguna-xs-21-vision","nl":"/blog/nl/qwen36-27b-vs-laguna-xs-21-vision","de":"/blog/de/qwen36-27b-vs-laguna-xs-21-vision"};
+      const sel = document.getElementById('lang-dropdown');
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        const target = ROUTES[sel.value];
+        if (target) window.location.assign(target);
+      });
+    })();
+  </script>
+</body>
+</html>

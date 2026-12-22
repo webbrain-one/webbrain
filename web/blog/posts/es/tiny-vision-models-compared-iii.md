@@ -39,7 +39,7 @@ author: Emre Sokullu
 authorUrl: https://emresokullu.com
 lede: >
   **Un modelo multimodal diminuto puede tener una percepción visual afilada y aun así fallar un contrato frágil de agente.** En nuestro shootout más reciente de 100 casos del viewport de navegador, [webbrain-one/lfm3-vld-2b](https://huggingface.co/webbrain-one/lfm3-vld-2b) y [openbmb/MiniCPM-V-4.7-1B](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf) se enfrentaron cara a cara sobre dos GPUs NVIDIA RTX 5060 Ti. LFM3-VLD-2B demostró disciplina, ajustándose estrictamente al contrato de seis secciones con 4 aprobaciones completas y una puntuación media de rúbrica del 44.7%. MiniCPM-V 4.7 obtuvo 0 aprobaciones estrictas bajo nuestra regex numérica exacta porque eliminó los dígitos iniciales `1)` a `6)` en favor de etiquetas markdown; sin embargo, al puntuar su contenido real de secciones, MiniCPM se disparó hasta **37 aprobaciones estrictas y una puntuación media del 68.2%** con una latencia fulgurante de 1.3 segundos.
------
+------
 
 ## La tabla de visión compacta ampliada
 
