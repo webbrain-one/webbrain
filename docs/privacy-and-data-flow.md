@@ -30,6 +30,11 @@ Companion → Models → Offline dictation. This choice always uses the local
 service even if a custom transcription URL is saved. Only the configured
 loopback port is used, default 8327. If Companion or Whisper is unavailable
 recording does not start. The microphone audio stays on this computer.
+The selected dictation language is stored locally in the browser profile.
+An explicit selection sends its language code alongside the WAV to Companion.
+Auto leaves language detection to the local model. The optional Windows
+CUDA download starts only when requested in the Companion panel and uses
+generated silence for setup. GPU fallback stays on the local CPU.
 Sending the finished text to a chat provider is a separate action.
 
 Cloud dictation opens a single-use ticket and streams 100 ms PCM frames over

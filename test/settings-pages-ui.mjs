@@ -210,6 +210,44 @@ async function testCompassPlan(browser, build) {
   console.log('PASS ' + build + ': Compass plan, free credit, paid and unavailable usage');
 }
 
+async function testCompanionDictationLanguage(browser, build) {
+  const { page, errors } = await open(browser, build, 'settings.html#speech', {
+    lang: 'tr', width: 390, seed: { dictationPermission: 'saved' },
+  });
+  const engine = page.locator('#dictation-engine');
+  const language = page.getByLabel('Dil', { exact: true });
+  await page.waitForFunction(() => document.documentElement.dataset.settingsReady === 'true');
+  assert.equal(await language.isVisible(), false);
+  await engine.selectOption('companion');
+  await language.waitFor();
+  assert.equal(await language.inputValue(), 'auto', 'the interface language is not a speech preference');
+  assert.equal(await language.locator('option:checked').textContent(), 'Otomatik');
+  assert.equal(await language.locator('option').count(), 101);
+  assert.equal(await language.locator('option[value="tr"]').textContent(), 'Türkçe');
+  assert.equal(await language.locator('option[value="en"]').textContent(), 'English');
+  assert.equal(await language.locator('option[value="yue"]').textContent(), '粵語');
+  await language.selectOption('tr');
+  assert.equal(await store(page, 'companionDictationLanguage'), 'tr');
+  await page.reload();
+  await language.waitFor();
+  assert.equal(await language.inputValue(), 'tr');
+  await engine.selectOption('browser');
+  assert.equal(await language.isVisible(), false);
+  await engine.selectOption('auto');
+  assert.equal(await language.isVisible(), false);
+  await engine.selectOption('companion');
+  assert.equal(await language.inputValue(), 'tr');
+  await page.evaluate(() => chrome.storage.local.set({ companionDictationLanguage: 'en' }));
+  assert.equal(await language.inputValue(), 'en');
+  await language.selectOption('auto');
+  assert.equal(await store(page, 'companionDictationLanguage'), 'auto');
+  assert.equal(await store(page, 'dictationPermission'), 'saved');
+  assert.equal(await page.evaluate(() => window.testPermissionRequests?.length || 0), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(`PASS ${build}: Companion dictation language, localization, persistence and scope`);
+}
+
 async function testVoicePairing(browser, build) {
   const { page, errors } = await open(browser, build, 'settings.html#speech', {
     seed: { voicePairingKey: 'invalid' },
@@ -350,6 +388,7 @@ try {
     if (process.env.SETTINGS_PAGES_BROWSER && process.env.SETTINGS_PAGES_BROWSER !== build) continue;
     const browser = await engine.launch();
     try {
+      await testCompanionDictationLanguage(browser, build);
       await testVoicePairing(browser, build);
       await testCompassPlan(browser, build);
       await testBridgeSetup(browser, build);

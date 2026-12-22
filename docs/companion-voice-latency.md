@@ -19,7 +19,8 @@ minutes. On Apple Silicon, commands up to five seconds long use 768 audio
 positions (15.36 seconds of context) instead of 1,500 (30 seconds).
 This reduces the encoder's work while retaining the complete recording and
 automatic language detection. Empty or looping output gets one full-window
-retry. Longer recordings and browser dictation keep the full window.
+retry. Longer commands keep the full window. Browser dictation uses
+[separate window sizes](../apps/webbrain-systray/README.md#offline-dictation).
 
 In a separate test alternating the old and new workers, **mean warm
 transcription time fell from 765 ms to 390 ms** across 15 trials per

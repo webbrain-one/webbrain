@@ -7,7 +7,6 @@ import (
 	"io"
 	"os"
 	"runtime"
-	"slices"
 	"strings"
 
 	"github.com/ebitengine/purego"
@@ -25,28 +24,6 @@ type fullParams struct {
 	_             [44]byte
 	language      *byte
 	_             [192]byte
-}
-
-// At 20 ms per token, 768 positions cover 15.36 seconds instead of 30.
-// Keep ample silence after a short command. Smaller windows made some
-// multilingual recordings repeat or drop words in the pinned turbo model.
-func (j job) audioContext() int32 {
-	if j.Command && len(j.WAV) <= 44+5*16000*2 {
-		return 768
-	}
-	return 0
-}
-
-// If a shorter window yields an empty or looping transcript, retry with
-// normal context. Never trim a repetition that the speaker may have intended.
-func retryCommand(text string) bool {
-	words := strings.Fields(text)
-	for n := 1; n <= len(words)/2; n++ {
-		if len(words)%n == 0 && slices.Equal(words[n:], words[:len(words)-n]) {
-			return true
-		}
-	}
-	return len(words) == 0
 }
 
 func Worker() error {
@@ -115,8 +92,8 @@ func Worker() error {
 		}
 		lang := append([]byte(language), 0)
 		for audioCtx := request.audioContext(); ; audioCtx = 0 {
-			// b5907 auto-detects language before applying audio_ctx. A full
-			// dictation following a short command must not inherit its window.
+			// b5907 auto-detects language before applying audio_ctx. A longer
+			// recording or a full-context retry must not inherit a short window.
 			// Replace only the scratch state, keeping the model loaded.
 			if previousCtx != 0 && audioCtx == 0 {
 				freeState(state)
@@ -146,7 +123,7 @@ func Worker() error {
 			for i, n := int32(0), count(state); i < n; i++ {
 				text.WriteString(segment(state, i))
 			}
-			if audioCtx != 0 && retryCommand(text.String()) {
+			if audioCtx != 0 && retryShortTranscript(text.String()) {
 				continue
 			}
 			if err := write.Encode(text.String()); err != nil {

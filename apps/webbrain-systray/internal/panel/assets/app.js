@@ -114,6 +114,15 @@
       speechMac: "Apple Silicon requires macOS 13.3 or later. Intel Macs need whisper-cpp from Homebrew.",
       speechRemove: "Delete the downloaded speech model and runtime?",
       speechWarm: "Preparing Whisper…",
+      speechCuda: "NVIDIA GPU acceleration",
+      speechCudaOffer: "CUDA support is optional ({size} download). Whisper can still run on the CPU.",
+      speechCudaInstall: "Install CUDA support",
+      speechCudaInstalling: "Installing CUDA support…",
+      speechCudaInstalled: "CUDA support is installed. If the GPU is unavailable, Whisper runs on the CPU.",
+      speechCudaRemove: "Remove CUDA support",
+      speechCudaConfirm: "Remove only CUDA support? Whisper will stay installed and run on the CPU.",
+      speechRemoveFiles: "Delete all dictation files",
+      speechRemoveAll: "Delete the speech model, runtime and CUDA support?",
       ready: "Ready",
       readyServed: "Ready, {n} decisions served",
       notSupported: "Not available for this platform yet",
@@ -342,6 +351,15 @@
       speechMac: "Apple Silicon için macOS 13.3 veya üstü gerekir. Intel Mac’lerde Homebrew üzerinden whisper-cpp kurun.",
       speechRemove: "İndirilen ses modeli ve motoru silinsin mi?",
       speechWarm: "Whisper hazırlanıyor…",
+      speechCuda: "NVIDIA GPU hızlandırması",
+      speechCudaOffer: "İsteğe bağlı CUDA desteği için {size} indirilir. Whisper, CUDA olmadan da CPU’da çalışır.",
+      speechCudaInstall: "CUDA desteğini kur",
+      speechCudaInstalling: "CUDA desteği kuruluyor…",
+      speechCudaInstalled: "CUDA desteği kurulu. GPU kullanılamazsa Whisper işlemcide (CPU) çalışır.",
+      speechCudaRemove: "CUDA desteğini kaldır",
+      speechCudaConfirm: "Yalnızca CUDA desteği kaldırılsın mı? Whisper kurulu kalır ve işlemcide (CPU) çalışır.",
+      speechRemoveFiles: "Tüm dikte dosyalarını sil",
+      speechRemoveAll: "Ses modeli, motoru ve CUDA desteği silinsin mi?",
       ready: "Hazır",
       readyServed: "Hazır, {n} karar verildi",
       notSupported: "Bu platformda henüz yok",
@@ -490,6 +508,10 @@
     [/^Control Shift Space is unavailable$/, () => "Control + Shift + Boşluk kullanılamıyor."],
     [/^recording cancelled at 60 seconds$/, () => "60 saniye dolduğu için kayıt iptal edildi."],
     [/^no speech detected$/, () => "Konuşma algılanmadı."],
+    [/^Whisper CUDA installation failed\. Check your connection and available storage$/, () => "Whisper için CUDA desteği kurulamadı. Bağlantınızı ve boş disk alanını kontrol edin."],
+    [/^Whisper CUDA preparation failed\. Dictation will use the CPU$/, () => "Whisper için CUDA hazırlığı başarısız oldu. Dikte işlemcide (CPU) çalışacak."],
+    [/^Whisper CUDA requires Windows x64 and an NVIDIA driver supporting CUDA 12\.4 or newer$/, () => "Whisper için CUDA desteği, Windows x64 ve CUDA 12.4 veya üstünü destekleyen bir NVIDIA sürücüsü gerektirir."],
+    [/^Install offline speech before adding CUDA$/, () => "CUDA desteğini eklemeden önce çevrimdışı dikteyi kurun."],
     [/^choose an available model or turn it off$/, () => "Kullanılabilen bir model seçin veya “Kapalı” seçeneğini kaydedin."],
     [/^choose an available language model in Offline dictation settings$/, () => "Çevrimdışı dikte ayarlarında kullanılabilen bir dil modeli seçin."],
     [/^choose an available vision model in Offline dictation settings$/, () => "Çevrimdışı dikte ayarlarında kullanılabilen bir görüntü modeli seçin."],
@@ -894,7 +916,11 @@
   }
 
   function speechInfo(S) {
-    if (S.installing) return { dot: "busy", text: progressText(S.progress) || t("speechWarm"), act: ["speech-cancel", t("cancel")], prog: progressOf(S.progress) };
+    if (S.installing) {
+      const progress = progressText(S.progress);
+      const text = S.cuda_installing ? [t("speechCudaInstalling"), progress].filter(Boolean).join(" ") : progress || t("speechWarm");
+      return { dot: "busy", text, act: ["speech-cancel", t("cancel")], prog: progressOf(S.progress) };
+    }
     if (S.ready) return { dot: S.running ? "busy" : "on", text: t(S.running ? "running" : "ready") };
     if (S.error) return { dot: "warn", tone: "warn", text: S.error, act: ["speech-install", t("retry")] };
     return { text: t("downloadSize", { size: gb(S.download_bytes) }), act: ["speech-install", t("install")] };
@@ -951,15 +977,32 @@
       </div>`;
   }
 
+  function speechCudaControls(S) {
+    if (S.installing || !S.ready || (!S.cuda_available && !S.cuda_installed)) return "";
+    const installed = S.cuda_installed;
+    const note = installed ? t("speechCudaInstalled") : t("speechCudaOffer", { size: gb(S.cuda_bytes) });
+    const action = installed ? "ask-speech-cuda-remove" : "speech-cuda-install";
+    return `<section aria-labelledby="speech-cuda-title">
+      <h4 id="speech-cuda-title">${t("speechCuda")}</h4>
+      ${S.cuda_error ? `<div class="error-box" role="alert">${esc(goText(S.cuda_error))}</div>` : ""}
+      <p class="sheet-note" id="speech-cuda-note" role="status">${esc(note)}</p>
+      ${installed && !S.running && confirming("speech-cuda-remove")
+        ? confirmRow(t("speechCudaConfirm"), "speech-cuda-remove", t("speechCudaRemove"))
+        : `<div class="sheet-actions"><button class="btn small" data-act="${action}" aria-describedby="speech-cuda-note" ${S.running ? "disabled" : ""}>${t(installed ? "speechCudaRemove" : "speechCudaInstall")}</button></div>`}
+    </section>`;
+  }
+
   function speechSheet() {
     const S = state.speech;
+    const cuda = speechCudaControls(S);
     return sheetHead(t("speechName"), t("speechHint"))
       + statusBlock(speechInfo(S))
       + (state.os === "darwin" ? `<p class="sheet-note">${t("speechMac")}</p>` : "")
+      + cuda
       + voiceControls(state.voice)
       + (S.has_files && !S.installing && !S.running && !state.voice?.enabled ? (confirming("speech-remove")
-        ? confirmRow(t("speechRemove"), "speech-remove", t("delete"))
-        : `<div class="sheet-actions end"><button class="btn small danger" data-act="ask-speech-remove">${t("removeFiles")}</button></div>`) : "");
+        ? confirmRow(t(S.cuda_installed ? "speechRemoveAll" : "speechRemove"), "speech-remove", t("delete"))
+        : `<div class="${cuda ? "sheet-foot" : "sheet-actions end"}"><button class="btn small danger" data-act="ask-speech-remove">${t(cuda ? "speechRemoveFiles" : "removeFiles")}</button></div>`) : "");
   }
 
   function modelsSection() {
@@ -1525,6 +1568,16 @@
       case "speech-open": openSheet({ view: "speech" }, "row-speech"); break;
       case "speech-install": run(api("POST", "/speech/install")); break;
       case "speech-cancel": run(api("POST", "/speech/cancel")); break;
+      case "ask-speech-cuda-remove": ui.confirm = { type: "speech-cuda-remove" }; reRender(); break;
+      case "speech-cuda-install":
+      case "speech-cuda-remove":
+        ui.confirm = null;
+        el.disabled = true;
+        try { await api("POST", act === "speech-cuda-install" ? "/speech/cuda/install" : "/speech/cuda/remove"); }
+        catch (e) { toast(goText(e.message)); }
+        el.disabled = false;
+        reRender();
+        break;
       case "ask-speech-remove": ui.confirm = { type: "speech-remove" }; reRender(); break;
       case "speech-remove": ui.confirm = null; run(api("POST", "/speech/remove")); reRender(); break;
       case "d1-install": run(api("POST", "/decision/install")); break;

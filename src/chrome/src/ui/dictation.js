@@ -168,9 +168,9 @@ export function installDictation({ api, mic, input, tabId, onInput, t, report, d
     if (stored.voiceInputEnabled === false || stored.dictationEngine === 'browser') return cancel();
     let target;
     if (stored.dictationEngine === 'companion') {
-      const { providers } = await api.storage.local.get('providers');
+      const { providers, companionDictationLanguage } = await api.storage.local.get(['providers', 'companionDictationLanguage']);
       try {
-        target = await localSpeech(providers?.webbrain_companion?.baseUrl, signal);
+        target = await localSpeech(providers?.webbrain_companion?.baseUrl, signal, companionDictationLanguage);
       } catch {
         if (signal.aborted) return;
         cancel();

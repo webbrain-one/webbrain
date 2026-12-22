@@ -31,13 +31,19 @@ func (a *App) speechRoutes(e *gin.Engine, panel *gin.RouterGroup) {
 		c.JSON(http.StatusOK, gin.H{"ready": s.Ready, "model": s.Model})
 	})
 	speechAPI.POST("/transcriptions", a.transcribe)
-	panel.POST("/speech/install", func(c *gin.Context) {
-		if err := a.Speech.Install(); err != nil {
-			fail(c, http.StatusConflict, err)
-			return
-		}
-		c.JSON(http.StatusOK, gin.H{"ok": true})
-	})
+	for path, action := range map[string]func() error{
+		"/speech/install":      a.Speech.Install,
+		"/speech/cuda/install": a.Speech.InstallCUDA,
+		"/speech/cuda/remove":  a.Speech.RemoveCUDA,
+	} {
+		panel.POST(path, func(c *gin.Context) {
+			if err := action(); err != nil {
+				fail(c, http.StatusConflict, err)
+				return
+			}
+			c.JSON(http.StatusOK, gin.H{"ok": true})
+		})
+	}
 	panel.POST("/speech/cancel", func(c *gin.Context) {
 		a.Speech.Cancel()
 		c.JSON(http.StatusOK, gin.H{"ok": true})

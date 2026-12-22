@@ -1,19 +1,97 @@
 package speech
 
 import (
+	"context"
+	"errors"
 	"os"
+	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 )
+
+func TestWhisperThreads(t *testing.T) {
+	for cpus, want := range map[int]int{1: 1, 2: 2, 4: 4, 8: 4, 12: 6, 16: 8, 32: 12, 128: 12} {
+		if got := whisperThreads(cpus); got != want {
+			t.Errorf("%d logical CPUs: got %d threads, want %d", cpus, got, want)
+		}
+	}
+}
+
+func TestWhisperFallback(t *testing.T) {
+	type attempt struct {
+		device string
+		window int32
+	}
+	gpu, cpu := attempt{"GPU-1", 384}, attempt{"", 384}
+	fullGPU, fullCPU := attempt{"GPU-1", 0}, attempt{"", 0}
+	failed := errors.New("inference failed")
+	for _, tc := range []struct {
+		name    string
+		want    []attempt
+		replies []string
+	}{
+		{"CUDA success", []attempt{gpu}, []string{"ok"}},
+		{"CPU success", []attempt{cpu}, []string{"ok"}},
+		{"CUDA OOM", []attempt{gpu, cpu}, []string{"error", "ok"}},
+		{"empty", []attempt{cpu, fullCPU}, []string{"", "ok"}},
+		{"loop", []attempt{gpu, fullGPU}, []string{"Aç. Aç.", "ok"}},
+		{"full CUDA failure", []attempt{gpu, fullGPU, fullCPU}, []string{"", "error", "ok"}},
+		{"CPU window failure", []attempt{gpu, cpu, fullCPU}, []string{"error", "error", "ok"}},
+		{"full CPU failure", []attempt{fullCPU}, []string{"error"}},
+		{"full CPU silence", []attempt{fullCPU}, []string{""}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var got []attempt
+			text, err := decode(t.Context(), tc.want[0].device, tc.want[0].window, func(device string, window int32) (string, error) {
+				got = append(got, attempt{device, window})
+				if len(got) > len(tc.replies) {
+					t.Fatal("unbounded retry")
+				}
+				reply := tc.replies[len(got)-1]
+				if reply == "error" {
+					return "", failed
+				}
+				return reply, nil
+			})
+			if !slices.Equal(got, tc.want) {
+				t.Fatalf("attempts = %v, want %v", got, tc.want)
+			}
+			last := tc.replies[len(tc.replies)-1]
+			if last == "error" {
+				if !errors.Is(err, failed) || text != "" {
+					t.Fatalf("lost failure: %q %v", text, err)
+				}
+			} else if err != nil || text != last {
+				t.Fatalf("unexpected transcript: %q %v", text, err)
+			}
+		})
+	}
+}
+
+func TestWhisperCancelStopsRetries(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	calls := 0
+	_, err := decode(ctx, "GPU-1", 384, func(string, int32) (string, error) {
+		calls++
+		cancel()
+		return "", errors.New("process stopped")
+	})
+	if calls != 1 || !errors.Is(err, context.Canceled) {
+		t.Fatalf("canceled after %d attempts: %v", calls, err)
+	}
+}
 
 func TestWhisperCLIStdio(t *testing.T) {
 	t.Setenv("WBC_HOME", t.TempDir())
 	for _, language := range []string{"auto", "tr"} {
 		t.Run(language, func(t *testing.T) {
 			// Pin the non-dash basename and the absence of file output flags.
-			want := []string{"-m", modelPath(), "-l", language, "-np", "-nt", "-of", "stdout", "-f", "-"}
-			if got := command(t.Context(), language).Args[1:]; !slices.Equal(got, want) {
+			threads := strconv.Itoa(whisperThreads(runtime.GOMAXPROCS(0)))
+			want := []string{"-m", modelPath(), "-l", language, "-t", threads, "-np", "-nt", "-of", "stdout", "-f", "-"}
+			if got := command(t.Context(), language, "", 0).Args[1:]; !slices.Equal(got, want) {
 				t.Fatalf("whisper-cli arguments = %q, want %q", got, want)
 			}
 		})

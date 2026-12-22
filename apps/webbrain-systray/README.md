@@ -161,6 +161,31 @@ this computer. Submitting a resulting prompt to a cloud model can send the
 - Windows and Linux x64/arm64: uses upstream CPU CLI builds (4–11 MB).
   Linux needs a compatible Ubuntu/glibc runtime.
 
+In Chrome or Firefox, select **Settings → Speech → WebBrain Companion ·
+Whisper**. Leave **Language** on **Auto** for multilingual use or select the
+language you speak to skip language detection. This setting applies to the
+next recording in that browser profile. Dictation sends one WAV after Stop.
+
+On Windows x64 with an NVIDIA driver supporting CUDA 12.4 or newer, open
+**Models → Offline dictation** in Companion after installing Whisper. Choose
+**Install CUDA support** to download the optional [whisper.cpp b5907 CUDA
+bundle](https://github.com/ggml-org/whisper.cpp/releases/tag/b5907) (736 MB).
+Companion verifies the archive and prepares CUDA using generated silence
+when GPU memory is available. The first run can take longer while the driver
+prepares kernels. **Remove CUDA support** keeps the model and CPU runtime.
+
+By default Companion selects the NVIDIA card with the most free memory
+when at least 2 GiB is available. An explicit `CUDA_VISIBLE_DEVICES` mask
+takes precedence. If the device is unavailable or the CUDA process fails,
+Companion uses the CPU within the original timeout. The CLI scales its thread
+count to the available CPUs, up to 12 threads.
+
+For browser dictation the CLI uses a shorter processing window for recordings
+up to 6 seconds and an intermediate window up to 12 seconds. Apple Silicon
+uses the intermediate window for both. Longer recordings keep the full
+window. On empty or looping output from a short window, Companion retries
+the complete audio with the full window.
+
 The loopback-only API requires `X-WebBrain-Client: extension`. Check
 `GET /v1/audio/status` for `ready` and `model`. An extension origin can
 `POST /v1/audio/transcriptions` with multipart `file` (canonical mono PCM16
@@ -203,8 +228,7 @@ On Apple Silicon, enabling the shortcut or starting a recording prepares
 the installed Whisper model in the background. The worker releases its
 memory after two idle minutes. Commands of up to five seconds use a shorter
 audio window with automatic language detection. Empty or looping results
-get one retry at full size. Longer recordings and browser dictation always
-use the full window.
+get one retry at full size. Longer voice commands use the full window.
 
 ### Natural voice requests
 

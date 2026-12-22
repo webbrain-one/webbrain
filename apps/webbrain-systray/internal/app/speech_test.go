@@ -66,3 +66,28 @@ func TestSpeechRoutes(t *testing.T) {
 		}
 	}
 }
+
+func TestWhisperCUDAControlsRequirePanel(t *testing.T) {
+	a, e := speechTestApp(t)
+	for _, path := range []string{"/speech/cuda/install", "/speech/cuda/remove"} {
+		for _, tc := range []struct {
+			origin, token string
+			want          int
+		}{
+			{"", "", http.StatusUnauthorized},
+			{"chrome-extension://test", a.Store.Get().PanelToken, http.StatusForbidden},
+			{"moz-extension://test", a.Store.Get().PanelToken, http.StatusForbidden},
+			{"https://example.com", a.Store.Get().PanelToken, http.StatusForbidden},
+		} {
+			req := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8327/companion/api"+path, nil)
+			req.RemoteAddr = "127.0.0.1:50001"
+			req.Header.Set("Origin", tc.origin)
+			req.Header.Set("X-Companion-Key", tc.token)
+			rec := httptest.NewRecorder()
+			e.ServeHTTP(rec, req)
+			if rec.Code != tc.want {
+				t.Errorf("%s from %q: got %d, want %d", path, tc.origin, rec.Code, tc.want)
+			}
+		}
+	}
+}
